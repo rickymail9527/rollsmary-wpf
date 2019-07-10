@@ -38,7 +38,7 @@ namespace RollsMary.Poker.ViewModel {
         #region getters and setters
         private decimal _ChipAmt = 0;
         public decimal ChipAmt {
-            get { return _ChipAmt; }
+            get { return __ExcludePokerComm ? FundAmt : _ChipAmt; }
             set {
                 Set(() => ChipAmt, ref _ChipAmt, value);
             }
@@ -62,7 +62,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private decimal _CommAmt = 0; //佣金
         public decimal CommAmt {
-            get { return _CommAmt; }
+            get { return __ExcludePokerComm ? 0 : _CommAmt; }
             set {
                 Set(() => CommAmt, ref _CommAmt, value);
             }
@@ -141,6 +141,7 @@ namespace RollsMary.Poker.ViewModel {
         public decimal CapitalCashAmt {
             get { return _CapitalCashAmt; }
             set {
+
                 Set(() => CapitalCashAmt, ref _CapitalCashAmt, value);
                 //GetPokerTranCentreByAgentCodeIn(wAgentCodeIn, FundActionType);
                 //ChipAmt += CapitalCashAmt;
@@ -221,6 +222,11 @@ namespace RollsMary.Poker.ViewModel {
 
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
 
+                if (selectedAgentRollTran != null && !string.IsNullOrEmpty(selectedAgentRollTran.RollingCentreBatchGuid)) {
+                    __batchGuid = selectedAgentRollTran.RollingCentreBatchGuid;
+                } else {
+                    __batchGuid = GenGuid("PTA");
+                }
             }
         }
 
@@ -297,7 +303,7 @@ namespace RollsMary.Poker.ViewModel {
                 IsShowReturnBtn = (__FundActionType == "FUND_IN") ? false : true;
 
                 if (__FundActionType == "FUND_IN") {
-                    HideColumns = "5";
+                    HideColumns = "0,5";
                 } else {
                     HideColumns = "";
                 }
@@ -312,6 +318,14 @@ namespace RollsMary.Poker.ViewModel {
                 }
             }
         }
+
+        private string __batchGuid = "";
+
+        private decimal __IOUCommRate = 0;
+
+        private decimal __CashCommRate = 0;
+
+        private bool __ExcludePokerComm = false;
 
         public List<Option> FundActionTypeLst {
             get {
@@ -335,6 +349,7 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
         private void UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
             if (e.PropertyName == "wAgentCodeIn") {
                 UcAgentViewModel avm = sender as UcAgentViewModel;
                 wAgentCodeIn = avm.wAgentCodeIn;
@@ -347,18 +362,30 @@ namespace RollsMary.Poker.ViewModel {
                     }
                 }
 
+                //if (!string.IsNullOrEmpty(wAgentCodeIn) && ShowPokerTranCentre) {
+                //    LoadAllPokerAgentRollLst();
+                //    if (AllPokerAgentRollLstPResult != null) {
+                //        if (AllPokerAgentRollLstPResult.Count() > 0) {
+                //            if ((AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn != LoginInfo.wCageCodeIn).Any())) {
+                //                __UcAgentVM.OnGetAgentCommand("");
+                //                ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
+                //            }
+                //        }
+                //    }
+                //}
+
                 if (!string.IsNullOrEmpty(wAgentCodeIn) && ShowPokerTranCentre) {
                     LoadAllPokerAgentRollLst();
                     if (AllPokerAgentRollLstPResult != null) {
                         if (AllPokerAgentRollLstPResult.Count() > 0) {
-                            if ((AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn != LoginInfo.wCageCodeIn).Any())) {
+                            if ((AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn == LoginInfo.wCageCodeIn && q.RecStatus == 'T').Any())
+                                && !(AllPokerAgentRollLstPResult.Where(q => q.AgentCodeIn == UcAgentVM.wAgentCodeIn && q.CageCodeIn == LoginInfo.wCageCodeIn && q.RecStatus == 'A').Any())) {
                                 __UcAgentVM.OnGetAgentCommand("");
-                                ShowMessage(DialogType.Warning, Lang.txtPokerPlayerExists);
+                                ShowMessage(DialogType.Warning, Lang.txtPokerPlayEndGame);
                             }
                         }
                     }
                 }
-
 
                 var hasFundOut = PokerAgentRollLstPResult.Where(w => w.AgentCodeIn.Equals(avm.wAgentCodeIn)).Select(s => s.HasFundOut).FirstOrDefault();
                 if (hasFundOut != null) {
@@ -401,6 +428,12 @@ namespace RollsMary.Poker.ViewModel {
                 } else {
                     UcAgentVM.IsLoadingAgentInfo = false;
                 }
+            }
+
+            if (e.PropertyName == "AgentLabelList" && UcAgentVM.AgentLabelList != null) {
+                __ExcludePokerComm = UcAgentVM.AgentLabelList.Any(m => m.wLabel == "EXCLUDEPOKERCOMM");
+                RaisePropertyChanged("CommAmt");
+                RaisePropertyChanged("ChipAmt");
             }
         }
 
@@ -496,6 +529,26 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private ICommand __EditRollingCentreCommand;
+        public ICommand EditRollingCentreCommand {
+            get {
+                if (__EditRollingCentreCommand == null) {
+                    __EditRollingCentreCommand = new RelayCommand<object>((param) => OnEditRollingCentre(param));
+                }
+                return __EditRollingCentreCommand;
+            }
+        }
+
+        private ICommand __CheckOutPokerCommand;
+        public ICommand CheckOutPokerCommand {
+            get {
+                if (__CheckOutPokerCommand == null) {
+                    __CheckOutPokerCommand = new RelayCommand<object>((param) => OnCheckOut(param));
+                }
+                return __CheckOutPokerCommand;
+            }
+        }
+
         public override bool Before_SaveCommand() {
 
             if (FundActionType == "FUND_IN" && FactChipAmt < 1) {
@@ -513,7 +566,7 @@ namespace RollsMary.Poker.ViewModel {
             }
 
             if (IsFoundIn) {
-                if (FactChipAmt != FundAmt + CapitalCashAmt) {
+                if (FactChipAmt != FundAmt) {
                     ShowMessage(DialogType.Warning, Lang.msgPokerFoundInAmtErr);
                     return false;
                 }
@@ -561,6 +614,11 @@ namespace RollsMary.Poker.ViewModel {
             SaveData();
             base.Run_SaveCommand();
         }
+
+        public override void Run_ResetCommand() {
+            Reset();
+            base.Run_ResetCommand();
+        }
         #endregion
 
         #region public function
@@ -573,11 +631,16 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override void Preload() {
+            Reset();
             Run_SearchCommand();
             //2019-04-24 確認出碼頁不需要返回按鈕
             SetCloseCommandEnable(false);
             IsShowReturnBtn = false;
-            HideColumns = "5";
+            HideColumns = "0,5";
+
+            __IOUCommRate = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_IOU_COMMRATE").Select(s => s.wValue).FirstOrDefault()) / 100;
+            __CashCommRate = decimal.Parse(SysInfo.mSysTable.Where(m => m.wItemCode == "POKER_CASH_COMMRATE").Select(s => s.wValue).FirstOrDefault()) / 100;
+
             //LoadData();
             base.Preload();
         }
@@ -591,8 +654,13 @@ namespace RollsMary.Poker.ViewModel {
         #region private function
 
         private void OnLostTextBoxFocus(object tb) {
+            if (FactChipAmt <= 0 && !__IsSelectFromList && !__IsSelectFromUC && CapitalCashAmt != 0) {
+                CapitalCashAmt = 0;
+                ShowMessage(DialogType.Error, Lang.msgFundInErrCannotBeNegativeOrZero);
+                return;
+            }
+
             GetPokerTranCentreByAgentCodeIn(wAgentCodeIn, FundActionType);
-            ChipAmt = ((decimal)FundAmt - CommAmt) + CapitalCashAmt;
         }
 
         private void TextBox_TextChanged() {
@@ -651,9 +719,22 @@ namespace RollsMary.Poker.ViewModel {
                 wCurrCode = "HKD";
             }
 
+            decimal? ECHIPBAmount = 0;
+            decimal? EIOUAmount = 0;
+            decimal? ChipOutAmount = 0;
+            decimal? FundOutAmount = 0;
+            int ptcResponseCount = 0;
 
-            GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() { pPokerTranCentreRID = 0, pAgentCodeIn = pAgentCodeIn, pRecType = pFundAction };
-            GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowID(_rt);
+            GetPokerTranCentreResponse_ByRowIDRt _rt = new GetPokerTranCentreResponse_ByRowIDRt() {
+                pPokerTranCentreRID = 0,
+                pAgentCodeIn = pAgentCodeIn,
+                pRecType = pFundAction,
+                pCompNo = LoginInfo.wCompNo,
+                pCageCodeIn = LoginInfo.wCageCodeIn
+            };
+            GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowIDAsync(_rt);
+            CommAmt = (decimal)(CapitalCashAmt * (__ExcludePokerComm ? 0 : __CashCommRate));
+
             if (_rp.msg == "OK" || _rp.msg == null) {
                 if (_rp.wRecordCount > 0) {
                     PokerTranCentreResponseAllResult = new ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult>(_rp.wLst);
@@ -674,11 +755,7 @@ namespace RollsMary.Poker.ViewModel {
                     var notVoidPokerTranCentreResponseECHIPResult = PokerTranCentreResponseECHIPResult.Where(w => w.IsVoid.Equals('N')).ToList();
                     var notVoidPokerTranCentreResponseEIOUResult = PokerTranCentreResponseEIOUResult.Where(w => w.IsVoid.Equals('N')).ToList();
 
-                    decimal? ECHIPBAmount = 0;
-                    decimal? EIOUAmount = 0;
-                    decimal? ChipOutAmount = 0;
-                    decimal? FundOutAmount = 0;
-                    int ptcResponseCount = 0;
+
 
                     //foreach (GetPokerTranCentreResponse_ByRowIDResult ex in _PokerTranCentreResponseEIOUResult) {
                     foreach (GetPokerTranCentreResponse_ByRowIDResult ex in notVoidPokerTranCentreResponseEIOUResult) {
@@ -693,7 +770,7 @@ namespace RollsMary.Poker.ViewModel {
                         FundOutAmount += ex.Amount;
                     };
 
-                    CommAmt = (FundActionType == "FUND_IN") ? (decimal)((double)EIOUAmount * 0.03) : 0;
+                    CommAmt += (FundActionType == "FUND_IN") ? (decimal)(EIOUAmount * (__ExcludePokerComm ? 0 : __IOUCommRate)) + (decimal)((ECHIPBAmount) * (__ExcludePokerComm ? 0 : __CashCommRate)) : 0;
                     FundAmt = (decimal)((double)ECHIPBAmount) + (decimal)((double)EIOUAmount);
                     //ChipAmt = (decimal)FundAmt - CommAmt;
                     ChipAmt = (FundActionType == "FUND_IN") ? ((decimal)FundAmt - (decimal)CommAmt + (decimal)CapitalCashAmt) : (decimal)ChipOutAmount + (decimal)FundOutAmount;
@@ -713,11 +790,16 @@ namespace RollsMary.Poker.ViewModel {
                     //CurrIsEnabled = true;
                     ChipOutAmt = 0;
                     FundOutAmt = 0;
-                    CommAmt = 0;
+                    //CommAmt = 0;
                     //ChipAmt = 0;
-                    FundAmt = 0;
+                    //FundAmt = 0;
 
                 }
+
+                FundAmt = (decimal)((double)ECHIPBAmount) + (decimal)((double)EIOUAmount) + CapitalCashAmt;
+                ChipAmt = ((decimal)FundAmt - CommAmt);
+                RaisePropertyChanged("ChipAmt");
+
             } else {
                 PokerTranCentreResponseAllResult?.Clear();
                 PokerTranCentreResponseECHIPResult?.Clear();
@@ -736,7 +818,7 @@ namespace RollsMary.Poker.ViewModel {
                 GetPokerAgentRollLstRt _rt = new GetPokerAgentRollLstRt();
                 _rt.pCompNo = LoginInfo.wCompNo;
                 _rt.pCageCodeIn = LoginInfo.wCageCodeIn;
-                GetPokerAgentRollLstRp _rp = await _repository.GetGetPokerAgentRollLst(_rt);
+                GetPokerAgentRollLstRp _rp = await _repository.GetPokerAgentRollLstAsync(_rt);
                 if (_rp.msg == "OK") {
                     PokerAgentRollLstPResult = new ObservableCollection<GetPokerAgentRollLstResult>(_rp.wResult);
 
@@ -780,10 +862,14 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override async void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pParam.bFunctionCd == "Approve") {
+            if (pFunctionCd == ViewModelCode.POKERAGENTROLLLST && pActionType == "UPDATE") {
+                GetPokerAgentRollLstResult _obj = (pParam.bData as GetPokerAgentRollLstResult);
+
+                CheckOutWithNoFundIn(_obj);
+            } else if (pParam.bFunctionCd == "Approve") {
                 CreatePopup(typeof(PokerCentreDtlView), "", pParam, true, ActionType.EDIT);
             } else if (pParam.bFunctionCd == "Reject") {
-                var rp = await _repository.SetPokerTranCentreApproval(new SetPokerTranCentreApprovalRt { pRowid = ((GetPokerTranCentreRequestResult)pParam.bData).RowID.Value, pStatus = "DENY" });
+                var rp = await _repository.SetPokerTranCentreApprovalAsync(new SetPokerTranCentreApprovalRt { pRowid = ((GetPokerTranCentreRequestResult)pParam.bData).RowID.Value, pStatus = "DENY" });
                 if (rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 } else {
@@ -802,7 +888,7 @@ namespace RollsMary.Poker.ViewModel {
             try {
                 GetPokerAgentRollDtl_ByRowIDRt _rt = new GetPokerAgentRollDtl_ByRowIDRt();
                 _rt.pPokerAgentRollRID = _pPokerAgentRollRID;
-                GetPokerAgentRollDtl_ByRowIDRp _rp = await _repository.GetPokerAgentRollDtl_ByRowID(_rt);
+                GetPokerAgentRollDtl_ByRowIDRp _rp = await _repository.GetPokerAgentRollDtl_ByRowIDAsync(_rt);
                 if (_rp.msg == "OK") {
                     PokerAgentRollDtlPResult = new ObservableCollection<GetPokerAgentRollDtl_ByRowIDResult>(_rp.wResult);
                 } else {
@@ -849,7 +935,7 @@ namespace RollsMary.Poker.ViewModel {
                         RecType = FundActionType,
                         CurrCode = wCurrCode,
                         CashAmt = CapitalCashAmt,
-                        CapitalAmt = FundAmt + CapitalCashAmt,
+                        CapitalAmt = FundAmt,
                         ChipAmt = ChipAmt,
                         UpdBy = base.UpdateUserRid ?? 0
                     });
@@ -857,7 +943,7 @@ namespace RollsMary.Poker.ViewModel {
                     pRt.MainCompNo = LoginInfo.wCompMainNo;
                     pRt.PokerAgentRollList = item.ToArray();
 
-                    pokerAgentRollRp = await _repository.SetProcessPokerAgentRoll(pRt);
+                    pokerAgentRollRp = await _repository.SetProcessPokerAgentRollAsync(pRt);
 
                     if (pokerAgentRollRp.msg == "OK") {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -899,7 +985,12 @@ namespace RollsMary.Poker.ViewModel {
                 return;
             }
 
-            ModelBase _param = new ModelBase() {
+            if (FactChipAmt <= 0) {
+                ShowMessage(DialogType.Error, Lang.msgFundInErrCannotBeNegativeOrZero);
+                return;
+            }
+
+            FinancialCentreModel _param = new FinancialCentreModel() {
                 bFunctionCd = ViewModelCode.POKERAGENTROLLLST,
                 bActionType = ActionType.INSERT,
                 //bAgentCodeIn = selectedAgentRollTran.AgentCodeIn,
@@ -909,7 +1000,19 @@ namespace RollsMary.Poker.ViewModel {
                 bMsg = wCurrCode + ";" + 0 + ";" + wAgentCName,
                 //bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
                 //bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = "EIOU" }
-                bData = new ModelBase { bRowID = 0, bType = "EIOU" }
+                bData = new ModelBase { bRowID = 0, bType = "EIOU" },
+                wRollingBatchGuid = __batchGuid,
+                wRollingCentreRefNo = "",
+                wRollingCentrePlayType = "P",
+                wRateType = 'D',
+                wRollingAgentCodeIn = wAgentCodeIn,
+                RollingDtl = new TransferRollingModel {
+                    wCurrCode = wCurrCode,
+                    wChipCode = "HKD",
+                    wRateType = 'D',
+                    wIsSkipNation = 'N',
+                    wSettleCurrCode = wCurrCode
+                }
             };
             CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", "", _param, true, ActionType.INSERT);
             LoadData();
@@ -924,6 +1027,11 @@ namespace RollsMary.Poker.ViewModel {
 
             if (string.IsNullOrEmpty(wCurrCode)) {
                 ShowMessage(DialogType.Error, Lang.txtMsgInfoCurrCodeRequired);
+                return;
+            }
+
+            if (FactChipAmt <= 0) {
+                ShowMessage(DialogType.Error, Lang.msgFundInErrCannotBeNegativeOrZero);
                 return;
             }
 
@@ -945,6 +1053,17 @@ namespace RollsMary.Poker.ViewModel {
                     //bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
                     //bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
                     //bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = ((string)param == "HOLD" ? "HOLD_STORE" : "ECHIP_B") }
+                    wRollingBatchGuid = __batchGuid,
+                    wRollingCentreRefNo = "",
+                    wRollingCentrePlayType = "P",
+                    wRollingAgentCodeIn = wAgentCodeIn,
+                    RollingDtl = new TransferRollingModel {
+                        wCurrCode = wCurrCode,
+                        wChipCode = "HKD",
+                        wRateType = 'D',
+                        wIsSkipNation = 'N',
+                        wSettleCurrCode = wCurrCode
+                    }
                 }, true, ActionType.INSERT);
             LoadData();
             GetPokerTranCentreByAgentCodeIn(wAgentCodeIn, __FundActionType);
@@ -980,8 +1099,8 @@ namespace RollsMary.Poker.ViewModel {
             return false;
         }
 
-        private async void LoadAllPokerAgentRollLst() {
-            GetPokerAgentRollLstRp _rp = await _repository.GetGetPokerAgentRollLst(new GetPokerAgentRollLstRt { });
+        private void LoadAllPokerAgentRollLst() {
+            GetPokerAgentRollLstRp _rp = _repository.GetPokerAgentRollLst(new GetPokerAgentRollLstRt { });
             if (_rp.msg == "OK") {
                 AllPokerAgentRollLstPResult = new ObservableCollection<GetPokerAgentRollLstResult>(_rp.wResult);
             }
@@ -1041,6 +1160,122 @@ namespace RollsMary.Poker.ViewModel {
             //}
         }
 
+        private void OnEditRollingCentre(Object pRecord) {
+            GetPokerAgentRollLstResult _obj = (pRecord as GetPokerAgentRollLstResult);
+
+            if (pRecord is GetPokerAgentRollLstResult && !string.IsNullOrEmpty(_obj.RollingCentreRefNo)) {
+                CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = _obj.AgentCodeIn, bGuid = _obj.RollingCentreBatchGuid, bRefNo = _obj.RollingCentreRefNo }, ActionType.EDIT);
+            }
+        }
+
+        private void OnCheckOut(Object pRecord) {
+            GetPokerAgentRollLstResult _obj = (pRecord as GetPokerAgentRollLstResult);
+
+            switch (_obj.PlayType) {
+                case "A":
+                    CheckOutWithATran(_obj);
+                    break;
+                case "P":
+                    CheckOutWithPoker(_obj);
+                    break;
+                default:
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() { bData = pRecord, bFunctionCd = ViewModelCode.POKERAGENTROLLLST }, ViewModelCode.POKERAGENTROLLLST);
+                    break;
+            }
+
+            LoadData();
+        }
+
+        private void CheckOutWithPoker(Object pRecord) {
+            GetPokerAgentRollLstResult _obj = (pRecord as GetPokerAgentRollLstResult);
+
+            string[] RefNoLst = _obj.IOURefNoLst.Split(',').ToArray();
+
+            CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.Popup.PopupRollingCentreExchangeView", "", new RollingTranModel() {
+                wAgentCodeIn = _obj.AgentCodeIn,
+                wTranNo = "",
+                wAgentCardCodeDisplay = "",
+                wAgentCode_Display = _obj.AgentCode_Display,
+                wAgentCode = _obj.AgentCode,
+                wRollingKey = 0,
+                wRolling = 0,
+                wCurrCode = _obj.CurrCode,
+                wCName = _obj.AgentCName,
+                wRateType = 'D',
+                wUsedIOU = RefNoLst,
+                wBatchGuid = _obj.RollingCentreBatchGuid,
+                wExchangeType = "CHECKOUT",
+                wChipCode = _obj.ChipCode,
+                wAPlayRefNo = _obj.RollingCentreRefNo
+
+            }, true);
+
+        }
+
+        private void CheckOutWithATran(Object pRecord) {
+            OnEditRollingCentre(pRecord);
+        }
+
+        private async void CheckOutWithNoFundIn(Object pRecord) {
+            GetPokerAgentRollLstResult _obj = (pRecord as GetPokerAgentRollLstResult);
+
+            var _confrim = ShowDialogMessage(Lang.txtConfirmOutSide, DialogType.Confirm);
+
+            if (_confrim) {
+                try {
+                    IsBusy = true;
+
+                    SetProcessPokerAgentRollRp pokerAgentRollRp = new SetProcessPokerAgentRollRp();
+                    SetProcessPokerAgentRollRt pRt = new SetProcessPokerAgentRollRt();
+
+                    List<PokerAgentRollItem> item = new List<PokerAgentRollItem>();
+                    item.Add(new PokerAgentRollItem {
+                        //AgentCodeIn = selectedAgentRollTran.AgentCodeIn,
+                        AgentCodeIn = _obj.AgentCodeIn,
+                        PokerAgentRollRID = _obj.PokerAgentRollRID,
+                        CompNo = LoginInfo.wCompNo,
+                        CageCodeIn = LoginInfo.wCageCodeIn,
+                        RecType = "FUND_OUT",
+                        CurrCode = _obj.CurrCode,
+                        CashAmt = 0,
+                        CapitalAmt = 0,
+                        ChipAmt = 0,
+                        UpdBy = base.UpdateUserRid ?? 0
+                    });
+
+                    pRt.MainCompNo = LoginInfo.wCompMainNo;
+                    pRt.PokerAgentRollList = item.ToArray();
+
+                    pokerAgentRollRp = await _repository.SetProcessPokerAgentRollAsync(pRt);
+
+                    if (pokerAgentRollRp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        wAgentCodeIn = null;
+                        wCurrCode = "";
+                        CapitalCashAmt = 0;
+                        UcAgentVM.wAgentCodeIn = null;
+                        PokerAgentRollDtlPResult?.Clear();
+                        LoadData();
+                        GetPokerTranCentreByAgentCodeIn(wAgentCodeIn, __FundActionType);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + pokerAgentRollRp.msg);
+                    }
+
+                } catch (Exception _ex) {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                } finally {
+                    IsBusy = false;
+                }
+            }
+        }
+
+        public void Reset() {
+            selectedAgentRollTran = null;
+            PokerAgentRollDtlPResult?.Clear();
+            if (UcAgentVM != null) {
+                UcAgentVM.wAgentCodeIn = null;
+            }
+        }
         #endregion
     }
 }

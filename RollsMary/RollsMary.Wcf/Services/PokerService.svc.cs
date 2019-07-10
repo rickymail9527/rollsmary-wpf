@@ -69,10 +69,6 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-
-
-
-
         public GetPokerInsuranceTranDtlRp GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt) {
             GetPokerInsuranceTranDtlRp _rp = new GetPokerInsuranceTranDtlRp();
             string _msg = string.Empty;
@@ -630,6 +626,65 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetPokerCommRateByAgentCodeInRp GetPokerCommRateByAgentCodeIn(GetPokerCommRateByAgentCodeInRt pRt) {
+            GetPokerCommRateByAgentCodeInRp _rp = new GetPokerCommRateByAgentCodeInRp();
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.GetPokerCommRateByAgentCodeIn(pRt);
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetPokerAgentRollSMSPreviewRp GetPokerAgentRollSMSPreview(GetPokerAgentRollSMSPreviewRt pRt) {
+            GetPokerAgentRollSMSPreviewRp _rp = new GetPokerAgentRollSMSPreviewRp();
+            string _msg = String.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wResult = _info.GetPokerAgentRollSMSPreview(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+            return _rp;
+        }
+
+        public GetPokerAgentRollSendSMSResultRp GetPokerAgentRollSendSMSResult(GetPokerAgentRollSendSMSResultRt pRt) {
+            GetPokerAgentRollSendSMSResultRp _rp = new GetPokerAgentRollSendSMSResultRp();
+            string _msg = String.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wResult = _info.GetPokerAgentRollSendSMSResult(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+            return _rp;
+        }
+
+        public SetPokerAgentRollRp SetPokerAgentRoll(SetPokerAgentRollRt pRt) {
+            SetPokerAgentRollRp _rp = new SetPokerAgentRollRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                PokerInfo _info = new PokerInfo();
+                _info.SetPokerAgentRoll(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+
 
 
     }

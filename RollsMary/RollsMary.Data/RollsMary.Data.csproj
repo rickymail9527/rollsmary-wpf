@@ -818,6 +818,7 @@
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
     <Compile Include="Infos\Place\PitPadInfo.cs" />
     <Compile Include="Infos\Poker\PokerInfo.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptPokerAgentRollAndWinLoss.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptRemittanceTranListReport.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
@@ -1856,6 +1857,7 @@
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeLabelRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentProfileAppsSettingRt.cs" />
     <Compile Include="RequestModels\Agent\GetNewPokerAgentCodeRt.cs" />
+    <Compile Include="RequestModels\Agent\GetPokerCustWinLossTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustWinLossTranEditLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAppsAuthAccessRt.cs" />
@@ -2007,8 +2009,13 @@
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerCommRateByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerAgentRollSMSPreviewRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerAgentRollSendSMSResultRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerAgentRollRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerAgentRollRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerInsuranceTranDtlRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerInsuranceRatioRt.cs" />
