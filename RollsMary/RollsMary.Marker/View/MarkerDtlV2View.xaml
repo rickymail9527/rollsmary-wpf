@@ -112,13 +112,13 @@
                             Grid.Row="0"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
-                            Style="{StaticResource BorderStyle_LeftTop}">
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_MarkerActionType, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <sc:ListBoxEx
                                     HorizontalAlignment="Left"
                                     DisplayMemberPath="Title"
                                     IsEnabled="{Binding IsPageActionNew}"
-                                    Visibility="{Binding Vis_MarkerActionType, Converter={StaticResource BoolToVisibilityConverter}}"
                                     ItemsSource="{x:Static optMarker:MarkerActionTypeLst.Options}"
                                     SelectedValue="{Binding MarkerActionType}"
                                     SelectedValuePath="Key" />
@@ -128,13 +128,13 @@
                             Grid.Row="0"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
-                            Style="{StaticResource BorderStyle_LeftTop}">
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_PokerActionTypeLst, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <sc:ListBoxEx
                                     HorizontalAlignment="Left"
                                     DisplayMemberPath="Title"
                                     IsEnabled="{Binding IsPageActionNew}"
-                                    Visibility="{Binding Vis_PokerActionTypeLst, Converter={StaticResource BoolToVisibilityConverter}}"
                                     ItemsSource="{x:Static optMarker:MarkerActionTypeLst.PokerOptions}"
                                     SelectedValue="POKER"
                                     SelectedValuePath="Key" />
