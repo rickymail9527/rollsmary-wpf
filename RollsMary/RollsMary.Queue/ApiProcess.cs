@@ -1541,10 +1541,10 @@ namespace RollsMary.Queue {
                                     pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
                                 }
                                 if (spParam.StartsWith("@pMainCompNo")) {
-                                    pMainCompNo = Convert.ToInt32(spParam.Substring(spParam.IndexOf("=") + 1));
+                                    pMainCompNo = Convert.ToInt32(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
                                 }
                                 if (spParam.StartsWith("@pCageCodeIn")) {
-                                    pCageCodeIn = spParam.Substring(spParam.IndexOf("=") + 1);
+                                    pCageCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
                             ProcessProcessPokerShiftCut(pDate, pMainCompNo, pCageCodeIn, ref pErrorCode, ref pMsg);

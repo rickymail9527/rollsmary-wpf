@@ -75,12 +75,12 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 if (ParamIn.bData != null) {
 
                     var __obj = ParamIn.bData as GetPokerTranAgentLstResult;
-                    GetPokerTranAgentCapitalLstRp _rp = await __repository.GetPokerTranAgentCapitalLst(new GetPokerTranAgentCapitalLstRt() {
+                    GetPokerTranAgentCapitalLstRp _rp = await __repository.GetPokerTranAgentCapitalLstAsync(new GetPokerTranAgentCapitalLstRt() {
                         pPokerTranRID = (ParamIn == null) ? -1 : (long)__obj.PokerTranRID
                     });
 
 
-                    GetPokerChipAmtAndLeaveAmtTypeRp _rp2 = await __repository.GetPokerChipAmtAndLeaveAmtType();
+                    GetPokerChipAmtAndLeaveAmtTypeRp _rp2 = await __repository.GetPokerChipAmtAndLeaveAmtTypeAsync();
                     Share.Global.OptionLst.Poker.PokerAmtTypeOptLst.Options.Clear();
                     Share.Global.OptionLst.Poker.PokerLeaveActionTypeOptLst.Options.Clear();
                     if (_rp2.msg == "OK" && _rp2.msg == "OK") {
@@ -217,7 +217,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 pRt.pChipAmtList = __ChipAmtItem.ToArray();
                 pRt.pTableChipAmtList = __TableChipAmtItem.ToArray();
 
-                __rp = await __repository.SetProcessPokerTranAgent(pRt);
+                __rp = await __repository.SetProcessPokerTranAgentAsync(pRt);
 
 
                 if (__rp.msg == "OK") {

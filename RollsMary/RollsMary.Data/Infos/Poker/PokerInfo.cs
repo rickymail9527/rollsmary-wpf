@@ -1,10 +1,11 @@
 ﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
 using RollsMary.Data.DataContext;
 using RollsMary.Data.RequestModels.Poker;
+using RollsMary.Share;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
 using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.Poker {
@@ -422,7 +423,7 @@ namespace RollsMary.Data.Infos.Poker {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
-                    _rtnList = _dc.GetPokerTranAgentLst("", pRt.pPokerTranRID, 0, 0, "", true).ToList();
+                    _rtnList = _dc.GetPokerTranAgentLst("", pRt.pPokerTranRID, 0, 0, "", true, false).ToList();
 
                 }
                 pMsg = "OK";
@@ -507,7 +508,7 @@ namespace RollsMary.Data.Infos.Poker {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPokerTranCentreResponse_ByRowID(pRt.pPokerTranCentreRID, pRt.pAgentCodeIn, pRt.pRecType).ToList();
+                    _rtnList = _dc.GetPokerTranCentreResponse_ByRowID(pRt.pPokerTranCentreRID, pRt.pAgentCodeIn, pRt.pRecType, pRt.pCompNo, pRt.pCageCodeIn).ToList();
                 }
                 return _rtnList;
             } catch (Exception _ex) {
@@ -538,7 +539,7 @@ namespace RollsMary.Data.Infos.Poker {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GenPokerCommRate(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                    _rtnList = _dc.GenPokerCommRate(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pIncludeDownLv).ToList();
                 }
                 return _rtnList;
             } catch (Exception _ex) {
@@ -758,5 +759,106 @@ namespace RollsMary.Data.Infos.Poker {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetPokerCommRateByAgentCodeInResult> GetPokerCommRateByAgentCodeIn(GetPokerCommRateByAgentCodeInRt pRt) {
+            List<GetPokerCommRateByAgentCodeInResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerCommRateByAgentCodeIn(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerCommRateByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string GetPokerAgentRollSMSPreview(GetPokerAgentRollSMSPreviewRt pRt, ref string pMsg) {
+
+
+            string _rtn = string.Empty;
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().wValue;
+                    _syncURL += "/ApiSMS/v1/Preview";
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(pRt), "PokerAgentRollSMSPreview", 10000, true, "PostDataToRESTSimple");
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _rtn = _res;
+
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerAgentRollSMSPreview", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string GetPokerAgentRollSendSMSResult(GetPokerAgentRollSendSMSResultRt pRt, ref string pMsg) {
+
+
+            string _rtn = string.Empty;
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().wValue;
+                    _syncURL += "/ApiSMS/v1/Send";
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(pRt), "PokerAgentRollSendSMSResult", 5000, true, "PostDataToRESTSimple");
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _rtn = _res;
+
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerAgentRollSendSMSResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public string SetPokerAgentRoll(SetPokerAgentRollRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetPokerAgentRollItem>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetPokerAgentRoll(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerAgentRoll", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
     }
 }

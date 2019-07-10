@@ -121,7 +121,7 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerAddCapitalRequest")]
+        [WebInvoke(Method = "POST", UriTemplate = "/GenPokerCommRate")]
         GenPokerCommRateRp GenPokerCommRate(GenPokerCommRateRt pRt);
 
         [OperationInspectorBehavior]
@@ -197,6 +197,26 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCompanyLst")]
         GetPokerCompanyLstRp GetPokerCompanyLst();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCommRateByAgentCodeIn")]
+        GetPokerCommRateByAgentCodeInRp GetPokerCommRateByAgentCodeIn(GetPokerCommRateByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollSMSPreview")]
+        GetPokerAgentRollSMSPreviewRp GetPokerAgentRollSMSPreview(GetPokerAgentRollSMSPreviewRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollSendSMSResult")]
+        GetPokerAgentRollSendSMSResultRp GetPokerAgentRollSendSMSResult(GetPokerAgentRollSendSMSResultRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerAgentRoll")]
+        SetPokerAgentRollRp SetPokerAgentRoll(SetPokerAgentRollRt pRt);
 
     }
 }

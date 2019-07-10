@@ -1,16 +1,17 @@
 ﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
 using RollsMary.Queue.Model;
 using RollsMary.Queue.Model.Api.RequestModels;
-using RollsMary.Queue.Model.Api.ResponseModels;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
@@ -6203,6 +6204,8 @@ namespace RollsMary.Queue.Infos {
         }
 
 
+
+
         public List<SetProcessPokerShiftResult> SetProcessPokerShiftInfo(DateTime pDate, int pCompNo, string CageCodeIn, ref int? pErrCode, ref string pMsg) {
             List<SetProcessPokerShiftResult> _rtn = null;
             try {
@@ -6217,26 +6220,33 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
+
+
         public void SetProcessSyncPokerGame(GetPokerTran_ByRowIDResult result) {
-            PokerSyncEventIDRp _rtn = new PokerSyncEventIDRp();
+            PokerSyncEventIDModel _rtn = new PokerSyncEventIDModel();
 
             int? pErrCode = 0;
             string pErrMsg = "";
+
+            string _errorMsg = string.Empty;
+            string __res = string.Empty;
             try {
 
                 ApiPokerMapping __mapping = new ApiPokerMapping();
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
-                    string _SCMEndPoint = _dc.GetSysTable_ByItemCode("POKERADMINSITE_API_URL").Select(s => s.wValue).FirstOrDefault();
-                    if (!string.IsNullOrEmpty(_SCMEndPoint)) {
+                    string _AdminSiteAPIEndPoint = _dc.GetSysTable_ByItemCode("POKERADMINSITE_API_URL").Select(s => s.wValue).FirstOrDefault();
+                    if (!string.IsNullOrEmpty(_AdminSiteAPIEndPoint)) {
                         PokerSyncEventIDRt _rt = new PokerSyncEventIDRt();
-                        _rt.PokerTranRID = result.PokerTranRID;
+                        _rt.PokerTranRID = result.PokerTranRID.ToString();
                         _rt.PokaiAppRID = result.PokaiAppRID;
                         _rt.CompetitionRID = result.CompetitionRID;
                         _rt.timezone = 8;
                         _rt.CurrCode = result.CurrCode;
-                        _rt.MinPlayer = result.MinPlayer;
+                        _rt.PokerDate = result.PokerDate;
+                        //  _rt.PokerDate = DateTime.ParseExact(result.PokerDate.ToString(), "yyyy-MM-dd'T'HH:mm:ss.FFF'Z'", CultureInfo.InvariantCulture);
+                        _rt.MinPlayer = 4;
                         _rt.MaxPlayer = result.MaxPlayer;
-                        _rt.StartDT = result.StartDT;
+                        _rt.StartDT = result.StartDT.ToString("HH:mm:ss");
                         _rt.CageCodeIn = result.CageCodeIn;
                         _rt.TableRID = result.TableRID;
                         _rt.Location = result.Location;
@@ -6244,20 +6254,52 @@ namespace RollsMary.Queue.Infos {
                         _rt.Posted = "O";
                         _rt.finished = Convert.ToString(__mapping.ReturnToPokerOption("RecStage2", result.RecStage, "PokerTran"));
 
+                        var setting = new JsonSerializerSettings();
+                        setting.DateTimeZoneHandling = DateTimeZoneHandling.Utc;
+
+                        string json = JsonConvert.SerializeObject(_rt, setting);
+                        // CreateFormattedPostRequest(ApiUtil.GetPostDataDictionary(JsonConvert.SerializeObject(_rt), "i"));
+
+                        _AdminSiteAPIEndPoint = _AdminSiteAPIEndPoint + "/api/event/sync";
+                        //   _AdminSiteAPIEndPoint = "http://pkserv.qwe123.ga/api/event/sync";
 
 
-                        string _errorMsg = string.Empty;
                         try {
-                            _rtn = Utils.CallApi<PokerSyncEventIDRp>(_SCMEndPoint, "/api/event/sync", _rt, 5000, Utils.CallApiMethod.POST);
-                            if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, Convert.ToInt32(_rtn.code))) {
-                                _errorMsg = "Call Api Sync Poker Game Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
-                            }
+                            ApiProcess apiProcess = new ApiProcess();
+                            __res = apiProcess.PostDataToRESTSimple(_AdminSiteAPIEndPoint, json);
+                            _rtn = JsonConvert.DeserializeObject<PokerSyncEventIDModel>(__res);
+                            //rrorMsg = _AdminSiteAPIEndPoint;
+
                         } catch (Exception _apiEx) {
+
                             _errorMsg = "Call Api Sync Poker Game Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
                         }
                         if (!string.IsNullOrEmpty(_errorMsg)) {
                             throw new Exception(_errorMsg);
                         }
+
+
+
+
+                        //  _rtn =
+
+                        //apiProcess.PostDataToRESTSimple(, json + (string.IsNullOrEmpty(json) ? "" : "&fromRollexSVC=1&" + "actionDatetime=" + DateTime.Now.ToString(ConstantString.STR_DATETIME)));
+
+
+                        //    ApiProcess.PostDataToRESTSimple(_AdminSiteAPIEndPoint, json, false, "", null, QueueType.SUN_POKER);
+
+                        /*   try {
+
+                               _rtn = Utils.CallApi<PokerSyncEventIDModel>(_AdminSiteAPIEndPoint, "/api/event/sync", _rt, 5000, Utils.CallApiMethod.POST);
+
+
+                           } catch (Exception _apiEx) {
+                               _errorMsg = "Call Api Sync Poker Game Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                           }
+                           if (!string.IsNullOrEmpty(_errorMsg)) {
+                               throw new Exception(_errorMsg);
+                           }
+                           */
                     }
                 }
 
@@ -6309,6 +6351,7 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
 
 
 
