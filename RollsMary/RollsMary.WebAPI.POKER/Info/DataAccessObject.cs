@@ -403,6 +403,14 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                                 // decimal TableChipAmt = ChipAmt - LeaveAmt;
                                 //  decimal WinLoss = LeaveAmt - ChipAmt;
+                                string __convertRecStage = string.Empty;
+                                if (item.PokerTranAgentRollStatus.ToString() == "A" && item.RecStage == "ACTIVE") {
+                                    __convertRecStage = "ACTIVE";
+                                } else if ((item.PokerTranAgentRollStatus == null || item.PokerTranAgentRollStatus.ToString() == "T") && item.RecStage == "ACTIVE") {
+                                    __convertRecStage = "PENDING";
+                                } else {
+                                    __convertRecStage = item.RecStage;
+                                }
 
                                 _pokerTranAgentList.Add(new PokerTranAgentByTableRidItem {
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
@@ -440,7 +448,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     StartDT = item.StartDT,
                                     EndDT = item.EndDT,
                                     PokerTranAgentRollStatus = item.PokerTranAgentRollStatus,
-                                    RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.RecStage, "PokerTranAgent")),
+                                    RecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", __convertRecStage, "PokerTranAgent")),
                                     UpdByCName = item.UpdByCName,
                                     UpdDT = item.UpdDT,
                                     CompCommRate = item.CompCommRate,
