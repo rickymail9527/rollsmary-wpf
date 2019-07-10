@@ -235,7 +235,7 @@ namespace RollsMary.Rolling.ViewModel {
         public decimal wDrawNNChipAmount {
             get { return _wDrawNNChipAmount; }
             set {
-                Set(() => wDrawNNChipAmount, ref _wDrawNNChipAmount, value);     
+                Set(() => wDrawNNChipAmount, ref _wDrawNNChipAmount, value);
             }
         }
 
@@ -896,6 +896,7 @@ namespace RollsMary.Rolling.ViewModel {
             get { return __wRefNo; }
             set {
                 Set(() => wRefNo, ref __wRefNo, value);
+                RaisePropertyChanged("VisPoker");
             }
         }
 
@@ -1108,7 +1109,7 @@ namespace RollsMary.Rolling.ViewModel {
                 } else {
                     return wRefNo.First() == 'P';
                 }
-                
+
             }
 
         }
@@ -1877,7 +1878,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp();
             VisPlayType = IsAllSelectRollModeComp ? Visibility.Visible : Visibility.Collapsed;
             wPlayType = IsAllSelectRollModeComp ? "LIVE" : string.Empty;
-            
+
 
             if (ParamIn != null) {
                 switch (ParamIn.bActionType) {
@@ -2161,7 +2162,7 @@ namespace RollsMary.Rolling.ViewModel {
                     cardResult.wCName = UcAgentVM.wAgentCName;
                     cardResult.wCardCode = card.wCardCode;
                     cardResult.wRolling = card.wRolling;
-                    cardResult.wRemark = string.Concat((wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (card.wRolling / 10000).ToString(), Lang.tenk) + " ") : ""), _iouRemark , card.wRemark);
+                    cardResult.wRemark = string.Concat((wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (card.wRolling / 10000).ToString(), Lang.tenk) + " ") : ""), _iouRemark, card.wRemark);
                     cardResult.wKey = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? 'Y' : 'N';
                     pTCM.TransferCentreResult.Add(cardResult);
                 }
@@ -2252,12 +2253,12 @@ namespace RollsMary.Rolling.ViewModel {
                             wIOURefNo = "",
                             wShowType = "",
                             wTelbSessionID = rollData.wTelbSessionID ?? 0,
-                            wRemark = 
+                            wRemark =
                                 string.Concat(
-                                (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling/ 10000).ToString(), Lang.tenk) + " ") : "")
+                                (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling / 10000).ToString(), Lang.tenk) + " ") : "")
                                 , (wDrawPokerChipAmount > 0 ? (string.Concat(Lang.txtPokerChipAmt, (rollData.wRolling / 10000).ToString(), Lang.tenk) + " ") : "")
                                 , _iouRemark
-                                , rollData.wRemark ?? "" ) ,
+                                , rollData.wRemark ?? ""),
                             wSetType = rollData.wSetType,
                             wGuid = __Guid,
                             wRolling = rollData.wRolling,
@@ -3365,7 +3366,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnExchangeLogCommand(object pObject) {
 
-            
+
             string pRtnToken = "RollingCentreExchangeLog";
 
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
@@ -3374,7 +3375,7 @@ namespace RollsMary.Rolling.ViewModel {
                 bType = "EXCHANGELOG",
                 bGuid = pRecord.wExchangeGuid
             }, false);
-            
+
         }
 
         private void OnReExchangeCommand(object pObject) {
@@ -3428,7 +3429,7 @@ namespace RollsMary.Rolling.ViewModel {
                 wAPlayRefNo = wRefNo
 
             }, true);
-            
+
         }
 
         private void OnPopCreditDetail(object pRecord) {
