@@ -37,6 +37,8 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public bool wIsSelected { get { return __wIsSelected; } set { __wIsSelected = value; RaisePropertyChanged("wIsSelected"); } }
         public List<GetRemittanceTranExchangeModel> SubList { get; set; }
 
+        public bool VisExchangeBtn { get { return RecStatusExchange == "A"; } }
+
         private void RaisePropertyChanged(string propertyName) {
             PropertyChangedEventHandler propertyChanged = PropertyChanged;
             if (propertyChanged != null)

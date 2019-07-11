@@ -2,8 +2,10 @@
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Others.Model;
 using RollsMary.Others.OthersService;
 using RollsMary.Others.Service;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -96,7 +98,10 @@ namespace RollsMary.Others.ViewModel {
             get { return _RemittanceTranExchangeListResult; }
             set { Set(() => RemittanceTranExchangeListResult, ref _RemittanceTranExchangeListResult, value); }
         }
-                 
+
+        private bool __isBusy1;
+        public bool IsBusy1 { get { return __isBusy1; } set { Set(() => IsBusy1, ref __isBusy1, value); } }
+
 
         #endregion
 
@@ -109,6 +114,16 @@ namespace RollsMary.Others.ViewModel {
                     __ShowSubCommand = new RelayCommand<object>((param) => OnShowSub(param));
                 }
                 return __ShowSubCommand;
+            }
+        }
+
+        private RelayCommand<object> __ExchangeCommand;
+        public RelayCommand<object> ExchangeCommand {
+            get {
+                if (__ExchangeCommand == null) {
+                    __ExchangeCommand = new RelayCommand<object>((param) => OnExchange(param));
+                }
+                return __ExchangeCommand;
             }
         }
 
@@ -141,18 +156,21 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
-        
-        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-        //    switch (pFunctionCd) {
-        //        case "REMITTANCETRANLST":
-        //            break;
-            
-        //    }
-        //}
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pActionType) {
+                case "UPDATE":
+                    ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
+                    CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, false);
+                    break;
+            }
+        }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
 
-        
+            if (pRtnType == PopupResultType.Success) {
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -174,9 +192,9 @@ namespace RollsMary.Others.ViewModel {
 
                 GetRemittanceTranExchangeRp _u = _repository.GetRemittanceTranExchange(_rt);
 
-                if (_u.msg == "OK" && _u.wLst.Count() > 0) {
-                    RemittanceTranExchangeListResult = new ObservableCollection<GetRemittanceTranExchangeHeaderModel>() {};
+                RemittanceTranExchangeListResult = new ObservableCollection<GetRemittanceTranExchangeHeaderModel>() { };
 
+                if (_u.msg == "OK" && _u.wLst.Count() > 0) {
 
                     List<GetRemittanceTranExchangeHeaderModel> result = _u.wLst.GroupBy(g => g.BatchUUID)
                         .Select(s => new GetRemittanceTranExchangeHeaderModel {
@@ -196,6 +214,12 @@ namespace RollsMary.Others.ViewModel {
                         RemittanceTranExchangeListResult.Add(item);
                     }
 
+                    _UcPagerVM.RecordCount = _u.wLst.FirstOrDefault().RecordCount;
+
+                } else if (_u.msg == "OK" && _u.wLst.Count() == 0) {
+                    ShowMessage(DialogType.Information, Lang.global_msgErrRecordNotFound);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
 
             } finally {
@@ -207,6 +231,13 @@ namespace RollsMary.Others.ViewModel {
         private void OnShowSub(object pData) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
             selectedItem.wIsSelected = !((GetRemittanceTranExchangeHeaderModel)pData).wIsSelected;
+        }
+
+        private void OnExchange(object pData) {
+            var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
+
+            Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
+
         }
 
         #endregion
