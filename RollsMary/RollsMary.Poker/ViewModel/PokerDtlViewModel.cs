@@ -1090,7 +1090,9 @@ namespace RollsMary.Poker.ViewModel {
                             UpdBy = __AgentData.UpdBy,
                             UpdDT = __AgentData.UpdDT,
                             SeatID = wSeatID,
-                            SeatType = "SIT"
+                            SeatType = "SIT",
+                            PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus ?? 'A').ToString()
+
                         }
                        );
                     }
