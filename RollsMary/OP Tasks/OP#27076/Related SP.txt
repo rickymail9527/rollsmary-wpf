@@ -1,0 +1,7 @@
+1.[RollsMary_Operate].[spa].[SetProcessOperatingApproval]
+
+2.[RollsMary_Operate].[spa].[ExecuteQueProcs]
+
+3.[RollsMary].apiGet.[OP_GetLineGrpCompanyName]
+
+4.[RollsMary].[spq].[GetLineGrpCompanyName]

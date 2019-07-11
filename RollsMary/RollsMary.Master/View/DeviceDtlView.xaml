@@ -1,0 +1,89 @@
+﻿<local:BaseCore  x:Class="RollsMary.Master.View.DeviceDtlView"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <!--授權人 List -->
+            <!--<helper:AcsShared x:Key="AcsShared" />-->
+            <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
+                <Setter Property="Margin" Value="0,3,3,3" />
+                <Setter Property="BorderBrush" Value="DarkGray" />
+                <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=wIsSelected}" />
+            </Style>
+            <!--<Style BasedOn="{StaticResource LabelStyle}" TargetType="{x:Type TextBlock}">
+            <Setter Property="MinWidth" Value="80"/>
+            <Setter Property="Margin" Value="5 0 10 0"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+        </Style>-->
+        </DockPanel.Resources>
+
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{Binding TitleName}"  Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        </StackPanel>
+
+        <AdornerDecorator>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel x:Name="spData" Margin="0,10,5,0">
+                        <StackPanel x:Name="spNewEdit">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wDeviceID}" Style="{StaticResource LabelStyle}"/>
+                                <TextBox MinWidth="160" Text="{Binding DeviceResult.wDeviceID,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Style="{StaticResource TextBoxStyle}"></TextBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <uc:UcCompanyView  DataContext="{Binding UcCompanyVM}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wUsageType}" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox  x:Name="cbUsageType" ItemsSource="{x:Static opt:UsageTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="DeviceResult.wUsageType" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wDeviceType}" Style="{StaticResource LabelStyle}"/>
+                                <TextBox MinWidth="160" Text="{Binding DeviceResult.wDeviceType,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Style="{StaticResource TextBoxStyle}"></TextBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wStatus}" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox  x:Name="cbActiveStatus" ItemsSource="{x:Static opt:ActiveStatusLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="DeviceResult.wStatus" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
+                                <TextBox Style="{Binding TextContentStyle}" Width="160"  Height="66" AcceptsReturn="True"   TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" Text="{Binding DeviceResult.wRemarks,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"></TextBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wCrtDt}" Style="{StaticResource LabelStyle}"/>
+                                <TextBox MinWidth="160" Text="{Binding DeviceResult.wCurDateTime,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Style="{StaticResource TextBoxStyle}" IsEnabled="False"></TextBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wUpdDt}" Style="{StaticResource LabelStyle}"/>
+                                <TextBox MinWidth="160" Text="{Binding DeviceResult.wUpdDt,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Style="{StaticResource TextBoxStyle}" IsEnabled="False"></TextBox>
+                            </StackPanel>
+                        </StackPanel>
+                        <!--<StackPanel Margin="0,0,0,5" Orientation="Horizontal" HorizontalAlignment="Left" >
+                        <uc:UcYearMth x:Name="ucYearMthExpire" Margin="20,0,0,0" UseDefault="False" />
+                    </StackPanel>-->
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
