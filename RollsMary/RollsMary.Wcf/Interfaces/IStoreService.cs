@@ -259,6 +259,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/CheckAgentIsCreateQualified")]
         ResponseModels.SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranDtl_Store")]
+        GetBPlayTranDtl_StoreRp GetBPlayTranDtl_Store(GetBPlayTranDtl_StoreRt pRt);
+
         #region "SUNERP"
         [OperationInspectorBehavior]
         [OperationContract]

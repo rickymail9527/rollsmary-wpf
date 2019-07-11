@@ -1076,6 +1076,18 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
+        public async Task<GetBPlayTranDtl_MarkerRp> GetBPlayTranDtl_MarkerAsync(GetBPlayTranDtl_MarkerRt pRt) {
+            GetBPlayTranDtl_MarkerRp _rtn = new GetBPlayTranDtl_MarkerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtl_MarkerAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
             GetTelebetWalletTranByRowIDRp _rtn = new GetTelebetWalletTranByRowIDRp();

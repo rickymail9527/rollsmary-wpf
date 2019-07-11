@@ -2562,7 +2562,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private async void Load_IVRAuthPerson() {
             try {
-                GetIVRAuthPersonRp _rp = __repository.GetIVRAuthPerson(new GetIVRAuthPersonRt() { pAgentCodeIn = __PageAgentCodeIn, pLocation = LoginInfo.wLocation });
+                GetIVRAuthPersonRp _rp = __repository.GetIVRAuthPerson(new GetIVRAuthPersonRt() { pAgentCodeIn = __PageAgentCodeIn});
                 if (_rp.wRecordCount > 0 && _rp.wLst != null) {
                     _rp.wLst.ToList().ForEach(e => {
                         e.wIVRMethod = IVRMethod;
@@ -3405,11 +3405,11 @@ namespace RollsMary.Base.ViewModel.Popup {
             smsModelList.Add(_smsModel);
 
             string _disableOTP = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_DISABLE_RM_OTP" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
-            //if (_disableOTP != "Y") {
+            if (_disableOTP != "Y") {
                 BaseSetSMS(smsModelList);
                 if (IVRAuthPerson.wTel.Contains("+86-"))
                     SetOneTimePassword("86", IVRAuthPerson.wTel.Replace("+86-", ""), __PageAgentCodeIn, pOneTimePassword, pRequestID);
-            //}
+            }
         }
 
         private async void SetApiAuthDone(SetApiAuthDoneRt pRt) {

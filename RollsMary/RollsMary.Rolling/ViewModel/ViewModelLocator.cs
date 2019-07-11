@@ -43,6 +43,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeCurrViewModel>();
                 SimpleIoc.Default.Register<PitRequestLstViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCentreTipsViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterPokerViewModel>();
             } else {
                 SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
                 SimpleIoc.Default.Register<BuyChipCurrMthViewModel>();
@@ -76,6 +77,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeCurrViewModel>();
                 SimpleIoc.Default.Register<PitRequestLstViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCentreTipsViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterPokerViewModel>();
             }
 
 
@@ -286,6 +288,14 @@ namespace RollsMary.Rolling.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupRollingCenterPokerViewModel PopupRollingCenterPokerView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCenterPokerViewModel>(pKey);
+            Popup.PopupRollingCenterPokerViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCenterPokerViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Rolling.Service.IRollingRepository>();
             SimpleIoc.Default.Unregister<BuyChipCurrMthViewModel>();
@@ -319,6 +329,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupRequestRemarkViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingCentreExchangeCurrViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingCentreTipsViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCenterPokerViewModel>();
         }
     }
 }

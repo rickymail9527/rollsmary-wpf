@@ -7747,10 +7747,10 @@ false, "", true, 6, 10);
 
             CurrRow += 2;
 
-            decimal total = ((LstCreditSummary[0].wForeignCapitalAmt ?? 0) / 10000
-                         + (LstCreditSummary[0].wCapitalAmt ?? 0) / 10000
-                         + (LstCreditSummary[0].wMthInterestAmt ?? 0) / 10000
-                         + (LstCreditSummary[0].wMasterCasinoCreditAmt ?? 0) / 10000
+            decimal total = (//(LstCreditSummary[0].wForeignCapitalAmt ?? 0) / 10000
+                             //  + (LstCreditSummary[0].wCapitalAmt ?? 0) / 10000
+                             //    + (LstCreditSummary[0].wMthInterestAmt ?? 0) / 10000
+                         +(LstCreditSummary[0].wMasterCasinoCreditAmt ?? 0) / 10000
                          + (LstCreditSummary[0].wCreditAmt ?? 0) / 10000
                          + (LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000
                          //     + (LstCreditSummary[0].wCreditPresetAmt ?? 0) / 10000

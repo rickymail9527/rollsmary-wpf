@@ -140,6 +140,7 @@ namespace RollsMary.Marker.Service {
         Task<GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt);
 
         Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt);
+        Task<GetBPlayTranDtl_MarkerRp> GetBPlayTranDtl_MarkerAsync(GetBPlayTranDtl_MarkerRt pRt);
 
         #region "SUNERP"
         GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt);

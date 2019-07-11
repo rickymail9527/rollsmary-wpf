@@ -27,8 +27,12 @@
     [wWaived]          CHAR (1)        CONSTRAINT [DF_eBookingFerry_wWaived] DEFAULT ('N') NOT NULL,
     [wUnqualifiedRid]  BIGINT          CONSTRAINT [DF_eBookingFerry_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     [wTravelAgencyRid] BIGINT          CONSTRAINT [DF__eBookingF__wTrav__70603799] DEFAULT ((0)) NOT NULL,
+    [wURLType]         VARCHAR (10)    DEFAULT ('') NOT NULL,
+    [wURLAddress]      NVARCHAR (200)  DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_eBookingFerry] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

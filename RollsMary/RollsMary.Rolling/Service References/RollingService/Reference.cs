@@ -76,6 +76,7 @@ namespace RollsMary.Rolling.RollingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollTranDtl_ByGuidRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollingCentrePreCheckOutRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollingSummaryByTranNoRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollTranForUpdateByCageRt))]
     public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2103,7 +2104,23 @@ namespace RollsMary.Rolling.RollingService {
     public partial class GetRollingTranDtlByTranNoRt : RollsMary.Rolling.RollingService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTranNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pTranNo {
@@ -4510,6 +4527,109 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.pTranNoField, value) != true)) {
                     this.pTranNoField = value;
                     this.RaisePropertyChanged("pTranNo");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollInfoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerAgentRollInfoRt : RollsMary.Rolling.RollingService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCounterChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLineGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pShiftField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageCodeIn {
+            get {
+                return this.pCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCounterChipCode {
+            get {
+                return this.pCounterChipCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCounterChipCodeField, value) != true)) {
+                    this.pCounterChipCodeField = value;
+                    this.RaisePropertyChanged("pCounterChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pDate {
+            get {
+                return this.pDateField;
+            }
+            set {
+                if ((this.pDateField.Equals(value) != true)) {
+                    this.pDateField = value;
+                    this.RaisePropertyChanged("pDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLineGrp {
+            get {
+                return this.pLineGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pShift {
+            get {
+                return this.pShiftField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pShiftField, value) != true)) {
+                    this.pShiftField = value;
+                    this.RaisePropertyChanged("pShift");
                 }
             }
         }
@@ -13402,6 +13522,99 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.pUpdByField.Equals(value) != true)) {
                     this.pUpdByField = value;
                     this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetRollingCentrePokerRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class SetRollingCentrePokerRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsTransferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.RollingCentrePokerModel[] pRollingXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pTryRunField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGUID {
+            get {
+                return this.pGUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pGUIDField, value) != true)) {
+                    this.pGUIDField = value;
+                    this.RaisePropertyChanged("pGUID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsTransfer {
+            get {
+                return this.pIsTransferField;
+            }
+            set {
+                if ((this.pIsTransferField.Equals(value) != true)) {
+                    this.pIsTransferField = value;
+                    this.RaisePropertyChanged("pIsTransfer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.RollingCentrePokerModel[] pRollingXML {
+            get {
+                return this.pRollingXMLField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRollingXMLField, value) != true)) {
+                    this.pRollingXMLField = value;
+                    this.RaisePropertyChanged("pRollingXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pTryRun {
+            get {
+                return this.pTryRunField;
+            }
+            set {
+                if ((this.pTryRunField.Equals(value) != true)) {
+                    this.pTryRunField = value;
+                    this.RaisePropertyChanged("pTryRun");
                 }
             }
         }
@@ -24339,6 +24552,1240 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollTranDtlByTranNo_PrintRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetRollTranDtlByTranNo_PrintRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Rolling.RollingService.GetRollTranDtlByTranNo_PrintResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Rolling.RollingService.GetRollTranDtlByTranNo_PrintResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollTranDtlByTranNo_PrintResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.RollingContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetRollTranDtlByTranNo_PrintResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_OldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_SrcField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentStaffNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wAuthByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCIOUAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCIOURatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCIOURatioAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCageDailyBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCageMthBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCapitalRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCapitalRatioAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCardCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCashRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCashRatioAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCashTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCounterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wCustTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDailyBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wIOUAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wIOURatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wIOURatioAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIOURefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wInDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsLocalCapitalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsMthInterestRollField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLineGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wMIOUAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wMIOURatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wMIOURatioAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wMthBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wOutDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPeriodCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wPlaceUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wPrtPageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wPrtRowField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoBPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoForeignField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoOperateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wRollDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRollSourceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRollTranRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wSeqNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSetTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleInstantTranNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wShiftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSort1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSort2Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSort3Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wTelbSessionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTranNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wYearField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode {
+            get {
+                return this.wAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeField, value) != true)) {
+                    this.wAgentCodeField = value;
+                    this.RaisePropertyChanged("wAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Old {
+            get {
+                return this.wAgentCode_OldField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_OldField, value) != true)) {
+                    this.wAgentCode_OldField = value;
+                    this.RaisePropertyChanged("wAgentCode_Old");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Src {
+            get {
+                return this.wAgentCode_SrcField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_SrcField, value) != true)) {
+                    this.wAgentCode_SrcField = value;
+                    this.RaisePropertyChanged("wAgentCode_Src");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentStaffName {
+            get {
+                return this.wAgentStaffNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentStaffNameField, value) != true)) {
+                    this.wAgentStaffNameField = value;
+                    this.RaisePropertyChanged("wAgentStaffName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wAuthBy {
+            get {
+                return this.wAuthByField;
+            }
+            set {
+                if ((this.wAuthByField.Equals(value) != true)) {
+                    this.wAuthByField = value;
+                    this.RaisePropertyChanged("wAuthBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCIOUAmt {
+            get {
+                return this.wCIOUAmtField;
+            }
+            set {
+                if ((this.wCIOUAmtField.Equals(value) != true)) {
+                    this.wCIOUAmtField = value;
+                    this.RaisePropertyChanged("wCIOUAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCIOURatio {
+            get {
+                return this.wCIOURatioField;
+            }
+            set {
+                if ((this.wCIOURatioField.Equals(value) != true)) {
+                    this.wCIOURatioField = value;
+                    this.RaisePropertyChanged("wCIOURatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCIOURatioAmt {
+            get {
+                return this.wCIOURatioAmtField;
+            }
+            set {
+                if ((this.wCIOURatioAmtField.Equals(value) != true)) {
+                    this.wCIOURatioAmtField = value;
+                    this.RaisePropertyChanged("wCIOURatioAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCName {
+            get {
+                return this.wCageCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCNameField, value) != true)) {
+                    this.wCageCNameField = value;
+                    this.RaisePropertyChanged("wCageCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCodeIn {
+            get {
+                return this.wCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
+                    this.wCageCodeInField = value;
+                    this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCageDailyBal {
+            get {
+                return this.wCageDailyBalField;
+            }
+            set {
+                if ((this.wCageDailyBalField.Equals(value) != true)) {
+                    this.wCageDailyBalField = value;
+                    this.RaisePropertyChanged("wCageDailyBal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCageMthBal {
+            get {
+                return this.wCageMthBalField;
+            }
+            set {
+                if ((this.wCageMthBalField.Equals(value) != true)) {
+                    this.wCageMthBalField = value;
+                    this.RaisePropertyChanged("wCageMthBal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCapitalAmt {
+            get {
+                return this.wCapitalAmtField;
+            }
+            set {
+                if ((this.wCapitalAmtField.Equals(value) != true)) {
+                    this.wCapitalAmtField = value;
+                    this.RaisePropertyChanged("wCapitalAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCapitalRatio {
+            get {
+                return this.wCapitalRatioField;
+            }
+            set {
+                if ((this.wCapitalRatioField.Equals(value) != true)) {
+                    this.wCapitalRatioField = value;
+                    this.RaisePropertyChanged("wCapitalRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCapitalRatioAmt {
+            get {
+                return this.wCapitalRatioAmtField;
+            }
+            set {
+                if ((this.wCapitalRatioAmtField.Equals(value) != true)) {
+                    this.wCapitalRatioAmtField = value;
+                    this.RaisePropertyChanged("wCapitalRatioAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCardCode {
+            get {
+                return this.wCardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCardCodeField, value) != true)) {
+                    this.wCardCodeField = value;
+                    this.RaisePropertyChanged("wCardCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCashAmt {
+            get {
+                return this.wCashAmtField;
+            }
+            set {
+                if ((this.wCashAmtField.Equals(value) != true)) {
+                    this.wCashAmtField = value;
+                    this.RaisePropertyChanged("wCashAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCashRatio {
+            get {
+                return this.wCashRatioField;
+            }
+            set {
+                if ((this.wCashRatioField.Equals(value) != true)) {
+                    this.wCashRatioField = value;
+                    this.RaisePropertyChanged("wCashRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCashRatioAmt {
+            get {
+                return this.wCashRatioAmtField;
+            }
+            set {
+                if ((this.wCashRatioAmtField.Equals(value) != true)) {
+                    this.wCashRatioAmtField = value;
+                    this.RaisePropertyChanged("wCashRatioAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCashType {
+            get {
+                return this.wCashTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCashTypeField, value) != true)) {
+                    this.wCashTypeField = value;
+                    this.RaisePropertyChanged("wCashType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wChipCode {
+            get {
+                return this.wChipCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wChipCodeField, value) != true)) {
+                    this.wChipCodeField = value;
+                    this.RaisePropertyChanged("wChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCompNo {
+            get {
+                return this.wCompNoField;
+            }
+            set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCounter {
+            get {
+                return this.wCounterField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCounterField, value) != true)) {
+                    this.wCounterField = value;
+                    this.RaisePropertyChanged("wCounter");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wCustType {
+            get {
+                return this.wCustTypeField;
+            }
+            set {
+                if ((this.wCustTypeField.Equals(value) != true)) {
+                    this.wCustTypeField = value;
+                    this.RaisePropertyChanged("wCustType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDailyBal {
+            get {
+                return this.wDailyBalField;
+            }
+            set {
+                if ((this.wDailyBalField.Equals(value) != true)) {
+                    this.wDailyBalField = value;
+                    this.RaisePropertyChanged("wDailyBal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wDate {
+            get {
+                return this.wDateField;
+            }
+            set {
+                if ((this.wDateField.Equals(value) != true)) {
+                    this.wDateField = value;
+                    this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wIOUAmt {
+            get {
+                return this.wIOUAmtField;
+            }
+            set {
+                if ((this.wIOUAmtField.Equals(value) != true)) {
+                    this.wIOUAmtField = value;
+                    this.RaisePropertyChanged("wIOUAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wIOURatio {
+            get {
+                return this.wIOURatioField;
+            }
+            set {
+                if ((this.wIOURatioField.Equals(value) != true)) {
+                    this.wIOURatioField = value;
+                    this.RaisePropertyChanged("wIOURatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wIOURatioAmt {
+            get {
+                return this.wIOURatioAmtField;
+            }
+            set {
+                if ((this.wIOURatioAmtField.Equals(value) != true)) {
+                    this.wIOURatioAmtField = value;
+                    this.RaisePropertyChanged("wIOURatioAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIOURefNo {
+            get {
+                return this.wIOURefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIOURefNoField, value) != true)) {
+                    this.wIOURefNoField = value;
+                    this.RaisePropertyChanged("wIOURefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wInDateTime {
+            get {
+                return this.wInDateTimeField;
+            }
+            set {
+                if ((this.wInDateTimeField.Equals(value) != true)) {
+                    this.wInDateTimeField = value;
+                    this.RaisePropertyChanged("wInDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsLocalCapital {
+            get {
+                return this.wIsLocalCapitalField;
+            }
+            set {
+                if ((this.wIsLocalCapitalField.Equals(value) != true)) {
+                    this.wIsLocalCapitalField = value;
+                    this.RaisePropertyChanged("wIsLocalCapital");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsMthInterestRoll {
+            get {
+                return this.wIsMthInterestRollField;
+            }
+            set {
+                if ((this.wIsMthInterestRollField.Equals(value) != true)) {
+                    this.wIsMthInterestRollField = value;
+                    this.RaisePropertyChanged("wIsMthInterestRoll");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLineGrp {
+            get {
+                return this.wLineGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLineGrpField, value) != true)) {
+                    this.wLineGrpField = value;
+                    this.RaisePropertyChanged("wLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wMIOUAmt {
+            get {
+                return this.wMIOUAmtField;
+            }
+            set {
+                if ((this.wMIOUAmtField.Equals(value) != true)) {
+                    this.wMIOUAmtField = value;
+                    this.RaisePropertyChanged("wMIOUAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wMIOURatio {
+            get {
+                return this.wMIOURatioField;
+            }
+            set {
+                if ((this.wMIOURatioField.Equals(value) != true)) {
+                    this.wMIOURatioField = value;
+                    this.RaisePropertyChanged("wMIOURatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wMIOURatioAmt {
+            get {
+                return this.wMIOURatioAmtField;
+            }
+            set {
+                if ((this.wMIOURatioAmtField.Equals(value) != true)) {
+                    this.wMIOURatioAmtField = value;
+                    this.RaisePropertyChanged("wMIOURatioAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMonth {
+            get {
+                return this.wMonthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMonthField, value) != true)) {
+                    this.wMonthField = value;
+                    this.RaisePropertyChanged("wMonth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wMthBal {
+            get {
+                return this.wMthBalField;
+            }
+            set {
+                if ((this.wMthBalField.Equals(value) != true)) {
+                    this.wMthBalField = value;
+                    this.RaisePropertyChanged("wMthBal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wOutDateTime {
+            get {
+                return this.wOutDateTimeField;
+            }
+            set {
+                if ((this.wOutDateTimeField.Equals(value) != true)) {
+                    this.wOutDateTimeField = value;
+                    this.RaisePropertyChanged("wOutDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPeriodCodeIn {
+            get {
+                return this.wPeriodCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPeriodCodeInField, value) != true)) {
+                    this.wPeriodCodeInField = value;
+                    this.RaisePropertyChanged("wPeriodCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wPlaceUpdBy {
+            get {
+                return this.wPlaceUpdByField;
+            }
+            set {
+                if ((this.wPlaceUpdByField.Equals(value) != true)) {
+                    this.wPlaceUpdByField = value;
+                    this.RaisePropertyChanged("wPlaceUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPlayType {
+            get {
+                return this.wPlayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
+                    this.wPlayTypeField = value;
+                    this.RaisePropertyChanged("wPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wPrtPage {
+            get {
+                return this.wPrtPageField;
+            }
+            set {
+                if ((this.wPrtPageField.Equals(value) != true)) {
+                    this.wPrtPageField = value;
+                    this.RaisePropertyChanged("wPrtPage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wPrtRow {
+            get {
+                return this.wPrtRowField;
+            }
+            set {
+                if ((this.wPrtRowField.Equals(value) != true)) {
+                    this.wPrtRowField = value;
+                    this.RaisePropertyChanged("wPrtRow");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNoBPlay {
+            get {
+                return this.wRefNoBPlayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoBPlayField, value) != true)) {
+                    this.wRefNoBPlayField = value;
+                    this.RaisePropertyChanged("wRefNoBPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNoForeign {
+            get {
+                return this.wRefNoForeignField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoForeignField, value) != true)) {
+                    this.wRefNoForeignField = value;
+                    this.RaisePropertyChanged("wRefNoForeign");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNoOperate {
+            get {
+                return this.wRefNoOperateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoOperateField, value) != true)) {
+                    this.wRefNoOperateField = value;
+                    this.RaisePropertyChanged("wRefNoOperate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wRollDateTime {
+            get {
+                return this.wRollDateTimeField;
+            }
+            set {
+                if ((this.wRollDateTimeField.Equals(value) != true)) {
+                    this.wRollDateTimeField = value;
+                    this.RaisePropertyChanged("wRollDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRollSource {
+            get {
+                return this.wRollSourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRollSourceField, value) != true)) {
+                    this.wRollSourceField = value;
+                    this.RaisePropertyChanged("wRollSource");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRollTranRolling {
+            get {
+                return this.wRollTranRollingField;
+            }
+            set {
+                if ((this.wRollTranRollingField.Equals(value) != true)) {
+                    this.wRollTranRollingField = value;
+                    this.RaisePropertyChanged("wRollTranRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRolling {
+            get {
+                return this.wRollingField;
+            }
+            set {
+                if ((this.wRollingField.Equals(value) != true)) {
+                    this.wRollingField = value;
+                    this.RaisePropertyChanged("wRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wSeqNo {
+            get {
+                return this.wSeqNoField;
+            }
+            set {
+                if ((this.wSeqNoField.Equals(value) != true)) {
+                    this.wSeqNoField = value;
+                    this.RaisePropertyChanged("wSeqNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSetType {
+            get {
+                return this.wSetTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSetTypeField, value) != true)) {
+                    this.wSetTypeField = value;
+                    this.RaisePropertyChanged("wSetType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleInstantTranNo {
+            get {
+                return this.wSettleInstantTranNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleInstantTranNoField, value) != true)) {
+                    this.wSettleInstantTranNoField = value;
+                    this.RaisePropertyChanged("wSettleInstantTranNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wShift {
+            get {
+                return this.wShiftField;
+            }
+            set {
+                if ((this.wShiftField.Equals(value) != true)) {
+                    this.wShiftField = value;
+                    this.RaisePropertyChanged("wShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowType {
+            get {
+                return this.wShowTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowTypeField, value) != true)) {
+                    this.wShowTypeField = value;
+                    this.RaisePropertyChanged("wShowType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSort1 {
+            get {
+                return this.wSort1Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSort1Field, value) != true)) {
+                    this.wSort1Field = value;
+                    this.RaisePropertyChanged("wSort1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSort2 {
+            get {
+                return this.wSort2Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSort2Field, value) != true)) {
+                    this.wSort2Field = value;
+                    this.RaisePropertyChanged("wSort2");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSort3 {
+            get {
+                return this.wSort3Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSort3Field, value) != true)) {
+                    this.wSort3Field = value;
+                    this.RaisePropertyChanged("wSort3");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wTelbSessionID {
+            get {
+                return this.wTelbSessionIDField;
+            }
+            set {
+                if ((this.wTelbSessionIDField.Equals(value) != true)) {
+                    this.wTelbSessionIDField = value;
+                    this.RaisePropertyChanged("wTelbSessionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTranNo {
+            get {
+                return this.wTranNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTranNoField, value) != true)) {
+                    this.wTranNoField = value;
+                    this.RaisePropertyChanged("wTranNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdCName {
+            get {
+                return this.wUpdCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdCNameField, value) != true)) {
+                    this.wUpdCNameField = value;
+                    this.RaisePropertyChanged("wUpdCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wYear {
+            get {
+                return this.wYearField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wYearField, value) != true)) {
+                    this.wYearField = value;
+                    this.RaisePropertyChanged("wYear");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCounterRollingPrincipalDtlRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
     [System.SerializableAttribute()]
     public partial class GetCounterRollingPrincipalDtlRp : RollsMary.Base.BaseService.BaseListRp {
@@ -30333,6 +31780,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTransferNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTransferTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30841,6 +32291,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wTranTypeField, value) != true)) {
                     this.wTranTypeField = value;
                     this.RaisePropertyChanged("wTranType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTransferName {
+            get {
+                return this.wTransferNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTransferNameField, value) != true)) {
+                    this.wTransferNameField = value;
+                    this.RaisePropertyChanged("wTransferName");
                 }
             }
         }
@@ -44372,6 +45835,741 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetRollingCentrePokerRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class SetRollingCentrePokerRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Rolling.RollingService.SetRollingCentrePokerResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGUID {
+            get {
+                return this.wGUIDField;
+            }
+            set {
+                this.wGUIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Rolling.RollingService.SetRollingCentrePokerResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetRollingCentrePokerResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.RollingContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class SetRollingCentrePokerResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> DtlIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> TranIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCardCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCompCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCounterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCurDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCustomerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCustomerRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wFxRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wFxRateToHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsInternalTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wPenaltyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wPenaltyHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wPrtPageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRelateAgentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRelateAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStoreTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSysRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTranAgentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTranAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTranAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wTranSeqField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wTranSubSeqField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTranTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTransferNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTransferTranTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTransferTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> DtlID {
+            get {
+                return this.DtlIDField;
+            }
+            set {
+                if ((this.DtlIDField.Equals(value) != true)) {
+                    this.DtlIDField = value;
+                    this.RaisePropertyChanged("DtlID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> TranID {
+            get {
+                return this.TranIDField;
+            }
+            set {
+                if ((this.TranIDField.Equals(value) != true)) {
+                    this.TranIDField = value;
+                    this.RaisePropertyChanged("TranID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wAction {
+            get {
+                return this.wActionField;
+            }
+            set {
+                if ((this.wActionField.Equals(value) != true)) {
+                    this.wActionField = value;
+                    this.RaisePropertyChanged("wAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount {
+            get {
+                return this.wAmountField;
+            }
+            set {
+                if ((this.wAmountField.Equals(value) != true)) {
+                    this.wAmountField = value;
+                    this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmountHKD {
+            get {
+                return this.wAmountHKDField;
+            }
+            set {
+                if ((this.wAmountHKDField.Equals(value) != true)) {
+                    this.wAmountHKDField = value;
+                    this.RaisePropertyChanged("wAmountHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCName {
+            get {
+                return this.wCageCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCNameField, value) != true)) {
+                    this.wCageCNameField = value;
+                    this.RaisePropertyChanged("wCageCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCodeIn {
+            get {
+                return this.wCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
+                    this.wCageCodeInField = value;
+                    this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCardCode {
+            get {
+                return this.wCardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCardCodeField, value) != true)) {
+                    this.wCardCodeField = value;
+                    this.RaisePropertyChanged("wCardCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCompCName {
+            get {
+                return this.wCompCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCompCNameField, value) != true)) {
+                    this.wCompCNameField = value;
+                    this.RaisePropertyChanged("wCompCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCompNo {
+            get {
+                return this.wCompNoField;
+            }
+            set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCounter {
+            get {
+                return this.wCounterField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCounterField, value) != true)) {
+                    this.wCounterField = value;
+                    this.RaisePropertyChanged("wCounter");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCurDateTime {
+            get {
+                return this.wCurDateTimeField;
+            }
+            set {
+                if ((this.wCurDateTimeField.Equals(value) != true)) {
+                    this.wCurDateTimeField = value;
+                    this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCustomer {
+            get {
+                return this.wCustomerField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCustomerField, value) != true)) {
+                    this.wCustomerField = value;
+                    this.RaisePropertyChanged("wCustomer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCustomerRID {
+            get {
+                return this.wCustomerRIDField;
+            }
+            set {
+                if ((this.wCustomerRIDField.Equals(value) != true)) {
+                    this.wCustomerRIDField = value;
+                    this.RaisePropertyChanged("wCustomerRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wFxRate {
+            get {
+                return this.wFxRateField;
+            }
+            set {
+                if ((this.wFxRateField.Equals(value) != true)) {
+                    this.wFxRateField = value;
+                    this.RaisePropertyChanged("wFxRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wFxRateToHKD {
+            get {
+                return this.wFxRateToHKDField;
+            }
+            set {
+                if ((this.wFxRateToHKDField.Equals(value) != true)) {
+                    this.wFxRateToHKDField = value;
+                    this.RaisePropertyChanged("wFxRateToHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsInternalTran {
+            get {
+                return this.wIsInternalTranField;
+            }
+            set {
+                if ((this.wIsInternalTranField.Equals(value) != true)) {
+                    this.wIsInternalTranField = value;
+                    this.RaisePropertyChanged("wIsInternalTran");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wKey {
+            get {
+                return this.wKeyField;
+            }
+            set {
+                if ((this.wKeyField.Equals(value) != true)) {
+                    this.wKeyField = value;
+                    this.RaisePropertyChanged("wKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationGrp {
+            get {
+                return this.wLocationGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationGrpField, value) != true)) {
+                    this.wLocationGrpField = value;
+                    this.RaisePropertyChanged("wLocationGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wPenalty {
+            get {
+                return this.wPenaltyField;
+            }
+            set {
+                if ((this.wPenaltyField.Equals(value) != true)) {
+                    this.wPenaltyField = value;
+                    this.RaisePropertyChanged("wPenalty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wPenaltyHKD {
+            get {
+                return this.wPenaltyHKDField;
+            }
+            set {
+                if ((this.wPenaltyHKDField.Equals(value) != true)) {
+                    this.wPenaltyHKDField = value;
+                    this.RaisePropertyChanged("wPenaltyHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wPrtPage {
+            get {
+                return this.wPrtPageField;
+            }
+            set {
+                if ((this.wPrtPageField.Equals(value) != true)) {
+                    this.wPrtPageField = value;
+                    this.RaisePropertyChanged("wPrtPage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRelateAgentCode {
+            get {
+                return this.wRelateAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRelateAgentCodeField, value) != true)) {
+                    this.wRelateAgentCodeField = value;
+                    this.RaisePropertyChanged("wRelateAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRelateAgentCodeIn {
+            get {
+                return this.wRelateAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRelateAgentCodeInField, value) != true)) {
+                    this.wRelateAgentCodeInField = value;
+                    this.RaisePropertyChanged("wRelateAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRolling {
+            get {
+                return this.wRollingField;
+            }
+            set {
+                if ((this.wRollingField.Equals(value) != true)) {
+                    this.wRollingField = value;
+                    this.RaisePropertyChanged("wRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStoreType {
+            get {
+                return this.wStoreTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStoreTypeField, value) != true)) {
+                    this.wStoreTypeField = value;
+                    this.RaisePropertyChanged("wStoreType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSysRemark {
+            get {
+                return this.wSysRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSysRemarkField, value) != true)) {
+                    this.wSysRemarkField = value;
+                    this.RaisePropertyChanged("wSysRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTranAgentCode {
+            get {
+                return this.wTranAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTranAgentCodeField, value) != true)) {
+                    this.wTranAgentCodeField = value;
+                    this.RaisePropertyChanged("wTranAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTranAgentCodeIn {
+            get {
+                return this.wTranAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTranAgentCodeInField, value) != true)) {
+                    this.wTranAgentCodeInField = value;
+                    this.RaisePropertyChanged("wTranAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTranAgentCode_Display {
+            get {
+                return this.wTranAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTranAgentCode_DisplayField, value) != true)) {
+                    this.wTranAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wTranAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wTranSeq {
+            get {
+                return this.wTranSeqField;
+            }
+            set {
+                if ((this.wTranSeqField.Equals(value) != true)) {
+                    this.wTranSeqField = value;
+                    this.RaisePropertyChanged("wTranSeq");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wTranSubSeq {
+            get {
+                return this.wTranSubSeqField;
+            }
+            set {
+                if ((this.wTranSubSeqField.Equals(value) != true)) {
+                    this.wTranSubSeqField = value;
+                    this.RaisePropertyChanged("wTranSubSeq");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTranType {
+            get {
+                return this.wTranTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTranTypeField, value) != true)) {
+                    this.wTranTypeField = value;
+                    this.RaisePropertyChanged("wTranType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTransferName {
+            get {
+                return this.wTransferNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTransferNameField, value) != true)) {
+                    this.wTransferNameField = value;
+                    this.RaisePropertyChanged("wTransferName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTransferTranType {
+            get {
+                return this.wTransferTranTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTransferTranTypeField, value) != true)) {
+                    this.wTransferTranTypeField = value;
+                    this.RaisePropertyChanged("wTransferTranType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTransferType {
+            get {
+                return this.wTransferTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTransferTypeField, value) != true)) {
+                    this.wTransferTypeField = value;
+                    this.RaisePropertyChanged("wTransferType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
+                    this.wTypeField = value;
+                    this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentProfileAppsSettingRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
     [System.SerializableAttribute()]
     public partial class GetAgentProfileAppsSettingRp : RollsMary.Base.BaseService.BaseListRp {
@@ -44724,6 +46922,360 @@ namespace RollsMary.Rolling.RollingService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollInfoRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerAgentRollInfoRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Rolling.RollingService.GetPokerAgentRollInfoResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Rolling.RollingService.GetPokerAgentRollInfoResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollInfoResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.Rolling" +
+        "Context")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerAgentRollInfoResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CageDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char CageShiftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ENameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> LastRollAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> LastRollTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Sort1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Sort2Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Sort3Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> SumRollMthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> SumRollTotField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string rAgentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string rAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string rAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string rLineGrpField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CName {
+            get {
+                return this.CNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CNameField, value) != true)) {
+                    this.CNameField = value;
+                    this.RaisePropertyChanged("CName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
+                    this.CageCodeInField = value;
+                    this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CageDate {
+            get {
+                return this.CageDateField;
+            }
+            set {
+                if ((this.CageDateField.Equals(value) != true)) {
+                    this.CageDateField = value;
+                    this.RaisePropertyChanged("CageDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char CageShift {
+            get {
+                return this.CageShiftField;
+            }
+            set {
+                if ((this.CageShiftField.Equals(value) != true)) {
+                    this.CageShiftField = value;
+                    this.RaisePropertyChanged("CageShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrCode {
+            get {
+                return this.CurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
+                    this.CurrCodeField = value;
+                    this.RaisePropertyChanged("CurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string EName {
+            get {
+                return this.ENameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ENameField, value) != true)) {
+                    this.ENameField = value;
+                    this.RaisePropertyChanged("EName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> LastRollAmt {
+            get {
+                return this.LastRollAmtField;
+            }
+            set {
+                if ((this.LastRollAmtField.Equals(value) != true)) {
+                    this.LastRollAmtField = value;
+                    this.RaisePropertyChanged("LastRollAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> LastRollTime {
+            get {
+                return this.LastRollTimeField;
+            }
+            set {
+                if ((this.LastRollTimeField.Equals(value) != true)) {
+                    this.LastRollTimeField = value;
+                    this.RaisePropertyChanged("LastRollTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Sort1 {
+            get {
+                return this.Sort1Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Sort1Field, value) != true)) {
+                    this.Sort1Field = value;
+                    this.RaisePropertyChanged("Sort1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Sort2 {
+            get {
+                return this.Sort2Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Sort2Field, value) != true)) {
+                    this.Sort2Field = value;
+                    this.RaisePropertyChanged("Sort2");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Sort3 {
+            get {
+                return this.Sort3Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Sort3Field, value) != true)) {
+                    this.Sort3Field = value;
+                    this.RaisePropertyChanged("Sort3");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> SumRollMth {
+            get {
+                return this.SumRollMthField;
+            }
+            set {
+                if ((this.SumRollMthField.Equals(value) != true)) {
+                    this.SumRollMthField = value;
+                    this.RaisePropertyChanged("SumRollMth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> SumRollTot {
+            get {
+                return this.SumRollTotField;
+            }
+            set {
+                if ((this.SumRollTotField.Equals(value) != true)) {
+                    this.SumRollTotField = value;
+                    this.RaisePropertyChanged("SumRollTot");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string rAgentCode {
+            get {
+                return this.rAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.rAgentCodeField, value) != true)) {
+                    this.rAgentCodeField = value;
+                    this.RaisePropertyChanged("rAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string rAgentCodeIn {
+            get {
+                return this.rAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.rAgentCodeInField, value) != true)) {
+                    this.rAgentCodeInField = value;
+                    this.RaisePropertyChanged("rAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string rAgentCode_Display {
+            get {
+                return this.rAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.rAgentCode_DisplayField, value) != true)) {
+                    this.rAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("rAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string rLineGrp {
+            get {
+                return this.rLineGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.rLineGrpField, value) != true)) {
+                    this.rLineGrpField = value;
+                    this.RaisePropertyChanged("rLineGrp");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="RollingService.IRollingService")]
     public interface IRollingService {
@@ -44895,6 +47447,12 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollTranDtlByTranNo", ReplyAction="http://tempuri.org/IRollingService/GetRollTranDtlByTranNoResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRp> GetRollTranDtlByTranNoAsync(RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollTranDtlByTranNo_Print", ReplyAction="http://tempuri.org/IRollingService/GetRollTranDtlByTranNo_PrintResponse")]
+        RollsMary.Rolling.RollingService.GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollTranDtlByTranNo_Print", ReplyAction="http://tempuri.org/IRollingService/GetRollTranDtlByTranNo_PrintResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollTranDtlByTranNo_PrintRp> GetRollTranDtlByTranNo_PrintAsync(RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRt rt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetCounterRollingPrincipalDtl", ReplyAction="http://tempuri.org/IRollingService/GetCounterRollingPrincipalDtlResponse")]
         RollsMary.Rolling.RollingService.GetCounterRollingPrincipalDtlRp GetCounterRollingPrincipalDtl(RollsMary.Rolling.RollingService.GetCounterRollingPrincipalDtlRt rt);
@@ -45330,11 +47888,23 @@ namespace RollsMary.Rolling.RollingService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollTranDtlByTranNo_CheckOut", ReplyAction="http://tempuri.org/IRollingService/GetRollTranDtlByTranNo_CheckOutResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollTranDtlByTranNo_CheckOutRp> GetRollTranDtlByTranNo_CheckOutAsync(RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetRollingCentrePoker", ReplyAction="http://tempuri.org/IRollingService/SetRollingCentrePokerResponse")]
+        RollsMary.Rolling.RollingService.SetRollingCentrePokerRp SetRollingCentrePoker(RollsMary.Rolling.RollingService.SetRollingCentrePokerRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetRollingCentrePoker", ReplyAction="http://tempuri.org/IRollingService/SetRollingCentrePokerResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetRollingCentrePokerRp> SetRollingCentrePokerAsync(RollsMary.Rolling.RollingService.SetRollingCentrePokerRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetAgentProfileAppsSetting", ReplyAction="http://tempuri.org/IRollingService/GetAgentProfileAppsSettingResponse")]
         RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetAgentProfileAppsSetting", ReplyAction="http://tempuri.org/IRollingService/GetAgentProfileAppsSettingResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRp> GetAgentProfileAppsSettingAsync(RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetPokerAgentRollInfo", ReplyAction="http://tempuri.org/IRollingService/GetPokerAgentRollInfoResponse")]
+        RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp GetPokerAgentRollInfo(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetPokerAgentRollInfo", ReplyAction="http://tempuri.org/IRollingService/GetPokerAgentRollInfoResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp> GetPokerAgentRollInfoAsync(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -45586,6 +48156,14 @@ namespace RollsMary.Rolling.RollingService {
         
         public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRp> GetRollTranDtlByTranNoAsync(RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRt rt) {
             return base.Channel.GetRollTranDtlByTranNoAsync(rt);
+        }
+        
+        public RollsMary.Rolling.RollingService.GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRt rt) {
+            return base.Channel.GetRollTranDtlByTranNo_Print(rt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollTranDtlByTranNo_PrintRp> GetRollTranDtlByTranNo_PrintAsync(RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRt rt) {
+            return base.Channel.GetRollTranDtlByTranNo_PrintAsync(rt);
         }
         
         public RollsMary.Rolling.RollingService.GetCounterRollingPrincipalDtlRp GetCounterRollingPrincipalDtl(RollsMary.Rolling.RollingService.GetCounterRollingPrincipalDtlRt rt) {
@@ -46156,12 +48734,28 @@ namespace RollsMary.Rolling.RollingService {
             return base.Channel.GetRollTranDtlByTranNo_CheckOutAsync(pRt);
         }
         
+        public RollsMary.Rolling.RollingService.SetRollingCentrePokerRp SetRollingCentrePoker(RollsMary.Rolling.RollingService.SetRollingCentrePokerRt pRt) {
+            return base.Channel.SetRollingCentrePoker(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetRollingCentrePokerRp> SetRollingCentrePokerAsync(RollsMary.Rolling.RollingService.SetRollingCentrePokerRt pRt) {
+            return base.Channel.SetRollingCentrePokerAsync(pRt);
+        }
+        
         public RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRt pRt) {
             return base.Channel.GetAgentProfileAppsSetting(pRt);
         }
         
         public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRp> GetAgentProfileAppsSettingAsync(RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRt pRt) {
             return base.Channel.GetAgentProfileAppsSettingAsync(pRt);
+        }
+        
+        public RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp GetPokerAgentRollInfo(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt pRt) {
+            return base.Channel.GetPokerAgentRollInfo(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp> GetPokerAgentRollInfoAsync(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt pRt) {
+            return base.Channel.GetPokerAgentRollInfoAsync(pRt);
         }
     }
 }

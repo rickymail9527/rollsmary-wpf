@@ -1470,8 +1470,7 @@ namespace RollsMary.Rolling.ViewModel {
             base.Run_ResetCommand();
         }
 
-        public override void Run_SearchCommand()
-        {
+        public override void Run_SearchCommand() {
             LoadData();
             LoadRollingCenter();
             base.Run_SearchCommand();
@@ -2000,6 +1999,8 @@ namespace RollsMary.Rolling.ViewModel {
                 IsDtlBusy = false;
             }
         }
+
+
 
         private async void Set_RollTranListData(ObservableCollection<GetRollTranDtlByTranNoResult> wLst) {
             RollingTranDtlData = wLst;
@@ -3488,14 +3489,28 @@ namespace RollsMary.Rolling.ViewModel {
             richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
-                string _printAmt = "";
-                if (RollTranDtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
-                if (RollTranDtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
-                if (RollTranDtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
-                if (RollTranDtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
-                if (RollTranDtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
-                //PRINT MORE DETAIL HERE
-                richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+
+                GetRollingTranDtlByTranNoRt _rt = new GetRollingTranDtlByTranNoRt() {
+                    pTranNo = RollTranDtl.wTranNo, pRowID = RollTranDtl.RowID
+                };
+                GetRollTranDtlByTranNo_PrintRp _u = __repository.GetRollTranDtlByTranNo_Print(_rt);
+
+                if (_u.wRecordCount > 0 &&  _u.msg == "OK") {
+                                  
+                    GetRollTranDtlByTranNo_PrintResult _printdtl = _u.wLst.FirstOrDefault();
+                    string _printAmt = "";
+                    if (_printdtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+                    if (_printdtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
+                    if (_printdtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
+                    if (_printdtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
+                    if (_printdtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+
+                    //PRINT MORE DETAIL HERE
+                    richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+                } else {
+                    richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+                }
+
             } else {
                 richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             }
@@ -3779,7 +3794,7 @@ namespace RollsMary.Rolling.ViewModel {
             CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
             base.Run_AddCommand();
         }
-        
+
 
         private void OnEditRollingCentre(Object pRecord) {
             if (pRecord == null || !(pRecord is GetCounterRollingRollTranResult || pRecord is GetRollingCenterLstResult))
@@ -3795,8 +3810,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private async void OnBPlayEdit_Data(Object pRecord)
-        {
+        private async void OnBPlayEdit_Data(Object pRecord) {
             try {
                 IsBusy = true;
                 GetCounterRollingRollTranResult rst = (GetCounterRollingRollTranResult)pRecord;
@@ -3836,8 +3850,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
-	    public void LogFatal(string pMsg)
-        {
+        public void LogFatal(string pMsg) {
             string IsRollingNLog = SysInfo.GetLoginInfoSysParam("IS_ROLLING_NLOG", "");
             // Config not auto load when start
             NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
@@ -3956,9 +3969,8 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
         }
-	
-	    private async void LoadAgentProfileAppsSetting(string agentCodeIn)
-        {
+
+        private async void LoadAgentProfileAppsSetting(string agentCodeIn) {
             IsApproveRolling = false;
             if (string.IsNullOrWhiteSpace(agentCodeIn)) {
                 return;

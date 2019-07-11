@@ -19,7 +19,7 @@ AS
 		-- dbml
 		--declare @sRtnList table (
 		--	RowID bigint not null,
-        --	TempRowID bigint not null
+  --      	TempRowID bigint not null
 		--)
 		--Select * from @sRtnList
 		--return
@@ -62,7 +62,8 @@ AS
              wUpdDt DATETIME2, 
              wUpdBy BIGINT, 
              RecordState VARCHAR(1),
-             TempRowID BIGINT
+             TempRowID BIGINT,
+             wLotNo VARCHAR(50)
              );        
 		 
         BEGIN TRY	                
@@ -115,7 +116,8 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy ,
+                              wLotNo
                             )
                             SELECT  RowID ,
                                     wStockSalesRid ,
@@ -128,7 +130,8 @@ AS
                                     @sNow ,
                                     wCrtBy ,
                                     @sNow ,
-                                    wUpdBy
+                                    wUpdBy,
+                                    ISNUll(wLotNo,'')
                             FROM    #sDataSet_SetStockSalesDtl
                             WHERE   RecordState = 'I';
                 END;

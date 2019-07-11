@@ -34,6 +34,7 @@ namespace RollsMary.Agent.Service {
 
         Task<GetAgentRemarkHisForAgentSummay_MDDRp> GetAgentRemarkHisForAgentSummay_MDD(GetAgentRemarkHisForAgentSummay_MDDRt pRt);
         Task<GetCustWinLossTranListRp> GetCustWinLossTranList(GetCustWinLossTranListRt pRt);
+        Task<GetPokerCustWinLossTranListRp> GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt);
         Task<GetCustWinLossTranList_MDDRp> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt);
 
         Task<GetAgentCardInfoListRp> GetAgentCardInfoList(GetAgentCardInfoListRt pRt);
@@ -95,6 +96,9 @@ namespace RollsMary.Agent.Service {
         //Rove
         Task<GetRoveTranListRp> GetRoveTranList(GetRoveTranListRt pRt);
         Task<SetBaseRp> SetRoveTran(SetRoveTranRt pRt);
+
+
+
         Task<GetAgentRoveSameCodeRp> GetAgentRoveSameCode(string pAgentCodeOld);
 
         Task<GenAccessTokenRp> GenAccessToken(string pRt);
@@ -167,6 +171,7 @@ namespace RollsMary.Agent.Service {
         Task<GetAgentExpCreditRp> GetAgentExpCredit(GetAgentExpCreditRt pRt);
         GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt);
         Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt);
+
         Task<GetDLAgentExpCreditRp> GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt);
 
         Task<string> SetAgentExpCredit(SetAgentExpCreditRt pRt);
@@ -382,6 +387,11 @@ namespace RollsMary.Agent.Service {
         #endregion
 
         Task<GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(GetAgentAppsAuthAccessRt pRt);
+
+
+
+
+
 
         Task<SetAgentAppsAuthAccessRp> SetAgentAppsAuthAccessAsync(SetAgentAppsAuthAccessRt pRt);
 

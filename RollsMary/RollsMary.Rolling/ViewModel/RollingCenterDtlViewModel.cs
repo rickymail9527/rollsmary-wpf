@@ -235,10 +235,17 @@ namespace RollsMary.Rolling.ViewModel {
         public decimal wDrawNNChipAmount {
             get { return _wDrawNNChipAmount; }
             set {
-                Set(() => wDrawNNChipAmount, ref _wDrawNNChipAmount, value);     
+                Set(() => wDrawNNChipAmount, ref _wDrawNNChipAmount, value);
             }
         }
 
+        private decimal _wDrawPokerChipAmount = 0;
+        public decimal wDrawPokerChipAmount {
+            get { return _wDrawPokerChipAmount; }
+            set {
+                Set(() => wDrawPokerChipAmount, ref _wDrawPokerChipAmount, value);
+            }
+        }
 
         //------------------------------------------------------------------------//
 
@@ -552,6 +559,17 @@ namespace RollsMary.Rolling.ViewModel {
                     value = 0;
                 }
                 Set(() => InputNNChip, ref _InputNNChip, value);
+            }
+        }
+
+        private decimal _InputPokerChip = 0;
+        public decimal InputPokerChip {
+            get { return _InputPokerChip; }
+            set {
+                if (value < 0) {
+                    value = 0;
+                }
+                Set(() => InputPokerChip, ref _InputPokerChip, value);
             }
         }
 
@@ -878,6 +896,7 @@ namespace RollsMary.Rolling.ViewModel {
             get { return __wRefNo; }
             set {
                 Set(() => wRefNo, ref __wRefNo, value);
+                RaisePropertyChanged("VisPoker");
             }
         }
 
@@ -1068,6 +1087,29 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => VisExchangeCurr, ref _VisExchangeCurr, value);
+            }
+
+        }
+
+        private bool _VisRtnPoker = false;
+        public bool VisRtnPoker {
+            get {
+                return _VisRtnPoker;
+            }
+            set {
+                Set(() => VisRtnPoker, ref _VisRtnPoker, value);
+            }
+
+        }
+
+        public bool VisPoker {
+            get {
+                if (string.IsNullOrEmpty(wRefNo)) {
+                    return false;
+                } else {
+                    return wRefNo.First() == 'P';
+                }
+
             }
 
         }
@@ -1790,6 +1832,16 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _ReturnPokerChip;
+        public ICommand ReturnPokerChip {
+            get {
+                if (_ReturnPokerChip == null) {
+                    _ReturnPokerChip = new RelayCommand<object>((param) => OnReturnPokerChip(param));
+                }
+                return _ReturnPokerChip;
+            }
+        }
+
         #endregion
 
         #region Public Function
@@ -1826,6 +1878,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp();
             VisPlayType = IsAllSelectRollModeComp ? Visibility.Visible : Visibility.Collapsed;
             wPlayType = IsAllSelectRollModeComp ? "LIVE" : string.Empty;
+
 
             if (ParamIn != null) {
                 switch (ParamIn.bActionType) {
@@ -1896,6 +1949,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
             return base.Before_SaveCommand();
         }
+
         public override void Run_SaveCommand() {
             BeforeSave();
         }
@@ -2012,15 +2066,23 @@ namespace RollsMary.Rolling.ViewModel {
                 }
             }
 
+            //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
+            if (wDrawPokerChipAmount > 0) {
+                if (CardListData.Sum(x => x.wRolling) != wDrawPokerChipAmount) {
+                    ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
+                    return false;
+                }
+            }
+
             //資金來源 為空
-            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0) {
+            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0 && wDrawPokerChipAmount == 0) {
                 ShowMessage(DialogType.Error, string.Concat(Lang.txtRollingRatio, Lang.global_txtInvalid));
                 return false;
             }
 
             //泥碼不能與其他來源同時操作
-            if (wRollSourceAmt > 0 && wDrawNNChipAmount > 0) {
-                ShowMessage(DialogType.Error, Lang.txtRollSourceWithNNChip);
+            if (wRollSourceAmt > 0 && wDrawNNChipAmount > 0 && wDrawPokerChipAmount > 0) {
+                ShowMessage(DialogType.Error, Lang.txtRollSourceWithDiffChip);
                 return false;
             }
 
@@ -2100,7 +2162,7 @@ namespace RollsMary.Rolling.ViewModel {
                     cardResult.wCName = UcAgentVM.wAgentCName;
                     cardResult.wCardCode = card.wCardCode;
                     cardResult.wRolling = card.wRolling;
-                    cardResult.wRemark = string.Concat((wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (card.wRolling / 10000).ToString(), Lang.tenk) + " ") : ""), _iouRemark , card.wRemark);
+                    cardResult.wRemark = string.Concat((wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (card.wRolling / 10000).ToString(), Lang.tenk) + " ") : ""), _iouRemark, card.wRemark);
                     cardResult.wKey = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? 'Y' : 'N';
                     pTCM.TransferCentreResult.Add(cardResult);
                 }
@@ -2150,6 +2212,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wRealCashAmt = wDrawCashAmount,
                     wRealChipAmt = wDrawChipAmount,
                     wNNChipAmt = wDrawNNChipAmount,
+                    wPokerChipAmt = wDrawPokerChipAmount,
                     wCashAmt = wRollCashAmt,
                     wCapitalAmt = wRollCapitalAmt,
                     wIOUAmt = wRollIOUAmt,
@@ -2190,11 +2253,12 @@ namespace RollsMary.Rolling.ViewModel {
                             wIOURefNo = "",
                             wShowType = "",
                             wTelbSessionID = rollData.wTelbSessionID ?? 0,
-                            wRemark = 
+                            wRemark =
                                 string.Concat(
-                                (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling/ 10000).ToString(), Lang.tenk) + " ") : "")
+                                (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling / 10000).ToString(), Lang.tenk) + " ") : "")
+                                , (wDrawPokerChipAmount > 0 ? (string.Concat(Lang.txtPokerChipAmt, (rollData.wRolling / 10000).ToString(), Lang.tenk) + " ") : "")
                                 , _iouRemark
-                                , rollData.wRemark ?? "" ) ,
+                                , rollData.wRemark ?? ""),
                             wSetType = rollData.wSetType,
                             wGuid = __Guid,
                             wRolling = rollData.wRolling,
@@ -2280,6 +2344,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wDrawChipAmount = 0;
                     wDrawCashAmount = 0;
                     wDrawNNChipAmount = 0;
+                    wDrawPokerChipAmount = 0;
 
                     LoadInfo(curBatchGuid);
                     LoadData(curBatchGuid);
@@ -2387,7 +2452,7 @@ namespace RollsMary.Rolling.ViewModel {
                     //左手邊LIST
                     //------------------------------------------------------------------------------------------------------------------
                     List<GetRollingCenterSourceHistoryModel> chipmodelLst = new List<GetRollingCenterSourceHistoryModel>();
-                    var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B"))
+                    var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B" || x.wType == "POKER"))
                             .GroupBy(l => new { l.wGuid, l.wStatus })
                             .Select(cl => new {
 
@@ -2475,6 +2540,8 @@ namespace RollsMary.Rolling.ViewModel {
 
                     SetAmount();
 
+
+                    VisRtnPoker = GetRollingCenterSourceHistoryRst.Where(q => q.wType == "POKER" && q.wStatus == 'C').Count() > 0;
                 }
 
 
@@ -2722,7 +2789,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (string.IsNullOrEmpty(pGuid))
                 rtn = Lang.txtCash;
             else {
-                var res = from rs in GetRollingCenterSourceHistoryRst.Where(x => (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B") && x.wGuid == pGuid)
+                var res = from rs in GetRollingCenterSourceHistoryRst.Where(x => (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B" || x.wType == "POKER") && x.wGuid == pGuid)
                           group rs by new { rs.wSourceType } into g
                           select new { wSourceType = g.Key.wSourceType };
 
@@ -2795,14 +2862,28 @@ namespace RollsMary.Rolling.ViewModel {
             richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
-                string _printAmt = "";
-                if (RollTranDtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
-                if (RollTranDtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
-                if (RollTranDtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
-                if (RollTranDtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
-                if (RollTranDtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
-                //PRINT MORE DETAIL HERE
-                richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+
+                GetRollingTranDtlByTranNoRt _rt = new GetRollingTranDtlByTranNoRt() {
+                    pTranNo = RollTranDtl.wTranNo, pRowID = RollTranDtl.RowID
+                };
+                GetRollTranDtlByTranNo_PrintRp _u = _repository.GetRollTranDtlByTranNo_Print(_rt);
+
+                if (_u.wRecordCount > 0 && _u.msg == "OK") {
+
+                    GetRollTranDtlByTranNo_PrintResult _printdtl = _u.wLst.FirstOrDefault();
+                    string _printAmt = "";
+                    if (_printdtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+                    if (_printdtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
+                    if (_printdtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
+                    if (_printdtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
+                    if (_printdtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+
+                    //PRINT MORE DETAIL HERE
+                    richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+                } else {
+                    richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+                }
+
             } else {
                 richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             }
@@ -3221,7 +3302,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wUsedIOU = RefNoLst,
                 wBatchGuid = curBatchGuid,
                 wExchangeType = "CHECKOUT",
-                wChipCode = wChipCode
+                wChipCode = wChipCode,
+                wAPlayRefNo = wRefNo
 
             }, true);
         }
@@ -3284,7 +3366,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnExchangeLogCommand(object pObject) {
 
-            
+
             string pRtnToken = "RollingCentreExchangeLog";
 
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
@@ -3293,7 +3375,7 @@ namespace RollsMary.Rolling.ViewModel {
                 bType = "EXCHANGELOG",
                 bGuid = pRecord.wExchangeGuid
             }, false);
-            
+
         }
 
         private void OnReExchangeCommand(object pObject) {
@@ -3325,6 +3407,29 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnPopChipTranDetail(object pRecord) {
             CreatePopup_TransferAllTran(((GetRollingCenterSourceHistoryModel)pRecord).wGuid);
+        }
+
+        private void OnReturnPokerChip(object pObject) {
+            string pRtnToken = "RollingCentreReturnPokerChip";
+
+            GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
+
+            CreatePopup(typeof(PopupRollingCenterPokerView), pRtnToken, new RollingTranModel() {
+                wBatchGuid = curBatchGuid,
+                wAgentCodeIn = pRecord.wAgentCodeIn,
+                wTranNo = pRecord.wTranNo,
+                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAgentCode_Display = pRecord.wAgentCode_Display,
+                wAgentCode = pRecord.wAgentCode,
+                wRollingKey = pRecord.wRollingKey,
+                wRolling = pRecord.wRolling,
+                wCurrCode = pRecord.wCurrCode,
+                wCName = pRecord.wAgentCName,
+                wRateType = Convert.ToChar(RateType),
+                wAPlayRefNo = wRefNo
+
+            }, true);
+
         }
 
         private void OnPopCreditDetail(object pRecord) {
@@ -3604,7 +3709,11 @@ namespace RollsMary.Rolling.ViewModel {
                 wDrawNNChipAmount = InputNNChip;
             }
 
-            InputNNChip = InputCashChip = InputCash = InputChip = InputIOU = InputHoldStore = InputHoldComm = InputHoldMAXIOU = 0;
+            if (InputPokerChip > 0) {
+                wDrawPokerChipAmount = InputPokerChip;
+            }
+
+            InputPokerChip = InputNNChip = InputCashChip = InputCash = InputChip = InputIOU = InputHoldStore = InputHoldComm = InputHoldMAXIOU = 0;
         }
 
         private void OnReturnChipCommand(object pObject) {

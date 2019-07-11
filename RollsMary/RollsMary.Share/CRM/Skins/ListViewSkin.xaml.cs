@@ -61,7 +61,7 @@ namespace RollsMary.Share.CRM.Skins {
         public static readonly DependencyProperty RaiseMouseWheelEventProperty = DependencyProperty.RegisterAttached("RaiseMouseWheelEvent", typeof(bool), typeof(ListViewSkin), new FrameworkPropertyMetadata(false, (sender, e) => {
             var _lv = sender as ItemsControl;
 
-            if (_lv != null) {
+             if (_lv != null) {
                 if (_lv.IsLoaded) {
                     SetLVPreviewMouseWheelEvent(_lv, (bool)e.NewValue);
                 } else {

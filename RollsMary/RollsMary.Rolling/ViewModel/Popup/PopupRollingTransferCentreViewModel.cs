@@ -57,10 +57,20 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
                     //取得轉碼總數
-                    if (ParamIn.bData != null) {
+                    if (ParamIn.bData != null && ParamIn.bData is RollingCentreChipIModel) {
                         var _rt = __repository.GetRollingSummaryByTranNo(new GetRollingSummaryByTranNoRt {
                             pTranNo = ((RollingCentreChipIModel)ParamIn.bData).wRollTranNo,
                             pBatchGuid = ((RollingCentreChipIModel)ParamIn.bData).wBatchGuid
+                        });
+                        if (_rt.msg == "OK") {
+                            _GetRollingSummaryByTranNoResult = _rt.mRollingSummary;
+                        } else {
+                            ShowMessage(DialogType.Error, _rt.msg);
+                        }
+                    }else if (ParamIn.bData != null && ParamIn.bData is RollingCentrePokerModel) {
+                        var _rt = __repository.GetRollingSummaryByTranNo(new GetRollingSummaryByTranNoRt {
+                            pTranNo = ((RollingCentrePokerModel)ParamIn.bData).wRollTranNo,
+                            pBatchGuid = ((RollingCentrePokerModel)ParamIn.bData).wBatchGuid
                         });
                         if (_rt.msg == "OK") {
                             _GetRollingSummaryByTranNoResult = _rt.mRollingSummary;
@@ -263,6 +273,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     case "CASHTRANSFERDTL":
                     case "TELEBETAGENTWALLETCASHOUT":
                     case "POPROLLINGCHIPI":
+                    case "POPROLLINGPOKER":
                     case "POPROLLINGICR":
                     case "POPROLLINGEXCHANGE":
                     case "ROLLCENTERDTL":

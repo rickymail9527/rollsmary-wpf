@@ -67,6 +67,14 @@ namespace RollsMary.Wcf.Interfaces {
 
         GetCustWinLossTranListRp GetCustWinLossTranList(GetCustWinLossTranListRt pRt);
 
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCustWinLossTranList")]
+
+        GetPokerCustWinLossTranListRp GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranList_MDD")]
@@ -308,6 +316,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEliteCustInfo")]
         GetEliteCustInfoRp GetEliteCustInfo(GetEliteCustInfoRt pRt);
+
 
         //[OperationInspectorBehavior][OperationContract]
         //[WebInvoke(Method = "POST", UriTemplate = "/CreateAgent")]
@@ -586,6 +595,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../SetAgentJunket")]
         ResponseModels.SetBaseRp SetAgentJunket(SetAgentJunketRt pRt);
+
 
         [OperationInspectorBehavior]
         [OperationContract]

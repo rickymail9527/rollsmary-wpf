@@ -51,7 +51,9 @@ AS
             bf.wTicketId,
             wRoute = IIF(r.RowID IS NULL, N'', CONCAT(r.wRouteFrom, IIF(r.wIsTwoWay = 'Y', '<->', '->'), r.wRouteTo)),
             wUpdByCName = CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END,
-            wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END
+            wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END,
+            bf.wURLType  ,
+            bf.wURLAddress  
         FROM dbo.eBookingFerry AS bf
         INNER JOIN dbo.eBooking AS eb ON eb.RowID = bf.wBookingRid
         INNER JOIN RollsMary.dbo.mAgent AS daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn

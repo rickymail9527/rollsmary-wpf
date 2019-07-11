@@ -502,6 +502,7 @@ namespace CRM.Booking.ViewModel {
                         IsVisPaymentMethod_GC = Visibility.Visible;
                         IsVisPaymentMethod_DC = Visibility.Collapsed;
                         break;
+                    case "DA":
                     case "DC":
                         IsVisPaymentMethod_DC = Visibility.Visible;
                         IsVisPaymentMethod_GC = Visibility.Collapsed;

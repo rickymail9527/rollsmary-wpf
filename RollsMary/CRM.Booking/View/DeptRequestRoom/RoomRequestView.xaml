@@ -2090,6 +2090,19 @@
                                                                                     </i:Interaction.Behaviors>
                                                                                     <i:CallMethodAction MethodName="OpenBookingHotel" Parameter="{Binding}" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
                                                                                 </i:EventTrigger>
+                                                                                <ei:DataTrigger Binding="{Binding ShowSunTripBookingHotelView}" Value="True">
+                                                                                    <ei:ChangePropertyAction TargetObject="{Binding}" PropertyName="ShowSunTripBookingHotelView" Value="False" />
+                                                                                    <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                                                                        <crm_util:CallMethodAction.Parameter>
+                                                                                            <i:ParameterCollection>
+                                                                                                <i:Parameter Key="parent" Value="{Binding Source={StaticResource RootGridProxy}, Path=Value}" />
+                                                                                                <i:Parameter Key="childrenType" Value="{x:Type local:SunTripBookingHotelView}" />
+                                                                                                <i:Parameter Key="parameter1" Value="{Binding Source={StaticResource RespDataContextProxy}, Path=Value.SaveDeptRespRoom}" />
+                                                                                                <i:Parameter Key="parameter2" Value="{Binding}" />
+                                                                                            </i:ParameterCollection>
+                                                                                        </crm_util:CallMethodAction.Parameter>
+                                                                                    </crm_util:CallMethodAction>
+                                                                                </ei:DataTrigger>
                                                                             </i:Interaction.Triggers>
                                                                         </Button>
                                                                         <!--  編輯  -->
@@ -2371,7 +2384,7 @@
                             </GridViewColumn>
                             <!--  重視程度  -->
                             <GridViewColumn Width="26">
-                                <GridViewColumnHeader IsHitTestVisible="False" />
+                                <GridViewColumnHeader Width="10" skin:GridViewHeader.CanResizeColumn="False" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" SortBehavior.SortMethod="Manual" SortBehavior.SortProperty="ImportantLevel" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock

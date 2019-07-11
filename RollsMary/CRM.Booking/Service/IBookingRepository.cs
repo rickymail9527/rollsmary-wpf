@@ -362,6 +362,10 @@ namespace CRM.Booking.Service {
         GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt);
 
         GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt);
+
+        GetDeptRoomOptionsRp GetDeptRoomOptions(GetDeptRoomOptionsRt pRt);
+
+        GetBookingHotelOfSunTripRp GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt);
         #endregion
 
         #region Cash Transfer

@@ -10,7 +10,6 @@ using RollsMary.Base.IVRService;
 using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper;
 using RollsMary.Share.IM.Helper;
 using RollsMary.Share.IM.Service;
@@ -518,6 +517,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             } else if (this.LoginDept == "CS_ROOM" && _roomRequest.RowId > 0 && _roomRequest.RequestStatus != "NEW" && _roomRequest.FollowedStaffRid.GetValueOrDefault(0) <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtFollowStaffTitle));
                 return false;
+            } else if (_roomRequest.RowId <= 0 && _roomRequest.CheckInDate < DateTime.Today) {
+                ShowMessage(DialogType.Caution, Lang.txtCheckInDateLessThanTodayError);
+                return false;
+            } else if (_roomRequest.RowId > 0 && (_roomRequest.RequestStatus == "NEW" || _roomRequest.RequestStatus == "P") && _roomRequest.CheckInDate < DateTime.Today) {
+                if (MessageBox.Show(Lang.txtCheckInDateLessThanTodayTips, string.Empty, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                    return false;
+                }
             }
 
             return base.Before_SaveCommand();
@@ -1269,7 +1275,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 () => Parallel.Invoke(
                         () => _hotelLst = this.__isInitial ? Helper.OptionLst.HotelLst.Get(null, false) : null,
                         () => _hotelRoomLst = this.__isInitial ? HotelRoomLst.Get() : null, // 初始化獲取一次所有房間類型名稱
-                        () => _agentIdentityLst = this.__isInitial ? AgentIdentityDtlLst.Options : null,
+                        () => _agentIdentityLst = this.__isInitial ? this.LoadAgentIdentity() : null,
                         () => _deptLst = this.__isInitial ? this.LoadDeptData() : null,
                         () => _eventLst = this.__isInitial ? this.LoadEventData() : null,
                         () => _lstRp = this.LoadDeptRequestRoom(this.PageVM.PageNum, this.PageVM.PageSize, filters, sortRule),
@@ -1330,6 +1336,22 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     filter.ItemLst = list;
                 }
             }
+        }
+
+        private List<Option> LoadAgentIdentity() {
+            var _lst = new List<Option> { new Option() { Key = string.Empty, Title = string.Empty, wDescr = "#b9a46d" } };
+
+            var _rt = new GetDeptRoomOptionsRt {
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = __repositoty.GetDeptRoomOptions(_rt);
+            if (_rp?.msg == "OK" && _rp.Options?.AccountTypeLst?.Length > 0) {
+                _lst.AddRange(_rp.Options.AccountTypeLst.Select(item => new Option { Key = item.wCode, Title = item.wTitle, wDescr = item.wBackground }));
+            }
+
+            return _lst;
         }
 
         private void LoadAgentIdentityDataCallback(IEnumerable<Option> agentIdentityLst, bool shouldUpdateLst = false) {

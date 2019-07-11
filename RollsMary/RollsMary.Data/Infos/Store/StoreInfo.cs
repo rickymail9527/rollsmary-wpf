@@ -5,7 +5,6 @@ using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.StoreContext;
 using RollsMary.Data.RequestModels.Store;
 using RollsMary.Share;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -1208,6 +1207,36 @@ namespace RollsMary.Data.Infos.Store {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("CheckAgentIsCreateQualified", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetBPlayTranDtl_StoreResult> GetBPlayTranDtl_Store(GetBPlayTranDtl_StoreRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtl_StoreResult> _rtnList = null;
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+
+                    _rtnList = _dc.GetBPlayTranDtl_Store(
+                        pRt.pRowID,
+                        pRt.pAgentCodeIn,
+                        pRt.pBPlayTranRefNo,
+                        pRt.pStartDate,
+                        pRt.pEndDate,
+                        pRt.pSettleDate,
+                        pRt.pStatusBPlay,
+                        pRt.pGameSite,
+                        pRt.pRollTranYearMth,
+                        pRt.pLineGrp,
+                        pRt.pCageCodeIn,
+                        pRt.bPageSize,
+                        pRt.bPageNum
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

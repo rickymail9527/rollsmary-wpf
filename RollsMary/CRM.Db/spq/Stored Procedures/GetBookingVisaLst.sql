@@ -36,51 +36,40 @@ AS
             @vTicketCollectionCdCount AS INT ,
             @vBookingStatusCount AS INT;
 
-        DECLARE @vData_DebitCounterRid AS TABLE ( SelectionItem BIGINT );
+        DECLARE @vData_DebitCounterRid AS TABLE ( SelectionItem BIGINT PRIMARY KEY );
 
-        DECLARE @vData_TicketCollectionCd AS TABLE ( SelectionItem BIGINT );
+        DECLARE @vData_TicketCollectionCd AS TABLE ( SelectionItem BIGINT PRIMARY KEY );
 
-        DECLARE @vData_BookingStatus AS TABLE
-            (
-              SelectionItem VARCHAR(5)
-            );
+        DECLARE @vData_BookingStatus AS TABLE ( SelectionItem VARCHAR(5) PRIMARY KEY );
 
         IF CAST(@pDebitCounterRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
-            BEGIN
-                INSERT  INTO @vData_DebitCounterRid
-                        ( SelectionItem
-                        )
-                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
-                        FROM    @pDebitCounterRidXML.nodes('/DataSet/Record') AS T ( tmp );
-            END;
+        BEGIN
+            INSERT  INTO @vData_DebitCounterRid ( SelectionItem )
+            SELECT  DISTINCT T.tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+            FROM    @pDebitCounterRidXML.nodes('/DataSet/Record') AS T ( tmp )
+            WHERE   T.tmp.value('@SelectionItem', 'BIGINT') > 0;
+        END;
 
         IF CAST(@pTicketCollectionCdXML AS NVARCHAR(MAX)) != N'<DataSet/>'
-            BEGIN
-                INSERT  INTO @vData_TicketCollectionCd
-                        ( SelectionItem
-                        )
-                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
-                        FROM    @pTicketCollectionCdXML.nodes('/DataSet/Record') AS T ( tmp );
-            END;
+        BEGIN
+            INSERT  INTO @vData_TicketCollectionCd ( SelectionItem )
+            SELECT  DISTINCT tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+            FROM    @pTicketCollectionCdXML.nodes('/DataSet/Record') AS T ( tmp )
+            WHERE T.tmp.value('@SelectionItem', 'BIGINT') > 0;
+        END;
 
         IF CAST(@pBookingStatusXML AS NVARCHAR(MAX)) != N'<DataSet/>'
-            BEGIN
-                INSERT  INTO @vData_BookingStatus
-                        ( SelectionItem
-                        )
-                        SELECT  tmp.value('@SelectionItem', 'VARCHAR(5)') AS SelectionItem
-                        FROM    @pBookingStatusXML.nodes('/DataSet/Record') AS T ( tmp );
-            END;
+        BEGIN
+            INSERT  INTO @vData_BookingStatus ( SelectionItem )
+            SELECT  tmp.value('@SelectionItem', 'VARCHAR(5)') AS SelectionItem
+            FROM    @pBookingStatusXML.nodes('/DataSet/Record') AS T ( tmp )
+            WHERE   NULLIF(T.tmp.value('@SelectionItem', 'VARCHAR(5)'), '') IS NOT NULL;
+        END;
 
-        SET @vDebitCounterRidCount = ( SELECT   COUNT(1)
-                                       FROM     @vData_DebitCounterRid
-                                     );
-        SET @vTicketCollectionCdCount = ( SELECT    COUNT(1)
-                                          FROM      @vData_TicketCollectionCd
-                                        );
-        SET @vBookingStatusCount = ( SELECT COUNT(1)
-                                     FROM   @vData_BookingStatus
-                                   );
+        SET @vDebitCounterRidCount = ( SELECT   COUNT(1) FROM     @vData_DebitCounterRid );
+        SET @vTicketCollectionCdCount = ( SELECT    COUNT(1) FROM      @vData_TicketCollectionCd );
+        SET @vBookingStatusCount = ( SELECT COUNT(1) FROM   @vData_BookingStatus );
+
         SET @pRefNo = ISNULL(@pRefNo, '');
         SET @pFromDebitDt = ISNULL(@pFromDebitDt, '0001-01-01');
         SET @pToDebitDt = ISNULL(@pToDebitDt, '9999-12-31');  
@@ -268,5 +257,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS                        
-	FETCH NEXT @pPageSize ROWS ONLY;                        
+					FETCH NEXT @pPageSize ROWS ONLY
+			OPTION  ( RECOMPILE );
     END;

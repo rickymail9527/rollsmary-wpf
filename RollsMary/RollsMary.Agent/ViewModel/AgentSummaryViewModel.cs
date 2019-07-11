@@ -139,6 +139,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private ObservableCollection<GetAgentRemarkHisForAgentSummayResult> __agentRemarkHisForAgentSummayDataList = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>();
         private ObservableCollection<GetCustWinLossTranListResult> __custWinLossTranDataList = new ObservableCollection<GetCustWinLossTranListResult>();
+        private ObservableCollection<GetPokerCustWinLossTranListResult> __PokerCustWinLossTranDataList = new ObservableCollection<GetPokerCustWinLossTranListResult>();
         private ObservableCollection<GetAgentCardInfoResult> __agentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>();
         private ObservableCollection<GetRemittanceTranListResult> __remittanceTranList = new ObservableCollection<GetRemittanceTranListResult>();
         private ObservableCollection<GetRemittanceLabelResult> __remittanceLabelList = new ObservableCollection<GetRemittanceLabelResult>();
@@ -295,6 +296,7 @@ namespace RollsMary.Agent.ViewModel {
             AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
             AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
             EditMDAgentCommand = new RelayCommand(OnEditMDAgent);
+            EditAgentSMSTypeCommand = new RelayCommand(EditAgentSMSType);
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
@@ -364,6 +366,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand EditMDAgentCommand { get; private set; }
 
+        public RelayCommand EditAgentSMSTypeCommand { get; private set; }
 
         private ICommand __RemarkHisListCommand;
 
@@ -1393,6 +1396,13 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => IsLastestWinLossBusy, ref __IsLastestWinLossBusy, value); }
         }
 
+        private bool __IsPokerLastestWinLossBusy;
+
+        public bool IsPokerLastestWinLossBusy {
+            get { return __IsPokerLastestWinLossBusy; }
+            set { Set(() => IsPokerLastestWinLossBusy, ref __IsPokerLastestWinLossBusy, value); }
+        }
+
         private bool __IsCreditControlBusy;
 
         public bool IsCreditControlBusy {
@@ -1735,6 +1745,14 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        //<!--Poker最近輸贏數 PokerLastestWinLoss-->
+        public ObservableCollection<GetPokerCustWinLossTranListResult> PokerCustWinLossTranDataList {
+            get { return __PokerCustWinLossTranDataList; }
+            private set {
+                Set(() => PokerCustWinLossTranDataList, ref __PokerCustWinLossTranDataList, value);
+            }
+        }
+
         private UcPagerViewModel _LastWinLoss_UcPagerVM;
 
         public UcPagerViewModel LastWinLoss_UcPagerVM {
@@ -1744,6 +1762,20 @@ namespace RollsMary.Agent.ViewModel {
                     _LastWinLoss_UcPagerVM.PropertyChanged += _LastWinLoss_UcPagerVM_PropertyChanged;
                 }
                 return _LastWinLoss_UcPagerVM;
+            }
+        }
+
+
+
+        private UcPagerViewModel _PokerLastWinLoss_UcPagerVM;
+
+        public UcPagerViewModel PokerLastWinLoss_UcPagerVM {
+            get {
+                if (_PokerLastWinLoss_UcPagerVM == null) {
+                    _PokerLastWinLoss_UcPagerVM = new UcPagerViewModel();
+                    _PokerLastWinLoss_UcPagerVM.PropertyChanged += _PokerLastWinLoss_UcPagerVM_PropertyChanged;
+                }
+                return _PokerLastWinLoss_UcPagerVM;
             }
         }
 
@@ -2015,8 +2047,25 @@ namespace RollsMary.Agent.ViewModel {
         private string __custWinLossPlayType = "";
         public string CustWinLossPlayType { get { return __custWinLossPlayType; } set { __custWinLossPlayType = value; /*Load_CustWinLossTran();*/ _LastWinLoss_UcPagerVM.PageNum = 1; } }
 
+
+        private string __PokercustWinLossPeriodType = "";
+        public string PokerCustWinLossPeriodType { get { return __PokercustWinLossPeriodType; } set { __PokercustWinLossPeriodType = value; /*Load_CustWinLossTran();*/ _PokerLastWinLoss_UcPagerVM.PageNum = 1; } }
+
+        private string __PokerCustWinLossChipType = "";
+        public string PokerCustWinLossChipType { get { return __PokerCustWinLossChipType; } set { __PokerCustWinLossChipType = value; /*Load_CustWinLossTran();*/ _PokerLastWinLoss_UcPagerVM.PageNum = 1; } }
+
+        private string __PokercustWinLossPlayType = "";
+        public string PokerCustWinLossPlayType { get { return __PokercustWinLossPlayType; } set { __PokercustWinLossPlayType = value; /*Load_CustWinLossTran();*/ _PokerLastWinLoss_UcPagerVM.PageNum = 1; } }
+
         private string __wTotalWinLoss;
         public string wTotalWinLoss { get { return __wTotalWinLoss; } set { Set(() => wTotalWinLoss, ref __wTotalWinLoss, value); } }
+
+        private string __wPokerTotalWinLoss;
+        public string wPokerTotalWinLoss { get { return __wPokerTotalWinLoss; } set { Set(() => wPokerTotalWinLoss, ref __wPokerTotalWinLoss, value); } }
+
+
+
+
 
         private int __creditAmtFirstWidth = 100;
         public int CreditAmtFirstWidth { get { return __creditAmtFirstWidth; } set { Set(() => CreditAmtFirstWidth, ref __creditAmtFirstWidth, value); } }
@@ -2518,7 +2567,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         if (AgentSummaryData.wType == "AGENT") {
                             VisVIPPersonButton = Visibility.Visible;
-                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisRollingCentre = Visibility.Visible;
+                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisRollingCentre = VisEditAgentSMSType = Visibility.Visible;
                             VisAuthentication = Visibility.Visible;
                             //wDisplay = "N";
 
@@ -2882,6 +2931,47 @@ namespace RollsMary.Agent.ViewModel {
                 wTotalWinLoss = Func.GetValueByBase(CustWinLossTranDataList.Sum(e => e.wWinLossHKD) ?? 0).ToString(ConstantString.STR_AMT_FORMAT) + Lang.global_txtTenk;
             } finally {
                 IsLastestWinLossBusy = false;
+            }
+        }
+
+        private async void Load_PokerCustWinLossTran() {
+            try {
+                if (AgentSummaryData == null)
+                    return;
+
+                DateTime? _startDate = DateTime.Today;
+                if (PokerCustWinLossPeriodType == "ALL") {
+                    _startDate = null;
+                } else if (PokerCustWinLossPeriodType == "WEEK" || string.IsNullOrEmpty(PokerCustWinLossPeriodType)) {
+                    _startDate = DateTime.Today.AddDays(-7).Date;
+                } else if (PokerCustWinLossPeriodType == "MONTH") {
+                    _startDate = DateTime.Today.AddMonths(-1).Date;
+                } else if (PokerCustWinLossPeriodType == "YEAR") {
+                    _startDate = DateTime.Today.AddYears(-1).Date;
+                } else {
+                    _startDate = null;
+                }
+                IsPokerLastestWinLossBusy = true;
+                GetPokerCustWinLossTranListRp _custWinLossTranRp = await __repository.GetPokerCustWinLossTranList(new GetPokerCustWinLossTranListRt() {
+                    pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                    pStartDate = _startDate,
+                    pEndDate = null,
+                    pLineGrp = Share.Global.LoginInfo.wLineGrp,
+                    bSort = _PokerLastWinLoss_UcPagerVM.SortParam,
+                    bPageNum = _PokerLastWinLoss_UcPagerVM.PageNum,
+                    bPageSize = _PokerLastWinLoss_UcPagerVM.PageSize
+                });
+
+                if (_custWinLossTranRp != null && _custWinLossTranRp.wLst != null && _custWinLossTranRp.wLst.Count() > 0) {
+                    _PokerLastWinLoss_UcPagerVM.RecordCount = _custWinLossTranRp.wLst.Select(s => s.wCnt).FirstOrDefault() ?? 0;
+                } else {
+                    _PokerLastWinLoss_UcPagerVM.RecordCount = 0;
+                }
+
+                PokerCustWinLossTranDataList = new ObservableCollection<GetPokerCustWinLossTranListResult>(_custWinLossTranRp.wLst);
+                wPokerTotalWinLoss = Func.GetValueByBase(PokerCustWinLossTranDataList.Sum(e => e.WinLossAmt) ?? 0).ToString(ConstantString.STR_AMT_FORMAT) + Lang.global_txtTenk;
+            } finally {
+                IsPokerLastestWinLossBusy = false;
             }
         }
 
@@ -3334,7 +3424,7 @@ namespace RollsMary.Agent.ViewModel {
                         // U IOU =========================================================
                         var _Uiouline = from a1 in _CreditDtl.wLst
                                         join a2 in _CreditAgentLv_data on a1.wAgentCodeIn equals a2.wAgentCodeIn
-                                        where a1.wIsNormalM == "Y" && a1.wIsFreeze == "N" && a1.wIOUType == "IOU" && new string[] { "IO","CIO" }.Contains(a1.wTranType)
+                                        where a1.wIsNormalM == "Y" && a1.wIsFreeze == "N" && a1.wIOUType == "IOU" && new string[] { "IO", "CIO" }.Contains(a1.wTranType)
                                         select new { a1.wAgentCodeIn, a1.wExpriedDay, a1.wOutstanding };
 
                         var _Uiou = _Uiouline.Where(q => q.wAgentCodeIn == _wAgentCodeIn).Select(s => new { s.wExpriedDay, s.wOutstanding });
@@ -4599,6 +4689,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "CREDITSTATUS":
                 case "CREDITCONTROL":
                 case "LASTESTWINLOSS":
+                case "POKERLASTESTWINLOSS":
                 case "MEMBERCARD":
                 case "ROLLINGAMT":
                 case "AGENTDOC":
@@ -4611,10 +4702,7 @@ namespace RollsMary.Agent.ViewModel {
 
                     Show_Detail(pFunctionCd);
                     break;
-
                 case "AGENT_SUMMARY":
-
-
 
                     if (pParam is AgentSummaryDetailLstModel) {
                         __Authorized = Authorized;
@@ -4710,6 +4798,10 @@ namespace RollsMary.Agent.ViewModel {
                     CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
                     break;
 
+                case ViewModelCode.AGENTSMSMESSAGE:
+                    CreatePage("RollsMary.Agent.dll", "RollsMary.Agent.View.AgentSMSMessageView", ViewModelCode.AGENTSMSMESSAGE, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bRowID = AgentSummaryData.RowID });
+                    break;
+
                 case ViewModelCode.POPUPAGENTACCOUNTTYPEDTL:
                     CreatePopup(typeof(View.Popup.PopupAgentAccountTypeDtlView), "", new ModelBase() {
                         bRowID = AgentSummaryData.RowID,
@@ -4742,6 +4834,7 @@ namespace RollsMary.Agent.ViewModel {
             IsShowCreditStatusDtl = false;
             IsShowCreditControlDtl = false;
             IsShowLastestWinLossDtl = false;
+            IsShowPokerLastestWinLossDtl = false;
             IsShowMemberCardDtl = false;
             IsShowRollingAmtDtl = false;
             IsShowAgentDocDtl = false;
@@ -4793,6 +4886,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnEditMDAgent() {
             Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, "MDAGENTINFODTL");
+
+        }
+
+        private void EditAgentSMSType() {
+            Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE, bRowID = 0 }, "AGENTSMSMESSAGE");
 
         }
         private async void OnReladData(MessengerAction pMessage) {
@@ -4866,6 +4964,12 @@ namespace RollsMary.Agent.ViewModel {
 
         public bool IsShowLastestWinLoss { get { return __IsShowLastestWinLoss; } set { Set(() => IsShowLastestWinLoss, ref __IsShowLastestWinLoss, value); } }
         public bool IsShowLastestWinLossDtl { get { return __IsShowLastestWinLossDtl; } set { Set(() => IsShowLastestWinLossDtl, ref __IsShowLastestWinLossDtl, value); } }
+
+
+        private bool __IsShowPokerLastestWinLoss = false;
+        private bool __IsShowPokerLastestWinLossDtl = false;
+        public bool IsShowPokerLastestWinLoss { get { return __IsShowPokerLastestWinLoss; } set { Set(() => IsShowPokerLastestWinLoss, ref __IsShowPokerLastestWinLoss, value); } }
+        public bool IsShowPokerLastestWinLossDtl { get { return __IsShowPokerLastestWinLossDtl; } set { Set(() => IsShowPokerLastestWinLossDtl, ref __IsShowPokerLastestWinLossDtl, value); } }
 
         private bool __IsShowMemberCard = false;
         private bool __IsShowMemberCardDtl = false;
@@ -5029,6 +5133,10 @@ namespace RollsMary.Agent.ViewModel {
         private Visibility _VisRollingCentre = Visibility.Collapsed;
         public Visibility VisRollingCentre { get { return _VisRollingCentre; } set { Set(() => VisRollingCentre, ref _VisRollingCentre, value); } }
 
+        private Visibility _VisEditAgentSMSType = Visibility.Collapsed;
+        public Visibility VisEditAgentSMSType { get { return _VisEditAgentSMSType; } set { Set(() => VisEditAgentSMSType, ref _VisEditAgentSMSType, value); } }
+
+
         #endregion Button Visibilty
 
         #region Function
@@ -5057,6 +5165,7 @@ namespace RollsMary.Agent.ViewModel {
             IsShowCreditStatus = Check_RoleFunction("VIEW", "CREDITSTATUS");
             IsShowCreditControl = Check_RoleFunction("VIEW", "CREDITCONTROL");
             IsShowLastestWinLoss = Check_RoleFunction("VIEW", "LASTESTWINLOSS");
+            IsShowPokerLastestWinLoss = Check_RoleFunction("VIEW", "POKERLASTESTWINLOSS");
             IsShowMemberCard = Check_RoleFunction("VIEW", "MEMBERCARD");
             IsShowRollingAmt = Check_RoleFunction("VIEW", "ROLLINGAMT");
             IsShowAgentDoc = Check_RoleFunction("VIEW", "AGENTDOC");
@@ -5136,7 +5245,13 @@ namespace RollsMary.Agent.ViewModel {
                     }
                     IsShowLastestWinLossDtl = !IsShowLastestWinLossDtl;
                     break;
-
+                case "POKERLASTESTWINLOSS":
+                    if (!IsShowPokerLastestWinLossDtl) {
+                        //Load_CustWinLossTran();
+                        _PokerLastWinLoss_UcPagerVM.PageNum = 1;
+                    }
+                    IsShowPokerLastestWinLossDtl = !IsShowPokerLastestWinLossDtl;
+                    break;
                 case "MEMBERCARD":
                     if (!IsShowMemberCardDtl) {
                         //Load_AgentCard();
@@ -8708,7 +8823,7 @@ namespace RollsMary.Agent.ViewModel {
                         pDataSet = data.Cast<object>().ToList(),
                         pTitle = GetCurrencySummary(data)
                     });
-                           
+
                     break;
 
                 case "Dev_PopCS_CI_POKER_IOUNotExpired_p":
@@ -8809,7 +8924,7 @@ namespace RollsMary.Agent.ViewModel {
                         pDataSet = data.Cast<object>().ToList(),
                         pTitle = GetCurrencySummary(data)
                     });
-        
+
                     break;
 
                 case "Dev_PopCS_CI_POKER_IOUExpired_p":
@@ -8909,7 +9024,7 @@ namespace RollsMary.Agent.ViewModel {
                         pDataSet = data.Cast<object>().ToList(),
                         pTitle = GetCurrencySummary(data)
                     });
-            
+
                     break;
 
                 case "Dev_PopCS_CI_POKER_IOU_p":
@@ -9760,6 +9875,18 @@ namespace RollsMary.Agent.ViewModel {
                     break;
             }
         }
+        private void _PokerLastWinLoss_UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    Load_PokerCustWinLossTran();
+                    break;
+            }
+        }
+
+
+
 
         //會員卡翻頁
         private void _AgentCard_UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

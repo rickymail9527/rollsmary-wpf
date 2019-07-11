@@ -18,6 +18,15 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetCheckActionAuthority")]
         GetCheckActionAuthorityRp GetCheckActionAuthority(GetCheckActionAuthorityRt pRt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetExpTranCard_ByRowId")]
+        GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(GetByRowIdRt_Base pRt);
+
+
+
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSettlePeriodList")]
@@ -738,7 +747,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamAnalysis")]
         GetMDTeamAnalysisRp GetMDTeamAnalysis(GetMDTeamAnalysisRt pRt);
 
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSHistoryBySMSType")]
+        GetSMSHistoryBySMSTypeRp GetSMSHistoryBySMSType(GetSMSHistoryBySMSTypeRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -812,8 +824,18 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSTemplateByTemplatePrefix")]
+        GetSMSTemplateByTemplatePrefixRp GetSMSTemplateByTemplatePrefix(GetSMSTemplateByTemplatePrefixRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetIOUDial")]
         SetIOUDialRp SetIOUDial(SetIOUDialRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSLang_ByAgentCodeIn")]
+        GetSMSLang_ByAgentCodeInRp GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -850,10 +872,26 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPreviewPrintOutInfo")]
         GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt rt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthTelByAgentCodeIn")]
+
+        GetAgentAuthTelByAgentCodeInRp GetAgentAuthTelByAgentCodeIn(GetAgentAuthTelByAgentCodeInRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTransferAllTran_Print")]
         GetTransferAllTran_PrintRp GetTransferAllTran_Print(GetByGUIDRt pRt);
+
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCard")]
+        GetAgentCardRp GetAgentCard(GetAgentCardRt pRt);
+
 
         #region "SUNERP"
         [OperationInspectorBehavior]

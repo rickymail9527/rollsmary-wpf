@@ -683,6 +683,14 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 埸面接觸報表(RIOUPENASETTLERPT)
+                // 埸面接觸報表
+                case "RPITCONTACTRPT":
+                    _rpt = new ExRptPitContact(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
+                    break;
+                #endregion
+
                 #region 現金確認資料報表(RIOUPENASETTLERPT)
                 // 現金確認資料報表
                 case "RPLACENOTIFYRPT":
@@ -1520,6 +1528,12 @@ namespace RollsMary.Data.Infos {
                 #region VIP見客管理報表
                 case "VIPROllTRANINTOUCHMANAGEMENTRPT":
                     _rpt = new ExRptRollTranInTouchManagement(__valCollect);
+                    break;
+                #endregion
+
+                #region 玩家出碼及上下數報表
+                case "POKERAGENTROLLANDWINLOSSRPT":
+                    _rpt = new ExRptPokerAgentRollAndWinLoss(__valCollect);
                     break;
                 #endregion
 

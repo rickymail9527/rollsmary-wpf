@@ -1819,6 +1819,28 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetDeptRoomOptionsRp GetDeptRoomOptions(GetDeptRoomOptionsRt pRt) {
+            var _rp = new GetDeptRoomOptionsRp();
+            var _msg = string.Empty;
+
+            var _result = this.Invoke(_info => _info.GetDeptRoomOptions(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.Options = _result;
+
+            return _rp;
+        }
+
+        public GetBookingHotelOfSunTripRp GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt) {
+            var _rp = new GetBookingHotelOfSunTripRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetBookingHotelOfSunTrip(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
+
+            return _rp;
+        }
         #endregion
 
         #region Cash Transfer

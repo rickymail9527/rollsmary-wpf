@@ -16,6 +16,10 @@ AS
 
 		DECLARE @vNow	DATETIME2 = dbo.fnUTC8Now();
 	  
+      SET @pStatus = NULLIF(@pStatus, '');
+      SET @pPersonRid = IIF(@pPersonRid <= 0, NULL, @pPersonRid);
+      SET @pPassengerRid = IIF(@pPassengerRid <= 0, NULL, @pPassengerRid);
+
 	  WITH cteIsSelected AS (
 		SELECT wPersonTravelDocRid
 		FROM dbo.ePassengerTravelDocDetail
@@ -27,7 +31,7 @@ AS
             mpt.RowID ,
             mpt.wPersonRID ,
             mpt.wRefRID ,
-            edoc.wFileData ,
+            edoc.wFileData , -- 此列影響性能（文件）
             edoc.wDocExt ,
             edoc.wFileDataStreamID ,
             mp.wAgentCodeIn ,
@@ -63,7 +67,7 @@ AS
 		LEFT JOIN [CRM_Doc].[dbo].eDocument edoc ON edoc.wRefRID = mpt.RowID AND edoc.wStatus='A'
 		LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mpt.wUpdBy
 		LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mpt.wCrtBy
-        WHERE (ISNULL(@pStatus, '') = '' OR @pStatus = mpt.wStatus) AND (ISNULL(@pPersonRid, '') = '' OR @pPersonRid = mp.RowID)
+        WHERE (@pStatus IS NULL OR @pStatus = mpt.wStatus) AND (@pPersonRid IS NULL OR @pPersonRid = mp.RowID)
         ORDER BY mpt.wUpdDt DESC
 		OPTION (RECOMPILE);
     END;

@@ -27,6 +27,9 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public string pCurrCode { get; set; }
 
+        [DataMember]
+        public string pTableCodeIn { get; set; }
+
 
     }
 }

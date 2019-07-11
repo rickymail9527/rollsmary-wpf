@@ -728,6 +728,18 @@ namespace RollsMary.Others.Service {
         }
 
 
+        public GetRemittanceTranExchangeRp GetRemittanceTranExchange(GetRemittanceTranExchangeRt pRt) {
+            GetRemittanceTranExchangeRp _rtn = new GetRemittanceTranExchangeRp();
+            using (var _client = CreateClient()) {
+                try {
+
+                    _rtn = _client.GetRemittanceTranExchange(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
     }
 }

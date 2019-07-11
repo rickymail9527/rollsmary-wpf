@@ -36,10 +36,26 @@ AS
                 *
         INTO    #sDataSet_SetAdvice
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-		WITH (
+        WITH (
 				-- PRINT [dbo].[fnGetAllFieldNameInTable]('eAdvice', '', 'Y', '', '', '')
-			RowID BIGINT, wAim NVARCHAR(200), wDate DATE, wAgentCodeIn VARCHAR(14), wReceivedBy BIGINT, wReceivedDeptCd VARCHAR(30), wType VARCHAR(30), wSubType VARCHAR(30), wIsHighPriority CHAR(1), wAdviceStatus VARCHAR(20), wContent NVARCHAR(2000), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT,wRefNo VARCHAR(30)
-		);
+            RowID BIGINT, 
+            wAim NVARCHAR(200), 
+            wDate DATE, 
+            wAgentCodeIn VARCHAR(14), 
+            wReceivedBy BIGINT, 
+            wReceivedDeptCd VARCHAR(30), 
+            wType VARCHAR(30), 
+            wSubType VARCHAR(30), 
+            wIsHighPriority CHAR(1), 
+            wAdviceStatus VARCHAR(20), 
+            wContent NVARCHAR(2000), 
+            wStatus CHAR(1), 
+            wCrtDt DATETIME2, 
+            wCrtBy BIGINT, 
+            wUpdDt DATETIME2, 
+            wUpdBy BIGINT,
+            wRefNo VARCHAR(30)
+        );
 	    
         BEGIN TRY		    
             IF @sBeginTranCount = 0
@@ -89,7 +105,8 @@ AS
                               wCrtBy ,
                               wUpdDt ,
                               wUpdBy ,
-                              wRefNo
+                              wRefNo ,
+                              wDealDt
 							)
                             SELECT
 								-- PRINT [dbo].[fnGetAllFieldNameInTable]('eAdvice', '', 'N', '', 'Y', 's')
@@ -109,7 +126,8 @@ AS
                                     wCrtBy = s.wUpdBy ,
                                     wUpdDt = dbo.fnUTC8Now() ,
                                     wUpdBy = s.wUpdBy,
-                                    wRefNo=s.wRefNo
+                                    wRefNo=s.wRefNo,
+                                    wDealDt = dbo.fnUTC8Now()
                             FROM    #sDataSet_SetAdvice s;
                 END;
             ELSE
@@ -132,7 +150,8 @@ AS
                                 --wCrtBy = tmp.wCrtBy ,
                                 wUpdDt = dbo.fnUTC8Now() ,
                                 wUpdBy = tmp.wUpdBy,
-                                wRefNo=tmp.wRefNo
+                                wRefNo=tmp.wRefNo,
+                                wDealDt = IIF(d.wAdviceStatus = tmp.wAdviceStatus, d.wDealDt, dbo.fnUTC8Now()) -- 處理狀態沒有發生改變，處理日期不修改
                         FROM    dbo.eAdvice AS d
                                 INNER JOIN #sDataSet_SetAdvice tmp ON d.RowID = tmp.RowID
                         WHERE   d.RowID = tmp.RowID;
@@ -141,12 +160,25 @@ AS
                     IF @pActionType = 'D'
                         BEGIN						
                             UPDATE  d
-                            SET     wStatus = 'T'
+                            SET     wStatus = 'T',
+                                    wDealDt = dbo.fnUTC8Now()
                             FROM    dbo.eAdvice d
                                     INNER JOIN #sDataSet_SetAdvice t ON d.RowID = t.RowID;
                         END;
 
+            -- 2019-04-25：OP#28045，Write change Log
+            -----------------------------------------------------------------------------------------
+            DECLARE @vAdviceXML XML;
+            SET @vAdviceXML = (SELECT RowID FROM #sDataSet_SetAdvice FOR XML RAW('Record'), ROOT('DataSet'));
+            EXEC spa.SetAdviceChange @pAdviceXML     = @vAdviceXML,
+                                     @pSendSunPeople = 'Y',
+                                     @pErrCode       = @pErrCode OUTPUT,
+                                     @pErrMsg        = @pErrMsg OUTPUT;
+            -----------------------------------------------------------------------------------------
+            
+
             -- 【Calendar】-->【Mary】
+            -----------------------------------------------------------------------------------------
             IF EXISTS (SELECT 1 FROM #sDataSet_SetAdvice WHERE ISNULL(RowID, 0) > 0) 
             BEGIN
                 DECLARE c_Advice CURSOR FOR SELECT RowID FROM #sDataSet_SetAdvice WHERE ISNULL(RowID, 0) > 0;
@@ -161,6 +193,7 @@ AS
                 CLOSE c_Advice;
                 DEALLOCATE c_Advice;
             END;
+            -----------------------------------------------------------------------------------------
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

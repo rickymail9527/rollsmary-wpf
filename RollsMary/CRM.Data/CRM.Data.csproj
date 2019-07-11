@@ -183,6 +183,7 @@
     <Compile Include="Extend\Booking\GetBookingVisaResult.cs" />
     <Compile Include="Extend\Booking\GetBookingCheckInServiceByBookingRidResult .cs" />
     <Compile Include="Extend\Booking\GetBookingCheckInServiceByTravelPkgRidResult.cs" />
+    <Compile Include="Extend\Booking\GetDeptRoomOptionLstResult.cs" />
     <Compile Include="Extend\Booking\GetHotelBookingRequestResult.cs" />
     <Compile Include="Extend\Booking\GetHotelChangeResult.cs" />
     <Compile Include="Extend\Booking\GetPassengerDetailsByBookingId_BookingResult.cs" />
@@ -305,6 +306,7 @@
     <Compile Include="RequestModels\Booking\GetBookingFerryTicketsAllotmentLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHeliLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelByBookingRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingHotelOfSunTripRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingByTravelPkgRidRt .cs" />
     <Compile Include="RequestModels\Booking\GetBookingPickUpLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelLstRt.cs" />
@@ -338,6 +340,7 @@
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomActionLogByDeptRespRoomRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomCalendarSummaryRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomOptionsRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomRequestHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomWeekCalendarSummaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetEventCalendarSummaryRt.cs" />
@@ -615,6 +618,7 @@
     <Compile Include="RequestModels\Other\GetRptPointsTradingRt.cs" />
     <Compile Include="RequestModels\Other\GetUsers_ByDeptRt.cs" />
     <Compile Include="RequestModels\Report\GetAccessTokenRt.cs" />
+    <Compile Include="RequestModels\Report\GetCompanyLstRt.cs" />
     <Compile Include="RequestModels\Report\GetEventLstRt.cs" />
     <Compile Include="RequestModels\Report\GetRptAdditionalExpensesRt.cs" />
     <Compile Include="RequestModels\Report\GetRptBookingAirTicketRt.cs" />

@@ -54,6 +54,8 @@ namespace RollsMary.Poker.ViewModel {
         }
         public override void Preload() {
 
+            LoadTableLst();
+
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -81,6 +83,8 @@ namespace RollsMary.Poker.ViewModel {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
+        //  private List<Option> RoomLst = new List<Option>();
+        private List<Option> TableLst = new List<Option>();
 
         private DataList<GetPokerTranLstResult> _PokerTranLst_Org = new DataList<GetPokerTranLstResult>();
         public DataList<GetPokerTranLstResult> PokerTranLst_Org {
@@ -200,6 +204,7 @@ namespace RollsMary.Poker.ViewModel {
                         pSeq = 3,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
+
                         pCompIsShowLocation = true,
                         pCompIsShowCurrCode = false
                     });
@@ -235,10 +240,35 @@ namespace RollsMary.Poker.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pUcList_ItemList = Share.Global.OptionLst.Poker.PokerGameStageOptLst.Options_all,
+
                         pUcList_ItemListName = Lang.wPokerGameStage
                     });
+                    _spvm.UcList3VM.SelectedValue = "OPEN";
 
+                    //Table Name
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList4,
+                        pSeq = 8,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ShowType = UcListShowType.ComboBox,
+                        //   pUcList_ItemList = Share.Global.OptionLst.Poker.PokerGameStageOptLst.Options_all,
+                        pUcList_ItemListName = Lang.wTableCName
+                    });
+
+
+                    if (_spvm != null) {
+
+
+                        //__spvm.UcList9VM.PropertyChanged += UcList9VM_PropertyChanged;
+                        //__spvm.UcList9VM.PropertyChanged += UcList9VM_PropertyChanged;
+
+                        _spvm.UcCompanyVM.PropertyChanged += UcCompany_PropertyChanged;
+
+
+                    }
                 }
+
                 return _spvm;
 
             }
@@ -268,6 +298,21 @@ namespace RollsMary.Poker.ViewModel {
 
                 }
                 return _UcUnderPagerVM;
+            }
+        }
+
+
+
+
+
+
+
+        void UcCompany_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedCompany":
+                    LoadTableLst();
+                    break;
+
             }
         }
 
@@ -309,6 +354,7 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override bool Before_SearchCommand() {
+
             SearchStr = _spvm.GetSearchStr();
 
             return base.Before_SearchCommand();
@@ -342,6 +388,7 @@ namespace RollsMary.Poker.ViewModel {
                     rt.pToDate = _spvm.UcDateTimePeriodVM.wToDateTime;
                     rt.pCurrCode = _spvm.UcList2VM.SelectedValue;
                     rt.pRecStage = _spvm.UcList3VM.SelectedValue;
+                    rt.pTableCodeIn = _spvm.UcList4VM.SelectedValue;
 
                     AgentLstRt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
                     AgentLstRt.pTranAgentRecStatus = _spvm.UcList1VM.SelectedValue;
@@ -350,6 +397,7 @@ namespace RollsMary.Poker.ViewModel {
                     AgentLstRt.pToDate = _spvm.UcDateTimePeriodVM.wToDateTime;
                     AgentLstRt.pCurrCode = _spvm.UcList2VM.SelectedValue;
                     AgentLstRt.pRecStage = _spvm.UcList3VM.SelectedValue;
+                    AgentLstRt.pTableCodeIn = _spvm.UcList4VM.SelectedValue;
                 }
 
 
@@ -358,8 +406,8 @@ namespace RollsMary.Poker.ViewModel {
                     SearchPanelVM.ShowShortSearchPanel();
 
 
-                var _Task_GetPokerTranLst = Task.Run(() => _repository.GetPokerTranLst(rt));
-                var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLstbyFilter(AgentLstRt));
+                var _Task_GetPokerTranLst = Task.Run(() => _repository.GetPokerTranLstAsync(rt));
+                var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLstbyFilterAsync(AgentLstRt));
                 await Task.WhenAll(_Task_GetPokerTranLst, _Task_GetPokerTranAgentLst);
 
 
@@ -381,7 +429,7 @@ namespace RollsMary.Poker.ViewModel {
                     PokerPlayerList = new DataList<GetPokerTranAgentLstbyFilterResult>();
                     _UcPagerVM.RecordCount = 0;
                 }
-               
+
 
                 if (_Task_GetPokerTranAgentLst.Result.wRecordCount > 0) {
                     allPokerTranPlayerList = new DataList<GetPokerTranAgentLstbyFilterResult>(_Task_GetPokerTranAgentLst.Result.wLst);
@@ -401,6 +449,44 @@ namespace RollsMary.Poker.ViewModel {
             }
 
         }
+
+        private async void LoadTableLst() {
+            List<Option> _opLst = new List<Option>();
+            try {
+                GetTableRt _rt = new GetTableRt() {
+                    pCompNo = _spvm.UcCompanyVM.SelectedCompany.wCompNo,
+                    pCageCodeIn = _spvm.UcCompanyVM.SelectedCompany.wCageCodeIn,
+                    pPageSize = 9999,
+                    bPageNum = 1
+                };
+
+                GetTableRp _rp = await _repository.GetTableAsync(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        _opLst = (from o in _rp.wLst
+                                  select new Option {
+                                      Key = o.wTableCodeIn.ToString(),
+                                      //       Title = "(" + o.wCageCName + " Room " + o.wRoomCName + ") " + o.wTableCName
+                                      Title = "(Room " + o.wRoomCName + ") " + o.wTableCName
+                                  }).ToList();
+                        _opLst.Insert(0, new Option() { Key = null, Title = Lang.All });
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+
+
+                //  RoomLst = _opLst;
+                _spvm.UcList4VM.ItemList = _opLst;
+                //    return _opLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                //  return _opLst;
+            }
+        }
+
+
+
 
         #endregion
 

@@ -21,6 +21,7 @@ import { pageLock, showAlert, hideAlert } from "../../actions/AlertServices";
 import { PostVerify } from "../../actions/PostVerifyServices";
 import { rtnFail } from "../../utils/apiUtils"
 import { PostLog } from "../../actions/LogServices";
+import convertSCToken from "../../utils/convertSCToken";
 
 class Change_FIVR_OTPContainers extends Component {
   constructor(props) {
@@ -33,8 +34,9 @@ class Change_FIVR_OTPContainers extends Component {
 
     const decrypt = new JSEncrypt();
     decrypt.setPrivateKey(getPrivateKey("SCSERVICE"));
-    var uncrypted = decrypt.decrypt(params.sctoken);
-    if (uncrypted) {
+    var uncrypted_s = decrypt.decrypt(params.sctoken);    
+    if (uncrypted_s) {
+      var uncrypted = convertSCToken(uncrypted_s)
       this.setState({ sctoken: JSON.parse(uncrypted) });
 
       // console.log(JSON.parse(uncrypted));
@@ -173,6 +175,8 @@ class Change_FIVR_OTPContainers extends Component {
         default:
           return `(短訊動態密碼在 ${this.props.counter} 秒後失效)`;
       }
+    } else if (this.props.counter < 0){
+      return "";
     } else {
       return strings.OTP_Expired;
     }
@@ -224,7 +228,9 @@ class Change_FIVR_OTPContainers extends Component {
 
   generateResetButtonContent = () => {
     let resetButtonContent;
-    if (this.props.counter <= 0) {
+    if(this.props.counter < 0) {
+      resetButtonContent = strings.send_OTP;
+    } else if (this.props.counter === 0) {
       resetButtonContent = strings.errorOccur;
     } else {
       let minutes = Math.floor(this.props.counter / 60);

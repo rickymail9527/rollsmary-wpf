@@ -32,6 +32,10 @@ namespace RollsMary.Data.RequestModels.Poker {
         public long? CrtBy { get; set; }
         [DataMember]
         public DateTime? CrtTimestamp { get; set; }
+
+        [DataMember]
+        public decimal? DefalultDownLvlCommRate { get; set; }
+
         [DataMember]
         public string RecordState { get; set; }
 

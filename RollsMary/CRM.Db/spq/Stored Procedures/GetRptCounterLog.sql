@@ -83,7 +83,7 @@ AS
             LEFT JOIN @tmpFilterType AS regfil ON regfil.wType = eLog.wType
             WHERE eLog.wStatus = 'A'
                 AND (@pCounterRid = '' OR dcfil.wCounterRid IS NOT NULL)
-                AND ((@pFromDt IS NULL OR @pFromDt <= eLog.wDateTime) AND (@pToDt IS NULL OR  eLog.wDateTime <= @pToDt))
+                AND ((@pFromDt IS NULL OR @pFromDt <= eLog.wCrtDt) AND (@pToDt IS NULL OR  eLog.wCrtDt <= @pToDt))
                 AND (@pType = '' OR regfil.wType IS NOT NULL)
                 AND eLog.wType IN('13', '14','15','16','17','20','21','25','29','30','31')
         END;

@@ -251,6 +251,8 @@ namespace RollsMary.SignalR.Model {
 
                                         if (__queryName == QueryName.PitRequest.ToString()) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         } else if (__queryName == QueryName.PitShift.ToString()) {
                                             List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
                                             foreach (var item in _modelList) {
@@ -279,7 +281,7 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
                                         if (__queryName == QueryName.CompShift.ToString()) {
-                                            _context.Clients.Group(_model.wCompNo.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                            _context.Clients.Group(_model.wCageCodeIn.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         } else if (__queryName == QueryName.PlaceShift.ToString()) {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushPlaceShiftCut(_model.wShiftDate, _model.wUpdByName);
                                         } else if (__queryName == QueryName.QNData.ToString()) {

@@ -13,8 +13,12 @@
     [wCode]             NVARCHAR (30)  NULL,
     [wBookingStartDate] DATE           NULL,
     [wBookingEndDate]   DATE           NULL,
+    [wSunCRMStartDate]  DATE           NULL,
+    [wSunCRMEndDate]    DATE           NULL,
     PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 
@@ -27,4 +31,12 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'特別事�
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'特別事件，房間可以請求下訂截止日期', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'mEvent', @level2type = N'COLUMN', @level2name = N'wBookingEndDate';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'特別事件，SunPeople開放時間段', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'mEvent', @level2type = N'COLUMN', @level2name = N'wSunCRMStartDate';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'特別事件，SunPeople開放時間段', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'mEvent', @level2type = N'COLUMN', @level2name = N'wSunCRMEndDate';
 

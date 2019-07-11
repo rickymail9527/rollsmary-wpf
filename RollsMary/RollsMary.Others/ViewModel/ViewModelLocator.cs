@@ -28,6 +28,8 @@ namespace RollsMary.Others.ViewModel {
                 SimpleIoc.Default.Register<MDDashboardViewModel>();
                 SimpleIoc.Default.Register<TargetRollingLstViewModel>();
                 SimpleIoc.Default.Register<TargetRollingDtlViewModel>();
+                SimpleIoc.Default.Register<RemittanceCefViewModel>();
+                SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Others.Service.IOthersRepository, Others.Service.OthersRepository>();
@@ -48,6 +50,8 @@ namespace RollsMary.Others.ViewModel {
                 SimpleIoc.Default.Register<MDDashboardViewModel>();
                 SimpleIoc.Default.Register<TargetRollingLstViewModel>();
                 SimpleIoc.Default.Register<TargetRollingDtlViewModel>();
+                SimpleIoc.Default.Register<RemittanceCefViewModel>();
+                SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
             }
 
         }
@@ -166,6 +170,20 @@ namespace RollsMary.Others.ViewModel {
             return _vm;
         }
 
+        public static RemittanceCefViewModel RemittanceCef(string pKey) {
+            string _key = Func.Get_RealKey<RemittanceCefViewModel>(pKey);
+            RemittanceCefViewModel _vm = ServiceLocator.Current.GetInstance<RemittanceCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static RemittanceTranExchangeViewModel RemittanceTranExchange(string pKey) {
+            string _key = Func.Get_RealKey<RemittanceTranExchangeViewModel>(pKey);
+            RemittanceTranExchangeViewModel _vm = ServiceLocator.Current.GetInstance<RemittanceTranExchangeViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Others.Service.IOthersRepository>();
@@ -185,6 +203,11 @@ namespace RollsMary.Others.ViewModel {
             SimpleIoc.Default.Unregister<MDDashboardViewModel>();
             SimpleIoc.Default.Unregister<TargetRollingLstViewModel>();
             SimpleIoc.Default.Unregister<TargetRollingDtlViewModel>();
+            SimpleIoc.Default.Unregister<RemittanceCefViewModel>();
+            SimpleIoc.Default.Unregister<RemittanceTranExchangeViewModel>();
+            
+
+
 
         }
     }

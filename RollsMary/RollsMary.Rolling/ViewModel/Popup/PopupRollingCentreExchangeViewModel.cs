@@ -58,7 +58,11 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             VisRtnNNChip = (((RollingTranModel)ParamIn).wCardStatus) == "O";
             wRateType = (((RollingTranModel)ParamIn).wRateType) ?? 'D';
 
-
+            if (string.IsNullOrEmpty(((RollingTranModel)ParamIn).wAPlayRefNo)) {
+                VisRtnPokerChip = false;
+            } else {
+                VisRtnPokerChip = (((RollingTranModel)ParamIn).wAPlayRefNo.First()) == 'P';
+            }         
 
             switch (wExchangeType) {
                 case "R_CHECKOUT":
@@ -120,23 +124,23 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
 
             if (wExchangeType == "RTNIOU") {
-                if (GetTableCheckOutAmt() != wCheckOutCashAmt + wCheckOutChipAmt) {
+                if (GetTableCheckOutAmt() != wCheckOutCashAmt + wCheckOutChipAmt + (wCheckOutPokerChipAmt ?? 0)) {
                     ShowMessage(DialogType.Warning, Lang.global_msgInfoNotEqualRollSource);
                     return false;
                 }
             }
 
-            if (wCheckOutCashAmt == null || wCheckOutChipAmt == null) {
+            if (wCheckOutCashAmt == null || wCheckOutChipAmt == null || (VisRtnPokerChip && wCheckOutPokerChipAmt == null)) {
                 ShowMessage(DialogType.Warning, Lang.global_msgInputAmountError);
                 return false;
             }
 
-            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0) {
-                ShowMessage(DialogType.Warning, Lang.global_msgInputAmountError);
-                return false;
-            }
+            //if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0 || (VisRtnPokerChip && wCheckOutPokerChipAmt < 0)) {
+            //    ShowMessage(DialogType.Warning, Lang.global_msgInputAmountError);
+            //    return false;
+            //}
 
-            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0 || wChipCardAmt < 0 || wDrawCashAmt < 0 || wPenaltyAmt < 0) {
+            if (wCheckOutCashAmt < 0 || wCheckOutChipAmt < 0 || wChipCardAmt < 0 || wDrawCashAmt < 0 || wPenaltyAmt < 0 || (VisRtnPokerChip && wCheckOutPokerChipAmt < 0)) {
                 ShowMessage(DialogType.Warning, Lang.global_msgInputAmountError);
                 return false;
             }
@@ -370,6 +374,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
+        private decimal? _wCheckOutPokerChipAmt = null;
+        public decimal? wCheckOutPokerChipAmt {
+            get { return _wCheckOutPokerChipAmt; }
+            set {
+                Set(() => wCheckOutPokerChipAmt, ref _wCheckOutPokerChipAmt, value);
+                SetTableCheckOutAmt();
+            }
+        }
+
         private decimal _wChipCardAmt = 0;
         public decimal wChipCardAmt {
             get { return _wChipCardAmt; }
@@ -464,6 +477,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             set { Set(() => VisRtnNNChip, ref _VisrtnNNChip, value); }
         }
 
+        private bool _VisrtnPokerChip = true;
+        public bool VisRtnPokerChip {
+            get { return _VisrtnPokerChip; }
+            set { Set(() => VisRtnPokerChip, ref _VisrtnPokerChip, value); }
+        }
+
+
+
         private char _wRateType = 'D';
         public char wRateType {
             get { return _wRateType; }
@@ -548,6 +569,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wWinLoss = wWinLoss ?? 0,
                         wChip = wCheckOutChipAmt ?? 0,
                         wCashChip = wCheckOutCashAmt ?? 0,
+                        wPokerChip = wCheckOutPokerChipAmt ?? 0,
                         wCurrCode = wCurrCode,
                         wRtnType = GetRtnType(),
                         wCustomerRid = UcCustomerVM.wCustomerRID ?? 0,
@@ -850,7 +872,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private void SetTableCheckOutAmt() {
             wTableCheckOutAmt = 0;
-            wTableCheckOutAmt = (wCheckOutCashAmt ?? 0) + (wCheckOutChipAmt ?? 0) + GetRollingCenterLst_CHIPI.Select(x => x.wICRAmount).Sum();
+            wTableCheckOutAmt = (wCheckOutCashAmt ?? 0) + (wCheckOutChipAmt ?? 0) + (wCheckOutPokerChipAmt ?? 0) + GetRollingCenterLst_CHIPI.Select(x => x.wICRAmount).Sum();
         }
 
         private string GetRtnType() {
@@ -881,7 +903,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     _rtniou = _rtniou + OtherIOULst.Sum(s => s.wInputIOURtnAmt + s.wInputPenaltyRtnAmt);
                     return _rtniou ?? 0;
                 case "RTNCHIP":
-                    return (wCheckOutCashAmt ?? 0) + (wCheckOutChipAmt ?? 0);
+                    return (wCheckOutCashAmt ?? 0) + (wCheckOutChipAmt ?? 0) + (wCheckOutPokerChipAmt ?? 0);
                 default:
                     return 0;
             }

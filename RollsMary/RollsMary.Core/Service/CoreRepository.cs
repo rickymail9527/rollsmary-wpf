@@ -889,5 +889,16 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetRemittanceTranExchangeCountRp> GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt) {
+            GetRemittanceTranExchangeCountRp _rtnList = new GetRemittanceTranExchangeCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetRemittanceTranExchangeCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
     }
 }

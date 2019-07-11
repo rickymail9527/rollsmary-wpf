@@ -78,7 +78,9 @@ AS
                                 END AS wUpdByName ,
                                 CASE WHEN @pLangCd = 'en-GB' THEN crusr.wName
                                      ELSE crusr.wCName
-                                END AS wCreatedByName
+                                END AS wCreatedByName,
+                                a.wAgentCodeIn,
+                                g_t.wCost
                        FROM dbo.eGift g_t
                        LEFT JOIN dbo.eStockSales ss ON ss.RowID = g_t.wRefTableRid AND g_t.wRefTableName = 'eStockSales'
                        LEFT JOIN dbo.eBooking b ON b.RowID = g_t.wRefTableRid AND g_t.wRefTableName = 'eBooking'

@@ -3,49 +3,85 @@ using RollsMary.WebAPI.SUN.Helper;
 using RollsMary.WebAPI.SUN.Models.ApiSUNTrip;
 using System;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
-    public class ApiSUNTRIPController : ApiController {
-        public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+    public class ApiSUNTripController : ApiController {
+        //write db
+        public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? string.Empty : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        //readonly db
+        public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? string.Empty : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
         [HttpPost]
         public string GetVersion() {
             return "V1";
         }
 
+        // 1.1 部門酒店訂單
         [HttpPost]
-        public JsonResult<GetHotelListRp> GetHotelList() {
-            var _rp = new GetHotelListRp() {
+        public JsonResult<SetHotelRequestRp> SetHotelRequest([FromBody]SetHotelRequestRt pRt) {
+            var _rp = new SetHotelRequestRp() {
                 wCode = 0,
                 wMessage = string.Empty
             };
 
-            try {
-                SUNTrip_GetHotelLstResult[] _lst = null;
+            if (pRt != null) {
+                try {
+                    var _errMsg = string.Empty;
+                    var _errCode = default(int?);
+                    SUNTrip_ActionDeptRequestRoomResult[] _lst = null;
 
-                using (var _dc = new SUNTRIPDataContext(__cs_api)) {
-                    _lst = _dc.SUNTrip_GetHotelLst('A').ToArray();
-                }
-
-                _rp.wHotelLst = _lst?.Select(item => new GetHotelListRp.HotelModel {
-                    RowID = item.wHotelRid,
-                    wRegion = item.wRegion,
-                    wNeedDocumentPhoto = item.wNeedDocumentPhoto,
-                    wHotelName = new GetHotelListRp.NameModel {
-                        wCode = item.wHotelCode,
-                        wCName = item.wHotelCName,
-                        wEName = item.wHotelEName
-                    },
-                    wTakeKeyFrom = new GetHotelListRp.NameModel {
-                        wCode = item.wTakeKeyFromCode,
-                        wCName = item.wTakeKeyFromCName,
-                        wEName = item.wTakeKeyFromEName
+                    using (var _dc = new SUNTRIPDataContext(__cs)) {
+                        _lst = _dc.SUNTrip_ActionDeptRequestRoom(XElement.Parse(Xml.Serializer(pRt)), 'I', 'Y', 0, ref _errCode, ref _errMsg).ToArray();
                     }
-                }).ToArray();
+
+                    _rp.wCode = _errCode.GetValueOrDefault();
+                    _rp.wMessage = _errMsg;
+                    if (_rp.wCode == 0 && _lst?.Length > 0) {
+                        _rp.Result = new SetHotelRequestResult {
+                            RowID = _lst[0].RowID,
+                            wRequestNo = _lst[0].wRequestNo
+                        };
+                    }
+                } catch (Exception e) {
+                    _rp.wCode = 999;
+                    _rp.wMessage = e.Message;
+                }
+            }
+
+            return Json(_rp);
+        }
+
+        // 1.2 酒店房間搜索
+        [HttpPost]
+        public JsonResult<SearchAvailableHotelRoomRp> SearchAvailableHotelRoom([FromBody]SearchAvailableHotelRoomRt pRt) {
+            var _rp = new SearchAvailableHotelRoomRp() {
+                wCode = 0,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _errMsg = string.Empty;
+                var _errCode = default(int?);
+                SUNTrip_SearchAvailableHotelRoomResult[] _lst = null;
+
+                using (var _dc = new SUNTRIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNTrip_SearchAvailableHotelRoom(XElement.Parse(Xml.Serializer(pRt ?? new SearchAvailableHotelRoomRt { })), ref _errCode, ref _errMsg).ToArray();
+                }
+
+                _rp.wCode = _errCode.GetValueOrDefault();
+                _rp.wMessage = _errMsg;
+                if (_lst?.Length > 0 && _lst[0].wValue != null) {
+                    var _serializer = new XmlSerializer(typeof(SearchAvailableHotelRoomRp));
+                    var _result = ((SearchAvailableHotelRoomRp)_serializer.Deserialize(new StringReader(string.Format("<SearchAvailableHotelRoomRp>{0}</SearchAvailableHotelRoomRp>", _lst[0].wValue.ToString()))));
+
+                    _rp.HotelLst = _result.HotelLst;
+                }
             } catch (Exception e) {
                 _rp.wCode = 999;
                 _rp.wMessage = e.Message;
@@ -54,33 +90,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 1.3 酒店、房間、價格
         [HttpPost]
-        public JsonResult<GetSearchHotelListRp> GetSearchHotelList([FromBody]GetSearchHotelListRt pRt) {
-            var _rp = new GetSearchHotelListRp() {
+        public JsonResult<GetHotelRoomPriceLstRp> GetHotelRoomPriceLst([FromBody]GetHotelRoomPriceLstRt pRt) {
+            var _rp = new GetHotelRoomPriceLstRp() {
                 wCode = 0,
                 wMessage = string.Empty
             };
 
             try {
-                var _errMsg = string.Empty;
-                var _errCode = default(int?);
-                SUNTrip_GetSearchHotelLstResult[] _lst = null;
+                SUNTrip_GetHotelRoomPriceLstResult[] _lst = null;
 
-                using (var _dc = new SUNTRIPDataContext(__cs_api)) {
-                    _lst = _dc.SUNTrip_GetSearchHotelLst(
-                        pRt?.pRegion,
-                        pRt?.pRoomCount,
-                        pRt?.pAdultCount,
-                        pRt?.pCheckInDate,
-                        pRt?.pCheckOutDate,
-                        ref _errCode,
-                        ref _errMsg
-                    ).ToArray();
+                using (var _dc = new SUNTRIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNTrip_GetHotelRoomPriceLst(XElement.Parse(Xml.Serializer(pRt ?? new GetHotelRoomPriceLstRt { }))).ToArray();
                 }
 
-                _rp.wCode = _errCode.GetValueOrDefault();
-                _rp.wMessage = _errMsg;
-                _rp.wHotelLst = _lst?.Select(item => new GetSearchHotelListRp.HotelModel { wHotelRid = item.wHotelRid }).ToArray();
+                if (_lst?.Length > 0 && _lst[0].wValue != null) {
+                    var _serializer = new XmlSerializer(typeof(GetHotelRoomPriceLstRp));
+                    var _result = ((GetHotelRoomPriceLstRp)_serializer.Deserialize(new StringReader(string.Format("<GetHotelRoomPriceLstRp>{0}</GetHotelRoomPriceLstRp>", _lst[0].wValue.ToString()))));
+
+                    _rp.HotelLst = _result.HotelLst;
+                }
             } catch (Exception e) {
                 _rp.wCode = 999;
                 _rp.wMessage = e.Message;
@@ -89,218 +119,41 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 1.4 酒店、房間訂單
         [HttpPost]
-        public JsonResult<GetSearchRoomListRp> GetSearchRoomList([FromBody]GetSearchRoomListRt pRt) {
-            var _rp = new GetSearchRoomListRp() {
+        public JsonResult<SetBookingHotelRp> SetBookingHotel([FromBody]SetBookingHotelRt pRt) {
+            var _rp = new SetBookingHotelRp() {
                 wCode = 0,
                 wMessage = string.Empty
             };
 
             try {
-                var _errMsg = string.Empty;
-                var _errCode = default(int?);
-                SUNTrip_GetSearchRoomLstResult[] _lst = null;
+                if (pRt != null) {
+                    var _errMsg = string.Empty;
+                    var _errCode = default(int?);
+                    SUNTrip_ActionBookingHotelResult[] _lst = null;
 
-                using (var _dc = new SUNTRIPDataContext(__cs_api)) {
-                    _lst = _dc.SUNTrip_GetSearchRoomLst(
-                        pRt?.pHotelRid,
-                        pRt?.pRoomCount,
-                        pRt?.pAdultCount,
-                        pRt?.pCheckInDate,
-                        pRt?.pCheckOutDate,
-                        ref _errCode,
-                        ref _errMsg
-                    ).ToArray();
+                    using (var _dc = new SUNTRIPDataContext(__cs)) {
+                        _lst = _dc.SUNTrip_ActionBookingHotel(XElement.Parse(string.Format("<HotelLst>{0}</HotelLst>", Xml.Serializer(pRt))), 'Y', 0, ref _errCode, ref _errMsg).ToArray();
+                    }
+
+                    _rp.wCode = _errCode.GetValueOrDefault();
+                    _rp.wMessage = _errMsg;
+                    if (_lst?.Length > 0) {
+                        _rp.Result = _lst.GroupBy(item => new {
+                            item.wHotelBookingRID,
+                            item.wHotelRefNo
+                        }).Select(group => new SetBookingHotelResult {
+                            RowID = group.Key.wHotelBookingRID,
+                            wRefNo = group.Key.wHotelRefNo,
+                            RoomLst = group.Select(item => new SetBookingHotelResult.RoomModel {
+                                RowID = item.wRoomBookingRID,
+                                wRefNo = item.wRoomRefNo,
+                                wGetKeyPwd = item.wGetKeyPwd
+                            }).ToArray()
+                        }).First();
+                    }
                 }
-
-                _rp.wCode = _errCode.GetValueOrDefault();
-                _rp.wMessage = _errMsg;
-                _rp.wHotelRoomLst = _lst?.GroupBy(item => new {
-                    item.wHotelRid,
-                    item.wHotelRoomRid,
-                    item.wAllotmentGroupRid,
-                    item.wBedTypeCode,
-                    item.wBedTypeCName,
-                    item.wBedTypeEName,
-                    item.wCIntroduction,
-                    item.wEIntroduction,
-                    item.wCDescription,
-                    item.wEDescription,
-                    item.wCCondition,
-                    item.wECondition,
-                    item.wIsRefundable,
-                    item.wCheckInDate,
-                    item.wCheckOutDate,
-                    item.wCurrCode,
-                    item.wCanExtBedType,
-                    item.wBreakfastType,
-                }).Select(group => new GetSearchRoomListRp.RoomModel {
-                    wHotelRid = group.Key.wHotelRid,
-                    wHotelRoomRid = group.Key.wHotelRoomRid,
-                    wAllotmentGroupRid = group.Key.wAllotmentGroupRid,
-                    wBedType = new GetSearchRoomListRp.BedTypeModel {
-                        wCode = group.Key.wBedTypeCode,
-                        wCName = group.Key.wBedTypeCName,
-                        wEName = group.Key.wBedTypeEName
-                    },
-                    wShortDescription = new GetSearchRoomListRp.NameModel {
-                        wCName = group.Key.wCIntroduction,
-                        wEName = group.Key.wEIntroduction
-                    },
-                    wDescription = new GetSearchRoomListRp.NameModel {
-                        wCName = group.Key.wCDescription,
-                        wEName = group.Key.wEDescription
-                    },
-                    wUseCondition = new GetSearchRoomListRp.NameModel {
-                        wCName = group.Key.wCCondition,
-                        wEName = group.Key.wECondition
-                    },
-                    wIsRefundable = group.Key.wIsRefundable,
-                    wCheckInDate = group.Key.wCheckInDate,
-                    wCheckOutDate = group.Key.wCheckOutDate,
-                    wCurrencyCode = group.Key.wCurrCode,
-                    wCanExtBedType = group.Key.wCanExtBedType,
-                    BreakfastType = group.Key.wBreakfastType,
-                    wRoomLeft = group.Min(item => item.wRoomLeft),
-                    wTotalAmt = group.Sum(item => item.wRoomPrice) * (pRt?.pRoomCount ?? 0),
-                    wTotalCost = group.Sum(item => item.wRoomCost) * (pRt?.pRoomCount ?? 0),
-                    DailyLst = group.Select(item => new GetSearchRoomListRp.DailyModel {
-                        wDate = item.wDate,
-                        wPrice = item.wRoomPrice,
-                        wCost = item.wRoomCost,
-                        wBreakfastPrice = item.wBreakfastPrice,
-                        wExtraBedPrice = item.wExtraBedPrice
-                    }).ToArray()
-                }).ToArray();
-            } catch (Exception e) {
-                _rp.wCode = 999;
-                _rp.wMessage = e.Message;
-            }
-
-            return Json(_rp);
-        }
-
-        [HttpPost]
-        public JsonResult<GetAvailableRoomsAndPriceRp> GetAvailableRoomsAndPrice([FromBody]GetAvailableRoomsAndPriceRt pRt) {
-            var _rp = new GetAvailableRoomsAndPriceRp() {
-                wCode = 0,
-                wMessage = string.Empty
-            };
-
-            try {
-                var _errMsg = string.Empty;
-                var _errCode = default(int?);
-                SUNTrip_GetAvailableRoomsAndPriceResult[] _lst = null;
-
-                using (var _dc = new SUNTRIPDataContext(__cs_api)) {
-                    _lst = _dc.SUNTrip_GetAvailableRoomsAndPrice(
-                        pRt?.pHotelRid,
-                        pRt?.pRoomRid,
-                        pRt?.pRoomCount,
-                        pRt?.pAdultCount,
-                        pRt?.pCheckInDate,
-                        pRt?.pCheckOutDate,
-                        ref _errCode,
-                        ref _errMsg
-                    ).ToArray();
-                }
-
-                _rp.wCode = _errCode.GetValueOrDefault();
-                _rp.wMessage = _errMsg;
-                _rp.wHotelRoomLst = _lst?.GroupBy(item => new {
-                    item.wHotelRid,
-                    item.wHotelRoomRid,
-                    item.wAllotmentGroupRid,
-                    item.wCheckInDate,
-                    item.wCheckOutDate,
-                    item.wCurrCode,
-                    item.wCanExtBedType,
-                    item.wBreakfastType,
-                }).Select(group => new GetAvailableRoomsAndPriceRp.RoomModel {
-                    wHotelRid = group.Key.wHotelRid,
-                    wHotelRoomRid = group.Key.wHotelRoomRid,
-                    wAllotmentGroupRid = group.Key.wAllotmentGroupRid,
-                    wCheckInDate = group.Key.wCheckInDate,
-                    wCheckOutDate = group.Key.wCheckOutDate,
-                    wCurrencyCode = group.Key.wCurrCode,
-                    wCanExtBedType = group.Key.wCanExtBedType,
-                    BreakfastType = group.Key.wBreakfastType,
-                    wRoomLeft = group.Min(item => item.wRoomLeft),
-                    wTotalAmt = group.Sum(item => item.wRoomPrice) * (pRt?.pRoomCount ?? 0),
-                    wTotalCost = group.Sum(item => item.wRoomCost) * (pRt?.pRoomCount ?? 0),
-                    DailyLst = group.Select(item => new GetAvailableRoomsAndPriceRp.DailyModel {
-                        wDate = item.wDate,
-                        wPrice = item.wRoomPrice,
-                        wCost = item.wRoomCost,
-                        wBreakfastPrice = item.wBreakfastPrice,
-                        wExtraBedPrice = item.wExtraBedPrice
-                    }).ToArray()
-                }).ToArray();
-            } catch (Exception e) {
-                _rp.wCode = 999;
-                _rp.wMessage = e.Message;
-            }
-
-            return Json(_rp);
-        }
-
-        [HttpPost]
-        public JsonResult<SetBookingRoomRp> SetBookingRoom([FromBody]SetBookingRoomRt pRt) {
-            var _rp = new SetBookingRoomRp() {
-                wCode = 0,
-                wMessage = string.Empty
-            };
-
-            try {
-                var _errMsg = string.Empty;
-                var _errCode = default(int?);
-                var _pBookingHotelRid = default(long?);
-
-                var _xml = Xml.Serializer(pRt);
-                using (var _dc = new SUNTRIPDataContext(__cs_api)) {
-                    _dc.SUNTrip_SetBookingRoom(
-                        XElement.Parse(_xml),
-                        ref _pBookingHotelRid,
-                        ref _errCode,
-                        ref _errMsg
-                    );
-                }
-
-                _rp.Result = _pBookingHotelRid > 0 ? new SetBookingRoomResult { BookingHotelRid = _pBookingHotelRid.Value } : null;
-                _rp.wCode = _errCode.GetValueOrDefault();
-                _rp.wMessage = _errMsg;
-            } catch (Exception e) {
-                _rp.wCode = 999;
-                _rp.wMessage = e.Message;
-            }
-
-            return Json(_rp);
-        }
-
-        [HttpPost]
-        public JsonResult<SetRoomBookingRequestChangeStatusRp> SetRoomBookingRequestChangeStatus([FromBody]SetRoomBookingRequestChangeStatusRt pRt) {
-            var _rp = new SetRoomBookingRequestChangeStatusRp() {
-                wCode = 0,
-                wMessage = string.Empty
-            };
-
-            try {
-                var _errMsg = string.Empty;
-                var _errCode = default(int?);
-                var _hotelChangeRid = default(long?);
-
-                var _xml = Xml.Serializer(pRt);
-                using (var _dc = new SUNTRIPDataContext(__cs_api)) {
-                    _dc.SUNTrip_SetHotelChange(
-                        XElement.Parse(_xml),
-                        ref _hotelChangeRid,
-                        ref _errCode,
-                        ref _errMsg
-                    );
-                }
-
-                _rp.wCode = _errCode.GetValueOrDefault();
-                _rp.wMessage = _errMsg;
             } catch (Exception e) {
                 _rp.wCode = 999;
                 _rp.wMessage = e.Message;

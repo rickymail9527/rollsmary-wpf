@@ -12,7 +12,7 @@ AS
         SET NOCOUNT ON;
 		
         -- dbml
-        --SELECT * FROM dbo.mEvent;
+        -- SELECT * FROM dbo.mEvent;
 
         DECLARE @sThisTableName VARCHAR(50) = 'mEvent' ,-- For RowID
                 @sBeginTranCount INT = 0 ,
@@ -47,6 +47,8 @@ AS
             wStatus VARCHAR(10),
             wBookingStartDate DATE,
             wBookingEndDate DATE,
+            wSunCRMStartDate DATE,
+            wSunCRMEndDate DATE,
             wCrtDt DATETIME2(7),
             wCrtBy  BIGINT ,
             wUpdDt DATETIME2(7),
@@ -72,6 +74,7 @@ AS
                                          WHEN wEndDate IS NULL THEN N'結束日期不能為空。'
                                          WHEN wStartDate > wEndDate THEN N'開始日期不能大於結束日期。'
                                          WHEN wBookingStartDate IS NOT NULL AND wBookingEndDate IS NOT NULL AND wBookingStartDate > wBookingEndDate THEN N'預訂開始日期不能大於截止日期。'
+                                         WHEN wSunCRMStartDate IS NOT NULL AND wSunCRMEndDate IS NOT NULL AND wSunCRMStartDate > wSunCRMEndDate THEN N'SunCRM開始日期不能大於結束日期。'
                                     END
                 FROM    #sDataSet_SetEventDetails;
             END;
@@ -122,6 +125,8 @@ AS
                     wStatus ,
                     wBookingStartDate,
                     wBookingEndDate,
+                    wSunCRMStartDate,
+                    wSunCRMEndDate,
                     wCrtDt ,
                     wCrtBy ,
                     wUpdDt ,
@@ -138,6 +143,8 @@ AS
                     te.wStatus ,
                     te.wBookingStartDate,
                     te.wBookingEndDate,
+                    te.wSunCRMStartDate,
+                    te.wSunCRMEndDate,
                     @sNow ,
                     te.wCrtBy ,
                     @sNow ,
@@ -172,6 +179,8 @@ AS
                     me.wStatus = te.wStatus ,
                     me.wBookingStartDate = te.wBookingStartDate,
                     me.wBookingEndDate = te.wBookingEndDate,
+                    me.wSunCRMStartDate = te.wSunCRMStartDate,
+                    me.wSunCRMEndDate = te.wSunCRMEndDate,
                     me.wUpdDt = @sNow ,
                     me.wUpdBy = te.wUpdBy
                 FROM dbo.mEvent AS me

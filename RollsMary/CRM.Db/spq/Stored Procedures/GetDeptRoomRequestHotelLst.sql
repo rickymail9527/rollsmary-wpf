@@ -11,34 +11,37 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
+    DECLARE @sWeekDay INT;
+
     SET @pDeptCd = NULLIF(@pDeptCd, '');
     SET @pRegionCd = NULLIF(@pRegionCd, '');
     SET @pDate = ISNULL(@pDate, CAST(GETDATE() AS DATE));
     SET @pHotelType = NULLIF(@pHotelType, ''); -- NULL: 全部酒店  HA：有設房額  NA：沒設房額  LH：本館  EH：外館
     SET @pStatus = NULLIF(@pStatus, '');
     SET @pLangCd = NULLIF(@pLangCd, '');
+    SET @sWeekDay = DATEPART(DW, @pDate);
 	
+    CREATE TABLE #tAllotmentHotel(wHotelRid BIGINT PRIMARY KEY);
+
     -- 部門、日期有設置房額的酒店（值為0等於沒設置有房額）
-    WITH tAllotmentHotel AS (
-        SELECT
-            ah.wHotelRid
-        FROM dbo.eAllotmentHotel AS ah
-        INNER JOIN dbo.eAllotmentHotelDtl AS ahd ON ahd.wAllotmentHotelRid = ah.RowID
-        INNER JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ahd.wAllotmentGroupRid AND ag.wDept = @pDeptCd
-        WHERE ah.wStatus = 'A'
-            AND (ah.wStartDate <= @pDate AND (ah.wEndDate IS NULL OR @pDate <= ah.wEndDate))
-        GROUP BY ah.wHotelRid
-        HAVING (CASE DATEPART(DW, @pDate)
-                    WHEN 1 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSunQty,0)))
-                    WHEN 2 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wMonQty,0)))
-                    WHEN 3 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wTueQty,0)))
-                    WHEN 4 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wWedQty,0)))
-                    WHEN 5 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wThuQty,0)))
-                    WHEN 6 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wFriQty,0)))
-                    WHEN 7 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSatQty,0)))
-                    ELSE 0 END
-                ) > 0
-    )
+    INSERT INTO #tAllotmentHotel(wHotelRid)
+    SELECT ah.wHotelRid
+    FROM dbo.eAllotmentHotel AS ah
+    INNER JOIN dbo.eAllotmentHotelDtl AS ahd ON ahd.wAllotmentHotelRid = ah.RowID
+    INNER JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ahd.wAllotmentGroupRid AND ag.wDept = @pDeptCd
+    WHERE ah.wStatus = 'A'
+        AND (ah.wStartDate <= @pDate AND (ah.wEndDate IS NULL OR @pDate <= ah.wEndDate))
+    GROUP BY ah.wHotelRid
+    HAVING (CASE @sWeekDay
+                WHEN 1 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSunQty,0)))
+                WHEN 2 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wMonQty,0)))
+                WHEN 3 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wTueQty,0)))
+                WHEN 4 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wWedQty,0)))
+                WHEN 5 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wThuQty,0)))
+                WHEN 6 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wFriQty,0)))
+                WHEN 7 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSatQty,0)))
+                ELSE 0 END
+            ) > 0;
 
     SELECT
         h.RowID ,
@@ -65,7 +68,7 @@ BEGIN
     FROM dbo.mHotel AS h
     INNER JOIN mLookUp AS lupr ON lupr.wCode = h.wRegion AND lupr.wType = 'REGION' AND lupr.wLangCd = @pLangCd
     INNER JOIN mLookUp AS lupc ON lupc.wCode = h.wCurrCode AND lupc.wType = 'CURRENCY' AND lupc.wLangCd = @pLangCd
-    LEFT JOIN tAllotmentHotel AS ah ON ah.wHotelRid = h.RowID
+    LEFT JOIN #tAllotmentHotel AS ah ON ah.wHotelRid = h.RowID
     WHERE (@pStatus IS NULL OR @pStatus = h.wStatus)
         AND (@pRegionCd IS NULL OR @pRegionCd = h.wRegion)
         AND (@pHotelType IS NULL
@@ -74,4 +77,8 @@ BEGIN
             OR (@pHotelType = 'LH' AND h.wIsBase = '1')
             OR (@pHotelType = 'EH' AND h.wIsBase <> '1')
         )
+    OPTION(RECOMPILE);
+
+    IF OBJECT_ID('tempdb..#tAllotmentHotel') IS NOT NULL
+        DROP TABLE #tAllotmentHotel;
 END;

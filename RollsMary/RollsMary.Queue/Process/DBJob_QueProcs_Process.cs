@@ -1680,9 +1680,33 @@ namespace RollsMary.Queue {
             }
         }
 
-        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate) {
+        public void ProcessProcessPokerShiftCut(DateTime PokerShiftDate, int CompNo, string CageCodeIn, ref int? pErrCode, ref string pMsg) {
+            pMsg = String.Empty;
+            List<SetProcessPokerShiftResult> wLst = new List<SetProcessPokerShiftResult>();
             try {
-                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate);
+
+                // string pMsg;
+                wLst = __info.SetProcessPokerShiftInfo(PokerShiftDate, CompNo, CageCodeIn, ref pErrCode, ref pMsg);
+                foreach (SetProcessPokerShiftResult item in wLst) {
+                    if (!((item.RowID ?? 0) == 0)) {
+                        GetPokerTran_ByRowIDResult result = __info.GetPokerTran_ByRowIDInfo(item.RowID ?? 0);
+                        __info.SetProcessSyncPokerGame(result);
+                    }
+                }
+
+                if (pMsg == "")
+                    pMsg = "OK";
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                pMsg = (_ex.Message ?? "") + (pMsg ?? "");
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate,string pTranType) {
+            try {
+                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate,pTranType);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);

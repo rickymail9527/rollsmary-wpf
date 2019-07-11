@@ -8,11 +8,13 @@ using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
 using System.Data.Linq;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace CRM.Data.Infos.Booking {
     public class BookingInfo {
@@ -2798,6 +2800,13 @@ namespace CRM.Data.Infos.Booking {
 
         public List<GetHotelChangeCheckInListResult> GetHotelChangeCheckInList(GetHotelChangeCheckInListRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetHotelChangeCheckInList(
+                pRt.pRefNo,
+                pRt.pOrderNo,
+                pRt.pDebitAgentCodeIn,
+                pRt.pStartDate,
+                pRt.pEndDate,
+                pRt.pHotelRid,
+                pRt.pPaymentMethod,
                 pRt.pAction,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -3270,6 +3279,25 @@ namespace CRM.Data.Infos.Booking {
 
         public List<GetDeptRoomActionLogByDeptRespRoomRidResult> GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomActionLogByDeptRespRoomRid(pRt.pDeptRespRoomRid, pRt.pLangCd), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public GetDeptRoomOptionsResult GetDeptRoomOptions(GetDeptRoomOptionsRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomOptionLst(pRt.pLangCd), pRt, ref pMsg);
+
+            var _result = default(GetDeptRoomOptionsResult);
+
+            if (_lst?.Count > 0) {
+                var _serializer = new XmlSerializer(typeof(GetDeptRoomOptionsResult));
+                _result = ((GetDeptRoomOptionsResult)_serializer.Deserialize(new StringReader(_lst[0].wValue.ToString())));
+            }
+
+            return _result;
+        }
+
+        public List<GetBookingHotelOfSunTripResult> GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHotelOfSunTrip(), pRt, ref pMsg);
 
             return _lst;
         }

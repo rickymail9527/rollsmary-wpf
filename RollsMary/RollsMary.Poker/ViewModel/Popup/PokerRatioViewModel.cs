@@ -30,7 +30,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
         private async void LoadData() {
             try {
-                GenPokerInsuranceRatioLstRp _rp = await __repository.GenPokerInsuranceRatioLst(new GenPokerInsuranceRatioLstRt() {
+                GenPokerInsuranceRatioLstRp _rp = await __repository.GenPokerInsuranceRatioLstAsync(new GenPokerInsuranceRatioLstRt() {
                     pPokerTranRid = (ParamIn == null) ? -1 : ParamIn.bRowID,
                 });
                 if (_rp.msg == "OK") {

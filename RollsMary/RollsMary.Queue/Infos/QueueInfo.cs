@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
@@ -10,6 +11,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
@@ -2608,7 +2610,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY:
                                 #region SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY
-                                SCMv3_GetSMSMoreThanEightMillionDailyResult _SCMv3MoreThanEightMillionDaily = _dc.SCMv3_GetSMSMoreThanEightMillionDaily(pRt.pDate).FirstOrDefault();
+                                SCMv3_GetSMSMoreThanEightMillionDailyResult _SCMv3MoreThanEightMillionDaily = _dc.SCMv3_GetSMSMoreThanEightMillionDaily(pRt.pDate,pRt.pTranType).FirstOrDefault();
 
                                 _smsEbolaTemplateType = TemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
                                 _smsTemplateType = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
@@ -4659,13 +4661,14 @@ namespace RollsMary.Queue.Infos {
         }
 
 
-        public void SetSCMv3MoreThanEightMillionDailySMS(DateTime pDate) {
+        public void SetSCMv3MoreThanEightMillionDailySMS(DateTime pDate,string pTranType) {
             try {
                 string pMsg = string.Empty;
 
                 // Send SMS	
                 SetTransferSMSRt pRt = new SetTransferSMSRt();
                 pRt.pDate = pDate;
+                pRt.pTranType = pTranType;
                 pRt.pSMSType = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
                 pRt.bMainCompNo = 95;
                 try {
@@ -6198,6 +6201,171 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return pMsg;
+        }
+
+
+
+
+        public List<SetProcessPokerShiftResult> SetProcessPokerShiftInfo(DateTime pDate, int pCompNo, string CageCodeIn, ref int? pErrCode, ref string pMsg) {
+            List<SetProcessPokerShiftResult> _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.SetProcessPokerShift(pDate, CageCodeIn, pCompNo, 0, "", ref pErrCode, ref pMsg).ToList();
+
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessPokerShift", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
+
+        public void SetProcessSyncPokerGame(GetPokerTran_ByRowIDResult result) {
+            PokerSyncEventIDModel _rtn = new PokerSyncEventIDModel();
+
+            int? pErrCode = 0;
+            string pErrMsg = "";
+
+            string _errorMsg = string.Empty;
+            string __res = string.Empty;
+            try {
+
+                ApiPokerMapping __mapping = new ApiPokerMapping();
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string _AdminSiteAPIEndPoint = _dc.GetSysTable_ByItemCode("POKERADMINSITE_API_URL").Select(s => s.wValue).FirstOrDefault();
+                    if (!string.IsNullOrEmpty(_AdminSiteAPIEndPoint)) {
+                        PokerSyncEventIDRt _rt = new PokerSyncEventIDRt();
+                        _rt.PokerTranRID = result.PokerTranRID.ToString();
+                        _rt.PokaiAppRID = result.PokaiAppRID;
+                        _rt.CompetitionRID = result.CompetitionRID;
+                        _rt.timezone = 8;
+                        _rt.CurrCode = result.CurrCode;
+                        _rt.PokerDate = result.PokerDate;
+                        //  _rt.PokerDate = DateTime.ParseExact(result.PokerDate.ToString(), "yyyy-MM-dd'T'HH:mm:ss.FFF'Z'", CultureInfo.InvariantCulture);
+                        _rt.MinPlayer = 4;
+                        _rt.MaxPlayer = result.MaxPlayer;
+                        _rt.StartDT = result.StartDT.ToString("HH:mm:ss");
+                        _rt.CageCodeIn = result.CageCodeIn;
+                        _rt.TableRID = result.TableRID;
+                        _rt.Location = result.Location;
+                        _rt.state = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", result.RecStage, "PokerTran"));
+                        _rt.Posted = "O";
+                        _rt.finished = Convert.ToString(__mapping.ReturnToPokerOption("RecStage2", result.RecStage, "PokerTran"));
+
+                        var setting = new JsonSerializerSettings();
+                        setting.DateTimeZoneHandling = DateTimeZoneHandling.Utc;
+
+                        string json = JsonConvert.SerializeObject(_rt, setting);
+                        // CreateFormattedPostRequest(ApiUtil.GetPostDataDictionary(JsonConvert.SerializeObject(_rt), "i"));
+
+                        _AdminSiteAPIEndPoint = _AdminSiteAPIEndPoint + "/api/event/sync";
+                        //   _AdminSiteAPIEndPoint = "http://pkserv.qwe123.ga/api/event/sync";
+
+
+                        try {
+                            ApiProcess apiProcess = new ApiProcess();
+                            __res = apiProcess.PostDataToRESTSimple(_AdminSiteAPIEndPoint, json);
+                            _rtn = JsonConvert.DeserializeObject<PokerSyncEventIDModel>(__res);
+                            //rrorMsg = _AdminSiteAPIEndPoint;
+
+                        } catch (Exception _apiEx) {
+
+                            _errorMsg = "Call Api Sync Poker Game Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                        }
+                        if (!string.IsNullOrEmpty(_errorMsg)) {
+                            throw new Exception(_errorMsg);
+                        }
+
+
+
+
+                        //  _rtn =
+
+                        //apiProcess.PostDataToRESTSimple(, json + (string.IsNullOrEmpty(json) ? "" : "&fromRollexSVC=1&" + "actionDatetime=" + DateTime.Now.ToString(ConstantString.STR_DATETIME)));
+
+
+                        //    ApiProcess.PostDataToRESTSimple(_AdminSiteAPIEndPoint, json, false, "", null, QueueType.SUN_POKER);
+
+                        /*   try {
+
+                               _rtn = Utils.CallApi<PokerSyncEventIDModel>(_AdminSiteAPIEndPoint, "/api/event/sync", _rt, 5000, Utils.CallApiMethod.POST);
+
+
+                           } catch (Exception _apiEx) {
+                               _errorMsg = "Call Api Sync Poker Game Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                           }
+                           if (!string.IsNullOrEmpty(_errorMsg)) {
+                               throw new Exception(_errorMsg);
+                           }
+                           */
+                    }
+                }
+
+
+                using (SUNERPDataContext _sunerpdc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    result.PokaiAppRID = _rtn.PokaiAppRID;
+
+                    XElement pPokerXML = null;
+                    List<Data.RequestModels.Poker.setPokerTranItem> Item = new List<Data.RequestModels.Poker.setPokerTranItem>();
+                    Item.Add(new Data.RequestModels.Poker.setPokerTranItem {
+                        RowID = result.PokerTranRID,
+                        PokaiAppRID = _rtn.PokaiAppRID,
+                        RefNo = result.RefNo,
+                        GameType = result.GameType,
+                        CompetitionRID = result.CompetitionRID,
+                        CageCodeIn = result.CageCodeIn,
+                        TableRID = result.TableRID,
+                        CurrCode = result.CurrCode,
+                        PokerDate = result.PokerDate,
+                        StartDT = result.StartDT,
+                        EndDT = result.EndDT,
+                        BigBlind = result.BigBlind,
+                        SmallBlind = result.SmallBlind,
+                        MinCapital = result.MinCapital,
+                        CompNo = result.CompNo,
+                        EntryFee = result.EntryFee,
+                        RecStatus = 'A',
+                        RecStage = result.RecStage,
+                        MinPlayer = result.MinPlayer,
+                        MaxPlayer = result.MaxPlayer,
+                        PrivacyJoin = result.PrivacyJoin,
+                        PrivacyView = result.PrivacyView,
+                        CrtTimestamp = result.CrtTimestamp,
+                        UpdDT = result.UpdDT,
+                        UpdBy = 1000000000,
+                        Remark = result.Remark,
+                        RecordState = 'U'
+                    });
+
+                    string _pPokerXMLStr = Transform.ToXML<Data.RequestModels.Poker.setPokerTranItem>(Item).InnerXml;
+                    pPokerXML = XElement.Parse(_pPokerXMLStr);
+
+                    _sunerpdc.SetPokerTran(pPokerXML, result.CompNo, 0, "", ref pErrCode, ref pErrMsg);
+
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetProcessZoneDayCutOff", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
+        public GetPokerTran_ByRowIDResult GetPokerTran_ByRowIDInfo(long RowID) {
+            GetPokerTran_ByRowIDResult _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.GetPokerTran_ByRowID("", RowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerTran_ByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
 
         public GetFundInBPlayInfoResult GetFundInBPlayInfo(long? pReferRID) {

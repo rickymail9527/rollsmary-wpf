@@ -117,6 +117,7 @@
     <Compile Include="ResponseModels\Booking\GetBookingByCashTransferRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingFerryTicketsAllotmentLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingHotelByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingHotelOfSunTripRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingLeadingByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingPickUpByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingPrivatePlaneByTravelPkgRidRp.cs" />
@@ -162,6 +163,7 @@
     <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomActionLogByDeptRespRoomRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomCalendarSummaryRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomOptionsRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomRequestHotelLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomWeekCalendarSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetEventCalendarSummaryRp.cs" />
@@ -427,6 +429,7 @@
     <Compile Include="ResponseModels\Other\GetRptPointsTradingRp.cs" />
     <Compile Include="ResponseModels\Other\GetUsers_ByDeptRp.cs" />
     <Compile Include="ResponseModels\Report\GetAccessTokenRp.cs" />
+    <Compile Include="ResponseModels\Report\GetCompanyLstRp.cs" />
     <Compile Include="ResponseModels\Report\GetCRMReportLstRp.cs" />
     <Compile Include="ResponseModels\Report\GetEventLstRp.cs" />
     <Compile Include="ResponseModels\Report\GetExcelReportRp.cs" />

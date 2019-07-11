@@ -64,6 +64,7 @@ namespace RollsMary.Rolling.Service {
         Task<GetRollingTranRp> GetRollingTran(GetRollingTranRt pRt);
 
         Task<GetRollingTranDtlByTranNoRp> GetRollingTranDtlByTranNo(GetRollingTranDtlByTranNoRt pRt);
+        GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt);
 
         Task<GetRollTranDtlByTranNo_CheckOutRp> GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt);
 
@@ -200,5 +201,9 @@ namespace RollsMary.Rolling.Service {
         GetRollingSummaryByTranNoRp GetRollingSummaryByTranNo(GetRollingSummaryByTranNoRt pRt);
 
         SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt);
+
+        Task<SetRollingCentrePokerRp> SetRollingCentrePokerAsync(SetRollingCentrePokerRt pRt);
+
+        Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
     }
 }
