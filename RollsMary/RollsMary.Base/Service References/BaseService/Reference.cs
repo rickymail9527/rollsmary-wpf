@@ -13699,9 +13699,6 @@ namespace RollsMary.Base.BaseService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pLocationField;
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -13709,16 +13706,6 @@ namespace RollsMary.Base.BaseService {
             }
             set {
                 this.pAgentCodeInField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pLocation {
-            get {
-                return this.pLocationField;
-            }
-            set {
-                this.pLocationField = value;
             }
         }
     }
@@ -54628,9 +54615,6 @@ namespace RollsMary.Base.BaseService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCallPeriodField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDialCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -54644,9 +54628,6 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIVRPwdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wIsEnableCallPeriodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLang1Field;
@@ -54665,9 +54646,6 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpLvlAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wWeekDayListTitleField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -54784,19 +54762,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCallPeriod {
-            get {
-                return this.wCallPeriodField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCallPeriodField, value) != true)) {
-                    this.wCallPeriodField = value;
-                    this.RaisePropertyChanged("wCallPeriod");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wDialCode {
             get {
                 return this.wDialCodeField;
@@ -54857,19 +54822,6 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wIVRPwdField, value) != true)) {
                     this.wIVRPwdField = value;
                     this.RaisePropertyChanged("wIVRPwd");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wIsEnableCallPeriod {
-            get {
-                return this.wIsEnableCallPeriodField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wIsEnableCallPeriodField, value) != true)) {
-                    this.wIsEnableCallPeriodField = value;
-                    this.RaisePropertyChanged("wIsEnableCallPeriod");
                 }
             }
         }
@@ -54948,19 +54900,6 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wUpLvlAgentCodeInField, value) != true)) {
                     this.wUpLvlAgentCodeInField = value;
                     this.RaisePropertyChanged("wUpLvlAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wWeekDayListTitle {
-            get {
-                return this.wWeekDayListTitleField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wWeekDayListTitleField, value) != true)) {
-                    this.wWeekDayListTitleField = value;
-                    this.RaisePropertyChanged("wWeekDayListTitle");
                 }
             }
         }

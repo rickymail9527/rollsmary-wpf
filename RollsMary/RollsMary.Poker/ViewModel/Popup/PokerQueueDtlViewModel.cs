@@ -63,8 +63,8 @@ namespace RollsMary.Poker.ViewModel {
                         }
                         break;
                 }
-
-
+                Set_CommandEnable(CommandLst.AddCommand, false);
+                Set_CommandEnable(CommandLst.SaveCommand, true, true);
                 base.Preload();
             }
         }
@@ -157,12 +157,21 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => wPokerGameType, ref __wPokerGameType, value);
                 if (wPokerGameType == "open_area") {
                     LoadPokerTranLst("open_area");
-                    PokerReserveData.PokerTranRID = 0;
                 } else {
                     LoadPokerTranLst("public");
-                    PokerReserveData.PokerTranRID = 0;
                 }
                 RaisePropertyChanged("IsSetToActive");
+                RaisePropertyChanged("PokerTranRID");
+            }
+        }
+
+        private long? __PokerTranRID = 0;
+        public long? PokerTranRID {
+            get {
+                return __PokerTranRID;
+            }
+            set {
+                Set(() => PokerTranRID, ref __PokerTranRID, value);
             }
         }
 
@@ -175,7 +184,6 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => IsSetToActive, ref __IsSetToActive, value);
             }
         }
-
 
         #endregion
 
@@ -217,8 +225,12 @@ namespace RollsMary.Poker.ViewModel {
                 return false;
             }
 
-            if (PokerReserveDataLst != null && ParamIn.bActionType == ActionType.INSERT && PokerReserveDataLst.Where(x => x.AgentCodeIn == UcAgentCodeVM.wAgentCodeIn && x.GameType == wPokerGameType).Any()) {
-                ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+            //if (PokerReserveDataLst != null && ParamIn.bActionType == ActionType.INSERT && PokerReserveDataLst.Where(x => x.AgentCodeIn == UcAgentCodeVM.wAgentCodeIn && x.GameType == wPokerGameType).Any()) {
+            //    ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+            //    return false;
+            //}
+            if (PokerTranRID == 0) {
+                ShowMessage(DialogType.Caution, Lang.txtPokerTranRefNoCanNotBeNull);
                 return false;
             }
 
@@ -248,7 +260,7 @@ namespace RollsMary.Poker.ViewModel {
                     AgentCodeIn = UcAgentCodeVM.wAgentCodeIn,
                     CompNo = _UcCompanyVM.wCompNo,
                     CageCodeIn = _UcCompanyVM.wCageCodeIn,
-                    PokerTranRID = PokerReserveData.PokerTranRID,
+                    PokerTranRID = (long)PokerTranRID,
                     PokerDate = UcDateVM_PokerDate.wDate,
                     ReservedDT = UcDateVM_ReservedDT.wDateTime,
                     ReservedCount = PokerReserveData.ReservedCount,
@@ -260,7 +272,7 @@ namespace RollsMary.Poker.ViewModel {
                 });
                 pRt.pLst = Item.ToArray();
 
-                _rtn = await _repository.SetPokerReserve(pRt);
+                _rtn = await _repository.SetPokerReserveAsync(pRt);
 
                 if (_rtn.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -306,10 +318,11 @@ namespace RollsMary.Poker.ViewModel {
                 UcDateVM_ReservedDT.wIsEnabled = IsEditMode;
 
 
-                var _Task_GetPokerReserveLst = Task.Run(() => _repository.GetPokerReserveLst(new GetPokerReserveLstRt { pPokerTranRID = 0, pAgentCodeIn = "", pCompNo = 0, pGameType = "" }));
+                var _Task_GetPokerReserveLst = Task.Run(() => _repository.GetPokerReserveLstAsync(new GetPokerReserveLstRt { pPokerTranRID = 0, pAgentCodeIn = "", pCompNo = 0, pGameType = "" }));
                 await Task.WhenAll(_Task_GetPokerReserveLst);
 
                 PokerReserveData = _Task_GetPokerReserveLst.Result.wLst.Where(x => x.PokerReserveRID == pPokerReserveRid).ToList().FirstOrDefault();
+                PokerTranRID = PokerReserveData.PokerTranRID;
                 wPokerGameType = PokerReserveData.GameType;
                 UcAgentCodeVM.wAgentCodeIn = PokerReserveData.AgentCodeIn;
                 UcDateVM_PokerDate.wDate = PokerReserveData.PokerDate;
@@ -317,7 +330,7 @@ namespace RollsMary.Poker.ViewModel {
                 UcDateVM_ReservedDT.wTime = PokerReserveData.ReservedDT;
 
                 _UcCompanyVM.wCompNo = PokerReserveData.CompNo;
-                Set_CommandEnable(CommandLst.SaveCommand, true, false);
+                //   Set_CommandEnable(CommandLst.SaveCommand, true, false);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + ex.Message);
             } finally {
@@ -337,16 +350,15 @@ namespace RollsMary.Poker.ViewModel {
                     pRecStage = "",
                     pTableCodeIn = ""
                 };
-                GetPokerTranLstRp _rp = await _repository.GetPokerTranLst(_rt);
+                GetPokerTranLstRp _rp = await _repository.GetPokerTranLstAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         DataList<Option> tmpGameLst = new DataList<Option>();
                         tmpGameLst.Add(new Option { KeyID = 0, Title = "" });
-                        foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => (x.RecStage == "PENDING" || x.RecStage == "OPEN") && x.GameType == GameType).ToList()) {
+                        foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => ((x.RecStage == "PENDING" || x.RecStage == "OPEN") && x.CompNo == _UcCompanyVM.wCompNo) && x.GameType == GameType).ToList()) {
                             tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = "(" + item.StartDT.ToShortDateString() + ")" + "-" + item.RefNo + "-" + item.TableCName });
                         }
                         GameLst.Clear();
-
                         GameLst = tmpGameLst;
                     }
                 } else {

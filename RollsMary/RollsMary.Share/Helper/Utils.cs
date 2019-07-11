@@ -712,6 +712,10 @@ namespace RollsMary.Share {
                 } else if (pHeaderType == "AgentSunAppsAuthAccess") {
                     request = CreateWebRequest_JSON(endPoint, bytes.Length);
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
+                } else if (pHeaderType == "PokerAgentRollSMSPreview") {
+                    request = CreateWebRequest_JSON(endPoint, bytes.Length);
+                } else if (pHeaderType == "PokerAgentRollSendSMSResult") {
+                    request = CreateWebRequest_JSON(endPoint, bytes.Length);
                 }
 
 

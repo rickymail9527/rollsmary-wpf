@@ -207,13 +207,13 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
 
 
-                    GetPokerInsuranceTranDtlRp _rp = await __repositoryDb.GetPokerInsuranceTranDtl(new GetPokerInsuranceTranDtlRt {
+                    GetPokerInsuranceTranDtlRp _rp = await __repositoryDb.GetPokerInsuranceTranDtlAsync(new GetPokerInsuranceTranDtlRt {
                         pPokerInsTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID2,
                         pPokerInsTranDtlRID = 0,
                         pRecStatus = "A"
                     });
 
-                    GetPokerInsuranceRatioRp _rp2 = await __repositoryDb.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt() {
+                    GetPokerInsuranceRatioRp _rp2 = await __repositoryDb.GetPokerInsuranceRatioAsync(new GetPokerInsuranceRatioRt() {
 
                         pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID2,
                         pPokerInsTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID
@@ -283,7 +283,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     ViewModeTitle = Lang.txtEditPokerInsuranceTranDtl;
                     UpdateWinLoss();
 
-                    GetPokerInsuranceRatioRp _rp2 = await __repositoryDb.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt() {
+                    GetPokerInsuranceRatioRp _rp2 = await __repositoryDb.GetPokerInsuranceRatioAsync(new GetPokerInsuranceRatioRt() {
 
                         pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID2,
                         pPokerInsTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID
@@ -337,7 +337,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 });
 
                 _pRt.pLst = Item.ToArray();
-                _rp = await __repositoryDb.SetProcessPokerInsuranceTranDtl(_pRt);
+                _rp = await __repositoryDb.SetProcessPokerInsuranceTranDtlAsync(_pRt);
                 if (_rp.msg == "OK") {
                     base.Run_CloseCommand(true);
                 } else {

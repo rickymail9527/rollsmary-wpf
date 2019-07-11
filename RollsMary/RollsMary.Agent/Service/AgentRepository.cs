@@ -574,6 +574,19 @@ namespace RollsMary.Agent.Service {
             }
         }
 
+        public async Task<GetPokerCustWinLossTranListRp> GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt) {
+            GetPokerCustWinLossTranListRp _rtn = new GetPokerCustWinLossTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetPokerCustWinLossTranListAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
         public async Task<GetCustWinLossTranList_MDDRp> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt) {
             GetCustWinLossTranList_MDDRp _rtn = new GetCustWinLossTranList_MDDRp();
             using (var _client = CreateClient()) {

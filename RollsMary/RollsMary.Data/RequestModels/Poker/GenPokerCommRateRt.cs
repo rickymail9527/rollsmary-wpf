@@ -9,5 +9,8 @@ namespace RollsMary.Data.RequestModels.Poker {
 
         [DataMember]
         public string pYearMth { get; set; }
+
+        [DataMember]
+        public string pIncludeDownLv { get; set; }
     }
 }

@@ -69,6 +69,13 @@ namespace RollsMary.Data.DataContext.SUNERP.RollingContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pZoneCD);
 			return ((ISingleResult<GetTelebetCompSet_RollingResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerAgentRollInfo")]
+		public ISingleResult<GetPokerAgentRollInfoResult> GetPokerAgentRollInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCounterChipCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pDate, pShift, pLineGrp, pCounterChipCode);
+			return ((ISingleResult<GetPokerAgentRollInfoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentProfileAppsSettingResult
@@ -478,6 +485,356 @@ namespace RollsMary.Data.DataContext.SUNERP.RollingContext
 				if ((this._CageCodeIn != value))
 				{
 					this._CageCodeIn = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPokerAgentRollInfoResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private int _CompNo;
+		
+		private string _CageCodeIn;
+		
+		private System.DateTime _CageDate;
+		
+		private char _CageShift;
+		
+		private string _CurrCode;
+		
+		private System.Nullable<decimal> _SumRollTot;
+		
+		private System.Nullable<System.DateTime> _LastRollTime;
+		
+		private System.Nullable<decimal> _LastRollAmt;
+		
+		private System.Nullable<decimal> _SumRollMth;
+		
+		private string _rAgentCodeIn;
+		
+		private string _rAgentCode;
+		
+		private string _rAgentCode_Display;
+		
+		private string _CName;
+		
+		private string _EName;
+		
+		private string _Sort1;
+		
+		private string _Sort2;
+		
+		private string _Sort3;
+		
+		private string _rLineGrp;
+		
+		public GetPokerAgentRollInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int NOT NULL")]
+		public int CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string CageCodeIn
+		{
+			get
+			{
+				return this._CageCodeIn;
+			}
+			set
+			{
+				if ((this._CageCodeIn != value))
+				{
+					this._CageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageDate", DbType="Date NOT NULL")]
+		public System.DateTime CageDate
+		{
+			get
+			{
+				return this._CageDate;
+			}
+			set
+			{
+				if ((this._CageDate != value))
+				{
+					this._CageDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageShift", DbType="Char(1) NOT NULL")]
+		public char CageShift
+		{
+			get
+			{
+				return this._CageShift;
+			}
+			set
+			{
+				if ((this._CageShift != value))
+				{
+					this._CageShift = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SumRollTot", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> SumRollTot
+		{
+			get
+			{
+				return this._SumRollTot;
+			}
+			set
+			{
+				if ((this._SumRollTot != value))
+				{
+					this._SumRollTot = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LastRollTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LastRollTime
+		{
+			get
+			{
+				return this._LastRollTime;
+			}
+			set
+			{
+				if ((this._LastRollTime != value))
+				{
+					this._LastRollTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LastRollAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> LastRollAmt
+		{
+			get
+			{
+				return this._LastRollAmt;
+			}
+			set
+			{
+				if ((this._LastRollAmt != value))
+				{
+					this._LastRollAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SumRollMth", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> SumRollMth
+		{
+			get
+			{
+				return this._SumRollMth;
+			}
+			set
+			{
+				if ((this._SumRollMth != value))
+				{
+					this._SumRollMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string rAgentCodeIn
+		{
+			get
+			{
+				return this._rAgentCodeIn;
+			}
+			set
+			{
+				if ((this._rAgentCodeIn != value))
+				{
+					this._rAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string rAgentCode
+		{
+			get
+			{
+				return this._rAgentCode;
+			}
+			set
+			{
+				if ((this._rAgentCode != value))
+				{
+					this._rAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rAgentCode_Display", DbType="NVarChar(30)")]
+		public string rAgentCode_Display
+		{
+			get
+			{
+				return this._rAgentCode_Display;
+			}
+			set
+			{
+				if ((this._rAgentCode_Display != value))
+				{
+					this._rAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CName", DbType="NVarChar(50)")]
+		public string CName
+		{
+			get
+			{
+				return this._CName;
+			}
+			set
+			{
+				if ((this._CName != value))
+				{
+					this._CName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EName", DbType="NVarChar(40)")]
+		public string EName
+		{
+			get
+			{
+				return this._EName;
+			}
+			set
+			{
+				if ((this._EName != value))
+				{
+					this._EName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Sort1", DbType="NVarChar(20)")]
+		public string Sort1
+		{
+			get
+			{
+				return this._Sort1;
+			}
+			set
+			{
+				if ((this._Sort1 != value))
+				{
+					this._Sort1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Sort2", DbType="NVarChar(20)")]
+		public string Sort2
+		{
+			get
+			{
+				return this._Sort2;
+			}
+			set
+			{
+				if ((this._Sort2 != value))
+				{
+					this._Sort2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Sort3", DbType="NVarChar(20)")]
+		public string Sort3
+		{
+			get
+			{
+				return this._Sort3;
+			}
+			set
+			{
+				if ((this._Sort3 != value))
+				{
+					this._Sort3 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rLineGrp", DbType="NVarChar(10)")]
+		public string rLineGrp
+		{
+			get
+			{
+				return this._rLineGrp;
+			}
+			set
+			{
+				if ((this._rLineGrp != value))
+				{
+					this._rLineGrp = value;
 				}
 			}
 		}

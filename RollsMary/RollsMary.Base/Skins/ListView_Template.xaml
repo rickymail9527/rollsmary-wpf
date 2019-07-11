@@ -492,6 +492,39 @@
         </Border>
     </DataTemplate>
 
+    <DataTemplate x:Key="Template_PokerSysRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding SysRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_PokerCapitalRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding CapitalRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_PokerLeaveRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding LeaveRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
     <DataTemplate x:Key="Template_wMessage">
         <Border Padding="3">
             <TextBox

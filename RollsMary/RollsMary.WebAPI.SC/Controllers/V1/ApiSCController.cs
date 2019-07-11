@@ -912,6 +912,24 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
+                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null) {
+                            string _url = _rp.wNotifyUrl;
+
+                            Dictionary<string, string> _dict = new Dictionary<string, string>();
+
+                            _dict.Add("wMachineName", _rtn.wMachineName);
+                            _dict.Add("wMsg", _rtn.wMsg);
+                            _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
+                            _dict.Add("wRequestID", _rp.wRequestID.ToString());
+                            _dict.Add("wStatus", _rtn.wStatus);
+                            _dict.Add("wStatusMsg", _rtn.wStatusMsg);
+                            _dict.Add("wSuccess", _rtn.wSuccess.ToString());
+                            string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                            string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                            _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                        }
+
                         return _rtn;
                     } else {
                         SC_SetVerifyAllPassResult _rec = _resultLst.FirstOrDefault();
@@ -1535,7 +1553,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wAgentType = _saad.pAgentType,
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
-                                                wUpdBy = 1000000000
+                                                wUpdBy = 1000000000,
+                                                wSync_IMMEDIATE = "Y"
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -1639,7 +1658,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                             //Sync Agent "SUNAppAgent"
                                             if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
-                                                List<GetApiLogQueue_ReferRIDResult> _apilogData = _webApiInfo.GetApiLogQueue_ReferRID("SUNAppAgent", long.Parse(_newAgentCodeIn));
+                                                List<GetApiLogQueue_ReferRIDResult> _apilogData = _webApiInfo.GetApiLogQueue_ReferRID("SUNAppAgent_IMMEDIATE", long.Parse(_newAgentCodeIn));
                                                 if (_apilogData.Count() > 0) {
                                                     foreach (var item in _apilogData) {
                                                         AcsUtils.ProcessSUNApp(item);

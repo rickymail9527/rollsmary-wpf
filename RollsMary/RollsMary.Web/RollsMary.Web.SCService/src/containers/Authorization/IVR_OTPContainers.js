@@ -174,6 +174,7 @@ class IVR_OTPContainers extends Component {
 
   convertExpiredTime = () => {
     const { langCode } = queryString.parse(this.props.location.search);
+
     if (this.props.counter === null) {
       return "";
     } else if (this.props.counter > 0) {
@@ -201,6 +202,8 @@ class IVR_OTPContainers extends Component {
         default:
           return `(短訊動態密碼在 ${this.props.counter} 秒後失效)`;
       }
+    } else if (this.props.counter < 0){
+      return "";
     } else {
       return strings.OTP_Expired;
     }
@@ -247,7 +250,9 @@ class IVR_OTPContainers extends Component {
 
   generateResetButtonContent = () => {
     let resetButtonContent;
-    if (this.props.counter <= 0) {
+    if (this.props.counter < 0) {
+      resetButtonContent = strings.send_OTP;
+    } else if (this.props.counter === 0) {
       resetButtonContent = strings.resend_OTP;
     } else {
       let minutes = Math.floor(this.props.counter / 60);

@@ -67,8 +67,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.AgentSummary(JsonConvert.DeserializeObject<LIMO_GetAgentRt>(_t.wInputJson));
                         _rtnList = new List<LIMO_AgentInfo>();
-                        if (_result == null) {
-                            _result = new LIMO_AgentInfo();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new LIMO_AgentInfo();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -116,8 +123,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustomerDailyRolling(JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.wInputJson));
                         _rtnList = new List<LIMO_CustomerDailyRollingList>();
-                        if (_result == null) {
-                            _result = new LIMO_CustomerDailyRollingList();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new LIMO_CustomerDailyRollingList();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -165,8 +179,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustomerIdentity(JsonConvert.DeserializeObject<LIMO_GetCustomerIdentityRt>(_t.wInputJson));
                         _rtnList = new List<LIMO_GetCustomerIdentityList>();
-                        if (_result == null) {
-                            _result = new LIMO_GetCustomerIdentityList();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new LIMO_GetCustomerIdentityList();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -214,8 +235,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.wInputJson));
                         _rtnList = new List<LIMO_CustomerProfileList>();
-                        if (_result == null) {
-                            _result = new LIMO_CustomerProfileList();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new LIMO_CustomerProfileList();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -263,8 +291,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustomerProfileByAgentCodeIn(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileByAgentCodeInRt>(_t.wInputJson));
                         _rtnList = new List<LIMO_CustomerProfileByAgentCodeInList>();
-                        if (_result == null) {
-                            _result = new LIMO_CustomerProfileByAgentCodeInList();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new LIMO_CustomerProfileByAgentCodeInList();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -312,8 +347,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetLimoOrderMaxUpdDt();
                         _rtnList = new List<LIMO_GetLimoOrderMaxUpdDt>();
-                        if (_result == null) {
-                            _result = new LIMO_GetLimoOrderMaxUpdDt();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new LIMO_GetLimoOrderMaxUpdDt();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -361,8 +403,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPointCommInfo(JsonConvert.DeserializeObject<LIMO_GetPointCommInfoRt>(_t.wInputJson));
                         _rtnList = new List<LIMO_GetPointCommInfoList>();
-                        if (_result == null) {
-                            _result = new LIMO_GetPointCommInfoList();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new LIMO_GetPointCommInfoList();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -410,8 +459,15 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetServiceCounter(JsonConvert.DeserializeObject<LIMO_GetServiceCounterRt>(_t.wInputJson));
                         _rtnList = new List<LIMO_GetServiceCounterList>();
-                        if (_result == null) {
-                            _result = new LIMO_GetServiceCounterList();
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _result = new LIMO_GetServiceCounterList();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
                         _rtnList.Add(_result);
 
@@ -463,9 +519,13 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                                 _rtnList = __info.SetExpTran_Update(JsonConvert.DeserializeObject<LIMO_SetExpTranUpdateRt>(_t.wInputJson));
 
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.wMsg != "") {
+                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _rtnMsg = _rtnList.wMsg;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
                                 }
                             }
                         }
@@ -513,11 +573,14 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetProcessLimoOrder(JsonConvert.DeserializeObject<LIMO_SetProcessLimoOrderRt>(_t.wInputJson));
-
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.wMsg != "") {
+                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _rtnMsg = _rtnList.wMsg;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
                                 }
                             }
                         }
@@ -567,9 +630,13 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                                 _rtnList = __info.SyncExpense(JsonConvert.DeserializeObject<LIMO_SetExpRt>(_t.wInputJson));
 
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.wMsg != "") {
+                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _rtnMsg = _rtnList.wMsg;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
                                 }
                             }
                         }

@@ -1,4 +1,5 @@
-﻿using RollsMary.WebAPI.POKER.Info;
+﻿using Newtonsoft.Json;
+using RollsMary.WebAPI.POKER.Info;
 using RollsMary.WebAPI.POKER.Models;
 using RollsMary.WebAPI.POKER.Models.RequestModels;
 using RollsMary.WebAPI.POKER.Models.ResponseModels;
@@ -75,9 +76,10 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         [HttpPost]
         public JsonResult<GetPokerTranLstRp> GetPokerTranLst([FromBody] GetPokerTranLstRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
+            var setting = new JsonSerializerSettings();
+            setting.DateTimeZoneHandling = DateTimeZoneHandling.Utc;
             var _rp = _dao.GetPokerTranLst(pRt);
-
-            return Json(_rp);
+            return Json(_rp, setting);
         }
 
         //1.5 GetPokerTranAgentLst --PitPad 場面List
@@ -86,7 +88,6 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         public JsonResult<GetPokerTranAgentLstRp> GetPokerTranAgentLst([FromBody] GetPokerTranAgentLstRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetPokerTranAgentLst(pRt);
-
             return Json(_rp);
         }
 
@@ -283,6 +284,48 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
 
             return Json(_rp);
         }
+
+        //3.4 set_process_poker_reserve --apps 排隊
+        [ActionName("set_process_poker_reserve")]
+        [HttpPost]
+        public ResponseBaseModel SetProcessPokerReserve([FromBody] SetProcessPokerReserveRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetProcessPokerReserve(pRt);
+
+            return _rp;
+        }
+
+        //3.5 get_poker_table_seat_list -- Poker Game 坐位list
+        [ActionName("get_poker_table_seat_list")]
+        [HttpPost]
+        public JsonResult<List<GetPokerTableSeatLstRp>> GetPokerTableSeatLst([FromBody] GetPokerTableSeatLstRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerTableSeatLst(pRt);
+
+            return Json(_rp);
+        }
+
+
+        //3.6 get_poker_agent_add_capital_dtl -- 加彩明細
+        [ActionName("get_poker_agent_add_capital_dtl")]
+        [HttpPost]
+        public JsonResult<List<GetPokerAgentAddCapitalDtlRp>> GetPokerAgentAddCapitalDtl([FromBody] GetPokerAgentAddCapitalDtlRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerAgentAddCapitalDtl(pRt);
+
+            return Json(_rp);
+        }
+
+        //3.7 set_poker_rolling_card -- Pit 場面 加客人時Gen 轉碼卡
+        [ActionName("set_poker_rolling_card")]
+        [HttpPost]
+        public JsonResult<SetPokerRollingCardRp> SetPokerRollingCard([FromBody] SetPokerRollingCardRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetPokerRollingCard(pRt);
+            return Json(_rp);
+        }
+
+
 
     }
 }

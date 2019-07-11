@@ -138,6 +138,21 @@ namespace CRM.Data.Infos.Report {
             return list;
         }
 
+        public List<GetCompanyLstForReportResult> GetCompanyLst(GetCompanyLstRt pRt, ref string pMsg) {
+            List<GetCompanyLstForReportResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetCompanyLstForReport().ToList();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetCompanyLst", e);
+            }
+
+            return list;
+        }
+
         public string GetAccessToken(GetAccessTokenRt pRt, ref string pMsg) {
             string token = Guid.NewGuid().ToString();
             try {
