@@ -358,34 +358,34 @@ namespace RollsMary.Poker.ViewModel {
             if (pSeqNo == 0) {
                 _rtn = (short)(_cnt + 1);
             }/* else if (RemarkType == "LEAVE" && pSeqNo == 0) {*/
-            //    switch (LeaveAction) {
-            //        case "R": //贖
-            //            _rtn = (short)(10 + _cnt + 1);
-            //            break;
+             //    switch (LeaveAction) {
+             //        case "R": //贖
+             //            _rtn = (short)(10 + _cnt + 1);
+             //            break;
 
-            //        case "D": //存
-            //            _rtn = (short)(20 + _cnt + 1);
-            //            break;
+         //        case "D": //存
+         //            _rtn = (short)(20 + _cnt + 1);
+         //            break;
 
-            //        case "T": //袋
-            //            _rtn = (short)(30 + _cnt + 1);
-            //            break;
+         //        case "T": //袋
+         //            _rtn = (short)(30 + _cnt + 1);
+         //            break;
 
-            //        case "K": //取現
-            //            _rtn = (short)(40 + _cnt + 1);
-            //            break;
+         //        case "K": //取現
+         //            _rtn = (short)(40 + _cnt + 1);
+         //            break;
 
-            //        case "TIP": //小費
-            //            _rtn = (short)(50 + _cnt + 1);
-            //            break;
+         //        case "TIP": //小費
+         //            _rtn = (short)(50 + _cnt + 1);
+         //            break;
 
-            //        default:
-            //            _rtn = (short)(pSeqNo == 0 ? _cnt + 1 : (double)pSeqNo);
-            //            break;
-            //    }
-            //} else {
-            //    _rtn = (short)pSeqNo;
-            //}
+         //        default:
+         //            _rtn = (short)(pSeqNo == 0 ? _cnt + 1 : (double)pSeqNo);
+         //            break;
+         //    }
+         else {
+                _rtn = (short)pSeqNo;
+            }
             return _rtn;
         }
 

@@ -172,7 +172,6 @@ namespace RollsMary.Poker.ViewModel {
 
                         GetPokerAgentRollSendSMSResultRp _u = await __repository.GetPokerAgentRollSendSMSResultAsync(pRt);
 
-
                         if (_u.msg == "OK" && !string.IsNullOrEmpty(_u.wResult)) {
 
                             var obj = JObject.Parse(_u.wResult);
@@ -182,11 +181,38 @@ namespace RollsMary.Poker.ViewModel {
                                 List<SetPokerAgentRollItem> _setPokerAgentRollLst = new List<SetPokerAgentRollItem>();
                                 _setPokerAgentRollLst.Add(new SetPokerAgentRollItem {
                                     RowID = selectedAgentRollTran.PokerAgentRollRID,
-                                    HasSendSMS = 'Y'
+                                    AgentCodeIn = selectedAgentRollTran.AgentCodeIn,
+                                    AuthAgentCodeIn = selectedAgentRollTran.AuthAgentCodeIn,
+                                    CompNo = selectedAgentRollTran.CompNo,
+                                    CageCodeIn = selectedAgentRollTran.CageCodeIn,
+                                    CurrCode = "HKD",
+                                    ChipCode = "HKD",
+                                    FxRate = selectedAgentRollTran.FxRate,
+                                    CapitalAmt = selectedAgentRollTran.CapitalAmt,
+                                    ChipAmt = selectedAgentRollTran.ChipAmt,
+                                    TableChipAmt = selectedAgentRollTran.TableChipAmt,
+                                    WinLossAmt = selectedAgentRollTran.WinLossAmt,
+                                    StartDT = selectedAgentRollTran.StartDT,
+                                    EndDT = selectedAgentRollTran.EndDT,
+                                    SysRemark = selectedAgentRollTran.SysRemark,
+                                    SMSRemark = selectedAgentRollTran.SMSRemark,
+                                    RecStatus = selectedAgentRollTran.RecStage == "ACTIVE" ? 'A' : 'T',
+                                    RecStage = selectedAgentRollTran.RecStage,
+                                    CompCommRate = selectedAgentRollTran.CompCommRate,
+                                    AgentCommRate = selectedAgentRollTran.AgentCommRate,
+                                    IsOwner = selectedAgentRollTran.IsOwner,
+                                    CrtBy = selectedAgentRollTran.CrtBy,
+                                    CrtTimestamp = selectedAgentRollTran.CrtTimestamp,
+                                    UpdBy = selectedAgentRollTran.UpdBy,
+                                    UpdDT = selectedAgentRollTran.UpdDT,
+                                    RollingCentreBatchGuid = selectedAgentRollTran.RollingCentreBatchGuid,
+                                    RollingCentreRefNo = selectedAgentRollTran.RollingCentreRefNo,
+                                    HasSendSMS = 'Y',
+                                    RecordState = "U",
                                 });
 
                                 SetPokerAgentRollRp _rp = new SetPokerAgentRollRp();
-
+                                _rt.pLst = _setPokerAgentRollLst.ToArray();
                                 _rp = await __repository.SetPokerAgentRollAsync(_rt);
 
                                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);

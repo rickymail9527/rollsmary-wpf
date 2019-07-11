@@ -1032,7 +1032,7 @@
                                         Command="{Binding SavePokerPlayerInfoCommand}"
                                         CommandParameter="{Binding}"
                                         Content="{x:Static lang:Lang.txtPokerSaveChange}"
-                                        IsEnabled="{Binding IsPlayerInfoChanged}"
+                                        IsEnabled="true"
                                         Style="{StaticResource ButtonStyle_Global}" />
                                 </StackPanel>
                             </Grid>
