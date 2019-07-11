@@ -11950,6 +11950,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請選擇玩家.
+        /// </summary>
+        public static string msg_PokerAgentPlsSelect {
+            get {
+                return ResourceManager.GetString("msg_PokerAgentPlsSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 數量不可少於可提供數量.
         /// </summary>
         public static string msg_QuantityCanNotBeLessThanApprovedQuantity {

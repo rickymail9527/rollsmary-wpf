@@ -6244,7 +6244,7 @@ namespace RollsMary.Queue.Infos {
                         _rt.CurrCode = result.CurrCode;
                         _rt.PokerDate = result.PokerDate;
                         //  _rt.PokerDate = DateTime.ParseExact(result.PokerDate.ToString(), "yyyy-MM-dd'T'HH:mm:ss.FFF'Z'", CultureInfo.InvariantCulture);
-                        _rt.MinPlayer = 4;
+                        _rt.MinPlayer = result.MinPlayer;
                         _rt.MaxPlayer = result.MaxPlayer;
                         _rt.StartDT = result.StartDT.ToString("HH:mm:ss");
                         _rt.CageCodeIn = result.CageCodeIn;
@@ -6326,7 +6326,7 @@ namespace RollsMary.Queue.Infos {
                         MinCapital = result.MinCapital,
                         CompNo = result.CompNo,
                         EntryFee = result.EntryFee,
-                        RecStatus = 'A',
+                        RecStatus = result.RecStage == "FINISHED" ? 'T' : 'A',
                         RecStage = result.RecStage,
                         MinPlayer = result.MinPlayer,
                         MaxPlayer = result.MaxPlayer,
