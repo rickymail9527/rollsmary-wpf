@@ -441,27 +441,31 @@ namespace RollsMary.TeleBet.ViewModel {
 
                 try {
                     IsBusy = true;
-                    CallPropsChipCompleteRt __fundInCompleteRt = new CallPropsChipCompleteRt {
-                        pExternalFundInOutId = _requestResult.RowID,
-                        pFundInOutId = (long)_requestResult.RefRID,
-                        pIsApproved = isApprove,
-                        pUpdBy = base.UpdateUserRid ?? 0
-                    };
+                    CallPropsChipCompleteRt __fundInCompleteRt = new CallPropsChipCompleteRt();
+                    __fundInCompleteRt.externalFundInOutId = _requestResult.RowID;
+                    __fundInCompleteRt.fundInOutId = (long)_requestResult.RefRID;
+                    __fundInCompleteRt.isApproved = isApprove;
+                    __fundInCompleteRt.pUpdBy = base.UpdateUserRid ?? 0;
+                    
 
                     CallPropsChipCompleteRp _fundInCompleteRp = await _repository.CallPropsChipCompleteAsync(__fundInCompleteRt);
                     if (_fundInCompleteRp.msg == "OK") {
-                        if (pReLoad) {
-                            LoadData();
-                        } else {
-                            //_requestResult.ResponseStatus = 'S';//call api 成功之後不可以再選擇不批准
-                            //LoadData();
-                        }
+                        //if (pReLoad) {
+                        //    LoadData();
+                        //} else {
+                        //    //_requestResult.ResponseStatus = 'S';//call api 成功之後不可以再選擇不批准
+                        //    //LoadData();
+                        //}
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _fundInCompleteRp.msg);
                     }
                 } finally {
                     IsBusy = false;
+                }
+
+                try {
                     LoadData();
+                } catch (Exception ex) {
                 }
             }
         }

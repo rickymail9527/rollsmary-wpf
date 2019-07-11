@@ -11266,13 +11266,13 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pExternalFundInOutIdField;
+        private long externalFundInOutIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pFundInOutIdField;
+        private long fundInOutIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool pIsApprovedField;
+        private bool isApprovedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUpdByField;
@@ -11288,40 +11288,40 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pExternalFundInOutId {
+        public long externalFundInOutId {
             get {
-                return this.pExternalFundInOutIdField;
+                return this.externalFundInOutIdField;
             }
             set {
-                if ((this.pExternalFundInOutIdField.Equals(value) != true)) {
-                    this.pExternalFundInOutIdField = value;
-                    this.RaisePropertyChanged("pExternalFundInOutId");
+                if ((this.externalFundInOutIdField.Equals(value) != true)) {
+                    this.externalFundInOutIdField = value;
+                    this.RaisePropertyChanged("externalFundInOutId");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pFundInOutId {
+        public long fundInOutId {
             get {
-                return this.pFundInOutIdField;
+                return this.fundInOutIdField;
             }
             set {
-                if ((this.pFundInOutIdField.Equals(value) != true)) {
-                    this.pFundInOutIdField = value;
-                    this.RaisePropertyChanged("pFundInOutId");
+                if ((this.fundInOutIdField.Equals(value) != true)) {
+                    this.fundInOutIdField = value;
+                    this.RaisePropertyChanged("fundInOutId");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool pIsApproved {
+        public bool isApproved {
             get {
-                return this.pIsApprovedField;
+                return this.isApprovedField;
             }
             set {
-                if ((this.pIsApprovedField.Equals(value) != true)) {
-                    this.pIsApprovedField = value;
-                    this.RaisePropertyChanged("pIsApproved");
+                if ((this.isApprovedField.Equals(value) != true)) {
+                    this.isApprovedField = value;
+                    this.RaisePropertyChanged("isApproved");
                 }
             }
         }
@@ -11359,13 +11359,13 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pExternalFundInOutIdField;
+        private long externalFundInOutIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pFundInOutIdField;
+        private long fundInOutIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool pIsApprovedField;
+        private bool isApprovedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUpdByField;
@@ -11381,40 +11381,40 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pExternalFundInOutId {
+        public long externalFundInOutId {
             get {
-                return this.pExternalFundInOutIdField;
+                return this.externalFundInOutIdField;
             }
             set {
-                if ((this.pExternalFundInOutIdField.Equals(value) != true)) {
-                    this.pExternalFundInOutIdField = value;
-                    this.RaisePropertyChanged("pExternalFundInOutId");
+                if ((this.externalFundInOutIdField.Equals(value) != true)) {
+                    this.externalFundInOutIdField = value;
+                    this.RaisePropertyChanged("externalFundInOutId");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pFundInOutId {
+        public long fundInOutId {
             get {
-                return this.pFundInOutIdField;
+                return this.fundInOutIdField;
             }
             set {
-                if ((this.pFundInOutIdField.Equals(value) != true)) {
-                    this.pFundInOutIdField = value;
-                    this.RaisePropertyChanged("pFundInOutId");
+                if ((this.fundInOutIdField.Equals(value) != true)) {
+                    this.fundInOutIdField = value;
+                    this.RaisePropertyChanged("fundInOutId");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool pIsApproved {
+        public bool isApproved {
             get {
-                return this.pIsApprovedField;
+                return this.isApprovedField;
             }
             set {
-                if ((this.pIsApprovedField.Equals(value) != true)) {
-                    this.pIsApprovedField = value;
-                    this.RaisePropertyChanged("pIsApproved");
+                if ((this.isApprovedField.Equals(value) != true)) {
+                    this.isApprovedField = value;
+                    this.RaisePropertyChanged("isApproved");
                 }
             }
         }

@@ -5,13 +5,13 @@ namespace RollsMary.Data.RequestModels.Telebet {
     [DataContract]
     public class CallRetryTelebetPropsChipApprovalCallOutCompleteRt : BaseRt {
         [DataMember]
-        public long pFundInOutId { get; set; }
+        public long fundInOutId { get; set; }
 
         [DataMember]
-        public long pExternalFundInOutId { get; set; }
+        public long externalFundInOutId { get; set; }
 
         [DataMember]
-        public bool pIsApproved { get; set; }
+        public bool isApproved { get; set; }
 
         [DataMember]
         public long pUpdBy { get; set; }

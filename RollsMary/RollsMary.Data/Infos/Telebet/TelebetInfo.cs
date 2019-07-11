@@ -2585,7 +2585,7 @@ namespace RollsMary.Data.Infos.Telebet {
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
                     _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
-
+                  //  _SCMEndPoint = @"http://scm-member-v3.qwerasdf.gq"; //for demo testing
                     try {
                         CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/propZoneWallet/fundInComplete", pRt);
                         if (_apiRtn != null && !AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) && _apiRtn.code != 7013) {
@@ -2597,15 +2597,21 @@ namespace RollsMary.Data.Infos.Telebet {
                         _apiMsg = "Call Api fundInComplete Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
                     }
                 }
+            } catch (Exception _ex) {
+                pMsg += _ex.Message + "\n";
+                AcsUtils.WriteEvtLog("PropsChipComplete", _ex);
+                throw new Exception(_ex.Message);
+            }
 
+            try {
                 using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dcSUNERP = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
                     _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     //改為直接call sp
                     
                     _dcSUNERP.SetTelebetPropsChipApprovalAfterCallApiFundInComplete(
-                        pRt.pFundInOutId
-                        ,pRt.pExternalFundInOutId
-                        , pRt.pIsApproved ? "Y" : "N"
+                        pRt.fundInOutId
+                        ,pRt.externalFundInOutId
+                        , pRt.isApproved ? "Y" : "N"
                         , _apiSuccess ? "Y" : "N"
                         , pRt.pUpdBy
                         , pRt.bMainCompNo
@@ -2623,8 +2629,8 @@ namespace RollsMary.Data.Infos.Telebet {
                     }
                 }
             } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("PropsChipComplete", _ex);
+                pMsg += _ex.Message + "\n";
+                AcsUtils.WriteEvtLog("SetTelebetPropsChipApprovalAfterCallApiFundInComplete", _ex);
                 throw new Exception(_ex.Message);
             }         
         }
@@ -2639,6 +2645,7 @@ namespace RollsMary.Data.Infos.Telebet {
                 //call other Api
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
                     _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                  //  _SCMEndPoint = @"http://scm-member-v3.qwerasdf.gq"; //for demo testing
                     try {
 
                         CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/propZoneWallet/fundInComplete", pRt);
@@ -2651,15 +2658,21 @@ namespace RollsMary.Data.Infos.Telebet {
                         _apiMsg = "Call Api fundInComplete Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
                     }
                 }
+            } catch (Exception _ex) {
+                pMsg += _ex.Message + "\n";
+                AcsUtils.WriteEvtLog("RetryTelebetPropsChipApprovalCallOutComplete", _ex);
+                throw new Exception(_ex.Message);
+            }
 
+            try {
                 //call system sp to update value
                 using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dcSUNERP = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
                     _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     //改為直接call sp
 
                     _dcSUNERP.RetryTelebetPropsChipApprovalCallOutComplete(
-                        pRt.pFundInOutId
-                        , pRt.pExternalFundInOutId
+                        pRt.fundInOutId
+                        , pRt.externalFundInOutId
                         , _apiSuccess ? "Y" : "N"
                         , pRt.pUpdBy
                         , pRt.bMainCompNo
@@ -2677,8 +2690,8 @@ namespace RollsMary.Data.Infos.Telebet {
                     }
                 }
             } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("RetryTelebetPropsChipApprovalCallOutComplete", _ex);
+                pMsg += _ex.Message + "\n";
+                AcsUtils.WriteEvtLog("SetTelebetPropsChipApprovalAfterCallApiFundInComplete", _ex);
                 throw new Exception(_ex.Message);
             }
         }

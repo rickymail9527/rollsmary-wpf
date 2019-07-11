@@ -390,12 +390,12 @@ namespace RollsMary.TeleBet.ViewModel {
                     }
                     
                     // ==================================
-                    CallRetryTelebetPropsChipApprovalCallOutCompleteRt __fundInCompleteRt = new CallRetryTelebetPropsChipApprovalCallOutCompleteRt {
-                        pExternalFundInOutId = _requestResult.RowID,
-                        pFundInOutId = (long)_requestResult.RefRID,
-                        pIsApproved = bool_tempApprove,
-                        pUpdBy = base.UpdateUserRid ?? 0
-                    };
+                    CallRetryTelebetPropsChipApprovalCallOutCompleteRt __fundInCompleteRt = new CallRetryTelebetPropsChipApprovalCallOutCompleteRt();
+                    __fundInCompleteRt.externalFundInOutId = _requestResult.RowID;
+                    __fundInCompleteRt.fundInOutId = (long)_requestResult.RefRID;
+                    __fundInCompleteRt.isApproved = bool_tempApprove;
+                    __fundInCompleteRt.pUpdBy = base.UpdateUserRid ?? 0;
+                  
 
                     CallRetryTelebetPropsChipApprovalCallOutCompleteRp _fundInCompleteRp = await _repository.CallRetryTelebetPropsChipApprovalCallOutCompleteAsync(__fundInCompleteRt);
                     if (_fundInCompleteRp.msg == "OK") {
