@@ -1066,7 +1066,7 @@ namespace RollsMary.Poker.ViewModel {
         }
         private void BeforeSavePokerPlayerInfo() {
             if (selectedAgentRollTran == null) {
-                ShowMessage(DialogType.Information, Lang.pokerAgentPlsSelect);
+                ShowMessage(DialogType.Information, Lang.msg_PokerAgentPlsSelect);
             } else {
                 ModelBase _param = new ModelBase() {
                     bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
