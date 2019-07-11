@@ -214,20 +214,8 @@
                 <Rectangle Margin="0,5" Height="1" Fill="Black" />
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wKeyCollectionMethod}" />
-                    <CheckBox Width="400" FontSize="16" Content="{x:Static lang:Lang.wGetKey_RoomService}" IsChecked="{Binding HotelResult.wGetKeyMethod, Converter={Comparison}, ConverterParameter='1', Mode=OneWay}">
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="Checked">
-                                <ei:ChangePropertyAction TargetObject="{Binding HotelResult}" PropertyName="wGetKeyMethod" Value="1" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
-                    </CheckBox>
-                    <CheckBox Width="400" FontSize="16" Content="{x:Static lang:Lang.wGetKey_HotelDesktop}" IsChecked="{Binding HotelResult.wGetKeyMethod, Converter={Comparison}, ConverterParameter='2', Mode=OneWay}">
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="Checked">
-                                <ei:ChangePropertyAction TargetObject="{Binding HotelResult}" PropertyName="wGetKeyMethod" Value="2" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
-                    </CheckBox>
+                    <CheckBox Width="400" FontSize="16" Content="{x:Static lang:Lang.wGetKey_RoomService}" IsChecked="{Binding IsGetKey_RoomService}" />
+                    <CheckBox Width="400" FontSize="16" Content="{x:Static lang:Lang.wGetKey_HotelDesktop}" IsChecked="{Binding IsGetKey_HotelDesktop}" />
                 </StackPanel>
                 <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wGetKey_RoomServiceDescr}" />

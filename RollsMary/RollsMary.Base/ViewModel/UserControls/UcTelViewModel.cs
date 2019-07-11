@@ -23,7 +23,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #region Binding        
 
         private ObservableCollection<dynamic> __TelData;
-        public ObservableCollection<dynamic> TelData { get { return __TelData; } set { Set(() => TelData, ref __TelData, value); } }
+        public ObservableCollection<dynamic> TelData {
+            get { return __TelData; }
+            set { Set(() => TelData, ref __TelData, value); }
+        }
 
         private List<object> __SMSData;
         public List<object> SMSData { get { return __SMSData; } set { Set(() => SMSData, ref __SMSData, value); } }
@@ -36,6 +39,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private List<object> __SMSCRMData;
         public List<object> SMSCRMData { get { return __SMSCRMData; } set { Set(() => SMSCRMData, ref __SMSCRMData, value); } }
+
+        private List<object> __SMSEXPData;
+        public List<object> SMSEXPData { get { return __SMSEXPData; } set { Set(() => SMSEXPData, ref __SMSEXPData, value); } }
 
         public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
 
@@ -89,6 +95,36 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool __SetCheckAll = false;
         public bool SetCheckAll { get { return __SetCheckAll; } set { Set(() => SetCheckAll, ref __SetCheckAll, value); } }
 
+
+        private ICommand _CheckAllCommand2;
+        public ICommand CheckAllCommand2 {
+            get {
+                if (_CheckAllCommand2 == null) {
+                    _CheckAllCommand2 = new RelayCommand(() => OnCheckAllCommand2());
+                }
+                return _CheckAllCommand2;
+            }
+        }
+
+        private ICommand _UncheckAllCommand2;
+        public ICommand UncheckAllCommand2 {
+            get {
+                if (_UncheckAllCommand2 == null) {
+                    _UncheckAllCommand2 = new RelayCommand(() => OnUnCheckAllCommand2());
+                }
+                return _UncheckAllCommand2;
+            }
+        }
+
+        private void OnUnCheckAllCommand2() {
+            SetCheckAll2 = false;
+        }
+        private void OnCheckAllCommand2() {
+            SetCheckAll2 = true;
+        }
+
+        private bool __SetCheckAll2 = false;
+        public bool SetCheckAll2 { get { return __SetCheckAll2; } set { Set(() => SetCheckAll2, ref __SetCheckAll2, value); } }
         #endregion
 
         #region Function

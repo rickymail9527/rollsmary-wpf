@@ -117,6 +117,7 @@
     <Compile Include="ResponseModels\Booking\GetBookingByCashTransferRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingFerryTicketsAllotmentLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingHotelByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingHotelOfSunTripRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingLeadingByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingPickUpByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingPrivatePlaneByTravelPkgRidRp.cs" />

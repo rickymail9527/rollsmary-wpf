@@ -306,6 +306,7 @@
     <Compile Include="RequestModels\Booking\GetBookingFerryTicketsAllotmentLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHeliLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelByBookingRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingHotelOfSunTripRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingByTravelPkgRidRt .cs" />
     <Compile Include="RequestModels\Booking\GetBookingPickUpLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelLstRt.cs" />

@@ -3295,6 +3295,12 @@ namespace CRM.Data.Infos.Booking {
 
             return _result;
         }
+
+        public List<GetBookingHotelOfSunTripResult> GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHotelOfSunTrip(), pRt, ref pMsg);
+
+            return _lst;
+        }
         #endregion
 
         #region Cash Transfer
