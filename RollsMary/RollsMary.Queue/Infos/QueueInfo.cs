@@ -6238,7 +6238,7 @@ namespace RollsMary.Queue.Infos {
                     if (!string.IsNullOrEmpty(_AdminSiteAPIEndPoint)) {
                         PokerSyncEventIDRt _rt = new PokerSyncEventIDRt();
                         _rt.PokerTranRID = result.PokerTranRID.ToString();
-                        _rt.PokaiAppRID = result.PokaiAppRID;
+                        _rt.PokaiAppRID = result.PokaiAppRID == result.PokerTranRID.ToString() ? "" : result.PokaiAppRID;
                         _rt.CompetitionRID = result.CompetitionRID;
                         _rt.timezone = 8;
                         _rt.CurrCode = result.CurrCode;
@@ -6305,13 +6305,13 @@ namespace RollsMary.Queue.Infos {
 
 
                 using (SUNERPDataContext _sunerpdc = new SUNERPDataContext(SUNERPConnectionString)) {
-                    result.PokaiAppRID = _rtn.PokaiAppRID;
+                    //result.PokaiAppRID = _rtn.PokaiAppRID;
 
                     XElement pPokerXML = null;
                     List<Data.RequestModels.Poker.setPokerTranItem> Item = new List<Data.RequestModels.Poker.setPokerTranItem>();
                     Item.Add(new Data.RequestModels.Poker.setPokerTranItem {
                         RowID = result.PokerTranRID,
-                        PokaiAppRID = _rtn.PokaiAppRID,
+                        PokaiAppRID = (string.IsNullOrEmpty(_rtn.PokaiAppRID)) ? result.PokaiAppRID : _rtn.PokaiAppRID,
                         RefNo = result.RefNo,
                         GameType = result.GameType,
                         CompetitionRID = result.CompetitionRID,
