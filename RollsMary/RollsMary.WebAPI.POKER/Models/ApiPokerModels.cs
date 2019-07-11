@@ -49,6 +49,8 @@ namespace RollsMary.WebAPI.POKER.Models {
     public class GetPokerTranDtlRt {
         [JsonProperty(PropertyName = "event_id")]
         public string PokaiAppRID { get; set; }
+        [JsonProperty(PropertyName = "show_reserve_player")]
+        public bool? ShowReservePlayer { get; set; }
     }
 
 
@@ -233,6 +235,8 @@ namespace RollsMary.WebAPI.POKER.Models {
         [JsonProperty(PropertyName = "insurance_tran_list")]
         public List<PokerInsuranceTranItem> InsuranceTranList { get; set; }
 
+
+
     }
     #endregion
 
@@ -319,6 +323,15 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "cage_code_in")]
         public string CageCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "time_zone")]
+        public int? TimeZone { get; set; }
+
+        [JsonProperty(PropertyName = "rx_table_id")]
+        public long? TableRID { get; set; }
+
+        [JsonProperty(PropertyName = "rx_location")]
+        public string Location { get; set; }
 
         [JsonProperty(PropertyName = "table_name")]
         public string TableCName { get; set; }
@@ -450,6 +463,15 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "created_cname")]
         public string CrtByCName { get; set; }
+
+        [JsonProperty(PropertyName = "poker_tran_agent_roll_status")]
+        public char? PokerTranAgentRollStatus { get; set; }
+
+        [JsonProperty(PropertyName = "is_reserve_player")]
+        public string isReservePlayer { get; set; }
+
+        [JsonProperty(PropertyName = "poker_reserve_rid")]
+        public long PokerReserveRID { get; set; }
     }
 
 

@@ -1531,6 +1531,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 玩家出碼及上下數報表
+                case "POKERAGENTROLLANDWINLOSSRPT":
+                    _rpt = new ExRptPokerAgentRollAndWinLoss(__valCollect);
+                    break;
+                #endregion
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

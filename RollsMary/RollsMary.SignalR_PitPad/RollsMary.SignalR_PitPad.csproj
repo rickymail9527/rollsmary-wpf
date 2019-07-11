@@ -130,6 +130,7 @@
     <Compile Include="Model\SUNERP\AppInfoModel.cs" />
     <Compile Include="Model\SUNERP\PitNotificationCountModel.cs" />
     <Compile Include="Model\SUNERP\NotificationPushModel.cs" />
+    <Compile Include="Model\SUNERP\PokerNotificationModel.cs" />
     <Compile Include="Model\SUNERP\SUNERPDataAnalyseCountModel.cs" />
     <Compile Include="Model\SUNERP\SUNERPDataAnalyseBaseModel.cs" />
     <Compile Include="Model\QueryListenerModel.cs" />

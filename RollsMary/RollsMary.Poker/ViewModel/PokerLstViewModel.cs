@@ -406,8 +406,8 @@ namespace RollsMary.Poker.ViewModel {
                     SearchPanelVM.ShowShortSearchPanel();
 
 
-                var _Task_GetPokerTranLst = Task.Run(() => _repository.GetPokerTranLst(rt));
-                var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLstbyFilter(AgentLstRt));
+                var _Task_GetPokerTranLst = Task.Run(() => _repository.GetPokerTranLstAsync(rt));
+                var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLstbyFilterAsync(AgentLstRt));
                 await Task.WhenAll(_Task_GetPokerTranLst, _Task_GetPokerTranAgentLst);
 
 

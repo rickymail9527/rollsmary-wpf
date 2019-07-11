@@ -190,19 +190,19 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 GetPokerInsuranceTran_ByInsTranRIDRp _rp = new GetPokerInsuranceTran_ByInsTranRIDRp();
 
                 if (ParamIn.bRowID2 != 0) {
-                    _rp = await __repositoryDb.GetPokerInsuranceTran_ByInsTranRID(new GetPokerInsuranceTran_ByInsTranRIDRt {
+                    _rp = await __repositoryDb.GetPokerInsuranceTran_ByInsTranRIDAsync(new GetPokerInsuranceTran_ByInsTranRIDRt {
                         pPokerInsTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID2
                     });
                     IsEnableBalChipAmtField = true;
                 } else {
                     IsEnableBalChipAmtField = false;
                 }
-                GenPokerInsuranceRatioLstRp _rp2 = await __repositoryDb.GenPokerInsuranceRatioLst(new GenPokerInsuranceRatioLstRt() {
+                GenPokerInsuranceRatioLstRp _rp2 = await __repositoryDb.GenPokerInsuranceRatioLstAsync(new GenPokerInsuranceRatioLstRt() {
                     pPokerTranRid = (ParamIn == null) ? -1 : ParamIn.bRowID,
 
                 });
                 GetPokerTranAgentLstRp _rp3 = new GetPokerTranAgentLstRp();
-                _rp3 = await __repositoryDb.GetPokerTranAgentLst(new GetPokerTranAgentLstRt() {
+                _rp3 = await __repositoryDb.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt() {
                     pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID
                 });
                 PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp3.wLst.Where(x => x.RecStage == "ACTIVE").ToList());
