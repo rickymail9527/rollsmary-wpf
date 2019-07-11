@@ -31904,7 +31904,7 @@
   <data name="txtPokerReserveStatus" xml:space="preserve">
     <value>狀態</value>
   </data>
-  <data name="pokerAgentPlsSelect" xml:space="preserve">
+  <data name="msg_PokerAgentPlsSelect" xml:space="preserve">
     <value>請選擇玩家</value>
   </data>
 </root>
