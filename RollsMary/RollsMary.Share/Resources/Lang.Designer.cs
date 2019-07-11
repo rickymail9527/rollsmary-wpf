@@ -14686,6 +14686,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請選擇玩家.
+        /// </summary>
+        public static string pokerAgentPlsSelect {
+            get {
+                return ResourceManager.GetString("pokerAgentPlsSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 公司(%).
         /// </summary>
         public static string PokerCashCommRate {
