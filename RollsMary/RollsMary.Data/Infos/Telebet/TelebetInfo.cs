@@ -3158,7 +3158,7 @@ namespace RollsMary.Data.Infos.Telebet {
         public List<SCMv3_ActionExtGrpConfirmResult> SCMv3_ActionExtGrpConfirm(SCMv3_ActionExtGrpConfirmRt pRt, ref int? pErrCode, ref string pMsg, ref string pUUID) {
             List<SCMv3_ActionExtGrpConfirmResult> _rtnList = null;
             try {
-                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
                     _rtnList = _dc.SCMv3_ActionExtGrpConfirm(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.pTelebetTranDtlRID,
                         pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, "", ref pErrCode, ref pMsg, ref pUUID).ToList();
 
