@@ -74,12 +74,12 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SEARCH','{this.FunctionCd}','{base.UpdateUserRid}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SEARCH','REQBOOKING','{base.UpdateUserRid}')");
             base.Run_SearchCommand();
         }
 
         public override void Run_ResetCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('RESET','{this.FunctionCd}','{base.UpdateUserRid}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('RESET','REQBOOKING','{base.UpdateUserRid}')");
             base.Run_ResetCommand();
         }
 
