@@ -15,6 +15,8 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lst.Add(new Option() { Key = "CONFIRM", Title = Lang.txtPokerReserveStage_Confirm });
             __lst.Add(new Option() { Key = "CANCEL", Title = Lang.txtPokerReserveStage_Cancel });
             __lst.Add(new Option() { Key = "INVITE", Title = Lang.txtPokerReserveStage_Invite });
+            __lst.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerReserveStage_Pending });
+
 
 
             __lstall.Add(new Option() { Key = "", Title = Lang.All });
@@ -22,6 +24,8 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lstall.Add(new Option() { Key = "CONFIRM", Title = Lang.txtPokerReserveStage_Confirm });
             __lstall.Add(new Option() { Key = "CANCEL", Title = Lang.txtPokerReserveStage_Cancel });
             __lstall.Add(new Option() { Key = "INVITE", Title = Lang.txtPokerReserveStage_Invite });
+            __lstall.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerReserveStage_Pending });
+
 
         }
 

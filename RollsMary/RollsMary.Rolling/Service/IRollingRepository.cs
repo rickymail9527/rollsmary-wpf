@@ -203,5 +203,7 @@ namespace RollsMary.Rolling.Service {
         SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt);
 
         Task<SetRollingCentrePokerRp> SetRollingCentrePokerAsync(SetRollingCentrePokerRt pRt);
+
+        Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
     }
 }

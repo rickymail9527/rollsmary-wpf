@@ -7,7 +7,6 @@ using QRCoder;
 using RestSharp;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -713,6 +712,10 @@ namespace RollsMary.Share {
                 } else if (pHeaderType == "AgentSunAppsAuthAccess") {
                     request = CreateWebRequest_JSON(endPoint, bytes.Length);
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
+                } else if (pHeaderType == "PokerAgentRollSMSPreview") {
+                    request = CreateWebRequest_JSON(endPoint, bytes.Length);
+                } else if (pHeaderType == "PokerAgentRollSendSMSResult") {
+                    request = CreateWebRequest_JSON(endPoint, bytes.Length);
                 }
 
 
@@ -1027,7 +1030,7 @@ namespace RollsMary.Share {
             return "{" + paramterBuilder.ToString() + "}";
         }
 
- 
+
 
         public static string PostDataToRESTSimpleUrl(string url, int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimpleUrl") {
             string _responseStr = string.Empty;
@@ -1098,7 +1101,7 @@ namespace RollsMary.Share {
                 //LogEventInfo theEvent = new LogEventInfo(NLog.LogLevel.Trace, "", "");
                 //theEvent.Properties["operationName"] = operationName;
                 //theEvent.Properties["type"] = "RESPONSE";
-               // theEvent.Properties["url"] = _responseStr;
+                // theEvent.Properties["url"] = _responseStr;
                 //theEvent.Properties["queryParams"] = string.Empty;
                 //theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
                 //theEvent.Properties["reponse"] = _responseStr;

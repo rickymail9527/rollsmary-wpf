@@ -230,8 +230,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
         public void SubmitData() {
             Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.POPUPPOKERPLAYEREND);
-            SaveData();
-            base.Run_SaveCommand();
+            //SaveData();
+            //base.Run_SaveCommand();
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND) {
+                SaveData();
+            }
         }
         #endregion
 
@@ -277,7 +283,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     } else {
                         IsEnableBalChipAmtField = false;
                     }*/
-                    GetPokerTranAgentLstRp _rp2 = await __repositoryDb.GetPokerTranAgentLst(new GetPokerTranAgentLstRt() {
+                    GetPokerTranAgentLstRp _rp2 = await __repositoryDb.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt() {
                         pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID
                     });
 
@@ -373,7 +379,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
 
                     if (ParamIn.bFlowCd == "POPUPPOKERPLAYEREND") {
-                        _setRtn = await __repositoryDb.SetProcessPokerTranAgent(_setAgentListRt);
+                        _setRtn = await __repositoryDb.SetProcessPokerTranAgentAsync(_setAgentListRt);
 
 
                         if (_setRtn.msg == "OK") {

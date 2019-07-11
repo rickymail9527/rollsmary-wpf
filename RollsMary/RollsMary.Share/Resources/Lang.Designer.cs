@@ -2194,6 +2194,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 下線佣金不能超過戶口佣金.
+        /// </summary>
+        public static string CannotExceedPokerUpLvlCommRate {
+            get {
+                return ResourceManager.GetString("CannotExceedPokerUpLvlCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本金.
         /// </summary>
         public static string Capital {
@@ -14650,11 +14659,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 佣金率不可以超過2%.
+        ///   Looks up a localized string similar to 戶口佣金不可以超過2%.
         /// </summary>
         public static string poker_msgCommRateCanNotMoreThan2_ {
             get {
                 return ResourceManager.GetString("poker_msgCommRateCanNotMoreThan2%", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 佣金率不可以超過戶口佣金.
+        /// </summary>
+        public static string poker_msgCommRateCanNotMoreThanLv3 {
+            get {
+                return ResourceManager.GetString("poker_msgCommRateCanNotMoreThanLv3", resourceCulture);
             }
         }
         
@@ -14664,6 +14682,42 @@ namespace RollsMary.Share.Resources {
         public static string poker_msgTotalInsRatioRateCanNotMoreThan100_ {
             get {
                 return ResourceManager.GetString("poker_msgTotalInsRatioRateCanNotMoreThan100%", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公司(%).
+        /// </summary>
+        public static string PokerCashCommRate {
+            get {
+                return ResourceManager.GetString("PokerCashCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 下線佣金(%).
+        /// </summary>
+        public static string pokerDefalultDownLvlCommRate {
+            get {
+                return ResourceManager.GetString("pokerDefalultDownLvlCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 個人佣金(%).
+        /// </summary>
+        public static string PokerSelfCommRate {
+            get {
+                return ResourceManager.GetString("PokerSelfCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口佣金(%).
+        /// </summary>
+        public static string PokerUpLvlCommRate {
+            get {
+                return ResourceManager.GetString("PokerUpLvlCommRate", resourceCulture);
             }
         }
         
@@ -46863,7 +46917,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 中場賭局.
+        ///   Looks up a localized string similar to 大堂牌局.
         /// </summary>
         public static string txtPokerGameType_OpenArea {
             get {
@@ -46872,7 +46926,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 私人賭局.
+        ///   Looks up a localized string similar to 日常牌局.
         /// </summary>
         public static string txtPokerGameType_Public {
             get {
@@ -47003,6 +47057,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerPendingCapital {
             get {
                 return ResourceManager.GetString("txtPokerPendingCapital", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家已離場.
+        /// </summary>
+        public static string txtPokerPlayEndGame {
+            get {
+                return ResourceManager.GetString("txtPokerPlayEndGame", resourceCulture);
             }
         }
         
@@ -47196,6 +47259,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 受邀.
+        /// </summary>
+        public static string txtPokerReserveStage_Pending {
+            get {
+                return ResourceManager.GetString("txtPokerReserveStage_Pending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 等待中.
         /// </summary>
         public static string txtPokerReserveStage_Waiting {
@@ -47246,6 +47318,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerRollingShift {
             get {
                 return ResourceManager.GetString("txtPokerRollingShift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 儲存變更.
+        /// </summary>
+        public static string txtPokerSaveChange {
+            get {
+                return ResourceManager.GetString("txtPokerSaveChange", resourceCulture);
             }
         }
         
@@ -47345,6 +47426,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerTranRefNo {
             get {
                 return ResourceManager.GetString("txtPokerTranRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賭局編號不能為空.
+        /// </summary>
+        public static string txtPokerTranRefNoCanNotBeNull {
+            get {
+                return ResourceManager.GetString("txtPokerTranRefNoCanNotBeNull", resourceCulture);
             }
         }
         
@@ -67371,7 +67461,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to POKER櫃數表.
+        ///   Looks up a localized string similar to Poker 櫃數表.
         /// </summary>
         public static string typeCOUNTERBAL_POKER_Core {
             get {
@@ -72312,7 +72402,25 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to POKER出碼.
+        ///   Looks up a localized string similar to 玩家出碼及上下數報表.
+        /// </summary>
+        public static string typePOKERAGENTROLLANDWINLOSSRPT_Core {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTROLLANDWINLOSSRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家出碼及上下數報表.
+        /// </summary>
+        public static string typePOKERAGENTROLLANDWINLOSSRPT_Report {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTROLLANDWINLOSSRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 帳房出碼.
         /// </summary>
         public static string typePOKERAGENTROLLLST_Core {
             get {
@@ -72357,7 +72465,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 德州撲克管理.
+        ///   Looks up a localized string similar to Poker 場面管理.
         /// </summary>
         public static string typePOKERDTL_Core {
             get {
@@ -72393,7 +72501,16 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 德州撲克管理.
+        ///   Looks up a localized string similar to POKER最近輸贏數.
+        /// </summary>
+        public static string typePOKERLASTESTWINLOSS_Core {
+            get {
+                return ResourceManager.GetString("typePOKERLASTESTWINLOSS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 場面管理.
         /// </summary>
         public static string typePOKERLST_Core {
             get {

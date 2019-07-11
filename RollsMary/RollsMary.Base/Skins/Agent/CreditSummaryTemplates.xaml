@@ -187,14 +187,14 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wPokerCredit}" />
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="0"
@@ -371,7 +371,7 @@
 
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -395,7 +395,7 @@
 
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="1"
@@ -662,7 +662,7 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="2"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -709,7 +709,7 @@
                                     Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="2"
@@ -1020,7 +1020,7 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="3"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -1067,7 +1067,7 @@
                                     Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="3"
@@ -1386,7 +1386,7 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="4"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -1433,7 +1433,7 @@
                                     Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="4"
@@ -1993,7 +1993,7 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="6"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -2002,7 +2002,7 @@
                                 <TextBlock Foreground="{StaticResource Brush_AgentSummary_5_Text}" Text="{Binding Row.wOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="6"

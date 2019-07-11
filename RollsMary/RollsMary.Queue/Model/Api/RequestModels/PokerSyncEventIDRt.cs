@@ -4,7 +4,7 @@ using System;
 namespace RollsMary.Queue.Model.Api.RequestModels {
     public class PokerSyncEventIDRt {
         [JsonProperty(PropertyName = "rxEventRefID")]
-        public long PokerTranRID { get; set; }
+        public string PokerTranRID { get; set; }
 
         [JsonProperty(PropertyName = "eventID")]
         public string PokaiAppRID { get; set; }
@@ -28,7 +28,7 @@ namespace RollsMary.Queue.Model.Api.RequestModels {
         public int MaxPlayer { get; set; }
 
         [JsonProperty(PropertyName = "startedAt")]
-        public DateTime StartDT { get; set; }
+        public string StartDT { get; set; }
 
         [JsonProperty(PropertyName = "rxRoomID")]
         public string CageCodeIn { get; set; }

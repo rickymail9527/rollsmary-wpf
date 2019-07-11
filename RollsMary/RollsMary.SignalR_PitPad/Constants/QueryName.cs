@@ -9,5 +9,8 @@
         public const string PitShift = "PitShift";
         public const string PitTran = "PitTran";
         public const string UserAppInfoLog = "UserAppInfoLog";
+        public const string PokerTranCentre = "PokerTranCentre";
+        public const string PokerAgentRollCapital = "PokerAgentRollCapital";
+        public const string PokerTranAgentRoll = "PokerTranAgentRoll";
     }
 }

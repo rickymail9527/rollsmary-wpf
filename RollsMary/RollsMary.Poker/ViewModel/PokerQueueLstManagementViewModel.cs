@@ -275,7 +275,7 @@ namespace RollsMary.Poker.ViewModel {
                 if (SearchPanelVM != null)
                     SearchPanelVM.ShowShortSearchPanel();
 
-                var _Task_GetPokerReserveLst = Task.Run(() => _repository.GetPokerReserveLst(rt));
+                var _Task_GetPokerReserveLst = Task.Run(() => _repository.GetPokerReserveLstAsync(rt));
                 await Task.WhenAll(_Task_GetPokerReserveLst);
                 if (_Task_GetPokerReserveLst.Result.wRecordCount > 0) {
 
@@ -313,7 +313,7 @@ namespace RollsMary.Poker.ViewModel {
                     pRecStage = "OPEN",
                     pTableCodeIn = ""
                 };
-                GetPokerTranLstRp _rp = await _repository.GetPokerTranLst(_rt);
+                GetPokerTranLstRp _rp = await _repository.GetPokerTranLstAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         _opLst.Add(new Option { KeyID = 0, Title = "" });

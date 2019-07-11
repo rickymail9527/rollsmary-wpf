@@ -5921,20 +5921,20 @@ namespace RollsMary.Agent.ViewModel {
 
                 SetAgentAppsAuthAccessRp _rp = await _repository.SetAgentAppsAuthAccessAsync(_pRt);
 
-                if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) > 0) {
-                    SunAppAuthRightResult _sunAppAuthRightResult = JsonConvert.DeserializeObject<SunAppAuthRightResult>(_rp.wResult);
-                    if (_sunAppAuthRightResult != null) {
-                        int _statusCode = _sunAppAuthRightResult.wStatusCode;
-                        string _message = _sunAppAuthRightResult.wMessage;
-                        if (_statusCode == 200) {
-                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _message);
-                        }
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
-                }
+                //if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) > 0) {
+                //    SunAppAuthRightResult _sunAppAuthRightResult = JsonConvert.DeserializeObject<SunAppAuthRightResult>(_rp.wResult);
+                //    if (_sunAppAuthRightResult != null) {
+                //        int _statusCode = _sunAppAuthRightResult.wStatusCode;
+                //        string _message = _sunAppAuthRightResult.wMessage;
+                //        if (_statusCode == 200) {
+                //            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                //        } else {
+                //            ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _message);
+                //        }
+                //    }
+                //} else {
+                //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                //}
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
                 throw new Exception(_ex.Message);
