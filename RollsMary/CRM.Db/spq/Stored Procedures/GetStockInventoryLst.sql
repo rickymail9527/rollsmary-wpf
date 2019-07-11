@@ -39,6 +39,7 @@ AS
                                 si_t.wStatus ,
                                 si_t.wCrtDt ,
                                 si_t.wUpdDt ,
+                                wPrice = ISNULL(i.wPrice, 0),
                                 wUnitCost =pdtl.wUnitCost * pdtl.wCurrRate,
                                 'N' AS RecordState
                        FROM     dbo.eStockInventory si_t

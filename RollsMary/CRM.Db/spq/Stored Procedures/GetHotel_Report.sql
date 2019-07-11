@@ -100,8 +100,8 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wCrtDt DESC
-                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-		  FETCH NEXT @pPageSize ROWS ONLY;
+            ORDER BY wCrtDt DESC;
+    --                OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
+		  --FETCH NEXT @pPageSize ROWS ONLY;
 
     END;

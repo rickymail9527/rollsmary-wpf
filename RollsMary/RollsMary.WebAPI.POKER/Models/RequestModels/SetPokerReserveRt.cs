@@ -23,7 +23,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public string CageCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "event_id")]
-        public long PokerTranRID { get; set; }
+        public string PokaiAppRID { get; set; }
 
         [JsonProperty(PropertyName = "poker_date")]
         public DateTime? PokerDate { get; set; }

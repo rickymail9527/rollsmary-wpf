@@ -979,6 +979,55 @@
                             </StackPanel>
                             <StackPanel Margin="10,0,0,0" />
                         </StackPanel>
+
+                        <StackPanel Visibility="{Binding VisIsPokerBal}">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel>
+                                    <Line
+                                        Margin="0,0,0,5"
+                                        HorizontalAlignment="Stretch"
+                                        Stroke="#FFBBBBBB"
+                                        StrokeThickness="1" />
+
+                                    <b:ListViewEx
+                                        x:Name="lvPokerCounterRollInfoList"
+                                        MaxHeight="500"
+                                        Margin="0,0,0,3"
+                                        HorizontalAlignment="Left"
+                                        ItemsSource="{Binding PokerRollInfoResult}">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridViewColumn
+                                                    Width="0"
+                                                    DisplayMemberBinding="{Binding RowID}"
+                                                    Header="" />
+                                                <GridViewColumn CellTemplate="{StaticResource Template_AgentCode_rAgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
+
+                                                <!--   <GridViewColumn DisplayMemberBinding="{Binding rCardCode}" Header="{x:Static lang:Lang.wCardCode}" /> -->
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding CName}" Header="{x:Static lang:Lang.wCName}" />
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding CurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding SumRollTot, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtShiftRolling}" />
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding LastRollTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtLastRollingTime}" />
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding LastRollAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtLastRolling}" />
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding SumRollMth, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtMthRollingBal}" />
+
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Margin="10,0,0,0" />
+                        </StackPanel>
+
+
+
+
                         <StackPanel
                             x:Name="spCurr"
                             Margin="0,10,0,5"

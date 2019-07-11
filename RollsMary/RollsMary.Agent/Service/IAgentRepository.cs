@@ -34,6 +34,7 @@ namespace RollsMary.Agent.Service {
 
         Task<GetAgentRemarkHisForAgentSummay_MDDRp> GetAgentRemarkHisForAgentSummay_MDD(GetAgentRemarkHisForAgentSummay_MDDRt pRt);
         Task<GetCustWinLossTranListRp> GetCustWinLossTranList(GetCustWinLossTranListRt pRt);
+        Task<GetPokerCustWinLossTranListRp> GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt);
         Task<GetCustWinLossTranList_MDDRp> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt);
 
         Task<GetAgentCardInfoListRp> GetAgentCardInfoList(GetAgentCardInfoListRt pRt);

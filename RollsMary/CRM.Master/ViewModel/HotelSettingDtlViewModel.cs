@@ -122,6 +122,18 @@ namespace CRM.Master.ViewModel {
             get { return __isAllotment; }
             set { Set(() => IsAllotment, ref __isAllotment, value); }
         }
+
+        private bool __isGetKey_RoomService;
+        public bool IsGetKey_RoomService {
+            get { return __isGetKey_RoomService; }
+            set { Set(() => IsGetKey_RoomService, ref __isGetKey_RoomService, value); }
+        }
+
+        private bool __isGetKey_HotelDesktop;
+        public bool IsGetKey_HotelDesktop {
+            get { return __isGetKey_HotelDesktop; }
+            set { Set(() => IsGetKey_HotelDesktop, ref __isGetKey_HotelDesktop, value); }
+        }
         #endregion
 
         #region ICOMMAND
@@ -183,9 +195,10 @@ namespace CRM.Master.ViewModel {
                 __oldHotelResult = ParamIn.bData as GetHotel_MasterResult;
 
                 if (_hotelResult != null) {
-                    IsAllotment = _hotelResult.wIsBase == '1';
-
                     SequenceNo = _hotelResult.wSeqNo;
+                    IsAllotment = _hotelResult.wIsBase == '1';
+                    IsGetKey_RoomService = _hotelResult.wGetKeyMethod == "1" || _hotelResult.wGetKeyMethod == "3";
+                    IsGetKey_HotelDesktop = _hotelResult.wGetKeyMethod == "2" || _hotelResult.wGetKeyMethod == "3";
 
                     HotelResult.RowID = _hotelResult.RowID;
                     HotelResult.wHotelCode = _hotelResult.wHotelCode;
@@ -265,7 +278,7 @@ namespace CRM.Master.ViewModel {
             } else if (!Regex.IsMatch(HotelResult.wHotelCode, @"^[A-Za-z_0-9-]+$")) {
                 ShowMessage(DialogType.Caution, Lang.msgHotelCodeFormat);
                 return false;
-            } else if (string.IsNullOrWhiteSpace(HotelResult.wGetKeyMethod)) {
+            } else if (!(this.IsGetKey_RoomService || this.IsGetKey_HotelDesktop)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wKeyCollectionMethod));
                 return false;
             } else if (HotelResult.wDebitServiceCounter <= 0) {
@@ -302,7 +315,7 @@ namespace CRM.Master.ViewModel {
                         wRemark = HotelResult.wRemark,
                         wSmsRemark = HotelResult.wSMSRemark,
                         wSeqNo = SequenceNo.GetValueOrDefault(1),
-                        wGetKeyMethod = HotelResult.wGetKeyMethod,
+                        wGetKeyMethod = this.IsGetKey_RoomService & this.IsGetKey_HotelDesktop ? "3" : (this.IsGetKey_RoomService ? "1" : "2"),
                         wIsSunTrip = HotelResult.wIsSunTrip == 'Y' ? 'Y' : 'N',
                         wDebitServiceCounter = HotelResult.wDebitServiceCounter,
                         wHasWIFI = HotelResult.wHasWIFI == 'Y' ? 'Y' : 'N',

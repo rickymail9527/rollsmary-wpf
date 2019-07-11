@@ -112,7 +112,8 @@
                             Grid.Row="0"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
-                            Style="{StaticResource BorderStyle_LeftTop}">
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_MarkerActionType, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <sc:ListBoxEx
                                     HorizontalAlignment="Left"
@@ -120,6 +121,22 @@
                                     IsEnabled="{Binding IsPageActionNew}"
                                     ItemsSource="{x:Static optMarker:MarkerActionTypeLst.Options}"
                                     SelectedValue="{Binding MarkerActionType}"
+                                    SelectedValuePath="Key" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Grid.ColumnSpan="3"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_PokerActionTypeLst, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                <sc:ListBoxEx
+                                    HorizontalAlignment="Left"
+                                    DisplayMemberPath="Title"
+                                    IsEnabled="{Binding IsPageActionNew}"
+                                    ItemsSource="{x:Static optMarker:MarkerActionTypeLst.PokerOptions}"
+                                    SelectedValue="POKER"
                                     SelectedValuePath="Key" />
                             </Border>
                         </Border>
@@ -1872,7 +1889,7 @@
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_4_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wOutstanding_POKER, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    Text="{Binding wTTLOutstanding_POKER, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
@@ -2002,7 +2019,7 @@
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_5_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wRealOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    Text="{Binding wOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>

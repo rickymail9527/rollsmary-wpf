@@ -31,8 +31,11 @@
     [wTotalCost]            NUMERIC (18, 4) DEFAULT ((0.0000)) NOT NULL,
     [wIsBorrowGoods]        CHAR (1)        DEFAULT ('N') NOT NULL,
     [wRemark]               NVARCHAR (500)  NULL,
+    [wPickupDt]             DATETIME2 (7)   NULL,
     CONSTRAINT [PK_eStockSales] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

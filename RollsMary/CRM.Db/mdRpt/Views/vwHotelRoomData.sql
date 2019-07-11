@@ -1,13 +1,12 @@
 ﻿
 
-
 CREATE VIEW [mdRpt].[vwHotelRoomData]
 AS
     WITH tDepartment AS (
         SELECT DISTINCT 
             wDeptCode = wCode,
             wDeptName = wCName
-        FROM RollsMary.dbo.mDepartment
+        FROM RollsMary.[mdRpt].[vwDepartment]
         WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
     )
 
@@ -52,12 +51,12 @@ AS
     INNER JOIN dbo.ebooking AS hcB ON hc.wBookingRid = hcB.RowID
     INNER JOIN dbo.mHotel AS h ON br.wHotelRid = h.RowID 
     LEFT JOIN dbo.mLookUp AS region ON h.wRegion = region.wCode AND region.wType = 'REGION' AND region.wLangCd = 'zh-tw'
-    LEFT JOIN RollsMary.dbo.mAgent AS reqA ON reqA.wAgentCodeIn = hcB.wReqAgentCodeIn
-    LEFT JOIN RollsMary.dbo.mAgent AS debitA ON debitA.wAgentCodeIn = hcB.wDebitAgentCodeIn
+    LEFT JOIN RollsMary.mdRpt.vwAgent AS reqA ON reqA.wAgentCodeIn = hcB.wReqAgentCodeIn
+    LEFT JOIN RollsMary.mdRpt.vwAgent AS debitA ON debitA.wAgentCodeIn = hcB.wDebitAgentCodeIn
     LEFT JOIN dbo.mHotelRoom AS hr ON br.wHotelRoomRid = hr.RowID
     LEFT JOIN dbo.mLookUp AS actionType ON hc.wAction = actionType.wCode AND actionType.wType = 'HOTEL_BOOKING_ACTION' AND actionType.wLangCd = 'zh-tw'
     LEFT JOIN dbo.mLookUp AS payment ON hc.wPaymentMethod = payment.wCode AND payment.wType = 'PAYMENT_TYPE_HOTEL' AND payment.wLangCd = 'zh-tw'
     LEFT JOIN tDepartment AS reqDept ON reqDept.wDeptCode = hcB.wReqDepartment
     LEFT JOIN tDepartment AS followDept ON followDept.wDeptCode = hcB.wDeptFollwedCd
-    LEFT JOIN RollsMary.dbo.mUsr AS reqUsr ON reqUsr.RowID = hcB.wReqUserRid
-    LEFT JOIN RollsMary.dbo.mUsr AS followUsr ON followUsr.RowID = hcB.wStaffFollwedRid
+    LEFT JOIN RollsMary.mdRpt.vwUsr AS reqUsr ON reqUsr.RowID = hcB.wReqUserRid
+    LEFT JOIN RollsMary.mdRpt.vwUsr AS followUsr ON followUsr.RowID = hcB.wStaffFollwedRid

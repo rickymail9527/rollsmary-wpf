@@ -71,6 +71,13 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_BOOKING}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_BOOKING, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_EXPENSE}" >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -174,6 +181,43 @@
                                                         </i:EventTrigger>
                                                         <i:EventTrigger EventName="Unchecked">
                                                             <i:InvokeCommandAction Command="{Binding DataContext.UncheckAllCommand,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </CheckBox>
+                                                <TextBlock Text="{x:Static lang:Lang.wStatus}"></TextBlock>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.HeaderTemplate>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </TabItem>
+                <TabItem Header="{x:Static lang:Lang.txtEXPSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <b:ListViewEx 
+                        ItemsSource="{Binding SMSEXPData}"
+                        Height="300"                            
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wTemplateTypeName}" 
+                                                Header="{x:Static lang:Lang.wType}" Width="200"/>
+                                <GridViewColumn Width="80">
+                                    <GridViewColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox>
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Checked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand2,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"/>
+                                                        </i:EventTrigger>
+                                                        <i:EventTrigger EventName="Unchecked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.UncheckAllCommand2,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"/>
                                                         </i:EventTrigger>
                                                     </i:Interaction.Triggers>
                                                 </CheckBox>

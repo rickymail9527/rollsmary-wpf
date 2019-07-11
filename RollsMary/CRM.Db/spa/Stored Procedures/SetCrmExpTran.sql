@@ -788,6 +788,12 @@ BEGIN
 				SET @pErrMsg = @vErrMsg;
 				THROW 50001, @pErrMsg, 1;
 			END;
+
+            IF @pActionType!='D' AND NOT EXISTS( SELECT 1 FROM RollsMary.dbo.eExpTran e INNER JOIN @vDummy et ON e.RowID=et.RowId)
+            BEGIN
+                SET @pErrMsg = N'沒有對應的射數記錄，保存失敗';
+                THROW 50001, @pErrMsg, 1;
+            END;
 		END
 		
 		IF @sBeginTranCount = 0 AND @@TRANCOUNT > 0

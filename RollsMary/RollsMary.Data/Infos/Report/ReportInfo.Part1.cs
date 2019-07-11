@@ -40,6 +40,17 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetRptPokerAgentRollAndWinLossResult> GetRptPokerAgentRollAndWinLoss(string AgentCodeIn, DateTime FmDate, DateTime? ToDate, int CompNo, string CageCodeIn, string CurrCode) {
+            try {
+                List<GetRptPokerAgentRollAndWinLossResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerAgentRollAndWinLoss(AgentCodeIn, FmDate, ToDate, CompNo, CageCodeIn, CurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public List<GetRptAgentLockResult> GetRptAgentLockList(int? pCompNo, DateTime? pFDate, DateTime? pTDate, string pActionCode, string pLineGrp) {
             try {
@@ -553,7 +564,7 @@ namespace RollsMary.Data.Infos {
             using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                 _spDbCtx.GetRptSettlePeriodMaxYearMonth(dt, ref _return);
             }
-            
+
             if (pYearMth != "") {
                 if (pCompNo != -1 || pCompNo == 0) {
                     _mainCompNo = GetMainCompNo(pCompNo, "");
@@ -566,7 +577,7 @@ namespace RollsMary.Data.Infos {
                     _toDate = _rec.wEndDate;
                 }
             }
-            
+
             _fromDate = Convert.ToDateTime(_fromDate);
             _toDate = Convert.ToDateTime(_toDate);
             */
@@ -714,7 +725,7 @@ namespace RollsMary.Data.Infos {
 
         public List<GetRptRollingSumDailyResult> GetRollingSumDaily(int pAgentLevel, string pAgentCodeIn, string pCageCodeIn, string pShowLineGrp, string pShowSubLevel, string pCompNo,
                 DateTime? pDate, string pIncludeOthLineGrp, string pLineGrp, string pGroupByCardCode, string pShowTour, string pRtnCur, string pLocationGrp, string pChipType,
-                string pChipCode, string pCurrCode, string pPlayType, string pCustType, string pIsCompAcc, string pAgentCodeIn_CompRelate, string pLang, string pIsIncludeSecLine, 
+                string pChipCode, string pCurrCode, string pPlayType, string pCustType, string pIsCompAcc, string pAgentCodeIn_CompRelate, string pLang, string pIsIncludeSecLine,
                 string pIncludeInactiveAccount = "Y", string pIsExcludePropsChipAcctRolling = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));

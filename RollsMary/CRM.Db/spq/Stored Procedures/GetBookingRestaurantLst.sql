@@ -53,7 +53,7 @@ AS
 
         SET @pRefNo = NULLIF(@pRefNo, '');
         SET @pFromDt = ISNULL(CAST(@pFromDt AS DATE), '0001-01-01');
-        SET @pToDt = ISNULL(CAST(@pToDt AS DATE), '9999-12-31');  		  
+        SET @pToDt = ISNULL(DATEADD(DAY, 1, CAST(@pToDt AS DATE)), '9999-12-31');  		  
         SET @pDebitAgentCodeIn = NULLIF(@pDebitAgentCodeIn, '');
         SET @pReqDeptCd = NULLIF(@pReqDeptCd, '');
         SET @pFollowUpDeptCd = NULLIF(@pFollowUpDeptCd, '');
@@ -137,7 +137,7 @@ AS
                     AND ( @pFollowUpDeptCd IS NULL OR @pFollowUpDeptCd = eb.wDeptFollwedCd )
                     AND ( @vBookingStatusCount <= 0 OR vs.wBookingStatus IS NOT NULL )
                     AND ( @pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn )
-                    AND ( @pFromDt <= br.wCrtDt AND @pToDt >= br.wCrtDt )
+                    AND ( @pFromDt <= br.wCrtDt AND @pToDt > br.wCrtDt )
                     AND ( @vFromBookingDt <= br.wBookingDt AND @vToBookingDt > br.wBookingDt )
             ),
             tCount AS (

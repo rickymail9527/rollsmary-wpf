@@ -2966,6 +2966,21 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<DataContext.SUNERP.RollingContext.GetPokerAgentRollInfoResult> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
+            List<DataContext.SUNERP.RollingContext.GetPokerAgentRollInfoResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerAgentRollInfo(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pLineGrp, pRt.pCounterChipCode).ToList();
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerCommRateByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         #endregion
 
     }

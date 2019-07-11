@@ -52,7 +52,9 @@ AS
                 wDebitClientName = '' ,
                 eb.wTravePkgRid ,
                 wUpdByCName = CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END ,
-                wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END
+                wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END,
+                bf.wURLType  ,
+                bf.wURLAddress  
             FROM dbo.eBookingFerry AS bf
             INNER JOIN dbo.eBooking AS eb ON eb.RowID = bf.wBookingRid
             INNER JOIN dbo.mServiceCounter AS sc ON sc.RowID = eb.wDebitCounterRid

@@ -114,7 +114,7 @@ namespace RollsMary.Poker.ViewModel {
             try {
                 GetPokerTranCentreRequestRt _rt = new GetPokerTranCentreRequestRt();
                 _rt.pCompNo = LoginInfo.wCompNo;
-                GetPokerTranCentreRequestRp _rp = await _repository.GetPokerTranCentreRequest(_rt);
+                GetPokerTranCentreRequestRp _rp = await _repository.GetPokerTranCentreRequestAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         PokerTranCentreRequestPResult = new ObservableCollection<GetPokerTranCentreRequestResult>(_rp.wLst.Where(w => w.RecStatus == "P"));
@@ -152,7 +152,7 @@ namespace RollsMary.Poker.ViewModel {
             if (pParam.bFunctionCd == "Approve") {
                 CreatePopup(typeof(PokerCentreDtlView), "", pParam, true, ActionType.EDIT);
             } else if (pParam.bFunctionCd == "Reject") {
-                var rp = await _repository.SetPokerTranCentreApproval(new SetPokerTranCentreApprovalRt { pRowid = ((GetPokerTranCentreRequestResult)pParam.bData).RowID.Value, pStatus = "DENY" });
+                var rp = await _repository.SetPokerTranCentreApprovalAsync(new SetPokerTranCentreApprovalRt { pRowid = ((GetPokerTranCentreRequestResult)pParam.bData).RowID.Value, pStatus = "DENY" });
                 if (rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 } else {

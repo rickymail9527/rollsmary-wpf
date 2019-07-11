@@ -71,6 +71,19 @@ AS
                                 mh.wRemark ,
                                 mh.wSmsRemark AS wSMSRemark ,
                                 mh.wSeqNo ,
+                                mh.wGetKeyMethod,
+                                mh.wIsSunTrip,
+                                mh.wDebitServiceCounter,
+                                mh.wHasWIFI,
+                                mh.wNeedEntrancePaper,
+                                mh.wEntrancePaperTips,
+                                mh.wRoomServiceDesc,
+                                mh.wHotelDesktopDesc,
+                                mh.wNeedPassengerName,
+                                mh.wNeedPassengerID,
+                                mh.wNeedPassengerBirthday,
+                                mh.wNeedUploadID,
+                                mh.wUploadIDType,
                                 mh.wStatus ,
                                 mh.wCrtDt ,
                                 mh.wCrtBy ,
@@ -89,9 +102,9 @@ AS
                                 CAST(1 AS BIT) AS wIsAllowedForDelete ,
                                 0 AS wPriority
                        FROM     dbo.mHotel mh
-                                LEFT JOIN dbo.eAllotmentHotel eah ON eah.wHotelRid = mh.RowID
-                                LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mh.wUpdBy
-                                LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mh.wCrtBy
+                       LEFT JOIN dbo.eAllotmentHotel eah ON eah.wHotelRid = mh.RowID
+                       LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mh.wUpdBy
+                       LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mh.wCrtBy
                        WHERE    ( @pName = ''
                                   OR mh.wName LIKE '%' + @pName + '%'
                                   OR mh.wJname LIKE '%' + @pName + '%'
@@ -125,9 +138,7 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt
-                     END DESC
-                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-		  FETCH NEXT @pPageSize ROWS ONLY;
-
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt END DESC
+            --OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
+            --FETCH NEXT @pPageSize ROWS ONLY;
     END;

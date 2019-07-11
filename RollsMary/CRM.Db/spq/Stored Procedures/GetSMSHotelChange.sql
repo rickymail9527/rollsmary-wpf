@@ -9,193 +9,272 @@
 AS
     BEGIN
         SET NOCOUNT ON;
+
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
-        DECLARE @vBookingRoomRowID BIGINT;
+        SET @pLangCd = LOWER(ISNULL(NULLIF(@pLangCd, ''), 'zh-tw'));
 
-        SELECT  @vBookingRoomRowID = wRoomBookingRid
-        FROM    dbo.eHotelChange
-        WHERE   RowID = @pHotelChangeRowId;
-	--SELECT CASE WHEN ISNULL(@pLangCd, '') = '' THEN 'zh-TW' ELSE @pLangCd END;
+        DECLARE @vAdditionExpense TABLE (
+            wHotelChangeRid     BIGINT,
+            wRoomBookingRid     BIGINT,
+            wCurrcode           VARCHAR(30),
+            wTotalAmt           NUMERIC(18, 4),
+            wExpenseSubtype     BIGINT,
+            wBookingStatus      VARCHAR(5)
+        );
+
+        -- eBookingRoom.RowID
+        DECLARE @pBookingRoomRid BIGINT;
+        -- eBooking.RowID
+        DECLARE @pBookingRid BIGINT;
+        -- MD轉介戶口
+        DECLARE @sIsMDAgent CHAR(1)='N'; 
+        -- MD跟進戶口，要求部門為：MD、VIP、FRONT
+        DECLARE @sIsMDFollow CHAR(1) = 'N';
+        -- 乘客
+        DECLARE @sPassengerName NVARCHAR(4000);
+        -- 負責員工
+        DECLARE @sReqByName NVARCHAR(100);
+        -- 服務櫃檯電話
+        DECLARE @sServiceCounterTel NVARCHAR(1000);
+        -- 要求人
+        DECLARE @sCoordinator NVARCHAR(100);
+
+        SET @pBookingRoomRid = ( SELECT TOP(1) wRoomBookingRid
+                                 FROM dbo.eHotelChange
+                                 WHERE RowID = @pHotelChangeRowId
+        );
+
+        SET @pBookingRid = ( SELECT TOP(1) wBookingRid
+                                 FROM dbo.eHotelChange
+                                 WHERE RowID = @pHotelChangeRowId
+        ); 
+
+        INSERT INTO @vAdditionExpense(
+            wHotelChangeRid,
+            wRoomBookingRid,
+            wCurrcode,
+            wTotalAmt,
+            wExpenseSubtype,
+            wBookingStatus
+        )
+        SELECT TOP 1 @pHotelChangeRowId,			-- Force to join
+                     ae.wRoomBookingRid ,
+                     ae.wCurrcode ,
+                     ae.wTotalAmt ,
+                     ae.wExpenseSubtype ,
+                     ae.wBookingStatus
+        FROM dbo.eAdditionalExpense ae
+        INNER JOIN dbo.eActionAffectedTableLog aatl ON aatl.wRefTableName = 'eAdditionalExpense'
+                                                                AND aatl.wNonceToken = @pGuid
+                                                                AND ae.RowID = aatl.wRefRid
+        WHERE aatl.wRefRid > 0;
+
+        IF EXISTS(  SELECT  1
+                    FROM RollsMary.dbo.mAgent ma
+                    INNER JOIN RollsMary.dbo.mAgentFollow af ON af.wAgentCodeIn = ma.wAgentCodeIn AND af.wStatus = 'A'
+                    INNER JOIN RollsMary.dbo.mAgentFollowDtl afd ON afd.wAgentFollowRid = af.RowID AND afd.wStatus = 'A'
+                    INNER JOIN RollsMary.dbo.mDepartment md ON md.RowID = af.wDeptRid
+                    INNER JOIN RollsMary.dbo.mUsr mu ON mu.RowID = afd.wUsrRid
+                    INNER JOIN dbo.eBooking eb ON eb.wReqAgentCodeIn = ma.wAgentCodeIn
+                    WHERE   NULLIF(md.wUserLineGrp, '') IS NULL
+                        AND NULLIF(af.wYearMth, '') IS NULL
+                        AND NULLIF(afd.wYearMth, '') IS NULL
+                        AND ma.wAgentType = 'GAMBLERS'
+                        AND md.wCode = 'DEVELOP'
+                        AND eb.RowID =  @pBookingRid) 
+        BEGIN
+            SET @sIsMDAgent = 'Y'
+        END;
      
-        WITH    cteAdditionExpensesData
-                  AS ( SELECT TOP 1
-                                @pHotelChangeRowId AS wHotelChangeRid ,			-- Force to join
-                                ae.wCurrcode ,
-                                ae.wTotalAmt ,
-                                ae.wRoomBookingRid ,
-                                ae.wExpenseSubtype
-                       FROM     dbo.eAdditionalExpense ae
-                                INNER JOIN dbo.eActionAffectedTableLog aatl ON aatl.wRefTableName = 'eAdditionalExpense'
-                                                                               AND aatl.wNonceToken = @pGuid
-                                                                               AND ae.RowID = aatl.wRefRid
-                       WHERE    aatl.wRefRid > 0
-                     ),
-                cteClientMin
-                  AS ( SELECT   wRoomBookingRid ,
-                                wMinSeqNo = ISNULL(MIN(wSeqNo), -1)
-                       FROM     ePassengerDetails pd
-                       WHERE    wRoomBookingRid = @vBookingRoomRowID
-                                AND wStatus = 'A'
-                       GROUP BY wRoomBookingRid
-                     ),
-                cteClient
-                  AS ( SELECT   pd.wRoomBookingRid ,
-                                p.wCName ,
-                                p.wEName
-                       FROM     ePassengerDetails pd
-                                INNER JOIN cteClientMin AS cm ON pd.wRoomBookingRid = cm.wRoomBookingRid
-                                                                 AND pd.wSeqNo = cm.wMinSeqNo
-                                INNER JOIN mPerson p ON pd.wPersonRid = p.RowID
-                     ),
-                cteSMSSendToPeople
-                    AS( SELECT top 1 a.wAgentCodeIn,
-                                     wReqByName= CASE WHEN @pLangCd = 'en-gb' THEN u.wName ELSE u.wCName END,
-                                     wServiceCounterTel=CASE WHEN ISNULL(u.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u.wPrivateTel, '') ELSE '' END
-                          FROM       RollsMary.dbo.mAgent AS a
-                                     INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn AND f.wStatus = 'A'
-                                     INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid AND l.wStatus = 'A'
-                                     INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
-                                     INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
-                                     INNER JOIN eBooking b ON b.wReqAgentCodeIn=a.wAgentCodeIn
-                                     INNER JOIN eHotelChange hc ON hc.wBookingRid = b.RowID
-                          WHERE      a.wAgentType = 'GAMBLERS' AND d.wCode = 'DEVELOP' AND d.wUserLineGrp = '' AND hc.RowID = @pHotelChangeRowId
-                    )
-            SELECT  hc.RowID ,
-                    b.wRefNo ,
-                    b.wReqAgentCodeIn ,
-                    b.wAsstBooker ,
-                    b.wAssBookerTel ,
-                    wUseTravelAgency = br.wUseAgencyAllotment,
-                    br.wTravelAgencyRid ,
-                    b.wCoordinator,
-                    b.wUser,
-                    b.wIsUser,
-                    CASE WHEN ISNULL(ss.wReqByName, '') <> '' THEN ss.wReqByName
-                         WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
-                                                                     ELSE u_req.wCName
-                                                                END
-                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u.wName
-                                   ELSE u.wCName
-                              END
-                    END AS wReqByName ,
-                    wReqAgentName = CASE WHEN @pLangCd = 'zh-TW' THEN a_r.wCName
-                                         ELSE a_r.wEName
-                                    END ,
-                    wReqAgentCode_Display = a_r.wAgentCode_Display ,
-                    wDebitAgentName = CASE WHEN @pLangCd = 'zh-TW' THEN a_d.wCName
-                                           ELSE a_d.wEName
-                                      END ,
-                    wDebitAgentCode_Display = a_d.wAgentCode_Display ,
-                    wApprovalName = CASE WHEN @pLangCd = 'zh-TW' THEN a_a.wCName
-                                         ELSE a_a.wEName
-                                    END ,
-                    wApprovalAgentCode_Display = a_a.wAgentCode_Display ,
-                    wChangeType = CASE WHEN hc.wOriStartDate > hc.wNewStartDate THEN 'EARLY'
-                                       WHEN hc.wOriStartDate < hc.wNewStartDate THEN 'LATE'
-                                       WHEN hc.wNewStartDate > hc.wOriEndDate THEN 'EXTEND'
-                                       WHEN hc.wNewStartDate < hc.wOriEndDate THEN 'LEAVE_EARLY'
-                                       ELSE ''
-                                  END ,
-                    hc.wDayOfStay ,
-                    hc.wOriStartDate ,
-                    hc.wOriEndDate ,
-                    hc.wNewStartDate ,
-                    hc.wNewEndDate ,
-                    DATEDIFF(DAY, hc.wNewStartDate, hc.wNewEndDate) AS wNewDayOfStay ,
-                    DATEDIFF(DAY, ( CASE hc.wAction
-                                      WHEN 'C' THEN hc.wNewStartDate
-                                      WHEN 'RF' THEN hc.wOriStartDate
-                                      WHEN 'EX' THEN hc.wOriEndDate
-                                      WHEN 'ECI' THEN hc.wNewStartDate
-                                      WHEN 'LC' THEN hc.wOriStartDate
-                                      WHEN 'ECO' THEN hc.wNewEndDate
-                                      ELSE hc.wNewStartDate
-                                    END ), ( CASE hc.wAction
-                                               WHEN 'C' THEN hc.wNewEndDate
-                                               WHEN 'RF' THEN hc.wOriEndDate
-                                               WHEN 'EX' THEN hc.wNewEndDate
-                                               WHEN 'ECI' THEN hc.wOriStartDate
-                                               WHEN 'LC' THEN hc.wNewStartDate
-                                               WHEN 'ECO' THEN hc.wOriEndDate
-                                               ELSE hc.wNewEndDate
-                                             END )) AS wDayOfStayChange ,
-                    CASE hc.wAction
-                      WHEN 'C' THEN hc.wNewStartDate
-                      WHEN 'RF' THEN hc.wOriStartDate
-                      WHEN 'EX' THEN hc.wOriEndDate
-                      WHEN 'ECI' THEN hc.wNewStartDate
-                      WHEN 'LC' THEN hc.wOriStartDate
-                      WHEN 'ECO' THEN hc.wNewEndDate
-                      ELSE hc.wNewStartDate
-                    END AS wCheckInDateChange ,		--入住日期變動
-                    CASE hc.wAction
-                      WHEN 'C' THEN hc.wNewEndDate
-                      WHEN 'RF' THEN hc.wOriEndDate
-                      WHEN 'EX' THEN hc.wNewEndDate
-                      WHEN 'ECI' THEN hc.wOriStartDate
-                      WHEN 'LC' THEN hc.wNewStartDate
-                      WHEN 'ECO' THEN hc.wOriEndDate
-                      ELSE hc.wNewEndDate
-                    END AS wCheckOutDateChange ,		--退房日期變動,					
-                    hc.wCurrCode ,
-                    wAmount = hc.wAmountChange * ( CASE WHEN hc.wAmountChange < 0 THEN -1
-                                                        ELSE 1
-                                                   END ) ,
-                    br.wGetKeyPasscode ,
-                    wRoomName = CASE @pLangCd
-                                  WHEN 'zh-TW' THEN hr.wName
-                                  WHEN 'ja-JP' THEN hr.wJname
-                                  WHEN 'ko-KR' THEN hr.wKname
-                                  WHEN 'th-TH' THEN hr.wThname
-                                  ELSE hr.wEname
-                                END ,
-                    wHotelName = CASE @pLangCd
-                                   WHEN 'zh-TW' THEN h.wName
-                                   WHEN 'ja-JP' THEN h.wJname
-                                   WHEN 'ko-KR' THEN h.wKname
-                                   WHEN 'th-TH' THEN h.wThname
-                                   ELSE h.wEname
-                                 END ,
-                    wClientName = ISNULL(CASE WHEN @pLangCd = 'zh-TW' THEN c.wCName
-                                              ELSE c.wEName
-                                         END, '') ,
-                    hc.wUpdDt ,
-                    wUpdByName = CASE WHEN @pLangCd = 'zh-TW' THEN u.wCName
-                                      ELSE u.wName
-                                 END ,
-                   -- wServiceCounterTel = scc.wTel ,
-                    ( CASE WHEN ISNULL(ss.wServiceCounterTel, '') <> '' THEN ss.wServiceCounterTel
-                           WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
-                                                                       ELSE ''
-                                                                  END
-                           ELSE scc.wTel
-                      END ) AS wServiceCounterTel ,
-                    wServiceCounterName = sc.wSMSName ,
-                    br.wRoomNo ,
-                    h.wSmsRemark ,
-                    ISNULL(cg.wTotalAmt, 0) AS wChargeAmount,
-					hc.wGetKeyMethod
-            FROM    eHotelChange hc
-                    INNER JOIN eBookingRoom br ON hc.wRoomBookingRid = br.RowID
-                                                  AND br.wStatus = 'A'
-                    --INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
-                    INNER JOIN eBooking b ON hc.wBookingRid = b.RowID
-                    LEFT JOIN cteClient c ON br.RowID = c.wRoomBookingRid
-                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
-                                                            AND sc.wStatus = 'A'
-                    LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
-                                                                    AND scc.wContactType = 'CSSMS'
-                    LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
-                    LEFT JOIN mHotel h ON h.RowID = br.wHotelRid
-                    LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
-                    LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
-                    LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
-                    LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = hc.wUpdBy
-                    LEFT JOIN cteAdditionExpensesData cg ON cg.wHotelChangeRid = hc.RowID
-                    LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
-                    LEFT JOIN cteSMSSendToPeople ss ON ss.wAgentCodeIn = b.wReqAgentCodeIn
-            WHERE   hc.RowID = @pHotelChangeRowId;
-    
+        -- 如果不是MD轉介的戶口, 跟進部部門為MD、要求同事為MD / VIP / FRONT ？ 界面的跟進人還是戶口當前跟進人
+        IF @sIsMDAgent = 'N' AND EXISTS (   SELECT  1
+                                            FROM RollsMary.dbo.mAgent ma
+                                            INNER JOIN RollsMary.dbo.mAgentFollow af ON af.wAgentCodeIn = ma.wAgentCodeIn AND af.wStatus = 'A'
+                                            INNER JOIN RollsMary.dbo.mAgentFollowDtl afd ON afd.wAgentFollowRid = af.RowID AND afd.wStatus = 'A'
+                                            INNER JOIN RollsMary.dbo.mDepartment md ON md.RowID = af.wDeptRid
+                                            INNER JOIN RollsMary.dbo.mUsr mu ON mu.RowID = afd.wUsrRid
+                                            INNER JOIN dbo.eBooking eb ON eb.wReqAgentCodeIn = ma.wAgentCodeIn
+                                            INNER JOIN RollsMary.dbo.mDepartment rd ON rd.wCode = eb.wReqDepartment AND NULLIF(rd.wUserLineGrp, '') IS NULL
+                                            WHERE   NULLIF(md.wUserLineGrp, '') IS NULL
+                                                AND NULLIF(af.wYearMth, '') IS NULL
+                                                AND NULLIF(afd.wYearMth, '') IS NULL
+                                                -- AND md.wCode = 'DEVELOP' -- 跟進部門：市場部
+                                                AND rd.wCode IN ('DEVELOP', 'HOUSEKEEPER', 'FRONT') -- 要求部門：MD、VIP、FRONT
+                                                AND eb.RowID =  @pBookingRid) 
+        BEGIN
+            SET @sIsMDFollow = 'Y'
+        END;
+
+        IF @sIsMDAgent = 'Y'
+        BEGIN
+            -- 跟進同事 的英文名+(小名)
+            SET @sCoordinator = (
+                SELECT CONCAT(mu.wName, IIF(NULLIF(mu.wNickName, '') IS NULL, '', CONCAT('(', mu.wNickName, ')'))) 
+                FROM dbo.eBooking eb 
+                INNER JOIN RollsMary.dbo.mUsr mu ON mu.RowID = eb.wStaffFollwedRid  -- 跟進同事
+                WHERE eb.RowID = @pBookingRid
+            );
+
+            -- 如果界面冇填到跟進人，取戶口當前跟進人
+            IF NULLIF(@sCoordinator, '') IS NULL
+            BEGIN
+                SET @sCoordinator = (
+                    SELECT TOP(1) CONCAT(mu.wName, IIF(NULLIF(mu.wNickName, '') IS NULL, '', CONCAT('(', mu.wNickName, ')'))) 
+                    FROM RollsMary.dbo.mAgent ma
+                    INNER JOIN RollsMary.dbo.mAgentFollow af ON af.wAgentCodeIn = ma.wAgentCodeIn AND af.wStatus = 'A'
+                    INNER JOIN RollsMary.dbo.mAgentFollowDtl afd ON afd.wAgentFollowRid = af.RowID AND afd.wStatus = 'A'
+                    INNER JOIN RollsMary.dbo.mDepartment md ON md.RowID = af.wDeptRid
+                    INNER JOIN RollsMary.dbo.mUsr mu ON mu.RowID = afd.wUsrRid
+                    INNER JOIN dbo.eBooking eb ON eb.wReqAgentCodeIn = ma.wAgentCodeIn
+                    WHERE   NULLIF(md.wUserLineGrp, '') IS NULL
+                        AND NULLIF(af.wYearMth, '') IS NULL
+                        AND NULLIF(afd.wYearMth, '') IS NULL
+                        AND md.wCode IN ('DEVELOP', 'HOUSEKEEPER', 'FRONT') -- 跟進部門：MD、VIP、FRONT
+                        AND eb.RowID =  @pBookingRid 
+                    ORDER BY md.wCode ASC, afd.wIsMainInCharge DESC
+                );
+            END
+        END
+
+        IF @sIsMDAgent = 'N' AND @sIsMDFollow = 'Y'
+        BEGIN
+            -- 要求同事 的英文名+(小名)
+            SET @sCoordinator = (
+                SELECT CONCAT(mu.wName, IIF(NULLIF(mu.wNickName, '') IS NULL, '', CONCAT('(', mu.wNickName, ')'))) 
+                FROM dbo.eBooking eb 
+                INNER JOIN RollsMary.dbo.mUsr mu ON mu.RowID = eb.wReqUserRid 
+                WHERE eb.RowID = @pBookingRid
+            );
+        END
+
+        -- 負責員工：MD轉介，跟進同事 + 電話
+        IF @sIsMDAgent = 'Y'
+        BEGIN
+            SELECT @sReqByName = IIF(@pLangCd = 'en-gb', u_fol.wName, u_fol.wCName),
+                   @sServiceCounterTel = wStaffTelephone
+            FROM   dbo.eBooking b
+            LEFT JOIN RollsMary.dbo.mUsr u_fol ON u_fol.RowID = b.wStaffFollwedRid --跟進同事
+            WHERE  b.RowID = @pBookingRid; 
+        END
+
+        -- 負責員工：大量MD轉介，經手人 + 場館電話
+        IF @sIsMDAgent = 'N'
+        BEGIN
+            SELECT @sReqByName = CASE WHEN @pLangCd = 'en-gb'  THEN ISNULL(mu.wName,'') ELSE ISNULL(mu.wCName,'') END ,
+                   @sServiceCounterTel =  STUFF((SELECT CONCAT(',', scc.wTel)  FROM CRM.dbo.mServiceCounterContact scc WHERE scc.wSeriverCounterRid = sc.RowID AND scc.wContactType = 'CSSMS' AND scc.wDepartmentCode = 'ROOM' FOR XML PATH('')), 1, 1, N'')
+            FROM   dbo.eBooking b
+            LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = b.wUpdBy --經手人
+            LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
+            WHERE  b.RowID = @pBookingRid;
+        END
+
+        -- 乘客
+        SET @sPassengerName = STUFF(
+            (SELECT CONCAT(',', IIF(@pLangCd = 'en-gb', p.wEName, p.wCName))
+            FROM dbo.ePassengerDetails pd
+            LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
+            WHERE pd.wStatus='A' 
+                AND pd.wRoomBookingRid = @pBookingRoomRid
+            FOR XML PATH('')), 1, 1, '');
+
+            -- Selecte Result
+        SELECT  wIsMDAgent = @sIsMDAgent, -- MD轉介戶口
+                wIsMDFollow = @sIsMDFollow, -- 非MD轉介的戶口, 跟進部部門為MD、要求同事為MD / VIP / FRONT
+                wHeaderType = CAST(IIF( sc_debit.wCode IN ( 'CR', 'FY-MFM' ), 'SUNTRAVEL', 'SUNGROUP') AS VARCHAR(30)),--"碼頭服務部" 及 "中央訂務部"  --> 顯示 「太陽旅遊溫馨提示：」 ---> SUNTRAVEL  = CR, FY-MFM, AP-MFM (Not Sure)      tp.RowID ,
+                hc.RowID ,
+                b.wRefNo ,
+                b.wReqAgentCodeIn ,
+                b.wAsstBooker ,
+                b.wAssBookerTel ,
+                wUseTravelAgency = br.wUseAgencyAllotment,
+                br.wTravelAgencyRid ,
+                wCoordinator = IIF(@sIsMDAgent = 'Y' OR @sIsMDFollow = 'Y', ISNULL(@sCoordinator, ''),  b.wCoordinator),
+                b.wUser,
+                b.wIsUser,
+                wReqByName = ISNULL(@sReqByName, '') ,
+                wReqAgentName = CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName ELSE a_r.wCName END ,
+                wReqAgentCode_Display = a_r.wAgentCode_Display ,
+                wDebitAgentName = CASE WHEN @pLangCd = 'en-gb' THEN a_d.wEName ELSE a_d.wCName END ,
+                wDebitAgentCode_Display = a_d.wAgentCode_Display ,
+                wApprovalName = CASE WHEN @pLangCd = 'en-gb' THEN a_a.wEName ELSE a_a.wCName END ,
+                wApprovalAgentCode_Display = a_a.wAgentCode_Display ,
+                wChangeType = CASE WHEN hc.wOriStartDate > hc.wNewStartDate THEN 'EARLY'
+                                   WHEN hc.wOriStartDate < hc.wNewStartDate THEN 'LATE'
+                                   WHEN hc.wNewStartDate > hc.wOriEndDate   THEN 'EXTEND'
+                                   WHEN hc.wNewStartDate < hc.wOriEndDate   THEN 'LEAVE_EARLY'
+                                   ELSE '' END , -- 更改類型
+                hc.wDayOfStay ,
+                hc.wOriStartDate ,
+                hc.wOriEndDate ,
+                hc.wNewStartDate ,
+                hc.wNewEndDate ,
+                wNewDayOfStay = DATEDIFF(DAY, hc.wNewStartDate, hc.wNewEndDate) ,
+                wDayOfStayChange = DATEDIFF(DAY, 
+                              ( CASE hc.wAction WHEN 'C'    THEN hc.wNewStartDate
+                                                WHEN 'RF'   THEN hc.wOriStartDate
+                                                WHEN 'EX'   THEN hc.wOriEndDate
+                                                WHEN 'ECI'  THEN hc.wNewStartDate
+                                                WHEN 'LC'   THEN hc.wOriStartDate
+                                                WHEN 'ECO'  THEN hc.wNewEndDate
+                                                ELSE hc.wNewStartDate END ), 
+                              ( CASE hc.wAction WHEN 'C'    THEN hc.wNewEndDate
+                                                WHEN 'RF'   THEN hc.wOriEndDate
+                                                WHEN 'EX'   THEN hc.wNewEndDate
+                                                WHEN 'ECI'  THEN hc.wOriStartDate
+                                                WHEN 'LC'   THEN hc.wNewStartDate
+                                                WHEN 'ECO'  THEN hc.wOriEndDate
+                                                ELSE hc.wNewEndDate END )
+                ) ,
+                wCheckInDateChange = CASE hc.wAction  WHEN 'C' THEN hc.wNewStartDate
+                                                      WHEN 'RF' THEN hc.wOriStartDate
+                                                      WHEN 'EX' THEN hc.wOriEndDate
+                                                      WHEN 'ECI' THEN hc.wNewStartDate
+                                                      WHEN 'LC' THEN hc.wOriStartDate
+                                                      WHEN 'ECO' THEN hc.wNewEndDate
+                                                      ELSE hc.wNewStartDate END ,		--入住日期變動
+                wCheckOutDateChange = CASE hc.wAction WHEN 'C' THEN hc.wNewEndDate
+                                                      WHEN 'RF' THEN hc.wOriEndDate
+                                                      WHEN 'EX' THEN hc.wNewEndDate
+                                                      WHEN 'ECI' THEN hc.wOriStartDate
+                                                      WHEN 'LC' THEN hc.wNewStartDate
+                                                      WHEN 'ECO' THEN hc.wOriEndDate
+                                                      ELSE hc.wNewEndDate END ,		--退房日期變動,					
+                hc.wCurrCode ,
+                wAmount = ABS(hc.wAmountChange),
+                br.wGetKeyPasscode ,
+                wRoomName = CASE @pLangCd WHEN 'zh-TW' THEN hr.wName
+                                          WHEN 'ja-JP' THEN hr.wJname
+                                          WHEN 'ko-KR' THEN hr.wKname
+                                          WHEN 'th-TH' THEN hr.wThname
+                                          ELSE hr.wEname END ,
+                wHotelName = CASE @pLangCd WHEN 'zh-TW' THEN h.wName
+                                           WHEN 'ja-JP' THEN h.wJname
+                                           WHEN 'ko-KR' THEN h.wKname
+                                           WHEN 'th-TH' THEN h.wThname
+                                           ELSE h.wEname END ,
+                wClientName =  ISNULL(@sPassengerName, '')  ,
+                hc.wUpdDt ,
+                wUpdByName = CASE WHEN @pLangCd = 'en-gb' THEN u.wName ELSE u.wCName END ,
+                wServiceCounterTel = ISNULL(@sServiceCounterTel, '') ,
+                wServiceCounterName = sc_debit.wSMSName ,
+                br.wRoomNo ,
+                h.wSmsRemark ,
+                wChargeAmount = ISNULL(cg.wTotalAmt, 0),
+				hc.wGetKeyMethod,
+                wAdditionExpBookingStatus = cg.wBookingStatus,
+                br.wPaymentMethod
+        FROM dbo.eHotelChange hc
+        INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID AND br.wStatus = 'A'
+        INNER JOIN dbo.eBooking b ON hc.wBookingRid = b.RowID
+        LEFT JOIN dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
+        LEFT JOIN dbo.mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
+        LEFT JOIN dbo.mHotel h ON h.RowID = br.wHotelRid
+        LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
+        LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
+        LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
+        LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = hc.wUpdBy
+        LEFT JOIN @vAdditionExpense cg ON cg.wHotelChangeRid = hc.RowID
+        WHERE hc.RowID = @pHotelChangeRowId;
     END;

@@ -71,7 +71,9 @@ AS
             wUseBlackCard CHAR(1),
             wWaived CHAR(1),
             wTravelAgencyRid BIGINT,
-            wOldBookingStatus VARCHAR(5)
+            wOldBookingStatus VARCHAR(5),
+            wURLType VARCHAR(10),
+            wURLAddress NVARCHAR(200)
         );
         -- Aloha bad method, say need to update here
         UPDATE  #sDataSet_SetBookingFerry
@@ -469,7 +471,7 @@ AS
                                OR (tmp.wBookingStatus = 'RF' AND ISNULL(bf.wBookingStatus, 'P') != 'RF')
                                OR (tmp.wBookingStatus = 'C' AND bf.wBookingStatus = 'C')
                                OR (tmp.wBookingStatus = 'RF' AND bf.wBookingStatus = 'RF'))
-                           AND tmp.wPaymentMethod = 'GC' )
+                           AND (tmp.wPaymentMethod = 'GC'  OR tmp.wPaymentMethod = 'GC0' ))
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
                                                 tmp.wBookingRid AS wRefBookingRid ,
@@ -485,7 +487,8 @@ AS
                                                 b.wReqAgentCodeIn AS wReqAgentCodeIn ,
                                                 wDate = CASE WHEN g.RowID IS NULL THEN GETDATE() ELSE g.wDate END,
                                                 a.wCName AS wRecipient ,
-                                                'HKD' AS wCurrCode ,
+                                                -- 'HKD' AS wCurrCode , --2018-12-14： OP#24284，送禮特批中的金額貨幣現在默認為HKD，應該跟Booking中的貨幣
+                                                tmp.wCurrCode AS wCurrCode ,
                                                 wAmount = CASE WHEN g.RowID IS NULL THEN (CASE tmp.wBookingStatus WHEN 'RF' THEN -1 ELSE 1 END) * tmp.wTotalAmt ELSE g.wAmount END,
                                                 '02' AS wType , --送禮
                                                 '0223' AS wSubType , --船票
@@ -506,7 +509,7 @@ AS
                                                 wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END, -- 經由booking 產生的送禮記錄要預設為 "已接收"
                                                 tmp.wCost
                                      FROM #sDataSet_SetBookingFerry tmp
-                                     INNER JOIN dbo.eBookingFerry bf ON tmp.wBookingRid = bf.wBookingRid AND bf.wStatus = 'A' AND tmp.wPaymentMethod = 'GC'
+                                     INNER JOIN dbo.eBookingFerry bf ON tmp.wBookingRid = bf.wBookingRid AND bf.wStatus = 'A' AND (tmp.wPaymentMethod = 'GC' OR tmp.wPaymentMethod = 'GC0')
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
                                      INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
                                      LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRid AND g.wStatus = 'A' AND ((tmp.wBookingStatus = 'C' AND bf.wBookingStatus = 'C') OR (tmp.wBookingStatus = 'RF' AND bf.wBookingStatus = 'RF')) -- 只有Update才能Join到舊數據
@@ -583,7 +586,9 @@ AS
                               [wUnqualifiedRid] ,
                               [wUseBlackCard] ,
                               [wWaived] ,
-                              [wTravelAgencyRid]
+                              [wTravelAgencyRid],
+                              [wURLType],
+                              [wURLAddress]
                             )
                             SELECT  s.RowID ,
                                     s.wBookingRid ,
@@ -611,7 +616,9 @@ AS
                                     ISNULL(s.wUnqualifiedRid, 0) ,
                                     s.wUseBlackCard ,
                                     s.wWaived ,
-                                    ISNULL(s.wTravelAgencyRid, 0)
+                                    ISNULL(s.wTravelAgencyRid, 0),
+                                    s.wURLType,
+                                    s.wURLAddress
                             FROM    #sDataSet_SetBookingFerry s;
 
                 END;
@@ -641,7 +648,9 @@ AS
                                 met.wUnqualifiedRid = ISNULL(tmp.wUnqualifiedRid, 0) ,
                                 met.wUseBlackCard = tmp.wUseBlackCard ,
                                 met.wWaived = tmp.wWaived ,
-                                met.wTravelAgencyRid = ISNULL(tmp.wTravelAgencyRid, 0)
+                                met.wTravelAgencyRid = ISNULL(tmp.wTravelAgencyRid, 0),
+                                met.wURLType  = tmp.wURLType  ,
+                                met.wURLAddress  = tmp.wURLAddress  
                         FROM    dbo.eBookingFerry AS met
                                 INNER JOIN #sDataSet_SetBookingFerry tmp ON met.[wBookingRid] = tmp.[wBookingRid]
                         WHERE   met.wBookingRid = tmp.wBookingRid;

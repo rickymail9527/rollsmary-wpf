@@ -9,5 +9,9 @@ namespace RollsMary.Data.RequestModels.Poker {
         public string pAgentCodeIn { get; set; }
         [DataMember]
         public string pRecType { get; set; }
+        [DataMember]
+        public int pCompNo { get; set; }
+        [DataMember]
+        public string pCageCodeIn { get; set; }
     }
 }

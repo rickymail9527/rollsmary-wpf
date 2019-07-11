@@ -24,6 +24,9 @@ AS
                 CHK.wDismiss ,
                 CHK.wCost ,
                 CHK.wPrice ,
+                CHK.wBreakfastPrice,
+                CHK.wExtraBedPrice,
+                CHK.wExtraBed,
                 CHK.wExtent ,
                 CHK.wStatus ,
 				( CASE WHEN EBR.wBookingStatus = 'P' THEN 'P'

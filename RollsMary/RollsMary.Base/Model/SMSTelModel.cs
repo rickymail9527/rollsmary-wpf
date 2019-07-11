@@ -25,6 +25,7 @@ namespace RollsMary.Base.Model {
 
         private char _SMS_GRP_ACCOUNT = 'T';
         private char _SMS_GRP_COMMISSION = 'T';
+        private char _SMS_GRP_BOOKING = 'T';
         private char _SMS_GRP_EXPENSE = 'T';
         private char _SMS_GRP_IOU = 'T';
         private char _SMS_GRP_OTHER = 'T';
@@ -35,6 +36,7 @@ namespace RollsMary.Base.Model {
 
         public char SMS_GRP_ACCOUNT { get { return _SMS_GRP_ACCOUNT; } set { _SMS_GRP_ACCOUNT = value; } }
         public char SMS_GRP_COMMISSION { get { return _SMS_GRP_COMMISSION; } set { _SMS_GRP_COMMISSION = value; } }
+        public char SMS_GRP_BOOKING { get { return _SMS_GRP_BOOKING; } set { _SMS_GRP_BOOKING = value; } }
         public char SMS_GRP_EXPENSE { get { return _SMS_GRP_EXPENSE; } set { _SMS_GRP_EXPENSE = value; } }
         public char SMS_GRP_IOU { get { return _SMS_GRP_IOU; } set { _SMS_GRP_IOU = value; } }
         public char SMS_GRP_OTHER { get { return _SMS_GRP_OTHER; } set { _SMS_GRP_OTHER = value; } }
