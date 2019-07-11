@@ -2183,53 +2183,58 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             SC_GetRequestResult _Otherrequest = _webApiInfo.SC_GetRequest(_request.wOtherRequest ?? 0);
 
                             SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_Otherrequest.wQueryStr);
+                                                        
+                            try {
+                                switch (_OtherrequestQueryData.sys_source) {
+                                    case "IPAD3BO":
 
-                            switch (_OtherrequestQueryData.sys_source) {
-                                case "IPAD3BO":
+                                        List<GetAgentByCodeInResult> _agent = _webApiInfo.GetAgentByCodeIn(String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth);
 
-                                    List<GetAgentByCodeInResult> _agent = _webApiInfo.GetAgentByCodeIn(String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth);
+                                        Ipad3Bo_PostAgentPasswordActionModel _IPAD3BOpostrt = new Ipad3Bo_PostAgentPasswordActionModel();
+                                        _IPAD3BOpostrt.ptoken = _request.wOtherRequest.ToString();
+                                        _IPAD3BOpostrt.pdevice = _OtherrequestQueryData.SUN_APPIVR_Data.FirstOrDefault().Device;
+                                        _IPAD3BOpostrt.pAction = "Q";
+                                        _IPAD3BOpostrt.wAgentCode = _agent.FirstOrDefault().wAgentCode;
+                                        _IPAD3BOpostrt.wAgentCodeIn = _agent.FirstOrDefault().wAgentCodeIn;
+                                        _IPAD3BOpostrt.wCName = _agent.FirstOrDefault().wCName;
+                                        _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
+                                        _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
 
-                                    Ipad3Bo_PostAgentPasswordActionModel _IPAD3BOpostrt = new Ipad3Bo_PostAgentPasswordActionModel();
-                                    _IPAD3BOpostrt.ptoken = _request.wOtherRequest.ToString();
-                                    _IPAD3BOpostrt.pdevice = _OtherrequestQueryData.SUN_APPIVR_Data.FirstOrDefault().Device;
-                                    _IPAD3BOpostrt.pAction = "Q";
-                                    _IPAD3BOpostrt.wAgentCode = _agent.FirstOrDefault().wAgentCode;
-                                    _IPAD3BOpostrt.wAgentCodeIn = _agent.FirstOrDefault().wAgentCodeIn;
-                                    _IPAD3BOpostrt.wCName = _agent.FirstOrDefault().wCName;
-                                    _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
-                                    _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
+                                        Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
+                                        _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
 
-                                    Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
-                                    _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+                                        _rtn.wMsgNo = __errNo ?? 0;
+                                        _rtn.wMsg = __errMsg;
+                                        break;
+                                    case "SUN":
 
-                                    _rtn.wMsgNo = __errNo ?? 0;
-                                    _rtn.wMsg = __errMsg;
-                                    break;
-                                case "SUN":
+                                        string _sunlicenseKey = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "APPIVR_TOKEN" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
 
-                                    string _sunlicenseKey = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "APPIVR_TOKEN" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+                                        SetIVRAction _Sunpostrt = new SetIVRAction();
 
-                                    SetIVRAction _Sunpostrt = new SetIVRAction();
+                                        _Sunpostrt.token = _sunlicenseKey;
+                                        _Sunpostrt.request_id = _request.wOtherRequest ?? 0;
+                                        _Sunpostrt.GUID = _OtherrequestQueryData.guid;
+                                        _Sunpostrt.agent_codein = String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth;
+                                        _Sunpostrt.SMS_number = _request.wOtherRequest.ToString().Substring(6, 8);
+                                        _Sunpostrt.action = "T";
+                                        _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
+                                        _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
+                                        _Sunpostrt.Tel = _OtherrequestQueryData.tel;
 
-                                    _Sunpostrt.token = _sunlicenseKey;
-                                    _Sunpostrt.request_id = _request.wOtherRequest ?? 0;
-                                    _Sunpostrt.GUID = _OtherrequestQueryData.guid;
-                                    _Sunpostrt.agent_codein = String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth;
-                                    _Sunpostrt.SMS_number = _request.wOtherRequest.ToString().Substring(6, 8);
-                                    _Sunpostrt.action = "T";
-                                    _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
-                                    _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
-                                    _Sunpostrt.Tel = _OtherrequestQueryData.tel;
+                                        _IVRInfo.SetIVRAction(_Sunpostrt);
 
-                                    _IVRInfo.SetIVRAction(_Sunpostrt);
+                                        _rtn.wMsgNo = __errNo ?? 0;
+                                        _rtn.wMsg = __errMsg;
 
-                                    _rtn.wMsgNo = __errNo ?? 0;
-                                    _rtn.wMsg = __errMsg;
+                                        break;
+                                    default:
+                                        break;
+                                }
+                            } catch (Exception) {
 
-                                    break;
-                                default:
-                                    break;
                             }
+                            
 
                         }
 
@@ -2281,7 +2286,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _dict.Add("wRequestID", _rp.wRequestID.ToString());
                     _dict.Add("wStatus", _rtn.wStatus);
                     _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                    _dict.Add("wSuccess", _rtn.wSuccess.ToString());
+                    _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
                     string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
                     string _postData = Utils.CreateFormattedPostRequest(_dict);
 
