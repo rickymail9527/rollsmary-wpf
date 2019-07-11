@@ -1,0 +1,140 @@
+﻿<local:BaseCore x:Class="RollsMary.Marker.View.MarkerReturnDtlView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:ctrl="clr-namespace:RollsMary.Marker.View.UserControls"
+        mc:Ignorable="d ignore">
+    <AdornerDecorator>
+        <DockPanel x:Name="spRoot" Margin="0,0,0,30" VerticalAlignment="Stretch">
+            <DockPanel.Resources>
+
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <Style  x:Key="styleShiftNormal" TargetType="ListBoxItem">
+                    <Setter Property="Margin" Value="3" />
+                    <Setter Property="Width" Value="60" />
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                </Style>
+                <converter:ByteToBitmapImageConverter x:Key="ByteToBitmapImageConverter" />
+            </DockPanel.Resources>
+            <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeChipAction_REPAYMENT}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <StackPanel  Orientation="Horizontal">
+                    <StackPanel x:Name="spMarkerReturn" Orientation="Vertical" DataContext="{Binding IOUTranData}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock Text="{x:Static lang:Lang.wRefNo}" Style="{StaticResource LabelStyle}" />
+                            <!--<TextBox x:Name="tbRefNo" MaxLength="40" IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
+                                <TextBox.Text>
+                                    <Binding Mode="TwoWay" Path="wRefNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                </TextBox.Text>
+                            </TextBox>-->
+                            <TextBox Text="{Binding DataContext.wRefNo,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MaxLength="40" IsReadOnly="True" Style="{StaticResource TextBoxStyle}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.global_txtInputDate}" Style="{StaticResource LabelStyle}" />
+                            <DatePicker x:Name="dpSystemDate" SelectedDate="{Binding wDate}" IsEnabled="False" Style="{StaticResource DatePickerStyle}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <!--<TextBlock Text="{x:Static lang:Lang.global_txtShiftNo}" Style="{StaticResource LabelStyle}" />-->
+                            <!--<uc:UcDateShiftView DataContext="{Binding UcDateShiftVM,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" ></uc:UcDateShiftView>-->
+                            <TextBlock Text="{x:Static lang:Lang.wShift}" Style="{StaticResource LabelStyle}" />
+                            <b:ListBoxEx x:Name="lbShift" ItemsSource="{x:Static opt:ShiftLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectionMode="Single" 
+                             SelectedValue="{Binding wShift}" IsEnabled="False">
+                                <b:ListBoxEx.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal">
+
+                                        </StackPanel>
+                                    </ItemsPanelTemplate>
+                                </b:ListBoxEx.ItemsPanel>
+                            </b:ListBoxEx>
+                            <TextBox x:Name="tbInputShift" Text="{Binding wInputShift, TargetNullValue=''}" 
+                             Background="Transparent" Width="0" BorderThickness="0" HorizontalAlignment="Center" IsReadOnly="True"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock Text="{x:Static lang:Lang.wSettleMan}" Style="{StaticResource LabelStyle}" />
+                            <uc:UcCustomerView DataContext="{Binding DataContext.UcCustomerVM,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Margin="0,0,0,5">
+                            <!--<uc:UcAmount x:Name="ucAmount" tbAmount="{Binding Path=Str.wAmount, Source={StaticResource Lang}, Converter={StaticResource valueToLabel}}" 
+                                         tbAmountHKD="{Binding Path=Str.wAmountHKD, Source={StaticResource Lang}, Converter={StaticResource valueToLabel}}"
+                                         NumAmountBinding="{Binding Path=wAmount,Mode=TwoWay,Converter={StaticResource Amount10kConvertor}}"
+                                         NumAmountHKDBinding="{Binding Path=wAmountHKD,Converter={StaticResource Amount10kConvertor}}"
+                                         CurrCodeBinding="{Binding Path=wCurrCode}" NumFxRateBinding="{Binding Path=wFxRate}" 
+                                         NumAmountMaximum="{Binding Path=PageParam.Key.wPendingAmount, Converter={StaticResource Amount10kConvertor}, Source={StaticResource AcsShared}}" />-->
+                            <uc:UcAmountView DataContext="{Binding DataContext.UcAmountVM,Mode=TwoWay,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                            <StackPanel x:Name="spPenaltyRtn" Orientation="Horizontal" Margin="0,0,0,5" >
+                                <TextBlock Text="{x:Static lang:Lang.txtPenaltyRtnAmount}" Style="{StaticResource LabelStyle}" />
+
+                                <b:TextBoxEx Text="{Binding DataContext.wPenaltyRtnAmount,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" />
+
+                                <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource TextStyle_Data}" Margin="3,3,0,0"  />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="spTotSettleAmount" Orientation="Horizontal" Margin="0,0,0,5" Visibility="Collapsed">
+                            <TextBlock Text="{x:Static lang:Lang.txtTotSettleAmount}" Style="{StaticResource LabelStyle}" />
+                            <TextBox x:Name="numTotSettleAmount" Width="100" IsReadOnly="True" />
+                            <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Margin="3,3,0,0"  />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock Text="{x:Static lang:Lang.wReturnType}" VerticalAlignment="Center" TextAlignment="Right" Width="80" Style="{StaticResource LabelStyle}"/>
+                            <b:ListBoxEx x:Name="cbReturnType" ItemsSource="{x:Static opt:IOUReturnTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" Margin="0,0,3,0" SelectionMode="Single">
+                                <b:ListBoxEx.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal">
+
+                                        </StackPanel>
+                                    </ItemsPanelTemplate>
+                                </b:ListBoxEx.ItemsPanel>
+                                <b:ListBoxEx.SelectedValue>
+                                    <Binding Mode="TwoWay" Path="wReturnType" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                </b:ListBoxEx.SelectedValue>
+                            </b:ListBoxEx>
+                            <!--<ComboBox  x:Name="cbIDType" ItemsSource="{x:Static opt:IDTypeOptionLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120">
+                                <ComboBox.SelectedValue>
+                                    <Binding Mode="TwoWay" Path="MarkerReturnResult.wIDType"/>
+                                </ComboBox.SelectedValue>
+                            </ComboBox>-->
+                            <TextBlock x:Name="tbCustOnBoard" Text="{x:Static lang:Lang.txtCustOnBoard}" FontSize="14" Foreground="Red" Visibility="{Binding DataContext.VisCustOnBoard,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" Margin="5,0,0,0" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}" />
+                            <TextBox Style="{StaticResource TextContentStyle}" x:Name="tbRemark" Width="312" AcceptsReturn="True" MinHeight="100">
+                                <TextBox.Text>
+                                    <Binding Mode="TwoWay" Path="wRemark" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                </TextBox.Text>
+                            </TextBox>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--<uc:UcCustomerListBox  x:Name="ucCustSearch" Margin="3,0,0,0" MaxHeight="250" tbCustCNameSearchCompleted="ucCustCNameSearchCompleted" lbPreviousBorrowersSelectionChanged="ucPreviousBorrowersSelectionChanged"/>-->
+
+                    <StackPanel x:Name="spCustomerPhoto" Orientation="Horizontal" Visibility="Collapsed">
+                        <Border BorderThickness="1" CornerRadius="5" BorderBrush="LightGray" Margin="0,0,0,5" Padding="10">
+                            <StackPanel>
+                                <Image x:Name="imgID" Source="{Binding wIDCopy, Converter={StaticResource ByteToBitmapImageConverter}, Mode=TwoWay}" MaxHeight="200" MaxWidth="300" Cursor="Hand">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="MouseLeftButtonUp">
+                                            <i:InvokeCommandAction Command="{Binding imgAppform_MouseLeftButtonUpCommmand}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </Image>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>
