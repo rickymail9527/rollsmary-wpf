@@ -186,6 +186,37 @@ namespace RollsMary.Poker.ViewModel {
             base.Run_CloseCommand(PopupResultType.Success);
         }
 
+        protected RelayCommand __SubmitCommand;
+        public RelayCommand SubmitCommand {
+            get {
+                return __SubmitCommand ??
+                       (__SubmitCommand =
+                           new RelayCommand(() => Submit())
+                       );
+            }
+        }
+
+        protected RelayCommand __CancelCommand;
+        public RelayCommand CancelCommand {
+            get {
+                return __CancelCommand ??
+                       (__CancelCommand =
+                           new RelayCommand(() => Cancel())
+                       );
+            }
+        }
+
+        public void Submit() {
+            List<GetPokerTranAgentCapitalLstResult> _recordStateDataList = __remarkDataList.GetChange().ToList();
+            ReloadRemarkString();
+            ParamOut = new ModelBase() { bData = __remarkDataList.GetChange().ToList(), bMsg = RemarkString, bFunctionCd = "POKERREMARK", bType = RemarkType };
+            base.Run_CloseCommand(PopupResultType.Success);
+        }
+
+        public void Cancel() {
+            base.Run_CloseCommand();
+        }
+
         public override void Run_CloseCommand() {
             base.Run_CloseCommand();
         }
@@ -236,7 +267,7 @@ namespace RollsMary.Poker.ViewModel {
             if ((this.ParamIn as Model.RemarkDataModel).bData is List<GetPokerTranAgentCapitalLstResult>)
                 RemarkDataList = new DataList<GetPokerTranAgentCapitalLstResult>((this.ParamIn as Model.RemarkDataModel).bData as List<GetPokerTranAgentCapitalLstResult>);
             foreach (GetPokerTranAgentCapitalLstResult item in RemarkDataList) {
-                item.Amt = item.Amt / 10000;
+                item.Amt = item.Amt;
             }
 
             DataList<GetPokerTranAgentCapitalLstResult> tmpDataList = new DataList<GetPokerTranAgentCapitalLstResult>();
@@ -299,14 +330,14 @@ namespace RollsMary.Poker.ViewModel {
 
             foreach (GetPokerTranAgentCapitalLstResult _rec in _list) {
                 _amtType = (RemarkType == "CAPITAL")
-                    ? (Share.Global.OptionLst.CapitalRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "")
-                    : (Share.Global.OptionLst.LeaveRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "");
+                    ? (Share.Global.OptionLst.Poker.PokerCapitalRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "")
+                    : (Share.Global.OptionLst.Poker.PokerLeaveRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "");
                 _amtType = _amtType == "NIL" ? "" : _amtType;
                 if (RemarkType == "LEAVE") {
-                    _action = Share.Global.OptionLst.LeaveRemarkActionLst.Options.Where(w => w.Key == _rec.LeaveAction).Select(s => s.Title).FirstOrDefault() ?? "";
+                    _action = Share.Global.OptionLst.Poker.PokerLeaveActionTypeOptLst.Options.Where(w => w.Key == _rec.LeaveAction).Select(s => s.Title).FirstOrDefault() ?? "";
                 }
 
-                _rtn += ((string.IsNullOrEmpty(_rtn)) ? string.Empty : _seperator) + _action + _rec.Amt.ToString(ConstantString.STR_AMT_FORMAT) + _amtType;
+                _rtn += ((string.IsNullOrEmpty(_rtn)) ? string.Empty : _seperator) + _action + (_rec.Amt / 10000).ToString(ConstantString.STR_AMT_FORMAT) + _amtType;
             }
 
             return string.IsNullOrEmpty(__prevShiftRemarkStr) ? _rtn : string.IsNullOrEmpty(_rtn) ? __prevShiftRemarkStr : __prevShiftRemarkStr + _seperator + _rtn; ;
@@ -327,40 +358,42 @@ namespace RollsMary.Poker.ViewModel {
             if (pSeqNo == 0) {
                 _rtn = (short)(_cnt + 1);
             }/* else if (RemarkType == "LEAVE" && pSeqNo == 0) {*/
-            //    switch (LeaveAction) {
-            //        case "R": //贖
-            //            _rtn = (short)(10 + _cnt + 1);
-            //            break;
+             //    switch (LeaveAction) {
+             //        case "R": //贖
+             //            _rtn = (short)(10 + _cnt + 1);
+             //            break;
 
-            //        case "D": //存
-            //            _rtn = (short)(20 + _cnt + 1);
-            //            break;
+         //        case "D": //存
+         //            _rtn = (short)(20 + _cnt + 1);
+         //            break;
 
-            //        case "T": //袋
-            //            _rtn = (short)(30 + _cnt + 1);
-            //            break;
+         //        case "T": //袋
+         //            _rtn = (short)(30 + _cnt + 1);
+         //            break;
 
-            //        case "K": //取現
-            //            _rtn = (short)(40 + _cnt + 1);
-            //            break;
+         //        case "K": //取現
+         //            _rtn = (short)(40 + _cnt + 1);
+         //            break;
 
-            //        case "TIP": //小費
-            //            _rtn = (short)(50 + _cnt + 1);
-            //            break;
+         //        case "TIP": //小費
+         //            _rtn = (short)(50 + _cnt + 1);
+         //            break;
 
-            //        default:
-            //            _rtn = (short)(pSeqNo == 0 ? _cnt + 1 : (double)pSeqNo);
-            //            break;
-            //    }
-            //} else {
-            //    _rtn = (short)pSeqNo;
-            //}
+         //        default:
+         //            _rtn = (short)(pSeqNo == 0 ? _cnt + 1 : (double)pSeqNo);
+         //            break;
+         //    }
+         else {
+                _rtn = (short)pSeqNo;
+            }
             return _rtn;
         }
 
         private void OnAddRemarkCommand() {
             short _seqNo = 0;
             if (Amount == 0 || (RemarkType == "CAPITAL" && string.IsNullOrEmpty(CapitalType))) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing);
+            } else if (RemarkType == "LEAVE" && (string.IsNullOrEmpty(LeaveType) || string.IsNullOrEmpty(LeaveAction))) {
                 ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing);
             } else {
                 //auto assign wSeqno if not typed.

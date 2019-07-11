@@ -28964,6 +28964,9 @@
   <data name="typeTOPVIPSERVICERECORDRPT_ReportGrp" xml:space="preserve">
     <value>VIP服務記錄報表</value>
   </data>
+  <data name="typePOKERRPT_ReportGrp" xml:space="preserve">
+    <value>POKER報表</value>
+  </data>
   <data name="txtDefaulCommRateSet" xml:space="preserve">
     <value>佣金預設值</value>
   </data>
@@ -31908,9 +31911,18 @@
     <value>每日房間配置</value>
   </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
-    <value>玩家出碼及上下數報表</value>
+    <value>POKER玩家出碼及上下數報表</value>
   </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Report" xml:space="preserve">
-    <value>玩家出碼及上下數報表</value>
+    <value>POKER玩家出碼及上下數報表</value>
+  </data>
+  <data name="typePOKERMTHWINLOSSRPT_Report" xml:space="preserve">
+    <value>POKER上下數月結總表</value>
+  </data>
+  <data name="txtPokerReserveStatus" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="msg_PokerAgentPlsSelect" xml:space="preserve">
+    <value>請選擇玩家</value>
   </data>
 </root>

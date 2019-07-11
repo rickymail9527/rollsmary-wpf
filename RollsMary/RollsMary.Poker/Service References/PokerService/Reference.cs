@@ -4352,9 +4352,6 @@ namespace RollsMary.Poker.PokerService {
         private string CurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> HasSendSMSField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long PokerAgentRollRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4430,16 +4427,6 @@ namespace RollsMary.Poker.PokerService {
             }
             set {
                 this.CurrCodeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> HasSendSMS {
-            get {
-                return this.HasSendSMSField;
-            }
-            set {
-                this.HasSendSMSField = value;
             }
         }
         
@@ -4582,7 +4569,7 @@ namespace RollsMary.Poker.PokerService {
         private System.Nullable<char> IsOwnerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> RecStageField;
+        private string RecStageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> RecStatusField;
@@ -4781,7 +4768,7 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> RecStage {
+        public string RecStage {
             get {
                 return this.RecStageField;
             }
@@ -5689,6 +5676,9 @@ namespace RollsMary.Poker.PokerService {
         private System.Nullable<decimal> ChipAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChipCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> CompCommRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5704,7 +5694,13 @@ namespace RollsMary.Poker.PokerService {
         private System.Nullable<System.DateTime> CrtTimestampField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> EndDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> FxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> HasSendSMSField;
@@ -5738,6 +5734,12 @@ namespace RollsMary.Poker.PokerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RollingCentreBatchGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RollingCentreRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RoomCNameField;
@@ -5967,6 +5969,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChipCode {
+            get {
+                return this.ChipCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChipCodeField, value) != true)) {
+                    this.ChipCodeField = value;
+                    this.RaisePropertyChanged("ChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> CompCommRate {
             get {
                 return this.CompCommRateField;
@@ -6032,6 +6047,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrCode {
+            get {
+                return this.CurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
+                    this.CurrCodeField = value;
+                    this.RaisePropertyChanged("CurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> EndDT {
             get {
                 return this.EndDTField;
@@ -6040,6 +6068,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.EndDTField.Equals(value) != true)) {
                     this.EndDTField = value;
                     this.RaisePropertyChanged("EndDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> FxRate {
+            get {
+                return this.FxRateField;
+            }
+            set {
+                if ((this.FxRateField.Equals(value) != true)) {
+                    this.FxRateField = value;
+                    this.RaisePropertyChanged("FxRate");
                 }
             }
         }
@@ -6183,6 +6224,32 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.RecStageField, value) != true)) {
                     this.RecStageField = value;
                     this.RaisePropertyChanged("RecStage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RollingCentreBatchGuid {
+            get {
+                return this.RollingCentreBatchGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollingCentreBatchGuidField, value) != true)) {
+                    this.RollingCentreBatchGuidField = value;
+                    this.RaisePropertyChanged("RollingCentreBatchGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RollingCentreRefNo {
+            get {
+                return this.RollingCentreRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollingCentreRefNoField, value) != true)) {
+                    this.RollingCentreRefNoField = value;
+                    this.RaisePropertyChanged("RollingCentreRefNo");
                 }
             }
         }
