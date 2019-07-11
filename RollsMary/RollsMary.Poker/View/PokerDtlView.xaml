@@ -626,7 +626,7 @@
 
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="150" />
-                                    <ColumnDefinition Width="350" />
+                                    <ColumnDefinition Width="400" />
                                     <ColumnDefinition Width="150" />
                                     <ColumnDefinition Width="250" />
 
@@ -1046,7 +1046,7 @@
             </DockPanel>
 
             <DockPanel
-                Width="900"
+                Width="950"
                 HorizontalAlignment="Left"
                 DockPanel.Dock="Top">
 

@@ -20,6 +20,7 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lst.Add(new Option() { Key = "9", Title = "9" });
             __lst.Add(new Option() { Key = "10", Title = "10" });
             __lst.Add(new Option() { Key = "11", Title = "11" });
+            __lst.Add(new Option() { Key = "12", Title = "12" });
             __clstAll.Add(new Option() { Key = "", Title = Lang.txtAll });
             __clstAll.AddRange(__lst);
         }

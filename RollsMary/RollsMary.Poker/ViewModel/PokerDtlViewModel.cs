@@ -413,27 +413,27 @@ namespace RollsMary.Poker.ViewModel {
             get { return _selectedAgentRollTran; }
             set {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
-                if (selectedAgentRollTran != null) {
-                    UcAgentVM.wAgentCodeIn = selectedAgentRollTran.AgentCodeIn;
-                    wRecstatus = selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
-                    wCapitalAmt = selectedAgentRollTran.CapitalAmt;
-                    wPendingAmount = selectedAgentRollTran.PendingAmount;
-                    wWinLossAmt = selectedAgentRollTran.WinLossAmt;
-                    pPokerAgentRollRid = selectedAgentRollTran.PokerAgentRollRID;
-                    LoadCapitalAmtTypeLst(selectedAgentRollTran.PokerAgentRollRID, "CAPITAL");
+                if (_selectedAgentRollTran != null) {
+                    UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
+                    wRecstatus = _selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
+                    wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
+                    wPendingAmount = _selectedAgentRollTran.PendingAmount;
+                    wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
+                    pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
+                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
                     CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                     LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
-                    StartUcDateVM.wDate = selectedAgentRollTran.StartDT;
-                    StartUcDateVM.wTime = selectedAgentRollTran.StartDT;
-                    EndUcDateVM.wDate = selectedAgentRollTran.EndDT;
-                    EndUcDateVM.wTime = selectedAgentRollTran.EndDT;
+                    StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
+                    StartUcDateVM.wTime = _selectedAgentRollTran.StartDT;
+                    EndUcDateVM.wDate = _selectedAgentRollTran.EndDT;
+                    EndUcDateVM.wTime = _selectedAgentRollTran.EndDT;
                     EndUcDateVM.wIsEnabled = false;
-                    wSeatType = selectedAgentRollTran.SeatType;
-                    wSeatID = selectedAgentRollTran.SeatID;
+                    wSeatType = _selectedAgentRollTran.SeatType;
+                    wSeatID = _selectedAgentRollTran.SeatID;
                     __capitalRemarkChangeList.Clear();
                     __leaveRemarkChangeList.Clear();
                     IsPlayerInfoChanged = false;
-                    IsEnableSendSMSButton = (selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && selectedAgentRollTran.RecStage == "TERM" && selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
+                    IsEnableSendSMSButton = (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && _selectedAgentRollTran.RecStage == "TERM" && _selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
                 } else {
                     wRecstatus = "T";
                     IsEnableSendSMSButton = false;
@@ -767,7 +767,7 @@ namespace RollsMary.Poker.ViewModel {
                 bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
                 bRowID = pPokerTranRid,
-                bRowID2 = pPokerInsTranRid
+                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID ?? 0
             };
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
 
@@ -1102,9 +1102,11 @@ namespace RollsMary.Poker.ViewModel {
                             UpdBy = __AgentData.UpdBy,
                             UpdDT = __AgentData.UpdDT,
                             SeatID = wSeatID,
-                            SeatType = "SIT"
+                            SeatType = "SIT",
+                            PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus ?? 'A').ToString()
+
                         }
-                            );
+                       );
                     }
 
                     if (__capitalRemarkChangeList.Count() > 0) {
@@ -1430,13 +1432,13 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
-        private void LoadCapitalAmtTypeLst(long PokerAgentRollRid, string RecType) {
+        private void LoadCapitalAmtTypeLst(long PokerAgentRollRid, long PokerTranAgentRollRid, string RecType) {
             GetPokerTranAgentCapitalLstRp _rp = _repository.GetPokerTranAgentCapitalLst(new GetPokerTranAgentCapitalLstRt() {
                 pPokerTranRID = pPokerTranRid
             });
             if (_rp.msg == "OK") {
-                List<GetPokerTranAgentCapitalLstResult> _tmpCapitalLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.RecType == "CAPITAL").ToList();
-                List<GetPokerTranAgentCapitalLstResult> _tmpLeaveLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.RecType == "LEAVE").ToList();
+                List<GetPokerTranAgentCapitalLstResult> _tmpCapitalLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.PokerTranAgentRollRID == PokerTranAgentRollRid && q.RecType == "CAPITAL").ToList();
+                List<GetPokerTranAgentCapitalLstResult> _tmpLeaveLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.PokerTranAgentRollRID == PokerTranAgentRollRid && q.RecType == "LEAVE").ToList();
                 __capitalRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpCapitalLst);
                 __leaveRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpLeaveLst);
             } else {
