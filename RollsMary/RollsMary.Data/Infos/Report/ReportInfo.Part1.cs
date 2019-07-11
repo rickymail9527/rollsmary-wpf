@@ -52,6 +52,31 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptPokerMthWinLossResult> GetRptPokerMthWinLoss(string pAgentCodeIn, string pShowSubLevel, string pLocation, string pYearMth, int pCompNo, string pCageCodeIn, string pCurrCode) {
+            try {
+                List<GetRptPokerMthWinLossResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerMthWinLoss(pAgentCodeIn, pShowSubLevel, pLocation, pYearMth, pCompNo, pCageCodeIn, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptPokerAgentTotalRollingResult> GetRptPokerAgentTotalRolling(string pAgentCodeIn, string pShowSubLevel, string pLocation, string pYearMth, int pCompNo, string pCageCodeIn, string pCurrCode) {
+            try {
+                List<GetRptPokerAgentTotalRollingResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerAgentTotalRolling(pAgentCodeIn, pShowSubLevel, pLocation, pYearMth, pCompNo, pCageCodeIn, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public List<GetRptAgentLockResult> GetRptAgentLockList(int? pCompNo, DateTime? pFDate, DateTime? pTDate, string pActionCode, string pLineGrp) {
             try {
                 var _return = new List<GetRptAgentLockResult>();

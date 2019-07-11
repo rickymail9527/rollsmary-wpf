@@ -117,6 +117,11 @@ namespace RollsMary.Poker.ViewModel {
                     }
                     if (pRtn.bData != null && pRtn.bType == "CAPITAL") {
                         List<GetPokerTranAgentCapitalLstResult> _tmpCapitalRemarkChangeList = pRtn.bData as List<GetPokerTranAgentCapitalLstResult>;
+                        //if (_tmpCapitalRemarkChangeList.Count() != 0) {
+                        //    foreach (GetPokerTranAgentCapitalLstResult item in _tmpCapitalRemarkChangeList) {
+                        //        __capitalRemarkChangeList.Add(item);
+                        //    }
+                        //}
                         __capitalRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpCapitalRemarkChangeList);
                         if (CapitalRemarkChangeList != null && CapitalRemarkChangeList.Count() > 0) {
                             IsPlayerInfoChanged = true;
@@ -129,6 +134,11 @@ namespace RollsMary.Poker.ViewModel {
                     }
                     if (pRtn.bData != null && pRtn.bType == "LEAVE") {
                         List<GetPokerTranAgentCapitalLstResult> _tmpLeaveRemarkChangeList = pRtn.bData as List<GetPokerTranAgentCapitalLstResult>;
+                        //if (_tmpLeaveRemarkChangeList.Count() != 0) {
+                        //    foreach (GetPokerTranAgentCapitalLstResult item in _tmpLeaveRemarkChangeList) {
+                        //        __leaveRemarkChangeList.Add(item);
+                        //    }
+                        //}
                         __leaveRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpLeaveRemarkChangeList);
                         if (LeaveRemarkChangeList != null && LeaveRemarkChangeList.Count() > 0) {
                             IsPlayerInfoChanged = true;
@@ -403,25 +413,27 @@ namespace RollsMary.Poker.ViewModel {
             get { return _selectedAgentRollTran; }
             set {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
-                if (selectedAgentRollTran != null) {
-                    UcAgentVM.wAgentCodeIn = selectedAgentRollTran.AgentCodeIn;
-                    wRecstatus = selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
-                    wCapitalAmt = selectedAgentRollTran.CapitalAmt;
-                    wPendingAmount = selectedAgentRollTran.PendingAmount;
-                    wWinLossAmt = selectedAgentRollTran.WinLossAmt;
-                    pPokerAgentRollRid = selectedAgentRollTran.PokerAgentRollRID;
-                    LoadCapitalAmtTypeLst(selectedAgentRollTran.PokerAgentRollRID, "CAPITAL");
+                if (_selectedAgentRollTran != null) {
+                    UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
+                    wRecstatus = _selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
+                    wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
+                    wPendingAmount = _selectedAgentRollTran.PendingAmount;
+                    wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
+                    pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
+                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
                     CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                     LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
-                    StartUcDateVM.wDate = selectedAgentRollTran.StartDT;
-                    StartUcDateVM.wTime = selectedAgentRollTran.StartDT;
-                    EndUcDateVM.wDate = selectedAgentRollTran.EndDT;
-                    EndUcDateVM.wTime = selectedAgentRollTran.EndDT;
+                    StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
+                    StartUcDateVM.wTime = _selectedAgentRollTran.StartDT;
+                    EndUcDateVM.wDate = _selectedAgentRollTran.EndDT;
+                    EndUcDateVM.wTime = _selectedAgentRollTran.EndDT;
                     EndUcDateVM.wIsEnabled = false;
-                    wSeatType = selectedAgentRollTran.SeatType;
-                    wSeatID = selectedAgentRollTran.SeatID;
+                    wSeatType = _selectedAgentRollTran.SeatType;
+                    wSeatID = _selectedAgentRollTran.SeatID;
+                    __capitalRemarkChangeList.Clear();
+                    __leaveRemarkChangeList.Clear();
                     IsPlayerInfoChanged = false;
-                    IsEnableSendSMSButton = (selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && selectedAgentRollTran.RecStage == "TERM" && selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
+                    IsEnableSendSMSButton = (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && _selectedAgentRollTran.RecStage == "TERM" && _selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
                 } else {
                     wRecstatus = "T";
                     IsEnableSendSMSButton = false;
@@ -755,7 +767,7 @@ namespace RollsMary.Poker.ViewModel {
                 bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
                 bRowID = pPokerTranRid,
-                bRowID2 = pPokerInsTranRid
+                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID ?? 0
             };
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
 
@@ -791,6 +803,8 @@ namespace RollsMary.Poker.ViewModel {
 
             if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS) {
                 CreatePopup(typeof(PopupPokerSendSMSView), pFunctionCd, pParam, true);
+            } else if (pFunctionCd == ViewModelCode.POKERDTL) {
+                SavePokerPlayerInfo();
             }
 
         }
@@ -1045,9 +1059,19 @@ namespace RollsMary.Poker.ViewModel {
         public ICommand SavePokerPlayerInfoCommand {
             get {
                 if (__SavePokerPlayerInfoCommand == null) {
-                    __SavePokerPlayerInfoCommand = new RelayCommand(() => SavePokerPlayerInfo());
+                    __SavePokerPlayerInfoCommand = new RelayCommand(() => BeforeSavePokerPlayerInfo());
                 }
                 return __SavePokerPlayerInfoCommand;
+            }
+        }
+        private void BeforeSavePokerPlayerInfo() {
+            if (selectedAgentRollTran == null) {
+                ShowMessage(DialogType.Information, Lang.msg_PokerAgentPlsSelect);
+            } else {
+                ModelBase _param = new ModelBase() {
+                    bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
+                };
+                Check_ActionCodeProcess("UPDATE", _param, ViewModelCode.POKERDTL);
             }
         }
 
@@ -1078,9 +1102,11 @@ namespace RollsMary.Poker.ViewModel {
                             UpdBy = __AgentData.UpdBy,
                             UpdDT = __AgentData.UpdDT,
                             SeatID = wSeatID,
-                            SeatType = "SIT"
+                            SeatType = "SIT",
+                            PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus ?? 'A').ToString()
+
                         }
-                            );
+                       );
                     }
 
                     if (__capitalRemarkChangeList.Count() > 0) {
@@ -1092,24 +1118,24 @@ namespace RollsMary.Poker.ViewModel {
                     }
 
                     foreach (GetPokerTranAgentCapitalLstResult item in __TempPokerTranAgentCapitalLst) {
-                        if (string.IsNullOrEmpty(item.LeaveAction) && item.RecordState == "I") {
+                        if (item.RecType == "CAPITAL" && (item.RecordState == "I" || item.RecordState == "D")) {
                             __ChipAmtItem.Add(new AmtItem {
                                 PokerAgentRollCapitalRID = item.PokerAgentRollCapitalRID,
                                 SeqNo = item.SeqNo,
                                 CrtDate = item.CrtDate,
-                                Amount = item.Amt * 10000,
+                                Amount = item.Amt,
                                 Type = item.AmtType,
                                 LeaveAction = item.LeaveAction,
                                 VoidBy = 0,
                                 VoidDT = null,
                                 RecordState = item.RecordState
                             });
-                        } else if (!string.IsNullOrEmpty(item.LeaveAction) && item.RecordState == "I") {
+                        } else if (item.RecType == "LEAVE" && (item.RecordState == "I" || item.RecordState == "D")) {
                             __TableChipAmtItem.Add(new AmtItem {
                                 PokerAgentRollCapitalRID = item.PokerAgentRollCapitalRID,
                                 SeqNo = item.SeqNo,
                                 CrtDate = item.CrtDate,
-                                Amount = item.Amt * 10000,
+                                Amount = item.Amt,
                                 Type = item.AmtType,
                                 LeaveAction = item.LeaveAction,
                                 VoidBy = 0,
@@ -1131,7 +1157,9 @@ namespace RollsMary.Poker.ViewModel {
 
                     if (__rp.msg == "OK") {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                        base.Run_CloseCommand(true);
+                        IsPlayerInfoChanged = false;
+                        LoadData();
+                        //  base.Run_CloseCommand(true);
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + __rp.msg);
                     }
@@ -1311,21 +1339,20 @@ namespace RollsMary.Poker.ViewModel {
                 //var _Task_GetPokerInsuranceTran = Task.Run(() => _repository.GetPokerInsuranceTran(new GetPokerInsuranceTranRt { pPokerTranRID = pPokerTranRid }));
                 var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt { pPokerTranRID = pPokerTranRid }));
                 var _Task_GetPokerTran_ByRowID = Task.Run(() => _repository.GetPokerTran_ByRowIDAsync(new GetPokerTran_ByRowIDRt { pPokerTranRID = pPokerTranRid }));
-                var _Task_GetPokerTranorg_ByRowID = Task.Run(() => _repository.GetPokerTran_ByRowIDAsync(new GetPokerTran_ByRowIDRt { pPokerTranRID = pPokerTranRid }));
                 var _Task_GetPokerSettlementTran = Task.Run(() => _repository.GetPokerSettlementTranAsync(new GetPokerSettlementTranRt { pPokerTranRID = pPokerTranRid }));
 
                 // var _Task_GetPokerInsuranceRatio = Task.Run(() => _repository.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt { pPokerTranRID = pPokerTranRid, pStatus = "" }));
                 // await Task.WhenAll(_Task_GetPokerInsuranceTran, _Task_GetPokerTranAgentLst, _Task_GetPokerInsuranceRatio, _Task_GetPokerTran_ByRowID, _Task_GetPokerSettlementTran, _Task_GetPokerTranorg_ByRowID);
-                await Task.WhenAll(_Task_GetPokerTranAgentLst, _Task_GetPokerTran_ByRowID, _Task_GetPokerSettlementTran, _Task_GetPokerTranorg_ByRowID);
+                await Task.WhenAll(_Task_GetPokerTranAgentLst, _Task_GetPokerTran_ByRowID, _Task_GetPokerSettlementTran);
 
 
+
+                PokerTranData = _Task_GetPokerTran_ByRowID.Result.wLst.FirstOrDefault();
                 if (search = true) {
 
-                    orgPokerTranData = _Task_GetPokerTranorg_ByRowID.Result.wLst.FirstOrDefault();
+                    orgPokerTranData = (GetPokerTran_ByRowIDResult)Share.Utils.CloneObject(PokerTranData);
 
                 }
-                PokerTranData = _Task_GetPokerTran_ByRowID.Result.wLst.FirstOrDefault();
-
 
                 UcDateVM_In.wDate = PokerTranData.StartDT;
                 UcDateVM_In.wTime = PokerTranData.StartDT;
@@ -1405,13 +1432,13 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
-        private void LoadCapitalAmtTypeLst(long PokerAgentRollRid, string RecType) {
+        private void LoadCapitalAmtTypeLst(long PokerAgentRollRid, long PokerTranAgentRollRid, string RecType) {
             GetPokerTranAgentCapitalLstRp _rp = _repository.GetPokerTranAgentCapitalLst(new GetPokerTranAgentCapitalLstRt() {
                 pPokerTranRID = pPokerTranRid
             });
             if (_rp.msg == "OK") {
-                List<GetPokerTranAgentCapitalLstResult> _tmpCapitalLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.RecType == "CAPITAL").ToList();
-                List<GetPokerTranAgentCapitalLstResult> _tmpLeaveLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.RecType == "LEAVE").ToList();
+                List<GetPokerTranAgentCapitalLstResult> _tmpCapitalLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.PokerTranAgentRollRID == PokerTranAgentRollRid && q.RecType == "CAPITAL").ToList();
+                List<GetPokerTranAgentCapitalLstResult> _tmpLeaveLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.PokerTranAgentRollRID == PokerTranAgentRollRid && q.RecType == "LEAVE").ToList();
                 __capitalRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpCapitalLst);
                 __leaveRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpLeaveLst);
             } else {
@@ -1424,34 +1451,44 @@ namespace RollsMary.Poker.ViewModel {
 
 
         private async void OnCapitalRemarkCommand() {
-            GetPokerTranAgentCapitalLstRp _rp = await _repository.GetPokerTranAgentCapitalLstAsync(new GetPokerTranAgentCapitalLstRt() {
-                pPokerTranRID = pPokerTranRid
-            });
-            List<GetPokerTranAgentCapitalLstResult> _tmpLst = _rp.wLst.Where(q => q.PokerAgentRollRID == pPokerAgentRollRid && q.RecType == "CAPITAL").ToList();
+            //GetPokerTranAgentCapitalLstRp _rp = await _repository.GetPokerTranAgentCapitalLstAsync(new GetPokerTranAgentCapitalLstRt() {
+            //    pPokerTranRID = pPokerTranRid
+            //});
+            //List<GetPokerTranAgentCapitalLstResult> _tmpLst = _rp.wLst.Where(q => q.PokerAgentRollRID == pPokerAgentRollRid && q.RecType == "CAPITAL").ToList();
+            List<GetPokerTranAgentCapitalLstResult> _tmpLst = new List<GetPokerTranAgentCapitalLstResult>(__capitalRemarkList);
             if (__capitalRemarkChangeList != null && __capitalRemarkChangeList.Count() > 0) {
                 foreach (GetPokerTranAgentCapitalLstResult item in __capitalRemarkChangeList) {
                     if (item.RecordState == "I") {
                         item.Amt = item.Amt;
                         _tmpLst.Add(item);
+                    } else if (item.RecordState == "D") {
+                        _tmpLst.RemoveAll(x => x.PokerAgentRollCapitalRID == item.PokerAgentRollCapitalRID);
+                    } else {
+
                     }
                 }
             }
-            CreatePopup(typeof(PokerRemarkView), "POKERREMARK", new RemarkDataModel() { pType = "CAPITAL", bMsg = CapitalRemark, bData = _tmpLst }, true, ActionType.UPDATE, true);
+            CreatePopup(typeof(PokerRemarkView), "POKERREMARK", new RemarkDataModel() { pType = "CAPITAL", bMsg = CapitalRemark, bData = _tmpLst }, false, ActionType.UPDATE, true);
         }
         private async void OnLeaveRemarkCommand() {
-            GetPokerTranAgentCapitalLstRp _rp = await _repository.GetPokerTranAgentCapitalLstAsync(new GetPokerTranAgentCapitalLstRt() {
-                pPokerTranRID = pPokerTranRid
-            });
-            List<GetPokerTranAgentCapitalLstResult> _tmpLst = _rp.wLst.Where(q => q.PokerAgentRollRID == pPokerAgentRollRid && q.RecType == "LEAVE").ToList();
+            //GetPokerTranAgentCapitalLstRp _rp = await _repository.GetPokerTranAgentCapitalLstAsync(new GetPokerTranAgentCapitalLstRt() {
+            //    pPokerTranRID = pPokerTranRid
+            //});
+            //List<GetPokerTranAgentCapitalLstResult> _tmpLst = _rp.wLst.Where(q => q.PokerAgentRollRID == pPokerAgentRollRid && q.RecType == "LEAVE").ToList();
+            List<GetPokerTranAgentCapitalLstResult> _tmpLst = new List<GetPokerTranAgentCapitalLstResult>(__leaveRemarkList);
             if (__capitalRemarkChangeList != null && __leaveRemarkChangeList.Count() > 0) {
                 foreach (GetPokerTranAgentCapitalLstResult item in __leaveRemarkChangeList) {
                     if (item.RecordState == "I") {
                         item.Amt = item.Amt;
                         _tmpLst.Add(item);
+                    } else if (item.RecordState == "D") {
+                        _tmpLst.RemoveAll(x => x.PokerAgentRollCapitalRID == item.PokerAgentRollCapitalRID);
+                    } else {
+
                     }
                 }
             }
-            CreatePopup(typeof(PokerRemarkView), "POKERREMARK", new RemarkDataModel() { pType = "LEAVE", bMsg = CapitalRemark, bData = _tmpLst }, true, ActionType.UPDATE, true);
+            CreatePopup(typeof(PokerRemarkView), "POKERREMARK", new RemarkDataModel() { pType = "LEAVE", bMsg = CapitalRemark, bData = _tmpLst }, false, ActionType.UPDATE, true);
         }
 
 
