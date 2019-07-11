@@ -3749,8 +3749,8 @@
       <Column Name="wGameRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wGameCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wGameName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wFollowBy" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wFollowBy" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="wCity" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>

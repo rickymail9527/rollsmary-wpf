@@ -32,6 +32,12 @@ namespace RollsMary.Data.DataContext.PlaceContext
     partial void OnCreated();
     #endregion
 		
+		public PlaceDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public PlaceDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -49157,7 +49163,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="VarChar(200)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="VarChar(1000)")]
 		public string wFollowBy
 		{
 			get
@@ -49173,7 +49179,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByCName", DbType="NVarChar(150)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByCName", DbType="NVarChar(1000)")]
 		public string wFollowByCName
 		{
 			get
