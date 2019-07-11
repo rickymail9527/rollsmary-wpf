@@ -66,7 +66,7 @@ namespace RollsMary.Data.RequestModels.Poker {
         public char? RecStatus { get; set; }
 
         [DataMember]
-        public char? RecStage { get; set; }
+        public string RecStage { get; set; }
 
         [DataMember]
         public decimal? CompCommRate { get; set; }

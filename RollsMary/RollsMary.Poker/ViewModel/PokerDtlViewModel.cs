@@ -117,12 +117,12 @@ namespace RollsMary.Poker.ViewModel {
                     }
                     if (pRtn.bData != null && pRtn.bType == "CAPITAL") {
                         List<GetPokerTranAgentCapitalLstResult> _tmpCapitalRemarkChangeList = pRtn.bData as List<GetPokerTranAgentCapitalLstResult>;
-                        if (_tmpCapitalRemarkChangeList.Count() != 0) {
-                            foreach (GetPokerTranAgentCapitalLstResult item in _tmpCapitalRemarkChangeList) {
-                                __capitalRemarkChangeList.Add(item);
-                            }
-                        }
-                        // __capitalRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpCapitalRemarkChangeList);
+                        //if (_tmpCapitalRemarkChangeList.Count() != 0) {
+                        //    foreach (GetPokerTranAgentCapitalLstResult item in _tmpCapitalRemarkChangeList) {
+                        //        __capitalRemarkChangeList.Add(item);
+                        //    }
+                        //}
+                        __capitalRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpCapitalRemarkChangeList);
                         if (CapitalRemarkChangeList != null && CapitalRemarkChangeList.Count() > 0) {
                             IsPlayerInfoChanged = true;
                             RaisePropertyChanged("IsPlayerInfoChanged");
@@ -134,12 +134,12 @@ namespace RollsMary.Poker.ViewModel {
                     }
                     if (pRtn.bData != null && pRtn.bType == "LEAVE") {
                         List<GetPokerTranAgentCapitalLstResult> _tmpLeaveRemarkChangeList = pRtn.bData as List<GetPokerTranAgentCapitalLstResult>;
-                        if (_tmpLeaveRemarkChangeList.Count() != 0) {
-                            foreach (GetPokerTranAgentCapitalLstResult item in _tmpLeaveRemarkChangeList) {
-                                __leaveRemarkChangeList.Add(item);
-                            }
-                        }
-                        //__leaveRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpLeaveRemarkChangeList);
+                        //if (_tmpLeaveRemarkChangeList.Count() != 0) {
+                        //    foreach (GetPokerTranAgentCapitalLstResult item in _tmpLeaveRemarkChangeList) {
+                        //        __leaveRemarkChangeList.Add(item);
+                        //    }
+                        //}
+                        __leaveRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpLeaveRemarkChangeList);
                         if (LeaveRemarkChangeList != null && LeaveRemarkChangeList.Count() > 0) {
                             IsPlayerInfoChanged = true;
                             RaisePropertyChanged("IsPlayerInfoChanged");
@@ -803,6 +803,8 @@ namespace RollsMary.Poker.ViewModel {
 
             if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS) {
                 CreatePopup(typeof(PopupPokerSendSMSView), pFunctionCd, pParam, true);
+            } else if (pFunctionCd == ViewModelCode.POKERDTL) {
+                SavePokerPlayerInfo();
             }
 
         }
@@ -1057,9 +1059,19 @@ namespace RollsMary.Poker.ViewModel {
         public ICommand SavePokerPlayerInfoCommand {
             get {
                 if (__SavePokerPlayerInfoCommand == null) {
-                    __SavePokerPlayerInfoCommand = new RelayCommand(() => SavePokerPlayerInfo());
+                    __SavePokerPlayerInfoCommand = new RelayCommand(() => BeforeSavePokerPlayerInfo());
                 }
                 return __SavePokerPlayerInfoCommand;
+            }
+        }
+        private void BeforeSavePokerPlayerInfo() {
+            if (selectedAgentRollTran == null) {
+                ShowMessage(DialogType.Information, Lang.pokerAgentPlsSelect);
+            } else {
+                ModelBase _param = new ModelBase() {
+                    bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
+                };
+                Check_ActionCodeProcess("UPDATE", _param, ViewModelCode.POKERDTL);
             }
         }
 
