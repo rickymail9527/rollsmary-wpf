@@ -127,7 +127,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 pRt.MainCompNo = LoginInfo.wCompNo;
                 pRt.PokerAddCapitalList = Item.ToArray();
 
-                PokeraddCapitalRp = await __repositoryDb.SetProcessPokerAddCapitalRequest(pRt);
+                PokeraddCapitalRp = await __repositoryDb.SetProcessPokerAddCapitalRequestAsync(pRt);
                 if (PokeraddCapitalRp.msg == "OK") {
                     base.Run_CloseCommand(true);
                 } else {

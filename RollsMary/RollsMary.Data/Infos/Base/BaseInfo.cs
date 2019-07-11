@@ -200,7 +200,7 @@ namespace RollsMary.Data.Infos.Base {
             List<GetIVRAuthPersonResult> _rtnList = null;
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetIVRAuthPerson(pRt.pAgentCodeIn, pRt.pLocation).ToList();
+                    _rtnList = _dc.GetIVRAuthPerson(pRt.pAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

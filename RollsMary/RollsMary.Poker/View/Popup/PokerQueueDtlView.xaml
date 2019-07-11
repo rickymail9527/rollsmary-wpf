@@ -238,9 +238,9 @@
                                     <ComboBox
                                         Width="300"
                                         DisplayMemberPath="Title"
-                                        IsEnabled="{Binding IsSetToActive}"
+                                        IsEnabled="{Binding IsEditMode}"
                                         ItemsSource="{Binding GameLst}"
-                                        SelectedValue="{Binding Path=PokerReserveData.PokerTranRID, Mode=TwoWay}"
+                                        SelectedValue="{Binding PokerTranRID, Mode=TwoWay}"
                                         SelectedValuePath="KeyID" />
                                 </StackPanel>
                             </Grid>

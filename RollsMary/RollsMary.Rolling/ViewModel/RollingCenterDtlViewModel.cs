@@ -235,7 +235,7 @@ namespace RollsMary.Rolling.ViewModel {
         public decimal wDrawNNChipAmount {
             get { return _wDrawNNChipAmount; }
             set {
-                Set(() => wDrawNNChipAmount, ref _wDrawNNChipAmount, value);     
+                Set(() => wDrawNNChipAmount, ref _wDrawNNChipAmount, value);
             }
         }
 
@@ -896,6 +896,7 @@ namespace RollsMary.Rolling.ViewModel {
             get { return __wRefNo; }
             set {
                 Set(() => wRefNo, ref __wRefNo, value);
+                RaisePropertyChanged("VisPoker");
             }
         }
 
@@ -1097,6 +1098,18 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => VisRtnPoker, ref _VisRtnPoker, value);
+            }
+
+        }
+
+        public bool VisPoker {
+            get {
+                if (string.IsNullOrEmpty(wRefNo)) {
+                    return false;
+                } else {
+                    return wRefNo.First() == 'P';
+                }
+
             }
 
         }
@@ -1866,6 +1879,7 @@ namespace RollsMary.Rolling.ViewModel {
             VisPlayType = IsAllSelectRollModeComp ? Visibility.Visible : Visibility.Collapsed;
             wPlayType = IsAllSelectRollModeComp ? "LIVE" : string.Empty;
 
+
             if (ParamIn != null) {
                 switch (ParamIn.bActionType) {
                     case ActionType.EDIT:
@@ -2148,7 +2162,7 @@ namespace RollsMary.Rolling.ViewModel {
                     cardResult.wCName = UcAgentVM.wAgentCName;
                     cardResult.wCardCode = card.wCardCode;
                     cardResult.wRolling = card.wRolling;
-                    cardResult.wRemark = string.Concat((wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (card.wRolling / 10000).ToString(), Lang.tenk) + " ") : ""), _iouRemark , card.wRemark);
+                    cardResult.wRemark = string.Concat((wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (card.wRolling / 10000).ToString(), Lang.tenk) + " ") : ""), _iouRemark, card.wRemark);
                     cardResult.wKey = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? 'Y' : 'N';
                     pTCM.TransferCentreResult.Add(cardResult);
                 }
@@ -2239,12 +2253,12 @@ namespace RollsMary.Rolling.ViewModel {
                             wIOURefNo = "",
                             wShowType = "",
                             wTelbSessionID = rollData.wTelbSessionID ?? 0,
-                            wRemark = 
+                            wRemark =
                                 string.Concat(
-                                (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling/ 10000).ToString(), Lang.tenk) + " ") : "")
+                                (wDrawNNChipAmount > 0 ? (string.Concat(Lang.txtNNChip, (rollData.wRolling / 10000).ToString(), Lang.tenk) + " ") : "")
                                 , (wDrawPokerChipAmount > 0 ? (string.Concat(Lang.txtPokerChipAmt, (rollData.wRolling / 10000).ToString(), Lang.tenk) + " ") : "")
                                 , _iouRemark
-                                , rollData.wRemark ?? "" ) ,
+                                , rollData.wRemark ?? ""),
                             wSetType = rollData.wSetType,
                             wGuid = __Guid,
                             wRolling = rollData.wRolling,
@@ -2848,14 +2862,28 @@ namespace RollsMary.Rolling.ViewModel {
             richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
-                string _printAmt = "";
-                if (RollTranDtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
-                if (RollTranDtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
-                if (RollTranDtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
-                if (RollTranDtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
-                if (RollTranDtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
-                //PRINT MORE DETAIL HERE
-                richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+
+                GetRollingTranDtlByTranNoRt _rt = new GetRollingTranDtlByTranNoRt() {
+                    pTranNo = RollTranDtl.wTranNo, pRowID = RollTranDtl.RowID
+                };
+                GetRollTranDtlByTranNo_PrintRp _u = _repository.GetRollTranDtlByTranNo_Print(_rt);
+
+                if (_u.wRecordCount > 0 && _u.msg == "OK") {
+
+                    GetRollTranDtlByTranNo_PrintResult _printdtl = _u.wLst.FirstOrDefault();
+                    string _printAmt = "";
+                    if (_printdtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+                    if (_printdtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
+                    if (_printdtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
+                    if (_printdtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
+                    if (_printdtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+
+                    //PRINT MORE DETAIL HERE
+                    richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+                } else {
+                    richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+                }
+
             } else {
                 richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             }
@@ -3338,7 +3366,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnExchangeLogCommand(object pObject) {
 
-            
+
             string pRtnToken = "RollingCentreExchangeLog";
 
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
@@ -3347,7 +3375,7 @@ namespace RollsMary.Rolling.ViewModel {
                 bType = "EXCHANGELOG",
                 bGuid = pRecord.wExchangeGuid
             }, false);
-            
+
         }
 
         private void OnReExchangeCommand(object pObject) {
@@ -3401,7 +3429,7 @@ namespace RollsMary.Rolling.ViewModel {
                 wAPlayRefNo = wRefNo
 
             }, true);
-            
+
         }
 
         private void OnPopCreditDetail(object pRecord) {

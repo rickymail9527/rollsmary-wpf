@@ -154,6 +154,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "is_reserve_player")]
         public string isReservePlayer { get; set; }
+
+        [JsonProperty(PropertyName = "poker_reserve_rid")]
+        public long PokerReserveRID { get; set; }
     }
 
     public class AmtItem {

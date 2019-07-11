@@ -65,6 +65,7 @@
                                 </GridViewColumn>
                                 <GridViewColumn DisplayMemberBinding="{Binding GameType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtPokerGameType}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding CompCName}" Header="{x:Static lang:Lang.global_txtComp}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding TableCName}" Header="{x:Static lang:Lang.global_txtGambleTable}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtPokerActivityNo}" />
                                 <GridViewColumn
                                     Width="150"

@@ -326,7 +326,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
             try {
                 var __obj = ParamIn.bData as GetPokerTranAgentLstResult;
                 //GetPokerInsuranceTran_ByInsTranRIDRp _rp2 = new GetPokerInsuranceTran_ByInsTranRIDRp();
-                GetPokerTranAgentLstRp _rp = await __repositoryDb.GetPokerTranAgentLst(new GetPokerTranAgentLstRt() {
+                GetPokerTranAgentLstRp _rp = await __repositoryDb.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt() {
                     pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID
                 });
                 //if (ParamIn.bRowID2 != 0) {
@@ -337,7 +337,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 //} else {
                 //    IsEnableBalChipAmtField = false;
                 //}
-                GetPokerInsuranceRatioRp _rp3 = await __repositoryDb.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt() {
+                GetPokerInsuranceRatioRp _rp3 = await __repositoryDb.GetPokerInsuranceRatioAsync(new GetPokerInsuranceRatioRt() {
                     pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID,
 
                 });
@@ -448,7 +448,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 pRt.MainCompNo = LoginInfo.wCompNo;
                 pRt.PokerAddCapitalList = Item.ToArray();
 
-                PokeraddCapitalRp = await __repositoryDb.SetProcessPokerAddCapitalRequest(pRt);
+                PokeraddCapitalRp = await __repositoryDb.SetProcessPokerAddCapitalRequestAsync(pRt);
 
 
                 if (PokeraddCapitalRp.msg == "OK") {

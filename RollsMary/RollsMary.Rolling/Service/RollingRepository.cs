@@ -407,6 +407,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt) {
+            GetRollTranDtlByTranNo_PrintRp _rtn = new GetRollTranDtlByTranNo_PrintRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetRollTranDtlByTranNo_Print(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetRollTranDtlByTranNo_CheckOutRp> GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt) {
             GetRollTranDtlByTranNo_CheckOutRp _rtn = new GetRollTranDtlByTranNo_CheckOutRp();
             using (var _client = CreateClient()) {
@@ -1439,6 +1452,20 @@ namespace RollsMary.Rolling.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetTelebetPropsChipTranByRowIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+		
+        public async Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
+            GetPokerAgentRollInfoRp _rtn = new GetPokerAgentRollInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    _rtn = await _client.GetPokerAgentRollInfoAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

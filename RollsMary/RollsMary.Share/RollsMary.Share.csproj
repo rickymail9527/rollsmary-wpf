@@ -163,6 +163,8 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveActionTypeOptLst.cs" />
@@ -218,6 +220,7 @@
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
+    <Compile Include="Global\OptionLst\SeatNumberList.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
@@ -932,6 +935,7 @@
     <Compile Include="Models\mPokerCompanyModel.cs" />
     <Compile Include="Models\mRollComboModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
+    <Compile Include="Models\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\RegionModel.cs" />
     <Compile Include="Models\GetAgentTypeIdentityRtModel.cs" />
     <Compile Include="Models\GetCustWinLossTableStaffModel.cs" />
@@ -1050,6 +1054,7 @@
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />
     <Compile Include="Models\SMS\SMSOperateShareTelModel.cs" />
     <Compile Include="Models\SMS\SMSRecoveryModel.cs" />
+    <Compile Include="Models\SMS\PokerSMSResultModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetAgentDailyModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetSunPeopleDailyModel.cs" />
@@ -1079,6 +1084,7 @@
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeHeaderModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
+    <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />

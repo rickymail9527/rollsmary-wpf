@@ -1240,6 +1240,23 @@ namespace RollsMary.Marker.ViewModel {
 
         public bool Vis_IOUSource { get { return SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2_IOUSOURCE", "") == "Y"; } }
 
+        public bool Vis_MarkerActionType {
+            get {
+                if (string.IsNullOrEmpty(MarkerActionType))
+                    return true;
+                else
+                    return MarkerActionType != "POKER";
+            }
+        }
+
+        public bool Vis_PokerActionTypeLst {
+            get {
+                if (string.IsNullOrEmpty(MarkerActionType))
+                    return false;
+                else
+                    return MarkerActionType == "POKER";
+            }
+        }
         #endregion Visibility
 
         #region ReadOnly
@@ -1269,7 +1286,7 @@ namespace RollsMary.Marker.ViewModel {
 
         public bool IsEnabled_IOUSource_M { get { return false; } }
 
-        public bool IsEnabled_Auto { get { return IsPageActionNew && SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2_AUTO", "") == "Y" && PageMarkerType == MarkerType.IOU; } }
+        public bool IsEnabled_Auto { get { return IsPageActionNew && SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2_AUTO", "") == "Y" && PageMarkerType == MarkerType.IOU && ParamIn.bFunctionCd != "POKERCENTREDTL"; } }
 
         public bool IsEnabled_IOUSource { get { return IsEnabled && PageMarkerType == MarkerType.IOU; } }
 
@@ -1491,14 +1508,6 @@ namespace RollsMary.Marker.ViewModel {
                     string[] _amt = ParamIn.bMsg.Split(';');
                     UcAmountVM.wCurrCode = _amt[0];
                     UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
-                } else if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL || ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
-                    MarkerActionType = "POKER";
-                    string[] _amt = ParamIn.bMsg.Split(';');
-                    UcAmountVM.wCurrCode = _amt[0];
-                    UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
-                    UcCustomerVM.wCustCName = _amt[2];
-                    wRemark = ParamIn.bRefNo;
-                    //IOUTranResult.wRollSource = "POKER";
                 } else if (ParamIn is IVRActionVerifyRequestModel) {
                     __isFromIVRAction = true;
                     if (!string.IsNullOrEmpty(((IVRActionVerifyRequestModel)ParamIn).wSourceCurrCode)) {
@@ -1537,6 +1546,19 @@ namespace RollsMary.Marker.ViewModel {
 
                         UcAmountVM.wSourceFxRate = ((FinancialCentreModel)ParamIn).RollingDtl.wMthRate;
                         RaisePropertyChanged("IsRateTypeEnable");
+                    }
+
+                    //POKER
+                    if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL || ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
+                        MarkerActionType = "POKER";
+                        RaisePropertyChanged("Vis_MarkerActionType");
+                        RaisePropertyChanged("Vis_PokerActionTypeLst");
+                        string[] _amt = ParamIn.bMsg.Split(';');
+                        UcAmountVM.wCurrCode = _amt[0];
+                        UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
+                        UcCustomerVM.wCustCName = _amt[2];
+                        wRemark = ParamIn.bRefNo;
+                        //IOUTranResult.wRollSource = "POKER";
                     }
 
                 }
@@ -1703,6 +1725,8 @@ namespace RollsMary.Marker.ViewModel {
                             MarkerActionType = "HOLD_MAXIOU";
                         } else if (IOUTranResult.wRollSource == "POKER") {
                             MarkerActionType = "POKER";
+                            RaisePropertyChanged("Vis_MarkerActionType");
+                            RaisePropertyChanged("Vis_PokerActionTypeLst");
                         } else {
                             MarkerActionType = "IOU";
                         }
@@ -3086,10 +3110,13 @@ namespace RollsMary.Marker.ViewModel {
                                     _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
 
                                     _wRealAmount = 0;
-                                    if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                    /*if (_OutStandingAmountHKD > 0 && _Bal > 0)*/
+                                    {
                                         _wRollSource = "POKER";
+                                        _Over = _OutStandingAmountHKD > _Bal;
+                                        //_tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
 
-                                        _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                        _tmpIOUAmountHKD = _OutStandingAmountHKD;
 
                                         Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
 
@@ -3623,10 +3650,12 @@ namespace RollsMary.Marker.ViewModel {
                                     _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
 
                                     _wRealAmount = 0;
-                                    if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                    /*if (_OutStandingAmountHKD > 0 && _Bal > 0)*/
+                                    {
                                         _wIOUSource = "POKER";
 
-                                        _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                        //_tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                        _tmpIOUAmountHKD = _OutStandingAmountHKD;
 
                                         Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
 

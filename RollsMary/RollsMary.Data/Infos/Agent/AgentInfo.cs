@@ -288,6 +288,23 @@ namespace RollsMary.Data.Infos.Agent {
             return _rtnList;
         }
 
+        public List<GetPokerCustWinLossTranListResult> GetPokerCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
+            List<GetPokerCustWinLossTranListResult> _rtnList = new List<GetPokerCustWinLossTranListResult>();
+
+            try {
+
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                    _rtnList = _dc.GetPokerCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pSort, pPageSize, pPageNum, ref pMsg).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
         public List<GetCustWinLossTranList_MDDResult> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt, ref string pMsg) {
             List<GetCustWinLossTranList_MDDResult> _rtnList = new List<GetCustWinLossTranList_MDDResult>();
 
@@ -5000,16 +5017,16 @@ namespace RollsMary.Data.Infos.Agent {
 
                     ActionSetAgentAppsAuthAccessRt _pRt = new ActionSetAgentAppsAuthAccessRt() { pAgentCodeIn = pRt.pAgentCodeIn, pPermissionNames = pRt.pPermissionNames };
 
-                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(_pRt), "AgentSunAppsAuthAccess", 5000, true, "PostDataToRESTSimple");
+                    //_res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(_pRt), "AgentSunAppsAuthAccess", 5000, true, "PostDataToRESTSimple");
 
-                    if (!_res.StartsWith("[Err]")) {
+                    //if (!_res.StartsWith("[Err]")) {
 
-                        _rtn = _res;
-                    } else {
-                        pErrCode = 999;
-                        pMsg = _res;
-                    }
-                    _dc.WriteApiLog(99, "apiSunApps", _syncURL, JsonConvert.SerializeObject(_pRt), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                    //    _rtn = _res;
+                    //} else {
+                    //    pErrCode = 999;
+                    //    pMsg = _res;
+                    //}
+                    _dc.WriteApiLog(99, "SUNAppAuthPermission", _syncURL, JsonConvert.SerializeObject(_pRt), "O", "RollsMary", _res, 0, 0, "O", null, "", ref __ApierrorCode, ref __ApierrMsg);
                     return _rtn;
                 }
             } catch (System.Exception _ex) {
