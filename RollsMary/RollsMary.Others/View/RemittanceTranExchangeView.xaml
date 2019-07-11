@@ -251,8 +251,20 @@
                                             Margin="0,0,5,0"
                                             Command="{Binding DataContext.ExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                             CommandParameter="{Binding}"
-                                            Content="{x:Static lang:Lang.typeRemittanceTran_EXCHANGE_Core}">
-                                            <!--  Visibility="{Binding VisExchangeBtn, Converter={StaticResource BoolToVisibilityConverter}}">  -->
+                                            Content="{x:Static lang:Lang.typeRemittanceTran_EXCHANGE_Core}"
+                                            Visibility="{Binding VisExchangeBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <Button.Style>
+                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                            </Button.Style>
+                                        </Button>
+
+                                        <Button
+                                            Width="50"
+                                            Margin="0,0,5,0"
+                                            Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                            CommandParameter="{Binding}"
+                                            Content="{x:Static lang:Lang.global_txtDetails}"
+                                            Visibility="{Binding VisExchangeBtn, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                                             <Button.Style>
                                                 <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
                                             </Button.Style>
@@ -288,6 +300,7 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
+
 
                         <DataGridTextColumn
                             Width="Auto"

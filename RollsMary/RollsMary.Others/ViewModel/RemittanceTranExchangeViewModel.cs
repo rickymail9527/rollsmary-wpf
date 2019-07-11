@@ -14,8 +14,7 @@ using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-
-
+using System.Windows.Input;
 
 namespace RollsMary.Others.ViewModel {
     public class RemittanceTranExchangeViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -127,6 +126,17 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+        private ICommand _PopDetail;
+
+        public ICommand PopDetail {
+            get {
+                if (_PopDetail == null) {
+                    _PopDetail = new RelayCommand<object>((param) => OnPopDetail(param));
+                }
+                return _PopDetail;
+            }
+        }
+
         #endregion
 
         #region function
@@ -199,6 +209,7 @@ namespace RollsMary.Others.ViewModel {
                     List<GetRemittanceTranExchangeHeaderModel> result = _u.wLst.GroupBy(g => g.BatchUUID)
                         .Select(s => new GetRemittanceTranExchangeHeaderModel {
                             BatchUUID = s.First().BatchUUID,
+                            UUID = s.First().UUID,
                             UpdByMapCName = s.First().UpdByMapCName,
                             AuthByMapCName = s.First().AuthByMapCName,
                             UpdByExchangeCName = s.First().UpdByExchangeCName,
@@ -239,6 +250,13 @@ namespace RollsMary.Others.ViewModel {
             Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
 
         }
+
+        private void OnPopDetail(object pRecord) {
+            var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pRecord);
+
+            CreatePopup_TransferAllTran(selectedItem.UUID);
+        }
+
 
         #endregion
     }

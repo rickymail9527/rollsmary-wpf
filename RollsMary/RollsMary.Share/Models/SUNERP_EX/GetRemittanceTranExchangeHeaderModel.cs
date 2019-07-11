@@ -14,6 +14,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public DateTime CrtTimestampSync { get; set; }
         public string BatchUUID { get; set; }
+        public string UUID { get; set; }
 
         public DateTime UpdDtExchange { get; set; }
 
