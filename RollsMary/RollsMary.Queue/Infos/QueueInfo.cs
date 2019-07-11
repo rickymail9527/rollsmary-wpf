@@ -6347,7 +6347,7 @@ namespace RollsMary.Queue.Infos {
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
-                Data.AcsUtils.WriteEvtLog("SetProcessZoneDayCutOff", _ex);
+                Data.AcsUtils.WriteEvtLog("SetProcessSyncPokerGame", _ex);
                 throw new Exception(_ex.Message);
             }
         }
