@@ -147,6 +147,7 @@ namespace RollsMary.Marketing.Service {
 
         Task<GetEAgentMDCompInfoByRowIDRp> GetEAgentMDCompInfo_ByRowIDAsync(long RowID);
 
+        Task<GetRoleFunctionList_ByFunctionCdRp> GetRoleFunctionList_ByFunctionCdAsync(GetRoleFunctionList_ByFunctionCdRt pRt);
 
     }
 }

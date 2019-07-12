@@ -1980,5 +1980,21 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public GetRoleFunctionList_ByFunctionCdResult GetRoleFunctionList_ByFunctionCd(RollsMary.Data.RequestModels.Master.GetRoleFunctionList_ByFunctionCdRt pRt, ref string pMsg) {
+            GetRoleFunctionList_ByFunctionCdResult _rtn = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetRoleFunctionList_ByFunctionCd(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, pRt.pParentCd, pRt.pFunctionCd, pRt.pActionType).ToList().FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

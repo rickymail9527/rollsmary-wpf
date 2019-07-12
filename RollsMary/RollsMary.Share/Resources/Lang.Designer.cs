@@ -70521,6 +70521,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶數據分析資料.
+        /// </summary>
+        public static string typeMARKETING_ACCOUNTDATAANALYSIS_Core {
+            get {
+                return ResourceManager.GetString("typeMARKETING_ACCOUNTDATAANALYSIS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD.
         /// </summary>
         public static string typeMARKETING_Core {

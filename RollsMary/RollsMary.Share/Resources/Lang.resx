@@ -31583,4 +31583,7 @@
   <data name="typePOPUPEXPENSESMSPREVIEW_Core" xml:space="preserve">
     <value>消費SMS預覽</value>
   </data>
+  <data name="typeMARKETING_ACCOUNTDATAANALYSIS_Core" xml:space="preserve">
+    <value>客戶數據分析資料</value>
+  </data>
 </root>

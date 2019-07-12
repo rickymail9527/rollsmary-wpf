@@ -29,12 +29,12 @@
         </DockPanel>-->
 
         <!--  Top  -->
-
         <ScrollViewer
             HorizontalAlignment="Stretch"
             DockPanel.Dock="Top"
             HorizontalScrollBarVisibility="Auto"
-            VerticalScrollBarVisibility="Auto">
+            VerticalScrollBarVisibility="Auto" 
+            Visibility="{Binding DataContext.VisMenuBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}">
             <ucMkt:UcMDChartTopInfoV2View DataContext="{Binding UcMDChartTopInfoVM}" />
         </ScrollViewer>
 
@@ -183,9 +183,9 @@
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisNoOfDays, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartNoOfDaysView DataContext="{Binding UcMDChartNoOfDaysVM}" />
                             </StackPanel>
-                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisRatio, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <!--<StackPanel HorizontalAlignment="Center" Visibility="{Binding VisRatio, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartRatioView DataContext="{Binding UcMDChartRatioVM}" />
-                            </StackPanel>
+                            </StackPanel>-->
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisProduct, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartProductView DataContext="{Binding UcMDChartProductVM}" />
                             </StackPanel>

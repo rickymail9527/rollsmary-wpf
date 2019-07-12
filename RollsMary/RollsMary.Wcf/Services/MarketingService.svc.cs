@@ -1801,5 +1801,20 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public ResponseModels.Master.GetRoleFunctionList_ByFunctionCdRp GetRoleFunctionList_ByFunctionCd(Data.RequestModels.Master.GetRoleFunctionList_ByFunctionCdRt pRt) {
+            ResponseModels.Master.GetRoleFunctionList_ByFunctionCdRp _rp = new ResponseModels.Master.GetRoleFunctionList_ByFunctionCdRp();
+            string _msg = string.Empty;
+            try {
+                Data.Infos.Master.MasterInfo _info = new Data.Infos.Master.MasterInfo();
+                _rp.wLst = _info.GetRoleFunctionList_ByFunctionCd(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

@@ -559,5 +559,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDCompInfo_ByRowID")]
         GetEAgentMDCompInfoByRowIDRp GetEAgentMDCompInfo_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoleFunctionList_ByFunctionCd")]
+        ResponseModels.Master.GetRoleFunctionList_ByFunctionCdRp GetRoleFunctionList_ByFunctionCd(Data.RequestModels.Master.GetRoleFunctionList_ByFunctionCdRt pRt);
     }
 }

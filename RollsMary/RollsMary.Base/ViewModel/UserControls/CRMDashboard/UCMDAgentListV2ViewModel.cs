@@ -582,7 +582,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private void OnEditMDAgent(object pRecord) {
             GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
-            Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, "MDAGENTINFODTL");
+            //Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, "MDAGENTINFODTL");
+            CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, true, ActionType.EDIT, true, false);
         }
 
 
