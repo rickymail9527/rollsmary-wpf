@@ -8,6 +8,9 @@ namespace RollsMary.WebAPI.POKER.Models {
     public class GetAgentProfileRt {
         [JsonProperty(PropertyName = "agent_code_in")]
         public string pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "search_key")]
+        public string pSearchKey { get; set; }
     }
 
     public class GetTeamAgentListRt {
