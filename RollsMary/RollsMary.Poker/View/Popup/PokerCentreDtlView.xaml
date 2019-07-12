@@ -293,6 +293,7 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 FontWeight="Bold"
+                                Foreground="Blue"
                                 Style="{StaticResource TextStyle_Data}"
                                 Text="{Binding PokerTranCentreRequestResult.ChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                         </Border>

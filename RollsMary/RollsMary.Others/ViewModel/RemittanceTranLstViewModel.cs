@@ -223,7 +223,7 @@ namespace RollsMary.Others.ViewModel {
         }
 
         private void ExchangeData(object pRecord) {
-            Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { RowId = ((GetRemittanceTranListResult)pRecord).RowID, pActionType = 'I', bActionType = ActionType.UPDATE, bGuid = ((GetRemittanceTranListResult)pRecord).wGuid, Editable = false });
+            //Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { RowId = ((GetRemittanceTranListResult)pRecord).RowID, pActionType = 'I', bActionType = ActionType.UPDATE, bGuid = ((GetRemittanceTranListResult)pRecord).wGuid, Editable = false });
         }
         private void OnPopDetail(object pRecord) {
             Check_ActionCodeProcess("DELETE", new EditRemittanceTranMessage() { RowId = ((GetRemittanceTranListResult)pRecord).RowID, pActionType = 'D', bActionType = ActionType.DELETE, bGuid = ((GetRemittanceTranListResult)pRecord).wGuid, Editable = false });
