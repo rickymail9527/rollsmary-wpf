@@ -62,8 +62,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 decimal _crAmount = (PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CR" && w.IsVoid != 'Y').Sum(s => s.Amount.Value)) ?? 0;
                 decimal _csAmount = (PokerTranCentreResponseECHIPResult?.Where(w => w.TranType == "CS" && w.IsVoid != 'Y').Sum(s => s.Amount.Value)) ?? 0;
                 decimal _EIOUAmount = (PokerTranCentreResponseAllResult?.Where(w => w.RecType == "EIOU" && w.TranType.EndsWith("O") && w.IsVoid != 'Y').Sum(s => s.Amount.Value)) ?? 0;
-                checkAmt = CapitalCashAmt + _crAmount - _csAmount + _EIOUAmount;
-                if (((PokerTranCentreRequestResult.ReqChipBAmt ?? 0) + (PokerTranCentreRequestResult.ReqIOUAmt ?? 0) + (PokerTranCentreRequestResult.ReqCashAmt ?? 0)) != (checkAmt ?? 0)) {
+                checkAmt = CapitalCashAmt + NoCommAmt + _crAmount - _csAmount + _EIOUAmount;
+                if (((PokerTranCentreRequestResult.ReqChipBAmt ?? 0) + (PokerTranCentreRequestResult.ReqIOUAmt ?? 0) + (PokerTranCentreRequestResult.ReqCashAmt ?? 0) + (PokerTranCentreRequestResult.ReqNoCommAmt ?? 0)) != (checkAmt ?? 0)) {
                     ShowMessage(DialogType.Warning, Lang.msgPokerFoundInAmtErr);
                     return false;
                 }
@@ -97,6 +97,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     pStatus = "CONFIRM",
                     pFundAmt = FactChipAmt,
                     pCapitalCashAmt = CapitalCashAmt,
+                    pNoCommAmt = NoCommAmt,
                     pUpdBy = base.UpdateUserRid ?? 0
                 });
 
@@ -124,6 +125,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
             get { return _IsFoundIn; }
             set {
                 Set(() => IsFoundIn, ref _IsFoundIn, value);
+            }
+        }
+
+        private bool _IsNormReq = true;
+        public bool IsNormReq {
+            get { return _IsNormReq; }
+            set {
+                Set(() => IsNormReq, ref _IsNormReq, value);
             }
         }
 
@@ -173,9 +182,19 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
         }
 
+        private decimal _NoCommAmt;
+        public decimal NoCommAmt {
+            get { return _NoCommAmt; }
+            set {
+                Set(() => NoCommAmt, ref _NoCommAmt, value);
+                RaisePropertyChanged("FundAmt");
+                RaisePropertyChanged("IsFundAmtLTReqAmt");
+            }
+        }
+
         private decimal _FundAmt;
         public decimal FundAmt {
-            get { return (PokerTranCentreRequestResult?.FundAmt ?? 0) + _CapitalCashAmt; }
+            get { return (PokerTranCentreRequestResult?.FundAmt ?? 0) + _CapitalCashAmt + _NoCommAmt; }
             set {
                 Set(() => FundAmt, ref _FundAmt, value);
             }
@@ -358,8 +377,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
                         PokerTranCentreRequestResult = _rpPoker.wLst.FirstOrDefault();
                         __batchGuid = PokerTranCentreRequestResult.RollingCentreBatchGuid == "" ? GenGuid("PATA") : PokerTranCentreRequestResult.RollingCentreBatchGuid;
 
+                        IsNormReq = PokerTranCentreRequestResult.ReqNoCommAmt == 0;
+
                         if (CapitalCashAmt == 0) {
                             CapitalCashAmt = PokerTranCentreRequestResult.ReqCashAmt ?? 0;
+                        }
+
+                        if (NoCommAmt == 0) {
+                            NoCommAmt = PokerTranCentreRequestResult.ReqNoCommAmt ?? 0;
                         }
 
                         if (FactChipAmt != 0 && FactChipAmt != PokerTranCentreRequestResult.ChipAmt.Value) {

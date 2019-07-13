@@ -67,7 +67,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtActivityID}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtActivityID}" />-->
                             <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding AgentCName}" Header="{x:Static lang:Lang.txtTelbCName}" />
                             <!--<GridViewColumn DisplayMemberBinding="{Binding RecType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerRecTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_GroupBy}" />-->
@@ -77,9 +77,11 @@
                             <GridViewColumn DisplayMemberBinding="{Binding ReqChipBAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtReqChipBAmt}" />
                             <GridViewColumn DisplayMemberBinding="{Binding ReqIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtReqIOUAmt}" />
                             <GridViewColumn DisplayMemberBinding="{Binding ReqCashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtReqCashAmt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding ReqNoCommAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtReqNoCommAmt}" />
                             <!--     <GridViewColumn Header="{x:Static lang:Lang.txtPokerAmtFact}" DisplayMemberBinding="{Binding ChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtCommissionAmt}" DisplayMemberBinding="{Binding CommAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding HasIVR}" Header="{x:Static lang:Lang.txtHasIVR}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding CrtByCName}" Header="{x:Static lang:Lang.txtCreateCName}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
@@ -113,7 +115,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtActivityID}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtActivityID}" />-->
                             <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding AgentCName}" Header="{x:Static lang:Lang.txtTelbCName}" />
                             <!-- <GridViewColumn DisplayMemberBinding="{Binding RecType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerRecTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_GroupBy}" />-->
@@ -127,6 +129,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding FundAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerCapitalAmt}" />
                             <GridViewColumn DisplayMemberBinding="{Binding FundDiff, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerDeffAmt}" />
                             <GridViewColumn DisplayMemberBinding="{Binding HasIVR}" Header="{x:Static lang:Lang.txtHasIVR}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding CrtByCName}" Header="{x:Static lang:Lang.txtCreateCName}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

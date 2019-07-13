@@ -582,5 +582,42 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetPokerSettleItemSetRp> GetPokerSettleItemSetAsync(GetPokerSettleItemSetRt pRt) {
+            GetPokerSettleItemSetRp _rtn = new GetPokerSettleItemSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerSettleItemSetAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerSettleItemSetRp> SetPokerSettleItemSetAsync(SetPokerSettleItemSetRt pRt) {
+            SetPokerSettleItemSetRp _rtn = new SetPokerSettleItemSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerSettleItemSetAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentByCodeRp> GetAgentByCodeAsync(GetAgentByCodeRt pRt) {
+            GetAgentByCodeRp _rtn = new GetAgentByCodeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentByCodeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

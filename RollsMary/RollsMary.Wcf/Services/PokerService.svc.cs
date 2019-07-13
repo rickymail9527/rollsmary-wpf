@@ -685,7 +685,54 @@ namespace RollsMary.Wcf.Services {
         }
 
 
+        public GetPokerSettleItemSetRp GetPokerSettleItemSet(GetPokerSettleItemSetRt pRt) {
+            GetPokerSettleItemSetRp _rp = new GetPokerSettleItemSetRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.GetPokerSettleItemSet(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
 
+            return _rp;
+        }
 
+        public SetPokerSettleItemSetRp SetPokerSettleItemSet(SetPokerSettleItemSetRt pRt) {
+            SetPokerSettleItemSetRp _rp = new SetPokerSettleItemSetRp();
+
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            long? _RecRowID = 0;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.SetPokerSettleItemSet(pRt, ref _RecRowID, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetAgentByCodeRp GetAgentByCode(GetAgentByCodeRt pRt) {
+            GetAgentByCodeRp _rp = new GetAgentByCodeRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.GetAgentByCode(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }
