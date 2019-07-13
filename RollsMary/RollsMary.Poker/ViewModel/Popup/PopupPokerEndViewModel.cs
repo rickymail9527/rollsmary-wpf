@@ -334,9 +334,12 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 List<SetProcessPokerTranAgentItem> _agentList = new List<SetProcessPokerTranAgentItem>();
                 SetProcessPokerTranAgentRt _setAgentListRt = new SetProcessPokerTranAgentRt();
                 List<SetProcessPokerTranAgentItem> _PokerAgentList = new List<SetProcessPokerTranAgentItem>();
+
+
+                DataList<GetPokerTranAgentLstResult> PokerTranAgenRollLst = new DataList<GetPokerTranAgentLstResult>(PokerTranAgentLst.Where(a => a.PokerTranAgentRollRID == ParamIn.bRowID2).ToList());
                 //   if (PokerTranAgentLst.Any() && ParamIn != null) {
                 if (ParamIn != null) {
-                    foreach (GetPokerTranAgentLstResult item in PokerTranAgentLst) {
+                    foreach (GetPokerTranAgentLstResult item in PokerTranAgenRollLst) {
 
                         _PokerAgentList.Add(new SetProcessPokerTranAgentItem {
                             PokerTranAgentRollRID = item.PokerTranAgentRollRID,

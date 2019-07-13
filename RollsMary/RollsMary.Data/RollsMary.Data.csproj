@@ -837,6 +837,9 @@
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV4.cs" />
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV5.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPitContact.cs" />
+    <Compile Include="Infos\Report\PokerReport\ExRptRptPokerCounterBal.cs" />
+    <Compile Include="Infos\Report\PokerReport\ExRptRptPokerTotalRolling.cs" />
+    <Compile Include="Infos\Report\PokerReport\ExRptPokerMthWinLoss.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetRollingSumSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTipsSCMv3.cs" />

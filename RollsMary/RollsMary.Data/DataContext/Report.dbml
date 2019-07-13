@@ -14629,4 +14629,46 @@
       <Column Name="CageName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptPokerMthWinLoss" Method="GetRptPokerMthWinLoss">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="GetRptPokerMthWinLossResult">
+      <Column Name="PokerAgentRollRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CapitalAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="LeaveAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="WinLossAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptPokerAgentTotalRolling" Method="GetRptPokerAgentTotalRolling">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIncludeDownLvl" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="GetRptPokerAgentTotalRollingResult">
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CashRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="PokerMarker" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

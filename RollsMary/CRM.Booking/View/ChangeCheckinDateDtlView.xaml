@@ -11,6 +11,7 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     Width="1200">
     <local:BaseCore.Resources>
@@ -77,7 +78,7 @@
                             SelectedValue="{Binding wAction, Mode=TwoWay}"
                             IsEnabled="{Binding IsHotelChangeEnabled, Mode=OneWay}"
                             ItemsSource="{Binding HotelBookingActionLst, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource LabelStyle}">
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}">
                             <Run Text="{x:Static lang:Lang.wAllotmentName}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>
@@ -105,21 +106,14 @@
                                 <behavior:ClickSelectAllBehavior />
                             </i:Interaction.Behaviors>
                         </TextBox>
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wContainBreakfast}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding IsIncludeBreakFast}" />
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wContainBreakfast}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding IsIncludeBreakFast}" />
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOrderNo}" />
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding HotelChangeResult.wOrderNo, Mode=TwoWay}" />
+                        <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding HotelChangeResult.wOrderNo, Mode=TwoWay}" />
                         <TextBlock
+                            Margin="80,0,0,0"
                             IsEnabled="{Binding IsHotelChangeEnabled}"
                             Style="{StaticResource LabelStyle}"
                             Text="{x:Static lang:Lang.wUseExtraRoom}"
@@ -131,11 +125,7 @@
                             IsEnabled="{Binding IsHotelChangeEnabled}"
                             IsChecked="{Binding IsUseExtraAllotment, Converter={convert:BoolYNConverter}}"
                             Visibility="{Binding IsUseExtraAllotmentVisible, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
-                        <TextBlock
-                            IsEnabled="{Binding IsHotelChangeEnabled}"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wUseUpAllotment}"
-                            Visibility="{Binding IsUseUpAllotmentVisible, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
+                        <TextBlock IsEnabled="{Binding IsHotelChangeEnabled}" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseUpAllotment}" Visibility="{Binding IsUseUpAllotmentVisible, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
                         <CheckBox
                             Width="220"
                             Margin="5,0,0,0"
@@ -146,11 +136,14 @@
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
-                        <TextBox
-                            Width="220"
+                        <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding HotelChangeResult.wCashReceiptNo, Mode=TwoWay}" />
+                        <Button
                             Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding HotelChangeResult.wCashReceiptNo, Mode=TwoWay}" />
+                            Command="{Binding OpenRelatedCashTransferCommand}"
+                            Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
+                            Style="{StaticResource ButtonStyle_Default}"
+                            IsEnabled="{Binding HotelChangeResult.wPaymentMethod, Converter={InList}, ConverterParameter='DA,DC'}"
+                            Visibility="{Binding RelativeSource={RelativeSource Self}, Path=IsEnabled, Converter={ValueToVisibility}, ConverterParameter=True}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wChangeTotalAmount}" />
                         <TextBox
                             Width="220"
@@ -170,7 +163,7 @@
                             IsEnabled="False"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding HotelChangeResult.wStartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wChangeItemTotalCost}" />
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wChangeItemTotalCost}" />
                         <TextBox
                             Width="220"
                             Margin="5,0,0,0"
@@ -189,7 +182,7 @@
                             IsEnabled="False"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding HotelChangeResult.wEndtDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAmountChange}" />
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAmountChange}" />
                         <TextBox
                             Width="220"
                             Margin="5,0,0,0"
@@ -214,7 +207,7 @@
                             IsEnabled="False"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding DayOfStay, Mode=TwoWay}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCostChange}" />
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCostChange}" />
                         <TextBox
                             Width="220"
                             Margin="5,0,0,0"
@@ -242,7 +235,7 @@
                             DisplayDateStart="{Binding NewCheckInStartDate, Mode=TwoWay}"
                             DisplayDateEnd="{Binding NewCheckInEndDate, Mode=TwoWay}"
                             SelectedDate="{Binding NewCheckInDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
-                        <TextBlock Style="{StaticResource LabelStyle}">
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}">
                             <Run Text="{x:Static lang:Lang.wCheckInDateChange}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>
@@ -267,7 +260,7 @@
                             DisplayDateStart="{Binding NewCheckOutStartDate, Mode=TwoWay}"
                             DisplayDateEnd="{Binding NewCheckOutEndDate, Mode=TwoWay}"
                             SelectedDate="{Binding NewCheckOutDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
-                        <TextBlock Style="{StaticResource LabelStyle}">
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}">
                             <Run Text="{x:Static lang:Lang.wCheckOutDateChange}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>
@@ -288,7 +281,7 @@
                             VerticalScrollBarVisibility="Visible"
                             Style="{StaticResource TextBoxMultiple}"
                             Text="{Binding HotelChangeResult.wRemark, Mode=TwoWay}" />
-                        <StackPanel>
+                        <StackPanel Margin="80,0,0,0">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDayOfStayChange}" />
                                 <TextBox
@@ -300,11 +293,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseBlackCard}" />
-                                <CheckBox
-                                    Width="220"
-                                    Margin="5,0,0,0"
-                                    VerticalAlignment="Center"
-                                    IsChecked="{Binding HotelChangeResult.UseBlackCard, Converter={convert:BoolYNConverter}}" />
+                                <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding HotelChangeResult.UseBlackCard, Converter={convert:BoolYNConverter}}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUpdateCheckInPassword}" />
@@ -325,7 +314,7 @@
                             TextAlignment="Left"
                             Style="{StaticResource LabelStyle}"
                             Text="{Binding HotelChangeResult.wCurrency}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wChangeKeyCollectionLocation}" />
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wChangeKeyCollectionLocation}" />
                         <ComboBox
                             Width="220"
                             Margin="5,0,0,0"
@@ -348,12 +337,8 @@
                             SelectedValuePath="Key"
                             SelectedValue="{Binding HotelChangeResult.wPaymentMethod, Mode=TwoWay}"
                             ItemsSource="{Binding PaymentMethodLst, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRecollectTheKey}" />
-                        <CheckBox
-                            Margin="5,0,200,0"
-                            VerticalAlignment="Center"
-                            IsEnabled="{Binding IsHotelChangeEnabled}"
-                            IsChecked="{Binding HotelChangeResult.wReGetKey, Converter={convert:BoolYNConverter}}" />
+                        <TextBlock Margin="80,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRecollectTheKey}" />
+                        <CheckBox Margin="5,0,200,0" VerticalAlignment="Center" IsEnabled="{Binding IsHotelChangeEnabled}" IsChecked="{Binding HotelChangeResult.wReGetKey, Converter={convert:BoolYNConverter}}" />
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtGiftReason}" Visibility="{Binding IsVisPaymentMethod_GC}" />
@@ -371,15 +356,16 @@
                     </StackPanel>
                 </StackPanel>
 
+                <!--  Cash Transfer  -->
+                <DockPanel DockPanel.Dock="Top" Margin="0,5" IsEnabled="{Binding HotelChangeResult.wPaymentMethod, Converter={InList}, ConverterParameter='DA,DC'}" Visibility="{Binding RelativeSource={RelativeSource Self}, Path=IsEnabled, Converter={ValueToVisibility}, ConverterParameter=True}">
+                    <ucBooking:UcCashTransferView Margin="0,20,0,0" DataContext="{Binding UcCashTransferVM}" />
+                </DockPanel>
+
                 <!--  Hotel Check In  -->
                 <StackPanel DockPanel.Dock="Top">
                     <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtChangedCheckInRecord}" />
                     <Rectangle Margin="0,5" Fill="Black" Height="2" />
-                    <b:ListViewEx
-                        b:GridViewSort.DataSort="True"
-                        ItemsSource="{Binding HotelCheckInLst, Mode=OneWay}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <b:ListViewEx b:GridViewSort.DataSort="True" ItemsSource="{Binding HotelCheckInLst, Mode=OneWay}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn DisplayMemberBinding="{Binding wBookingDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />

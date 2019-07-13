@@ -48,7 +48,8 @@ AS
                                 ct.wCashTransferStatus ,
                                 ct.wRelatedBookingRefNo ,
                                 ct.wCrtDt ,
-                          CAST('N' AS CHAR(1)) AS wIsSelected -- Pseudo Column
+                                CAST('N' AS CHAR(1)) AS wIsSelected, -- Pseudo Column
+                                ct.wRemark
                        FROM     dbo.eCashTransfer ct
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] inAgent ON ct.wInAgentCodeIn = inAgent.wAgentCodeIn
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] outAgent ON ct.wOutAgentCodeIn = outAgent.wAgentCodeIn

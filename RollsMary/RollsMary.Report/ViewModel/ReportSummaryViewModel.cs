@@ -1125,6 +1125,19 @@ namespace RollsMary.Report.ViewModel {
                                             }
                                         }
 
+
+
+                                        if (pFunctionCd == "POKERMTHWINLOSSRPT" || pFunctionCd == "POKERAGENTROLLANDWINLOSSRPT" || pFunctionCd == "POKERAGENTTOTALROLLING") {
+                                            if (_item.wParamName == "pCurrCode={0}") {
+                                                var _currCodeLst = InsertComboBoxs.FirstOrDefault(x => x.wParamName == "pCurrCode={0}");
+                                                _currCodeLst.wSelectIndex = _currCodeLst.wComboBoxOption.FindIndex(x => x.Key == "HKD");
+                                            }
+                                        }
+
+
+
+
+
                                         break;
                                     case ParamType.LISTBOX:
                                         InsertListBoxs.Add(new InsertListBox() {
@@ -1351,6 +1364,7 @@ namespace RollsMary.Report.ViewModel {
                                             IsCheckDATE = true;
 
                                         IsShowRbtUC_DATE = true;
+
                                         break;
                                     case ParamType.UC_DATE_YM:
                                         if (UcDateTimePeriodVM == null)

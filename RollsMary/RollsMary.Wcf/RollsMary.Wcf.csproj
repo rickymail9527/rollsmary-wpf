@@ -337,6 +337,8 @@
     <Content Include="ExcelTemplate\RptAgentTypeLog.xlsx" />
     <Content Include="ExcelTemplate\RptMDAssistTemp.xlsx" />
     <Content Include="ExcelTemplate\RptReCalAgentTypeTemp.xlsx" />
+	<Content Include="ExcelTemplate\RptPokerAgentRollAndWinLoss.xlsx" />
+	<Content Include="ExcelTemplate\RptPokerMthWinLoss.xlsx" />
     <Content Include="ExcelTemplate\RptTableFollower.xlsx" />
     <Content Include="ExcelTemplate\AtRptTelebetConfirmTemp.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossForm.xlsx" />

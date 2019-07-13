@@ -6166,6 +6166,16 @@ namespace RollsMary.Data.DataContext
 		
 		private System.Nullable<char> _HasSendSMS;
 		
+		private string _CurrCode;
+		
+		private string _ChipCode;
+		
+		private System.Nullable<decimal> _FxRate;
+		
+		private string _RollingCentreBatchGuid;
+		
+		private string _RollingCentreRefNo;
+		
 		private string _CrtByCName;
 		
 		private string _AccountType;
@@ -6846,6 +6856,86 @@ namespace RollsMary.Data.DataContext
 				if ((this._HasSendSMS != value))
 				{
 					this._HasSendSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipCode", DbType="VarChar(10)")]
+		public string ChipCode
+		{
+			get
+			{
+				return this._ChipCode;
+			}
+			set
+			{
+				if ((this._ChipCode != value))
+				{
+					this._ChipCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FxRate", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> FxRate
+		{
+			get
+			{
+				return this._FxRate;
+			}
+			set
+			{
+				if ((this._FxRate != value))
+				{
+					this._FxRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingCentreBatchGuid", DbType="VarChar(30)")]
+		public string RollingCentreBatchGuid
+		{
+			get
+			{
+				return this._RollingCentreBatchGuid;
+			}
+			set
+			{
+				if ((this._RollingCentreBatchGuid != value))
+				{
+					this._RollingCentreBatchGuid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingCentreRefNo", DbType="VarChar(30)")]
+		public string RollingCentreRefNo
+		{
+			get
+			{
+				return this._RollingCentreRefNo;
+			}
+			set
+			{
+				if ((this._RollingCentreRefNo != value))
+				{
+					this._RollingCentreRefNo = value;
 				}
 			}
 		}

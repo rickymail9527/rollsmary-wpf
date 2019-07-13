@@ -44,8 +44,11 @@
     [wCoordinator]         NVARCHAR (50)  DEFAULT ('') NOT NULL,
     [wIsUser]              CHAR (1)       DEFAULT ('N') NOT NULL,
     [wUser]                NVARCHAR (50)  DEFAULT ('') NOT NULL,
+    [wHotelRidSVC]         VARCHAR (2000) DEFAULT ('') NULL,
     CONSTRAINT [PK_eHotelRequest] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

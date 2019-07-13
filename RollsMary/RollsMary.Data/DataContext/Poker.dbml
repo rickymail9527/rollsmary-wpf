@@ -616,6 +616,11 @@
       <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="CrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="HasSendSMS" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="ChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="FxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="RollingCentreBatchGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="RollingCentreRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="CrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="isReservePlayer" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />

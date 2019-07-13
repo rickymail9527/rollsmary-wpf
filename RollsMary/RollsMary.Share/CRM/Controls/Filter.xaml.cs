@@ -137,6 +137,8 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(OptionTypeProperty, value); }
         }
 
+        public event Action<AutoCompleteTextBoxFilterItem> LostFocus;
+
         private Func<Option, string, bool> __predicate;
         public Func<Option, string, bool> Predicate {
             get { return __predicate; }
@@ -189,6 +191,14 @@ namespace RollsMary.Share.CRM.Controls {
 
         public override string ToString() {
             return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+        }
+
+        public void SelectedItemChanged(string text) {
+            if (!string.IsNullOrWhiteSpace(text) && this.SelectedItem == null) {
+                this.SelectedItem = this.ItemsSource?.FirstOrDefault(item => Predicate?.Invoke(item, text) == true);
+            }
+
+            this.LostFocus?.Invoke(this);
         }
 
         class OptionSuggestionProvider<T> : ISuggestionProvider {

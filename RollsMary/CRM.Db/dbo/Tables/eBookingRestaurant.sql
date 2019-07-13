@@ -20,9 +20,12 @@
     [wAcceptBTM]       CHAR (1)        CONSTRAINT [DF_eBookingRestaurant_wAcceptBTM] DEFAULT ('N') NOT NULL,
     [wUnqualifiedRid]  BIGINT          CONSTRAINT [DF_eBookingRestaurant_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     [wTravelAgencyRid] BIGINT          DEFAULT ((-1)) NOT NULL,
+    [wCurrCode]        VARCHAR (6)     DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_eRestaurantBooking] PRIMARY KEY CLUSTERED ([RowID] ASC),
     CONSTRAINT [FK_eRestaurantBooking_eBooking] FOREIGN KEY ([wBookingRid]) REFERENCES [dbo].[eBooking] ([RowID])
 );
+
+
 
 
 

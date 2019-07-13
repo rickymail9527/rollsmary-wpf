@@ -52,7 +52,9 @@
                 Margin="5,0,0,0"
                 Command="{Binding NewAuthorizeCommand}"
                 Content="{x:Static lang:Lang.global_btnNewAuthorize}"
-                Visibility="{Binding UnderAgentAndAuthorizeButtonsVisibility}" />
+                Visibility="Collapsed" />
+                <!--Visibility="{Binding UnderAgentAndAuthorizeButtonsVisibility}"--> 
+                
             <StackPanel
                 x:Name="spIVRButtons"
                 Orientation="Horizontal"

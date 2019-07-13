@@ -16015,6 +16015,9 @@
   <data name="type_SMS_GRP_EXPENSE" xml:space="preserve">
     <value>消費與積分</value>
   </data>
+  <data name="type_SMS_GRP_BOOKING" xml:space="preserve">
+    <value>客服訂務</value>
+  </data>
   <data name="type_SMS_GRP_IOU" xml:space="preserve">
     <value>信貸訊息</value>
   </data>
@@ -21352,6 +21355,15 @@
   <data name="SMS_CRM_SHOWBOOKING_REMINDER" xml:space="preserve">
     <value>門票 - 溫馨提示</value>
   </data>
+  <data name="SMS_CRM_DEPTRESPROOM_CL2" xml:space="preserve">
+    <value>部門酒店訂房 - 行程取消(2)</value>
+  </data>
+  <data name="SMS_CRM_DEPTRESPROOM_CL3" xml:space="preserve">
+    <value>部門酒店訂房 - 行程取消(3)</value>
+  </data>
+  <data name="SMS_CRM_DEPTRESPROOM_CSAHC" xml:space="preserve">
+    <value>部門酒店訂房 - 確認派房</value>
+  </data>
   <data name="txtQueryDeptFollwedCd" xml:space="preserve">
     <value>跟進部門</value>
   </data>
@@ -23547,7 +23559,10 @@
     <value>位 (坐/企)</value>
   </data>
   <data name="txtCRMSMS" xml:space="preserve">
-    <value>SMS(CRM)</value>
+    <value>SMS(訂務)</value>
+  </data>
+  <data name="txtEXPSMS" xml:space="preserve">
+    <value>SMS(消費與積分)</value>
   </data>
   <data name="txtSetCRMAgentSMSPreferenceFail" xml:space="preserve">
     <value>SMS(CRM)設定失敗</value>
@@ -28958,6 +28973,9 @@
   <data name="typeTOPVIPSERVICERECORDRPT_ReportGrp" xml:space="preserve">
     <value>VIP服務記錄報表</value>
   </data>
+  <data name="typePOKERRPT_ReportGrp" xml:space="preserve">
+    <value>POKER報表</value>
+  </data>
   <data name="txtDefaulCommRateSet" xml:space="preserve">
     <value>佣金預設值</value>
   </data>
@@ -31806,7 +31824,7 @@
     <value>住客所需資料</value>
   </data>
   <data name="wNeedPassengerName" xml:space="preserve">
-    <value>客戶資料</value>
+    <value>客戶姓名</value>
   </data>
   <data name="wNeedPassengerID" xml:space="preserve">
     <value>證件資料</value>
@@ -31862,20 +31880,11 @@
   <data name="txtCheckInDateLessThanTodayTips" xml:space="preserve">
     <value>入住日期小於今天，是否要保存？</value>
   </data>
-  <data name="wNeedDocument" xml:space="preserve">
-    <value>需提供証件照片</value>
+  <data name="txtBookingHotelOfSunTrip" xml:space="preserve">
+    <value>SunTrip酒店訂單</value>
   </data>
-  <data name="txtQueryNeedDocument" xml:space="preserve">
-    <value>需提供証件照片</value>
-  </data>
-  <data name="txtMinPeopleAmt" xml:space="preserve">
-    <value>入住人數</value>
-  </data>
-  <data name="txtMaxPeopleAmt" xml:space="preserve">
-    <value>入住人數上限</value>
-  </data>
-  <data name="txtCanRefund" xml:space="preserve">
-    <value>可否退款</value>
+  <data name="msgBookingHotelOfSunTrip" xml:space="preserve">
+    <value>請選擇酒店訂單</value>
   </data>
   <data name="typeSUNERP_REMITTANCE_EXCHNAGE_Core" xml:space="preserve">
     <value>匯款交易</value>
@@ -31905,9 +31914,33 @@
     <value>每日房間配置</value>
   </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
-    <value>玩家出碼及上下數報表</value>
+    <value>POKER玩家出碼及上下數報表</value>
   </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Report" xml:space="preserve">
-    <value>玩家出碼及上下數報表</value>
+    <value>POKER玩家出碼及上下數報表</value>
+  </data>
+  <data name="typePOKERMTHWINLOSSRPT_Report" xml:space="preserve">
+    <value>POKER上下數月結總表</value>
+  </data>
+  <data name="txtPokerReserveStatus" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="msg_PokerAgentPlsSelect" xml:space="preserve">
+    <value>請選擇玩家</value>
+  </data>
+  <data name="txtPokerShift" xml:space="preserve">
+    <value>更數</value>
+  </data>
+  <data name="typePOKERCOUNTERBAL_Core" xml:space="preserve">
+    <value>Poker銀頭報表</value>
+  </data>
+  <data name="typePOKERAGENTTOTALROLLING_Core" xml:space="preserve">
+    <value>Poker 出碼總數表</value>
+  </data>
+  <data name="typePOKERCOUNTERBAL_Report" xml:space="preserve">
+    <value>Poker銀頭報表</value>
+  </data>
+  <data name="typePOKERAGENTTOTALROLLING_Report" xml:space="preserve">
+    <value>Poker 出碼總數表</value>
   </data>
 </root>

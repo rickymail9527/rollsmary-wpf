@@ -278,6 +278,14 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private string __wAgentCodeIn_Display;
+        public string wAgentCodeIn_Display {
+            get { return __wAgentCodeIn_Display; }
+            set {
+                Set(() => wAgentCodeIn_Display, ref __wAgentCodeIn_Display, value);
+            }
+        }
+
         private long __wPokerAgentRollRID;
         public long wPokerAgentRollRID {
             get { return __wPokerAgentRollRID; }
@@ -420,6 +428,7 @@ namespace RollsMary.Poker.ViewModel {
             if (e.PropertyName == "wAgentCName") {
                 UcAgentViewModel avm = sender as UcAgentViewModel;
                 wAgentCName = avm.wAgentCName;
+                wAgentCodeIn_Display = avm.wAgentCode_DisPlay;
             }
 
             if (e.PropertyName == "AgentData" || e.PropertyName == "wCardCode") {
@@ -1114,8 +1123,8 @@ namespace RollsMary.Poker.ViewModel {
                 new Model.PokerCentreConfirmModel() {
                     wCName = wAgentCName,
                     wCurrCode = wCurrCode,
-                    wChipAmt = ChipAmt
-
+                    wChipAmt = ChipAmt,
+                    wAgentCodeIn_Display = wAgentCodeIn_Display
                 });
             //var _rtn = await _repository.setProcessPokerA
             //try {

@@ -35,7 +35,8 @@ AS
                                 ct.wInCurrCd AS wCurrCd ,
                                 ct.wInAmount AS wAmount ,
                                 ct.wCashTransferStatus ,
-                                ct.wCrtDt
+                                ct.wCrtDt,
+                                wAgentCodeIn = ct.wOutAgentCodeIn
                        FROM     dbo.eCashTransfer ct
                                 INNER JOIN dbo.eCashTransferDtl ctd ON ctd.wCashTransferRid = ct.RowID
                                                               AND ctd.wStatus = 'A' AND ct.wStatus = 'A'

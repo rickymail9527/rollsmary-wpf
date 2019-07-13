@@ -16,8 +16,8 @@ AS
 
 		-- dbml
 		--declare @sRtnList table (
-		--	RowID bigint not null
-        --  TempRowID BIGINT
+		--	RowID bigint not null,
+  --        TempRowID BIGINT
 		--)
 		--Select * from @sRtnList
 		--return
@@ -54,12 +54,13 @@ AS
            wUpdDt DATETIME2, 
            wUpdBy BIGINT, 
            RecordState VARCHAR(1),
-           TempRowID BIGINT
+           TempRowID BIGINT,
+           wPurchaseRid BIGINT
         );        
         BEGIN TRY	             
             IF NOT EXISTS ( SELECT  1
                             FROM    dbo.eStockInventory si
-                                    INNER JOIN #sDataSet_SetStockMovementDtl ds ON ds.wItemRid = si.wItemRid
+                                    INNER JOIN #sDataSet_SetStockMovementDtl ds ON ds.wItemRid = si.wItemRid 
                                     INNER JOIN dbo.eStockMovement sm ON sm.wOutWarehouseRid = si.wWarehouseRid
                                                                         AND sm.RowID = ds.wStockMovementRid )
                 AND EXISTS ( SELECT 1
@@ -115,7 +116,8 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy ,
+                              wPurchaseRid
                             )
                             SELECT  RowID ,
                                     wStockMovementRid ,
@@ -128,7 +130,8 @@ AS
                                     @sNow ,
                                     wCrtBy ,
                                     @sNow ,
-                                    wUpdBy
+                                    wUpdBy,
+                                    ISNULL(wPurchaseRid,0)
                             FROM    #sDataSet_SetStockMovementDtl
                             WHERE   RecordState = 'I';
                 END;
@@ -146,7 +149,8 @@ AS
                             wItemQty = tmp.wItemQty ,
                             wStatus = tmp.wStatus ,
                             wUpdDt = @sNow ,
-                            wUpdBy = tmp.wUpdBy
+                            wUpdBy = tmp.wUpdBy,
+                            wPurchaseRid = ISNULL(tmp.wPurchaseRid,0)
                     FROM    [dbo].[eStockMovementDtl] smd_t
                             INNER JOIN #sDataSet_SetStockMovementDtl tmp ON smd_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';

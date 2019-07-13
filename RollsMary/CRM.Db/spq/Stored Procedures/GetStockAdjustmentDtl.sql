@@ -17,6 +17,7 @@ AS
                 sad_t.wCrtBy ,
                 sad_t.wUpdDt ,
                 sad_t.wUpdBy ,
+                sad_t.wAdjustGroup,
                 'N' AS RecordState
         FROM    dbo.eStockAdjustmentDtl sad_t
         WHERE   sad_t.RowID = @pRowID;                                                 

@@ -23,7 +23,9 @@ AS
         WITH ctePointsTrading AS (
              SELECT 
                 RowID,
-                wTradingStatus 
+                wTradingStatus ,
+                wAgentCodeIn,
+                wTradingType
              FROM dbo.ePointsTrading pt
              WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = '' OR pt.wAgentCodeIn = @pAgentCodeIn )
                  AND ( @pTradingStatus IS NULL OR @pTradingStatus = '' OR pt.wTradingStatus = @pTradingStatus )
@@ -48,16 +50,24 @@ AS
                 pth.wRemark ,                            
                 pth.wPaymentTime,
                 pth.wCrtDt,
-                ps.wTitle AS wStatusName,
+                --ps.wTitle AS wStatusName,
+                ps.wTitle AS wPointsTypeName,
                 wUpdByName = CASE WHEN @pLangCd = 'en-GB' THEN u.wName ELSE u.wCName END,
-                ag.wAgentCode_Display   
+                ag.wAgentCode_Display ,
+                wInAgentCode_Display = CASE WHEN cpt.wTradingType = 'BUY'THEN agt.wAgentCode_Display ELSE ag.wAgentCode_Display END , --買入戶口
+                wInCName = CASE WHEN cpt.wTradingType = 'BUY'THEN agt.wCName ELSE ag.wCName END , --買入戶口名稱
+                wOutAgentCode_Display = CASE WHEN cpt.wTradingType = 'BUY'THEN ag.wAgentCode_Display ELSE agt.wAgentCode_Display END ,--買出戶口
+                wOutCName = CASE WHEN cpt.wTradingType = 'BUY'THEN ag.wCName ELSE agt.wCName END , --買出戶口名稱
+                wStatusName = CASE WHEN pth.wStatus = 'A' THEN N'有效' ELSE N'中止' END
             FROM dbo.ePointsTradingHistory pth
             LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = pth.wUpdBy
             INNER JOIN ctePointsTrading cpt ON pth.wPointsTradingRid=cpt.RowID
             LEFT JOIN CRM.dbo.mLookUp ptt ON ptt.wCode = pth.wTradingType AND ptt.wType = 'POINTS_TRADING_TYPE' AND ptt.wLangCd = @pLangCd 
             LEFT JOIN CRM.dbo.mLookUp pts ON pts.wCode = pth.wPaymentStatus AND pts.wType = 'POINTS_TRADING_HISTORY_STATUS' AND pts.wLangCd = @pLangCd 
-            LEFT JOIN CRM.dbo.mLookUp ps ON ps.wCode = cpt.wTradingStatus AND ps.wType = 'POINTS_TRADING_STATUS' AND ps.wLangCd = @pLangCd
-            LEFT JOIN RollsMary.dbo.mAgent ag ON pth.wAgentCodeIn = ag.wAgentCodeIn                                     
+            --LEFT JOIN CRM.dbo.mLookUp ps ON ps.wCode = cpt.wTradingStatus AND ps.wType = 'POINTS_TRADING_STATUS' AND ps.wLangCd = @pLangCd
+            LEFT JOIN CRM.dbo.mLookUp ps ON ps.wCode = pth.wPointsType AND ps.wType = 'POINTS_TYPE' AND ps.wLangCd = @pLangCd
+            LEFT JOIN RollsMary.dbo.mAgent ag ON pth.wAgentCodeIn = ag.wAgentCodeIn        
+            LEFT JOIN RollsMary.dbo.mAgent agt ON agt.wAgentCodeIn = cpt.wAgentCodeIn                               
         ),
         cteCount AS ( 
             SELECT wRecordCount = COUNT(*) FROM cteData

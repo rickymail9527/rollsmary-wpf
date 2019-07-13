@@ -163,6 +163,7 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
@@ -208,6 +209,7 @@
     <Compile Include="Global\OptionLst\Pit\RequestCashFlowLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestStatusLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerSeatNumberList.cs" />
     <Compile Include="Global\OptionLst\RecStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\AgentStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerGameStageOptLst.cs" />

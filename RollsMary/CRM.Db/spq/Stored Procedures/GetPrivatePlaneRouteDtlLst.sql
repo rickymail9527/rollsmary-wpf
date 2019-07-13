@@ -23,6 +23,7 @@ BEGIN
       ,[wCrtBy]
       ,[wUpdDt]
       ,[wUpdBy]
+      ,[wIsDestination]
 	FROM dbo.ePrivatePlaneRouteDtl	
 	WHERE (@pBookingPrivatePlaneRid IS NULL OR wBookingPrivatePlaneRid=@pBookingPrivatePlaneRid)
 	AND (@pStatus ='' OR @pStatus=' ' OR wStatus=@pStatus)
