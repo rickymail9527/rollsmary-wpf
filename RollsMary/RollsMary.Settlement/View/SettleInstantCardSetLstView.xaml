@@ -1,0 +1,169 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.SettleInstantCardSetLstView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+      xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+      xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+      xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+      xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+      xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+      xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+      xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+      xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+      mc:Ignorable="d" >
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+            <StackPanel>
+                <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <AdornerDecorator>
+            <b:ListViewEx x:Name="lvCard" ItemsSource="{Binding SettleInstantCardSetLst}"
+                              SelectionMode="Single" Tag="GetSettleInstantCardSetLstResult"                              
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                              SelectedItem="{Binding SelectedSettleInstantCard}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}"  />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <ListView.Resources>
+                    <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                        <Style.Triggers>
+                            <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <BooleanAnimationUsingKeyFrames
+                                            Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                            <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                        </BooleanAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Style.Triggers>
+                    </Style>
+                    <Style x:Key="ButtonStyle_ListView_Del_ByRowID" TargetType="Button" BasedOn="{StaticResource ButtonStyle_ListView_Del}">
+                        <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding RowID}" Value="0">
+                                <Setter Property="IsEnabled"  Value="True"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding RowID}" Value="0">
+                                <Setter Property="Visibility"  Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                    <Style x:Key="TextBox_Edit_ByLevel" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}" >
+                        <Setter Property="IsEnabled" Value="True" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding wLevel}" Value="0">
+                                <Setter Property="IsEnabled"  Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListView.Resources>
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_btnDelete}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource ButtonStyle_ListView_Del_ByRowID}" Command="{Binding DataContext.DelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtType}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox ItemsSource="{x:Static opt:SettleInstantCardTypeOptLst.Options}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding wType}" IsEnabled="False" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtInstantCommCard}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox x:Name="tbAgentCode" Width="150" Text="{Binding wInstantAgentCode_Display}" >
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="LostFocus">
+                                                <i:InvokeCommandAction Command="{Binding DataContext.GetAgentCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding DataContext.MoveNextCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox x:Name="tbDesc" Width="300" TextWrapping="Wrap" Text="{Binding wDesc}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtLineGrp}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox x:Name="tbLineGrp" Width="100" TextWrapping="Wrap" Text="{Binding wLineGrp}" Style="{StaticResource TextBox_Edit_ByLevel}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpLineAgent}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox x:Name="tbLvlAgentCode" Width="150" Text="{Binding wLvlAgentCode_Display}" Style="{StaticResource TextBox_Edit_ByLevel}" >
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="LostFocus">
+                                                <i:InvokeCommandAction Command="{Binding DataContext.GetLvlAgentCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding DataContext.MoveNextCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtWithdrawer}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox
+                                        x:Name="tbWithdrawer"
+                                        IsReadOnly="True"
+                                        MaxLength="30"
+                                        Text="{Binding wCustomerCName}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="PreviewMouseUp">
+                                                <i:InvokeCommandAction Command="{Binding DataContext.ChangeWithdrawerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </TextBox>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}"
+                                                    Header="{x:Static lang:Lang.wUpdBy}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, 
+                                                    StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+
+</local:BaseCore>
