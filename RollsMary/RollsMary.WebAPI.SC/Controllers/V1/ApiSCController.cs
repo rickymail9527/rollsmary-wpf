@@ -3335,6 +3335,52 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
         }
 
+        [HttpPost]
+        public SC_SetResetAgentLockRtn SetResetAgentLockV2(SC_SetResetAgentLockRt rt) {
+            {
+
+                bool _isValid = true;
+
+                //SC_SetResetAgentLockRt _rt = JsonConvert.DeserializeObject<SC_SetResetAgentLockRt>(pData);
+
+                SC_SetResetAgentLockRtn _rtn = new SC_SetResetAgentLockRtn();
+                try {
+                    //checking parameters
+                    if (rt != null) {
+                        if (string.IsNullOrEmpty(rt.agent_codein)) {
+                            _rtn.wMsgNo = 301;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: agent_codein";
+                            _isValid = false;
+                        }
+                    }
+                    if (_isValid) {
+
+                        SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(rt.agent_codein, rt.agent_codein_auth, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+
+                            _rtn.wMsgNo = 0;
+                            _rtn.wSuccess = true;
+                            _rtn.wMsg = "Success";
+
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
         /// <summary>
         /// 4.1 Sync Expense SUNTrip / SunTravel 用佣金 / 積分去扣數
         /// </summary>
