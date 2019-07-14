@@ -111,8 +111,8 @@ namespace RollsMary.Poker.ViewModel {
         public override void Preload() {
 
             if (ParamIn.bData != null) {
-                __rt = ParamIn.bData as GetPokerAgentRollSMSPreviewRt;
-                LoadData(__rt);
+                selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstResult;
+                LoadData();
             }
 
             base.Preload();
@@ -151,7 +151,7 @@ namespace RollsMary.Poker.ViewModel {
                         _jsonRequest.pCageEName = __rt.pCageEName;
                         _jsonRequest.pCompNo = __rt.pCompNo;
                         _jsonRequest.pCageCodeIn = __rt.pCageCodeIn;
-                        _jsonRequest.pUpdBy = __rt.pUpdBy;
+                        _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
 
                         GetPokerAgentRollSendSMSResultRt pRt = new GetPokerAgentRollSendSMSResultRt();
                         pRt.RowID = 0;
@@ -185,8 +185,8 @@ namespace RollsMary.Poker.ViewModel {
                                     AuthAgentCodeIn = selectedAgentRollTran.AuthAgentCodeIn,
                                     CompNo = selectedAgentRollTran.CompNo,
                                     CageCodeIn = selectedAgentRollTran.CageCodeIn,
-                                    CurrCode = "HKD",
-                                    ChipCode = "HKD",
+                                    CurrCode = selectedAgentRollTran.CurrCode,
+                                    ChipCode = selectedAgentRollTran.ChipCode,
                                     FxRate = selectedAgentRollTran.FxRate,
                                     CapitalAmt = selectedAgentRollTran.CapitalAmt,
                                     ChipAmt = selectedAgentRollTran.ChipAmt,
@@ -245,10 +245,23 @@ namespace RollsMary.Poker.ViewModel {
                 Run_CloseCommand();
         }
 
-        private async void LoadData(GetPokerAgentRollSMSPreviewRt pRt) {
+        private async void LoadData() {
             IsBusy = true;
             try {
-                GetPokerAgentRollSMSPreviewRp _u = await __repository.GetPokerAgentRollSMSPreviewAsync(pRt);
+                __rt = new GetPokerAgentRollSMSPreviewRt {
+                    pSMSType = "POKER",
+                    pAgentCodeIn = selectedAgentRollTran.AgentCodeIn,
+                    pRowID = selectedAgentRollTran.PokerAgentRollRID,
+                    pUUID = "",
+                    pPokerCentreRID = 0,
+                    pCageCName = null,
+                    pCageEName = null,
+                    pCompNo = selectedAgentRollTran.CompNo ?? 0,
+                    pCageCodeIn = selectedAgentRollTran.CageCodeIn,
+                    pUpdBy = 0
+                };
+
+                GetPokerAgentRollSMSPreviewRp _u = await __repository.GetPokerAgentRollSMSPreviewAsync(__rt);
 
 
                 if (_u.msg == "OK" && !string.IsNullOrEmpty(_u.wResult)) {
