@@ -2068,7 +2068,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
             if (wDrawPokerChipAmount > 0) {
-                if (CardListData.Sum(x => x.wRolling) != wDrawPokerChipAmount) {
+                if (CardListData.Sum(x => x.wRolling) != GetRollingPokerAmt(wDrawPokerChipAmount)) {
                     ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
                     return false;
                 }
@@ -3073,6 +3073,15 @@ namespace RollsMary.Rolling.ViewModel {
 
 
             RaisePropertyChanged("wRemainBalance");
+        }
+
+        private decimal GetRollingPokerAmt(decimal wDrawPokerChipAmount) {
+            decimal _rounding = SysInfo.ChipList.Where(s => s.wCompNo == LoginInfo.wCompNo && s.wChipCode == wChipCode).Select(x => x.wRollingRounding).FirstOrDefault();
+
+            decimal _NewwSourceAmt = _rounding != 0 ? Math.Floor(wDrawPokerChipAmount / _rounding) * _rounding : wDrawPokerChipAmount;
+            decimal _SourceDiff = wRollSourceAmt - _NewwSourceAmt;
+
+            return _NewwSourceAmt;
         }
 
         private decimal TrimRollAmt(decimal pRollAmt, ref decimal pSourceDiff) {

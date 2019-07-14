@@ -31895,6 +31895,18 @@
   <data name="typeCefTableFollowManagement_Core" xml:space="preserve">
     <value>PitPad跟單員工管理</value>
   </data>
+  <data name="global_txtMapUpdBy" xml:space="preserve">
+    <value>配對經手人</value>
+  </data>
+  <data name="global_txtMapAuthBy" xml:space="preserve">
+    <value>配對授權人</value>
+  </data>
+  <data name="txtRemittanceAmt_CS" xml:space="preserve">
+    <value>入數總額(萬)</value>
+  </data>
+  <data name="txtRemittanceAmt_CR" xml:space="preserve">
+    <value>出數總額(萬)</value>
+  </data>
   <data name="PokerCashCommRate" xml:space="preserve">
     <value>公司(%)</value>
   </data>
@@ -31942,6 +31954,12 @@
   </data>
   <data name="typePOKERAGENTTOTALROLLING_Report" xml:space="preserve">
     <value>Poker 出碼總數表</value>
+  </data>
+  <data name="txtPokerCheckIn" xml:space="preserve">
+    <value>POKER開場</value>
+  </data>
+  <data name="txtPokerCheckOut" xml:space="preserve">
+    <value>POKER離場</value>
   </data>
   <data name="txtPokerActualAmt" xml:space="preserve">
     <value>實際出碼</value>

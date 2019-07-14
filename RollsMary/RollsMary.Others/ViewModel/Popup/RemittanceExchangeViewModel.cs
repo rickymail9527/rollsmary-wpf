@@ -6,6 +6,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using RollsMary.Share.Models.SUNERP_EX;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -46,7 +47,7 @@ namespace RollsMary.Others.ViewModel.Popup {
                     bCageCodeIn = LoginInfo.wCageCodeIn,
                     bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
                     bMainCounter = LoginInfo.wCounterMain,
-                    pRowID = ((EditRemittanceTranMessage)ParamIn).RowId,
+                    pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).SubList.ToArray(), 
                     pUpdBy = ((EditRemittanceTranMessage)ParamIn).pUpdBy,
                     pAuthBy = 0,
                     pTryRun = 'Y'
@@ -150,7 +151,7 @@ namespace RollsMary.Others.ViewModel.Popup {
                     bCageCodeIn = LoginInfo.wCageCodeIn,
                     bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
                     bMainCounter = LoginInfo.wCounterMain,
-                    pRowID = ((EditRemittanceTranMessage)ParamIn).RowId,
+                    pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).SubList.ToArray(),
                     pUpdBy = UpdateUserRid ?? 0,
                     pAuthBy = UpdateAuthRid ?? 0,
                     pTryRun = 'N'

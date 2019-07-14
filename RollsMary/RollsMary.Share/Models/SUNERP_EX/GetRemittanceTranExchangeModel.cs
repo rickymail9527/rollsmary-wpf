@@ -16,6 +16,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string CageCodeIn { get; set; }
         public DateTime CrtTimestamp { get; set; }
         public string AgentCodeIn { get; set; }
+        public string wAgentCodeIn { get { return AgentCodeIn; }  }
         public string TranType { get; set; }
         public string FromCurrCode { get; set; }
         public double Amt { get; set; }
@@ -39,6 +40,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public DateTime UpdDTMap { get; set; }
         public long AuthByMap { get; set; }
         public string AgentCode_Display { get; set; }
+        public string wAgentCode_Display { get { return AgentCode_Display; } }
         public string CName { get; set; }
         public string UpdByCName { get; set; }
         public string AuthByCName { get; set; }
@@ -55,6 +57,8 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public long AuthByExchange { get; set; }
         public string ResponseStatus { get; set; }
         public string RecStatusExchange { get; set; }
+
+        public int RecordCount { get; set; }
 
     }
 }

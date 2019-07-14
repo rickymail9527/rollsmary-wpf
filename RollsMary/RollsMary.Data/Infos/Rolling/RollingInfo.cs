@@ -714,7 +714,7 @@ namespace RollsMary.Data.Infos.Rolling {
         public List<GetRollTranDtlByTranNo_PrintResult> GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt, ref string pMsg) {
             List<GetRollTranDtlByTranNo_PrintResult> _rtnList = null;
             try {
-                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetRollTranDtlByTranNo_Print(pRt.pTranNo, pRt.pRowID).ToList();
                 }
