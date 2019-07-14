@@ -4,6 +4,7 @@ using Newtonsoft.Json.Linq;
 using RollsMary.Poker.PokerService;
 using RollsMary.Poker.Service;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -96,6 +97,14 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
             }
         }
+
+        private bool __IsSendBtnEnable = false;
+        public bool IsSendBtnEnable {
+            get { return __IsSendBtnEnable; }
+            set {
+                Set(() => IsSendBtnEnable, ref __IsSendBtnEnable, value);
+            }
+        }
         #endregion
 
         #region public functions
@@ -105,6 +114,8 @@ namespace RollsMary.Poker.ViewModel {
             ModuleTitle = "";
 
             TitleName = "";
+
+            Set_CommandEnable(CommandLst.SaveCommand, false);
             base.Set_ViewModel();
         }
 
@@ -140,7 +151,6 @@ namespace RollsMary.Poker.ViewModel {
                     }
 
                     if (pType == "SEND") {
-
                         GetPokerAgentRollSMSPreviewRequest _jsonRequest = new GetPokerAgentRollSMSPreviewRequest();
                         _jsonRequest.pSMSType = __rt.pSMSType;
                         _jsonRequest.pAgentCodeIn = __rt.pAgentCodeIn;
@@ -274,6 +284,8 @@ namespace RollsMary.Poker.ViewModel {
                     //LoadSMSResultList = new ObservableCollection<Share.Models.SMS.PokerSMSResultModel>(JsonConvert.DeserializeObject<List<Share.Models.SMS.PokerSMSResultModel>>(abc));
 
                     LoadSMSResultList = new ObservableCollection<Share.Models.SMS.PokerSMSResultModel>(JsonConvert.DeserializeObject<List<Share.Models.SMS.PokerSMSResultModel>>(_SMSMsg.ToString()));
+                    IsSendBtnEnable = true;
+
                     wIsSendUpAgent = true;
                 } else {
                     //IOUDataList = new ObservableCollection<GetIOU_PLACEResult>(new List<GetIOU_PLACEResult>());
@@ -287,7 +299,8 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         private void OnSendCommand() {
-            ProcessSMS("SEND");
+            IsSendBtnEnable = false;
+            Check_ActionCodeProcess("UPDATE", null, ViewModelCode.POPUPPOKERSENDSMS);
         }
 
         private void OnNotSendCommand() {
@@ -298,6 +311,14 @@ namespace RollsMary.Poker.ViewModel {
             ProcessSMS("PREVIEW");
         }
         #endregion private functions
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS && pActionType == "UPDATE") {
+                ProcessSMS("SEND");
+            }
+
+        }
 
         public class GetPokerAgentRollSMSPreviewRequest {
             public string pSMSType { get; set; }
