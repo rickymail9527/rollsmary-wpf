@@ -31170,7 +31170,7 @@
     <value>本更買碼</value>
   </data>
   <data name="txtPokerNNChip_Cur" xml:space="preserve">
-    <value>本更餘碼</value>
+    <value>本更餘Poker碼</value>
   </data>
   <data name="txtPokerRollingBalAmt" xml:space="preserve">
     <value>出碼對比</value>
