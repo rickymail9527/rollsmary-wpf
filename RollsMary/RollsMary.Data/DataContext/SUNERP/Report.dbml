@@ -192,4 +192,87 @@
       <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptPokerAgentRollInfo" Method="GetRptPokerAgentRollInfo">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pShift" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pCounterChipCode" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptPokerAgentRollInfoResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="CageDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="CageShift" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="SumRollTot" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="LastRollTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LastRollAmt" Type="System.Decimal" DbType="Decimal(29,4)" CanBeNull="true" />
+      <Column Name="SumRollMth" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="rAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="rAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="rAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="EName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="Sort1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Sort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Sort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="rLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptPokerCounterBal" Method="GetRptPokerCounterBal">
+    <Parameter Name="pType" Type="System.String" DbType="NVarChar(3)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pShift" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pCounter" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pNNChip_Cur" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pNNChip_Safes" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pCChip_Cur" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pCChip_Safes" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pCompCapital" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pCompCapital_Lend" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pStoreChip_Lend" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pCash" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pCheque" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pIOU" Type="System.Decimal" DbType="Decimal(20,5)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pCounterChipCode" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetRptPokerCounterBalResult">
+      <Column Name="RowID" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="rCompCapital" Type="System.Decimal" DbType="Decimal(26,11)" CanBeNull="true" />
+      <Column Name="rCompCapital_Lend" Type="System.Decimal" DbType="Decimal(26,11)" CanBeNull="true" />
+      <Column Name="rNNChip_Cur" Type="System.Decimal" DbType="Decimal(26,11)" CanBeNull="true" />
+      <Column Name="rNNChip_Safes" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rNNChip_BF" Type="System.Decimal" DbType="Decimal(26,11)" CanBeNull="true" />
+      <Column Name="rNNChip_Buy" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rCChip_Cur" Type="System.Decimal" DbType="Decimal(26,11)" CanBeNull="true" />
+      <Column Name="rCChip_Safes" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rCash" Type="System.Decimal" DbType="Decimal(26,11)" CanBeNull="true" />
+      <Column Name="rCheque" Type="System.Decimal" DbType="Decimal(26,11)" CanBeNull="true" />
+      <Column Name="rRolling_Cur" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rIOU" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rStoreChip_CC" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rStoreChip_NN" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rStoreChip_Lend" Type="System.Decimal" DbType="Decimal(26,11)" CanBeNull="true" />
+      <Column Name="rRollingBalAmt" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rCounterBalAmt" Type="System.Decimal" DbType="Decimal(22,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rCounterBalNoIOU" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rCanUsedCompCapital" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rMthBuyChipTot" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rMthRollingTot" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rRollingShift" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="rTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="rRollingDaily" Type="System.Decimal" DbType="Decimal(20,5) NOT NULL" CanBeNull="false" />
+      <Column Name="rNNChipMth_BF" Type="System.Decimal" DbType="Decimal(26,11) NOT NULL" CanBeNull="false" />
+      <Column Name="rChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="rCounterChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

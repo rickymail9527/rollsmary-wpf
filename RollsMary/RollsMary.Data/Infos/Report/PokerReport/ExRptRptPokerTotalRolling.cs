@@ -105,13 +105,19 @@ namespace RollsMary.Data.Infos.Report {
 
 
 
-                            _ws.Cells["D" + _startRow].Value = ((item.CashRolling / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
-                            __CashRollingtal = __CashRollingtal + item.CashRolling;
+                            _ws.Cells["D" + _startRow].Value = (((item.CashRolling ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
+                            __CashRollingtal = __CashRollingtal + item.CashRolling ?? 0;
 
-                            _ws.Cells["E" + _startRow].Value = ((item.PokerMarker / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
-                            __PokerMarkertal = __PokerMarkertal + item.PokerMarker;
+                            _ws.Cells["E" + _startRow].Value = (((item.PokerMarker ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
+                            __PokerMarkertal = __PokerMarkertal + item.PokerMarker ?? 0;
 
-                            _ws.Cells["F" + _startRow].Value = ((item.CashRolling / 10000) + (item.PokerMarker / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
+                            _ws.Cells["F" + _startRow].Value = (((item.CashRolling ?? 0) / 10000) + ((item.PokerMarker ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
+                            __TotalAmt = __CashRollingtal + __PokerMarkertal;
+
+                            _ws.Cells["G" + _startRow].Value = ((item.CommAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+                            __TotalAmt = __CashRollingtal + __PokerMarkertal;
+
+                            _ws.Cells["H" + _startRow].Value = (((item.CashRolling ?? 0) / 10000) + ((item.PokerMarker ?? 0) / 10000) - ((item.CommAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
                             __TotalAmt = __CashRollingtal + __PokerMarkertal;
                             _startRow++;
                         }

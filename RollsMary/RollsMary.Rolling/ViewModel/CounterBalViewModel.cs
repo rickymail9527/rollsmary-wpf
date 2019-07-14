@@ -613,7 +613,7 @@ namespace RollsMary.Rolling.ViewModel {
                 FunctionCd = ViewModelCode.COUNTERBAL_POKER;
                 this.TitleName = Lang.typeCOUNTERBAL_POKER_Core;
                 CounterBalV3Rt.pShowType = "";
-                VisHiddenIsBShowType = Visibility.Collapsed;
+                VisHiddenIsBShowType = Visibility.Visible;
                 VisHiddenIsEasyBetShowType = Visibility.Collapsed;
             } else {
                 FunctionCd = ViewModelCode.COUNTERBAL;

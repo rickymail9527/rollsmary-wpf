@@ -1549,6 +1549,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 
+                case "POKERCOUNTERBAL":
+                    _rpt = new ExRptRptPokerCounterBal(__valCollect);
+                    break;
+                #endregion
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

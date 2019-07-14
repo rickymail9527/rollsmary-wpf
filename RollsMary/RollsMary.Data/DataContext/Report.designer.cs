@@ -32,6 +32,12 @@ namespace RollsMary.Data.DataContext.ReportContext
     partial void OnCreated();
     #endregion
 		
+		public ReportDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public ReportDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -198656,24 +198662,76 @@ namespace RollsMary.Data.DataContext.ReportContext
 	public partial class GetRptPokerAgentTotalRollingResult
 	{
 		
-		private System.Nullable<int> _CompNo;
-		
-		private string _CompCName;
+		private string _AgentCodeIn;
 		
 		private string _AgentCode_Display;
 		
-		private string _AgentCodeIn;
+		private string _AgentCodeIn1;
+		
+		private System.Nullable<int> _CompNo;
+		
+		private string _CompCName;
 		
 		private string _AgentCName;
 		
 		private string _CageCName;
 		
-		private decimal _CashRolling;
+		private System.Nullable<decimal> _CashRolling;
 		
-		private decimal _PokerMarker;
+		private System.Nullable<decimal> _PokerMarker;
+		
+		private System.Nullable<decimal> _CommAmt;
 		
 		public GetRptPokerAgentTotalRollingResult()
 		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn1", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn1
+		{
+			get
+			{
+				return this._AgentCodeIn1;
+			}
+			set
+			{
+				if ((this._AgentCodeIn1 != value))
+				{
+					this._AgentCodeIn1 = value;
+				}
+			}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int")]
@@ -198704,38 +198762,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._CompCName != value))
 				{
 					this._CompCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
-		public string AgentCode_Display
-		{
-			get
-			{
-				return this._AgentCode_Display;
-			}
-			set
-			{
-				if ((this._AgentCode_Display != value))
-				{
-					this._AgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
 				}
 			}
 		}
@@ -198772,8 +198798,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashRolling", DbType="Decimal(38,4) NOT NULL")]
-		public decimal CashRolling
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashRolling", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> CashRolling
 		{
 			get
 			{
@@ -198788,8 +198814,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerMarker", DbType="Decimal(38,4) NOT NULL")]
-		public decimal PokerMarker
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerMarker", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> PokerMarker
 		{
 			get
 			{
@@ -198800,6 +198826,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._PokerMarker != value))
 				{
 					this._PokerMarker = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommAmt", DbType="Decimal(38,6)")]
+		public System.Nullable<decimal> CommAmt
+		{
+			get
+			{
+				return this._CommAmt;
+			}
+			set
+			{
+				if ((this._CommAmt != value))
+				{
+					this._CommAmt = value;
 				}
 			}
 		}
