@@ -104,6 +104,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKOUT.ToString(), Title = "SUNERP" + Lang.txtOutSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_TRIP.ToString(), Title = "SUNERP" + Lang.txtSMS_TRIP });
             _lst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = "SUNERP" + Lang.txtRollWinLoss });
+            _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
+            _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
         }
 
         public static List<Option> Options {

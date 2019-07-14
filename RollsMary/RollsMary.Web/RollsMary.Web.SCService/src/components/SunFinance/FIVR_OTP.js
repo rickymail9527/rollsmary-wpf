@@ -9,14 +9,15 @@ import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 
 export default class FIVR_OTP extends Component {
   componentDidUpdate(prevProps, prevState) {
-    if (
-      this.props.verifyResult.processState !==
-        prevProps.verifyResult.processState &&
-      this.props.verifyResult.processState === 2 &&
-      this.props.verifyResult.response.wSuccess
-    ) {
-      this.props.showAlert("", strings.success);
-    }
+    // if (
+    //   this.props.verifyResult.processState !==
+    //     prevProps.verifyResult.processState &&
+    //   this.props.verifyResult.processState === 2 &&
+    //   this.props.verifyResult.response.wSuccess
+    // ) {
+    //   this.props.history.push(this.props.successurl);
+    //   // this.props.showAlert("", strings.success);
+    // }
 
     if (
       prevProps.verifyResult !== this.props.verifyResult &&
@@ -86,7 +87,7 @@ export default class FIVR_OTP extends Component {
             <table className="col-4 sunTable">
               <tbody>
                 <tr>
-                  <th>{strings.title_input_fivr}</th>
+                  <th>{strings.fivr}</th>
                 </tr>
               </tbody>
             </table>

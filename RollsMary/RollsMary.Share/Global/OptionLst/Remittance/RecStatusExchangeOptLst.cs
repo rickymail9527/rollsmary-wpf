@@ -1,6 +1,8 @@
 ﻿using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
+using System.Windows.Media;
+
 
 namespace RollsMary.Share.Global.OptionLst.Remittance {
     public class RecStatusExchangeOptLst {
@@ -9,8 +11,8 @@ namespace RollsMary.Share.Global.OptionLst.Remittance {
         static RecStatusExchangeOptLst() {
 
             __lst.Add(new Option() { Key = "", Title = Lang.txtAll });
-            __lst.Add(new Option() { Key = "A", Title = Lang.txtBPlayExchangeStatusNone });
-            __lst.Add( new Option() { Key = "T", Title = Lang.txtBPlayExchangeStatusSuccess });            
+            __lst.Add(new Option() { Key = "A", Title = Lang.txtBPlayExchangeStatusNone, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000")} );
+            __lst.Add( new Option() { Key = "T", Title = Lang.txtBPlayExchangeStatusSuccess, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#04B431")});            
 
         }
 

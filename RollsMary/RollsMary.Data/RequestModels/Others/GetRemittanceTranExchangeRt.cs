@@ -16,7 +16,7 @@ namespace RollsMary.Data.RequestModels.Others {
         public DateTime? pFmDT { get; set; }
 
         [DataMember]
-        [JsonProperty(PropertyName = "toDt")]
+        [JsonProperty(PropertyName = "toDT")]
         public DateTime? pToDT { get; set; }
 
         [DataMember]

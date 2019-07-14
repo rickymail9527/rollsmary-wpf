@@ -9403,6 +9403,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 配對授權人.
+        /// </summary>
+        public static string global_txtMapAuthBy {
+            get {
+                return ResourceManager.GetString("global_txtMapAuthBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配對經手人.
+        /// </summary>
+        public static string global_txtMapUpdBy {
+            get {
+                return ResourceManager.GetString("global_txtMapUpdBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會員卡號碼.
         /// </summary>
         public static string global_txtMemberCardNo {
@@ -46827,6 +46845,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to POKER開場.
+        /// </summary>
+        public static string txtPokerCheckIn {
+            get {
+                return ResourceManager.GetString("txtPokerCheckIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER離場.
+        /// </summary>
+        public static string txtPokerCheckOut {
+            get {
+                return ResourceManager.GetString("txtPokerCheckOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Poker碼.
         /// </summary>
         public static string txtPokerChipAmt {
@@ -51334,6 +51370,24 @@ namespace RollsMary.Share.Resources {
         public static string txtReminCreditAmt_10k {
             get {
                 return ResourceManager.GetString("txtReminCreditAmt_10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出數總額(萬).
+        /// </summary>
+        public static string txtRemittanceAmt_CR {
+            get {
+                return ResourceManager.GetString("txtRemittanceAmt_CR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入數總額(萬).
+        /// </summary>
+        public static string txtRemittanceAmt_CS {
+            get {
+                return ResourceManager.GetString("txtRemittanceAmt_CS", resourceCulture);
             }
         }
         

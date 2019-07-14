@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data.DataContext.BaseContext;
+using RollsMary.Data.DataContext.StaticSysContext;
 using RollsMary.Share;
 using RollsMary.Share.Models.SUNERP_EX;
 using System;
@@ -45,15 +46,19 @@ namespace RollsMary.Data.Helpers {
                         pErrMsg = _apiRtn.baseRp.errmsg;
                     }
 
-                    _dc.WriteApiLog(99, "SUNERP_EX_GetRemittanceTranExchange", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                    //_dc.WriteApiLog(99, "SUNERP_EX_GetRemittanceTranExchange", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
 
                     return _rtn;
                 }
             } catch (System.Exception _ex) {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _dc.WriteApiLog(99, "SUNERP_EX_GetRemittanceTranExchange", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", "SUNERP_EX " + _ex.Message, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                //using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    //_dc.WriteApiLog(99, "SUNERP_EX_GetRemittanceTranExchange", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", "SUNERP_EX " + _ex.Message, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                //}
+                using (StaticSysDataContext _db = new StaticSysDataContext()) {
+                    _db.WriteErrorLog(99, 99, "SUNERP_EX_GetRemittanceTranExchange", _ex.Message.ToString() + _syncURL, ref __ApierrorCode, ref __ApierrMsg);
                 }
-                throw new Exception("Cannot connect to SUNERP_EX " + _syncURL);
+
+                throw new Exception("Cannot connect to SUNERP_EX ");
             }
         }
    
