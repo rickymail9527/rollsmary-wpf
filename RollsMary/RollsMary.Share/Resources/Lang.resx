@@ -31955,4 +31955,10 @@
   <data name="typePOKERAGENTTOTALROLLING_Report" xml:space="preserve">
     <value>Poker 出碼總數表</value>
   </data>
+  <data name="txtPokerCheckIn" xml:space="preserve">
+    <value>POKER開場</value>
+  </data>
+  <data name="txtPokerCheckOut" xml:space="preserve">
+    <value>POKER離場</value>
+  </data>
 </root>

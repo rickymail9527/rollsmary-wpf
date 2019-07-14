@@ -46836,6 +46836,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to POKER開場.
+        /// </summary>
+        public static string txtPokerCheckIn {
+            get {
+                return ResourceManager.GetString("txtPokerCheckIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER離場.
+        /// </summary>
+        public static string txtPokerCheckOut {
+            get {
+                return ResourceManager.GetString("txtPokerCheckOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Poker碼.
         /// </summary>
         public static string txtPokerChipAmt {
