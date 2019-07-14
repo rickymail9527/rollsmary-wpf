@@ -333,6 +333,26 @@
                                             Command="{Binding BuyChipCommand}"
                                             Content="{x:Static lang:Lang.txtBuyChip}" />
                                     </StackPanel>
+                                    <!--  對外借入銀頭  B數Hidden  -->
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        Orientation="Horizontal"
+                                        Visibility="{Binding VisHiddenIsBShowType}">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtCompCapital_Lend}" />
+                                        <TextBox
+                                            Width="120"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rCompCapital_Lend, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
                                     <!--  本更余碼  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock
@@ -349,6 +369,36 @@
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </TextBox>
+                                    </StackPanel>
+                                    <!--  本更余現金碼  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtCChip_Cur}" />
+                                        <TextBox
+                                            Width="120"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rCChip_Cur, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--  銀頭對比  -->
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            Width="130"
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{x:Static lang:Lang.txtCounterBalAmt}" />
+                                        <TextBox
+                                            Width="120"
+                                            IsEnabled="False"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding CounterBalV3Result.rCounterBalAmt, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>
                                     <!--  出碼對比  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">

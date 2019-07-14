@@ -9247,6 +9247,15 @@
   <data name="txtOtherCodeIn2" xml:space="preserve">
     <value>其他戶口2</value>
   </data>
+  <data name="txtOtherCodeIn3" xml:space="preserve">
+    <value>其他戶口3</value>
+  </data>
+  <data name="txtOtherCodeIn4" xml:space="preserve">
+    <value>其他戶口4</value>
+  </data>
+  <data name="txtOtherCodeIn5" xml:space="preserve">
+    <value>其他戶口5</value>
+  </data>
   <data name="txtOtherInflowDesc" xml:space="preserve">
     <value>請註明 :</value>
   </data>
@@ -31161,7 +31170,7 @@
     <value>本更買碼</value>
   </data>
   <data name="txtPokerNNChip_Cur" xml:space="preserve">
-    <value>本更餘碼</value>
+    <value>本更餘Poker碼</value>
   </data>
   <data name="txtPokerRollingBalAmt" xml:space="preserve">
     <value>出碼對比</value>
@@ -31493,8 +31502,14 @@
   <data name="txtReqCashAmt" xml:space="preserve">
     <value>要求現金(萬)</value>
   </data>
+  <data name="txtReqNoCommAmt" xml:space="preserve">
+    <value>要求免佣(萬)</value>
+  </data>
   <data name="txtCashAmtFoundIn" xml:space="preserve">
     <value>現金出碼(萬)</value>
+  </data>
+  <data name="txtNoCommAmtFundIn" xml:space="preserve">
+    <value>免佣出碼(萬)</value>
   </data>
   <data name="txtFoundOutAmt" xml:space="preserve">
     <value>退碼（萬）</value>
@@ -31924,5 +31939,20 @@
   </data>
   <data name="msg_PokerAgentPlsSelect" xml:space="preserve">
     <value>請選擇玩家</value>
+  </data>
+  <data name="txtPokerShift" xml:space="preserve">
+    <value>更數</value>
+  </data>
+  <data name="typePOKERCOUNTERBAL_Core" xml:space="preserve">
+    <value>Poker銀頭報表</value>
+  </data>
+  <data name="typePOKERAGENTTOTALROLLING_Core" xml:space="preserve">
+    <value>Poker 出碼總數表</value>
+  </data>
+  <data name="typePOKERCOUNTERBAL_Report" xml:space="preserve">
+    <value>Poker銀頭報表</value>
+  </data>
+  <data name="typePOKERAGENTTOTALROLLING_Report" xml:space="preserve">
+    <value>Poker 出碼總數表</value>
   </data>
 </root>

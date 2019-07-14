@@ -14,7 +14,9 @@
     xmlns:orgOpt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d">
-
+    <local:BaseCore.Resources>
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
+    </local:BaseCore.Resources>
 
     <DockPanel>
         <DockPanel.Resources>
@@ -24,6 +26,7 @@
             <StackPanel Margin="5,5">
                 <Grid>
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
@@ -209,10 +212,39 @@
                                 Text="{Binding PokerTranCentreRequestResult.ReqCashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                         </Border>
                     </Border>
-                    <!--  已出本金  -->
+                    <!--  要求免佣  -->
                     <Border
                         Grid.Row="0"
                         Grid.Column="6"
+                        Height="auto"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.txtReqNoCommAmt}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="6"
+                        Height="auto"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding PokerTranCentreRequestResult.ReqNoCommAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        </Border>
+                    </Border>
+                    <!--  已出本金  -->
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="7"
                         Height="auto"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -226,7 +258,7 @@
                     </Border>
                     <Border
                         Grid.Row="1"
-                        Grid.Column="6"
+                        Grid.Column="7"
                         Height="auto"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -241,7 +273,7 @@
                     <!--  佣金  -->
                     <Border
                         Grid.Row="0"
-                        Grid.Column="7"
+                        Grid.Column="8"
                         Height="auto"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -255,7 +287,7 @@
                     </Border>
                     <Border
                         Grid.Row="1"
-                        Grid.Column="7"
+                        Grid.Column="8"
                         Height="auto"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -270,7 +302,7 @@
                     <!--  實際出碼  -->
                     <Border
                         Grid.Row="0"
-                        Grid.Column="8"
+                        Grid.Column="9"
                         Height="auto"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -284,7 +316,7 @@
                     </Border>
                     <Border
                         Grid.Row="1"
-                        Grid.Column="8"
+                        Grid.Column="9"
                         Height="auto"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -301,7 +333,7 @@
                     <!--  IVR認證  -->
                     <Border
                         Grid.Row="0"
-                        Grid.Column="9"
+                        Grid.Column="10"
                         Height="auto"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -315,7 +347,7 @@
                     </Border>
                     <Border
                         Grid.Row="1"
-                        Grid.Column="9"
+                        Grid.Column="10"
                         Height="auto"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -334,22 +366,36 @@
                 <TextBlock FontSize="20px" Text="{Binding TitleName}" />
             </StackPanel>
 
-            <!--  現金出碼  -->
-            <StackPanel
-                Margin="45,20,0,0"
-                Orientation="Horizontal"
-                Visibility="{Binding IsFoundIn, Converter={StaticResource BoolToVisibilityConverter}}">
-                <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right">
-                    <Run Text="{x:Static lang:Lang.txtCashAmtFoundIn}" />
-                </TextBlock>
-                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding CapitalCashAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+            <StackPanel Orientation="Horizontal">
+                <!--  現金出碼  -->
+                <StackPanel
+                    Margin="45,20,0,0"
+                    Orientation="Horizontal"
+                    Visibility="{Binding IsNormReq, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right">
+                        <Run Text="{x:Static lang:Lang.txtCashAmtFoundIn}" />
+                    </TextBlock>
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding CapitalCashAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </StackPanel>
+
+                <!--  免佣出碼  -->
+                <StackPanel
+                    Margin="45,20,0,0"
+                    Orientation="Horizontal"
+                    Visibility="{Binding IsNormReq, Converter={StaticResource InverseBoolToVisibility}}">
+                    <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right">
+                        <Run Text="{x:Static lang:Lang.txtNoCommAmtFundIn}" />
+                    </TextBlock>
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding NoCommAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </StackPanel>
             </StackPanel>
 
             <!--  綜合理財 存卡  -->
             <StackPanel
                 Width="600px"
                 Margin="50,20,0,0"
-                HorizontalAlignment="Left">
+                HorizontalAlignment="Left"
+                Visibility="{Binding IsNormReq, Converter={StaticResource BoolToVisibilityConverter}}">
                 <DockPanel>
                     <Button
                         x:Name="btnAddButton"
@@ -432,7 +478,8 @@
             <StackPanel
                 Width="600px"
                 Margin="50,30,0,0"
-                HorizontalAlignment="Left">
+                HorizontalAlignment="Left"
+                Visibility="{Binding IsNormReq, Converter={StaticResource BoolToVisibilityConverter}}">
                 <DockPanel>
                     <Button
                         Command="{Binding AddMarkerCommand}"

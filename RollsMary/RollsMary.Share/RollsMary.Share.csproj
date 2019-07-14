@@ -179,6 +179,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyViewOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerRecTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranCentreStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerRollTypeCodeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentRollOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerType.cs" />

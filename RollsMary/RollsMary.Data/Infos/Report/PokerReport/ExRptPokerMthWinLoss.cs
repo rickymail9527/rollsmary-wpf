@@ -13,8 +13,8 @@ using System.Linq;
 namespace RollsMary.Data.Infos.Report {
 
     /// <summary>
-    /// 74.什支表
-    ///  Export74RptProfitAndLossReport
+    ///  Poker上下數月結總表
+    ///  ExRptPokerMthWinLoss
     /// </summary>
     public class ExRptPokerMthWinLoss : BaseExcelReport, IExcelReport {
 

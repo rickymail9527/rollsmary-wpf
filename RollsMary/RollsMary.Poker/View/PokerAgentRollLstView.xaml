@@ -203,6 +203,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding CashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCashAmtFoundIn10k}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding ChipBAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtChipTranBFoundIn10k}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding IOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wShiftIOUInAmt10k}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding NoCommAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtNoCommAmtFundIn}" />
                                 </GridView>
                             </sc:ListViewEx.View>
                         </sc:ListViewEx>

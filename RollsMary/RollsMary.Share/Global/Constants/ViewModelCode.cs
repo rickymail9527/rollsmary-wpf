@@ -1248,6 +1248,8 @@
         public const string POKERQUEUEDTL = "POKERQUEUEDTL";
         public const string POKERREMARK = "POKERQUEUEDTL";
         public const string POPUPPOKERSENDSMS = "POPUPPOKERSENDSMS";
+        public const string POKERSETTLEITEMSETLST = "POKERSETTLEITEMSETLST";
+        public const string POKERSETTLEITEMSETDTL = "POKERSETTLEITEMSETDTL";
 
 
         // KPI

@@ -76,6 +76,32 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public DataContext.SUNERP.ReportContext.GetRptPokerCounterBalResult GetRptPokerCounterBal(string pType, int? pCompNo, string pCageCodeIn, DateTime? pDate, string pShift) {
+            DataContext.SUNERP.ReportContext.GetRptPokerCounterBalResult _rtn = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtn = _dc.GetRptPokerCounterBal(pType, pCompNo, pCageCodeIn, pDate, pShift, "1", "", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "", "", "POKER", null).ToList().FirstOrDefault();
+                }
+                return _rtn;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptPokerCounterBal", e);
+                throw new Exception(e.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptPokerAgentRollInfoResult> GetRptPokerAgentRollInfo(int? pCompNo, string pCageCodeIn, DateTime? pDate, string pShift) {
+            List<DataContext.SUNERP.ReportContext.GetRptPokerAgentRollInfoResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptPokerAgentRollInfo(pCompNo, pCageCodeIn, pDate, pShift, "", "").ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptPokerCounterBal", e);
+                throw new Exception(e.Message);
+            }
+        }
+
 
         public List<GetRptAgentLockResult> GetRptAgentLockList(int? pCompNo, DateTime? pFDate, DateTime? pTDate, string pActionCode, string pLineGrp) {
             try {
