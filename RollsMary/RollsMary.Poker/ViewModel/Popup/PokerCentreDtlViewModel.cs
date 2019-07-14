@@ -441,8 +441,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 new Model.PokerCentreConfirmModel() {
                     wCName = PokerTranCentreRequestResult.AgentCName,
                     wCurrCode = PokerTranCentreRequestResult.CurrCode,
-                    wChipAmt = PokerTranCentreRequestResult.ChipAmt
-
+                    wChipAmt = PokerTranCentreRequestResult.ChipAmt,
+                    wAgentCodeIn_Display = PokerTranCentreRequestResult.AgentCode_Display
                 });
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {

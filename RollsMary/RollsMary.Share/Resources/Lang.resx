@@ -31961,4 +31961,7 @@
   <data name="txtPokerCheckOut" xml:space="preserve">
     <value>POKER離場</value>
   </data>
+  <data name="txtPokerActualAmt" xml:space="preserve">
+    <value>實際出碼</value>
+  </data>
 </root>

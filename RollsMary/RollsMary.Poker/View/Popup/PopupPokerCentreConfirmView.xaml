@@ -15,14 +15,14 @@
         <Border BorderThickness="2">
             <StackPanel Orientation="Vertical">
                 <StackPanel
-                    Margin="5,5,5,5"
+                    Margin="5,5,25,5"
                     DataContext="{Binding PokerCentreConfirmModel}"
                     Orientation="Vertical">
                     <Grid>
                         <Grid.ColumnDefinitions>
 
                             <ColumnDefinition Width="240" />
-                            <ColumnDefinition Width="600" />
+                            <ColumnDefinition MinWidth="500" MaxWidth="700" />
                         </Grid.ColumnDefinitions>
 
                         <Grid.RowDefinitions>
@@ -87,7 +87,7 @@
                             <TextBlock
                                 FontSize="40"
                                 Style="{StaticResource FooterStyle}"
-                                Text="{x:Static lang:Lang.txtPokerAmtFact}" />
+                                Text="{x:Static lang:Lang.txtPokerActualAmt}" />
                         </StackPanel>
 
                         <!--  <StackPanel
@@ -114,10 +114,13 @@
                         <StackPanel
                             Grid.Row="3"
                             Grid.Column="1"
-                            Margin="0,0,0,0"
-                            HorizontalAlignment="Center"
+                            Margin="70,0,0,0"
+                            HorizontalAlignment="Left"
                             Orientation="Horizontal">
-                            <TextBlock FontSize="80" Text="{Binding wCurrCode}">
+                            <TextBlock
+                                Width="170"
+                                FontSize="80"
+                                Text="{Binding wCurrCode}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Style.Triggers>
@@ -150,7 +153,7 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
-                            <!--   <TextBlock FontSize="80" Text="{x:Static lang:Lang.tenk}">
+                            <TextBlock FontSize="80" Text="{x:Static lang:Lang.tenk}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Style.Triggers>
@@ -163,7 +166,7 @@
                                         </Style.Triggers>
                                     </Style>
                                 </TextBlock.Style>
-                            </TextBlock>-->
+                            </TextBlock>
                             <Border
                                 Margin="10,0,0,0"
                                 Style="{StaticResource BorderStyle_Tag}"
