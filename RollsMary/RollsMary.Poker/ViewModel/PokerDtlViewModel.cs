@@ -108,6 +108,9 @@ namespace RollsMary.Poker.ViewModel {
             if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND)
                 LoadData();
 
+            if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS)
+                LoadData();
+
 
             if (pFunctionCd == ViewModelCode.POKERREMARK) {
 
@@ -775,27 +778,12 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_PokerSendSMSMessage() {
 
-            GetPokerAgentRollSMSPreviewRt _pRt = new GetPokerAgentRollSMSPreviewRt();
-            _pRt.pSMSType = "POKER";
-            _pRt.pAgentCodeIn = selectedAgentRollTran.AgentCodeIn;
-            _pRt.pRowID = selectedAgentRollTran.PokerAgentRollRID;
-            _pRt.pUUID = "";
-            _pRt.pPokerCentreRID = 0;
-            _pRt.pCageCName = null;
-            _pRt.pCageEName = null;
-            _pRt.pCompNo = selectedAgentRollTran.CompNo ?? 0;
-            _pRt.pCageCodeIn = selectedAgentRollTran.CageCodeIn;
-            _pRt.pUpdBy = base.UpdateUserRid;
-
             ModelBase _param = new ModelBase() {
-                bData = _pRt,
+                bData = selectedAgentRollTran,
                 bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
             };
 
             Check_ActionCodeProcess("UPDATE", _param, ViewModelCode.POPUPPOKERSENDSMS);
-
-
-
 
         }
 

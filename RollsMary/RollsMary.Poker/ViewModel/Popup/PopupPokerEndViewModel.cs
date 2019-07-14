@@ -303,12 +303,12 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
 
                         if (ParamIn.bFlowCd == "POPUPPOKERGAMEEND") {
-                            PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp2.wLst.Where(x => x.RecStage == "ACTIVE").ToList());
+                            PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp2.wLst.ToList());
                             IsShowPlayerEndGameType = Visibility.Collapsed;
                             ViewModeTitle = Lang.txtPokerGame_Ended;
                             IsShowSettlement = Visibility.Visible;
                         } else if (ParamIn.bFlowCd == "POPUPPOKERPLAYEREND") {
-                            PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp2.wLst.Where(w => w.AgentCodeIn == ParamIn.bAgentCodeIn && w.RecStage == "ACTIVE").ToList());
+                            PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp2.wLst.Where(w => w.AgentCodeIn == ParamIn.bAgentCodeIn).ToList());
                             ViewModeTitle = Lang.txtPokerPlayer_Departured;
                         }
                     } else {
@@ -350,7 +350,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                             SeatType = item.SeatType,
                             SysRemark = item.SysRemark,
                             SMSRemark = item.SMSRemark,
-                            RecStage = "ACTIVE",
+                            RecStage = item.RecStage,
                             PokerTranAgentRollStatus = "T",
                             StartDT = item.StartDT,
                             EndDT = item.EndDT,
@@ -358,22 +358,22 @@ namespace RollsMary.Poker.ViewModel.Popup {
                             UpdDT = DateTime.Now.AddHours(8)
                         });
 
-                        _agentList.Add(new SetProcessPokerTranAgentItem {
+                        //_agentList.Add(new SetProcessPokerTranAgentItem {
 
-                            PokerTranAgentRollRID = item.PokerTranAgentRollRID,
-                            PokerAgentRollRID = item.PokerAgentRollRID,
-                            AgentCodeIn = item.AgentCodeIn,
-                            AuthAgentCodeIn = item.AuthAgentCodeIn,
-                            SeatID = item.SeatID,
-                            SeatType = item.SeatType,
-                            SysRemark = item.SysRemark,
-                            SMSRemark = item.SMSRemark,
-                            RecStage = "TERM",
-                            StartDT = item.StartDT,
-                            EndDT = item.EndDT,
-                            UpdBy = base.UpdateUserRid ?? 0,
-                            UpdDT = DateTime.Now.AddHours(8)
-                        });
+                        //    PokerTranAgentRollRID = item.PokerTranAgentRollRID,
+                        //    PokerAgentRollRID = item.PokerAgentRollRID,
+                        //    AgentCodeIn = item.AgentCodeIn,
+                        //    AuthAgentCodeIn = item.AuthAgentCodeIn,
+                        //    SeatID = item.SeatID,
+                        //    SeatType = item.SeatType,
+                        //    SysRemark = item.SysRemark,
+                        //    SMSRemark = item.SMSRemark,
+                        //    RecStage = "TERM",
+                        //    StartDT = item.StartDT,
+                        //    EndDT = item.EndDT,
+                        //    UpdBy = base.UpdateUserRid ?? 0,
+                        //    UpdDT = DateTime.Now.AddHours(8)
+                        //});
                     }
 
                     _setAgentListRt.PokerTranRID = ParamIn.bRowID;
