@@ -163,6 +163,7 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
@@ -178,6 +179,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyViewOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerRecTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranCentreStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerRollTypeCodeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentRollOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerType.cs" />
@@ -207,6 +209,7 @@
     <Compile Include="Global\OptionLst\Pit\RequestCashFlowLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestStatusLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerSeatNumberList.cs" />
     <Compile Include="Global\OptionLst\RecStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\AgentStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerGameStageOptLst.cs" />
@@ -215,7 +218,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
-    <Compile Include="Global\OptionLst\Remittance\AgentStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />

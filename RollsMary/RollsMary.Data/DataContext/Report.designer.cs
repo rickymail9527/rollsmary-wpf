@@ -32,6 +32,12 @@ namespace RollsMary.Data.DataContext.ReportContext
     partial void OnCreated();
     #endregion
 		
+		public ReportDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public ReportDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -3560,6 +3566,20 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pFmDate, pToDate, pCompNo, pCageCodeIn, pCurrCode);
 			return ((ISingleResult<GetRptPokerAgentRollAndWinLossResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPokerMthWinLoss")]
+		public ISingleResult<GetRptPokerMthWinLossResult> GetRptPokerMthWinLoss([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pShowSubLevel, pLocation, pYearMth, pCompNo, pCageCodeIn, pCurrCode);
+			return ((ISingleResult<GetRptPokerMthWinLossResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPokerAgentTotalRolling")]
+		public ISingleResult<GetRptPokerAgentTotalRollingResult> GetRptPokerAgentTotalRolling([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeDownLvl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pIncludeDownLvl, pLocation, pYearMth, pCompNo, pCageCodeIn, pCurrCode);
+			return ((ISingleResult<GetRptPokerAgentTotalRollingResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -198410,6 +198430,418 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._CageName != value))
 				{
 					this._CageName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptPokerMthWinLossResult
+	{
+		
+		private long _PokerAgentRollRID;
+		
+		private string _wgentCode;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Display;
+		
+		private string _AgentCName;
+		
+		private System.Nullable<decimal> _CapitalAmt;
+		
+		private System.Nullable<decimal> _LeaveAmt;
+		
+		private System.Nullable<decimal> _WinLossAmt;
+		
+		private string _CageCodeIn;
+		
+		private string _CageCName;
+		
+		private System.Nullable<int> _CompNo;
+		
+		private string _CompName;
+		
+		public GetRptPokerMthWinLossResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerAgentRollRID", DbType="BigInt NOT NULL")]
+		public long PokerAgentRollRID
+		{
+			get
+			{
+				return this._PokerAgentRollRID;
+			}
+			set
+			{
+				if ((this._PokerAgentRollRID != value))
+				{
+					this._PokerAgentRollRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wgentCode", DbType="NVarChar(20)")]
+		public string wgentCode
+		{
+			get
+			{
+				return this._wgentCode;
+			}
+			set
+			{
+				if ((this._wgentCode != value))
+				{
+					this._wgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> CapitalAmt
+		{
+			get
+			{
+				return this._CapitalAmt;
+			}
+			set
+			{
+				if ((this._CapitalAmt != value))
+				{
+					this._CapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LeaveAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> LeaveAmt
+		{
+			get
+			{
+				return this._LeaveAmt;
+			}
+			set
+			{
+				if ((this._LeaveAmt != value))
+				{
+					this._LeaveAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> WinLossAmt
+		{
+			get
+			{
+				return this._WinLossAmt;
+			}
+			set
+			{
+				if ((this._WinLossAmt != value))
+				{
+					this._WinLossAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCodeIn", DbType="VarChar(14)")]
+		public string CageCodeIn
+		{
+			get
+			{
+				return this._CageCodeIn;
+			}
+			set
+			{
+				if ((this._CageCodeIn != value))
+				{
+					this._CageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCName", DbType="NVarChar(30)")]
+		public string CageCName
+		{
+			get
+			{
+				return this._CageCName;
+			}
+			set
+			{
+				if ((this._CageCName != value))
+				{
+					this._CageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int")]
+		public System.Nullable<int> CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompName", DbType="NVarChar(30)")]
+		public string CompName
+		{
+			get
+			{
+				return this._CompName;
+			}
+			set
+			{
+				if ((this._CompName != value))
+				{
+					this._CompName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptPokerAgentTotalRollingResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Display;
+		
+		private string _AgentCodeIn1;
+		
+		private System.Nullable<int> _CompNo;
+		
+		private string _CompCName;
+		
+		private string _AgentCName;
+		
+		private string _CageCName;
+		
+		private System.Nullable<decimal> _CashRolling;
+		
+		private System.Nullable<decimal> _PokerMarker;
+		
+		private System.Nullable<decimal> _CommAmt;
+		
+		public GetRptPokerAgentTotalRollingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn1", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn1
+		{
+			get
+			{
+				return this._AgentCodeIn1;
+			}
+			set
+			{
+				if ((this._AgentCodeIn1 != value))
+				{
+					this._AgentCodeIn1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int")]
+		public System.Nullable<int> CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompCName", DbType="NVarChar(30)")]
+		public string CompCName
+		{
+			get
+			{
+				return this._CompCName;
+			}
+			set
+			{
+				if ((this._CompCName != value))
+				{
+					this._CompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCName", DbType="NVarChar(30)")]
+		public string CageCName
+		{
+			get
+			{
+				return this._CageCName;
+			}
+			set
+			{
+				if ((this._CageCName != value))
+				{
+					this._CageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashRolling", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> CashRolling
+		{
+			get
+			{
+				return this._CashRolling;
+			}
+			set
+			{
+				if ((this._CashRolling != value))
+				{
+					this._CashRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerMarker", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> PokerMarker
+		{
+			get
+			{
+				return this._PokerMarker;
+			}
+			set
+			{
+				if ((this._PokerMarker != value))
+				{
+					this._PokerMarker = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommAmt", DbType="Decimal(38,6)")]
+		public System.Nullable<decimal> CommAmt
+		{
+			get
+			{
+				return this._CommAmt;
+			}
+			set
+			{
+				if ((this._CommAmt != value))
+				{
+					this._CommAmt = value;
 				}
 			}
 		}

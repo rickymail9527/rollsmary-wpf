@@ -167,7 +167,7 @@ AS
                                 LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
                                                                         AND sc.wStatus = 'A'
                                 LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
-                                                                                AND scc.wContactType = 'CSSMS'
+                                                                                AND scc.wContactType = 'CSSMS' AND scc.wDepartmentCode = 'ROOM'
                                 LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
                                 LEFT JOIN cteAdditionExpensesData ae_cancel ON ae_cancel.wExpenseSubtype = @sCancelTicketFeeRid
                                                                                AND ae_cancel.wBookingRid = @pBookingRid

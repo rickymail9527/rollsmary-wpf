@@ -1,23 +1,24 @@
 ﻿
+
 CREATE VIEW [mdRpt].[vwHeliData]
 AS
     WITH tDepartment AS (
         SELECT DISTINCT 
             wDeptCode = wCode,
             wDeptName = wCName
-        FROM RollsMary.dbo.mDepartment
+        FROM RollsMary.[mdRpt].[vwDepartment]
         WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
     ),
     tUsr AS (
-        SELECT RowID, wCName FROM RollsMary.dbo.mUsr
+        SELECT RowID, wCName FROM RollsMary.[mdRpt].[vwUsr]
     ),
     tAgent AS (
-        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.dbo.mAgent
+        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.[mdRpt].[vwAgent]
     )
 
     SELECT
         ReservationNo = eb.wRefNo, 
-        ReservationDt = CONVERT(varchar(100), eb.wDebitDt, 120), 
+        ReservationDt = CONVERT(VARCHAR(100), eb.wDebitDt, 120), 
         DebitServiceCounter=sc.wName,
         ReqAgentCode_Display = reqA.wAgentCode_Display,
         ReqAgentCodeByName = reqA.wCName,
@@ -27,7 +28,7 @@ AS
         AssBookerTel = eb.wAssBookerTel ,
         OrderNo = ebh.wOrderNo ,
         BookingLocation = l.wTitle,
-        DepartDt =CONVERT(varchar(100), ebh.wDepartDt, 120),
+        DepartDt =CONVERT(VARCHAR(100), ebh.wDepartDt, 120),
         Quantity = ebh.wQuantity ,
         TotalAmt = ebh.wTotalAmt,
         Payment = payment.wTitle,
@@ -38,7 +39,7 @@ AS
         FollowedDepartment = followDept.wDeptName,
         FollowedStaff = followUsr.wCName,
         UpdByCName=usr.wCName,
-        UpdDt=CONVERT(varchar(100), ebh.wUpdDt, 120),
+        UpdDt=CONVERT(VARCHAR(100), ebh.wUpdDt, 120),
         BookingStatus = bs.wTitle,
         EventCodeByName = mec.wCName
     FROM dbo.eBookingHeli AS ebh

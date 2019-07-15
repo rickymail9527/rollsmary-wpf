@@ -124,9 +124,9 @@ class IVR_OTPContainers extends Component {
 
     if (
       this.props.PostVerifyStore.processState === 2 &&
-      this.props.PostVerifyStore.response.wSuccess &&
-      this.props.showAlertFlag === false &&
-      prevProps.showAlertFlag === true
+      this.props.PostVerifyStore.response.wSuccess //&&
+      // this.props.showAlertFlag === false &&
+      // prevProps.showAlertFlag === true
     ) {
       window.location = successURL;
     }

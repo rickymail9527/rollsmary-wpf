@@ -1,15 +1,20 @@
-﻿CREATE PROCEDURE [spq].[GetBookingHotelByBookingRid]
-(
+﻿
+CREATE PROCEDURE [spq].[GetBookingHotelByBookingRid]
     @pBookingRid BIGINT = 0,
     @pBookingHotelRid BIGINT = 0 ,
+    @pBookingRoomRid BIGINT = 0, -- 通過eBookingRoom.RowID獲取房間所在的酒店訂單，等級最低，只有@pBookingRid = null，@pBookingHotelRid = null才會起作用
     @pLangCd VARCHAR(20) = 'en-gb'
-)
 AS
     BEGIN
         SET NOCOUNT ON;  
 
         SET @pBookingRid = IIF(@pBookingRid <= 0, NULL, @pBookingRid);
         SET @pBookingHotelRid = IIF(@pBookingHotelRid <= 0, NULL, @pBookingHotelRid);
+        SET @pBookingRoomRid = IIF(@pBookingRoomRid <= 0, NULL, @pBookingRoomRid);
+
+        -- @pBookingRid = null，@pBookingHotelRid = null，@pBookingRoomRid <> null，獲取房間所有的酒店
+        IF @pBookingRid IS NULL AND @pBookingHotelRid IS NULL AND @pBookingRoomRid IS NOT NULL
+            SET @pBookingHotelRid = (SELECT TOP(1) wHotelBookingRid FROM dbo.eBookingRoom WHERE RowID = @pBookingRoomRid);
 
         SELECT
             EBH.[RowID] ,

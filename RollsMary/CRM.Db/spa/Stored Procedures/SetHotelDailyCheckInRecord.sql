@@ -12,7 +12,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;			
 	
-	---SELECT * FROM eHotelCheckIn;
+	-- SELECT *,''AS wBookingStatus FROM eHotelCheckIn;
 
 			DECLARE @sThisTableName VARCHAR(50) = 'eHotelCheckIn' , -- For RowID
 				@sBeginTranCount INT = 0 ,
@@ -38,31 +38,53 @@ BEGIN
 					RowID BIGINT,
 					wPrice NUMERIC(18, 4),
 					wCost NUMERIC(18, 4),
+                    wBreakfastPrice NUMERIC(18, 4),
+                    wExtraBedPrice NUMERIC(18, 4),
 					wUpdBy BIGINT,
-					wIncludeBreakfast CHAR(1)
+					wIncludeBreakfast CHAR(1),
+                    wBookingStatus VARCHAR(5)
 				);
 
-					BEGIN TRY
+					BEGIN TRY                   
 	
 					IF @sBeginTranCount = 0
 						BEGIN
 							BEGIN TRAN;
 						END;
-	        
+	                
+                     --要加個checking，如房間預訂的狀態已經變了，每日入住這裡就不給改,要退出后重新进入
+                    IF EXISTS(SELECT 1 FROM eBookingRoom ebr
+                                              INNER JOIN eHotelCheckIn hc ON hc.wRoomBookingRid = ebr.RowID
+                                              INNER JOIN #sDataSet_SeteHotelCheckIn tmp ON hc.RowID = tmp.RowID AND ebr.wBookingStatus != tmp.wBookingStatus )
+                    BEGIN
+                       SET @pErrMsg=dbo.fnGetErrorMsg('1001','zh-TW');
+                       THROW 70002, @pErrMsg, 1;
+                    END
+
 						IF @pActionType = 'U'
 							BEGIN
 
 								Update ebr
-								SET ebr.wTotalAmount = ((ebr.wTotalAmount-hc.wPrice)+tmp.wPrice)
-									,ebr.wTotalCost = ((ebr.wTotalCost-hc.wCost)+tmp.wCost) 
+								SET ebr.wTotalCost = ((ebr.wTotalCost-hc.wCost - hc.wBreakfastPrice - hc.wExtraBedPrice)+tmp.wCost + tmp.wBreakfastPrice + tmp.wExtraBedPrice) 
 								FROM eBookingRoom ebr
 								INNER JOIN eHotelCheckIn hc ON hc.wRoomBookingRid = ebr.RowID 
 								INNER JOIN #sDataSet_SeteHotelCheckIn tmp ON hc.RowID = tmp.RowID
+
+                                IF EXISTS (SELECT 1 FROM #sDataSet_SeteHotelCheckIn WHERE wBookingStatus='P')--只有p状态才可以更改价格
+                                BEGIN
+                                  Update ebr
+								  SET ebr.wTotalAmount = ((ebr.wTotalAmount-hc.wPrice- hc.wBreakfastPrice - hc.wExtraBedPrice)+tmp.wPrice+ tmp.wBreakfastPrice + tmp.wExtraBedPrice)									
+								  FROM eBookingRoom ebr
+								  INNER JOIN eHotelCheckIn hc ON hc.wRoomBookingRid = ebr.RowID 
+								  INNER JOIN #sDataSet_SeteHotelCheckIn tmp ON hc.RowID = tmp.RowID
+                                END;
 
 								UPDATE  met
 								SET   
 										met.wPrice =tmp.wPrice,
 										met.wCost=tmp.wCost,
+                                        met.wBreakfastPrice = tmp.wBreakfastPrice,
+                                        met.wExtraBedPrice = tmp.wExtraBedPrice,
 										met.wUpdDt= dbo.fnUTC8Now(),
 										met.wUpdBy=tmp.wUpdBy
 										--,met.wIncludeBreakfast=tmp.wIncludeBreakfast				Need Confirmation 
@@ -101,8 +123,7 @@ BEGIN
 								BEGIN
 									SET @pErrCode = 999;
 								END;
-							SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-													@sCatchErrorMessage);
+							SET @pErrMsg = CONCAT(@sCatchErrorMessage, CHAR(10), '(', @sErrorNum, ') ');
 			
 							IF @sBeginTranCount = 0
 								AND ( @xstate = 1

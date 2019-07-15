@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[mServiceCounter] (
+CREATE TABLE [dbo].[mServiceCounter] (
     [RowID]              BIGINT          NOT NULL,
     [wCode]              NVARCHAR (50)   NOT NULL,
     [wName]              NVARCHAR (20)   NOT NULL,
@@ -19,6 +19,7 @@
     [wStoreAgentCodeIn]  VARCHAR (14)    CONSTRAINT [DF_mServiceCounter_wStoreAgentCodeIn] DEFAULT ('') NOT NULL,
     [wHandlingFee]       NUMERIC (18, 4) CONSTRAINT [DF_mServiceCounter_wHandlingFee] DEFAULT ((0)) NOT NULL,
     [wAddress]           NVARCHAR (500)  NULL,
+    [wTransferSMSName]   NVARCHAR (50)   DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_mServiceCounter] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
@@ -41,6 +42,8 @@
 
 
 
-GO
 
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'轉賬SMS名稱', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'mServiceCounter', @level2type = N'COLUMN', @level2name = N'wTransferSMSName';
 

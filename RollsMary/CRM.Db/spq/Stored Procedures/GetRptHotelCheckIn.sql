@@ -56,18 +56,19 @@ BEGIN
 	-- 房間預訂狀態 = 取消、不達標、已退款，沒有每日入住記錄
 	-- 房間預訂最後一次【更改入住日期】的入住記錄
 	-- 篩選房間預訂【每日入住記錄】重複記錄，只取最後一次修改記錄（wStatus = 'T'，每一天都有重複記錄）
-	WITH tHotelDailyCheckIn AS (
-		SELECT hci.*
-		FROM dbo.eHotelCheckIn AS hci
-		INNER JOIN (
-			SELECT RowId = MAX(RowID)
-			FROM dbo.eHotelCheckIn
-			GROUP BY wRoomBookingRid, wBookingDate
-		) AS gci ON gci.RowId = hci.RowID 
-	),
+	--WITH tHotelDailyCheckIn AS (
+        --SELECT hci.*
+        --FROM dbo.eHotelCheckIn AS hci
+        --INNER JOIN (
+        --    SELECT RowNum = ROW_NUMBER() OVER ( PARTITION BY wRoomBookingRid, wBookingDate ORDER BY wCrtDt DESC),
+        --           RowID
+        --    FROM dbo.eHotelCheckIn
+        --) AS gci ON gci.RowID = hci.RowID 
+        --WHERE gci.RowNum = 1
+	--),
 	-- 房間預訂【每日入住記錄】第一次扣數記錄
 	-- 只有完成（C），提前入住（ECI）、續房（EX）有扣數記錄
-	tHotelCheckInDebit AS (
+	WITH tHotelCheckInDebit AS (
 		SELECT 
 			hci.wRoomBookingRid,
 			hci.wBookingDate,
@@ -142,8 +143,8 @@ BEGIN
 		wTotalCost			= br.wTotalCost,	-- 總成本
 		wStatus				= CASE br.wBookingStatus WHEN 'P' THEN N'處理中' ELSE N'完成' END,	-- 狀態
 		wEventCode			= (SELECT TOP(1) wEventCode FROM dbo.mEventCode WHERE RowID = eb.wEventCodeRid) -- 活動代碼
-	FROM tHotelDailyCheckIn AS hci
-	INNER JOIN (SELECT * FROM dbo.eBookingRoom WHERE wBookingStatus IN ('P', 'C', 'CI', 'CO')) AS br ON br.RowID = hci.wRoomBookingRid
+	FROM dbo.eHotelCheckIn AS hci
+	INNER JOIN dbo.eBookingRoom AS br ON br.RowID = hci.wRoomBookingRid
 	INNER JOIN dbo.eBooking AS eb ON eb.RowID = br.wBookingRid
 	LEFT JOIN tHotelCheckInDebit AS debit ON debit.wRoomBookingRid = hci.wRoomBookingRid AND debit.wBookingDate = hci.wBookingDate
 	LEFT JOIN RollsMary.dbo.mAgent AS dAgent ON dAgent.wAgentCodeIn = eb.wDebitAgentCodeIn	-- 扣數戶口
@@ -153,7 +154,8 @@ BEGIN
 	LEFT JOIN @tmpFilterDebitCounter AS dcfil ON dcfil.wCounterRid = ISNULL(debit.wDebitCounterRid, eb.wDebitCounterRid)
 	LEFT JOIN @tmpFilterDebitCounterRegion AS regfil ON regfil.wRegionCd = ISNULL(debit.wRegion, dsc.wRegion)
 	--LEFT JOIN @tmpFilterHotel AS hfil ON hfil.wHotelRid = hci.wHotelRid
-	WHERE (hci.wBookingDate BETWEEN br.wStartDate AND DATEADD(SECOND, -1, CAST(br.wEndtDate AS DATETIME2(7)))) -- 房間預訂日期，包含開始日期，不包含結束日期，應該用前一天日期（wEndDate - 1秒）
+	WHERE hci.wStatus = 'A' AND br.wBookingStatus IN ('P', 'C', 'CI', 'CO')
+        AND (hci.wBookingDate BETWEEN br.wStartDate AND DATEADD(SECOND, -1, CAST(br.wEndtDate AS DATETIME2(7)))) -- 房間預訂日期，包含開始日期，不包含結束日期，應該用前一天日期（wEndDate - 1秒）
 		AND (@pAgentCodeIn = '' OR @pAgentCodeIn = ISNULL(debit.wDebitAgentCodeIn, eb.wDebitAgentCodeIn))
 		AND (@pDebitCounter = '' OR dcfil.wCounterRid IS NOT NULL)
 		AND (@pDebitCounterRegion = '' OR regfil.wRegionCd IS NOT NULL)

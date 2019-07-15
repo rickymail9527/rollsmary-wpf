@@ -30,27 +30,30 @@ AS
                 END;  
             IF @pXMLBooking IS NOT NULL
                 EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+            
             IF @pXMLBookingLeading IS NOT NULL
                 EXEC [spa].[SetBookingLeading] @pXMLBookingLeading, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingLeadingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  							
-            IF @pXMLVoucher IS NOT NULL
-                EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;	
-            
+
+            -- 當@pXMLVoucher IS NULL時也要Call，因為刪除的時候，可能不會傳值過來
+            -- @pXMLVoucher IS NULL 刪除所有eVoucher.wBookingRid = @pBookingRid 的消費券
+            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+
             -- 【Calendar】-->【Mary】
             IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
                 EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'LEADING_SERVICE';
             END;
-            
+			
             -- Update RollsMary.dbo.eExpTran 中的 remark.
             IF @pActionType = 'U'
             BEGIN
                 DECLARE @vXMLUpdExp NVARCHAR(MAX) = '' ,
-                            @vErrCode INT = 0 ,
-                            @vErrMsg NVARCHAR(MAX);
+                        @vErrCode INT = 0 ,
+                        @vErrMsg NVARCHAR(MAX);
 
                 SET @vXMLUpdExp = (SELECT e.* 
-                        FROM RollsMary.dbo.eExpTran AS e 
-                         WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit <> 'Y' AND e.wBookingRid = @pBookingRid
-                    FOR XML RAW('Record') , ROOT('DataSet'));
+                FROM RollsMary.dbo.eExpTran AS e 
+                WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit <> 'Y' AND e.wBookingRid = @pBookingRid
+                FOR XML RAW('Record') , ROOT('DataSet'));
 
                 IF @vXMLUpdExp != ''
                 BEGIN
@@ -60,13 +63,15 @@ AS
                         @pNonceToken = @pNonceToken, -- varchar(64)
                         @pErrCode = @vErrCode OUTPUT, -- int
                         @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+
                     IF @vErrCode != 0
-                        BEGIN
-                            SET @pErrMsg = @vErrMsg;
-                            THROW 50001, @pErrMsg, 1;
-                        END;
+                    BEGIN
+                        SET @pErrMsg = @vErrMsg;
+                        THROW 50001, @pErrMsg, 1;
+                    END;
                 END;
             END
+
             IF @sBeginTranCount = 0 AND @@TRANCOUNT > 0
             BEGIN  
                 COMMIT;    
@@ -95,7 +100,7 @@ AS
      
             IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1)
                 BEGIN  
-                 -- transaction created within this sp  
+				 -- transaction created within this sp  
                     ROLLBACK;
                 END;
            

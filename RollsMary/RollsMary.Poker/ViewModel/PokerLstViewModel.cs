@@ -190,7 +190,7 @@ namespace RollsMary.Poker.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList1,
                         pSeq = 2,
-                        pVisibility = true,
+                        pVisibility = false,
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pUcList_ItemList = Share.Global.OptionLst.Poker.AgentStageOptLst.Options_all,

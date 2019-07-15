@@ -614,6 +614,7 @@
     <Compile Include="Extend\Place\SUNCRM_GetAgentCheckinActivitiesResult.cs" />
     <Compile Include="Extend\Poker\GetPokerReserveLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentCapitalLstResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerSettleItemSetResult.cs" />
     <Compile Include="Extend\ReportAccount\GetRptVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentExpCreditResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvlResult.cs">
@@ -836,6 +837,9 @@
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV4.cs" />
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV5.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPitContact.cs" />
+    <Compile Include="Infos\Report\PokerReport\ExRptRptPokerCounterBal.cs" />
+    <Compile Include="Infos\Report\PokerReport\ExRptRptPokerTotalRolling.cs" />
+    <Compile Include="Infos\Report\PokerReport\ExRptPokerMthWinLoss.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetRollingSumSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTipsSCMv3.cs" />
@@ -2009,9 +2013,12 @@
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Poker\GetAgentByCodeRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerCommRateByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSMSPreviewRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSendSMSResultRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerSettleItemSetRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />

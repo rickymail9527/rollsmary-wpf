@@ -163,6 +163,8 @@
     <Compile Include="ViewModel\Popup\PopupPokerInsuranceTranDetailViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerInsuranceTranEditViewModel.cs" />
     <Compile Include="ViewModel\PokerApproveLstViewModel.cs" />
+    <Compile Include="ViewModel\PokerSettleItemSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\PokerSettleItemSetLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\PokerAgentRollLstView.xaml.cs">
       <DependentUpon>PokerAgentRollLstView.xaml</DependentUpon>
@@ -220,6 +222,12 @@
     </Compile>
     <Compile Include="View\Popup\PopupPokerInsuranceTranEditView.xaml.cs">
       <DependentUpon>PopupPokerInsuranceTranEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerSettleItemSetDtlView.xaml.cs">
+      <DependentUpon>PokerSettleItemSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerSettleItemSetLstView.xaml.cs">
+      <DependentUpon>PokerSettleItemSetLstView.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -284,6 +292,9 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GenPokerInsuranceRatioLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetAgentByCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -321,6 +332,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerReserveLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerSettleItemSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerSettlementTranRp.datasource">
@@ -372,6 +386,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerReserveRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerSettleItemSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerTranCentreApprovalRp.datasource">
@@ -499,6 +516,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupPokerInsuranceTranEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerSettleItemSetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerSettleItemSetLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE spq.GetTravelAgencyInvoice--'1000033257','','',-1,''
+﻿CREATE PROCEDURE [spq].[GetTravelAgencyInvoice]--'1000033257','','',-1,''
 (
     @pAgentCodeIn VARCHAR(14) ,
     @pStatus CHAR(1) ,
@@ -60,7 +60,8 @@ AS
                 wHotelRequestRid = bh.wRequestRid,
                 wTravelAgencyName = mta.wName ,
                 wUpdByName = IIF( @pLangCd = 'en-GB', usr.wName, usr.wCName) ,
-                wCrtByName = IIF( @pLangCd = 'en-GB', crusr.wName, crusr.wCName) 
+                wCrtByName = IIF( @pLangCd = 'en-GB', crusr.wName, crusr.wCName) ,
+                ma.wAgentCodeIn
             FROM dbo.eTravelAgencyInvoice ta
             INNER JOIN dbo.eBookingHotel bh ON bh.RowID = ta.wHotelBookingRid
             INNER JOIN dbo.eBooking eb ON eb.RowID = bh.wBookingRid

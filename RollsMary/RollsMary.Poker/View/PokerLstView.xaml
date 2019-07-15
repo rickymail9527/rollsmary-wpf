@@ -56,6 +56,7 @@
                         <GridView>
                             <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentStageOptLst.Options}}" Header="{x:Static lang:Lang.txtStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
@@ -144,4 +145,3 @@
 
 
 </local:BaseCore>
-

@@ -172,6 +172,7 @@
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomResponseViewModel.cs" />
+    <Compile Include="ViewModel\DeptRequestRoom\SunTripBookingHotelViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\WeekCalendarViewModel.cs" />
     <Compile Include="ViewModel\ReqBookingManagementViewModel.cs" />
     <Compile Include="ViewModel\TravelAgencyInvoiceLstViewModel.cs" />
@@ -276,6 +277,9 @@
     </Compile>
     <Compile Include="View\DeptRequestRoom\RoomRequestView.xaml.cs">
       <DependentUpon>RoomRequestView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeptRequestRoom\SunTripBookingHotelView.xaml.cs">
+      <DependentUpon>SunTripBookingHotelView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\DeptRequestRoom\WeekCalendarView.xaml.cs">
       <DependentUpon>WeekCalendarView.xaml</DependentUpon>
@@ -543,6 +547,10 @@
     <Page Include="View\DeptRequestRoom\RoomRequestView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DeptRequestRoom\SunTripBookingHotelView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\DeptRequestRoom\WeekCalendarView.xaml">
       <SubType>Designer</SubType>

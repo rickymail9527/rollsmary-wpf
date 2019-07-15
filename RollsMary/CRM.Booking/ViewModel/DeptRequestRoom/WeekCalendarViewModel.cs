@@ -114,6 +114,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
             };
             _region.PropertyChanged += RoomRegionFilter_PropertyChanged;
+            _region.LostFocus += filter => {
+                if (filter.SelectedItem == null)
+                    filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, this.__defaultRegion) == true);
+            };
 
             var _hotel = new AutoCompleteTextBoxFilterItem("Hotel", 2) {
                 Title = Lang.txtHotelTitle,
@@ -160,6 +164,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 Title = Lang.txtRegionTitle,
                 Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
                 StringFormat = "pRegion=\"{0}\""
+            };
+            _region.LostFocus += filter => {
+                if (filter.SelectedItem == null)
+                    filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, this.__defaultRegion) == true);
             };
 
             var _startDate = new DateFilterItem("StartDate", 3) {
@@ -290,7 +298,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => Parallel.Invoke(
-                    () => _regionLst = this.__isInitial ? RegionLst.Get(false) : null,
+                    () => _regionLst = this.__isInitial ? RegionLst.Get(true) : null,
                     () => _hotelLst = this.__isInitial ? HotelLst.Get(__defaultRegion, false) : null,
                     // 如果是初始化或沒有權限，不Load Summary數據
                     () => _weekRp = (!this.__isInitial && this.__isWeekCalendarVisible) ? this.LoadDeptRoomWeekCalendarSummaryData(_filterLst) : null

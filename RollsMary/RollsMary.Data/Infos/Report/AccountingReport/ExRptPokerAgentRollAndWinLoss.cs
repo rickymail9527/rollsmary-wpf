@@ -1,5 +1,6 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.DataContext.StaticSysContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -12,8 +13,8 @@ using System.Linq;
 namespace RollsMary.Data.Infos.Report {
 
     /// <summary>
-    /// 74.什支表
-    ///  Export74RptProfitAndLossReport
+    ///  Poker玩家出碼及上下數報表
+    ///  ExRptPokerAgentRollAndWinLoss
     /// </summary>
     public class ExRptPokerAgentRollAndWinLoss : BaseExcelReport, IExcelReport {
 
@@ -24,7 +25,7 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
             try {
-
+                string _stringFormat_Dec3 = "#,##0.00;[Red](#,##0.000)";
                 Color _WinLossAmtColor = Color.FromArgb(255, 0, 0);
                 Color _backgroundColor = Color.FromArgb(255, 255, 255);
                 Color _borderColor = Color.FromArgb(91, 155, 213);
@@ -38,7 +39,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                 ReportInfo _info = new ReportInfo();
-
+                GetCompanyResult companyResult = _info.GetCompany(pCompNo);
                 PokerAgentRollAndWinLossLst = _info.GetRptPokerAgentRollAndWinLoss(pAgentCodeIn, pFDate ?? DateTime.Now, pTDate, pCompNo, pCageCodeIn, pCurrCode);
 
                 decimal AmountTotal = 0;
@@ -51,21 +52,21 @@ namespace RollsMary.Data.Infos.Report {
                 int _startRow = 2;
 
 
-                ExcelWorksheet _ws = __excel.Worksheets.AddCopy("玩家出碼及上下數報表", _tempWS);
+                ExcelWorksheet _ws = __excel.Worksheets.AddCopy("Poker 玩家出碼及上下數報表", _tempWS);
                 __excel.Worksheets[0].Delete();
 
 
                 if (String.IsNullOrEmpty(pAgentCodeIn)) {
-                    _ws.Cells["C" + _startRow].Value = "全部";
+                    _ws.Cells["C" + _startRow].Value = Lang.txtAll;
                 } else {
                     GetRptAgentResult Agentinfo = _info.GetAgentByCodeIn(pAgentCodeIn).FirstOrDefault();
                     _ws.Cells["C" + _startRow].Value = Agentinfo.wAgentCode_Display;
                 }
                 _ws.Cells["F" + _startRow].Value = pCurrCode;
-                _ws.Cells["H" + _startRow].Value = __compMainName;
+                _ws.Cells["H" + _startRow].Value = companyResult.wCName;
                 _startRow++;
 
-                _ws.Cells["C" + _startRow].Value = "由" + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)) + " 至 " + ((pTDate == null) ? "" : pTDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY));
+                _ws.Cells["C" + _startRow].Value = Lang.txtFr + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)) + " " + Lang.txtTo + " " + ((pTDate == null) ? "" : pTDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY));
                 _ws.Cells["H" + _startRow].Value = DateTime.Now.ToString(ConstantString.STR_DATEMINUTE);
 
                 _startRow++;
@@ -93,11 +94,9 @@ namespace RollsMary.Data.Infos.Report {
 
                             if (PokerAgentRollAndWinLossItem.WinLossAmt < 0) {
                                 _ws.Cells["H" + _startRow].Style.Font.Color = _WinLossAmtColor;
-                                _ws.Cells["H" + _startRow].Value = "(" + ((PokerAgentRollAndWinLossItem.WinLossAmt * -1 ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR) + ")";
-                                //    FormatFreeStyle(_ws, "H", _startRow - 1, _backgroundColor, _borderColor, _WinLossAmtColor, 220, HorizontalAlignmentStyle.Left, false, "", false, 7, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
 
+                                _ws.Cells["H" + _startRow].Value = ((PokerAgentRollAndWinLossItem.WinLossAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
 
-                                //    FormatFreeStyle(_ws, "H", _startRow - 1, _backgroundColor, _borderColor, _WinLossAmtColor, 220);
                             } else {
                                 _ws.Cells["H" + _startRow].Value = ((PokerAgentRollAndWinLossItem.WinLossAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                             }
@@ -115,18 +114,18 @@ namespace RollsMary.Data.Infos.Report {
                 _startRow++;
                 _startRow++;
 
-                _ws.Cells["E" + _startRow].Value = __compMainName + Lang.wTotal + ":";
+                _ws.Cells["E" + _startRow].Value = companyResult.wCName + Lang.wTotal + ":";
                 _ws.Cells["F" + _startRow].Value = AmountTotal;
                 _ws.Cells["G" + _startRow].Value = ChipAmtTotal;
                 _ws.Cells["H" + _startRow].Value = WinLossAmtTotal;
                 if (WinLossAmtTotal < 0) {
-                    _ws.Cells["H" + _startRow].Value = "(" + ((WinLossAmtTotal * -1) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR) + ")";
+                    _ws.Cells["H" + _startRow].Value = (WinLossAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                     _ws.Cells["H" + _startRow].Style.Font.Color = _WinLossAmtColor;
                     //  FormatFreeStyle(_ws, "H", _startRow - 1, _backgroundColor, _borderColor, _WinLossAmtColor, 220, HorizontalAlignmentStyle.Left, false, "", false, 7, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
 
                     //    FormatFreeStyle(_ws, , _startRow - 1, _backgroundColor, _borderColor, _WinLossAmtColor, 220);
                 } else {
-                    _ws.Cells["H" + _startRow].Value = WinLossAmtTotal;
+                    _ws.Cells["H" + _startRow].Value = (WinLossAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                 }
 
 

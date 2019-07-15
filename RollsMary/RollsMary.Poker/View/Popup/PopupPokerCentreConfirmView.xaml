@@ -15,14 +15,14 @@
         <Border BorderThickness="2">
             <StackPanel Orientation="Vertical">
                 <StackPanel
-                    Margin="5,5,5,5"
+                    Margin="5,5,25,5"
                     DataContext="{Binding PokerCentreConfirmModel}"
                     Orientation="Vertical">
                     <Grid>
                         <Grid.ColumnDefinitions>
 
                             <ColumnDefinition Width="240" />
-                            <ColumnDefinition Width="400" />
+                            <ColumnDefinition MinWidth="500" MaxWidth="700" />
                         </Grid.ColumnDefinitions>
 
                         <Grid.RowDefinitions>
@@ -47,7 +47,7 @@
                             <TextBlock
                                 FontSize="40"
                                 Style="{StaticResource FooterStyle}"
-                                Text="{x:Static lang:Lang.wCName}" />
+                                Text="{x:Static lang:Lang.wAgentCode_Display}" />
                         </StackPanel>
                         <StackPanel
                             Grid.Row="1"
@@ -57,12 +57,44 @@
                             <TextBlock
                                 FontSize="40"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding wCName}" />
+                                Text="{Binding wAgentCodeIn_Display}" />
                         </StackPanel>
                         <StackPanel
                             Grid.Row="2"
                             Grid.Column="0"
                             HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="40"
+                                Style="{StaticResource FooterStyle}"
+                                Text="{x:Static lang:Lang.wCName}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="70,0,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="40"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding wCName}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="40"
+                                Style="{StaticResource FooterStyle}"
+                                Text="{x:Static lang:Lang.txtPokerActualAmt}" />
+                        </StackPanel>
+
+                        <!--  <StackPanel
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Margin="70,0,0,0"
+                            HorizontalAlignment="left"
                             Orientation="Horizontal">
                             <TextBlock FontSize="80" Text="{Binding wCurrCode}">
                                 <TextBlock.Style>
@@ -78,12 +110,31 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
-                        </StackPanel>
+                        </StackPanel>-->
                         <StackPanel
-                            Grid.Row="2"
+                            Grid.Row="3"
                             Grid.Column="1"
-                            HorizontalAlignment="Center"
+                            Margin="70,0,0,0"
+                            HorizontalAlignment="Left"
                             Orientation="Horizontal">
+                            <TextBlock
+                                Width="170"
+                                FontSize="80"
+                                Text="{Binding wCurrCode}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="False">
+                                                <Setter Property="Foreground" Value="Red" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
+                                                <Setter Property="Foreground" Value="Blue" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
                             <TextBlock
                                 MinWidth="120"
                                 FontSize="80"
@@ -154,4 +205,3 @@
         </Border>
     </Grid>
 </local:BaseCore>
-

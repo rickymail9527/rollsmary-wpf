@@ -170,6 +170,7 @@ AS
                 IF @sUseAllotmentDailyCount > 0
                 BEGIN
                     SET @pErrMsg = dbo.fnGetErrorMsg('3001','zh-TW');
+                    SET @pErrCode = 3001; -- 该房额已被使用，不能做更新或者中止操作，屬於正常操作，unit test不應該當作Fail
                     THROW 50001, @pErrMsg, 1;
                 END;
             END;
