@@ -2201,10 +2201,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
 
                                         Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
-                                        _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+                                        _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction_Internal(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
 
-                                        _rtn.wMsgNo = __errNo ?? 0;
-                                        _rtn.wMsg = __errMsg;
                                         break;
                                     case "SUN":
 
@@ -2223,9 +2221,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         _Sunpostrt.Tel = _OtherrequestQueryData.tel;
 
                                         _IVRInfo.SetIVRAction(_Sunpostrt);
-
-                                        _rtn.wMsgNo = __errNo ?? 0;
-                                        _rtn.wMsg = __errMsg;
 
                                         break;
                                     default:
