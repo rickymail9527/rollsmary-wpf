@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="POKERDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="POKERDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.POKER.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.POKER_GetAgentProfile" Method="POKER_GetAgentProfile">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -155,23 +155,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetPokerAgentLeaveResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.POKER_AgentLogin" Method="POKER_AgentLogin">
-    <Parameter Name="pAreaCode" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pPhoneNo" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pPassword" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="POKER_AgentLoginResult">
-      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="AgentType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AuthAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.SetPokerInsTranDtl" Method="SetPokerInsTranDtl">
@@ -584,6 +567,24 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetPokerRollingCardResult">
       <Column Name="RollTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.POKER_AgentLogin" Method="POKER_AgentLogin">
+    <Parameter Name="pAreaCode" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pPhoneNo" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pPassword" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="POKER_AgentLoginResult">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AgentType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AuthAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
