@@ -1376,7 +1376,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                             __PokerTranAgent.EndDT = pRt.EndDT;
                             //  __PokerTranAgent.RecStage = pRt.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
-                            __PokerTranAgent.RecStage = "ACTIVE";
+                            __PokerTranAgent.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
                             __PokerTranAgent.PokerTranAgentRollStatus = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent")) == "TERM" ? "T" : "A";
                             __PokerTranAgent.ChipAmt = pRt.ChipAmt;
                             __PokerTranAgent.TableChipAmt = pRt.TableChipAmt;
