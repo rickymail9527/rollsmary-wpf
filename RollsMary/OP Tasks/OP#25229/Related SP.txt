@@ -1,0 +1,18 @@
+1.[RollsMary].[spq].[GetRptRollingSum]
+2.[RollsMary].[spq].[GetRollEnq]
+3.[RollsMary].[spq].[GetRollEnq_Grp]
+4.[RollsMary].[spq].[GetRptMarker]
+
+5.Insert data to table dbo.mParam:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'ROLLING1RPT' AND wLabelName = 'txtSheetBySettleCurrency')
+BEGIN
+ INSERT dbo.mParam (wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)  
+ VALUES ( 'ROLLING1RPT','pSheetBySettleCurrency={0}','txtSheetBySettleCurrency','CHECKBOX','',NULL,NULL,NULL,'N',N'以結算貨幣分sheet顯示','N',12)
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RMARKERRPT' AND wLabelName = 'txtSheetBySettleCurrency')
+BEGIN
+ INSERT dbo.mParam (wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)  
+ VALUES ( 'RMARKERRPT','pSheetBySettleCurrency={0}','txtSheetBySettleCurrency','CHECKBOX','',NULL,NULL,NULL,'N',N'以結算貨幣分sheet顯示','N',3)
+END
