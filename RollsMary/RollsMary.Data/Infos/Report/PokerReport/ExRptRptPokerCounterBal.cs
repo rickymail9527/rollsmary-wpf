@@ -68,26 +68,26 @@ namespace RollsMary.Data.Infos.Report {
                 _startRow++;
 
                 _ws.Cells["A" + _startRow].Value = Lang.txtPokerShift + ": " + pShift;
-                _ws.Cells["E" + _startRow].Value = __localDateTimeNow;
+                _ws.Cells["E" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd hh:mm");
                 _startRow++;
-                _ws.Cells["A" + _startRow].Value = Lang.txtDateTitle + ": " + ((DateTime)pShiftDate).ToShortDateString();
-                _startRow++;
-                _startRow++;
+                _ws.Cells["A" + _startRow].Value = Lang.txtDateTitle + ": " + ((DateTime)pShiftDate).ToString("yyyy-MM-dd");
                 _startRow++;
                 _startRow++;
-                _ws.Cells["B" + _startRow].Value = ((__rNNChip_BF) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
-                _ws.Cells["D" + _startRow].Value = ((__rMthBuyChipTot) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
                 _startRow++;
-                _ws.Cells["B" + _startRow].Value = ((__rNNChipMth_BF) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
-                _ws.Cells["D" + _startRow].Value = ((__rMthRollingTot) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
                 _startRow++;
-                _ws.Cells["B" + _startRow].Value = ((__rNNChip_Buy) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
-                _ws.Cells["D" + _startRow].Value = ((__rRollingDaily) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
+                _ws.Cells["B" + _startRow].Value = ((__rNNChip_BF) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["D" + _startRow].Value = ((__rMthBuyChipTot) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                 _startRow++;
-                _ws.Cells["B" + _startRow].Value = ((__rNNChip_Cur) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
-                _ws.Cells["D" + _startRow].Value = ((__rRollingDaily) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
+                _ws.Cells["B" + _startRow].Value = ((__rNNChipMth_BF) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["D" + _startRow].Value = ((__rMthRollingTot) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                 _startRow++;
-                _ws.Cells["B" + _startRow].Value = ((__rRollingBalAmt) ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
+                _ws.Cells["B" + _startRow].Value = ((__rNNChip_Buy) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["D" + _startRow].Value = ((__rRollingDaily) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _startRow++;
+                _ws.Cells["B" + _startRow].Value = ((__rNNChip_Cur) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["D" + _startRow].Value = ((__rRollingDaily) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _startRow++;
+                _ws.Cells["B" + _startRow].Value = ((__rRollingBalAmt) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
 
 
 
@@ -101,9 +101,9 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (DataContext.SUNERP.ReportContext.GetRptPokerAgentRollInfoResult item in PokerAgentRollInfoLst) {
                         _ws.Cells["A" + _startRow].Value = item.rAgentCode_Display;
                         _ws.Cells["B" + _startRow].Value = item.rAgentCode_Display;
-                        _ws.Cells["C" + _startRow].Value = ((DateTime)(item.LastRollTime)).ToLongTimeString();
+                        _ws.Cells["C" + _startRow].Value = ((DateTime)(item.LastRollTime)).ToString("yyyy-MM-dd hh:mm:ss");
                         _ws.Cells["D" + _startRow].Value = item.CName;
-                        _ws.Cells["E" + _startRow].Value = ((item.SumRollTot / 10000 ?? 0)).ToString(ConstantString.STR_AMT_FORMAT);
+                        _ws.Cells["E" + _startRow].Value = ((item.SumRollTot / 10000 ?? 0)).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                         _startRow++;
                     }
                 } else {
