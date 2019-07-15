@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace RollsMary.Agent.Model {
+﻿namespace RollsMary.Agent.Model {
     class SMSTelNoModel {
 
         private string __wTelSMS = "";
@@ -41,6 +35,11 @@ namespace RollsMary.Agent.Model {
         public string wTelSMS_EXPENSE {
             get { return __wTelSMS_EXPENSE; }
             set { __wTelSMS_EXPENSE = value; }
+        }
+        private string __wTelSMS_BOOKING = "";
+        public string wTelSMS_BOOKING {
+            get { return __wTelSMS_BOOKING; }
+            set { __wTelSMS_BOOKING = value; }
         }
         private string __wTelSMS_TELEBET = "";
         public string wTelSMS_TELEBET {

@@ -54,11 +54,10 @@ AS
                 CAST('N' AS CHAR(1)) AS RecordState
         INTO    #sDataSet_GetStockSalesItemLstByItem
         FROM    dbo.eStockInventory si
-                LEFT JOIN dbo.ePurchase p ON p.RowID = si.wPurchaseRid
-                LEFT JOIN dbo.ePurchaseDtl dtl ON p.RowID=dtl.wPurchaseRid AND si.wItemRid=dtl.wItemRid
+                LEFT JOIN dbo.ePurchase p ON p.RowID = si.wPurchaseRid AND si.wStatus ='A'
+                LEFT JOIN dbo.ePurchaseDtl dtl ON p.RowID=dtl.wPurchaseRid AND si.wItemRid=dtl.wItemRid AND dtl.wStatus = 'A'
         WHERE   si.wWarehouseRid = @pWarehouseRid
                 AND si.wItemRid = @pItemRid
-                AND si.wStatus ='A'
                 AND ( p.wAgentCodeIn = @pAgentCodeIn		-- 只有客人預訂 / 一般銷售, 但採購Stock數是分開, 即街客不可拿取客人預訂D貨
                 --      OR @pAgentCodeIn = ''
                       );

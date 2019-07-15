@@ -187,7 +187,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             } else if (_roomResponse.RowId <= 0 && _roomResponse.CheckInDate < DateTime.Today) {
                 ShowMessage(DialogType.Caution, Lang.txtCheckInDateLessThanTodayError);
                 return false;
-            } else if (_roomResponse.RowId > 0 && (_roomResponse.OldResponseStatus == "NEW" || _roomResponse.OldResponseStatus == "P")  && _roomResponse.CheckInDate < DateTime.Today) {
+            } else if (_roomResponse.RowId > 0 && (_roomResponse.OldResponseStatus == "NEW" || _roomResponse.OldResponseStatus == "P") && _roomResponse.CheckInDate < DateTime.Today) {
                 if (MessageBox.Show(Lang.txtCheckInDateLessThanTodayTips, string.Empty, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                     return false;
                 }
@@ -383,25 +383,29 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void CreateBookingHotel(RoomResponseModel roomResponse) {
-            var result = new GetHotelBookingRequestResult {
-                wHotelRid = roomResponse.HotelRid?.ToString(),
-                wNumberOfRoom = roomResponse.TotalRoomQty,
-                wStartDate = roomResponse.CheckInDate.Value,
-                wEndDate = roomResponse.CheckOutDate.Value,
-                wDayOfStay = roomResponse.DateOffset,
-                wRegionCode = roomResponse.RegionCd,
-                wAgentCodeIn = this.AgentCodeIn,
-                wDebitAgentCodeIn = this.AgentCodeIn,
-                wDebitCounterRid = LoginInfo.wServiceCounterRid,
-                wReqCounterRid = LoginInfo.wServiceCounterRid,
-                wReqDepartment = DeptRoomStaffLst.GetUsrDept(this.ApplyStaffRid.GetValueOrDefault()),
-                wReqUserRid = this.ApplyStaffRid
-            };
+            if (this.RequestNo.StartsWith("T")) {
+                roomResponse.ShowSunTripBookingHotelView = true;
+            } else {
+                var result = new GetHotelBookingRequestResult {
+                    wHotelRid = roomResponse.HotelRid?.ToString(),
+                    wNumberOfRoom = roomResponse.TotalRoomQty,
+                    wStartDate = roomResponse.CheckInDate.Value,
+                    wEndDate = roomResponse.CheckOutDate.Value,
+                    wDayOfStay = roomResponse.DateOffset,
+                    wRegionCode = roomResponse.RegionCd,
+                    wAgentCodeIn = this.AgentCodeIn,
+                    wDebitAgentCodeIn = this.AgentCodeIn,
+                    wDebitCounterRid = LoginInfo.wServiceCounterRid,
+                    wReqCounterRid = LoginInfo.wServiceCounterRid,
+                    wReqDepartment = DeptRoomStaffLst.GetUsrDept(this.ApplyStaffRid.GetValueOrDefault()),
+                    wReqUserRid = this.ApplyStaffRid
+                };
 
-            ModelBase _param = new ModelBase() { bRowID = roomResponse.RowId, bData = result, bActionType = ActionType.INSERT, bPageActionType = "DeptRequestRoom", bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
-            CreatePopup(typeof(HotelBookingDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
+                ModelBase _param = new ModelBase() { bRowID = roomResponse.RowId, bData = result, bActionType = ActionType.INSERT, bPageActionType = "DeptRequestRoom", bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
+                CreatePopup(typeof(HotelBookingDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-            this.LoadDeptResponseRoom();
+                this.LoadDeptResponseRoom();
+            }
         }
 
         public void OpenBookingHotel(RoomResponseModel roomResponse) {

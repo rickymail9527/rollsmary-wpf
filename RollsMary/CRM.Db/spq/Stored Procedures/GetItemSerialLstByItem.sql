@@ -34,11 +34,11 @@ AS
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
                                 'N' AS RecordState
-                       FROM     dbo.mItemSerial is_t
-                                INNER JOIN dbo.ePurchase p ON p.RowID = is_t.wPurchaseRid
-                                LEFT JOIN dbo.mItem i ON i.RowID = is_t.wItemRid
-                                LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = is_t.wCrtBy
-                                LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = is_t.wUpdBy
+                       FROM     dbo.mItemSerial is_t WITH(NOLOCK)
+                                INNER JOIN dbo.ePurchase p WITH(NOLOCK) ON p.RowID = is_t.wPurchaseRid
+                                LEFT JOIN dbo.mItem i WITH(NOLOCK) ON i.RowID = is_t.wItemRid
+                                LEFT JOIN RollsMary.dbo.mUsr u_c WITH(NOLOCK) ON u_c.RowID = is_t.wCrtBy
+                                LEFT JOIN RollsMary.dbo.mUsr u_u WITH(NOLOCK) ON u_u.RowID = is_t.wUpdBy
                        WHERE    i.RowID = @pItemRid
                                 AND ( is_t.wPurchaseRid = @pPurchaseRid
                                       OR @pPurchaseRid = 0

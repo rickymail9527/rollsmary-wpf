@@ -32,8 +32,17 @@
     [wUpdDt]             DATETIME2 (7)   NOT NULL,
     [wUpdBy]             BIGINT          NOT NULL,
     [wStatus]            CHAR (1)        NOT NULL,
+    [wMonExtraBedPrice]  NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wTueExtraBedPrice]  NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wWedExtraBedPrice]  NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wThuExtraBedPrice]  NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wFriExtraBedPrice]  NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wSatExtraBedPrice]  NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wSunExtraBedPrice]  NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eHotelRoomPricing] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

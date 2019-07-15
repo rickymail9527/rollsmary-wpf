@@ -9,13 +9,13 @@ import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 
 export default class Change_FIVR_OTP extends Component {
   componentDidUpdate(prevProps, prevState) {
-    if (
-      this.props.verifyResult.processState === 2 &&
-      this.props.verifyResult.response.wSuccess
-    ) {
-      // this.props.history.push(this.props.successurl);
-      this.props.showAlert("", strings.success);
-    }
+    // if (
+    //   this.props.verifyResult.processState === 2 &&
+    //   this.props.verifyResult.response.wSuccess
+    // ) {
+    //   this.props.history.push(this.props.successurl);
+    //   // this.props.showAlert("", strings.success);
+    // }
 
     if (
       prevProps.verifyResult !== this.props.verifyResult &&
@@ -42,7 +42,7 @@ export default class Change_FIVR_OTP extends Component {
       case "a":
         // new PW
         // remove trailing colon(:) for this case
-        return (strings.simple_subtitle + strings.NewPW).slice(0, -1);
+        return (strings.pleaseinput + strings.NewPW).slice(0, -1);
       case "b":
         return strings.InsertPWAgian;
       case "c":
@@ -101,7 +101,7 @@ export default class Change_FIVR_OTP extends Component {
               name="ivrpwd"
               onFocus={this.handleFocus}
               onChange={this.props.fieldChange}
-              placeholder={strings.oldpw}
+              placeholder={strings.pleaseinput + strings.oldpw}
               type="password"
               maxLength="10"
               minLength="6"

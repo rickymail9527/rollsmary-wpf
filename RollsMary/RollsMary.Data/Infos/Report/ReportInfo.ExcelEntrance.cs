@@ -1531,9 +1531,27 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region 玩家出碼及上下數報表
+                #region Poker 玩家出碼及上下數報表
                 case "POKERAGENTROLLANDWINLOSSRPT":
                     _rpt = new ExRptPokerAgentRollAndWinLoss(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 上下數月結總表
+                case "POKERMTHWINLOSSRPT":
+                    _rpt = new ExRptPokerMthWinLoss(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 出碼總數表
+                case "POKERAGENTTOTALROLLING":
+                    _rpt = new ExRptRptPokerTotalRolling(__valCollect);
+                    break;
+                #endregion
+
+                #region 
+                case "POKERCOUNTERBAL":
+                    _rpt = new ExRptRptPokerCounterBal(__valCollect);
                     break;
                 #endregion
 

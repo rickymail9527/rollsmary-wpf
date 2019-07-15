@@ -68,7 +68,8 @@ AS
             wCrtDt                datetime2(7)        NULL,
             wUpdBy                bigint              NULL,
             wUpdDt                datetime2(7)        NULL,
-            RecordState			  VARCHAR(1)		  NULL
+            RecordState			  VARCHAR(1)		  NULL,
+            wExchangeFxRate       numeric(12,6)       NULL DEFAULT((0))
         );
         
         --SELECT * FROM @tbl;
@@ -102,7 +103,8 @@ AS
             wCrtDt,
             wUpdBy,
             wUpdDt,
-            RecordState
+            RecordState,
+            wExchangeFxRate
         )
         (SELECT
             wRowNum = ROW_NUMBER() OVER ( ORDER BY b.value('@wUpdDt[1]', 'datetime2(7)')),
@@ -133,7 +135,8 @@ AS
             b.value('@wCrtDt[1]', 'datetime2(7)') AS wCrtDt,
             b.value('@wUpdBy[1]', 'bigint') AS wUpdBy,
             b.value('@wUpdDt[1]', 'datetime2(7)') AS wUpdDt,
-            b.value('@RecordState[1]', 'varchar(1)') AS RecordState
+            b.value('@RecordState[1]', 'varchar(1)') AS RecordState,
+            b.value('@wExchangeFxRate[1]', 'numeric(12,6)') AS wExchangeFxRate
             FROM @pXML.nodes('/DataSet/Record') a(b));
 
         BEGIN TRY
@@ -146,11 +149,11 @@ AS
                         FROM    @tbl
                         WHERE   RecordState = 'I' )
                 BEGIN
-
+                    
                     SET @sGuid = RollsMary.dbo.fnGetGuid(@pMainCompNo, 'CTC');
 
                     EXEC RollsMary.spa.SetTransferCentre @pXMLTransferCentre, @sTryRun,
-                        '', 'Y', @sGuid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                        '', 'N', @sGuid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
                     IF @pErrCode != 0
                         BEGIN
@@ -179,19 +182,20 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo,
-                                        @sThisTableName,
-                                        @pCashTransferRid OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @pCashTransferRid OUTPUT;
 
-                                    SET @refNo = 'TI'
-                                        + FORMAT(NEXT VALUE FOR[dbo].[seqeCashTransferRefNo],
-                                                 '000000');
+                                    SET @refNo = (SELECT TOP(1) wRefNo FROM @tbl WHERE wRowNum = @sRuningIndex);
+
+                                    IF NULLIF(@refNo, '') IS NULL
+                                        SET @refNo = 'TI' + FORMAT(NEXT VALUE FOR[dbo].[seqeCashTransferRefNo], '000000');
+                                    
+                                    IF EXISTS (SELECT 1 FROM dbo.eCashTransfer WHERE wRefNo = @refNo)
+                                        THROW 50001, N'存卡轉賬單號已存在!', 1;
 
                                     UPDATE  @tbl
                                     SET     RowID = @pCashTransferRid ,
-                                            wRefNo = @refNo ,
-                                            wTransferGUID = @sGuid,
-                                            wRemark=CASE WHEN ISNULL(wRemark,'') <> '' THEN wRemark+'，'+@refNo ELSE @refNo END
+                                            wRefNo = @refNo,
+                                            wTransferGUID = @sGuid
                                     WHERE   wRowNum = @sRuningIndex;
                                 END;
 
@@ -226,7 +230,8 @@ AS
                               wCrtBy ,
                               wCrtDt ,
                               wUpdBy ,
-                              wUpdDt
+                              wUpdDt ,
+                              wExchangeFxRate
                             )
                             SELECT  s.RowID ,
                                     s.wRefNo ,
@@ -254,7 +259,8 @@ AS
                                     s.wUpdBy ,
                                     @sNow ,
                                     s.wUpdBy ,
-                                    @sNow
+                                    @sNow ,
+                                    wExchangeFxRate
                             FROM    @tbl s
                             WHERE   RecordState = 'I';
                 END;
@@ -305,11 +311,15 @@ AS
                     --EXEC RollsMary.spa.SetTransferCentreRollBack @pMainCompNo,
                     --    @pMainCageCodeIn, @pMainCounter, @pType, @pRemark,
                     --    @sGuid, 'Y', 'Y', @sUpdBy, @pAuthBy, @pNonceToken, '',
-                    --    @pErrCode, @pErrMsg;				   						
+                    --    @pErrCode, @pErrMsg;	
+                    
+                    SELECT   @sGuid = ect.wTransferGUID  
+                    FROM    [dbo].[eCashTransfer] AS ect
+                            INNER JOIN @tbl tmp ON ect.RowID = tmp.RowID;		   						
 
                     EXEC RollsMary.spa.SetTransferCentreRollBack @pMainCompNo,
                         @pMainCageCodeIn, @pMainCounter, @pType, @pRemark,
-                        @sGuid, 'N', @sTryRun, @sUpdBy, @pAuthBy, @pNonceToken, '',
+                        @sGuid, @sTryRun, 'Y', @sUpdBy, @pAuthBy, @pNonceToken, '',
                         @pErrCode, @pErrMsg;	
 
                     IF @pErrCode != 0
@@ -388,7 +398,7 @@ AS
             -- Return RowID affected
             IF @pReturnResultSet = 'Y'
                 BEGIN
-                    SELECT  RowID
+                    SELECT  RowID, wTransferGUID
                     FROM    @tbl;
                 END;
         END TRY

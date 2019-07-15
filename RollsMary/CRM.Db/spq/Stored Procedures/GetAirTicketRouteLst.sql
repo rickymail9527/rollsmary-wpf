@@ -33,7 +33,8 @@ AS
                 ABK.[wUpdDt] ,
                 ABK.[wUpdBy],
 				ABK.[wIsWaiting],
-				ABK.[wExpiryDt]
+				ABK.[wExpiryDt],
+                ABK.[wIsDestination]
         FROM    ( SELECT    *
                   FROM      [dbo].[eAirTicketRouteDtl]
                   WHERE     wType = 'AIRTICKET'
@@ -79,7 +80,8 @@ AS
                 AIR.[wUpdDt] ,
                 AIR.[wUpdBy],
 				AIR.[wIsWaiting],
-				AIR.[wExpiryDt]
+				AIR.[wExpiryDt],
+                AIR.[wIsDestination]
         FROM    ( SELECT    *
                   FROM      [dbo].[eAirTicketRouteDtl]
                   WHERE     wType = 'PASSENGER'

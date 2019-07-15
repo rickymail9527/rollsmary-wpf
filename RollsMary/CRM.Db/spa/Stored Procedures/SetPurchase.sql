@@ -88,8 +88,16 @@ AS /*
          wNoticeRecord NVARCHAR(300),
          wStoreLocation NVARCHAR(300),
          wMaturityDate DATETIME2,
-         wGuestCodeIn VARCHAR(14)
-         );        
+         wGuestCodeIn VARCHAR(14),
+         wReceiptDate DATETIME2,
+         wNotifier NVARCHAR(50),
+         wTelephone  VARCHAR(100),
+         wServiceCounterRid BIGINT,
+         wPurchaseCounterRid BIGINT
+         );
+         
+         UPDATE #sDataSet_SetPurchase SET wNotifier = ISNULL(wNotifier, ''), wTelephone = ISNULL(wTelephone, ''), wServiceCounterRid = ISNULL(wServiceCounterRid, 0);
+                 
         BEGIN TRY	        
 			-- check next step valid or not
             IF ( SELECT COUNT(*)
@@ -117,7 +125,7 @@ AS /*
                              FROM   #sDataSet_SetPurchase
                            )
                 BEGIN			                    
-                    SET @pErrMsg=dbo.fnGetErrorMsg('2002','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('1001','zh-TW');
                     THROW 70002, @pErrMsg, 1;
                 END;
 
@@ -220,7 +228,11 @@ AS /*
                               wNoticeRecord,
                               wStoreLocation,
                               wMaturityDate,
-                              wGuestCodeIn
+                              wGuestCodeIn,
+                              wNotifier,
+                              wTelephone,
+                              wServiceCounterRid,
+                              wPurchaseCounterRid
                             )
                             SELECT  RowID ,
                                     wLotNo ,
@@ -245,7 +257,11 @@ AS /*
                                     wNoticeRecord,
                                     wStoreLocation,
                                     wMaturityDate,
-                                    wGuestCodeIn
+                                    wGuestCodeIn,
+                                    wNotifier,
+                                    wTelephone,
+                                    wServiceCounterRid,
+                                    wPurchaseCounterRid
                             FROM    #sDataSet_SetPurchase
                             WHERE   RecordState = 'I';
                 END;
@@ -275,7 +291,12 @@ AS /*
                             wNoticeRecord=tmp.wNoticeRecord,
                             wStoreLocation=tmp.wStoreLocation,
                             wMaturityDate=tmp.wMaturityDate,
-                            wGuestCodeIn =tmp.wGuestCodeIn
+                            wTelephone=tmp.wTelephone,
+                            wNotifier=tmp.wNotifier,
+                            wGuestCodeIn =tmp.wGuestCodeIn,
+                            wReceiptDate =tmp.wReceiptDate,
+                            wServiceCounterRid = tmp.wServiceCounterRid,
+                            wPurchaseCounterRid = tmp.wPurchaseCounterRid
                     FROM    [dbo].[ePurchase] p_t
                             INNER JOIN #sDataSet_SetPurchase tmp ON p_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';
@@ -325,6 +346,16 @@ AS /*
                             INNER JOIN #sDataSet_SetPurchase tmp ON In_t.wPurchaseRid = tmp.RowID
                     WHERE   tmp.RecordState = 'D';                                                                          					
                 END;
+
+            -- 2019-04-18： OP#25483，更新同一批次的存放位置 /通知記錄 / 備註
+            ----------------------------------------------------------------------------
+            UPDATE p
+            SET wStoreLocation = tmp.wStoreLocation,
+                wNoticeRecord = tmp.wNoticeRecord,
+                wRemarks = tmp.wRemarks
+            FROM dbo.ePurchase p
+            INNER JOIN #sDataSet_SetPurchase tmp ON tmp.wLotNo = p.wLotNo
+            ----------------------------------------------------------------------------
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

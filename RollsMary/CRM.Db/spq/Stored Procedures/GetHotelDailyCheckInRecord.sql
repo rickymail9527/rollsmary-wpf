@@ -93,6 +93,9 @@ AS
                 hm.wName AS wRoomType ,
                 ehci.wCost ,
                 ehci.wPrice AS wRoomPrice ,
+                ehci.wBreakfastPrice,
+                ehci.wExtraBedPrice,
+                ehci.wExtraBed,
                 ehci.wCurrCode ,
                 ehci.wDismiss ,
                 ehci.wExtent ,
@@ -113,7 +116,9 @@ AS
                 ebr.wEndtDate AS wRoomEndDate ,
                 ebr.wTotalAmount AS wTotalRoomPrice ,
                 ebr.wTotalCost AS wTotalRoomCost,
-                ebr.wUseMemberCard 
+                ebr.wUseMemberCard,
+                ebr.wBookingStatus ,
+                wAgentCodeIn = eb.wDebitAgentCodeIn
             FROM tHotelDailyCheckIn ehci
             LEFT JOIN dbo.mHotel mh ON mh.RowID = ehci.wHotelRid
             LEFT JOIN dbo.mAllotmentGroup alt ON alt.RowID = ehci.wAllotmentGroupRid

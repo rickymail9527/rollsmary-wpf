@@ -57,8 +57,12 @@
     [wUnqualifiedRid]        BIGINT          CONSTRAINT [DF_eBookingRoom_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     [wBookingRid]            BIGINT          CONSTRAINT [DF_eBookingRoom_wBookingRid] DEFAULT ((0)) NOT NULL,
     [wCheckoutRemarks]       NVARCHAR (500)  NULL,
+    [wIsSmoke]               CHAR (1)        DEFAULT ('N') NOT NULL,
+    [wIsExtraBed]            CHAR (1)        DEFAULT ('N') NOT NULL,
     CONSTRAINT [PK_eBookingRoom] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

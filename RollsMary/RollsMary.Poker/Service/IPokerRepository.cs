@@ -49,5 +49,8 @@ namespace RollsMary.Poker.Service {
         Task<GetPokerAgentRollSMSPreviewRp> GetPokerAgentRollSMSPreviewAsync(GetPokerAgentRollSMSPreviewRt pRt);
         Task<GetPokerAgentRollSendSMSResultRp> GetPokerAgentRollSendSMSResultAsync(GetPokerAgentRollSendSMSResultRt pRt);
         Task<SetPokerAgentRollRp> SetPokerAgentRollAsync(SetPokerAgentRollRt pRt);
+        Task<GetPokerSettleItemSetRp> GetPokerSettleItemSetAsync(GetPokerSettleItemSetRt pRt);
+        Task<SetPokerSettleItemSetRp> SetPokerSettleItemSetAsync(SetPokerSettleItemSetRt pRt);
+        Task<GetAgentByCodeRp> GetAgentByCodeAsync(GetAgentByCodeRt pRt);
     }
 }

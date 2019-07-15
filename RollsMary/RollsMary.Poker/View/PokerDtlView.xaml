@@ -67,23 +67,23 @@
                                 </Grid.RowDefinitions>
 
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100" />
                                     <ColumnDefinition Width="150" />
                                     <ColumnDefinition Width="200" />
                                     <ColumnDefinition Width="150" />
                                     <ColumnDefinition Width="350" />
-                                    <ColumnDefinition Width="200" />
                                 </Grid.ColumnDefinitions>
                                 <!--  活動ID  -->
                                 <StackPanel
                                     Grid.Row="0"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtActivityID}" />
 
                                 </StackPanel>
                                 <StackPanel
                                     Grid.Row="0"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
 
 
@@ -101,14 +101,14 @@
                                 <!--  比賽單號  -->
                                 <StackPanel
                                     Grid.Row="0"
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCompetitionID}" />
 
                                 </StackPanel>
                                 <StackPanel
                                     Grid.Row="0"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     IsEnabled="False"
                                     Orientation="Vertical">
 
@@ -127,7 +127,7 @@
                                 <!--  賭局類型/活動組ID  -->
                                 <StackPanel
                                     Grid.Row="1"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
 
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerGameTypeAndID}" />
@@ -135,7 +135,7 @@
                                 </StackPanel>
                                 <StackPanel
                                     Grid.Row="1"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
                                     <ComboBox
                                         x:Name="cbStandSit"
@@ -150,7 +150,7 @@
                                 <!--  賭枱  -->
                                 <StackPanel
                                     Grid.Row="1"
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
 
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtGambleTable}" />
@@ -159,7 +159,7 @@
 
                                 <StackPanel
                                     Grid.Row="1"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     Orientation="Vertical">
 
                                     <!-- <uc:UcCompanyView DataContext="{Binding UcLocationVM}" IsEnabled="False" />-->
@@ -182,14 +182,14 @@
                                 <!--  公司編號  -->
                                 <StackPanel
                                     Grid.Row="2"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtComp}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="2"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
                                     <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" IsEnabled="False" />
                                     <!--   <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PokerTranData.CompNo, Mode=TwoWay}" />-->
@@ -199,14 +199,14 @@
                                 <!--  地點  -->
                                 <StackPanel
                                     Grid.Row="2"
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLocation}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="2"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     Orientation="Vertical">
 
                                     <!-- <uc:UcCompanyView DataContext="{Binding UcLocationVM}" IsEnabled="False" />-->
@@ -225,7 +225,7 @@
                                 <!--  開局時間  -->
                                 <StackPanel
                                     Grid.Row="3"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
 
 
@@ -235,7 +235,7 @@
 
                                 <StackPanel
                                     Grid.Row="3"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
 
 
@@ -254,14 +254,14 @@
                                 <!--  結束時間  -->
                                 <StackPanel
                                     Grid.Row="3"
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerEndDT}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="3"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     Orientation="Vertical">
 
 
@@ -289,14 +289,14 @@
                                 <!--  貨幣  -->
                                 <StackPanel
                                     Grid.Row="4"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCurrCode}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="4"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
 
                                     <ComboBox
@@ -312,7 +312,7 @@
                                 <!--  本金下限(萬)  -->
                                 <StackPanel
                                     Grid.Row="4"
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMinCapital}" />
 
@@ -320,7 +320,7 @@
 
                                 <StackPanel
                                     Grid.Row="4"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     HorizontalAlignment="Left"
                                     IsEnabled="False"
                                     Orientation="Vertical">
@@ -350,7 +350,7 @@
                                 <!--  小盲  -->
                                 <StackPanel
                                     Grid.Row="5"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
 
 
@@ -359,7 +359,7 @@
 
                                 <StackPanel
                                     Grid.Row="5"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     IsEnabled="False"
                                     Orientation="Vertical">
 
@@ -389,14 +389,14 @@
                                 <!--  大盲  -->
                                 <StackPanel
                                     Grid.Row="5"
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerBigblind}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="5"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     Width="150"
                                     HorizontalAlignment="Left"
                                     Orientation="Vertical">
@@ -428,13 +428,13 @@
                                 <!--  玩家下限  -->
                                 <StackPanel
                                     Grid.Row="6"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerMinPlayer}" />
                                 </StackPanel>
                                 <StackPanel
                                     Grid.Row="6"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
                                     <TextBox Text="{Binding PokerTranData.MinPlayer, Mode=TwoWay}">
                                         <TextBox.Style>
@@ -455,14 +455,14 @@
                                 <!--  玩家上限  -->
                                 <StackPanel
                                     Grid.Row="6"
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerMaxPlayer}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="6"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     Width="150"
                                     HorizontalAlignment="Left"
                                     Orientation="Vertical">
@@ -486,14 +486,14 @@
                                 <!--  可預覽人士  -->
                                 <StackPanel
                                     Grid.Row="7"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPrivacyView}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="7"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
 
 
@@ -511,14 +511,14 @@
                                 <!--  可參與人士  -->
                                 <StackPanel
                                     Grid.Row="7"
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPrivacyJoin}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="7"
-                                    Grid.Column="3"
+                                    Grid.Column="4"
                                     Width="150"
                                     HorizontalAlignment="Left"
                                     Orientation="Vertical">
@@ -536,7 +536,7 @@
                                 <!--  狀態  -->
                                 <StackPanel
                                     Grid.Row="8"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
 
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStatus}" />
@@ -544,7 +544,7 @@
 
                                 <StackPanel
                                     Grid.Row="8"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
                                     <ComboBox
                                         DisplayMemberPath="Title"
@@ -568,14 +568,14 @@
                                 <!--  備注  -->
                                 <StackPanel
                                     Grid.Row="9"
-                                    Grid.Column="0"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRemark}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="9"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
 
                                     <TextBox
@@ -626,7 +626,7 @@
 
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="150" />
-                                    <ColumnDefinition Width="250" />
+                                    <ColumnDefinition Width="400" />
                                     <ColumnDefinition Width="150" />
                                     <ColumnDefinition Width="250" />
 
@@ -649,10 +649,7 @@
                                     <uc:UcAgentView HorizontalAlignment="Left" DataContext="{Binding UcAgentVM}" />
                                 </StackPanel>
 
-
-
-
-                                <StackPanel
+                                <!--  <StackPanel
                                     Grid.Row="1"
                                     Grid.Column="0"
                                     Orientation="Vertical">
@@ -671,15 +668,24 @@
                                         ItemsSource="{x:Static opt1:SeatTypeLst.Options}"
                                         SelectedValue="{Binding wSeatType}"
                                         SelectedValuePath="Key" />
+                                </StackPanel>-->
+                                <StackPanel
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Orientation="Vertical">
+                                    <TextBlock
+                                        HorizontalAlignment="right"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtSeat}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="1"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <sc:ListBoxEx
                                         DisplayMemberPath="Title"
                                         IsEnabled="True"
-                                        ItemsSource="{x:Static opt1:SeatNumberList.Options}"
+                                        ItemsSource="{x:Static opt:PokerSeatNumberList.Options}"
                                         SelectedValue="{Binding wSeatID}"
                                         SelectedValuePath="Key" />
                                 </StackPanel>
@@ -687,15 +693,15 @@
 
 
                                 <StackPanel
-                                    Grid.Row="3"
+                                    Grid.Row="2"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapital10k}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="3"
+                                    Grid.Row="2"
                                     Grid.Column="1"
-                                    Margin="-145,0,0,0"
+                                    Margin="-245,0,0,0"
                                     Orientation="Vertical">
                                     <TextBox
                                         Width="100"
@@ -710,15 +716,15 @@
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="3"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerPendingCapital}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="3"
                                     Grid.Column="1"
-                                    Margin="-145,0,0,0"
+                                    Margin="-245,0,0,0"
                                     Orientation="Vertical">
                                     <TextBox
                                         Width="100"
@@ -735,15 +741,15 @@
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="5"
+                                    Grid.Row="4"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtWinLoss10k}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="5"
+                                    Grid.Row="4"
                                     Grid.Column="1"
-                                    Margin="-145,0,0,0"
+                                    Margin="-245,0,0,0"
                                     Orientation="Vertical">
                                     <TextBox
                                         Width="100"
@@ -753,17 +759,13 @@
                                         IsEnabled="False"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding Path=wWinLossAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-
-
-
-
                                         <i:Interaction.Behaviors />
                                     </TextBox>
                                 </StackPanel>
 
 
                                 <StackPanel
-                                    Grid.Row="6"
+                                    Grid.Row="5"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapitalRemark}" />
@@ -782,8 +784,9 @@
                                         TextWrapping="Wrap" />
                                 </StackPanel>-->
                                 <StackPanel
-                                    Grid.Row="6"
+                                    Grid.Row="5"
                                     Grid.Column="1"
+                                    Margin="-95,0,0,0"
                                     Orientation="Vertical">
                                     <TextBox
                                         x:Name="tbCapitalRemark"
@@ -802,13 +805,12 @@
 
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="6"
+                                    Grid.Row="5"
                                     Grid.Column="2"
                                     Orientation="Vertical">
-
                                     <Button
                                         x:Name="btnCapitalRemark"
-                                        Margin="-50,0,0,0"
+                                        Margin="-250,0,0,0"
                                         Command="{Binding CapitalRemarkCommand}"
                                         Content="{x:Static lang:Lang.global_btnUpdate}"
                                         IsEnabled="{Binding AllowSave}"
@@ -825,14 +827,15 @@
                                     </Button>
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="7"
+                                    Grid.Row="6"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtLeaveRemark}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="7"
+                                    Grid.Row="6"
                                     Grid.Column="1"
+                                    Margin="-95,0,0,0"
                                     Orientation="Vertical">
                                     <TextBox
                                         x:Name="tbLeaveRemark"
@@ -848,12 +851,12 @@
                                     </TextBox>
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="7"
+                                    Grid.Row="6"
                                     Grid.Column="2"
                                     Orientation="Vertical">
                                     <Button
                                         x:Name="btnLeaveRemark"
-                                        Margin="-50,0,0,0"
+                                        Margin="-250,0,0,0"
                                         Command="{Binding LeaveRemarkCommand}"
                                         Content="{x:Static lang:Lang.global_btnUpdate}"
                                         IsEnabled="{Binding AllowSave}"
@@ -872,13 +875,13 @@
 
 
                                 <StackPanel
-                                    Grid.Row="8"
+                                    Grid.Row="7"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStatus}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="8"
+                                    Grid.Row="7"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <sc:ListBoxEx
@@ -901,45 +904,45 @@
 
 
                                 <StackPanel
-                                    Grid.Row="9"
+                                    Grid.Row="8"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStartTime}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="9"
+                                    Grid.Row="8"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding StartUcDateVM}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="10"
+                                    Grid.Row="9"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtEndTime}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="10"
+                                    Grid.Row="9"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding EndUcDateVM}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="11"
+                                    Grid.Row="10"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.typePOKERPLAYERADDCAPITAL_Core}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="11"
+                                    Grid.Row="10"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <Button
                                         Width="50"
-                                        Margin="-180,0,0,0"
+                                        Margin="-280,0,0,0"
                                         Command="{Binding Call_PokerAgentAddCapitalCommandV2}"
                                         CommandParameter="{Binding}"
                                         Content="{x:Static lang:Lang.txtAddCapital}">
@@ -955,18 +958,18 @@
                                     </Button>
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="12"
+                                    Grid.Row="11"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.typePOKERPLAYEREND_Core}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="12"
+                                    Grid.Row="11"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <Button
                                         Width="50"
-                                        Margin="-180,0,0,0"
+                                        Margin="-280,0,0,0"
                                         Command="{Binding Call_PokerEndCommandV2}"
                                         CommandParameter="{Binding}"
                                         Content="{x:Static lang:Lang.txtOutSite}">
@@ -983,18 +986,18 @@
                                     </Button>
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="13"
+                                    Grid.Row="12"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.btnSendSMS}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="13"
+                                    Grid.Row="12"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <Button
                                         Width="50"
-                                        Margin="-180,0,0,0"
+                                        Margin="-300,0,0,0"
                                         Command="{Binding Call_PokerSendSMSMessageCommand}"
                                         CommandParameter="{Binding}"
                                         IsEnabled="{Binding IsEnableSendSMSButton}"
@@ -1013,23 +1016,23 @@
                                     </Button>
                                 </StackPanel>
 
-                                <StackPanel
+                                <!--<StackPanel
                                     Grid.Row="13"
-                                    Grid.Column="0"
+                                    Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.btnSendSMS}" />
-                                </StackPanel>
+                                </StackPanel>-->
                                 <StackPanel
-                                    Grid.Row="14"
+                                    Grid.Row="13"
                                     Grid.Column="3"
                                     Orientation="Vertical">
                                     <Button
                                         Width="100"
-                                        Margin="-450,0,0,0"
+                                        Margin="-650,0,0,0"
                                         Command="{Binding SavePokerPlayerInfoCommand}"
                                         CommandParameter="{Binding}"
                                         Content="{x:Static lang:Lang.txtPokerSaveChange}"
-                                        IsEnabled="{Binding IsPlayerInfoChanged}"
+                                        IsEnabled="true"
                                         Style="{StaticResource ButtonStyle_Global}" />
                                 </StackPanel>
                             </Grid>
@@ -1043,7 +1046,7 @@
             </DockPanel>
 
             <DockPanel
-                Width="800"
+                Width="950"
                 HorizontalAlignment="Left"
                 DockPanel.Dock="Top">
 

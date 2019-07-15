@@ -97,7 +97,7 @@ AS
             END;
 
             -----------------------------------------------Checking---------------------------------------------
-            IF EXISTS (SELECT 1 FROM #sDataSet_SetComplaint WHERE NULLIF(wIntroduction, '') IS NULL)
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetComplaint WHERE wIntroduction IS NULL)
                 THROW 50001, N'簡介不能為空', 1;
             -----------------------------------------------End Checking-----------------------------------------
 
@@ -195,7 +195,7 @@ AS
                 BEGIN
                     UPDATE  d
                     SET
-                        --wTranDt = tmp.wTranDt, 
+                        wTranDt = tmp.wTranDt, 
                         -- wRefNo = tmp.wRefNo, -- 投訴編號不能修改
                         wAgentCodeIn = tmp.wAgentCodeIn, 
                         wComplainantName = tmp.wComplainantName, 
@@ -238,7 +238,18 @@ AS
                     INNER JOIN  #sDataSet_SetComplaint t ON d.RowID = t.RowID
                 END;
 
+            -- 2019-04-25：OP#28045，Write change Log
+            -----------------------------------------------------------------------------------------
+            DECLARE @pComplaintXML XML;
+            SET @pComplaintXML = (SELECT RowID FROM #sDataSet_SetComplaint FOR XML RAW('Record'), ROOT('DataSet'));
+            EXEC spa.SetComplaintChange @pComplaintXML  = @pComplaintXML,
+                                        @pSendSunPeople = 'Y',
+                                        @pErrCode       = @pErrCode OUTPUT,
+                                        @pErrMsg        = @pErrMsg OUTPUT;
+            -----------------------------------------------------------------------------------------
+
             -- 【Calendar】-->【Mary】
+            -----------------------------------------------------------------------------------------
             IF EXISTS (SELECT 1 FROM #sDataSet_SetComplaint WHERE ISNULL(RowID, 0) > 0) 
             BEGIN
                 DECLARE c_Complaint CURSOR FOR SELECT RowID FROM #sDataSet_SetComplaint WHERE ISNULL(RowID, 0) > 0;
@@ -257,6 +268,7 @@ AS
                 CLOSE c_Complaint;
                 DEALLOCATE c_Complaint;
             END;
+            -----------------------------------------------------------------------------------------
 
             IF @vBeginTranCount = 0 AND @@trancount > 0
             BEGIN

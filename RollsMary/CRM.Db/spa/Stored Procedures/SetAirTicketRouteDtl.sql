@@ -62,7 +62,8 @@ AS
 			,wUpdDt DATETIME2(7)
 			,wUpdBy BIGINT
 			,wIsWaiting CHAR(1)
-			,wExpiryDt DATETIME2(7));
+			,wExpiryDt DATETIME2(7)
+            ,wIsDestination CHAR(1));
 
         BEGIN TRY
 
@@ -90,7 +91,8 @@ AS
                   wUpdDt DATETIME2(7) ,
                   wUpdBy BIGINT,
 				  wIsWaiting CHAR(1),
-				  wExpiryDt DATETIME2(7)
+				  wExpiryDt DATETIME2(7),
+                  wIsDestination CHAR(1)
                 );
 
 	-- Try to make the transaction scope as small as possible to reduce locking
@@ -167,7 +169,8 @@ AS
                             [wUpdDt] = dbo.fnUTC8Now() ,
                             [wUpdBy] = RTS.wUpdBy,
 							[wIsWaiting]=ISNULL(RTS.wIsWaiting,DTL.wIsWaiting),
-							[wExpiryDt]=RTS.wExpiryDt
+							[wExpiryDt]=RTS.wExpiryDt,
+                            [wIsDestination] = RTS.wIsDestination
                     FROM    [dbo].[eAirTicketRouteDtl] DTL
                             INNER JOIN #DataSet_SetAirTicketRoutesFirst RTS ON DTL.RowID = RTS.RowID
                                                               AND RTS.RowID > 0;
@@ -231,7 +234,8 @@ AS
                       wUpdDt ,
                       wUpdBy,
 					  wIsWaiting,
-					  wExpiryDt
+					  wExpiryDt,
+                      wIsDestination
                     )
                     SELECT  RowID = ROW_NUMBER() OVER ( ORDER BY wTakeOffDt, wArrivalDt ) ,
                             wType ,
@@ -255,7 +259,8 @@ AS
                             wUpdDt ,
                             wUpdBy,
 							wIsWaiting,
-							wExpiryDt
+							wExpiryDt,
+                            wIsDestination
                     FROM    #DataSet_SetAirTicketRoutesFirst;
 
             IF @pBookingType != 'PASSENGER'
@@ -317,7 +322,8 @@ AS
                               [wUpdDt] ,
                               [wUpdBy],
 							  [wIsWaiting],
-							  [wExpiryDt]
+							  [wExpiryDt],
+                              [wIsDestination]
                             )
                             SELECT  [RowID] ,
                                     [wType] ,
@@ -345,7 +351,8 @@ AS
                                     dbo.fnUTC8Now() ,
                                     [wUpdBy],
 									ISNULL([wIsWaiting],'N'),
-									[wExpiryDt]
+									[wExpiryDt],
+                                    [wIsDestination]
                             FROM    #DataSet_SetAirTicketRoutes tmp;
                 END;
 

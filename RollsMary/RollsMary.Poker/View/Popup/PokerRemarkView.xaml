@@ -26,6 +26,11 @@
         </DockPanel.Resources>
 
         <StackPanel DockPanel.Dock="Top" Visibility="{Binding VisTopPanel}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{Binding Path=DataContext.TitleName, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+
             <StackPanel
                 x:Name="spLeaveAction"
                 Margin="0,5,0,0"
@@ -125,7 +130,7 @@
                     Margin="5,0,0,0"
                     MinTextValue="0"
                     Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding Amount, TargetNullValue=''}" />
+                    Text="{Binding Amount, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 <!--<TextBlock
                     Margin="5,0,0,0"
                     Style="{StaticResource LabelStyle}"
@@ -178,84 +183,100 @@
                 VerticalAlignment="Center"
                 Text="{Binding RecordCnt}" />
         </StackPanel>
-        <AdornerDecorator>
-            <sc:ListViewEx
-                MaxHeight="400"
-                VerticalAlignment="Stretch"
-                basebehav:ListViewBehavior.HideColumns="{Binding HideColumns}"
-                sc:AdornerBehaviour.Control="{StaticResource UcBusy}"
-                sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                ItemsSource="{Binding RemarkDataList}"
-                ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                ScrollViewer.VerticalScrollBarVisibility="Visible">
-                <sc:ListViewEx.View>
-                    <GridView>
-                        <GridViewColumn Width="75" Header="">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <ComboBox
-                                        DisplayMemberPath="Title"
-                                        IsEnabled="{Binding IsEnableAction}"
-                                        ItemsSource="{x:Static opt:PokerLeaveActionTypeOptLst.Options}"
-                                        SelectedValue="{Binding LeaveAction}"
-                                        SelectedValuePath="Key">
-                                        <i:Interaction.Triggers>
-                                            <i:EventTrigger EventName="SelectionChanged">
-                                                <i:InvokeCommandAction Command="{Binding DataContext.ActionChangedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
-                                            </i:EventTrigger>
-                                        </i:Interaction.Triggers>
-                                    </ComboBox>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding Amt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount}" />
-                        <!-- <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" /> -->
-                        <GridViewColumn Width="95" Header="{x:Static lang:Lang.wType}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <ComboBox
-                                        DisplayMemberPath="Title"
-                                        IsEnabled="{Binding DataContext.IsAmtTypeEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                        ItemsSource="{x:Static opt:PokerCapitalRemarkTypeLst.Options}"
-                                        SelectedValue="{Binding AmtType}"
-                                        SelectedValuePath="Key" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn Width="95" Header="{x:Static lang:Lang.wType}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <ComboBox
-                                        DisplayMemberPath="Title"
-                                        IsEnabled="{Binding DataContext.IsAmtTypeEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                        ItemsSource="{x:Static opt:PokerLeaveRemarkTypeLst.Options}"
-                                        SelectedValue="{Binding AmtType}"
-                                        SelectedValuePath="Key" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn
-                            Width="80"
-                            DisplayMemberBinding="{Binding SeqNo}"
-                            Header="{x:Static lang:Lang.global_txtOrder}" />
-                        <GridViewColumn
-                            Width="80"
-                            DisplayMemberBinding="{Binding wAmount}"
-                            Header="{x:Static lang:Lang.global_btnDel}" />
-                        <GridViewColumn>
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Button
-                                        Command="{Binding Path=DataContext.DeleteRemarkCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                        CommandParameter="{Binding}"
-                                        IsEnabled="{Binding wDate, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter={x:Null}}"
-                                        Style="{StaticResource GridDelButton}" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                    </GridView>
-                </sc:ListViewEx.View>
-            </sc:ListViewEx>
-        </AdornerDecorator>
+        <StackPanel>
+            <AdornerDecorator>
+                <sc:ListViewEx
+                    MaxHeight="400"
+                    VerticalAlignment="Stretch"
+                    basebehav:ListViewBehavior.HideColumns="{Binding HideColumns}"
+                    sc:AdornerBehaviour.Control="{StaticResource UcBusy}"
+                    sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    ItemsSource="{Binding RemarkDataList}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <sc:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Width="75" Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding IsEnableAction}"
+                                            ItemsSource="{x:Static opt:PokerLeaveActionTypeOptLst.Options}"
+                                            SelectedValue="{Binding LeaveAction}"
+                                            SelectedValuePath="Key">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="SelectionChanged">
+                                                    <i:InvokeCommandAction Command="{Binding DataContext.ActionChangedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </ComboBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding Amt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount}" />
+                            <!-- <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" /> -->
+                            <GridViewColumn Width="95" Header="{x:Static lang:Lang.wType}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding DataContext.IsAmtTypeEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            ItemsSource="{x:Static opt:PokerCapitalRemarkTypeLst.Options}"
+                                            SelectedValue="{Binding AmtType}"
+                                            SelectedValuePath="Key" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Width="95" Header="{x:Static lang:Lang.wType}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding DataContext.IsAmtTypeEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            ItemsSource="{x:Static opt:PokerLeaveRemarkTypeLst.Options}"
+                                            SelectedValue="{Binding AmtType}"
+                                            SelectedValuePath="Key" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn
+                                Width="80"
+                                DisplayMemberBinding="{Binding SeqNo}"
+                                Header="{x:Static lang:Lang.global_txtOrder}" />
+                            <GridViewColumn
+                                Width="80"
+                                DisplayMemberBinding="{Binding wAmount}"
+                                Header="{x:Static lang:Lang.global_btnDel}" />
+                            <GridViewColumn>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                            Command="{Binding Path=DataContext.DeleteRemarkCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            IsEnabled="{Binding wDate, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter={x:Null}}"
+                                            Style="{StaticResource GridDelButton}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </sc:ListViewEx.View>
+                </sc:ListViewEx>
+
+            </AdornerDecorator>
+            <StackPanel
+                Margin="5,5,5,5"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <Button Command="{Binding SubmitCommand}" Content="{x:Static lang:Lang.global_btnEnter}" />
+                <Button
+                    Margin="5,0,0,0"
+                    Command="{Binding CancelCommand}"
+                    Content="{x:Static lang:Lang.global_btnCancel}" />
+            </StackPanel>
+        </StackPanel>
+
+
     </DockPanel>
+
 </local:BaseCore>

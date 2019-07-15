@@ -552,7 +552,8 @@ AS
                                                 b.wReqAgentCodeIn AS wReqAgentCodeIn ,
                                                 GETDATE() AS wDate ,
                                                 a.wCName AS wRecipient ,
-                                                'HKD' AS wCurrCode ,
+                                                -- 'HKD' AS wCurrCode , --2018-12-14： OP#24284，送禮特批中的金額貨幣現在默認為HKD，應該跟Booking中的貨幣
+                                                tmp.wCurrCode AS wCurrCode ,
                                                 CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
                                                      ELSE ISNULL(tmp.wAmountChange, 0)
                                                 END AS wAmount ,

@@ -125,14 +125,15 @@ AS
                                 CASE WHEN @pLangCd = 'en-gb' THEN mec.wEName
                                      ELSE mec.wCName
                                 END AS wEventCodeByName ,
-                                b.wRefNo AS wParentRefNo
+                                b.wRefNo AS wParentRefNo ,
+                                wAgentCodeIn = eb.wDebitAgentCodeIn 
                        FROM     dbo.eAdditionalExpense ae
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = ae.wBookingRefRid AND ae.wStatus = 'A'
                                 LEFT JOIN dbo.eBooking b ON b.RowID = ae.wBookingRid
                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
                                 INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
                                 LEFT JOIN dbo.mExpenseType et ON et.RowID = ae.wExpenseType
-                                LEFT JOIN dbo.mExpenseSubtype est ON est.RowID = ae.wExpenseSubtype
+                                LEFT JOIN dbo.mExpenseSubtype est ON est.RowID = ae.wExpenseSubtype AND est.wExpenseTypeId = et.RowID
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ae.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ae.wCrtBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] rqusr ON rqusr.RowID = eb.wReqUserRid

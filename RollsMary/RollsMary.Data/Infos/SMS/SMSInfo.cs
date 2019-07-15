@@ -6746,11 +6746,18 @@ namespace RollsMary.Data.Infos.SMS {
 
 
                         if (_msg == "OK") {
-                            if (_smsExtraTelDataList != null && _smsExtraTelDataList.Count() > 0) {
-                                foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
-                                    _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
+                            if (_smsExtraTelDataList?.Count() > 0) {
+                                if (new[] { "SMS_CRM_INV_CUSTWINLOSS_OPEN", "SMS_CRM_INVENTORY_PURCHASE", "SMS_CRM_PURCHASE_REMINDER" }.Contains(pRt.pSMSType)) {
+                                    foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
+                                        _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
+                                    }
+                                } else {
+                                    foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_BOOKING").ToList()) {
+                                        _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
+                                    }
                                 }
                             }
+
                             int _count = 1;
                             foreach (eSMSTelDtl _telRecord in _SMSExtraTelDtl) {
                                 if (!string.IsNullOrEmpty(_bookerExtraTelStr) && _count <= _SMSExtraTelDtl.Count())

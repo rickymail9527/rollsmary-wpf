@@ -399,6 +399,13 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __showDeptRoomMsg, value); }
         }
 
+        // 顯示SunTrip Mapping酒店訂單View
+        private bool __showSunTripBookingHotelView;
+        public bool ShowSunTripBookingHotelView {
+            get { return __showSunTripBookingHotelView; }
+            set { this.SetValue(ref __showSunTripBookingHotelView, value); }
+        }
+
         #region AutoCompleteTextBox Events（當輸入的數據在集合中找不到時，自動怕得上一次輸入的數據）
         public void SelectedHotelChanged(string text) {
             if (this.SelectedHotel == null) {

@@ -220,7 +220,7 @@ AS
                 AND ( @pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn )
                 AND ( @pSupplier = 0 OR @pSupplier = pp.wHotelRid OR @pSupplier = pp.wTravelAgencyRid )
                 AND ( @pDepartureAirportRid = 0 OR @pDepartureAirportRid = dpt.wDepartureAirportRid )
-                AND ( @sTakeOffDt IS NULL OR @sTakeOffDt = dpt.wTakeOffDt )
+                AND ( @sTakeOffDt IS NULL OR @sTakeOffDt =  CAST(dpt.wTakeOffDt AS DATE) )
                 AND ( @pArrivalAirportRid = 0 OR @pArrivalAirportRid = dest.wArrivalAirportRid )
                 AND ( @sArrivalDt IS NULL OR @sArrivalDt = CAST(dest.wArrivalDt AS DATE) )
                 AND ( @pPaymentMethod IS NULL OR @pPaymentMethod = pp.wPaymentMethod )

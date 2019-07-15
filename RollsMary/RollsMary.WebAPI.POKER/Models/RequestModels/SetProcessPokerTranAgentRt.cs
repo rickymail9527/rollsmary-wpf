@@ -90,6 +90,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public decimal? ChipAmt { get; set; }
         public decimal? TableChipAmt { get; set; }
         public decimal? WinLossAmt { get; set; }
+        public decimal? ReqNoCommAmt { get; set; }
         public long? UpdBy { get; set; }
         public DateTime? UpdDT { get; set; }
     }

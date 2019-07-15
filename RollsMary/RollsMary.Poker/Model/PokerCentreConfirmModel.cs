@@ -14,6 +14,7 @@
 
         public string pTitle { get; set; }
 
+        public string wAgentCodeIn_Display { get; set; }
 
     }
 }

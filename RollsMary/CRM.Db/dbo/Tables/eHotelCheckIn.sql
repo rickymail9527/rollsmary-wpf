@@ -20,8 +20,13 @@
     [wUpdDt]             DATETIME2 (7)   NOT NULL,
     [wUpdBy]             BIGINT          NOT NULL,
     [wHotelChangeRid]    BIGINT          DEFAULT ((-1)) NOT NULL,
+    [wBreakfastPrice]    NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wExtraBedPrice]     NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wExtraBed]          CHAR (1)        DEFAULT ('N') NOT NULL,
     CONSTRAINT [PK_eHotelCheckIn] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 
@@ -69,4 +74,24 @@ CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_01]
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'關聯eHotelChange.RowId，表示與哪個更改入住日期相關', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eHotelCheckIn', @level2type = N'COLUMN', @level2name = N'wHotelChangeRid';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'額外房', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eHotelCheckIn', @level2type = N'COLUMN', @level2name = N'wExtraRoom';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'續房', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eHotelCheckIn', @level2type = N'COLUMN', @level2name = N'wExtent';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'加床費', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eHotelCheckIn', @level2type = N'COLUMN', @level2name = N'wExtraBedPrice';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'是否加床', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eHotelCheckIn', @level2type = N'COLUMN', @level2name = N'wExtraBed';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'早餐費', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eHotelCheckIn', @level2type = N'COLUMN', @level2name = N'wBreakfastPrice';
 
