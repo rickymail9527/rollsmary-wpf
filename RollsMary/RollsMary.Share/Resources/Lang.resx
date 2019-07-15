@@ -31925,4 +31925,7 @@
   <data name="msg_PokerAgentPlsSelect" xml:space="preserve">
     <value>請選擇玩家</value>
   </data>
+  <data name="typeCOMPLAINTREQUESTSUMMARY_Core" xml:space="preserve">
+    <value>投訴意見需求統計</value>
+  </data>
 </root>

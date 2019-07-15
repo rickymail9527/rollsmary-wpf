@@ -67353,6 +67353,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 投訴意見需求統計.
+        /// </summary>
+        public static string typeCOMPLAINTREQUESTSUMMARY_Core {
+            get {
+                return ResourceManager.GetString("typeCOMPLAINTREQUESTSUMMARY_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會計各館薪金記錄.
         /// </summary>
         public static string typeCOMPSALARYDTL_Core {
