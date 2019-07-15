@@ -1858,6 +1858,7 @@ namespace RollsMary.Share {
             _thisEvent.Properties["ApiName"] = pLog.ApiName;
             _thisEvent.Properties["ClientIP"] = pLog.ClientIP;
             _thisEvent.Properties["ClientRequestTime"] = pLog.ClientRequestTime;
+            _thisEvent.Properties["EndPoint"] = pLog.EndPoint;
             _thisEvent.Properties["RequestTime"] = pLog.RequestTimeUTC;
             _thisEvent.Properties["RequestBody"] = pLog.RequestBody;
             _thisEvent.Properties["ResponseStatus"] = pLog.ResponseStatus;
