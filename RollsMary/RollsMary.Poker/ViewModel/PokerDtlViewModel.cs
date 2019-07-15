@@ -1066,7 +1066,7 @@ namespace RollsMary.Poker.ViewModel {
         private void SavePokerPlayerInfo() {
 
             if ((selectedAgentRollTran != null) && (__capitalRemarkChangeList != null || __leaveRemarkChangeList != null || wSeatID != selectedAgentRollTran.SeatID)) {
-                if (__capitalRemarkChangeList.Count > 0 || __leaveRemarkChangeList.Count > 0) {
+                if (__capitalRemarkChangeList.Count > 0 || __leaveRemarkChangeList.Count > 0 || wSeatID != selectedAgentRollTran.SeatID) {
                     SetProcessPokerTranAgentRp __rp = new SetProcessPokerTranAgentRp();
                     var __AgentData = selectedAgentRollTran;
                     SetProcessPokerTranAgentRt _pRt = new SetProcessPokerTranAgentRt();
