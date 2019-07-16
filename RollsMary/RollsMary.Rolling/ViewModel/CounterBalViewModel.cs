@@ -905,11 +905,10 @@ namespace RollsMary.Rolling.ViewModel {
                                 //根據VisHiddenIsBShowType
                             }
                             //轉碼列表
-                            if (_spvm.UcList2VM.SelectedItem.Key != "POKER") {
-                                LoadRollInfoListData();
-                            }
-                            if (_spvm.UcList2VM.SelectedItem.Key == "POKER") {
+                            if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
                                 LoadPokerRollInfoListData();
+                            } else {
+                                LoadRollInfoListData();
                             }
                         }
                     } else {
@@ -1019,11 +1018,11 @@ namespace RollsMary.Rolling.ViewModel {
                 };
                 PokerRollInfoResult = new ObservableCollection<GetPokerAgentRollInfoResult>();
                 GetPokerAgentRollInfoRp _rp = await _repository.GetPokerAgentRollInfo(_rt);
-                if (_rp.wLst != null) {
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                     PokerRollInfoResult = new ObservableCollection<GetPokerAgentRollInfoResult>(_rp.wLst.OrderBy(s => s.Sort1).ThenBy(s => s.Sort2));
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
+                } //else {
+                  //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                  //}
             } finally {
                 IsCounterRollInfoV2Busy = false;
             }

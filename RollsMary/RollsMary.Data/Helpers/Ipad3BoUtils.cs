@@ -368,6 +368,50 @@ namespace RollsMary.Data.Helpers {
             }
         }
 
+        public void SC_Ipad3Bo_PostAgentPasswordAction_Internal(Ipad3Bo_PostAgentPasswordActionModel _request, ref int? pErrCode, ref string pErrMsg) {
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            pErrCode = 0;
+            pErrMsg = "";
+
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+
+            _request.wLanguage = ConvertLang(_request.wLanguage);
+            Dictionary<string, string> _dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(_request));
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode_Base("IPAD3BO_URL_SC_INTERNAL").Select(s => s.wValue).FirstOrDefault();
+                    _syncURL += "/PostAgentPasswordAction";
+
+                    _res = Utils.PostDataToRESTSimple(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+
+                    if (!_res.StartsWith("[Err]")) {
+                        IPAD3BO_ApiResponseObj _resObj = JsonConvert.DeserializeObject<IPAD3BO_ApiResponseObj>(_res);
+                        if (_resObj != null) {
+                            pErrCode = _resObj.code == 1 ? 0 : 999;
+                            pErrMsg = _resObj.message;
+                        } else {
+                            pErrCode = 999;
+                            pErrMsg = _res;
+                        }
+                    } else {
+                        pErrCode = 999;
+                        pErrMsg = ConvertErrMsg(_res, _syncURL);
+                    }
+
+                    _dc.WriteApiLog(99, "Ipad3Bo", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                }
+            } catch (System.Exception _ex) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.WriteApiLog(99, "Ipad3Bo", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", "Ipad3bo " + _ex.Message, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                }
+                throw new Exception("Cannot connect to ipad3Bo " + _syncURL);
+            }
+        }
+
         public class IPAD3BO_ApiResponseObj {
             public int code { get; set; }
             public string message { get; set; }

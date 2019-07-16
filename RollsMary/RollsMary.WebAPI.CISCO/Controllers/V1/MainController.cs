@@ -189,7 +189,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.msg = "";
 
                                 try {
-                                    Task.Run(() => SetApiAuthDone(model.guid, _dc));
+                                    Task.Run(() => SetApiAuthDone(model.guid));
                                 } catch (Exception) {
 
                                 }
@@ -504,37 +504,39 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
             pDc.SetPushData(_XML, 'I', 0, "", ref pErrCode, ref _msg, ref _rsltRID);
         }
 
-        private void SetApiAuthDone(string pGuid, CoreDataContext pDc) {
+        private void SetApiAuthDone(string pGuid) {
             try {
-                int? _setApiErrCode = 0;
-                string _setApiErrMsg = "";
-                SetApiAuthDone(pGuid, pDc, ref _setApiErrCode, ref _setApiErrMsg);
+                using (CoreDataContext _dc = new CoreDataContext(__cs)) {
+                    int? _setApiErrCode = 0;
+                    string _setApiErrMsg = "";
+                    SetApiAuthDone(pGuid, _dc, ref _setApiErrCode, ref _setApiErrMsg);
 
-                List<SC_GetRequest_ReferGuidResult> _equest = pDc.SC_GetRequest_ReferGuid(pGuid).ToList();
+                    List<SC_GetRequest_ReferGuidResult> _equest = _dc.SC_GetRequest_ReferGuid(pGuid).ToList();
 
-                if (_equest.Count() > 0) {
-                    SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_equest.First().wQueryStr);
+                    if (_equest.Count() > 0) {
+                        SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_equest.First().wQueryStr);
 
-                    string _sunlicenseKey = pDc.GetSysTable_ByItemCode("APPIVR_TOKEN").Select(s => s.wValue).FirstOrDefault();
+                        string _sunlicenseKey = _dc.GetSysTable_ByItemCode("APPIVR_TOKEN").Select(s => s.wValue).FirstOrDefault();
 
-                    SetIVRAction _Sunpostrt = new SetIVRAction();
+                        SetIVRAction _Sunpostrt = new SetIVRAction();
 
-                    _Sunpostrt.token = _sunlicenseKey;
-                    _Sunpostrt.request_id = _equest.First().wRequestID;
-                    _Sunpostrt.GUID = _OtherrequestQueryData.guid;
-                    _Sunpostrt.agent_codein = String.IsNullOrEmpty(_OtherrequestQueryData.agentcodein_auth) ? _OtherrequestQueryData.agentcodein : _OtherrequestQueryData.agentcodein_auth;
-                    _Sunpostrt.SMS_number = _equest.First().wRequestID.ToString().Substring(6, 8);
-                    _Sunpostrt.action = "T";
-                    _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
-                    _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
-                    _Sunpostrt.Tel = _OtherrequestQueryData.tel;
+                        _Sunpostrt.token = _sunlicenseKey;
+                        _Sunpostrt.request_id = _equest.First().wRequestID;
+                        _Sunpostrt.GUID = _OtherrequestQueryData.guid;
+                        _Sunpostrt.agent_codein = String.IsNullOrEmpty(_OtherrequestQueryData.agentcodein_auth) ? _OtherrequestQueryData.agentcodein : _OtherrequestQueryData.agentcodein_auth;
+                        _Sunpostrt.SMS_number = _equest.First().wRequestID.ToString().Substring(6, 8);
+                        _Sunpostrt.action = "T";
+                        _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
+                        _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
+                        _Sunpostrt.Tel = _OtherrequestQueryData.tel;
 
-                    _IVRInfo.SetIVRAction(_Sunpostrt);
+                        _IVRInfo.SetIVRAction(_Sunpostrt);
 
+                    }
                 }
 
-            } catch (Exception) {
-
+            } catch (Exception ex) {
+                ex.ToString();
             }
         }
 
