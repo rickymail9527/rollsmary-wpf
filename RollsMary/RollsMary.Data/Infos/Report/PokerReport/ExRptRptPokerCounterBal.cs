@@ -1,4 +1,5 @@
 ﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.StaticSysContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -34,6 +35,9 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
 
                 ReportInfo _info = new ReportInfo();
+                GetCompanyResult companyResult = _info.GetCompany(pCompNo);
+
+
                 PokerCounterBalResult = _info.GetRptPokerCounterBal("GET", pCompNo, pCageCodeIn, pShiftDate, pShift);
                 PokerAgentRollInfoLst = _info.GetRptPokerAgentRollInfo(pCompNo, pCageCodeIn, pShiftDate, pShift);
 
@@ -62,8 +66,8 @@ namespace RollsMary.Data.Infos.Report {
 
 
 
-                _ws.Cells["A" + _startRow].Value = Lang.txtCompany + ": " + __compMainName;
-                _ws.Cells["E" + _startRow].Value = __compMainName;
+                _ws.Cells["A" + _startRow].Value = Lang.txtCompany + ": " + companyResult.wCName;
+                _ws.Cells["E" + _startRow].Value = companyResult.wCName;
 
                 _startRow++;
 

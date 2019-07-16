@@ -59,7 +59,7 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets.AddCopy("Poker 出碼總數表", _tempWS);
                 __excel.Worksheets[0].Delete();
 
-                _ws.Cells["E" + _startRow].Value = __compMainName;
+                _ws.Cells["E" + _startRow].Value = companyResult.wCName;
                 _startRow++;
                 _ws.Cells["E" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd hh:mm");
                 _startRow++;
