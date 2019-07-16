@@ -923,7 +923,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             _dict.Add("wRequestID", _rp.wRequestID.ToString());
                             _dict.Add("wStatus", _rtn.wStatus);
                             _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                            _dict.Add("wSuccess", _rtn.wSuccess.ToString());
+                            _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
                             string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
                             string _postData = Utils.CreateFormattedPostRequest(_dict);
 
