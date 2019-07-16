@@ -47,6 +47,8 @@ namespace RollsMary.Data.Infos.Report {
                 decimal __CashRollingtal = 0;
                 decimal __PokerMarkertal = 0;
                 decimal __TotalAmt = 0;
+                decimal __CommAmttal = 0;
+                decimal __RealChipAmttal = 0;
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptPokerTotalRolling.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
@@ -57,18 +59,15 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets.AddCopy("Poker 出碼總數表", _tempWS);
                 __excel.Worksheets[0].Delete();
 
-                _ws.Cells["E" + _startRow].Value = __compMainName;
+                _ws.Cells["E" + _startRow].Value = companyResult.wCName;
                 _startRow++;
-
-
-
+                _ws.Cells["E" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd hh:mm");
+                _startRow++;
+                _startRow++;
                 _ws.Cells["A" + _startRow].Value = Lang.txtArea + ": " + pLocationName;
                 _ws.Cells["B" + _startRow].Value = Lang.txtCurrency + ": " + pCurrCode;
                 _ws.Cells["C" + _startRow].Value = Lang.typeChipAction_NNCHIP + ": " + Lang.type_CounterChipCode_POKER;
-
-                _ws.Cells["E" + _startRow].Value = __localDateTimeNow;
                 _startRow++;
-
                 _ws.Cells["A" + _startRow].Value = Lang.global_txtLevel + ": " + (pShowSubLevel == "Y" ? Lang.txtGLAcc : Lang.global_txtStanda);
                 _ws.Cells["B" + _startRow].Value = Lang.global_txtYearMth + ": " + pYearMth;
                 _startRow++;
@@ -82,12 +81,13 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["A" + _startRow].Value = Lang.mAgent + ": " + Agentinfo.wAgentCode_Display;
                 }
                 _startRow++;
+                _startRow++;
 
                 _ws.Cells["A" + _startRow].Value = Lang.txtCompany + ": " + companyResult.wCName;
 
                 _startRow++;
                 _startRow++;
-
+                _startRow++;
 
 
                 if (PokerAgentTotalRollingLst.Count > 0) {
@@ -115,14 +115,19 @@ namespace RollsMary.Data.Infos.Report {
                             __TotalAmt = __CashRollingtal + __PokerMarkertal;
 
                             _ws.Cells["G" + _startRow].Value = ((item.CommAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT);
-                            __TotalAmt = __CashRollingtal + __PokerMarkertal;
+                            __CommAmttal = (__CommAmttal + item.CommAmt) ?? 0;
 
                             _ws.Cells["H" + _startRow].Value = (((item.CashRolling ?? 0) / 10000) + ((item.PokerMarker ?? 0) / 10000) - ((item.CommAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
-                            __TotalAmt = __CashRollingtal + __PokerMarkertal;
+                            __RealChipAmttal = __RealChipAmttal + ((item.CashRolling ?? 0) / 10000) + ((item.PokerMarker ?? 0) / 10000) - ((item.CommAmt ?? 0) / 10000);
                             _startRow++;
                         }
-                        _startRow++;
-
+                        //_startRow++;
+                        _ws.Cells["C" + _startRow].Value = companyResult.wCName + Lang.wTotal + ":";
+                        _ws.Cells["D" + _startRow].Value = (__CashRollingtal / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+                        _ws.Cells["E" + _startRow].Value = (__PokerMarkertal / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+                        _ws.Cells["F" + _startRow].Value = (__TotalAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+                        _ws.Cells["G" + _startRow].Value = (__CommAmttal / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+                        _ws.Cells["H" + _startRow].Value = (__RealChipAmttal / 10000).ToString(ConstantString.STR_AMT_FORMAT);
                     }
 
 
@@ -132,13 +137,10 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                 }
 
-                _startRow++;
-                _startRow++;
+                //_startRow++;
+                //_startRow++;
 
-                _ws.Cells["C" + _startRow].Value = companyResult.wCName + Lang.wTotal + ":";
-                _ws.Cells["D" + _startRow].Value = (__CashRollingtal / 10000).ToString(ConstantString.STR_AMT_FORMAT);
-                _ws.Cells["E" + _startRow].Value = (__PokerMarkertal / 10000).ToString(ConstantString.STR_AMT_FORMAT);
-                _ws.Cells["F" + _startRow].Value = (__TotalAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+
 
                 return ExportExcelStream(__excel);
 

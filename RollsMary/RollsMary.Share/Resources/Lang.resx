@@ -31964,4 +31964,13 @@
   <data name="txtPokerActualAmt" xml:space="preserve">
     <value>實際出碼</value>
   </data>
+  <data name="typePOKERREMARK_Core" xml:space="preserve">
+    <value>Poker 場面備註</value>
+  </data>
+  <data name="typePOPUPPOKERSENDSMS_Core" xml:space="preserve">
+    <value>Poker 場面SMS</value>
+  </data>
+  <data name="typePOKERCENTREDTL_Core" xml:space="preserve">
+    <value>Poker 出碼確認</value>
+  </data>
 </root>
