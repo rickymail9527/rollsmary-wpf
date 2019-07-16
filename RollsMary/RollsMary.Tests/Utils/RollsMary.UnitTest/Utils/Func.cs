@@ -518,8 +518,8 @@ namespace RollsMary.UnitTest {
             }
             return _rtn;
         }
-        public static bool SetTestFlowTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
-            bool _rtn = false;
+        public static void SetTestFlowTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref string pRtnMsg) {
+            //bool _rtn = false;
             try {
                 sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
                 StringBuilder _sbOutput = new StringBuilder();
@@ -547,20 +547,23 @@ namespace RollsMary.UnitTest {
 
                 _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
                 _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
-
-
-                pErrCode = _sErrCode;
-                pErrMsg = _sErrMsg;
-                if (pErrCode == 0)
-                    _rtn = true;
-                else
-                    _rtn = false;
+              
+                if (_sErrCode == 0) {
+                    pTestFlowCase.wRtnErrCode = _sErrCode;
+                    pTestFlowCase.wRtnMsg = "OK";                    
+                } else {
+                    pTestFlowCase.wRtnErrCode = _sErrCode;
+                    pTestFlowCase.wRtnMsg = _sErrMsg;
+                }
+                pRtnMsg = pTestFlowCase.wRtnMsg;                  
 
             } catch (Exception ex) {
-                _rtn = false;
+                // _rtn = false;
+                pTestFlowCase.wRtnErrCode = 999;
+                pTestFlowCase.wRtnMsg = ex.Message;
                 throw;
             }
-            return _rtn;
+            //return _rtn;
         }
 
 
@@ -611,7 +614,7 @@ namespace RollsMary.UnitTest {
             return _rtn;
         }
 
-        public static bool RecalTelebetWalletBal_ByAgentCodeIn(string pConnectionString, TestCaseRt pTestCase, ref int pErrCode, ref string pErrMsg) {
+        public static bool RecalTelebetWalletBal_ByAgentCodeIn(string pConnectionString, string pAgentCodeIn, ref object pRtnList, ref string pRtnMsg) {            
             bool _rtn = false;
             try {
                 StringBuilder _sbOutput = new StringBuilder();
@@ -620,7 +623,7 @@ namespace RollsMary.UnitTest {
                 SqlCommand _sqlCmd = new SqlCommand("util.RecalTelebetWalletBal_ByAgentCodeIn", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
-                _sqlCmd.Parameters.Add("@pAgentCodeIn", SqlDbType.VarChar).Value = pTestCase.pAgentCodeIn;
+                _sqlCmd.Parameters.Add("@pAgentCodeIn", SqlDbType.VarChar).Value = pAgentCodeIn;
                 _sqlCmd.Parameters.Add("@pActionType", SqlDbType.VarChar).Value = "";
                 _sqlCmd.Parameters.Add("@pTestMode", SqlDbType.Int).Value = 0;                                
 
@@ -628,11 +631,11 @@ namespace RollsMary.UnitTest {
                 _sqlCmd.ExecuteNonQuery();
                 _sqlConn.Close();
                 _rtn = true;
-                pErrCode = 0;
+                pRtnList = "Deleted";
 
             } catch (Exception ex) {
                 _rtn = false;
-                pErrMsg += " Exception:" + ex.Message;
+                pRtnMsg += " Exception:" + ex.Message;
                 throw;
             }
             return _rtn;

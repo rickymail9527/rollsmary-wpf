@@ -122,7 +122,7 @@ namespace RollsMary.Data.FlowTests {
                             bool _status = false;
                             _rtnErrCode = 0;
                             _rtnErrMsg = "";
-                            _status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _refTestRID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
+                            //_status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _refTestRID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
 
                             if (_status) {
                                 _rtnList = new ResponseBaseModel();
