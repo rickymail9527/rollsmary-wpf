@@ -952,6 +952,9 @@
                                                     <DataTrigger Binding="{Binding wRecstatus}" Value="T">
                                                         <Setter Property="IsEnabled" Value="False" />
                                                     </DataTrigger>
+                                                    <DataTrigger Binding="{Binding wRecstatus}" Value="S">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                    </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
                                         </Button.Style>
@@ -978,6 +981,9 @@
                                             <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding wRecstatus}" Value="T">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding wRecstatus}" Value="S">
                                                         <Setter Property="IsEnabled" Value="False" />
                                                     </DataTrigger>
                                                 </Style.Triggers>

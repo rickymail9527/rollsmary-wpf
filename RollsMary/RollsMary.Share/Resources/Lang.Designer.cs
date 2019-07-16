@@ -72636,6 +72636,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker 出碼確認.
+        /// </summary>
+        public static string typePOKERCENTREDTL_Core {
+            get {
+                return ResourceManager.GetString("typePOKERCENTREDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Poker 佣金設定管理.
         /// </summary>
         public static string typePOKERCOMMRATESET_Core {
@@ -72767,6 +72776,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOKERQUEUELSTMANAGEMENT_Core {
             get {
                 return ResourceManager.GetString("typePOKERQUEUELSTMANAGEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 場面備註.
+        /// </summary>
+        public static string typePOKERREMARK_Core {
+            get {
+                return ResourceManager.GetString("typePOKERREMARK_Core", resourceCulture);
             }
         }
         
@@ -73028,6 +73046,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPPOKERPLAYEREND_Core {
             get {
                 return ResourceManager.GetString("typePOPUPPOKERPLAYEREND_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 場面SMS.
+        /// </summary>
+        public static string typePOPUPPOKERSENDSMS_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPPOKERSENDSMS_Core", resourceCulture);
             }
         }
         
