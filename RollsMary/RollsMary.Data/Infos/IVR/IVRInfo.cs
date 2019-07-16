@@ -18,8 +18,40 @@ namespace RollsMary.Data.Infos.IVR {
 
     public class IVRInfo {
         private string ivrConnectionString = RollsMary.Data.Properties.Settings.Default.cisco_ivrConnectionString;
-        private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         Ipad3BoUtils _ipadUtils = new Ipad3BoUtils();
+
+        private const string __publickey_SCService = "BgIAAACkAABSU0ExAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijG";
+        private const string __privatekey_SCService = "BwIAAACkAABSU0EyAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijGa2v5p5zNvPEAn8W4kotXOoSF/MG6/keWhdeeL02Ax0lEwYEo8pXsLxXM7eDl+5fowvPq/mytgFm8LCrBKd5ZsHGIXzBnynqQVZ1qNaLCsIch+TQbm4jSssovWPk1THI9Wf2xIcVZcQjc+gRD5cXS06l+e68kh2nSL6LkLUlXEf2/XKKGMmqTg8orwPWcsgJEY3oSMmkG3tjdVoMsLP9jrakOZL8Y9MLxD07cw6TiH3PXWINLMCzVSAq9+m6e3VyoX6ikdeSGKj80DY5UcVQUADpXnU1SujaqWQDlsHVKMWfQogGoYpSbyOjPr/SJD6p9OIOtdj+7JVZXsDtJvOlzyLUJ6tJmxMInX/cQnmEe6MTmF3q1UAb8frcyidiXfs0Jxif0jqFtfErjRW0+10piRCa25vQ8xeFdkk59Nf03RhwstcwF3GF8dlsSzsnnfFKAFsOj0Hfej0tAFKH/6z8Zyay0fxm1IsJ6R3McIFp+ecI0z1wDBuEefuLbBLJKu+6X5TTgJijbg63hKdZAnk0wBAvbbjFVDX3PbEW8wZUGFpcRQonmSk0llACPSb+B9fBRDjQCx2owlUOuvL2CZBFMpnbC1CEO88m+8xULdWdlGTSmuMftBxcNeKr58Wy+lXjRY3VhTnPmVAfC9oDgojEkWBKIpbN29dSeOjRBFaHuP8HAx3AF4DHhQRHde/tvfkAeLIj4kbvjDg/D6eM80yQjMt1WfzLmdVeq3dy4PjBe8Jpza0j9ah5SerzhHdJkRC/A/MuRRSrkjBphXYEL+Yde9n50DCYdiGq/zNL2OOw0uLHrNIws2doYWAO96YO2SmIBFWIm/O/a6508hWwNdss7ve3ppAcJr0sv2akWGTFJr24Mwp6qYQDhmS+8fgVE/fVgfxPqa8zjhm2voKO9O19tZSuN31TkWQRqJhVCCQUjpLD1KRdDa4lmEOW6xFWWiskzTb5Z4oIUtfNsz6C4Bp7TSYcXerC5JIL+viQY2gUDeH8ZEI8fjbtUDh3R+IYPlgiZLFBau+CvcyCcdVIcRa4srXOGImdV/a1SH3H+/PzdO4O0hvEVJHGq2CaBKdzQHMbbyUv3t5SMBOkxR3Zuwtnk4xmGQNcyqtw+eNPS3w5svs63kH9C/j33JjjQW6VCpyZdah5l++Djn14Cpt5pnwQXK7x+ujrGgMxSJJ2DwEwPeKk=";
+
+        private const string __privatekey_SCService_XML = "-----BEGIN RSA PRIVATE KEY-----"
+                                                   + "MIIEwAIBADANBgkqhkiG9w0BAQEFAASCBKowggSmAgEAAoIBAQDGKCIKS0zkIkFm"
+                                                   + "d+hWo2uWwaVx3Q1g17vNT9PKjsdEXhZNh4tjHF3L78q/hO/2g7HI6vYlE+97HroE"
+                                                   + "dBoT2N9XFlMNd1Dn+nJlmZ1XEkrp9VHAmPxrRbpUenfGhEcc9w11vt1n1f7Lc1vV"
+                                                   + "jzoyH2dd0WLsaMnqQjr+RKG5vYDCItYOMyHezvxmOYbSoB/gUdbqgOV72Nq1zOSa"
+                                                   + "tFcQ+baA84JOFPhaieLtKozE1hmn1S8u8SzacM+Y95q6u9c1pabpzChldITp0JGt"
+                                                   + "Rl0P/EcuYeDu/B74TsjytOAfMW0vBDTYezjJ/QA3wGWRZUgGDO5z/zH2A72dctdy"
+                                                   + "1zTxZ5jVAgMBAAECggEBAKl4D0zAg50kUsyAxjq6frwrFwSfad6mAl6f4+D7ZR5q"
+                                                   + "XSanQqVb0Dgm9z3+Qn+Qt86+bA7f0tN4PtyqMtdAhhnj5NnCbnZHMekEjJS390vJ"
+                                                   + "28Yc0NwpgSbYqnEkFfGGtIM73fz8/nEfUq39VWcihnOtLK5FHFJ1nCBzr+C7WlAs"
+                                                   + "mQiWD4b40R0OVLuNH48QGX94AwXaGCS+/oIkubB6F4dJ054GuKDPbPO1FILiWb5N"
+                                                   + "M8mKllXEuuUQZolrQxcp9bCkIwUJQhUmagRZ5FTfjStlbV87vaOgr22G48xr6hN/"
+                                                   + "YPX9RAV+vC+Z4QBhqp7CDG6vSTEZFqnZL0uvCQek6e0CgYEA/RFXSS3koi/SaYck"
+                                                   + "r3t+qdPSxeVDBPrcCHFZxSGx/Vk9ckw1+VgvyrLSiJsbNPkhh7DCojVqnVWQespn"
+                                                   + "MF+IcbBZ3inBKiy8WYCtbP7q88Lol/vl4O3MFS/slfIogcFESceATS+e14WWR/66"
+                                                   + "wfyFhDpXi5K4xZ8A8bzNnKf5a2sCgYEAyHPpvEk7sFdWJbs/dq2DOH2qD4n0r8/o"
+                                                   + "yJuUYqgBotBnMUp1sOUAWao2ulJNnVc6ABRUcVSODTQ/KobkdaSoX6hc3Z5u+r0K"
+                                                   + "SNUsMEuDWNdzH+Kkw9xOD/HC9Bi/ZA6prWP/LCyDVt3Y3gZpMhJ6Y0QCspz1wCvK"
+                                                   + "g5NqMoaiXL8CgYEAl+67SrIE2+J+HuEGA1zPNMJ5flogHHNHesIitRl/tKzJGT/r"
+                                                   + "/6EUQEuP3nfQo8MWgFJ858nOElt2fGHcBcy1LBxGN/01fU6SXeHFPPTmtiZEYkrX"
+                                                   + "Pm1F40p8baGO9CfGCc1+l9iJMrd+/AZQtXoX5sToHmGeEPdfJ8LEZtLqCbUCgYEA"
+                                                   + "wT/uoRVBNDqe1PV2s6WIElgkMaLggPbCB1Tmc05hdWPReJW+bPH5qngNFwftx7im"
+                                                   + "NBllZ3ULFfO+yfMOIdTCdqZMEWSCvbyuQ5UwascCNA5R8PWBv0mPAJQlTUrmiUIR"
+                                                   + "lxYGlcG8RWzPfQ1VMW7bCwQwTZ5A1inhrYPbKCbgNOUCgYEAvTvLdg1shTyd69rv"
+                                                   + "/CZiFQFiSraD6b0DWBja2SyMNOuxuDTsOPbSzL9qiB0mDHR+9l6H+QuBXWEajOQq"
+                                                   + "RZHL/MAvRGTSHeG8elIeav1Ia3Oa8F4wPrjc3apXdeYyf1bdMiMk0zzj6cMPDuO7"
+                                                   + "kfiILB5Afm/7e90RQeEx4AVwx8A="
+                                                   + "-----END RSA PRIVATE KEY-----";
 
         public IVRInfo() {
             InitSysInfo.Instance.Init();
@@ -715,10 +747,10 @@ namespace RollsMary.Data.Infos.IVR {
 
                     _dc.WriteApiLog(99, "apiSunApps", _sunAppAPI_URL + "/GetAppsLatestStatus", Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _response, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
 
-                    if (_rsltModel == null || _rsltModel.code == "02") {
-                        pMsg = _rsltModel == null ? "Failed to connect SunApp API" : (_rsltModel.message ?? "Failed to connect SunApp API");
-                        return "T";
-                    }
+                    //if (_rsltModel == null || _rsltModel.code == "02") {
+                    //    pMsg = _rsltModel == null ? "Failed to connect SunApp API" : (_rsltModel.message ?? "Failed to connect SunApp API");
+                    //    return "T";
+                    //}
 
                     if (string.IsNullOrEmpty(pRt.pGuid))
                         pRt.pGuid = Guid.NewGuid().ToString();
@@ -810,6 +842,14 @@ namespace RollsMary.Data.Infos.IVR {
                         _setIVRAction.verify_digits = pRt.pVerifyDigits;
                         _setIVRAction.Tel_code = pRt.pCountryCode;
                         _setIVRAction.Tel = pRt.pTelNo;
+
+                        string sctokenstr = "{\"requestId\":\"" + _resultLst.FirstOrDefault().wRequestID + "\" , "
+                        + "\"ss\":\"SUN\" , "
+                        + "\"sf\":\"" + _processType + "\" , "
+                        + "\"agent\":\"" + pRt.pAgentCodeIn + "\" , "
+                        + "\"vd\":\"" + pRt.pVerifyDigits + "\""
+                        + "}";
+                        _setIVRAction.sctoken = Share.Helper.API_Cryptography.Encrypt(__publickey_SCService, sctokenstr);
 
                         this.SetIVRAction(_setIVRAction);
                     } else {
@@ -1302,6 +1342,7 @@ namespace RollsMary.Data.Infos.IVR {
         public string verify_digits { get; set; }
         public string Tel_code { get; set; }
         public string Tel { get; set; }
+        public string sctoken { get; set; }
     }
 
     public class SetPlayActionsRp {

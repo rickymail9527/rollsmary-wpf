@@ -45,16 +45,17 @@ namespace RollsMary.Data.Infos.Report {
                 List<GetRptIOUPenaltySettleResult> _allLst = rpt.GetIOUPenaltySettle(pLocation, pLocationGrp, pCompNo, pFDate, pTDate, pAgentCodeIn, pLineGrp, pMType);
                 Dictionary<string, List<GetRptIOUPenaltySettleResult>> _dict = new Dictionary<string, List<GetRptIOUPenaltySettleResult>>();
                 if (_allLst.Count() > 0) {
+                    string _curCode = "";
                     foreach (GetRptIOUPenaltySettleResult _rec in _allLst) {
                         if (!__isMacauTime && _rec.wCurDateTime != null) {
                             _rec.wCurDateTime = ((DateTime)_rec.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCurDateTime)) ? 1 : 0);
                         }
-
-                        if (_dict.ContainsKey(_rec.wCurrCode)) {
-                            _dict[_rec.wCurrCode].Add(_rec);
+                        _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                        if (_dict.ContainsKey(_curCode)) {
+                            _dict[_curCode].Add(_rec);
                         } else {
-                            _dict.Add(_rec.wCurrCode, new List<GetRptIOUPenaltySettleResult>() { _rec });
+                            _dict.Add(_curCode, new List<GetRptIOUPenaltySettleResult>() { _rec });
                         }
                     }
                     if (!__isMacauTime) {
@@ -88,7 +89,7 @@ namespace RollsMary.Data.Infos.Report {
                 int _tempStartRowNum = 9;
                 //long? _penaltyRID = null;
                 foreach (KeyValuePair<string, List<GetRptIOUPenaltySettleResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     _ws.Cells["F2"].Value = _itemLst.Key;
                     int _startRowNum = _tempStartRowNum;
                     int _rowNum = _startRowNum;

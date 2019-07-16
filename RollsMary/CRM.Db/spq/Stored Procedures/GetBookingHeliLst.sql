@@ -1,7 +1,4 @@
-﻿
-
-
---預訂編號 (default null)
+﻿--預訂編號 (default null)
 --航班時間開始 (default 今天, not allow null)
 --航班時間結束 (default 今天, not allow null)
 --扣數日期開始 (default 今天, not allow null)
@@ -124,6 +121,7 @@ AS
                                 r.wRouteTo ,
                                 sc.wName AS wDebitServiceCounterName ,
                                 ebh.wDepartDt ,
+                                wDepartDateTime = FORMAT(ebh.wDepartDt, 'yyyy-MM-dd HH:mm:ss'), -- 時間要用字符串，否則有時區偏差問題
                                 ebh.wQuantity ,
                                 ebh.wIsCharteredFlight ,
                                 ebh.wUpdDt ,

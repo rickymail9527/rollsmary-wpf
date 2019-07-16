@@ -1820,6 +1820,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private string pIsShowBPlay_BField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsSysTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1934,6 +1937,16 @@ namespace RollsMary.CreditControl.CreditControlService {
             }
             set {
                 this.pIsShowBPlay_BField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsSysTran {
+            get {
+                return this.pIsSysTranField;
+            }
+            set {
+                this.pIsSysTranField = value;
             }
         }
         
@@ -21844,6 +21857,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCanWithdrawField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCashChipField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -21911,6 +21927,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsInternalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSysTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTransferField;
@@ -22192,6 +22211,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
                     this.wCageCodeInField = value;
                     this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCanWithdraw {
+            get {
+                return this.wCanWithdrawField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCanWithdrawField, value) != true)) {
+                    this.wCanWithdrawField = value;
+                    this.RaisePropertyChanged("wCanWithdraw");
                 }
             }
         }
@@ -22491,6 +22523,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wIsInternalField.Equals(value) != true)) {
                     this.wIsInternalField = value;
                     this.RaisePropertyChanged("wIsInternal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSysTran {
+            get {
+                return this.wIsSysTranField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSysTranField, value) != true)) {
+                    this.wIsSysTranField = value;
+                    this.RaisePropertyChanged("wIsSysTran");
                 }
             }
         }

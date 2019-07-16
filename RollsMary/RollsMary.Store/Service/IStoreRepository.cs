@@ -90,17 +90,11 @@ namespace RollsMary.Store.Service {
         Task<SetProcessTelebetAgentWalletTranRp> SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt);
 
         Task<SetBaseRp> CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt);
+        Task<GetBPlayTranDtl_StoreRp> GetBPlayTranDtl_StoreAsync(GetBPlayTranDtl_StoreRt pRt);
 
         #region "SUNERP"
-        Task<GetTelebetWalletTranByRowIDRp> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt);
-
-        Task<SetProcessTelebetWalletTranRp> SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt);
 
         Task<GetAgentProfileOthers_ByAgentCodeInRp> GetAgentProfileOthers_ByAgentCodeInAsync(GetAgentProfileOthers_ByAgentCodeInRt pRt);
-
-        Task<SCMv3TeleBetApprovalFundInCompleteRp> SCMv3TeleBetApprovalFundInCompleteAsync(SCMv3TeleBetApprovalFundInCompleteRt pRt);
-
-        Task<SCMv3EasyBetApprovalFundInCompleteRp> SCMv3EasyBetApprovalFundInCompleteAsync(SCMv3EasyBetApprovalFundInCompleteRt pRt);
 
         Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt);
         #endregion "SUNERP"

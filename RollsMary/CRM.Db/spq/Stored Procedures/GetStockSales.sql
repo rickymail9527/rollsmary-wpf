@@ -39,7 +39,8 @@ AS
                 'N' AS RecordState,
                 ss_t.wTotalCost,
                 ss_t.wRemark ,
-                ss_t.wIsBorrowGoods 
+                ss_t.wIsBorrowGoods,
+                ss_t.wPickupDt 
         FROM    dbo.eStockSales ss_t
         WHERE   @pRowID = ss_t.RowID;                                                 
     END;

@@ -259,7 +259,7 @@ namespace RollsMary.Agent.ViewModel {
             //    Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
             //}
             get {
-                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+                return Share.Global.OptionLst.AgentAccountTypeLst.Options_AccountTypeAll.ToList();
             }
         }
 
@@ -729,12 +729,12 @@ namespace RollsMary.Agent.ViewModel {
                     wAccountTypeFm = __wAccountType_Org == null ? string.Empty : __wAccountType_Org,
                     wAccountTypeTo = AgentDtlResult.wAccountType,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.UtcNow.AddHours(8),                    
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
                     wStatus = '-',
                     wNormalCount = 0,
                     wStarCount = 0,
                     wKingCount = 0,
-                    wRollingAmt = 0,                    
+                    wRollingAmt = 0,
                     wIsManual = 'Y'
                 };
 

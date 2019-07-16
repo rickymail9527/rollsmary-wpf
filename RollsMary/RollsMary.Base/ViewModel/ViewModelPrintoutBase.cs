@@ -172,6 +172,27 @@ namespace RollsMary.Base.ViewModel {
                 Fields.Add(item);
             }
 
+            if (IsShowPreviewCheckBox) {
+                Fields.Add(new PrintoutAlignTypesRt() {
+                    key = "IsPrintoutCheckBox",
+                    Left = 650,
+                    Top = 0
+                });
+            }
+        }
+        #endregion
+
+        #region Dynamic checkbox for preview
+        private bool _IsShowPreviewCheckBox = false;
+        public bool IsShowPreviewCheckBox {
+            get { return _IsShowPreviewCheckBox; }
+            set { Set(() => _IsShowPreviewCheckBox, ref _IsShowPreviewCheckBox, value); }
+        }
+
+        private bool _IsPrintoutSelected = true;
+        public bool IsPrintoutSelected {
+            get { return _IsPrintoutSelected; }
+            set { Set(() => IsPrintoutSelected, ref _IsPrintoutSelected, value); }
         }
         #endregion
 

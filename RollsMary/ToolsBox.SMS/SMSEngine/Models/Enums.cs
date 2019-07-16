@@ -379,6 +379,12 @@
         //R#55695, OP#23490, 轉場的入場/離場SMS（E城）
         SMS_SCMV3_TELEBET_CHANGE_ZONE,
 
+        //電投買點（E城）
+        SMS_SCMV3_TELB_AGENT_BUYPOINT,
+
+        //R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+        SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY,
+
         //酒店訂房--SunPeople群組
         SMS_CRM_DEPTRESPROOM_CL2,
         //酒店訂房--跟進人
@@ -387,6 +393,9 @@
         //一次性新會籍通知
         SMS_AGENT_TIERS_AG,
         SMS_AGENT_TIERS_S,
-        SMS_AGENT_TIERS_N
+        SMS_AGENT_TIERS_N,
+
+        //OP#30626 卡消費管理增加發送信息功能
+        SMS_EXPENSE
     }
 }

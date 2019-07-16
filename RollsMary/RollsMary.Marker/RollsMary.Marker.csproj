@@ -266,6 +266,15 @@
     <None Include="Service References\MarkerService\MarkerService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarkerService\MarkerService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService103.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarkerService\MarkerService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -351,6 +360,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetAgentSummary_UpLvInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetBPlayTranDtl_MarkerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCapitalTranFreezeDtl_Amount_ByRefNoIOUTypeRp.datasource">

@@ -574,6 +574,19 @@ namespace RollsMary.Agent.Service {
             }
         }
 
+        public async Task<GetPokerCustWinLossTranListRp> GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt) {
+            GetPokerCustWinLossTranListRp _rtn = new GetPokerCustWinLossTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetPokerCustWinLossTranListAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
         public async Task<GetCustWinLossTranList_MDDRp> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt) {
             GetCustWinLossTranList_MDDRp _rtn = new GetCustWinLossTranList_MDDRp();
             using (var _client = CreateClient()) {
@@ -907,6 +920,8 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+
+
         #endregion AgentRemark
 
         #region AgentLst
@@ -1044,6 +1059,8 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+
 
         public async Task<GetRoveTran_ByRowIDRp> GetRoveTran_ByRowId(long RowID) {
             GetRoveTran_ByRowIDRp _rtn = new GetRoveTran_ByRowIDRp();
@@ -1561,6 +1578,9 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+
+
+
         public async Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt) {
             GetAgentExtByAgentCodeInRp _rtn = new GetAgentExtByAgentCodeInRp();
             using (var _client = CreateClient()) {
@@ -1574,6 +1594,10 @@ namespace RollsMary.Agent.Service {
 
             return _rtn;
         }
+
+
+
+
 
         public async Task<String> SetAgentExpCredit(SetAgentExpCreditRt pRt) {
             string _rtnList = string.Empty;
@@ -2805,6 +2829,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+        public GetCustWinLossTranEditLogRp GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt) {
+            GetCustWinLossTranEditLogRp _rp = new GetCustWinLossTranEditLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.GetCustWinLossTranEditLog(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
 
         public async Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize) {
             SetDocument_AgentRp _rtn = new SetDocument_AgentRp();
@@ -3033,6 +3068,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+
         public async Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
             GetFollowUserByUsrIdRp _rp = new GetFollowUserByUsrIdRp();
             using (var _client = CreateClient()) {
@@ -3212,6 +3248,42 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SendTelbAgentWebPasswordSMSAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessAgentAccountTypeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt) {
+            GetAgentUpLvlAccountTypeByAgentCodeInRp _rtn = new GetAgentUpLvlAccountTypeByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentUpLvlAccountTypeByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentAccountTypeLabelRp> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt) {
+            GetAgentAccountTypeLabelRp _rtn = new GetAgentAccountTypeLabelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentAccountTypeLabelAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

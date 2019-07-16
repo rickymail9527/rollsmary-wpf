@@ -40,8 +40,8 @@ namespace RollsMary.Expense.Service {
             return _rtn;
         }
 
-        public async Task<String> SetExpTranCard(List<GetExpTranCard_ByRowIDResult> pExpTranData, char pActionType) {
-            string _rtn = string.Empty;
+        public async Task<SetExpTranCardRp> SetExpTranCard(List<GetExpTranCard_ByRowIDResult> pExpTranData, char pActionType) {
+            SetExpTranCardRp _rtn = new SetExpTranCardRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetExpTranCardAsync(

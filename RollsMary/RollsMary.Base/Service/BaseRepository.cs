@@ -52,6 +52,8 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+
         public async Task<GetAgentByAgentCodeUCRp> GetAgentByAgentCodeUCAsync(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt) {
             GetAgentByAgentCodeUCRp _rtn = new GetAgentByAgentCodeUCRp();
             using (var _client = CreateClient()) {
@@ -244,6 +246,8 @@ namespace RollsMary.Base.Service {
 
             return _rtn;
         }
+
+
 
         public async Task<GetAgentByAgentCodeRp> GetAgentByAgentCode(GetAgentByAgentCodeUCRt pRt) {
             GetAgentByAgentCodeRp _rtn = new GetAgentByAgentCodeRp();
@@ -905,6 +909,18 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTransferAllTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTransferAllTran_PrintRp> GetTransferAllTran_PrintAsync(GetByGUIDRt pRt) {
+            GetTransferAllTran_PrintRp _rtn = new GetTransferAllTran_PrintRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTransferAllTran_PrintAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -1599,6 +1615,17 @@ namespace RollsMary.Base.Service {
                     _rtn = await _client.GetAgentCheckIn_tagsAsync(pRt);
                 } catch (Exception ex) {
                     throw;
+                }
+            }
+            return _rtn;
+        }
+        public GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(long RowID) {
+            GetExpTranCard_ByRowIDRp _rtn = new GetExpTranCard_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetExpTranCard_ByRowId(new GetByRowIdRt_Base() { RowID = RowID, bUsrId = LoginInfo.wUserId, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
                 }
             }
             return _rtn;
@@ -2350,11 +2377,78 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public GetSMSTemplateByTemplatePrefixRp GetSMSTemplateByTemplatePrefix(GetSMSTemplateByTemplatePrefixRt pRt) {
+            GetSMSTemplateByTemplatePrefixRp _rtn = new GetSMSTemplateByTemplatePrefixRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSTemplateByTemplatePrefix(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+        public GetAgentAuthTelByAgentCodeInRp GetAgentAuthTelByAgentCodeIn(GetAgentAuthTelByAgentCodeInRt pRt) {
+            GetAgentAuthTelByAgentCodeInRp _rtn = new GetAgentAuthTelByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentAuthTelByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+        public GetSMSLang_ByAgentCodeInRp GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt) {
+            GetSMSLang_ByAgentCodeInRp _rtn = new GetSMSLang_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSLang_ByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+
+        public GetSMSHistoryBySMSTypeRp GetSMSHistoryBySMSType(GetSMSHistoryBySMSTypeRt pRt) {
+            GetSMSHistoryBySMSTypeRp _rtn = new GetSMSHistoryBySMSTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSHistoryBySMSType(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt) {
             SetApiGoogleTranslateRp _rtn = new SetApiGoogleTranslateRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetApiGoogleTranslateAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt pRt) {
+            GetPreviewPrintOutInfoRp _rtn = new GetPreviewPrintOutInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPreviewPrintOutInfo(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

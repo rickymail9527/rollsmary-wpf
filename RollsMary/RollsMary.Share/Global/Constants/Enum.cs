@@ -1281,6 +1281,7 @@ namespace RollsMary.Share.Global.Constants {
 
         CHIP_B,
 
+
         CHIP_I,
         CHIP_I_DEPOSIT,
         CHIP_I_WITHDRAWAL,
@@ -1298,6 +1299,12 @@ namespace RollsMary.Share.Global.Constants {
 
         GROUPM_DEPOSIT,
         GROUPM_WITHDRAWAL,
+
+        ROLLING,
+        REQUEST,
+
+        CHIP_B_DEPOSIT,
+        CHIP_B_WITHDRAWAL
     }
 
     public enum IVRType {

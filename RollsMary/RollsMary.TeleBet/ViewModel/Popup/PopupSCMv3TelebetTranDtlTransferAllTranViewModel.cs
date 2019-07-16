@@ -95,8 +95,8 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
             GridViewColumn _Col_Penalty = new GridViewColumn { Header = Lang.txtPenaltyRtnAmount10k, DisplayMemberBinding = new Binding("Penalty") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
             GridViewColumn _Col_SubType = new GridViewColumn { Header = Lang.wTranType, DisplayMemberBinding = new Binding("SubType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipStoreTypeLst.Options_ALL } };
             GridViewColumn _Col_RefNo = new GridViewColumn { Header = Lang.wRefNo, CellTemplate = Application.Current.FindResource("Template_IOURefNo") as DataTemplate };
-            GridViewColumn _Col_Remark = new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate };
-            GridViewColumn _Col_SysRemark = new GridViewColumn { Header = Lang.wInternalRemark, CellTemplate = Application.Current.FindResource("Template_SysRemark") as DataTemplate };
+            GridViewColumn _Col_Remark = new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_SUNERP_Remark") as DataTemplate };
+            GridViewColumn _Col_SysRemark = new GridViewColumn { Header = Lang.wInternalRemark, CellTemplate = Application.Current.FindResource("Template_SUNERP_SysRemark") as DataTemplate };
 
             GridViewColumn _Col_ServiceType = new GridViewColumn { Header = Lang.txtServiceType, DisplayMemberBinding = new Binding("TranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.TelbAgentWalletTranTypeLst.Options } };
             GridViewColumn _Col_ActionType = new GridViewColumn { Header = Lang.wAction, DisplayMemberBinding = new Binding("ActionType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.TelbAgentWalletActionTypeLst.Options } };

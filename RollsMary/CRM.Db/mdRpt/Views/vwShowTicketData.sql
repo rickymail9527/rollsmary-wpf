@@ -5,14 +5,14 @@ AS
         SELECT DISTINCT 
             wDeptCode = wCode,
             wDeptName = wCName
-        FROM RollsMary.dbo.mDepartment
+        FROM RollsMary.[mdRpt].[vwDepartment]
         WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
     ),
     tUsr AS (
-        SELECT RowID, wCName FROM RollsMary.dbo.mUsr
+        SELECT RowID, wCName FROM RollsMary.[mdRpt].[vwUsr]
     ),
     tAgent AS (
-        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.dbo.mAgent
+        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.[mdRpt].[vwAgent]
     ),
     tServiceCunter AS (
         SELECT RowID, wName FROM dbo.mServiceCounter
@@ -23,7 +23,7 @@ AS
         TicCollPointByName = mtc.wName,
         IsCollected = IIF( tc.wIsCollected = 'true',  N'√',  ''),
         HaveTicket = IIF( ebs.wHaveTicket = 'Y',  N'√',  ''),
-        ReservationDt =  CONVERT(varchar(100), eb.wDebitDt, 120),
+        ReservationDt =  CONVERT(VARCHAR(100), eb.wDebitDt, 120),
         DebitServiceCounterName = SC.wName,
         ReqDepartment = reqDept.wDeptName,
         ReqUsr = reqUsr.wCName,
@@ -38,14 +38,14 @@ AS
         OrderNo = ebs.wOrderNo,
         ShowName = ms.wName,
         OtherName = ebs.wOtherName,
-        ShowDt = CONVERT(varchar(100), ebs.wShowDt, 120),
+        ShowDt = CONVERT(VARCHAR(100), ebs.wShowDt, 120),
         TotalQuantity = ebs.wTotalQuantity,
         TotalAmt = ebs.wTotalAmt,
         TravelAgencyRidByName = ta.wName,
         RequestedServiceCounterName = msc.wName,
         BookingStatus = bs.wTitle,
         UpdByCName = usr.wCName,
-        UpdDt=CONVERT(varchar(100), ebs.wUpdDt, 120),
+        UpdDt=CONVERT(VARCHAR(100), ebs.wUpdDt, 120),
         EventCodeByName = mec.wCName
     FROM dbo.eBookingShow AS ebs 
     INNER JOIN dbo.eBooking AS eb ON eb.RowID = ebs.wBookingRid

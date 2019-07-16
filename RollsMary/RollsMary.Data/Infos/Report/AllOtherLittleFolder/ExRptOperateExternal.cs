@@ -47,7 +47,7 @@ namespace RollsMary.Data.Infos.Report {
                     _tempWS.Cells["A2"].Value = string.Format("【{0}{1}{2}{3}{4}{5}】", pFDate.Value.Year, Lang.wYear, pFDate.Value.Month, Lang.wMonth, pFDate.Value.Day, Lang.wDay);
                     foreach (var _currCode in _grplst) {
 
-                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_currCode.wCurrCode, _tempWS);
+                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_currCode.wCurrCode) ? "NIL" : _currCode.wCurrCode, _tempWS);
                         List<GetRptOperateExternalResult> _grpCurrLst = _expList.Where(w => w.wCurrCode == _currCode.wCurrCode).ToList();
 
                         if (_grpCurrLst.Count > 0) {
@@ -115,7 +115,7 @@ namespace RollsMary.Data.Infos.Report {
                     List<GetRptOperateExternalResult> _weekList = rpt.GetRptOperateExternalList(pFDate, pTDate, pLineGrp);
                     List<GetRptOperateExternalResult> _grplst = _weekList.GroupBy(p => new { p.wCurrCode }).OrderBy(p => p.Key.wCurrCode).Select(p => p.First()).ToList();
                     foreach (var _currCode in _grplst) {
-                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_currCode.wCurrCode, _tempWS);
+                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_currCode.wCurrCode) ? "NIL" : _currCode.wCurrCode, _tempWS);
                         List<GetRptOperateExternalResult> _grpCurrLst = _weekList.Where(w => w.wCurrCode == _currCode.wCurrCode).ToList();
 
                         if (_grpCurrLst.Count > 0) {
@@ -224,7 +224,7 @@ namespace RollsMary.Data.Infos.Report {
                     List<GetRptOperateExternalPeriodResult> _periodList = rpt.GetRptOperateExternalPeriodList(pFDate, pTDate, pLineGrp);
                     List<GetRptOperateExternalPeriodResult> _grplst = _periodList.GroupBy(p => new { p.wCurrCode }).OrderBy(p => p.Key.wCurrCode).Select(p => p.First()).ToList();
                     foreach (var _currCode in _grplst) {
-                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_currCode.wCurrCode, _tempWS);
+                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_currCode.wCurrCode) ? "NIL" : _currCode.wCurrCode, _tempWS);
                         List<GetRptOperateExternalPeriodResult> _grpCurrLst = _periodList.Where(w => w.wCurrCode == _currCode.wCurrCode).ToList();
 
                         if (_periodList.Count() > 0) {

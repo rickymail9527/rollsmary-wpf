@@ -643,6 +643,71 @@ namespace RollsMary.Base.ViewModel {
 
             CreatePopup(typeof(PrintLayoutView), "PrintLayout", new ModelBase() { bData = printObj });
         }
+        /// <summary>
+        /// For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+        /// 在綜合理財中, 提/存 存卡時, 有可能有兩條record, 但係係同一筆交易, 列印時, internal唔印外, 要做grouping 1, agentcodein, 2, wTranType, 3, currcode, 做合併列印, Sum(wCashChip), Max(wRemark)
+        /// 需要計算TRAN
+        /// </summary>
+        /// <param name="rowIdList"></param>
+        /// <returns></returns>
+        protected async Task BaseChipsPrint_TranType(List<long> rowIdList) {
+            PrintMessageBase printObj = null;
+            GetChipTran_Base_ByRowIDResultRp _u = await _repository.GetChipTran_Base_ByRowID(rowIdList[0]);
+            GetChipTran_Base_ByRowIDResult _printObjData = null;
+            if (_u.msg == "OK" && _u.wResult != null) {
+                _printObjData = _u.wResult;
+            } else {
+                return;
+            }
+
+            decimal _CashChip = 0;
+
+            for (int i = 0; i < rowIdList.Count(); i++) {
+                GetChipTran_Base_ByRowIDResultRp _p = await _repository.GetChipTran_Base_ByRowID(rowIdList[i]);
+                GetChipTran_Base_ByRowIDResult _tempObjData = null;
+                if (_p.msg == "OK" && _p.wResult != null) {
+                    _tempObjData = _p.wResult;
+                    //合併
+
+                    if (_tempObjData.wTranType == "CR") {
+                        _CashChip -= _tempObjData.wCashChip;
+                    } else {
+                        _CashChip += _tempObjData.wCashChip;
+                    }
+                    
+
+                    if (i == rowIdList.Count() - 1) {
+                        _printObjData.wGrpTotAmt_Cash = _p.wResult.wGrpTotAmt_Cash;
+                        _printObjData.wTxtGrpTotAmt_Cash = _p.wResult.wTxtGrpTotAmt_Cash;
+                    }
+                } else {
+                    return;
+                }
+            }
+
+            if (_CashChip != 0) {
+
+                if (_CashChip < 0) {
+                    _printObjData.wTxtWithdraw = Lang.ChipTranTranTypeCR;
+                } else {
+                    _printObjData.wTxtWithdraw = "";
+                }
+                _printObjData.wCashChip = Math.Abs(_CashChip);
+                
+                printObj = new PrintMessageBase() {
+                    RowID = -1,
+                    wCompGroupID = LoginInfo.wCompGroupID,
+                    wCompNo = LoginInfo.wCompNo,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wLineGrp = LoginInfo.wLineGrp,
+                    wTableName = "ChipTranReceipt",
+                    wSource = _printObjData,
+                    wPrinterName = LoginInfo.wPrinterIOU
+                };
+
+                CreatePopup(typeof(PrintLayoutView), "PrintLayout", new ModelBase() { bData = printObj });
+            }
+        }
 
         /// <summary>
         /// 最後會Close 當前Window
@@ -706,6 +771,74 @@ namespace RollsMary.Base.ViewModel {
                 ShowMessage(DialogType.Error, _ex.Message);
             } finally {
                 Run_CloseCommand(true);
+            }
+
+        }
+
+        protected async void BasePrint(string pGuid, bool pClose = true) {
+            try {
+
+                GetTransferAllTran_PrintRp _p = await _repository.GetTransferAllTran_PrintAsync(new GetByGUIDRt() { pGuid = pGuid });
+                List<GetTransferAllTran_PrintResult> list = new List<GetTransferAllTran_PrintResult>() { };
+                list = _p.wLst.ToList();
+
+                if (list == null || list.Count() == 0) {
+                    return;
+                }
+
+                //For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+                List<long> _chipRowIdLst = new List<long>();
+                if (list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1).Count() >= 2) {
+                    //要做grouping 1, agentcodein, 2, wTranType, 3, currcode
+                    var _groupList =
+                        (from t in
+                        list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1)
+                         group t by new { t.wAgentCodeIn,  t.wCurrCode }
+                        into grp
+                         select new {
+                             grp.Key.wAgentCodeIn,
+                             grp.Key.wCurrCode,
+                             wCount = grp.Count()
+                         });
+
+                    //大于=2才合併
+                    var _groupListPrint = _groupList.Where(s => s.wCount >= 2).ToList();
+                    if (_groupListPrint != null && _groupListPrint.Count() > 0) {
+                        foreach (var item in _groupListPrint) {
+                            List<long> _tempRowIdLst = list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1 && s.wAgentCodeIn == item.wAgentCodeIn && s.wCurrCode == item.wCurrCode).Select(s => s.RowID).ToList();
+                            _chipRowIdLst.AddRange(_tempRowIdLst);
+                            await BaseChipsPrint_TranType(_tempRowIdLst);
+                        }
+                    }
+                }
+
+                //For Task #19999 多M單 group Print Out (OP#1337)
+                List<long> _IOURowIdLst = new List<long>();
+                if (list.Where(s => new string[] { "IOU", "SPIOU" }.Contains(s.wTransferType) && s.wIsInternal == "N" && s.wPrtPage == 1).Count() >= 2) {
+                    GetIOUTran_Base_GroupIOURp _u = _repository.GetIOUTran_Base_GroupIOU(new GetIOUTran_Base_GroupIOURt() { pRowIDCSV = string.Join(",", list.Where(s => new string[] { "IOU", "SPIOU" }.Contains(s.wTransferType) && s.wIsInternal == "N" && s.wPrtPage == 1).Select(s => s.RowID)) });
+
+                    foreach (var item in _u.wLst) {
+                        if (_u.wLst.Where(q => q.wGuid == item.wGuid).Count() > 1 && !_IOURowIdLst.Contains(item.RowID ?? 0)) {
+                            foreach (var groupitem in _u.wLst.Where(q => q.wGuid == item.wGuid).ToList()) {
+                                _IOURowIdLst.Add(groupitem.RowID ?? 0);
+                            }
+                            string _wTransferType = list.Where(x => x.wIsInternal == "N" && x.wPrtPage == 1 && x.RowID == item.RowID).FirstOrDefault().wTransferType;
+                            await BaseSinglePrint(item.RowID ?? 0, _wTransferType);
+                        }
+                    }
+                }
+
+                foreach (var item in list.Where(x => x.wIsInternal == "N" && x.wPrtPage == 1)) {
+                    if (!_chipRowIdLst.Contains(item.RowID) && !_IOURowIdLst.Contains(item.RowID)) {
+                        await BaseSinglePrint(item.RowID, item.wTransferType);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                if (pClose) {
+                    Run_CloseCommand(true);
+                }                
             }
 
         }

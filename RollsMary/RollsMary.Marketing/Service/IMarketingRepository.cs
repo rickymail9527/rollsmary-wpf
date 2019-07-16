@@ -92,6 +92,8 @@ namespace RollsMary.Marketing.Service {
 
         Task<GetEAgentMDLstRp> GetEAgentMDLstAsync(GetEAgentMDLstRt pRt);
 
+        GetEAgentMDLstRp GetEAgentMDLst(GetEAgentMDLstRt pRt);
+
         Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(GetEAgentMDInfoRt pRt);
 
         Task<GetEAgentMDCompInfoRp> GetEAgentMDCompInfoAsync(long RowID);
@@ -142,5 +144,9 @@ namespace RollsMary.Marketing.Service {
         Task<GetMDAgentFollowMovementDtl_ImportV2Rp> GetMDAgentFollowMovementDtl_ImportV2Async(GetMDAgentFollowMovementDtl_ImportV2Rt pRt);
 
         Task<SetBaseRp> SetProcessMDAgentFollowMovementDtlV2(SetProcessMDAgentFollowMovementDtlRt pRt);
+
+        Task<GetEAgentMDCompInfoByRowIDRp> GetEAgentMDCompInfo_ByRowIDAsync(long RowID);
+
+
     }
 }

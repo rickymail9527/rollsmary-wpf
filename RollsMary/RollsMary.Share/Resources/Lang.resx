@@ -442,7 +442,7 @@
     <value>取消預約</value>
   </data>
   <data name="btnCancelLivePassword" xml:space="preserve">
-    <value>轉用電話系統認証</value>
+    <value>轉用電話認証(連Apps認證)</value>
   </data>
   <data name="btnCancelTelPassword" xml:space="preserve">
     <value>轉用現場認証</value>
@@ -1752,6 +1752,9 @@
   <data name="global_msgNegativeAmtAfterRolling" xml:space="preserve">
     <value>退碼後戶口轉碼為負數</value>
   </data>
+  <data name="global_msgNegativeAmtAfterRolling_DTL" xml:space="preserve">
+    <value>退碼後戶口轉碼為負數\r\n轉碼數:{0}萬 \r\n本場轉碼{1}萬 \r\n本廳本日轉碼{2}萬 \r\n本廳本月轉碼{3}萬</value>
+  </data>
   <data name="global_msgNoAvaibleFollower" xml:space="preserve">
     <value>沒有可用跟單員工</value>
   </data>
@@ -2245,7 +2248,7 @@
     <value>本金</value>
   </data>
   <data name="global_txtCapital10k" xml:space="preserve">
-    <value>本金(萬)</value>
+    <value>出碼金額(萬)</value>
   </data>
   <data name="global_txtCapitalRemark" xml:space="preserve">
     <value>本金備註</value>
@@ -2375,6 +2378,9 @@
   </data>
   <data name="global_txtCreditAmtU" xml:space="preserve">
     <value>U可簽額</value>
+  </data>
+  <data name="global_txtCreditAmtPOKER" xml:space="preserve">
+    <value>POKER額</value>
   </data>
   <data name="global_txtCredited" xml:space="preserve">
     <value>已簽額</value>
@@ -4014,6 +4020,9 @@
   <data name="RollSourceType_IOU" xml:space="preserve">
     <value>IOU</value>
   </data>
+  <data name="RollSourceType_POKER" xml:space="preserve">
+    <value>POKER</value>
+  </data>
   <data name="RollSourceType_MASTER" xml:space="preserve">
     <value>娛樂場額</value>
   </data>
@@ -4944,6 +4953,9 @@
   <data name="txtAllTIPS" xml:space="preserve">
     <value>全場水錢(萬)</value>
   </data>
+  <data name="txtAllCASHOUT" xml:space="preserve">
+    <value>全場K錢(萬)</value>
+  </data>
   <data name="txtAllYearCreateAcc" xml:space="preserve">
     <value>全年 | 開戶</value>
   </data>
@@ -5485,7 +5497,7 @@
     <value>可修改</value>
   </data>
   <data name="txtCannot" xml:space="preserve">
-    <value>不能</value>
+    <value>不可以</value>
   </data>
   <data name="txtCannotContact" xml:space="preserve">
     <value>聯絡不上</value>
@@ -7443,6 +7455,15 @@
   <data name="typeOPERATESMSRESEND_Core" xml:space="preserve">
     <value>SMS重發</value>
   </data>
+  <data name="typePOKERLST_Core" xml:space="preserve">
+    <value>Poker 場面管理</value>
+  </data>
+  <data name="typePOKERDTL_Core" xml:space="preserve">
+    <value>Poker 場面管理</value>
+  </data>
+  <data name="typePOKERAPPROVELST_Core" xml:space="preserve">
+    <value>POKER出碼確認</value>
+  </data>
   <data name="txtFreezeRefNo" xml:space="preserve">
     <value>凍結借貸單號</value>
   </data>
@@ -9225,6 +9246,15 @@
   </data>
   <data name="txtOtherCodeIn2" xml:space="preserve">
     <value>其他戶口2</value>
+  </data>
+  <data name="txtOtherCodeIn3" xml:space="preserve">
+    <value>其他戶口3</value>
+  </data>
+  <data name="txtOtherCodeIn4" xml:space="preserve">
+    <value>其他戶口4</value>
+  </data>
+  <data name="txtOtherCodeIn5" xml:space="preserve">
+    <value>其他戶口5</value>
   </data>
   <data name="txtOtherInflowDesc" xml:space="preserve">
     <value>請註明 :</value>
@@ -12538,6 +12568,9 @@
   <data name="typeAGENTFOLLOWDTL_Core" xml:space="preserve">
     <value>代理跟進記錄</value>
   </data>
+  <data name="typePoker_Core" xml:space="preserve">
+    <value>POKER</value>
+  </data>
   <data name="typeAGENTFOLLOWUPDTL_Core" xml:space="preserve">
     <value>戶口跟進組別管理</value>
   </data>
@@ -12689,10 +12722,10 @@
     <value>直升機管理</value>
   </data>
   <data name="typeALTERATIONOFSHAREDTL_Core" xml:space="preserve">
-    <value>股數變動</value>
+    <value>股數變動記錄</value>
   </data>
   <data name="typeALTERATIONOFSHARELST_Core" xml:space="preserve">
-    <value>股數變動</value>
+    <value>股數變動管理</value>
   </data>
   <data name="typeALTERATIONOFSHARE_Core" xml:space="preserve">
     <value>股份變動</value>
@@ -13113,6 +13146,9 @@
   </data>
   <data name="typeChipTran_CHIPI" xml:space="preserve">
     <value>存單</value>
+  </data>
+  <data name="typeChipTran_POKER" xml:space="preserve">
+    <value>POKER</value>
   </data>
   <data name="typeChipTran_CR" xml:space="preserve">
     <value>提取</value>
@@ -14088,6 +14124,9 @@
   </data>
   <data name="typeLASTESTWINLOSS_Core" xml:space="preserve">
     <value>最近輸贏數</value>
+  </data>
+  <data name="typePOKERLASTESTWINLOSS_Core" xml:space="preserve">
+    <value>POKER最近輸贏數</value>
   </data>
   <data name="typeLEADINGSERVICEDTL_Core" xml:space="preserve">
     <value>警察開路預訂資料</value>
@@ -15178,6 +15217,9 @@
   <data name="typeRTABLEFOLLOWERRPT_Report" xml:space="preserve">
     <value>枱號跟單人報表</value>
   </data>
+  <data name="typeRPITTRANFOLLOWERRPT_Report" xml:space="preserve">
+    <value>場面跟單人報表</value>
+  </data>
   <data name="typeRTOPVIPROLLTREERPT_Core" xml:space="preserve">
     <value>VIP轉碼報表</value>
   </data>
@@ -15895,6 +15937,9 @@
   <data name="type_CounterChipCode_NEB" xml:space="preserve">
     <value>新好E投碼</value>
   </data>
+  <data name="type_CounterChipCode_POKER" xml:space="preserve">
+    <value>POKER碼</value>
+  </data>
   <data name="type_CR" xml:space="preserve">
     <value>提卡</value>
   </data>
@@ -15927,6 +15972,12 @@
   </data>
   <data name="type_IR" xml:space="preserve">
     <value>歸還IOU</value>
+  </data>
+  <data name="type_PO" xml:space="preserve">
+    <value>POKER</value>
+  </data>
+  <data name="type_PR" xml:space="preserve">
+    <value>歸還POKER</value>
   </data>
   <data name="type_LongTerm" xml:space="preserve">
     <value>長期</value>
@@ -15963,6 +16014,9 @@
   </data>
   <data name="type_SMS_GRP_EXPENSE" xml:space="preserve">
     <value>消費與積分</value>
+  </data>
+  <data name="type_SMS_GRP_BOOKING" xml:space="preserve">
+    <value>客服訂務</value>
   </data>
   <data name="type_SMS_GRP_IOU" xml:space="preserve">
     <value>信貸訊息</value>
@@ -16527,6 +16581,9 @@
   </data>
   <data name="wBreakfastPrice" xml:space="preserve">
     <value>早餐價格</value>
+  </data>
+  <data name="wBreakfastAmt" xml:space="preserve">
+    <value>早餐費用</value>
   </data>
   <data name="wBtnTicketCollection" xml:space="preserve">
     <value>取票</value>
@@ -20215,6 +20272,9 @@
   <data name="wSysRemark" xml:space="preserve">
     <value>內部備註</value>
   </data>
+  <data name="wPreTableCheckOutAmt" xml:space="preserve">
+    <value>前離枱數(萬)</value>
+  </data>
   <data name="wTableCheckOutAmt" xml:space="preserve">
     <value>離枱數(萬)</value>
   </data>
@@ -21294,6 +21354,15 @@
   </data>
   <data name="SMS_CRM_SHOWBOOKING_REMINDER" xml:space="preserve">
     <value>門票 - 溫馨提示</value>
+  </data>
+  <data name="SMS_CRM_DEPTRESPROOM_CL2" xml:space="preserve">
+    <value>部門酒店訂房 - 行程取消(2)</value>
+  </data>
+  <data name="SMS_CRM_DEPTRESPROOM_CL3" xml:space="preserve">
+    <value>部門酒店訂房 - 行程取消(3)</value>
+  </data>
+  <data name="SMS_CRM_DEPTRESPROOM_CSAHC" xml:space="preserve">
+    <value>部門酒店訂房 - 確認派房</value>
   </data>
   <data name="txtQueryDeptFollwedCd" xml:space="preserve">
     <value>跟進部門</value>
@@ -23490,7 +23559,10 @@
     <value>位 (坐/企)</value>
   </data>
   <data name="txtCRMSMS" xml:space="preserve">
-    <value>SMS(CRM)</value>
+    <value>SMS(訂務)</value>
+  </data>
+  <data name="txtEXPSMS" xml:space="preserve">
+    <value>SMS(消費與積分)</value>
   </data>
   <data name="txtSetCRMAgentSMSPreferenceFail" xml:space="preserve">
     <value>SMS(CRM)設定失敗</value>
@@ -24144,10 +24216,16 @@
     <value>目標已回M轉碼</value>
   </data>
   <data name="btnAPPIPAD3BOAuth" xml:space="preserve">
-    <value>APP連三寶認証</value>
+    <value>IPAD三寶認證(連Apps認證)</value>
+  </data>
+  <data name="btnAPPVIP3BOAuth" xml:space="preserve">
+    <value>VIP三寶認證(連Apps認證)</value>
   </data>
   <data name="txtEditLog" xml:space="preserve">
     <value>修改明細</value>
+  </data>
+  <data name="txtCustWinLossChangeLog" xml:space="preserve">
+    <value>輸贏數修改紀錄</value>
   </data>
   <data name="global_txtPaymentMethodDate" xml:space="preserve">
     <value>方案日期</value>
@@ -25715,7 +25793,7 @@
     <value>尊華-尊華會</value>
   </data>
   <data name="global_txtAgentAccountType_G01" xml:space="preserve">
-    <value>尊悅-基本</value>
+    <value>尊悅-標準</value>
   </data>
   <data name="global_txtAgentAccountType_G02" xml:space="preserve">
     <value>尊悅-星級</value>
@@ -26791,8 +26869,8 @@
   <data name="txtPart1_ApplyPurpose" xml:space="preserve">
     <value>第一部分：申請目的</value>
   </data>
-  <data name="txtPart2_ApplyInfo" xml:space="preserve">
-    <value>第二部分: 申請人資料</value>
+  <data name="txtPart1_ApplyInfo" xml:space="preserve">
+    <value>第一部分: 申請人資料</value>
   </data>
   <data name="txtAccountIdentify" xml:space="preserve">
     <value>戶口身份</value>
@@ -26839,8 +26917,8 @@
   <data name="txtCharacter" xml:space="preserve">
     <value>客人性格(可多選)</value>
   </data>
-  <data name="txtPart3_CompInfo" xml:space="preserve">
-    <value>第三部分: 公司資訊</value>
+  <data name="txtPart2_CompInfo" xml:space="preserve">
+    <value>第二部分: 業務背景</value>
   </data>
   <data name="txtEmployStatus" xml:space="preserve">
     <value>就業情況</value>
@@ -26878,8 +26956,8 @@
   <data name="txtFinancialStatus" xml:space="preserve">
     <value>財務狀況(資產價值)</value>
   </data>
-  <data name="txtPart4_GamingHistory" xml:space="preserve">
-    <value>第四部分: 過往博彩經驗歷史</value>
+  <data name="txtPart3_GamingHistory" xml:space="preserve">
+    <value>第三部分: 過往博彩經驗歷史</value>
   </data>
   <data name="txtIntermediaryGamingYears" xml:space="preserve">
     <value>中介博彩年資</value>
@@ -27445,7 +27523,7 @@
   <data name="typeROLLCENTERLST_Core" xml:space="preserve">
     <value>一條龍管理</value>
   </data>
-  <data name="typeROLLCENTERDTL_Core" xml:space="preserve">
+  <data name="typeROLLCENTERDTL_Core_EDIT" xml:space="preserve">
     <value>一條龍管理修改</value>
   </data>
   <data name="txtCRRecord" xml:space="preserve">
@@ -27465,6 +27543,9 @@
   </data>
   <data name="wTableCheckOutNChip" xml:space="preserve">
     <value>離枱泥碼(萬)</value>
+  </data>
+  <data name="wTableCheckOutPokerChip" xml:space="preserve">
+    <value>離枱POKER碼(萬)</value>
   </data>
   <data name="txtUsedMarker" xml:space="preserve">
     <value>已使用借貸單</value>
@@ -27606,6 +27687,87 @@
   </data>
   <data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
     <value>錢包出入數(SCM)報表</value>
+  </data>
+  <data name="msgRepeatCardCode" xml:space="preserve">
+    <value>不能使用重複的卡號碼</value>
+  </data>
+  <data name="txtResume" xml:space="preserve">
+    <value>再入場</value>
+  </data>
+  <data name="typePOPROLLINGCHIPI_Core" xml:space="preserve">
+    <value>存單</value>
+  </data>
+  <data name="typePOPROLLINGICR_Core" xml:space="preserve">
+    <value>提單</value>
+  </data>
+  <data name="typePOPROLLINGRTN_Core" xml:space="preserve">
+    <value>退上月碼</value>
+  </data>
+  <data name="txtAddAmount" xml:space="preserve">
+    <value>加入金額(萬)</value>
+  </data>
+  <data name="txtRefTranNo" xml:space="preserve">
+    <value>相關編號</value>
+  </data>
+  <data name="txtEditRolling" xml:space="preserve">
+    <value>轉碼修改</value>
+  </data>
+  <data name="txtBatchNo" xml:space="preserve">
+    <value>批號</value>
+  </data>
+  <data name="msgNotEnoughBalance" xml:space="preserve">
+    <value>餘額不足</value>
+  </data>
+  <data name="txtSourceAmount" xml:space="preserve">
+    <value>來源金額</value>
+  </data>
+  <data name="msgRollingNotEqualSource" xml:space="preserve">
+    <value>轉碼數與來源金額不相等</value>
+  </data>
+  <data name="msgRequireChipAndCurrCode" xml:space="preserve">
+    <value>請先選擇出碼類及貨幣</value>
+  </data>
+  <data name="txtTotSetAmtM" xml:space="preserve">
+    <value>還款金額(萬)</value>
+  </data>
+  <data name="txtTotSetAmtStatus" xml:space="preserve">
+    <value>還款狀態</value>
+  </data>
+  <data name="txtNotReturn" xml:space="preserve">
+    <value>未還款</value>
+  </data>
+  <data name="txtHasReturnIOU" xml:space="preserve">
+    <value>有還款</value>
+  </data>
+  <data name="txtHasReturnAmount" xml:space="preserve">
+    <value>已還原金額</value>
+  </data>
+  <data name="txtHasNotReturnAmount" xml:space="preserve">
+    <value>未還原金額</value>
+  </data>
+  <data name="txtHasVotedAmount" xml:space="preserve">
+    <value>已取消金額</value>
+  </data>
+  <data name="txtHasReturn" xml:space="preserve">
+    <value>已還原</value>
+  </data>
+  <data name="txtHasReturnAmountM" xml:space="preserve">
+    <value>還原金額(萬)</value>
+  </data>
+  <data name="txtNotFundOutProcess" xml:space="preserve">
+    <value>未提取</value>
+  </data>
+  <data name="txtRollingTotalM" xml:space="preserve">
+    <value>轉碼總額(萬)</value>
+  </data>
+  <data name="typePOPROLLINGEXCHANGE_Core" xml:space="preserve">
+    <value>交易</value>
+  </data>
+  <data name="typePOPROLLINGEXCHANGEDTL_Core" xml:space="preserve">
+    <value>交易授權</value>
+  </data>
+  <data name="txtMsgMustBeZero" xml:space="preserve">
+    <value>餘額必須是</value>
   </data>
   <data name="RepayMarkerCommissionSetting" xml:space="preserve">
     <value>回M佣金設定</value>
@@ -27935,7 +28097,7 @@
     <value>報數</value>
   </data>
   <data name="txtOperate_TableAmt" xml:space="preserve">
-    <value>枱面數</value>
+    <value>離枱數</value>
   </data>
   <data name="txtOperate_TableLimit" xml:space="preserve">
     <value>檯紅</value>
@@ -28811,6 +28973,9 @@
   <data name="typeTOPVIPSERVICERECORDRPT_ReportGrp" xml:space="preserve">
     <value>VIP服務記錄報表</value>
   </data>
+  <data name="typePOKERRPT_ReportGrp" xml:space="preserve">
+    <value>POKER報表</value>
+  </data>
   <data name="txtDefaulCommRateSet" xml:space="preserve">
     <value>佣金預設值</value>
   </data>
@@ -28978,6 +29143,9 @@
   </data>
   <data name="txtSourceTotalAmount" xml:space="preserve">
     <value>本次資金來源總額(萬)</value>
+  </data>
+  <data name="txtIsShowHideCurrCode" xml:space="preserve">
+    <value>顯示底貨幣</value>
   </data>
   <data name="SMS_IOU_REJECT" xml:space="preserve">
     <value>出M不成功</value>
@@ -29472,7 +29640,7 @@
     <value>確定更改提貨方式，將移除已提取的產品記錄</value>
   </data>
   <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
-    <value>轉碼不達標</value>
+    <value>轉碼倍數不達標</value>
   </data>
   <data name="txtDestination" xml:space="preserve">
     <value>最終目的地</value>
@@ -29996,6 +30164,114 @@
   <data name="txtRemittanceSummary" xml:space="preserve">
     <value>匯款概況</value>
   </data>
+  <data name="typePITREQUESTLST_Core" xml:space="preserve">
+    <value>帳房票單管理</value>
+  </data>
+  <data name="txtTicketNumber" xml:space="preserve">
+    <value>票號</value>
+  </data>
+  <data name="typeStatusRequest_Waiting" xml:space="preserve">
+    <value>輪候中</value>
+  </data>
+  <data name="typeStatusRequest_InProcess" xml:space="preserve">
+    <value>處理中</value>
+  </data>
+  <data name="typeStatusRequest_Complete" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="typeStatusRequest_PartiallyComplete" xml:space="preserve">
+    <value>部份完成</value>
+  </data>
+  <data name="typeStatusRequest_Cancel" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="typeStatusRequest_Reject" xml:space="preserve">
+    <value>已拒絕</value>
+  </data>
+  <data name="txtOperatorType" xml:space="preserve">
+    <value>操作人類別</value>
+  </data>
+  <data name="txtOperator" xml:space="preserve">
+    <value>操作人</value>
+  </data>
+  <data name="txtCustTel" xml:space="preserve">
+    <value>客戶電話</value>
+  </data>
+  <data name="txtRecStatus" xml:space="preserve">
+    <value>全單狀態</value>
+  </data>
+  <data name="txtOperatRemark" xml:space="preserve">
+    <value>操作備注</value>
+  </data>
+  <data name="txtCageRemark" xml:space="preserve">
+    <value>帳房備注</value>
+  </data>
+  <data name="txtTransferAgentCodeIn" xml:space="preserve">
+    <value>轉帳戶口號碼</value>
+  </data>
+  <data name="txtPayComm" xml:space="preserve">
+    <value>出佣</value>
+  </data>
+  <data name="txtDeposit" xml:space="preserve">
+    <value>存款</value>
+  </data>
+  <data name="txtWithdrawal" xml:space="preserve">
+    <value>取款</value>
+  </data>
+  <data name="txtCASH_action" xml:space="preserve">
+    <value>現金</value>
+  </data>
+  <data name="txtNNCHIP_action" xml:space="preserve">
+    <value>籌碼</value>
+  </data>
+  <data name="txtRepayment_action" xml:space="preserve">
+    <value>還款</value>
+  </data>
+  <data name="txtMthinterest_action" xml:space="preserve">
+    <value>存月息</value>
+  </data>
+  <data name="txtCapital_action" xml:space="preserve">
+    <value>存股本</value>
+  </data>
+  <data name="txtFreeze_action" xml:space="preserve">
+    <value>凍M</value>
+  </data>
+  <data name="txtCHIPB_CashFlow" xml:space="preserve">
+    <value>存卡</value>
+  </data>
+  <data name="txtCHIPI_CashFlow" xml:space="preserve">
+    <value>存單</value>
+  </data>
+  <data name="txtIOU_CashFlow" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="txtCASH_CashFlow" xml:space="preserve">
+    <value>現金</value>
+  </data>
+  <data name="txtFollowAction" xml:space="preserve">
+    <value>跟進動作</value>
+  </data>
+  <data name="txtReturnLastMonthRolling" xml:space="preserve">
+    <value>退上月碼</value>
+  </data>
+  <data name="txtExchangeBackCurrCode" xml:space="preserve">
+    <value>還原貨幣</value>
+  </data>
+  <data name="typePOPUPPITREQUESTREMARK_Core" xml:space="preserve">
+    <value>備註</value>
+  </data>
+  <data name="typeCefSharpTest_Core" xml:space="preserve">
+    <value>場面管理V3</value>
+  </data>
+  <data name="txtRollingCentreExchangeDtl" xml:space="preserve">
+    <value>交易詳情</value>
+  </data>
+  <data name="txtRollingCentreExchangeCurr" xml:space="preserve">
+    <value>貨幣還原</value>
+  </data>
+  <data name="typeROLLCENTERDTL_Core" xml:space="preserve">
+    <value>一條龍管理新增</value>
+  </data>
   <data name="txtOtherBusinessCoop" xml:space="preserve">
     <value>洽談其他業務合作</value>
   </data>
@@ -30131,11 +30407,11 @@
   <data name="msgNotSetClientURL" xml:space="preserve">
     <value>未設置客戶端URL</value>
   </data>
-  <data name="wNeedDocumentPhoto" xml:space="preserve">
-    <value>需出示證件</value>
+  <data name="wIsSunTrip" xml:space="preserve">
+    <value>SunTrip使用</value>
   </data>
-  <data name="txtQueryNeedDocumentPhoto" xml:space="preserve">
-    <value>需出示證件</value>
+  <data name="txtQueryIsSunTrip" xml:space="preserve">
+    <value>SunTrip使用</value>
   </data>
   <data name="global_btnCreateLiveGameAdmission" xml:space="preserve">
     <value>穫取入場編號</value>
@@ -30275,6 +30551,9 @@
   <data name="txtExtraBedPrice" xml:space="preserve">
     <value>加床價格</value>
   </data>
+  <data name="wExtraBedAmt" xml:space="preserve">
+    <value>加床費用</value>
+  </data>
   <data name="txtExtraBed" xml:space="preserve">
     <value>加床</value>
   </data>
@@ -30288,13 +30567,13 @@
     <value>遊戲類</value>
   </data>
   <data name="typeAGENTWYNNPOINTSPECIALSETLST_Core" xml:space="preserve">
-    <value>永利積分特批</value>
+    <value>特批永利積分通用設定管理</value>
   </data>
   <data name="txtExpiredYearMth" xml:space="preserve">
     <value>過期年月</value>
   </data>
   <data name="typeAGENTWYNNPOINTSPECIALSETDTL_Core" xml:space="preserve">
-    <value>永利積分特批</value>
+    <value>特批永利積分通用設定</value>
   </data>
   <data name="typeStatus_ACTIVE" xml:space="preserve">
     <value>有效</value>
@@ -30323,8 +30602,8 @@
   <data name="txtHotelRoomQtyTitle" xml:space="preserve">
     <value>酒店房數列表</value>
   </data>
-  <data name="txtSwitchCalendarTitle" xml:space="preserve">
-    <value>切換</value>
+  <data name="txtHotelTotalAllotmentQtyTitle" xml:space="preserve">
+    <value>酒店房額總表</value>
   </data>
   <data name="txtDeptRoomUnFollowed" xml:space="preserve">
     <value>未跟進</value>
@@ -30389,11 +30668,44 @@
   <data name="txtLoyaltyRating_AGENT_C" xml:space="preserve">
     <value>在其他機關業績高於本公司</value>
   </data>
-  <data name="txtPart5_LoyaltyRating" xml:space="preserve">
-    <value>第五部分: 評級</value>
+  <data name="txtPart4_LoyaltyRating" xml:space="preserve">
+    <value>第四部分: 評級</value>
   </data>
-  <data name="txtPart5_LoyaltyRatingDef" xml:space="preserve">
+  <data name="txtPart4_LoyaltyRatingDef" xml:space="preserve">
     <value>定義/條件</value>
+  </data>
+  <data name="txtCanExtBedType" xml:space="preserve">
+    <value>可否加床</value>
+  </data>
+  <data name="txtBedType" xml:space="preserve">
+    <value>床類</value>
+  </data>
+  <data name="txtBreakfastType" xml:space="preserve">
+    <value>早餐</value>
+  </data>
+  <data name="txtCRoomIntroduction" xml:space="preserve">
+    <value>房間簡述(中)</value>
+  </data>
+  <data name="txtERoomIntroduction" xml:space="preserve">
+    <value>房間簡述(英)</value>
+  </data>
+  <data name="txtCRoomDescription" xml:space="preserve">
+    <value>房間描述(中)</value>
+  </data>
+  <data name="txtERoomDescription" xml:space="preserve">
+    <value>房間描述(英)</value>
+  </data>
+  <data name="txtCRoomCondition" xml:space="preserve">
+    <value>房間使用條款(中)</value>
+  </data>
+  <data name="txtERoomCondition" xml:space="preserve">
+    <value>房間使用條款(英)</value>
+  </data>
+  <data name="txtCan" xml:space="preserve">
+    <value>可以</value>
+  </data>
+  <data name="txtBookingSource" xml:space="preserve">
+    <value>預訂來源</value>
   </data>
   <data name="typeROLLINGCENTRESPECIALSETLST_Core" xml:space="preserve">
     <value>一條龍特別轉碼設定</value>
@@ -30421,6 +30733,21 @@
   </data>
   <data name="global_txtNumberOfEasyBet" xml:space="preserve">
     <value>好E投人客數</value>
+  </data>
+  <data name="txtAgentLossing" xml:space="preserve">
+    <value>30日內無入場</value>
+  </data>
+  <data name="txtAgentLost" xml:space="preserve">
+    <value>90日以上流失</value>
+  </data>
+  <data name="txtCheckInThisMonth" xml:space="preserve">
+    <value>本月有入場</value>
+  </data>
+  <data name="txtCreditRollingRatioStd" xml:space="preserve">
+    <value>轉碼倍數已達標</value>
+  </data>
+  <data name="txtNoCheckInThisMonth" xml:space="preserve">
+    <value>本月無入場</value>
   </data>
   <data name="txtTelbActionType_ROLLING" xml:space="preserve">
     <value>轉碼交收</value>
@@ -30478,5 +30805,1172 @@
   </data>
   <data name="txtTeleBetGameHistTranTypeCd_SFO" xml:space="preserve">
     <value>主管特批提取</value>
+  </data>
+  <data name="txtRollingCentreSourceInput" xml:space="preserve">
+    <value>本金輸入</value>
+  </data>
+  <data name="global_txtCageCName_org" xml:space="preserve">
+    <value>原廳名</value>
+  </data>
+  <data name="txtReturnMarker" xml:space="preserve">
+    <value>回M</value>
+  </data>
+  <data name="txtReturnMarkerAmt10K" xml:space="preserve">
+    <value>回M金額(萬)</value>
+  </data>
+  <data name="txtSpecialRollingAgent" xml:space="preserve">
+    <value>特殊設定,代理有舊M未回,現金買碼M計</value>
+  </data>
+  <data name="typeCefPitRegister_Core" xml:space="preserve">
+    <value>PitPad管理</value>
+  </data>
+  <data name="txtIOU_HasSettleNoReturn" xml:space="preserve">
+    <value>已回M,未還原</value>
+  </data>
+  <data name="txtIOU_NoSettleHasReturn" xml:space="preserve">
+    <value>已還原,未回M</value>
+  </data>
+  <data name="txttipsandcash" xml:space="preserve">
+    <value>水錢K錢</value>
+  </data>
+  <data name="typePOPROLLINGTIPS_Core" xml:space="preserve">
+    <value>水錢</value>
+  </data>
+  <data name="wPokerCredit" xml:space="preserve">
+    <value>Poker額</value>
+  </data>
+  <data name="wPokerCreditAmt" xml:space="preserve">
+    <value>Poker額(萬)</value>
+  </data>
+  <data name="typeMarkerActionType_POKER" xml:space="preserve">
+    <value>Poker</value>
+  </data>
+  <data name="wCapitalChipAmt" xml:space="preserve">
+    <value>本金(萬)</value>
+  </data>
+  <data name="wBalChipAmt" xml:space="preserve">
+    <value>保險枱面數(萬)</value>
+  </data>
+  <data name="wSysBalChipAmt" xml:space="preserve">
+    <value>系統枱面數(萬)</value>
+  </data>
+  <data name="txtEditPokerInsTran" xml:space="preserve">
+    <value>保險佔成修改/結算</value>
+  </data>
+  <data name="txtPokerInsuranceRatio" xml:space="preserve">
+    <value>保險佔成比率</value>
+  </data>
+  <data name="wAgentCode_Display" xml:space="preserve">
+    <value>戶口</value>
+  </data>
+  <data name="typePOKERINSURANCETRAN_Core" xml:space="preserve">
+    <value>保險結算</value>
+  </data>
+  <data name="txtPokerAgentStage_INVITE" xml:space="preserve">
+    <value>邀請中</value>
+  </data>
+  <data name="txtPokerAgentStage_CONFIRM" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="txtPokerAgentStage_ACTIVE" xml:space="preserve">
+    <value>在場</value>
+  </data>
+  <data name="txtPokerAgentStage_CLOSED" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="txtPokerAgentStage_REJECT" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+  <data name="txtPokerStage_PENDING" xml:space="preserve">
+    <value>設定中</value>
+  </data>
+  <data name="txtPokerStage_OPEN" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="txtPokerStage_TERM" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="txtPokerStage_FINISHED" xml:space="preserve">
+    <value>完結</value>
+  </data>
+  <data name="wPokerGameStage" xml:space="preserve">
+    <value>賭局狀態</value>
+  </data>
+  <data name="txtPokerGameLst" xml:space="preserve">
+    <value>賭局列表</value>
+  </data>
+  <data name="txtPokerPlayerLst" xml:space="preserve">
+    <value>玩家列表</value>
+  </data>
+  <data name="txtPokerGameType_Public" xml:space="preserve">
+    <value>日常牌局</value>
+  </data>
+  <data name="txtPokerGameType_OpenArea" xml:space="preserve">
+    <value>大堂牌局</value>
+  </data>
+  <data name="txtPokerGameType" xml:space="preserve">
+    <value>賭局類型</value>
+  </data>
+  <data name="txtPokerActivityNo" xml:space="preserve">
+    <value>活動編號</value>
+  </data>
+  <data name="txtPokerBigblind" xml:space="preserve">
+    <value>大盲</value>
+  </data>
+  <data name="txtPokerSmallblind" xml:space="preserve">
+    <value>小盲</value>
+  </data>
+  <data name="txtActivityID" xml:space="preserve">
+    <value>活動ID</value>
+  </data>
+  <data name="txtCompetitionID" xml:space="preserve">
+    <value>比賽單號</value>
+  </data>
+  <data name="txtPokerGameTypeAndID" xml:space="preserve">
+    <value>比賽單號/活動組ID</value>
+  </data>
+  <data name="txtPokerStartDT" xml:space="preserve">
+    <value>開局時間</value>
+  </data>
+  <data name="txtPokerEndDT" xml:space="preserve">
+    <value>結束時間</value>
+  </data>
+  <data name="txtMinCapital" xml:space="preserve">
+    <value>本金下限(萬)</value>
+  </data>
+  <data name="txtPrivacyView" xml:space="preserve">
+    <value>可預覽人士</value>
+  </data>
+  <data name="txtPrivacyJoin" xml:space="preserve">
+    <value>可參與人士</value>
+  </data>
+  <data name="txtPokerMaxPlayer" xml:space="preserve">
+    <value>玩家上限</value>
+  </data>
+  <data name="txtPokerMinPlayer" xml:space="preserve">
+    <value>玩家下限</value>
+  </data>
+  <data name="txtPlayerNickName" xml:space="preserve">
+    <value>玩家暱稱</value>
+  </data>
+  <data name="txtPokerPendingCapital" xml:space="preserve">
+    <value>待送本金(萬)</value>
+  </data>
+  <data name="txtPokerBalance" xml:space="preserve">
+    <value>本金(萬)</value>
+  </data>
+  <data name="txtPokerCompCommRate" xml:space="preserve">
+    <value>公司佣金</value>
+  </data>
+  <data name="txtPokerAgentCommRate" xml:space="preserve">
+    <value>庄家佣金</value>
+  </data>
+  <data name="txtPlayerInfo" xml:space="preserve">
+    <value>玩家資料</value>
+  </data>
+  <data name="txtInsuranceInfo" xml:space="preserve">
+    <value>保險資料</value>
+  </data>
+  <data name="txtInsuranceRatio" xml:space="preserve">
+    <value>保險佔成</value>
+  </data>
+  <data name="txtInsuranceBalance" xml:space="preserve">
+    <value>結餘(萬)</value>
+  </data>
+  <data name="txtPokerSettlement" xml:space="preserve">
+    <value>賭局結算</value>
+  </data>
+  <data name="txtPokerSettlement_Commission" xml:space="preserve">
+    <value>佣金(萬)</value>
+  </data>
+  <data name="txtPokerSettlement_WinLoss" xml:space="preserve">
+    <value>保險輸贏數(萬)</value>
+  </data>
+  <data name="txtPokerSettlement_TotalAmt" xml:space="preserve">
+    <value>總額</value>
+  </data>
+  <data name="txtInsuranceAddCapital" xml:space="preserve">
+    <value>保險加彩</value>
+  </data>
+  <data name="txtEditOrSettlement" xml:space="preserve">
+    <value>修改/結算</value>
+  </data>
+  <data name="wOuts" xml:space="preserve">
+    <value>OUTS</value>
+  </data>
+  <data name="wInsuranceRate" xml:space="preserve">
+    <value>賠率</value>
+  </data>
+  <data name="wInsuranceAmt" xml:space="preserve">
+    <value>保險殺數</value>
+  </data>
+  <data name="txtPokerInsuranceBetting" xml:space="preserve">
+    <value>保險投注</value>
+  </data>
+  <data name="txtPokerInsuranceBettingResult" xml:space="preserve">
+    <value>投注結果</value>
+  </data>
+  <data name="typePOKERINSURANCEBETTING_Core" xml:space="preserve">
+    <value>保險投注</value>
+  </data>
+  <data name="txtOnBet_Yes" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="txtOnBet_No" xml:space="preserve">
+    <value>不中</value>
+  </data>
+  <data name="txtPokerPlayer_Departured" xml:space="preserve">
+    <value>玩家離場</value>
+  </data>
+  <data name="txtPokerDeparturedPlayer_Info" xml:space="preserve">
+    <value>離場玩家資料</value>
+  </data>
+  <data name="wPokerPlayer_Name" xml:space="preserve">
+    <value>玩家姓名</value>
+  </data>
+  <data name="wPokerCapitalAmt" xml:space="preserve">
+    <value>本金(萬)</value>
+  </data>
+  <data name="wPokerChipAmt" xml:space="preserve">
+    <value>籌碼(萬)</value>
+  </data>
+  <data name="wPokerTableChipAmt" xml:space="preserve">
+    <value>枱面數(萬)</value>
+  </data>
+  <data name="wPokerWinLossAmt" xml:space="preserve">
+    <value>上下數(萬)</value>
+  </data>
+  <data name="typePOKERPLAYEREND_Core" xml:space="preserve">
+    <value>玩家離場</value>
+  </data>
+  <data name="txtWaitConfirmData" xml:space="preserve">
+    <value>待確認資料</value>
+  </data>
+  <data name="txtUnfinishedData" xml:space="preserve">
+    <value>未完成資料</value>
+  </data>
+  <data name="txtRequestTime" xml:space="preserve">
+    <value>要求時間</value>
+  </data>
+  <data name="txtRequestPokerAmt" xml:space="preserve">
+    <value>要求出碼數(萬)</value>
+  </data>
+  <data name="txtPokerAmtFact" xml:space="preserve">
+    <value>實際出碼(萬)</value>
+  </data>
+  <data name="txtCommissionAmt" xml:space="preserve">
+    <value>佣金(萬)</value>
+  </data>
+  <data name="txtPokerCapitalAmt" xml:space="preserve">
+    <value>已出本金(萬)</value>
+  </data>
+  <data name="txtPokerDeffAmt" xml:space="preserve">
+    <value>差額(萬)</value>
+  </data>
+  <data name="wPokerPlayerStatus" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="wPokerAddedCapitalAmt" xml:space="preserve">
+    <value>加彩金額(萬)</value>
+  </data>
+  <data name="wPokerCompany_Commission" xml:space="preserve">
+    <value>公司傭金</value>
+  </data>
+  <data name="wPokerTeamAgent_Commission" xml:space="preserve">
+    <value>庄家傭金</value>
+  </data>
+  <data name="wPokerPlayerStatus_Active" xml:space="preserve">
+    <value>在場</value>
+  </data>
+  <data name="wPokerPlayerStatus_InActive" xml:space="preserve">
+    <value>離場</value>
+  </data>
+  <data name="typePOKERPLAYERADDCAPITAL_Core" xml:space="preserve">
+    <value>玩家加彩</value>
+  </data>
+  <data name="wPokerInsuranceAddCapital_ByCard" xml:space="preserve">
+    <value>提卡加彩</value>
+  </data>
+  <data name="wPokerAuthor" xml:space="preserve">
+    <value>授權人</value>
+  </data>
+  <data name="typePOKERINSURANCEADDCAPITAL_Core" xml:space="preserve">
+    <value>保險加彩</value>
+  </data>
+  <data name="wPokerPlayerSTToET" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="typePOKERPLAYERDTL_core" xml:space="preserve">
+    <value>玩家資料</value>
+  </data>
+  <data name="txtPokerGame_Ended" xml:space="preserve">
+    <value>遊戲完結</value>
+  </data>
+  <data name="txtPokerPrivacy_PUBLIC" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="txtPokerPrivacy_MEMBER" xml:space="preserve">
+    <value>公司組員</value>
+  </data>
+  <data name="txtPokerPrivacy_TEAM" xml:space="preserve">
+    <value>會員</value>
+  </data>
+  <data name="txtPokerPrivacy_INVITED" xml:space="preserve">
+    <value>受邀人</value>
+  </data>
+  <data name="typePOKERCENTRECONFIRM_Core" xml:space="preserve">
+    <value>出碼確認</value>
+  </data>
+  <data name="global_txtPokerCardDisplay" xml:space="preserve">
+    <value>出碼卡</value>
+  </data>
+  <data name="txtPokerRecType_FundIn" xml:space="preserve">
+    <value>買碼</value>
+  </data>
+  <data name="txtPokerRecType_FundOut" xml:space="preserve">
+    <value>退碼</value>
+  </data>
+  <data name="txtPokerRecType_Fill" xml:space="preserve">
+    <value>買碼</value>
+  </data>
+  <data name="txtPokerRecType_Credit" xml:space="preserve">
+    <value>退碼</value>
+  </data>
+  <data name="txtReqChipBAmt" xml:space="preserve">
+    <value>要求卡錢(萬)</value>
+  </data>
+  <data name="txtReqIOUAmt" xml:space="preserve">
+    <value>要求出M(萬)</value>
+  </data>
+  <data name="txtHasIVR" xml:space="preserve">
+    <value>IVR認證</value>
+  </data>
+  <data name="txtPokerAgentAddCapital_ByCard" xml:space="preserve">
+    <value>加彩提卡</value>
+  </data>
+  <data name="txtPokerAgentAddCapital_IOU" xml:space="preserve">
+    <value>加彩IOU</value>
+  </data>
+  <data name="txtPokerAmt" xml:space="preserve">
+    <value>出碼（萬）</value>
+  </data>
+  <data name="txtChipBAmt" xml:space="preserve">
+    <value>已出卡錢（萬）</value>
+  </data>
+  <data name="txtIOUAmt" xml:space="preserve">
+    <value>已出M（萬）</value>
+  </data>
+  <data name="txtPokerNNChipMth_BF" xml:space="preserve">
+    <value>上月餘碼</value>
+  </data>
+  <data name="txtPokerNNChip_BF" xml:space="preserve">
+    <value>上更餘碼</value>
+  </data>
+  <data name="txtPokerNNChip_Buy" xml:space="preserve">
+    <value>本更買碼</value>
+  </data>
+  <data name="txtPokerNNChip_Cur" xml:space="preserve">
+    <value>本更餘Poker碼</value>
+  </data>
+  <data name="txtPokerRollingBalAmt" xml:space="preserve">
+    <value>出碼對比</value>
+  </data>
+  <data name="txtPokerMthRollingTot" xml:space="preserve">
+    <value>本月出碼數</value>
+  </data>
+  <data name="txtPokerRollingDaily" xml:space="preserve">
+    <value>本日出碼數</value>
+  </data>
+  <data name="txtPokerRollingShift" xml:space="preserve">
+    <value>本更出碼數</value>
+  </data>
+  <data name="txtPokerChipAmt" xml:space="preserve">
+    <value>Poker碼</value>
+  </data>
+  <data name="txtPokerPlayerEndGameType" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="txtPokerPlayerDeparture" xml:space="preserve">
+    <value>離場</value>
+  </data>
+  <data name="txtPokerPlayerTurntable" xml:space="preserve">
+    <value>轉枱</value>
+  </data>
+  <data name="txtInsuranceStatus_Open" xml:space="preserve">
+    <value>有效</value>
+  </data>
+  <data name="txtInsuranceStatus_Closed" xml:space="preserve">
+    <value>無效</value>
+  </data>
+  <data name="txtInsuranceSeq" xml:space="preserve">
+    <value>次序</value>
+  </data>
+  <data name="typeCOUNTERBAL_POKER_Core" xml:space="preserve">
+    <value>Poker 櫃數表</value>
+  </data>
+  <data name="txtPokerApproveFoundOut" xml:space="preserve">
+    <value>退碼確認</value>
+  </data>
+  <data name="txtRequestPokerFoundOutAmt" xml:space="preserve">
+    <value>要求退碼數(萬)</value>
+  </data>
+  <data name="msgPokerFoundInAmtErr" xml:space="preserve">
+    <value>要求出碼金額與實際出碼金額不一致</value>
+  </data>
+  <data name="msgPokerFoundOutAmtErr" xml:space="preserve">
+    <value>要求退碼金額與實際退碼金額不一致</value>
+  </data>
+  <data name="txtIsActivatePoker" xml:space="preserve">
+    <value>德州撲克</value>
+  </data>
+  <data name="txtIsInsurePoker" xml:space="preserve">
+    <value>德州撲克保險</value>
+  </data>
+  <data name="txtIsPokerMNotic" xml:space="preserve">
+    <value>德州撲克出M提醒</value>
+  </data>
+  <data name="txtExcludePokerComm" xml:space="preserve">
+    <value>德州撲克免佣金</value>
+  </data>
+  <data name="wOnHoldQty" xml:space="preserve">
+    <value>停用數量</value>
+  </data>
+  <data name="wPokerRatio" xml:space="preserve">
+    <value>佔成(%)</value>
+  </data>
+  <data name="typePOPUPPOKERINSURANCEBETTING_Core" xml:space="preserve">
+    <value>德州撲克保險投注</value>
+  </data>
+  <data name="typePOPUPPOKERINSURANCEADDCAPITAL_Core" xml:space="preserve">
+    <value>德州撲克保險加彩</value>
+  </data>
+  <data name="typePOPUPPOKERPLAYERADDCAPITAL_Core" xml:space="preserve">
+    <value>德州撲克玩家加彩</value>
+  </data>
+  <data name="typePOPUPPOKERPLAYEREND_Core" xml:space="preserve">
+    <value>德州撲克玩家離場</value>
+  </data>
+  <data name="typePOPUPPOKERINSURANCETRAN_Core" xml:space="preserve">
+    <value>德州撲克玩家結算</value>
+  </data>
+  <data name="txtShowSCMv3BOnly" xml:space="preserve">
+    <value>只顯示E城B數</value>
+  </data>
+  <data name="txtDrawChipIAmt10K" xml:space="preserve">
+    <value>提單金額(萬)</value>
+  </data>
+  <data name="txtCanRollingAmt10K" xml:space="preserve">
+    <value>可轉碼數(萬)</value>
+  </data>
+  <data name="txtPitnotcheckout" xml:space="preserve">
+    <value>(提示)場面尚有客人未離場,請與場面聯絡</value>
+  </data>
+  <data name="txtSMSSCMv3TelebetAgentBuyPoint" xml:space="preserve">
+    <value>電投買點</value>
+  </data>
+  <data name="typeStatus_F" xml:space="preserve">
+    <value>不批准</value>
+  </data>
+  <data name="typeRTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT_REPORT" xml:space="preserve">
+    <value>E城好E投結餘點報表</value>
+  </data>
+  <data name="txtRemainAmount" xml:space="preserve">
+    <value>結餘點報表(E城)</value>
+  </data>
+  <data name="txt_ExcludePropsChipAcct" xml:space="preserve">
+    <value>不包括柴戶口轉碼</value>
+  </data>
+  <data name="txtExcludePropsChipAcctRolling" xml:space="preserve">
+    <value>不包括柴戶口轉碼</value>
+  </data>
+  <data name="txtDeptRespRoomActionLog" xml:space="preserve">
+    <value>修改記錄</value>
+  </data>
+  <data name="txtUpdDateTimeTitle" xml:space="preserve">
+    <value>修改日期/時間</value>
+  </data>
+  <data name="txtUpdByUsrName" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="action_SHOWACTIONLOG_type" xml:space="preserve">
+    <value>修改記錄</value>
+  </data>
+  <data name="txtSMSSCMv3MoreThanEightMillionDaily" xml:space="preserve">
+    <value>聯盟E城客上大於800萬日結</value>
+  </data>
+  <data name="typeCefPitSupport_Core" xml:space="preserve">
+    <value>Pit Support管理</value>
+  </data>
+  <data name="txtCreditRollingRatioStdNonStd" xml:space="preserve">
+    <value>轉碼倍數已達標 / 轉碼倍數不達標</value>
+  </data>
+  <data name="txt30To59DaysLoss" xml:space="preserve">
+    <value>30 - 59日流失</value>
+  </data>
+  <data name="txt60To89DaysLoss" xml:space="preserve">
+    <value>60 - 89日流失</value>
+  </data>
+  <data name="txtNonCNY" xml:space="preserve">
+    <value>其他(非人民幣)</value>
+  </data>
+  <data name="txtNonYTA" xml:space="preserve">
+    <value>其他(非營運)</value>
+  </data>
+  <data name="txtMDAGENTINFO" xml:space="preserve">
+    <value>客戶背景資料</value>
+  </data>
+  <data name="txtJobType" xml:space="preserve">
+    <value>主業 / 副業?</value>
+  </data>
+  <data name="txtMainJob" xml:space="preserve">
+    <value>主業</value>
+  </data>
+  <data name="txtSideJob" xml:space="preserve">
+    <value>副業</value>
+  </data>
+  <data name="txtJobCategory" xml:space="preserve">
+    <value>行業分類</value>
+  </data>
+  <data name="txtPeripheralBetting" xml:space="preserve">
+    <value>外圍投注(博彩業)</value>
+  </data>
+  <data name="txtOnlineGambling" xml:space="preserve">
+    <value>網絡博彩(博彩業)</value>
+  </data>
+  <data name="txtEntityCasino" xml:space="preserve">
+    <value>實體娛樂場(博彩業)</value>
+  </data>
+  <data name="txtInternetFraud" xml:space="preserve">
+    <value>網絡詐騙(博彩業)</value>
+  </data>
+  <data name="txtFinanceIndustry" xml:space="preserve">
+    <value>金融、財務、保險</value>
+  </data>
+  <data name="txtEducationIndustry" xml:space="preserve">
+    <value>教育業</value>
+  </data>
+  <data name="txtTourism" xml:space="preserve">
+    <value>旅遊業</value>
+  </data>
+  <data name="txtLogisticsIndustry" xml:space="preserve">
+    <value>物流運輸、倉庫</value>
+  </data>
+  <data name="txtConstructionIndustry" xml:space="preserve">
+    <value>建築業</value>
+  </data>
+  <data name="txtTechnologyResearch" xml:space="preserve">
+    <value>科研、資訊科技</value>
+  </data>
+  <data name="txtServicesIndustry" xml:space="preserve">
+    <value>個人及社會服務</value>
+  </data>
+  <data name="txtManufacturingIndustry" xml:space="preserve">
+    <value>製造業</value>
+  </data>
+  <data name="txt_NaturalResources_Food_Agriculture" xml:space="preserve">
+    <value>天然資源、食品與農業</value>
+  </data>
+  <data name="txt_Mining_Quarrying_Power_FuelProduction" xml:space="preserve">
+    <value>礦業、採石業、電力及燃料生產業</value>
+  </data>
+  <data name="txt_Design_Publishing_Art_VideoCommunication" xml:space="preserve">
+    <value>設計、出版、藝文與影音傳播</value>
+  </data>
+  <data name="txtTradeIndustry" xml:space="preserve">
+    <value>批發、進出口貿易</value>
+  </data>
+  <data name="txtMedicalInsurance" xml:space="preserve">
+    <value>醫療保健</value>
+  </data>
+  <data name="txt_PublicAdministration_GovernmentAffairs" xml:space="preserve">
+    <value>公共行政、政務</value>
+  </data>
+  <data name="txt_Arts_Entertainment" xml:space="preserve">
+    <value>藝術、娛樂及康樂活動</value>
+  </data>
+  <data name="txtMDAGENTCOMPINFO" xml:space="preserve">
+    <value>業務背景</value>
+  </data>
+  <data name="typePOKERCOMMRATESET_Core" xml:space="preserve">
+    <value>Poker 佣金設定管理</value>
+  </data>
+  <data name="wPokerCommRate" xml:space="preserve">
+    <value>佣金率(%)</value>
+  </data>
+  <data name="txtPokerAgentLst" xml:space="preserve">
+    <value>戶口列表</value>
+  </data>
+  <data name="poker_msgCommRateCanNotMoreThan2%" xml:space="preserve">
+    <value>戶口佣金不可以超過2%</value>
+  </data>
+  <data name="poker_msgTotalInsRatioRateCanNotMoreThan100%" xml:space="preserve">
+    <value>不可以超過100%</value>
+  </data>
+  <data name="poker_missingInsCapital" xml:space="preserve">
+    <value>沒有保險本金資料</value>
+  </data>
+  <data name="typeRTELEBETTIPSSCMV3RPT_REPORT" xml:space="preserve">
+    <value>水錢(E城)報表</value>
+  </data>
+  <data name="txtAddNewMDAGENTINFODTL" xml:space="preserve">
+    <value>新增客戶背景資料報告</value>
+  </data>
+  <data name="txtRollSourceWithDiffChip" xml:space="preserve">
+    <value>泥碼或POKER碼不能與其他來源同時操作</value>s
+  </data>
+  <data name="txtTeamLocation" xml:space="preserve">
+    <value>組別地區</value>
+  </data>
+  <data name="typeSYSSUPPORTTOOLS_Core" xml:space="preserve">
+    <value>系統支援工具</value>
+  </data>
+  <data name="wNotReturnMAmt" xml:space="preserve">
+    <value>未回M大數(萬)</value>
+  </data>
+  <data name="txtAmountChipB" xml:space="preserve">
+    <value>卡錢(萬)</value>
+  </data>
+  <data name="txtAmountMarker" xml:space="preserve">
+    <value>出M(萬)</value>
+  </data>
+  <data name="msgInputCurrCodeAmtError" xml:space="preserve">
+    <value>輸入貨幣或金額與出碼要求不相符</value>
+  </data>
+  <data name="poker_missingOuts" xml:space="preserve">
+    <value>Outs 輸入資料不正確</value>
+  </data>
+  <data name="txtAgentWynnPointSpecialSet" xml:space="preserve">
+    <value>特批永利積分通用</value>
+  </data>
+  <data name="txtWynnCommonPoint" xml:space="preserve">
+    <value>永利通用積分</value>
+  </data>
+  <data name="txtWynnNoCommonPoint" xml:space="preserve">
+    <value>永利不通用積分</value>
+  </data>
+  <data name="ww" xml:space="preserve">
+    <value />
+  </data>
+  <data name="global_txtAgentAccountType_A" xml:space="preserve">
+    <value>尊盈卡</value>
+  </data>
+  <data name="global_txtAgentAccountType_G" xml:space="preserve">
+    <value>尊悅卡</value>
+  </data>
+  <data name="global_txtAgentAccountType_N" xml:space="preserve">
+    <value>尊華會卡</value>
+  </data>
+  <data name="global_txtAgentAccountType_S" xml:space="preserve">
+    <value>尊皇卡</value>
+  </data>
+  <data name="wSettingDate" xml:space="preserve">
+    <value>設定日期</value>
+  </data>
+  <data name="txtUpdateAgentAccountType" xml:space="preserve">
+    <value>手動編輯會籍功能</value>
+  </data>
+  <data name="typePOPUPAGENTACCOUNTTYPEDTL_Core" xml:space="preserve">
+    <value>手動編輯會籍</value>
+  </data>
+  <data name="msgEditAgentTypeLevel3Err" xml:space="preserve">
+    <value>上線會籍由身份來判斷，禁止更改</value>
+  </data>
+  <data name="msgEditAgentTypeErr" xml:space="preserve">
+    <value>上線身份限制，只能更改會籍級別</value>
+  </data>
+  <data name="msgEditAgentTypeLevel3ErrA" xml:space="preserve">
+    <value>LEVEL3尊盈不可以改變會籍</value>
+  </data>
+  <data name="msgEditAgentTypeNoChange" xml:space="preserve">
+    <value>會員級別沒有變化</value>
+  </data>
+  <data name="txtUpgradeRemark" xml:space="preserve">
+    <value>升級註釋</value>
+  </data>
+  <data name="txtCategoryZHH" xml:space="preserve">
+    <value>類別（尊華會）</value>
+  </data>
+  <data name="txtMemberDate" xml:space="preserve">
+    <value>會籍日期</value>
+  </data>
+  <data name="txtLevelDate" xml:space="preserve">
+    <value>級別日期</value>
+  </data>
+  <data name="DatePermanent" xml:space="preserve">
+    <value>永久</value>
+  </data>
+  <data name="txtReqCashAmt" xml:space="preserve">
+    <value>要求現金(萬)</value>
+  </data>
+  <data name="txtReqNoCommAmt" xml:space="preserve">
+    <value>要求免佣(萬)</value>
+  </data>
+  <data name="txtCashAmtFoundIn" xml:space="preserve">
+    <value>現金出碼(萬)</value>
+  </data>
+  <data name="txtNoCommAmtFundIn" xml:space="preserve">
+    <value>免佣出碼(萬)</value>
+  </data>
+  <data name="txtFoundOutAmt" xml:space="preserve">
+    <value>退碼（萬）</value>
+  </data>
+  <data name="msgCHIPBDefHOLD" xml:space="preserve">
+    <value>存卡金額與凍結存款單金額不相等</value>
+  </data>
+  <data name="txtWithdrawChipBookCHIPB" xml:space="preserve">
+    <value>綜合理財 存卡</value>
+  </data>
+  <data name="txtWithdrawChipBookHOLD" xml:space="preserve">
+    <value>綜合理財 凍結存款單</value>
+  </data>
+  <data name="txtPokerAmtType" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="txtPokerAgentCode" xml:space="preserve">
+    <value>德州撲克戶口</value>
+  </data>
+  <data name="txtUpLvlPokerAgentCode" xml:space="preserve">
+    <value>德州撲克上線戶口</value>
+  </data>
+  <data name="txtChangePokerShareGrp" xml:space="preserve">
+    <value>德州撲克轉線</value>
+  </data>
+  <data name="txtPokerLeaveAnctionType" xml:space="preserve">
+    <value>離枱動作</value>
+  </data>
+  <data name="txtPokerAmtV2" xml:space="preserve">
+    <value>數目(萬)</value>
+  </data>
+  <data name="txtNewPokerAgentCode" xml:space="preserve">
+    <value>新德州撲克戶口</value>
+  </data>
+  <data name="txtNewUpLvlPokerAgentCode" xml:space="preserve">
+    <value>新德州撲克上線戶口</value>
+  </data>
+  <data name="txtUpLvlPokerAgent" xml:space="preserve">
+    <value>德州撲克上線</value>
+  </data>
+  <data name="txtMsgInvalidUpLvlPokerAgentCode" xml:space="preserve">
+    <value>德州撲克上線戶口不正確</value>
+  </data>
+  <data name="msgErrorChipB_MarkerAmtNotMatch" xml:space="preserve">
+    <value>卡錢+出M的金額與出碼金額不一致</value>
+  </data>
+  <data name="txtReqBooking" xml:space="preserve">
+    <value>訂務需求</value>
+  </data>
+  <data name="typeREQBOOKING_Core" xml:space="preserve">
+    <value>訂務需求管理</value>
+  </data>
+  <data name="typeREQBOOKINGMANAGEMENT_Core" xml:space="preserve">
+    <value>訂務需求管理</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMROLLINGRPT_Core" xml:space="preserve">
+    <value>部門酒店訂房轉碼報表</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMROLLINGRPT_CRMReport" xml:space="preserve">
+    <value>部門酒店訂房轉碼報表</value>
+  </data>
+  <data name="txtGroupRolling" xml:space="preserve">
+    <value>集團轉碼</value>
+  </data>
+  <data name="txtCompanyRolling" xml:space="preserve">
+    <value>當館</value>
+  </data>
+  <data name="txtExpPoint_DrinkShare" xml:space="preserve">
+    <value>共通積分</value>
+  </data>
+  <data name="txtExpPoint_DrinkNoShare" xml:space="preserve">
+    <value>永利積分</value>
+  </data>
+  <data name="txtExpPoint_Commission_10K" xml:space="preserve">
+    <value>佣金(萬)</value>
+  </data>
+  <data name="txtTotalBookedRoomQty" xml:space="preserve">
+    <value>已訂房數</value>
+  </data>
+  <data name="txtChangeDeptStatus" xml:space="preserve">
+    <value>確定將部門狀態修改為：{0}?/r/n(注意：請確保要求人填寫正確并保存!)</value>
+  </data>
+  <data name="txtAgentAccTypeN" xml:space="preserve">
+    <value>月結按尊華會卡</value>
+  </data>
+  <data name="txtAgentAccTypeG" xml:space="preserve">
+    <value>月結按尊悅卡</value>
+  </data>
+  <data name="txtAgentAccTypeA" xml:space="preserve">
+    <value>月結按尊盈卡</value>
+  </data>
+  <data name="txtAgentAccTypeS" xml:space="preserve">
+    <value>月結按尊皇卡</value>
+  </data>
+  <data name="txtDeptReqRoomCalandarView" xml:space="preserve">
+    <value>日曆圖表</value>
+  </data>
+  <data name="txtDeptReqRoomHotelView" xml:space="preserve">
+    <value>房額總表</value>
+  </data>
+  <data name="txtDeptReqRoomHotelRoomView" xml:space="preserve">
+    <value>房數列表</value>
+  </data>
+  <data name="txtUnCompletedRequestQty" xml:space="preserve">
+    <value>需求數</value>
+  </data>
+  <data name="txtDeptReqRoomAgentImportantLevel" xml:space="preserve">
+    <value>戶口重視程度</value>
+  </data>
+  <data name="global_SCSMS" xml:space="preserve">
+    <value>SMS(SC)</value>
+  </data>
+  <data name="txtStoreName" xml:space="preserve">
+    <value>商店名稱</value>
+  </data>
+  <data name="typeAGENTSMSMESSAGE_Core" xml:space="preserve">
+    <value>新增訊息設定</value>
+  </data>
+  <data name="typeAGENTSMSMESSAGESET_Core" xml:space="preserve">
+    <value>更新訊息設定</value>
+  </data>
+  <data name="txtAGENTSMSMESSAGE_Core" xml:space="preserve">
+    <value>訊息設定</value>
+  </data>
+  <data name="SMS_EXPENSE" xml:space="preserve">
+    <value>客人購物提示</value>
+  </data>
+  <data name="typePOPUPEXPENSESMSPREVIEW_Core" xml:space="preserve">
+    <value>消費SMS預覽</value>
+  </data>
+  <data name="txtPokerInsuranceTranDtl" xml:space="preserve">
+    <value>保險明細</value>
+  </data>
+  <data name="txtEditPokerInsuranceTranDtl" xml:space="preserve">
+    <value>保險明細修改</value>
+  </data>
+  <data name="txtPokerBettingAmount" xml:space="preserve">
+    <value>投注金額</value>
+  </data>
+  <data name="typePOKERQUEUELSTMANAGEMENT_Core" xml:space="preserve">
+    <value>Poker 排隊管理</value>
+  </data>
+  <data name="txtPokerReservedDT" xml:space="preserve">
+    <value>預定時間</value>
+  </data>
+  <data name="txtPokerReservedCount" xml:space="preserve">
+    <value>預定人數</value>
+  </data>
+  <data name="typePOKERQUEUEDTL_Core" xml:space="preserve">
+    <value>Poker 排隊記錄</value>
+  </data>
+  <data name="txtPokerReserveStage_Waiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="txtPokerReserveStage_Confirm" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="txtPokerReserveStage_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="typePOKERAGENTROLLLST_Core" xml:space="preserve">
+    <value>Poker 帳房出碼</value>
+  </data>
+  <data name="txtRollCapitalDtl" xml:space="preserve">
+    <value>出碼明細</value>
+  </data>
+  <data name="wRollCapitalDateTime" xml:space="preserve">
+    <value>出碼時間</value>
+  </data>
+  <data name="txtTotalPokerAmt10k" xml:space="preserve">
+    <value>總出碼數(萬)</value>
+  </data>
+  <data name="txtCashAmtFoundIn10k" xml:space="preserve">
+    <value>現金出碼數(萬)</value>
+  </data>
+  <data name="txtChipAmt10k" xml:space="preserve">
+    <value>實出碼數(萬)</value>
+  </data>
+  <data name="txtCommAmt10k" xml:space="preserve">
+    <value>佣金(萬)</value>
+  </data>
+  <data name="txtChipTranBFoundIn10k" xml:space="preserve">
+    <value>存卡出碼數(萬)</value>
+  </data>
+  <data name="wShiftIOUInAmt10k" xml:space="preserve">
+    <value>出M出碼數(萬)</value>
+  </data>
+  <data name="txtTotalPokerFundInAmt10k" xml:space="preserve">
+    <value>總出碼額(萬)</value>
+  </data>
+  <data name="txtTotalPokerFundOutAmt10k" xml:space="preserve">
+    <value>總退碼額(萬)</value>
+  </data>
+  <data name="txtPokerRollFundIn" xml:space="preserve">
+    <value>出碼</value>
+  </data>
+  <data name="txtPokerRollFundOut" xml:space="preserve">
+    <value>退碼</value>
+  </data>
+  <data name="txtMsgInfoCurrCodeRequired" xml:space="preserve">
+    <value>必需選取貨幣</value>
+  </data>
+  <data name="txtPokerErrorMsg_990" xml:space="preserve">
+    <value>帳戶和密碼不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_991" xml:space="preserve">
+    <value>戶口號碼不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_992" xml:space="preserve">
+    <value>枱號或者活動ID不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_993" xml:space="preserve">
+    <value>活動ID不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_994" xml:space="preserve">
+    <value>場館和枱號不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_995" xml:space="preserve">
+    <value>活動ID不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_996" xml:space="preserve">
+    <value>保險數據ID不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_997" xml:space="preserve">
+    <value>活動ID和保險數據ID不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_998" xml:space="preserve">
+    <value>枱號不能為空</value>
+  </data>
+  <data name="txtPokerErrorMsg_1001" xml:space="preserve">
+    <value>已有紀錄</value>
+  </data>
+  <data name="txtPokerErrorMsg_1002" xml:space="preserve">
+    <value>賭枱沒有賭局進行中</value>
+  </data>
+  <data name="msgFundInErrCannotBeNegativeOrZero" xml:space="preserve">
+    <value>總出碼額不可以是負數或為零</value>
+  </data>
+  <data name="msgFundOutErrCannotBeNegative" xml:space="preserve">
+    <value>總退碼額不可以是負數</value>
+  </data>
+  <data name="txtPokerTranRefNo" xml:space="preserve">
+    <value>賭局編號</value>
+  </data>
+  <data name="txtPokerReserveQueue" xml:space="preserve">
+    <value>玩家排隊列表</value>
+  </data>
+  <data name="txtPokerReserveQueueRanking" xml:space="preserve">
+    <value>等候次序</value>
+  </data>
+  <data name="txtIsPokerPlayerConfirmToEndGame" xml:space="preserve">
+    <value>確定離枱嗎？</value>
+  </data>
+  <data name="typePOKERAMTTYPEVIEW_Core" xml:space="preserve">
+    <value>Poker 本金和離場備註</value>
+  </data>
+  <data name="txtNoPokerTableExists" xml:space="preserve">
+    <value>場館沒有Poker 賭枱進行中</value>
+  </data>
+  <data name="txtPokerPlayerExists" xml:space="preserve">
+    <value>玩家已經存在於其他場館</value>
+  </data>
+  <data name="txtPokerReserveStage_Invite" xml:space="preserve">
+    <value>邀請中</value>
+  </data>
+  <data name="txtReturnPokerChip" xml:space="preserve">
+    <value>退POKER</value>
+  </data>
+  <data name="typePOPROLLINGPOKER_Core" xml:space="preserve">
+    <value>退POKER</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_Core" xml:space="preserve">
+    <value>匯款管理V2</value>
+  </data>
+  <data name="txtPokerReserveStage_Pending" xml:space="preserve">
+    <value>受邀</value>
+  </data>
+  <data name="txtPokerTranRefNoCanNotBeNull" xml:space="preserve">
+    <value>賭局編號不能為空</value>
+  </data>
+  <data name="txtPokerPlayEndGame" xml:space="preserve">
+    <value>玩家已離場</value>
+  </data>
+  <data name="poker_msgCommRateCanNotMoreThanLv3" xml:space="preserve">
+    <value>佣金率不可以超過戶口佣金</value>
+  </data>
+  <data name="pokerDefalultDownLvlCommRate" xml:space="preserve">
+    <value>下線佣金(%)</value>
+  </data>
+  <data name="txtHasWIFI" xml:space="preserve">
+    <value>有WIFI</value>
+  </data>
+  <data name="wNeedEntrancePaper" xml:space="preserve">
+    <value>入境紙</value>
+  </data>
+  <data name="wEntrancePaperTips" xml:space="preserve">
+    <value>入境紙提示</value>
+  </data>
+  <data name="wGetKey_RoomService" xml:space="preserve">
+    <value>服務部</value>
+  </data>
+  <data name="wGetKey_RoomServiceDescr" xml:space="preserve">
+    <value>服務部描述</value>
+  </data>
+  <data name="wGetKey_HotelDesktop" xml:space="preserve">
+    <value>酒店前台</value>
+  </data>
+  <data name="wGetKey_HotelDesktopDescr" xml:space="preserve">
+    <value>前台描述</value>
+  </data>
+  <data name="txtPassengerInfo" xml:space="preserve">
+    <value>住客所需資料</value>
+  </data>
+  <data name="wNeedPassengerName" xml:space="preserve">
+    <value>客戶姓名</value>
+  </data>
+  <data name="wNeedPassengerID" xml:space="preserve">
+    <value>證件資料</value>
+  </data>
+  <data name="wNeedPassengerBirthday" xml:space="preserve">
+    <value>出生日期</value>
+  </data>
+  <data name="wNeedUploadID" xml:space="preserve">
+    <value>上傳資料</value>
+  </data>
+  <data name="wUploadIDType_Immediately" xml:space="preserve">
+    <value>即時</value>
+  </data>
+  <data name="wUploadIDType_Later" xml:space="preserve">
+    <value>後補</value>
+  </data>
+  <data name="wRoomQtyOfPerID" xml:space="preserve">
+    <value>每個證件可訂房間數</value>
+  </data>
+  <data name="wMaxPeopleQty" xml:space="preserve">
+    <value>入住人數上限</value>
+  </data>
+  <data name="wRoomArea" xml:space="preserve">
+    <value>房間面積</value>
+  </data>
+  <data name="wAllOpenDeposit" xml:space="preserve">
+    <value>All Open押金</value>
+  </data>
+  <data name="wAllLockDeposit" xml:space="preserve">
+    <value>All Lock押金</value>
+  </data>
+  <data name="txtMiniBar" xml:space="preserve">
+    <value>Mini Bar</value>
+  </data>
+  <data name="wIsMinibarFree" xml:space="preserve">
+    <value>免費</value>
+  </data>
+  <data name="wIsMinibarLock" xml:space="preserve">
+    <value>上鎖</value>
+  </data>
+  <data name="wIsSmoking" xml:space="preserve">
+    <value>吸菸房</value>
+  </data>
+  <data name="wIsNoSmoking" xml:space="preserve">
+    <value>非吸菸房</value>
+  </data>
+  <data name="typeCOMPLAINTNOTIFICATIONSETTING_Core" xml:space="preserve">
+    <value>訊息通知層級設定</value>
+  </data>
+  <data name="txtCheckInDateLessThanTodayError" xml:space="preserve">
+    <value>入住日期不能小於今天</value>
+  </data>
+  <data name="txtCheckInDateLessThanTodayTips" xml:space="preserve">
+    <value>入住日期小於今天，是否要保存？</value>
+  </data>
+  <data name="txtBookingHotelOfSunTrip" xml:space="preserve">
+    <value>SunTrip酒店訂單</value>
+  </data>
+  <data name="msgBookingHotelOfSunTrip" xml:space="preserve">
+    <value>請選擇酒店訂單</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_EXCHNAGE_Core" xml:space="preserve">
+    <value>匯款交易</value>
+  </data>
+  <data name="typeRPITCONTACTRPT_Report" xml:space="preserve">
+    <value>場面接觸報表</value>
+  </data>
+  <data name="typeCefTableFollowManagement_Core" xml:space="preserve">
+    <value>PitPad跟單員工管理</value>
+  </data>
+  <data name="global_txtMapUpdBy" xml:space="preserve">
+    <value>配對經手人</value>
+  </data>
+  <data name="global_txtMapAuthBy" xml:space="preserve">
+    <value>配對授權人</value>
+  </data>
+  <data name="txtRemittanceAmt_CS" xml:space="preserve">
+    <value>入數總額(萬)</value>
+  </data>
+  <data name="txtRemittanceAmt_CR" xml:space="preserve">
+    <value>出數總額(萬)</value>
+  </data>
+  <data name="PokerCashCommRate" xml:space="preserve">
+    <value>公司(%)</value>
+  </data>
+  <data name="PokerUpLvlCommRate" xml:space="preserve">
+    <value>戶口佣金(%)</value>
+  </data>
+  <data name="PokerSelfCommRate" xml:space="preserve">
+    <value>個人佣金(%)</value>
+  </data>
+  <data name="CannotExceedPokerUpLvlCommRate" xml:space="preserve">
+    <value>下線佣金不能超過戶口佣金</value>
+  </data>
+  <data name="txtPokerSaveChange" xml:space="preserve">
+    <value>儲存變更</value>
+  </data>
+  <data name="typeROOMALLOTMENTDAILYRECORDLST_Core" xml:space="preserve">
+    <value>每日房間配置</value>
+  </data>
+  <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
+    <value>POKER玩家出碼及上下數報表</value>
+  </data>
+  <data name="typePOKERAGENTROLLANDWINLOSSRPT_Report" xml:space="preserve">
+    <value>POKER玩家出碼及上下數報表</value>
+  </data>
+  <data name="typePOKERMTHWINLOSSRPT_Report" xml:space="preserve">
+    <value>POKER上下數月結總表</value>
+  </data>
+  <data name="txtPokerReserveStatus" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="msg_PokerAgentPlsSelect" xml:space="preserve">
+    <value>請選擇玩家</value>
+  </data>
+  <data name="txtPokerShift" xml:space="preserve">
+    <value>更數</value>
+  </data>
+  <data name="typePOKERCOUNTERBAL_Core" xml:space="preserve">
+    <value>Poker銀頭報表</value>
+  </data>
+  <data name="typePOKERAGENTTOTALROLLING_Core" xml:space="preserve">
+    <value>Poker 出碼總數表</value>
+  </data>
+  <data name="typePOKERCOUNTERBAL_Report" xml:space="preserve">
+    <value>Poker銀頭報表</value>
+  </data>
+  <data name="typePOKERAGENTTOTALROLLING_Report" xml:space="preserve">
+    <value>Poker 出碼總數表</value>
+  </data>
+  <data name="txtPokerCheckIn" xml:space="preserve">
+    <value>POKER開場</value>
+  </data>
+  <data name="txtPokerCheckOut" xml:space="preserve">
+    <value>POKER離場</value>
+  </data>
+  <data name="txtPokerActualAmt" xml:space="preserve">
+    <value>實際出碼</value>
+  </data>
+  <data name="typePOKERREMARK_Core" xml:space="preserve">
+    <value>Poker 場面備註</value>
+  </data>
+  <data name="typePOPUPPOKERSENDSMS_Core" xml:space="preserve">
+    <value>Poker 場面SMS</value>
+  </data>
+  <data name="typePOKERCENTREDTL_Core" xml:space="preserve">
+    <value>Poker 出碼確認</value>
   </data>
 </root>

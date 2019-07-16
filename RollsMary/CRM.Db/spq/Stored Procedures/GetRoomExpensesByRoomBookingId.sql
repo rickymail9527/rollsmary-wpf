@@ -26,6 +26,7 @@ AS
                                 ae.[RowID] ,
                                 ae.[wOrderNo] ,
                                 ae.[wBookingRid] ,
+                                eb.wRefNo,
                                 ae.[wRoomBookingRid] ,
                                 ae.[wBookingRefRid] ,
                                 ebr.[wHotelBookingRid] ,
@@ -48,7 +49,8 @@ AS
                                 ae.[wSpaRid] ,
                                 ae.[wRestaurantRid] ,
                                 ae.[wTravelAgencyRid] ,
-                                eb.wEventCodeRid
+                                eb.wEventCodeRid ,
+                                wAgentCodeIn = eb.wDebitAgentCodeIn
                        FROM     dbo.eAdditionalExpense ae
                                 INNER JOIN eBookingRoom ebr ON ebr.RowID = ae.wRoomBookingRid
                                 INNER JOIN eBookingHotel ebh ON ebh.RowID = ebr.wHotelBookingRid

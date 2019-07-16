@@ -468,7 +468,7 @@ namespace CRM.Data.Infos.Other {
             }
         }
 
-        public List<SetPointsTradingHistoryResult> SetPointsTradingHistory(SetPointsTradingHistoryRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+        public List<SetPointsTradingHistoryResult> SetPointsTradingHistory(SetPointsTradingHistoryRt pRt, ActionType type, ref int? pErrCode, ref string pMsg, string pIsUnitTest = "N") {
             List<SetPointsTradingHistoryResult> _rtnLst = new List<SetPointsTradingHistoryResult>();
             try {
                 var option = new TransactionOptions {
@@ -508,7 +508,11 @@ namespace CRM.Data.Infos.Other {
                                 List<SetPointsTradingResult> _rtnChangeLst = _dc.SetPointsTrading(pXML, 'U', pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
                             }
                         }
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+
+                        if (pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                             _ts.Complete();
                             pMsg = "OK";
                         }

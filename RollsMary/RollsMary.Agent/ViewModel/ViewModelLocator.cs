@@ -100,6 +100,9 @@ namespace RollsMary.Agent.ViewModel {
 
                 SimpleIoc.Default.Register<AgentSummary_DICJViewModel>();
                 SimpleIoc.Default.Register<AgentProfileViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeDtlViewModel>();
+
+                SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
 
 
             } else {
@@ -170,6 +173,9 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopUpIOURejectLogViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupIOURejectSMSPreviewViewModel>();
                 SimpleIoc.Default.Register<AgentProfileViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeDtlViewModel>();
+
+                SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
             }
 
 
@@ -529,6 +535,20 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupAgentAccountTypeDtlViewModel PopupAgentAccountTypeDtl(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupAgentAccountTypeDtlViewModel>(pKey);
+            Popup.PopupAgentAccountTypeDtlViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupAgentAccountTypeDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static AgentSMSMessageViewModel AgentSMSMessage(string pKey) {
+            string _key = Func.Get_RealKey<AgentSMSMessageViewModel>(pKey);
+            AgentSMSMessageViewModel _vm = ServiceLocator.Current.GetInstance<AgentSMSMessageViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
@@ -600,7 +620,8 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopUpIOURejectLogViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupIOURejectSMSPreviewViewModel>();
             SimpleIoc.Default.Unregister<AgentProfileViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupAgentAccountTypeDtlViewModel>();
+            SimpleIoc.Default.Unregister<AgentSMSMessageViewModel>();
         }
     }
 }
-

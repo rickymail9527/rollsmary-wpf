@@ -5,8 +5,10 @@ using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Booking;
 using RollsMary.Share.Global.Constants;
 using System;
+using System.IO;
 using System.Linq;
 using System.ServiceModel;
+using System.Xml.Serialization;
 
 namespace CRM.Wcf.Services {
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the class name "BookingService" in code, svc and config file together.
@@ -851,18 +853,6 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
-
-        public SetVisaCollectionRp SetVisaCollection(SetVisaCollectionRt pRt, ActionType pType) {
-            var _rp = new SetVisaCollectionRp();
-            var _msg = string.Empty;
-            int? _errCode = 0;
-
-            _rp.wLst = this.Invoke(_info => _info.SetVisaCollection(pRt, pType, ref _errCode, ref _msg, 0), ref _msg);
-            _rp.ErrCode = _errCode;
-            _rp.msg = _msg;
-
-            return _rp;
-        }
         #endregion
 
         #region 旅遊套票
@@ -1197,7 +1187,7 @@ namespace CRM.Wcf.Services {
             long? _roomBookingRid = 0;
             int? _seqNo = 0;
 
-            this.Invoke(_info => _info.ActionRoomBookingDetails(pRt, pRt.pRoomBookingResult.RowID, pType, ref _errCode, ref _msg, ref _roomBookingRid, ref _bookingRid, ref _seqNo), ref _msg);
+            this.Invoke(_info => _info.ActionRoomBookingDetails(pRt, pRt.pRoomBookingResult.RowID, pType, ref _errCode, ref _msg, ref _bookingRid, ref _roomBookingRid, ref _seqNo), ref _msg);
             _rp.wBookingRid = _bookingRid.GetValueOrDefault(0);
             _rp.wBookingRoomRid = _roomBookingRid.GetValueOrDefault(0);
             _rp.wSeqNo = _seqNo.GetValueOrDefault(0);
@@ -1376,6 +1366,16 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetAllotmentRoomLstRp GetAllotmentRoomLst(GetAllotmentRoomLstRt pRt) {
+            var _rp = new GetAllotmentRoomLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetAllotmentRoomLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
         #endregion
 
         #region 更改入住日期
@@ -1387,7 +1387,7 @@ namespace CRM.Wcf.Services {
 
             var _result = this.Invoke(_info => _info.ActionHotelChangeCheckIn(pRt, ref _errCode, ref _msg, ref _roomBookingRid), ref _msg);
             _rp.wBookingRoomRid = _roomBookingRid ?? 0;
-            _rp.wHotelChangeRid = _result?.RowId ?? 0;
+            _rp.wHotelChangeRid = _result?.RowID ?? 0;
             _rp.ErrCode = _errCode;
             _rp.msg = _msg;
 
@@ -1698,11 +1698,24 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt) {
-            var _rp = new GetRollingAndWinLossForThreeMonthRp();
+        public GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt) {
+            var _rp = new GetRollingWinLossForDeptRoomRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetRollingAndWinLossForThreeMonth(pRt, ref _msg), ref _msg);
+            var _lst = this.Invoke(_info => _info.GetRollingWinLossForDeptRoom(pRt, ref _msg), ref _msg);
+
+            if (_lst?[0].wResult != null) {
+                var _resultXML = $"<{nameof(GetRollingWinLossForDeptRoomResult)}>{_lst[0].wResult.ToString()}</{nameof(GetRollingWinLossForDeptRoomResult)}>";
+
+                var _serializer = new XmlSerializer(typeof(GetRollingWinLossForDeptRoomResult));
+                var _result = ((GetRollingWinLossForDeptRoomResult)_serializer.Deserialize(new StringReader(_resultXML))).Result?.FirstOrDefault();
+                if (_result != null) {
+                    _rp.GroupRollingLst = _result.GroupRollingLst;
+                    _rp.CompanyRollingLst = _result.CompanyRollingLst;
+                    _rp.ExpPoint = _result.ExpPoint;
+                }
+            }
+
             _rp.msg = _msg;
 
             return _rp;
@@ -1796,14 +1809,35 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public SetSMSDeptResponseRoomRp SetSMSDeptResponseRoom(SetSMSDeptResponseRoomRt pRt) {
-            var _rp = new SetSMSDeptResponseRoomRp();
+        public GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt) {
+            var _rp = new GetDeptRoomActionLogByDeptRespRoomRidRp();
             var _msg = string.Empty;
-            int? _errCode = 0;
 
-            _rp.wLst = this.Invoke(_info => _info.SetSMSDeptResponseRoom(pRt, ref _errCode, ref _msg), ref _msg);
-            _rp.ErrCode = _errCode;
+            var _lst = this.Invoke(_info => _info.GetDeptRoomActionLogByDeptRespRoomRid(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
+            _rp.wLst = _lst;
+
+            return _rp;
+        }
+
+        public GetDeptRoomOptionsRp GetDeptRoomOptions(GetDeptRoomOptionsRt pRt) {
+            var _rp = new GetDeptRoomOptionsRp();
+            var _msg = string.Empty;
+
+            var _result = this.Invoke(_info => _info.GetDeptRoomOptions(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.Options = _result;
+
+            return _rp;
+        }
+
+        public GetBookingHotelOfSunTripRp GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt) {
+            var _rp = new GetBookingHotelOfSunTripRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetBookingHotelOfSunTrip(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
 
             return _rp;
         }

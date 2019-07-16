@@ -118,15 +118,14 @@
                             DockPanel.Dock="Right"
                             Style="{StaticResource ButtonStyle_Filter_CRM}"
                             Visibility="{Binding VisSearchButton}" />
-                        
-                        <Button Command="{Binding DataContext.AddAppointDinnerCommand, Source={StaticResource ProxyElement}}" 
-                                CommandParameter="{Binding}"
-                                DockPanel.Dock="Right"
-                                Style="{StaticResource ButtonStyle_ListView_AddNew}"
-                                ToolTip="{x:Static lang:Lang.txtCreateAppointDinnerInfo}"
-                                
-                                />
-                        
+
+                        <!--   <Button
+                            Command="{Binding DataContext.AddAppointDinnerCommand, Source={StaticResource ProxyElement}}"
+                            CommandParameter="{Binding}"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource ButtonStyle_ListView_AddNew}"
+                            ToolTip="{x:Static lang:Lang.txtCreateAppointDinnerInfo}" />-->
+
                     </DockPanel>
                 </Border>
                 <Border
@@ -158,7 +157,7 @@
                     <StackPanel>
 
                         <ContentControl Content="{StaticResource ProxyElement}" Visibility="Collapsed" />
-                        
+
                         <StackPanel HorizontalAlignment="Stretch" Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.wModifiedDate}" />
                             <TextBlock Text=" : " />
@@ -210,11 +209,22 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
 
-                                <DataGridTemplateColumn>
+                                <!--   <DataGridTemplateColumn>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Button
                                                 Command="{Binding Path=DataContext.AppointDinnerCommand, Source={StaticResource ProxyElement}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_AppointDinner}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>-->
+
+                                <DataGridTemplateColumn>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Command="{Binding Path=DataContext.EditMDAgentCommand, Source={StaticResource ProxyElement}}"
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_AppointDinner}" />
                                         </DataTemplate>

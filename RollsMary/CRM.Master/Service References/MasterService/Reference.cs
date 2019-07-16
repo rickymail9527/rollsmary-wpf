@@ -10209,13 +10209,31 @@ namespace CRM.Master.MasterService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wDebitServiceCounterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDistrictCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wEnameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wEntrancePaperTipsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGetKeyMethodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wHasWIFIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHotelDesktopDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsBaseField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsSunTripField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wJnameField;
@@ -10230,10 +10248,28 @@ namespace CRM.Master.MasterService {
         private string wNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedEntrancePaperField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedPassengerBirthdayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedPassengerIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedPassengerNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedUploadIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRegionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoomServiceDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -10252,6 +10288,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUploadIDTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -10342,6 +10381,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wDebitServiceCounter {
+            get {
+                return this.wDebitServiceCounterField;
+            }
+            set {
+                if ((this.wDebitServiceCounterField.Equals(value) != true)) {
+                    this.wDebitServiceCounterField = value;
+                    this.RaisePropertyChanged("wDebitServiceCounter");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wDistrictCd {
             get {
                 return this.wDistrictCdField;
@@ -10368,6 +10420,58 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wEntrancePaperTips {
+            get {
+                return this.wEntrancePaperTipsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wEntrancePaperTipsField, value) != true)) {
+                    this.wEntrancePaperTipsField = value;
+                    this.RaisePropertyChanged("wEntrancePaperTips");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGetKeyMethod {
+            get {
+                return this.wGetKeyMethodField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGetKeyMethodField, value) != true)) {
+                    this.wGetKeyMethodField = value;
+                    this.RaisePropertyChanged("wGetKeyMethod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wHasWIFI {
+            get {
+                return this.wHasWIFIField;
+            }
+            set {
+                if ((this.wHasWIFIField.Equals(value) != true)) {
+                    this.wHasWIFIField = value;
+                    this.RaisePropertyChanged("wHasWIFI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHotelDesktopDesc {
+            get {
+                return this.wHotelDesktopDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHotelDesktopDescField, value) != true)) {
+                    this.wHotelDesktopDescField = value;
+                    this.RaisePropertyChanged("wHotelDesktopDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsBase {
             get {
                 return this.wIsBaseField;
@@ -10376,6 +10480,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wIsBaseField.Equals(value) != true)) {
                     this.wIsBaseField = value;
                     this.RaisePropertyChanged("wIsBase");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsSunTrip {
+            get {
+                return this.wIsSunTripField;
+            }
+            set {
+                if ((this.wIsSunTripField.Equals(value) != true)) {
+                    this.wIsSunTripField = value;
+                    this.RaisePropertyChanged("wIsSunTrip");
                 }
             }
         }
@@ -10433,6 +10550,71 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedEntrancePaper {
+            get {
+                return this.wNeedEntrancePaperField;
+            }
+            set {
+                if ((this.wNeedEntrancePaperField.Equals(value) != true)) {
+                    this.wNeedEntrancePaperField = value;
+                    this.RaisePropertyChanged("wNeedEntrancePaper");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedPassengerBirthday {
+            get {
+                return this.wNeedPassengerBirthdayField;
+            }
+            set {
+                if ((this.wNeedPassengerBirthdayField.Equals(value) != true)) {
+                    this.wNeedPassengerBirthdayField = value;
+                    this.RaisePropertyChanged("wNeedPassengerBirthday");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedPassengerID {
+            get {
+                return this.wNeedPassengerIDField;
+            }
+            set {
+                if ((this.wNeedPassengerIDField.Equals(value) != true)) {
+                    this.wNeedPassengerIDField = value;
+                    this.RaisePropertyChanged("wNeedPassengerID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedPassengerName {
+            get {
+                return this.wNeedPassengerNameField;
+            }
+            set {
+                if ((this.wNeedPassengerNameField.Equals(value) != true)) {
+                    this.wNeedPassengerNameField = value;
+                    this.RaisePropertyChanged("wNeedPassengerName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedUploadID {
+            get {
+                return this.wNeedUploadIDField;
+            }
+            set {
+                if ((this.wNeedUploadIDField.Equals(value) != true)) {
+                    this.wNeedUploadIDField = value;
+                    this.RaisePropertyChanged("wNeedUploadID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRegion {
             get {
                 return this.wRegionField;
@@ -10454,6 +10636,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRoomServiceDesc {
+            get {
+                return this.wRoomServiceDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoomServiceDescField, value) != true)) {
+                    this.wRoomServiceDescField = value;
+                    this.RaisePropertyChanged("wRoomServiceDesc");
                 }
             }
         }
@@ -10532,6 +10727,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUploadIDType {
+            get {
+                return this.wUploadIDTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUploadIDTypeField, value) != true)) {
+                    this.wUploadIDTypeField = value;
+                    this.RaisePropertyChanged("wUploadIDType");
                 }
             }
         }
@@ -10703,6 +10911,30 @@ namespace CRM.Master.MasterService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAllLockDepositField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAllOpenDepositField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBedTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBreakfastTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCRoomConditionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCRoomDescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCRoomIntroductionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wCanExtBedTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10712,10 +10944,34 @@ namespace CRM.Master.MasterService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wERoomConditionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wERoomDescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wERoomIntroductionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wEnameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wHotelRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsMinibarFreeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsMinibarLockField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsNoSmokingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsSmokingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsSunTripField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wJnameField;
@@ -10727,10 +10983,19 @@ namespace CRM.Master.MasterService {
         private string wLangCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wMaxPeopleQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarksField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRoomAreaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wRoomQtyOfPerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -10766,6 +11031,110 @@ namespace CRM.Master.MasterService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAllLockDeposit {
+            get {
+                return this.wAllLockDepositField;
+            }
+            set {
+                if ((this.wAllLockDepositField.Equals(value) != true)) {
+                    this.wAllLockDepositField = value;
+                    this.RaisePropertyChanged("wAllLockDeposit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAllOpenDeposit {
+            get {
+                return this.wAllOpenDepositField;
+            }
+            set {
+                if ((this.wAllOpenDepositField.Equals(value) != true)) {
+                    this.wAllOpenDepositField = value;
+                    this.RaisePropertyChanged("wAllOpenDeposit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBedType {
+            get {
+                return this.wBedTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBedTypeField, value) != true)) {
+                    this.wBedTypeField = value;
+                    this.RaisePropertyChanged("wBedType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBreakfastType {
+            get {
+                return this.wBreakfastTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBreakfastTypeField, value) != true)) {
+                    this.wBreakfastTypeField = value;
+                    this.RaisePropertyChanged("wBreakfastType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCRoomCondition {
+            get {
+                return this.wCRoomConditionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCRoomConditionField, value) != true)) {
+                    this.wCRoomConditionField = value;
+                    this.RaisePropertyChanged("wCRoomCondition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCRoomDescription {
+            get {
+                return this.wCRoomDescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCRoomDescriptionField, value) != true)) {
+                    this.wCRoomDescriptionField = value;
+                    this.RaisePropertyChanged("wCRoomDescription");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCRoomIntroduction {
+            get {
+                return this.wCRoomIntroductionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCRoomIntroductionField, value) != true)) {
+                    this.wCRoomIntroductionField = value;
+                    this.RaisePropertyChanged("wCRoomIntroduction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wCanExtBedType {
+            get {
+                return this.wCanExtBedTypeField;
+            }
+            set {
+                if ((this.wCanExtBedTypeField.Equals(value) != true)) {
+                    this.wCanExtBedTypeField = value;
+                    this.RaisePropertyChanged("wCanExtBedType");
                 }
             }
         }
@@ -10810,6 +11179,45 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wERoomCondition {
+            get {
+                return this.wERoomConditionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wERoomConditionField, value) != true)) {
+                    this.wERoomConditionField = value;
+                    this.RaisePropertyChanged("wERoomCondition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wERoomDescription {
+            get {
+                return this.wERoomDescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wERoomDescriptionField, value) != true)) {
+                    this.wERoomDescriptionField = value;
+                    this.RaisePropertyChanged("wERoomDescription");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wERoomIntroduction {
+            get {
+                return this.wERoomIntroductionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wERoomIntroductionField, value) != true)) {
+                    this.wERoomIntroductionField = value;
+                    this.RaisePropertyChanged("wERoomIntroduction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wEname {
             get {
                 return this.wEnameField;
@@ -10831,6 +11239,71 @@ namespace CRM.Master.MasterService {
                 if ((this.wHotelRidField.Equals(value) != true)) {
                     this.wHotelRidField = value;
                     this.RaisePropertyChanged("wHotelRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsMinibarFree {
+            get {
+                return this.wIsMinibarFreeField;
+            }
+            set {
+                if ((this.wIsMinibarFreeField.Equals(value) != true)) {
+                    this.wIsMinibarFreeField = value;
+                    this.RaisePropertyChanged("wIsMinibarFree");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsMinibarLock {
+            get {
+                return this.wIsMinibarLockField;
+            }
+            set {
+                if ((this.wIsMinibarLockField.Equals(value) != true)) {
+                    this.wIsMinibarLockField = value;
+                    this.RaisePropertyChanged("wIsMinibarLock");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsNoSmoking {
+            get {
+                return this.wIsNoSmokingField;
+            }
+            set {
+                if ((this.wIsNoSmokingField.Equals(value) != true)) {
+                    this.wIsNoSmokingField = value;
+                    this.RaisePropertyChanged("wIsNoSmoking");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsSmoking {
+            get {
+                return this.wIsSmokingField;
+            }
+            set {
+                if ((this.wIsSmokingField.Equals(value) != true)) {
+                    this.wIsSmokingField = value;
+                    this.RaisePropertyChanged("wIsSmoking");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsSunTrip {
+            get {
+                return this.wIsSunTripField;
+            }
+            set {
+                if ((this.wIsSunTripField.Equals(value) != true)) {
+                    this.wIsSunTripField = value;
+                    this.RaisePropertyChanged("wIsSunTrip");
                 }
             }
         }
@@ -10875,6 +11348,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wMaxPeopleQty {
+            get {
+                return this.wMaxPeopleQtyField;
+            }
+            set {
+                if ((this.wMaxPeopleQtyField.Equals(value) != true)) {
+                    this.wMaxPeopleQtyField = value;
+                    this.RaisePropertyChanged("wMaxPeopleQty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wName {
             get {
                 return this.wNameField;
@@ -10896,6 +11382,32 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wRemarksField, value) != true)) {
                     this.wRemarksField = value;
                     this.RaisePropertyChanged("wRemarks");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRoomArea {
+            get {
+                return this.wRoomAreaField;
+            }
+            set {
+                if ((this.wRoomAreaField.Equals(value) != true)) {
+                    this.wRoomAreaField = value;
+                    this.RaisePropertyChanged("wRoomArea");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wRoomQtyOfPerID {
+            get {
+                return this.wRoomQtyOfPerIDField;
+            }
+            set {
+                if ((this.wRoomQtyOfPerIDField.Equals(value) != true)) {
+                    this.wRoomQtyOfPerIDField = value;
+                    this.RaisePropertyChanged("wRoomQtyOfPerID");
                 }
             }
         }
@@ -24710,13 +25222,28 @@ namespace CRM.Master.MasterService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wDebitServiceCounterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDisplayNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDistrictCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wEntrancePaperTipsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGetKeyMethodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wHasWIFIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wHotelCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHotelDesktopDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wHotelEnameField;
@@ -24734,6 +25261,9 @@ namespace CRM.Master.MasterService {
         private System.Nullable<bool> wIsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsSunTripField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wJnameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24746,6 +25276,21 @@ namespace CRM.Master.MasterService {
         private string wNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedEntrancePaperField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedPassengerBirthdayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedPassengerIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedPassengerNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wNeedUploadIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wPriorityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24753,6 +25298,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoomServiceDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSMSRemarkField;
@@ -24774,6 +25322,9 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUploadIDTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -24864,6 +25415,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wDebitServiceCounter {
+            get {
+                return this.wDebitServiceCounterField;
+            }
+            set {
+                if ((this.wDebitServiceCounterField.Equals(value) != true)) {
+                    this.wDebitServiceCounterField = value;
+                    this.RaisePropertyChanged("wDebitServiceCounter");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wDisplayName {
             get {
                 return this.wDisplayNameField;
@@ -24890,6 +25454,45 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wEntrancePaperTips {
+            get {
+                return this.wEntrancePaperTipsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wEntrancePaperTipsField, value) != true)) {
+                    this.wEntrancePaperTipsField = value;
+                    this.RaisePropertyChanged("wEntrancePaperTips");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGetKeyMethod {
+            get {
+                return this.wGetKeyMethodField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGetKeyMethodField, value) != true)) {
+                    this.wGetKeyMethodField = value;
+                    this.RaisePropertyChanged("wGetKeyMethod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wHasWIFI {
+            get {
+                return this.wHasWIFIField;
+            }
+            set {
+                if ((this.wHasWIFIField.Equals(value) != true)) {
+                    this.wHasWIFIField = value;
+                    this.RaisePropertyChanged("wHasWIFI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wHotelCode {
             get {
                 return this.wHotelCodeField;
@@ -24898,6 +25501,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wHotelCodeField, value) != true)) {
                     this.wHotelCodeField = value;
                     this.RaisePropertyChanged("wHotelCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHotelDesktopDesc {
+            get {
+                return this.wHotelDesktopDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHotelDesktopDescField, value) != true)) {
+                    this.wHotelDesktopDescField = value;
+                    this.RaisePropertyChanged("wHotelDesktopDesc");
                 }
             }
         }
@@ -24968,6 +25584,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsSunTrip {
+            get {
+                return this.wIsSunTripField;
+            }
+            set {
+                if ((this.wIsSunTripField.Equals(value) != true)) {
+                    this.wIsSunTripField = value;
+                    this.RaisePropertyChanged("wIsSunTrip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wJname {
             get {
                 return this.wJnameField;
@@ -25020,6 +25649,71 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedEntrancePaper {
+            get {
+                return this.wNeedEntrancePaperField;
+            }
+            set {
+                if ((this.wNeedEntrancePaperField.Equals(value) != true)) {
+                    this.wNeedEntrancePaperField = value;
+                    this.RaisePropertyChanged("wNeedEntrancePaper");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedPassengerBirthday {
+            get {
+                return this.wNeedPassengerBirthdayField;
+            }
+            set {
+                if ((this.wNeedPassengerBirthdayField.Equals(value) != true)) {
+                    this.wNeedPassengerBirthdayField = value;
+                    this.RaisePropertyChanged("wNeedPassengerBirthday");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedPassengerID {
+            get {
+                return this.wNeedPassengerIDField;
+            }
+            set {
+                if ((this.wNeedPassengerIDField.Equals(value) != true)) {
+                    this.wNeedPassengerIDField = value;
+                    this.RaisePropertyChanged("wNeedPassengerID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedPassengerName {
+            get {
+                return this.wNeedPassengerNameField;
+            }
+            set {
+                if ((this.wNeedPassengerNameField.Equals(value) != true)) {
+                    this.wNeedPassengerNameField = value;
+                    this.RaisePropertyChanged("wNeedPassengerName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wNeedUploadID {
+            get {
+                return this.wNeedUploadIDField;
+            }
+            set {
+                if ((this.wNeedUploadIDField.Equals(value) != true)) {
+                    this.wNeedUploadIDField = value;
+                    this.RaisePropertyChanged("wNeedUploadID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wPriority {
             get {
                 return this.wPriorityField;
@@ -25054,6 +25748,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRoomServiceDesc {
+            get {
+                return this.wRoomServiceDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoomServiceDescField, value) != true)) {
+                    this.wRoomServiceDescField = value;
+                    this.RaisePropertyChanged("wRoomServiceDesc");
                 }
             }
         }
@@ -25149,6 +25856,19 @@ namespace CRM.Master.MasterService {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUploadIDType {
+            get {
+                return this.wUploadIDTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUploadIDTypeField, value) != true)) {
+                    this.wUploadIDTypeField = value;
+                    this.RaisePropertyChanged("wUploadIDType");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -25212,6 +25932,30 @@ namespace CRM.Master.MasterService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAllLockDepositField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAllOpenDepositField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBedTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBreakfastTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCRoomConditionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCRoomDescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCRoomIntroductionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wCanExtBedTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCreatedByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25219,6 +25963,15 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wERoomConditionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wERoomDescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wERoomIntroductionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wEnameField;
@@ -25233,10 +25986,28 @@ namespace CRM.Master.MasterService {
         private long wHotelRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsMinibarFreeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsMinibarLockField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsNoSmokingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsSmokingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsSunTripField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wJnameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wKnameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wMaxPeopleQtyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
@@ -25248,10 +26019,16 @@ namespace CRM.Master.MasterService {
         private string wRemarksField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRoomAreaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoomCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoomNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wRoomQtyOfPerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -25295,6 +26072,110 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAllLockDeposit {
+            get {
+                return this.wAllLockDepositField;
+            }
+            set {
+                if ((this.wAllLockDepositField.Equals(value) != true)) {
+                    this.wAllLockDepositField = value;
+                    this.RaisePropertyChanged("wAllLockDeposit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAllOpenDeposit {
+            get {
+                return this.wAllOpenDepositField;
+            }
+            set {
+                if ((this.wAllOpenDepositField.Equals(value) != true)) {
+                    this.wAllOpenDepositField = value;
+                    this.RaisePropertyChanged("wAllOpenDeposit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBedType {
+            get {
+                return this.wBedTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBedTypeField, value) != true)) {
+                    this.wBedTypeField = value;
+                    this.RaisePropertyChanged("wBedType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBreakfastType {
+            get {
+                return this.wBreakfastTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBreakfastTypeField, value) != true)) {
+                    this.wBreakfastTypeField = value;
+                    this.RaisePropertyChanged("wBreakfastType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCRoomCondition {
+            get {
+                return this.wCRoomConditionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCRoomConditionField, value) != true)) {
+                    this.wCRoomConditionField = value;
+                    this.RaisePropertyChanged("wCRoomCondition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCRoomDescription {
+            get {
+                return this.wCRoomDescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCRoomDescriptionField, value) != true)) {
+                    this.wCRoomDescriptionField = value;
+                    this.RaisePropertyChanged("wCRoomDescription");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCRoomIntroduction {
+            get {
+                return this.wCRoomIntroductionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCRoomIntroductionField, value) != true)) {
+                    this.wCRoomIntroductionField = value;
+                    this.RaisePropertyChanged("wCRoomIntroduction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wCanExtBedType {
+            get {
+                return this.wCanExtBedTypeField;
+            }
+            set {
+                if ((this.wCanExtBedTypeField.Equals(value) != true)) {
+                    this.wCanExtBedTypeField = value;
+                    this.RaisePropertyChanged("wCanExtBedType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCreatedByCName {
             get {
                 return this.wCreatedByCNameField;
@@ -25329,6 +26210,45 @@ namespace CRM.Master.MasterService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wERoomCondition {
+            get {
+                return this.wERoomConditionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wERoomConditionField, value) != true)) {
+                    this.wERoomConditionField = value;
+                    this.RaisePropertyChanged("wERoomCondition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wERoomDescription {
+            get {
+                return this.wERoomDescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wERoomDescriptionField, value) != true)) {
+                    this.wERoomDescriptionField = value;
+                    this.RaisePropertyChanged("wERoomDescription");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wERoomIntroduction {
+            get {
+                return this.wERoomIntroductionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wERoomIntroductionField, value) != true)) {
+                    this.wERoomIntroductionField = value;
+                    this.RaisePropertyChanged("wERoomIntroduction");
                 }
             }
         }
@@ -25386,6 +26306,71 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsMinibarFree {
+            get {
+                return this.wIsMinibarFreeField;
+            }
+            set {
+                if ((this.wIsMinibarFreeField.Equals(value) != true)) {
+                    this.wIsMinibarFreeField = value;
+                    this.RaisePropertyChanged("wIsMinibarFree");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsMinibarLock {
+            get {
+                return this.wIsMinibarLockField;
+            }
+            set {
+                if ((this.wIsMinibarLockField.Equals(value) != true)) {
+                    this.wIsMinibarLockField = value;
+                    this.RaisePropertyChanged("wIsMinibarLock");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsNoSmoking {
+            get {
+                return this.wIsNoSmokingField;
+            }
+            set {
+                if ((this.wIsNoSmokingField.Equals(value) != true)) {
+                    this.wIsNoSmokingField = value;
+                    this.RaisePropertyChanged("wIsNoSmoking");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsSmoking {
+            get {
+                return this.wIsSmokingField;
+            }
+            set {
+                if ((this.wIsSmokingField.Equals(value) != true)) {
+                    this.wIsSmokingField = value;
+                    this.RaisePropertyChanged("wIsSmoking");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsSunTrip {
+            get {
+                return this.wIsSunTripField;
+            }
+            set {
+                if ((this.wIsSunTripField.Equals(value) != true)) {
+                    this.wIsSunTripField = value;
+                    this.RaisePropertyChanged("wIsSunTrip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wJname {
             get {
                 return this.wJnameField;
@@ -25407,6 +26392,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wKnameField, value) != true)) {
                     this.wKnameField = value;
                     this.RaisePropertyChanged("wKname");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wMaxPeopleQty {
+            get {
+                return this.wMaxPeopleQtyField;
+            }
+            set {
+                if ((this.wMaxPeopleQtyField.Equals(value) != true)) {
+                    this.wMaxPeopleQtyField = value;
+                    this.RaisePropertyChanged("wMaxPeopleQty");
                 }
             }
         }
@@ -25451,6 +26449,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRoomArea {
+            get {
+                return this.wRoomAreaField;
+            }
+            set {
+                if ((this.wRoomAreaField.Equals(value) != true)) {
+                    this.wRoomAreaField = value;
+                    this.RaisePropertyChanged("wRoomArea");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRoomCode {
             get {
                 return this.wRoomCodeField;
@@ -25472,6 +26483,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wRoomNameField, value) != true)) {
                     this.wRoomNameField = value;
                     this.RaisePropertyChanged("wRoomName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wRoomQtyOfPerID {
+            get {
+                return this.wRoomQtyOfPerIDField;
+            }
+            set {
+                if ((this.wRoomQtyOfPerIDField.Equals(value) != true)) {
+                    this.wRoomQtyOfPerIDField = value;
+                    this.RaisePropertyChanged("wRoomQtyOfPerID");
                 }
             }
         }

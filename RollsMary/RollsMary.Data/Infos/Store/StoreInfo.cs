@@ -5,7 +5,6 @@ using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.StoreContext;
 using RollsMary.Data.RequestModels.Store;
 using RollsMary.Share;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -1212,58 +1211,38 @@ namespace RollsMary.Data.Infos.Store {
             }
         }
 
-        // "SUNERP db"
-        #region "SUNERP db"
-        public List<DataContext.SUNERP.StoreContext.GetTelebetWalletTranByRowIDResult> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.StoreContext.GetTelebetWalletTranByRowIDResult> _rtnList = null;
+        public List<GetBPlayTranDtl_StoreResult> GetBPlayTranDtl_Store(GetBPlayTranDtl_StoreRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtl_StoreResult> _rtnList = null;
             try {
-                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTelebetWalletTranByRowID(pRt.pRowID).ToList();
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
 
+                    _rtnList = _dc.GetBPlayTranDtl_Store(
+                        pRt.pRowID,
+                        pRt.pAgentCodeIn,
+                        pRt.pBPlayTranRefNo,
+                        pRt.pStartDate,
+                        pRt.pEndDate,
+                        pRt.pSettleDate,
+                        pRt.pStatusBPlay,
+                        pRt.pGameSite,
+                        pRt.pRollTranYearMth,
+                        pRt.pLineGrp,
+                        pRt.pCageCodeIn,
+                        pRt.bPageSize,
+                        pRt.bPageNum
+                        ).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
-
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetTelebetWalletTranByRowID", _ex);
-                throw new Exception(_ex.Message);
-            }
-
-        }
-
-        public long SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt, ref int? pErrCode, ref string pMsg) {
-            long? _rtnRowId = null;
-            DataContext.SUNERP.StoreContext.SetProcessTelebetWalletTranResult _rst = new DataContext.SUNERP.StoreContext.SetProcessTelebetWalletTranResult();
-            if (pRt == null || pRt.pData == null) {
-                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
-            }
-            if (pRt.pData != null && pRt.pData.Count() > 0) {
-                pRt.pData.Where(r => string.IsNullOrEmpty(r.CageCodeIn)).ToList().ForEach(r => r.CageCodeIn = pRt.bCageCodeIn);
-            }
-
-            try {
-                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<DataContext.SUNERP.StoreContext.GetTelebetWalletTranByRowIDResult>(pRt.pData).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rst = _dc.SetProcessTelebetWalletTran(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
-                    _rtnRowId = _rst == null ? 0 : _rst.RowID;
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-
-                return _rtnRowId ?? -1;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetProcessTelebetAgentWalletTran", _ex);
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
 
+        // "SUNERP db"
+        #region "SUNERP db"
         public List<DataContext.SUNERP.StoreContext.GetAgentProfileOthers_ByAgentCodeInResult> GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.StoreContext.GetAgentProfileOthers_ByAgentCodeInResult> _rtnList = null;
             try {
@@ -1283,43 +1262,6 @@ namespace RollsMary.Data.Infos.Store {
 
         }
 
-        public void SCMv3TeleBetApprovalFundInComplete(SCMv3TeleBetApprovalFundInCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
-            try {
-                using (DataContext.SUNERP.StoreContext.StoreDataContext _dcSUNERP = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
-                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-
-                    _dcSUNERP.SetProcessTeleBetApprovalFundInComplete(pRt.pTelebetTranDtlRowID, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
-                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                        //R#56133,OP#25532,[UI] E城出碼電投部分 整個流程完成之後如果有B數單，需要 call api fundInBPlayInfo
-                        try {
-                            using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
-                                string _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
-                                DataContext.SUNERP.StoreContext.GetFundInBPlayInfoResult _fundInBPlayInfoResult = _dcSUNERP.GetFundInBPlayInfo(pRt.pTelebetTranDtlRowID).FirstOrDefault();
-                                if (!string.IsNullOrEmpty(_SCMEndPoint) && _fundInBPlayInfoResult != null) {
-                                    FundInBPlayInfoRt _rt = new FundInBPlayInfoRt();
-                                    _rt.admissionId = _fundInBPlayInfoResult.AdmissionID ?? 0;
-                                    _rt.bPlayRatio = _fundInBPlayInfoResult.BPlayRatio;
-                                    _rt.bPlayRefNo = _fundInBPlayInfoResult.BPlayRefNo;
-
-                                    bool _rtn = Utils.CallApi(_SCMEndPoint, "/api/v3/common/fundInBPlayInfo", _rt);
-                                }
-                            }
-                        } catch (Exception _apiEx) {
-                            //call api error暫時不提醒，並且不要影響現有操作
-                        }
-                    }
-                }
-
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SCMv3TeleBetApprovalFundInComplete", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         public List<DataContext.SUNERP.StoreContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.StoreContext.GetAgentProfileAppsSettingResult> _rtnList = null;
             try {
@@ -1336,61 +1278,6 @@ namespace RollsMary.Data.Infos.Store {
 
         }
 
-        public string SCMv3EasyBetApprovalFundInComplete(SCMv3EasyBetApprovalFundInCompleteRt pRt, ref int? pErrCode, ref string pMsg) {
-            bool _apiSuccess = false;
-            string _SCMEndPoint = string.Empty;
-            string _UUID = string.Empty;
-            DataContext.SUNERP.StoreContext.GetTelebetApprovalFundInCompleteByRowIDResult _easyBetApprovalFundInCompleteResult;
-            try {
-                using (DataContext.SUNERP.StoreContext.StoreDataContext _dcSUNERP = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
-                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _easyBetApprovalFundInCompleteResult = _dcSUNERP.GetTelebetApprovalFundInCompleteByRowID(pRt.pTelebetTranDtlRowID).FirstOrDefault();
-
-                    if (_easyBetApprovalFundInCompleteResult != null) {
-                        _dcSUNERP.SetProcessEasyBetApprovalFundInComplete_Begin(pRt.pTelebetTranDtlRowID, pRt.pUUIDChipB, pRt.pTelebetWalletTranRID, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref _UUID, ref pErrCode, ref pMsg);
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                            try {
-                                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
-                                    _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
-
-                                    FundInCompleteRt _rt = new FundInCompleteRt();
-                                    _rt.admissionId = _easyBetApprovalFundInCompleteResult.AdmissionID;
-                                    _rt.memberLogin = _easyBetApprovalFundInCompleteResult.TelbCustomerID;
-                                    _rt.fundInOutId = _easyBetApprovalFundInCompleteResult.RefRID;
-                                    _rt.externalFundInOutId = _easyBetApprovalFundInCompleteResult.RowID;
-                                    _rt.isApproved = true;
-                                    _rt.availableFundInLimit = (_easyBetApprovalFundInCompleteResult.AvailCredit ?? 0) - _easyBetApprovalFundInCompleteResult.Amount;
-
-                                    CallApiRpMsg _apiRtn = Utils.CallApi<CallApiRpMsg>(_SCMEndPoint, "/api/v3/common/fundInComplete", _rt);
-                                    if (_apiRtn != null && !AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) && _apiRtn.code != 7013) {//這個api比較特別,7013：This transaction has been done already;我們就當成功了
-                                        _apiSuccess = false;
-                                    } else {
-                                        _apiSuccess = true;
-                                    }
-                                }
-                            } catch (Exception _apiEx) {
-                                //call api error暫時不提醒，並且不要影響現有操作
-                            }
-
-                            char _sysStatus = 'C';//確認完成為C
-                            char _responseStatus = _apiSuccess ? 'S' : 'F';
-                            _dcSUNERP.SetProcessEasyBetApprovalFundInComplete_End(pRt.pTelebetTranDtlRowID, _sysStatus, _responseStatus, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
-                        }
-
-                    }
-                }
-
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _UUID;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SCMv3EasyBetApprovalFundInComplete", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         public void SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
@@ -1402,7 +1289,7 @@ namespace RollsMary.Data.Infos.Store {
                         _rt.admissionId = pRt.pAdmissionID;
                         OperationMonitorTableRp _rtn = null;
                         try {
-                            _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt);
+                            _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt, 5000, Utils.CallApiMethod.GET);
                             if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
                                 pErrCode = _rtn.code;
                                 pMsg = "Call Api operationMonitorTable Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);

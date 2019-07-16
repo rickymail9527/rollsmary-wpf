@@ -8,11 +8,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNMDController : ApiController {
@@ -23,6 +25,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         //readonly db
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+
+        public string __cs_API_SUNERP = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
 
         [HttpPost]
         public string GetVersion() {
@@ -341,7 +345,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
 
                 //Get Data
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                     _lstOrg = _dc.SUNMD_GetAgentActivityByDate(pXMLAgentCodeIn, pRt.pFromDate, pRt.pToDate).ToList();
 
                     _agentInfoLst = _dc.SUNMD_GetAgentActivityInfoByAgent(pXMLAgentCodeIn).ToList();
@@ -581,7 +585,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wLst = new List<GetCurActiveRollTranDataModel>();
                 List<SUNMD_GetCurActiveRollTranResult> _lst = new List<SUNMD_GetCurActiveRollTranResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                     _lst = _dc.SUNMD_GetCurActiveRollTran(pRt.pAgentCodeIn).ToList();
                 }
                 if (_lst.Any()) {
@@ -646,8 +650,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SUNMD_GetMDContactNotesDtlByRowIDResult> _rtndtl = new List<SUNMD_GetMDContactNotesDtlByRowIDResult>();
 
                     using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
-                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo, pRt.pRowID).FirstOrDefault();
                         _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRollTranNo, pRt.pRowID).ToList();
+                    }
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
+                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo, pRt.pRowID).FirstOrDefault();
                     }
                     if (_rtn != null) {
                         _rp.result = _rtn.CastWithPropertyNames<MDContactNoteDataModel>();
@@ -1249,7 +1256,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<SUNMD_GetHasActivityAgentCountByDateResult> _result = new List<SUNMD_GetHasActivityAgentCountByDateResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                     XElement pXML = null;
                     if (pRt.wAgentCodeInLst != null) {
                         string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
@@ -1520,7 +1527,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public List<SUNMD_GetCurActiveRollTranV2Result> SUNMD_GetCurActiveRollTranV2(string pType, int? pCompNo, string pRollTranNo, string pAgentCodeIn, string pIpAddress, decimal? pLatitude, decimal? pLongitude) {
             List<SUNMD_GetCurActiveRollTranV2Result> result = null;
 
-            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                 result = _dc.SUNMD_GetCurActiveRollTranV2(pType, pCompNo, pRollTranNo, pAgentCodeIn, pIpAddress, pLatitude ?? 0, pLongitude ?? 0).ToList();
             }
 
@@ -1540,7 +1547,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public List<SUNMD_GetCurActiveRollTranV2_LocationResult> SUNMD_GetCurActiveRollTranV2_Location(string pType, int? pCompNo, string pRollTranNo, string pAgentCodeIn, string pIpAddress, decimal? pLatitude, decimal? pLongitude) {
             List<SUNMD_GetCurActiveRollTranV2_LocationResult> result = null;
 
-            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                 result = _dc.SUNMD_GetCurActiveRollTranV2_Location(pType, pCompNo, pRollTranNo, pAgentCodeIn, pIpAddress, pLatitude, pLongitude).ToList();
             }
 
@@ -1660,7 +1667,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wAgentCodeIn = item.wAgentCodeIn,
                                 wAgentCodeDisplay = item.wAgentCode_Display,
                                 wAgentCName = item.wAgentCName,
-                                wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
+                                wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options_All.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
                                 wagentLevelBgColor = item.wAgentLevelBgColor,
                                 wAgentLevelFontColor = item.wAgentLevelTxtColor,
                                 wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
@@ -1775,7 +1782,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public SUNMD_GetMDContactNotesByRowIDResult SUNMD_GetMDContactNotesByRowID(string pTranNo) {
             SUNMD_GetMDContactNotesByRowIDResult result = null;
 
-            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
                 result = _dc.SUNMD_GetMDContactNotesByRowID(pTranNo, 0).FirstOrDefault();
             }
 
@@ -2251,6 +2258,91 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 4.1
+        [HttpPost]
+        public JsonResult<GetComplaintRequestListRp> GetComplaintRequestList([FromBody]GetComplaintRequestListRt pRt) {
+            var _rp = new GetComplaintRequestListRp();
 
+            try {
+
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+                SUNMD_GetComplaintRequestListResult[] _lst = null;
+
+                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                    _lst = _dc.SUNMD_GetComplaintRequestList(pRt.pADAccount, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                if (_lst?.Length > 0) {
+                    var _result = $"<{nameof(GetComplaintRequestListRp)}>{_lst[0].wValue.ToString()}</{nameof(GetComplaintRequestListRp)}>";
+
+                    var _serializer = new XmlSerializer(typeof(GetComplaintRequestListRp));
+                    _rp.wResult = ((GetComplaintRequestListRp)_serializer.Deserialize(new StringReader(_result))).wResult;
+                }
+
+                _rp.wCode = _errCode.GetValueOrDefault();
+                _rp.wSuccess = _errCode == 0;
+                _rp.wMessage = _errMsg;
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 4.2
+        [HttpPost]
+        public JsonResult<GetAssistantMonitorSummaryRp> GetAssistantMonitorSummary([FromBody]GetAssistantMonitorSummaryRt pRt) {
+            var _rp = new GetAssistantMonitorSummaryRp();
+
+            try {
+
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+                SUNMD_GetAssistantMonitorSummaryResult[] _lst = null;
+
+                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                    if (pRt?.pRequestFigureLst?.Length > 0) {
+                        var _str = string.Join("", pRt.pRequestFigureLst.Select(item => {
+                            using (var _ms = new MemoryStream()) {
+                                var _ns = new XmlSerializerNamespaces() { };
+                                _ns.Add("", ""); // 刪掉命名
+                                var _xml = new XmlSerializer(typeof(RequestFigureModel));
+                                //序列化对象  
+                                _xml.Serialize(_ms, item, _ns);
+                                _ms.Position = 0;
+                                using (var _sr = new StreamReader(_ms)) {
+                                    // 不要xml的頭
+                                    return XElement.Parse(_sr.ReadToEnd()).ToString();
+                                }
+                            }
+                        }));
+
+                        _str = $"<DataSet>{_str}</DataSet>";
+
+                        _lst = _dc.SUNMD_GetAssistantMonitorSummary(pRt.pADAccount, XElement.Parse(_str), ref _errCode, ref _errMsg).ToArray();
+                    }
+                }
+
+                if (_lst?.Length > 0) {
+                    _rp.wResult = _lst?.Select(item => new GetAssistantMonitorSummaryModel {
+                        wFunction = item.wFunction,
+                        wCount = item.wCount
+                    }).ToArray();
+                }
+
+                _rp.wCode = _errCode.GetValueOrDefault();
+                _rp.wSuccess = _errCode == 0;
+                _rp.wMessage = _errMsg;
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
     }
 }

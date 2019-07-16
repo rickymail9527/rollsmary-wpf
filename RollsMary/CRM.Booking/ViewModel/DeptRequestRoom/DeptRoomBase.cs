@@ -95,6 +95,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __isWeekCalendarVisible, value); }
         }
 
+        // 是否顯示Action Log Button
+        private static bool __isActionLogVisible;
+        public bool IsActionLogVisible {
+            get { return __isActionLogVisible; }
+            set { this.SetValue(ref __isActionLogVisible, value); }
+        }
+
         // 允許添加訂房（同時勾選新增、保存權限）
         public bool IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand);
         // 允許保存訂房

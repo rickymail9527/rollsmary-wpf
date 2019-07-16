@@ -123,7 +123,7 @@
                             CommandParameter="TEL"
                             Content="{x:Static lang:Lang.btnCancelLivePassword}"
                             Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
-                        <Button
+                        <!--<Button
                             Margin="5,0,0,0"
                             Command="{Binding AppAuthCommand}"
                             Content="{Binding AppAuthBtnStr}"
@@ -134,11 +134,17 @@
                             Command="{Binding Ipad3BOAuthCommand}"
                             Content="{Binding Ipad3BOAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsIpad3BOAuthEnable}" />
+                            Visibility="{Binding IsIpad3BOAuthEnable}" />-->
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding AppIpad3BOAuthCommand}"
                             Content="{x:Static lang:Lang.btnAPPIPAD3BOAuth}"
+                            IsEnabled="{Binding AllowAppIVRAction}"
+                            Visibility="{Binding IsAppiPadAuthEnable}" />
+                        <Button
+                            Margin="5,0,0,0"
+                            Command="{Binding AppVIP3BOAuthCommand}"
+                            Content="{x:Static lang:Lang.btnAPPVIP3BOAuth}"
                             IsEnabled="{Binding AllowAppIVRAction}"
                             Visibility="{Binding IsAppiPadAuthEnable}" />
                         <Button
@@ -282,7 +288,7 @@
                             Command="{Binding ChangeMethodCommand}"
                             CommandParameter="LIVE"
                             Content="{x:Static lang:Lang.btnCancelTelPassword}" />
-                        <Button
+                        <!--<Button
                             Margin="5,0,0,0"
                             Command="{Binding AppAuthCommand}"
                             Content="{Binding AppAuthBtnStr}"
@@ -293,11 +299,17 @@
                             Command="{Binding Ipad3BOAuthCommand}"
                             Content="{Binding Ipad3BOAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsIpad3BOAuthEnable}" />
+                            Visibility="{Binding IsIpad3BOAuthEnable}" />-->
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding AppIpad3BOAuthCommand}"
                             Content="{x:Static lang:Lang.btnAPPIPAD3BOAuth}"
+                            IsEnabled="{Binding AllowAppIVRAction}"
+                            Visibility="{Binding IsAppiPadAuthEnable}" />
+                        <Button
+                            Margin="5,0,0,0"
+                            Command="{Binding AppVIP3BOAuthCommand}"
+                            Content="{x:Static lang:Lang.btnAPPVIP3BOAuth}"
                             IsEnabled="{Binding AllowAppIVRAction}"
                             Visibility="{Binding IsAppiPadAuthEnable}" />
 
@@ -439,9 +451,6 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wAppSIPStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AppSIPStatusOptLst.Options}}" Header="{x:Static lang:Lang.txtAPPSStatus}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCallPeriod}" Header="{x:Static lang:Lang.txtCallPeriod}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wWeekDayListTitle}" Header="{x:Static lang:Lang.txtDuplicate}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

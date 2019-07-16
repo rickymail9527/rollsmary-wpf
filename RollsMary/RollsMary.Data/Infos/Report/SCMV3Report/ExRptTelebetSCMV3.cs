@@ -18,7 +18,6 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
             string pAlreadyExit = "";
-            string pIsSysTran = "";
             int pTelbTranVer = 0;
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
@@ -26,7 +25,6 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pAlreadyExit"] is string) pAlreadyExit = __valCollect["pAlreadyExit"].ToString();
-            if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
             if (__valCollect["pTelbTranVer"] is string) int.TryParse(__valCollect["pTelbTranVer"], out pTelbTranVer);
             string sTelbTranVerName = Lang.txtAll;
             if (pTelbTranVer == 1) {
@@ -40,7 +38,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 ReportInfo rptInfo = new ReportInfo();
 
-                List<GetRptTelebetResult> _lst = rptInfo.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVer, pAlreadyExit, pIsSysTran);
+                List<GetRptTelebetResult> _lst = rptInfo.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVer, pAlreadyExit);
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
@@ -52,16 +50,16 @@ namespace RollsMary.Data.Infos.Report {
                 if (pTDate != null) _date = _date + " " + Lang.txtTo + " " + pTDate.Value.ToString("yyyy/MM/dd");
                 _ws.Cells["C3"].Value = _date;
                 _ws.Cells["G3"].Value = sTelbTranVerName;
-                _ws.Cells["U3"].Value = Lang.global_txtIsSystemProcess;
+                _ws.Cells["R2"].Value = __compMainName;
+                _ws.Cells["R3"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                //_ws.Cells["U3"].Value = Lang.global_txtIsSystemProcess;
 
                 if (_lst.Count > 0) {
                     long? _curSesstionID = -1;
 
                     int _StartRow = 5;
 
-                    var SaveCageList = _lst.Select(x => new { x.AdmissionID, x.SavingCageCodeIn, x.SavingCageCName, x.Capital }).Distinct();
-                    var BetCageList = _lst.Select(x => new { x.AdmissionID, x.BetCageCodeIn, x.BetCageCName, x.Rolling, x.WinLoss }).Distinct();
-                    var WithdrawList = _lst.Select(x => new { x.AdmissionID, x.WithdrawCageCodeIn, x.WithdrawCageCName, x.PartialWithdraw, x.OutWithdraw }).Distinct();
+                    var SaveCageList = _lst.Select(x => new { x.AdmissionID, x.SavingCageCodeIn, x.SavingCageCName, x.Capital, x.Rolling, x.WinLoss, x.PartialWithdraw, x.Tips, x.OutWithdraw }).Distinct();
                     List<SessionStartRow> RowList = new List<SessionStartRow>();
 
                     foreach (GetRptTelebetResult item in _lst.OrderBy(x => x.AdmissionID)) {
@@ -85,24 +83,14 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["I" + _StartRow].Value = item.CustCName;
                             _ws.Cells["J" + _StartRow].Value = item.OpenCageCName;
 
-                            _ws.Cells["Q" + _StartRow].Value = 0;
-                            _ws.Cells["R" + _StartRow].Value = 0;
-                            _ws.Cells["S" + _StartRow].Value = item.SysStatus;
-                            _ws.Cells["T" + _StartRow].Value = item.ExchangeStatus;
-                            if (item.IsSysTran == "Y")
-                                _ws.Cells["U" + _StartRow].Value = Lang.txtStatusYes;
-                            else
-                                _ws.Cells["U" + _StartRow].Value = Lang.global_txtNo;
+                            _ws.Cells["R" + _StartRow].Value = item.SysStatus;
+                            _ws.Cells["S" + _StartRow].Value = item.ExchangeStatus;
 
                             _curSesstionID = item.AdmissionID;
 
                             SetRowStyle(_ws, _StartRow, false, 18);
 
-                            _StartRow = SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() > BetCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count()
-                                    ? SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() > WithdrawList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() ? _StartRow + SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() : _StartRow + WithdrawList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count()
-                                    : BetCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() > WithdrawList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() ? _StartRow + BetCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count() : _StartRow + WithdrawList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count();
-
-                            //_StartRow = _StartRow - 1;
+                            _StartRow = _StartRow + SaveCageList.Where(x => x.AdmissionID.Equals(item.AdmissionID)).Count();
                         }
                     }
 
@@ -118,42 +106,14 @@ namespace RollsMary.Data.Infos.Report {
                         _StartRow = _lastSaveCageSessionID == item.AdmissionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.AdmissionID)).Select(x => x.wStartRow).FirstOrDefault();
                         _ws.Cells["K" + _StartRow].Value = item.SavingCageCName;
                         _ws.Cells["L" + _StartRow].Value = FormatAmount(item.Capital);
+                        _ws.Cells["M" + _StartRow].Value = FormatAmount(item.Rolling);
+                        _ws.Cells["N" + _StartRow].Value = FormatAmount(item.WinLoss);
+                        _ws.Cells["O" + _StartRow].Value = FormatAmount(item.PartialWithdraw);
+                        _ws.Cells["P" + _StartRow].Value = FormatAmount(item.Tips);
+                        _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.OutWithdraw);
                         SetRowStyle(_ws, _StartRow, false, 18);
 
                         _lastSaveCageSessionID = item.AdmissionID;
-
-
-
-                    }
-
-                    _StartRow = 4;
-                    long? _curSaveBetSessionID = 0;
-
-                    foreach (var item in BetCageList.OrderBy(x => x.AdmissionID)) {
-                        if (_StartRow == 4) _curSaveBetSessionID = item.AdmissionID;
-
-                        _StartRow = _curSaveBetSessionID == item.AdmissionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.AdmissionID)).Select(x => x.wStartRow).FirstOrDefault();
-                        _ws.Cells["M" + _StartRow].Value = item.BetCageCName;
-                        _ws.Cells["N" + _StartRow].Value = FormatAmount(item.Rolling);
-                        _ws.Cells["O" + _StartRow].Value = FormatAmount(item.WinLoss);
-
-                        SetRowStyle(_ws, _StartRow, false, 18);
-                        _curSaveBetSessionID = item.AdmissionID;
-                    }
-
-                    _StartRow = 4;
-                    long? _curWithdrawSessionID = 0;
-
-                    foreach (var item in WithdrawList.OrderBy(x => x.AdmissionID)) {
-                        if (_StartRow == 4) _curWithdrawSessionID = item.AdmissionID;
-
-                        _StartRow = _curWithdrawSessionID == item.AdmissionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.AdmissionID)).Select(x => x.wStartRow).FirstOrDefault();
-                        _ws.Cells["P" + _StartRow].Value = item.WithdrawCageCName;
-                        _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.PartialWithdraw);
-                        _ws.Cells["R" + _StartRow].Value = FormatAmount(item.OutWithdraw);
-
-                        SetRowStyle(_ws, _StartRow, false, 18);
-                        _curWithdrawSessionID = item.AdmissionID;
                     }
                 }
 

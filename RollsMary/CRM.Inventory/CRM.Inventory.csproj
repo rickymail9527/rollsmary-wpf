@@ -59,6 +59,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
+    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <Reference Include="System" />
@@ -106,16 +110,16 @@
     <Compile Include="Model\Extend\GetPurchaseLstResult.cs" />
     <Compile Include="Model\Extend\GetItemLstResult.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provider\CompNoSuggestionProvider.cs" />
+    <Compile Include="Provider\DepartmentSuggestionProvider.cs" />
+    <Compile Include="Provider\VendorNameSuggestionProvider.cs" />
     <Compile Include="Provider\DeptSuggestionProvider.cs" />
     <Compile Include="Provider\LotNoSuggestionProvider.cs" />
     <Compile Include="Provider\ItemSuggestionProvider.cs" />
     <Compile Include="Provider\ItemCategorySuggestionProvider.cs" />
     <Compile Include="Provider\WarehouseSuggestionProvider.cs" />
-    <Compile Include="Provider\CompNoSuggestionProvider.cs" />
     <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />
-    <Compile Include="Provider\VendorNameSuggestionProvider.cs" />
     <Compile Include="Provider\OutWarehouseSuggestionProvider.cs" />
-    <Compile Include="Provider\DepartmentSuggestionProvider.cs" />
     <Compile Include="Service References\InventoryService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -429,16 +433,10 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetPurchaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockAdjustmentDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockAdjustmentItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockAdjustmentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockMovementDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockMovementItemRp.datasource">

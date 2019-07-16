@@ -418,7 +418,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public decimal? pRatio { get; set; }
         public string pRegion { get; set; }
         public long? pTipsTranUsrID { get; set; }
-        public long? pTipsTranAgentID {get; set;}        
+        public long? pTipsTranAgentID { get; set; }
         public string pFieldName { get; set; }
         public string pDefaultValue { get; set; }
         public int pTeamRid { get; set; }
@@ -426,5 +426,13 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pExpCategory { get; set; }
         public List<OpTableCodeKeyModel> pTableKeyList { get; set; }
         public string pSearchKey { get; set; }
+        public int pTelbTranVer { get; set; }
+        public string pIsComm { get; set; }
+        public int? pTelbTranVe { get; set; }
+        public char pIncludeMonth_char { get; set; }
+        public char pIncludeAll_char { get; set; }
+        public char pStatus_char { get; set; }
+        public string pShowSCMv3BOnly { get; set; }
+        public string pAccountType { get; set; }
     }
 }

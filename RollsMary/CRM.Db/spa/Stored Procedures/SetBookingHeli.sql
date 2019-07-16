@@ -77,13 +77,13 @@ AS
                 wBookingStatus VARCHAR (30),
                 wUnqualifiedRid BIGINT,
                 wSeqNo INT,
-                
                 wCrtDt  DATETIME2(7),
                 wCrtBy BIGINT,
                 wUpdDt DATETIME2(7),
                 wUpdBy BIGINT,
                 wIsCharteredFlight CHAR(1),
-                wChangeOrderCount INT
+                wChangeOrderCount INT,
+                wOldBookingStatus VARCHAR(5)
             );
 /*
             --- Heli Required Field Validation Start
@@ -149,6 +149,41 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
+
+            --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------
+            DECLARE @sErrorMsg NVARCHAR(MAX);
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+                SET @sErrorMsg = N'非法操作！';
+        
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ('U', 'D')
+            BEGIN
+                DECLARE @sBookingType VARCHAR(30) = 'HELI';
+                DECLARE @sCurrentBookingStatus VARCHAR(5); -- DB当前状态
+                DECLARE @sOldBookingStatus VARCHAR(5); -- 上一次Get數據時的狀態
+                DECLARE @sNewBookingStatus VARCHAR(5); -- Save订单新状态
+                DECLARE @sLangCd VARCHAR(10) = 'zh-TW';
+                SELECT
+                    @sCurrentBookingStatus = ebbh.wBookingStatus, 
+                    @sOldBookingStatus = sbbh.wOldBookingStatus,
+                    @sNewBookingStatus = sbbh.wBookingStatus
+                FROM dbo.eBookingHeli AS ebbh 
+                INNER JOIN #sDataSet_SetBookingHeli AS sbbh ON sbbh.RowID = ebbh.RowID AND sbbh.wBookingRid = ebbh.wBookingRid
+                WHERE ebbh.wBookingRid = @pBookingRId;
+
+                -- 獲取不到DB預訂當前狀態，訂單不存在（wBookingStatus IS NOT NULL）
+                -- 如果已經有錯誤，不再Check
+                IF NULLIF(@sErrorMsg, '') IS NULL AND @sCurrentBookingStatus IS NULL
+                    SET @sErrorMsg = N'訂單不存在。';
+
+                -- 如果已經有錯誤，不再Check
+                IF NULLIF(@sErrorMsg, '') IS NULL
+                    SET @sErrorMsg = dbo.fnGetBookingStatusErrorMsg(@pActionType, @sBookingType, @sCurrentBookingStatus, @sOldBookingStatus, @sNewBookingStatus, @sLangCd);
+            
+            END;
+
+            IF NULLIF(@sErrorMsg, '') IS NOT NULL
+                THROW 50001, @sErrorMsg, 1;
+            ------------------------------------------------------------------------End Checking----------------------------------------------------------------------------
 
             ---------------------------------------------------------------------------------------------
             -- Sync Expense to rollsmary
@@ -446,7 +481,7 @@ AS
                               OR (tmp.wBookingStatus = 'RF' AND ISNULL(bh.wBookingStatus, 'P') != 'RF')
                               OR (tmp.wBookingStatus = 'C' AND bh.wBookingStatus = 'C')
                               OR (tmp.wBookingStatus = 'RF' AND bh.wBookingStatus = 'RF'))
-                           AND tmp.wIsCharteredFlight = 'Y' AND tmp.wPaymentMethod = 'GC' )
+                           AND tmp.wIsCharteredFlight = 'Y' AND (tmp.wPaymentMethod = 'GC' OR tmp.wPaymentMethod = 'GC0') )
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
                                                 tmp.wBookingRid AS wRefBookingRid ,
@@ -462,7 +497,8 @@ AS
                                                 b.wReqAgentCodeIn AS wReqAgentCodeIn ,
                                                 wDate = CASE WHEN g.RowID IS NULL THEN GETDATE() ELSE g.wDate END,
                                                 a.wCName AS wRecipient ,
-                                                'HKD' AS wCurrCode ,
+                                                -- 'HKD' AS wCurrCode , --2018-12-14： OP#24284，送禮特批中的金額貨幣現在默認為HKD，應該跟Booking中的貨幣
+                                                tmp.wCurrCode AS wCurrCode,
                                                 wAmount = CASE WHEN g.RowID IS NULL THEN (CASE tmp.wBookingStatus WHEN 'RF' THEN -1 ELSE 1 END) * tmp.wTotalAmt ELSE g.wAmount END,
                                                 '02' AS wType , --送禮
                                                 '0213' AS wSubType , --直升機票
@@ -483,7 +519,7 @@ AS
                                                 wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END ,-- 經由booking 產生的送禮記錄要預設為 "已接收"
                                                 tmp.wCost
                                      FROM #sDataSet_SetBookingHeli tmp
-                                     INNER JOIN dbo.eBookingHeli bh ON tmp.wBookingRid = bh.wBookingRid AND bh.wStatus = 'A' AND tmp.wPaymentMethod = 'GC'
+                                     INNER JOIN dbo.eBookingHeli bh ON tmp.wBookingRid = bh.wBookingRid AND bh.wStatus = 'A' AND (tmp.wPaymentMethod = 'GC' OR tmp.wPaymentMethod = 'GC0')
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
                                      INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
                                      LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRid AND g.wStatus = 'A' AND ((tmp.wBookingStatus = 'C' AND bh.wBookingStatus = 'C') OR (tmp.wBookingStatus = 'RF' AND bh.wBookingStatus = 'RF')) -- 只有Update才能Join到舊數據

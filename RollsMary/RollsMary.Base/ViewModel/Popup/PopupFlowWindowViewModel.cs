@@ -828,6 +828,16 @@ namespace RollsMary.Base.ViewModel.Popup {
                         //OP#17393  好E投錢包記錄 Dtl界面左邊部分增加一個綜合借貸(未回M)
                         if ((item.Item2.wFlowCd == "EasyBetWallet" || item.Item2.wFlowCd == "EasyBetWallet_V3" || item.Item2.wFlowCd == "SCMv3_EasyBet") && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + Lang.txtUnReturnM;
+                        } else if (item.Item2.wFlowCd == "SCMv3_APlay" && item.Item2.wFunctionCd == "FINANCIAL_CENTRE" && item.Item2.wCheckValue == "CHIPB_MARKER") {
+                            //2019-05-16 OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型
+                            if (item.Item2.wSeq == 4) {
+                                //卡錢的綜合理財
+                                item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + "(" + Lang.txtEasyBetTypeCash + ")";
+                            } else if (item.Item2.wSeq == 6) {
+                                //出M的綜合理財
+                                item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + "(" + Lang.txtEasyBetTypeIOU + ")";
+                            }
+
                         } else {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core");
                         }

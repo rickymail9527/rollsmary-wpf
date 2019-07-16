@@ -11,8 +11,11 @@
     [wUpdBy]            BIGINT          NOT NULL,
     [wSalesType]        VARCHAR (30)    NOT NULL,
     [wAgentCodeIn]      VARCHAR (14)    NOT NULL,
+    [wPurchaseRid]      BIGINT          DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eStockMovementDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

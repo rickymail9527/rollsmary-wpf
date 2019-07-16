@@ -49,6 +49,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pIsIncludeSecLine = "";
             string pSheetBySettleCurrency = "N";  //OP#25229,以結算貨幣分sheet顯示
             string pIncludeInactiveAccount = "Y";
+            string pIsExcludePropsChipAcctRolling = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -103,6 +104,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             string _groupByMType = ConstantString.CHECKBOXVALUE_N;
             if (__valCollect["pGroupByMType"] is string) _groupByMType = __valCollect["pGroupByMType"].ToString();
+
+            if (__valCollect["pIsExcludePropsChipAcctRolling"] is string) pIsExcludePropsChipAcctRolling = __valCollect["pIsExcludePropsChipAcctRolling"].ToString();
 
             string _template4Path = __currDirectory + "ExcelTemplate\\AtRptRolling1Temp.xlsx";
             ReportInfo _info = new ReportInfo();
@@ -189,7 +192,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
                 List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
                                                                        (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet, pLangCode, pIsIncludeSecLine, pIncludeInactiveAccount).ToList();
+                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc, 
+                                                                       pIsEasyBet, pLangCode, pIsIncludeSecLine, pIncludeInactiveAccount,
+                                                                       pIsExcludePropsChipAcctRolling).ToList();
                 Dictionary<string, List<GetRptRollingSumResult>> _dict = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Dictionary<string, List<GetRptRollingSumResult>> _dictSettle = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Sort By Company

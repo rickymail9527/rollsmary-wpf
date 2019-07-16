@@ -88,10 +88,11 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["G" + _startRow].Value = FormatAmount(_data.WinLossSum);
                     _ws.Cells["H" + _startRow].Value = FormatAmount(_data.WithdrawalCapitalSum);
                     _ws.Cells["I" + _startRow].Value = FormatAmount(_data.WithdrawalWinSum);
-                    _ws.Cells["J" + _startRow].Value = FormatAmount(_data.TableCheckOutAmtSum);
-                    _ws.Cells["K" + _startRow].Value = _data.BPlayRatio;
-                    //_ws.Cells["L" + _startRow].Value = _data.wBplayRatioHold;
-                    _ws.Cells["L" + _startRow].Value = _data.IsExit == "Y" ? Lang.wStatusOperateExit : Lang.txtNotExit;
+                    _ws.Cells["J" + _startRow].Value = FormatAmount(_data.Tips);
+                    _ws.Cells["K" + _startRow].Value = FormatAmount(_data.TableCheckOutAmtSum);
+                    _ws.Cells["L" + _startRow].Value = _data.BPlayRatio;
+                    _ws.Cells["M" + _startRow].Value = _data.BPlayRefNo;
+                    _ws.Cells["N" + _startRow].Value = _data.IsExit == "Y" ? Lang.wStatusOperateExit : Lang.txtNotExit;
 
                     _startRow++;
                 }

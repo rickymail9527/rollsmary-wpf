@@ -36,6 +36,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pPlayType = string.Empty;
             string pCustType = string.Empty;
             string pIsIncludeSecLine = "";
+            string pIsExcludePropsChipAcctRolling = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -66,6 +67,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string _groupByCardCode = "N";
             if (__valCollect["pGroupByCardCode"] is string) _groupByCardCode = __valCollect["pGroupByCardCode"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pIsExcludePropsChipAcctRolling"] is string) pIsExcludePropsChipAcctRolling = __valCollect["pIsExcludePropsChipAcctRolling"].ToString();
 
             string _template4Path = __currDirectory + "ExcelTemplate\\RptRollingDaily.xlsx";
             ReportInfo _info = new ReportInfo();
@@ -132,7 +134,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 //*wcf start
                 List<GetRptRollingSumDailyResult> _allLst = _info.GetRollingSumDaily(pAgentLevel, pAgentCodeIn, pCages, pShowLineGrp, pShowSubLevel, pSelectedCompany, pDate,
                                                                                  pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                                 pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode, pIsIncludeSecLine, pIncludeInactiveAccount).ToList();
+                                                                                 pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode, 
+                                                                                 pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling).ToList();
                 Dictionary<string, List<GetRptRollingSumDailyResult>> _dict = new Dictionary<string, List<GetRptRollingSumDailyResult>>();
 
                 if (pSelectedCompany != "0") {
@@ -144,11 +147,13 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 }
 
                 //Sort By Company
+                string _curCode = "";
                 foreach (var _rec in _allLst) {
-                    if (_dict.ContainsKey(_rec.wCurrCode)) {
-                        _dict[_rec.wCurrCode].Add(_rec);
+                    _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                    if (_dict.ContainsKey(_curCode)) {
+                        _dict[_curCode].Add(_rec);
                     } else {
-                        _dict.Add(_rec.wCurrCode, new List<GetRptRollingSumDailyResult>() { _rec });
+                        _dict.Add(_curCode, new List<GetRptRollingSumDailyResult>() { _rec });
                     }
                 }
 
@@ -262,7 +267,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 _tempWS.Cells["P" + _startRowStr].Value = langDict["totalRolling"];
 
                 foreach (KeyValuePair<string, List<GetRptRollingSumDailyResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     _ws.Cells["E2"].Value = _itemLst.Key;
                     int _startRow = _tempStartRow;
                     List<GetRptRollingSumDailyResult> _lst = _itemLst.Value;

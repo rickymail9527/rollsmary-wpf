@@ -631,12 +631,11 @@ namespace RollsMary.Store.Service {
             return _rp;
         }
 
-        #region "SUNERP"
-        public async Task<GetTelebetWalletTranByRowIDRp> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
-            GetTelebetWalletTranByRowIDRp _rtn = new GetTelebetWalletTranByRowIDRp();
+        public async Task<GetBPlayTranDtl_StoreRp> GetBPlayTranDtl_StoreAsync(GetBPlayTranDtl_StoreRt pRt) {
+            GetBPlayTranDtl_StoreRp _rtn = new GetBPlayTranDtl_StoreRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetTelebetWalletTranByRowIDAsync(pRt);
+                    _rtn = await _client.GetBPlayTranDtl_StoreAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -644,15 +643,7 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
-        public async Task<SetProcessTelebetWalletTranRp> SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
-            using (var _client = CreateClient()) {
-                try {
-                    return await _client.SetProcessTelebetWalletTranAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
-        }
+        #region "SUNERP"
 
         public async Task<GetAgentProfileOthers_ByAgentCodeInRp> GetAgentProfileOthers_ByAgentCodeInAsync(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
             GetAgentProfileOthers_ByAgentCodeInRp _rtn = new GetAgentProfileOthers_ByAgentCodeInRp();
@@ -666,16 +657,6 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
-        public async Task<SCMv3TeleBetApprovalFundInCompleteRp> SCMv3TeleBetApprovalFundInCompleteAsync(SCMv3TeleBetApprovalFundInCompleteRt pRt) {
-            using (var _client = CreateClient()) {
-                try {
-                    return await _client.SCMv3TeleBetApprovalFundInCompleteAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
-        }
-
         public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
             GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
             using (var _client = CreateClient()) {
@@ -686,16 +667,6 @@ namespace RollsMary.Store.Service {
                 }
             }
             return _rtn;
-        }
-
-        public async Task<SCMv3EasyBetApprovalFundInCompleteRp> SCMv3EasyBetApprovalFundInCompleteAsync(SCMv3EasyBetApprovalFundInCompleteRt pRt) {
-            using (var _client = CreateClient()) {
-                try {
-                    return await _client.SCMv3EasyBetApprovalFundInCompleteAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
         }
 
         public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {

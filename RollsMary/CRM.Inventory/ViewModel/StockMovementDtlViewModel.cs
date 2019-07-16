@@ -414,7 +414,8 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => CurStockInventoryLst, ref __curStockInventoryLst, value);
 
                 var _lst = new ObservableCollection<Option>();
-                _lst.AddRange(value?.Where(x => x.wQty > 0)?.GroupBy(item => new { item.wPurchaseRid, item.wLotNo, item.wBatchNo }).Select(group => new Option { Title = group.Key.wLotNo + "/" + group.Key.wBatchNo, Key = group.Key.wPurchaseRid.ToString() }));
+                //_lst.AddRange(value?.Where(x => x.wQty > 0)?.GroupBy(item => new { item.wPurchaseRid, item.wLotNo, item.wBatchNo }).Select(group => new Option { Title = group.Key.wLotNo + "/" + group.Key.wBatchNo, Key = group.Key.wPurchaseRid.ToString() }));
+                _lst.AddRange(value?.Where(x => x.wQty > 0)?.GroupBy(item => item.wLotNo).Select(group => new Option { Title = group.Key, Key = group.Key }));
                 this.LotNoProvider = new LotNoSuggestionProvider(_lst);
             }
         }
@@ -758,14 +759,24 @@ namespace CRM.Inventory.ViewModel {
         public ICommand DelGrid {
             get {
                 if (__delGrid == null) {
-                    __delGrid = new RelayCommand<object>((param) => DelData(param));
+                    __delGrid = new RelayCommand<GetStockMovementDtlLstResult>(result => {
+                        if (result != null) {
+                            if (SelectedSalesType?.Key != "PICKUP") { // 一般銷售
+                                this.DelData(result);
+                            } else { // 提貨，// 刪除同一批次的所有貨品
+                                var _lst = StockMovementDtlLstData.Where(item => item.wLotNo == result.wLotNo).ToArray();
+
+                                _lst.Foreach(item => this.DelData(item));
+                            }
+                        }
+                    });
                 }
                 return __delGrid;
             }
         }
-        private async void DelData(object pRecord) {
+        private async void DelData(GetStockMovementDtlLstResult result) {
             this.IsBusy = true;
-            DelItem(pRecord);
+            DelItem(result);
 
             await LoadData(CurrentRid);
             await LoadDtlLstData(CurrentRid);
@@ -817,7 +828,7 @@ namespace CRM.Inventory.ViewModel {
                 case "DELETE":
                     this.IsBusy = true;
 
-                    DelItem(pParam.bData);
+                    DelItem(pParam.bData as GetStockMovementDtlLstResult);
 
                     await LoadData(CurrentRid);
                     await LoadDtlLstData(CurrentRid);
@@ -1275,23 +1286,22 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region Del Record
-        private void DelItem(object pRecord) {
+        private void DelItem(GetStockMovementDtlLstResult result) {
             try {
-                GetStockMovementDtlLstResult _result = pRecord as GetStockMovementDtlLstResult;
                 //如果删除的不是新增的
-                if (_result.RowID > 1000) {
+                if (result.RowID > 1000) {
                     __isDeleteDtl = true;
                 }
                 // Details
                 if (ActionInventoryStockMovementData.pDtlLst != null) {
-                    foreach (GetStockMovementDtlLstResult _rc in ActionInventoryStockMovementData.pDtlLst.Where(q => q.RowID == _result.RowID)) {
+                    foreach (GetStockMovementDtlLstResult _rc in ActionInventoryStockMovementData.pDtlLst.Where(q => q.RowID == result.RowID)) {
                         _rc.RecordState = "D";
                     }
                 }
 
                 // Items List
                 if (ActionInventoryStockMovementData.pItemLst != null) {
-                    foreach (GetStockMovementItemLstResult _rc in ActionInventoryStockMovementData.pItemLst.Where(q => q.wStockMovementDtlRid == _result.RowID)) {
+                    foreach (GetStockMovementItemLstResult _rc in ActionInventoryStockMovementData.pItemLst.Where(q => q.wStockMovementDtlRid == result.RowID)) {
                         _rc.RecordState = "D";
                     }
                 }
@@ -2502,17 +2512,27 @@ namespace CRM.Inventory.ViewModel {
                     return;
                 }
             }
-            var _purchaseRid = this.LotNoProvider?.FirstOrDefault(item => item.Title == pLotNo?.Title)?.Key;
-            var _lst = this.GetStockInventoryLstByPurchaseRid(_purchaseRid.TryParse<long>());
+            //var _purchaseRid = this.LotNoProvider?.FirstOrDefault(item => item.Title == pLotNo?.Title)?.Key;
+            //var _lst = this.GetStockInventoryLstByPurchaseRid(_purchaseRid.TryParse<long>());
+            var _lst = this.GetStockInventoryLstByLotNo(pLotNo?.Key);
 
             this.IsSelectedAllItem = false;
             this.LotNoItemLst?.Clear();
             this.LotNoItemLst.AddRange(_lst?.Foreach(item => item.wIsSelected = false));
+
+            // 提取整個批次的貨品
+            this.AddPickUpItemDtlByLotNo();
         }
         private GetStockInventoryLstResult[] GetStockInventoryLstByPurchaseRid(long pPurchaseRid) {
             return this.CurStockInventoryLst?.Where(item => item.wPurchaseRid == pPurchaseRid && item.wQty > 0).ToArray();
         }
+        private GetStockInventoryLstResult[] GetStockInventoryLstByLotNo(string pLotNo) {
+            return this.CurStockInventoryLst?.Where(item => item.wLotNo == pLotNo && item.wQty > 0).ToArray();
+        }
         private void AddPickUpItemDtlByLotNo() {
+            // OP#25483：銷售，轉倉 要跟制只可以整個批次去處理, 不能單獨只做銷售或轉倉其中一件貨品
+            this.LotNoItemLst?.Foreach(item => item.wIsSelected = true);
+
             var _lst = this.LotNoItemLst?.Where(item => item.wIsSelected).Where(item => StockMovementDtlLstData.FirstOrDefault(x => x.wPurchaseRid == item.wPurchaseRid && x.wItemRid == item.wItemRid) == null).ToArray();
 
             //copy old Dtl list
@@ -2592,6 +2612,9 @@ namespace CRM.Inventory.ViewModel {
 
                 ActionInventoryStockMovementData.pDtlLst = _pDtlList.ToArray();
                 ActionInventoryStockMovementData.pItemLst = _pItemList.ToArray();
+
+                // OP#25483：銷售，轉倉 要跟制只可以整個批次去處理, 不能單獨只做銷售或轉倉其中一件貨品
+                StockMovementDtlLstData.Foreach(x => x.wItemQty = x.wUnSettledQty);
             }
         }
         #endregion

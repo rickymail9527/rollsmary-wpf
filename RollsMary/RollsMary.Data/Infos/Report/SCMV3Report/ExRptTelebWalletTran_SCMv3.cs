@@ -42,6 +42,7 @@ namespace RollsMary.Data.Infos.Report {
                 char[] _ALChars = "".ToCharArray();
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
+                ExcelWorksheet _tempWS2 = __excel.Worksheets[1];
                 _tempWS.Cells["A1"].Value = __compGroupName + Lang.typeTELEBWALLETTRAN_SCMV3_RPT_REPORT;
                 _tempWS.Cells["B2"].Value = string.IsNullOrEmpty(pCurrCode) ? Lang.txtAll : pCurrCode;
                 _tempWS.Cells["B3"].Value = string.IsNullOrEmpty(pAgentCodeIn) ? Lang.txtAll : pAgentCode;
@@ -60,7 +61,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     foreach (KeyValuePair<string, List<GetRptTelebeWalletTranResult>> _itemLst in _rtnLst) {
                         int _StartRow = 6;
-                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                         List<GetRptTelebeWalletTranResult> _datalst = _itemLst.Value;
                         _ALChars = "IMNOP".ToCharArray();
                         foreach (GetRptTelebeWalletTranResult item in _datalst) {
@@ -101,6 +102,41 @@ namespace RollsMary.Data.Infos.Report {
                 } else {
                     _tempWS.Cells["A6"].Value = Lang.global_msgNoRecord;
                 }
+
+
+                //2019-04-09 add結餘點sheet
+                decimal? _pRatio = null;
+                //string _pRatioStr = string.Empty;
+                //if (__valCollect["pRatio"] is string) _pRatioStr = __valCollect["pRatio"].ToString();
+                //if (!string.IsNullOrEmpty(_pRatioStr)) {
+                //    _pRatio = decimal.Parse(_pRatioStr);
+                //}
+                //ReportInfo _rptInfo = new ReportInfo();
+
+                List<DataContext.SUNERP.ReportContext.GetRptTelebetWalletRemainAmountResult> _lstRa = rptInfo.GetRptTelebetWalletRemainAmountSCMv3(pAgentCodeIn, pCurrCode, _pRatio, __compLineGrp);
+                ExcelWorksheet _wsRa = __excel.Worksheets.AddCopy(Lang.txtRemainAmount, _tempWS2);
+                _wsRa.Cells["A1"].Value = Lang.typeRTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT_REPORT;
+                _wsRa.Cells["B2"].Value = string.IsNullOrEmpty(pAgentCodeIn) ? Lang.txtAll : pAgentCode;
+                _wsRa.Cells["B3"].Value = string.IsNullOrEmpty(pCurrCode) ? Lang.txtAll : pCurrCode;
+                _wsRa.Cells["B4"].Value = (_pRatio == null || _pRatio == -1) ? Lang.txtAll : _pRatio.ToString();
+                _wsRa.Cells["F3"].Value = __compMainName;
+                _wsRa.Cells["F4"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                if (_lstRa != null && _lstRa.Count > 0) {
+                    int _StartRow = 7;
+                    foreach (DataContext.SUNERP.ReportContext.GetRptTelebetWalletRemainAmountResult _item in _lstRa) {
+                        _wsRa.Cells["A" + _StartRow].Value = _item.AgentCode_Display;
+                        _wsRa.Cells["B" + _StartRow].Value = _item.AgentCName;
+                        _wsRa.Cells["C" + _StartRow].Value = _item.CurrCode;
+                        _wsRa.Cells["D" + _StartRow].Value = _item.Ratio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                        _wsRa.Cells["E" + _StartRow].Value = _item.RemainAmount.ToString(ConstantString.STR_AMT_FORMAT);
+                        _wsRa.Cells["E" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                        _StartRow++;
+                    }
+                } else {
+                    _wsRa.Cells["B8"].Value = Lang.global_msgNoRecord;
+                }
+                __excel.Worksheets.Remove(_lst.Count == 0 ? 1 : 0);
+
                 return ExportExcelStream(__excel);
             } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);

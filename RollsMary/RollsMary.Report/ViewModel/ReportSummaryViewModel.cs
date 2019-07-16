@@ -1125,6 +1125,19 @@ namespace RollsMary.Report.ViewModel {
                                             }
                                         }
 
+
+
+                                        if (pFunctionCd == "POKERMTHWINLOSSRPT" || pFunctionCd == "POKERAGENTROLLANDWINLOSSRPT" || pFunctionCd == "POKERAGENTTOTALROLLING") {
+                                            if (_item.wParamName == "pCurrCode={0}") {
+                                                var _currCodeLst = InsertComboBoxs.FirstOrDefault(x => x.wParamName == "pCurrCode={0}");
+                                                _currCodeLst.wSelectIndex = _currCodeLst.wComboBoxOption.FindIndex(x => x.Key == "HKD");
+                                            }
+                                        }
+
+
+
+
+
                                         break;
                                     case ParamType.LISTBOX:
                                         InsertListBoxs.Add(new InsertListBox() {
@@ -1351,6 +1364,7 @@ namespace RollsMary.Report.ViewModel {
                                             IsCheckDATE = true;
 
                                         IsShowRbtUC_DATE = true;
+
                                         break;
                                     case ParamType.UC_DATE_YM:
                                         if (UcDateTimePeriodVM == null)
@@ -1549,6 +1563,14 @@ namespace RollsMary.Report.ViewModel {
                         if (Utils.ParseEnum<ParamType>(_item.wParamType) == ParamType.CHECKBOX) {
                             InsertCheckBox _checkBox = InsertCheckBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
                             if (_checkBox != null && _checkBox.wIsChecked) {
+                                isSelectedAgentLevel = true;
+                                break;
+                            }
+                        }
+
+                        if (Utils.ParseEnum<ParamType>(_item.wParamType) == ParamType.MLISTBOX) {
+                            InsertListBox _mList = InsertMutiListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
+                            if (_mList != null && _mList.wListBoxOption.Any(s => s.IsSelected)) {
                                 isSelectedAgentLevel = true;
                                 break;
                             }

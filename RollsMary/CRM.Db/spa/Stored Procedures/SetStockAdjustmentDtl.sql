@@ -15,7 +15,8 @@ AS
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		-- dbml
 		--declare @sRtnList table (
-		--	RowID bigint not null
+		--	RowID bigint not null,
+        --  TempRowID bigint not null
 		--)
 		--Select * from @sRtnList
 		--return
@@ -38,8 +39,21 @@ AS
                 *
         INTO    #sDataSet_SetStockAdjustmentDtl
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
-         RowID BIGINT, wStockAdjustmentRid BIGINT, wTotalCostHKD NUMERIC(18,4), wItemRid BIGINT, wItemQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+	    WITH (
+          RowID BIGINT, 
+          wStockAdjustmentRid BIGINT, 
+          wTotalCostHKD NUMERIC(18,4),
+          wItemRid BIGINT, 
+          wItemQty INT, 
+          wStatus CHAR(1), 
+          wCrtDt DATETIME2, 
+          wCrtBy BIGINT, 
+          wUpdDt DATETIME2, 
+          wUpdBy BIGINT, 
+          RecordState VARCHAR(1),
+          TempRowID BIGINT,
+          wAdjustGroup INT
+         );        
         BEGIN TRY	            
            
 		   /* IF NOT EXISTS ( SELECT  1
@@ -103,7 +117,8 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy,
+                              wAdjustGroup
                             )
                             SELECT  RowID ,
                                     wStockAdjustmentRid ,
@@ -114,7 +129,8 @@ AS
                                     @sNow ,
                                     wCrtBy ,
                                     @sNow ,
-                                    wUpdBy
+                                    wUpdBy,
+                                    wAdjustGroup
                             FROM    #sDataSet_SetStockAdjustmentDtl
                             WHERE   RecordState = 'I';
                 END;
@@ -158,7 +174,7 @@ AS
                 END;
 
 			-- Return RowID List            
-            SELECT  RowID
+            SELECT  RowID,TempRowID
             FROM    #sDataSet_SetStockAdjustmentDtl;	
         END TRY
         BEGIN CATCH

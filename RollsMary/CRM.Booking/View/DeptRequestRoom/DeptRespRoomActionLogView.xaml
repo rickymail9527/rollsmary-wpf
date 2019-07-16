@@ -1,0 +1,346 @@
+﻿<UserControl
+    x:Class="CRM.Booking.View.DeptRequestRoom.DeptRespRoomActionLogView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
+    Background="sc#0.7,1,1,1"
+    TextBlock.FontSize="14"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ListViewSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--  Converter  -->
+            <InList x:Key="InList" />
+            <NotInList x:Key="NotInList" />
+            <Comparison x:Key="Equal" Operator="Equal" />
+            <Comparison x:Key="NotEqual" Operator="NotEqual" />
+            <Comparison x:Key="LessThan" Operator="LessThan" />
+            <Comparison x:Key="GreaterThan" Operator="GreaterThan" />
+            <IsNullOrWhiteSpace x:Key="IsNullOrWhiteSpace" />
+            <MultiBooleanOperator x:Key="And" Operation="And" />
+            <MultiBooleanOperator x:Key="Or" Operation="Or" />
+            <MultiBooleanToVisibility x:Key="AndValueToVisibility" Operation="And" />
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+
+            <!--  部門狀態、需求狀態Item  -->
+            <Style x:Key="StatusComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
+                <Setter Property="Foreground" Value="{Binding Color}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="InputCheckBoxStyle" TargetType="{x:Type CheckBox}">
+                <Setter Property="IsEnabled" Value="False" />
+                <Setter Property="BorderBrush" Value="LightGray" />
+                <Setter Property="Foreground" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type CheckBox}">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <TextBlock
+                                    Text="&#xF001;"
+                                    FontFamily="{IconFontFamily}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="BorderBrush" Value="{StaticResource Faded_Blue_FF347BCC}" />
+                        <Setter Property="Background" Value="{StaticResource Faded_Blue_FF347BCC}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid VerticalAlignment="Center" MinHeight="400" Width="1440">
+        <i:Interaction.Behaviors>
+            <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
+        </i:Interaction.Behaviors>
+        <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}">
+            <Rectangle.Effect>
+                <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
+            </Rectangle.Effect>
+        </Rectangle>
+        <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
+            <Grid DockPanel.Dock="Top" Height="48">
+                <TextBlock Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{x:Static lang:Lang.txtDeptRespRoomActionLog}" />
+                <Button Margin="16,0" HorizontalAlignment="Right" Style="{StaticResource CloseButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRespRoomActionLogView}}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Button>
+            </Grid>
+            <Border Padding="24,16" Background="White" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                        <i:EventAction Handle="True" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <DockPanel>
+                    <Button
+                        DockPanel.Dock="Bottom"
+                        Height="45"
+                        Style="{StaticResource ConfirmButtonStyle}"
+                        Content="{x:Static lang:Lang.txtConfirm}"
+                        Background="{StaticResource Faded_FF2CA4DE_FF347BCC}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRespRoomActionLogView}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
+                    <Rectangle
+                        DockPanel.Dock="Bottom"
+                        Height="2"
+                        Margin="0,0,0,20"
+                        Fill="{StaticResource Faded_Blue_FF347BCC}"
+                        Visibility="{Binding ElementName=DeptRoomActionLog, Path=(skin:ListViewSkin.ScrollableWidth), Converter={ValueToVisibility Operator=Equal, VisibleMode=VisibleOrHidden}, ConverterParameter='0'}" />
+                    <ListView x:Name="DeptRoomActionLog" VirtualizingPanel.ScrollUnit="Pixel" skin:ListViewSkin.BindingScrollViewer="True" ItemsSource="{Binding DeptRoomActionLogLst, Mode=OneWay, IsAsync=True}">
+                        <i:Interaction.Behaviors>
+                            <SortBehavior Direction="Descending" PropertyName="wUpdDt" />
+                        </i:Interaction.Behaviors>
+                        <ListView.Resources>
+                            <SolidColorBrush x:Key="SelectedItem_BorderBrush" Color="#FF347BCC" />
+                            <SolidColorBrush x:Key="SelectedItem_EnabledBackground" Color="#FFBEE2F8" />
+                            <SolidColorBrush x:Key="SelectedItem_DisableBackground" Color="#20D74153" />
+                            <SolidColorBrush x:Key="TitleForeground" Color="#FF614A0B" />
+                            <SolidColorBrush x:Key="TitleBackground" Color="#FFDBF0EC" />
+                            <SolidColorBrush x:Key="BorderBrush" Color="#FFD5D5D6" />
+
+                            <Style BasedOn="{StaticResource {x:Type GridViewColumnHeader}}" TargetType="{x:Type GridViewColumnHeader}">
+                                <Setter Property="Height" Value="48" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="Background" Value="{StaticResource TitleBackground}" />
+                                <Setter Property="Foreground" Value="{StaticResource TitleForeground}" />
+                            </Style>
+
+                            <Style TargetType="{x:Type ListViewItem}">
+                                <Setter Property="MinHeight" Value="48" />
+                                <Setter Property="Margin" Value="0" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*" />
+                                                    <RowDefinition Height="1" />
+                                                </Grid.RowDefinitions>
+                                                <Rectangle
+                                                    x:Name="PART_SelectedDisplay"
+                                                    StrokeThickness="1"
+                                                    StrokeDashArray="4,4"
+                                                    Fill="{TemplateBinding Background}"
+                                                    Stroke="{TemplateBinding BorderBrush}" />
+                                                <GridViewRowPresenter x:Name="PART_RowPresenter" skin:ListViewItem.ContentMargin="2,0" />
+                                                <!--  分割線  -->
+                                                <Rectangle Grid.Row="1" Height="1" Fill="{StaticResource BorderBrush}" />
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding wIsExtRoom}" Value="N" />
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
+                                    </MultiDataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding wIsExtRoom}" Value="Y" />
+                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="BorderBrush" Value="#FFD8AD27" />
+                                    </MultiDataTrigger>
+                                    <DataTrigger Binding="{Binding wRepStatus, Converter={StaticResource InList}, ConverterParameter='CL,RJ'}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource SelectedItem_DisableBackground}" />
+                                    </DataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding wRepStatus, Converter={StaticResource NotInList}, ConverterParameter='CL,RJ'}" Value="True" />
+                                            <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListView.Resources>
+                        <ListView.ContextMenu>
+                            <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                <MenuItem Header="{x:Static lang:Lang.global_btnExport}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="Click">
+                                            <i:InvokeCommandAction Command="{Binding ListViewExportCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </MenuItem>
+                            </ContextMenu>
+                        </ListView.ContextMenu>
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Width="36">
+                                    <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.global_btnRoomExt}" />
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Width="20" Height="20" Style="{StaticResource InputCheckBoxStyle}" IsChecked="{Binding wIsExtRoom, Converter={Comparison}, ConverterParameter='Y'}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--  酒店名稱  -->
+                                <GridViewColumn Width="115" DisplayMemberBinding="{Binding wHotelName}">
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtHotelNameTitle}" />
+                                </GridViewColumn>
+                                <!--  房間類型  -->
+                                <GridViewColumn Width="115" DisplayMemberBinding="{Binding wHotelRoomName}">
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtRoomTypeTitle}" />
+                                </GridViewColumn>
+                                <!--  大床房數量  -->
+                                <GridViewColumn Width="36" DisplayMemberBinding="{Binding wBigBedQty}">
+                                    <GridViewColumnHeader>
+                                        <TextBlock MaxWidth="32" TextWrapping="Wrap" Text="{x:Static lang:Lang.txtBigBedRoomTitle}" />
+                                    </GridViewColumnHeader>
+                                </GridViewColumn>
+                                <!--  雙床房數量  -->
+                                <GridViewColumn Width="36" DisplayMemberBinding="{Binding wTwinBedQty}">
+                                    <GridViewColumnHeader>
+                                        <TextBlock MaxWidth="32" TextWrapping="Wrap" Text="{x:Static lang:Lang.txtDoubleBedRoomTitle}" />
+                                    </GridViewColumnHeader>
+                                </GridViewColumn>
+                                <!--  套房數量  -->
+                                <GridViewColumn Width="36" DisplayMemberBinding="{Binding wSuiteRoom1Qty}">
+                                    <GridViewColumnHeader>
+                                        <TextBlock MaxWidth="32" TextWrapping="Wrap" Text="{x:Static lang:Lang.txtSuiteRoomTitle}" />
+                                    </GridViewColumnHeader>
+                                </GridViewColumn>
+                                <!--  套房2數量  -->
+                                <GridViewColumn Width="36" DisplayMemberBinding="{Binding wSuiteRoom2Qty}">
+                                    <GridViewColumnHeader>
+                                        <TextBlock MaxWidth="32" TextWrapping="Wrap" TextAlignment="Center">
+                                            <Run Text="{x:Static lang:Lang.txtSuiteRoomTitle}" />
+                                            <Run Text="2" />
+                                        </TextBlock>
+                                    </GridViewColumnHeader>
+                                </GridViewColumn>
+                                <!--  套房3數量  -->
+                                <GridViewColumn Width="36" DisplayMemberBinding="{Binding wSuiteRoom3Qty}">
+                                    <GridViewColumnHeader>
+                                        <TextBlock MaxWidth="32" TextWrapping="Wrap" TextAlignment="Center">
+                                            <Run Text="{x:Static lang:Lang.txtSuiteRoomTitle}" />
+                                            <Run Text="3" />
+                                        </TextBlock>
+                                    </GridViewColumnHeader>
+                                </GridViewColumn>
+                                <!--  入住天數  -->
+                                <GridViewColumn Width="36" DisplayMemberBinding="{Binding wDayOfStay}">
+                                    <GridViewColumnHeader>
+                                        <TextBlock MaxWidth="32" TextWrapping="Wrap" Text="{x:Static lang:Lang.txtDayOffsetTitle}" />
+                                    </GridViewColumnHeader>
+                                </GridViewColumn>
+                                <!--  入住日期  -->
+                                <GridViewColumn Width="90" DisplayMemberBinding="{Binding wStartDate}">
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtCheckInDateTitle}" />
+                                </GridViewColumn>
+                                <!--  退房日期  -->
+                                <GridViewColumn Width="90" DisplayMemberBinding="{Binding wEndDate}">
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtCheckOutDateTitle}" />
+                                </GridViewColumn>
+                                <!--  備註  -->
+                                <GridViewColumn Width="180" DisplayMemberBinding="{Binding wRemark}">
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtRemarkTitle}" />
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock TextWrapping="Wrap" Text="{Binding wRemark}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--  金額  -->
+                                <GridViewColumn Width="70" DisplayMemberBinding="{Binding wTotalAmount, StringFormat='{}{0:#,##0.####}'}">
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.Amount}" />
+                                </GridViewColumn>
+                                <!--  部門狀態  -->
+                                <GridViewColumn Width="100">
+                                    <GridViewColumnHeader Padding="20,0,0,0" Content="{x:Static lang:Lang.txtDeptRoomDeptStatusTitle}" />
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Padding="20,0,0,0" Text="{Binding wDeptStatusName}" Foreground="{Binding wDeptStatusColor}">
+                                                <TextBlock.Background>
+                                                    <VisualBrush Stretch="None" AlignmentX="Left" AlignmentY="Center">
+                                                        <VisualBrush.Visual>
+                                                            <TextBlock FontSize="18" Foreground="Green" FontFamily="{IconFontFamily}" Text="{Binding wIsApproved, Converter={ValueSelector TrueValue='&#xF00C;', FalseValue=''}, ConverterParameter='Y'}" />
+                                                        </VisualBrush.Visual>
+                                                    </VisualBrush>
+                                                </TextBlock.Background>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--  需求狀態  -->
+                                <GridViewColumn Width="72">
+                                    <GridViewColumnHeader>
+                                        <TextBlock Text="{x:Static lang:Lang.txtDeptRoomReqStatusTitle}" />
+                                    </GridViewColumnHeader>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wRepStatusName}" Foreground="{Binding wRepStatusColor}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--  預訂編號  -->
+                                <GridViewColumn DisplayMemberBinding="{Binding wBookingRefNo}">
+                                    <GridViewColumnHeader>
+                                        <TextBlock Text="{x:Static lang:Lang.txtHotelRefNo}" />
+                                    </GridViewColumnHeader>
+                                </GridViewColumn>
+                                <!--  修改日期/時間  -->
+                                <GridViewColumn DisplayMemberBinding="{Binding wUpdDt}">
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtUpdDateTimeTitle}" />
+                                </GridViewColumn>
+                                <!--  修改人  -->
+                                <GridViewColumn>
+                                    <GridViewColumnHeader Content="{x:Static lang:Lang.txtUpdByUsrName}" />
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock TextAlignment="Center" TextWrapping="Wrap" Text="{Binding wUpdBy}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+    </Grid>
+</UserControl>

@@ -1,13 +1,13 @@
 ﻿<local:BaseCore
     x:Class="RollsMary.Base.View.UserControls.UcAgentView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:basebehav="clr-namespace:RollsMary.Base"
-    xmlns:local="clr-namespace:RollsMary.Base.View"
-    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share">
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share">
 
     <DockPanel>
         <DockPanel.Resources>
@@ -108,7 +108,7 @@
                     Background="Transparent"
                     Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=DockPanel}}"
                     Cursor="Hand"
-                    Visibility="{Binding AgentData, Converter={converter:ComparisonConverter CompareType=Equals,IsInverse=True}, ConverterParameter={x:Null}}">
+                    Visibility="{Binding AgentData, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}">
                     <Button.CommandParameter>
                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                             <Binding Source="AgentData" />
@@ -126,7 +126,7 @@
                     Background="Transparent"
                     Command="{Binding SearchAgentSummary}"
                     Cursor="Hand"
-                    Visibility="{Binding AgentData, Converter={converter:ComparisonConverter CompareType=Equals,IsInverse=True}, ConverterParameter={x:Null}}">
+                    Visibility="{Binding AgentData, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}">
                     <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoAllowanceCoupon.png" />
                 </Button>
                 <!--<Border Cursor="Hand" Visibility="{Binding AgentRemarkCnt, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter=0}">-->

@@ -1153,5 +1153,29 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
+
+        public async Task<SCMv3_ActionExtGrpConfirmRp> SCMv3_ActionExtGrpConfirmAsync(SCMv3_ActionExtGrpConfirmRt pRt) {
+            SCMv3_ActionExtGrpConfirmRp _rtn = new SCMv3_ActionExtGrpConfirmRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SCMv3_ActionExtGrpConfirmAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(SetTelebetTranDtlExtRt pRt) {
+            SetTelebetTranDtlExtRp _rtn = new SetTelebetTranDtlExtRp();
+            using (TelebetServiceClient _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTelebetTranDtlExtAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

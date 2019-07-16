@@ -40,6 +40,10 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CefSharp, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86" />
+    <Reference Include="CefSharp.Core, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86" />
+    <Reference Include="CefSharp.WinForms, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86" />
+    <Reference Include="CefSharp.Wpf, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86" />
     <Reference Include="GalaSoft.MvvmLight, Version=4.0.23.35518, Culture=neutral, PublicKeyToken=3e875cdb3903c512, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
@@ -69,6 +73,7 @@
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\crm\RollsMary\Libs\System.Windows.Interactivity.dll</HintPath>
@@ -83,12 +88,15 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
     <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\WpfControls.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\MaryToReactFunction.cs" />
+    <Compile Include="Helpers\MenuHandler.cs" />
     <Compile Include="Helpers\RoleUtil.cs" />
     <Compile Include="Model\ActionItemParamModel.cs" />
     <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
@@ -158,6 +166,7 @@
     <Compile Include="ViewModel\RoleLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSLstViewModel.cs" />
+    <Compile Include="ViewModel\SysSupportToolsViewModel.cs" />
     <Compile Include="ViewModel\SysTableLstViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberByUsrDtlViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberDtlViewModel.cs" />
@@ -291,6 +300,9 @@
     </Compile>
     <Compile Include="View\SysSMSLstView.xaml.cs">
       <DependentUpon>SysSMSLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SysSupportToolsView.xaml.cs">
+      <DependentUpon>SysSupportToolsView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SysTableLstView.xaml.cs">
       <DependentUpon>SysTableLstView.xaml</DependentUpon>
@@ -483,6 +495,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\SysSupportToolsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\SysTableLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -550,6 +566,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService122.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService2.xsd">

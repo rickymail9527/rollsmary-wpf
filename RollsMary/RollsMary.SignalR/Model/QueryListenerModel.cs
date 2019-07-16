@@ -240,7 +240,7 @@ namespace RollsMary.SignalR.Model {
                         using (SqlDataReader _reader = _sqlAnalyseCmd.ExecuteReader()) {
                             _tbl.Load(_reader);
                             if (__queryType == QueryType.COUNT) {
-                                if (__queryName == QueryName.SUNERP_TelebetTranFundInRequest) {
+                                if (__queryDBName == "SUNERP") {
                                     List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
                                     if (_dataList.Count() > 0) {
                                         SUNERPDataAnalyseCountModel _model = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>().OrderByDescending(od => od.UpdDT).FirstOrDefault();
@@ -248,21 +248,25 @@ namespace RollsMary.SignalR.Model {
 
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
-                                        _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                    }
 
-                                    DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
-                                    Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
-                                    LastValue = _latestUpdateTime;
-                                } else if (__queryName == QueryName.SUNERP_TelebetTranList) {
-                                    List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
-                                    if (_dataList.Count() > 0) {
-                                        SUNERPDataAnalyseCountModel _model = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>().OrderByDescending(od => od.UpdDT).FirstOrDefault();
-                                        _model.RecCount = _dataList.Count();
-
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-
-                                        _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        if (__queryName == QueryName.PitRequest.ToString()) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.PitShift.ToString()) {
+                                            List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
+                                            }
+                                        } else if (__queryName == QueryName.SUNERP_TelebetTranFundInRequest) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.SUNERP_TelebetTranList) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.SUNERP_PokerTranCentreRequest) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        }
                                     }
 
                                     DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
@@ -277,7 +281,7 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
                                         if (__queryName == QueryName.CompShift.ToString()) {
-                                            _context.Clients.Group(_model.wCompNo.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                            _context.Clients.Group(_model.wCageCodeIn.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         } else if (__queryName == QueryName.PlaceShift.ToString()) {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushPlaceShiftCut(_model.wShiftDate, _model.wUpdByName);
                                         } else if (__queryName == QueryName.QNData.ToString()) {
@@ -296,10 +300,9 @@ namespace RollsMary.SignalR.Model {
                                     DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
                                     Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
                                     LastValue = _latestUpdateTime;
+                                    //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
+                                    //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
                                 }
-
-                                //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
-                                //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
                             } else if (__queryType == QueryType.CHANGE) {
                                 if (__queryName == QueryName.Version.ToString()) {
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
@@ -467,6 +470,16 @@ namespace RollsMary.SignalR.Model {
                                     if (!string.IsNullOrWhiteSpace(_message)) {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
                                         _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+                                    }
+                                } else if (__queryName == QueryName.CRM_ReqBookingFilterLog) {
+                                    var _lst = _tbl.DataTableToList<CRM.ReqBookingFilterLogChangeModel>();
+
+                                    if (_lst?.Count > 0) {
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+
+                                        foreach (var item in _lst) {
+                                            _context.Clients.All.PushCRMDataChanged(__queryName, string.Format("Usr={0}&Qty={1}", item.wUserRid.ToString(), item.wProgressQty.ToString()));
+                                        }
                                     }
                                 } else if (__queryName == QueryName.IVRActionVerifyRequest) {
                                     List<IVRActionVerifyRequestChangeModel> _IVRActionVerifyRequestList = _tbl.DataTableToList<IVRActionVerifyRequestChangeModel>();

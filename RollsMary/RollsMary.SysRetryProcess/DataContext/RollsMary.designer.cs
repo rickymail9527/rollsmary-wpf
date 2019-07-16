@@ -79,6 +79,15 @@ namespace RollsMary.SysRetryProcess.DataContext
 			pErrMessage = ((string)(result.GetParameterValue(6)));
 			return ((int)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.BindingOperateRefNo_OP_SysRetryProcess")]
+		public int BindingOperateRefNo_OP_SysRetryProcess([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRollTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOperateTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOperateTranRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pRtnCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMessage)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRollTranDtlRID, pOperateTranDtlRID, pOperateTranRefNo, pUpdBy, pRtnCode, pErrMessage);
+			pRtnCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMessage = ((string)(result.GetParameterValue(5)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 }
 #pragma warning restore 1591

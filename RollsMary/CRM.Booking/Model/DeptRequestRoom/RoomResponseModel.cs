@@ -1,5 +1,4 @@
-﻿using CRM.Booking.Helper.OptionLst;
-using Microstar.Navigator.MvvmSharp;
+﻿using Microstar.Navigator.MvvmSharp;
 using Newtonsoft.Json;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
@@ -16,6 +15,14 @@ namespace CRM.Booking.Model {
             this.OldDeptStatus = deptStatus;
             this.OldResponseStatus = responseStatus;
         }
+
+        static RoomResponseModel() {
+            // 酒店
+            __hotelLst = new ReadOnlyObservableCollection<Option>(Helper.OptionLst.HotelLst.Get(null, false));
+        }
+
+        // Save Session，每次Update都要把上一次Get到的GUID回傳到DB
+        public Guid GUID { get; set; }
 
         private bool __isEditabled = true;
         [JsonIgnore]
@@ -40,8 +47,6 @@ namespace CRM.Booking.Model {
 
         public long RowId { get; set; }
 
-        public Guid GUID { get; set; }
-
         // 部門酒店訂房（eDeptReqRoom.RowID）
         public long DeptRequestRoomRid { get; }
 
@@ -54,12 +59,10 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public string RegionCd { get; set; }
 
-        // 酒店
-        private ObservableCollection<Option> __hotelLst;
+        // 酒店（酒店所有Record都是一樣的，只需要Get一次就可以了）
+        private static ReadOnlyObservableCollection<Option> __hotelLst;
         [JsonIgnore]
-        public ObservableCollection<Option> HotelLst {
-            get { return __hotelLst ?? (__hotelLst = Helper.OptionLst.HotelLst.Get(null, false)); }
-        }
+        public ReadOnlyObservableCollection<Option> HotelLst => __hotelLst;
 
         // 酒店
         // 酒店不允許為空，如果選擇了空值，用oldvalue替換回去
@@ -77,6 +80,13 @@ namespace CRM.Booking.Model {
             }
         }
 
+        // 續房
+        private bool __isExtRoom;
+        public bool IsExtRoom {
+            get { return __isExtRoom; }
+            set { this.SetValue(ref __isExtRoom, value); }
+        }
+
         // 酒店
         private long? __hotelRid;
         [Required(ErrorMessage = nameof(Lang.txtHotelNameTitle))]
@@ -88,7 +98,7 @@ namespace CRM.Booking.Model {
                     this.SetValue(ref __hotelRid, value);
 
                     this.SelectedHotel = this.HotelLst?.FirstOrDefault(item => item.KeyID == value);
-                    this.HotelRoomLst = Helper.OptionLst.HotelRoomLst.Get(value ?? 0);
+                    this.HotelRoomLst = new ReadOnlyObservableCollection<Option>(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
                     this.SelectedHotelRoom = null;
                     this.__oldSelectedHotelRoom = null;
                 }
@@ -96,9 +106,9 @@ namespace CRM.Booking.Model {
         }
 
         // 酒店房間
-        private ObservableCollection<Option> __hotelRoomLst;
+        private ReadOnlyObservableCollection<Option> __hotelRoomLst;
         [JsonIgnore]
-        public ObservableCollection<Option> HotelRoomLst {
+        public ReadOnlyObservableCollection<Option> HotelRoomLst {
             get { return __hotelRoomLst; }
             private set { this.SetValue(ref __hotelRoomLst, value); }
         }
@@ -250,18 +260,18 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isApproved, value == 'Y' ? 'Y' : 'N'); }
         }
 
-        // 部門狀態
+        // 部門狀態（不能用Static，因為每條Record的IsEnable都不一樣）
         private ObservableCollection<Option> __deptStatusLst;
         [JsonIgnore]
         public ObservableCollection<Option> DeptStatusLst {
             get { return __deptStatusLst ?? (__deptStatusLst = Helper.OptionLst.DeptStatusLst.Get()); }
         }
 
-        // 需求狀態
+        // 需求狀態（不能用Static，因為每條Record的IsEnable都不一樣）
         private ObservableCollection<Option> __respStatusLst;
         [JsonIgnore]
         public ObservableCollection<Option> RespStatusLst {
-            get { return __respStatusLst ?? (__respStatusLst = RequestRoomStatusLst.Get()); }
+            get { return __respStatusLst ?? (__respStatusLst = Helper.OptionLst.RequestRoomStatusLst.Get()); }
         }
 
         // 部門狀態
@@ -281,9 +291,11 @@ namespace CRM.Booking.Model {
                         case "CS_AH":
                             this.ResponseStatus = this.OldResponseStatus;
                             break;
-                        case "CL":
-                        // case "CL2": 留待房務部取消確認
-                        case "CL3":
+                        case "CS_MM": // 部門狀態 --> “輸入錯誤”，需要狀態 --> “取消”
+                        case "CS_UQ": // 部門狀態 --> “不達標”，需求狀態 --> “取消”
+                        case "CL":    // 部門狀態 --> “行程取消”，需求狀態 --> “取消”
+                        case "CL2":   // 部門狀態 --> “行程取消(2)”，需求狀態 --> “取消”(OP#28681，Old: 留待房務部取消確認, New: 自動轉為取消)
+                        case "CL3":   // 部門狀態 --> “行程取消(3)”，需求狀態 --> “取消”
                             this.ResponseStatus = "CL";
                             break;
                         case "CS_RJ": // 部門狀態 --> “CS拒絕”，需求狀態 --> “已拒絕”
@@ -332,6 +344,13 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __hotelBookingRid, value); }
         }
 
+        // 取消原因
+        private string __cancelReason;
+        public string CancelReason {
+            get { return __cancelReason; }
+            set { this.SetValue(ref __cancelReason, value); }
+        }
+
         // 創建人
         [JsonIgnore]
         public long CrtByRid { get; set; }
@@ -378,6 +397,13 @@ namespace CRM.Booking.Model {
         public bool ShowDeptRoomMsg {
             get { return __showDeptRoomMsg; }
             set { this.SetValue(ref __showDeptRoomMsg, value); }
+        }
+
+        // 顯示SunTrip Mapping酒店訂單View
+        private bool __showSunTripBookingHotelView;
+        public bool ShowSunTripBookingHotelView {
+            get { return __showSunTripBookingHotelView; }
+            set { this.SetValue(ref __showSunTripBookingHotelView, value); }
         }
 
         #region AutoCompleteTextBox Events（當輸入的數據在集合中找不到時，自動怕得上一次輸入的數據）

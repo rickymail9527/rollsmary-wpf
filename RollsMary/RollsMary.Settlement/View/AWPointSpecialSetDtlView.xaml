@@ -15,10 +15,16 @@
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
     </local:BaseCore.Resources>
-    <DockPanel Height="230px">
+    <DockPanel Height="300px">
         <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
         <StackPanel Orientation="Vertical">
-           
+            <!--OP#27709 2019-05-09 加上戶口類型-->
+            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                <TextBlock Text="{x:Static lang:Lang.wAgentType}" Style="{StaticResource LabelStyle}"/>
+                <b:ListBoxEx ItemsSource="{x:Static opt:AgentTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="" />
+            
+        </StackPanel>
+
             <!--戶口-->
             <StackPanel x:Name="spAgent" Orientation="Horizontal" Margin="0,0,0,5" VerticalAlignment="Center">
                 <uc:UcAgentView x:Name="ucAgent" DataContext="{Binding UcAgentVM}"/>
@@ -39,6 +45,52 @@
                     </i:Interaction.Triggers>
                 </ComboBox>
             </StackPanel>
+
+            <!--OP#27709 2019-05-09 加上永利不通用積分 永利通用積分-->
+            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="160" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border  Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border >
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtWynnNoCommonPoint}">
+                            </TextBlock>
+                        </Border>
+                    </Border>
+                    <Border  Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border>
+                            <TextBox IsEnabled="False"
+                                 Style="{StaticResource TextBoxStyle_Text}"
+                                  Text="{Binding WYNN_NONSHAR.wPointAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},FallbackValue='0'}"/>
+                        </Border>
+                    </Border>
+
+                    <Border  Grid.Row="0" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border >
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtWynnCommonPoint}">
+                            </TextBlock>
+                        </Border>
+                    </Border>
+                    <Border  Grid.Row="0" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border>
+                            <TextBox IsEnabled="False"
+                                 Style="{StaticResource TextBoxStyle_Text}"
+                                 Text="{Binding WYNN_POINT.wPointAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},FallbackValue='0'}"/>
+                        </Border>
+                    </Border>
+
+                </Grid>
+
+            </StackPanel>
+
 
             <!--備註-->
             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">

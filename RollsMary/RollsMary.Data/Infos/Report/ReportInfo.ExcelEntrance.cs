@@ -667,11 +667,27 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region 枱號跟單人報表(RIOUPENASETTLERPT)
+                #region 枱號跟單人報表(RTABLEFOLLOWERRPT)
                 // 枱號跟單人報表
                 case "RTABLEFOLLOWERRPT":
                     _rpt = new ExRptTableFollower(__valCollect);
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 埸面跟單人報表(RIOUPENASETTLERPT)
+                // 埸面跟單人報表
+                case "RPITTRANFOLLOWERRPT":
+                    _rpt = new ExRptPitFollower(__valCollect);
+                    //  _rtnArr = ExportRptFollower(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 埸面接觸報表(RIOUPENASETTLERPT)
+                // 埸面接觸報表
+                case "RPITCONTACTRPT":
+                    _rpt = new ExRptPitContact(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
                     break;
                 #endregion
 
@@ -858,6 +874,15 @@ namespace RollsMary.Data.Infos {
                 case "RETELEBETROLLINGSUMSCMV3RPT":
                     _rpt = new ExRptTelebetRollingSumSCMv3(__valCollect);
                     break;
+                //E城好E投結餘點報表
+                case "RTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT":
+                    _rpt = new ExRTelebWalletTranRemainAmountSCMv3(__valCollect);
+                    break;
+                //水錢(e城) 報表
+                case "RTELEBETTIPSSCMV3RPT":
+                    _rpt = new ExRptTelebetTipsSCMv3(__valCollect);
+                    break;
+
                 #endregion
                 case "RAGENTPOINTDTL":
                     _rpt = new Report.ExpenseReport.ExRptAgentPointDtl(__valCollect);
@@ -1503,6 +1528,30 @@ namespace RollsMary.Data.Infos {
                 #region VIP見客管理報表
                 case "VIPROllTRANINTOUCHMANAGEMENTRPT":
                     _rpt = new ExRptRollTranInTouchManagement(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 玩家出碼及上下數報表
+                case "POKERAGENTROLLANDWINLOSSRPT":
+                    _rpt = new ExRptPokerAgentRollAndWinLoss(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 上下數月結總表
+                case "POKERMTHWINLOSSRPT":
+                    _rpt = new ExRptPokerMthWinLoss(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 出碼總數表
+                case "POKERAGENTTOTALROLLING":
+                    _rpt = new ExRptRptPokerTotalRolling(__valCollect);
+                    break;
+                #endregion
+
+                #region 
+                case "POKERCOUNTERBAL":
+                    _rpt = new ExRptRptPokerCounterBal(__valCollect);
                     break;
                 #endregion
 

@@ -38,11 +38,11 @@ AS
 
             IF @pActionType != 'D'
                 BEGIN
-                    -- Validate Status Management Update Booking field Start		
+				    -- Validate Status Management Update Booking field Start		
                     EXEC @errorMsg= [dbo].[fnValidateBookingTourByStatus] @pXml = @pXMLBooking, @pActionType = @pActionType;
                     IF @errorMsg <> ''
                         THROW 50001, @errorMsg, 1;	
-                    -- Validate Status Management Update Booking field End
+					-- Validate Status Management Update Booking field End
 
                     IF @pXMLBooking IS NOT NULL
                         EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
@@ -52,9 +52,6 @@ AS
                         EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetails, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, -1, @pErrCode OUTPUT, @pErrMsg OUTPUT;                 
                     IF @pXMLPassengerTravelDoc IS NOT NULL
                         EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDoc, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;   					
-                    IF @pXMLVoucher IS NOT NULL
-                        EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-                    
                 END;
             IF @pActionType = 'D'
                 BEGIN
@@ -63,6 +60,10 @@ AS
                     IF @pXMLBookingTour IS NOT NULL
                         EXEC [spa].[SetBookingTour] @pXMLBookingTour, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingTourRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
                 END;
+
+            -- 當@pXMLVoucher IS NULL時也要Call，因為刪除的時候，可能不會傳值過來
+            -- @pXMLVoucher IS NULL 刪除所有eVoucher.wBookingRid = @pBookingRid 的消費券
+            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
             -- 【Calendar】-->【Mary】
             IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
@@ -101,7 +102,7 @@ AS
                       OR @xstate = -1
                     )
                 BEGIN  
-                 -- transaction created within this sp  
+				 -- transaction created within this sp  
                     ROLLBACK;  
                 END;  
            

@@ -164,6 +164,14 @@
       <LastGenOutput>SUN_SUNERP.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="DataContext\SUNTRIP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNTRIP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\SUNTRIP.dbml.layout">
+      <DependentUpon>SUNTRIP.dbml</DependentUpon>
+    </None>
     <None Include="DataContext\SUN_SUNERP.dbml.layout">
       <DependentUpon>SUN_SUNERP.dbml</DependentUpon>
     </None>
@@ -189,8 +197,10 @@
     <Compile Include="Controllers\V1\ApiSUNController.cs" />
     <Compile Include="Controllers\V1\ApiSUNCRMController.cs" />
     <Compile Include="Controllers\V1\ApiSUNMDKPIController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNTripController.cs" />
     <Compile Include="Controllers\V1\ApiSUNVIPController.cs" />
     <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
+    <Compile Include="Controllers\V2\ApiSUNMDController.cs" />
     <Compile Include="Controllers\V2\ApiSUNV2Controller.cs" />
     <Compile Include="DataContext\SUN.designer.cs">
       <AutoGen>True</AutoGen>
@@ -212,6 +222,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
     </Compile>
+    <Compile Include="DataContext\SUNTRIP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUNTRIP.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\SUNVIP.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -225,6 +240,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helper\Xml.cs" />
     <Compile Include="IMService\XMPPChatService.cs" />
     <Compile Include="IMService\XMPPHelper.cs" />
     <Compile Include="Info\DataAccessObject.cs" />
@@ -232,10 +248,17 @@
     <Compile Include="Models\ApiSUNCRM\setGift.cs" />
     <Compile Include="Models\ApiSUNCRM\SUNCRMApiBase.cs" />
     <Compile Include="Models\ApiSUNMDKPI.cs" />
+    <Compile Include="Models\ApiSUNMDV2.cs" />
+    <Compile Include="Models\ApiSUNTrip\GetHotelRoomPriceLst.cs" />
+    <Compile Include="Models\ApiSUNTrip\SearchAvailableHotelRoom.cs" />
+    <Compile Include="Models\ApiSUNTrip\SetBookingHotel.cs" />
+    <Compile Include="Models\ApiSUNTrip\SetHotelRequest.cs" />
+    <Compile Include="Models\ApiSUNTrip\SUNTripApiBase.cs" />
     <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
     <Compile Include="Models\ApiSUNVIP\getDeptRoomRequestRecordList.cs" />
+    <Compile Include="Models\ApiSUNVIP\GetRequestOrderList.cs" />
     <Compile Include="Models\RequestModels\ActionVerifyRt.cs" />
     <Compile Include="Models\ApiSUNVIP\getVIPLiveCompStageList.cs" />
     <Compile Include="Models\ApiSUNVIP\getVIPRealTimeWorkRecordList.cs" />

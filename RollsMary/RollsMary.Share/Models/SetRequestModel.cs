@@ -52,6 +52,8 @@ namespace RollsMary.Share.Models {
         }
     }
     public class TG_SetExpTransfer {
+        //一熊KEY
+        public string referenceNo { get; set; }
         public string wAgentCodeIn { get; set; }
         public int wAmount { get; set; }
         public string wCurrCode { get; set; }

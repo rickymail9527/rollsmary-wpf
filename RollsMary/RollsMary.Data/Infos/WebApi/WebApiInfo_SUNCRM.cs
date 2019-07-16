@@ -203,7 +203,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUNCRM_GetAgentCheckIn_tagsResult> SUNCRM_GetAgentCheckIn_tags(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentCheckIn_tagsResult> _rtnList = new List<SUNCRM_GetAgentCheckIn_tagsResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
@@ -317,7 +317,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUNCRM_GetAgentLastActivityResult> SUNCRM_GetAgentLastActivity(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentLastActivityResult> _rtnList = new List<SUNCRM_GetAgentLastActivityResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
@@ -336,7 +336,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUNCRM_GetAgentCheckinActivitiesResult> SUNCRM_GetAgentCheckinActivities(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentCheckinActivitiesResult> _rtnList = new List<SUNCRM_GetAgentCheckinActivitiesResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
@@ -355,7 +355,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUNCRM_GetAgentCheckinActivitiesDtlResult> SUNCRM_GetAgentCheckinActivitiesDtl(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentCheckinActivitiesDtlResult> _rtnList = new List<SUNCRM_GetAgentCheckinActivitiesDtlResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
@@ -628,7 +628,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUNCRM_GetAgentScheduleByDateResult> SUNCRM_GetAgentScheduleByDate(string pAgentCodeIn, DateTime pFmDate, DateTime pToDate, ref int? pErrCode, ref string pMsg) {
             List<SUNCRM_GetAgentScheduleByDateResult> _rtnList = new List<SUNCRM_GetAgentScheduleByDateResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerpRpt_api)) {
                     _dc.CommandTimeout = 180;
 
                     _rtnList = _dc.SUNCRM_GetAgentScheduleByDate(pAgentCodeIn, pFmDate, pToDate, ref pErrCode, ref pMsg).ToList();
@@ -648,7 +648,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUNCRM_GetAgentActivityDateResult> SUNCRM_GetAgentActivityDate(string pAgentCodeIn, DateTime pDate, ref int? pErrCode, ref string pMsg) {
             List<SUNCRM_GetAgentActivityDateResult> _rtnList = new List<SUNCRM_GetAgentActivityDateResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
                     _dc.CommandTimeout = 180;
 
                     _rtnList = _dc.SUNCRM_GetAgentActivityDate(pAgentCodeIn, pDate, ref pErrCode, ref pMsg).ToList();
@@ -881,8 +881,7 @@ namespace RollsMary.Data.Infos.WebApi {
 
                 }
 
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SUNCRM_GetAgentSavingHistory", _ex);
                 throw new Exception(_ex.Message);

@@ -11,5 +11,7 @@ namespace RollsMary.Report.Service {
         Task<GetExcelReportRp> GetExcelReport(string pToken);
         GetServiceCounter_ReportRp GetServiceCounter(GetServiceCounterRt pRt);
         GetEventLstRp GetEventLst(GetEventLstRt pRt);
+        GetHotel_ReportRp GetHotel(GetHotel_ReportRt pRt);
+        GetCompanyLstRp GetCompanyLst(GetCompanyLstRt pRt);
     }
 }

@@ -27,67 +27,109 @@
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy1}"
                 Orientation="Vertical">
-                <StackPanel>
-                    <b:ListViewEx
-                        MaxHeight="600"
-                        base:ListViewBehavior.HideColumns="{Binding HideColumns}"
-                        ItemsSource="{Binding TransferResult}"
-                        Visibility="{Binding IsFlowTransferCentre, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}">
 
-                        <b:ListViewEx.ItemContainerStyle>
-                            <Style TargetType="ListViewItem">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding wIsInternalTran}" Value="Y">
-                                        <Setter Property="Background" Value="LightBlue" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </b:ListViewEx.ItemContainerStyle>
-                        <b:ListViewEx.View>
-                            <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />
-                                <!--<GridViewColumn Header="{x:Static lang:Lang.wCounter}" DisplayMemberBinding="{Binding wCounter}" />-->
-                                <GridViewColumn DisplayMemberBinding="{Binding wTransferName}" Header="{x:Static lang:Lang.wTranName}" />
-                                <GridViewColumn Header="{x:Static lang:Lang.wTranType}">
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Foreground="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" Text="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" />
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
+                <StackPanel Visibility="{Binding IsFlowTransferCentre, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}">
+                    <TabControl>
+                        <!--<TabItem Header="{x:Static lang:Lang.action_EXCHANGE_type}" >
+                            <b:ListViewEx MaxHeight="600" ItemsSource="{Binding TransferResultGroup}">
+                                <b:ListViewEx.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wIsInternalTran}" Value="Y">
+                                                <Setter Property="Background" Value="LightBlue" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </b:ListViewEx.ItemContainerStyle>
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTransferName}" Header="{x:Static lang:Lang.wTranName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wTranType}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Foreground="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" Text="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
 
-                                <!--<GridViewColumn CellTemplate="{StaticResource Template_IOURefNo}" Header="{x:Static lang:Lang.wRefNo}" />-->
-                                <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wRefNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTranAgentCode_Display}" Header="{x:Static lang:Lang.wAgentCode}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmountHKD10K}" />
 
-                                <GridViewColumn DisplayMemberBinding="{Binding wTranAgentCode_Display}" Header="{x:Static lang:Lang.wAgentCode}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wStoreType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipStoreTypeLst.Options_ALL}}" Header="{x:Static lang:Lang.wTranType}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmountHKD10K}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPenaltyRtnAmount10k}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wPenaltyHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPenaltyRtnAmountHKD10k}" />
 
-                                <GridViewColumn DisplayMemberBinding="{Binding wPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPenaltyRtnAmount10k}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wPenaltyHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPenaltyRtnAmountHKD10k}" />
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                        </TabItem>-->
+                        <TabItem Header="{x:Static lang:Lang.global_txtDetails}">
+                            <b:ListViewEx
+                                MaxHeight="600"
+                                base:ListViewBehavior.HideColumns="{Binding HideColumns}"
+                                ItemsSource="{Binding TransferResult}">
+                                <b:ListViewEx.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wIsInternalTran}" Value="Y">
+                                                <Setter Property="Background" Value="LightBlue" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </b:ListViewEx.ItemContainerStyle>
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />
+                                        <!--<GridViewColumn Header="{x:Static lang:Lang.wCounter}" DisplayMemberBinding="{Binding wCounter}" />-->
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTransferName}" Header="{x:Static lang:Lang.wTranName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wTranType}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Foreground="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" Text="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
 
-                                <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
+                                        <!--<GridViewColumn CellTemplate="{StaticResource Template_IOURefNo}" Header="{x:Static lang:Lang.wRefNo}" />-->
+                                        <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wRefNo}" />
 
-                                <GridViewColumn Width="280" Header="{x:Static lang:Lang.wInternalRemark}">
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding wSysRemark}" TextWrapping="Wrap" />
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTranAgentCode_Display}" Header="{x:Static lang:Lang.wAgentCode}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wStoreType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipStoreTypeLst.Options_ALL}}" Header="{x:Static lang:Lang.wTranType}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmountHKD10K}" />
+
+                                        <GridViewColumn DisplayMemberBinding="{Binding wPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPenaltyRtnAmount10k}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wPenaltyHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPenaltyRtnAmountHKD10k}" />
+
+                                        <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
+
+                                        <GridViewColumn Width="280" Header="{x:Static lang:Lang.wInternalRemark}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wSysRemark}" TextWrapping="Wrap" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
 
 
-                            </GridView>
-                        </b:ListViewEx.View>
-                    </b:ListViewEx>
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                        </TabItem>
 
+                    </TabControl>
+
+
+
+
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding IsFlowTransferCentre, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}">
                     <!--  Flow TransferCentre  -->
-                    <b:ListViewEx
-                        MaxHeight="600"
-                        ItemsSource="{Binding TransferResult}"
-                        Visibility="{Binding IsFlowTransferCentre, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}">
+                    <b:ListViewEx MaxHeight="600" ItemsSource="{Binding TransferResult}">
                         <b:ListViewEx.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Style.Triggers>
@@ -99,9 +141,9 @@
                         </b:ListViewEx.ItemContainerStyle>
                         <b:ListViewEx.View>
                             <GridView>
-                                <!--2019-03-21 加上公司的COLUMN-->
+                                <!--  2019-03-21 加上公司的COLUMN  -->
                                 <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />
-                                
+
                                 <GridViewColumn DisplayMemberBinding="{Binding wTranAgentCode_Display}" Header="{x:Static lang:Lang.wAgentCode}" />
 
                                 <GridViewColumn DisplayMemberBinding="{Binding wTransferName}" Header="{x:Static lang:Lang.wTranName}" />

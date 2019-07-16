@@ -18,7 +18,9 @@ namespace RollsMary.Data.Infos {
     public partial class ReportInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
-        private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPconnectionString_rpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+
         private NameValueCollection __valCollect;
         private string __reportName;
         private byte[] __streamArr = new byte[0];
@@ -250,11 +252,11 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptBPlayWinLossCustResult> GetRptBPlayWinLossCust(int? pCompNo, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowCompWinLoss,
-                                                            string pShowType, int? pIntroduceMode, long? pBPlayCompRID, string pShowCustWinLoss, string pIsCompSummary, string pRollTranYearMth, string pLineGrp, string pShowEasyBetBOnly, string pIncludeInactiveAccount = "Y") {
+                                                            string pShowType, int? pIntroduceMode, long? pBPlayCompRID, string pShowCustWinLoss, string pIsCompSummary, string pRollTranYearMth, string pLineGrp, string pShowEasyBetBOnly, string pShowSCMv3BOnly, string pIncludeInactiveAccount = "Y") {
             try {
                 List<GetRptBPlayWinLossCustResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pIncludeInactiveAccount).ToList();
+                    _return = _db.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -847,7 +849,7 @@ namespace RollsMary.Data.Infos {
         //GetRptBusinessRollingSum
         public List<GetRptBusinessRollingSumResult> GetRptBusinessRollingSum(string pAgentCodeIn, string pLocationGrp, string pCurrCode, string pCompanies, string pCages,
                                                                              int pMthAddition, string pYearMth, int pVIP, int pGolden, int pNormal, int pHolder,
-                                                                             int pRollingOperate, int pRollingForeign, string pMarketLevelType, string pRtnCur) {
+                                                                             int pRollingOperate, int pRollingForeign, string pMarketLevelType, string pRtnCur, string pAccountType) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompanies.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCages.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -858,7 +860,7 @@ namespace RollsMary.Data.Infos {
 
                     _db.CommandTimeout = 20 * 60;
                     _return = _db.GetRptBusinessRollingSum(pAgentCodeIn, pLocationGrp, pCurrCode, _XMLCompNo, _XMLCageCodeIn, pMthAddition, pYearMth, pVIP, pGolden,
-                                                            pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur).ToList();
+                                                            pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType, pRtnCur, pAccountType).ToList();
                     _db.CommandTimeout = _timeout;
                 }
                 return _return;
@@ -939,7 +941,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y") {
             try {
                 List<GetRptCustWinLossResult> _return = null;
-                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                using (ReportDataContext _db = new ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _db.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
@@ -2281,11 +2283,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetExtraCommissionByIOUReportResult> GetExtraCommissionByIOUReport(string pLocationGrp, int? pCompNo, string pAgentCodeIn, string pYearMth, string pRefNo, DateTime? pSettleDate, string pLineGrp) {
+        public List<GetExtraCommissionByIOUReportResult> GetExtraCommissionByIOUReport(string pLocationGrp, int? pCompNo, string pAgentCodeIn, string pYearMth, string pRefNo, DateTime? pSettleDate, string pLineGrp, string pIncludeInactiveAccount) {
             try {
                 List<GetExtraCommissionByIOUReportResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetExtraCommissionByIOUReport(pLocationGrp, pCompNo, pAgentCodeIn, pYearMth, pRefNo, pSettleDate, pLineGrp).ToList();
+                    _return = _db.GetExtraCommissionByIOUReport(pLocationGrp, pCompNo, pAgentCodeIn, pYearMth, pRefNo, pSettleDate, pLineGrp, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2335,7 +2337,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetTranTransferFundResult> GetRptTelebetTranTransferFund(DateTime? pFDate, DateTime? pTDate, int pTelbTranVer) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetTranTransferFundResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebetTranTransferFund(pFDate, pTDate, pTelbTranVer).ToList();
                 }
                 return _lst;
@@ -2348,7 +2350,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebeWalletTranResult> GetRptTelebeWalletTran(string pAgentCodeIn, string pCurrCode, System.DateTime? pFDate, System.DateTime? pTDate, string pLineGrp, int pTelbTranVer) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebeWalletTranResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebeWalletTran(pAgentCodeIn, pCurrCode, pFDate, pTDate, pLineGrp, pTelbTranVer).ToList();
                 }
                 return _lst;
@@ -2361,7 +2363,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetDailyInfoResult> GetRptTelebetDailyInfo(DateTime? pDate, char pIncludeMonth, char pIncludeAll, int pTelbTranVer) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetDailyInfoResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebetDailyInfo(pDate, pIncludeMonth, pIncludeAll, pTelbTranVer).ToList();
                 }
                 return _lst;
@@ -2371,11 +2373,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<DataContext.SUNERP.ReportContext.GetRptTelebetResult> GetRptTelebet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, int? pTelbTranVe, string pAlreadyExit, string pIsSysTran) {
+        public List<DataContext.SUNERP.ReportContext.GetRptTelebetResult> GetRptTelebet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, int? pTelbTranVe, string pAlreadyExit) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
-                    _lst = _dc.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVe, pAlreadyExit, pIsSysTran).ToList();
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptTelebet(pAgentCodeIn, pFDate, pTDate, pTelbTranVe, pAlreadyExit).ToList();
                 }
                 return _lst;
             } catch (Exception e) {
@@ -2387,7 +2389,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetRollingResult> GetRptTelebetRolling(string pAgentCodeIn, string pYearMth, int? pTelbTranVe) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetRollingResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebetRolling(pAgentCodeIn, pYearMth, pTelbTranVe).ToList();
                 }
                 return _lst;
@@ -2400,7 +2402,7 @@ namespace RollsMary.Data.Infos {
         public List<DataContext.SUNERP.ReportContext.GetRptTelebetRollingSumByCageResult> GetRptTelebetRollingSumByCage(string pAgentCodeIn, string pYearMth, int? pTelbTranVe) {
             List<DataContext.SUNERP.ReportContext.GetRptTelebetRollingSumByCageResult> _lst = null;
             try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(connectionString_sunerp)) {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _lst = _dc.GetRptTelebetRollingSumByCage(pAgentCodeIn, pYearMth, pTelbTranVe).ToList();
                 }
                 return _lst;
@@ -2410,5 +2412,30 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<DataContext.SUNERP.ReportContext.GetRptTelebetWalletRemainAmountResult> GetRptTelebetWalletRemainAmountSCMv3(string pAgentCodeIn, string pCurrCode, decimal? pRatio, string pLineGrp) {
+            List<DataContext.SUNERP.ReportContext.GetRptTelebetWalletRemainAmountResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptTelebetWalletRemainAmount(pAgentCodeIn, pCurrCode, pRatio, pLineGrp).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptTelebetWalletRemainAmount", e);
+                throw new Exception(e.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptTelebetTipsResult> GetRptTelebetTips(string pAgentCodeIn, string pCurrCode, System.DateTime? pFDate, System.DateTime? pTDate, string pLineGrp) {
+            List<DataContext.SUNERP.ReportContext.GetRptTelebetTipsResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptTelebetTips(pAgentCodeIn, pCurrCode, pFDate, pTDate, pLineGrp).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptTelebetTips", e);
+                throw new Exception(e.Message);
+            }
+        }
     }
 }

@@ -109,8 +109,8 @@ AS
 
         DECLARE @roomBookingStatus VARCHAR(3)= 'C';
 
-        IF @action = 'CL'
-            SET @roomBookingStatus = 'RF';
+        --IF @action = 'CL'
+        --    SET @roomBookingStatus = 'RF';
 
         IF @action != 'CL'
             BEGIN
@@ -128,7 +128,7 @@ AS
                         BKR.wDayOfStay = @dayOfStay ,
                         BKR.wTotalCost = @totalCost ,
                         BKR.wIncludeBreakfast = @includeBreakfast ,
-                        BKR.wBookingStatus = @roomBookingStatus ,
+                        BKR.wBookingStatus = CASE WHEN @reGetKey IS NOT NULL AND @reGetKey = 'Y' THEN @roomBookingStatus ELSE BKR.wBookingStatus END ,
                         BKR.wUpdDt = dbo.fnUTC8Now() ,
                         BKR.wUpdBy = @updateBy ,
                         BKR.wOrderNo = TMP.wOrderNo ,

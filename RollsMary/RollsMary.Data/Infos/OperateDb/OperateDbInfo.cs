@@ -2690,6 +2690,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                     _dicLang.Add("wRefNo", Share.Resources.Lang.global_txtRefNo);
                     _dicLang.Add("txtAddCapital", Share.Resources.Lang.txtAddCapital);
                     _dicLang.Add("txtCancel", Share.Resources.Lang.txtCancel);
+                    _dicLang.Add("wIsPitV3", "N");
                     XElement _langXML = null;
                     string _langXMLStr = Transform.ToXML(_dicLang).InnerXml;
                     string _refNo = string.Empty;

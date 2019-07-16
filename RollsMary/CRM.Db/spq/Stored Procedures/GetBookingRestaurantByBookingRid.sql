@@ -51,7 +51,8 @@ AS
             br.wMinCharge ,
             br.wAcceptBTM ,
             br.wAdditionalExp ,
-            br.wTravelAgencyRid
+            br.wTravelAgencyRid ,
+            br.wCurrCode
         FROM dbo.eBookingRestaurant br
         INNER JOIN dbo.eBooking eb ON eb.RowID =br.wBookingRid
         INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid

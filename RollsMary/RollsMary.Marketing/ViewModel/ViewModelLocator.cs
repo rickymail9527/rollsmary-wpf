@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
+using RollsMary.Marketing.ViewModel.Popup;
 using RollsMary.Share.Global;
 
 namespace RollsMary.Marketing.ViewModel {
@@ -49,6 +50,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
                 SimpleIoc.Default.Register<GiftLstViewModel>();
                 SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -83,6 +85,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
                 SimpleIoc.Default.Register<GiftLstViewModel>();
                 SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
             }
 
         }
@@ -309,6 +312,12 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static PopUpMDAgentCompInfoViewModel PopUpMDAgentCompInfoView(string pKey) {
+            string _key = Func.Get_RealKey<PopUpMDAgentCompInfoViewModel>(pKey);
+            PopUpMDAgentCompInfoViewModel _vm = ServiceLocator.Current.GetInstance<PopUpMDAgentCompInfoViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -345,6 +354,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<KPITeamTargetSettingDtlViewModel>();
             SimpleIoc.Default.Unregister<GiftLstViewModel>();
             SimpleIoc.Default.Unregister<MDPeriodFollowViewModel>();
+            SimpleIoc.Default.Unregister<PopUpMDAgentCompInfoViewModel>();
         }
     }
 }

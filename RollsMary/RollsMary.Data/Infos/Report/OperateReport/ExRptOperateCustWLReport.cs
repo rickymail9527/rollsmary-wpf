@@ -106,7 +106,7 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (KeyValuePair<string, List<GetRptOperateWinLossCustResult>> _itemLst in _dict) {
                     int _rowNum = _startRow;
                     string _rowNumStr = _rowNum.ToString();
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
 
                     string _wCapitalCurrCode = _itemLst.Value.Where(r => !string.IsNullOrEmpty(r.wCapitalCurrCode)).Select(s => s.wCapitalCurrCode).FirstOrDefault();
                     string _wSettleCurrCode = _itemLst.Value.Where(r => !string.IsNullOrEmpty(r.wSettleCurrCode)).Select(s => s.wSettleCurrCode).FirstOrDefault();

@@ -373,7 +373,9 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pTripTableName = model.pTripTableName;
                 _smsRt.pResend = model.pResend;
                 _smsRt.pFlowCd = model.pFlowCd;
-
+                _smsRt.pRollingCentreCashAmt = model.pRollingCentreCashAmt;
+                _smsRt.pSMSExpenseModel = model.pSMSExpenseModel;
+                _smsRt.bLang = model.pLangCd;
                 if (model.pRowIDList != null)
                     _smsRt.pRowIDList = model.pRowIDList.ToArray();
             }
@@ -404,6 +406,18 @@ namespace RollsMary.SMS.ViewModel {
             pRt.pData = setLst.ToArray();
 
             await __repository.SetSMSRecovery(pRt);
+        }
+        public async void SetOneTimePassword(string pDialCode, string pTel, string pAgentCodeIn, string pOneTimePassword, long pRequestID) {
+            SetOneTimePWRt pRt = new SetOneTimePWRt();
+
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pCompNo = 95;
+            pRt.pDialCode = pDialCode;
+            pRt.pOneTimePassword = pOneTimePassword;
+            pRt.pRequestID = pRequestID;
+            pRt.pTel = pTel;
+
+            await __repository.SetOneTimePassword(pRt);
         }
     }
 }

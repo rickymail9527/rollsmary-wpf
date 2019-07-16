@@ -90,6 +90,7 @@ namespace RollsMary.Data.Infos.Report {
             langDict["txtSubTotal_Day"] = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSubTotal_Day", Lang.txtSubTotal_Day, _langType) + ":";
             langDict["txtMainCard"] = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtMainCard", Lang.txtMainCard, _langType);
             langDict["txtAddCapital"] = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAddCapital", Lang.txtAddCapital, _langType);
+            langDict["txtShowType"] = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtChipType", Lang.wRollShowType, _langType);
 
             AddLangDict("txtAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.txtAll, "rRolling1"));                             //全部
             AddLangDict("txtSelectAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSelectAll", Lang.global_txtSelectAll, "rRolling1"));    //全選

@@ -6,16 +6,17 @@ using RollsMary.Settlement.SettlementService;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
-
+using System.Linq;
 
 namespace RollsMary.Settlement.ViewModel {
     public class AWPointSpecialSetDtlViewModel : ViewModelBase {
         public override void Cleanup() {
             if (_UcAgentVM != null) {
+                _UcAgentVM.PropertyChanged -= _UcAgentVM_PropertyChanged;
                 _UcAgentVM.Cleanup();
             }
-
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AWPointSpecialSetDtlViewModel>(TypeKey);
@@ -72,7 +73,9 @@ namespace RollsMary.Settlement.ViewModel {
 
         private bool _IsChangeStatus;
         public bool IsChangeStatus {
-            get { return _IsChangeStatus; }
+            get {
+                return _IsChangeStatus;
+            }
             set {
                 Set(() => IsChangeStatus, ref _IsChangeStatus, value);
             }
@@ -83,7 +86,7 @@ namespace RollsMary.Settlement.ViewModel {
             get {
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new UcAgentViewModel(FunctionCd);
-
+                    _UcAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
                 }
                 return _UcAgentVM;
             }
@@ -93,11 +96,50 @@ namespace RollsMary.Settlement.ViewModel {
 
         private GetAgentWynnPointSpecialSetByRowIDResult _AgentWynnPointSpecialSetByRowIDResult;
         public GetAgentWynnPointSpecialSetByRowIDResult AgentWynnPointSpecialSetByRowIDResult {
-            get { return _AgentWynnPointSpecialSetByRowIDResult; }
+            get {
+                return _AgentWynnPointSpecialSetByRowIDResult;
+            }
+
             set {
                 Set(() => AgentWynnPointSpecialSetByRowIDResult, ref _AgentWynnPointSpecialSetByRowIDResult, value);
             }
         }
+
+        private List<GetWynnPointByAgentResult> _WynnPointByAgentResult;
+        public List<GetWynnPointByAgentResult> WynnPointByAgentResult {
+            get { return _WynnPointByAgentResult; }
+            set {
+                Set(() => WynnPointByAgentResult, ref _WynnPointByAgentResult, value);
+                Raise_PointInfo();
+            }
+        }
+
+        private void Raise_PointInfo() {
+            RaisePropertyChanged("WYNN_POINT");
+            RaisePropertyChanged("WYNN_NONSHAR");
+        }
+
+        public GetWynnPointByAgentResult WYNN_POINT {
+            get {
+                if (WynnPointByAgentResult != null) {
+                    return WynnPointByAgentResult.Where(q => q.wPointType == "WYNN_POINT").FirstOrDefault();
+                } else {
+                    return null;
+                }
+            }
+        }
+
+        public GetWynnPointByAgentResult WYNN_NONSHAR {
+            get {
+                if (WynnPointByAgentResult != null) {
+                    return WynnPointByAgentResult.Where(q => q.wPointType == "WYNN_NONSHARE_POINT").FirstOrDefault();
+                } else {
+                    return null;
+                }
+            }
+
+        }
+
 
         #endregion
 
@@ -111,7 +153,7 @@ namespace RollsMary.Settlement.ViewModel {
                     RecStatus = "ACTIVE",
                     RecordState = "I"
                 };
-                IsChangeStatus = true;
+                IsChangeStatus = false;
                 PageActionType = ActionType.INSERT;
                 Set_CommandEnable(CommandLst.DelCommand, false);
             } else {
@@ -143,7 +185,23 @@ namespace RollsMary.Settlement.ViewModel {
 
         }
 
+        //OP#27709 新增一行 顯示永利通用積分 永利不通用積分
+        private async void LoadDataWynnPoint() {
+            GetWynnPointByAgentRp _rp = new GetWynnPointByAgentRp();
+            GetWynnPointByAgentRt _rt = new GetWynnPointByAgentRt() {
+                //pYearMth = "201902",
+                pYearMth = DateTime.Now.ToString("yyyyMM"),
+                pAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn
+            };
+            _rp = await __repository.GetWynnPointByAgent(_rt);
+            if (_rp.msg == "OK") {
+                WynnPointByAgentResult = new List<GetWynnPointByAgentResult>(_rp.wLst);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
 
+
+        }
 
 
         private async void SaveData(ActionType _actionType) {
@@ -178,6 +236,15 @@ namespace RollsMary.Settlement.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
+
+
+        private void _UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            var obj = (UcAgentViewModel)sender;
+            if (e.PropertyName == "AgentData" && obj.AgentData != null) {
+                LoadDataWynnPoint();
+            }
+        }
+
 
         #endregion
 

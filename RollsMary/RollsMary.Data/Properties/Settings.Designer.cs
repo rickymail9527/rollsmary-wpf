@@ -37,8 +37,8 @@ namespace RollsMary.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;Use" +
-            "r ID=RollsmaryUser;Password=1qaz@WSX")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;" +
+            "User ID=RollsmaryUser")]
         public string RollsMaryConnectionString {
             get {
                 return ((string)(this["RollsMaryConnectionString"]));
@@ -133,17 +133,7 @@ namespace RollsMary.Data.Properties {
             }
         }
         
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-sql2017;Initial Catalog=CRM;Persist Security Info=True;User ID=crm" +
-            "RollsmaryUser")]
-        public string CRMConnectionString1 {
-            get {
-                return ((string)(this["CRMConnectionString1"]));
-            }
-        }
-        
+         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
@@ -158,12 +148,14 @@ namespace RollsMary.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-SVR01;Initial Catalog=RollsMary;Persist Security Info=True;" +
-            "User ID=RollsmaryUser")]
-        public string RollsMaryConnectionString1 {
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=SUNERP;Persist Security Info=True;User I" +
+            "D=RollsmaryUser;Password=1qaz@WSX")]
+        public string SUNERPRptConnectionString {
             get {
-                return ((string)(this["RollsMaryConnectionString1"]));
+                return ((string)(this["SUNERPRptConnectionString"]));
             }
         }
+        
+  
     }
 }

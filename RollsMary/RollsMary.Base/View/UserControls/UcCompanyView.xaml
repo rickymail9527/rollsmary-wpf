@@ -74,6 +74,12 @@
             </StackPanel>
         </StackPanel>
 
+        <StackPanel Orientation="Horizontal" Visibility="{Binding VisHideCurrCode}">
+            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIsShowHideCurrCode}" />
+            <CheckBox IsChecked="{Binding IsHideCurrCode}" />
+        </StackPanel>
+
+
 
         <StackPanel
             Margin="0,5"

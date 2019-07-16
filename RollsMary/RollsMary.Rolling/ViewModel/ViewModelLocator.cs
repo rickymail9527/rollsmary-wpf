@@ -31,6 +31,19 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupRollingConfirmViewMode>();
                 SimpleIoc.Default.Register<RollTranTBLstViewModel>();
                 SimpleIoc.Default.Register<CounterBalRollingAmtViewModel>();
+				SimpleIoc.Default.Register<RollingCenterListViewModel>();
+                SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterRtnRollingViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeDtlViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingTransferCentreViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRequestRemarkViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeCurrViewModel>();
+                SimpleIoc.Default.Register<PitRequestLstViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCentreTipsViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterPokerViewModel>();
             } else {
                 SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
                 SimpleIoc.Default.Register<BuyChipCurrMthViewModel>();
@@ -52,6 +65,19 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupRollingConfirmViewMode>();
                 SimpleIoc.Default.Register<RollTranTBLstViewModel>();
                 SimpleIoc.Default.Register<CounterBalRollingAmtViewModel>();
+				SimpleIoc.Default.Register<RollingCenterListViewModel>();
+                SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterRtnRollingViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeDtlViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingTransferCentreViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRequestRemarkViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeCurrViewModel>();
+                SimpleIoc.Default.Register<PitRequestLstViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCentreTipsViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterPokerViewModel>();
             }
 
 
@@ -106,6 +132,44 @@ namespace RollsMary.Rolling.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static Popup.PopupRollingCentreExchangeViewModel PopupRollingCentreExchangeView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCentreExchangeViewModel>(pKey);
+            Popup.PopupRollingCentreExchangeViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCentreExchangeViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingCentreExchangeDtlViewModel PopupRollingCentreExchangeDtlView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCentreExchangeDtlViewModel>(pKey);
+            Popup.PopupRollingCentreExchangeDtlViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCentreExchangeDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+
+        public static Popup.PopupRollingCenterChipIViewModel PopupRollingCenterChipIView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCenterChipIViewModel>(pKey);
+            Popup.PopupRollingCenterChipIViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCenterChipIViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingCenterRtnRollingViewModel PopupRollingCenterRtnRollingView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCenterRtnRollingViewModel>(pKey);
+            Popup.PopupRollingCenterRtnRollingViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCenterRtnRollingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingCenterICRViewModel PopupRollingCenterICRView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCenterICRViewModel>(pKey);
+            Popup.PopupRollingCenterICRViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCenterICRViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         public static CustChipTranTBShiftViewModel CustChipTranTBShift(string pKey) {
             string _key = Func.Get_RealKey<CustChipTranTBShiftViewModel>(pKey);
             CustChipTranTBShiftViewModel _vm = ServiceLocator.Current.GetInstance<CustChipTranTBShiftViewModel>(_key);
@@ -173,6 +237,64 @@ namespace RollsMary.Rolling.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+		
+       public static RollingCenterListViewModel RollingCenterList(string pKey) {
+            string _key = Func.Get_RealKey<RollingCenterListViewModel>(pKey);
+            RollingCenterListViewModel _vm = ServiceLocator.Current.GetInstance<RollingCenterListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        public static RollingCenterDtlViewModel RollingCenterDtl(string pKey) {
+            string _key = Func.Get_RealKey<RollingCenterDtlViewModel>(pKey);
+            RollingCenterDtlViewModel _vm = ServiceLocator.Current.GetInstance<RollingCenterDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingTransferCentreViewModel PopupRollingTransferCentre(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingTransferCentreViewModel>(pKey);
+            Popup.PopupRollingTransferCentreViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingTransferCentreViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PitRequestLstViewModel PitRequestLst(string pKey) {
+            string _key = Func.Get_RealKey<PitRequestLstViewModel>(pKey);
+            PitRequestLstViewModel _vm = ServiceLocator.Current.GetInstance<PitRequestLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRequestRemarkViewModel PopupRequestRemark(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRequestRemarkViewModel>(pKey);
+            Popup.PopupRequestRemarkViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRequestRemarkViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingCentreTipsViewModel PopupRollingCentreTips(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCentreTipsViewModel>(pKey);
+            Popup.PopupRollingCentreTipsViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCentreTipsViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingCentreExchangeCurrViewModel PopupRollingCentreExchangeCurr(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCentreExchangeCurrViewModel>(pKey);
+            Popup.PopupRollingCentreExchangeCurrViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCentreExchangeCurrViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingCenterPokerViewModel PopupRollingCenterPokerView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCenterPokerViewModel>(pKey);
+            Popup.PopupRollingCenterPokerViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCenterPokerViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Rolling.Service.IRollingRepository>();
@@ -192,9 +314,22 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<RollingEditRefNoViewModel>();
             SimpleIoc.Default.Unregister<RollingViewModel>();
             SimpleIoc.Default.Unregister<RollTranMgmLstViewModel>();
+            SimpleIoc.Default.Unregister<PitRequestLstViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingConfirmViewMode>();
             SimpleIoc.Default.Unregister<RollTranTBLstViewModel>();
             SimpleIoc.Default.Unregister<CounterBalRollingAmtViewModel>();
+            SimpleIoc.Default.Unregister<RollingCenterListViewModel>();
+            SimpleIoc.Default.Unregister<RollingCenterDtlViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCentreExchangeViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCenterChipIViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCenterRtnRollingViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCenterICRViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCentreExchangeDtlViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingTransferCentreViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRequestRemarkViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCentreExchangeCurrViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCentreTipsViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCenterPokerViewModel>();
         }
     }
 }

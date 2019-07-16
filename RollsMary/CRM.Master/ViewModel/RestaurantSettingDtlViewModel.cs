@@ -500,10 +500,10 @@ namespace CRM.Master.ViewModel {
 
             ObservableCollection<Option> _hotelList = new ObservableCollection<Option>();
             GetHotelRt _rt = new GetHotelRt() {
-                pStatus = 'A',
+                pStatus = ' ',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 99999,
+                bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _rp = __repository.GetHotel(_rt);
@@ -512,7 +512,7 @@ namespace CRM.Master.ViewModel {
             if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
 
                 foreach (GetHotel_MasterResult result in _rp.wLst)
-                    _hotelList.Add(new Option { Title = result.wHotelCode + " - " + result.wName, Key = result.RowID.ToString() });
+                    _hotelList.Add(new Option { Title = result.wHotelCode + " - " + result.wName, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' });
             }
             HotelList = new ObservableCollection<Option>(from i in _hotelList orderby i.Title select i);
         }

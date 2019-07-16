@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Web;
 using System.Windows;
 
 namespace RollsMary.Core {
@@ -37,7 +38,7 @@ namespace RollsMary.Core {
                     __reconnecting = true;
                     while (true) {
                         try {
-                            StartListener(LoginInfo.wCompNo.ToString());
+                            StartListener(LoginInfo.wCompNo.ToString(), LoginInfo.wCageCodeIn.ToString());
                             break;
                         } catch (Exception) {
                         } finally {
@@ -100,8 +101,9 @@ namespace RollsMary.Core {
         }
 
         private IHubProxy _crmHubProxy;
+        private IHubProxy _sunerpHubProxy;
 
-        private void StartListener(string pCompNo) {
+        private void StartListener(string pCompNo, string pCageCodeIn) {
             if (__connection != null && __connection.State == ConnectionState.Connected)
                 return;
 
@@ -131,7 +133,7 @@ namespace RollsMary.Core {
                     ClearConnection();
                 }
 
-                __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + _channelStr);
+                __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + "," + "cage=" + pCageCodeIn + _channelStr);
                 //__connection = new HubConnection("http://192.168.0.50:9900", "group =" + pCompNo + _channelStr);                
 
                 __proxy = __connection.CreateHubProxy("RollsMaryHub");
@@ -140,6 +142,8 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranFundInRequestCount", OnUpdateTelebetTranFundInRequestCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranListCount", OnUpdateTelebetTranListCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdatePitRequestCount", OnUpdatePitRequestCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateRemittanceTranExchangeCount", OnUpdateRemittanceTranExchangeCount);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
                 __proxy.On<string, string>("pushIVRActionVerifyRequestData", OnPushIVRActionVerifyRequestData);
                 __proxy.On<string, string>("pushDeviceData", OnPushDeviceData);
@@ -152,6 +156,7 @@ namespace RollsMary.Core {
 
                 _crmHubProxy = __connection.CreateHubProxy("CRMHub");
                 _crmHubProxy.On<string, string>("PushCRMDataChanged", OnCRMDataChanged);
+
 
                 LogConn("###Connect SignalR " + (SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "") + ", group=" + pCompNo + _channelStr);
                 __connection.Start();
@@ -353,6 +358,32 @@ namespace RollsMary.Core {
             });
         }
 
+        private static void OnUpdatePitRequestCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdatePitRequestCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdatePitRequestCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
+        private static void OnUpdateRemittanceTranExchangeCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateRemittanceTranExchangeCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateRemittanceTranExchangeCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
         private static void OnPushRollsMaryVersion(string pVersion, char pForceUpdate) {
             Messenger.Default.Send(new UpdateVersionMessage {
                 Version = pVersion,
@@ -505,7 +536,23 @@ namespace RollsMary.Core {
 
         #region CRM SignalR
         private void OnCRMDataChanged(string pQueryName, string pChangedData) {
-            Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
+            try {
+                switch (pQueryName) {
+                    case "ReqBookingFilterLog":
+                        var _params = HttpUtility.ParseQueryString(pChangedData);
+                        var _usr = default(long);
+                        var _qty = default(int);
+                        long.TryParse(_params["Usr"], out _usr);
+                        int.TryParse(_params["Qty"], out _qty);
+                        Messenger.Default.Send(new UpdateReqBookingQtyMessage { wUserRid = _usr, wProgressQty = _qty });
+                        break;
+                    default:
+                        Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
+                        break;
+                }
+            } catch {
+
+            }
         }
         #endregion
 

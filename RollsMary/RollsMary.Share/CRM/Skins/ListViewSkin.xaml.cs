@@ -61,7 +61,7 @@ namespace RollsMary.Share.CRM.Skins {
         public static readonly DependencyProperty RaiseMouseWheelEventProperty = DependencyProperty.RegisterAttached("RaiseMouseWheelEvent", typeof(bool), typeof(ListViewSkin), new FrameworkPropertyMetadata(false, (sender, e) => {
             var _lv = sender as ItemsControl;
 
-            if (_lv != null) {
+             if (_lv != null) {
                 if (_lv.IsLoaded) {
                     SetLVPreviewMouseWheelEvent(_lv, (bool)e.NewValue);
                 } else {
@@ -173,9 +173,9 @@ namespace RollsMary.Share.CRM.Skins {
         private static void SetListView(DependencyObject obj, ListView value) => obj.SetValue(ListViewProperty, value);
         private static readonly DependencyProperty ListViewProperty = DependencyProperty.RegisterAttached("ListView", typeof(ListView), typeof(ListViewSkin));
 
-        private static ScrollViewer GetScrollViewer(DependencyObject obj) => (ScrollViewer)obj.GetValue(ScrollViewerProperty);
+        public static ScrollViewer GetScrollViewer(DependencyObject obj) => (ScrollViewer)obj.GetValue(ScrollViewerProperty);
         private static void SetScrollViewer(DependencyObject obj, ScrollViewer value) => obj.SetValue(ScrollViewerProperty, value);
-        private static readonly DependencyProperty ScrollViewerProperty = DependencyProperty.RegisterAttached("ScrollViewer", typeof(ScrollViewer), typeof(ListViewSkin));
+        public static readonly DependencyProperty ScrollViewerProperty = DependencyProperty.RegisterAttached("ScrollViewer", typeof(ScrollViewer), typeof(ListViewSkin));
 
         public static double GetScrollableWidth(DependencyObject obj) => (double)obj.GetValue(ScrollableWidthProperty);
         public static void SetScrollableWidth(DependencyObject obj, double value) => obj.SetValue(ScrollableWidthProperty, value);

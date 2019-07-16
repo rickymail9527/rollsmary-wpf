@@ -93,6 +93,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     wLocation = _result.pLocation;
                     RecordCount = DataSet.Count;
                 }
+
+                if (DataSet.Count() > 0) {
+                    selectedDataSet = DataSet.FirstOrDefault();
+                }
             }
             Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
             if (string.IsNullOrEmpty(wCurrCode))
@@ -113,6 +117,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
             GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtExchangeCurrCode, DisplayMemberBinding = new Binding("wToCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_wStoreType = new GridViewColumn { Header = Lang.txtBChipStoreType, DisplayMemberBinding = new Binding("wStoreType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipStoreTypeLst.Options_ALL } };
+            GridViewColumn _Col_wChipStoreType = new GridViewColumn { Header = Lang.txtBChipStoreType, DisplayMemberBinding = new Binding("wChipStoreType") };
+            GridViewColumn _Col_wChipSource = new GridViewColumn { Header = Lang.wSourceOfFund, DisplayMemberBinding = new Binding("wStoreType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipStoreTypeLst.Options_FundSource } };
+
             GridViewColumn _Col_wCashChip = new GridViewColumn { Header = Lang.wCashChip_Tenk, DisplayMemberBinding = new Binding("wCashChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wGrpTotAmt_Cash = new GridViewColumn { Header = Lang.wCashChip_ToNew_Tenk, DisplayMemberBinding = new Binding("wGrpTotAmt_Cash") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wLocGrpTotAmt_Cash = new GridViewColumn { Header = Lang.txtCRMCountry + Lang.wCashChip_ToNew_Tenk, DisplayMemberBinding = new Binding("wLocGrpTotAmt_Cash") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -153,7 +160,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             DataTemplate _dt = new DataTemplate();
             FrameworkElementFactory factory = new FrameworkElementFactory(typeof(CheckBox));
-            factory.SetBinding(CheckBox.IsCheckedProperty, new Binding("wIsSysTran") { Converter = new BoolYNConverter() {  } });
+            factory.SetBinding(CheckBox.IsCheckedProperty, new Binding("wIsSysTran") { Converter = new BoolYNConverter() { } });
             factory.SetValue(CheckBox.IsEnabledProperty, false);
             _dt.VisualTree = factory;
             GridViewColumn _Col_wIsSysTran = new GridViewColumn { Header = Lang.global_txtIsSystemProcess, CellTemplate = _dt };
@@ -200,7 +207,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wCurDateTime);
                     DisplayView_Detail.Columns.Add(_Col_wDepositor);
                     DisplayView_Detail.Columns.Add(_Col_wTranType_Chip);
-                    DisplayView_Detail.Columns.Add(_Col_wStoreType);
+                    //DisplayView_Detail.Columns.Add(_Col_wStoreType);
+                    DisplayView_Detail.Columns.Add(_Col_wChipStoreType);
+                    DisplayView_Detail.Columns.Add(_Col_wChipSource);
                     DisplayView_Detail.Columns.Add(_Col_wCurrCode);
                     DisplayView_Detail.Columns.Add(_Col_wCashChip);
                     if (wCompNo != 0)
@@ -216,6 +225,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wSysRemark);
                     DisplayView_Detail.Columns.Add(_Col_wDate);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
+
+                    VisDepositType = Visibility.Visible;
+
                     break;
 
                 case "PopCS_CA_HoldChipAmt":
@@ -344,6 +356,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 wCompNo = (int)((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCompNo;
                                 wCurrCode = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCurrCode;
                                 wCageCodeIn = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCageCodeIn;
+
+                                wChip_S_Cash = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_Cash ?? 0;
+                                wChip_S_CashChip = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_CashChip ?? 0;
+                                wChip_S_Cheque = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_Cheque ?? 0;
+                                wChip_W_Comm = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Comm ?? 0;
+                                wChip_W_Remittance = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Remittance ?? 0;
+                                wChip_W_Win = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Win ?? 0;
+
                                 InitDetailCol();
                                 __UcPagerVM.PageNum = 1;
                                 //LoadDetail();
@@ -352,6 +372,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 wCompNo = (int)_result.wCompNo;
                                 wCurrCode = _result.wCurrCode;
                                 wCageCodeIn = _result.wCageCodeIn;
+
+                                wChip_S_Cash = _result.wBChip_S_Cash ?? 0;
+                                wChip_S_CashChip = _result.wBChip_S_CashChip ?? 0;
+                                wChip_S_Cheque = _result.wBChip_S_Cheque ?? 0;
+                                wChip_W_Comm = _result.wBChip_W_Comm ?? 0;
+                                wChip_W_Remittance = _result.wBChip_W_Remittance ?? 0;
+                                wChip_W_Win = _result.wBChip_Win ?? 0;
+
                                 InitDetailCol();
                                 __UcPagerVM.PageNum = 1;
                                 //LoadDetail();
@@ -484,12 +512,19 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     if (__PopChipTranRp.msg == "OK") {
                         if (__PopChipTranRp.wRecordCount > 0) {
                             DataSet_Detail = new List<object>(__PopChipTranRp.wLst);
+                            selectedDataSet = DataSet_Detail.FirstOrDefault();
                             __UcPagerVM.RecordCount = __PopChipTranRp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                             VisIsSysTran = Visibility.Visible;
                             DetailRecordCount = __UcPagerVM.RecordCount;
                         } else {
                             DetailRecordCount = 0;
                             DataSet_Detail = new List<object>();
+                            wChip_S_Cash = 0;
+                            wChip_S_CashChip = 0;
+                            wChip_S_Cheque = 0;
+                            wChip_W_Comm = 0;
+                            wChip_W_Remittance = 0;
+                            wChip_W_Win = 0;
                             ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         }
                     } else {
@@ -636,8 +671,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             pLocation = wLocation,
                             pIsInternal = "Y",
                             pIsIncForeignGrp = "Y",
+                            pIsSysTran = "Y",//2019-03-31 Fix 有Case 存單在集團概況->存單 可以看到金額，但Poup出來時的右邊Details沒有(e.g.AA9477)，發現Record是wIsSysTran = 'Y'，所以加上這個Param
                             bPageNum = __UcPagerVM.PageNum,
-                            bPageSize = __UcPagerVM.PageSize
+                            bPageSize = __UcPagerVM.PageSize,
+                            pIsShowBPlay_B = "A"
                         });
                     if (_PopChipTranRp.msg == "OK") {
                         if (_PopChipTranRp.wRecordCount > 0) {
@@ -830,6 +867,44 @@ namespace RollsMary.Agent.ViewModel.Popup {
             get { return __wChipCode; }
             set { Set(() => wChipCode, ref __wChipCode, value); }
         }
+
+        private Visibility __VisDepositType = Visibility.Collapsed;
+        public Visibility VisDepositType {
+            get { return __VisDepositType; }
+            set { Set(() => VisDepositType, ref __VisDepositType, value); }
+        }
+
+        private decimal __wChip_S_Cash;
+        public decimal wChip_S_Cash {
+            get { return __wChip_S_Cash; }
+            set { Set(() => wChip_S_Cash, ref __wChip_S_Cash, value); }
+        }
+        private decimal __wChip_S_CashChip;
+        public decimal wChip_S_CashChip {
+            get { return __wChip_S_CashChip; }
+            set { Set(() => wChip_S_CashChip, ref __wChip_S_CashChip, value); }
+        }
+        private decimal __wChip_S_Cheque;
+        public decimal wChip_S_Cheque {
+            get { return __wChip_S_Cheque; }
+            set { Set(() => wChip_S_Cheque, ref __wChip_S_Cheque, value); }
+        }
+        private decimal __wChip_W_Remittance;
+        public decimal wChip_W_Remittance {
+            get { return __wChip_W_Remittance; }
+            set { Set(() => wChip_W_Remittance, ref __wChip_W_Remittance, value); }
+        }
+        private decimal __wChip_W_Comm;
+        public decimal wChip_W_Comm {
+            get { return __wChip_W_Comm; }
+            set { Set(() => wChip_W_Comm, ref __wChip_W_Comm, value); }
+        }
+        private decimal __wChip_W_Win;
+        public decimal wChip_W_Win {
+            get { return __wChip_W_Win; }
+            set { Set(() => wChip_W_Win, ref __wChip_W_Win, value); }
+        }
+
 
         private int __RecordCount = 0;
         public int RecordCount { get { return __RecordCount; } set { Set(() => RecordCount, ref __RecordCount, value); } }

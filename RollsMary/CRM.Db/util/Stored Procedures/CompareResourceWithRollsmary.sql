@@ -6025,7 +6025,7 @@ SET @xmlCRM = N'<root>
     <value>出佣訊息</value>
   </data>
   <data name="txtMonthlyInt" xml:space="preserve">
-    <value>存款回贈</value>
+    <value>回贈</value>
   </data>
   <data name="txtOpenSMS" xml:space="preserve">
     <value>開場訊息</value>
@@ -7207,7 +7207,7 @@ SET @xmlCRM = N'<root>
     <value>生成數據</value>
   </data>
   <data name="wInterested" xml:space="preserve">
-    <value>已派存款回贈</value>
+    <value>已派回贈</value>
   </data>
   <data name="wBAmount_10k" xml:space="preserve">
     <value>存卡(萬)</value>
@@ -7231,7 +7231,7 @@ SET @xmlCRM = N'<root>
     <value>本月轉碼(萬)</value>
   </data>
   <data name="typeSETTLEINTERESTRATELST_Core" xml:space="preserve">
-    <value>存款回贈</value>
+    <value>回贈</value>
   </data>
   <data name="txtFollowing" xml:space="preserve">
     <value>跟進中</value>
@@ -7303,7 +7303,7 @@ SET @xmlCRM = N'<root>
     <value>存款月利息計算中, 請於5至10分鐘後回來檢察狀態</value>
   </data>
   <data name="global_msgErrInterestMonthNotCompleted" xml:space="preserve">
-    <value>存款回贈月份不能為未結束之月份</value>
+    <value>回贈月份不能為未結束之月份</value>
   </data>
   <data name="global_msgInterestIsDividend" xml:space="preserve">
     <value>這個月份利息已計數</value>
@@ -19883,7 +19883,7 @@ SET @xmlRollsmary = N'<root>
     <value>出佣訊息</value>
   </data>
   <data name="txtMonthlyInt" xml:space="preserve">
-    <value>存款回贈</value>
+    <value>回贈</value>
   </data>
   <data name="txtOpenSMS" xml:space="preserve">
     <value>開場訊息</value>
@@ -21065,7 +21065,7 @@ SET @xmlRollsmary = N'<root>
     <value>生成數據</value>
   </data>
   <data name="wInterested" xml:space="preserve">
-    <value>已派存款回贈</value>
+    <value>已派回贈</value>
   </data>
   <data name="wBAmount_10k" xml:space="preserve">
     <value>存卡(萬)</value>
@@ -21089,7 +21089,7 @@ SET @xmlRollsmary = N'<root>
     <value>本月轉碼(萬)</value>
   </data>
   <data name="typeSETTLEINTERESTRATELST_Core" xml:space="preserve">
-    <value>存款回贈</value>
+    <value>回贈</value>
   </data>
   <data name="txtFollowing" xml:space="preserve">
     <value>跟進中</value>
@@ -21161,7 +21161,7 @@ SET @xmlRollsmary = N'<root>
     <value>存款月利息計算中, 請於5至10分鐘後回來檢察狀態</value>
   </data>
   <data name="global_msgErrInterestMonthNotCompleted" xml:space="preserve">
-    <value>存款回贈月份不能為未結束之月份</value>
+    <value>回贈月份不能為未結束之月份</value>
   </data>
   <data name="global_msgInterestIsDividend" xml:space="preserve">
     <value>這個月份利息已計數</value>

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 
 namespace CRM.Data.Infos.Report.ExcelReport {
-    class ExcelReportInfo {
+    public class ExcelReportInfo {
         private string crmRptConnectionString = Properties.Settings.Default.CRMRptConnectionString;
         private string imRptConnectionString = Properties.Settings.Default.IMConnectionString;
         private ReportDataContext ReportDataContext => new ReportDataContext(crmRptConnectionString);
@@ -289,6 +289,59 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             return list;
         }
 
+        /// <summary>
+        /// 特別事件派房報表
+        /// </summary>
+        /// <param name="pEventRid"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public GetRptDeptRequestRoomSummaryResult[] GetRptDeptRequestRoomSummary(long? pEventRid, string pLangCd, ref string pMsg) {
+            GetRptDeptRequestRoomSummaryResult[] _lst = null;
+
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptDeptRequestRoomSummary(pEventRid, pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pMsg = _errMsg ?? "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomSummary", e);
+            }
+
+            return _lst;
+        }
+
+        /// <summary>
+        /// 部門酒店訂房入住期間轉碼報表
+        /// </summary>
+        /// <param name="pFilterXML"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pErrMsg"></param>
+        /// <returns></returns>
+        public GetRptDeptRequestRoomRollingResult[] GetRptDeptRequestRoomRolling(string pFilterXML, string pLangCd, ref string pErrMsg) {
+            GetRptDeptRequestRoomRollingResult[] list = null;
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptDeptRequestRoomRolling(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+            } catch (Exception e) {
+                pErrMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomRolling", e);
+            }
+
+            return list;
+        }
+
         public GetRptPurchaseResult[] GetRptPurchase(string pXMLFilter, string pLangCd, ref string pMsg) {
             GetRptPurchaseResult[] list = null;
             try {
@@ -562,30 +615,24 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         }
 
         /// <summary>
-        /// 特別事件派房報表
+        /// 節目管理報表
         /// </summary>
-        /// <param name="pEventRid"></param>
+        /// <param name="pXMLFilter"></param>
         /// <param name="pLangCd"></param>
         /// <param name="pMsg"></param>
         /// <returns></returns>
-        public GetRptDeptRequestRoomSummaryResult[] GetRptDeptRequestRoomSummary(long? pEventRid, string pLangCd, ref string pMsg) {
-            GetRptDeptRequestRoomSummaryResult[] _lst = null;
-
+        public GetRptCorpEventResult[] GetRptCorpEvent(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptCorpEventResult[] list = null;
             try {
-                var _errCode = default(int?);
-                var _errMsg = string.Empty;
-
                 using (var dc = this.ReportDataContext) {
-                    _lst = dc.GetRptDeptRequestRoomSummary(pEventRid, pLangCd, ref _errCode, ref _errMsg).ToArray();
+                    list = dc.GetRptCorpEvent(XElement.Parse(pXMLFilter), pLangCd).ToArray();
                 }
-
-                pMsg = _errMsg ?? "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomSummary", e);
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptCorpEvent", e);
             }
 
-            return _lst;
+            return list;
         }
     }
 }

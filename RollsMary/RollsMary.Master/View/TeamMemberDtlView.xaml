@@ -78,7 +78,7 @@
                                                 Visibility="{Binding IsOtherGroupVis}" />
                                             <b:ListBoxEx
                                                 DisplayMemberPath="Title"
-                                                ItemsSource="{x:Static opt:MDTeamLst.Options}"
+                                                ItemsSource="{x:Static opt:MDTeamLst.OptionsAll}"
                                                 SelectedValue="{Binding Team.wGroupID}"
                                                 SelectedValuePath="Key"
                                                 Visibility="{Binding IsMDGroupVis}" />

@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Report {
     [DataContract]
-    class GetRptBookingPrivatePlaneRt : BaseRt {
+    public class GetRptBookingPrivatePlaneRt : BaseRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]

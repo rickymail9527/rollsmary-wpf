@@ -146,5 +146,19 @@
         /// SMS_SUN_MTHINT 存款回贈
         /// </summary>
         public const string SMS_SUN_MTHINT = "SMS_SUN_MTHINT";
+
+        /// <summary>
+        /// SUN_POKER
+        /// </summary>
+        public const string SUN_POKER = "SUN_POKER";
+
+        public static string SUNERP_API = "SUNERP_API";
+
+        public static string SMS_SC = "SMS_SC";
+
+        /// <summary>
+        /// SUNFACE
+        /// </summary>
+        public static string SUNFACE = "SUNFACE";
     }
 }

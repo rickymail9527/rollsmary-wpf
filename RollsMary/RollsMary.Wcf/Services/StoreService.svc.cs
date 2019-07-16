@@ -940,49 +940,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        #region "SUNERP"
-        /// <summary>
-        ///  2018-11-14 R#52752  SCM V3 
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
+        public GetBPlayTranDtl_StoreRp GetBPlayTranDtl_Store(GetBPlayTranDtl_StoreRt pRt) {
+            GetBPlayTranDtl_StoreRp _rp = new GetBPlayTranDtl_StoreRp();
+            string _msg = String.Empty;
 
-        public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
-            GetTelebetWalletTranByRowIDRp _rp = new GetTelebetWalletTranByRowIDRp();
-            string _msg = string.Empty;
             try {
                 StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetTelebetWalletTranByRowID(pRt, ref _msg);
+                _rp.wLst = _info.GetBPlayTranDtl_Store(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
-            return _rp;
-        }
-        /// <summary>
-        /// 2018-11-14 R#52752  SCM V3 
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        public SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
-            SetProcessTelebetWalletTranRp _rp = new SetProcessTelebetWalletTranRp();
-            string _msg = String.Empty;
-            int? _errCode = -1;
 
-            try {
-                StoreInfo _info = new StoreInfo();
-                _rp.ReturnRowID = _info.SetProcessTelebetWalletTran(pRt, ref _errCode, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.ReturnRowID = -1;
-            }
             return _rp;
         }
 
+        #region "SUNERP"
         public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
             GetAgentProfileOthers_ByAgentCodeInRp _rp = new GetAgentProfileOthers_ByAgentCodeInRp();
             string _msg = string.Empty;
@@ -995,22 +970,6 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
-            }
-            return _rp;
-        }
-
-        public SCMv3TeleBetApprovalFundInCompleteRp SCMv3TeleBetApprovalFundInComplete(SCMv3TeleBetApprovalFundInCompleteRt pRt) {
-            SCMv3TeleBetApprovalFundInCompleteRp _rp = new SCMv3TeleBetApprovalFundInCompleteRp();
-            string _msg = String.Empty;
-            int? _errCode = -1;
-
-            try {
-                StoreInfo _info = new StoreInfo();
-                _info.SCMv3TeleBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
             return _rp;
         }
@@ -1031,22 +990,6 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = null;
             }
 
-            return _rp;
-        }
-
-        public SCMv3EasyBetApprovalFundInCompleteRp SCMv3EasyBetApprovalFundInComplete(SCMv3EasyBetApprovalFundInCompleteRt pRt) {
-            SCMv3EasyBetApprovalFundInCompleteRp _rp = new SCMv3EasyBetApprovalFundInCompleteRp();
-            string _msg = String.Empty;
-            int? _errCode = -1;
-
-            try {
-                StoreInfo _info = new StoreInfo();
-                _rp.UUID = _info.SCMv3EasyBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
             return _rp;
         }
 
