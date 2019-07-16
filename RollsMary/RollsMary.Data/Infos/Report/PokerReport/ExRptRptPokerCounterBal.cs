@@ -42,7 +42,7 @@ namespace RollsMary.Data.Infos.Report {
                 PokerAgentRollInfoLst = _info.GetRptPokerAgentRollInfo(pCompNo, pCageCodeIn, pShiftDate, pShift);
 
 
-                decimal? __rNNChip_BF = PokerCounterBalResult.rNNChip_BF;  //上更余碼
+                decimal? __rNNChip_BF = PokerCounterBalResult.rNNChip_BF;  //上更余碼  /10000
                 decimal? __rNNChipMth_BF = PokerCounterBalResult.rNNChipMth_BF;  //上月余碼
                 decimal? __rNNChip_Buy = PokerCounterBalResult.rNNChip_Buy;  //本更買碼
                 decimal? __rNNChip_Cur = PokerCounterBalResult.rNNChip_Cur; //本更余碼
@@ -51,6 +51,8 @@ namespace RollsMary.Data.Infos.Report {
                 decimal? __rMthRollingTot = PokerCounterBalResult.rMthRollingTot;//本月出碼數
                 decimal? __rRollingDaily = PokerCounterBalResult.rRollingDaily;//本日出碼數 
                 decimal? __rRollingShift = PokerCounterBalResult.rRollingShift;//本更出碼數
+
+
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptPokerCounterBarInfo.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
@@ -89,7 +91,7 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["D" + _startRow].Value = ((__rRollingDaily) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                 _startRow++;
                 _ws.Cells["B" + _startRow].Value = ((__rNNChip_Cur) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
-                _ws.Cells["D" + _startRow].Value = ((__rRollingDaily) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["D" + _startRow].Value = ((__rRollingShift) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                 _startRow++;
                 _ws.Cells["B" + _startRow].Value = ((__rRollingBalAmt) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
 
