@@ -18,9 +18,9 @@ namespace RollsMary.Share.Models {
 
         public DateTime ResponseTimeUTC { get; set; }
 
-        public int DurationMS {
+        public double DurationMS {
             get {
-                return (ResponseTimeUTC - RequestTimeUTC).Milliseconds;
+                return (ResponseTimeUTC - RequestTimeUTC).TotalMilliseconds;
             }
         }
 
