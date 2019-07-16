@@ -1114,8 +1114,8 @@ namespace RollsMary.Poker.ViewModel {
                                 Amount = item.Amt,
                                 Type = item.AmtType,
                                 LeaveAction = item.LeaveAction,
-                                VoidBy = 0,
-                                VoidDT = null,
+                                VoidBy = item.RecordState == "D" ? base.UpdateUserRid : 0,
+                                VoidDT = item.RecordState == "D" ? DateTime.UtcNow.AddHours(8) : (DateTime?)null,
                                 RecordState = item.RecordState
                             });
                         } else if (item.RecType == "LEAVE" && (item.RecordState == "I" || item.RecordState == "D")) {
@@ -1126,8 +1126,8 @@ namespace RollsMary.Poker.ViewModel {
                                 Amount = item.Amt,
                                 Type = item.AmtType,
                                 LeaveAction = item.LeaveAction,
-                                VoidBy = 0,
-                                VoidDT = null,
+                                VoidBy = item.RecordState == "D" ? base.UpdateUserRid : 0,
+                                VoidDT = item.RecordState == "D" ? DateTime.UtcNow.AddHours(8) : (DateTime?)null,
                                 RecordState = item.RecordState
                             });
                         }
