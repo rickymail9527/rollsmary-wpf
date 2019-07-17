@@ -12,3 +12,8 @@ SELECT *  FROM RollsMary.dbo.mSysTable WHERE wItemCode IN
 --RollsMary.dbo.eCompShift Data
 
 SELECT * FROM RollsMary.dbo.eCompShift WHERE wCompNo IN(30,30) AND wComplete = 0
+
+
+--RollsMary.dbo.mLookup Data
+
+SELECT * FROM RollsMary.dbo.mLookup WHERE wType = 'PLAYTYPE'
