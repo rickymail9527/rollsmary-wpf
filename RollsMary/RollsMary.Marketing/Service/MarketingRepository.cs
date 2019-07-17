@@ -1460,17 +1460,5 @@ namespace RollsMary.Marketing.Service {
             }
             return _rp;
         }
-
-        public async Task<GetRoleFunctionList_ByFunctionCdRp> GetRoleFunctionList_ByFunctionCdAsync(GetRoleFunctionList_ByFunctionCdRt pRt) {
-            GetRoleFunctionList_ByFunctionCdRp _rtn = new GetRoleFunctionList_ByFunctionCdRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetRoleFunctionList_ByFunctionCdAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
     }
 }

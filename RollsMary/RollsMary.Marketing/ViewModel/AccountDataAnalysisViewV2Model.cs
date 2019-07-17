@@ -8,7 +8,6 @@ using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Marketing.UserControls.ViewModel;
 using RollsMary.Marketing.ViewModel.UserControls;
-using RollsMary.Master.MasterService;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -49,7 +48,6 @@ namespace RollsMary.Marketing.ViewModel {
         public RelayCommand VisTripFilterCommand { get; private set; }
 
         private string __selectedAgentCodeIn = "";
-        private string __topMenuFunctionCd = "MARKETING_ACCOUNTDATAANALYSIS";
         #endregion "private properties"
 
         #region "constructor"
@@ -80,13 +78,6 @@ namespace RollsMary.Marketing.ViewModel {
         public MDChartGroupType ThirdPageLocation {
             get { return __thirdPageLocation; }
             set { Set(() => ThirdPageLocation, ref __thirdPageLocation, value); }
-        }
-
-        private GetRole_ByRowIDResult _RoleResult;
-
-        public GetRole_ByRowIDResult RoleResult {
-            get { return _RoleResult; }
-            set { Set(() => RoleResult, ref _RoleResult, value); }
         }
 
         private bool _IsMember = true;
@@ -233,8 +224,8 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisContact, ref __VisContact, value); }
         }
 
-        private bool __VisMenuBar = false;
-        public bool VisMenuBar {
+        private Visibility __VisMenuBar = Visibility.Collapsed;
+        public Visibility VisMenuBar {
             get { return __VisMenuBar; }
             set { Set(() => VisMenuBar, ref __VisMenuBar, value); }
         }
@@ -913,20 +904,6 @@ namespace RollsMary.Marketing.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
                 UcMDChartTopInfoVM.ReturnMCommBusy = false;
-            }
-
-            MarketingService.GetRoleFunctionList_ByFunctionCdRt rt = new MarketingService.GetRoleFunctionList_ByFunctionCdRt() { pCompNo = LoginInfo.wCompNo, pLineGrp = LoginInfo.wLineGrp, bCageCodeIn = LoginInfo.wCageCodeIn, pFunctionCd = __topMenuFunctionCd };
-            try {
-                MarketingService.GetRoleFunctionList_ByFunctionCdRp _rpRf = await __repository.GetRoleFunctionList_ByFunctionCdAsync(rt);
-                if (_rpRf.msg == "OK" && _rpRf.wLst != null && _rpRf.wLst.Count() > 0) {
-                    VisMenuBar = true;
-                } else {
-                    VisMenuBar = false;
-                }
-            } catch (System.Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
-            } finally {
-
             }
         }
 

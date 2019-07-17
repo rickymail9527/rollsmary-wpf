@@ -34,11 +34,10 @@
             DockPanel.Dock="Top"
             HorizontalScrollBarVisibility="Auto"
             VerticalScrollBarVisibility="Auto" 
-            Visibility="{Binding DataContext.VisMenuBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}">
+            Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKETING_ACCOUNTDATAANALYSIS}">
             <ucMkt:UcMDChartTopInfoV2View DataContext="{Binding UcMDChartTopInfoVM}" />
         </ScrollViewer>
-
-        <!--  Display Control Bar  -->
+            <!--  Display Control Bar  -->
         <DockPanel
             Margin="0,5,0,0"
             HorizontalAlignment="Stretch"
