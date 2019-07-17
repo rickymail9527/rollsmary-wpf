@@ -762,11 +762,13 @@ namespace RollsMary.Data.FlowTests {
         }
 
         /* Compare Data (Dela Time (Sec) : Wait All Transaction have been written in DB) and Add Others Related Keys */
-        private static void DataCompare(string pGuid, TestFlowCaseModel pTestCaseModel, string pApplyKey, bool pIsContinueDataCompare, string pTestLogConnection, string pProjectName, ref string pRtnMsg) {
+        private static void DataCompare(string pGuid, TestFlowCaseModel pTestCaseModel, TestSetKeyModel pSetKey, bool pIsContinueDataCompare, string pTestLogConnection, string pProjectName, ref string pRtnMsg) {
             bool rtnStatus = false;
             int _rtnErrCode = 0;
             string _rtnErrMsg = "";
-            rtnStatus = Func.SetKeyFlowTran(pGuid, pTestCaseModel.RowID, pTestCaseModel, pApplyKey, pProjectName, pTestLogConnection, ref _rtnErrCode, ref _rtnErrMsg);
+            string _applyKey = JsonConvert.SerializeObject(pSetKey);
+
+            rtnStatus = Func.SetKeyFlowTran(pGuid, pTestCaseModel.RowID, pTestCaseModel, _applyKey, pProjectName, pTestLogConnection, ref _rtnErrCode, ref _rtnErrMsg);
             if (rtnStatus && pIsContinueDataCompare) {
                 TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(pTestCaseModel.wParams);
                 string _rtn = "";
@@ -1270,9 +1272,8 @@ namespace RollsMary.Data.FlowTests {
                             SetTelebetWalletCashout(_t, ref _chipRID_Wallet, ref _rtnList, ref _rtnMsg);
                             _setKey.wChipRID_Wallet = _chipRID_Wallet.ToString();
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
-                            string _applyKey = JsonConvert.SerializeObject(_setKey);
-                            DataCompare(__sGUIDForTestBatchNo, _t, _applyKey, _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
+                        } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {                          
+                            DataCompare(__sGUIDForTestBatchNo, _t, _setKey, _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
                             Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _t.RowID, _t, __testLogConnection, ref _rtnMsg);
