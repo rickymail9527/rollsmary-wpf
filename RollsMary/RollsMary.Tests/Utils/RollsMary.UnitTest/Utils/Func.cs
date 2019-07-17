@@ -433,6 +433,8 @@ namespace RollsMary.UnitTest {
                 _sqlCmd.Parameters.Add("@pFeature", SqlDbType.VarChar).Value = pTestFlowCase.wFeature;
                 _sqlCmd.Parameters.Add("@pProcessGrp", SqlDbType.VarChar).Value = pTestFlowCase.wProcessGrp;
                 _sqlCmd.Parameters.Add("@pMethod", SqlDbType.VarChar).Value = pTestFlowCase.wMethod;
+                _sqlCmd.Parameters.Add("@pIsReplaceOldData", SqlDbType.VarChar).Value = "N";
+                _sqlCmd.Parameters.Add("@pPartialResultName", SqlDbType.NVarChar).Value = pTestFlowCase.wParamExt;                
                 _sqlCmd.Parameters.Add("@pRefKey", SqlDbType.VarChar).Value = pRefKey;
                 _sqlCmd.Parameters.Add("@pDelayTime", SqlDbType.Int).Value = pDelayTime; 
                 _sqlCmd.Parameters.Add("@pRtn", SqlDbType.NVarChar, 3000);
