@@ -688,6 +688,56 @@ namespace RollsMary.Base.ViewModel {
 
                         } else {
                             Get_RtnActionCode(pCheckType);
+                            if (SysInfo.IsTelB) {
+                                CreatePopup(typeof(View.Popup.PopupIVR_TelBView), "CheckIVR", new ActionByModel() {
+                                    FunctionCd = pFunctionCd,
+                                    ActionType = pActionType,
+                                    Command = pCommand,
+                                    RtnSpecial = pCommand == CommandLst.SpecialCommand,
+                                    IVRType = IVRType.CHECKING_PWD,
+                                    pAgentCodeIn = __PageAgentCodeIn,
+                                    pCheckAuth = pIVRAuth,
+                                    CheckType = pCheckType,
+                                    pToken = __wToken,
+                                    pIsAsync = IsAsync,
+                                    pByPassUserRid = UpdateUserRid,
+                                    pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+                                });
+                            } else {
+                                CreatePopup(typeof(View.Popup.PopupIVRView), "CheckIVR", new ActionByModel() {
+                                    FunctionCd = pFunctionCd,
+                                    ActionType = pActionType,
+                                    Command = pCommand,
+                                    RtnSpecial = pCommand == CommandLst.SpecialCommand,
+                                    IVRType = IVRType.CHECKING_PWD,
+                                    pAgentCodeIn = __PageAgentCodeIn,
+                                    pCheckAuth = pIVRAuth,
+                                    CheckType = pCheckType,
+                                    pToken = __wToken,
+                                    pIsAsync = IsAsync,
+                                    pByPassUserRid = UpdateUserRid,
+                                    pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+                                });
+                            }
+                        }
+                    } else {
+                        Get_RtnActionCode(pCheckType);
+                        if (SysInfo.IsTelB) {
+                            CreatePopup(typeof(View.Popup.PopupIVR_TelBView), "CheckIVR", new ActionByModel() {
+                                FunctionCd = pFunctionCd,
+                                ActionType = pActionType,
+                                Command = pCommand,
+                                RtnSpecial = pCommand == CommandLst.SpecialCommand,
+                                IVRType = IVRType.CHECKING_PWD,
+                                pAgentCodeIn = __PageAgentCodeIn,
+                                pCheckAuth = pIVRAuth,
+                                CheckType = pCheckType,
+                                pToken = __wToken,
+                                pIsAsync = IsAsync,
+                                pByPassUserRid = UpdateUserRid,
+                                pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+                            });
+                        } else {
                             CreatePopup(typeof(View.Popup.PopupIVRView), "CheckIVR", new ActionByModel() {
                                 FunctionCd = pFunctionCd,
                                 ActionType = pActionType,
@@ -703,22 +753,6 @@ namespace RollsMary.Base.ViewModel {
                                 pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
                             });
                         }
-                    } else {
-                        Get_RtnActionCode(pCheckType);
-                        CreatePopup(typeof(View.Popup.PopupIVRView), "CheckIVR", new ActionByModel() {
-                            FunctionCd = pFunctionCd,
-                            ActionType = pActionType,
-                            Command = pCommand,
-                            RtnSpecial = pCommand == CommandLst.SpecialCommand,
-                            IVRType = IVRType.CHECKING_PWD,
-                            pAgentCodeIn = __PageAgentCodeIn,
-                            pCheckAuth = pIVRAuth,
-                            CheckType = pCheckType,
-                            pToken = __wToken,
-                            pIsAsync = IsAsync,
-                            pByPassUserRid = UpdateUserRid,
-                            pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
-                        });
                     }
 
                     break;

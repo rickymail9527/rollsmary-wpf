@@ -3961,12 +3961,24 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.msgErrFail + "\r\n" + Lang.txtMDBoss);
             } else {
                 bool rtnResult = false;
-                rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-                    IVRType = IVRType.CALL_AGENT,
-                    pAgentCodeIn = AgentAuthResult.wAgentCodeIn,
-                    pUpLvlAgentCodeIn = AgentAuthResult.wUpLvlAgentCodeIn,
-                    pType = AgentAuthResult.wType
-                });
+
+                if (SysInfo.IsTelB) {
+                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                        IVRType = IVRType.CALL_AGENT,
+                        pAgentCodeIn = AgentAuthResult.wAgentCodeIn,
+                        pUpLvlAgentCodeIn = AgentAuthResult.wUpLvlAgentCodeIn,
+                        pType = AgentAuthResult.wType
+                    });
+                } else {
+                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                        IVRType = IVRType.CALL_AGENT,
+                        pAgentCodeIn = AgentAuthResult.wAgentCodeIn,
+                        pUpLvlAgentCodeIn = AgentAuthResult.wUpLvlAgentCodeIn,
+                        pType = AgentAuthResult.wType
+                    });
+                }
+
+              
                 if (rtnResult)
                     base.Run_CloseCommand(PopupResultType.Success);
             }
@@ -4722,12 +4734,23 @@ namespace RollsMary.Agent.ViewModel {
 
                     if (pActionType == "UPDATE")
                         if ((string)pParam.bData == "CheckIVR") {
-                            CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
-                                IVRType = IVRType.CHECKING_PWD,
-                                pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                                pUpLvlAgentCodeIn = AgentSummaryData.wUpLvlAgentCodeIn,
-                                pType = AgentSummaryData.wType
-                            });
+
+                            if (SysInfo.IsTelB) {
+                                CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
+                                    IVRType = IVRType.CHECKING_PWD,
+                                    pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                                    pUpLvlAgentCodeIn = AgentSummaryData.wUpLvlAgentCodeIn,
+                                    pType = AgentSummaryData.wType
+                                });
+                            } else {
+                                CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
+                                    IVRType = IVRType.CHECKING_PWD,
+                                    pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                                    pUpLvlAgentCodeIn = AgentSummaryData.wUpLvlAgentCodeIn,
+                                    pType = AgentSummaryData.wType
+                                });
+                            }
+
                         } else if ((string)pParam.bData == "MDEDIT_Auth") {
                             CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENT_SUMMARY", pParam, pParam.bActionType);
                         } else if ((string)pParam.bData == "IVRStatus") {

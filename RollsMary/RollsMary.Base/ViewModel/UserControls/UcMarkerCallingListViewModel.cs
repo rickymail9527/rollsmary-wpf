@@ -125,13 +125,25 @@ namespace RollsMary.Base.ViewModel.UserControls {
             bool rtnResult = false;
             #region Call Agent PopUp
             if (_CallingItem.wType == "AGENT") {
-                rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-                    IVRType = IVRType.CALL_AGENT_IOU,
-                    pAgentCodeIn = _CallingItem.wAgentCodeIn,
-                    pUpLvlAgentCodeIn = _CallingItem.wAgentCodeIn,
-                    pType = "AGENT",
-                    bData = this.DtlList
-                });
+
+                if (SysInfo.IsTelB) {
+                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                        IVRType = IVRType.CALL_AGENT_IOU,
+                        pAgentCodeIn = _CallingItem.wAgentCodeIn,
+                        pUpLvlAgentCodeIn = _CallingItem.wAgentCodeIn,
+                        pType = "AGENT",
+                        bData = this.DtlList
+                    });
+                } else {
+                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                        IVRType = IVRType.CALL_AGENT_IOU,
+                        pAgentCodeIn = _CallingItem.wAgentCodeIn,
+                        pUpLvlAgentCodeIn = _CallingItem.wAgentCodeIn,
+                        pType = "AGENT",
+                        bData = this.DtlList
+                    });
+                }
+                
             } else {
                 List<IVRDirectCallingModel> _directCallLst = new List<IVRDirectCallingModel>();
                 string _sysType = _CallingItem.wDeptCode == "DEVELOP" ? "MAKER_IVR_MD_TEL" : "MAKER_IVR_CREDIT_TEL";
