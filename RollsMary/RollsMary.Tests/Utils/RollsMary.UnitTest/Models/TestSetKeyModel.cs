@@ -11,6 +11,7 @@ namespace RollsMary.UnitTest.Models
         public long wChipRID_Wallet { get; set; }
         public long wCustomerRID_Chip { get; set; }
         public long wSCM_AssignRID { get; set; }
-        public string wRollGuid { get; set; }        
+        public string wRollGuid { get; set; }
+        public long wPropsChipTranRID { get; set; }
     }
 }

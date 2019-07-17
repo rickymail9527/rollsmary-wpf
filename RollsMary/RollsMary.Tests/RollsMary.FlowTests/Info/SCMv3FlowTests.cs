@@ -76,7 +76,9 @@ namespace RollsMary.Data.FlowTests {
 
         [Test()]
         public void SetCustomerFundInTest() {
-            if (__testCaseList.Any(x => x.wProcessGrp == "SetCustomerFundIn")) {
+            SetFlowTest("SetCustomerFundIn");
+            
+            /*if (__testCaseList.Any(x => x.wProcessGrp == "SetCustomerFundIn")) {
                 List<TestFlowCaseModel> _tcl = __testCaseList.Where(w => w.wProcessGrp == "SetCustomerFundIn" && w.wStep > 0).OrderBy(s => s.wStep).ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
@@ -175,14 +177,14 @@ namespace RollsMary.Data.FlowTests {
                 string msg = "No insert record into RollsMary_TestFlow table for testing.";
                 __testresultlist.Add(Func.AddToTestFlowResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
-            }
+            }*/
         }
 
         [Test()]
         public void SetCustomerFundInWalletTest() {
+            SetFlowTest("SetCustomerFundInWallet");
 
-
-            if (__testCaseList.Any(x => x.wProcessGrp == "SetCustomerFundInWallet")) {
+            /*if (__testCaseList.Any(x => x.wProcessGrp == "SetCustomerFundInWallet")) {
                 List<TestFlowCaseModel> _tcl = __testCaseList.Where(w => w.wProcessGrp == "SetCustomerFundInWallet" && w.wStep > 0).OrderBy(s => s.wStep).ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
@@ -227,28 +229,38 @@ namespace RollsMary.Data.FlowTests {
                     try {
                         if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer" && _isContinue) {
                             NewTelebetCustomer(_t, ref refKey, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "" && _isContinue) {
                             SetCustomerLoginPw(_t, ref refKey, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "" && _isContinue) {
                             SetProcessTelebetWalletTran(_t, "", "", 0, ref _agentCodeIn, ref _walletTranRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _walletTranRID > 0 && _isContinue) {
                             SetTransferCentre(_t, refKey, _dtlRtn, ref _guid, ref _transferCentreRt, ref _walletTranRID, ref _dummyValue, ref _customerRID_Chip, ref _dummyValue, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTranUpdate" && _guid != "" && _walletTranRID > 0 && _isContinue) {
                             SetProcessTelebetWalletTranUpdate(_t, _guid, ref _walletTranRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "telebetAssignPoint" && refKey != "" && _isContinue) {
                             TelebetAssignPoint(_t, Convert.ToInt64(refKey), ref _admissionID, ref _scm_AssignRID, ref _refFundInRID, ref _rtnList, ref _rtnMsg);
                         } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
                             SyncGameHistory(_t, 0, _refFundInRID, 0, 0, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "telebetFundInFromEasyBet" && refKey != "" && _refFundInRID > 0 && _isContinue) {
                             telebetFundInFromEasyBet(_t, ref _admissionIDTo, ref _easyBetFundInRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOther" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
                             SyncGameHistory(_t, 0, _easyBetFundInRID, 0, 0, ref _rtnList, ref _rtnMsg);
                         } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOnBet" && refKey != "" && _easyBetFundInRID > 0 && _admissionIDTo > 0 && _isContinue) {
                             SyncGameHistory(_t, 0, _easyBetFundInRID, 0, 0, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 && _admissionIDTo > 0 && _isContinue) {
                             TelebetExit(_t, _admissionIDTo, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTelebetWalletCashout" && _walletTranRID > 0 && _isContinue) {
                             SetTelebetWalletCashout(_t, ref _chipRID_Wallet, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
                             string _applyKey = "{\"wAgentCodeIn\":\"" + _agentCodeIn + "\"," +
                                   "\"wCustomerRID\":" + (refKey == "" ? "-1" : refKey) + "," +
@@ -289,12 +301,13 @@ namespace RollsMary.Data.FlowTests {
                 string msg = "No insert record into RollsMary_TestFlow table for testing.";
                 __testresultlist.Add(Func.AddToTestFlowResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
-            }
+            }*/
         }
 
         [Test()]
         public void SetCustomerFundInEasyBetTest() {
-            if (__testCaseList.Any(x => x.wProcessGrp == "SetCustomerFundInEasyBet")) {
+            SetFlowTest("SetCustomerFundInEasyBet");
+            /*if (__testCaseList.Any(x => x.wProcessGrp == "SetCustomerFundInEasyBet")) {
                 List<TestFlowCaseModel> _tcl = __testCaseList.Where(w => w.wProcessGrp == "SetCustomerFundInEasyBet" && w.wStep > 0).OrderBy(s => s.wStep).ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
@@ -343,34 +356,49 @@ namespace RollsMary.Data.FlowTests {
                     try {
                         if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer" && _isContinue) {
                             NewTelebetCustomer(_t, ref refKey, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "" && _isContinue) {
                             SetCustomerLoginPw(_t, ref refKey, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "EditCustPoint" && refKey != "" && _isContinue) {
                             EditCustPoint(_t, refKey, ref _rtnList, ref _tmpValue, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetPropsChipTran" && refKey != "" && _isContinue) {
                             SetPropsChipTran_Telebet(_t, ref _propsChipTranRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _propsChipTranRID > 0 && _isContinue) {
                             SetTransferCentre(_t, refKey, 0, ref _guid, ref _transferCentreRt, ref _dummyValue, ref _dummyValue, ref _dummyValue, ref _chipTranRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetPropsChipTranUpdate" && _guid != "" && _propsChipTranRID > 0 && _chipTranRID > 0 && _isContinue) {
                             SetPropsChipTran(_t, _propsChipTranRID, _chipTranRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "ERollTranRecordInsertXML" && _guid != "" && _propsChipTranRID > 0 && _chipTranRID > 0 && _isContinue) {
                             ERollTranRecordInsertXML(_t, ref _rollGuid, ref _rtnRollTranDtlRID, ref _rtnRollTranRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetAgentFollowForMDClient" && _rtnRollTranRID > 0 && _isContinue) {
                             SetAgentFollowForMDClient(_t, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "PropsChipFundIn" && _rtnRollTranRID > 0 && _isContinue) {
                             PropsChipFundIn(_t, _propsChipTranRID, (long)_rtnRollTranRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "EasybetFundInRequest" && refKey != "" && _isContinue) {
                             EasybetFundInRequest(_t, Convert.ToInt64(refKey), ref _admissionID_Member, ref _scm_AssignRID, ref _agentCodeIn,  ref _easyBetFundInRID_Member, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "" && _isContinue) {
                             SetProcessTelebetWalletTran(_t, "", "", _easyBetFundInRID_Member, ref _tmpStr, ref _walletRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentreMember" && refKey != "" && _easyBetFundInRID_Member > 0 && _walletRID > 0 && _isContinue) {
                             SetTransferCentre(_t, refKey, 0, ref _guid_Member, ref _transferCentreRt, ref _walletRID, ref _easyBetFundInRID_Member, ref _dummyValue, ref _chipTranRID, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "TeleBetApprovalFundInComplete" && _easyBetFundInRID_Member > 0 && _isContinue) {
                             TeleBetApprovalFundInComplete(_t, _easyBetFundInRID_Member, ref _rtnList, _transferCentreRt, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _easyBetFundInRID_Member > 0 && _admissionID_Member > 0 && _isContinue) {
                             SyncGameHistory(_t, _admissionID_Member, _refFundInRID, 0, _easyBetFundInRID_Member, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _easyBetFundInRID_Member > 0 && _admissionID_Member > 0 && _isContinue) {
                             TelebetExit(_t, _admissionID_Member, ref _rtnList, ref _rtnMsg);
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
                             string _applyKey = "{\"wAgentCodeIn\":\"" + _agentCodeIn + "\"," +
                                  "\"wCustomerRID\":" + (refKey == "" ? "-1" : refKey) + "," +
@@ -413,12 +441,14 @@ namespace RollsMary.Data.FlowTests {
                 string msg = "No insert record into RollsMary_TestFlow table for testing.";
                 __testresultlist.Add(Func.AddToTestFlowResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
-            }
+            }*/
         }
 
         [Test()]
         public void SetCustomerFundInWalletEasyBetTest() {
-            if (__testCaseList.Any(x => x.wProcessGrp == "SetCustomerFundInWalletEasyBet")) {
+            SetFlowTest("SetCustomerFundInWalletEasyBet");
+
+            /*if (__testCaseList.Any(x => x.wProcessGrp == "SetCustomerFundInWalletEasyBet")) {
                 List<TestFlowCaseModel> _tcl = __testCaseList.Where(w => w.wProcessGrp == "SetCustomerFundInWalletEasyBet" && w.wStep > 0).OrderBy(s => s.wStep).ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
@@ -472,9 +502,9 @@ namespace RollsMary.Data.FlowTests {
                             SetProcessTelebetWalletTranUpdate(_t, _guid, ref _walletTranRID, ref _rtnList, ref _rtnMsg);
                         } else if (_t.wAction == "Set" && _t.wMethod == "telebetAssignPoint" && refKey != "" && _isContinue) {
                             TelebetAssignPoint(_t, Convert.ToInt64(refKey), ref _admissionID, ref _scm_AssignRID, ref _refFundInRID, ref _rtnList, ref _rtnMsg);
-                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SyncGameHistory" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
                             SyncGameHistory(_t, 0, _refFundInRID, 0, 0, ref _rtnList, ref _rtnMsg);
-                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOnBet" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SyncGameHistoryOnBet" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
                             SyncGameHistory(_t, 0, _refFundInRID, 0, 0, ref _rtnList, ref _rtnMsg);
                         } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
                             TelebetExit(_t, _admissionID, ref _rtnList, ref _rtnMsg);
@@ -520,7 +550,7 @@ namespace RollsMary.Data.FlowTests {
                 string msg = "No insert record into RollsMary_TestFlow table for testing.";
                 __testresultlist.Add(Func.AddToTestFlowResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
-            }
+            }*/
         }
 
         /* Create New Telebet Customer */
@@ -1072,6 +1102,206 @@ namespace RollsMary.Data.FlowTests {
                 pRtnMsg = pTestCase.wRtnMsg;
             }
             _pRt = _transferCentreRt;
+        }
+
+        public void SetFlowTest(string pProcessGrp) {
+            if (__testCaseList.Any(x => x.wProcessGrp == pProcessGrp)) {
+                List<TestFlowCaseModel> _tcl = __testCaseList.Where(w => w.wProcessGrp == pProcessGrp && w.wStep > 0).OrderBy(s => s.wStep).ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                string refKey = "";
+                //long _refTestRID = 0;
+                long _refFundInRID = 1;
+                long _easyBetFundInRID = 0;
+                long _dtlRtn = 0;
+                string _guid = "";
+                long _admissionID = 0;
+                long _admissionIDTo = 0;
+                decimal _requestAmt = 0;
+                decimal _curPointBal = 0;
+                string _agentCodeIn = "";
+                long _scm_AssignRID = 0;
+                //string _applyKey = "";
+                bool _isContinue = true;
+                TestSetKeyModel _setKey = new TestSetKeyModel();
+                long _walletTranRID = 0;
+                long _chipRID_Wallet = -999;
+                string _rollGuid = "";
+                long _customerRID_Chip = 0;
+                long _propsChipTranRID = 0;
+                long _chipTranRID = 0;
+                long? _rtnRollTranDtlRID = 0;
+                long? _rtnRollTranRID = 0;
+                long _admissionID_Member = 0;
+                long _easyBetFundInRID_Member = 0;
+                string _scm_AssignRID_str = "";
+                long _walletRID = 0;
+                string _guid_Member = "";
+
+                SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
+                List<SetTransferCentreResult> _transferCentreRp = new List<SetTransferCentreResult>();
+                foreach (TestFlowCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = 0;
+                    int _rtnErrorCode = 0;
+                    string _rtnErrMsg = null;
+                    bool _status = false;
+
+                    //string _sGUID = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnList = null;
+                    long _dummyValue = 0;
+                    string _tmpStr = "";
+
+                    try {
+                        if (_t.wAction == "Set" && _t.wMethod == "NewTelebetCustomer" && _isContinue) {
+                            NewTelebetCustomer(_t, ref refKey, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "EditCustPoint" && refKey != "" && _isContinue) {
+                            EditCustPoint(_t, refKey, ref _rtnList, ref _curPointBal, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetCustomerLoginPw" && refKey != "" && _isContinue) {
+                            SetCustomerLoginPw(_t, ref refKey, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetPropsChipTran" && refKey != "" && _isContinue) {
+                            SetPropsChipTran_Telebet(_t, ref _propsChipTranRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "" && pProcessGrp != "SetCustomerFundInEasyBet" && _isContinue) {
+                            SetProcessTelebetWalletTran(_t, "", "", 0, ref _agentCodeIn, ref _walletTranRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetFundInRequest" && refKey != "" && _isContinue) {
+                            TelebetFundInRequest(_t, Convert.ToInt64(refKey), ref _admissionID, ref _requestAmt, ref _agentCodeIn, ref _scm_AssignRID, ref _refFundInRID, ref _dtlRtn, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && _propsChipTranRID > 0 && _isContinue) {
+                            SetTransferCentre(_t, refKey, 0, ref _guid, ref _transferCentreRt, ref _dummyValue, ref _dummyValue, ref _dummyValue, ref _chipTranRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetPropsChipTranUpdate" && _guid != "" && _propsChipTranRID > 0 && _chipTranRID > 0 && _isContinue) {
+                            SetPropsChipTran(_t, _propsChipTranRID, _chipTranRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "ERollTranRecordInsertXML" && _guid != "" && _propsChipTranRID > 0 && _chipTranRID > 0 && _isContinue) {
+                            ERollTranRecordInsertXML(_t, ref _rollGuid, ref _rtnRollTranDtlRID, ref _rtnRollTranRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetAgentFollowForMDClient" && _rtnRollTranRID > 0 && _isContinue) {
+                            SetAgentFollowForMDClient(_t, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "PropsChipFundIn" && _rtnRollTranRID > 0 && _isContinue) {
+                            PropsChipFundIn(_t, _propsChipTranRID, (long)_rtnRollTranRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "EasybetFundInRequest" && refKey != "" && _isContinue) {
+                            EasybetFundInRequest(_t, Convert.ToInt64(refKey), ref _admissionID_Member, ref _scm_AssignRID_str, ref _agentCodeIn, ref _easyBetFundInRID_Member, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTran" && refKey != "" && pProcessGrp == "SetCustomerFundInEasyBet" && _isContinue) {
+                            SetProcessTelebetWalletTran(_t, "", "", _easyBetFundInRID_Member, ref _tmpStr, ref _walletRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentreMember" && refKey != "" && _easyBetFundInRID_Member > 0 && _walletRID > 0 && _isContinue) {
+                            SetTransferCentre(_t, refKey, 0, ref _guid_Member, ref _transferCentreRt, ref _walletRID, ref _easyBetFundInRID_Member, ref _dummyValue, ref _chipTranRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TeleBetApprovalFundInComplete" && _easyBetFundInRID_Member > 0 && _isContinue) {
+                            TeleBetApprovalFundInComplete(_t, _easyBetFundInRID_Member, ref _rtnList, _transferCentreRt, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _easyBetFundInRID_Member > 0 && _admissionID_Member > 0 && _isContinue) {
+                            SyncGameHistory(_t, _admissionID_Member, _refFundInRID, 0, _easyBetFundInRID_Member, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _easyBetFundInRID_Member > 0 && _admissionID_Member > 0 && _isContinue) {
+                            TelebetExit(_t, _admissionID_Member, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferCentre" && refKey != "" && ( _refFundInRID > 0 || _walletTranRID > 0) && _isContinue) {
+                            SetTransferCentre(_t, refKey, _dtlRtn, ref _guid, ref _transferCentreRt, ref _walletTranRID, ref _dummyValue, ref _customerRID_Chip, ref _dummyValue, ref _rtnList, ref _rtnMsg);
+                         
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessTelebetWalletTranUpdate" && _guid != "" && _walletTranRID > 0 && _isContinue) {
+                            SetProcessTelebetWalletTranUpdate(_t, _guid, ref _walletTranRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "telebetAssignPoint" && refKey != "" && _isContinue) {
+                            TelebetAssignPoint(_t, Convert.ToInt64(refKey), ref _admissionID, ref _scm_AssignRID, ref _refFundInRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TeleBetApprovalFundInComplete" && _refFundInRID > 0 && _dtlRtn > 0 && _transferCentreRt != null && _isContinue) {
+                            TeleBetApprovalFundInComplete(_t, _refFundInRID, ref _rtnList, _transferCentreRt, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistory" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && pProcessGrp == "SetCustomerFundInWallet" && _isContinue) {
+                            SyncGameHistory(_t, 0, _refFundInRID, 0, 0, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && (_t.wMethod == "SyncGameHistory" || _t.wMethod == "syncGameHistory" || _t.wMethod == "syncGameHistoryOnBet") && pProcessGrp != "SetCustomerFundInWallet" && _isContinue) {
+                            SyncGameHistory(_t, _admissionID, _refFundInRID, _requestAmt, 0, ref _rtnList, ref _rtnMsg);
+                     
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOther" && refKey != "" && _refFundInRID > 0 && _admissionID > 0 && _isContinue) {
+                            SyncGameHistory(_t, 0, _easyBetFundInRID, 0, 0, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "syncGameHistoryOnBet" && refKey != "" && _easyBetFundInRID > 0 && _admissionIDTo > 0 && _isContinue) {
+                            SyncGameHistory(_t, 0, _easyBetFundInRID, 0, 0, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "telebetFundInFromEasyBet" && refKey != "" && _refFundInRID > 0 && _isContinue) {
+                            telebetFundInFromEasyBet(_t, ref _admissionIDTo, ref _easyBetFundInRID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 && _admissionIDTo <= 0 && _isContinue) {
+                            TelebetExit(_t, _admissionID, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "TelebetExit" && _refFundInRID > 0 && _admissionIDTo > 0 && _isContinue) {
+                            TelebetExit(_t, _admissionIDTo, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTelebetWalletCashout" && _walletTranRID > 0 && _isContinue) {
+                            SetTelebetWalletCashout(_t, ref _chipRID_Wallet, ref _rtnList, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
+                            string _applyKey = "{\"wAgentCodeIn\":\"" + _agentCodeIn + "\"," +
+                                       "\"wCustomerRID\":" + (refKey == "" ? "-1" : refKey) + "," +
+                                       "\"wAdmissionID\":" + (_admissionID_Member > 0 ? _admissionID_Member.ToString():_admissionID.ToString()) + "," +
+                                       "\"wAdmissionIDAssign\":\"" + _admissionIDTo.ToString() + "\"," +
+                                       "\"wCustomerRID_Chip\":\"" + _customerRID_Chip.ToString() + "\"," +
+                                       "\"wRollGuid\":\"" + _rollGuid + "\"," +
+                                        "\"wChipRID_Wallet\":\"" + _chipRID_Wallet.ToString() + "\"," +
+                                        "\"wPropsChipTranRID\":" + _propsChipTranRID.ToString() + "," +
+                                       "\"wSCM_AssignRID\":\"" + (!string.IsNullOrEmpty(_scm_AssignRID_str) ? _scm_AssignRID_str:_scm_AssignRID.ToString()) + "\"}";
+
+                            _setKey.wAgentCodeIn = _agentCodeIn;
+                            _setKey.wCustomerRID = (refKey == "") ? -1 : Convert.ToInt64(refKey);
+                            _setKey.wAdmissionID = _admissionID_Member > 0 ? _admissionID_Member:_admissionID;   
+                            _setKey.wAdmissionIDAssign = _admissionIDTo;
+                            _setKey.wCustomerRID_Chip = _customerRID_Chip;
+                            _setKey.wRollGuid = _rollGuid;
+                            _setKey.wChipRID_Wallet = _chipRID_Wallet;
+                            _setKey.wSCM_AssignRID = _scm_AssignRID;
+                            _setKey.wPropsChipTranRID = _propsChipTranRID;
+
+                            string _testapplyKey = JsonConvert.SerializeObject(_setKey);
+
+                            DataCompare(__sGUIDForTestBatchNo, _t, _applyKey, _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
+                            Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _t.RowID, _t, __testLogConnection, ref _rtnMsg);
+
+                            if (pProcessGrp == "SetCustomerFundInWalletEasyBet" || pProcessGrp == "SetCustomerFundInWallet") {
+                                Func.RecalTelebetWalletBal_ByAgentCodeIn(__SUNERPConnection, _agentCodeIn, ref _rtnList, ref _rtnMsg);
+                            }
+                        }
+
+                        TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        _isContinue = false;
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into RollsMary_TestFlow table for testing.";
+                __testresultlist.Add(Func.AddToTestFlowResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);                
+            }
         }
 
         [OneTimeTearDown]
