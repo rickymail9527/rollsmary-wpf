@@ -1,0 +1,14 @@
+
+--RollsMary.dbo.mSysTable Data
+
+SELECT *  FROM RollsMary.dbo.mSysTable WHERE wItemCode IN
+('ACCESS_CODE',
+'SUPERPWD',
+'ALLSELECT_ROLLMODE_COMP',
+'IS_ENABLE_SCMV3',
+'PROPS_CHIP_ACCT_SCMV3',
+'PROPS_CHIP_ACCT')
+
+--RollsMary.dbo.eCompShift Data
+
+SELECT * FROM RollsMary.dbo.eCompShift WHERE wCompNo IN(30,30) AND wComplete = 0
