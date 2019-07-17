@@ -31586,4 +31586,7 @@
   <data name="typeMARKETING_ACCOUNTDATAANALYSIS_Core" xml:space="preserve">
     <value>客戶數據分析資料</value>
   </data>
+<data name="txtOtherGroup" xml:space="preserve">
+    <value>其他組</value>
+  </data>
 </root>

@@ -44765,6 +44765,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 其他組.
+        /// </summary>
+        public static string txtOtherGroup {
+            get {
+                return ResourceManager.GetString("txtOtherGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請註明 :.
         /// </summary>
         public static string txtOtherInflowDesc {
