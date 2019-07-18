@@ -1066,11 +1066,12 @@ namespace RollsMary.Queue.Infos {
                         string _SCMv3WebSite = "https://scm888.com";
                         string _SCDNv3WebSite = "https://scdn888.com";
                         string _SCPPv3WebSite = "https://scpp888.com";
-
+                        
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _upLvCustWrittenLang = "";
                         bool _isUpLvCust = false;
                         string _identityStr = "";
+                        bool _isToFollow = true;
 
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
                         List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
@@ -2519,6 +2520,10 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY:
                                 #region SMS_SCMV3_EASYBET_AGENT_DAILY
+                                string _isOnTelb = _dc.GetSysTable_ByItemCode_SMS("ON_TELB").Select(s => s.wValue).FirstOrDefault() ?? "N";//因為這個SMS既發給跟進人和跟進組，又發給戶口，但新SCM系統不会再發給SUNCITY了，所以發給跟進人部分要停了，又不好在源頭控制，只能在code停了
+                                if (_isOnTelb == "Y") {
+                                    _isToFollow = false;
+                                }
                                 SMSSCMv3EasyBetAgentDailyModel _SCMv3EasyBetAgentDaily = _dc.SCMv3_GetSMSEasyBetAgentDailyInfo(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSSCMv3EasyBetAgentDailyModel>()).FirstOrDefault();
                                 List<SMSSCMv3EasyBetAgentDaily_CustModel> _SCMv3EasyBetCust = _dc.SCMv3_GetSMSEasyBetAgentDailyCustLst(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSSCMv3EasyBetAgentDaily_CustModel>()).ToList();
                                 _SCMv3EasyBetAgentDaily.wDate = pRt.pDate;
@@ -3021,7 +3026,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
 
                             #region MD Follow SMS OP#11497
-                            if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()) || pRt.pSMSType.ToString() == SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
+                            if ((_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()) || pRt.pSMSType.ToString() == SMSTemplateType.SMS_AGENT_FOLLOW_UPD)&& _isToFollow) {
 
                                 //SMSTemplateType.SMS_ACCOUNTTYPE比較特別，因為內容跟wWrittenLang有關係，所以這裡特殊處理
                                 if (pRt.pSMSType == SMSTemplateType.SMS_ACCOUNTTYPE) {
@@ -3430,7 +3435,7 @@ namespace RollsMary.Queue.Infos {
                                     }
 
                                     //#region MD Follow SMS OP#11497
-                                    if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
+                                    if ((_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()))&&_isToFollow) {
                                         if ((_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && _agent.wAgentLevel == 3) ||
                                             (_FollowNoUpLevelLst.Contains(pRt.pSMSType.ToString()) && _IOU.wAgentCodeIn == pRt.pAgentCodeIn) ||
                                             (!_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && !_FollowNoUpLevelLst.Contains(pRt.pSMSType.ToString()))
