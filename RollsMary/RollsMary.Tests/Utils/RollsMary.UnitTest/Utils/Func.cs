@@ -895,7 +895,7 @@ namespace RollsMary.UnitTest {
                                     _testResult = "Pass";
 
                                 } else if (pRtnMsg == "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
-                                    _sMessage = "Expected Case [Fail] but--> SP return passed";
+                                    _sMessage = "CASE: " + pTestCase.wDesc + ", Expect Result is Fail but the return is Passed";
                                     _testResult = "Fail";
 
                                 } else {

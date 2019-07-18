@@ -1786,13 +1786,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     CRM_GetAgentInfoResult _result = null;
                     List<CRM_GetAgentInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.CRM_GetAgentInfo(JsonConvert.DeserializeObject<CRM_AgentRt>(_t.wInputJson), ref _rtnMsg);
-                        _rtnList = new List<CRM_GetAgentInfoResult>();
-                        if (_result == null) {
-                            _result = new CRM_GetAgentInfoResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<CRM_GetAgentInfoResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRM_GetAgentInfoResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2523,13 +2523,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     EMI_GetAvailableBalByCardNoResult _result = null;
                     List<EMI_GetAvailableBalByCardNoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.EMI_GetAvailableBalByCardNo(JsonConvert.DeserializeObject<EMI_GetAvailableBalRt>(_t.wInputJson), ref _rtnMsg);
-                        _rtnList = new List<EMI_GetAvailableBalByCardNoResult>();
-                        if (_result == null) {
-                            _result = new EMI_GetAvailableBalByCardNoResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<EMI_GetAvailableBalByCardNoResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(EMI_GetAvailableBalByCardNoResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2658,13 +2658,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     GetAgent_ByKeyResult _result = null;
                     List<GetAgent_ByKeyResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgent_ByKey(JsonConvert.DeserializeObject<GetAgent_ByKeyRt>(_t.wInputJson), ref _rtnMsg);
-                        _rtnList = new List<GetAgent_ByKeyResult>();
-                        if (_result == null) {
-                            _result = new GetAgent_ByKeyResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<GetAgent_ByKeyResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgent_ByKeyResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -5865,13 +5865,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     GetCustomer_ByRowID_WebApiResult _result = null;
                     List<GetCustomer_ByRowID_WebApiResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustomer_ByRowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                        _rtnList = new List<GetCustomer_ByRowID_WebApiResult>();
-                        if (_result == null) {
-                            _result = new GetCustomer_ByRowID_WebApiResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<GetCustomer_ByRowID_WebApiResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCustomer_ByRowID_WebApiResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -6046,13 +6046,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     GetCustomerTelebetLogResult _result = null;
                     List<GetCustomerTelebetLogResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustomerTelebetLog(rt.pSessionID);
-                        _rtnList = new List<GetCustomerTelebetLogResult>();
-                        if (_result == null) {
-                            _result = new GetCustomerTelebetLogResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<GetCustomerTelebetLogResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCustomerTelebetLogResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -11640,13 +11640,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     LIMO_GetAgentInfoResult _result = null;
                     List<LIMO_GetAgentInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.LIMO_GetAgentInfo(JsonConvert.DeserializeObject<LIMO_GetAgentRt>(_t.wInputJson), ref _rtnMsg);
-                        _rtnList = new List<LIMO_GetAgentInfoResult>();
-                        if (_result == null) {
-                            _result = new LIMO_GetAgentInfoResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<LIMO_GetAgentInfoResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(LIMO_GetAgentInfoResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12120,13 +12120,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     WS_OPDB.OPAPI_GetInvoiceInfoResult _result = null;
                     List<WS_OPDB.OPAPI_GetInvoiceInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.OPAPI_GetInvoiceInfo(JsonConvert.DeserializeObject<WS_OPDB.OPAPI_GetInvoiceInfoRt>(_t.wInputJson), ref _rtnMsg);
-                        _rtnList = new List<WS_OPDB.OPAPI_GetInvoiceInfoResult>();
-                        if (_result == null) {
-                            _result = new WS_OPDB.OPAPI_GetInvoiceInfoResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<WS_OPDB.OPAPI_GetInvoiceInfoResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(WS_OPDB.OPAPI_GetInvoiceInfoResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12261,15 +12261,16 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     ApiUOResult _result = null;
                     List<ApiUOResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.Process_AgentEatValue(rt.pCardNo, rt.pYearMonth);
                             }
-                        _rtnList = new List<ApiUOResult>();
-                        if (_result == null) {
-                            _result = new ApiUOResult();
+
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<ApiUOResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(ApiUOResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12313,13 +12314,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     ApiUOResult _result = null;
                     List<ApiUOResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.Process_GetXiaoFeiByCardNo(rt.pCardNo, rt.pYearMonth);
-                        _rtnList = new List<ApiUOResult>();
-                        if (_result == null) {
-                            _result = new ApiUOResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<ApiUOResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(ApiUOResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12366,15 +12367,16 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     ApiUOResult _result = null;
                     List<ApiUOResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.Process_AgentCardOperate(rt.pAgentCode, rt.pCardNo, pCardType, pMethod, pReceived);
                             }
-                        _rtnList = new List<ApiUOResult>();
-                        if (_result == null) {
-                            _result = new ApiUOResult();
+
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<ApiUOResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(ApiUOResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12418,13 +12420,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     ApiUOResult _result = null;
                     List<ApiUOResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.Process_GetYongValue(rt.pCardNo, rt.pYearMonth);
-                        _rtnList = new List<ApiUOResult>();
-                        if (_result == null) {
-                            _result = new ApiUOResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<ApiUOResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(ApiUOResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12468,13 +12470,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     ApiUOResult _result = null;
                     List<ApiUOResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.Process_KeyCodeCheck(rt.pCardNo);
-                        _rtnList = new List<ApiUOResult>();
-                        if (_result == null) {
-                            _result = new ApiUOResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<ApiUOResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(ApiUOResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12520,15 +12522,16 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     ApiUOResult _result = null;
                     List<ApiUOResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.Process_PrepaidContactUpdate(rt.pCardNo, pAreaCode, pMobilePhone);
                             }
-                        _rtnList = new List<ApiUOResult>();
-                        if (_result == null) {
-                            _result = new ApiUOResult();
+
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<ApiUOResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(ApiUOResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12749,13 +12752,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     GetAgentByCodeInResult _result = null;
                     List<GetAgentByCodeInResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.SUN_GetAgentByCodeIn(rt.pAgentCodeIn, ref _rtnMsg);
-                        _rtnList = new List<GetAgentByCodeInResult>();
-                        if (_result == null) {
-                            _result = new GetAgentByCodeInResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<GetAgentByCodeInResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentByCodeInResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -13058,13 +13061,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     SUN_GetAgentInfoResult _result = null;
                     List<SUN_GetAgentInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.SUN_GetAgentInfo(rt.pAgentCodeIn, ref _rtnMsg);
-                        _rtnList = new List<SUN_GetAgentInfoResult>();
-                        if (_result == null) {
-                            _result = new SUN_GetAgentInfoResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<SUN_GetAgentInfoResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUN_GetAgentInfoResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -13237,13 +13240,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     SUN_GetAgentInterestCalcResult _result = null;
                     List<SUN_GetAgentInterestCalcResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.SUN_GetAgentInterestCalc(JsonConvert.DeserializeObject<SUN_AgentInterestCalcRt>(_t.wInputJson), ref _rtnMsg);
-                        _rtnList = new List<SUN_GetAgentInterestCalcResult>();
-                        if (_result == null) {
-                            _result = new SUN_GetAgentInterestCalcResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<SUN_GetAgentInterestCalcResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUN_GetAgentInterestCalcResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -13588,13 +13591,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     SUN_GetAgentPhotoByAgentCodeInWithTypeResult _result = null;
                     List<SUN_GetAgentPhotoByAgentCodeInWithTypeResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.SUN_GetAgentPhotoByAgentCodeInWithType(rt.pAgentCodeIn, rt.pType, ref _rtnMsg);
-                        _rtnList = new List<SUN_GetAgentPhotoByAgentCodeInWithTypeResult>();
-                        if (_result == null) {
-                            _result = new SUN_GetAgentPhotoByAgentCodeInWithTypeResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<SUN_GetAgentPhotoByAgentCodeInWithTypeResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUN_GetAgentPhotoByAgentCodeInWithTypeResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -15490,13 +15493,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     List<TG_GetRequestIDRemainTimeResult> _rtnList = null;
                     int? pCode = -1;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.TG_GetRequestIDRemainTime(JsonConvert.DeserializeObject<TG_GetRequestIDRemainTimeRt>(_t.wInputJson), ref pCode, ref _rtnMsg);
-                        _rtnList = new List<TG_GetRequestIDRemainTimeResult>();
-                        if (_result == null) {
-                            _result = new TG_GetRequestIDRemainTimeResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<TG_GetRequestIDRemainTimeResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(TG_GetRequestIDRemainTimeResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -15626,13 +15629,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     GetAgentByCodeInResult _result = null;
                     List<GetAgentByCodeInResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.UO_GetAgentByCodeIn(rt.pAgentCodeIn, ref _rtnMsg);
-                        _rtnList = new List<GetAgentByCodeInResult>();
-                        if (_result == null) {
-                            _result = new GetAgentByCodeInResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<GetAgentByCodeInResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentByCodeInResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -15805,13 +15808,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     UO_GetAgentInfoResult _result = null;
                     List<UO_GetAgentInfoResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.UO_GetAgentInfo(rt.pAgentCodeIn, ref _rtnMsg);
-                        _rtnList = new List<UO_GetAgentInfoResult>();
-                        if (_result == null) {
-                            _result = new UO_GetAgentInfoResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<UO_GetAgentInfoResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(UO_GetAgentInfoResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -15984,13 +15987,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     UO_GetAgentInterestCalcResult _result = null;
                     List<UO_GetAgentInterestCalcResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.UO_GetAgentInterestCalc(JsonConvert.DeserializeObject<UO_AgentInterestCalcRt>(_t.wInputJson), ref _rtnMsg);
-                        _rtnList = new List<UO_GetAgentInterestCalcResult>();
-                        if (_result == null) {
-                            _result = new UO_GetAgentInterestCalcResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<UO_GetAgentInterestCalcResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(UO_GetAgentInterestCalcResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -16206,13 +16209,13 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     UO_GetAgentPhotoByAgentCodeInWithTypeResult _result = null;
                     List<UO_GetAgentPhotoByAgentCodeInWithTypeResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.UO_GetAgentPhotoByAgentCodeInWithType(rt.pAgentCodeIn, rt.pType, ref _rtnMsg);
-                        _rtnList = new List<UO_GetAgentPhotoByAgentCodeInWithTypeResult>();
-                        if (_result == null) {
-                            _result = new UO_GetAgentPhotoByAgentCodeInWithTypeResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<UO_GetAgentPhotoByAgentCodeInWithTypeResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(UO_GetAgentPhotoByAgentCodeInWithTypeResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -17633,15 +17636,15 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     UpdateTelbCustCreditResult _result = null;
                     List<UpdateTelbCustCreditResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.UpdateTelbCustCredit(JsonConvert.DeserializeObject<UpdateTelbCustCreditRt>(_t.wInputJson), ref _rtnMsg);
                             }
-                        _rtnList = new List<UpdateTelbCustCreditResult>();
-                        if (_result == null) {
-                            _result = new UpdateTelbCustCreditResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<UpdateTelbCustCreditResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(UpdateTelbCustCreditResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

@@ -326,11 +326,10 @@ namespace RollsMary.Data.Infos.Poker.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerInsuranceTranDtl(JsonConvert.DeserializeObject<GetPokerInsuranceTranDtlRt>(_t.wInputJson), ref _rtnMsg);
-                            _rtnList = new List<GetPokerInsuranceTranDtlResult>();
-                            if (_result == null) {
-                                _result = new GetPokerInsuranceTranDtlResult();
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<GetPokerInsuranceTranDtlResult>();
+                                _rtnList.Add(_result);
                             }
-                            _rtnList.Add(_result);
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerInsuranceTranDtlResult), __testresultlist);
@@ -377,7 +376,7 @@ namespace RollsMary.Data.Infos.Poker.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerInsuranceTran_ByInsTranRID(JsonConvert.DeserializeObject<GetPokerInsuranceTran_ByInsTranRIDRt>(_t.wInputJson), ref _rtnMsg);
-                            if (_result != null) {
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                 _rtnList = new List<GetPokerInsuranceTran_ByInsTranRIDResult>();
                                 _rtnList.Add(_result);
                             }
