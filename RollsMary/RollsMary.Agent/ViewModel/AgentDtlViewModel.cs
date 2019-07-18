@@ -431,12 +431,18 @@ namespace RollsMary.Agent.ViewModel {
                 __IsAuthNeeded = true;
             if (__SCSMSData.Count != UcTelVM.SCSMSData.Count)
                 __IsAuthNeeded = true;
-            if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
-                __IsAuthNeeded = true;
-            if (__SMSEXPData.Count != UcTelVM.SMSEXPData.Count)
-                __IsAuthNeeded = true;
-            if (__SMSInputDataList.Count != UcTelInputVM.InputDataList.Count)
-                __IsAuthNeeded = true;
+            if (__SMSCRMData != null && UcTelVM.SMSCRMData != null) {
+                if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
+                    __IsAuthNeeded = true;
+            }
+            if (__SMSEXPData != null && UcTelVM.SMSEXPData != null) {
+                if (__SMSEXPData.Count != UcTelVM.SMSEXPData.Count)
+                    __IsAuthNeeded = true;
+            }
+            if (__SMSInputDataList != null && UcTelInputVM.InputDataList != null) {
+                if (__SMSInputDataList.Count != UcTelInputVM.InputDataList.Count)
+                    __IsAuthNeeded = true;
+            }
 
             if (!__IsAuthNeeded) {
                 for (int i = 0; i < __TelData.Count; i++) {
@@ -5484,7 +5490,7 @@ namespace RollsMary.Agent.ViewModel {
             } else if (pFunctionCd == ViewModelCode.IVR) {
                 if (pActionType == "CLICK_RESET") {
                     bool rtnResult = false;
-                    
+
                     if (SysInfo.IsTelB) {
                         rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
                             IVRType = IVRType.RESET_PWD,
@@ -5504,7 +5510,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         });
                     }
-     
+
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);
                 } else if (pActionType == "CLICK_FIRST_SET") {
@@ -5526,7 +5532,7 @@ namespace RollsMary.Agent.ViewModel {
                             pUpdBy = base.UpdateUserRid ?? 0
                         });
                     }
-         
+
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);
                 }
