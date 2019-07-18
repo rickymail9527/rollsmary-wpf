@@ -91,7 +91,7 @@
             this.label3 = new DataDynamics.ActiveReports.Label();
             this.txtAgentCode = new DataDynamics.ActiveReports.TextBox();
             this.label20 = new DataDynamics.ActiveReports.Label();
-            this.label1 = new DataDynamics.ActiveReports.Label();
+            this.label1SunCity = new DataDynamics.ActiveReports.Label();
             this.label11 = new DataDynamics.ActiveReports.Label();
             this.txtUpAgentCode = new DataDynamics.ActiveReports.TextBox();
             this.label2 = new DataDynamics.ActiveReports.Label();
@@ -183,6 +183,8 @@
             this.txtQ2_Transportation = new DataDynamics.ActiveReports.TextBox();
             this.textBox4 = new DataDynamics.ActiveReports.TextBox();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
+            this.labelUniGrpTerms = new DataDynamics.ActiveReports.Label();
+            this.label1UniGp = new DataDynamics.ActiveReports.Label();
             ((System.ComponentModel.ISupportInitialize)(this.txtAuthIdentity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label77)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAuOtherData)).BeginInit();
@@ -247,7 +249,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAgentCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label20)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label1SunCity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label11)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtUpAgentCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label2)).BeginInit();
@@ -336,6 +338,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtComp2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtQ2_Transportation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.labelUniGrpTerms)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label1UniGp)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -1157,10 +1161,10 @@
             // reportHeader1
             // 
             this.reportHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
+            this.label1UniGp,
             this.label3,
             this.txtAgentCode,
             this.label20,
-            this.label1,
             this.label11,
             this.txtUpAgentCode,
             this.label2,
@@ -1231,7 +1235,8 @@
             this.txtTelSMS_Exp,
             this.label80,
             this.label81,
-            this.picture1});
+            this.picture1,
+            this.label1SunCity});
             this.reportHeader1.Height = 7.316669F;
             this.reportHeader1.Name = "reportHeader1";
             this.reportHeader1.Format += new System.EventHandler(this.reportHeader_Format);
@@ -1269,16 +1274,16 @@
             this.label20.Top = 1.474F;
             this.label20.Width = 1.644998F;
             // 
-            // label1
+            // label1SunCity
             // 
-            this.label1.Height = 0.6269999F;
-            this.label1.HyperLink = null;
-            this.label1.Left = 0F;
-            this.label1.Name = "label1";
-            this.label1.Style = "font-family: PMingLiU; font-size: 16pt; font-weight: bold; text-align: center";
-            this.label1.Text = "太陽城貴賓會申請表\r\nSun City VIP Club Account Application Form";
-            this.label1.Top = 0.301F;
-            this.label1.Width = 7.125F;
+            this.label1SunCity.Height = 0.6269999F;
+            this.label1SunCity.HyperLink = null;
+            this.label1SunCity.Left = 0F;
+            this.label1SunCity.Name = "label1SunCity";
+            this.label1SunCity.Style = "font-family: PMingLiU; font-size: 16pt; font-weight: bold; text-align: center";
+            this.label1SunCity.Text = "太陽城貴賓會申請表\r\nSun City VIP Club Account Application Form";
+            this.label1SunCity.Top = 0.301F;
+            this.label1SunCity.Width = 7.125F;
             // 
             // label11
             // 
@@ -2070,8 +2075,9 @@
             this.txtCreateDate2,
             this.txtComp2,
             this.txtQ2_Transportation,
-            this.textBox4});
-            this.groupHeader1.Height = 10.32525F;
+            this.textBox4,
+            this.labelUniGrpTerms});
+            this.groupHeader1.Height = 18.1045F;
             this.groupHeader1.KeepTogether = true;
             this.groupHeader1.Name = "groupHeader1";
             // 
@@ -2093,13 +2099,13 @@
             this.label85.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label85.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label85.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Height = 0.907F;
+            this.label85.Height = 1.261F;
             this.label85.HyperLink = null;
-            this.label85.Left = 0F;
+            this.label85.Left = 0.006F;
             this.label85.Name = "label85";
             this.label85.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label85.Text = "";
-            this.label85.Top = 9.366F;
+            this.label85.Top = 9.751F;
             this.label85.Width = 3.6F;
             // 
             // label53
@@ -2124,7 +2130,7 @@
             this.label84.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label84.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label84.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label84.Height = 0.2F;
+            this.label84.Height = 0.2810003F;
             this.label84.HyperLink = null;
             this.label84.Left = 0F;
             this.label84.Name = "label84";
@@ -2132,7 +2138,7 @@
             this.label84.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; font-weight: bo" +
     "ld; text-align: left; vertical-align: middle";
             this.label84.Text = "申請人簽署式樣 Signature Sample";
-            this.label84.Top = 9.166F;
+            this.label84.Top = 9.522F;
             this.label84.Width = 3.6F;
             // 
             // label52
@@ -2158,7 +2164,7 @@
             this.label54.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label54.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label54.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label54.Height = 0.2F;
+            this.label54.Height = 0.2810003F;
             this.label54.HyperLink = null;
             this.label54.Left = 3.6F;
             this.label54.Name = "label54";
@@ -2166,7 +2172,7 @@
             this.label54.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; font-weight: bo" +
     "ld; text-align: left; vertical-align: middle";
             this.label54.Text = "經手人/見證人 Handled by/ Witnessed by";
-            this.label54.Top = 9.166F;
+            this.label54.Top = 9.522F;
             this.label54.Width = 3.525F;
             // 
             // label60
@@ -2175,57 +2181,57 @@
             this.label60.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label60.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label60.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label60.Height = 0.9070008F;
+            this.label60.Height = 1.209001F;
             this.label60.HyperLink = null;
-            this.label60.Left = 3.6F;
+            this.label60.Left = 3.606F;
             this.label60.Name = "label60";
             this.label60.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label60.Text = "";
-            this.label60.Top = 9.366F;
+            this.label60.Top = 9.803F;
             this.label60.Width = 3.525F;
             // 
             // label90
             // 
             this.label90.Height = 0.2F;
             this.label90.HyperLink = null;
-            this.label90.Left = 3.696F;
+            this.label90.Left = 3.707F;
             this.label90.Name = "label90";
             this.label90.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label90.Text = "姓名Name:   ";
-            this.label90.Top = 9.429F;
+            this.label90.Top = 9.959001F;
             this.label90.Width = 1.5F;
             // 
             // label91
             // 
             this.label91.Height = 0.2F;
             this.label91.HyperLink = null;
-            this.label91.Left = 3.696F;
+            this.label91.Left = 3.707F;
             this.label91.Name = "label91";
             this.label91.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label91.Text = "員工號碼Staff Number:";
-            this.label91.Top = 9.629001F;
+            this.label91.Top = 10.159F;
             this.label91.Width = 1.5F;
             // 
             // label92
             // 
             this.label92.Height = 0.2F;
             this.label92.HyperLink = null;
-            this.label92.Left = 3.696F;
+            this.label92.Left = 3.707F;
             this.label92.Name = "label92";
             this.label92.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label92.Text = "日期及時間Date & Time:";
-            this.label92.Top = 9.829F;
+            this.label92.Top = 10.359F;
             this.label92.Width = 1.5F;
             // 
             // label93
             // 
             this.label93.Height = 0.2F;
             this.label93.HyperLink = null;
-            this.label93.Left = 3.696F;
+            this.label93.Left = 3.707F;
             this.label93.Name = "label93";
             this.label93.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label93.Text = "地點Location: ";
-            this.label93.Top = 10.029F;
+            this.label93.Top = 10.559F;
             this.label93.Width = 1.5F;
             // 
             // txtApprovedByName
@@ -2236,40 +2242,40 @@
             this.txtApprovedByName.Name = "txtApprovedByName";
             this.txtApprovedByName.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
             this.txtApprovedByName.Text = null;
-            this.txtApprovedByName.Top = 9.429F;
+            this.txtApprovedByName.Top = 9.959001F;
             this.txtApprovedByName.Width = 1.75F;
             // 
             // txtApprovedByID
             // 
             this.txtApprovedByID.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtApprovedByID.Height = 0.2F;
-            this.txtApprovedByID.Left = 5.207F;
+            this.txtApprovedByID.Left = 5.218F;
             this.txtApprovedByID.Name = "txtApprovedByID";
             this.txtApprovedByID.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
             this.txtApprovedByID.Text = null;
-            this.txtApprovedByID.Top = 9.629001F;
+            this.txtApprovedByID.Top = 10.159F;
             this.txtApprovedByID.Width = 1.75F;
             // 
             // txtCreateDate2
             // 
             this.txtCreateDate2.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtCreateDate2.Height = 0.2F;
-            this.txtCreateDate2.Left = 5.207F;
+            this.txtCreateDate2.Left = 5.218F;
             this.txtCreateDate2.Name = "txtCreateDate2";
             this.txtCreateDate2.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
             this.txtCreateDate2.Text = null;
-            this.txtCreateDate2.Top = 9.829F;
+            this.txtCreateDate2.Top = 10.359F;
             this.txtCreateDate2.Width = 1.75F;
             // 
             // txtComp2
             // 
             this.txtComp2.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtComp2.Height = 0.2F;
-            this.txtComp2.Left = 5.207F;
+            this.txtComp2.Left = 5.218F;
             this.txtComp2.Name = "txtComp2";
             this.txtComp2.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
             this.txtComp2.Text = null;
-            this.txtComp2.Top = 10.029F;
+            this.txtComp2.Top = 10.559F;
             this.txtComp2.Width = 1.75F;
             // 
             // txtQ2_Transportation
@@ -2309,11 +2315,38 @@
             this.groupFooter1.Height = 0F;
             this.groupFooter1.Name = "groupFooter1";
             // 
+            // labelUniGrpTerms
+            // 
+            this.labelUniGrpTerms.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.labelUniGrpTerms.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.labelUniGrpTerms.Height = 9.222F;
+            this.labelUniGrpTerms.HyperLink = null;
+            this.labelUniGrpTerms.Left = 0F;
+            this.labelUniGrpTerms.LineSpacing = 0.5F;
+            this.labelUniGrpTerms.Name = "labelUniGrpTerms";
+            this.labelUniGrpTerms.Padding = new DataDynamics.ActiveReports.PaddingEx(5, 5, 0, 0);
+            this.labelUniGrpTerms.Style = "font-family: PMingLiU; font-size: 6pt; font-weight: normal; text-align: left; ver" +
+    "tical-align: top; ddo-char-set: 136";
+            this.labelUniGrpTerms.Text = resources.GetString("labelUniGrpTerms.Text");
+            this.labelUniGrpTerms.Top = 0.3F;
+            this.labelUniGrpTerms.Width = 7.125F;
+            // 
+            // label1UniGp
+            // 
+            this.label1UniGp.Height = 0.6269999F;
+            this.label1UniGp.HyperLink = null;
+            this.label1UniGp.Left = 0F;
+            this.label1UniGp.Name = "label1UniGp";
+            this.label1UniGp.Style = "font-family: PMingLiU; font-size: 16pt; font-weight: bold; text-align: center";
+            this.label1UniGp.Text = "Universal Group貴賓會申請表\rUniversal Group VIP Club Account Application Form";
+            this.label1UniGp.Top = 0.301F;
+            this.label1UniGp.Width = 7.125F;
+            // 
             // AtRptAccAppForm
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 7.132002F;
+            this.PrintWidth = 8.321F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -2391,7 +2424,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAgentCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label20)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label1SunCity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label11)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtUpAgentCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label2)).EndInit();
@@ -2480,6 +2513,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtComp2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtQ2_Transportation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.labelUniGrpTerms)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label1UniGp)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -2528,7 +2563,7 @@
         private DataDynamics.ActiveReports.Label label3;
         private DataDynamics.ActiveReports.TextBox txtAgentCode;
         private DataDynamics.ActiveReports.Label label20;
-        private DataDynamics.ActiveReports.Label label1;
+        private DataDynamics.ActiveReports.Label label1SunCity;
         private DataDynamics.ActiveReports.Label label11;
         private DataDynamics.ActiveReports.TextBox txtUpAgentCode;
         private DataDynamics.ActiveReports.Label label2;
@@ -2641,5 +2676,7 @@
         private DataDynamics.ActiveReports.Picture picture1;
         private DataDynamics.ActiveReports.TextBox txtQ2_Transportation;
         private DataDynamics.ActiveReports.TextBox textBox4;
+        private DataDynamics.ActiveReports.Label labelUniGrpTerms;
+        private DataDynamics.ActiveReports.Label label1UniGp;
     }
 }
