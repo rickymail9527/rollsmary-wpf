@@ -42,6 +42,8 @@ namespace RollsMary.Base.ViewModel {
         public bool __PageIsV2 = false;
         private List<GetAgentLock_ByRowIDResult> __AgentLockData;
 
+        public bool BaseIsTelB { get { return SysInfo.IsTelB; } } 
+
         public bool __storeOut_Limit_Check = false; //Checking for Store Out Limit - false popup auth | true Pass
 
         private string[] _NicknameViolateLst = { "小姐", "少姐", "先生" };
