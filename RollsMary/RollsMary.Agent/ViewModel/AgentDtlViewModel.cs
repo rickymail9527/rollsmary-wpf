@@ -3277,6 +3277,8 @@ namespace RollsMary.Agent.ViewModel {
                 UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
                 UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
                 UcTelVM.SCSMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_SC"));
+                UcTelVM.SMSCRMData = new List<object>();
+                UcTelVM.SMSEXPData = new List<object>();
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
                     __SMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_UO", wStatus = result.wStatus });
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.AppData)
