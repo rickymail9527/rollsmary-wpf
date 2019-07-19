@@ -1,0 +1,1 @@
+delete mFunction where wfunctionCd = 'BONUSPOINTSAPPROVE' and wParentCd = 'SETTLEMENT' and wActionType = 'INSERT'
