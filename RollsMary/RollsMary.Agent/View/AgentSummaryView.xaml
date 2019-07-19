@@ -19,6 +19,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
             <converter:LocationCodeToTitleConverter x:Key="LocationCodeToTitleConverter" />
             <converter:StatusListToStrConverter x:Key="StatusListToStrConverter" />
             <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
@@ -4899,7 +4901,7 @@
                         </Border>
 
                         <StackPanel Visibility="{Binding IsShowCreditStatus_V2Dtl, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                 <b:ListBoxEx
                                     DisplayMemberPath="Title"
                                     ItemContainerStyle="{StaticResource ListBoxItemStyle_CC}"
@@ -4950,7 +4952,7 @@
                                     SelectedValue="{Binding SelectedCurrency}"
                                     SelectedValuePath="Key"
                                     Style="{StaticResource ListBoxStyle}" />
-                                <Border Cursor="Hand">
+                                <Border Cursor="Hand" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                     <TextBlock
                                         Margin="2,0,0,0"
                                         Cursor="Hand"
@@ -5246,7 +5248,8 @@
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wOutstanding_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wOutstanding_CH"
-                                        Header="{x:Static lang:Lang.txtOutstanding_CH}">
+                                        Header="{x:Static lang:Lang.txtOutstanding_CH}"
+                                        Visible="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}, Converter={StaticResource InverseBoolConverter}}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock FontSize="16" Text="{Binding RowData.Row.wOutstanding_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
@@ -5257,7 +5260,8 @@
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_Y"
-                                        Header="{x:Static lang:Lang.txtOutstanding_Y}">
+                                        Header="{x:Static lang:Lang.txtOutstanding_Y}"
+                                        Visible="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}, Converter={StaticResource InverseBoolConverter}}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock
@@ -5271,7 +5275,8 @@
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_F"
-                                        Header="{x:Static lang:Lang.txtOutstanding_F}">
+                                        Header="{x:Static lang:Lang.txtOutstanding_F}"
+                                        Visible="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}, Converter={StaticResource InverseBoolConverter}}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock

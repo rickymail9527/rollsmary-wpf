@@ -3536,42 +3536,44 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void SetSlipMulti() {
-            DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
-            List<GetRollTranDtlByTranNoResult> RollDtlLst = RollingTranDtlData.ToList();
-            string richTextData = "";
-            richTextData += LoginInfo.wLineGrpCompCName + "\r\n";
-            richTextData += Lang.wAgent + ": " + RollingTranDtlData.FirstOrDefault().wAgentCode + RollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
-            richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
-            richTextData += RollingTranDtlData.FirstOrDefault().wChipCode + "/" + RollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
-            richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
+            if (RollingTranDtlData != null ) {
+                            
+                DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
+                List<GetRollTranDtlByTranNoResult> RollDtlLst = RollingTranDtlData.ToList();
+                string richTextData = "";
+                richTextData += LoginInfo.wLineGrpCompCName + "\r\n";
+                richTextData += Lang.wAgent + ": " + RollingTranDtlData.FirstOrDefault().wAgentCode + RollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+                richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
+                richTextData += RollingTranDtlData.FirstOrDefault().wChipCode + "/" + RollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
+                richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
 
-            foreach (GetRollTranDtlByTranNoResult rollDtlData in RollingTranDtlData) {
-                richTextData += rollDtlData.wSeqNo.ToString("000") + "     " +
-                    ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
-                    ShowNumberInString(rollDtlData.wRolling) +
-                    ShowNumberInString(rollDtlData.wRollTranRolling ?? 0) +
-                    ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
-                if (!string.IsNullOrEmpty(rollDtlData.wRemark)) {
-                    richTextData += Lang.wRemark + ": " + rollDtlData.wRemark + "\r\n";
+                foreach (GetRollTranDtlByTranNoResult rollDtlData in RollingTranDtlData) {
+                    richTextData += rollDtlData.wSeqNo.ToString("000") + "     " +
+                        ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
+                        ShowNumberInString(rollDtlData.wRolling) +
+                        ShowNumberInString(rollDtlData.wRollTranRolling ?? 0) +
+                        ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
+                    if (!string.IsNullOrEmpty(rollDtlData.wRemark)) {
+                        richTextData += Lang.wRemark + ": " + rollDtlData.wRemark + "\r\n";
+                    }
                 }
-            }
-            rtbPrintContenttxt = richTextData;
+                rtbPrintContenttxt = richTextData;
 
 
 
-            //if (PrintQRCode) {
+                //if (PrintQRCode) {
 
-            //    var _str = selectedRollTran.wAgentCode + "|" + selectedRollTran.wCardCode + "|" + selectedRollTran.wCName;
-            //    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-            //    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-            //    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
-            //    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+                //    var _str = selectedRollTran.wAgentCode + "|" + selectedRollTran.wCardCode + "|" + selectedRollTran.wCName;
+                //    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                //    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                //    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                //    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-            //    BasePrintSlipWithQRCode(rtbPrintContenttxt, _qrCode, RollingTranDtlData.FirstOrDefault().wAgentCode + " " + RollingTranDtlData.FirstOrDefault().wCardCode, LoginInfo.wPrinterRolling);
-            //} else {
-            BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
-            //}
-
+                //    BasePrintSlipWithQRCode(rtbPrintContenttxt, _qrCode, RollingTranDtlData.FirstOrDefault().wAgentCode + " " + RollingTranDtlData.FirstOrDefault().wCardCode, LoginInfo.wPrinterRolling);
+                //} else {
+                BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
+                //}
+             }
         }
 
 
