@@ -32,6 +32,10 @@ namespace RollsMary.Data.Infos.Report {
         protected bool __isMacauTime = true;
         protected string __currDirectory;
         protected ExcelFile __excel;
+        /// <summary>
+        /// 2019-07-19 14:23:04 用於Check是否是SCM的DB, SCM的DB時, 有些Report不用顯示某些內容
+        /// </summary>
+        protected bool __IsTelB = false;
         ////protected List<GetRptLangResult> __langList = new List<GetRptLangResult>();
 
         // Properties
@@ -178,6 +182,13 @@ namespace RollsMary.Data.Infos.Report {
                 //__compGroupName += _info.GetMSysTableByItemCode("COMPANY_GROUP").FirstOrDefault().wValue;
                 __compGroupName += _info.GetSysValueByItemCode("COMPANY_GROUP");
                 __compGroupEName = _info.GetSysValueByItemCode("COMPANY_GROUP_ENG");
+
+                //2019-07-19 14:23:04用於Check是否是SCM的DB, SCM的DB時, 有些Report不用顯示某些內容
+                __IsTelB = false;
+                var _OnTelb = _info.GetRptSysTableFirst("ON_TELB");
+                if (_OnTelb != null && _OnTelb.wCompNo == 0 && _OnTelb.wType == "SYS" && !string.IsNullOrEmpty(_OnTelb.wValue)) {
+                    __IsTelB = _OnTelb.wValue == "Y";
+                }
             } catch (Exception ex) {
                 AcsUtils.WriteEvtLog(ex.Message, ex);
                 throw new Exception(ex.Message);
