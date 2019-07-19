@@ -58,21 +58,26 @@ namespace RollsMary.Share.Global.OptionLst.Financial {
                 ColorEnd = new SolidColorBrush(Color.FromArgb(255, 103, 0, 0))
             });
 
-            __lst.Add(new Option() {
-                Key = "IOUSTORE",
-                Title = Lang.global_txtIOUStore,
-                //Icon = @"/RollsMary.Share;Component/Resources/Images/icoHold.png",
-                Color = new SolidColorBrush(Color.FromArgb(237, 220, 64, 1)),
-                ColorEnd = new SolidColorBrush(Color.FromArgb(237, 210, 64, 1))
-            });
 
-            __lst.Add(new Option() {
-                Key = "GROUPM",
-                Title = Lang.global_txtGROUPM,
-                //Icon = @"/RollsMary.Share;Component/Resources/Images/icoHold.png",
-                Color = new SolidColorBrush(Color.FromArgb(255, 185, 66, 244)),
-                ColorEnd = new SolidColorBrush(Color.FromArgb(255, 185, 66, 244))
-            });
+            if (!SysInfo.IsTelB) {
+
+                __lst.Add(new Option() {
+                    Key = "IOUSTORE",
+                    Title = Lang.global_txtIOUStore,
+                    //Icon = @"/RollsMary.Share;Component/Resources/Images/icoHold.png",
+                    Color = new SolidColorBrush(Color.FromArgb(237, 220, 64, 1)),
+                    ColorEnd = new SolidColorBrush(Color.FromArgb(237, 210, 64, 1))
+                });
+
+                __lst.Add(new Option() {
+                    Key = "GROUPM",
+                    Title = Lang.global_txtGROUPM,
+                    //Icon = @"/RollsMary.Share;Component/Resources/Images/icoHold.png",
+                    Color = new SolidColorBrush(Color.FromArgb(255, 185, 66, 244)),
+                    ColorEnd = new SolidColorBrush(Color.FromArgb(255, 185, 66, 244))
+                });
+
+            }
         }
 
         public static List<Option> Options {

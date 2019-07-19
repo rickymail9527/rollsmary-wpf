@@ -1356,6 +1356,13 @@ namespace RollsMary.Share {
 
         public static ResourceManager GetResourceManager() {
             if (__manager != null) return __manager;
+
+            if (SysInfo.IsTelB) {
+                string _appLang = "af-ZA";
+                Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
+                Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+            }
+
             __manager = new ResourceManager(typeof(Resources.Lang)) { IgnoreCase = true };
             return __manager;
         }
