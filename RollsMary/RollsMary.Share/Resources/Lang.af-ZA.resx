@@ -2974,7 +2974,7 @@
     <value>儲存</value>
   </data>
   <data name="global_txtSCMTelB" xml:space="preserve">
-    <value>SCM電投</value>
+    <value>Univ電投</value>
   </data>
   <data name="global_txtSearchAgent" xml:space="preserve">
     <value>搜尋戶口</value>
@@ -11699,7 +11699,7 @@
     <value>交易成功</value>
   </data>
   <data name="txtTelbV2" xml:space="preserve">
-    <value>好E投</value>
+    <value>簡易投</value>
   </data>
   <data name="txtTelbWebPassword" xml:space="preserve">
     <value>電投管理網密碼</value>
