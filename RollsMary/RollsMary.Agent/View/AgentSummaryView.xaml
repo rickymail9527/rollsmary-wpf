@@ -25,6 +25,7 @@
             <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <converter:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl1" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
             <uc:UcBusyCtrl x:Key="BusyCtrl3" />
@@ -2685,8 +2686,8 @@
                                     <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=SelectedCustItemData.wIDNo}" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Command="{Binding EditCustomerCommand}" Style="{StaticResource ButtonStyle_ListView_Save}" />
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCustomerRemark}" />
+                                    <!--  <Button Command="{Binding EditCustomerCommand}" Style="{StaticResource ButtonStyle_ListView_Save}" /> -->
+                                    <!--  <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCustomerRemark}" /> -->
                                     <ScrollViewer
                                         Width="150"
                                         MaxHeight="50"
@@ -5473,7 +5474,8 @@
                                     ItemsSource="{x:Static opt:AgentCreditControlTypeLst.Options}"
                                     SelectedValue="{Binding CreditControlStatusItem}"
                                     SelectedValuePath="Key"
-                                    Style="{StaticResource ListBoxStyle}" />
+                                    Style="{StaticResource ListBoxStyle}"
+                                    Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                             </StackPanel>
                             <b:ListViewEx
                                 x:Name="lvAgentSummary_ALLIOUTrace"

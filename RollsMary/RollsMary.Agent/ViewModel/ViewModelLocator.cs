@@ -31,6 +31,7 @@ namespace RollsMary.Agent.ViewModel {
                 //will change to design service
                 SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
                 SimpleIoc.Default.Register<AgentDtlViewModel>();
+                SimpleIoc.Default.Register<AgentDtlV2ViewModel>();
                 SimpleIoc.Default.Register<AgentExtViewModel>();
                 SimpleIoc.Default.Register<AgentLstViewModel>();
                 SimpleIoc.Default.Register<AgentManagerViewModel>();
@@ -108,6 +109,7 @@ namespace RollsMary.Agent.ViewModel {
             } else {
                 SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
                 SimpleIoc.Default.Register<AgentDtlViewModel>();
+                SimpleIoc.Default.Register<AgentDtlV2ViewModel>();
                 SimpleIoc.Default.Register<AgentExtViewModel>();
                 SimpleIoc.Default.Register<AgentLstViewModel>();
                 SimpleIoc.Default.Register<AgentManagerViewModel>();
@@ -184,6 +186,13 @@ namespace RollsMary.Agent.ViewModel {
         public static AgentDtlViewModel AgentDtl(string pKey) {
             string _key = Func.Get_RealKey<AgentDtlViewModel>(pKey);
             AgentDtlViewModel _vm = ServiceLocator.Current.GetInstance<AgentDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static AgentDtlV2ViewModel AgentDtlV2(string pKey) {
+            string _key = Func.Get_RealKey<AgentDtlV2ViewModel>(pKey);
+            AgentDtlV2ViewModel _vm = ServiceLocator.Current.GetInstance<AgentDtlV2ViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -552,6 +561,7 @@ namespace RollsMary.Agent.ViewModel {
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
+            SimpleIoc.Default.Unregister<AgentDtlV2ViewModel>();
             SimpleIoc.Default.Unregister<AgentExtViewModel>();
             SimpleIoc.Default.Unregister<AgentLstViewModel>();
             SimpleIoc.Default.Unregister<AgentManagerViewModel>();

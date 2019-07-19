@@ -31,6 +31,10 @@ namespace RollsMary.Data.Infos.Report {
         protected string __currDirectory;
         protected Dictionary<string, string> langDict;
         protected List<GetLookUpLangResult> __lookupLangList = new List<GetLookUpLangResult>();
+        /// <summary>
+        /// 2019-07-19 14:23:04 用於Check是否是SCM的DB, SCM的DB時, 有些Report不用顯示某些內容
+        /// </summary>
+        protected bool __IsTelB = false;
 
         public NameValueCollection ValCollect {
             get {
@@ -151,6 +155,13 @@ namespace RollsMary.Data.Infos.Report {
                 if (__lookupLangList != null) {
                     __compMainShortName = __lookupLangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == pCompMainNo.ToString()).Select(s => s.wTitle).FirstOrDefault() ?? "";
                     __compGroupName += __lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").Select(s => s.wTitle).FirstOrDefault() ?? __compGroupName;
+                }
+
+                //2019-07-19 14:23:04用於Check是否是SCM的DB, SCM的DB時, 有些Report不用顯示某些內容
+                __IsTelB = false;
+                var _OnTelb = _info.GetRptSysTableFirst("ON_TELB");
+                if (_OnTelb != null && _OnTelb.wCompNo == 0 && _OnTelb.wType == "SYS"&&!string.IsNullOrEmpty(_OnTelb.wValue)) {
+                    __IsTelB = _OnTelb.wValue == "Y";
                 }
 
                 //__compGroupName += _info.GetMSysTableByItemCode("COMPANY_GROUP").FirstOrDefault().wValue;
