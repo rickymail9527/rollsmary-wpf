@@ -193,6 +193,14 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => ViewModelTitle, ref _ViewModelTitle, value); }
         }
 
+        private string _wFundSourceRemark;
+        public string wFundSourceRemark {
+            get {
+
+                return _wFundSourceRemark;
+            }
+            set { Set(() => wFundSourceRemark, ref _wFundSourceRemark, value); }
+        }
 
         private Visibility _ShowAgentContact = Visibility.Collapsed;
         public Visibility ShowAgentContact {
@@ -2232,6 +2240,7 @@ namespace RollsMary.Marketing.ViewModel {
                 case "wOtherCasino":
                 case "wCurrCode":
                 case "wCreditAmt":
+                case "wCapitalAmt":
                 case "wOutstandingAmt":
                 case "wCreditDay":
                 case "wDetailValue":
@@ -2497,6 +2506,7 @@ namespace RollsMary.Marketing.ViewModel {
                             //}
                             AgentType = (string)(new OptionConverter().Convert(GetEAgentMDInfoRst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
                             SelectedLoyaltyRatingItem = GetEAgentMDInfoRst.wLoyaltyRating == "" ? "" : GetEAgentMDInfoRst.wLoyaltyRating;
+                            wFundSourceRemark = GetEAgentMDInfoRst.wFundSourceRemark;
                         }
                     }
                 } catch (Exception _ex) {
@@ -2762,6 +2772,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wRollingYearAmt = 0,
                         wRefRID = curRefID,
                         wCreditAmt = 0,
+                        wCapitalAmt = 0,
                         wCreditDate = DateTime.Now,
                         wCreditDay = 0,
                         wCreditItem = "",
@@ -2799,6 +2810,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wOutstandingAmt = 0,
                         wFollowBy = 0,
                         wCreditAmt = 0,
+                        wCapitalAmt = 0,
                         wAgentCode = "",
                         wCreditDate = DateTime.Now,
                         wCreditDay = 0,
@@ -2844,6 +2856,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wCreditDate = DateTime.Now,
                         wAgentCode = "",
                         wCreditAmt = 0,
+                        wCapitalAmt = 0,
                         wFollowBy = 0,
                         wOutstandingAmt = 0,
                         wRollingYearAmt = 0
@@ -2869,6 +2882,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wCurrCode = "HKD",
                         RecordState = "I",
                         wCreditAmt = 0,
+                        wCapitalAmt = 0,
                         wCreditDay = 0,
                         wOutstandingAmt = 0,
                         wSeq = MaxSeq + 1,
@@ -3306,6 +3320,11 @@ namespace RollsMary.Marketing.ViewModel {
                 return false;
             }
 
+            if (string.IsNullOrEmpty(wFundSourceRemark)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.msgInfoPlsInput + Lang.txtPart5_FundFlowSource);
+                return false;
+            }
+
             GetEAgentMDOtherInfoLst.AddRange(DeleteAgentMDOtherInfoLst);
             string _character = "";
             foreach (var item in CustCharaLst.ItemList.Where(x => x.IsSelected == true)) {
@@ -3319,6 +3338,7 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDInfoRst.wCityCode = UcNationFixedAddressVM.EnteredCity.wCountryCode;
             GetEAgentMDInfoRst.wCountyCode = UcNationFixedAddressVM.EnteredCounty.wCountryCode;
             GetEAgentMDInfoRst.wLoyaltyRating = SelectedLoyaltyRatingItem;
+            GetEAgentMDInfoRst.wFundSourceRemark = wFundSourceRemark;
 
             //GetEAgentMDCompInfoRst.wCompNationality = UcNationCompVM.EnteredCountry.wCountryCode;
             //GetEAgentMDCompInfoRst.wNationality = UcNationCompVM.EnteredCountry.wCountryCode;
@@ -3863,6 +3883,12 @@ namespace RollsMary.Marketing.ViewModel {
                 if (pFunctionCd == ViewModelCode.POPUPMDAGENTCOMPINFO) {
                     if (pRtn.bData is GetEAgentMDCompInfoResult) {
                         GetEAgentMDCompInfoResult _data = (GetEAgentMDCompInfoResult)pRtn.bData;
+
+                        if (string.IsNullOrEmpty(_data.wBusinessType)) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtJobType);
+                            return;
+                        }
+
                         if (pRtn.bActionType == ActionType.INSERT) {
                             GetEAgentMDCompInfoRst.Add(_data);
                         } else {

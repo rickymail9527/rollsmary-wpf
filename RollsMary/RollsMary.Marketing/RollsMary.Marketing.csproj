@@ -429,15 +429,6 @@
     <None Include="Service References\MarketingService\MarketingService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService131.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService132.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -703,9 +694,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetReturnMCommSetUsrRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetRoleFunctionList_ByFunctionCdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetRoleTargetDtlRp.datasource">

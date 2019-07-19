@@ -31586,7 +31586,13 @@
   <data name="typeMARKETING_ACCOUNTDATAANALYSIS_Core" xml:space="preserve">
     <value>客戶數據分析資料</value>
   </data>
-<data name="txtOtherGroup" xml:space="preserve">
+  <data name="txtOtherGroup" xml:space="preserve">
     <value>其他組</value>
+  </data>
+  <data name="txtPart5_FundFlowSource" xml:space="preserve">
+    <value>第五部分: 資金流來源</value>
+  </data>
+  <data name="txtSOMarkerAmount" xml:space="preserve">
+    <value>股本及借貸額</value>
   </data>
 </root>

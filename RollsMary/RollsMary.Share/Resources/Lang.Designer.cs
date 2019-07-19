@@ -45333,6 +45333,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 第五部分: 資金流來源.
+        /// </summary>
+        public static string txtPart5_FundFlowSource {
+            get {
+                return ResourceManager.GetString("txtPart5_FundFlowSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 第六部分: 申請貸款所需文件.
         /// </summary>
         public static string txtPart6_CreditDoc {
@@ -55951,6 +55960,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSolve {
             get {
                 return ResourceManager.GetString("txtSolve", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股本及借貸額.
+        /// </summary>
+        public static string txtSOMarkerAmount {
+            get {
+                return ResourceManager.GetString("txtSOMarkerAmount", resourceCulture);
             }
         }
         

@@ -1496,7 +1496,6 @@
                 </AdornerDecorator>
 
                 <!--  業務背景  -->
-
                 <AdornerDecorator>
                     <StackPanel Margin="0,0,0,10">
                         <Border Style="{StaticResource BorderStyle_Header}">
@@ -1562,7 +1561,15 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <GridViewColumn
-                                                    Width="270"
+                                                    Width="110"
+                                                    DisplayMemberBinding="{Binding wBusinessType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentJobType.OptionAll}}"
+                                                    Header="{x:Static lang:Lang.txtJobType}" />
+                                                <GridViewColumn
+                                                    Width="150"
+                                                    DisplayMemberBinding="{Binding wBusinessCategory, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentJobCategory.OptionAll}}"
+                                                    Header="{x:Static lang:Lang.txtJobCategory}" />
+                                                <GridViewColumn
+                                                    Width="150"
                                                     DisplayMemberBinding="{Binding wWorkInfo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:EmployStatusOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.txtEmployStatus}" />
                                                 <GridViewColumn
@@ -1577,14 +1584,6 @@
                                                     Width="110"
                                                     DisplayMemberBinding="{Binding wCompType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:EnterpriseTypeOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.global_txtTypeCode}" />
-                                                <GridViewColumn
-                                                    Width="110"
-                                                    DisplayMemberBinding="{Binding wBusinessType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentJobType.OptionAll}}"
-                                                    Header="{x:Static lang:Lang.txtJobType}" />
-                                                <GridViewColumn
-                                                    Width="110"
-                                                    DisplayMemberBinding="{Binding wBusinessCategory, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentJobCategory.OptionAll}}"
-                                                    Header="{x:Static lang:Lang.txtJobCategory}" />
                                             </GridView>
                                         </b:ListViewEx.View>
                                     </b:ListViewEx>
@@ -1593,8 +1592,661 @@
                         </Grid>
                     </StackPanel>
                 </AdornerDecorator>
-                <!--  第四部分: 過往博彩經驗歷史  -->
+                
+                
+                <!--Testing-->
+                <!--第三部分: 過往博彩經驗歷史-->
                 <AdornerDecorator>
+                    <StackPanel Margin="0,0,0,10">
+                        <Border Style="{StaticResource BorderStyle_Header}">
+                            <DockPanel>
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource TextStyle_Header}"
+                                    Text="{x:Static lang:Lang.txtPart3_GamingHistory}" />
+                                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="0,0,10,0"
+                                        Style="{StaticResource TextStyle_Header}"
+                                        Text="{x:Static lang:Lang.txtIntermediaryGamingYears}" />
+
+                                    <ComboBox
+                                        Margin="5"
+                                        Background="GhostWhite"
+                                        DisplayMemberPath="Title"
+                                        ItemsSource="{Binding IntermediaryGamingYearsOptLst}"
+                                        SelectedValue="{Binding GetEAgentMDInfoRst.wAgentExperience}"
+                                        SelectedValuePath="Key" />
+
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Grid Margin="0,0,0,3">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="480"/>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="25*" />
+                                <RowDefinition Height="25*" />
+                            </Grid.RowDefinitions>
+
+                            <!--  營運經驗  -->
+                            
+                            <!--Empty Title-->
+                            <Border
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="4"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border Background="#4286f4" Style="{StaticResource BorderStyle_Label}">
+                                    <DockPanel>
+                                        
+                                    </DockPanel>
+                                </Border>
+                            </Border>
+
+                            <!--  營運經驗  -->
+                            <Border
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Grid.ColumnSpan="4"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border Background="#4286f4" Style="{StaticResource BorderStyle_Label}">
+                                    <DockPanel>
+                                        <TextBlock
+                                            Margin="0"
+                                            FontSize="18"
+                                            Foreground="GhostWhite"
+                                            Style="{StaticResource TitleLabel_Style}"
+                                            Text="{x:Static lang:Lang.txtOperateExp}" />
+                                    </DockPanel>
+                                </Border>
+                            </Border>
+
+                            <!--轉碼-->
+                            <Border
+                                Grid.Row="0"
+                                Grid.Column="2"
+                                Grid.ColumnSpan="4"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border Background="#4286f4" Style="{StaticResource BorderStyle_Label}">
+                                    <DockPanel>
+                                        <TextBlock
+                                            Margin="0"
+                                            FontSize="18"
+                                            Foreground="GhostWhite"
+                                            Style="{StaticResource TitleLabel_Style}"
+                                            Text="{x:Static lang:Lang.global_txtRollTran}" />
+                                    </DockPanel>
+                                </Border>
+                            </Border>
+
+                            <!--股本及借貸額-->
+                            <Border
+                                Grid.Row="0"
+                                Grid.Column="3"
+                                Grid.ColumnSpan="4"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border Background="#4286f4" Style="{StaticResource BorderStyle_Label}">
+                                    <DockPanel>
+                                        <TextBlock
+                                            Margin="0"
+                                            FontSize="18"
+                                            Foreground="GhostWhite"
+                                            Style="{StaticResource TitleLabel_Style}"
+                                            Text="{x:Static lang:Lang.txtSOMarkerAmount}" />
+                                    </DockPanel>
+                                </Border>
+                            </Border>
+
+                            <Border
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="4"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border>
+                                    <b:ListViewEx
+                                        VerticalAlignment="Stretch"
+                                        b:GridViewSort.DataSort="True"
+                                        ItemsSource="{Binding GetEAgentMDOtherInfoLst_OtherRolling, Mode=TwoWay}"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                        SelectedItem="{Binding SelectedOtherRolling, Mode=TwoWay}"
+                                        SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style BasedOn="{StaticResource {x:Type ListViewItem}}" TargetType="ListViewItem">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True" />
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
+                                        <b:ListViewEx.View>
+                                            <GridView>
+
+                                                <!--加入Button-->
+                                                <GridViewColumn>
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="True" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.Header>
+
+                                                        <Button
+                                                            MinWidth="24"
+                                                            Margin="5,0"
+                                                            HorizontalAlignment="Right"
+                                                            Command="{Binding AddOtherLstCommand}"
+                                                            CommandParameter="OTHERROLLING"
+                                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                                            <Image
+                                                                Width="20"
+                                                                Height="16"
+                                                                Margin="0"
+                                                                Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                                        </Button>
+                                                    </GridViewColumn.Header>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button
+                                                                Command="{Binding DataContext.DelOtherRollingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  賭廳  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCasino}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{Binding DataContext.MDCompLst, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                SelectedValue="{Binding wOtherComp}"
+                                                                SelectedValuePath="Key" />
+
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  (年/月 - 年/月)  -->
+                                                <GridViewColumn>
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.Header>
+                                                        <StackPanel>
+                                                            <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.wCurDateTime}" />
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock FontSize="10" Text="(" />
+                                                                <TextBlock FontSize="10" Text="{x:Static lang:Lang.txtYYMM}" />
+                                                                <TextBlock FontSize="10" Text="-" />
+                                                                <TextBlock FontSize="10" Text="{x:Static lang:Lang.txtYYMM}" />
+                                                                <TextBlock FontSize="10" Text=")" />
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </GridViewColumn.Header>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Width="300" Orientation="Horizontal">
+                                                                <ComboBox
+                                                                    MinWidth="80"
+                                                                    DisplayMemberPath="Title"
+                                                                    ItemsSource="{Binding DataContext.YearLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    SelectedValue="{Binding wFromYear}"
+                                                                    SelectedValuePath="Key" />
+                                                                <ComboBox
+                                                                    MinWidth="40"
+                                                                    Margin="10,0,0,0"
+                                                                    DisplayMemberPath="Title"
+                                                                    ItemsSource="{Binding DataContext.MonthLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    SelectedValue="{Binding wFromMonth}"
+                                                                    SelectedValuePath="Key" />
+                                                                <TextBlock Margin="5,0,5,0" Text="-" />
+                                                                <ComboBox
+                                                                    MinWidth="80"
+                                                                    DisplayMemberPath="Title"
+                                                                    ItemsSource="{Binding DataContext.YearLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    SelectedValue="{Binding wToYear}"
+                                                                    SelectedValuePath="Key" />
+                                                                <ComboBox
+                                                                    MinWidth="40"
+                                                                    Margin="10,0,0,0"
+                                                                    DisplayMemberPath="Title"
+                                                                    ItemsSource="{Binding DataContext.MonthLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    SelectedValue="{Binding wToMonth}"
+                                                                    SelectedValuePath="Key" />
+
+
+
+                                                            </StackPanel>
+
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+
+                                                </GridViewColumn>
+
+                                                <!--最高開營運金額(萬)--><!--
+                                                <GridViewColumn>
+                                                    <GridViewColumn.Header>
+
+                                                        <StackPanel>
+                                                            <TextBlock Text="{x:Static lang:Lang.txtHighestOperate}" />
+                                                            <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.global_txtAmount10k}" />
+                                                        </StackPanel>
+
+                                                    </GridViewColumn.Header>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOperateTopAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  平均開營運金額(萬)  --><!--
+                                                <GridViewColumn>
+                                                    <GridViewColumn.Header>
+
+                                                        <StackPanel>
+                                                            <TextBlock Text="{x:Static lang:Lang.txtAvgOperate}" />
+                                                            <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.global_txtAmount10k}" />
+                                                        </StackPanel>
+
+
+                                                    </GridViewColumn.Header>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOperateAvgAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  貨幣  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{x:Static opt:CurrCodeLst.Options}"
+                                                                SelectedValue="{Binding wCurrCode}"
+                                                                SelectedValuePath="Key" />
+
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  年轉碼(萬)  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtYearRollingM}">
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wRollingYearAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  佣金設定  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}">
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailValue}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  合作內容  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCooperateContent}">
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailRemark}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  股本  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranS}">
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wCapitalTranS, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  借貸額(萬)  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtMarkerAmount10K}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  欠款(萬)  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtArrears_M}">
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOutstandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>-->
+
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+
+                                </Border>
+                            </Border>
+
+                            <Border
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Grid.ColumnSpan="4"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border>
+                                    <b:ListViewEx
+                                        VerticalAlignment="Stretch"
+                                        b:GridViewSort.DataSort="True"
+                                        ItemsSource="{Binding GetEAgentMDOtherInfoLst_OtherRolling, Mode=TwoWay}"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                        SelectedItem="{Binding SelectedOtherRolling, Mode=TwoWay}"
+                                        SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style BasedOn="{StaticResource {x:Type ListViewItem}}" TargetType="ListViewItem">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True" />
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
+                                        <b:ListViewEx.View>
+                                            <GridView>
+
+                                                <!--最高開營運金額(萬)-->
+                                                <GridViewColumn>
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.Header>
+
+                                                        <StackPanel>
+                                                            <TextBlock Text="{x:Static lang:Lang.txtHighestOperate}" />
+                                                            <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.global_txtAmount10k}" />
+                                                        </StackPanel>
+
+                                                    </GridViewColumn.Header>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOperateTopAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  平均開營運金額(萬)  -->
+                                                <GridViewColumn>
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.Header>
+
+                                                        <StackPanel>
+                                                            <TextBlock Text="{x:Static lang:Lang.txtAvgOperate}" />
+                                                            <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.global_txtAmount10k}" />
+                                                        </StackPanel>
+
+
+                                                    </GridViewColumn.Header>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOperateAvgAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  貨幣  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{x:Static opt:CurrCodeLst.Options}"
+                                                                SelectedValue="{Binding wCurrCode}"
+                                                                SelectedValuePath="Key" />
+
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+
+                                </Border>
+                            </Border>
+
+                            <Border
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Grid.ColumnSpan="4"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border>
+                                    <b:ListViewEx
+                                        VerticalAlignment="Stretch"
+                                        b:GridViewSort.DataSort="True"
+                                        ItemsSource="{Binding GetEAgentMDOtherInfoLst_OtherRolling, Mode=TwoWay}"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                        SelectedItem="{Binding SelectedOtherRolling, Mode=TwoWay}"
+                                        SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style BasedOn="{StaticResource {x:Type ListViewItem}}" TargetType="ListViewItem">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True" />
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
+                                        <b:ListViewEx.View>
+                                            <GridView>
+
+                                                <!--  年轉碼(萬)  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtYearRollingM}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wRollingYearAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  佣金設定  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailValue}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  合作內容  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCooperateContent}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailRemark}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+
+                                </Border>
+                            </Border>
+
+                            <Border
+                                Grid.Row="1"
+                                Grid.Column="3"
+                                Grid.ColumnSpan="4"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border>
+                                    <b:ListViewEx
+                                        VerticalAlignment="Stretch"
+                                        b:GridViewSort.DataSort="True"
+                                        ItemsSource="{Binding GetEAgentMDOtherInfoLst_OtherRolling, Mode=TwoWay}"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                        SelectedItem="{Binding SelectedOtherRolling, Mode=TwoWay}"
+                                        SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style BasedOn="{StaticResource {x:Type ListViewItem}}" TargetType="ListViewItem">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True" />
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
+                                        <b:ListViewEx.View>
+                                            <GridView>
+
+                                                <!--  股本  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranS}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  借貸額(萬)  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtMarkerAmount10K}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  欠款(萬)  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtArrears_M}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOutstandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </AdornerDecorator>
+                <!--testing end-->
+                
+                <!--  第四部分: 過往博彩經驗歷史  -->
+                <!--<AdornerDecorator>
                     <StackPanel Margin="0,0,0,10">
                         <Border Style="{StaticResource BorderStyle_Header}">
                             <DockPanel>
@@ -1641,7 +2293,7 @@
 
                             </Grid.RowDefinitions>
 
-                            <!--  營運經驗  -->
+                            --><!--  營運經驗  --><!--
                             <Border
                                 Grid.Row="0"
                                 Grid.Column="0"
@@ -1655,7 +2307,7 @@
                                             Foreground="GhostWhite"
                                             Style="{StaticResource TitleLabel_Style}"
                                             Text="{x:Static lang:Lang.txtOperateExp}" />
-                                        <!--<ComboBox
+                                        --><!--<ComboBox
                                             Background="GhostWhite"
                                             HorizontalAlignment="Right"
                                             DisplayMemberPath="Title"
@@ -1663,12 +2315,12 @@
                                             SelectedValue="{Binding AgentExtByAgentCodeIn.wMarketLevelType}"
                                             SelectedValuePath="Key" Height="24" VerticalAlignment="Bottom" Margin="5"
                                             SelectedItem=""
-                                            />-->
+                                            />--><!--
                                     </DockPanel>
                                 </Border>
                             </Border>
 
-                            <!--<Border
+                            --><!--<Border
                                 Grid.Row="0"
                                 Grid.Column="2"
                                 Grid.ColumnSpan="2"
@@ -1676,7 +2328,7 @@
                                 <Border Style="{StaticResource BorderStyle_Label}"  Background="#4286f4" >
                                     <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.txtTableInstructions}" Foreground="GhostWhite"/>
                                 </Border>
-                            </Border>-->
+                            </Border>--><!--
                             <Border
                                 Grid.Row="1"
                                 Grid.Column="0"
@@ -1709,7 +2361,7 @@
                                         </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
-                                                <!--<GridViewColumn Header="">
+                                                --><!--<GridViewColumn Header="">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                                             <Button
@@ -1720,6 +2372,8 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>-->
 
+
+                                                <!--加入--><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
 
@@ -1748,19 +2402,21 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
-                                                <!--<GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Button
-                                        Command="{Binding DataContext.DeleteGrid, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                        CommandParameter="{Binding}"
-                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>-->
+                                                --><!--  賭廳  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCasino}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{Binding DataContext.MDCompLst, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                SelectedValue="{Binding wOtherComp}"
+                                                                SelectedValuePath="Key" />
 
-                                                <!--  (年/月 - 年/月)  -->
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                --><!--  (年/月 - 年/月)  --><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
                                                         <StackPanel>
@@ -1813,7 +2469,73 @@
                                                     </GridViewColumn.CellTemplate>
 
                                                 </GridViewColumn>
-                                                <!--  賭廳  -->
+
+                                                --><!--<GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Command="{Binding DataContext.DeleteGrid, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>-->
+
+                                                <!--  (年/月 - 年/月)  --><!--
+                                                <GridViewColumn>
+                                                    <GridViewColumn.Header>
+                                                        <StackPanel>
+                                                            <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.wCurDateTime}" />
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock FontSize="10" Text="(" />
+                                                                <TextBlock FontSize="10" Text="{x:Static lang:Lang.txtYYMM}" />
+                                                                <TextBlock FontSize="10" Text="-" />
+                                                                <TextBlock FontSize="10" Text="{x:Static lang:Lang.txtYYMM}" />
+                                                                <TextBlock FontSize="10" Text=")" />
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </GridViewColumn.Header>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Width="300" Orientation="Horizontal">
+                                                                <ComboBox
+                                                                    MinWidth="80"
+                                                                    DisplayMemberPath="Title"
+                                                                    ItemsSource="{Binding DataContext.YearLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    SelectedValue="{Binding wFromYear}"
+                                                                    SelectedValuePath="Key" />
+                                                                <ComboBox
+                                                                    MinWidth="40"
+                                                                    Margin="10,0,0,0"
+                                                                    DisplayMemberPath="Title"
+                                                                    ItemsSource="{Binding DataContext.MonthLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    SelectedValue="{Binding wFromMonth}"
+                                                                    SelectedValuePath="Key" />
+                                                                <TextBlock Margin="5,0,5,0" Text="-" />
+                                                                <ComboBox
+                                                                    MinWidth="80"
+                                                                    DisplayMemberPath="Title"
+                                                                    ItemsSource="{Binding DataContext.YearLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    SelectedValue="{Binding wToYear}"
+                                                                    SelectedValuePath="Key" />
+                                                                <ComboBox
+                                                                    MinWidth="40"
+                                                                    Margin="10,0,0,0"
+                                                                    DisplayMemberPath="Title"
+                                                                    ItemsSource="{Binding DataContext.MonthLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    SelectedValue="{Binding wToMonth}"
+                                                                    SelectedValuePath="Key" />
+
+
+
+                                                            </StackPanel>
+
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+
+                                                </GridViewColumn>
+                                                --><!--  賭廳  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCasino}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -1826,7 +2548,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  其它賭廳  -->
+                                                --><!--其它賭廳--><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtOtherCasino}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -1839,7 +2561,7 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
-                                                <!--  戶名 & 戶口  -->
+                                                --><!--戶名 & 戶口--><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
 
@@ -1858,7 +2580,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  最高開營運金額(萬)  -->
+                                                --><!--最高開營運金額(萬)--><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
 
@@ -1874,7 +2596,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  平均開營運金額(萬)  -->
+                                                --><!--平均開營運金額(萬)--><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
 
@@ -1891,7 +2613,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  貨幣  -->
+                                                --><!--貨幣--><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -1915,7 +2637,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  其他廳轉碼  -->
+                            --><!--其他廳轉碼--><!--
                             <Border
                                 Grid.Row="2"
                                 Grid.Column="0"
@@ -1929,18 +2651,18 @@
                                             Foreground="GhostWhite"
                                             Style="{StaticResource TitleLabel_Style}"
                                             Text="{x:Static lang:Lang.txtOtherCageRolling}" />
-                                        <!--<ComboBox
+                                        <ComboBox
                                         Background="GhostWhite"
                                         HorizontalAlignment="Right"
                                         DisplayMemberPath="Title"
                                         ItemsSource="{Binding IsOtherCageRolling}"
                                         SelectedValue="{Binding AgentExtByAgentCodeIn.wMarketLevelType}"
-                                        SelectedValuePath="Key" Margin="5"/>-->
+                                        SelectedValuePath="Key" Margin="5"/>
                                     </DockPanel>
                                 </Border>
                             </Border>
 
-                            <!--<Border
+                            <Border
                                 Grid.Row="2"
                                 Grid.Column="2"
                                 Grid.ColumnSpan="2"
@@ -1948,7 +2670,7 @@
                                 <Border Style="{StaticResource BorderStyle_Label}"  Background="#4286f4" >
                                     <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.txtTableInstructions}" Foreground="GhostWhite"/>
                                 </Border>
-                            </Border>-->
+                            </Border>
                             <Border
                                 Grid.Row="3"
                                 Grid.Column="0"
@@ -2011,7 +2733,7 @@
 
 
 
-                                                <!--  (年/月 - 年/月)  -->
+                                                --><!--(年/月 - 年/月)--><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
                                                         <StackPanel>
@@ -2064,7 +2786,7 @@
                                                     </GridViewColumn.CellTemplate>
 
                                                 </GridViewColumn>
-                                                <!--  賭廳  -->
+                                                --><!--賭廳--><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCasino}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2077,7 +2799,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  其它賭廳  -->
+                                                --><!--其它賭廳--><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtOtherCasino}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -2089,7 +2811,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  戶名 & 戶口  -->
+                                                --><!--戶名 & 戶口--><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
 
@@ -2108,7 +2830,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  年轉碼(萬)  -->
+                                                --><!--年轉碼(萬)--><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtYearRollingM}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -2118,7 +2840,7 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
-                                                <!--  貨幣  -->
+                                                --><!--貨幣--><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2141,7 +2863,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  其他賭廳有合作  -->
+                            --><!--  其他賭廳有合作  --><!--
                             <Border
                                 Grid.Row="4"
                                 Grid.Column="0"
@@ -2156,18 +2878,18 @@
                                             Style="{StaticResource TitleLabel_Style}"
                                             Text="{x:Static lang:Lang.txtOtherCageCooperate}" />
 
-                                        <!--<ComboBox
+                                        --><!--<ComboBox
                                     Background="GhostWhite"
                                     HorizontalAlignment="Right"
                                     DisplayMemberPath="Title"
                                     ItemsSource="{Binding IsOtherCageCor}"
                                     SelectedValue="{Binding AgentExtByAgentCodeIn.wMarketLevelType}"
-                                    SelectedValuePath="Key" Height="24" VerticalAlignment="Top" Margin="5"/>-->
+                                    SelectedValuePath="Key" Height="24" VerticalAlignment="Top" Margin="5"/>--><!--
                                     </DockPanel>
                                 </Border>
                             </Border>
 
-                            <!--<Border
+                            --><!--<Border
                                 Grid.Row="4"
                                 Grid.Column="2"
                                 Grid.ColumnSpan="2"
@@ -2175,7 +2897,7 @@
                                 <Border Style="{StaticResource BorderStyle_Label}"  Background="#4286f4" >
                                     <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.txtTableInstructions}" Foreground="GhostWhite"/>
                                 </Border>
-                            </Border>-->
+                            </Border>--><!--
                             <Border
                                 Grid.Row="5"
                                 Grid.Column="0"
@@ -2238,7 +2960,7 @@
 
 
 
-                                                <!--  (年/月 - 年/月)  -->
+                                                --><!--  (年/月 - 年/月)  --><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
                                                         <StackPanel>
@@ -2291,7 +3013,7 @@
                                                     </GridViewColumn.CellTemplate>
 
                                                 </GridViewColumn>
-                                                <!--  賭廳合作夥伴  -->
+                                                --><!--  賭廳合作夥伴  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCasinoPartner}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2304,7 +3026,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  其它賭廳  -->
+                                                --><!--  其它賭廳  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtOtherCasino}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -2316,7 +3038,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  佣金設定  -->
+                                                --><!--  佣金設定  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -2325,7 +3047,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  合作內容  -->
+                                                --><!--  合作內容  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCooperateContent}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -2335,7 +3057,15 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
+                                                --><!--  合作內容  --><!--
+                                                <GridViewColumn Header="{x:Static lang:Lang.wSourceOfFund}" Width="150">
 
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailRemark}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
 
                                             </GridView>
                                         </b:ListViewEx.View>
@@ -2345,7 +3075,7 @@
                                 </Border>
                             </Border>
 
-                            <!--  賭廳有借貸額  -->
+                            --><!--  賭廳有借貸額  --><!--
                             <Border
                                 Grid.Row="6"
                                 Grid.Column="0"
@@ -2359,18 +3089,18 @@
                                             Foreground="GhostWhite"
                                             Style="{StaticResource TitleLabel_Style}"
                                             Text="{x:Static lang:Lang.txtCageCredit}" />
-                                        <!--<ComboBox
+                                        --><!--<ComboBox
                                             Background="GhostWhite"
                                             HorizontalAlignment="Right"
                                             DisplayMemberPath="Title"
                                             ItemsSource="{Binding IsCageCredit}"
                                             SelectedValue="{Binding AgentExtByAgentCodeIn.wMarketLevelType}"
-                                            SelectedValuePath="Key" Margin="5"/>-->
+                                            SelectedValuePath="Key" Margin="5"/>--><!--
                                     </DockPanel>
                                 </Border>
                             </Border>
 
-                            <!--<Border
+                            --><!--<Border
                                 Grid.Row="6"
                                 Grid.Column="2"
                                 Grid.ColumnSpan="2"
@@ -2378,7 +3108,7 @@
                                 <Border Style="{StaticResource BorderStyle_Label}"  Background="#4286f4" >
                                     <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.txtTableInstructions}" Foreground="GhostWhite"/>
                                 </Border>
-                            </Border>-->
+                            </Border>--><!--
                             <Border
                                 Grid.Row="7"
                                 Grid.Column="0"
@@ -2442,7 +3172,7 @@
 
 
 
-                                                <!--  (年/月 - 年/月)  -->
+                                                --><!--  (年/月 - 年/月)  --><!--
                                                 <GridViewColumn>
                                                     <GridViewColumn.Header>
                                                         <StackPanel>
@@ -2495,7 +3225,7 @@
                                                     </GridViewColumn.CellTemplate>
 
                                                 </GridViewColumn>
-                                                <!--  賭廳  -->
+                                                --><!--  賭廳  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCasino}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2508,7 +3238,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  其它賭廳  -->
+                                                --><!--  其它賭廳  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtOtherCasino}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -2520,7 +3250,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  借貸額(萬)  -->
+                                                --><!--  借貸額(萬)  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtMarkerAmount10K}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2528,7 +3258,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  欠款(萬)  -->
+                                                --><!--  欠款(萬)  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtArrears_M}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -2537,7 +3267,7 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--  過期(天數)  -->
+                                                --><!--  過期(天數)  -->
                                                 <!--<GridViewColumn Header="{x:Static lang:Lang.txtOverPeriodDayCount}">
 
                                                     <GridViewColumn.CellTemplate>
@@ -2550,7 +3280,7 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>-->
 
-                                                <!--  貨幣  -->
+                                                <!--  貨幣  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2577,8 +3307,7 @@
 
                         </Grid>
                     </StackPanel>
-                </AdornerDecorator>
-
+                </AdornerDecorator>-->
 
 
 
@@ -2633,6 +3362,70 @@
                                         ItemsSource="{Binding LoyaltyRatingLst}"
                                         SelectedValue="{Binding SelectedLoyaltyRatingItem}"
                                         SelectedValuePath="Key" />
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </AdornerDecorator>
+
+                <AdornerDecorator>
+                    <StackPanel Margin="0,0,0,10">
+                        <Border Style="{StaticResource BorderStyle_Header}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource TextStyle_Header}"
+                                    Text="{x:Static lang:Lang.txtPart5_FundFlowSource}" />
+            
+                            </StackPanel>
+                        </Border>
+                        <Grid Margin="0,0,0,3">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition MinWidth="125" MaxWidth="650" />
+                                <ColumnDefinition Width="180" />
+                                <ColumnDefinition MinWidth="125" MaxWidth="550" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0"
+                                            Style="{StaticResource TitleLabel_Style}"
+                                            Text="{x:Static lang:Lang.txtContent}" />
+                                        <TextBlock
+                                            Margin="0"
+                                            Foreground="Red"
+                                            Style="{StaticResource TitleLabel_Style}"
+                                            Text="*" />
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <Border
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    <!--<TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailValue}" TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True"  Height="100" VerticalScrollBarVisibility="Visible"/>-->
+                                    <TextBox
+                                                        MinWidth="500"
+                                                        AcceptsReturn="True"
+                                                        AcceptsTab="True"
+                                                        FontSize="18"
+                                                        Height="100"
+                                                        MaxLength="1000"
+                                                        SpellCheck.IsEnabled="True"
+                                                        Text="{Binding wFundSourceRemark}"
+                                                        TextWrapping="Wrap" 
+                                                        VerticalScrollBarVisibility="Auto"/>
                                 </Border>
                             </Border>
                         </Grid>
