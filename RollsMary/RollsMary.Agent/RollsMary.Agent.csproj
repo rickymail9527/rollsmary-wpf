@@ -198,6 +198,7 @@
     <Compile Include="Service\AgentRepository.cs" />
     <Compile Include="Service\IAgentRepository.cs" />
     <Compile Include="ViewModel\AgentContactLstViewModel.cs" />
+    <Compile Include="ViewModel\AgentDtlV2ViewModel.cs" />
     <Compile Include="ViewModel\AgentDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentExpCreditLstViewModel.cs" />
     <Compile Include="ViewModel\AgentExtMembershipViewModel.cs" />
@@ -273,6 +274,9 @@
     </Compile>
     <Compile Include="View\AgentDtlMDBossView.xaml.cs">
       <DependentUpon>AgentDtlMDBossView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentDtlV2View.xaml.cs">
+      <DependentUpon>AgentDtlV2View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\AgentDtlView.xaml.cs">
       <DependentUpon>AgentDtlView.xaml</DependentUpon>
@@ -485,6 +489,10 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\AgentDtlV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\AgentProfileView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
