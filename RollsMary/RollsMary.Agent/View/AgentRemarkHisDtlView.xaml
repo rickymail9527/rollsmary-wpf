@@ -14,6 +14,11 @@
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+    </local:BaseCore.Resources>
     <DockPanel>
         <!--  戶口資料 > 戶口備註管理 dtl  -->
         <DockPanel.Resources>
@@ -30,16 +35,21 @@
                     <TextBox Text="{Binding Path=wAgentCode}" MinWidth="120"/>-->
                     <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
                 </StackPanel>
-                <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding IsVisableAutoOp, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel
+                    Margin="0,0,0,5"
+                    Orientation="Horizontal"
+                    Visibility="{Binding IsVisableAutoOp, Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtTypeCode}" />
                     <ComboBox
-                                MinWidth="250"
-                                DisplayMemberPath="wTitle"
-                                ItemsSource="{Binding AutoOpLst}"
-                                SelectedItem="{Binding AutoOp}">
-                    </ComboBox>
+                        MinWidth="250"
+                        DisplayMemberPath="wTitle"
+                        ItemsSource="{Binding AutoOpLst}"
+                        SelectedItem="{Binding AutoOp}" />
                 </StackPanel>
-                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <StackPanel
+                    Margin="0,0,0,5"
+                    Orientation="Horizontal"
+                    Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtDept}" />
                     <b:ListBoxEx
                         Width="320"
@@ -69,7 +79,7 @@
                             </DataTemplate>
                         </b:ListBoxEx.ItemTemplate>
                     </b:ListBoxEx>
-                    <StackPanel>
+                    <StackPanel Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <Button
                             Margin="0,5"
                             Command="{Binding SelectAllCommand}"

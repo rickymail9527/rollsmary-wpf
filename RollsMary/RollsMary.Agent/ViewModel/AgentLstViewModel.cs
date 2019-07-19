@@ -551,7 +551,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void CreatePageAgentDtl(ModelBase pParam) {
 
-            CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+            if (base.BaseIsTelB) {
+                CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
+            } else {
+                CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+            }
 
         }
 

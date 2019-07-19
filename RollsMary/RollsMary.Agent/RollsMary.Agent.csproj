@@ -274,6 +274,9 @@
     <Compile Include="View\AgentDtlMDBossView.xaml.cs">
       <DependentUpon>AgentDtlMDBossView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\AgentDtlV2View.xaml.cs">
+      <DependentUpon>AgentDtlV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AgentDtlView.xaml.cs">
       <DependentUpon>AgentDtlView.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -485,6 +488,10 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\AgentDtlV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\AgentProfileView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
