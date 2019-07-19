@@ -21548,7 +21548,7 @@
     <value>只顯示好運來B數</value>
   </data>
   <data name="txtEasyBetMthEnd" xml:space="preserve">
-    <value>好易投月結出糧</value>
+    <value>好運來月結出糧</value>
   </data>
   <data name="txtGetEasyBetMthEndData" xml:space="preserve">
     <value>獲取數據</value>
@@ -21683,7 +21683,7 @@
     <value>總數量</value>
   </data>
   <data name="msgBPlayEasyBetCannotSecretPlay" xml:space="preserve">
-    <value>好易投B數單不能偷食</value>
+    <value>好運來B數單不能偷食</value>
   </data>
   <data name="txtQueryDepartAirportByName" xml:space="preserve">
     <value>出發地</value>
