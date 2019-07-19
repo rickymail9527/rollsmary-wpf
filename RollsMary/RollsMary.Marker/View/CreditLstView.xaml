@@ -144,7 +144,6 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCapitalAmt}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wMthInterestAmt}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount10k}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCashLoanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCashLoanAmt}" />
 
                                 <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wUserCName}" Header="{x:Static lang:Lang.wUpdBy}" />
