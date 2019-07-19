@@ -533,7 +533,6 @@
     <Compile Include="ViewModel\UserControls\UcSUNERPPhotoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTeamMemberListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelInputListViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\UcTelV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcDateViewModel.cs" />

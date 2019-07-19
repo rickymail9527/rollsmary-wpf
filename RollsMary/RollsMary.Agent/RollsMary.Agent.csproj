@@ -198,7 +198,6 @@
     <Compile Include="Service\AgentRepository.cs" />
     <Compile Include="Service\IAgentRepository.cs" />
     <Compile Include="ViewModel\AgentContactLstViewModel.cs" />
-    <Compile Include="ViewModel\AgentDtlV2ViewModel.cs" />
     <Compile Include="ViewModel\AgentDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentExpCreditLstViewModel.cs" />
     <Compile Include="ViewModel\AgentExtMembershipViewModel.cs" />

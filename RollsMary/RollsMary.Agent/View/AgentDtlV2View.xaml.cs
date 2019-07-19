@@ -7,18 +7,18 @@ namespace RollsMary.Agent.View {
     /// </summary>
     public partial class AgentDtlV2View : BaseCore {
         public AgentDtlV2View() {
-            this.DataContext = Agent.ViewModel.ViewModelLocator.AgentDtlV2(null);
+            this.DataContext = Agent.ViewModel.ViewModelLocator.AgentDtl(null);
             InitializeComponent();
         }
 
         public AgentDtlV2View(string pKey = null) {
-            this.DataContext = Agent.ViewModel.ViewModelLocator.AgentDtlV2(pKey);
+            this.DataContext = Agent.ViewModel.ViewModelLocator.AgentDtl(pKey);
             InitializeComponent();
         }
 
         public override void ResetViewModel() {
             base.ResetViewModel();
-            this.DataContext = ViewModel.ViewModelLocator.AgentDtlV2(null);
+            this.DataContext = ViewModel.ViewModelLocator.AgentDtl(null);
         }
     }
 }
