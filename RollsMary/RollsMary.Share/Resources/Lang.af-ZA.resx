@@ -2974,7 +2974,7 @@
     <value>儲存</value>
   </data>
   <data name="global_txtSCMTelB" xml:space="preserve">
-    <value>Univ電投</value>
+    <value>UE電投</value>
   </data>
   <data name="global_txtSearchAgent" xml:space="preserve">
     <value>搜尋戶口</value>
@@ -3742,7 +3742,7 @@
     <value>請選擇日期範圍</value>
   </data>
   <data name="msgSCMCustExitYet" xml:space="preserve">
-    <value>UNIV 客人還未完成離場</value>
+    <value>UE 客人還未完成離場</value>
   </data>
   <data name="msgSelectSeatError" xml:space="preserve">
     <value>這位置已有客人, 請重新選擇</value>
@@ -10589,10 +10589,10 @@
     <value>今日參與的行程</value>
   </data>
   <data name="txtSCMCustStatus" xml:space="preserve">
-    <value>UNIV客人概況</value>
+    <value>UE客人概況</value>
   </data>
   <data name="txtSCMGunner" xml:space="preserve">
-    <value>UNIV電投員</value>
+    <value>UE電投員</value>
   </data>
   <data name="txtSearchByBarcode" xml:space="preserve">
     <value>條碼</value>
@@ -11669,13 +11669,13 @@
     <value>Rollsmary 買碼要求已確認</value>
   </data>
   <data name="txtTelbSysStageOptLst_v1_3" xml:space="preserve">
-    <value>Call UNIV 快速存入</value>
+    <value>Call UE 快速存入</value>
   </data>
   <data name="txtTelbSysStageOptLst_v1_4" xml:space="preserve">
     <value>Rollsmary 買碼成功</value>
   </data>
   <data name="txtTelbSysStageOptLst_v1_5" xml:space="preserve">
-    <value>Call UNIV 買碼成功</value>
+    <value>Call UE 買碼成功</value>
   </data>
   <data name="txtTelbSysStageOptLst_v1_8" xml:space="preserve">
     <value>客人離場</value>
@@ -27686,10 +27686,10 @@
     <value>離場結算</value>
   </data>
   <data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
-    <value>錢包出入數(UNIV)報表</value>
+    <value>錢包出入數(UE)報表</value>
   </data>
   <data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
-    <value>錢包出入數(UNIV)報表</value>
+    <value>錢包出入數(UE)報表</value>
   </data>
   <data name="msgRepeatCardCode" xml:space="preserve">
     <value>不能使用重複的卡號碼</value>
@@ -30021,7 +30021,7 @@
     <value>好E投</value>
   </data>
   <data name="typeSCMV3TELBAPPROVALDTL_Core" xml:space="preserve">
-    <value>UNIV出碼確認</value>
+    <value>UE出碼確認</value>
   </data>
   <data name="msgDiaOrSmsNumEmpty" xml:space="preserve">
     <value>電話或短信號碼沒有填寫，繼續儲存嗎？</value>
