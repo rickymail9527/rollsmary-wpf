@@ -124,8 +124,8 @@ namespace RollsMary.Data.Infos.Report {
                 _paramDesc = "太陽城貴賓會申請表";
                 _paramDocName = "太陽城貴賓會申請表";
             } else if (_ONTELB == "N") {
-                _paramDesc = "Universal Group貴賓會申請表";
-                _paramDocName = "Universal Group貴賓會申請表";
+                _paramDesc = "環球貴賓會申請表";
+                _paramDocName = "環球貴賓會申請表";
             }
             try {
                 List<GetDocumentResult> agentDocLst = new List<GetDocumentResult>();

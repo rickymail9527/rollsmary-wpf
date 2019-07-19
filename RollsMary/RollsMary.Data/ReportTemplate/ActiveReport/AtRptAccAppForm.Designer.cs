@@ -1248,7 +1248,7 @@
             this.label1UniGp.Left = 0F;
             this.label1UniGp.Name = "label1UniGp";
             this.label1UniGp.Style = "font-family: PMingLiU; font-size: 16pt; font-weight: bold; text-align: center";
-            this.label1UniGp.Text = "Universal Group貴賓會申請表\rUniversal Group VIP Club Account Application Form";
+            this.label1UniGp.Text = "環球貴賓會申請表\rUE VIP Club Account Application Form";
             this.label1UniGp.Top = 0.301F;
             this.label1UniGp.Width = 7.125F;
             // 
