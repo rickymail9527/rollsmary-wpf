@@ -19,6 +19,7 @@
     mc:Ignorable="d">
     <local:BaseCore.Resources>
         <ResourceDictionary>
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
         </ResourceDictionary>
