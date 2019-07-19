@@ -25,7 +25,7 @@
             <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <converter:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+
             <uc:UcBusyCtrl x:Key="BusyCtrl1" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
             <uc:UcBusyCtrl x:Key="BusyCtrl3" />
