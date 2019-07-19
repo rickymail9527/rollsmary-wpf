@@ -5784,8 +5784,7 @@
                                         ItemContainerStyle="{StaticResource ListBoxItemStyle}"
                                         ItemsSource="{x:Static opt:WinLossChipTypeList.Options}"
                                         SelectedValue="{Binding CustWinLossChipType}"
-                                        SelectedValuePath="Key"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        SelectedValuePath="Key" />
 
 
                                     <b:ListBoxEx
@@ -5803,7 +5802,8 @@
                                         ItemContainerStyle="{StaticResource ListBoxItemStyle}"
                                         ItemsSource="{x:Static opt:WinLossPlayTypeList.Options}"
                                         SelectedValue="{Binding CustWinLossPlayType}"
-                                        SelectedValuePath="Key" />
+                                        SelectedValuePath="Key"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtTotalWinLoss}" />

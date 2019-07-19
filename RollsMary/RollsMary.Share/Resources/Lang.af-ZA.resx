@@ -1969,7 +1969,7 @@
     <value>級別</value>
   </data>
   <data name="global_txtAccountTypeUpDnReq" xml:space="preserve">
-    <value>級別所需轉碼: 太陽客戶: 無需求 金太陽: 連續 3 個月有轉碼 卓越: 累計轉碼數達1億 非凡: 累計轉碼數達5億 奇蹟: 累計轉碼數達10億 傳奇: 累計轉碼數達15億 至尊: 累計轉碼數達20億 </value>
+    <value> </value>
   </data>
   <data name="global_txtActionCode" xml:space="preserve">
     <value>經手人</value>
@@ -25793,7 +25793,7 @@
     <value>結算週期前(月)</value>
   </data>
   <data name="global_txtAgentAccountType_N01" xml:space="preserve">
-    <value>尊華-尊華會</value>
+    <value>基本戶</value>
   </data>
   <data name="global_txtAgentAccountType_G01" xml:space="preserve">
     <value>尊悅-標準</value>

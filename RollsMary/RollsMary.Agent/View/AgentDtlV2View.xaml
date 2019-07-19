@@ -112,14 +112,14 @@
                     Text="Skip SMS"
                     Visibility="{Binding IsSendSMS, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
             </StackPanel>
-            <Button
+            <!--<Button
                 x:Name="btnAgentExtMembership"
                 Height="32"
                 MinWidth="80"
                 Margin="5,0,0,0"
                 Command="{Binding AddEditAgentExtMembershipCommand}"
                 Content="{x:Static lang:Lang.btnAgentExtMembership}"
-                Visibility="{Binding VisAddEditAgentExtMembership}" />
+                Visibility="{Binding VisAddEditAgentExtMembership}" />-->
 
             <!--  Name Card  -->
             <uc:UcNameCardView Margin="5,1,0,1" DataContext="{Binding UcNameCardVM}" />
