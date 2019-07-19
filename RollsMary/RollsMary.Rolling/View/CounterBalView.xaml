@@ -41,6 +41,7 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="0,0,10,0" />
         </Style>
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         <converter:InverseVisibilityConverter x:Key="InverseVisibilityConverter" />
     </local:BaseCore.Resources>
     <DockPanel VerticalAlignment="Stretch">
@@ -175,36 +176,44 @@
                                     <TextBlock
                                         Foreground="Blue"
                                         Style="{StaticResource LabelStyle}"
-                                        Text="{x:Static lang:Lang.txtAppsPayAmt}" />
+                                        Text="{x:Static lang:Lang.txtAppsPayAmt}"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Margin="20,0,0,0"
                                         VerticalAlignment="Center"
                                         FontFamily="Segoe"
                                         FontSize="15"
                                         Text="{Binding TotalAppsAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Width="20"
                                         VerticalAlignment="Center"
                                         FontFamily="Segoe"
                                         FontSize="15"
-                                        Text="{x:Static lang:Lang.global_txtTenk}" />
+                                        Text="{x:Static lang:Lang.global_txtTenk}"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtShowAgentSummaryOrderService}" />
+                                    <TextBlock
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.global_txtShowAgentSummaryOrderService}"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Margin="20,0,0,0"
                                         VerticalAlignment="Center"
                                         FontFamily="Segoe"
                                         FontSize="15"
                                         Text="{Binding TotalBookingAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Width="20"
                                         VerticalAlignment="Center"
                                         FontFamily="Segoe"
                                         FontSize="15"
-                                        Text="{x:Static lang:Lang.global_txtTenk}" />
+                                        Text="{x:Static lang:Lang.global_txtTenk}"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
