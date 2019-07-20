@@ -18,11 +18,9 @@
     d:DesignWidth="1200"
     mc:Ignorable="d">
     <local:BaseCore.Resources>
-        <ResourceDictionary>
-            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
-            <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            <uc:UcBusyCtrl x:Key="BusyCtrl2" />
-        </ResourceDictionary>
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl2" />
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
@@ -361,7 +359,7 @@
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.txtShowYellowCredit}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wCreditAmtYellowOrg"
                                         Grid.Row="8"
@@ -369,7 +367,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wCreditAmtYellowOrg, Mode=OneWay, TargetNullValue=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBox
                                         x:Name="numYellowCreditAmt"
                                         Grid.Row="8"
@@ -377,7 +375,7 @@
                                         IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="TextChanged">
                                                 <vm:AddValueToPropertyAction
@@ -402,7 +400,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wCreditAmtYellow, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wCreditYellowOptOrg"
                                         Grid.Row="9"
@@ -410,12 +408,12 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding wCreditYellow_TypeOrg, Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditYellowTypeLst.Options}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <StackPanel
                                         Grid.Row="9"
                                         Grid.Column="3"
                                         Grid.ColumnSpan="3"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <b:ListBoxEx
                                             x:Name="lbYellowCreditType"
                                             Margin="0,2,50,2"
@@ -444,7 +442,7 @@
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.txtShowForeignCredit}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wCreditAmtForeignOrg"
                                         Grid.Row="10"
@@ -452,7 +450,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wCreditAmtForeignOrg, Mode=OneWay, TargetNullValue=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBox
                                         x:Name="numForeignCreditAmt"
                                         Grid.Row="10"
@@ -460,7 +458,7 @@
                                         IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="TextChanged">
                                                 <vm:AddValueToPropertyAction
@@ -485,7 +483,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wCreditAmtForeign, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wCreditForeignOptOrg"
                                         Grid.Row="11"
@@ -494,12 +492,12 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding wCreditForeign_TypeOrg, Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditForeignTypeLst.Options}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <StackPanel
                                         Grid.Row="11"
                                         Grid.Column="3"
                                         Grid.ColumnSpan="2"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <b:ListBoxEx
                                             x:Name="lbForeignCreditType"
                                             Margin="0,2,60,2"
@@ -622,7 +620,7 @@
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.wExtGrpCreditAmt}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wExtGrpCreditAmtOrg"
                                         Grid.Row="14"
@@ -630,7 +628,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wExtGrpCreditAmtOrg, Mode=OneWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBox
                                         x:Name="numExtGrpCreditAmt"
                                         Grid.Row="14"
@@ -638,7 +636,7 @@
                                         IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="TextChanged">
                                                 <vm:AddValueToPropertyAction
@@ -663,7 +661,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wExtGrpCreditAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
 
 
                                     <!--  Poker額  -->
@@ -674,7 +672,7 @@
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.wPokerCreditAmt}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wPokerCreditAmtOrg"
                                         Grid.Row="15"
@@ -682,7 +680,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wPokerCreditAmtOrg, Mode=OneWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBox
                                         x:Name="numPokerCreditAmt"
                                         Grid.Row="15"
@@ -690,7 +688,7 @@
                                         IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="TextChanged">
                                                 <vm:AddValueToPropertyAction
@@ -715,7 +713,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wPokerCreditAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right"
-                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
 
 
                                     <!--  符號  -->
