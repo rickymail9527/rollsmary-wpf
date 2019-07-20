@@ -1149,6 +1149,14 @@ namespace RollsMary.Report.ViewModel {
                                                 }
 
                                             }
+
+                                            if (_item.wParamName == "pPenaltyType={0}") {
+                                                continue;
+                                            }
+
+                                            if (_item.wParamName == "pMType={0}") {
+                                                continue;
+                                            }
                                         }
 
                                         InsertListBoxs.Add(new InsertListBox() {

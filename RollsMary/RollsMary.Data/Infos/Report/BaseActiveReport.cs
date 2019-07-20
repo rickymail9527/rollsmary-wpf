@@ -6,9 +6,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Resources;
+using System.Threading;
 using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.Report {
@@ -162,6 +164,10 @@ namespace RollsMary.Data.Infos.Report {
                 var _OnTelb = _info.GetRptSysTableFirst("ON_TELB");
                 if (_OnTelb != null && _OnTelb.wCompNo == 0 && _OnTelb.wType == "SYS"&&!string.IsNullOrEmpty(_OnTelb.wValue)) {
                     __IsTelB = _OnTelb.wValue == "Y";
+
+                    string _appLang = "af-ZA";
+                    Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
+                    Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
                 }
 
                 //__compGroupName += _info.GetMSysTableByItemCode("COMPANY_GROUP").FirstOrDefault().wValue;

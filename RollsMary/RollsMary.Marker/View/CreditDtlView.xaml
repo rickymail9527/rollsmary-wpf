@@ -179,6 +179,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding wCreditAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right" />
+
                                     <!--  U 可簽額  -->
                                     <TextBlock
                                         Grid.Row="2"
@@ -268,6 +269,7 @@
                                             </DataTemplate>
                                         </b:ListBoxEx.ItemTemplate>
                                     </b:ListBoxEx>
+
                                     <!--  股本  -->
                                     <TextBlock
                                         Grid.Row="4"
@@ -298,21 +300,26 @@
                                         VerticalAlignment="Center"
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.wForeignCapitalAmt}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wForeignCapitalAmtOrg"
                                         Grid.Row="5"
                                         Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wForeignCapitalAmtOrg, Mode=OneWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wForeignCapitalAmtSum"
                                         Grid.Row="5"
                                         Grid.Column="7"
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wForeignCapitalAmt, Mode=OneWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+
+                                    <!--  入股日期  -->
                                     <TextBlock
                                         Grid.Row="6"
                                         Grid.Column="0"
@@ -351,6 +358,7 @@
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wMthInterestAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
                                         TextAlignment="Right" />
+
                                     <!--  營運借貸  -->
                                     <TextBlock
                                         Grid.Row="8"
@@ -434,6 +442,7 @@
                                             </b:ListBoxEx.ItemsPanel>
                                         </b:ListBoxEx>
                                     </StackPanel>
+
                                     <!--  海外借貸  -->
                                     <TextBlock
                                         Grid.Row="10"
@@ -519,6 +528,7 @@
                                             </b:ListBoxEx.ItemsPanel>
                                         </b:ListBoxEx>
                                     </StackPanel>
+
                                     <!--  個人信貸額  -->
                                     <TextBlock
                                         Grid.Row="12"
@@ -526,21 +536,24 @@
                                         VerticalAlignment="Center"
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.wCashLoanAmt}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wCashLoanAmtOrg"
                                         Grid.Row="12"
                                         Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wCashLoanAmtOrg, Mode=OneWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBox
                                         x:Name="numCashLoanAmt"
                                         Grid.Row="12"
                                         Grid.Column="3"
                                         IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
-                                        Style="{StaticResource TextBoxStyle}">
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="TextChanged">
                                                 <vm:AddValueToPropertyAction
@@ -564,7 +577,9 @@
                                         Grid.Column="7"
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wCashLoanAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+
                                     <!--  娛樂場額  -->
                                     <TextBlock
                                         Grid.Row="13"
@@ -572,21 +587,24 @@
                                         VerticalAlignment="Center"
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.wMasterCasinoCreditAmt}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Name="wMasterCasinoCreditAmtOrg"
                                         Grid.Row="13"
                                         Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wMasterCasinoCreditAmtOrg, Mode=OneWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBox
                                         x:Name="numMasterCasinoCreditAmt"
                                         Grid.Row="13"
                                         Grid.Column="3"
                                         IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
-                                        Style="{StaticResource TextBoxStyle}">
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="TextChanged">
                                                 <vm:AddValueToPropertyAction
@@ -610,7 +628,8 @@
                                         Grid.Column="7"
                                         VerticalAlignment="Center"
                                         Text="{Binding Path=wMasterCasinoCreditAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"
-                                        TextAlignment="Right" />
+                                        TextAlignment="Right"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
 
                                     <!--  團M額  -->
                                     <TextBlock
@@ -746,56 +765,64 @@
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="+"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="9"
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="→"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="10"
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="+"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="11"
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="→"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="12"
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="+"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="13"
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="+"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="14"
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="+"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="15"
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="+"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
 
                                     <TextBlock
                                         Grid.Row="2"
@@ -835,42 +862,48 @@
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="="
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="10"
                                         Grid.Column="6"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="="
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="12"
                                         Grid.Column="6"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="="
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="13"
                                         Grid.Column="6"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="="
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="14"
                                         Grid.Column="6"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="="
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Grid.Row="15"
                                         Grid.Column="6"
                                         VerticalAlignment="Center"
                                         Style="{x:Null}"
                                         Text="="
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <!--  批額到期日  -->
 
                                     <TextBlock

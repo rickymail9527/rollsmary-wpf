@@ -5137,7 +5137,7 @@
     <value>過期最長天數</value>
   </data>
   <data name="txtAvgFxRate" xml:space="preserve">
-    <value>{0}月平均匯率(澳洲, 韓國)</value>
+    <value>{0}月平均匯率</value>
   </data>
   <data name="txtBackgroundDataAndContract" xml:space="preserve">
     <value>背景資料及合同</value>
@@ -7114,7 +7114,7 @@
     <value>消費總額</value>
   </data>
   <data name="txtExpFxRate" xml:space="preserve">
-    <value>{0}月消費匯率(澳門, 馬尼拉, 越南)</value>
+    <value>{0}月消費匯率</value>
   </data>
   <data name="txtExpire" xml:space="preserve">
     <value>已到期</value>
