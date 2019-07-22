@@ -1845,6 +1845,13 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public bool IsShowAgentSpecialForLineGrp {
+            get {
+                return Check_RoleFunction("VIEW", "AGENTSPECIALACCTYPEFORLINEGRP");
+            }
+        }
+
+
         public bool IsShowAgentSpecialAccountType {
             get {
                 return Check_RoleFunction("VIEW", "AGENTSPECIALACCTYPE");
@@ -5484,7 +5491,7 @@ namespace RollsMary.Agent.ViewModel {
             } else if (pFunctionCd == ViewModelCode.IVR) {
                 if (pActionType == "CLICK_RESET") {
                     bool rtnResult = false;
-                    
+
                     if (SysInfo.IsTelB) {
                         rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
                             IVRType = IVRType.RESET_PWD,
@@ -5504,7 +5511,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         });
                     }
-     
+
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);
                 } else if (pActionType == "CLICK_FIRST_SET") {
@@ -5526,7 +5533,7 @@ namespace RollsMary.Agent.ViewModel {
                             pUpdBy = base.UpdateUserRid ?? 0
                         });
                     }
-         
+
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);
                 }

@@ -2885,8 +2885,34 @@
                                     </CheckBox.IsChecked>
                                 </CheckBox>
                             </StackPanel>
+                            <!-- 外線特別設定 -->
+                            <Border
+                                Margin="0,5"
+                                Style="{StaticResource BorderStyle_Header}"
+                                Visibility="{Binding IsShowAgentSpecialForLineGrp, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtAgentSpecialLabel}" />
+                            </Border>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel IsEnabled="{Binding IsEnabledOtherPanel}" Visibility="{Binding IsShowAgentSpecialForLineGrp, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <CheckBox
+                                        VerticalAlignment="Center"
+                                        Content="{x:Static lang:Lang.wStoreNegative}"
+                                        IsChecked="{Binding AgentDtlResult.wStoreNegative, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}" />
+                                        <TextBox
+                                        Margin="10,0,0,0"
+                                        PreviewTextInput="NumberValidationTextBox"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding Path=AgentDtlResult.wStoreNegativeAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <TextBlock
+                                        Margin="3,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Text="{x:Static lang:Lang.global_txtTenk}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
 
-                            <!--  特別會員類型設定  -->
+                                <!--  特別會員類型設定  -->
                             <Border
                                 Margin="0,5"
                                 Style="{StaticResource BorderStyle_Header}"

@@ -267,7 +267,8 @@
                         Background="{Binding PitBtnBackgroundColor}"
                         Command="{Binding PitCommand}"
                         Foreground="{Binding PitBtnForegroundColor}"
-                        Style="{StaticResource ButtonStyle_CoreFooter}">
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ShowPitV2, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.global_txtPlace}" />
                             <Border
@@ -290,7 +291,8 @@
                         Background="{Binding ExchangeBtnBackgroundColor}"
                         Command="{Binding RemittanceCommand}"
                         Foreground="{Binding ExchangeBtnForegroundColor}"
-                        Style="{StaticResource ButtonStyle_CoreFooter}">
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ShowExchange, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtRemittanceTran}" />
                             <Border

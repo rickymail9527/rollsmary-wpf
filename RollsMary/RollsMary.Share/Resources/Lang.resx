@@ -12664,6 +12664,9 @@
   <data name="typeAGENTSPECIALACCTYPE_Core" xml:space="preserve">
     <value>特別會員類型設定</value>
   </data>
+  <data name="typeAGENTSPECIALACCTYPEFORLINEGRP_Core" xml:space="preserve">
+    <value>特別設定(外線)</value>
+  </data>
   <data name="typeAGENTSPECIAL_Core" xml:space="preserve">
     <value>特別設定</value>
   </data>

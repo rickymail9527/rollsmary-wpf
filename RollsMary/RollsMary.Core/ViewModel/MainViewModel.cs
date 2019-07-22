@@ -152,6 +152,8 @@ namespace RollsMary.Core.ViewModel {
             __signalRHubService.RegisterListener();
 
             ShowTelbDet = false;
+            ShowPitV2 = false;
+            ShowExchange = false;
             ShowSCMv3Telebet = false;
             ShowBtnTelbV2 = false;
             ShowPokerTranCentre = false;
@@ -177,6 +179,8 @@ namespace RollsMary.Core.ViewModel {
                     ShowTelbDet = true;
                     ShowSCMv3Telebet = true;
                     ShowBtnTelbV2 = true;
+                    ShowPitV2 = true;
+                    ShowExchange = true;
                 }
                 if (!SysInfo.isTelbComp()) {
                     ShowTelbDet = false;
@@ -1173,8 +1177,7 @@ namespace RollsMary.Core.ViewModel {
 
         private int __exchangeCnt = 0;
 
-        public int ExchangeCnt
-        {
+        public int ExchangeCnt {
             get { return __exchangeCnt; }
             set { Set(() => ExchangeCnt, ref __exchangeCnt, value); }
         }
@@ -1251,16 +1254,14 @@ namespace RollsMary.Core.ViewModel {
 
         private SolidColorBrush __exchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
 
-        public SolidColorBrush ExchangeBtnForegroundColor
-        {
+        public SolidColorBrush ExchangeBtnForegroundColor {
             get { return __exchangeBtnForegroundColor; }
             set { Set(() => ExchangeBtnForegroundColor, ref __exchangeBtnForegroundColor, value); }
         }
 
         private SolidColorBrush __exchangeBtnBackgroundColor = new SolidColorBrush(Colors.Black);
 
-        public SolidColorBrush ExchangeBtnBackgroundColor
-        {
+        public SolidColorBrush ExchangeBtnBackgroundColor {
             get { return __exchangeBtnBackgroundColor; }
             set { Set(() => ExchangeBtnBackgroundColor, ref __exchangeBtnBackgroundColor, value); }
         }
@@ -4571,6 +4572,26 @@ namespace RollsMary.Core.ViewModel {
             }
             set {
                 Set(() => ShowSCMv3Telebet, ref __showSCMv3Telebet, value);
+            }
+        }
+
+        private bool __showPitV2;
+        public bool ShowPitV2 {
+            get {
+                return __showPitV2;
+            }
+            set {
+                Set(() => ShowPitV2, ref __showPitV2, value);
+            }
+        }
+
+        private bool __showExchange;
+        public bool ShowExchange {
+            get {
+                return __showExchange;
+            }
+            set {
+                Set(() => ShowExchange, ref __showExchange, value);
             }
         }
 
