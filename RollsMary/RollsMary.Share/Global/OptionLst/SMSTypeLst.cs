@@ -23,7 +23,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOURTN_OPERATE.ToString(), Title = Lang.txtOperating + Lang.txtIOURtn });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOU_FOREIGN.ToString(), Title = Lang.global_txtForeign + Lang.global_txtIOU });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), Title = Lang.global_txtForeign + Lang.txtIOURtn });
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_TABLEROLL.ToString(), Title = Lang.txtRollWinLoss });
+            //  _lst.Add(new Option() { Key = SMSTemplateType.SMS_TABLEROLL.ToString(), Title = Lang.txtRollWinLoss });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLING_CASH.ToString(), Title = Lang.txtRollingWithCash });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLDAILY.ToString(), Title = Lang.txtRollingDailySettle });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLDAILYSHARE.ToString(), Title = Lang.txtRollingDailySettleShare });
@@ -108,10 +108,9 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKIN.ToString(), Title = "SUNERP" + Lang.txtOpenSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKOUT.ToString(), Title = "SUNERP" + Lang.txtOutSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_TRIP.ToString(), Title = "SUNERP" + Lang.txtSMS_TRIP });
-            _lst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = "SUNERP" + Lang.txtRollWinLoss });
+            _lst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = Lang.txtRollWinLoss });
             _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
             _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
-
 
 
 
@@ -122,7 +121,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_IOURTN.ToString(), Title = Lang.txtIOURtn });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_IOU_HOLDCARD.ToString(), Title = Lang.global_txtHoldChipAmt + Lang.global_txtIOU });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_IOURTN_HOLDCARD.ToString(), Title = Lang.global_txtHoldChipAmt + Lang.txtIOURtn });
-            _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_TABLEROLL.ToString(), Title = Lang.txtRollWinLoss });
+            //       _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_TABLEROLL.ToString(), Title = Lang.txtRollWinLoss });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLING_CASH.ToString(), Title = Lang.txtRollingWithCash });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLDAILY.ToString(), Title = Lang.txtRollingDailySettle });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLDAILYSHARE.ToString(), Title = Lang.txtRollingDailySettleShare });
@@ -159,19 +158,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_WELCOME_UPAGENT_NOTICE.ToString(), Title = Lang.SMS_WELCOME_UPAGENT_NOTICE });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE.ToString(), Title = Lang.SMS_IOUWARN_ONEDAYTOOVERDUE });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_CHANGEPWD.ToString(), Title = Lang.SMS_CHANGEPWD });
-            _telBlst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = "SUNERP" + Lang.txtRollWinLoss });
-
-
-
-
-
-
-
-
-
-
-
-
+            _telBlst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = Lang.txtRollWinLoss });
 
 
         }
