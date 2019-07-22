@@ -1033,7 +1033,18 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="*" />
-                                <RowDefinition Height="*" />
+                                <RowDefinition>
+                                    <RowDefinition.Style>
+                                        <Style>
+                                            <Setter Property="RowDefinition.Height" Value="*" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding BaseIsTelB}" Value="True">
+                                                    <Setter Property="RowDefinition.Height" Value="Auto" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </RowDefinition.Style>
+                                </RowDefinition>
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="*" />
                                 <!--  Address  -->
