@@ -94,14 +94,80 @@
                                         <RowDefinition Height="30" />
                                         <RowDefinition Height="30" />
                                         <RowDefinition Height="30" />
+                                        <RowDefinition>
+                                            <RowDefinition.Style>
+                                                <Style>
+                                                    <Setter Property="RowDefinition.Height" Value="30" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Value="True">
+                                                            <Setter Property="RowDefinition.Height" Value="0" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </RowDefinition.Style>
+                                        </RowDefinition>
+                                        <RowDefinition>
+                                            <RowDefinition.Style>
+                                                <Style>
+                                                    <Setter Property="RowDefinition.Height" Value="40" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Value="True">
+                                                            <Setter Property="RowDefinition.Height" Value="0" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </RowDefinition.Style>
+                                        </RowDefinition>
+                                        <RowDefinition>
+                                            <RowDefinition.Style>
+                                                <Style>
+                                                    <Setter Property="RowDefinition.Height" Value="30" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Value="True">
+                                                            <Setter Property="RowDefinition.Height" Value="0" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </RowDefinition.Style>
+                                        </RowDefinition>
+                                        <RowDefinition>
+                                            <RowDefinition.Style>
+                                                <Style>
+                                                    <Setter Property="RowDefinition.Height" Value="40" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Value="True">
+                                                            <Setter Property="RowDefinition.Height" Value="0" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </RowDefinition.Style>
+                                        </RowDefinition>
                                         <RowDefinition Height="30" />
-                                        <RowDefinition Height="40" />
                                         <RowDefinition Height="30" />
-                                        <RowDefinition Height="40" />
-                                        <RowDefinition Height="30" />
-                                        <RowDefinition Height="30" />
-                                        <RowDefinition Height="30" />
-                                        <RowDefinition Height="30" />
+                                        <RowDefinition>
+                                            <RowDefinition.Style>
+                                                <Style>
+                                                    <Setter Property="RowDefinition.Height" Value="30" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Value="True">
+                                                            <Setter Property="RowDefinition.Height" Value="0" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </RowDefinition.Style>
+                                        </RowDefinition>
+                                        <RowDefinition>
+                                            <RowDefinition.Style>
+                                                <Style>
+                                                    <Setter Property="RowDefinition.Height" Value="30" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Value="True">
+                                                            <Setter Property="RowDefinition.Height" Value="0" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </RowDefinition.Style>
+                                        </RowDefinition>
                                         <RowDefinition Height="30" />
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
@@ -417,7 +483,7 @@
                                         Text="{Binding wCreditYellow_TypeOrg, Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditYellowTypeLst.Options}}"
                                         TextAlignment="Right"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
-                                    <StackPanel
+                                    <Border
                                         Grid.Row="9"
                                         Grid.Column="3"
                                         Grid.ColumnSpan="3"
@@ -441,7 +507,7 @@
                                                 </ItemsPanelTemplate>
                                             </b:ListBoxEx.ItemsPanel>
                                         </b:ListBoxEx>
-                                    </StackPanel>
+                                    </Border>
 
                                     <!--  海外借貸  -->
                                     <TextBlock
@@ -502,7 +568,7 @@
                                         Text="{Binding wCreditForeign_TypeOrg, Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditForeignTypeLst.Options}}"
                                         TextAlignment="Right"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
-                                    <StackPanel
+                                    <Border
                                         Grid.Row="11"
                                         Grid.Column="3"
                                         Grid.ColumnSpan="2"
@@ -527,7 +593,7 @@
                                                 </ItemsPanelTemplate>
                                             </b:ListBoxEx.ItemsPanel>
                                         </b:ListBoxEx>
-                                    </StackPanel>
+                                    </Border>
 
                                     <!--  個人信貸額  -->
                                     <TextBlock

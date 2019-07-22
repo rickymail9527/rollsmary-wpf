@@ -4042,7 +4042,9 @@ namespace RollsMary.Marker.ViewModel {
                     }
 
                     foreach (var item in IOUSplitLst_IOUSource) {
-                        item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).FirstOrDefault().wTranType;
+                        //2019-07-22 15:15:29 Fix Options_RollSource_All沒有對應的Record時, 會有Error
+                        item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).Select(s=>s.wTranType).FirstOrDefault();
+                        ///item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).FirstOrDefault().wTranType;
                         item.wMaxIOUHoldAmt = wTTLMaxIOUHoldAmt * item.wPendingAmount / UcAmountVM.wAmount;
                     }
                 }
