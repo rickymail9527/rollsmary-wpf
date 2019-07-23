@@ -444,6 +444,9 @@
   <data name="btnCancelLivePassword" xml:space="preserve">
     <value>轉用電話認証(連Apps認證)</value>
   </data>
+  <data name="btnCancelLivePassword_Telb" xml:space="preserve">
+    <value>轉用電話認証</value>
+  </data>
   <data name="btnCancelTelPassword" xml:space="preserve">
     <value>轉用現場認証</value>
   </data>

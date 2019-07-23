@@ -1,7 +1,7 @@
 ﻿using RollsMary.Base.Helpers;
-using RollsMary.Base.Model;
 using RollsMary.Base.Model.Messages;
 using RollsMary.Base.Service;
+using RollsMary.Share.Global;
 using System;
 using System.Linq;
 using System.Windows;
@@ -72,6 +72,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Cage.png")));
                 Width = 680;
                 Height = 394;
+            }
+
+            //2019-07-17 SCM獨立版本時去掉Logo
+            if (SysInfo.IsTelB) {
+                PrintBackground = null;
             }
         }
 

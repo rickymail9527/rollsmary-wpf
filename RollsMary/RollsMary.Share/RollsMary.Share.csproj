@@ -1148,6 +1148,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>DbLang.resx</DependentUpon>
     </Compile>
+    <Compile Include="Resources\Lang.af-ZA.Designer.cs">
+      <DependentUpon>Lang.af-ZA.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Resources\Lang.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -1163,6 +1168,11 @@
     <EmbeddedResource Include="Resources\DbLang.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>DbLang.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Lang.af-ZA.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Lang.af-ZA.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\Lang.en-GB.resx">

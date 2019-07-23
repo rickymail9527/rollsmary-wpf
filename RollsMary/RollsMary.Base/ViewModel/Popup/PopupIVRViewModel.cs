@@ -2538,7 +2538,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
             }
 
-            OnAppAuthCommand();
+            if (!SysInfo.IsTelB) {
+                OnAppAuthCommand();
+            }
+       
         }
 
 

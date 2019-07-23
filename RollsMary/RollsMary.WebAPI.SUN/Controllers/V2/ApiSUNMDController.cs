@@ -18,7 +18,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V2 {
 
         [HttpPost]
         public string GetVersion() {
-            return "V1";
+            return "V2";
         }
 
         #region 投訴/需求
