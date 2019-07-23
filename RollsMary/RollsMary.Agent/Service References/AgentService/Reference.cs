@@ -25297,6 +25297,12 @@ namespace RollsMary.Agent.AgentService {
         private string wNationalityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wOtherLineGrpStoreNegativeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOtherLineGrpStoreNegativeAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOutsideCreditRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -26229,6 +26235,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wNationalityField, value) != true)) {
                     this.wNationalityField = value;
                     this.RaisePropertyChanged("wNationality");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wOtherLineGrpStoreNegative {
+            get {
+                return this.wOtherLineGrpStoreNegativeField;
+            }
+            set {
+                if ((this.wOtherLineGrpStoreNegativeField.Equals(value) != true)) {
+                    this.wOtherLineGrpStoreNegativeField = value;
+                    this.RaisePropertyChanged("wOtherLineGrpStoreNegative");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOtherLineGrpStoreNegativeAmt {
+            get {
+                return this.wOtherLineGrpStoreNegativeAmtField;
+            }
+            set {
+                if ((this.wOtherLineGrpStoreNegativeAmtField.Equals(value) != true)) {
+                    this.wOtherLineGrpStoreNegativeAmtField = value;
+                    this.RaisePropertyChanged("wOtherLineGrpStoreNegativeAmt");
                 }
             }
         }
