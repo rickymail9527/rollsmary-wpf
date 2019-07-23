@@ -42,7 +42,7 @@ export default class Reset_FIVR_OTP extends Component {
       case "a":
         // new PW
         // remove trailing colon(:) for this case
-        return (strings.simple_subtitle + strings.NewPW).slice(0, -1);
+        return (strings.pleaseinput + strings.NewPW).slice(0, -1);
       case "b":
         return strings.InsertPWAgian;
       case "c":
@@ -86,10 +86,10 @@ export default class Reset_FIVR_OTP extends Component {
           <div className="sc-title-bg sc-title">
             {this.getText(this.props.sys_function, "title")}
           </div>
-
+{/* 
           <div className="lwrapper col-12">
-            <div className="title">{strings.simple_subtitle}</div>
-          </div>
+            <div className="title">{strings.pleaseinput}</div>
+          </div> */}
 
           <div className="form-group row col-12 inputDivSun">
             <table className="col-4 sunTable">

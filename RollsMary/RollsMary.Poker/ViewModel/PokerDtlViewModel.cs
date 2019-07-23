@@ -108,6 +108,9 @@ namespace RollsMary.Poker.ViewModel {
             if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND)
                 LoadData();
 
+            if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS)
+                LoadData();
+
 
             if (pFunctionCd == ViewModelCode.POKERREMARK) {
 
@@ -123,10 +126,10 @@ namespace RollsMary.Poker.ViewModel {
                         //    }
                         //}
                         __capitalRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpCapitalRemarkChangeList);
-                        if (CapitalRemarkChangeList != null && CapitalRemarkChangeList.Count() > 0) {
-                            IsPlayerInfoChanged = true;
-                            RaisePropertyChanged("IsPlayerInfoChanged");
-                        }
+                        //if (CapitalRemarkChangeList != null && CapitalRemarkChangeList.Count() > 0) {
+                        //    IsPlayerInfoChanged = true;
+                        //    RaisePropertyChanged("IsPlayerInfoChanged");
+                        //}
                     }
 
                     if (pRtn.bMsg != null && pRtn.bType == "LEAVE") {
@@ -140,15 +143,15 @@ namespace RollsMary.Poker.ViewModel {
                         //    }
                         //}
                         __leaveRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpLeaveRemarkChangeList);
-                        if (LeaveRemarkChangeList != null && LeaveRemarkChangeList.Count() > 0) {
-                            IsPlayerInfoChanged = true;
-                            RaisePropertyChanged("IsPlayerInfoChanged");
-                        }
+                        //if (LeaveRemarkChangeList != null && LeaveRemarkChangeList.Count() > 0) {
+                        //    IsPlayerInfoChanged = true;
+                        //    RaisePropertyChanged("IsPlayerInfoChanged");
+                        //}
                     }
-                    if (__capitalRemarkChangeList.Count() == 0 && __leaveRemarkChangeList.Count() == 0 && wSeatID == selectedAgentRollTran.SeatID) {
-                        IsPlayerInfoChanged = false;
-                        RaisePropertyChanged("IsPlayerInfoChanged");
-                    }
+                    //if (__capitalRemarkChangeList.Count() == 0 && __leaveRemarkChangeList.Count() == 0 && wSeatID == selectedAgentRollTran.SeatID) {
+                    //    IsPlayerInfoChanged = false;
+                    //    RaisePropertyChanged("IsPlayerInfoChanged");
+                    //}
 
                 }
             }
@@ -383,10 +386,10 @@ namespace RollsMary.Poker.ViewModel {
             get { return _wSeatID; }
             set {
                 Set(() => wSeatID, ref _wSeatID, value);
-                if (selectedAgentRollTran != null && wSeatID != 0 && wSeatID != selectedAgentRollTran.SeatID) {
-                    IsPlayerInfoChanged = true;
-                    RaisePropertyChanged("IsPlayerInfoChanged");
-                }
+                //if (selectedAgentRollTran != null && wSeatID != 0 && wSeatID != selectedAgentRollTran.SeatID) {
+                //    IsPlayerInfoChanged = true;
+                //    RaisePropertyChanged("IsPlayerInfoChanged");
+                //}
             }
         }
 
@@ -432,7 +435,7 @@ namespace RollsMary.Poker.ViewModel {
                     wSeatID = _selectedAgentRollTran.SeatID;
                     __capitalRemarkChangeList.Clear();
                     __leaveRemarkChangeList.Clear();
-                    IsPlayerInfoChanged = false;
+                    //IsPlayerInfoChanged = false;
                     IsEnableSendSMSButton = (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && _selectedAgentRollTran.RecStage == "TERM" && _selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
                 } else {
                     wRecstatus = "T";
@@ -775,27 +778,12 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_PokerSendSMSMessage() {
 
-            GetPokerAgentRollSMSPreviewRt _pRt = new GetPokerAgentRollSMSPreviewRt();
-            _pRt.pSMSType = "POKER";
-            _pRt.pAgentCodeIn = selectedAgentRollTran.AgentCodeIn;
-            _pRt.pRowID = selectedAgentRollTran.PokerAgentRollRID;
-            _pRt.pUUID = "";
-            _pRt.pPokerCentreRID = 0;
-            _pRt.pCageCName = null;
-            _pRt.pCageEName = null;
-            _pRt.pCompNo = selectedAgentRollTran.CompNo ?? 0;
-            _pRt.pCageCodeIn = selectedAgentRollTran.CageCodeIn;
-            _pRt.pUpdBy = base.UpdateUserRid;
-
             ModelBase _param = new ModelBase() {
-                bData = _pRt,
+                bData = selectedAgentRollTran,
                 bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
             };
 
             Check_ActionCodeProcess("UPDATE", _param, ViewModelCode.POPUPPOKERSENDSMS);
-
-
-
 
         }
 
@@ -1078,7 +1066,7 @@ namespace RollsMary.Poker.ViewModel {
         private void SavePokerPlayerInfo() {
 
             if ((selectedAgentRollTran != null) && (__capitalRemarkChangeList != null || __leaveRemarkChangeList != null || wSeatID != selectedAgentRollTran.SeatID)) {
-                if (__capitalRemarkChangeList.Count > 0 || __leaveRemarkChangeList.Count > 0) {
+                if (__capitalRemarkChangeList.Count > 0 || __leaveRemarkChangeList.Count > 0 || wSeatID != selectedAgentRollTran.SeatID) {
                     SetProcessPokerTranAgentRp __rp = new SetProcessPokerTranAgentRp();
                     var __AgentData = selectedAgentRollTran;
                     SetProcessPokerTranAgentRt _pRt = new SetProcessPokerTranAgentRt();
@@ -1126,8 +1114,8 @@ namespace RollsMary.Poker.ViewModel {
                                 Amount = item.Amt,
                                 Type = item.AmtType,
                                 LeaveAction = item.LeaveAction,
-                                VoidBy = 0,
-                                VoidDT = null,
+                                VoidBy = item.RecordState == "D" ? base.UpdateUserRid : 0,
+                                VoidDT = item.RecordState == "D" ? DateTime.UtcNow.AddHours(8) : (DateTime?)null,
                                 RecordState = item.RecordState
                             });
                         } else if (item.RecType == "LEAVE" && (item.RecordState == "I" || item.RecordState == "D")) {
@@ -1138,8 +1126,8 @@ namespace RollsMary.Poker.ViewModel {
                                 Amount = item.Amt,
                                 Type = item.AmtType,
                                 LeaveAction = item.LeaveAction,
-                                VoidBy = 0,
-                                VoidDT = null,
+                                VoidBy = item.RecordState == "D" ? base.UpdateUserRid : 0,
+                                VoidDT = item.RecordState == "D" ? DateTime.UtcNow.AddHours(8) : (DateTime?)null,
                                 RecordState = item.RecordState
                             });
                         }
@@ -1157,7 +1145,7 @@ namespace RollsMary.Poker.ViewModel {
 
                     if (__rp.msg == "OK") {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                        IsPlayerInfoChanged = false;
+                        //IsPlayerInfoChanged = false;
                         LoadData();
                         //  base.Run_CloseCommand(true);
                     } else {

@@ -13,8 +13,8 @@ using System.Linq;
 namespace RollsMary.Data.Infos.Report {
 
     /// <summary>
-    /// 74.什支表
-    ///  Export74RptProfitAndLossReport
+    ///  Poker玩家出碼及上下數報表
+    ///  ExRptPokerAgentRollAndWinLoss
     /// </summary>
     public class ExRptPokerAgentRollAndWinLoss : BaseExcelReport, IExcelReport {
 
@@ -52,7 +52,7 @@ namespace RollsMary.Data.Infos.Report {
                 int _startRow = 2;
 
 
-                ExcelWorksheet _ws = __excel.Worksheets.AddCopy("玩家出碼及上下數報表", _tempWS);
+                ExcelWorksheet _ws = __excel.Worksheets.AddCopy("Poker 玩家出碼及上下數報表", _tempWS);
                 __excel.Worksheets[0].Delete();
 
 
@@ -115,9 +115,9 @@ namespace RollsMary.Data.Infos.Report {
                 _startRow++;
 
                 _ws.Cells["E" + _startRow].Value = companyResult.wCName + Lang.wTotal + ":";
-                _ws.Cells["F" + _startRow].Value = AmountTotal;
-                _ws.Cells["G" + _startRow].Value = ChipAmtTotal;
-                _ws.Cells["H" + _startRow].Value = WinLossAmtTotal;
+                _ws.Cells["F" + _startRow].Value = AmountTotal.ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["G" + _startRow].Value = ChipAmtTotal.ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["H" + _startRow].Value = WinLossAmtTotal.ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                 if (WinLossAmtTotal < 0) {
                     _ws.Cells["H" + _startRow].Value = (WinLossAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                     _ws.Cells["H" + _startRow].Style.Font.Color = _WinLossAmtColor;

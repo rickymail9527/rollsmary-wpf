@@ -32,7 +32,11 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst_RollSource.Add(new RollSourceModel() { Key = "CAPITAL_M", Title = Lang.RollSourceType_CAPITAL_M, wTranType = "SO" });
             _lst_RollSource.Add(new RollSourceModel() { Key = "MTHINT", Title = Lang.RollSourceType_MTHINT, wTranType = "SO" });
             _lst_RollSource.Add(new RollSourceModel() { Key = "MTHINT_M", Title = Lang.RollSourceType_MTHINT_M, wTranType = "SO" });
-            _lst_RollSource.Add(new RollSourceModel() { Key = "MASTER", Title = Lang.RollSourceType_MASTER, wTranType = "SO" });
+
+            if (!SysInfo.IsTelB) {
+                _lst_RollSource.Add(new RollSourceModel() { Key = "MASTER", Title = Lang.RollSourceType_MASTER, wTranType = "SO" });
+            }
+
             _lst_RollSource.Add(new RollSourceModel() { Key = "CREDIT", Title = Lang.RollSourceType_CREDIT, wTranType = "SO" });
             _lst_RollSource.Add(new RollSourceModel() { Key = "CIO", Title = Lang.RollSourceType_CIO, wTranType = "CIO" });
             _lst_RollSource.Add(new RollSourceModel() { Key = "IOU", Title = Lang.RollSourceType_IOU, wTranType = "IO" });
@@ -40,7 +44,9 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst_RollSourceV2.AddRange(_lst_RollSource);
             _lst_RollSource_Poker.AddRange(_lst_RollSource);
 
-            _lst_RollSource_Poker.Add(new RollSourceModel() { Key = "POKER", Title = Lang.RollSourceType_POKER, wTranType = "PO" });
+            if (!SysInfo.IsTelB) {
+                _lst_RollSource_Poker.Add(new RollSourceModel() { Key = "POKER", Title = Lang.RollSourceType_POKER, wTranType = "PO" });
+            }
 
             _lst_RollSource.Add(new RollSourceModel() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE, wTranType = "SO" });
             _lst_RollSource.Add(new RollSourceModel() { Key = "HOLD_COMM", Title = Lang.RollSourceType_HOLD_COMM, wTranType = "SO" });
@@ -53,7 +59,10 @@ namespace RollsMary.Share.Global.OptionLst {
             
             _lst_RollSource_All.Add(new RollSourceModel() { Key = "", Title = "", wTranType = "" });
             _lst_RollSource_All.AddRange(_lst_RollSource);
-            _lst_RollSource_All.Add(new RollSourceModel() { Key = "POKER", Title = Lang.RollSourceType_POKER, wTranType = "PO" });
+
+            if (!SysInfo.IsTelB) {
+                _lst_RollSource_All.Add(new RollSourceModel() { Key = "POKER", Title = Lang.RollSourceType_POKER, wTranType = "PO" });
+            }
 
             //_lst_RollSource_All.AddRange(_lst_RollSource_Hold_Store);
             //_lst_RollSource_All.AddRange(_lst_RollSource_Hold_Comm);
@@ -63,9 +72,14 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "CAPITAL_M", Title = Lang.RollSourceType_CAPITAL_M });
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "MTHINT", Title = Lang.RollSourceType_MTHINT });
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "MTHINT_M", Title = Lang.RollSourceType_MTHINT_M });
-            _lst_RollSource_IOUPenalty.Add(new Option() { Key = "MASTER", Title = Lang.RollSourceType_MASTER });
+            if (!SysInfo.IsTelB) {
+                _lst_RollSource_IOUPenalty.Add(new Option() { Key = "MASTER", Title = Lang.RollSourceType_MASTER });
+            }
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "CREDIT", Title = Lang.RollSourceType_CREDIT });
-            _lst_RollSource_IOUPenalty.Add(new Option() { Key = "POKER", Title = Lang.RollSourceType_POKER });
+
+            if (!SysInfo.IsTelB) {
+                _lst_RollSource_IOUPenalty.Add(new Option() { Key = "POKER", Title = Lang.RollSourceType_POKER });
+            }
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "CIO", Title = Lang.RollSourceType_CIO });
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "IOU", Title = Lang.RollSourceType_IOU });
             _lst_RollSource_IOUPenalty.Add(new Option() { Key = "HOLD_STORE", Title = Lang.RollSourceType_HOLD_STORE });

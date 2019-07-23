@@ -100,7 +100,7 @@ export default class Change_IVR_OTP extends Component {
       case "a":
         // new PW
         // remove trailing colon(:) for this case
-        return (strings.simple_subtitle + strings.NewPW).slice(0, -1);
+        return (strings.pleaseinput + strings.NewPW).slice(0, -1);
       case "b":
         return strings.InsertPWAgian;
       case "c":

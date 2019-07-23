@@ -431,12 +431,18 @@ namespace RollsMary.Agent.ViewModel {
                 __IsAuthNeeded = true;
             if (__SCSMSData.Count != UcTelVM.SCSMSData.Count)
                 __IsAuthNeeded = true;
-            if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
-                __IsAuthNeeded = true;
-            if (__SMSEXPData.Count != UcTelVM.SMSEXPData.Count)
-                __IsAuthNeeded = true;
-            if (__SMSInputDataList.Count != UcTelInputVM.InputDataList.Count)
-                __IsAuthNeeded = true;
+            if (__SMSCRMData != null && UcTelVM.SMSCRMData != null) {
+                if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
+                    __IsAuthNeeded = true;
+            }
+            if (__SMSEXPData != null && UcTelVM.SMSEXPData != null) {
+                if (__SMSEXPData.Count != UcTelVM.SMSEXPData.Count)
+                    __IsAuthNeeded = true;
+            }
+            if (__SMSInputDataList != null && UcTelInputVM.InputDataList != null) {
+                if (__SMSInputDataList.Count != UcTelInputVM.InputDataList.Count)
+                    __IsAuthNeeded = true;
+            }
 
             if (!__IsAuthNeeded) {
                 for (int i = 0; i < __TelData.Count; i++) {
@@ -2920,15 +2926,6 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnChangeIVRPwdCommand() {
-            //bool rtnResult = false;
-            //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-            //    IVRType = IVRType.RESET_PWD,
-            //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-            //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-            //    pType = AgentDtlResult.wType
-            //});
-            //if (rtnResult)
-            //    base.Run_CloseCommand(PopupResultType.Success);
             try {
                 Check_ActionCodeProcess("CLICK_RESET", new ModelBase(), ViewModelCode.IVR);
             } catch (Exception _ex) {
@@ -2936,16 +2933,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private void OnResetIVRPwdAuthCommand() {//CLICK_FIRST_SET
-                                                 //bool rtnResult = false;
-                                                 //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-                                                 //    IVRType = IVRType.FIRST_SET_PWD,
-                                                 //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                                 //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                                                 //    pType = AgentDtlResult.wType
-                                                 //});
-                                                 //if (rtnResult)
-                                                 //    base.Run_CloseCommand(PopupResultType.Success);
+        private void OnResetIVRPwdAuthCommand() {
             try {
                 Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
             } catch (Exception _ex) {
@@ -3289,6 +3277,8 @@ namespace RollsMary.Agent.ViewModel {
                 UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
                 UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
                 UcTelVM.SCSMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_SC"));
+                UcTelVM.SMSCRMData = new List<object>();
+                UcTelVM.SMSEXPData = new List<object>();
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
                     __SMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_UO", wStatus = result.wStatus });
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.AppData)
@@ -5502,25 +5492,49 @@ namespace RollsMary.Agent.ViewModel {
             } else if (pFunctionCd == ViewModelCode.IVR) {
                 if (pActionType == "CLICK_RESET") {
                     bool rtnResult = false;
-                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-                        IVRType = IVRType.RESET_PWD,
-                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                        pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                        pType = AgentDtlResult.wType,
-                        pUpdBy = base.UpdateUserRid ?? 0
 
-                    });
+                    if (SysInfo.IsTelB) {
+                        rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                            IVRType = IVRType.RESET_PWD,
+                            pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                            pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                            pType = AgentDtlResult.wType,
+                            pUpdBy = base.UpdateUserRid ?? 0
+
+                        });
+                    } else {
+                        rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                            IVRType = IVRType.RESET_PWD,
+                            pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                            pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                            pType = AgentDtlResult.wType,
+                            pUpdBy = base.UpdateUserRid ?? 0
+
+                        });
+                    }
+
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);
                 } else if (pActionType == "CLICK_FIRST_SET") {
                     bool rtnResult = false;
-                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-                        IVRType = IVRType.FIRST_SET_PWD,
-                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                        pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                        pType = AgentDtlResult.wType,
-                        pUpdBy = base.UpdateUserRid ?? 0
-                    });
+                    if (SysInfo.IsTelB) {
+                        rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                            IVRType = IVRType.FIRST_SET_PWD,
+                            pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                            pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                            pType = AgentDtlResult.wType,
+                            pUpdBy = base.UpdateUserRid ?? 0
+                        });
+                    } else {
+                        rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                            IVRType = IVRType.FIRST_SET_PWD,
+                            pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                            pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                            pType = AgentDtlResult.wType,
+                            pUpdBy = base.UpdateUserRid ?? 0
+                        });
+                    }
+
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);
                 }

@@ -6719,19 +6719,21 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private void SendTelbetWalletSMS(string pAgentCodeIn, string pGuid) {
-            //if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+            if (SysInfo.GetLoginInfoSysParam("ON_TELB", "") == "Y") { //2019-07-17 新SCM系統才發
+                //if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.wAgentCodeIn = pAgentCodeIn;
-            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
-            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-            _smsModel.ActionType = 'I';
-            _smsModel.pGuid = pGuid;
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            smsModelList.Add(_smsModel);
-            BaseSetSMS(smsModelList);
-            // }
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = pAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pGuid = pGuid;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+                // }
+            }
         }
 
         private async void SetChipTranDtlTelebet(SetChipTranDtlTelebetRt pRt) {
@@ -6803,7 +6805,6 @@ namespace RollsMary.Store.ViewModel {
         private void SetProcessTelebetWalletTranComplete(string pTelebetWalletUUID) {
             ////要更新SUNERP.dbo.TelebetWalletTran
             SendTelbetWalletSMS(UcAgentVM.wAgentCodeIn, pTelebetWalletUUID);
-
         }
 
         /// <summary>
@@ -6829,16 +6830,18 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private void SendSCMv3BuyChipSMS(long pTelebetTranDtlRowID) {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+            if (SysInfo.GetLoginInfoSysParam("ON_TELB", "") == "Y") {//2019-07-17 新SCM系統才發
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.RowID = pTelebetTranDtlRowID;
-            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP;
-            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-            _smsModel.ActionType = 'I';
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            smsModelList.Add(_smsModel);
-            BaseSetSMS(smsModelList);
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.RowID = pTelebetTranDtlRowID;
+                _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            }
         }
 
         private async void SendOpTeleBetMonitoringSMS(long pAdmissionID) {
@@ -6853,29 +6856,33 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private void SendSCMv3TelebetFundOutToEasyBetSMS(long pTelebetTranDtlRowID) {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+            if (SysInfo.GetLoginInfoSysParam("ON_TELB", "") == "Y") { //2019-07-17 新SCM系統才發
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.RowID = pTelebetTranDtlRowID;
-            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
-            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-            _smsModel.ActionType = 'I';
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            smsModelList.Add(_smsModel);
-            BaseSetSMS(smsModelList);
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.RowID = pTelebetTranDtlRowID;
+                _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            }
         }
 
         private void SendSCMv3TelebetAgentBuyPointSMS(long pTelebetTranDtlRowID) {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+            if (SysInfo.GetLoginInfoSysParam("ON_TELB", "") == "Y") { //2019-07-18 新SCM系統才發
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.RowID = pTelebetTranDtlRowID;
-            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
-            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-            _smsModel.ActionType = 'I';
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            smsModelList.Add(_smsModel);
-            BaseSetSMS(smsModelList);
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.RowID = pTelebetTranDtlRowID;
+                _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            }
         }
 
         /// <summary>

@@ -521,7 +521,7 @@ namespace RollsMary.Data.Infos.Poker {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetPokerTranCentreApproval(pRt.pRowid, pRt.pStatus, pRt.pCapitalCashAmt, pRt.pFundAmt, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _dc.SetPokerTranCentreApproval(pRt.pRowid, pRt.pStatus, pRt.pCapitalCashAmt, pRt.pNoCommAmt, pRt.pFundAmt, pRt.pUpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -859,6 +859,63 @@ namespace RollsMary.Data.Infos.Poker {
             }
         }
 
+        public List<GetPokerSettleItemSetResult> GetPokerSettleItemSet(GetPokerSettleItemSetRt pRt, ref string pMsg) {
+            List<GetPokerSettleItemSetResult> _rtnList = new List<GetPokerSettleItemSetResult>();
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerSettleItemSet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pYearMth, pRt.pRollTypeCode,
+                        pRt.pCurrCode, pRt.pType, pRt.pStatus, pRt.pAgentCodeIn, pRt.pAgentSrcMode, pRt.pAgentCName, pRt.pAgentEName, pRt.pTel,
+                        pRt.pLang, pRt.pOpenFrDate, pRt.pOpenToDate, pRt.pCommRate, pRt.pRollingOnly, pRt.pLineGrp).ToList();
 
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerSettleItemSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SetPokerSettleItemSetResult> SetPokerSettleItemSet(SetPokerSettleItemSetRt pRt, ref long? pRtnRecRID, ref int? pErrCode, ref string pMsg) {
+            List<SetPokerSettleItemSetResult> _rtnList = new List<SetPokerSettleItemSetResult>();
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetPokerSettleItemSetResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnList = _dc.SetPokerSettleItemSet(pXML, pRt.pCompNo, pRt.pLineGrp, pRt.pUpdBy, ref pRtnRecRID, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerSettleItemSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentByCodeResult> GetAgentByCode(GetAgentByCodeRt pRt, ref string pMsg) {
+            List<GetAgentByCodeResult> _rtnList = new List<GetAgentByCodeResult>();
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentByCode(pRt.pAgentCode, pRt.pLineGrp).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentByCode", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

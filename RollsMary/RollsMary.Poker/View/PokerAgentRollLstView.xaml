@@ -203,6 +203,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding CashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCashAmtFoundIn10k}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding ChipBAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtChipTranBFoundIn10k}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding IOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wShiftIOUInAmt10k}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding NoCommAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtNoCommAmtFundIn}" />
                                 </GridView>
                             </sc:ListViewEx.View>
                         </sc:ListViewEx>
@@ -449,7 +450,7 @@
                                         Width="100px"
                                         DisplayMemberBinding="{Binding Amount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         Header="{x:Static lang:Lang.txtAmount10k}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding IsVoid}" Header="{x:Static lang:Lang.txtIsVoid}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding IsVoid, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:wStatusLst.Options_IsVoid}}" Header="{x:Static lang:Lang.txtStatus}" />
                                 </GridView>
                             </sc:ListViewEx.View>
                         </sc:ListViewEx>
@@ -533,7 +534,7 @@
                                     <!--  還款（萬）  -->
                                     <GridViewColumn DisplayMemberBinding="{Binding TotSetAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtIOUReturn_10K}" />
                                     <!--  無效的  -->
-                                    <GridViewColumn DisplayMemberBinding="{Binding IsVoid}" Header="{x:Static lang:Lang.txtIsVoid}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding IsVoid, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:wStatusLst.Options_IsVoid}}" Header="{x:Static lang:Lang.txtStatus}" />
                                 </GridView>
                             </sc:ListViewEx.View>
                         </sc:ListViewEx>

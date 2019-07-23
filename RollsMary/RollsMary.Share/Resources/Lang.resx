@@ -444,6 +444,9 @@
   <data name="btnCancelLivePassword" xml:space="preserve">
     <value>轉用電話認証(連Apps認證)</value>
   </data>
+  <data name="btnCancelLivePassword_Telb" xml:space="preserve">
+    <value>轉用電話認証</value>
+  </data>
   <data name="btnCancelTelPassword" xml:space="preserve">
     <value>轉用現場認証</value>
   </data>
@@ -9246,6 +9249,15 @@
   </data>
   <data name="txtOtherCodeIn2" xml:space="preserve">
     <value>其他戶口2</value>
+  </data>
+  <data name="txtOtherCodeIn3" xml:space="preserve">
+    <value>其他戶口3</value>
+  </data>
+  <data name="txtOtherCodeIn4" xml:space="preserve">
+    <value>其他戶口4</value>
+  </data>
+  <data name="txtOtherCodeIn5" xml:space="preserve">
+    <value>其他戶口5</value>
   </data>
   <data name="txtOtherInflowDesc" xml:space="preserve">
     <value>請註明 :</value>
@@ -31161,7 +31173,7 @@
     <value>本更買碼</value>
   </data>
   <data name="txtPokerNNChip_Cur" xml:space="preserve">
-    <value>本更餘碼</value>
+    <value>本更餘Poker碼</value>
   </data>
   <data name="txtPokerRollingBalAmt" xml:space="preserve">
     <value>出碼對比</value>
@@ -31493,8 +31505,14 @@
   <data name="txtReqCashAmt" xml:space="preserve">
     <value>要求現金(萬)</value>
   </data>
+  <data name="txtReqNoCommAmt" xml:space="preserve">
+    <value>要求免佣(萬)</value>
+  </data>
   <data name="txtCashAmtFoundIn" xml:space="preserve">
     <value>現金出碼(萬)</value>
+  </data>
+  <data name="txtNoCommAmtFundIn" xml:space="preserve">
+    <value>免佣出碼(萬)</value>
   </data>
   <data name="txtFoundOutAmt" xml:space="preserve">
     <value>退碼（萬）</value>
@@ -31927,5 +31945,38 @@
   </data>
   <data name="typeCOMPLAINTREQUESTSUMMARY_Core" xml:space="preserve">
     <value>投訴意見需求統計</value>
+  </data>
+  <data name="txtPokerShift" xml:space="preserve">
+    <value>更數</value>
+  </data>
+  <data name="typePOKERCOUNTERBAL_Core" xml:space="preserve">
+    <value>Poker銀頭報表</value>
+  </data>
+  <data name="typePOKERAGENTTOTALROLLING_Core" xml:space="preserve">
+    <value>Poker 出碼總數表</value>
+  </data>
+  <data name="typePOKERCOUNTERBAL_Report" xml:space="preserve">
+    <value>Poker銀頭報表</value>
+  </data>
+  <data name="typePOKERAGENTTOTALROLLING_Report" xml:space="preserve">
+    <value>Poker 出碼總數表</value>
+  </data>
+  <data name="txtPokerCheckIn" xml:space="preserve">
+    <value>POKER開場</value>
+  </data>
+  <data name="txtPokerCheckOut" xml:space="preserve">
+    <value>POKER離場</value>
+  </data>
+  <data name="txtPokerActualAmt" xml:space="preserve">
+    <value>實際出碼</value>
+  </data>
+  <data name="typePOKERREMARK_Core" xml:space="preserve">
+    <value>Poker 場面備註</value>
+  </data>
+  <data name="typePOPUPPOKERSENDSMS_Core" xml:space="preserve">
+    <value>Poker 場面SMS</value>
+  </data>
+  <data name="typePOKERCENTREDTL_Core" xml:space="preserve">
+    <value>Poker 出碼確認</value>
   </data>
 </root>

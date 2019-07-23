@@ -4,6 +4,7 @@ using Newtonsoft.Json.Linq;
 using RollsMary.Poker.PokerService;
 using RollsMary.Poker.Service;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -96,6 +97,14 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
             }
         }
+
+        private bool __IsSendBtnEnable = false;
+        public bool IsSendBtnEnable {
+            get { return __IsSendBtnEnable; }
+            set {
+                Set(() => IsSendBtnEnable, ref __IsSendBtnEnable, value);
+            }
+        }
         #endregion
 
         #region public functions
@@ -105,14 +114,16 @@ namespace RollsMary.Poker.ViewModel {
             ModuleTitle = "";
 
             TitleName = "";
+
+            Set_CommandEnable(CommandLst.SaveCommand, false);
             base.Set_ViewModel();
         }
 
         public override void Preload() {
 
             if (ParamIn.bData != null) {
-                __rt = ParamIn.bData as GetPokerAgentRollSMSPreviewRt;
-                LoadData(__rt);
+                selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstResult;
+                LoadData();
             }
 
             base.Preload();
@@ -140,7 +151,6 @@ namespace RollsMary.Poker.ViewModel {
                     }
 
                     if (pType == "SEND") {
-
                         GetPokerAgentRollSMSPreviewRequest _jsonRequest = new GetPokerAgentRollSMSPreviewRequest();
                         _jsonRequest.pSMSType = __rt.pSMSType;
                         _jsonRequest.pAgentCodeIn = __rt.pAgentCodeIn;
@@ -151,7 +161,7 @@ namespace RollsMary.Poker.ViewModel {
                         _jsonRequest.pCageEName = __rt.pCageEName;
                         _jsonRequest.pCompNo = __rt.pCompNo;
                         _jsonRequest.pCageCodeIn = __rt.pCageCodeIn;
-                        _jsonRequest.pUpdBy = __rt.pUpdBy;
+                        _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
 
                         GetPokerAgentRollSendSMSResultRt pRt = new GetPokerAgentRollSendSMSResultRt();
                         pRt.RowID = 0;
@@ -185,8 +195,8 @@ namespace RollsMary.Poker.ViewModel {
                                     AuthAgentCodeIn = selectedAgentRollTran.AuthAgentCodeIn,
                                     CompNo = selectedAgentRollTran.CompNo,
                                     CageCodeIn = selectedAgentRollTran.CageCodeIn,
-                                    CurrCode = "HKD",
-                                    ChipCode = "HKD",
+                                    CurrCode = selectedAgentRollTran.CurrCode,
+                                    ChipCode = selectedAgentRollTran.ChipCode,
                                     FxRate = selectedAgentRollTran.FxRate,
                                     CapitalAmt = selectedAgentRollTran.CapitalAmt,
                                     ChipAmt = selectedAgentRollTran.ChipAmt,
@@ -245,10 +255,23 @@ namespace RollsMary.Poker.ViewModel {
                 Run_CloseCommand();
         }
 
-        private async void LoadData(GetPokerAgentRollSMSPreviewRt pRt) {
+        private async void LoadData() {
             IsBusy = true;
             try {
-                GetPokerAgentRollSMSPreviewRp _u = await __repository.GetPokerAgentRollSMSPreviewAsync(pRt);
+                __rt = new GetPokerAgentRollSMSPreviewRt {
+                    pSMSType = "POKER",
+                    pAgentCodeIn = selectedAgentRollTran.AgentCodeIn,
+                    pRowID = selectedAgentRollTran.PokerAgentRollRID,
+                    pUUID = "",
+                    pPokerCentreRID = 0,
+                    pCageCName = null,
+                    pCageEName = null,
+                    pCompNo = selectedAgentRollTran.CompNo ?? 0,
+                    pCageCodeIn = selectedAgentRollTran.CageCodeIn,
+                    pUpdBy = 0
+                };
+
+                GetPokerAgentRollSMSPreviewRp _u = await __repository.GetPokerAgentRollSMSPreviewAsync(__rt);
 
 
                 if (_u.msg == "OK" && !string.IsNullOrEmpty(_u.wResult)) {
@@ -261,6 +284,8 @@ namespace RollsMary.Poker.ViewModel {
                     //LoadSMSResultList = new ObservableCollection<Share.Models.SMS.PokerSMSResultModel>(JsonConvert.DeserializeObject<List<Share.Models.SMS.PokerSMSResultModel>>(abc));
 
                     LoadSMSResultList = new ObservableCollection<Share.Models.SMS.PokerSMSResultModel>(JsonConvert.DeserializeObject<List<Share.Models.SMS.PokerSMSResultModel>>(_SMSMsg.ToString()));
+                    IsSendBtnEnable = true;
+
                     wIsSendUpAgent = true;
                 } else {
                     //IOUDataList = new ObservableCollection<GetIOU_PLACEResult>(new List<GetIOU_PLACEResult>());
@@ -274,7 +299,8 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         private void OnSendCommand() {
-            ProcessSMS("SEND");
+            IsSendBtnEnable = false;
+            Check_ActionCodeProcess("UPDATE", null, ViewModelCode.POPUPPOKERSENDSMS);
         }
 
         private void OnNotSendCommand() {
@@ -285,6 +311,14 @@ namespace RollsMary.Poker.ViewModel {
             ProcessSMS("PREVIEW");
         }
         #endregion private functions
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS && pActionType == "UPDATE") {
+                ProcessSMS("SEND");
+            }
+
+        }
 
         public class GetPokerAgentRollSMSPreviewRequest {
             public string pSMSType { get; set; }

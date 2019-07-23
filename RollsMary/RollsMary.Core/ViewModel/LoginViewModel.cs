@@ -63,7 +63,7 @@ namespace RollsMary.Core.ViewModel {
             __updateClientFolder = App.GetWebConfigValue("UpdateClientFolder");
 
             string _appLang = string.IsNullOrEmpty(App.GetWebConfigValue("AppLang")) ? "zh-TW" : App.GetWebConfigValue("AppLang");
-
+            
             Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
             Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
 
@@ -94,6 +94,13 @@ namespace RollsMary.Core.ViewModel {
                 LoadRegister();
                 GetCompany_UserControl();
                 GetSysTable();
+
+                if (BaseIsTelB) {
+                    _appLang = "af-ZA";
+                    Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
+                    Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+                }
+
                 GetAddressList();
                 Task task = new Task(() => { ProcessStartUp(); });
                 task.Start();

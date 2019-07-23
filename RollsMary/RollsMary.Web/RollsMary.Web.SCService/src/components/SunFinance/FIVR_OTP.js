@@ -87,7 +87,7 @@ export default class FIVR_OTP extends Component {
             <table className="col-4 sunTable">
               <tbody>
                 <tr>
-                  <th>{strings.title_input_fivr}</th>
+                  <th>{strings.fivr}</th>
                 </tr>
               </tbody>
             </table>

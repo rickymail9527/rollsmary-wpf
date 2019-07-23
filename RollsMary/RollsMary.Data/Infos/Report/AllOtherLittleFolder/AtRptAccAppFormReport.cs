@@ -1,17 +1,14 @@
-﻿using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
+﻿using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.ReportTemplate.ActiveReport;
-using RollsMary.Share;
+using RollsMary.Data.RequestModels.Report;
 using RollsMary.Share.Global.Constants;
 using System;
-using RollsMary.Data.Helpers;
-using RollsMary.Data.RequestModels.Report;
+using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Data.Linq;
-using System.Windows.Media.Imaging;
 using System.IO;
+using System.Linq;
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -52,7 +49,7 @@ namespace RollsMary.Data.Infos.Report {
                     if (_doc != null)
                         return _doc.wFileData.ToArray();
                 }
-
+                string _ONTELB = _info.GetSysTable_ByItemCode("ON_TELB").FirstOrDefault().wValue;
                 // Gen new app Form by Data
                 List<GetRptAccAppFormResult> _AccAppFormLst = _info.GetRptAccAppForm(_agentCodeIn).ToList();
                 if (_AccAppFormLst.Count() > 0) {
@@ -104,12 +101,12 @@ namespace RollsMary.Data.Infos.Report {
                     }
 
                     rptAccAppForm.DataSource = _AccAppFormLst;
-                    rptAccAppForm.SetParam(_AccAppFormLst, _imageLst);
+                    rptAccAppForm.SetParam(_AccAppFormLst, _imageLst, _ONTELB);
 
                     rptAccAppForm.Run(false);
                     byte[] _pdf = ExportPDF(rptAccAppForm.Document);
                     UploadAccAppForm(_agentCodeIn, _pdf);
-                    return _pdf;                    
+                    return _pdf;
                 } else {
                     return PrintNotRecord();
                 }
@@ -121,6 +118,15 @@ namespace RollsMary.Data.Infos.Report {
 
         private void UploadAccAppForm(string pAgentCodeIn, byte[] pPDF) {
             ReportInfo _info = new ReportInfo();
+            string _ONTELB = _info.GetSysTable_ByItemCode("ON_TELB").FirstOrDefault().wValue;
+            string _paramDesc = "", _paramDocName = "";
+            if (_ONTELB == "Y") {
+                _paramDesc = "太陽城貴賓會申請表";
+                _paramDocName = "太陽城貴賓會申請表";
+            } else if (_ONTELB == "N") {
+                _paramDesc = "環球貴賓會申請表";
+                _paramDocName = "環球貴賓會申請表";
+            }
             try {
                 List<GetDocumentResult> agentDocLst = new List<GetDocumentResult>();
                 agentDocLst.Add(new GetDocumentResult() {
@@ -133,9 +139,9 @@ namespace RollsMary.Data.Infos.Report {
                     wType = FileType.DOC.ToString(),
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wCategory = "AGENT",
-                    wDesc = "太陽城貴賓會申請表",
+                    wDesc = _paramDesc,
                     wDocExt = "pdf",
-                    wDocName = "太陽城貴賓會申請表",
+                    wDocName = _paramDocName,
                     wUpdBy = 1000000000,
                     wSysRemark = "開戶表"
                 });

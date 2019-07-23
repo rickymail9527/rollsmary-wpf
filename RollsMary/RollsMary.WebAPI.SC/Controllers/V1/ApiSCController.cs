@@ -923,7 +923,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             _dict.Add("wRequestID", _rp.wRequestID.ToString());
                             _dict.Add("wStatus", _rtn.wStatus);
                             _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                            _dict.Add("wSuccess", _rtn.wSuccess.ToString());
+                            _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
                             string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
                             string _postData = Utils.CreateFormattedPostRequest(_dict);
 
@@ -2201,10 +2201,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
 
                                         Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
-                                        _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+                                        _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction_Internal(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
 
-                                        _rtn.wMsgNo = __errNo ?? 0;
-                                        _rtn.wMsg = __errMsg;
                                         break;
                                     case "SUN":
 
@@ -2223,9 +2221,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         _Sunpostrt.Tel = _OtherrequestQueryData.tel;
 
                                         _IVRInfo.SetIVRAction(_Sunpostrt);
-
-                                        _rtn.wMsgNo = __errNo ?? 0;
-                                        _rtn.wMsg = __errMsg;
 
                                         break;
                                     default:
@@ -3311,6 +3306,52 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     if (_isValid) {
 
                         SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(_rt.agent_codein, _rt.agent_codein_auth, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+
+                            _rtn.wMsgNo = 0;
+                            _rtn.wSuccess = true;
+                            _rtn.wMsg = "Success";
+
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
+        [HttpPost]
+        public SC_SetResetAgentLockRtn SetResetAgentLockV2(SC_SetResetAgentLockRt rt) {
+            {
+
+                bool _isValid = true;
+
+                //SC_SetResetAgentLockRt _rt = JsonConvert.DeserializeObject<SC_SetResetAgentLockRt>(pData);
+
+                SC_SetResetAgentLockRtn _rtn = new SC_SetResetAgentLockRtn();
+                try {
+                    //checking parameters
+                    if (rt != null) {
+                        if (string.IsNullOrEmpty(rt.agent_codein)) {
+                            _rtn.wMsgNo = 301;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: agent_codein";
+                            _isValid = false;
+                        }
+                    }
+                    if (_isValid) {
+
+                        SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(rt.agent_codein, rt.agent_codein_auth, ref __errNo, ref __errMsg);
 
                         if (__errNo != 0) {
                             _rtn.wMsgNo = __errNo ?? 999;
