@@ -549,7 +549,7 @@
     <Parameter Name="StartDateTime" Parameter="startDateTime" Type="System.DateTime" DbType="Date" />
     <Parameter Name="EndDateTime" Parameter="endDateTime" Type="System.DateTime" DbType="Date" />
     <Parameter Name="CurrCode" Parameter="currCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="RecStatus" Parameter="recStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="RecStatus" Parameter="recStatus" Type="System.String" DbType="VarChar(100)" />
     <Parameter Name="TableCodeIn" Parameter="tableCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetPokerTranLstResult">
       <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
