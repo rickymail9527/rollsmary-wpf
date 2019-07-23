@@ -1,0 +1,4 @@
+﻿--不需要發送到AGNET 
+DELETE  FROM  RollsMary.dbo.mUsrSMSGroup 
+WHERE wSMSType = 'SMS_VIP_BIRTHDAY' AND wSMSGrp='SMS_GRP_ACCOUNT' AND wType='AGENT'
+
