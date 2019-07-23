@@ -546,6 +546,7 @@
 
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
+        public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
