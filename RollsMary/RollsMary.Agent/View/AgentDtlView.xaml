@@ -2898,12 +2898,12 @@
                                         <CheckBox
                                         VerticalAlignment="Center"
                                         Content="{x:Static lang:Lang.wStoreNegative}"
-                                        IsChecked="{Binding AgentDtlResult.wStoreNegative, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}" />
+                                        IsChecked="{Binding AgentExtResult.wOtherLineGrpStoreNegative, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}" />
                                         <TextBox
                                         Margin="10,0,0,0"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding Path=AgentDtlResult.wStoreNegativeAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        Text="{Binding Path=AgentExtResult.wOtherLineGrpStoreNegativeAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                         <TextBlock
                                         Margin="3,0,0,0"
                                         VerticalAlignment="Center"
