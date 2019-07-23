@@ -787,6 +787,7 @@
     <Compile Include="Extend\VIP\GetVIPServiceListResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateCapitalByMonthlyResult.cs" />
+    <Compile Include="Extend\WebApiOperateDb\GetRptOperateResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCompResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCustResult.cs" />
     <Compile Include="Extend\WebApi\GetAgentSummaryCredit_UpLvlResult.cs" />
@@ -826,6 +827,7 @@
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
+    <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />
     <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDCOMMRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExAllKPICommSetTemplate.cs" />
@@ -2793,6 +2795,7 @@
     <Compile Include="RequestModels\VIP\GetUsr_ByRowID.cs" />
     <Compile Include="RequestModels\VIP\GetTipsTranFilterRt.cs" />
     <Compile Include="RequestModels\VIP\SUNVIP_SetVIPServiceRecordRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetRptOperateRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
@@ -4290,6 +4293,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateCust_TopAnalysisResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateWinLossCompResponse.datasource">
