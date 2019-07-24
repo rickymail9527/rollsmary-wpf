@@ -350,6 +350,66 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        //public SetAdviceFollowRp SetAdviceFollow(SetAdviceFollowRt pRt) {
+        //    var _rp = new SetAdviceFollowRp();
+
+        //    try {
+        //        var _errMsg = string.Empty;
+        //        var _errCode = default(int?);
+
+        //        var _info = new OtherInfo();
+        //        _rp.wLst = _info.SetAdviceFollow(pRt, ref _errCode, ref _errMsg);
+        //        _rp.msg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = _errMsg;
+        //    } catch (Exception e) {
+        //        _rp.msg = e.Message;
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
+
+        //public GetAdviceFollowRp GetAdviceFollow(GetAdviceFollowRt pRt) {
+        //    var _rp = new GetAdviceFollowRp();
+
+        //    try {
+        //        var _errMsg = string.Empty;
+        //        var _errCode = default(int?);
+
+        //        var _info = new OtherInfo();
+        //        _rp.wLst = _info.GetAdviceFollow(pRt, ref _errMsg);
+        //        _rp.msg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = _errMsg;
+        //    } catch (Exception e) {
+        //        _rp.msg = e.Message;
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
+
+        //public GetAdviceFollowLstRp GetAdviceFollowLst(GetAdviceFollowLstRt pRt) {
+        //    var _rp = new GetAdviceFollowLstRp();
+
+        //    try {
+        //        var _errMsg = string.Empty;
+        //        var _errCode = default(int?);
+
+        //        var _info = new OtherInfo();
+        //        _rp.wLst = _info.GetAdviceFollowLst(pRt, ref _errMsg);
+        //        _rp.msg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = _errMsg;
+        //    } catch (Exception e) {
+        //        _rp.msg = e.Message;
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
         #endregion
 
         #region 積分買賣管理
