@@ -161,6 +161,8 @@
                         ItemsSource="{Binding AdviceStatusLst}"
                         SelectedValue="{Binding SelectedAdviceStatus, Mode=TwoWay}"
                         SelectedValuePath="Key" />
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtFollower}" />
+                    <uc:UcUserView DataContext="{Binding FollowUserVM}" />
                 </StackPanel>
                 <StackPanel
                     Margin="0,0,0,5"
@@ -177,15 +179,71 @@
                         TextWrapping="Wrap"
                         VerticalScrollBarVisibility="Visible" />
                 </StackPanel>
-                <StackPanel
+
+                <!--  跟進人  -->
+                <!--<DockPanel Margin="0,5" DockPanel.Dock="Top">
+                    <b:ListViewEx
+                        DockPanel.Dock="Bottom"
+                        ItemsSource="{Binding AdviceFollowLst, Mode=OneWay}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Command="{Binding Path=DataContext.EditFollowUserCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wFollowDt}" Header="{x:Static lang:Lang.wTranDt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wFollowDept}" Header="{x:Static lang:Lang.wFollowDeptCd}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wFollowBy}" Header="{x:Static lang:Lang.wFollowBy}" />
+                                <GridViewColumn Width="300" DisplayMemberBinding="{Binding wContent}">
+                                    <GridViewColumn.Header>
+                                        <TextBlock>
+                                            <Run Text="{x:Static lang:Lang.txtFollowList}" /><Run Text="{x:Static lang:Lang.txtRemark}" />
+                                        </TextBlock>
+                                    </GridViewColumn.Header>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wUpdDt}" Header="{x:Static lang:Lang.wModifiedDate}" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                    <Border
+                        Margin="0,5"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        DockPanel.Dock="Bottom" />
+                    <Button
+                        Height="25"
+                        Margin="16,0"
+                        Command="{Binding AddFollowUserCommand}"
+                        DockPanel.Dock="Right"
+                        IsEnabled="{Binding AdviceResultData.RowID, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}"
+                        Style="{StaticResource GridAddButton}">
+                        <TextBlock Style="{StaticResource FontAwesome}">
+                            <Run Text="&#xf055;" />
+                            <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
+                        </TextBlock>
+                    </Button>
+                    <TextBlock
+                        DockPanel.Dock="Left"
+                        FontWeight="Bold"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.txtFollowList}" />
+                </DockPanel>-->
+
+                <DockPanel
                     Margin="0,0,0,5"
                     DockPanel.Dock="Top"
-                    Orientation="Horizontal"
                     Visibility="{Binding IsVisEditMode}">
                     <ucShare:UcTaskSheetLstView DataContext="{Binding UcTaskSheetLstViewModel}" />
-                </StackPanel>
-
-
+                </DockPanel>
             </DockPanel>
         </AdornerDecorator>
 

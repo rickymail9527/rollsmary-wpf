@@ -64869,6 +64869,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 意見需求跟進.
+        /// </summary>
+        public static string typeADVICEFOLLOWDTL_Core {
+            get {
+                return ResourceManager.GetString("typeADVICEFOLLOWDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 集團意見及需求管理.
         /// </summary>
         public static string typeADVICELST_Core {

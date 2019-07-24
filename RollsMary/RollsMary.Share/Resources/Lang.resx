@@ -31976,4 +31976,7 @@
   <data name="typePOKERCENTREDTL_Core" xml:space="preserve">
     <value>Poker 出碼確認</value>
   </data>
+  <data name="typeADVICEFOLLOWDTL_Core" xml:space="preserve">
+    <value>意見需求跟進</value>
+  </data>
 </root>
