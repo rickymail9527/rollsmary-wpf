@@ -31610,4 +31610,7 @@
   <data name="txtMonthRollingS" xml:space="preserve">
     <value>月轉碼</value>
   </data>
+  <data name="txtMonthRollingM" xml:space="preserve">
+    <value>月轉碼(萬)</value>
+  </data>
 </root>

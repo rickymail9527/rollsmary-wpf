@@ -5725,6 +5725,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _printGapLine(_ws, CurrRow - 4, CurrRow - 4, 0, 51, Color.SkyBlue);
                     _printGapLine(_ws, CurrRow - 2, CurrRow - 2, 0, 32, Color.SkyBlue);
 
+                    CurrRow++;
+
                 }
             }
 
@@ -6188,7 +6190,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["J" + (CurrRow + 1)].Value = Share.Global.OptionLst.LoyaltyRatingOptLst.Options.Where(x => x.Key == LstMDInfo[0].wLoyaltyRating).Select(x => x.Title).FirstOrDefault();
                 FormatFreeStyle(_ws, "A", CurrRow, _ColumnColor, _ColumnColor, Color.SkyBlue, 500, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "C", CurrRow, _ColumnColor, _ColumnColor, Color.SkyBlue, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "J", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 9, 31);
+                FormatFreeStyle(_ws, "J", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 9, 31);
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
                 //資金流來源
@@ -6214,7 +6216,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Rows[CurrRow].AutoFit();
                 //
                 CurrRow++;
-
 
 
 

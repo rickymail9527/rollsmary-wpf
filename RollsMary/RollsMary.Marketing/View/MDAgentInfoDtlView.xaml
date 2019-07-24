@@ -2105,8 +2105,8 @@
                                         <b:ListViewEx.View>
                                             <GridView>
 
-                                                <!--  年轉碼(萬)  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtYearRollingM}">
+                                                <!--  月轉碼(萬)  -->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtMonthRollingM}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />

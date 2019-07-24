@@ -41838,6 +41838,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 月轉碼(萬).
+        /// </summary>
+        public static string txtMonthRollingM {
+            get {
+                return ResourceManager.GetString("txtMonthRollingM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 月轉碼.
         /// </summary>
         public static string txtMonthRollingS {
