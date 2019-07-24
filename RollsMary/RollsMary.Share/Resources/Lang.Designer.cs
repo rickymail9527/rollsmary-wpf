@@ -10807,7 +10807,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投.
+        ///   Looks up a localized string similar to 活動.
         /// </summary>
         public static string global_txtTelB {
             get {
@@ -21724,7 +21724,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 前累電投積分.
+        ///   Looks up a localized string similar to 前累活動積分.
         /// </summary>
         public static string txtBFTelbDrink {
             get {
@@ -28255,7 +28255,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 本月電投積分.
+        ///   Looks up a localized string similar to 本月活動積分.
         /// </summary>
         public static string txtCurTelbDrink {
             get {

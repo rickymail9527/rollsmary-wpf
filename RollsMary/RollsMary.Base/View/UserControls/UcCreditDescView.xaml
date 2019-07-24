@@ -8609,7 +8609,7 @@
                                                 HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
                                                 FontSize="18"
-                                                Text="電投分" />
+                                                Text="活動分" />
                                         </Border>
                                     </Border>
                                     <Border
@@ -10878,7 +10878,7 @@
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         FontSize="18"
-                                        Text="電投分" />
+                                        Text="活動分" />
                                 </Border>
                             </Border>
                             <Border
