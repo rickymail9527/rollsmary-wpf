@@ -40,7 +40,7 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetRptPokerAgentRollAndWinLossResult> GetRptPokerAgentRollAndWinLoss(string AgentCodeIn, DateTime FmDate, DateTime? ToDate, int CompNo, string CageCodeIn, string CurrCode) {
+        public List<GetRptPokerAgentRollAndWinLossResult> GetRptPokerAgentRollAndWinLoss(string AgentCodeIn, DateTime? FmDate, DateTime? ToDate, int CompNo, string CageCodeIn, string CurrCode) {
             try {
                 List<GetRptPokerAgentRollAndWinLossResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
