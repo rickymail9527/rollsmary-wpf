@@ -297,7 +297,8 @@ namespace RollsMary.Expense.ViewModel {
         public Visibility RoomExtVisibility { get { return _RoomExtVisibility; } set { Set(() => RoomExtVisibility, ref _RoomExtVisibility, value); } }
         //__isRoomExt
 
-
+        private Visibility _IsShowAddPanel = Visibility.Collapsed;
+        public Visibility IsShowAddPanel { get { return _IsShowAddPanel; } set { Set(() => IsShowAddPanel, ref _IsShowAddPanel, value); } }
 
         private ICommand _Company_SelectionChangedCommand;
         public ICommand Company_SelectionChangedCommand {
@@ -392,6 +393,9 @@ namespace RollsMary.Expense.ViewModel {
         }
 
         public override void Run_AddCommand() {
+
+            IsShowAddPanel = (LoginInfo.wLineGrp == "") ? Visibility.Collapsed : Visibility.Visible;
+
             LoadNewData();
             base.Run_AddCommand();
         }
@@ -861,7 +865,10 @@ namespace RollsMary.Expense.ViewModel {
         private async void SaveData() {
             ExpTranDtlResult.wUpdBy = base.UpdateUserRid ?? 0;
             ExpTranDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
-
+            ExpTranDtlResult.wIsDeposit = (ExpTranDtlResult.wIsDeposit == '\0') ? 'N' : ExpTranDtlResult.wIsDeposit;
+            ExpTranDtlResult.wIsDepositDone = (ExpTranDtlResult.wIsDepositDone == '\0') ? 'N' : ExpTranDtlResult.wIsDepositDone;
+            ExpTranDtlResult.wIsDepositExposed = (ExpTranDtlResult.wIsDepositExposed == '\0') ? 'N' : ExpTranDtlResult.wIsDepositExposed;
+            ExpTranDtlResult.wBookingStatus = (ExpTranDtlResult.wBookingStatus == null) ? "" : ExpTranDtlResult.wBookingStatus;
             if (IsNew) {
                 //_data.wCompNo = (int)ucCompany.cbCompany.SelectedValue;
                 ExpTranDtlResult.wCageCodeIn = SelectedCompany.wCageCodeIn;
@@ -877,6 +884,7 @@ namespace RollsMary.Expense.ViewModel {
 
 
             }
+
 
 
             SetExpTranCardRp _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranDtlResult }, IsNew ? 'I' : 'U');
