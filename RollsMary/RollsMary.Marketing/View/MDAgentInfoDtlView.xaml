@@ -112,9 +112,12 @@
 
                         <!--<Button Command="{Binding ApproveCommand}" Content="{x:Static lang:Lang.txtApproveData}" Margin="10,0,0,0" Visibility="{Binding ShowApprove}" />-->
                     </StackPanel>
-                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <!--<StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSupervisor}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding Recomm}" />
+                    </StackPanel>-->
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtHKDUnit10K}" />
                     </StackPanel>
                 </DockPanel>
 
@@ -564,13 +567,12 @@
                 <AdornerDecorator>
                     <StackPanel Margin="0,0,0,10">
                         <Border Style="{StaticResource BorderStyle_Header}">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <TextBlock
                                     Margin="10,0,0,0"
                                     Style="{StaticResource TextStyle_Header}"
                                     Text="{x:Static lang:Lang.txtPart1_ApplyInfo}" />
-
-                            </StackPanel>
+                            </DockPanel>
                         </Border>
                         <Grid Margin="0,0,0,3">
 
@@ -1625,9 +1627,9 @@
                         <Grid Margin="0,0,0,3">
 
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="480"/>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="525"/>
+                                <ColumnDefinition Width="225" />
+                                <ColumnDefinition Width="400" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
@@ -1772,7 +1774,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  賭廳  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtCasino}">
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCasino}" Width="170">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -2043,7 +2045,7 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
-                                                <!--  貨幣  -->
+                                                <!--  貨幣  --><!--
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
@@ -2060,7 +2062,7 @@
 
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
+                                                </GridViewColumn>-->
 
                                             </GridView>
                                         </b:ListViewEx.View>
@@ -2119,7 +2121,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  佣金設定  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}">
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}" Width="115">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -2134,7 +2136,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  合作內容  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtCooperateContent}">
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCooperateContent}" Width="175">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -2190,7 +2192,7 @@
                                             <GridView>
 
                                                 <!--  股本  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranS}">
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranS}" Width="120">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -2205,7 +2207,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  借貸額(萬)  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtMarkerAmount10K}">
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtMarkerAmount10K}" Width="120">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -2219,7 +2221,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  欠款(萬)  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtArrears_M}">
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtArrears_M}" Width="120">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />

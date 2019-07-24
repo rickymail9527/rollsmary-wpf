@@ -31595,4 +31595,19 @@
   <data name="txtSOMarkerAmount" xml:space="preserve">
     <value>股本及借貸額</value>
   </data>
+  <data name="txtHKDUnit10K" xml:space="preserve">
+    <value>港幣|單位(萬)</value>
+  </data>
+  <data name="txtFundFlowSource" xml:space="preserve">
+    <value>資金流來源</value>
+  </data>
+  <data name="txtHighestOperateAmount" xml:space="preserve">
+    <value>最高開營運金額</value>
+  </data>
+  <data name="txtAverageOperateAmount" xml:space="preserve">
+    <value>平均開營運金額</value>
+  </data>
+  <data name="txtMonthRollingS" xml:space="preserve">
+    <value>月轉碼</value>
+  </data>
 </root>

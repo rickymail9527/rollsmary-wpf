@@ -20977,6 +20977,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 平均開營運金額.
+        /// </summary>
+        public static string txtAverageOperateAmount {
+            get {
+                return ResourceManager.GetString("txtAverageOperateAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 平均留枱時間.
         /// </summary>
         public static string txtAveragePlaceStayTime {
@@ -33143,6 +33152,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資金流來源.
+        /// </summary>
+        public static string txtFundFlowSource {
+            get {
+                return ResourceManager.GetString("txtFundFlowSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 資金存入.
         /// </summary>
         public static string txtFundIn {
@@ -34206,6 +34224,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 最高開營運金額.
+        /// </summary>
+        public static string txtHighestOperateAmount {
+            get {
+                return ResourceManager.GetString("txtHighestOperateAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 歷史.
         /// </summary>
         public static string txtHistory {
@@ -34301,6 +34328,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHKDToCNY {
             get {
                 return ResourceManager.GetString("txtHKDToCNY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 港幣|單位(萬).
+        /// </summary>
+        public static string txtHKDUnit10K {
+            get {
+                return ResourceManager.GetString("txtHKDUnit10K", resourceCulture);
             }
         }
         
@@ -41798,6 +41834,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMonthRate {
             get {
                 return ResourceManager.GetString("txtMonthRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 月轉碼.
+        /// </summary>
+        public static string txtMonthRollingS {
+            get {
+                return ResourceManager.GetString("txtMonthRollingS", resourceCulture);
             }
         }
         
