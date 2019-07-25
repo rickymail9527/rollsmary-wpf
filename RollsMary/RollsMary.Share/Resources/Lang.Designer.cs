@@ -52526,6 +52526,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金退碼.
+        /// </summary>
+        public static string txtRollingCallRtnSMS {
+            get {
+                return ResourceManager.GetString("txtRollingCallRtnSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 一條龍管理(未有轉碼) ({0}).
         /// </summary>
         public static string txtRollingCenterHasNoRollTran {

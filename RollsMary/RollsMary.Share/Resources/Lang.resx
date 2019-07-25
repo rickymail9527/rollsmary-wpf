@@ -31979,4 +31979,7 @@
   <data name="typeADVICEFOLLOWDTL_Core" xml:space="preserve">
     <value>意見需求跟進</value>
   </data>
+  <data name="txtRollingCallRtnSMS" xml:space="preserve">
+    <value>現金退碼</value>
+  </data>
 </root>
