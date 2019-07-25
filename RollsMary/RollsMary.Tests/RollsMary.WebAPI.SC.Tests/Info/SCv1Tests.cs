@@ -259,9 +259,14 @@ namespace RollsMary.WebAPI.SC.Info.Tests {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else if (_rtnList.Content.wMsg != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMsg;
-                                _rtnMsg = _rtnList.Content.wMsg;
-                                _rtnList = null;
+                                if (_rtnList.Content.wMsg == "token expired") {
+                                    _t.wRtnMsg = "OK";
+                                    _rtnMsg = "OK";
+                                } else {
+                                    _t.wRtnMsg = _rtnList.Content.wMsg;
+                                    _rtnMsg = _rtnList.Content.wMsg;
+                                    _rtnList = null;
+                                }
                             } else {
                                 _t.wRtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";

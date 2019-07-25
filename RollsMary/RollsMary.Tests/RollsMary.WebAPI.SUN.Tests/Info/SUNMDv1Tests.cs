@@ -1471,14 +1471,14 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             _rtnList = __info.SUNMD_GetCurActiveRollTranV2(rt.pType, rt.pCompNo, rt.pRollTranNo, rt.pAgentCodeIn, pIpAddress, pLatitude, pLongitude);
 
                         if (_rtnList != null) {
-                            if (_rtnList.Count != 0) {
+                            //if (_rtnList.Count != 0) {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
-                            } else {
-                                _t.wRtnMsg = "Wrong Parameter";
-                                _rtnMsg = "Wrong Parameter";
-                                _rtnList = null;
-                            }
+                            //} else {
+                            //    _t.wRtnMsg = "Wrong Parameter";
+                            //    _rtnMsg = "Wrong Parameter";
+                            //    _rtnList = null;
+                            //}
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNMD_GetCurActiveRollTranV2Result), __testresultlist);
@@ -1529,14 +1529,14 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             _rtnList = __info.SUNMD_GetCurActiveRollTranV2_Label(rt.pType, rt.pCompNo, rt.pRollTranNo, rt.pAgentCodeIn, pIpAddress, pLatitude, pLongitude);
 
                         if (_rtnList != null) {
-                            if (_rtnList.Count != 0) {
+                            //if (_rtnList.Count != 0) {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
-                            } else {
-                                _t.wRtnMsg = "Wrong Parameter";
-                                _rtnMsg = "Wrong Parameter";
-                                _rtnList = null;
-                            }
+                            //} else {
+                            //    _t.wRtnMsg = "Wrong Parameter";
+                            //    _rtnMsg = "Wrong Parameter";
+                            //    _rtnList = null;
+                            //}
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNMD_GetCurActiveRollTranV2_LabelResult), __testresultlist);
