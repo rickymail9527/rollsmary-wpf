@@ -15100,6 +15100,9 @@
   <data name="typeROPERATEEXTERNALRPT_Report" xml:space="preserve">
     <value>私營報表</value>
   </data>
+  <data name="typeROPERATEEXTERNALV2RPT_Report" xml:space="preserve">
+    <value>私營報表V2</value>
+  </data>
   <data name="typeROUTEDTL_Core" xml:space="preserve">
     <value>航線記錄</value>
   </data>
