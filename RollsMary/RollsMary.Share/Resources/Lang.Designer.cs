@@ -74742,7 +74742,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 聯絡記錄.
+        ///   Looks up a localized string similar to 轉碼離場及修改.
         /// </summary>
         public static string typeROLLINGEDITREFNO_Core {
             get {

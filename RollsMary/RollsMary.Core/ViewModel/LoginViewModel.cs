@@ -99,6 +99,7 @@ namespace RollsMary.Core.ViewModel {
                     _appLang = "af-ZA";
                     Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
                     Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+
                 }
 
                 GetAddressList();
@@ -453,8 +454,16 @@ namespace RollsMary.Core.ViewModel {
                     _extOut = -1;
                 }
 
-                if (_extOut > 0)
-                    LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString());
+                if (_extOut > 0) {
+
+                    if (BaseIsTelB) {
+                        LoginInfo.wExt = __telSysPrefixCode.ToString() + value.ToString();
+                    } else {
+                        LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString()).ToString();
+                    }
+                    
+                   
+                }
             }
         }
 
@@ -1307,9 +1316,16 @@ namespace RollsMary.Core.ViewModel {
 
             //Reg Ext
             if (string.IsNullOrEmpty(CiscoTelExtOut))
-                _setting.TelExtNo = 0;
-            else
-                _setting.TelExtNo = int.Parse(CiscoTelExtOut);
+                _setting.TelExtNo = "0";
+            else {
+                if (BaseIsTelB) {
+                    _setting.TelExtNo = CiscoTelExtOut;
+                } else {
+                    _setting.TelExtNo = int.Parse(CiscoTelExtOut).ToString();
+                }
+                
+            }
+                
 
             Utils.SetClientSetting(_setting);
 

@@ -260,7 +260,7 @@ namespace RollsMary.Share.Global {
 
         public static string wImgUrl { get; set; }
 
-        public static int wExt { get; set; }
+        public static string wExt { get; set; }
 
         public static bool wIsBTM_Api { get; set; }
         public static bool wIsCRM_AgentContactMethod { get; set; }
