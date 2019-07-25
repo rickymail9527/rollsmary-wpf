@@ -401,15 +401,15 @@ namespace RollsMary.Data.Infos.SMS {
                         string _telStr = "";
                         string _commStr = "";
                         decimal _ttlAmt = decimal.Zero;
-                        string _telb_LuckyStar_AgentCode = "ELS888";
-                        string _telb_Elite_AgentCode = "EO388888";
-                        string _telb_JD_AgentCode = "JD666";
-                        string _magWebSite = "www.mag818.com";
-                        string _JDWebSite = "www.jianda88.com";
-                        string _ELTWebSite = "www.jyvip666.com";
-                        string _SCMWebSite = "www.Univ888.com";
-                        string _SCDNWebSite = "www.scdn888.com";
-                        string _SCPPWebSite = "www.scpp888.com";
+                        string _telb_LuckyStar_AgentCode = "";
+                        string _telb_Elite_AgentCode = "";
+                        string _telb_JD_AgentCode = "";
+                        string _magWebSite = "";
+                        string _JDWebSite = "";
+                        string _ELTWebSite = "";
+                        string _SCMWebSite = "www.ue88.com";
+                        string _SCDNWebSite = "";
+                        string _SCPPWebSite = "";
 
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _isEnable_SMS_BecomeShareHolder_V2 = "N";
