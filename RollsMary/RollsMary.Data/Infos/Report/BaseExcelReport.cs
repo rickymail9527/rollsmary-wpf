@@ -191,7 +191,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (_OnTelb != null && _OnTelb.wCompNo == 0 && _OnTelb.wType == "SYS" && !string.IsNullOrEmpty(_OnTelb.wValue)) {
                     __IsTelB = _OnTelb.wValue == "Y";
 
-                    string _appLang = "af-ZA";
+                    string _appLang = "zh-SG";
                     Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
                     Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
                 }

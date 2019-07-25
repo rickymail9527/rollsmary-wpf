@@ -1358,7 +1358,7 @@ namespace RollsMary.Share {
             if (__manager != null) return __manager;
 
             if (SysInfo.IsTelB) {
-                string _appLang = "af-ZA";
+                string _appLang = "zh-SG";
                 Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
                 Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
             }

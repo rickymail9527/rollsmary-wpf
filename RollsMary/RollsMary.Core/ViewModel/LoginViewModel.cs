@@ -96,7 +96,7 @@ namespace RollsMary.Core.ViewModel {
                 GetSysTable();
 
                 if (BaseIsTelB) {
-                    _appLang = "af-ZA";
+                    _appLang = "zh-SG";
                     Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
                     Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
 
