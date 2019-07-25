@@ -449,7 +449,7 @@ namespace RollsMary.Agent.ViewModel {
             ReloadAgentSummaryHtml();
             IsLoadedCRM = false;
             IsLoadedSummary = false;
-            if (!LoginInfo.wIsDICJ) {
+            if (!LoginInfo.wIsDICJ && LoginInfo.wLineGrp == "") {
                 VisSwitchPageBtn = true;
             }
 
