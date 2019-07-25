@@ -1344,10 +1344,10 @@ namespace RollsMary.WebAPI.POKER.Info {
             if (pRt.TableRID == 0) {
                 _rp.code = "998";
                 _rp.msg = __errorLst.GetErrorMsgByCode(_rp.code);
-            } else if (pRt.RecStage == "X" && pRt.EndDT == null) {
+            }/* else if (pRt.RecStage == "X" && pRt.EndDT == null) {
                 _rp.code = "100";
                 _rp.msg = "out_time is required.";
-            } else {
+            }*/ else {
                 try {
                     using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
