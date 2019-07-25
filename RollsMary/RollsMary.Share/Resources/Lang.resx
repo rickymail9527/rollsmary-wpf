@@ -31419,7 +31419,7 @@
     <value>新增客戶背景資料報告</value>
   </data>
   <data name="txtRollSourceWithDiffChip" xml:space="preserve">
-    <value>泥碼或POKER碼不能與其他來源同時操作</value>s
+    <value>泥碼或POKER碼不能與其他來源同時操作</value>
   </data>
   <data name="txtTeamLocation" xml:space="preserve">
     <value>組別地區</value>
@@ -31978,5 +31978,8 @@
   </data>
   <data name="typePOKERCENTREDTL_Core" xml:space="preserve">
     <value>Poker 出碼確認</value>
+  </data>
+  <data name="typeADVICEFOLLOWDTL_Core" xml:space="preserve">
+    <value>意見需求跟進</value>
   </data>
 </root>

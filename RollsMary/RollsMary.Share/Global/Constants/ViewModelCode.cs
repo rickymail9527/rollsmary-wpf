@@ -1143,6 +1143,7 @@
         public const string COMPLAINTFOLLOWDTL = "COMPLAINTFOLLOWDTL";
         public const string ADVICELST = "ADVICELST";
         public const string ADVICEDTL = "ADVICEDTL";
+        public const string ADVICEFOLLOWDTL = "ADVICEFOLLOWDTL";
         public const string POINTSTRADINGLST = "POINTSTRADINGLST";
         public const string POINTSTRADINGDTL = "POINTSTRADINGDTL";
         public const string POINTSTRADINGREMARKSDTL = "POINTSTRADINGREMARKSDTL";

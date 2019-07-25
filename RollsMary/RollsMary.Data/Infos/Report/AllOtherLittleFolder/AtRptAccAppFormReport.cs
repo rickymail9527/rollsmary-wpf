@@ -120,10 +120,10 @@ namespace RollsMary.Data.Infos.Report {
             ReportInfo _info = new ReportInfo();
             string _ONTELB = _info.GetSysTable_ByItemCode("ON_TELB").FirstOrDefault().wValue;
             string _paramDesc = "", _paramDocName = "";
-            if (_ONTELB == "Y") {
+            if (_ONTELB == "N") {
                 _paramDesc = "太陽城貴賓會申請表";
                 _paramDocName = "太陽城貴賓會申請表";
-            } else if (_ONTELB == "N") {
+            } else if (_ONTELB == "Y") {
                 _paramDesc = "環球貴賓會申請表";
                 _paramDocName = "環球貴賓會申請表";
             }

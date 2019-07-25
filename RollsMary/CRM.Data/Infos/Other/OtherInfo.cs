@@ -330,6 +330,58 @@ namespace CRM.Data.Infos.Other {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //public List<SetAdviceFollowResult> SetAdviceFollow(SetAdviceFollowRt pRt, ref int? pErrCode, ref string pMsg) {
+        //    List<SetAdviceFollowResult> _rtnLst = null;
+        //    try {
+        //        using (var _dc = new OtherDataContext(_CRMconnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            var _xmlStr = Transform.ToXML(pRt.pLst).InnerXml;
+        //            var _xml = XElement.Parse(_xmlStr);
+        //            _rtnLst = _dc.SetAdviceFollow(_xml, pRt.bMainCompNo, 'Y', 0, ref pErrCode, ref pMsg).ToList();
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return _rtnLst;
+        //    } catch (Exception e) {
+        //        pMsg = e.Message;
+        //        AcsUtils.WriteEvtLog("SetAdviceFollow", e);
+        //        throw e;
+        //    }
+        //}
+
+        //public List<GetAdviceFollowResult> GetAdviceFollow(GetAdviceFollowRt pRt, ref string pMsg) {
+        //    List<GetAdviceFollowResult> _rtnList = null;
+        //    try {
+        //        using (var _dc = new OtherDataContext(_CRMconnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            _rtnList = _dc.GetAdviceFollow(pRt.pRowID).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (Exception e) {
+        //        pMsg = e.Message;
+        //        AcsUtils.WriteEvtLog("GetAdviceFollow", e);
+        //        throw e;
+        //    }
+        //}
+
+        //public List<GetAdviceFollowLstResult> GetAdviceFollowLst(GetAdviceFollowLstRt pRt, ref string pMsg) {
+        //    List<GetAdviceFollowLstResult> _rtnList = null;
+        //    try {
+        //        using (var _dc = new OtherDataContext(_CRMconnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            _rtnList = _dc.GetAdviceFollowLst(pRt.pAdviceRID, pRt.pLangCd).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (Exception e) {
+        //        pMsg = e.Message;
+        //        AcsUtils.WriteEvtLog("GetAdviceFollowLst", e);
+        //        throw e;
+        //    }
+        //}
         #endregion
 
         #region 積分買賣管理
