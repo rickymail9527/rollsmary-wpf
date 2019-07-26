@@ -2089,17 +2089,35 @@ namespace RollsMary.Queue.Infos {
                                 } else if (pRt.pTranType == "DEPTRESPROOM_CL3SMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CL3;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL3;
-                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _agent.wAgentLevel = 0;
                                     if (!string.IsNullOrEmpty(pRt.pExtNo))
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
-
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = _lang,
+                                            wTelNo = pRt.pExtNo,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
                                 } else if (pRt.pTranType == "DEPTRESPROOM_CSAHCSMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
-                                    _smsRecipientType = RecipientType.AGENT;
-
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _agent.wAgentLevel = 0;
                                     if (!string.IsNullOrEmpty(pRt.pExtNo))
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = _lang,
+                                            wTelNo = pRt.pExtNo,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
                                 }
                                 _lang = "zh-TW";
                                 _smsType = SMSTemplateType.SMS_CRM_DEPTRESPROOM;
