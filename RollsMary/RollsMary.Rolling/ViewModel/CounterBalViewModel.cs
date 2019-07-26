@@ -905,8 +905,11 @@ namespace RollsMary.Rolling.ViewModel {
                                 //根據VisHiddenIsBShowType
                             }
                             //轉碼列表
-                            LoadRollInfoListData();
-                            LoadPokerRollInfoListData();
+                            if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
+                                LoadPokerRollInfoListData();
+                            } else {
+                                LoadRollInfoListData();
+                            }
                         }
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -1017,9 +1020,9 @@ namespace RollsMary.Rolling.ViewModel {
                 GetPokerAgentRollInfoRp _rp = await _repository.GetPokerAgentRollInfo(_rt);
                 if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                     PokerRollInfoResult = new ObservableCollection<GetPokerAgentRollInfoResult>(_rp.wLst.OrderBy(s => s.Sort1).ThenBy(s => s.Sort2));
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
+                } //else {
+                  //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                  //}
             } finally {
                 IsCounterRollInfoV2Busy = false;
             }

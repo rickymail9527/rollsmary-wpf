@@ -38,6 +38,7 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
 
             __lst_PokerTranAgentRollStatus.Add(new Option() { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
             __lst_PokerTranAgentRollStatus.Add(new Option() { Key = "T", Title = Lang.txtPokerAgentStage_CLOSED });
+            __lst_PokerTranAgentRollStatus.Add(new Option() { Key = "S", Title = Lang.txtPokerAgentStage_CLOSED });
         }
 
         public static List<Option> Options { get { return __lst; } }

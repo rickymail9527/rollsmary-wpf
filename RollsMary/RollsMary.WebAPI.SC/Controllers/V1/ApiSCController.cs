@@ -923,7 +923,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             _dict.Add("wRequestID", _rp.wRequestID.ToString());
                             _dict.Add("wStatus", _rtn.wStatus);
                             _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                            _dict.Add("wSuccess", _rtn.wSuccess.ToString());
+                            _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
                             string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
                             string _postData = Utils.CreateFormattedPostRequest(_dict);
 
@@ -2201,10 +2201,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
 
                                         Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
-                                        _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+                                        _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction_Internal(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
 
-                                        _rtn.wMsgNo = __errNo ?? 0;
-                                        _rtn.wMsg = __errMsg;
                                         break;
                                     case "SUN":
 
@@ -2223,9 +2221,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         _Sunpostrt.Tel = _OtherrequestQueryData.tel;
 
                                         _IVRInfo.SetIVRAction(_Sunpostrt);
-
-                                        _rtn.wMsgNo = __errNo ?? 0;
-                                        _rtn.wMsg = __errMsg;
 
                                         break;
                                     default:
