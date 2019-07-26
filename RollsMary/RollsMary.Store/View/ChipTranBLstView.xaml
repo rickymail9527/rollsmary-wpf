@@ -13,6 +13,7 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
 
     <DockPanel>
@@ -31,8 +32,9 @@
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView x:Name="pvChipTran" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
         </StackPanel>
-        <AdornerDecorator>
-            <b:ListViewEx x:Name="lvChipTran" ItemsSource="{Binding ChipTranResult}"
+        <!--<AdornerDecorator>-->
+            <b:ListViewEx ItemsSource="{Binding ChipTranResult}"
+                          base:ListViewBehavior.HideColumns="{Binding HideColumns}"
                               SelectionMode="Single"
                               VerticalAlignment="Stretch"
                               ScrollViewer.VerticalScrollBarVisibility="Visible"
@@ -47,7 +49,7 @@
                         <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvChipTran}" />
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
-                <b:ListViewEx.View>
+            <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
@@ -142,6 +144,6 @@
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>
-        </AdornerDecorator>
+        <!--</AdornerDecorator>-->
     </DockPanel>
 </local:BaseCore>

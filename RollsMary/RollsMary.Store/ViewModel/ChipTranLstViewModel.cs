@@ -66,6 +66,7 @@ namespace RollsMary.Store.ViewModel {
                     TitleName = Lang.txtChipTranB;
                     this.wType = 'B';
                     TitleName = Lang.txtChipTranB;
+                    HideColumnSetting();
 
                     if (_spvm != null && LoginInfo.wLineGrp == "") {
                         _spvm.SearchPanelModel.Add(new SearchPanelModel {
@@ -109,6 +110,9 @@ namespace RollsMary.Store.ViewModel {
                 Set(() => wType, ref _wType, value);
             }
         }
+
+        private string __HideColumns = "";
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
 
         //Search Panel Binding
         private SearchPanelViewModel _spvm;
@@ -336,6 +340,14 @@ namespace RollsMary.Store.ViewModel {
                 }
             } finally {
                 IsBusy = false;
+            }
+        }
+
+        private void HideColumnSetting() {
+            if (LoginInfo.wLineGrp == "") {
+                HideColumns = "";
+            } else {
+                HideColumns = "12,13,14"; // 系統操作, 內部飛數, 外圍數
             }
         }
 
