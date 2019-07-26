@@ -882,7 +882,7 @@
                                                 Grid.Row="{Binding SeqUcIntRange9}"
                                                 Margin="0,0,0,11"
                                                 Orientation="Horizontal"
-                                                Visibility="{Binding NVisUcIntRange}">
+                                                Visibility="{Binding NVisUcIntRange9}">
                                                 <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM9}" />
                                             </StackPanel>
                                             <!--  UC Int Range10  -->

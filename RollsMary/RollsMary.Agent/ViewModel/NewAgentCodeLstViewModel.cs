@@ -62,7 +62,7 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcIntRange, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcIntRange, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcIntRange_Text = Lang.txtNumber });
                     SetInitSearchPanel();
                 }
                 return _spvm;
@@ -164,7 +164,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void SetInitSearchPanel() {
-            _spvm.UcIntRangeVM.IntRangeText = Lang.txtNumber;
+            //_spvm.UcIntRangeVM.IntRangeText = Lang.txtNumber;
             _spvm.UcIntRangeVM.wFmInt = 1;
             _spvm.UcIntRangeVM.wToInt = 2000;
         }
