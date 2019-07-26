@@ -1139,7 +1139,7 @@ namespace RollsMary.Core.ViewModel {
 
 
         private string __appTitle = ConstantString.APP_TITLE + " " + SysInfo.SysVer + " (" + SysInfo.STR_ENDPOINT + ")"
-            + (!string.IsNullOrEmpty(LoginInfo.TelExt) ? (" " + Lang.global_txtTelExtIn + ": " + LoginInfo.TelExt) : "") + (LoginInfo.wExt > 0 ? (" " + Lang.global_txtTelExtOut + ": " + LoginInfo.wExt) : "")
+            + (!string.IsNullOrEmpty(LoginInfo.TelExt) ? (" " + Lang.global_txtTelExtIn + ": " + LoginInfo.TelExt) : "") + (!string.IsNullOrEmpty(LoginInfo.wExt) ? (" " + Lang.global_txtTelExtOut + ": " + LoginInfo.wExt) : "")
             + (!string.IsNullOrEmpty(LoginInfo.wDevice) ? (" " + Lang.txtDeviceID + ": " + LoginInfo.wDevice) : "");
 
         public string AppTitle {
@@ -4578,7 +4578,7 @@ namespace RollsMary.Core.ViewModel {
         private bool __showPitV2;
         public bool ShowPitV2 {
             get {
-                return __showPitV2;
+                return __showPitV2 && LoginInfo.wLineGrp == "" && LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "PITREQUESTLST" && q.wActionType != "MENU").Any();
             }
             set {
                 Set(() => ShowPitV2, ref __showPitV2, value);
@@ -4588,7 +4588,7 @@ namespace RollsMary.Core.ViewModel {
         private bool __showExchange;
         public bool ShowExchange {
             get {
-                return __showExchange;
+                return __showExchange && LoginInfo.wLineGrp == "" && LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "SUNERP_REMITTANCE_EXCHNAGE" && q.wActionType != "MENU").Any();
             }
             set {
                 Set(() => ShowExchange, ref __showExchange, value);

@@ -1,7 +1,9 @@
 ﻿using DataDynamics.ActiveReports.Document;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.Infos;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
@@ -67,6 +69,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //lblUpdBy.Text = langDict["txtUpdBy"];
             lblShowType.Text = langDict["txtShowType"];
             lblRemark.Text = langDict["txtRemark"];
+
+            //2019-07-19 SCM時不顯示類別
+            ReportInfo _info = new ReportInfo();
+            if (_info.GetRptSysTable("ON_TELB", "SYS").Where(w => w.wCompNo == 0).FirstOrDefault()?.wValue == "Y") {
+                tbTypeGrp.Visible = false;
+                textBox13.Visible = false;
+            }
         }
 
         private void groupHeader2_Format(object sender, EventArgs e) {

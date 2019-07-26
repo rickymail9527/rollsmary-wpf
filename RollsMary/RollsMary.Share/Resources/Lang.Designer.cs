@@ -52526,6 +52526,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金退碼.
+        /// </summary>
+        public static string txtRollingCallRtnSMS {
+            get {
+                return ResourceManager.GetString("txtRollingCallRtnSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 一條龍管理(未有轉碼) ({0}).
         /// </summary>
         public static string txtRollingCenterHasNoRollTran {
@@ -64869,6 +64878,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 意見需求跟進.
+        /// </summary>
+        public static string typeADVICEFOLLOWDTL_Core {
+            get {
+                return ResourceManager.GetString("typeADVICEFOLLOWDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 集團意見及需求管理.
         /// </summary>
         public static string typeADVICELST_Core {
@@ -74742,7 +74760,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 聯絡記錄.
+        ///   Looks up a localized string similar to 轉碼離場及修改.
         /// </summary>
         public static string typeROLLINGEDITREFNO_Core {
             get {

@@ -431,12 +431,18 @@ namespace RollsMary.Agent.ViewModel {
                 __IsAuthNeeded = true;
             if (__SCSMSData.Count != UcTelVM.SCSMSData.Count)
                 __IsAuthNeeded = true;
-            if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
-                __IsAuthNeeded = true;
-            if (__SMSEXPData.Count != UcTelVM.SMSEXPData.Count)
-                __IsAuthNeeded = true;
-            if (__SMSInputDataList.Count != UcTelInputVM.InputDataList.Count)
-                __IsAuthNeeded = true;
+            if (__SMSCRMData != null && UcTelVM.SMSCRMData != null) {
+                if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
+                    __IsAuthNeeded = true;
+            }
+            if (__SMSEXPData != null && UcTelVM.SMSEXPData != null) {
+                if (__SMSEXPData.Count != UcTelVM.SMSEXPData.Count)
+                    __IsAuthNeeded = true;
+            }
+            if (__SMSInputDataList != null && UcTelInputVM.InputDataList != null) {
+                if (__SMSInputDataList.Count != UcTelInputVM.InputDataList.Count)
+                    __IsAuthNeeded = true;
+            }
 
             if (!__IsAuthNeeded) {
                 for (int i = 0; i < __TelData.Count; i++) {
@@ -3278,6 +3284,8 @@ namespace RollsMary.Agent.ViewModel {
                 UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
                 UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
                 UcTelVM.SCSMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_SC"));
+                UcTelVM.SMSCRMData = new List<object>();
+                UcTelVM.SMSEXPData = new List<object>();
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
                     __SMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_UO", wStatus = result.wStatus });
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.AppData)

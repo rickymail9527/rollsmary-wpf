@@ -67,7 +67,7 @@ namespace RollsMary.Store.ViewModel {
                     this.wType = 'B';
                     TitleName = Lang.txtChipTranB;
 
-                    if (_spvm != null) {
+                    if (_spvm != null && LoginInfo.wLineGrp == "") {
                         _spvm.SearchPanelModel.Add(new SearchPanelModel {
                             pSeq = 7,
                             pControl = SearchControl.CheckBox2,
@@ -159,13 +159,17 @@ namespace RollsMary.Store.ViewModel {
                         pText_Text = Lang.global_txtDepositor
                     });
 
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 9,
-                        pControl = SearchControl.CheckBox4,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pCheckBox_Text = Lang.global_txtIsSystemProcess
-                    });
+
+                    if (LoginInfo.wLineGrp == "") {
+                        _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                            pSeq = 9,
+                            pControl = SearchControl.CheckBox4,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pCheckBox_Text = Lang.global_txtIsSystemProcess
+                        });
+                    }
+                    
 
                     _spvm.UcDateTimePeriodVM.IsShowSecond = true;
                 }
