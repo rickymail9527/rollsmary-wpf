@@ -1,13 +1,13 @@
 --改爲97確認Easywin (好運來)
 
+--加Data 
 UPDATE Rollsmary.dbo.mSysTable SET wValue = 97 WHERE wItemCode = 'SCMV3_SHOW_EASYBET_COMPLST'
 
 
-INSERT INTO Rollsmary.dbo.mCompany(RowID, wCompNo, wCName, wEName, wShortName, wSortSeq, wCurrCode, wLocation, wStatus, wTerminateDate, wCageCount, wDrinkGrp, wMapCompNo, wMain, wUpdBy, wUpdDt, wLastUpDt, wLastDownDt, wLastDownRowID, wUserGrp, wSmsStaff, wRoomId, wTel, wHaveStaff, wNotForRolling, wRollingSeq, wHavePlaceStaff, wLocationCode, wLocationGrp, wTimeZoneId, wSmsStaffCage, wEmail, wCurrCodeAvailable, wEmailMemberDept, wCity)
-
-VALUES
-( 9700000001, 97, N'菲律賓中央帳房', N'Philippine Center', N'菲中央帳房', 320, 'PHP', 'philippines', 'A', NULL, 1, 0, 97, 0, 1000001816, N'2016-10-02T02:41:48.93', N'2016-10-02T02:41:48.93', NULL, NULL, 'SUN01', '', 65, '', 1, 0, NULL, 1, 'E', 'philip02', 'China Standard Time', '+63-9176542324', NULL, 'PHP,HKD,CNY,TWD', NULL, N'Manila' )
-
+SELECT *  FROM Rollsmary.dbo.mCompany WHERE wCompNo = 97
+SELECT * FROM Rollsmary.dbo.mSettlePeriod WHERE wCompNo = 97
+SELECT *  FROM Rollsmary.dbo.mAgent WHERE wType = 'storec' AND wCompNo  = 97
+SELECT *  FROM Rollsmary.dbo.mChip WHERE wCompNo = 97
 
 INSERT INTO Rollsmary.dbo.mCage(RowID, wCompNo, wCageCode, wCageCodeIn, wCName, wEName, wStatus, wTerminateDate, wUpdBy, wUpdDt, wShortName)
 
@@ -40,13 +40,12 @@ VALUES
 VALUES
 ( 97, '9700000001', N'2016-10-01T00:00:00', '2016', '10', N'2019-04-10T20:07:16.9338493', N'2016-10-01T04:00:00', N'2099-12-31T00:00:00', 1000000001, N'2019-04-10T20:06:38.4686777', 'N' )
 
-INSERT INTO Rollsmary.dbo.mAgent(RowID, wCompNo, wCageCodeIn, wAgentCode, wSubCode, wAgentCodeIn, wCName, wEName, wNickName, wSex, wBirthDate, wAddress, wTel, wTelSMS, wTelSMS_Roll, wIDType, wIDNo, wNationality, wProvince, wLang1, wLang2, wEmail, wRemark, wGroupRemark, wWebPassword, wAgentLevel, wUpLvlAgentCodeIn, wIntroducerCodeIn, wIntroducerCodeIn2, wIntroducerRemark, wAllLevelAgentCodeIn, wMemberCardNo, wAuComm, wAuStore, wAuIOU, wAuRoom, wAuTicket, wAuExp, wAuStoreBook, wAuOther, wAuOtherRemark, wRelateAgentCodeIn, wAccountType, wAccountType1, wCreateDate, wTerminateDate, wLineGrp, wStatus, wCurAgentCodeIn, wCurAgentCode, wType, wUpdBy, wUpdDt, wTelSMS_IOU, wStoreLock, wStoreNegative, wSort1, wSort2, wSort3, wShareJoinDate, wIsShareGrp, wShareLevel, wStoreAmt, wStoreNoInt, wTelSMS_Exp, wSmsSingleRoom, wTelOther, wIntroducerStaff, wAuthIdentity, wCity, wAuthBy, wInternalRemark, wGroupNo, wAgentNo, wAgentCode_Src, wAgentCode_Old, wShareGrp, wAgentCode_Display, wInternalUse, wAcctType, wAppliedBy, wTitle, wTitleOther, wLastName, wFirstName, wPinyin, wPhoneOthers, wPhoneSameAsSms, wSmsTested, wWeibo, wQQ, wFacebook, wOtherSocialMedia, wPostalCode, wStaffReferral, wSpokenLang, wSpokenOther, wWrittenLang, wContactMethod, wHasNameCard, wDtCrt, wDtApproved, wCountry, wTempAppId, wPassptExpiry, wApprovedby, wCrtby, wCanBeElite, wIsInterestedInGoft, wIsBindingMobileSunApps, wIsNameCardProvided, wOverseasVIPExp, wOverseasVIPExpDtl, wAgentType, wLevelType, wHoldStoreCashChip, wOperateAppsPwd, wFailCnt, wOperateAppsDeviceID, wTelSMS_OpIntroducer, wStoreNegativeAmt, wIVRPwd, wOccupation, wAssetsReport, wOverseasTimes, wOverseasArea, wOverseasFrequency, wOtherCageCredit, wOtherCage, wOtherCageType, wPost, wAuShopping, wTelSMS_Foreign, wCounty, wIOUContractNo, wCashIOUContractNo, wRelation, wRelativeName, wRelativeDepartment, wAgentCreateAmt, wOperateBidPwd, wPercentAgent, wPercentPlayer, wIsDirectCreditAcc, wNoIVR, wImportRid, wFormNumber, wViewGrp, wWeChat, wIDExpireDate, wExpTerminate, wExpAutoTransfer, wSMS_Remark, wWhatsapp, wLine, wExpireDatetime, wEliteMember, wOthersIDType, wTelebetCurrCode, wIsSysTelbPw, wTelbCashType, wLvl2CreditContractNo, wLineGrp_CompCName, wGroupID)
-
-VALUES
-( 97000000010001, 97, '9700000001', N'菲中央1', N'', '97000000010001', N'菲律賓中央帳房過數咭', N'', N'', 'M', NULL, N'', N'', '', '', '', '', '', '', '', '', N'', N'', N'', '', 2, '1000000001', '', '', N'', '', '', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', N'', '', 'N01', '', N'2012-05-26T00:00:00', NULL, N'', 'A', '', N'', 'STOREC', 1000000001, N'2016-10-02T02:41:49.03', NULL, 'N', 'Y', N'菲中央', N'0000000001', N'', NULL, ' ', NULL, NULL, 'N', '', ' ', NULL, NULL, NULL, NULL, NULL, NULL, N'', N'菲中央1', N'菲中央1', N'菲中央1', NULL, N'菲中央1', 'N', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'N', 'N', 'N', 'N', 'N', NULL, NULL, NULL, 0.000000, NULL, NULL, NULL, NULL, -99999999999999.0000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'N', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'N', 'N', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, N'', N'' )
 
 
 
+
+
+--修改SP
 
 [apiSet].[SCM_ActionEasybetFundInRequest]
 
