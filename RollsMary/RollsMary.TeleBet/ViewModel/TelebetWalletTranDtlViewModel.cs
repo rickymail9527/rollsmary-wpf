@@ -605,21 +605,19 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void SendTelebetWalletSMS(string pAgentCodeIn, string pGuid) {
-            if (SysInfo.GetLoginInfoSysParam("ON_TELB", "") == "Y") { //2019-07-17 新SCM系統才發
-                //if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {   
-                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+            //if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {   
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-                _smsModel.wAgentCodeIn = pAgentCodeIn;
-                _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
-                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-                _smsModel.ActionType = 'I';
-                _smsModel.pGuid = pGuid;
-                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                smsModelList.Add(_smsModel);
-                BaseSetSMS(smsModelList);
-                //}
-            }
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = pAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pGuid = pGuid;
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            smsModelList.Add(_smsModel);
+            BaseSetSMS(smsModelList);
+            //}
         }
 
         private void OnTranTypeChangedCommand(object o) {
