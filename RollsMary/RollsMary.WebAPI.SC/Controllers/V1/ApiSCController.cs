@@ -910,7 +910,17 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
-                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null) {
+                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null 
+                            && new int[] { 999
+                            ,9999 
+                            ,10016004
+                            ,10016005
+                            ,10016006
+                            ,10019001
+                            ,10019002
+                            ,10019003
+                            ,10019004
+                            }.Contains(__errNo ?? 0)) {
                             string _url = _rp.wNotifyUrl;
 
                             Dictionary<string, string> _dict = new Dictionary<string, string>();
