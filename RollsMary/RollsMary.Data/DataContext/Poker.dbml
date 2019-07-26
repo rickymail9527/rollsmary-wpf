@@ -972,4 +972,14 @@
       <Column Name="RollingCentreRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetPokerSettleItemSet_Special" Method="SetPokerSettleItemSet_Special">
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdDt" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="SetPokerSettleItemSet_SpecialResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

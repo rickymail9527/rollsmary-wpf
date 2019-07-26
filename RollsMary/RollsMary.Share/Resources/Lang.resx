@@ -31964,4 +31964,13 @@
   <data name="txtPokerActualAmt" xml:space="preserve">
     <value>實際出碼</value>
   </data>
+  <data name="typePOKERSETTLEITEMSETLST_Core" xml:space="preserve">
+    <value>POKER 佣金設定表</value>
+  </data>
+  <data name="typePOKERSETTLEITEMSETDTL_Core" xml:space="preserve">
+    <value>POKER 佣金設定紀錄</value>
+  </data>
+  <data name="poker_msgCommRateMustEqualTo" xml:space="preserve">
+    <value>佣金總和必須等於{0}%</value>
+  </data>
 </root>

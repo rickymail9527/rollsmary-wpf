@@ -917,5 +917,19 @@ namespace RollsMary.Data.Infos.Poker {
             }
             return _rtnList;
         }
+
+        public void SetPokerSettleItemSet_Special(SetPokerSettleItemSet_SpecialRt pRt, ref string pMsg) {
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetPokerSettleItemSet_Special(pRt.pLocationGrp, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pUpdBy, pRt.pUpdDt);
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerSettleItemSet_Special", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

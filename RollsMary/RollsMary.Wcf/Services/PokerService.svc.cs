@@ -734,5 +734,18 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public ResponseModels.OnlyMsgRp SetPokerSettleItemSet_Special(SetPokerSettleItemSet_SpecialRt pRt) {
+            string _msg = String.Empty;
+            var _rtn = new ResponseModels.OnlyMsgRp();
+            try {
+                PokerInfo _info = new PokerInfo();
+                _info.SetPokerSettleItemSet_Special(pRt, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
     }
 }
