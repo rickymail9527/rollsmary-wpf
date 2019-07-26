@@ -2068,7 +2068,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW:
                                 #region SMS_SCMV3_TELB_AGENT_WEBPW
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-                                AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
+                                SCMv3_GetSMSTelbAgentWebPwResult _SCMv3_GetSMSTelbAgentWebPwResult = _dc.SCMv3_GetSMSTelbAgentWebPw(pRt.pAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "vwAgent";
                                 _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
@@ -2076,8 +2076,8 @@ namespace RollsMary.Queue.Infos {
                                 _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
                                 _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                                 _symCrpt.Salt = Lang.wSaltAgentWebPassword;
-                                _agentModel.wAgentLoginPW = _symCrpt.Decrypt(_agentModel.wWebPassword ?? "");
-                                _smsDataObj = _agentModel;
+                                _SCMv3_GetSMSTelbAgentWebPwResult.wAgentLoginPW = _symCrpt.Decrypt(_SCMv3_GetSMSTelbAgentWebPwResult.wWebPassword ?? "");
+                                _smsDataObj = _SCMv3_GetSMSTelbAgentWebPwResult;
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_CRM_DEPTRESPROOM:
