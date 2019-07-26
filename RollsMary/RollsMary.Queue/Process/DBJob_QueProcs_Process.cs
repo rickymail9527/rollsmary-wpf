@@ -1861,18 +1861,14 @@ namespace RollsMary.Queue {
                                 _IOURowIDLst.Add(_RowIDForSetSMS);
                             }
                         } else if (_result.wTransferType == TransferType.CUSTCHIP.ToString()) {
-                            string _isEnable_OnTelb = "";
-                            _isEnable_OnTelb = __info.GetSysTableValue_ByItemCode("ON_TELB"); //2019-07-17 新SCM系統才發
-                            if (_isEnable_OnTelb == "Y") {
-                                string _isEnable_SCMV3 = "";
-                                // 2019-01-28下一行未實現（要處理）， 要改爲從GetSysTableValue_ByItemCode
-                                // _isEnable_SCMV3 =  SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "")
-                                _isEnable_SCMV3 = __info.GetSysTableValue_ByItemCode("IS_ENABLE_SCMV3");
-                                if (_isEnable_SCMV3 == "Y") {
-                                    _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
-                                } else {
-                                    _SMSType = SMSTemplateType.SMS_CUSTSTORE;
-                                }
+                            string _isEnable_SCMV3 = "";
+                            // 2019-01-28下一行未實現（要處理）， 要改爲從GetSysTableValue_ByItemCode
+                            // _isEnable_SCMV3 =  SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "")
+                            _isEnable_SCMV3 = __info.GetSysTableValue_ByItemCode("IS_ENABLE_SCMV3");
+                            if (_isEnable_SCMV3 == "Y") {
+                                _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                            } else {
+                                _SMSType = SMSTemplateType.SMS_CUSTSTORE;
                             }
 
                         }
