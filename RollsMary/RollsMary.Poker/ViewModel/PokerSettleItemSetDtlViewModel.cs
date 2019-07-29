@@ -235,7 +235,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void InputSetting() {
             chipCode = "";
-            currCode = "";
+            currCode = "HKD";
             playTypeCode = "";
         }
 
