@@ -326,6 +326,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Place_PitPad.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Poker.cs">
+      <DependentUpon>Poker.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Poker.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -839,6 +842,7 @@
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV5.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPitContact.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerCounterBal.cs" />
+    <Compile Include="Infos\Report\PokerReport\ExRptPokerAgentAndUpLvlAgentCommAmt.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerTotalRolling.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptPokerMthWinLoss.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetRollingSumSCMv3.cs" />
