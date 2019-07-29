@@ -122,9 +122,10 @@
                 Visibility="{Binding VisAddEditAgentExtMembership}" />
 
             <!--  Name Card  -->
-            <uc:UcNameCardView Margin="5,1,0,1" DataContext="{Binding UcNameCardVM}" />
-
-            <!--  SMSMessage Set  -->
+            <StackPanel Visibility="{Binding LineGrpRelatedVisible}">
+            <uc:UcNameCardView  Margin="5,2,0,0" DataContext="{Binding UcNameCardVM}" />
+            </StackPanel>
+                    <!--  SMSMessage Set  -->
             <Button
                 x:Name="btnAgentSMSMessageSet"
                 Height="32"
@@ -2189,7 +2190,8 @@
                                             Margin="0,0,10,0"
                                             VerticalAlignment="Top"
                                             Style="{StaticResource LabelStyle}"
-                                            Text="{x:Static lang:Lang.txtSunAppAuth}" />
+                                            Text="{x:Static lang:Lang.txtSunAppAuth}" 
+                                            Visibility="{Binding LineGrpRelatedVisible}"/>
                                         <StackPanel Grid.Row="0" Grid.Column="1">
                                             <StackPanel Margin="0,2,0,5" Orientation="Horizontal">
 
@@ -2342,7 +2344,7 @@
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
                                             </StackPanel>-->
                                         </StackPanel>
-                                        <StackPanel Grid.Row="2" Grid.Column="1">
+                                        <StackPanel Grid.Row="2" Grid.Column="1"  Visibility="{Binding LineGrpRelatedVisible}">
                                             <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
                                                 <ListBox
                                                     x:Name="SunAppAuthAccessRight"

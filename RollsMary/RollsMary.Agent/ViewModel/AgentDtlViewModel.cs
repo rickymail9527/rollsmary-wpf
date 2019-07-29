@@ -137,10 +137,14 @@ namespace RollsMary.Agent.ViewModel {
             IsNew = param.bActionType == ActionType.INSERT;
             __key = param.Key;
             __agentType = "AGENT";
+            if (LoginInfo.wLineGrp != "") {
+                VisAddEditAgentExtMembership = Visibility.Collapsed;
+                LineGrpRelatedVisible = Visibility.Collapsed;
+            }
             if (param.Key == "NewAgent" || param.Key == "EditAgent" || param.Key == "NewUnderAgent" || param.Key == "New2ndShareHolderGroup") {
                 __agentType = "AGENT";
                 SetDtlTitleName(Lang.txtAgentDtl);
-                if (param.Key == "EditAgent" && LoginInfo.wIsCRM_AgentContactMethod) {
+                if (param.Key == "EditAgent" && LoginInfo.wIsCRM_AgentContactMethod && LoginInfo.wLineGrp == "") {
                     VisAddEditAgentExtMembership = Visibility.Visible;
                     //VisAddEditAgentSMSMessageSet = Visibility.Visible;
                 } else {
@@ -915,6 +919,14 @@ namespace RollsMary.Agent.ViewModel {
 
         public bool IsEnabledSpecialCreateAcct { get { return __IsEnabledSpecialCreateAcct; } set { Set(() => IsEnabledSpecialCreateAcct, ref __IsEnabledSpecialCreateAcct, value); } }
 
+        private Visibility __LineGrpRelatedVisible = Visibility.Visible;
+
+        public Visibility LineGrpRelatedVisible {
+            get {
+                return __LineGrpRelatedVisible;
+            }
+            set { Set(() => LineGrpRelatedVisible, ref __LineGrpRelatedVisible, value); }
+        }
 
         private UcAgentViewModel __ucAgentCdVM1;
 
@@ -1856,7 +1868,6 @@ namespace RollsMary.Agent.ViewModel {
                 return Check_RoleFunction("VIEW", "AGENTSPECIALACCTYPEFORLINEGRP");
             }
         }
-
 
         public bool IsShowAgentSpecialAccountType {
             get {
