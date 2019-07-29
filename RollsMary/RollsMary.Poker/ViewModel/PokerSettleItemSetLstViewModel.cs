@@ -593,23 +593,23 @@ namespace RollsMary.Poker.ViewModel {
 
             foreach (GetPokerSettleItemSetResult s in SettleItemSetLst) {
 
-                decimal _totComm =
-                    s.CompCommRate.GetValueOrDefault() +
-                    s.CommRate01.GetValueOrDefault() +
-                    s.CommRate02.GetValueOrDefault() +
-                    s.CommRate03.GetValueOrDefault() +
-                    s.CommRate04.GetValueOrDefault() +
-                    s.CommRate05.GetValueOrDefault() +
-                    s.CommRate06.GetValueOrDefault() +
-                    s.CommRate07.GetValueOrDefault() +
-                    s.CommRate08.GetValueOrDefault() +
-                    s.CommRate09.GetValueOrDefault() +
-                    s.CommRate10.GetValueOrDefault() +
-                    s.IntroCommRate01.GetValueOrDefault() +
-                    s.IntroCommRate02.GetValueOrDefault() +
-                    s.IntroCommRate03.GetValueOrDefault() +
-                    s.IntroCommRate04.GetValueOrDefault() +
-                    s.IntroCommRate05.GetValueOrDefault();
+                decimal _totComm = s.CommRateTot.GetValueOrDefault();
+                //s.CompCommRate.GetValueOrDefault() +
+                //s.CommRate01.GetValueOrDefault() +
+                //s.CommRate02.GetValueOrDefault() +
+                //s.CommRate03.GetValueOrDefault() +
+                //s.CommRate04.GetValueOrDefault() +
+                //s.CommRate05.GetValueOrDefault() +
+                //s.CommRate06.GetValueOrDefault() +
+                //s.CommRate07.GetValueOrDefault() +
+                //s.CommRate08.GetValueOrDefault() +
+                //s.CommRate09.GetValueOrDefault() +
+                //s.CommRate10.GetValueOrDefault() +
+                //s.IntroCommRate01.GetValueOrDefault() +
+                //s.IntroCommRate02.GetValueOrDefault() +
+                //s.IntroCommRate03.GetValueOrDefault() +
+                //s.IntroCommRate04.GetValueOrDefault() +
+                //s.IntroCommRate05.GetValueOrDefault();
 
                 if (s.RollTypeCode == "I" && _totComm != __IOUCommRate) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.poker_msgCommRateMustEqualTo, __IOUCommRate.ToString()));
