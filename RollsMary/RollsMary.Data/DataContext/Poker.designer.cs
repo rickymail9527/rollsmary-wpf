@@ -391,6 +391,13 @@ namespace RollsMary.Data.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), agentCodeIn, tranAgentRecStatus, compNo, startDateTime, endDateTime, currCode, recStatus, tableCodeIn);
 			return ((ISingleResult<GetPokerTranLstResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPokerSettleItemSet_Special")]
+		public ISingleResult<SetPokerSettleItemSet_SpecialResult> SetPokerSettleItemSet_Special([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pUpdDt)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocationGrp, pAgentCodeIn, pCurrCode, pUpdBy, pUpdDt);
+			return ((ISingleResult<SetPokerSettleItemSet_SpecialResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetPokerInsuranceTranResult
@@ -11652,6 +11659,32 @@ namespace RollsMary.Data.DataContext
 				if ((this._PokerTranAgentRollStatus != value))
 				{
 					this._PokerTranAgentRollStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetPokerSettleItemSet_SpecialResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetPokerSettleItemSet_SpecialResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

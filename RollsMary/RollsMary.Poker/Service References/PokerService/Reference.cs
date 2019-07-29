@@ -6667,6 +6667,78 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerSettleItemSet_SpecialRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerSettleItemSet_SpecialRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pUpdDtField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                this.pCurrCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocationGrp {
+            get {
+                return this.pLocationGrpField;
+            }
+            set {
+                this.pLocationGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                this.pUpdByField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pUpdDt {
+            get {
+                return this.pUpdDtField;
+            }
+            set {
+                this.pUpdDtField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
     [System.SerializableAttribute()]
     public partial class GetPokerTranLstRp : RollsMary.Base.BaseService.BaseListRp {
@@ -7452,6 +7524,13 @@ namespace RollsMary.Poker.PokerService {
                 this.ReturnRowIDListField = value;
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OnlyMsgRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    public partial class OnlyMsgRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -17123,6 +17202,12 @@ namespace RollsMary.Poker.PokerService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/GetAgentByCode", ReplyAction="http://tempuri.org/IPokerService/GetAgentByCodeResponse")]
         System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetAgentByCodeRp> GetAgentByCodeAsync(RollsMary.Poker.PokerService.GetAgentByCodeRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/SetPokerSettleItemSet_Special", ReplyAction="http://tempuri.org/IPokerService/SetPokerSettleItemSet_SpecialResponse")]
+        RollsMary.Poker.PokerService.OnlyMsgRp SetPokerSettleItemSet_Special(RollsMary.Poker.PokerService.SetPokerSettleItemSet_SpecialRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/SetPokerSettleItemSet_Special", ReplyAction="http://tempuri.org/IPokerService/SetPokerSettleItemSet_SpecialResponse")]
+        System.Threading.Tasks.Task<RollsMary.Poker.PokerService.OnlyMsgRp> SetPokerSettleItemSet_SpecialAsync(RollsMary.Poker.PokerService.SetPokerSettleItemSet_SpecialRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -17486,6 +17571,14 @@ namespace RollsMary.Poker.PokerService {
         
         public System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetAgentByCodeRp> GetAgentByCodeAsync(RollsMary.Poker.PokerService.GetAgentByCodeRt pRt) {
             return base.Channel.GetAgentByCodeAsync(pRt);
+        }
+        
+        public RollsMary.Poker.PokerService.OnlyMsgRp SetPokerSettleItemSet_Special(RollsMary.Poker.PokerService.SetPokerSettleItemSet_SpecialRt pRt) {
+            return base.Channel.SetPokerSettleItemSet_Special(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Poker.PokerService.OnlyMsgRp> SetPokerSettleItemSet_SpecialAsync(RollsMary.Poker.PokerService.SetPokerSettleItemSet_SpecialRt pRt) {
+            return base.Channel.SetPokerSettleItemSet_SpecialAsync(pRt);
         }
     }
 }

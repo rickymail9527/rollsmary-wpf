@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -14709,6 +14709,15 @@ namespace RollsMary.Share.Resources {
         public static string poker_msgCommRateCanNotMoreThanLv3 {
             get {
                 return ResourceManager.GetString("poker_msgCommRateCanNotMoreThanLv3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 佣金總和必須等於{0}%.
+        /// </summary>
+        public static string poker_msgCommRateMustEqualTo {
+            get {
+                return ResourceManager.GetString("poker_msgCommRateMustEqualTo", resourceCulture);
             }
         }
         
@@ -72794,6 +72803,24 @@ namespace RollsMary.Share.Resources {
         public static string typePOKERRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typePOKERRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER 佣金設定紀錄.
+        /// </summary>
+        public static string typePOKERSETTLEITEMSETDTL_Core {
+            get {
+                return ResourceManager.GetString("typePOKERSETTLEITEMSETDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER 佣金設定表.
+        /// </summary>
+        public static string typePOKERSETTLEITEMSETLST_Core {
+            get {
+                return ResourceManager.GetString("typePOKERSETTLEITEMSETLST_Core", resourceCulture);
             }
         }
         
