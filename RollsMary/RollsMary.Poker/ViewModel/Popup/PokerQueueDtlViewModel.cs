@@ -8,7 +8,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace RollsMary.Poker.ViewModel {
@@ -316,20 +315,23 @@ namespace RollsMary.Poker.ViewModel {
                 _UcCompanyVM.wIsEnabled = IsEditMode;
                 UcDateVM_PokerDate.wIsEnabled = IsEditMode;
                 UcDateVM_ReservedDT.wIsEnabled = IsEditMode;
+                //var _Task_GetPokerReserveLst = Task.Run(() => _repository.GetPokerReserveLstAsync(new GetPokerReserveLstRt { pPokerTranRID = 0, pAgentCodeIn = "", pCompNo = 0, pGameType = "" }));
+                //await Task.WhenAll(_Task_GetPokerReserveLst);
 
+                GetPokerReserveLstRp _rtn = new GetPokerReserveLstRp();
+                _rtn = await _repository.GetPokerReserveLstAsync(new GetPokerReserveLstRt { pPokerTranRID = 0, pAgentCodeIn = "", pCompNo = 0, pGameType = "" });
 
-                var _Task_GetPokerReserveLst = Task.Run(() => _repository.GetPokerReserveLstAsync(new GetPokerReserveLstRt { pPokerTranRID = 0, pAgentCodeIn = "", pCompNo = 0, pGameType = "" }));
-                await Task.WhenAll(_Task_GetPokerReserveLst);
+                if (_rtn.wRecordCount > 0) {
+                    PokerReserveData = _rtn.wLst.Where(x => x.PokerReserveRID == pPokerReserveRid).ToList().FirstOrDefault();
+                    PokerTranRID = PokerReserveData.PokerTranRID;
+                    wPokerGameType = PokerReserveData.GameType;
+                    UcAgentCodeVM.wAgentCodeIn = PokerReserveData.AgentCodeIn;
+                    UcDateVM_PokerDate.wDate = PokerReserveData.PokerDate;
+                    UcDateVM_ReservedDT.wDate = PokerReserveData.ReservedDT;
+                    UcDateVM_ReservedDT.wTime = PokerReserveData.ReservedDT;
+                    _UcCompanyVM.wCompNo = PokerReserveData.CompNo;
+                }
 
-                PokerReserveData = _Task_GetPokerReserveLst.Result.wLst.Where(x => x.PokerReserveRID == pPokerReserveRid).ToList().FirstOrDefault();
-                PokerTranRID = PokerReserveData.PokerTranRID;
-                wPokerGameType = PokerReserveData.GameType;
-                UcAgentCodeVM.wAgentCodeIn = PokerReserveData.AgentCodeIn;
-                UcDateVM_PokerDate.wDate = PokerReserveData.PokerDate;
-                UcDateVM_ReservedDT.wDate = PokerReserveData.ReservedDT;
-                UcDateVM_ReservedDT.wTime = PokerReserveData.ReservedDT;
-
-                _UcCompanyVM.wCompNo = PokerReserveData.CompNo;
                 //   Set_CommandEnable(CommandLst.SaveCommand, true, false);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + ex.Message);

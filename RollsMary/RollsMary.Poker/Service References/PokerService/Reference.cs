@@ -973,7 +973,13 @@ namespace RollsMary.Poker.PokerService {
         private string AuthAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> ChipAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> CompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> EndDTField;
@@ -1054,6 +1060,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
+                    this.CageCodeInField = value;
+                    this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> ChipAmt {
             get {
                 return this.ChipAmtField;
@@ -1062,6 +1081,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.ChipAmtField.Equals(value) != true)) {
                     this.ChipAmtField = value;
                     this.RaisePropertyChanged("ChipAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
                 }
             }
         }
@@ -6663,6 +6695,12 @@ namespace RollsMary.Poker.PokerService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentRecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal BigBlindField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6702,6 +6740,9 @@ namespace RollsMary.Poker.PokerService {
         private string GameTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string LocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int MaxPlayerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6715,6 +6756,9 @@ namespace RollsMary.Poker.PokerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime PokerDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> PokerTranAgentRollStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long PokerTranRIDField;
@@ -6747,6 +6791,9 @@ namespace RollsMary.Poker.PokerService {
         private long TableRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TimeZoneField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long UpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6762,6 +6809,32 @@ namespace RollsMary.Poker.PokerService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
+                    this.AgentCodeInField = value;
+                    this.RaisePropertyChanged("AgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentRecStage {
+            get {
+                return this.AgentRecStageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentRecStageField, value) != true)) {
+                    this.AgentRecStageField = value;
+                    this.RaisePropertyChanged("AgentRecStage");
+                }
             }
         }
         
@@ -6935,6 +7008,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Location {
+            get {
+                return this.LocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.LocationField, value) != true)) {
+                    this.LocationField = value;
+                    this.RaisePropertyChanged("Location");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int MaxPlayer {
             get {
                 return this.MaxPlayerField;
@@ -6995,6 +7081,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.PokerDateField.Equals(value) != true)) {
                     this.PokerDateField = value;
                     this.RaisePropertyChanged("PokerDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> PokerTranAgentRollStatus {
+            get {
+                return this.PokerTranAgentRollStatusField;
+            }
+            set {
+                if ((this.PokerTranAgentRollStatusField.Equals(value) != true)) {
+                    this.PokerTranAgentRollStatusField = value;
+                    this.RaisePropertyChanged("PokerTranAgentRollStatus");
                 }
             }
         }
@@ -7125,6 +7224,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.TableRIDField.Equals(value) != true)) {
                     this.TableRIDField = value;
                     this.RaisePropertyChanged("TableRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TimeZone {
+            get {
+                return this.TimeZoneField;
+            }
+            set {
+                if ((this.TimeZoneField.Equals(value) != true)) {
+                    this.TimeZoneField = value;
+                    this.RaisePropertyChanged("TimeZone");
                 }
             }
         }
@@ -7384,6 +7496,9 @@ namespace RollsMary.Poker.PokerService {
         private System.Nullable<decimal> AgentCommRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentIdentityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string Agent_CNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7420,6 +7535,9 @@ namespace RollsMary.Poker.PokerService {
         private System.Nullable<int> CompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CreateDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> CrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7432,6 +7550,9 @@ namespace RollsMary.Poker.PokerService {
         private string CurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int DaysCreatedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> EndDTField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7441,10 +7562,25 @@ namespace RollsMary.Poker.PokerService {
         private System.Nullable<char> HasSendSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsHighly_ValuedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char IsOwnerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MarketLevelTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal MthInterestAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> PendingAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> PlaceEndDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> PlaceStartDTField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PokaiAppRIDField;
@@ -7459,7 +7595,7 @@ namespace RollsMary.Poker.PokerService {
         private long PokerReserveRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> PokerTranAgentRollRIDField;
+        private long PokerTranAgentRollRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> PokerTranAgentRollStatusField;
@@ -7486,13 +7622,22 @@ namespace RollsMary.Poker.PokerService {
         private string SMSRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> SeatIDField;
+        private int SeatIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string SeatTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ShowHighly_ValuedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ShowMarketLevelTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> StartDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal StoreCashChipField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string SysRemarkField;
@@ -7582,6 +7727,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.AgentCommRateField.Equals(value) != true)) {
                     this.AgentCommRateField = value;
                     this.RaisePropertyChanged("AgentCommRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentIdentity {
+            get {
+                return this.AgentIdentityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentIdentityField, value) != true)) {
+                    this.AgentIdentityField = value;
+                    this.RaisePropertyChanged("AgentIdentity");
                 }
             }
         }
@@ -7743,6 +7901,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CreateDate {
+            get {
+                return this.CreateDateField;
+            }
+            set {
+                if ((this.CreateDateField.Equals(value) != true)) {
+                    this.CreateDateField = value;
+                    this.RaisePropertyChanged("CreateDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> CrtBy {
             get {
                 return this.CrtByField;
@@ -7795,6 +7966,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int DaysCreated {
+            get {
+                return this.DaysCreatedField;
+            }
+            set {
+                if ((this.DaysCreatedField.Equals(value) != true)) {
+                    this.DaysCreatedField = value;
+                    this.RaisePropertyChanged("DaysCreated");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> EndDT {
             get {
                 return this.EndDTField;
@@ -7834,6 +8018,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsHighly_Valued {
+            get {
+                return this.IsHighly_ValuedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IsHighly_ValuedField, value) != true)) {
+                    this.IsHighly_ValuedField = value;
+                    this.RaisePropertyChanged("IsHighly_Valued");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char IsOwner {
             get {
                 return this.IsOwnerField;
@@ -7847,6 +8044,32 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MarketLevelType {
+            get {
+                return this.MarketLevelTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MarketLevelTypeField, value) != true)) {
+                    this.MarketLevelTypeField = value;
+                    this.RaisePropertyChanged("MarketLevelType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal MthInterestAmt {
+            get {
+                return this.MthInterestAmtField;
+            }
+            set {
+                if ((this.MthInterestAmtField.Equals(value) != true)) {
+                    this.MthInterestAmtField = value;
+                    this.RaisePropertyChanged("MthInterestAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> PendingAmount {
             get {
                 return this.PendingAmountField;
@@ -7855,6 +8078,32 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.PendingAmountField.Equals(value) != true)) {
                     this.PendingAmountField = value;
                     this.RaisePropertyChanged("PendingAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> PlaceEndDT {
+            get {
+                return this.PlaceEndDTField;
+            }
+            set {
+                if ((this.PlaceEndDTField.Equals(value) != true)) {
+                    this.PlaceEndDTField = value;
+                    this.RaisePropertyChanged("PlaceEndDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> PlaceStartDT {
+            get {
+                return this.PlaceStartDTField;
+            }
+            set {
+                if ((this.PlaceStartDTField.Equals(value) != true)) {
+                    this.PlaceStartDTField = value;
+                    this.RaisePropertyChanged("PlaceStartDT");
                 }
             }
         }
@@ -7912,7 +8161,7 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> PokerTranAgentRollRID {
+        public long PokerTranAgentRollRID {
             get {
                 return this.PokerTranAgentRollRIDField;
             }
@@ -8029,7 +8278,7 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> SeatID {
+        public int SeatID {
             get {
                 return this.SeatIDField;
             }
@@ -8055,6 +8304,32 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ShowHighly_Valued {
+            get {
+                return this.ShowHighly_ValuedField;
+            }
+            set {
+                if ((this.ShowHighly_ValuedField.Equals(value) != true)) {
+                    this.ShowHighly_ValuedField = value;
+                    this.RaisePropertyChanged("ShowHighly_Valued");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ShowMarketLevelType {
+            get {
+                return this.ShowMarketLevelTypeField;
+            }
+            set {
+                if ((this.ShowMarketLevelTypeField.Equals(value) != true)) {
+                    this.ShowMarketLevelTypeField = value;
+                    this.RaisePropertyChanged("ShowMarketLevelType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> StartDT {
             get {
                 return this.StartDTField;
@@ -8063,6 +8338,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.StartDTField.Equals(value) != true)) {
                     this.StartDTField = value;
                     this.RaisePropertyChanged("StartDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal StoreCashChip {
+            get {
+                return this.StoreCashChipField;
+            }
+            set {
+                if ((this.StoreCashChipField.Equals(value) != true)) {
+                    this.StoreCashChipField = value;
+                    this.RaisePropertyChanged("StoreCashChip");
                 }
             }
         }
