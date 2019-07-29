@@ -92,6 +92,26 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
+        private Visibility _isOthLineGrpVisibility = LoginInfo.wLineGrp == "" ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility IsOthLineGrpVisibility
+        {
+            get { return _isOthLineGrpVisibility; }
+            set
+            {
+                Set(() => IsOthLineGrpVisibility, ref _isOthLineGrpVisibility, value);
+            }
+        }
+
+        private int _rowHeight = LoginInfo.wLineGrp == "" ? 30 : 0;
+        public int RowHeight
+        {
+            get { return _rowHeight; }
+            set
+            {
+                Set(() => RowHeight, ref _rowHeight, value);
+            }
+        }
+
         private int _directCreditExpiryDay = 0;
         public int DirectCreditExpiryDay { get { return _directCreditExpiryDay; } set { Set(() => DirectCreditExpiryDay, ref _directCreditExpiryDay, value); } }
 

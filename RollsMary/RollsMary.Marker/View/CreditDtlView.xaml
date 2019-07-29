@@ -32,7 +32,8 @@
                 <Button
                     Margin="10,0,0,0"
                     Command="{Binding AddCapitalTranCommand}"
-                    Content="{x:Static lang:Lang.global_btnNewMthInterest}" />
+                    Content="{x:Static lang:Lang.global_btnNewMthInterest}" 
+                    Visibility="{Binding IsOthLineGrpVisibility}" />
                 <Button
                     Margin="5,0,0,0"
                     Command="{Binding AddTmpCapitalTranCommand}"
@@ -147,7 +148,7 @@
                                         <RowDefinition>
                                             <RowDefinition.Style>
                                                 <Style>
-                                                    <Setter Property="RowDefinition.Height" Value="30" />
+                                                    <Setter Property="RowDefinition.Height" Value="{Binding DataContext.RowHeight}" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Value="True">
                                                             <Setter Property="RowDefinition.Height" Value="0" />
@@ -159,7 +160,7 @@
                                         <RowDefinition>
                                             <RowDefinition.Style>
                                                 <Style>
-                                                    <Setter Property="RowDefinition.Height" Value="30" />
+                                                    <Setter Property="RowDefinition.Height" Value="{Binding DataContext.RowHeight}" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Value="True">
                                                             <Setter Property="RowDefinition.Height" Value="0" />
