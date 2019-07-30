@@ -100,6 +100,7 @@ namespace RollsMary.Poker.ViewModel {
                         GetPokerAgentRollDtlListData(selectedAgentRollTran.PokerAgentRollRID);
                         LoadPokerTranLst();
                         IsEditPlayer = true;
+                        VisPokerAgentRollDtl = true;
                         break;
                     case ActionType.INSERT:
                         wTitleName = Lang.txtPokerAgentRollInfo_AddNew;
@@ -556,6 +557,15 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private bool _VisPokerAgentRollDtl = false;
+        public bool VisPokerAgentRollDtl {
+
+            get { return _VisPokerAgentRollDtl; }
+            set {
+                Set(() => VisPokerAgentRollDtl, ref _VisPokerAgentRollDtl, value);
+            }
+        }
+
         private List<Option> _AgentStageOptionLst = new List<Option>();
         public List<Option> AgentStageOptionLst {
 
@@ -618,11 +628,48 @@ namespace RollsMary.Poker.ViewModel {
                     __UcAgentVM.isUseCardCode = true;
                     __UcAgentVM.wIsEnabled = false;
                     __UcAgentVM.IsShowAgentRemark = false;
+                    __UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
 
                 return __UcAgentVM;
             }
         }
+
+        private void UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
+            if (e.PropertyName == "wAgentCodeIn" && ParamIn.bActionType == ActionType.INSERT) {
+                UcAgentViewModel avm = sender as UcAgentViewModel;
+                if (!string.IsNullOrEmpty(avm.wAgentCodeIn)) {
+                    LoadPokerAgentRollDtl(avm.wAgentCodeIn);
+                    if (PokerAgentRollDtlByAgentCodeInResult != null && PokerAgentRollDtlByAgentCodeInResult.Count() > 0) {
+                        PokerAgentRollDtlPResult = new ObservableCollection<GetPokerAgentRollDtl_ByRowIDResult>();
+                        foreach (GetPokerAgentRollDtl_ByAgentCodeInResult item in PokerAgentRollDtlByAgentCodeInResult) {
+                            PokerAgentRollDtlPResult.Add(
+                              new GetPokerAgentRollDtl_ByRowIDResult {
+                                  PokerCentreRID = item.PokerCentreRID,
+                                  Amount = item.Amount,
+                                  ChipAmt = item.ChipAmt,
+                                  CommAmt = item.CommAmt,
+                                  RollDT = item.RollDT,
+                                  CurrCode = item.CurrCode,
+                                  ChipBAmt = item.ChipBAmt,
+                                  IOUAmt = item.IOUAmt,
+                                  CashAmt = item.CashAmt,
+                                  NoCommAmt = item.NoCommAmt,
+                                  ChipBAmtCommRate = item.ChipBAmtCommRate,
+                                  IOUAmtCommRate = item.IOUAmtCommRate,
+                                  CashAmtCommRate = item.CashAmtCommRate
+                              });
+                        }
+                        VisPokerAgentRollDtl = true;
+                    } else {
+                        PokerAgentRollDtlPResult.Clear();
+                        VisPokerAgentRollDtl = false;
+                    }
+                }
+            }
+        }
+
 
         private UcDateViewModel __startUcDateVM = null;
 
@@ -667,6 +714,12 @@ namespace RollsMary.Poker.ViewModel {
         public ObservableCollection<GetPokerAgentRollDtl_ByRowIDResult> PokerAgentRollDtlPResult {
             get { return _PokerAgentRollDtlPResult; }
             set { Set(() => PokerAgentRollDtlPResult, ref _PokerAgentRollDtlPResult, value); }
+        }
+
+        private DataList<GetPokerAgentRollDtl_ByAgentCodeInResult> _PokerAgentRollDtlByAgentCodeInResult;
+        public DataList<GetPokerAgentRollDtl_ByAgentCodeInResult> PokerAgentRollDtlByAgentCodeInResult {
+            get { return _PokerAgentRollDtlByAgentCodeInResult; }
+            set { Set(() => PokerAgentRollDtlByAgentCodeInResult, ref _PokerAgentRollDtlByAgentCodeInResult, value); }
         }
 
         private DataList<Option> __GameLst = new DataList<Option>();
@@ -1711,6 +1764,14 @@ namespace RollsMary.Poker.ViewModel {
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+            }
+        }
+
+        private void LoadPokerAgentRollDtl(string AgentCodeIn) {
+            GetPokerAgentRollDtl_ByAgentCodeInRt _rt = new GetPokerAgentRollDtl_ByAgentCodeInRt() { pAgentCodeIn = AgentCodeIn };
+            GetPokerAgentRollDtl_ByAgentCodeInRp _rp = _repository.GetPokerAgentRollDtl_ByAgentCodeIn(_rt);
+            if (_rp.msg == "OK") {
+                PokerAgentRollDtlByAgentCodeInResult = new DataList<GetPokerAgentRollDtl_ByAgentCodeInResult>(_rp.wResult);
             }
         }
 
