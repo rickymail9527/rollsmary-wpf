@@ -88,19 +88,19 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void groupHeader1_Format(object sender, EventArgs e) {
-            if (wRecType.Text == "CUR_COMM") {
-                wRecType.Text = "本月應得";
-            } else if (wRecType.Text == "EXPIRE_COMM") {
-                wRecType.Text = "本月扣減";
-            } else if (wRecType.Text == "HOLD_COMM") {
-                wRecType.Text = "本月保留";
-            } else if (wRecType.Text == "LAST_HOLD_COMM") {
-                wRecType.Text = "上月保留";
-            } else if (wRecType.Text == "BF_COMM") {
-                wRecType.Text = "上月應得";
-            } else if (wRecType.Text == "BF_EXPIRE_COMM") {
-                wRecType.Text = "上月扣減";
-            }
+            //if (wRecType.Text == "CUR_COMM") {
+            //    wRecType.Text = "本月應得";
+            //} else if (wRecType.Text == "EXPIRE_COMM") {
+            //    wRecType.Text = "本月扣減";
+            //} else if (wRecType.Text == "HOLD_COMM") {
+            //    wRecType.Text = "本月保留";
+            //} else if (wRecType.Text == "LAST_HOLD_COMM") {
+            //    wRecType.Text = "上月保留";
+            //} else if (wRecType.Text == "BF_COMM") {
+            //    wRecType.Text = "上月應得";
+            //} else if (wRecType.Text == "BF_EXPIRE_COMM") {
+            //    wRecType.Text = "上月扣減";
+            //}
         }
 
         private void detail_Format(object sender, EventArgs e) {

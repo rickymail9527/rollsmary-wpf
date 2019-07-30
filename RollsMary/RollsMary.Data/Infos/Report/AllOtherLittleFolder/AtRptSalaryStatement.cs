@@ -428,9 +428,9 @@ namespace RollsMary.Data.Infos.Report {
             }
             #endregion
 
-            #region 2019-07-16 OP#31645, Poker佣金明細
+            #region 2019-07-30 OP#31645, Poker佣金明細
             if (pIsExtraComm == "Y") {
-                var pokerCommlst = __info.GetRptSettleTranIOUSpecialComm(pYearMth, pAgentCodeIns, pTryRunMode);
+                var pokerCommlst = __info.GetSettleTranPokerComm_Report(pYearMth, pAgentCodeIns, pTryRunMode);
                 if (pokerCommlst != null && pokerCommlst.Count > 0) {
                     AtRptSalaryStatement_MPokerComm rptSalaryStatement_MPokerComm = new AtRptSalaryStatement_MPokerComm();
                     __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_MPokerComm");
@@ -442,9 +442,9 @@ namespace RollsMary.Data.Infos.Report {
                     rptSalaryStatement_MPokerComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
 
                     foreach (var item in pokerCommlst) {
-                        item.wRolling = item.wRolling == 0 ? null : item.wRolling / 10000;
-                        item.wMarkerAmt = item.wMarkerAmt == 0 ? null : item.wMarkerAmt / 10000;
-                        item.wSpecialComm = item.wSpecialComm == 0 ? null : item.wSpecialComm / 10000;
+                        item.wTotalCashAmt = item.wTotalCashAmt / 10000;
+                        item.wTotalIOUAmt = item.wTotalIOUAmt / 10000;
+                        item.wTotalCommAmt = item.wTotalCommAmt / 10000;
                     }
 
                     rptSalaryStatement_MPokerComm.SetParam(__langList, __langCode);
@@ -452,7 +452,7 @@ namespace RollsMary.Data.Infos.Report {
                     if (!string.IsNullOrEmpty(pWatermark)) rptSalaryStatement_MPokerComm.Watermark = _watermark;
                     rptSalaryStatement_MPokerComm.Run(false);
                     rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_MPokerComm.Document.Pages);
-                    //rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_MSpecDiffComm.Document.Pages);
+                    //rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_MPokerComm.Document.Pages); //test
                 }
             }
             #endregion
