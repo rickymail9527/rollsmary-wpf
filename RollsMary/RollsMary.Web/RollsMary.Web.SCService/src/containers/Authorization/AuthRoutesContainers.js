@@ -56,6 +56,7 @@ class AuthRoutesContainers extends Component {
         case "SET_AG_DOWN_CONDITIONSET":
         case "SET_AG_HOLD_CHIP_TRAN":
         case "SET_AG_CANCEL_HOLD_CHIP_TRAN":
+        case "SET_AG_CREDIT_SET" :
           this.props.history.push(
             "/AUTH_IVR_CAPTCHA" + this.props.location.search
           );

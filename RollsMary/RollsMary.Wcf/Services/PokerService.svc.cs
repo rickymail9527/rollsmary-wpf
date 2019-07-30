@@ -734,5 +734,34 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public ResponseModels.OnlyMsgRp SetPokerSettleItemSet_Special(SetPokerSettleItemSet_SpecialRt pRt) {
+            string _msg = String.Empty;
+            var _rtn = new ResponseModels.OnlyMsgRp();
+            try {
+                PokerInfo _info = new PokerInfo();
+                _info.SetPokerSettleItemSet_Special(pRt, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
+
+        public GetPokerAgentRollDtl_ByAgentCodeInRp GetPokerAgentRollDtl_ByAgentCodeIn(GetPokerAgentRollDtl_ByAgentCodeInRt pRt) {
+            GetPokerAgentRollDtl_ByAgentCodeInRp _rp = new GetPokerAgentRollDtl_ByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wResult = _info.GetPokerAgentRollDtl_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wResult?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
     }
 }

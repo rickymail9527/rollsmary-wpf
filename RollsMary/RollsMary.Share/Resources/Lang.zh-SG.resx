@@ -11699,7 +11699,7 @@
     <value>交易成功</value>
   </data>
   <data name="txtTelbV2" xml:space="preserve">
-    <value>簡易投</value>
+    <value>好運來</value>
   </data>
   <data name="txtTelbWebPassword" xml:space="preserve">
     <value>電投管理網密碼</value>
@@ -14990,7 +14990,7 @@
     <value>轉碼</value>
   </data>
   <data name="typeROLLINGEDITREFNO_Core" xml:space="preserve">
-    <value>聯絡記錄</value>
+    <value>轉碼離場及修改</value>
   </data>
   <data name="typeROLLINGENQUIRY_Core" xml:space="preserve">
     <value>轉碼查詢</value>
@@ -31975,5 +31975,8 @@
   </data>
   <data name="typePOKERCENTREDTL_Core" xml:space="preserve">
     <value>Poker 出碼確認</value>
+  </data>
+  <data name="txtRollingCallRtnSMS" xml:space="preserve">
+    <value>現金退碼</value>
   </data>
 </root>

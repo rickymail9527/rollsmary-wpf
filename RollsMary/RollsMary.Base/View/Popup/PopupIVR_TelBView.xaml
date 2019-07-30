@@ -128,13 +128,13 @@
                             Command="{Binding AppAuthCommand}"
                             Content="{Binding AppAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsAppAuthEnable}" />
+                            Visibility="{Binding IsAppAuthEnable}" />-->
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding Ipad3BOAuthCommand}"
                             Content="{Binding Ipad3BOAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsIpad3BOAuthEnable}" />-->
+                            Visibility="{Binding IsIpad3BOAuthEnable}" />
                         <!--<Button
                             Margin="5,0,0,0"
                             Command="{Binding AppIpad3BOAuthCommand}"
@@ -293,13 +293,13 @@
                             Command="{Binding AppAuthCommand}"
                             Content="{Binding AppAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsAppAuthEnable}" />
+                            Visibility="{Binding IsAppAuthEnable}" />-->
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding Ipad3BOAuthCommand}"
                             Content="{Binding Ipad3BOAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsIpad3BOAuthEnable}" />-->
+                            Visibility="{Binding IsIpad3BOAuthEnable}" />
                         <!--<Button
                             Margin="5,0,0,0"
                             Command="{Binding AppIpad3BOAuthCommand}"

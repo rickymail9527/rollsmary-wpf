@@ -1554,6 +1554,13 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region Poker 簽碼戶口及上線佣金報表
+                case "POKERAGENTANDUPLVLAGENTCOMMAMT":
+                    _rpt = new ExRptPokerAgentAndUpLvlAgentCommAmt(__valCollect);
+                    break;
+                #endregion
+
+
                 #region 
                 case "POKERCOUNTERBAL":
                     _rpt = new ExRptRptPokerCounterBal(__valCollect);

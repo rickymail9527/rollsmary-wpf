@@ -118,7 +118,7 @@ namespace RollsMary.Data.Infos.Report {
                             __CommAmttal = (__CommAmttal + item.CommAmt) ?? 0;
 
                             _ws.Cells["H" + _startRow].Value = (((item.CashRolling ?? 0) / 10000) + ((item.PokerMarker ?? 0) / 10000) - ((item.CommAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
-                            __RealChipAmttal = __RealChipAmttal + ((item.CashRolling ?? 0) / 10000) + ((item.PokerMarker ?? 0) / 10000) - ((item.CommAmt ?? 0) / 10000);
+                            __RealChipAmttal = __RealChipAmttal + ((item.CashRolling ?? 0)) + ((item.PokerMarker ?? 0)) - ((item.CommAmt ?? 0));
                             _startRow++;
                         }
                         //_startRow++;

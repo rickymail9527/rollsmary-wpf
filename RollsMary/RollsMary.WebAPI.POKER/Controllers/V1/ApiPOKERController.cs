@@ -286,14 +286,14 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         }
 
         //3.4 set_process_poker_reserve --apps 排隊
-        [ActionName("set_process_poker_reserve")]
-        [HttpPost]
-        public ResponseBaseModel SetProcessPokerReserve([FromBody] SetProcessPokerReserveRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetProcessPokerReserve(pRt);
+        //[ActionName("set_process_poker_reserve")]
+        //[HttpPost]
+        //public ResponseBaseModel SetProcessPokerReserve([FromBody] SetProcessPokerReserveRt pRt) {
+        //    DataAccessObject _dao = new DataAccessObject();
+        //    var _rp = _dao.SetProcessPokerReserve(pRt);
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         //3.5 get_poker_table_seat_list -- Poker Game 坐位list
         [ActionName("get_poker_table_seat_list")]

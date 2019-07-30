@@ -411,6 +411,15 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private List<Option> _AgentStageOptionLst = new List<Option>();
+        public List<Option> AgentStageOptionLst {
+
+            get { return _AgentStageOptionLst; }
+            set {
+                Set(() => AgentStageOptionLst, ref _AgentStageOptionLst, value);
+            }
+        }
+
         private GetPokerTranAgentLstResult _selectedAgentRollTran;
         public GetPokerTranAgentLstResult selectedAgentRollTran {
             get { return _selectedAgentRollTran; }
@@ -418,12 +427,21 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
                 if (_selectedAgentRollTran != null) {
                     UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
+                    if (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "S") {
+                        AgentStageOptionLst.Clear();
+                        AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                        AgentStageOptionLst.Add(new Option { Key = "S", Title = Lang.txtPokerAgentStage_CLOSED });
+                    } else if (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T") {
+                        AgentStageOptionLst.Clear();
+                        AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                        AgentStageOptionLst.Add(new Option { Key = "T", Title = Lang.txtPokerAgentStage_CLOSED });
+                    }
                     wRecstatus = _selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
                     wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
                     wPendingAmount = _selectedAgentRollTran.PendingAmount;
                     wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
                     pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
-                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
+                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID, "CAPITAL");
                     CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                     LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
                     StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
@@ -437,10 +455,15 @@ namespace RollsMary.Poker.ViewModel {
                     __leaveRemarkChangeList.Clear();
                     //IsPlayerInfoChanged = false;
                     IsEnableSendSMSButton = (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && _selectedAgentRollTran.RecStage == "TERM" && _selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
+
+
+
+
                 } else {
                     wRecstatus = "T";
                     IsEnableSendSMSButton = false;
                 }
+
 
             }
         }
@@ -770,7 +793,7 @@ namespace RollsMary.Poker.ViewModel {
                 bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
                 bRowID = pPokerTranRid,
-                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID ?? 0
+                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID
             };
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
 
@@ -1323,6 +1346,11 @@ namespace RollsMary.Poker.ViewModel {
         private async void LoadData(bool search = false) {
             try {
                 IsBusy = true;
+                if (AgentStageOptionLst != null) {
+                    AgentStageOptionLst.Clear();
+                    AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                    AgentStageOptionLst.Add(new Option { Key = "T", Title = Lang.txtPokerAgentStage_CLOSED });
+                }
 
                 //var _Task_GetPokerInsuranceTran = Task.Run(() => _repository.GetPokerInsuranceTran(new GetPokerInsuranceTranRt { pPokerTranRID = pPokerTranRid }));
                 var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt { pPokerTranRID = pPokerTranRid }));
@@ -1349,6 +1377,7 @@ namespace RollsMary.Poker.ViewModel {
                 UcDateVM_Out.wTime = PokerTranData.EndDT;
                 PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_Task_GetPokerTranAgentLst.Result.wLst);
                 //PokerInsuranceTrantLst = new DataList<GetPokerInsuranceTranResult>(_Task_GetPokerInsuranceTran.Result.wLst.OrderBy(w => w.SeqNo));
+
 
 
 

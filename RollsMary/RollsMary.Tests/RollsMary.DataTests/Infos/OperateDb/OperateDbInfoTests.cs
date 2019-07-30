@@ -23,7 +23,7 @@ namespace RollsMary.Data.Infos.OperateDb.Tests {
 
         [OneTimeSetUp]
         public void Setup() {
-
+            /**** IF test UAT, also need to set config of 'RollsMary.WebAPI.OP' (WS_OP) ****/
             try {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY_OPERATE");

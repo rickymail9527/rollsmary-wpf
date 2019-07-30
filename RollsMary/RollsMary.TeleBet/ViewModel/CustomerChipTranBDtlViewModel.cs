@@ -459,23 +459,21 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void SendCustomerChipTranSMS(long pCustomerChipTranRid) {
-            if (SysInfo.GetLoginInfoSysParam("ON_TELB", "") == "Y") { //2019-07-17 新SCM系統才發
-                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
-                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-                _smsModel.wAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
-                _smsModel.MainCompNo = LoginInfo.wCompNo;
-                _smsModel.ActionType = 'I';
-                _smsModel.RowID = pCustomerChipTranRid;
-                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
-                    _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
-                } else {
-                    _smsModel.SMSType = SMSTemplateType.SMS_CUSTSTORE;
-                }
-
-                smsModelList.Add(_smsModel);
-                BaseSetSMS(smsModelList);
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
+            _smsModel.MainCompNo = LoginInfo.wCompNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.RowID = pCustomerChipTranRid;
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+            } else {
+                _smsModel.SMSType = SMSTemplateType.SMS_CUSTSTORE;
             }
+
+            smsModelList.Add(_smsModel);
+            BaseSetSMS(smsModelList);
         }
 
         private void UcCustomerIDVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

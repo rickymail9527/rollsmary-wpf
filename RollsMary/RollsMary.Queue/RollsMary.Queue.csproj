@@ -233,6 +233,7 @@
     <Compile Include="Model\ApiInternalResult.cs" />
     <Compile Include="Model\Api\RequestModels\FundInBPlayInfoRt.cs" />
     <Compile Include="Model\Api\RequestModels\PokerSyncEventIDRt.cs" />
+    <Compile Include="Model\Api\RequestModels\ResetPasswordRt.cs" />
     <Compile Include="Model\Api\RequestModels\ZoneDayCutOffRt.cs" />
     <Compile Include="Model\Api\ResponseModels\PokerSyncEventIDRp.cs" />
     <Compile Include="Model\Api\ResponseModels\ZoneDayCutOffRp.cs" />
@@ -243,6 +244,7 @@
     <Compile Include="Model\OpsTotalWinLossRollingDateParamModel.cs" />
     <Compile Include="Model\MDAgentFollowUpdModel.cs" />
     <Compile Include="Process\API_SCSMS_Process.cs" />
+    <Compile Include="Process\API_SUNERP_SCMv3_Process.cs" />
     <Compile Include="Process\API_SunFace_Process.cs" />
     <Compile Include="Process\API_SUN_POKER_Process.cs" />
     <Compile Include="Process\API_SUNPBX_Process.cs" />
