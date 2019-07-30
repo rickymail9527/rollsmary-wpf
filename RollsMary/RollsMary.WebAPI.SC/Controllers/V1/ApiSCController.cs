@@ -944,10 +944,14 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                     string _postData = Utils.CreateFormattedPostRequest(_dict);
 
                                     _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
-                                } catch (Exception) {
+                                } catch (Exception ex) {
+
+                                    string notify_errmsg = "";
+                                    int? notify_errCode = 0;
+                                    _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
 
                                 }
-                           
+
                         }
 
                         return _rtn;
