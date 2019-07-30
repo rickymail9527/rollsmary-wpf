@@ -44,6 +44,8 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
                 SimpleIoc.Default.Register<PokerSettleItemSetLstViewModel>();
                 SimpleIoc.Default.Register<PokerSettleItemSetDtlViewModel>();
+                SimpleIoc.Default.Register<PokerLstV2ViewModel>();
+                SimpleIoc.Default.Register<PokerDtlV2ViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 //  SimpleIoc.Default.Register<Service.IVIPRepository, Service.VIPRepository>();
@@ -71,6 +73,8 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
                 SimpleIoc.Default.Register<PokerSettleItemSetLstViewModel>();
                 SimpleIoc.Default.Register<PokerSettleItemSetDtlViewModel>();
+                SimpleIoc.Default.Register<PokerLstV2ViewModel>();
+                SimpleIoc.Default.Register<PokerDtlV2ViewModel>();
             }
 
         }
@@ -247,6 +251,21 @@ namespace RollsMary.Poker.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+
+        public static PokerLstV2ViewModel PokerLstV2(string pKey) {
+            string _key = Func.Get_RealKey<PokerLstV2ViewModel>(pKey);
+            PokerLstV2ViewModel _vm = ServiceLocator.Current.GetInstance<PokerLstV2ViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PokerDtlV2ViewModel PokerDtlV2(string pKey) {
+            string _key = Func.Get_RealKey<PokerDtlV2ViewModel>(pKey);
+            PokerDtlV2ViewModel _vm = ServiceLocator.Current.GetInstance<PokerDtlV2ViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -274,9 +293,8 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
             SimpleIoc.Default.Unregister<PokerSettleItemSetLstViewModel>();
             SimpleIoc.Default.Unregister<PokerSettleItemSetDtlViewModel>();
+            SimpleIoc.Default.Unregister<PokerLstV2ViewModel>();
+            SimpleIoc.Default.Unregister<PokerDtlV2ViewModel>();
         }
-
-
-
     }
 }

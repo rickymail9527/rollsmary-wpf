@@ -918,6 +918,36 @@ namespace RollsMary.Data.Infos.Poker {
             return _rtnList;
         }
 
+        public void SetPokerSettleItemSet_Special(SetPokerSettleItemSet_SpecialRt pRt, ref string pMsg) {
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetPokerSettleItemSet_Special(pRt.pLocationGrp, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pUpdBy, pRt.pUpdDt);
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerSettleItemSet_Special", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPokerAgentRollDtl_ByAgentCodeInResult> GetPokerAgentRollDtl_ByAgentCodeIn(GetPokerAgentRollDtl_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetPokerAgentRollDtl_ByAgentCodeInResult> _rtnList = new List<GetPokerAgentRollDtl_ByAgentCodeInResult>();
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerAgentRollDtl_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerAgentRollDtl_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public List<GetPokerAgentRollManagementLstResult> GetPokerAgentRollManagementLst(GetPokerAgentRollManagementLstRt pRt, ref string pMsg) {
             List<GetPokerAgentRollManagementLstResult> _rtnList = new List<GetPokerAgentRollManagementLstResult>();
             try {

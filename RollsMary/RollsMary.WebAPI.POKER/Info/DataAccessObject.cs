@@ -316,7 +316,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 Location = item.Location,
                                 CurrCode = item.CurrCode,
                                 PokerDate = item.PokerDate,
-                                StartDT = item.StartDT,
+                                StartDT = item.GameType == "open_area" ? item.PokerDate : item.StartDT,
                                 EndDT = item.EndDT ?? DateTime.MaxValue,
                                 BigBlind = item.BigBlind,
                                 SmallBlind = item.SmallBlind,
@@ -411,7 +411,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 // decimal TableChipAmt = ChipAmt - LeaveAmt;
                                 //  decimal WinLoss = LeaveAmt - ChipAmt;
                                 string __convertRecStage = string.Empty;
-                                if (item.PokerTranAgentRollStatus.ToString() == "A" && item.RecStage == "ACTIVE") {
+                                if (item.PokerTranAgentRollStatus.ToString() == "A") {
                                     __convertRecStage = "ACTIVE";
                                 } else if ((item.PokerTranAgentRollStatus == null || item.PokerTranAgentRollStatus.ToString() == "T") && item.RecStage == "ACTIVE") {
                                     __convertRecStage = "PENDING";

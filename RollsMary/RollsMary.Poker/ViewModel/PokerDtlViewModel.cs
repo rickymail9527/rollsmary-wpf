@@ -441,7 +441,7 @@ namespace RollsMary.Poker.ViewModel {
                     wPendingAmount = _selectedAgentRollTran.PendingAmount;
                     wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
                     pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
-                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
+                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID, "CAPITAL");
                     CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                     LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
                     StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
@@ -793,7 +793,7 @@ namespace RollsMary.Poker.ViewModel {
                 bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
                 bRowID = pPokerTranRid,
-                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID ?? 0
+                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID
             };
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
 

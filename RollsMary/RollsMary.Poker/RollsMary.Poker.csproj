@@ -145,6 +145,8 @@
     </Compile>
     <Compile Include="Service\IPokerRepository.cs" />
     <Compile Include="Service\PokerRepository.cs" />
+    <Compile Include="ViewModel\PokerDtlV2ViewModel.cs" />
+    <Compile Include="ViewModel\PokerLstV2ViewModel.cs" />
     <Compile Include="ViewModel\PokerAgentRollManagementViewModel.cs" />
     <Compile Include="ViewModel\PokerQueueLstManagementViewModel.cs" />
     <Compile Include="ViewModel\PokerAgentRollLstViewModel .cs" />
@@ -168,6 +170,12 @@
     <Compile Include="ViewModel\PokerSettleItemSetDtlViewModel.cs" />
     <Compile Include="ViewModel\PokerSettleItemSetLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\PokerDtlV2View.xaml.cs">
+      <DependentUpon>PokerDtlV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerLstV2View.xaml.cs">
+      <DependentUpon>PokerLstV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\PokerAgentRollLstView.xaml.cs">
       <DependentUpon>PokerAgentRollLstView.xaml</DependentUpon>
     </Compile>
@@ -448,6 +456,14 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\PokerDtlV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerLstV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\PokerAgentRollLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
