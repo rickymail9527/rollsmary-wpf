@@ -2020,6 +2020,7 @@
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSendSMSResultRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSetRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />

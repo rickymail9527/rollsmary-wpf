@@ -1,0 +1,77 @@
+﻿<local:BaseCore
+    x:Class="CRM.Other.View.AdviceFollowDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <local:BaseCore.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </ResourceDictionary>
+    </local:BaseCore.Resources>
+
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <DockPanel Margin="10">
+                <TextBlock
+                    DockPanel.Dock="Top"
+                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Text="{x:Static lang:Lang.typeADVICEFOLLOWDTL_Core}" />
+                <StackPanel
+                    Margin="0,5,0,0"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTranDt}" />
+                    <uc:UcDateView DataContext="{Binding UcDateTranDateTime, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,5,0,0"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wFollowBy}" />
+                    <uc:UcUserView DataContext="{Binding FollowUserVM}" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,5,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="False"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wFollowDeptCd}" />
+                    <ComboBox
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding DeptLst, Mode=OneWay}"
+                        SelectedValue="{Binding AdviceFollowResult.wFollowDeptCd, Mode=TwoWay}"
+                        SelectedValuePath="Key" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,5,0,0"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtFollowList}" /><Run Text="{x:Static lang:Lang.txtRemark}" />
+                    </TextBlock>
+                    <TextBox
+                        AcceptsReturn="True"
+                        Style="{StaticResource TextBoxMultiple}"
+                        Text="{Binding AdviceFollowResult.wContent, Mode=TwoWay}"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Visible" />
+                </StackPanel>
+                <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
+                    <ComboBox
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding StatusLst, Mode=OneWay}"
+                        SelectedValue="{Binding AdviceFollowResult.wStatus, Mode=TwoWay}"
+                        SelectedValuePath="Key" />
+                </StackPanel>
+            </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>

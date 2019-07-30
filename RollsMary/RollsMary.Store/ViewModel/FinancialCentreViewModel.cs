@@ -6808,7 +6808,6 @@ namespace RollsMary.Store.ViewModel {
         private void SetProcessTelebetWalletTranComplete(string pTelebetWalletUUID) {
             ////要更新SUNERP.dbo.TelebetWalletTran
             SendTelbetWalletSMS(UcAgentVM.wAgentCodeIn, pTelebetWalletUUID);
-
         }
 
         /// <summary>

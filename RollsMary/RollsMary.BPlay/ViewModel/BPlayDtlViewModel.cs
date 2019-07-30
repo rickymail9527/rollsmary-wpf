@@ -853,7 +853,7 @@ namespace RollsMary.BPlay.ViewModel {
                     List<CurrencyModel> _tmpCompCurrCodeSource = this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
 
                     List<CurrencyModel> _tmpResult = new List<CurrencyModel>();
-                                        
+
                     _tmpResult.Add(new CurrencyModel() { wCurrCode = "", wCName = "", wEName = "" });
 
                     if (SysInfo.RollCombo != null) {
@@ -1231,6 +1231,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                 }
             }
+            BPlayTranRatioData = BaseIsTelB ? new DataList<GetBPlayTranAgentResult>(BPlayTranRatioData.Where(a => a.wParticipantType != "Operate").ToList()) : BPlayTranRatioData;
 
             _afterload_Ratio = true;
         }

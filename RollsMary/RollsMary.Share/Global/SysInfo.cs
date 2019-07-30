@@ -873,6 +873,9 @@ namespace RollsMary.Share.Global {
 
         public static string PopupDtlTitle { get; set; }
 
+        public static bool IsTelB { get { return (SysInfo.mSysTable.Where(x => x.wItemCode == "ON_TELB" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N") == "Y"; } }
+        
+
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 
         //public static List<RollsMary.Share.Models.GlDeptModel> GlDept {

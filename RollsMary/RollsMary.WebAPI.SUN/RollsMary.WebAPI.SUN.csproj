@@ -202,6 +202,7 @@
     <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
     <Compile Include="Controllers\V2\ApiSUNMDController.cs" />
     <Compile Include="Controllers\V2\ApiSUNV2Controller.cs" />
+    <Compile Include="Controllers\V3\ApiSUNMDController.cs" />
     <Compile Include="DataContext\SUN.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -249,6 +250,7 @@
     <Compile Include="Models\ApiSUNCRM\SUNCRMApiBase.cs" />
     <Compile Include="Models\ApiSUNMDKPI.cs" />
     <Compile Include="Models\ApiSUNMDV2.cs" />
+    <Compile Include="Models\ApiSUNMDV3.cs" />
     <Compile Include="Models\ApiSUNTrip\GetHotelRoomPriceLst.cs" />
     <Compile Include="Models\ApiSUNTrip\SearchAvailableHotelRoom.cs" />
     <Compile Include="Models\ApiSUNTrip\SetBookingHotel.cs" />

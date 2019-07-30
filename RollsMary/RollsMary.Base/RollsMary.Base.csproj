@@ -576,6 +576,9 @@
     <Compile Include="View\Popup\PopupIVRStatusView.xaml.cs">
       <DependentUpon>PopupIVRStatusView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupIVR_TelBView.xaml.cs">
+      <DependentUpon>PopupIVR_TelBView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupIVRViewV2.xaml.cs">
       <DependentUpon>PopupIVRViewV2.xaml</DependentUpon>
     </Compile>
@@ -678,6 +681,10 @@
     <Compile Include="View\UserControls\Chart\UcMDChartTopInfoView.xaml.cs">
       <DependentUpon>UcMDChartTopInfoView.xaml</DependentUpon>
     </Compile>
+    <Page Include="Skins\Agent\CreditSummaryTemplatesTelB.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -697,6 +704,10 @@
     <Page Include="View\Popup\PopupIVRDirectCallView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupIVR_TelBView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopUpMDCustomerTargetView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1061,6 +1072,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcTelInputListView.xaml.cs">
       <DependentUpon>UcTelInputListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcTelViewV2.xaml.cs">
+      <DependentUpon>UcTelViewV2.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcTelView.xaml.cs">
       <DependentUpon>UcTelView.xaml</DependentUpon>
@@ -1777,6 +1791,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\UcTelInputListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcTelViewV2.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

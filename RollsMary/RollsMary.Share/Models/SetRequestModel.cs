@@ -255,6 +255,7 @@ namespace RollsMary.Share.Models {
         public string pIdCardPhoto { get; set; }
         public char pSex { get; set; }
         public string pLang { get; set; }
+        public DateTime? pIdExpireDate { get; set; }
         //  public string pLst { get; set; }
         public List<SUNTrip_GetAuthPermissionDataModel> Lst { get; set; }
     }

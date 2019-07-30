@@ -1969,6 +1969,9 @@ namespace RollsMary.Queue {
             if (pData.wApiName.Contains(ENUM_API_NAME.SUNERP_API_FundInBPlayInfo.ToString())) {
                 pIsFind = true;
                 ProcssFundInBPlayInfo(pData);
+            } else if (pData.wApiName.Contains(ENUM_API_NAME.SUNERP_API_SCMv3_ResetPassword.ToString())) {
+                pIsFind = true;
+                ProcessApiSUNERPSCMv3ResetPassword(pData);
             }
         }
 

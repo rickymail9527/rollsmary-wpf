@@ -408,8 +408,8 @@
         public const string PITTRAN_CHECKIN = "PITTRAN_CHECKIN";
         public const string PITTRAN_TRIP = "PITTRAN_TRIP";
         public const string TABLEROLL = "TABLEROLL";
-        public const string POKER_CHECKIN = "txtPokerCheckIn";
-        public const string POKER_CHECKOUT = "txtPokerCheckOut";
+        public const string POKER_CHECKIN = "POKER_CHECKIN";
+        public const string POKER_CHECKOUT = "POKER_CHECKOUT";
 
         //OP#30626 卡消費管理增加發送信息功能
         public const string SMS_EXPENSE = "SMS_EXPENSE";

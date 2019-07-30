@@ -916,22 +916,38 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
-                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null) {
-                            string _url = _rp.wNotifyUrl;
+                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null 
+                            && new int[] { 999
+                            ,9999 
+                            ,10016004
+                            ,10016005
+                            ,10016006
+                            ,10019001
+                            ,10019002
+                            ,10019003
+                            ,10019004
+                            }.Contains(__errNo ?? 0)) {
 
-                            Dictionary<string, string> _dict = new Dictionary<string, string>();
+                                try {
+                                    string _url = _rp.wNotifyUrl;
 
-                            _dict.Add("wMachineName", _rtn.wMachineName);
-                            _dict.Add("wMsg", _rtn.wMsg);
-                            _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
-                            _dict.Add("wRequestID", _rp.wRequestID.ToString());
-                            _dict.Add("wStatus", _rtn.wStatus);
-                            _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                            _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
-                            string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
-                            string _postData = Utils.CreateFormattedPostRequest(_dict);
+                                    Dictionary<string, string> _dict = new Dictionary<string, string>();
 
-                            _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                                    _dict.Add("wMachineName", _rtn.wMachineName);
+                                    _dict.Add("wMsg", _rtn.wMsg);
+                                    _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
+                                    _dict.Add("wRequestID", _rp.wRequestID.ToString());
+                                    _dict.Add("wStatus", _rtn.wStatus);
+                                    _dict.Add("wStatusMsg", _rtn.wStatusMsg);
+                                    _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
+                                    string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                                    string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                                    _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                                } catch (Exception) {
+
+                                }
+                           
                         }
 
                         return _rtn;
@@ -1331,7 +1347,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
                                                 wUpdBy = 1000000000,
-                                                wSync_IMMEDIATE = "Y"
+                                                wSync_IMMEDIATE = "Y",
+                                                wIDExpireDate = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -1401,8 +1418,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     wDocExt = "jpg",
                                                     wDocName = "IDPhoto",
                                                     wUpdBy = 1000000000,
-                                                    wSysRemark = "",
-                                                    wSizeType = 'O'
+                                                    wSysRemark = ""
 
                                                 });
                                                 SetDocumentRt rt = new SetDocumentRt() {
@@ -2304,7 +2320,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wAgentType = _saad.pAgentType,
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
-                                                wUpdBy = 1000000000
+                                                wUpdBy = 1000000000,
+                                                wIDExpireDate = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -2384,8 +2401,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     wDocExt = "jpg",
                                                     wDocName = "IDPhoto",
                                                     wUpdBy = 1000000000,
-                                                    wSysRemark = "",
-                                                    wSizeType = 'O'
+                                                    wSysRemark = ""
 
                                                 });
                                                 SetDocumentRt rt = new SetDocumentRt() {

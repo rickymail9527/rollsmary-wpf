@@ -1142,7 +1142,7 @@ namespace RollsMary.Core.ViewModel {
 
 
         private string __appTitle = ConstantString.APP_TITLE + " " + SysInfo.SysVer + " (" + SysInfo.STR_ENDPOINT + ")"
-            + (!string.IsNullOrEmpty(LoginInfo.TelExt) ? (" " + Lang.global_txtTelExtIn + ": " + LoginInfo.TelExt) : "") + (LoginInfo.wExt > 0 ? (" " + Lang.global_txtTelExtOut + ": " + LoginInfo.wExt) : "")
+            + (!string.IsNullOrEmpty(LoginInfo.TelExt) ? (" " + Lang.global_txtTelExtIn + ": " + LoginInfo.TelExt) : "") + (!string.IsNullOrEmpty(LoginInfo.wExt) ? (" " + Lang.global_txtTelExtOut + ": " + LoginInfo.wExt) : "")
             + (!string.IsNullOrEmpty(LoginInfo.wDevice) ? (" " + Lang.txtDeviceID + ": " + LoginInfo.wDevice) : "");
 
         public string AppTitle {
