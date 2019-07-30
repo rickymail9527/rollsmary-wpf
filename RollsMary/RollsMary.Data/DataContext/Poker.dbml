@@ -995,29 +995,22 @@
       <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptPokerSettleComm" Method="GetRptPokerSettleComm">
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+  <Function Name="spq.GetPokerAgentRollDtl_ByAgentCodeIn" Method="GetPokerAgentRollDtl_ByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime" />
-    <ElementType Name="GetRptPokerSettleCommResult">
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="Agent_CName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="UpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="UpLvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpLvlAgent_CName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="UpLvlAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="TotalCashAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TotalIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TotalCashCommAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TotalIOUCommAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="CashCommRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="IOUCommRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+    <ElementType Name="GetPokerAgentRollDtl_ByAgentCodeInResult">
+      <Column Name="PokerCentreRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(29,4)" CanBeNull="true" />
+      <Column Name="ChipAmt" Type="System.Decimal" DbType="Decimal(29,4)" CanBeNull="true" />
+      <Column Name="CommAmt" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
+      <Column Name="RollDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="ChipBAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="IOUAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CashAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="NoCommAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="ChipBAmtCommRate" Type="System.Decimal" DbType="Decimal(38,6) NOT NULL" CanBeNull="false" />
+      <Column Name="IOUAmtCommRate" Type="System.Decimal" DbType="Decimal(38,6) NOT NULL" CanBeNull="false" />
+      <Column Name="CashAmtCommRate" Type="System.Decimal" DbType="Decimal(38,6) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

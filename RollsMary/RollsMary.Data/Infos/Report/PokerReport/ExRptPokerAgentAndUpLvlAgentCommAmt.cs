@@ -7,7 +7,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Drawing;
 using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
@@ -24,17 +23,11 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
             try {
-
-                Color _WinLossAmtColor = Color.FromArgb(255, 0, 0);
-                Color _backgroundColor = Color.FromArgb(255, 255, 255);
-                Color _borderColor = Color.FromArgb(91, 155, 213);
-
                 List<GetRptPokerSettleCommResult> GetRptPokerSettleCommLst = new List<GetRptPokerSettleCommResult>();
                 if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
                 if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
                 pShowSubLevel = __valCollect["pShowSubLevel"];
                 pYearMth = __valCollect["pYearMth"].ToString();
-                pYearMth = "201410";
                 if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
 
 
@@ -72,9 +65,10 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = Agentinfo.wAgentCode_Display;
                 }
                 _startRow++;
-                _ws.Cells["A" + _startRow].Value = Lang.txtFr + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)) + " " + Lang.txtTo + " " + ((pTDate == null) ? "" : pTDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY));
-                _ws.Cells["B" + _startRow].Value = Lang.global_txtYearMth + ": " + pYearMth;
+                _ws.Cells["A" + _startRow].Value = Lang.txtDateTitle + ": " + Lang.txtFr + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)) + " " + Lang.txtTo + " " + ((pTDate == null) ? "" : pTDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY));
+                _ws.Cells["C" + _startRow].Value = Lang.global_txtYearMth + ": " + pYearMth;
                 _startRow++;//line 6
+
                 _startRow++;
 
 

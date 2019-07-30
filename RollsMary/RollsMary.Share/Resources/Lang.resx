@@ -32000,7 +32000,7 @@
   <data name="typePOKERDTLV2_Core" xml:space="preserve">
     <value>Poker 場面管理V2</value>
   </data>
-  <data name="typePOKERAGENTANDUPLVLAGENTCOMMAMT_Core" xml:space="preserve">
+  <data name="typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report" xml:space="preserve">
     <value>簽碼戶口及上線佣金報表</value>
   </data>
 </root>

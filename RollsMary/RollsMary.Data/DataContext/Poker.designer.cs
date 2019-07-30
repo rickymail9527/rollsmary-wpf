@@ -399,11 +399,11 @@ namespace RollsMary.Data.DataContext
 			return ((ISingleResult<GetPokerTranAgentLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPokerSettleComm")]
-		public ISingleResult<GetRptPokerSettleCommResult> GetRptPokerSettleComm([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pToDate)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerAgentRollDtl_ByAgentCodeIn")]
+		public ISingleResult<GetPokerAgentRollDtl_ByAgentCodeInResult> GetPokerAgentRollDtl_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pAgentCodeIn, pShowSubLevel, pFromDate, pToDate);
-			return ((ISingleResult<GetRptPokerSettleCommResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetPokerAgentRollDtl_ByAgentCodeInResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -11841,297 +11841,243 @@ namespace RollsMary.Data.DataContext
 		}
 	}
 	
-	public partial class GetRptPokerSettleCommResult
+	public partial class GetPokerAgentRollDtl_ByAgentCodeInResult
 	{
 		
-		private System.Nullable<int> _CompNo;
+		private long _PokerCentreRID;
 		
-		private System.Nullable<System.DateTime> _CreatedDate;
+		private System.Nullable<decimal> _Amount;
 		
-		private string _AgentCodeIn;
+		private System.Nullable<decimal> _ChipAmt;
 		
-		private string _AgentCode_Display;
+		private System.Nullable<decimal> _CommAmt;
 		
-		private string _Agent_CName;
+		private System.Nullable<System.DateTime> _RollDT;
 		
-		private System.Nullable<int> _AgentLevel;
+		private string _CurrCode;
 		
-		private string _UpLvlAgentCodeIn;
+		private decimal _ChipBAmt;
 		
-		private string _UpLvlAgentCode_Display;
+		private decimal _IOUAmt;
 		
-		private string _UpLvlAgent_CName;
+		private decimal _CashAmt;
 		
-		private System.Nullable<int> _UpLvlAgentLevel;
+		private decimal _NoCommAmt;
 		
-		private System.Nullable<decimal> _TotalCashAmt;
+		private decimal _ChipBAmtCommRate;
 		
-		private System.Nullable<decimal> _TotalIOUAmt;
+		private decimal _IOUAmtCommRate;
 		
-		private System.Nullable<decimal> _TotalCashCommAmt;
+		private decimal _CashAmtCommRate;
 		
-		private System.Nullable<decimal> _TotalIOUCommAmt;
-		
-		private System.Nullable<decimal> _CashCommRate;
-		
-		private System.Nullable<decimal> _IOUCommRate;
-		
-		public GetRptPokerSettleCommResult()
+		public GetPokerAgentRollDtl_ByAgentCodeInResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int")]
-		public System.Nullable<int> CompNo
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerCentreRID", DbType="BigInt NOT NULL")]
+		public long PokerCentreRID
 		{
 			get
 			{
-				return this._CompNo;
+				return this._PokerCentreRID;
 			}
 			set
 			{
-				if ((this._CompNo != value))
+				if ((this._PokerCentreRID != value))
 				{
-					this._CompNo = value;
+					this._PokerCentreRID = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedDate", DbType="Date")]
-		public System.Nullable<System.DateTime> CreatedDate
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(29,4)")]
+		public System.Nullable<decimal> Amount
 		{
 			get
 			{
-				return this._CreatedDate;
+				return this._Amount;
 			}
 			set
 			{
-				if ((this._CreatedDate != value))
+				if ((this._Amount != value))
 				{
-					this._CreatedDate = value;
+					this._Amount = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipAmt", DbType="Decimal(29,4)")]
+		public System.Nullable<decimal> ChipAmt
 		{
 			get
 			{
-				return this._AgentCodeIn;
+				return this._ChipAmt;
 			}
 			set
 			{
-				if ((this._AgentCodeIn != value))
+				if ((this._ChipAmt != value))
 				{
-					this._AgentCodeIn = value;
+					this._ChipAmt = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
-		public string AgentCode_Display
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommAmt", DbType="Decimal(19,4)")]
+		public System.Nullable<decimal> CommAmt
 		{
 			get
 			{
-				return this._AgentCode_Display;
+				return this._CommAmt;
 			}
 			set
 			{
-				if ((this._AgentCode_Display != value))
+				if ((this._CommAmt != value))
 				{
-					this._AgentCode_Display = value;
+					this._CommAmt = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Agent_CName", DbType="NVarChar(50)")]
-		public string Agent_CName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> RollDT
 		{
 			get
 			{
-				return this._Agent_CName;
+				return this._RollDT;
 			}
 			set
 			{
-				if ((this._Agent_CName != value))
+				if ((this._RollDT != value))
 				{
-					this._Agent_CName = value;
+					this._RollDT = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentLevel", DbType="Int")]
-		public System.Nullable<int> AgentLevel
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string CurrCode
 		{
 			get
 			{
-				return this._AgentLevel;
+				return this._CurrCode;
 			}
 			set
 			{
-				if ((this._AgentLevel != value))
+				if ((this._CurrCode != value))
 				{
-					this._AgentLevel = value;
+					this._CurrCode = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlAgentCodeIn", DbType="VarChar(14)")]
-		public string UpLvlAgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal ChipBAmt
 		{
 			get
 			{
-				return this._UpLvlAgentCodeIn;
+				return this._ChipBAmt;
 			}
 			set
 			{
-				if ((this._UpLvlAgentCodeIn != value))
+				if ((this._ChipBAmt != value))
 				{
-					this._UpLvlAgentCodeIn = value;
+					this._ChipBAmt = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlAgentCode_Display", DbType="NVarChar(30)")]
-		public string UpLvlAgentCode_Display
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal IOUAmt
 		{
 			get
 			{
-				return this._UpLvlAgentCode_Display;
+				return this._IOUAmt;
 			}
 			set
 			{
-				if ((this._UpLvlAgentCode_Display != value))
+				if ((this._IOUAmt != value))
 				{
-					this._UpLvlAgentCode_Display = value;
+					this._IOUAmt = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlAgent_CName", DbType="NVarChar(50)")]
-		public string UpLvlAgent_CName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal CashAmt
 		{
 			get
 			{
-				return this._UpLvlAgent_CName;
+				return this._CashAmt;
 			}
 			set
 			{
-				if ((this._UpLvlAgent_CName != value))
+				if ((this._CashAmt != value))
 				{
-					this._UpLvlAgent_CName = value;
+					this._CashAmt = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpLvlAgentLevel", DbType="Int")]
-		public System.Nullable<int> UpLvlAgentLevel
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoCommAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal NoCommAmt
 		{
 			get
 			{
-				return this._UpLvlAgentLevel;
+				return this._NoCommAmt;
 			}
 			set
 			{
-				if ((this._UpLvlAgentLevel != value))
+				if ((this._NoCommAmt != value))
 				{
-					this._UpLvlAgentLevel = value;
+					this._NoCommAmt = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalCashAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TotalCashAmt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal ChipBAmtCommRate
 		{
 			get
 			{
-				return this._TotalCashAmt;
+				return this._ChipBAmtCommRate;
 			}
 			set
 			{
-				if ((this._TotalCashAmt != value))
+				if ((this._ChipBAmtCommRate != value))
 				{
-					this._TotalCashAmt = value;
+					this._ChipBAmtCommRate = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalIOUAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TotalIOUAmt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal IOUAmtCommRate
 		{
 			get
 			{
-				return this._TotalIOUAmt;
+				return this._IOUAmtCommRate;
 			}
 			set
 			{
-				if ((this._TotalIOUAmt != value))
+				if ((this._IOUAmtCommRate != value))
 				{
-					this._TotalIOUAmt = value;
+					this._IOUAmtCommRate = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalCashCommAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TotalCashCommAmt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal CashAmtCommRate
 		{
 			get
 			{
-				return this._TotalCashCommAmt;
+				return this._CashAmtCommRate;
 			}
 			set
 			{
-				if ((this._TotalCashCommAmt != value))
+				if ((this._CashAmtCommRate != value))
 				{
-					this._TotalCashCommAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalIOUCommAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TotalIOUCommAmt
-		{
-			get
-			{
-				return this._TotalIOUCommAmt;
-			}
-			set
-			{
-				if ((this._TotalIOUCommAmt != value))
-				{
-					this._TotalIOUCommAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashCommRate", DbType="Decimal(12,6)")]
-		public System.Nullable<decimal> CashCommRate
-		{
-			get
-			{
-				return this._CashCommRate;
-			}
-			set
-			{
-				if ((this._CashCommRate != value))
-				{
-					this._CashCommRate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUCommRate", DbType="Decimal(12,6)")]
-		public System.Nullable<decimal> IOUCommRate
-		{
-			get
-			{
-				return this._IOUCommRate;
-			}
-			set
-			{
-				if ((this._IOUCommRate != value))
-				{
-					this._IOUCommRate = value;
+					this._CashAmtCommRate = value;
 				}
 			}
 		}

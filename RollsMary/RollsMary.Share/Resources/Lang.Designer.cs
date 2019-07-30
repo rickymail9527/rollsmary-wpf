@@ -72611,9 +72611,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 簽碼戶口及上線佣金報表.
         /// </summary>
-        public static string typePOKERAGENTANDUPLVLAGENTCOMMAMT_Core {
+        public static string typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report {
             get {
-                return ResourceManager.GetString("typePOKERAGENTANDUPLVLAGENTCOMMAMT_Core", resourceCulture);
+                return ResourceManager.GetString("typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report", resourceCulture);
             }
         }
         
