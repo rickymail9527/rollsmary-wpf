@@ -119,7 +119,7 @@ namespace RollsMary.Enquiry.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel
                     });
                     //搜索類型
-                    List<Option> options1 = SMSTypeLst.Options;
+                    List<Option> options1 = BaseIsTelB ? SMSTypeLst.TelBOptions : SMSTypeLst.Options;
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList1,
                         pVisibility = true,

@@ -42,6 +42,8 @@ namespace RollsMary.Base.ViewModel {
         public bool __PageIsV2 = false;
         private List<GetAgentLock_ByRowIDResult> __AgentLockData;
 
+        public bool BaseIsTelB { get { return SysInfo.IsTelB; } } 
+
         public bool __storeOut_Limit_Check = false; //Checking for Store Out Limit - false popup auth | true Pass
 
         private string[] _NicknameViolateLst = { "小姐", "少姐", "先生" };
@@ -662,7 +664,7 @@ namespace RollsMary.Base.ViewModel {
 
                             if (__AgentLockData != null) {
                                 __AgentLockData.FirstOrDefault().wHasIVR = true;
-                                __AgentLockData.FirstOrDefault().wExt = LoginInfo.wExt;
+                                __AgentLockData.FirstOrDefault().wExt = string.IsNullOrEmpty(LoginInfo.wExt) ? 0 : int.Parse(LoginInfo.wExt);
                                 __AgentLockData.FirstOrDefault().wIVRInputPwd = SysInfo.IVR.wIVRpw;
                                 __AgentLockData.FirstOrDefault().wIVRAgentCodeIn = SysInfo.IVR.wCheckAgentCodeIn;
 
@@ -688,6 +690,56 @@ namespace RollsMary.Base.ViewModel {
 
                         } else {
                             Get_RtnActionCode(pCheckType);
+                            if (SysInfo.IsTelB) {
+                                CreatePopup(typeof(View.Popup.PopupIVR_TelBView), "CheckIVR", new ActionByModel() {
+                                    FunctionCd = pFunctionCd,
+                                    ActionType = pActionType,
+                                    Command = pCommand,
+                                    RtnSpecial = pCommand == CommandLst.SpecialCommand,
+                                    IVRType = IVRType.CHECKING_PWD,
+                                    pAgentCodeIn = __PageAgentCodeIn,
+                                    pCheckAuth = pIVRAuth,
+                                    CheckType = pCheckType,
+                                    pToken = __wToken,
+                                    pIsAsync = IsAsync,
+                                    pByPassUserRid = UpdateUserRid,
+                                    pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+                                });
+                            } else {
+                                CreatePopup(typeof(View.Popup.PopupIVRView), "CheckIVR", new ActionByModel() {
+                                    FunctionCd = pFunctionCd,
+                                    ActionType = pActionType,
+                                    Command = pCommand,
+                                    RtnSpecial = pCommand == CommandLst.SpecialCommand,
+                                    IVRType = IVRType.CHECKING_PWD,
+                                    pAgentCodeIn = __PageAgentCodeIn,
+                                    pCheckAuth = pIVRAuth,
+                                    CheckType = pCheckType,
+                                    pToken = __wToken,
+                                    pIsAsync = IsAsync,
+                                    pByPassUserRid = UpdateUserRid,
+                                    pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+                                });
+                            }
+                        }
+                    } else {
+                        Get_RtnActionCode(pCheckType);
+                        if (SysInfo.IsTelB) {
+                            CreatePopup(typeof(View.Popup.PopupIVR_TelBView), "CheckIVR", new ActionByModel() {
+                                FunctionCd = pFunctionCd,
+                                ActionType = pActionType,
+                                Command = pCommand,
+                                RtnSpecial = pCommand == CommandLst.SpecialCommand,
+                                IVRType = IVRType.CHECKING_PWD,
+                                pAgentCodeIn = __PageAgentCodeIn,
+                                pCheckAuth = pIVRAuth,
+                                CheckType = pCheckType,
+                                pToken = __wToken,
+                                pIsAsync = IsAsync,
+                                pByPassUserRid = UpdateUserRid,
+                                pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+                            });
+                        } else {
                             CreatePopup(typeof(View.Popup.PopupIVRView), "CheckIVR", new ActionByModel() {
                                 FunctionCd = pFunctionCd,
                                 ActionType = pActionType,
@@ -703,22 +755,6 @@ namespace RollsMary.Base.ViewModel {
                                 pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
                             });
                         }
-                    } else {
-                        Get_RtnActionCode(pCheckType);
-                        CreatePopup(typeof(View.Popup.PopupIVRView), "CheckIVR", new ActionByModel() {
-                            FunctionCd = pFunctionCd,
-                            ActionType = pActionType,
-                            Command = pCommand,
-                            RtnSpecial = pCommand == CommandLst.SpecialCommand,
-                            IVRType = IVRType.CHECKING_PWD,
-                            pAgentCodeIn = __PageAgentCodeIn,
-                            pCheckAuth = pIVRAuth,
-                            CheckType = pCheckType,
-                            pToken = __wToken,
-                            pIsAsync = IsAsync,
-                            pByPassUserRid = UpdateUserRid,
-                            pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
-                        });
                     }
 
                     break;
@@ -824,7 +860,7 @@ namespace RollsMary.Base.ViewModel {
 
                         if (__AgentLockData != null) {
                             __AgentLockData.FirstOrDefault().wHasIVR = true;
-                            __AgentLockData.FirstOrDefault().wExt = LoginInfo.wExt;
+                            __AgentLockData.FirstOrDefault().wExt = string.IsNullOrEmpty(LoginInfo.wExt) ? 0 : int.Parse(LoginInfo.wExt);
                         }
 
                         //once time listen, so Unregister when call
@@ -1213,7 +1249,7 @@ namespace RollsMary.Base.ViewModel {
                             wAgentCodeIn = __PageAgentCodeIn,
                             wActionCode = pFunctionCd + "_" + pActionType,
                             wToken = __wToken,
-                            wExt = LoginInfo.wExt,
+                            wExt = string.IsNullOrEmpty(LoginInfo.wExt) ? 0 : int.Parse(LoginInfo.wExt),
                             wFailCnt = 0,
                             wStatus = 'O',
                             wReqLock = true,

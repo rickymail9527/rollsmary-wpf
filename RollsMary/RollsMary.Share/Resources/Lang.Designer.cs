@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -1632,6 +1632,15 @@ namespace RollsMary.Share.Resources {
         public static string btnCancelLivePassword {
             get {
                 return ResourceManager.GetString("btnCancelLivePassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉用電話認証.
+        /// </summary>
+        public static string btnCancelLivePassword_Telb {
+            get {
+                return ResourceManager.GetString("btnCancelLivePassword_Telb", resourceCulture);
             }
         }
         
@@ -14709,6 +14718,15 @@ namespace RollsMary.Share.Resources {
         public static string poker_msgCommRateCanNotMoreThanLv3 {
             get {
                 return ResourceManager.GetString("poker_msgCommRateCanNotMoreThanLv3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 佣金總和必須等於{0}%.
+        /// </summary>
+        public static string poker_msgCommRateMustEqualTo {
+            get {
+                return ResourceManager.GetString("poker_msgCommRateMustEqualTo", resourceCulture);
             }
         }
         
@@ -52517,6 +52535,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金退碼.
+        /// </summary>
+        public static string txtRollingCallRtnSMS {
+            get {
+                return ResourceManager.GetString("txtRollingCallRtnSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 一條龍管理(未有轉碼) ({0}).
         /// </summary>
         public static string txtRollingCenterHasNoRollTran {
@@ -64860,6 +64887,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 意見需求跟進.
+        /// </summary>
+        public static string typeADVICEFOLLOWDTL_Core {
+            get {
+                return ResourceManager.GetString("typeADVICEFOLLOWDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 集團意見及需求管理.
         /// </summary>
         public static string typeADVICELST_Core {
@@ -72636,6 +72672,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker 出碼確認.
+        /// </summary>
+        public static string typePOKERCENTREDTL_Core {
+            get {
+                return ResourceManager.GetString("typePOKERCENTREDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Poker 佣金設定管理.
         /// </summary>
         public static string typePOKERCOMMRATESET_Core {
@@ -72771,11 +72816,38 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker 場面備註.
+        /// </summary>
+        public static string typePOKERREMARK_Core {
+            get {
+                return ResourceManager.GetString("typePOKERREMARK_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to POKER報表.
         /// </summary>
         public static string typePOKERRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typePOKERRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER 佣金設定紀錄.
+        /// </summary>
+        public static string typePOKERSETTLEITEMSETDTL_Core {
+            get {
+                return ResourceManager.GetString("typePOKERSETTLEITEMSETDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER 佣金設定表.
+        /// </summary>
+        public static string typePOKERSETTLEITEMSETLST_Core {
+            get {
+                return ResourceManager.GetString("typePOKERSETTLEITEMSETLST_Core", resourceCulture);
             }
         }
         
@@ -73028,6 +73100,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPPOKERPLAYEREND_Core {
             get {
                 return ResourceManager.GetString("typePOPUPPOKERPLAYEREND_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 場面SMS.
+        /// </summary>
+        public static string typePOPUPPOKERSENDSMS_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPPOKERSENDSMS_Core", resourceCulture);
             }
         }
         
@@ -74697,7 +74778,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 聯絡記錄.
+        ///   Looks up a localized string similar to 轉碼離場及修改.
         /// </summary>
         public static string typeROLLINGEDITREFNO_Core {
             get {

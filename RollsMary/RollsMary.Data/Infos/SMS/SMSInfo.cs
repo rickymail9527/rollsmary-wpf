@@ -401,15 +401,15 @@ namespace RollsMary.Data.Infos.SMS {
                         string _telStr = "";
                         string _commStr = "";
                         decimal _ttlAmt = decimal.Zero;
-                        string _telb_LuckyStar_AgentCode = "ELS888";
-                        string _telb_Elite_AgentCode = "EO388888";
-                        string _telb_JD_AgentCode = "JD666";
-                        string _magWebSite = "www.mag818.com";
-                        string _JDWebSite = "www.jianda88.com";
-                        string _ELTWebSite = "www.jyvip666.com";
-                        string _SCMWebSite = "www.scm888.com";
-                        string _SCDNWebSite = "www.scdn888.com";
-                        string _SCPPWebSite = "www.scpp888.com";
+                        string _telb_LuckyStar_AgentCode = "";
+                        string _telb_Elite_AgentCode = "";
+                        string _telb_JD_AgentCode = "";
+                        string _magWebSite = "";
+                        string _JDWebSite = "";
+                        string _ELTWebSite = "";
+                        string _SCMWebSite = "www.ue88.com";
+                        string _SCDNWebSite = "";
+                        string _SCPPWebSite = "";
 
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _isEnable_SMS_BecomeShareHolder_V2 = "N";
@@ -486,7 +486,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _magWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_MAG_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.mag818.com";
                                 _JDWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jianda88.com";
                                 _ELTWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELT_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jyvip666.com";
-                                _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scm888.com";
+                                _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.Univ888.com";
                                 _SCDNWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDN_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scdn888.com";
                                 _SCPPWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPP_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scpp888.com";
                                 break;
@@ -6747,12 +6747,12 @@ namespace RollsMary.Data.Infos.SMS {
 
                         if (_msg == "OK") {
                             if (_smsExtraTelDataList?.Count() > 0) {
-                                if (new[] { "SMS_CRM_INV_CUSTWINLOSS_OPEN", "SMS_CRM_INVENTORY_PURCHASE", "SMS_CRM_PURCHASE_REMINDER" }.Contains(pRt.pSMSType)) {
-                                    foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
+                                if (pRt.pSMSType.StartsWith("SMS_CRM") && !new[] { "SMS_CRM_INV_CUSTWINLOSS_OPEN", "SMS_CRM_INVENTORY_PURCHASE", "SMS_CRM_PURCHASE_REMINDER" }.Contains(pRt.pSMSType)) {
+                                    foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_BOOKING").ToList()) {
                                         _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
                                     }
                                 } else {
-                                    foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_BOOKING").ToList()) {
+                                    foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
                                         _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
                                     }
                                 }

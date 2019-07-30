@@ -533,7 +533,7 @@ namespace RollsMary.Share {
 
             APICallLoggingModel _log = new APICallLoggingModel() {
                 RequestTimeUTC = _utcNow,
-                ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                ClientIP = Environment.MachineName,
                 App = "rollsmary",
                 Direction = LoggingDirection.OUT,
                 ApiName = pAction,
@@ -601,7 +601,7 @@ namespace RollsMary.Share {
 
             APICallLoggingModel _log = new APICallLoggingModel() {
                 RequestTimeUTC = _utcNow,
-                ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                ClientIP = Environment.MachineName,
                 App = "rollsmary",
                 Direction = LoggingDirection.OUT,
                 ApiName = pAction,
@@ -668,7 +668,7 @@ namespace RollsMary.Share {
 
             APICallLoggingModel _log = new APICallLoggingModel() {
                 RequestTimeUTC = _utcNow,
-                ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                ClientIP = Environment.MachineName,
                 App = "rollsmary",
                 EndPoint = pBaseUrl,
                 Direction = LoggingDirection.OUT,
@@ -768,7 +768,7 @@ namespace RollsMary.Share {
 
                 APICallLoggingModel _log = new APICallLoggingModel() {
                     RequestTimeUTC = _utcNow,
-                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    ClientIP = Environment.MachineName,
                     App = "rollsmary",
                     EndPoint = endPoint,
                     Direction = LoggingDirection.OUT,
@@ -1083,32 +1083,20 @@ namespace RollsMary.Share {
 
                 APICallLoggingModel _log = new APICallLoggingModel() {
                     RequestTimeUTC = _utcNow,
-                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    ClientIP = Environment.MachineName,
                     App = "rollsmary",
                     EndPoint = url,
                     Direction = LoggingDirection.OUT,
                     ApiName = operationName,
                     ClientRequestTime = new DateTime(1990, 1, 1),
                     ResponseTimeUTC = DateTime.UtcNow,
-                    RequestBody = "",
+                    RequestBody = url,
                     ResponseStatus = _responseStatus,
                     ResponseBody = _responseStr,
                     UserRID = 0
                 };
 
                 LoggingApiCall(_elasticIndexName, _log);
-
-                //LogEventInfo theEvent = new LogEventInfo(NLog.LogLevel.Trace, "", "");
-                //theEvent.Properties["operationName"] = operationName;
-                //theEvent.Properties["type"] = "RESPONSE";
-                // theEvent.Properties["url"] = _responseStr;
-                //theEvent.Properties["queryParams"] = string.Empty;
-                //theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
-                //theEvent.Properties["reponse"] = _responseStr;
-
-                ////NLog
-                //Logger _log = LogManager.GetLogger("requestApiLogger");
-                //_log.Log(theEvent);
             }
 
             return _responseStr;
@@ -1368,6 +1356,13 @@ namespace RollsMary.Share {
 
         public static ResourceManager GetResourceManager() {
             if (__manager != null) return __manager;
+
+            if (SysInfo.IsTelB) {
+                string _appLang = "zh-SG";
+                Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
+                Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+            }
+
             __manager = new ResourceManager(typeof(Resources.Lang)) { IgnoreCase = true };
             return __manager;
         }
@@ -1870,6 +1865,7 @@ namespace RollsMary.Share {
             _thisEvent.Properties["ApiName"] = pLog.ApiName;
             _thisEvent.Properties["ClientIP"] = pLog.ClientIP;
             _thisEvent.Properties["ClientRequestTime"] = pLog.ClientRequestTime;
+            _thisEvent.Properties["EndPoint"] = pLog.EndPoint;
             _thisEvent.Properties["RequestTime"] = pLog.RequestTimeUTC;
             _thisEvent.Properties["RequestBody"] = pLog.RequestBody;
             _thisEvent.Properties["ResponseStatus"] = pLog.ResponseStatus;

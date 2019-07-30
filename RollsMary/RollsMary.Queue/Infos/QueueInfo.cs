@@ -1066,7 +1066,7 @@ namespace RollsMary.Queue.Infos {
                         string _SCMv3WebSite = "https://scm888.com";
                         string _SCDNv3WebSite = "https://scdn888.com";
                         string _SCPPv3WebSite = "https://scpp888.com";
-
+                        
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _upLvCustWrittenLang = "";
                         bool _isUpLvCust = false;
@@ -2067,7 +2067,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW:
                                 #region SMS_SCMV3_TELB_AGENT_WEBPW
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-                                AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
+                                SCMv3_GetSMSTelbAgentWebPwResult _SCMv3_GetSMSTelbAgentWebPwResult = _dc.SCMv3_GetSMSTelbAgentWebPw(pRt.pAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "vwAgent";
                                 _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
@@ -2075,8 +2075,8 @@ namespace RollsMary.Queue.Infos {
                                 _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
                                 _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                                 _symCrpt.Salt = Lang.wSaltAgentWebPassword;
-                                _agentModel.wAgentLoginPW = _symCrpt.Decrypt(_agentModel.wWebPassword ?? "");
-                                _smsDataObj = _agentModel;
+                                _SCMv3_GetSMSTelbAgentWebPwResult.wAgentLoginPW = _symCrpt.Decrypt(_SCMv3_GetSMSTelbAgentWebPwResult.wWebPassword ?? "");
+                                _smsDataObj = _SCMv3_GetSMSTelbAgentWebPwResult;
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_CRM_DEPTRESPROOM:
@@ -2088,17 +2088,35 @@ namespace RollsMary.Queue.Infos {
                                 } else if (pRt.pTranType == "DEPTRESPROOM_CL3SMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CL3;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL3;
-                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _agent.wAgentLevel = 0;
                                     if (!string.IsNullOrEmpty(pRt.pExtNo))
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
-
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = _lang,
+                                            wTelNo = pRt.pExtNo,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
                                 } else if (pRt.pTranType == "DEPTRESPROOM_CSAHCSMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
-                                    _smsRecipientType = RecipientType.AGENT;
-
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _agent.wAgentLevel = 0;
                                     if (!string.IsNullOrEmpty(pRt.pExtNo))
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = _lang,
+                                            wTelNo = pRt.pExtNo,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
                                 }
                                 _lang = "zh-TW";
                                 _smsType = SMSTemplateType.SMS_CRM_DEPTRESPROOM;

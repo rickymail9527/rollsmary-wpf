@@ -1,0 +1,53 @@
+--改爲97確認Easywin (好運來)
+
+--加Data 
+UPDATE Rollsmary.dbo.mSysTable SET wValue = 97 WHERE wItemCode = 'SCMV3_SHOW_EASYBET_COMPLST'
+
+
+SELECT *  FROM Rollsmary.dbo.mCompany WHERE wCompNo = 97
+SELECT * FROM Rollsmary.dbo.mSettlePeriod WHERE wCompNo = 97
+SELECT *  FROM Rollsmary.dbo.mAgent WHERE wType = 'storec' AND wCompNo  = 97
+SELECT *  FROM Rollsmary.dbo.mChip WHERE wCompNo = 97
+
+INSERT INTO Rollsmary.dbo.mCage(RowID, wCompNo, wCageCode, wCageCodeIn, wCName, wEName, wStatus, wTerminateDate, wUpdBy, wUpdDt, wShortName)
+
+VALUES
+( 9700000001, 97, '001', '9700000001', N'菲律賓中央帳房', N'Philippine Center', 'A', NULL, 1000000001, N'2016-10-02T02:41:48.94', N'菲中央帳房' )
+
+
+INSERT INTO SUNERP.dbo.TelebetCompSet(ZoneCD, CompNo, CageCodeIn, TelebetChipCode, EasyBetChipCode)
+VALUES 
+( 'PC', 97, '9700000001', '', '' )
+
+
+INSERT INTO Rollsmary.dbo.eCompShift(RowID, wCompNo, wCageCodeIn, wDate, wShift, wStartDateTime, wEndDateTime, wComplete, wUpdBy, wUpdDt, wLineGrp)
+VALUES
+( 9700022064, 97, '9700000001', N'2018-08-19T00:00:00', '3', N'2018-08-19T21:39:55', NULL, 0, 10000000011438, N'2018-08-19T21:39:54.97', N'' )
+
+
+INSERT INTO Rollsmary.dbo.mCompanyLineGrp(wCompNo, wLineGrp, wEffectYearMth, wExpireYearMth, wSettleExcludeLineGrp, wSettleSetCopyTo, wInstantComm, wHaveCounter, wCounterExcludeLineGrp, wSwitchSiteTo, wLineGrpCompCName, wPlaceExcludeLineGrp, wLineGrpCompEName, wIsTelbSite, wCompCName_IOU, wCageCodeIn, wCompCName_Agent, wIsExternalLineGrp)
+VALUES
+( 97, N'', '201808', '', N'V,Q,F,R,OJ,外OW', '', 0.0000, 1, N'', '-1', N'菲律賓太陽城中央帳房', N'', N'Philippine Center Suncity', 'Y', N'菲律賓太陽城中央帳房', '9700000001', N'', 'N' 
+)
+
+INSERT INTO Rollsmary.dbo.mSettlePeriod(RowID, wCompNo, wPeriodCodeIn, wYear, wMonth, wPeriod, wStartDate, wEndDate, wStartDateTime, wEndDateTime, wUpdBy, wUpdDt, wCageCodeIn)
+
+VALUES
+( 1000000716, 97, '97_201810_001', '2018', '10', '00', N'2018-09-30T00:00:00', N'2018-10-30T00:00:00', N'2018-09-30T08:00:00', N'2018-10-31T07:59:59', 0, N'2018-09-26T22:01:39.417', '9700000001' )
+
+
+ INSERT INTO  SUNERP.dbo.PitShift(CompNo, CageCodeIn, PitDate, PitYear, PitMonth, CrtTimestamp, StartDT, EndDT, UpdBy, UpdDT, IsShiftSumPeriod)
+VALUES
+( 97, '9700000001', N'2016-10-01T00:00:00', '2016', '10', N'2019-04-10T20:07:16.9338493', N'2016-10-01T04:00:00', N'2099-12-31T00:00:00', 1000000001, N'2019-04-10T20:06:38.4686777', 'N' )
+
+
+
+
+
+
+--修改SP
+
+[apiSet].[SCM_ActionEasybetFundInRequest]
+
+
+

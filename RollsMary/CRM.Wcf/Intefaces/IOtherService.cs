@@ -109,6 +109,21 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRptAdvice")]
         GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt);
+
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/SetAdviceFollow")]
+        //SetAdviceFollowRp SetAdviceFollow(SetAdviceFollowRt pRt);
+
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAdviceFollow")]
+        //GetAdviceFollowRp GetAdviceFollow(GetAdviceFollowRt pRt);
+
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAdviceFollowLst")]
+        //GetAdviceFollowLstRp GetAdviceFollowLst(GetAdviceFollowLstRt pRt);
         #endregion
 
         #region 積分買賣管理
