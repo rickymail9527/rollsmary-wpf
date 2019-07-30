@@ -1,2 +1,3 @@
 ﻿ [SUNERP].[apiSet].[SUN_SetAgentProfileHoldChipTran]
  [SUNERP].[spa].[SetProcessAgentProfileHoldChipTranFreeze]
+ [SUNERP].[spa].[SetProcessAgentProfileHoldChipTranStatus]
