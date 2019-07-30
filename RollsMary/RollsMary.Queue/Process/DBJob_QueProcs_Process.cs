@@ -1704,9 +1704,9 @@ namespace RollsMary.Queue {
         }
 
 
-        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate,string pTranType) {
+        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate, string pTranType) {
             try {
-                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate,pTranType);
+                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate, pTranType);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);
@@ -1765,13 +1765,14 @@ namespace RollsMary.Queue {
                 if (_smsDataSet != null) {
                     pRt.pAgentCodeIn = _smsDataSet.wAgentCodeIn;
                     pRt.pData = _smsDataSet;
-                    var _telNumber = _smsDataSet.wStaffTel;
-                    var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
-                    if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
-                        pRt.pExtNo = _telNumber;
-                    } else {
-                        pRt.pExtNo = string.Empty;
-                    }
+                    pRt.pExtNo = _smsDataSet.wStaffADAccount;
+                    //var _telNumber = _smsDataSet.wStaffTel;
+                    //var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
+                    //if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
+                    //    pRt.pExtNo = _telNumber;
+                    //} else {
+                    //    pRt.pExtNo = string.Empty;
+                    //}
                     __info.SetTransferSMS(pRt, ref pMsg);
                 }
 
@@ -1860,18 +1861,14 @@ namespace RollsMary.Queue {
                                 _IOURowIDLst.Add(_RowIDForSetSMS);
                             }
                         } else if (_result.wTransferType == TransferType.CUSTCHIP.ToString()) {
-                            string _isEnable_OnTelb = "";
-                            _isEnable_OnTelb = __info.GetSysTableValue_ByItemCode("ON_TELB"); //2019-07-17 新SCM系統才發
-                            if (_isEnable_OnTelb == "Y") {
-                                string _isEnable_SCMV3 = "";
-                                // 2019-01-28下一行未實現（要處理）， 要改爲從GetSysTableValue_ByItemCode
-                                // _isEnable_SCMV3 =  SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "")
-                                _isEnable_SCMV3 = __info.GetSysTableValue_ByItemCode("IS_ENABLE_SCMV3");
-                                if (_isEnable_SCMV3 == "Y") {
-                                    _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
-                                } else {
-                                    _SMSType = SMSTemplateType.SMS_CUSTSTORE;
-                                }
+                            string _isEnable_SCMV3 = "";
+                            // 2019-01-28下一行未實現（要處理）， 要改爲從GetSysTableValue_ByItemCode
+                            // _isEnable_SCMV3 =  SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "")
+                            _isEnable_SCMV3 = __info.GetSysTableValue_ByItemCode("IS_ENABLE_SCMV3");
+                            if (_isEnable_SCMV3 == "Y") {
+                                _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                            } else {
+                                _SMSType = SMSTemplateType.SMS_CUSTSTORE;
                             }
 
                         }

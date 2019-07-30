@@ -619,5 +619,17 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public async Task<OnlyMsgRp> SetPokerSettleItemSet_Special(SetPokerSettleItemSet_SpecialRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetPokerSettleItemSet_SpecialAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

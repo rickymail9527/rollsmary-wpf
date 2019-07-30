@@ -705,31 +705,29 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void SendTelbSMS(string pType, long pCustomerRid) {
-            if (SysInfo.GetLoginInfoSysParam("ON_TELB", "") == "Y") { //2019-07-17 新SCM系統才發
-                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
-                    if (pType == "CreateLogin" || pType == "ResetPw") { //重設關注戶口密碼已經取消了
-                        SCMv3SendTelebetSMS(pType, pCustomerRid);
-                    }
-                } else {
-                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
-                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-                    _smsModel.wAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
-                    _smsModel.MainCompNo = LoginInfo.wCompNo;
-                    _smsModel.ActionType = 'I';
-                    _smsModel.RowID = pCustomerRid;
-                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-
-                    if (pType == "CreateLogin") {
-                        _smsModel.SMSType = SMSTemplateType.SMS_TELB_NEWCUSTOMER;
-                    } else if (pType == "ResetPw") {
-                        _smsModel.SMSType = SMSTemplateType.SMS_TELB_RESETPW;
-                    } else if (pType == "ResetShadowPw") {
-                        _smsModel.SMSType = SMSTemplateType.SMS_TELB_RESET_SH_PW;
-                    }
-
-                    smsModelList.Add(_smsModel);
-                    BaseSetSMS(smsModelList);
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                if (pType == "CreateLogin" || pType == "ResetPw") { //重設關注戶口密碼已經取消了
+                    SCMv3SendTelebetSMS(pType, pCustomerRid);
                 }
+            } else {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
+                _smsModel.MainCompNo = LoginInfo.wCompNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.RowID = pCustomerRid;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                if (pType == "CreateLogin") {
+                    _smsModel.SMSType = SMSTemplateType.SMS_TELB_NEWCUSTOMER;
+                } else if (pType == "ResetPw") {
+                    _smsModel.SMSType = SMSTemplateType.SMS_TELB_RESETPW;
+                } else if (pType == "ResetShadowPw") {
+                    _smsModel.SMSType = SMSTemplateType.SMS_TELB_RESET_SH_PW;
+                }
+
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
             }
         }
 

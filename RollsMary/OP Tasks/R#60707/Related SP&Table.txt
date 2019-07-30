@@ -17,6 +17,7 @@ INSERT INTO @sAgentCodeInTemp
 SELECT ma.wAgentCodeIn
 FROM RollsMary.dbo.mAgent ma
 WHERE ma.wAgentLevel = 3 AND
+	  ma.wType = 'AGENT' AND
 	  ma.wStatus IN ('A','I')
 
  
