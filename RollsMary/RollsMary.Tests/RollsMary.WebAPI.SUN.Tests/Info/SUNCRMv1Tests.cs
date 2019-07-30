@@ -2981,16 +2981,15 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnList = null;
+                    int _rtnList = 0;
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                __info.SetUserEnquiryLog(JsonConvert.DeserializeObject<UserEnquiryType>(_t.wInputJson), rt.pPageName, rt.pActionType, rt.pActionDesc);
-                                if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
-                                }
+                                __info.SetUserEnquiryLog(UserEnquiryType.USER, rt.pPageName, rt.pActionType, rt.pActionDesc);
+                                // no return, no message, don't know how to check
+                                _t.wRtnErrCode = 0;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);

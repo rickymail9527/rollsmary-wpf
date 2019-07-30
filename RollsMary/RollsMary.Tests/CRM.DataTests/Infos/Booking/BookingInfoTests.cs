@@ -30,7 +30,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM_DOC");
 
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Booking", "CRM");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Booking");
 
             if (__info == null)
                 __info = new BookingInfo();
@@ -6459,15 +6459,19 @@ namespace CRM.Data.Infos.Booking.Tests {
                     ActionHotelChangeCheckInResult _result = null;
                     List<ActionHotelChangeCheckInResult> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.ActionHotelChangeCheckIn(JsonConvert.DeserializeObject<ActionHotelChangeCheckInRt>(_t.wInputJson), ref _errCode, ref _rtnMsg, ref pRoomBookingRid);
                             }
-                        _rtnList = new List<ActionHotelChangeCheckInResult>();
-                        if (_result == null) {
-                            _result = new ActionHotelChangeCheckInResult();
+                            if (_result != null) {
+                                _rtnList = new List<ActionHotelChangeCheckInResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new ActionHotelChangeCheckInResult();
+                                _rtnList = new List<ActionHotelChangeCheckInResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

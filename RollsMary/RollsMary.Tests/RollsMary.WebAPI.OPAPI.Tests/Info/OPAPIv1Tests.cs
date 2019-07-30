@@ -73,7 +73,7 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                                 _rtnList = null;
                             }
                         }
-                        
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(OPAPI_GetInvoiceInfo), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -278,6 +278,7 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
 
         [Test()]
         public void SetCustImageTest() {
+            /* Call Detect Face Url, need not test
             if (__testCaseList.Any(x => x.wFunctionName == "SetCustImage")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustImage").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -331,6 +332,7 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
