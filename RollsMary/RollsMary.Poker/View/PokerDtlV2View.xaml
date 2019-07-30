@@ -339,9 +339,9 @@
                                 </Grid>
                             </StackPanel>
 
-                            <StackPanel Visibility="{Binding IsEditPlayer, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Visibility="{Binding VisPokerAgentRollDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <Border Margin="0,20,0,0" Style="{StaticResource BorderStyle_Header}">
-                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtPokerTranAgentRollInfo}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.global_txtRollTranDtlKEY}" />
                                 </Border>
                                 <StackPanel>
                                     <sc:ListViewEx MaxHeight="500" ItemsSource="{Binding PokerAgentRollDtlPResult}">
