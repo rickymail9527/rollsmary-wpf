@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -47574,6 +47574,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker輸贏數(萬).
+        /// </summary>
+        public static string txtPokerWinLoss {
+            get {
+                return ResourceManager.GetString("txtPokerWinLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 警察聯絡號碼.
         /// </summary>
         public static string txtPolicePhoneNo {
@@ -72587,6 +72596,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOKERAGENTROLLLST_Core {
             get {
                 return ResourceManager.GetString("typePOKERAGENTROLLLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 出碼記錄管理.
+        /// </summary>
+        public static string typePOKERAGENTROLLMANAGEMENT_Core {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTROLLMANAGEMENT_Core", resourceCulture);
             }
         }
         

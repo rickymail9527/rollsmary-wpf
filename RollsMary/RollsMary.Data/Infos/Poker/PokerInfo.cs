@@ -917,5 +917,22 @@ namespace RollsMary.Data.Infos.Poker {
             }
             return _rtnList;
         }
+
+        public List<GetPokerAgentRollManagementLstResult> GetPokerAgentRollManagementLst(GetPokerAgentRollManagementLstRt pRt, ref string pMsg) {
+            List<GetPokerAgentRollManagementLstResult> _rtnList = new List<GetPokerAgentRollManagementLstResult>();
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerAgentRollManagementLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerAgentRollManagementLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }
