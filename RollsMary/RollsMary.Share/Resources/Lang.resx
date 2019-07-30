@@ -32009,4 +32009,11 @@
   <data name="txtPokerWinLoss" xml:space="preserve">
     <value>Poker輸贏數(萬)</value>
   </data>
+  <data name="txtPokerIOUCommRate" xml:space="preserve">
+    <value>IOU佣金率(%)</value>
+  </data>
+  <data name="txtPokerIOUCommRate" xml:space="preserve">
+    <value>現金佣金率(%)</value>
+  </data>
+
 </root>

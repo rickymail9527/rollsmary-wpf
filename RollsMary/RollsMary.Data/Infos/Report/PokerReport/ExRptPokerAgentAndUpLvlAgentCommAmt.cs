@@ -7,6 +7,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Drawing;
 using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
@@ -42,6 +43,16 @@ namespace RollsMary.Data.Infos.Report {
                 decimal __AgentCommAmttal = 0;
                 decimal __UpLvlCommAmttalAll = 0;
                 decimal __AgentCommAmttalAll = 0;
+                //
+                CellStyle _styleA = new CellStyle {
+                    Font = new ExcelFont {
+                        Weight = ExcelFont.BoldWeight
+                    },
+                    VerticalAlignment = VerticalAlignmentStyle.Center,
+                };
+                _styleA.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+
+
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptPokerAgentAndUpLvlAgentCommAmt.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
@@ -52,9 +63,9 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets.AddCopy("簽碼戶口及上線佣金報表", _tempWS);
                 __excel.Worksheets[0].Delete();
 
-                _ws.Cells["K" + _startRow].Value = companyResult.wCName;
+                _ws.Cells["K" + _startRow].Value = "";
                 _startRow++;
-                _ws.Cells["K" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd hh:mm");
+                _ws.Cells["K" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd");
                 _startRow++;
                 _ws.Cells["A" + _startRow].Value = Lang.global_txtLevel + ": " + (pShowSubLevel == "Y" ? Lang.txtGLAcc : Lang.global_txtStanda);
 
@@ -112,20 +123,37 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["H" + _startRow].Value = ((((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0)) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
                         _ws.Cells["I" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.IOUCommRate ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.CashCommRate ?? 0))).ToString(ConstantString.STR_AMT_FORMAT);
                         _startRow++;
-                        _ws.Cells["C" + _startRow].Value = _ws.Cells["C" + 9].Value;
-                        _ws.Cells["C" + _startRow].Style = _ws.Cells["C" + 9].Style;
-                        _ws.Cells["D" + _startRow].Value = _ws.Cells["D" + 9].Value;
-                        _ws.Cells["D" + _startRow].Style = _ws.Cells["D" + 9].Style;
-                        _ws.Cells["E" + _startRow].Value = _ws.Cells["E" + 9].Value;
-                        _ws.Cells["E" + _startRow].Style = _ws.Cells["E" + 9].Style;
-                        _ws.Cells["F" + _startRow].Value = _ws.Cells["F" + 9].Value;
-                        _ws.Cells["F" + _startRow].Style = _ws.Cells["F" + 9].Style;
-                        _ws.Cells["G" + _startRow].Value = _ws.Cells["G" + 9].Value;
-                        _ws.Cells["G" + _startRow].Style = _ws.Cells["G" + 9].Style;
-                        _ws.Cells["H" + _startRow].Value = _ws.Cells["H" + 9].Value;
-                        _ws.Cells["H" + _startRow].Style = _ws.Cells["H" + 9].Style;
-                        _ws.Cells["I" + _startRow].Value = _ws.Cells["I" + 9].Value;
-                        _ws.Cells["I" + _startRow].Style = _ws.Cells["I" + 9].Style;
+                        if (GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() > 0) {
+                            _ws.Cells["C" + _startRow].Value = Lang.txtAgent;
+                            _ws.Cells["C" + _startRow].Style = _styleA;
+                            _ws.Cells["D" + _startRow].Value = Lang.txtAgentCName;
+                            _ws.Cells["D" + _startRow].Style = _styleA;
+                            _ws.Cells["E" + _startRow].Value = Lang.wIOUAmt;
+                            _ws.Cells["E" + _startRow].Style = _styleA;
+                            _ws.Cells["F" + _startRow].Value = Lang.txtPokerIOUCommRate;
+                            _ws.Cells["F" + _startRow].Style = _styleA;
+                            _ws.Cells["G" + _startRow].Value = Lang.wCashAmt;
+                            _ws.Cells["G" + _startRow].Style = _styleA;
+                            _ws.Cells["H" + _startRow].Value = Lang.txtPokerIOUCommRate;
+                            _ws.Cells["H" + _startRow].Style = _styleA;
+                            _ws.Cells["I" + _startRow].Value = Lang.txtCommAmt10k;
+                            _ws.Cells["I" + _startRow].Style = _styleA;
+                        } else {
+                            _ws.Cells["C" + 9].Value = null;
+                            _ws.Cells["C" + 9].Style = null;
+                            _ws.Cells["D" + 9].Value = null;
+                            _ws.Cells["D" + 9].Style = null;
+                            _ws.Cells["E" + 9].Value = null;
+                            _ws.Cells["E" + 9].Style = null;
+                            _ws.Cells["F" + 9].Value = null;
+                            _ws.Cells["F" + 9].Style = null;
+                            _ws.Cells["G" + 9].Value = null;
+                            _ws.Cells["G" + 9].Style = null;
+                            _ws.Cells["H" + 9].Value = null;
+                            _ws.Cells["H" + 9].Style = null;
+                            _ws.Cells["I" + 9].Value = null;
+                            _ws.Cells["I" + 9].Style = null;
+                        }
                         _startRow++;
                         if (GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() > 0) {
                             foreach (GetRptPokerSettleCommResult item in GetRptPokerSettleCommLstFilterByAgentCodeIn) {
@@ -152,7 +180,7 @@ namespace RollsMary.Data.Infos.Report {
                         __UpLvlCommAmttalAll = __UpLvlCommAmttalAll + __UpLvlCommAmttal;
                     }
                     _startRow++;
-                    _ws.Cells["I" + _startRow].Value = companyResult.wCName + Lang.wTotal + ":";
+                    _ws.Cells["I" + _startRow].Value = Lang.txtSum + ":";
                     _ws.Cells["J" + _startRow].Value = (__AgentCommAmttalAll).ToString(ConstantString.STR_AMT_FORMAT);
                     _ws.Cells["K" + _startRow].Value = (__UpLvlCommAmttalAll).ToString(ConstantString.STR_AMT_FORMAT);
 

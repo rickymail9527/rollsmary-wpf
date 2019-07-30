@@ -47124,6 +47124,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金佣金率(%).
+        /// </summary>
+        public static string txtPokerIOUCommRate {
+            get {
+                return ResourceManager.GetString("txtPokerIOUCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離枱動作.
         /// </summary>
         public static string txtPokerLeaveAnctionType {
