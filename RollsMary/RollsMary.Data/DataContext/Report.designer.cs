@@ -199269,8 +199269,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 	public partial class GetSettleTranPokerComm_ReportResult
 	{
 		
-		private long _RowID;
-		
 		private int _wCompNo;
 		
 		private string _wYearMth;
@@ -199301,24 +199299,12 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.Nullable<decimal> _wTotalCommAmt;
 		
+		private decimal _wIOUCommRate;
+		
+		private decimal _wCashCommRate;
+		
 		public GetSettleTranPokerComm_ReportResult()
 		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
@@ -199557,6 +199543,38 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wTotalCommAmt != value))
 				{
 					this._wTotalCommAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUCommRate", DbType="Decimal(12,6) NOT NULL")]
+		public decimal wIOUCommRate
+		{
+			get
+			{
+				return this._wIOUCommRate;
+			}
+			set
+			{
+				if ((this._wIOUCommRate != value))
+				{
+					this._wIOUCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashCommRate", DbType="Decimal(12,6) NOT NULL")]
+		public decimal wCashCommRate
+		{
+			get
+			{
+				return this._wCashCommRate;
+			}
+			set
+			{
+				if ((this._wCashCommRate != value))
+				{
+					this._wCashCommRate = value;
 				}
 			}
 		}

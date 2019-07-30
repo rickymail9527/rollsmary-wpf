@@ -39,6 +39,7 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PokerQueueLstManagementViewModel>();
                 SimpleIoc.Default.Register<PokerQueueDtlViewModel>();
                 SimpleIoc.Default.Register<PokerAgentRollLstViewModel>();
+                SimpleIoc.Default.Register<PokerAgentRollManagementViewModel>();
                 SimpleIoc.Default.Register<PokerRemarkViewModel>();
                 SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
                 SimpleIoc.Default.Register<PokerSettleItemSetLstViewModel>();
@@ -67,6 +68,7 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PokerQueueLstManagementViewModel>();
                 SimpleIoc.Default.Register<PokerQueueDtlViewModel>();
                 SimpleIoc.Default.Register<PokerAgentRollLstViewModel>();
+                SimpleIoc.Default.Register<PokerAgentRollManagementViewModel>();
                 SimpleIoc.Default.Register<PokerRemarkViewModel>();
                 SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
                 SimpleIoc.Default.Register<PokerSettleItemSetLstViewModel>();
@@ -145,6 +147,14 @@ namespace RollsMary.Poker.ViewModel {
             string _key = Func.Get_RealKey<PokerAgentRollLstViewModel>(pKey);
 
             PokerAgentRollLstViewModel _vm = ServiceLocator.Current.GetInstance<PokerAgentRollLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PokerAgentRollManagementViewModel PokerAgentRollManagementView(string pKey) {
+            string _key = Func.Get_RealKey<PokerAgentRollManagementViewModel>(pKey);
+
+            PokerAgentRollManagementViewModel _vm = ServiceLocator.Current.GetInstance<PokerAgentRollManagementViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -278,7 +288,7 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Unregister<PopupPokerInsuranceTranDetailViewModel>();
             SimpleIoc.Default.Unregister<PokerQueueLstManagementViewModel>();
             SimpleIoc.Default.Unregister<PokerQueueDtlViewModel>();
-            SimpleIoc.Default.Unregister<PokerAgentRollLstViewModel>();
+            SimpleIoc.Default.Unregister<PokerAgentRollManagementViewModel>();
             SimpleIoc.Default.Unregister<PokerRemarkViewModel>();
             SimpleIoc.Default.Register<PopupPokerSendSMSViewModel>();
             SimpleIoc.Default.Unregister<PokerSettleItemSetLstViewModel>();

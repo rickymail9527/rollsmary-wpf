@@ -6,8 +6,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Windows.Input;
 
 namespace RollsMary.Poker.ViewModel.Popup {
@@ -30,25 +28,25 @@ namespace RollsMary.Poker.ViewModel.Popup {
         #endregion
 
         #region properties
-        private GetPokerInsuranceTran_ByInsTranRIDResult __PokerInsuranceTranDtlResult = new GetPokerInsuranceTran_ByInsTranRIDResult();
-        public GetPokerInsuranceTran_ByInsTranRIDResult PokerInsuranceTranDtlResult { get { return __PokerInsuranceTranDtlResult; } set { Set(() => PokerInsuranceTranDtlResult, ref __PokerInsuranceTranDtlResult, value); } }
+        //private GetPokerInsuranceTran_ByInsTranRIDResult __PokerInsuranceTranDtlResult = new GetPokerInsuranceTran_ByInsTranRIDResult();
+        //public GetPokerInsuranceTran_ByInsTranRIDResult PokerInsuranceTranDtlResult { get { return __PokerInsuranceTranDtlResult; } set { Set(() => PokerInsuranceTranDtlResult, ref __PokerInsuranceTranDtlResult, value); } }
 
-        private DataList<GenPokerInsuranceRatioResult> __PokerInsuranceRatioLst;
+        //private DataList<GenPokerInsuranceRatioResult> __PokerInsuranceRatioLst;
 
-        public DataList<GenPokerInsuranceRatioResult> PokerInsuranceRatioLst { get { return __PokerInsuranceRatioLst; } set { Set(() => PokerInsuranceRatioLst, ref __PokerInsuranceRatioLst, value); } }
+        //public DataList<GenPokerInsuranceRatioResult> PokerInsuranceRatioLst { get { return __PokerInsuranceRatioLst; } set { Set(() => PokerInsuranceRatioLst, ref __PokerInsuranceRatioLst, value); } }
 
-        private DataList<GenPokerInsuranceRatioResult> __DelPokerInsuranceRatioLst;
-        public DataList<GenPokerInsuranceRatioResult> DelPokerInsuranceRatioLst {
-            get {
-                if (__DelPokerInsuranceRatioLst == null)
-                    __DelPokerInsuranceRatioLst = new DataList<GenPokerInsuranceRatioResult>();
-                return __DelPokerInsuranceRatioLst;
-            }
-            set { Set(() => DelPokerInsuranceRatioLst, ref __DelPokerInsuranceRatioLst, value); }
-        }
+        //private DataList<GenPokerInsuranceRatioResult> __DelPokerInsuranceRatioLst;
+        //public DataList<GenPokerInsuranceRatioResult> DelPokerInsuranceRatioLst {
+        //    get {
+        //        if (__DelPokerInsuranceRatioLst == null)
+        //            __DelPokerInsuranceRatioLst = new DataList<GenPokerInsuranceRatioResult>();
+        //        return __DelPokerInsuranceRatioLst;
+        //    }
+        //    set { Set(() => DelPokerInsuranceRatioLst, ref __DelPokerInsuranceRatioLst, value); }
+        //}
 
-        private DataList<GenPokerInsuranceRatioResult> __OldPokerInsuranceRatioLst;
-        public DataList<GenPokerInsuranceRatioResult> OldPokerInsuranceRatioLst { get { return __OldPokerInsuranceRatioLst; } set { Set(() => OldPokerInsuranceRatioLst, ref __OldPokerInsuranceRatioLst, value); } }
+        //private DataList<GenPokerInsuranceRatioResult> __OldPokerInsuranceRatioLst;
+        //public DataList<GenPokerInsuranceRatioResult> OldPokerInsuranceRatioLst { get { return __OldPokerInsuranceRatioLst; } set { Set(() => OldPokerInsuranceRatioLst, ref __OldPokerInsuranceRatioLst, value); } }
 
         private DataList<GetPokerTranAgentLstResult> __PokerTranAgentLst;
         public DataList<GetPokerTranAgentLstResult> PokerTranAgentLst { get { return __PokerTranAgentLst; } set { Set(() => PokerTranAgentLst, ref __PokerTranAgentLst, value); } }
@@ -119,15 +117,15 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
         }
 
-        private ICommand __DelCommand;
-        public ICommand DelCommand {
-            get {
-                if (__DelCommand == null) {
-                    __DelCommand = new RelayCommand<object>((param) => Del_Data((GenPokerInsuranceRatioResult)param));
-                }
-                return __DelCommand;
-            }
-        }
+        //private ICommand __DelCommand;
+        //public ICommand DelCommand {
+        //    get {
+        //        if (__DelCommand == null) {
+        //            __DelCommand = new RelayCommand<object>((param) => Del_Data((GenPokerInsuranceRatioResult)param));
+        //        }
+        //        return __DelCommand;
+        //    }
+        //}
         #endregion
 
         #region public function
@@ -144,26 +142,26 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(PokerInsuranceTranDtlResult.BalChipAmt.ToString()) || string.IsNullOrEmpty(PokerInsuranceTranDtlResult.CapitalChipAmt.ToString()) || string.IsNullOrEmpty(PokerInsuranceTranDtlResult.SysBalChipAmt.ToString()) || string.IsNullOrEmpty(PokerInsuranceTranDtlResult.WinLossAmt.ToString())) {
-                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
-                return false;
-            }
-            if (PokerInsuranceTranDtlResult.RowID == 0) {
-                ShowMessage(DialogType.Caution, Lang.poker_missingInsCapital);
-                return false;
-            }
+            //if (string.IsNullOrEmpty(PokerInsuranceTranDtlResult.BalChipAmt.ToString()) || string.IsNullOrEmpty(PokerInsuranceTranDtlResult.CapitalChipAmt.ToString()) || string.IsNullOrEmpty(PokerInsuranceTranDtlResult.SysBalChipAmt.ToString()) || string.IsNullOrEmpty(PokerInsuranceTranDtlResult.WinLossAmt.ToString())) {
+            //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+            //    return false;
+            //}
+            //if (PokerInsuranceTranDtlResult.RowID == 0) {
+            //    ShowMessage(DialogType.Caution, Lang.poker_missingInsCapital);
+            //    return false;
+            //}
 
 
-            if (PokerInsuranceRatioLst.Count() > 0) {
-                decimal __TotalRatio = 0;
-                foreach (GenPokerInsuranceRatioResult item in PokerInsuranceRatioLst) {
-                    __TotalRatio += item.Ratio ?? 0;
-                }
-                if (__TotalRatio / 100 > 1) {
-                    ShowMessage(DialogType.Caution, Lang.poker_msgTotalInsRatioRateCanNotMoreThan100_);
-                    return false;
-                }
-            }
+            //if (PokerInsuranceRatioLst.Count() > 0) {
+            //    decimal __TotalRatio = 0;
+            //    foreach (GenPokerInsuranceRatioResult item in PokerInsuranceRatioLst) {
+            //        __TotalRatio += item.Ratio ?? 0;
+            //    }
+            //    if (__TotalRatio / 100 > 1) {
+            //        ShowMessage(DialogType.Caution, Lang.poker_msgTotalInsRatioRateCanNotMoreThan100_);
+            //        return false;
+            //    }
+            //}
             return base.Before_SaveCommand();
         }
 
@@ -179,45 +177,45 @@ namespace RollsMary.Poker.ViewModel.Popup {
             UpdateWinLoss();
         }
         private void UpdateWinLoss() {
-            if (PokerInsuranceTranDtlResult != null) {
-                wWinLossAmt = wBalChipAmt - wCapitalChipAmt;
-            }
+            //if (PokerInsuranceTranDtlResult != null) {
+            //    wWinLossAmt = wBalChipAmt - wCapitalChipAmt;
+            //}
         }
 
         private async void LoadData() {
             try {
                 IsBusy = true;
-                GetPokerInsuranceTran_ByInsTranRIDRp _rp = new GetPokerInsuranceTran_ByInsTranRIDRp();
+                //GetPokerInsuranceTran_ByInsTranRIDRp _rp = new GetPokerInsuranceTran_ByInsTranRIDRp();
 
-                if (ParamIn.bRowID2 != 0) {
-                    _rp = await __repositoryDb.GetPokerInsuranceTran_ByInsTranRIDAsync(new GetPokerInsuranceTran_ByInsTranRIDRt {
-                        pPokerInsTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID2
-                    });
-                    IsEnableBalChipAmtField = true;
-                } else {
-                    IsEnableBalChipAmtField = false;
-                }
-                GenPokerInsuranceRatioLstRp _rp2 = await __repositoryDb.GenPokerInsuranceRatioLstAsync(new GenPokerInsuranceRatioLstRt() {
-                    pPokerTranRid = (ParamIn == null) ? -1 : ParamIn.bRowID,
+                //if (ParamIn.bRowID2 != 0) {
+                //    _rp = await __repositoryDb.GetPokerInsuranceTran_ByInsTranRIDAsync(new GetPokerInsuranceTran_ByInsTranRIDRt {
+                //        pPokerInsTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID2
+                //    });
+                //    IsEnableBalChipAmtField = true;
+                //} else {
+                //    IsEnableBalChipAmtField = false;
+                //}
+                //GenPokerInsuranceRatioLstRp _rp2 = await __repositoryDb.GenPokerInsuranceRatioLstAsync(new GenPokerInsuranceRatioLstRt() {
+                //    pPokerTranRid = (ParamIn == null) ? -1 : ParamIn.bRowID,
 
-                });
-                GetPokerTranAgentLstRp _rp3 = new GetPokerTranAgentLstRp();
-                _rp3 = await __repositoryDb.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt() {
-                    pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID
-                });
-                PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp3.wLst.Where(x => x.RecStage == "ACTIVE").ToList());
+                //});
+                //GetPokerTranAgentLstRp _rp3 = new GetPokerTranAgentLstRp();
+                //_rp3 = await __repositoryDb.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt() {
+                //    pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID
+                //});
+                //PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp3.wLst.Where(x => x.RecStage == "ACTIVE").ToList());
 
-                if (_rp2.msg == "OK" && (_rp.msg == "OK" || _rp.msg == null)) {
-                    PokerInsuranceRatioLst = new DataList<GenPokerInsuranceRatioResult>(_rp2.wLst);
-                    if (_rp.msg == "OK" && ParamIn.bRowID2 != 0) {
-                        PokerInsuranceTranDtlResult = _rp.wResult;
-                        wBalChipAmt = PokerInsuranceTranDtlResult.CapitalChipAmt;
-                        wCapitalChipAmt = PokerInsuranceTranDtlResult.CapitalChipAmt;
-                        wWinLossAmt = PokerInsuranceTranDtlResult.WinLossAmt;
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
+                //if (_rp2.msg == "OK" && (_rp.msg == "OK" || _rp.msg == null)) {
+                //    PokerInsuranceRatioLst = new DataList<GenPokerInsuranceRatioResult>(_rp2.wLst);
+                //    if (_rp.msg == "OK" && ParamIn.bRowID2 != 0) {
+                //        PokerInsuranceTranDtlResult = _rp.wResult;
+                //        wBalChipAmt = PokerInsuranceTranDtlResult.CapitalChipAmt;
+                //        wCapitalChipAmt = PokerInsuranceTranDtlResult.CapitalChipAmt;
+                //        wWinLossAmt = PokerInsuranceTranDtlResult.WinLossAmt;
+                //    }
+                //} else {
+                //    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                //}
             } catch (Exception) {
 
                 throw;
@@ -338,32 +336,32 @@ namespace RollsMary.Poker.ViewModel.Popup {
             CreatePopup(typeof(View.Popup.PokerRatioView), ViewModelCode.POKERRATIOVIEW, new ModelBase() { bRowID = ParamIn.bRowID }, false);
         }
 
-        private void Del_Data(GenPokerInsuranceRatioResult pItem) {
-            PokerInsuranceRatioLst.Remove(pItem);
-            if (pItem.RecordState != "I") {
-                DelPokerInsuranceRatioLst.Add(pItem);
-            }
-        }
+        //private void Del_Data(GenPokerInsuranceRatioResult pItem) {
+        //    PokerInsuranceRatioLst.Remove(pItem);
+        //    if (pItem.RecordState != "I") {
+        //        DelPokerInsuranceRatioLst.Add(pItem);
+        //    }
+        //}
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success) {
                 switch (pFunctionCd) {
 
-                    case ViewModelCode.POKERRATIOVIEW:   //Ratio
-                        List<GenPokerInsuranceRatioResult> _tmpRemoveLst = PokerInsuranceRatioLst.Where(q => !string.IsNullOrEmpty(q.AgentCodeIn)).ToList();
-                        foreach (var item in _tmpRemoveLst) {
-                            if (((List<GenPokerInsuranceRatioResult>)pRtn.bData).Where(q => q.AgentCodeIn == item.AgentCodeIn).Any()) {
-                                PokerInsuranceRatioLst.Remove(item);
-                            }
-                        }
-                        foreach (var item in (List<GenPokerInsuranceRatioResult>)pRtn.bData) {
-                            PokerInsuranceRatioLst.Add(item);
-                        }
-                        RaisePropertyChanged("PokerInsuranceRatioLst");
+                    //case ViewModelCode.POKERRATIOVIEW:   //Ratio
+                    //    List<GenPokerInsuranceRatioResult> _tmpRemoveLst = PokerInsuranceRatioLst.Where(q => !string.IsNullOrEmpty(q.AgentCodeIn)).ToList();
+                    //    foreach (var item in _tmpRemoveLst) {
+                    //        if (((List<GenPokerInsuranceRatioResult>)pRtn.bData).Where(q => q.AgentCodeIn == item.AgentCodeIn).Any()) {
+                    //            PokerInsuranceRatioLst.Remove(item);
+                    //        }
+                    //    }
+                    //    foreach (var item in (List<GenPokerInsuranceRatioResult>)pRtn.bData) {
+                    //        PokerInsuranceRatioLst.Add(item);
+                    //    }
+                    //    RaisePropertyChanged("PokerInsuranceRatioLst");
 
 
-                        break;
-                        #endregion
+                    //    break;
+                    #endregion
 
                 }
             }
