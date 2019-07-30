@@ -931,5 +931,21 @@ namespace RollsMary.Data.Infos.Poker {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetPokerAgentRollDtl_ByAgentCodeInResult> GetPokerAgentRollDtl_ByAgentCodeIn(GetPokerAgentRollDtl_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetPokerAgentRollDtl_ByAgentCodeInResult> _rtnList = new List<GetPokerAgentRollDtl_ByAgentCodeInResult>();
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerAgentRollDtl_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerAgentRollDtl_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

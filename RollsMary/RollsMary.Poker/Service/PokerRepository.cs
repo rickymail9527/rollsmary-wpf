@@ -631,5 +631,17 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public GetPokerAgentRollDtl_ByAgentCodeInRp GetPokerAgentRollDtl_ByAgentCodeIn(GetPokerAgentRollDtl_ByAgentCodeInRt pRt) {
+            GetPokerAgentRollDtl_ByAgentCodeInRp _rtn = new GetPokerAgentRollDtl_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerAgentRollDtl_ByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

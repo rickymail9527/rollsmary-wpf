@@ -20,6 +20,8 @@ namespace RollsMary.Data.RequestModels.Poker {
         public string AuthAgentCodeIn { get; set; }
         public int? SeatID { get; set; }
         public string SeatType { get; set; }
+        public int? CompNo { get; set; }
+        public string CageCodeIn { get; set; }
         public string SysRemark { get; set; }
         public string SMSRemark { get; set; }
         public string RecStage { get; set; }
