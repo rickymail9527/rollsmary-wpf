@@ -1231,6 +1231,7 @@
         //Poker
         public const string POKERLST = "POKERLST";
         public const string POKERDTL = "POKERDTL";
+        public const string POKERDTLV2 = "POKERDTLV2";
         public const string POPUPPOKERINSURANCETRAN = "POPUPPOKERINSURANCETRAN";
         public const string POPUPPOKERINSURANCEBETTING = "POPUPPOKERINSURANCEBETTING";
         public const string POPUPPOKERPLAYEREND = "POPUPPOKERPLAYEREND";
@@ -1251,6 +1252,7 @@
         public const string POPUPPOKERSENDSMS = "POPUPPOKERSENDSMS";
         public const string POKERSETTLEITEMSETLST = "POKERSETTLEITEMSETLST";
         public const string POKERSETTLEITEMSETDTL = "POKERSETTLEITEMSETDTL";
+        public const string POKERLSTV2 = "POKERLSTV2";
 
 
         // KPI

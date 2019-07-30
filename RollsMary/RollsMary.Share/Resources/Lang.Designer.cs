@@ -46737,6 +46737,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新增場面客人.
+        /// </summary>
+        public static string txtPokerAgentRollInfo_AddNew {
+            get {
+                return ResourceManager.GetString("txtPokerAgentRollInfo_AddNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場面客人編輯.
+        /// </summary>
+        public static string txtPokerAgentRollInfo_Edit {
+            get {
+                return ResourceManager.GetString("txtPokerAgentRollInfo_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 在場.
         /// </summary>
         public static string txtPokerAgentStage_ACTIVE {
@@ -47570,6 +47588,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerStartDT {
             get {
                 return ResourceManager.GetString("txtPokerStartDT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 帳房資訊.
+        /// </summary>
+        public static string txtPokerTranAgentRollInfo {
+            get {
+                return ResourceManager.GetString("txtPokerTranAgentRollInfo", resourceCulture);
             }
         }
         
@@ -57211,6 +57238,15 @@ namespace RollsMary.Share.Resources {
         public static string txtStatusPlsSelect {
             get {
                 return ResourceManager.GetString("txtStatusPlsSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 帳房狀態.
+        /// </summary>
+        public static string txtStatusPokerTranAgentRoll {
+            get {
+                return ResourceManager.GetString("txtStatusPokerTranAgentRoll", resourceCulture);
             }
         }
         
@@ -72600,6 +72636,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 簽碼戶口及上線佣金報表.
+        /// </summary>
+        public static string typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to POKER玩家出碼及上下數報表.
         /// </summary>
         public static string typePOKERAGENTROLLANDWINLOSSRPT_Core {
@@ -72717,6 +72762,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker 場面管理V2.
+        /// </summary>
+        public static string typePOKERDTLV2_Core {
+            get {
+                return ResourceManager.GetString("typePOKERDTLV2_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 保險加彩.
         /// </summary>
         public static string typePOKERINSURANCEADDCAPITAL_Core {
@@ -72758,6 +72812,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOKERLST_Core {
             get {
                 return ResourceManager.GetString("typePOKERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 場面管理V2.
+        /// </summary>
+        public static string typePOKERLSTV2_Core {
+            get {
+                return ResourceManager.GetString("typePOKERLSTV2_Core", resourceCulture);
             }
         }
         

@@ -747,5 +747,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+
+        public GetPokerAgentRollDtl_ByAgentCodeInRp GetPokerAgentRollDtl_ByAgentCodeIn(GetPokerAgentRollDtl_ByAgentCodeInRt pRt) {
+            GetPokerAgentRollDtl_ByAgentCodeInRp _rp = new GetPokerAgentRollDtl_ByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wResult = _info.GetPokerAgentRollDtl_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wResult?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
     }
 }

@@ -31991,4 +31991,25 @@
   <data name="poker_msgCommRateMustEqualTo" xml:space="preserve">
     <value>佣金總和必須等於{0}%</value>
   </data>
+  <data name="txtPokerTranAgentRollInfo" xml:space="preserve">
+    <value>帳房資訊</value>
+  </data>
+  <data name="txtPokerAgentRollInfo_Edit" xml:space="preserve">
+    <value>場面客人編輯</value>
+  </data>
+  <data name="txtStatusPokerTranAgentRoll" xml:space="preserve">
+    <value>帳房狀態</value>
+  </data>
+  <data name="txtPokerAgentRollInfo_AddNew" xml:space="preserve">
+    <value>新增場面客人</value>
+  </data>
+  <data name="typePOKERLSTV2_Core" xml:space="preserve">
+    <value>Poker 場面管理V2</value>
+  </data>
+  <data name="typePOKERDTLV2_Core" xml:space="preserve">
+    <value>Poker 場面管理V2</value>
+  </data>
+  <data name="typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report" xml:space="preserve">
+    <value>簽碼戶口及上線佣金報表</value>
+  </data>
 </root>

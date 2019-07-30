@@ -76,6 +76,18 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptPokerSettleCommResult> GetRptPokerSettleComm(string pYearMth, string pAgentCodeIn, string pShowSubLevel, DateTime? pFDate, DateTime? pTDate) {
+            try {
+                List<GetRptPokerSettleCommResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerSettleComm(pYearMth, pAgentCodeIn, pShowSubLevel, pFDate, pTDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public DataContext.SUNERP.ReportContext.GetRptPokerCounterBalResult GetRptPokerCounterBal(string pType, int? pCompNo, string pCageCodeIn, DateTime? pDate, string pShift) {
             DataContext.SUNERP.ReportContext.GetRptPokerCounterBalResult _rtn = null;
             try {
