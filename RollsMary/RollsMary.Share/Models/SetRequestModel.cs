@@ -404,17 +404,11 @@ namespace RollsMary.Share.Models {
 
 
     public class AgentProfile_HoldChipTran_Data {
-
         public string AgentCodeIn { get; set; }
-        public DateTime CrtTimeStamp { get; set; }
-        public string RequestRefNo { get; set; }
         public string HoldType { get; set; }
-        public string HoldStatus { get; set; }
         public string ExpiryType { get; set; }
         public DateTime ExpiryDate { get; set; }
         public string CurrCode { get; set; }
-        public long ConfirmBy { get; set; }
-        public int ConfirmCompNo { get; set; }
         public decimal HoldChipAmt { get; set; }
         public string LoginAgentCodeIn { get; set; }
     }
