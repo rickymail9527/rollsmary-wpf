@@ -47610,6 +47610,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker輸贏數(萬).
+        /// </summary>
+        public static string txtPokerWinLoss {
+            get {
+                return ResourceManager.GetString("txtPokerWinLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 警察聯絡號碼.
         /// </summary>
         public static string txtPolicePhoneNo {
@@ -72641,6 +72650,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOKERAGENTROLLLST_Core {
             get {
                 return ResourceManager.GetString("typePOKERAGENTROLLLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 出碼記錄管理.
+        /// </summary>
+        public static string typePOKERAGENTROLLMANAGEMENT_Core {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTROLLMANAGEMENT_Core", resourceCulture);
             }
         }
         

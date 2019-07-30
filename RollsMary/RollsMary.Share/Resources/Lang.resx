@@ -32003,4 +32003,10 @@
   <data name="typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report" xml:space="preserve">
     <value>簽碼戶口及上線佣金報表</value>
   </data>
+  <data name="typePOKERAGENTROLLMANAGEMENT_Core" xml:space="preserve">
+    <value>Poker 出碼記錄管理</value>
+  </data>
+  <data name="txtPokerWinLoss" xml:space="preserve">
+    <value>Poker輸贏數(萬)</value>
+  </data>
 </root>

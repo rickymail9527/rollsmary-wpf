@@ -11,11 +11,11 @@ namespace RollsMary.Wcf.ResponseModels.Poker {
         public List<GetPokerTranAgentLstResult> wPokerTranAgentLst { get; set; }
 
 
-        [DataMember]
-        public List<GetPokerInsuranceTranResult> wPokerInsuranceTranLst { get; set; }
+        //[DataMember]
+        //public List<GetPokerInsuranceTranResult> wPokerInsuranceTranLst { get; set; }
 
 
-        [DataMember]
-        public List<GetPokerInsuranceRatioResult> wPokerInsuranceRatioLst { get; set; }
+        //[DataMember]
+        //public List<GetPokerInsuranceRatioResult> wPokerInsuranceRatioLst { get; set; }
     }
 }
