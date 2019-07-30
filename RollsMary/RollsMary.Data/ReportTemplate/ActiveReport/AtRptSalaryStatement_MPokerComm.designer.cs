@@ -29,6 +29,7 @@
             this.wDnAgentCode_Display = new DataDynamics.ActiveReports.TextBox();
             this.wCurDateTime = new DataDynamics.ActiveReports.TextBox();
             this.wAgentCode_Display = new DataDynamics.ActiveReports.TextBox();
+            this.wCashAmt = new DataDynamics.ActiveReports.TextBox();
             this.wLocationCName = new DataDynamics.ActiveReports.TextBox();
             this.wAgentCodeIn = new DataDynamics.ActiveReports.Label();
             this.wCageCName = new DataDynamics.ActiveReports.TextBox();
@@ -38,17 +39,17 @@
             this.wSpecialComm = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
-            this.txtRefNo = new DataDynamics.ActiveReports.Label();
-            this.wRecType = new DataDynamics.ActiveReports.TextBox();
             this.txtCurDateTime = new DataDynamics.ActiveReports.Label();
             this.txtAgentCode_Display = new DataDynamics.ActiveReports.Label();
+            this.label2 = new DataDynamics.ActiveReports.Label();
+            this.txtRefNo = new DataDynamics.ActiveReports.Label();
             this.txtLocationCName = new DataDynamics.ActiveReports.Label();
             this.txtCageCName = new DataDynamics.ActiveReports.Label();
             this.txtBorrower = new DataDynamics.ActiveReports.Label();
             this.txtCurrCode = new DataDynamics.ActiveReports.Label();
+            this.txtCashAmt = new DataDynamics.ActiveReports.Label();
             this.txtMarkerAmt = new DataDynamics.ActiveReports.Label();
             this.txtSpecialComm = new DataDynamics.ActiveReports.Label();
-            this.label2 = new DataDynamics.ActiveReports.Label();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             this.txtTotalValueIn10KHKD_1 = new DataDynamics.ActiveReports.Label();
             this.wSpecialCommSum = new DataDynamics.ActiveReports.TextBox();
@@ -96,12 +97,11 @@
             this.txtThailand = new DataDynamics.ActiveReports.TextBox();
             this.txtJapanese = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.wCashAmt = new DataDynamics.ActiveReports.TextBox();
-            this.txtCashAmt = new DataDynamics.ActiveReports.Label();
             ((System.ComponentModel.ISupportInitialize)(this.wRefNo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDnAgentCode_Display)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurDateTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCode_Display)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wCashAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wLocationCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCodeIn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCageCName)).BeginInit();
@@ -109,17 +109,17 @@
             ((System.ComponentModel.ISupportInitialize)(this.wCurrCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wMarkerAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSpecialComm)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtRefNo)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRecType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurDateTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAgentCode_Display)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtRefNo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtLocationCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCageCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBorrower)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurrCode)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCashAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMarkerAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtSpecialComm)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalValueIn10KHKD_1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSpecialCommSum)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
@@ -162,8 +162,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCashAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCashAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -195,66 +193,79 @@
             // 
             // wRefNo
             // 
-            this.wRefNo.DataField = "wRefNo";
+            this.wRefNo.DataField = "wIOURefNo";
             this.wRefNo.Height = 0.3F;
             this.wRefNo.Left = 3.93F;
             this.wRefNo.Name = "wRefNo";
             this.wRefNo.OutputFormat = "";
             this.wRefNo.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
-            this.wRefNo.Text = "wRefNo";
+            this.wRefNo.Text = "wIOURefNo";
             this.wRefNo.Top = 0.01F;
             this.wRefNo.Width = 1.3F;
             // 
             // wDnAgentCode_Display
             // 
-            this.wDnAgentCode_Display.DataField = "wDnAgentCode_Display";
+            this.wDnAgentCode_Display.DataField = "wAgentCName";
             this.wDnAgentCode_Display.Height = 0.3F;
             this.wDnAgentCode_Display.Left = 2.63F;
             this.wDnAgentCode_Display.Name = "wDnAgentCode_Display";
             this.wDnAgentCode_Display.OutputFormat = "";
             this.wDnAgentCode_Display.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
-            this.wDnAgentCode_Display.Text = "wDnAgentCode_Display";
+            this.wDnAgentCode_Display.Text = "wAgentCName";
             this.wDnAgentCode_Display.Top = 0.01F;
             this.wDnAgentCode_Display.Width = 1.3F;
             // 
             // wCurDateTime
             // 
-            this.wCurDateTime.DataField = "wCurDateTime";
+            this.wCurDateTime.DataField = "wPokerDate";
             this.wCurDateTime.Height = 0.3F;
             this.wCurDateTime.Left = 0.026F;
             this.wCurDateTime.Name = "wCurDateTime";
             this.wCurDateTime.OutputFormat = "yyyy-MM-dd";
             this.wCurDateTime.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
-            this.wCurDateTime.Text = "wCurDateTime";
+            this.wCurDateTime.Text = "wPokerDate";
             this.wCurDateTime.Top = 0.01F;
             this.wCurDateTime.Width = 1.3F;
             // 
             // wAgentCode_Display
             // 
-            this.wAgentCode_Display.DataField = "wAgentCode_Display";
+            this.wAgentCode_Display.DataField = "wUpLvlAgentCName";
             this.wAgentCode_Display.Height = 0.3F;
             this.wAgentCode_Display.Left = 1.32F;
             this.wAgentCode_Display.Name = "wAgentCode_Display";
             this.wAgentCode_Display.OutputFormat = "";
             this.wAgentCode_Display.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
-            this.wAgentCode_Display.Text = "wAgentCode_Display";
+            this.wAgentCode_Display.Text = "wUpLvlAgentCName";
             this.wAgentCode_Display.Top = 0.01F;
             this.wAgentCode_Display.Width = 1.3F;
             // 
+            // wCashAmt
+            // 
+            this.wCashAmt.DataField = "wTotalCashAmt";
+            this.wCashAmt.Height = 0.3F;
+            this.wCashAmt.Left = 10.386F;
+            this.wCashAmt.Name = "wCashAmt";
+            this.wCashAmt.OutputFormat = "#,##0.####萬;-#,##0.####萬";
+            this.wCashAmt.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 0";
+            this.wCashAmt.Text = "wTotalCashAmt";
+            this.wCashAmt.Top = 0.01F;
+            this.wCashAmt.Width = 1.3F;
+            // 
             // wLocationCName
             // 
-            this.wLocationCName.DataField = "wLocationCName";
+            this.wLocationCName.DataField = "wLocationGrpName";
             this.wLocationCName.Height = 0.3F;
             this.wLocationCName.Left = 5.22F;
             this.wLocationCName.Name = "wLocationCName";
             this.wLocationCName.OutputFormat = "";
             this.wLocationCName.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
-            this.wLocationCName.Text = "wLocationCName";
+            this.wLocationCName.Text = "wLocationGrpName";
             this.wLocationCName.Top = 0.01F;
             this.wLocationCName.Width = 1.3F;
             // 
@@ -273,14 +284,14 @@
             // 
             // wCageCName
             // 
-            this.wCageCName.DataField = "wCageCName";
+            this.wCageCName.DataField = "wCompCName";
             this.wCageCName.Height = 0.3F;
             this.wCageCName.Left = 6.52F;
             this.wCageCName.Name = "wCageCName";
             this.wCageCName.OutputFormat = "";
             this.wCageCName.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
-            this.wCageCName.Text = "wCageCName";
+            this.wCageCName.Text = "wCompCName";
             this.wCageCName.Top = 0.01F;
             this.wCageCName.Width = 1.3F;
             // 
@@ -312,27 +323,27 @@
             // 
             // wMarkerAmt
             // 
-            this.wMarkerAmt.DataField = "wMarkerAmt";
+            this.wMarkerAmt.DataField = "wTotalIOUAmt";
             this.wMarkerAmt.Height = 0.3F;
             this.wMarkerAmt.Left = 11.686F;
             this.wMarkerAmt.Name = "wMarkerAmt";
             this.wMarkerAmt.OutputFormat = "#,##0.####萬;-#,##0.####萬";
             this.wMarkerAmt.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
-            this.wMarkerAmt.Text = "wMarkerAmt";
+            this.wMarkerAmt.Text = "wTotalIOUAmt";
             this.wMarkerAmt.Top = 0.01F;
             this.wMarkerAmt.Width = 1.3F;
             // 
             // wSpecialComm
             // 
-            this.wSpecialComm.DataField = "wSpecialComm";
+            this.wSpecialComm.DataField = "wTotalCommAmt";
             this.wSpecialComm.Height = 0.3F;
             this.wSpecialComm.Left = 12.99F;
             this.wSpecialComm.Name = "wSpecialComm";
             this.wSpecialComm.OutputFormat = "#,##0.####萬;-#,##0.####萬";
             this.wSpecialComm.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
     "; ddo-char-set: 0";
-            this.wSpecialComm.Text = "wSpecialComm";
+            this.wSpecialComm.Text = "wTotalCommAmt";
             this.wSpecialComm.Top = 0.01F;
             this.wSpecialComm.Width = 1.320001F;
             // 
@@ -344,7 +355,6 @@
             // groupHeader1
             // 
             this.groupHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.wRecType,
             this.txtCurDateTime,
             this.txtAgentCode_Display,
             this.label2,
@@ -357,34 +367,9 @@
             this.txtMarkerAmt,
             this.txtSpecialComm});
             this.groupHeader1.DataField = "wRecType";
-            this.groupHeader1.Height = 0.5604167F;
+            this.groupHeader1.Height = 0.3625F;
             this.groupHeader1.Name = "groupHeader1";
             this.groupHeader1.Format += new System.EventHandler(this.groupHeader1_Format);
-            // 
-            // txtRefNo
-            // 
-            this.txtRefNo.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.txtRefNo.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.txtRefNo.Height = 0.3F;
-            this.txtRefNo.HyperLink = null;
-            this.txtRefNo.Left = 3.92F;
-            this.txtRefNo.Name = "txtRefNo";
-            this.txtRefNo.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
-            this.txtRefNo.Text = "M單號";
-            this.txtRefNo.Top = 0.25F;
-            this.txtRefNo.Width = 1.3F;
-            // 
-            // wRecType
-            // 
-            this.wRecType.DataField = "wRecType";
-            this.wRecType.Height = 0.2F;
-            this.wRecType.Left = 0.03F;
-            this.wRecType.Name = "wRecType";
-            this.wRecType.Style = "font-family: PMingLiU; font-size: 12pt; font-weight: bold";
-            this.wRecType.Text = "wRecType";
-            this.wRecType.Top = 0.03F;
-            this.wRecType.Width = 2.463F;
             // 
             // txtCurDateTime
             // 
@@ -397,7 +382,7 @@
             this.txtCurDateTime.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
             this.txtCurDateTime.Text = "出碼日期";
-            this.txtCurDateTime.Top = 0.25F;
+            this.txtCurDateTime.Top = 0.05F;
             this.txtCurDateTime.Width = 1.3F;
             // 
             // txtAgentCode_Display
@@ -411,8 +396,36 @@
             this.txtAgentCode_Display.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
             this.txtAgentCode_Display.Text = "代理名稱";
-            this.txtAgentCode_Display.Top = 0.25F;
+            this.txtAgentCode_Display.Top = 0.05F;
             this.txtAgentCode_Display.Width = 1.3F;
+            // 
+            // label2
+            // 
+            this.label2.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label2.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label2.Height = 0.3F;
+            this.label2.HyperLink = null;
+            this.label2.Left = 2.62F;
+            this.label2.Name = "label2";
+            this.label2.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
+            this.label2.Text = "下線代理名稱";
+            this.label2.Top = 0.05F;
+            this.label2.Width = 1.3F;
+            // 
+            // txtRefNo
+            // 
+            this.txtRefNo.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtRefNo.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtRefNo.Height = 0.3F;
+            this.txtRefNo.HyperLink = null;
+            this.txtRefNo.Left = 3.92F;
+            this.txtRefNo.Name = "txtRefNo";
+            this.txtRefNo.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
+            this.txtRefNo.Text = "M單號";
+            this.txtRefNo.Top = 0.05F;
+            this.txtRefNo.Width = 1.3F;
             // 
             // txtLocationCName
             // 
@@ -425,7 +438,7 @@
             this.txtLocationCName.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
             this.txtLocationCName.Text = "地區";
-            this.txtLocationCName.Top = 0.25F;
+            this.txtLocationCName.Top = 0.05F;
             this.txtLocationCName.Width = 1.3F;
             // 
             // txtCageCName
@@ -439,7 +452,7 @@
             this.txtCageCName.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
             this.txtCageCName.Text = "場館";
-            this.txtCageCName.Top = 0.25F;
+            this.txtCageCName.Top = 0.05F;
             this.txtCageCName.Width = 1.3F;
             // 
             // txtBorrower
@@ -453,7 +466,7 @@
             this.txtBorrower.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
             this.txtBorrower.Text = "借款人";
-            this.txtBorrower.Top = 0.25F;
+            this.txtBorrower.Top = 0.05F;
             this.txtBorrower.Width = 1.3F;
             // 
             // txtCurrCode
@@ -467,8 +480,22 @@
             this.txtCurrCode.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
             this.txtCurrCode.Text = "貨幣";
-            this.txtCurrCode.Top = 0.25F;
+            this.txtCurrCode.Top = 0.05F;
             this.txtCurrCode.Width = 1.3F;
+            // 
+            // txtCashAmt
+            // 
+            this.txtCashAmt.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtCashAmt.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtCashAmt.Height = 0.3F;
+            this.txtCashAmt.HyperLink = null;
+            this.txtCashAmt.Left = 10.376F;
+            this.txtCashAmt.Name = "txtCashAmt";
+            this.txtCashAmt.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
+            this.txtCashAmt.Text = "現金(萬)";
+            this.txtCashAmt.Top = 0.05F;
+            this.txtCashAmt.Width = 1.293999F;
             // 
             // txtMarkerAmt
             // 
@@ -481,7 +508,7 @@
             this.txtMarkerAmt.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
             this.txtMarkerAmt.Text = "簽碼(萬)";
-            this.txtMarkerAmt.Top = 0.25F;
+            this.txtMarkerAmt.Top = 0.05F;
             this.txtMarkerAmt.Width = 1.3F;
             // 
             // txtSpecialComm
@@ -494,23 +521,9 @@
             this.txtSpecialComm.Name = "txtSpecialComm";
             this.txtSpecialComm.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
-            this.txtSpecialComm.Text = "佣金";
-            this.txtSpecialComm.Top = 0.25F;
+            this.txtSpecialComm.Text = "佣金(萬)";
+            this.txtSpecialComm.Top = 0.05F;
             this.txtSpecialComm.Width = 1.35F;
-            // 
-            // label2
-            // 
-            this.label2.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label2.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label2.Height = 0.3F;
-            this.label2.HyperLink = null;
-            this.label2.Left = 2.62F;
-            this.label2.Name = "label2";
-            this.label2.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
-            this.label2.Text = "下線代理名稱";
-            this.label2.Top = 0.25F;
-            this.label2.Width = 1.3F;
             // 
             // groupFooter1
             // 
@@ -538,7 +551,7 @@
             // 
             // wSpecialCommSum
             // 
-            this.wSpecialCommSum.DataField = "wSpecialComm";
+            this.wSpecialCommSum.DataField = "wTotalCommAmt";
             this.wSpecialCommSum.Height = 0.215F;
             this.wSpecialCommSum.Left = 13.014F;
             this.wSpecialCommSum.Name = "wSpecialCommSum";
@@ -548,7 +561,7 @@
             this.wSpecialCommSum.SummaryGroup = "groupHeader1";
             this.wSpecialCommSum.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.wSpecialCommSum.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
-            this.wSpecialCommSum.Text = "wSpecialCommSum";
+            this.wSpecialCommSum.Text = "wTotalCommAmt";
             this.wSpecialCommSum.Top = 0.01F;
             this.wSpecialCommSum.Width = 1.320001F;
             // 
@@ -1141,33 +1154,6 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // wCashAmt
-            // 
-            this.wCashAmt.DataField = "wRolling";
-            this.wCashAmt.Height = 0.3F;
-            this.wCashAmt.Left = 10.386F;
-            this.wCashAmt.Name = "wCashAmt";
-            this.wCashAmt.OutputFormat = "#,##0.####萬;-#,##0.####萬";
-            this.wCashAmt.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 0";
-            this.wCashAmt.Text = "wCashAmt";
-            this.wCashAmt.Top = 0.01F;
-            this.wCashAmt.Width = 1.3F;
-            // 
-            // txtCashAmt
-            // 
-            this.txtCashAmt.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.txtCashAmt.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.txtCashAmt.Height = 0.3F;
-            this.txtCashAmt.HyperLink = null;
-            this.txtCashAmt.Left = 10.376F;
-            this.txtCashAmt.Name = "txtCashAmt";
-            this.txtCashAmt.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
-            this.txtCashAmt.Text = "現金(萬)";
-            this.txtCashAmt.Top = 0.25F;
-            this.txtCashAmt.Width = 1.293999F;
-            // 
             // AtRptSalaryStatement_MPokerComm
             // 
             this.PageSettings.PaperHeight = 11F;
@@ -1184,6 +1170,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.wDnAgentCode_Display)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurDateTime)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCode_Display)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wCashAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wLocationCName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCodeIn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCageCName)).EndInit();
@@ -1191,17 +1178,17 @@
             ((System.ComponentModel.ISupportInitialize)(this.wCurrCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wMarkerAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSpecialComm)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtRefNo)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRecType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurDateTime)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAgentCode_Display)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtRefNo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtLocationCName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCageCName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBorrower)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurrCode)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCashAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMarkerAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtSpecialComm)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalValueIn10KHKD_1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSpecialCommSum)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
@@ -1244,8 +1231,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCashAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCashAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -1261,7 +1246,6 @@
         private DataDynamics.ActiveReports.ReportHeader reportHeader1;
         private DataDynamics.ActiveReports.ReportFooter reportFooter1;
         private DataDynamics.ActiveReports.TextBox wCageCName;
-        private DataDynamics.ActiveReports.TextBox wRecType;
         private DataDynamics.ActiveReports.TextBox wBorrower;
         private DataDynamics.ActiveReports.Label txtCurDateTime;
         private DataDynamics.ActiveReports.Label txtAgentCode_Display;

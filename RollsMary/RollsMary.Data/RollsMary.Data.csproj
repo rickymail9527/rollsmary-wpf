@@ -1582,6 +1582,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MarkerSum_Sub.designer.cs">
       <DependentUpon>AtRptSalaryStatement_MarkerSum_Sub.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MPokerComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MPokerComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_MPokerComm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MSpecDiffComm.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -5162,6 +5168,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MarkerSum_Sub.resx">
       <DependentUpon>AtRptSalaryStatement_MarkerSum_Sub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MPokerComm.resx">
+      <DependentUpon>AtRptSalaryStatement_MPokerComm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MSpecDiffComm.resx">
       <DependentUpon>AtRptSalaryStatement_MSpecDiffComm.cs</DependentUpon>
