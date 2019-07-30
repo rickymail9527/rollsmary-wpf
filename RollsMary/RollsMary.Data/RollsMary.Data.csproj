@@ -326,9 +326,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Place_PitPad.dbml</DependentUpon>
     </Compile>
-    <Compile Include="DataContext\Poker.cs">
-      <DependentUpon>Poker.dbml</DependentUpon>
-    </Compile>
     <Compile Include="DataContext\Poker.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
