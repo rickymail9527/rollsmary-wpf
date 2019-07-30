@@ -65,7 +65,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["K" + _startRow].Value = "";
                 _startRow++;
-                _ws.Cells["K" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd");
+                _ws.Cells["K" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd hh:mm");
                 _startRow++;
                 _ws.Cells["A" + _startRow].Value = Lang.global_txtLevel + ": " + (pShowSubLevel == "Y" ? Lang.txtGLAcc : Lang.global_txtStanda);
 
@@ -114,7 +114,7 @@ namespace RollsMary.Data.Infos.Report {
                         GetRptPokerSettleCommResult GetRptPokerSettleCommLstByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.AgentCodeIn == AgentCodeIn).FirstOrDefault();
                         List<GetRptPokerSettleCommResult> GetRptPokerSettleCommLstFilterByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.UpLvlAgentCodeIn == AgentCodeIn && a.UpLvlAgentCodeIn != a.AgentCodeIn).ToList();
                         _ws.Cells["A" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.CompCName;
-                        _ws.Cells["B" + _startRow].Value = ((DateTime)GetRptPokerSettleCommLstByAgentCodeIn.PokerDate).ToString("yyyy-MM-dd hh:mm");
+                        _ws.Cells["B" + _startRow].Value = ((DateTime)GetRptPokerSettleCommLstByAgentCodeIn.PokerDate).ToString("yyyy-MM-dd");
                         _ws.Cells["C" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.AgentCode_Display;
                         _ws.Cells["D" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.Agent_CName;
                         _ws.Cells["E" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.CurrCode;
@@ -139,20 +139,20 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["I" + _startRow].Value = Lang.txtCommAmt10k;
                             _ws.Cells["I" + _startRow].Style = _styleA;
                         } else {
-                            _ws.Cells["C" + 9].Value = null;
-                            _ws.Cells["C" + 9].Style = null;
-                            _ws.Cells["D" + 9].Value = null;
-                            _ws.Cells["D" + 9].Style = null;
-                            _ws.Cells["E" + 9].Value = null;
-                            _ws.Cells["E" + 9].Style = null;
-                            _ws.Cells["F" + 9].Value = null;
-                            _ws.Cells["F" + 9].Style = null;
-                            _ws.Cells["G" + 9].Value = null;
-                            _ws.Cells["G" + 9].Style = null;
-                            _ws.Cells["H" + 9].Value = null;
-                            _ws.Cells["H" + 9].Style = null;
-                            _ws.Cells["I" + 9].Value = null;
-                            _ws.Cells["I" + 9].Style = null;
+                            _ws.Cells["C" + _startRow].Value = null;
+                            _ws.Cells["C" + _startRow].Style = null;
+                            _ws.Cells["D" + _startRow].Value = null;
+                            _ws.Cells["D" + _startRow].Style = null;
+                            _ws.Cells["E" + _startRow].Value = null;
+                            _ws.Cells["E" + _startRow].Style = null;
+                            _ws.Cells["F" + _startRow].Value = null;
+                            _ws.Cells["F" + _startRow].Style = null;
+                            _ws.Cells["G" + _startRow].Value = null;
+                            _ws.Cells["G" + _startRow].Style = null;
+                            _ws.Cells["H" + _startRow].Value = null;
+                            _ws.Cells["H" + _startRow].Style = null;
+                            _ws.Cells["I" + _startRow].Value = null;
+                            _ws.Cells["I" + _startRow].Style = null;
                         }
                         _startRow++;
                         if (GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() > 0) {
