@@ -1,0 +1,3 @@
+spq.GetRoleTargetDtl
+spq.GetRoleTargetLst_ByHeader
+spa.SetRoleTargetSet

@@ -1,0 +1,121 @@
+﻿<local:BaseCore x:Class="RollsMary.Marker.View.Popup.PrintPreviewPenaltyRtnReceipt"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:s="clr-namespace:System;assembly=mscorlib"
+        xmlns:tbe="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        Width="700"
+        Height="530"
+        FontSize="15">
+    <StackPanel>
+        <StackPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
+                </ResourceDictionary.MergedDictionaries>
+                <s:Double x:Key="fontsizeLarge">24</s:Double>
+                <s:Double x:Key="fontsizeMedium">20</s:Double>
+            </ResourceDictionary>
+        </StackPanel.Resources>
+
+        <Canvas x:Name="cvPrint"
+                    Width="680"
+                    Height="452"
+                    VerticalAlignment="Top">
+            <Canvas.Background>
+                <ImageBrush ImageSource="pack://application:,,,/RollsMary.Share;component/Resources/Images/chipReceipt.jpg" Stretch="Fill" />
+            </Canvas.Background>
+            <tbe:TextBlockMoveable x:Name="txtBarcode" FontFamily="/Rollex;component/Web/Fonts/fre3of9x.ttf#Free 3 of 9 Extended"
+                    Canvas.Left="{Binding EleStyle[wAgentCode1].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wAgentCode1].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wAgentCode1].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding wAgentCode}" />
+            <tbe:TextBlockMoveable x:Name="txtBarcodeText"
+                    Canvas.Left="{Binding EleStyle[wAgentCode2].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wAgentCode2].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wAgentCode2].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding wAgentCode}" />
+            <tbe:TextBlockMoveable x:Name="txtRefNo" Width="100"
+                    Canvas.Left="{Binding EleStyle[wRefNo].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wRefNo].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wRefNo].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding Path=wRefNo}" />
+            <tbe:TextBlockMoveable x:Name="txtReceiptType" Width="100"
+                    Canvas.Left="{Binding EleStyle[wPenaltyM].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wPenaltyM].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wPenaltyM].FontSize ,Mode=TwoWay}" 
+                    Visibility="{Binding wIOUType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='IOU'}"
+                    Content="{Binding Path=Str.txtPenaltyM, Source={StaticResource Lang}}" />
+            <tbe:TextBlockMoveable 
+                    Canvas.Left="{Binding EleStyle[wAgentCode3].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wAgentCode3].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wAgentCode3].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding wAgentCode}" />
+            <tbe:TextBlockMoveable 
+                    Canvas.Left="{Binding EleStyle[wCName].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wCName].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wCName].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding wCName}" />
+            <tbe:TextBlockMoveable Width="140" Height="35"
+                    Canvas.Left="{Binding EleStyle[wCurDateTime].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wCurDateTime].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wCurDateTime].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding Path=wCurDateTime, Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+            <tbe:TextBlockMoveable 
+                    Canvas.Left="{Binding EleStyle[wTotPenaltyRtn1].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wTotPenaltyRtn1].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wTotPenaltyRtn1].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding Path=wTotPenaltyRtn,Converter={StaticResource AmountWordConvertor}}" />
+            <tbe:TextBlockMoveable 
+                    Canvas.Left="{Binding EleStyle[wTotPenaltyRtn2].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wTotPenaltyRtn2].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wTotPenaltyRtn2].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding Path=wTotPenaltyRtn, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+            <tbe:TextBlockMoveable x:Name="tbWithdraw"
+                    Canvas.Left="{Binding EleStyle[wChipTranTranTypeCR].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wChipTranTranTypeCR].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wChipTranTranTypeCR].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding Path=Str.ChipTranTranTypeCR, Source={StaticResource Lang}}" />
+            <tbe:TextBlockMoveable
+                    Canvas.Left="{Binding EleStyle[wRemark].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wRemark].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wRemark].FontSize ,Mode=TwoWay}" 
+                    Content="{x:Static lang:Lang.wRemarkColon}" />
+            <tbe:TextBlockMoveable 
+                    Canvas.Left="{Binding EleStyle[wDepositor].Left ,Mode=TwoWay}"
+                    Canvas.Top="{Binding EleStyle[wDepositor].Top ,Mode=TwoWay}"            
+                    FontSize="{Binding EleStyle[wDepositor].FontSize ,Mode=TwoWay}" 
+                    Content="{Binding Path=wDepositor}" />
+        </Canvas>
+        <StackPanel Margin="0,5,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+            <!--<CheckBox x:Name="cbShowBalance"
+                      Click="cbShowBalance_Click"
+                      Content="{Binding Path=Str.cbShowBalance,
+                                        Source={StaticResource Lang}}"
+                      IsChecked="True" />-->
+            <Button x:Name="CancelButton"
+                    Width="75"
+                    HorizontalAlignment="Right"
+                    Command="{Binding CloseCommand}"
+                    Content="{x:Static lang:Lang.global_btnCancel}" />
+            <Button x:Name="OKButton"
+                    Width="75"
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding PrintCommand}"
+                    CommandParameter="{Binding ElementName=cvPrint}"
+                    Content="{x:Static lang:Lang.global_btnPrint}" />
+            <Button x:Name="btnSaveButton"
+                    Width="75"
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding UpdatePosCommand}"
+                    Content="{x:Static lang:Lang.global_btnSavePos}" />
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>
