@@ -201,26 +201,26 @@ namespace RollsMary.Data.Infos.Poker {
         }
 
 
-        public List<GetPokerInsuranceTranResult> GetPokerInsuranceTran(GetPokerInsuranceTranRt pRt, ref string pMsg) {
-            List<GetPokerInsuranceTranResult> _rtnList = null;
-            try {
-                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //public List<GetPokerInsuranceTranResult> GetPokerInsuranceTran(GetPokerInsuranceTranRt pRt, ref string pMsg) {
+        //    List<GetPokerInsuranceTranResult> _rtnList = null;
+        //    try {
+        //        using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
-                    _rtnList = _dc.GetPokerInsuranceTran("", pRt.pPokerTranRID).ToList();
+        //            _rtnList = _dc.GetPokerInsuranceTran("", pRt.pPokerTranRID).ToList();
 
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerInsuranceTran", _ex);
-                throw new Exception(_ex.Message);
-            }
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetPokerInsuranceTran", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
 
 
-        }
+        //}
 
         public List<GetPokerSettlementTranResult> GetPokerSettlementTran(GetPokerSettlementTranRt pRt, ref string pMsg) {
             List<GetPokerSettlementTranResult> _rtnList = null;
@@ -267,26 +267,26 @@ namespace RollsMary.Data.Infos.Poker {
 
 
 
-        public List<GetPokerInsuranceRatioResult> GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt, ref string pMsg) {
-            List<GetPokerInsuranceRatioResult> _rtnList = null;
-            try {
-                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //public List<GetPokerInsuranceRatioResult> GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt, ref string pMsg) {
+        //    List<GetPokerInsuranceRatioResult> _rtnList = null;
+        //    try {
+        //        using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
-                    _rtnList = _dc.GetPokerInsuranceRatio("", pRt.pPokerTranRID, 0, pRt.pStatus).ToList();
+        //            _rtnList = _dc.GetPokerInsuranceRatio("", pRt.pPokerTranRID, 0, pRt.pStatus).ToList();
 
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerInsuranceRatio", _ex);
-                throw new Exception(_ex.Message);
-            }
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetPokerInsuranceRatio", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
 
 
-        }
+        //}
 
 
 
@@ -310,38 +310,38 @@ namespace RollsMary.Data.Infos.Poker {
         }
 
 
-        public GetPokerInsuranceTranDtlResult GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt, ref string pMsg) {
-            GetPokerInsuranceTranDtlResult _rtn = null;
-            try {
-                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    //  _rtn = _dc.GetPokerInsuranceTranDtl(pRt.pPokerInsTranRID, pRt.pPokerInsTranDtlRID, pRt.pRecStatus).ToList().FirstOrDefault();
-                    _rtn = _dc.GetPokerInsuranceTranDtl("", pRt.pPokerInsTranRID, "", pRt.pRecStatus).ToList().FirstOrDefault();
-                }
-                pMsg = "OK";
-                return _rtn;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerInsuranceTranDtl", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-        public List<GetPokerInsuranceTranDtl_byInsRIDResult> GetPokerInsuranceTranDtl_byInsRID(GetPokerInsuranceTranDtl_byInsRIDRt pRt, ref string pMsg) {
-            List<GetPokerInsuranceTranDtl_byInsRIDResult> _rtn = null;
-            try {
-                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    //  _rtn = _dc.GetPokerInsuranceTranDtl(pRt.pPokerInsTranRID, pRt.pPokerInsTranDtlRID, pRt.pRecStatus).ToList().FirstOrDefault();
-                    _rtn = _dc.GetPokerInsuranceTranDtl_byInsRID(pRt.pPokerInsTranRID).ToList();
-                }
-                pMsg = "OK";
-                return _rtn;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerInsuranceTranDtl_byInsRID", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public GetPokerInsuranceTranDtlResult GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt, ref string pMsg) {
+        //    GetPokerInsuranceTranDtlResult _rtn = null;
+        //    try {
+        //        using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            //  _rtn = _dc.GetPokerInsuranceTranDtl(pRt.pPokerInsTranRID, pRt.pPokerInsTranDtlRID, pRt.pRecStatus).ToList().FirstOrDefault();
+        //            _rtn = _dc.GetPokerInsuranceTranDtl("", pRt.pPokerInsTranRID, "", pRt.pRecStatus).ToList().FirstOrDefault();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtn;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetPokerInsuranceTranDtl", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
+        //public List<GetPokerInsuranceTranDtl_byInsRIDResult> GetPokerInsuranceTranDtl_byInsRID(GetPokerInsuranceTranDtl_byInsRIDRt pRt, ref string pMsg) {
+        //    List<GetPokerInsuranceTranDtl_byInsRIDResult> _rtn = null;
+        //    try {
+        //        using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            //  _rtn = _dc.GetPokerInsuranceTranDtl(pRt.pPokerInsTranRID, pRt.pPokerInsTranDtlRID, pRt.pRecStatus).ToList().FirstOrDefault();
+        //            _rtn = _dc.GetPokerInsuranceTranDtl_byInsRID(pRt.pPokerInsTranRID).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtn;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetPokerInsuranceTranDtl_byInsRID", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
 
         public List<GenPokerInsuranceRatioResult> GenPokerInsuranceRatioLst(GenPokerInsuranceRatioLstRt pRt, ref string pMsg) {
@@ -360,61 +360,61 @@ namespace RollsMary.Data.Infos.Poker {
             }
         }
 
-        public GetPokerInsuranceTran_ByInsTranRIDResult GetPokerInsuranceTran_ByInsTranRID(GetPokerInsuranceTran_ByInsTranRIDRt pRt, ref string pMsg) {
-            GetPokerInsuranceTran_ByInsTranRIDResult _rtn = null;
-            try {
-                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetPokerInsuranceTran_ByInsTranRID("", pRt.pPokerInsTranRID).ToList().FirstOrDefault();
-                }
-                pMsg = "OK";
-                return _rtn;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerInsuranceTran_ByInsTranRID", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public GetPokerInsuranceTran_ByInsTranRIDResult GetPokerInsuranceTran_ByInsTranRID(GetPokerInsuranceTran_ByInsTranRIDRt pRt, ref string pMsg) {
+        //    GetPokerInsuranceTran_ByInsTranRIDResult _rtn = null;
+        //    try {
+        //        using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            _rtn = _dc.GetPokerInsuranceTran_ByInsTranRID("", pRt.pPokerInsTranRID).ToList().FirstOrDefault();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtn;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetPokerInsuranceTran_ByInsTranRID", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
-        public string SetPokerInsuranceTran(SetPokerInsuranceTranRt pRt, ref int? pErrCode, ref string pMsg) {
-            try {
-                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<PokerInsuranceTranitem>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetPokerInsuranceTran(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return pMsg;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetPokerInsuranceTran", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public string SetPokerInsuranceTran(SetPokerInsuranceTranRt pRt, ref int? pErrCode, ref string pMsg) {
+        //    try {
+        //        using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<PokerInsuranceTranitem>(pRt.pLst).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+        //            _dc.SetPokerInsuranceTran(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return pMsg;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("SetPokerInsuranceTran", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
-        public string SetPokerInsuranceRatio(SetPokerInsuranceRatioRt pRt, ref int? pErrCode, ref string pMsg) {
-            try {
-                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<PokerInsuranceRatioItem>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetPokerInsuranceRatio(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return pMsg;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetPokerInsuranceRatio", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public string SetPokerInsuranceRatio(SetPokerInsuranceRatioRt pRt, ref int? pErrCode, ref string pMsg) {
+        //    try {
+        //        using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<PokerInsuranceRatioItem>(pRt.pLst).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+        //            _dc.SetPokerInsuranceRatio(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return pMsg;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("SetPokerInsuranceRatio", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public List<GetPokerTranAgentLstResult> GetPokerTranAgentLst(GetPokerTranAgentLstRt pRt, ref string pMsg) {
             List<GetPokerTranAgentLstResult> _rtnList = null;
@@ -568,25 +568,25 @@ namespace RollsMary.Data.Infos.Poker {
             }
         }
 
-        public string SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt, ref int? pErrCode, ref string pMsg) {
-            try {
-                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<PokerInsuranceTranDtlItem>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetPokerInsuranceTranDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return pMsg;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetPokerInsuranceTranDtl", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public string SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+        //    try {
+        //        using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<PokerInsuranceTranDtlItem>(pRt.pLst).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+        //            _dc.SetPokerInsuranceTranDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return pMsg;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("SetPokerInsuranceTranDtl", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
 
         public string SetProcessPokerInsuranceTranDtl(SetProcessPokerInsuranceTranDtlRt pRt, ref int? pErrCode, ref string pMsg) {
