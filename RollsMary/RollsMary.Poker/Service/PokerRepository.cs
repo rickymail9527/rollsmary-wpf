@@ -643,5 +643,17 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetPokerAgentRollManagementLstRp> GetPokerAgentRollManagementLstAsync(GetPokerAgentRollManagementLstRt pRt) {
+            GetPokerAgentRollManagementLstRp _rtn = new GetPokerAgentRollManagementLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerAgentRollManagementLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
