@@ -416,6 +416,7 @@ namespace RollsMary.Share.Models {
         public long ConfirmBy { get; set; }
         public int ConfirmCompNo { get; set; }
         public decimal HoldChipAmt { get; set; }
+        public string LoginAgentCodeIn { get; set; }
     }
 
     public class AgentProfile_CancelHoldChipTran_Data {
