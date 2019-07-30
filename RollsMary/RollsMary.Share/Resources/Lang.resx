@@ -3154,7 +3154,7 @@
     <value>電話</value>
   </data>
   <data name="global_txtTelB" xml:space="preserve">
-    <value>電投</value>
+    <value>活動</value>
   </data>
   <data name="global_txtTelbDetail" xml:space="preserve">
     <value>電投</value>
@@ -5248,7 +5248,7 @@
     <value>請檢查上更資料是否已結算.</value>
   </data>
   <data name="txtBFTelbDrink" xml:space="preserve">
-    <value>前累電投積分</value>
+    <value>前累活動積分</value>
   </data>
   <data name="txtBF_Card_Expense" xml:space="preserve">
     <value>前累卡欠費</value>
@@ -6583,7 +6583,7 @@
     <value>換率為匯至港幣換率</value>
   </data>
   <data name="txtCurTelbDrink" xml:space="preserve">
-    <value>本月電投積分</value>
+    <value>本月活動積分</value>
   </data>
   <data name="txtCurYear" xml:space="preserve">
     <value>本年</value>
@@ -31975,6 +31975,12 @@
   </data>
   <data name="typePOKERCENTREDTL_Core" xml:space="preserve">
     <value>Poker 出碼確認</value>
+  </data>
+  <data name="typeROPERATERPT_Report" xml:space="preserve">
+    <value>營運報表</value>
+  </data>
+  <data name="wOutDate" xml:space="preserve">
+    <value>離場日期</value>
   </data>
   <data name="typeADVICEFOLLOWDTL_Core" xml:space="preserve">
     <value>意見需求跟進</value>

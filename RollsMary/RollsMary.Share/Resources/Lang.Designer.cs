@@ -10807,7 +10807,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投.
+        ///   Looks up a localized string similar to 活動.
         /// </summary>
         public static string global_txtTelB {
             get {
@@ -21733,7 +21733,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 前累電投積分.
+        ///   Looks up a localized string similar to 前累活動積分.
         /// </summary>
         public static string txtBFTelbDrink {
             get {
@@ -28264,7 +28264,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 本月電投積分.
+        ///   Looks up a localized string similar to 本月活動積分.
         /// </summary>
         public static string txtCurTelbDrink {
             get {
@@ -75165,6 +75165,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 營運報表.
+        /// </summary>
+        public static string typeROPERATERPT_Report {
+            get {
+                return ResourceManager.GetString("typeROPERATERPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 路線管理.
         /// </summary>
         public static string typeROUTE_Core {
@@ -88708,6 +88717,15 @@ namespace RollsMary.Share.Resources {
         public static string wOutAmountPoint {
             get {
                 return ResourceManager.GetString("wOutAmountPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離場日期.
+        /// </summary>
+        public static string wOutDate {
+            get {
+                return ResourceManager.GetString("wOutDate", resourceCulture);
             }
         }
         

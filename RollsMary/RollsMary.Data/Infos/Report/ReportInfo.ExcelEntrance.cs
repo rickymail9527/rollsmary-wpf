@@ -1249,6 +1249,11 @@ namespace RollsMary.Data.Infos {
                         _rpt = new ExRptOperateCapitalTranMonthlyReport(__valCollect);
                     }
                     break;
+
+                // 營運系統-->營運報表
+                case "ROPERATERPT":
+                    _rpt = new ExRptOperateReport(__valCollect);
+                    break;
                 #endregion GrpReport_Operate
 
                 #region GrpReport_Foreign
