@@ -80,8 +80,10 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (GetRptPokerSettleCommLst.Count > 0) {
 
+
                     List<string> AgentLst = GetRptPokerSettleCommLst.Select(a => a.AgentCodeIn).Distinct().ToList();
                     foreach (string AgentCodeIn in AgentLst) {
+
                         _ws.Cells["A" + _startRow].Value = _ws.Cells["A" + 7].Value;
                         _ws.Cells["A" + _startRow].Style = _ws.Cells["A" + 7].Style;
                         _ws.Cells["B" + _startRow].Value = _ws.Cells["B" + 7].Value;
@@ -106,7 +108,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["K" + _startRow].Style = _ws.Cells["K" + 7].Style;
                         _startRow++;
                         GetRptPokerSettleCommResult GetRptPokerSettleCommLstByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.AgentCodeIn == AgentCodeIn).FirstOrDefault();
-                        List<GetRptPokerSettleCommResult> GetRptPokerSettleCommLstFilterByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.UpLvlAgentCodeIn == AgentCodeIn && a.UpLvlAgentCodeIn != a.AgentCodeIn).ToList();
+                        List<GetRptPokerSettleCommResult> GetRptPokerSettleCommLstFilterByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.AgentCodeIn == AgentCodeIn).ToList();
                         _ws.Cells["A" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.CompCName;
                         _ws.Cells["B" + _startRow].Value = ((DateTime)GetRptPokerSettleCommLstByAgentCodeIn.PokerDate).ToString("yyyy-MM-dd");
                         _ws.Cells["C" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.AgentCode_Display;
@@ -114,8 +116,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["E" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.CurrCode;
                         _ws.Cells["F" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
                         _ws.Cells["G" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
-                        _ws.Cells["H" + _startRow].Value = ((((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0)) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
-                        _ws.Cells["I" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.IOUCommRate ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.CashCommRate ?? 0))).ToString(ConstantString.STR_AMT_FORMAT);
+                        //   _ws.Cells["H" + _startRow].Value = ((((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0)) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
+                        // _ws.Cells["I" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.IOUCommRate ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.CashCommRate ?? 0))).ToString(ConstantString.STR_AMT_FORMAT);
                         _startRow++;
                         if (GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() > 0) {
                             _ws.Cells["C" + _startRow].Value = Lang.txtAgent;
@@ -161,17 +163,24 @@ namespace RollsMary.Data.Infos.Report {
                                 __UpLvlCommAmttal = __UpLvlCommAmttal + ((item.TotalCashCommAmt ?? 0) + (item.TotalIOUCommAmt ?? 0)) / 10000;
                                 _startRow++;
                             }
+
                         }
-                        __AgentCommAmttal = (((GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0 + GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) / 10000) - __UpLvlCommAmttal);
+                        __AgentCommAmttal = ((((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0)) / 10000));
                         if (GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() > 0) {
                             _ws.Cells["J" + (_startRow - GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() - 2)].Value = (__AgentCommAmttal).ToString(ConstantString.STR_AMT_FORMAT);
-                            _ws.Cells["K" + (_startRow - GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() - 2)].Value = (__UpLvlCommAmttal).ToString(ConstantString.STR_AMT_FORMAT);
+                            _ws.Cells["K" + (_startRow - GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() - 2)].Value = (__UpLvlCommAmttal - __AgentCommAmttal).ToString(ConstantString.STR_AMT_FORMAT);
+                            _ws.Cells["H" + (_startRow - GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() - 2)].Value = (__UpLvlCommAmttal).ToString(ConstantString.STR_AMT_FORMAT);
                         } else {
+                            __AgentCommAmttal = ((((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0)) / 10000));
+                            __UpLvlCommAmttal = __AgentCommAmttal;
+                            _ws.Cells["H" + (_startRow - 2)].Value = (__UpLvlCommAmttal).ToString(ConstantString.STR_AMT_FORMAT);
                             _ws.Cells["J" + (_startRow - 2)].Value = (__AgentCommAmttal).ToString(ConstantString.STR_AMT_FORMAT);
-                            _ws.Cells["K" + (_startRow - 2)].Value = (__UpLvlCommAmttal).ToString(ConstantString.STR_AMT_FORMAT);
+                            _ws.Cells["K" + (_startRow - 2)].Value = (__UpLvlCommAmttal - __AgentCommAmttal).ToString(ConstantString.STR_AMT_FORMAT);
                         }
-                        __AgentCommAmttalAll = __AgentCommAmttalAll + __AgentCommAmttal;
+                        __AgentCommAmttalAll = __AgentCommAmttalAll + ((((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0)) / 10000)); ;
                         __UpLvlCommAmttalAll = __UpLvlCommAmttalAll + __UpLvlCommAmttal;
+                        __AgentCommAmttal = 0;
+                        __UpLvlCommAmttal = 0;
                     }
                     _startRow++;
                     _ws.Cells["I" + _startRow].Value = Lang.txtSum + ":";
