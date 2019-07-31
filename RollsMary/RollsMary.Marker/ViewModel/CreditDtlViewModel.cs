@@ -92,6 +92,16 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
+        private Visibility _isTelBOn = (!SysInfo.IsTelB & LoginInfo.wLineGrp == "") ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility IsTelBOn
+        {
+            get { return _isTelBOn; }
+            set
+            {
+                Set(() => IsTelBOn, ref _isTelBOn, value);
+            }
+        }
+
         private Visibility _isOthLineGrpVisibility = LoginInfo.wLineGrp == "" ? Visibility.Visible : Visibility.Collapsed;
         public Visibility IsOthLineGrpVisibility
         {
@@ -99,16 +109,6 @@ namespace RollsMary.Marker.ViewModel {
             set
             {
                 Set(() => IsOthLineGrpVisibility, ref _isOthLineGrpVisibility, value);
-            }
-        }
-
-        private int _rowHeight = LoginInfo.wLineGrp == "" ? 30 : 0;
-        public int RowHeight
-        {
-            get { return _rowHeight; }
-            set
-            {
-                Set(() => RowHeight, ref _rowHeight, value);
             }
         }
 
