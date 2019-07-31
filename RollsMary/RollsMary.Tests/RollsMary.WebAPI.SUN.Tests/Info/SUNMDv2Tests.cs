@@ -7,8 +7,8 @@ using RollsMary.WebAPI.SUN.Models.V2;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Transactions;
 using System.Linq;
+using System.Transactions;
 using System.Web.Http.Results;
 
 namespace RollsMary.WebAPI.SUN.Info.Tests {
@@ -182,9 +182,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetUserReadRecord(JsonConvert.DeserializeObject<SetUserReadRecordRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.wCode == 0) {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.wMessage != null) {
+                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _rtnMsg = _rtnList.Content.wMessage;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }

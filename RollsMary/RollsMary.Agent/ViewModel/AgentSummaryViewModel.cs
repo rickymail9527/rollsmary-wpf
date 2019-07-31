@@ -1330,6 +1330,11 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => ShowHighlyValued, ref __showHighlyValued, value); }
         }
 
+        private string __highlyValuedRemark;
+        public string HighlyValuedRemark {
+            get { return __highlyValuedRemark; }
+            set { Set(() => HighlyValuedRemark, ref __highlyValuedRemark, value); }
+        }
         //IsBusy
 
         private bool __IsCompAllStatusBusy = false;
@@ -10006,6 +10011,7 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCelebrity = AgentIdentityLstData.Where(m => m.wType == "CELEBRITY").Any();
                     ShowSpecialAcct = AgentIdentityLstData.Where(m => m.wType == "SPECIAL_ACCT").Any();
                     ShowHighlyValued = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").Any();
+                    HighlyValuedRemark = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").FirstOrDefault()?.wRemark;  //2019-07-16 OP#30769,鼠標移過加上提示
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);

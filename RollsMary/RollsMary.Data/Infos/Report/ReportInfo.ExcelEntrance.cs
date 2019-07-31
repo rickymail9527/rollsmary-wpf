@@ -1249,6 +1249,11 @@ namespace RollsMary.Data.Infos {
                         _rpt = new ExRptOperateCapitalTranMonthlyReport(__valCollect);
                     }
                     break;
+
+                // 營運系統-->營運報表
+                case "ROPERATERPT":
+                    _rpt = new ExRptOperateReport(__valCollect);
+                    break;
                 #endregion GrpReport_Operate
 
                 #region GrpReport_Foreign
@@ -1548,6 +1553,13 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptRptPokerTotalRolling(__valCollect);
                     break;
                 #endregion
+
+                #region Poker 簽碼戶口及上線佣金報表
+                case "POKERAGENTANDUPLVLAGENTCOMMAMT":
+                    _rpt = new ExRptPokerAgentAndUpLvlAgentCommAmt(__valCollect);
+                    break;
+                #endregion
+
 
                 #region 
                 case "POKERCOUNTERBAL":

@@ -910,9 +910,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
-                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null 
+                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null
                             && new int[] { 999
-                            ,9999 
+                            ,9999
                             ,10016004
                             ,10016005
                             ,10016006
@@ -921,21 +921,31 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             ,10019003
                             ,10019004
                             }.Contains(__errNo ?? 0)) {
-                            string _url = _rp.wNotifyUrl;
 
-                            Dictionary<string, string> _dict = new Dictionary<string, string>();
+                                try {
+                                    string _url = _rp.wNotifyUrl;
 
-                            _dict.Add("wMachineName", _rtn.wMachineName);
-                            _dict.Add("wMsg", _rtn.wMsg);
-                            _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
-                            _dict.Add("wRequestID", _rp.wRequestID.ToString());
-                            _dict.Add("wStatus", _rtn.wStatus);
-                            _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                            _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
-                            string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
-                            string _postData = Utils.CreateFormattedPostRequest(_dict);
+                                    Dictionary<string, string> _dict = new Dictionary<string, string>();
 
-                            _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                                    _dict.Add("wMachineName", _rtn.wMachineName);
+                                    _dict.Add("wMsg", _rtn.wMsg);
+                                    _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
+                                    _dict.Add("wRequestID", _rp.wRequestID.ToString());
+                                    _dict.Add("wStatus", _rtn.wStatus);
+                                    _dict.Add("wStatusMsg", _rtn.wStatusMsg);
+                                    _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
+                                    string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                                    string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                                    _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                                } catch (Exception ex) {
+
+                                    string notify_errmsg = "";
+                                    int? notify_errCode = 0;
+                                    _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
+
+                                }
+      
                         }
 
                         return _rtn;
@@ -1563,7 +1573,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wIDNo = _saad.pIdCardNo,
                                                 wUpdBy = 1000000000,
                                                 wSync_IMMEDIATE = "Y",
-                                                wIDExpireDate = _saad.pIdExpireDate
+                                                wPassptExpiry = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -1972,7 +1982,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
                                                 wUpdBy = 1000000000,
-                                                wIDExpireDate = _saad.pIdExpireDate
+                                                wPassptExpiry = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;

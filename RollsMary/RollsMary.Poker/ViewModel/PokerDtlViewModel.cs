@@ -86,14 +86,14 @@ namespace RollsMary.Poker.ViewModel {
             if (pFunctionCd == ViewModelCode.POKERDTL)
                 LoadData();
 
-            if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL)
-                LoadData();
+            //if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL)
+            //    LoadData();
 
-            if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCEBETTING)
-                LoadData();
+            //if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCEBETTING)
+            //    LoadData();
 
-            if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCETRAN)
-                LoadData();
+            //if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCETRAN)
+            //    LoadData();
 
             if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYERDTL)
                 LoadData();
@@ -311,13 +311,13 @@ namespace RollsMary.Poker.ViewModel {
         //}
 
 
-        private DataList<GetPokerInsuranceRatioResult> _PokerInsuranceRatioData = new DataList<GetPokerInsuranceRatioResult>();
-        public DataList<GetPokerInsuranceRatioResult> PokerInsuranceRatioData {
-            get { return _PokerInsuranceRatioData; }
-            set {
-                Set(() => PokerInsuranceRatioData, ref _PokerInsuranceRatioData, value);
-            }
-        }
+        //private DataList<GetPokerInsuranceRatioResult> _PokerInsuranceRatioData = new DataList<GetPokerInsuranceRatioResult>();
+        //public DataList<GetPokerInsuranceRatioResult> PokerInsuranceRatioData {
+        //    get { return _PokerInsuranceRatioData; }
+        //    set {
+        //        Set(() => PokerInsuranceRatioData, ref _PokerInsuranceRatioData, value);
+        //    }
+        //}
 
         private decimal _txtTableChipAmt;
         public decimal txtTableChipAmt {
@@ -411,6 +411,15 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private List<Option> _AgentStageOptionLst = new List<Option>();
+        public List<Option> AgentStageOptionLst {
+
+            get { return _AgentStageOptionLst; }
+            set {
+                Set(() => AgentStageOptionLst, ref _AgentStageOptionLst, value);
+            }
+        }
+
         private GetPokerTranAgentLstResult _selectedAgentRollTran;
         public GetPokerTranAgentLstResult selectedAgentRollTran {
             get { return _selectedAgentRollTran; }
@@ -418,12 +427,21 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
                 if (_selectedAgentRollTran != null) {
                     UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
+                    if (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "S") {
+                        AgentStageOptionLst.Clear();
+                        AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                        AgentStageOptionLst.Add(new Option { Key = "S", Title = Lang.txtPokerAgentStage_CLOSED });
+                    } else if (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T") {
+                        AgentStageOptionLst.Clear();
+                        AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                        AgentStageOptionLst.Add(new Option { Key = "T", Title = Lang.txtPokerAgentStage_CLOSED });
+                    }
                     wRecstatus = _selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
                     wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
                     wPendingAmount = _selectedAgentRollTran.PendingAmount;
                     wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
                     pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
-                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
+                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID, "CAPITAL");
                     CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                     LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
                     StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
@@ -437,10 +455,15 @@ namespace RollsMary.Poker.ViewModel {
                     __leaveRemarkChangeList.Clear();
                     //IsPlayerInfoChanged = false;
                     IsEnableSendSMSButton = (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && _selectedAgentRollTran.RecStage == "TERM" && _selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
+
+
+
+
                 } else {
                     wRecstatus = "T";
                     IsEnableSendSMSButton = false;
                 }
+
 
             }
         }
@@ -770,7 +793,7 @@ namespace RollsMary.Poker.ViewModel {
                 bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
                 bRowID = pPokerTranRid,
-                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID ?? 0
+                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID
             };
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
 
@@ -875,16 +898,16 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
-        private RelayCommand<object> __Call_PokerInsuranceAddCapitalCommand;
+        //private RelayCommand<object> __Call_PokerInsuranceAddCapitalCommand;
 
-        public RelayCommand<object> Call_PokerInsuranceAddCapitalCommand {
-            get {
-                if (__Call_PokerInsuranceAddCapitalCommand == null) {
-                    __Call_PokerInsuranceAddCapitalCommand = new RelayCommand<object>((param) => Call_PokerInsuranceAddCapital());
-                }
-                return __Call_PokerInsuranceAddCapitalCommand;
-            }
-        }
+        //public RelayCommand<object> Call_PokerInsuranceAddCapitalCommand {
+        //    get {
+        //        if (__Call_PokerInsuranceAddCapitalCommand == null) {
+        //            __Call_PokerInsuranceAddCapitalCommand = new RelayCommand<object>((param) => Call_PokerInsuranceAddCapital());
+        //        }
+        //        return __Call_PokerInsuranceAddCapitalCommand;
+        //    }
+        //}
 
 
 
@@ -900,110 +923,110 @@ namespace RollsMary.Poker.ViewModel {
             }
         }*/
 
-        private void Call_PokerInsuranceAddCapital() {
+        //private void Call_PokerInsuranceAddCapital() {
 
-            ModelBase _param = new ModelBase() {
-                bActionType = ActionType.EDIT,
-                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL,
-                bRowID = pPokerTranRid
-            };
-            CreatePopup(typeof(PopupPokerInsuranceAddCapitalView), _param.bFunctionCd, _param, true);
+        //    ModelBase _param = new ModelBase() {
+        //        bActionType = ActionType.EDIT,
+        //        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL,
+        //        bRowID = pPokerTranRid
+        //    };
+        //    CreatePopup(typeof(PopupPokerInsuranceAddCapitalView), _param.bFunctionCd, _param, true);
 
-        }
-
-
+        //}
 
 
-        private ICommand __Call_PokerInsuranceBettingCommand;
-        public ICommand Call_PokerInsuranceBettingCommand {
-            get {
-                if (__Call_PokerInsuranceBettingCommand == null) {
-                    __Call_PokerInsuranceBettingCommand = new RelayCommand<object>((param) => Call_PokerInsuranceBetting());
-                }
-                return __Call_PokerInsuranceBettingCommand;
-            }
-        }
-
-        private void Call_PokerInsuranceBetting() {
 
 
-            ModelBase _param = new ModelBase() {
-                bActionType = ActionType.INSERT,
-                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING,
-                bFlowCd = ViewModelCode.POPUPPOKERINSURANCEBETTING,
-                bRowID = pPokerInsTranRid,
-                bRowID2 = pPokerTranRid
-            };
+        //private ICommand __Call_PokerInsuranceBettingCommand;
+        //public ICommand Call_PokerInsuranceBettingCommand {
+        //    get {
+        //        if (__Call_PokerInsuranceBettingCommand == null) {
+        //            __Call_PokerInsuranceBettingCommand = new RelayCommand<object>((param) => Call_PokerInsuranceBetting());
+        //        }
+        //        return __Call_PokerInsuranceBettingCommand;
+        //    }
+        //}
+
+        //private void Call_PokerInsuranceBetting() {
 
 
-            CreatePopup(typeof(PopupPokerInsuranceBettingView), _param.bFunctionCd, _param, true);
-
-        }
-
-        private ICommand __Call_PokerInsuranceTranDtlCommand;
-        public ICommand Call_PokerInsuranceTranDtlCommand {
-            get {
-                if (__Call_PokerInsuranceTranDtlCommand == null) {
-                    __Call_PokerInsuranceTranDtlCommand = new RelayCommand<object>((param) => Call_PokerInsuranceTranDtl(param));
-                }
-                return __Call_PokerInsuranceTranDtlCommand;
-            }
-        }
-
-        private void Call_PokerInsuranceTranDtl(object pRecord) {
-
-            GetPokerInsuranceTranResult GetPokerTranData = pRecord as GetPokerInsuranceTranResult;
-            ModelBase _param = new ModelBase() {
-                bData = GetPokerTranData,
-                bActionType = ActionType.EDIT,
-                bFunctionCd = ViewModelCode.POPPOPUPPOKERINSURANCEDTL,
-                bRowID = pPokerTranRid,
-                bRowID2 = GetPokerTranData.RowID
-            };
-            CreatePopup(typeof(PopupPokerInsuranceTranDetailView), _param.bFunctionCd, _param, true);
-
-        }
+        //    ModelBase _param = new ModelBase() {
+        //        bActionType = ActionType.INSERT,
+        //        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING,
+        //        bFlowCd = ViewModelCode.POPUPPOKERINSURANCEBETTING,
+        //        bRowID = pPokerInsTranRid,
+        //        bRowID2 = pPokerTranRid
+        //    };
 
 
-        private void Call_PokerEditInsurance(object pRecord) {
+        //    CreatePopup(typeof(PopupPokerInsuranceBettingView), _param.bFunctionCd, _param, true);
 
-            GetPokerInsuranceTranResult GetPokerTranData = pRecord as GetPokerInsuranceTranResult;
-            ModelBase _param = new ModelBase() {
-                bData = GetPokerTranData,
-                bActionType = ActionType.EDIT,
-                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCETRAN,
-                bRowID = pPokerTranRid,
-                bRowID2 = GetPokerTranData.RowID
-            };
-            CreatePopup(typeof(PopupPokerInsuranceTranEditView), _param.bFunctionCd, _param, true);
+        //}
 
-        }
+        //private ICommand __Call_PokerInsuranceTranDtlCommand;
+        //public ICommand Call_PokerInsuranceTranDtlCommand {
+        //    get {
+        //        if (__Call_PokerInsuranceTranDtlCommand == null) {
+        //            __Call_PokerInsuranceTranDtlCommand = new RelayCommand<object>((param) => Call_PokerInsuranceTranDtl(param));
+        //        }
+        //        return __Call_PokerInsuranceTranDtlCommand;
+        //    }
+        //}
 
-        private ICommand __Call_PokerInsuranceSettlementCommand;
-        public ICommand Call_PokerInsuranceSettlementCommand {
-            get {
-                if (__Call_PokerInsuranceSettlementCommand == null) {
-                    __Call_PokerInsuranceSettlementCommand = new RelayCommand<object>((param) => Call_PokerInsuranceSettlement());
-                }
-                return __Call_PokerInsuranceSettlementCommand;
-            }
-        }
+        //private void Call_PokerInsuranceTranDtl(object pRecord) {
 
-        private void Call_PokerInsuranceSettlement() {
+        //    GetPokerInsuranceTranResult GetPokerTranData = pRecord as GetPokerInsuranceTranResult;
+        //    ModelBase _param = new ModelBase() {
+        //        bData = GetPokerTranData,
+        //        bActionType = ActionType.EDIT,
+        //        bFunctionCd = ViewModelCode.POPPOPUPPOKERINSURANCEDTL,
+        //        bRowID = pPokerTranRid,
+        //        bRowID2 = GetPokerTranData.RowID
+        //    };
+        //    CreatePopup(typeof(PopupPokerInsuranceTranDetailView), _param.bFunctionCd, _param, true);
 
-
-            ModelBase _param = new ModelBase() {
-                bActionType = ActionType.EDIT,
-                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCETRAN,
-                bRowID = pPokerTranRid,
-                bRowID2 = pPokerInsTranRid
-
-            };
+        //}
 
 
-            CreatePopup(typeof(PopupPokerInsuranceTranEditView), _param.bFunctionCd, _param, true);
+        //private void Call_PokerEditInsurance(object pRecord) {
 
-        }
+        //    GetPokerInsuranceTranResult GetPokerTranData = pRecord as GetPokerInsuranceTranResult;
+        //    ModelBase _param = new ModelBase() {
+        //        bData = GetPokerTranData,
+        //        bActionType = ActionType.EDIT,
+        //        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCETRAN,
+        //        bRowID = pPokerTranRid,
+        //        bRowID2 = GetPokerTranData.RowID
+        //    };
+        //    CreatePopup(typeof(PopupPokerInsuranceTranEditView), _param.bFunctionCd, _param, true);
+
+        //}
+
+        //private ICommand __Call_PokerInsuranceSettlementCommand;
+        //public ICommand Call_PokerInsuranceSettlementCommand {
+        //    get {
+        //        if (__Call_PokerInsuranceSettlementCommand == null) {
+        //            __Call_PokerInsuranceSettlementCommand = new RelayCommand<object>((param) => Call_PokerInsuranceSettlement());
+        //        }
+        //        return __Call_PokerInsuranceSettlementCommand;
+        //    }
+        //}
+
+        //private void Call_PokerInsuranceSettlement() {
+
+
+        //    ModelBase _param = new ModelBase() {
+        //        bActionType = ActionType.EDIT,
+        //        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCETRAN,
+        //        bRowID = pPokerTranRid,
+        //        bRowID2 = pPokerInsTranRid
+
+        //    };
+
+
+        //    CreatePopup(typeof(PopupPokerInsuranceTranEditView), _param.bFunctionCd, _param, true);
+
+        //}
 
 
 
@@ -1323,6 +1346,11 @@ namespace RollsMary.Poker.ViewModel {
         private async void LoadData(bool search = false) {
             try {
                 IsBusy = true;
+                if (AgentStageOptionLst != null) {
+                    AgentStageOptionLst.Clear();
+                    AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                    AgentStageOptionLst.Add(new Option { Key = "T", Title = Lang.txtPokerAgentStage_CLOSED });
+                }
 
                 //var _Task_GetPokerInsuranceTran = Task.Run(() => _repository.GetPokerInsuranceTran(new GetPokerInsuranceTranRt { pPokerTranRID = pPokerTranRid }));
                 var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt { pPokerTranRID = pPokerTranRid }));
@@ -1349,6 +1377,7 @@ namespace RollsMary.Poker.ViewModel {
                 UcDateVM_Out.wTime = PokerTranData.EndDT;
                 PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_Task_GetPokerTranAgentLst.Result.wLst);
                 //PokerInsuranceTrantLst = new DataList<GetPokerInsuranceTranResult>(_Task_GetPokerInsuranceTran.Result.wLst.OrderBy(w => w.SeqNo));
+
 
 
 

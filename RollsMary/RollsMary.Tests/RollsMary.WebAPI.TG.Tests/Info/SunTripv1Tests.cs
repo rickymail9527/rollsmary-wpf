@@ -409,9 +409,18 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAgentAuth(JsonConvert.DeserializeObject<SetAgentAuthRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.wCode == 0) {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.wMessage != null) {
+                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _rtnMsg = _rtnList.Content.wMessage;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }
@@ -461,9 +470,18 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAuthAccess(JsonConvert.DeserializeObject<SetAuthAccessRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.wCode == 0) {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.wMessage != null) {
+                                        _t.wRtnMsg = _rtnList.Content.wMessage;
+                                        _rtnMsg = _rtnList.Content.wMessage;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }
