@@ -4721,13 +4721,12 @@ namespace RollsMary.Store.ViewModel {
                     pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
                 }
 
-                if (ParamIn.bFunctionCd == ViewModelCode.AGENTPROFILEHOLDCHIPTRANLST) {
+                if (ParamIn.bFunctionCd == ViewModelCode.AGENTPROFILEHOLDCHIPTRANLST || (String.IsNullOrWhiteSpace(ParamIn.bFlowCd) && __DisplayType == FinancialDisplayType.HOLD_WITHDRAWAL)) {
                     if (pTCM.pTME == null) {
                         pTCM.pTME = new TransferModelExtend();
                     }
                     pTCM.pTME.FlowCd = ViewModelCode.AGENTPROFILEHOLDCHIPTRANLST;
-                    pTCM.pTME.RowID = ((ModelBase)ParamIn.bData).bRowID;
-                    pTCM.pTME.RecType = FinancialServiceType;
+                    pTCM.pTME.RefNo = ParamIn.bRefNo;
                 }
 
                 bool _RtnResult = Set_Transfer(ref pTCM, true, isPrint);

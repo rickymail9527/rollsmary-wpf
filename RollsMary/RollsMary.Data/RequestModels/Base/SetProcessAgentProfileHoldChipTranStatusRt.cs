@@ -5,11 +5,11 @@ namespace RollsMary.Data.RequestModels.Base {
     [DataContract]
     public class SetProcessAgentProfileHoldChipTranStatusRt : BaseRt {
 
-        [DataMember]
-        public long RowID { get; set; }
-
         //[DataMember]
-        //public string FreezeType { get; set; }
+        //public long RowID { get; set; }
+
+        [DataMember]
+        public string CapitalTranRefNo { get; set; }
 
         [DataMember]
         public string UUID { get; set; }

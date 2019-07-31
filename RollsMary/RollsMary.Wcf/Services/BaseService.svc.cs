@@ -256,7 +256,7 @@ namespace RollsMary.Wcf.Services {
                         _info.SetPokerTranCentreResponse(rt, ref _ErrCode, ref _msg);
                     } else if (pRt.pTransferModelExtend.FlowCd == "AGENTPROFILEHOLDCHIPTRANLST") {
                         SetProcessAgentProfileHoldChipTranStatusRt _rt = new SetProcessAgentProfileHoldChipTranStatusRt() {
-                            RowID = pRt.pTransferModelExtend.RowID,
+                            CapitalTranRefNo = pRt.pTransferModelExtend.RefNo,
                             UUID = pGUID,
                             bMainCompNo = pRt.pTransferModel.wCompNo
                             //FreezeType = pRt.pTransferModelExtend.RecType == "DEPOSIT" ? "F" : "U",

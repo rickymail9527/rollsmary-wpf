@@ -236,7 +236,7 @@ namespace RollsMary.Store.ViewModel {
                         wFinancialServiceType = "WITHDRAWAL",
                         //bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
                         bRefNo = _result.FreezeRefNo,
-                        bData = new ModelBase { bRowID = _result.RowID, }
+                        //bData = new ModelBase { bRowID = _result.RowID, }
                     }, true, ActionType.INSERT);
                 LoadData();
             }
