@@ -72,8 +72,10 @@ namespace RollsMary.Expense.ViewModel {
                     _spvm.UcDateTimePeriodVM.txtDate = Lang.wDebitDate;
 
                     //單號，房號，線組
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.txtLineGrp, pText_Text_Ext = "(A-Z)" });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 9, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wVoucherNo });
+                    if (LoginInfo.wLineGrp == "") {
+                        _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.txtLineGrp, pText_Text_Ext = "(A-Z)" });
+                        _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 9, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wVoucherNo });
+                    }
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 10, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wRoomNo });
 
                     SetInitSearchPanel();
@@ -300,6 +302,14 @@ namespace RollsMary.Expense.ViewModel {
         private Visibility _IsShowAddPanel = Visibility.Collapsed;
         public Visibility IsShowAddPanel { get { return _IsShowAddPanel; } set { Set(() => IsShowAddPanel, ref _IsShowAddPanel, value); } }
 
+        private Visibility _LineGrpRelatedVisible = Visibility.Collapsed;
+        public Visibility LineGrpRelatedVisible {
+            get { return _LineGrpRelatedVisible; }
+            set {
+                Set(() => LineGrpRelatedVisible, ref _LineGrpRelatedVisible, value);
+            }
+        }
+
         private ICommand _Company_SelectionChangedCommand;
         public ICommand Company_SelectionChangedCommand {
             get {
@@ -388,6 +398,7 @@ namespace RollsMary.Expense.ViewModel {
         public override void Preload() {
             var param = ((ModelBase)ParamIn);
             UcAgentCodeVM.wAgentCodeIn = param.bAgentCodeIn;
+            LineGrpRelatedVisible = (LoginInfo.wLineGrp == "") ? Visibility.Visible : Visibility.Collapsed;
             LoadNewData();
             Run_Base_Command(CommandLst.SearchCommand);
         }
@@ -774,6 +785,7 @@ namespace RollsMary.Expense.ViewModel {
 
         private async void LoadEditData(GetExpTranCardResult pRecord) {
             IsNew = false;
+            IsShowAddPanel = (LoginInfo.wLineGrp == "") ? Visibility.Collapsed : Visibility.Visible;
             //check 如果不是該記錄的公司不等於登入的公司就不讓修改和刪除
             Set_CommandEnable(CommandLst.SaveCommand, LoginInfo.wCompNo == pRecord.wCompNo);
             Set_CommandEnable(CommandLst.DelCommand, LoginInfo.wCompNo == pRecord.wCompNo);
@@ -788,7 +800,7 @@ namespace RollsMary.Expense.ViewModel {
             UcAgentCodeVM.wAgentCodeIn = ExpTranDtlResult.wAgentCodeIn;
             UcAgentCodeVM.GetAgentCommand.Execute(null);
 
-            RoomExtVisibility = !IsNew && ExpTranDtlResult.wExpTypeCode == AcsExpType.HOTEL.ToString() ? Visibility.Visible : Visibility.Collapsed;
+            RoomExtVisibility = !IsNew && ExpTranDtlResult.wExpTypeCode == AcsExpType.HOTEL.ToString() && LoginInfo.wLineGrp == "" ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private async void LoadData() {

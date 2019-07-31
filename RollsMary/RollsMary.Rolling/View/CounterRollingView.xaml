@@ -631,7 +631,8 @@
                             <TextBlock
                                 Margin="0,0,5,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding TabItemForATATitle}" />
+                                Text="{Binding TabItemForATATitle}"
+                                Visibility="{Binding LineGrpRelatedVisible}"/>
                         </StackPanel>
 
                     </TabItem.Header>

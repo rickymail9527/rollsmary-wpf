@@ -97,6 +97,7 @@ namespace RollsMary.Rolling.ViewModel {
         public override void Preload() {
             RegisterMessage();
 
+
             //------------------------Reset Default Value--------------------------------------
 
             string _allowQRScan = SysInfo.mSysTable.Where(x => x.wItemCode == "ALLOW_QR_SCAN" && x.wType == "SYS" && x.wCompNo == LoginInfo.wCompMainNo).Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -114,7 +115,10 @@ namespace RollsMary.Rolling.ViewModel {
             string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableSettleCurrCode) ? new string[] { } : _enableSettleCurrCode.Split(',');
             IsEnableSettleCurrCode = !_enableSettleCurrCodeList.Any(x => x == LoginInfo.wLocation.ToString());
             VisSettleCurrCode = IsEnableSettleCurrCode ? Visibility.Visible : Visibility.Collapsed;
+            LineGrpRelatedVisible = (LoginInfo.wLineGrp == "") ? Visibility.Visible : Visibility.Collapsed;
             HideColumns = IsEnableSettleCurrCode ? "" : "7";
+            HideColumns += (LineGrpRelatedVisible == Visibility.Collapsed) ? ",3,4,13,14" : "";
+
 
             if (IsEnableRollService == "Y") VisNewRollSer = Visibility.Visible;
             //int __curCompNo;
@@ -1299,6 +1303,13 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private Visibility _LineGrpRelatedVisible = Visibility.Collapsed;
+        public Visibility LineGrpRelatedVisible {
+            get { return _LineGrpRelatedVisible; }
+            set {
+                Set(() => LineGrpRelatedVisible, ref _LineGrpRelatedVisible, value);
+            }
+        }
         public string IsEnableRollService { get { return SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_CISCO_TRANSLATE_PWD" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? ""; } }
 
         private bool _IsRCBusy;
@@ -3495,8 +3506,8 @@ namespace RollsMary.Rolling.ViewModel {
                 };
                 GetRollTranDtlByTranNo_PrintRp _u = __repository.GetRollTranDtlByTranNo_Print(_rt);
 
-                if (_u.wRecordCount > 0 &&  _u.msg == "OK") {
-                                  
+                if (_u.wRecordCount > 0 && _u.msg == "OK") {
+
                     GetRollTranDtlByTranNo_PrintResult _printdtl = _u.wLst.FirstOrDefault();
                     string _printAmt = "";
                     if (_printdtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
@@ -3536,8 +3547,8 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void SetSlipMulti() {
-            if (RollingTranDtlData != null ) {
-                            
+            if (RollingTranDtlData != null) {
+
                 DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
                 List<GetRollTranDtlByTranNoResult> RollDtlLst = RollingTranDtlData.ToList();
                 string richTextData = "";
@@ -3573,7 +3584,7 @@ namespace RollsMary.Rolling.ViewModel {
                 //} else {
                 BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
                 //}
-             }
+            }
         }
 
 

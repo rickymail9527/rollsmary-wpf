@@ -45,7 +45,8 @@
                         Margin="10,0,0,0"
                         Padding="5"
                         Command="{Binding PrintAllRoomCommand}"
-                        Content="{x:Static lang:Lang.global_btnPrintAllRoom}" />
+                        Content="{x:Static lang:Lang.global_btnPrintAllRoom}"
+                        Visibility="{Binding LineGrpRelatedVisible}" />
                     <Button
                         x:Name="btnRoomExt"
                         Width="80"
