@@ -123,7 +123,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["F" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
                         _ws.Cells["G" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
                         //   _ws.Cells["H" + _startRow].Value = ((((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0)) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
-                        _ws.Cells["I" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.IOUCommRate ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.CashCommRate ?? 0))).ToString(ConstantString.STR_AMT_FORMAT);
+                        // _ws.Cells["I" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.IOUCommRate ?? 0) + (GetRptPokerSettleCommLstByAgentCodeIn.CashCommRate ?? 0))).ToString(ConstantString.STR_AMT_FORMAT);
                         _startRow++;
                         if (GetRptPokerSettleCommLstFilterByAgentCodeIn.Count() > 0) {
                             _ws.Cells["C" + _startRow].Value = Lang.txtAgent;
