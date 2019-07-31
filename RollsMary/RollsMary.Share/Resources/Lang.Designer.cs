@@ -70602,7 +70602,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 客戶數據分析資料.
+        ///   Looks up a localized string similar to 客戶數據分析Top Bar.
         /// </summary>
         public static string typeMARKETING_ACCOUNTDATAANALYSIS_Core {
             get {

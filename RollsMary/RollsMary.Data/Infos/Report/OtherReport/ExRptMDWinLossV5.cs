@@ -5647,7 +5647,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtHighestOperateAmount;
                     _ws.Cells["R" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wOperateTopAmt) + Lang.txt10K;
                     _ws.Cells["AB" + (CurrRow + 1)].Value = Lang.txtAverageOperateAmount;
-                    _ws.Cells["AM" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wOperateTopAmt) + Lang.txt10K;
+                    _ws.Cells["AM" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wOperateAvgAmt) + Lang.txt10K;
 
                     FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
                     FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, _contentFontSize, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Bottom, GemBox.Spreadsheet.LineStyle.None);
@@ -5728,6 +5728,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     CurrRow++;
 
                 }
+            } else {
+                CurrRow++;
+                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtNoRelativeData;
+                FormatFreeStyle(_ws, "C", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 51);
+                currentRowHeight += _ws.Cells["A" + (CurrRow + 1)].Row.Height;
+                CurrRow++;
+
             }
 
 
@@ -6179,7 +6186,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["U" + (CurrRow + 1)].Value = Lang.txtAgentIdentityTitle;
                 _ws.Cells["AA" + (CurrRow + 1)].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == LstMDInfo[0].wAgentIdentity).Select(x => x.Title).FirstOrDefault() ?? "";
                 FormatFreeStyle(_ws, "U", CurrRow, _ColumnColor, _ColumnColor, Color.SkyBlue, 500, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "AA", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
+                FormatFreeStyle(_ws, "AA", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 26, 51);
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
                 CurrRow++;

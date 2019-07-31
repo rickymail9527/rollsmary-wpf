@@ -373,6 +373,11 @@ namespace RollsMary.Marketing.ViewModel.Popup {
             try {
                 IsBusy = true;
                 if (ParamIn != null) {
+                    if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusinessType)) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtJobType);
+                        return;
+                    }
+
                     //  List<GetEAgentMDCompInfoResult> _CompLst = new List<GetEAgentMDCompInfoResult>();
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         GetEAgentMDCompInfoRst.wRefRID = ParamIn.bRowID;
