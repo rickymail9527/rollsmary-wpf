@@ -56378,6 +56378,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 重設代理登入密碼.
+        /// </summary>
+        public static string txtSMSSCMv3TelbAgentResetWebPw {
+            get {
+                return ResourceManager.GetString("txtSMSSCMv3TelbAgentResetWebPw", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 代理登入密碼.
         /// </summary>
         public static string txtSMSSCMv3TelbAgentWebPw {

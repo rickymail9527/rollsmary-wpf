@@ -5068,7 +5068,22 @@ namespace RollsMary.Data.Infos.Agent {
 
         }
 
+        public void SendTelbAgentResetWebPasswordSMS(SendTelbAgentResetWebPasswordSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SCM_TelbAgentResetWebPasswordSMS(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SendTelbAgentResetWebPasswordSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
 
+        }
 
         #endregion
 

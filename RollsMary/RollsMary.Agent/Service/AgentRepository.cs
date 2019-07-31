@@ -3290,5 +3290,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+        public async Task<SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(SendTelbAgentResetWebPasswordSMSRt pRt) {
+            SendTelbAgentResetWebPasswordSMSRp _rtn = new SendTelbAgentResetWebPasswordSMSRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendTelbAgentResetWebPasswordSMSAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

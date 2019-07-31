@@ -31982,4 +31982,7 @@
   <data name="txtRollingCallRtnSMS" xml:space="preserve">
     <value>現金退碼</value>
   </data>
+  <data name="txtSMSSCMv3TelbAgentResetWebPw" xml:space="preserve">
+    <value>重設代理登入密碼</value>
+  </data>
 </root>

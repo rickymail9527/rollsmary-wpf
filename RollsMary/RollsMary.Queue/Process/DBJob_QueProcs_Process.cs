@@ -1590,6 +1590,15 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessSCMv3TelbAgentResetWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                __info.SetSCMv3TelbAgentResetWebPasswordSMS(pAgentCodeIn);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void ProcessSCMv3TelbExitSMS(long pAdmissionID) {
             try {
                 __info.SetSCMv3TelbExitSMS(pAdmissionID);
