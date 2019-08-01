@@ -90,9 +90,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 return false;
             }
 
-            if (GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() > wTTLRolling) {
+            //if (GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() > wTTLRolling) {
 
-                ShowMessage(DialogType.Warning, Lang.txtMsgMoreThanICRAmount);
+            //    ShowMessage(DialogType.Warning, Lang.txtMsgMoreThanICRAmount);
+            //    return false;
+            //}
+
+            if (GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() != wTTLRolling) {
+
+                ShowMessage(DialogType.Warning, Lang.msgRollingNotEqualSource);
                 return false;
             }
 

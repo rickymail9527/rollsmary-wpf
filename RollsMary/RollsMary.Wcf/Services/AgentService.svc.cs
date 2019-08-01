@@ -4205,6 +4205,24 @@ namespace RollsMary.Wcf.Services {
 
         }
 
+        public SendTelbAgentResetWebPasswordSMSRp SendTelbAgentResetWebPasswordSMS(SendTelbAgentResetWebPasswordSMSRt pRt) {
+            SendTelbAgentResetWebPasswordSMSRp _rp = new SendTelbAgentResetWebPasswordSMSRp();
+
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _info.SendTelbAgentResetWebPasswordSMS(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+
+        }
+
         public GetAgentAppsAuthAccessRp GetAgentAppsAuthAccess(GetAgentAppsAuthAccessRt pRt) {
             GetAgentAppsAuthAccessRp _rp = new GetAgentAppsAuthAccessRp();
 

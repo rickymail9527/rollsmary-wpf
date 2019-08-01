@@ -5375,6 +5375,51 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SendTelbAgentResetWebPasswordSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SendTelbAgentResetWebPasswordSMSRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummaryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -29595,6 +29640,13 @@ namespace RollsMary.Agent.AgentService {
     [System.Runtime.Serialization.DataContractAttribute(Name="SendTelbAgentWebPasswordSMSRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
     [System.SerializableAttribute()]
     public partial class SendTelbAgentWebPasswordSMSRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SendTelbAgentResetWebPasswordSMSRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SendTelbAgentResetWebPasswordSMSRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -100938,6 +100990,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SendTelbAgentWebPasswordSMS", ReplyAction="http://tempuri.org/IAgentService/SendTelbAgentWebPasswordSMSResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SendTelbAgentResetWebPasswordSMS", ReplyAction="http://tempuri.org/IAgentService/SendTelbAgentResetWebPasswordSMSResponse")]
+        RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRp SendTelbAgentResetWebPasswordSMS(RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SendTelbAgentResetWebPasswordSMS", ReplyAction="http://tempuri.org/IAgentService/SendTelbAgentResetWebPasswordSMSResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessAgentAccountType", ReplyAction="http://tempuri.org/IAgentService/SetProcessAgentAccountTypeResponse")]
         RollsMary.Agent.AgentService.SetBaseRp SetProcessAgentAccountType(RollsMary.Agent.AgentService.SetProcessAgentAccountTypeRt pRt);
         
@@ -102540,6 +102598,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRt pRt) {
             return base.Channel.SendTelbAgentWebPasswordSMSAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRp SendTelbAgentResetWebPasswordSMS(RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRt pRt) {
+            return base.Channel.SendTelbAgentResetWebPasswordSMS(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRt pRt) {
+            return base.Channel.SendTelbAgentResetWebPasswordSMSAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.SetBaseRp SetProcessAgentAccountType(RollsMary.Agent.AgentService.SetProcessAgentAccountTypeRt pRt) {

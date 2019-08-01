@@ -9,6 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
         private static List<Option> __lstAll = new List<Option>();
         private static List<Option> __lst_Roll = new List<Option>();
+        private static List<Option> __lst_AT = new List<Option>();
         private static List<Option> __lst_Status_Place = new List<Option>();
         private static List<Option> __lst_Roll_ATA = new List<Option>();
         private static List<Option> __lst_Roll_ATA_All = new List<Option>();
@@ -28,6 +29,9 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lst_Roll.Add(new Option() { Key = "O", Title = Lang.txtCheckIn });
             __lst_Roll.Add(new Option() { Key = "C", Title = Lang.RollStatusOptC });
+
+            __lst_AT.Add(new Option() { Key = "A", Title = Lang.RollStatusOptO, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#04B431") });
+            __lst_AT.Add(new Option() { Key = "T", Title = Lang.RollStatusOptC, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000") });
 
             __lst_Status_Pit.Add(new Option() { Key = "A", Title = Lang.txtRollStatusOptO, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#04B431") });
             __lst_Status_Pit.Add(new Option() { Key = "T", Title = Lang.txtRollStatusOptC, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000") });
@@ -52,6 +56,8 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> OptionsStatusPlace { get { return __lst_Status_Place; } }
 
         public static List<Option> Options_Roll { get { return __lst_Roll; } }
+
+        public static List<Option> Options_AT { get { return __lst_AT; } }
 
         public static List<Option> Options_Roll_ATA { get { return __lst_Roll_ATA; } }
         public static List<Option> OptionsStatusPit { get { return __lst_Status_Pit; } }

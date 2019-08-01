@@ -346,6 +346,9 @@
         //R#52777,OP#23490, 代理登入密碼（代理戶口）（E城）
         public const string SMS_SCMV3_TELB_AGENT_WEBPW = "SMS_SCMV3_TELB_AGENT_WEBPW";
 
+        //R#52777,OP#23490, 重設代理登入密碼（代理戶口）（E城）
+        public const string SMS_SCMV3_TELB_AGENT_RESET_WEBPW = "SMS_SCMV3_TELB_AGENT_RESET_WEBPW";
+
         //R#54739,OP#23490, 電投存卡（代理戶口）（E城）
         public const string SMS_SCMV3_CUSTSTORE = "SMS_SCMV3_CUSTSTORE";
 

@@ -123,25 +123,15 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return _rp;
         }
 
-        //1.9 SetPokerTran 無用
-        [ActionName("set_poker_tran")]
-        [HttpPost]
-        public ResponseBaseModel SetPokerTran([FromBody] SetProcessPokerTranPokerRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetPokerTran(pRt);
-
-            return _rp;
-        }
-
         //2.0 GenInsuranceRatio 保險on hold
-        [ActionName("gen_insurance_ratio")]
-        [HttpPost]
-        public JsonResult<GenInsuranceRationRp> GenInsuranceRatio([FromBody] GenInsuranceRationRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GenInsuranceRatio(pRt);
+        //[ActionName("gen_insurance_ratio")]
+        //[HttpPost]
+        //public JsonResult<GenInsuranceRationRp> GenInsuranceRatio([FromBody] GenInsuranceRationRt pRt) {
+        //    DataAccessObject _dao = new DataAccessObject();
+        //    var _rp = _dao.GenInsuranceRatio(pRt);
 
-            return Json(_rp);
-        }
+        //    return Json(_rp);
+        //}
 
         //2.1 SetPokerSettlement
         [ActionName("set_poker_tran_settlement")]
@@ -166,54 +156,45 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         }
 
         //2.3 SetPokerInsRatio  --ON HOLD
-        [ActionName("set_poker_ins_ratio")]
-        [HttpPost]
-        public ResponseBaseModel SetPokerInsRatio([FromBody] SetPokerInsRatioRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetPokerInsRatio(pRt);
+        //[ActionName("set_poker_ins_ratio")]
+        //[HttpPost]
+        //public ResponseBaseModel SetPokerInsRatio([FromBody] SetPokerInsRatioRt pRt) {
+        //    DataAccessObject _dao = new DataAccessObject();
+        //    var _rp = _dao.SetPokerInsRatio(pRt);
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         //2.4 GetPokerInsTranDtl 保險on hold
-        [ActionName("get_poker_ins_tran_dtl")]
-        [HttpPost]
-        public GetPokerInsTranDtlRp GetPokerInsTranDtl([FromBody] GetPokerInsTranDtlRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetPokerInsTranDtl(pRt);
+        //[ActionName("get_poker_ins_tran_dtl")]
+        //[HttpPost]
+        //public GetPokerInsTranDtlRp GetPokerInsTranDtl([FromBody] GetPokerInsTranDtlRt pRt) {
+        //    DataAccessObject _dao = new DataAccessObject();
+        //    var _rp = _dao.GetPokerInsTranDtl(pRt);
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         //2.5 GetPokerInsTranEdit 保險on hold
-        [ActionName("get_poker_ins_tran_edit")]
-        [HttpPost]
-        public GetPokerInsTranEditRp GetPokerInsTranDtl([FromBody] GetPokerInsTranEditRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetPokerInsTranEdit(pRt);
+        //[ActionName("get_poker_ins_tran_edit")]
+        //[HttpPost]
+        //public GetPokerInsTranEditRp GetPokerInsTranDtl([FromBody] GetPokerInsTranEditRt pRt) {
+        //    DataAccessObject _dao = new DataAccessObject();
+        //    var _rp = _dao.GetPokerInsTranEdit(pRt);
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
-        //2.6 GetPokerEnd  無用
-        [ActionName("get_poker_end")]
-        [HttpPost]
-        public GetPokerEndRp GetPokerEnd([FromBody] GetPokerEndRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetPokerEnd(pRt);
 
-            return _rp;
-        }
+        ////2.7 SetPokerInsTranDtl 保險on hold
+        //[ActionName("set_poker_ins_tran_dtl")]
+        //[HttpPost]
+        //public ResponseBaseModel SetPokerInsTranDtl([FromBody] SetPokerInsTranDtlRt pRt) {
+        //    DataAccessObject _dao = new DataAccessObject();
+        //    var _rp = _dao.SetPokerInsTranDtl(pRt);
 
-        //2.7 SetPokerInsTranDtl 保險on hold
-        [ActionName("set_poker_ins_tran_dtl")]
-        [HttpPost]
-        public ResponseBaseModel SetPokerInsTranDtl([FromBody] SetPokerInsTranDtlRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetPokerInsTranDtl(pRt);
-
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         //2.8 SetPokerAgentAddCapitalRequest  -- PitPad 要求加彩
         [ActionName("set_poker_add_capital_request")]
@@ -284,16 +265,6 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
 
             return Json(_rp);
         }
-
-        //3.4 set_process_poker_reserve --apps 排隊
-        //[ActionName("set_process_poker_reserve")]
-        //[HttpPost]
-        //public ResponseBaseModel SetProcessPokerReserve([FromBody] SetProcessPokerReserveRt pRt) {
-        //    DataAccessObject _dao = new DataAccessObject();
-        //    var _rp = _dao.SetProcessPokerReserve(pRt);
-
-        //    return _rp;
-        //}
 
         //3.5 get_poker_table_seat_list -- Poker Game 坐位list
         [ActionName("get_poker_table_seat_list")]

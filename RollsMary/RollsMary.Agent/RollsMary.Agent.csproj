@@ -1463,6 +1463,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.ProcessAgentTypeImportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

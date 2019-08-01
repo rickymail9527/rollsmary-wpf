@@ -3764,7 +3764,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wExchangeType = "RTNCHIP",
                 wCardStatus = pRecord.wCardStatus,
                 wTranNo = pRecord.wTranNo,
-                wAgentCardCodeDisplay = pRecord.wCardCode
+                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAPlayRefNo = wRefNo
             }, true);
         }
 
@@ -3788,7 +3789,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wExchangeType = "RTNIOU",
                 wCardStatus = pRecord.wCardStatus,
                 wTranNo = pRecord.wTranNo,
-                wAgentCardCodeDisplay = pRecord.wCardCode
+                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAPlayRefNo = wRefNo
 
             }, true);
 

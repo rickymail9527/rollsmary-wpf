@@ -1,6 +1,5 @@
 ﻿using RollsMary.Data.RequestModels.Poker;
 using RollsMary.Wcf.Behaviors;
-using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.Poker;
 using System.ServiceModel;
 using System.ServiceModel.Web;
@@ -22,30 +21,30 @@ namespace RollsMary.Wcf.Interfaces {
         GetPokerTranAgentLstRp GetPokerTranAgentLst(GetPokerTranAgentLstRt pRt);
 
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTranDtl")]
-        GetPokerInsuranceTranDtlRp GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTranDtl")]
+        //GetPokerInsuranceTranDtlRp GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GenPokerInsuranceRatioLst")]
-        GenPokerInsuranceRatioLstRp GenPokerInsuranceRatioLst(GenPokerInsuranceRatioLstRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GenPokerInsuranceRatioLst")]
+        //GenPokerInsuranceRatioLstRp GenPokerInsuranceRatioLst(GenPokerInsuranceRatioLstRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTran_ByInsTranRID")]
-        GetPokerInsuranceTran_ByInsTranRIDRp GetPokerInsuranceTran_ByInsTranRID(GetPokerInsuranceTran_ByInsTranRIDRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTran_ByInsTranRID")]
+        //GetPokerInsuranceTran_ByInsTranRIDRp GetPokerInsuranceTran_ByInsTranRID(GetPokerInsuranceTran_ByInsTranRIDRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceTran")]
-        SetPokerInsuranceTranRp SetPokerInsuranceTran(SetPokerInsuranceTranRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceTran")]
+        //SetPokerInsuranceTranRp SetPokerInsuranceTran(SetPokerInsuranceTranRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceRatio")]
-        SetPokerInsuranceRatioRp SetPokerInsuranceRatio(SetPokerInsuranceRatioRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceRatio")]
+        //SetPokerInsuranceRatioRp SetPokerInsuranceRatio(SetPokerInsuranceRatioRt pRt);
 
 
 
@@ -54,17 +53,17 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranAgentLstbyFilter")]
         GetPokerTranAgentLstbyFilterRp GetPokerTranAgentLstbyFilter(GetPokerTranAgentLstbyFilterRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceRatio")]
-        GetPokerInsuranceRatioRp GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceRatio")]
+        //GetPokerInsuranceRatioRp GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt);
 
 
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTran")]
-        GetPokerInsuranceTranRp GetPokerInsuranceTran(GetPokerInsuranceTranRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTran")]
+        //GetPokerInsuranceTranRp GetPokerInsuranceTran(GetPokerInsuranceTranRt pRt);
 
 
         [OperationInspectorBehavior]
@@ -129,10 +128,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetPokerCommSet")]
         SetPokerCommSetRp SetPokerCommSet(SetPokerCommSetRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceTranDtl")]
-        SetPokerInsuranceTranDtlRp SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/SetPokerInsuranceTranDtl")]
+        //SetPokerInsuranceTranDtlRp SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -151,10 +150,10 @@ namespace RollsMary.Wcf.Interfaces {
         SetProcessPokerTranAgentRp SetProcessPokerTranAgent(SetProcessPokerTranAgentRt pRt);
 
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTranDtl_byInsRID")]
-        GetPokerInsuranceTranDtl_byInsRIDRp GetPokerInsuranceTranDtl_byInsRID(GetPokerInsuranceTranDtl_byInsRIDRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetPokerInsuranceTranDtl_byInsRID")]
+        //GetPokerInsuranceTranDtl_byInsRIDRp GetPokerInsuranceTranDtl_byInsRID(GetPokerInsuranceTranDtl_byInsRIDRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -162,10 +161,10 @@ namespace RollsMary.Wcf.Interfaces {
         GetTableRp GetTable(GetTableRt pRt);
 
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerInsuranceTranDtl")]
-        SetBaseRp SetProcessPokerInsuranceTranDtl(SetProcessPokerInsuranceTranDtlRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/SetProcessPokerInsuranceTranDtl")]
+        //SetBaseRp SetProcessPokerInsuranceTranDtl(SetProcessPokerInsuranceTranDtlRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -237,5 +236,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetPokerSettleItemSet_Special")]
         ResponseModels.OnlyMsgRp SetPokerSettleItemSet_Special(SetPokerSettleItemSet_SpecialRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollDtl_ByAgentCodeIn")]
+        GetPokerAgentRollDtl_ByAgentCodeInRp GetPokerAgentRollDtl_ByAgentCodeIn(GetPokerAgentRollDtl_ByAgentCodeInRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollManagementLst")]
+        GetPokerAgentRollManagementLstRp GetPokerAgentRollManagementLst(GetPokerAgentRollManagementLstRt pRt);
+
     }
 }

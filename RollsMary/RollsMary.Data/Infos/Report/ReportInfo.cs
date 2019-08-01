@@ -2450,5 +2450,91 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+		
+        public List<WS_OPDB.GetRptOperateResult> GetRptOperate(WS_OPDB.GetRptOperateRt pRt) {
+            List<WS_OPDB.GetRptOperateResult> _lst = new List<WS_OPDB.GetRptOperateResult>();
+            WS_OPDB.OperateDbSoapClient _opDbs = new WS_OPDB.OperateDbSoapClient();
+            string _msg = string.Empty;
+            _lst = _opDbs.GetRptOperate(pRt, ref _msg).ToList();
+
+            if (_msg == "OK" && _lst != null && _lst.Count() > 0) {
+                List<OpTableCodeKeyModel> _keyList = new List<OpTableCodeKeyModel>();
+                //mLookUp
+                _keyList = (from o in _lst
+                            group o by o.wGameSite into g
+                            select new OpTableCodeKeyModel() { wTableName = "mLookUp", wKey = g.Key }).ToList();
+
+                //mAgent
+                _keyList.AddRange(
+                     (from o in _lst
+                      group o by o.wAgentCodeIn into g
+                      select new OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key }).ToList()
+                    );
+
+                //mUsr
+                _keyList.AddRange(
+                     (from o in _lst
+                      group o by o.wUpdBy into g
+                      select new OpTableCodeKeyModel() { wTableName = "mUsr", wKey = g.Key.ToString() }).ToList()
+                    );
+
+
+                //_valueRt.pOpTableKeyList = _keyList.ToArray();
+                List<OP_GetValue_RptOperateResult> _valueList = OP_GetValue_RptOperate(_keyList, ref _msg).ToList();
+
+                if (_msg == "OK") {
+                    //mLookUp
+                    _lst.ToList().ForEach(o => o.wGameSiteName = _valueList.Where(s => s.wKey == o.wGameSite && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault());
+                    //mAgent
+                    _lst.ToList().ForEach(o => o.wAgentCName = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault());
+                    //mAgent
+                    _lst.ToList().ForEach(o => o.wAgentCode_Display = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault());
+                    //mAgent
+                    _lst.ToList().ForEach(o => o.wAgentCode = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueThird).FirstOrDefault());
+                    //mUsr
+                    _lst.ToList().ForEach(o => o.wUpdByCName = _valueList.Where(s => s.wKey == o.wUpdBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault());
+
+                }
+
+            }
+
+            return _lst;
+        }
+
+        public string GetRptOperateGameSiteName(string pGameSite) {
+            string _gameSiteCName = string.Empty;
+            string _msg = string.Empty;
+            List<OpTableCodeKeyModel> _keyList = new List<OpTableCodeKeyModel>();
+            //mLookUp
+            _keyList.Add(new OpTableCodeKeyModel() {
+                wTableName = "mLookUp",
+                wKey = pGameSite
+            });
+
+            List<OP_GetValue_RptOperateResult> _valueList = OP_GetValue_RptOperate(_keyList, ref _msg).ToList();
+
+            if (_msg == "OK") {
+                _gameSiteCName = _valueList.Where(s => s.wKey == pGameSite && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
+            }
+            return _gameSiteCName;
+        }
+
+        public List<OP_GetValue_RptOperateResult> OP_GetValue_RptOperate(List<OpTableCodeKeyModel> TableKeyList, ref string pMsg) {
+            List<OP_GetValue_RptOperateResult> _rtnList = null;
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    XElement _pXml;
+                    string _pXmlStr = Transform.ToXML<OpTableCodeKeyModel>(TableKeyList).InnerXml;
+                    _pXml = XElement.Parse(_pXmlStr);
+                    _rtnList = _dc.OP_GetValue_RptOperate(_pXml).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OP_GetValue_RptOperate", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

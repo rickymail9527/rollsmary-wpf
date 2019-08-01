@@ -154,7 +154,6 @@
             this.line10 = new DataDynamics.ActiveReports.Line();
             this.line11 = new DataDynamics.ActiveReports.Line();
             this.line12 = new DataDynamics.ActiveReports.Line();
-            this.line18 = new DataDynamics.ActiveReports.Line();
             this.line20 = new DataDynamics.ActiveReports.Line();
             this.line22 = new DataDynamics.ActiveReports.Line();
             this.line24 = new DataDynamics.ActiveReports.Line();
@@ -216,7 +215,6 @@
             this.tbEXTRACOMM_ALL_TOTAL_TWD = new DataDynamics.ActiveReports.TextBox();
             this.txtExtraCommission = new DataDynamics.ActiveReports.TextBox();
             this.tbTotalExtraCommHKD = new DataDynamics.ActiveReports.TextBox();
-            this.line36 = new DataDynamics.ActiveReports.Line();
             this.line37 = new DataDynamics.ActiveReports.Line();
             this.tbEXTRACOMM_ALL_TOTAL_KRW = new DataDynamics.ActiveReports.TextBox();
             this.textBox69 = new DataDynamics.ActiveReports.TextBox();
@@ -227,9 +225,7 @@
             this.line42 = new DataDynamics.ActiveReports.Line();
             this.line3 = new DataDynamics.ActiveReports.Line();
             this.textBox14 = new DataDynamics.ActiveReports.TextBox();
-            this.line35 = new DataDynamics.ActiveReports.Line();
             this.line38 = new DataDynamics.ActiveReports.Line();
-            this.line31 = new DataDynamics.ActiveReports.Line();
             this.tbEXTRACOMM_CUR_HOLD_HKD = new DataDynamics.ActiveReports.TextBox();
             this.textBox26 = new DataDynamics.ActiveReports.TextBox();
             this.textBox28 = new DataDynamics.ActiveReports.TextBox();
@@ -244,64 +240,12 @@
             this.tbEXTRACOMM_CUR_HOLD_CNY = new DataDynamics.ActiveReports.TextBox();
             this.tbEXTRACOMM_CUR_HOLD_AUD = new DataDynamics.ActiveReports.TextBox();
             this.tbEXTRACOMM_CUR_HOLD_TWD = new DataDynamics.ActiveReports.TextBox();
-            this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
-            this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
-            this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
-            this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
-            this.picture1 = new DataDynamics.ActiveReports.Picture();
-            this.txtTitle = new DataDynamics.ActiveReports.Label();
-            this.textBox8 = new DataDynamics.ActiveReports.TextBox();
-            this.label16 = new DataDynamics.ActiveReports.Label();
-            this.textBox7 = new DataDynamics.ActiveReports.TextBox();
-            this.txtMacau = new DataDynamics.ActiveReports.Label();
-            this.txtPhilippines = new DataDynamics.ActiveReports.Label();
-            this.txtAustralia = new DataDynamics.ActiveReports.Label();
-            this.txtKorea = new DataDynamics.ActiveReports.Label();
-            this.txtSimplifiedChinese = new DataDynamics.ActiveReports.TextBox();
-            this.txtEnglish = new DataDynamics.ActiveReports.TextBox();
-            this.txtKorean = new DataDynamics.ActiveReports.TextBox();
-            this.txtTranditionalChinese = new DataDynamics.ActiveReports.TextBox();
-            this.label18 = new DataDynamics.ActiveReports.Label();
-            this.tbTranditionalChinese = new DataDynamics.ActiveReports.TextBox();
-            this.tbSimplifiedChinese = new DataDynamics.ActiveReports.TextBox();
-            this.tbEnglish = new DataDynamics.ActiveReports.TextBox();
-            this.tbKorean = new DataDynamics.ActiveReports.TextBox();
-            this.txtUnitedStates = new DataDynamics.ActiveReports.Label();
-            this.txtItaly = new DataDynamics.ActiveReports.Label();
-            this.txtCambodia = new DataDynamics.ActiveReports.Label();
-            this.txtVietnam = new DataDynamics.ActiveReports.Label();
-            this.txtMalaysia = new DataDynamics.ActiveReports.Label();
-            this.txtSingapore = new DataDynamics.ActiveReports.Label();
-            this.txtCzechRepublic = new DataDynamics.ActiveReports.Label();
-            this.label9 = new DataDynamics.ActiveReports.Label();
-            this.label10 = new DataDynamics.ActiveReports.Label();
-            this.label11 = new DataDynamics.ActiveReports.Label();
-            this.label23 = new DataDynamics.ActiveReports.Label();
-            this.label27 = new DataDynamics.ActiveReports.Label();
-            this.label28 = new DataDynamics.ActiveReports.Label();
-            this.label29 = new DataDynamics.ActiveReports.Label();
-            this.label30 = new DataDynamics.ActiveReports.Label();
-            this.label31 = new DataDynamics.ActiveReports.Label();
-            this.label32 = new DataDynamics.ActiveReports.Label();
-            this.textBox10 = new DataDynamics.ActiveReports.TextBox();
-            this.txtThailand = new DataDynamics.ActiveReports.TextBox();
-            this.tbThailand = new DataDynamics.ActiveReports.TextBox();
-            this.tbJapanese = new DataDynamics.ActiveReports.TextBox();
-            this.txtJapanese = new DataDynamics.ActiveReports.TextBox();
-            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.line55 = new DataDynamics.ActiveReports.Line();
-            this.picture2 = new DataDynamics.ActiveReports.Picture();
-            this.ptIOSLogo = new DataDynamics.ActiveReports.Picture();
-            this.ptAndroid = new DataDynamics.ActiveReports.Picture();
-            this.ptQRIOS = new DataDynamics.ActiveReports.Picture();
-            this.ptQRAndroid = new DataDynamics.ActiveReports.Picture();
-            this.txtAppMsg = new DataDynamics.ActiveReports.Label();
-            this.picture3 = new DataDynamics.ActiveReports.Picture();
-            this.picture4 = new DataDynamics.ActiveReports.Picture();
-            this.line32 = new DataDynamics.ActiveReports.Line();
+            this.line36 = new DataDynamics.ActiveReports.Line();
             this.line33 = new DataDynamics.ActiveReports.Line();
             this.textBox24 = new DataDynamics.ActiveReports.TextBox();
             this.textBox39 = new DataDynamics.ActiveReports.TextBox();
+            this.line31 = new DataDynamics.ActiveReports.Line();
+            this.line35 = new DataDynamics.ActiveReports.Line();
             this.tbEXTRACOMM_EXPIRE_KRW = new DataDynamics.ActiveReports.TextBox();
             this.textBox41 = new DataDynamics.ActiveReports.TextBox();
             this.textBox42 = new DataDynamics.ActiveReports.TextBox();
@@ -330,6 +274,62 @@
             this.tbEXTRACOMM_COMM_AUD = new DataDynamics.ActiveReports.TextBox();
             this.tbEXTRACOMM_COMM_TWD = new DataDynamics.ActiveReports.TextBox();
             this.tbEXTRACOMM_COMM_USD = new DataDynamics.ActiveReports.TextBox();
+            this.line32 = new DataDynamics.ActiveReports.Line();
+            this.line18 = new DataDynamics.ActiveReports.Line();
+            this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
+            this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
+            this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
+            this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
+            this.picture1 = new DataDynamics.ActiveReports.Picture();
+            this.txtTitle = new DataDynamics.ActiveReports.Label();
+            this.textBox8 = new DataDynamics.ActiveReports.TextBox();
+            this.label16 = new DataDynamics.ActiveReports.Label();
+            this.textBox7 = new DataDynamics.ActiveReports.TextBox();
+            this.txtMacau = new DataDynamics.ActiveReports.Label();
+            this.txtPhilippines = new DataDynamics.ActiveReports.Label();
+            this.txtAustralia = new DataDynamics.ActiveReports.Label();
+            this.txtKorea = new DataDynamics.ActiveReports.Label();
+            this.txtSimplifiedChinese = new DataDynamics.ActiveReports.TextBox();
+            this.txtEnglish = new DataDynamics.ActiveReports.TextBox();
+            this.txtKorean = new DataDynamics.ActiveReports.TextBox();
+            this.txtTranditionalChinese = new DataDynamics.ActiveReports.TextBox();
+            this.label18 = new DataDynamics.ActiveReports.Label();
+            this.tbTranditionalChinese = new DataDynamics.ActiveReports.TextBox();
+            this.tbSimplifiedChinese = new DataDynamics.ActiveReports.TextBox();
+            this.tbEnglish = new DataDynamics.ActiveReports.TextBox();
+            this.txtUnitedStates = new DataDynamics.ActiveReports.Label();
+            this.txtItaly = new DataDynamics.ActiveReports.Label();
+            this.txtCambodia = new DataDynamics.ActiveReports.Label();
+            this.txtVietnam = new DataDynamics.ActiveReports.Label();
+            this.txtMalaysia = new DataDynamics.ActiveReports.Label();
+            this.txtSingapore = new DataDynamics.ActiveReports.Label();
+            this.txtCzechRepublic = new DataDynamics.ActiveReports.Label();
+            this.label9 = new DataDynamics.ActiveReports.Label();
+            this.label10 = new DataDynamics.ActiveReports.Label();
+            this.label11 = new DataDynamics.ActiveReports.Label();
+            this.label23 = new DataDynamics.ActiveReports.Label();
+            this.label27 = new DataDynamics.ActiveReports.Label();
+            this.label28 = new DataDynamics.ActiveReports.Label();
+            this.label29 = new DataDynamics.ActiveReports.Label();
+            this.label30 = new DataDynamics.ActiveReports.Label();
+            this.label31 = new DataDynamics.ActiveReports.Label();
+            this.label32 = new DataDynamics.ActiveReports.Label();
+            this.textBox10 = new DataDynamics.ActiveReports.TextBox();
+            this.txtThailand = new DataDynamics.ActiveReports.TextBox();
+            this.tbThailand = new DataDynamics.ActiveReports.TextBox();
+            this.tbJapanese = new DataDynamics.ActiveReports.TextBox();
+            this.txtJapanese = new DataDynamics.ActiveReports.TextBox();
+            this.tbKorean = new DataDynamics.ActiveReports.TextBox();
+            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
+            this.line55 = new DataDynamics.ActiveReports.Line();
+            this.picture2 = new DataDynamics.ActiveReports.Picture();
+            this.ptIOSLogo = new DataDynamics.ActiveReports.Picture();
+            this.ptAndroid = new DataDynamics.ActiveReports.Picture();
+            this.ptQRIOS = new DataDynamics.ActiveReports.Picture();
+            this.ptQRAndroid = new DataDynamics.ActiveReports.Picture();
+            this.txtAppMsg = new DataDynamics.ActiveReports.Label();
+            this.picture3 = new DataDynamics.ActiveReports.Picture();
+            this.picture4 = new DataDynamics.ActiveReports.Picture();
             ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox23)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalPaidCommHKD)).BeginInit();
@@ -459,54 +459,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_CUR_HOLD_CNY)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_CUR_HOLD_AUD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_CUR_HOLD_TWD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox8)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label16)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtAustralia)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtKorea)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtSimplifiedChinese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtEnglish)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtKorean)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label18)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbSimplifiedChinese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbEnglish)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbKorean)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUnitedStates)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtItaly)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCambodia)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMalaysia)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtSingapore)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCzechRepublic)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label9)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label10)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label11)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label23)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label27)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label28)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label29)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label30)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label31)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label32)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbThailand)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ptIOSLogo)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ptAndroid)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ptQRAndroid)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox24)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox39)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_EXPIRE_KRW)).BeginInit();
@@ -537,6 +489,54 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_COMM_AUD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_COMM_TWD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_COMM_USD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox8)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label16)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtAustralia)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtKorea)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtSimplifiedChinese)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtEnglish)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtKorean)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label18)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbSimplifiedChinese)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbEnglish)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUnitedStates)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtItaly)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCambodia)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMalaysia)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtSingapore)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCzechRepublic)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label9)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label10)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label11)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label23)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label27)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label28)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label29)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label30)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label31)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label32)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbThailand)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbKorean)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptIOSLogo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptAndroid)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptQRAndroid)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -2015,7 +2015,7 @@
             // 
             // line1
             // 
-            this.line1.Height = 9.313226E-10F;
+            this.line1.Height = 0F;
             this.line1.Left = 0F;
             this.line1.LineWeight = 1F;
             this.line1.Name = "line1";
@@ -2046,7 +2046,7 @@
             this.line4.LineWeight = 1F;
             this.line4.Name = "line4";
             this.line4.Top = 0.009999998F;
-            this.line4.Width = 2.808002F;
+            this.line4.Width = 2.808001F;
             this.line4.X1 = 15.042F;
             this.line4.X2 = 17.85F;
             this.line4.Y1 = 0.009999998F;
@@ -2072,7 +2072,7 @@
             this.line6.LineWeight = 1F;
             this.line6.Name = "line6";
             this.line6.Top = 0.3999999F;
-            this.line6.Width = 2.760999F;
+            this.line6.Width = 2.761F;
             this.line6.X1 = 8.908F;
             this.line6.X2 = 11.669F;
             this.line6.Y1 = 0.3999999F;
@@ -2085,7 +2085,7 @@
             this.line7.LineWeight = 1F;
             this.line7.Name = "line7";
             this.line7.Top = 0.4F;
-            this.line7.Width = 2.514999F;
+            this.line7.Width = 2.515F;
             this.line7.X1 = 12.03F;
             this.line7.X2 = 14.545F;
             this.line7.Y1 = 0.4F;
@@ -2124,7 +2124,7 @@
             this.line10.LineWeight = 1F;
             this.line10.Name = "line10";
             this.line10.Top = 0.5899999F;
-            this.line10.Width = 2.760999F;
+            this.line10.Width = 2.761F;
             this.line10.X1 = 8.908F;
             this.line10.X2 = 11.669F;
             this.line10.Y1 = 0.5899999F;
@@ -2137,7 +2137,7 @@
             this.line11.LineWeight = 1F;
             this.line11.Name = "line11";
             this.line11.Top = 0.6F;
-            this.line11.Width = 2.514999F;
+            this.line11.Width = 2.515F;
             this.line11.X1 = 12.03F;
             this.line11.X2 = 14.545F;
             this.line11.Y1 = 0.6F;
@@ -2155,19 +2155,6 @@
             this.line12.X2 = 17.86F;
             this.line12.Y1 = 0.6F;
             this.line12.Y2 = 0.6F;
-            // 
-            // line18
-            // 
-            this.line18.Height = 2.032F;
-            this.line18.Left = 2.578F;
-            this.line18.LineWeight = 1F;
-            this.line18.Name = "line18";
-            this.line18.Top = 0.0200001F;
-            this.line18.Width = 0F;
-            this.line18.X1 = 2.578F;
-            this.line18.X2 = 2.578F;
-            this.line18.Y1 = 2.052F;
-            this.line18.Y2 = 0.0200001F;
             // 
             // line20
             // 
@@ -2315,7 +2302,7 @@
             this.line29.LineWeight = 3F;
             this.line29.Name = "line29";
             this.line29.Top = 5.790004F;
-            this.line29.Width = 1.31F;
+            this.line29.Width = 1.309999F;
             this.line29.X1 = 14.645F;
             this.line29.X2 = 15.955F;
             this.line29.Y1 = 5.790004F;
@@ -2592,7 +2579,7 @@
             this.line15.LineWeight = 1F;
             this.line15.Name = "line15";
             this.line15.Top = 2.042F;
-            this.line15.Width = 2.760999F;
+            this.line15.Width = 2.761F;
             this.line15.X1 = 8.904F;
             this.line15.X2 = 11.665F;
             this.line15.Y1 = 2.042F;
@@ -2690,7 +2677,7 @@
             this.line13.LineWeight = 1F;
             this.line13.Name = "line13";
             this.line13.Top = 2.042F;
-            this.line13.Width = 2.808F;
+            this.line13.Width = 2.808001F;
             this.line13.X1 = 15.052F;
             this.line13.X2 = 17.86F;
             this.line13.Y1 = 2.042F;
@@ -2906,19 +2893,6 @@
             this.tbTotalExtraCommHKD.Top = 0.6300001F;
             this.tbTotalExtraCommHKD.Width = 1.01F;
             // 
-            // line36
-            // 
-            this.line36.Height = 0.007000148F;
-            this.line36.Left = 2.970998F;
-            this.line36.LineWeight = 1F;
-            this.line36.Name = "line36";
-            this.line36.Top = 0.62F;
-            this.line36.Width = 5.610003F;
-            this.line36.X1 = 2.970998F;
-            this.line36.X2 = 8.581F;
-            this.line36.Y1 = 0.6270002F;
-            this.line36.Y2 = 0.62F;
-            // 
             // line37
             // 
             this.line37.Height = 2.032F;
@@ -2985,7 +2959,7 @@
             this.line39.LineWeight = 1F;
             this.line39.Name = "line39";
             this.line39.Top = 2.042F;
-            this.line39.Width = 5.61F;
+            this.line39.Width = 5.610001F;
             this.line39.X1 = 2.971F;
             this.line39.X2 = 8.581F;
             this.line39.Y1 = 2.042F;
@@ -3024,7 +2998,7 @@
             this.line3.LineWeight = 1F;
             this.line3.Name = "line3";
             this.line3.Top = 7.450581E-09F;
-            this.line3.Width = 2.515F;
+            this.line3.Width = 2.514999F;
             this.line3.X1 = 12.02F;
             this.line3.X2 = 14.535F;
             this.line3.Y1 = 7.450581E-09F;
@@ -3041,19 +3015,6 @@
             this.textBox14.Top = 0.4200001F;
             this.textBox14.Width = 1.128F;
             // 
-            // line35
-            // 
-            this.line35.Height = 0.0009999871F;
-            this.line35.Left = 2.958F;
-            this.line35.LineWeight = 1F;
-            this.line35.Name = "line35";
-            this.line35.Top = 0.41F;
-            this.line35.Width = 5.623F;
-            this.line35.X1 = 2.958F;
-            this.line35.X2 = 8.581F;
-            this.line35.Y1 = 0.41F;
-            this.line35.Y2 = 0.411F;
-            // 
             // line38
             // 
             this.line38.Height = 1.622F;
@@ -3066,19 +3027,6 @@
             this.line38.X2 = 4.096001F;
             this.line38.Y1 = 2.042F;
             this.line38.Y2 = 0.4200001F;
-            // 
-            // line31
-            // 
-            this.line31.Height = 1.632F;
-            this.line31.Left = 5.244F;
-            this.line31.LineWeight = 1F;
-            this.line31.Name = "line31";
-            this.line31.Top = 0.41F;
-            this.line31.Width = 0F;
-            this.line31.X1 = 5.244F;
-            this.line31.X2 = 5.244F;
-            this.line31.Y1 = 2.042F;
-            this.line31.Y2 = 0.41F;
             // 
             // tbEXTRACOMM_CUR_HOLD_HKD
             // 
@@ -3241,709 +3189,18 @@
             this.tbEXTRACOMM_CUR_HOLD_TWD.Top = 1.622F;
             this.tbEXTRACOMM_CUR_HOLD_TWD.Width = 0.75F;
             // 
-            // pageFooter
-            // 
-            this.pageFooter.Height = 0F;
-            this.pageFooter.Name = "pageFooter";
-            // 
-            // groupHeader1
-            // 
-            this.groupHeader1.Height = 0F;
-            this.groupHeader1.Name = "groupHeader1";
-            // 
-            // groupFooter1
-            // 
-            this.groupFooter1.Height = 0F;
-            this.groupFooter1.Name = "groupFooter1";
-            // 
-            // reportHeader1
-            // 
-            this.reportHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.picture1,
-            this.txtTitle,
-            this.textBox8,
-            this.label16,
-            this.textBox7,
-            this.txtMacau,
-            this.txtPhilippines,
-            this.txtAustralia,
-            this.txtKorea,
-            this.txtSimplifiedChinese,
-            this.txtEnglish,
-            this.txtKorean,
-            this.txtTranditionalChinese,
-            this.label18,
-            this.tbTranditionalChinese,
-            this.tbSimplifiedChinese,
-            this.tbEnglish,
-            this.txtUnitedStates,
-            this.txtItaly,
-            this.txtCambodia,
-            this.txtVietnam,
-            this.txtMalaysia,
-            this.txtSingapore,
-            this.txtCzechRepublic,
-            this.label9,
-            this.label10,
-            this.label11,
-            this.label23,
-            this.label27,
-            this.label28,
-            this.label29,
-            this.label30,
-            this.label31,
-            this.label32,
-            this.textBox10,
-            this.txtThailand,
-            this.tbThailand,
-            this.tbJapanese,
-            this.txtJapanese,
-            this.tbKorean});
-            this.reportHeader1.Height = 1.340417F;
-            this.reportHeader1.Name = "reportHeader1";
-            this.reportHeader1.Format += new System.EventHandler(this.reportHeader1_Format);
-            // 
-            // picture1
-            // 
-            this.picture1.Height = 0.8200001F;
-            this.picture1.HyperLink = null;
-            this.picture1.ImageData = ((System.IO.Stream)(resources.GetObject("picture1.ImageData")));
-            this.picture1.Left = 14.972F;
-            this.picture1.Name = "picture1";
-            this.picture1.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture1.Top = 0.03F;
-            this.picture1.Width = 2F;
-            // 
-            // txtTitle
-            // 
-            this.txtTitle.Height = 0.8F;
-            this.txtTitle.HyperLink = null;
-            this.txtTitle.Left = 3.7F;
-            this.txtTitle.Name = "txtTitle";
-            this.txtTitle.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
-    "lign: left; vertical-align: middle; ddo-char-set: 136";
-            this.txtTitle.Text = "第一部份 - 賬戶業績報表概況";
-            this.txtTitle.Top = 0F;
-            this.txtTitle.Width = 6.627001F;
-            // 
-            // textBox8
-            // 
-            this.textBox8.DataField = "=param: pAgentCode";
-            this.textBox8.Height = 0.2F;
-            this.textBox8.Left = 1.5F;
-            this.textBox8.MultiLine = false;
-            this.textBox8.Name = "textBox8";
-            this.textBox8.Style = "background-color: #494529; color: White; font-family: 微軟正黑體; font-size: 11.25pt; " +
-    "text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.textBox8.Text = "@pAgentCode";
-            this.textBox8.Top = 0.404F;
-            this.textBox8.Width = 2F;
-            // 
-            // label16
-            // 
-            this.label16.DataField = "=param: pAgentCName";
-            this.label16.Height = 0.4F;
-            this.label16.HyperLink = null;
-            this.label16.Left = 1.5F;
-            this.label16.Name = "label16";
-            this.label16.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 15.75pt; " +
-    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136" +
-    "";
-            this.label16.Text = "@pAgentCName";
-            this.label16.Top = 0F;
-            this.label16.Width = 2F;
-            // 
-            // textBox7
-            // 
-            this.textBox7.DataField = "=param: pAccountType";
-            this.textBox7.Height = 0.2F;
-            this.textBox7.Left = 1.5F;
-            this.textBox7.MultiLine = false;
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Style = "background-color: #494529; color: White; font-family: 微軟正黑體; font-size: 12pt; tex" +
-    "t-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.textBox7.Text = "@pAccountType";
-            this.textBox7.Top = 0.6F;
-            this.textBox7.Width = 2F;
-            // 
-            // txtMacau
-            // 
-            this.txtMacau.Height = 0.479F;
-            this.txtMacau.HyperLink = null;
-            this.txtMacau.Left = 0F;
-            this.txtMacau.Name = "txtMacau";
-            this.txtMacau.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtMacau.Text = "澳門";
-            this.txtMacau.Top = 0.83F;
-            this.txtMacau.Width = 1.251F;
-            // 
-            // txtPhilippines
-            // 
-            this.txtPhilippines.Height = 0.479F;
-            this.txtPhilippines.HyperLink = null;
-            this.txtPhilippines.Left = 1.401F;
-            this.txtPhilippines.Name = "txtPhilippines";
-            this.txtPhilippines.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtPhilippines.Text = "菲律賓";
-            this.txtPhilippines.Top = 0.83F;
-            this.txtPhilippines.Width = 1.407F;
-            // 
-            // txtAustralia
-            // 
-            this.txtAustralia.Height = 0.479F;
-            this.txtAustralia.HyperLink = null;
-            this.txtAustralia.Left = 2.958F;
-            this.txtAustralia.Name = "txtAustralia";
-            this.txtAustralia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtAustralia.Text = "澳洲";
-            this.txtAustralia.Top = 0.83F;
-            this.txtAustralia.Width = 1.511F;
-            // 
-            // txtKorea
-            // 
-            this.txtKorea.Height = 0.479F;
-            this.txtKorea.HyperLink = null;
-            this.txtKorea.Left = 4.619F;
-            this.txtKorea.Name = "txtKorea";
-            this.txtKorea.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtKorea.Text = "韓國";
-            this.txtKorea.Top = 0.83F;
-            this.txtKorea.Width = 1.626F;
-            // 
-            // txtSimplifiedChinese
-            // 
-            this.txtSimplifiedChinese.Height = 0.19F;
-            this.txtSimplifiedChinese.Left = 11.954F;
-            this.txtSimplifiedChinese.MultiLine = false;
-            this.txtSimplifiedChinese.Name = "txtSimplifiedChinese";
-            this.txtSimplifiedChinese.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
-    "ddo-char-set: 136";
-            this.txtSimplifiedChinese.Text = "簡體中文";
-            this.txtSimplifiedChinese.Top = 0.21F;
-            this.txtSimplifiedChinese.Width = 1.562999F;
-            // 
-            // txtEnglish
-            // 
-            this.txtEnglish.Height = 0.19F;
-            this.txtEnglish.Left = 11.954F;
-            this.txtEnglish.MultiLine = false;
-            this.txtEnglish.Name = "txtEnglish";
-            this.txtEnglish.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
-    "ddo-char-set: 136";
-            this.txtEnglish.Text = "English";
-            this.txtEnglish.Top = 0.42F;
-            this.txtEnglish.Width = 1.562999F;
-            // 
-            // txtKorean
-            // 
-            this.txtKorean.Height = 0.19F;
-            this.txtKorean.Left = 11.954F;
-            this.txtKorean.MultiLine = false;
-            this.txtKorean.Name = "txtKorean";
-            this.txtKorean.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
-    "ddo-char-set: 136";
-            this.txtKorean.Text = "韓文";
-            this.txtKorean.Top = 0.6300002F;
-            this.txtKorean.Width = 1.562999F;
-            // 
-            // txtTranditionalChinese
-            // 
-            this.txtTranditionalChinese.Height = 0.19F;
-            this.txtTranditionalChinese.Left = 11.954F;
-            this.txtTranditionalChinese.MultiLine = false;
-            this.txtTranditionalChinese.Name = "txtTranditionalChinese";
-            this.txtTranditionalChinese.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
-    "ddo-char-set: 136";
-            this.txtTranditionalChinese.Text = "繁體中文";
-            this.txtTranditionalChinese.Top = 1.490116E-08F;
-            this.txtTranditionalChinese.Width = 1.562999F;
-            // 
-            // label18
-            // 
-            this.label18.DataField = "=param: pYear";
-            this.label18.Height = 0.4F;
-            this.label18.HyperLink = null;
-            this.label18.Left = 0F;
-            this.label18.Name = "label18";
-            this.label18.Style = "color: #C4BD97; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
-            this.label18.Text = "@pYear";
-            this.label18.Top = 0.4F;
-            this.label18.Width = 1.5F;
-            // 
-            // tbTranditionalChinese
-            // 
-            this.tbTranditionalChinese.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbTranditionalChinese.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbTranditionalChinese.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbTranditionalChinese.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbTranditionalChinese.Height = 0.19F;
-            this.tbTranditionalChinese.Left = 11.685F;
-            this.tbTranditionalChinese.MultiLine = false;
-            this.tbTranditionalChinese.Name = "tbTranditionalChinese";
-            this.tbTranditionalChinese.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 136";
-            this.tbTranditionalChinese.Text = "✓";
-            this.tbTranditionalChinese.Top = 1.490116E-08F;
-            this.tbTranditionalChinese.Width = 0.19F;
-            // 
-            // tbSimplifiedChinese
-            // 
-            this.tbSimplifiedChinese.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbSimplifiedChinese.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbSimplifiedChinese.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbSimplifiedChinese.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbSimplifiedChinese.Height = 0.19F;
-            this.tbSimplifiedChinese.Left = 11.685F;
-            this.tbSimplifiedChinese.MultiLine = false;
-            this.tbSimplifiedChinese.Name = "tbSimplifiedChinese";
-            this.tbSimplifiedChinese.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 136";
-            this.tbSimplifiedChinese.Text = null;
-            this.tbSimplifiedChinese.Top = 0.21F;
-            this.tbSimplifiedChinese.Width = 0.19F;
-            // 
-            // tbEnglish
-            // 
-            this.tbEnglish.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbEnglish.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbEnglish.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbEnglish.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbEnglish.Height = 0.19F;
-            this.tbEnglish.Left = 11.685F;
-            this.tbEnglish.MultiLine = false;
-            this.tbEnglish.Name = "tbEnglish";
-            this.tbEnglish.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 136";
-            this.tbEnglish.Text = null;
-            this.tbEnglish.Top = 0.42F;
-            this.tbEnglish.Width = 0.19F;
-            // 
-            // tbKorean
-            // 
-            this.tbKorean.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbKorean.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbKorean.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbKorean.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbKorean.Height = 0.19F;
-            this.tbKorean.Left = 11.685F;
-            this.tbKorean.MultiLine = false;
-            this.tbKorean.Name = "tbKorean";
-            this.tbKorean.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 136";
-            this.tbKorean.Text = null;
-            this.tbKorean.Top = 0.6300001F;
-            this.tbKorean.Width = 0.19F;
-            // 
-            // txtUnitedStates
-            // 
-            this.txtUnitedStates.Height = 0.479F;
-            this.txtUnitedStates.HyperLink = null;
-            this.txtUnitedStates.Left = 6.395F;
-            this.txtUnitedStates.Name = "txtUnitedStates";
-            this.txtUnitedStates.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtUnitedStates.Text = "美國";
-            this.txtUnitedStates.Top = 0.83F;
-            this.txtUnitedStates.Width = 1.674F;
-            // 
-            // txtItaly
-            // 
-            this.txtItaly.Height = 0.479F;
-            this.txtItaly.HyperLink = null;
-            this.txtItaly.Left = 8.219001F;
-            this.txtItaly.Name = "txtItaly";
-            this.txtItaly.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtItaly.Text = "意大利";
-            this.txtItaly.Top = 0.83F;
-            this.txtItaly.Width = 1.583F;
-            // 
-            // txtCambodia
-            // 
-            this.txtCambodia.Height = 0.479F;
-            this.txtCambodia.HyperLink = null;
-            this.txtCambodia.Left = 9.952001F;
-            this.txtCambodia.Name = "txtCambodia";
-            this.txtCambodia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtCambodia.Text = "柬埔寨";
-            this.txtCambodia.Top = 0.83F;
-            this.txtCambodia.Width = 1.564F;
-            // 
-            // txtVietnam
-            // 
-            this.txtVietnam.Height = 0.479F;
-            this.txtVietnam.HyperLink = null;
-            this.txtVietnam.Left = 13.404F;
-            this.txtVietnam.Name = "txtVietnam";
-            this.txtVietnam.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtVietnam.Text = "越南";
-            this.txtVietnam.Top = 0.83F;
-            this.txtVietnam.Width = 1.528F;
-            // 
-            // txtMalaysia
-            // 
-            this.txtMalaysia.Height = 0.479F;
-            this.txtMalaysia.HyperLink = null;
-            this.txtMalaysia.Left = 11.659F;
-            this.txtMalaysia.Name = "txtMalaysia";
-            this.txtMalaysia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtMalaysia.Text = "馬來西亞";
-            this.txtMalaysia.Top = 0.83F;
-            this.txtMalaysia.Width = 1.598001F;
-            // 
-            // txtSingapore
-            // 
-            this.txtSingapore.Height = 0.479F;
-            this.txtSingapore.HyperLink = null;
-            this.txtSingapore.Left = 15.03F;
-            this.txtSingapore.Name = "txtSingapore";
-            this.txtSingapore.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtSingapore.Text = "新加坡";
-            this.txtSingapore.Top = 0.83F;
-            this.txtSingapore.Width = 1.518999F;
-            // 
-            // txtCzechRepublic
-            // 
-            this.txtCzechRepublic.Height = 0.479F;
-            this.txtCzechRepublic.HyperLink = null;
-            this.txtCzechRepublic.Left = 16.699F;
-            this.txtCzechRepublic.Name = "txtCzechRepublic";
-            this.txtCzechRepublic.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.txtCzechRepublic.Text = "捷克";
-            this.txtCzechRepublic.Top = 0.83F;
-            this.txtCzechRepublic.Width = 1.251F;
-            // 
-            // label9
-            // 
-            this.label9.Height = 0.479F;
-            this.label9.HyperLink = null;
-            this.label9.Left = 1.251F;
-            this.label9.Name = "label9";
-            this.label9.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label9.Text = "。";
-            this.label9.Top = 0.83F;
-            this.label9.Width = 0.15F;
-            // 
-            // label10
-            // 
-            this.label10.Height = 0.479F;
-            this.label10.HyperLink = null;
-            this.label10.Left = 2.808F;
-            this.label10.Name = "label10";
-            this.label10.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label10.Text = "。";
-            this.label10.Top = 0.83F;
-            this.label10.Width = 0.15F;
-            // 
-            // label11
-            // 
-            this.label11.Height = 0.479F;
-            this.label11.HyperLink = null;
-            this.label11.Left = 4.469F;
-            this.label11.Name = "label11";
-            this.label11.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label11.Text = "。";
-            this.label11.Top = 0.83F;
-            this.label11.Width = 0.15F;
-            // 
-            // label23
-            // 
-            this.label23.Height = 0.479F;
-            this.label23.HyperLink = null;
-            this.label23.Left = 6.245F;
-            this.label23.Name = "label23";
-            this.label23.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label23.Text = "。";
-            this.label23.Top = 0.83F;
-            this.label23.Width = 0.15F;
-            // 
-            // label27
-            // 
-            this.label27.Height = 0.479F;
-            this.label27.HyperLink = null;
-            this.label27.Left = 8.069F;
-            this.label27.Name = "label27";
-            this.label27.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label27.Text = "。";
-            this.label27.Top = 0.83F;
-            this.label27.Width = 0.15F;
-            // 
-            // label28
-            // 
-            this.label28.Height = 0.479F;
-            this.label28.HyperLink = null;
-            this.label28.Left = 9.802002F;
-            this.label28.Name = "label28";
-            this.label28.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label28.Text = "。";
-            this.label28.Top = 0.83F;
-            this.label28.Width = 0.15F;
-            // 
-            // label29
-            // 
-            this.label29.Height = 0.479F;
-            this.label29.HyperLink = null;
-            this.label29.Left = 11.509F;
-            this.label29.Name = "label29";
-            this.label29.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label29.Text = "。";
-            this.label29.Top = 0.83F;
-            this.label29.Width = 0.15F;
-            // 
-            // label30
-            // 
-            this.label30.Height = 0.479F;
-            this.label30.HyperLink = null;
-            this.label30.Left = 13.257F;
-            this.label30.Name = "label30";
-            this.label30.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label30.Text = "。";
-            this.label30.Top = 0.83F;
-            this.label30.Width = 0.15F;
-            // 
-            // label31
-            // 
-            this.label31.Height = 0.479F;
-            this.label31.HyperLink = null;
-            this.label31.Left = 14.932F;
-            this.label31.Name = "label31";
-            this.label31.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label31.Text = "。";
-            this.label31.Top = 0.83F;
-            this.label31.Width = 0.15F;
-            // 
-            // label32
-            // 
-            this.label32.Height = 0.479F;
-            this.label32.HyperLink = null;
-            this.label32.Left = 16.549F;
-            this.label32.Name = "label32";
-            this.label32.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
-    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
-            this.label32.Text = "。";
-            this.label32.Top = 0.83F;
-            this.label32.Width = 0.15F;
-            // 
-            // textBox10
-            // 
-            this.textBox10.CanGrow = false;
-            this.textBox10.DataField = "=param: pMonth";
-            this.textBox10.Height = 0.4F;
-            this.textBox10.Left = 0F;
-            this.textBox10.Name = "textBox10";
-            this.textBox10.OutputFormat = "";
-            this.textBox10.Style = "color: #C4BD97; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 1";
-            this.textBox10.SummaryFunc = DataDynamics.ActiveReports.SummaryFunc.Avg;
-            this.textBox10.Text = "@pMonth";
-            this.textBox10.Top = 0F;
-            this.textBox10.Width = 1.5F;
-            // 
-            // txtThailand
-            // 
-            this.txtThailand.Height = 0.19F;
-            this.txtThailand.Left = 13.94F;
-            this.txtThailand.MultiLine = false;
-            this.txtThailand.Name = "txtThailand";
-            this.txtThailand.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
-    "ddo-char-set: 136";
-            this.txtThailand.Text = "泰文";
-            this.txtThailand.Top = 1.490116E-08F;
-            this.txtThailand.Width = 1.031999F;
-            // 
-            // tbThailand
-            // 
-            this.tbThailand.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbThailand.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbThailand.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbThailand.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbThailand.Height = 0.19F;
-            this.tbThailand.Left = 13.671F;
-            this.tbThailand.MultiLine = false;
-            this.tbThailand.Name = "tbThailand";
-            this.tbThailand.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 136";
-            this.tbThailand.Text = null;
-            this.tbThailand.Top = 1.490116E-08F;
-            this.tbThailand.Width = 0.19F;
-            // 
-            // tbJapanese
-            // 
-            this.tbJapanese.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbJapanese.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbJapanese.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbJapanese.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.tbJapanese.Height = 0.19F;
-            this.tbJapanese.Left = 13.672F;
-            this.tbJapanese.MultiLine = false;
-            this.tbJapanese.Name = "tbJapanese";
-            this.tbJapanese.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 136";
-            this.tbJapanese.Text = null;
-            this.tbJapanese.Top = 0.21F;
-            this.tbJapanese.Width = 0.19F;
-            // 
-            // txtJapanese
-            // 
-            this.txtJapanese.Height = 0.19F;
-            this.txtJapanese.Left = 13.931F;
-            this.txtJapanese.MultiLine = false;
-            this.txtJapanese.Name = "txtJapanese";
-            this.txtJapanese.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
-    "ddo-char-set: 136";
-            this.txtJapanese.Text = "日文";
-            this.txtJapanese.Top = 0.2F;
-            this.txtJapanese.Width = 1.031999F;
-            // 
-            // reportFooter1
-            // 
-            this.reportFooter1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.line55,
-            this.picture2,
-            this.ptIOSLogo,
-            this.ptAndroid,
-            this.ptQRIOS,
-            this.ptQRAndroid,
-            this.txtAppMsg,
-            this.picture3,
-            this.picture4});
-            this.reportFooter1.Height = 1.64F;
-            this.reportFooter1.KeepTogether = true;
-            this.reportFooter1.Name = "reportFooter1";
-            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
-            // 
-            // line55
-            // 
-            this.line55.Height = 0F;
-            this.line55.Left = 0F;
-            this.line55.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(138)))), ((int)(((byte)(84)))));
-            this.line55.LineWeight = 8F;
-            this.line55.Name = "line55";
-            this.line55.Top = 0F;
-            this.line55.Width = 17.95F;
-            this.line55.X1 = 0F;
-            this.line55.X2 = 17.95F;
-            this.line55.Y1 = 0F;
-            this.line55.Y2 = 0F;
-            // 
-            // picture2
-            // 
-            this.picture2.Height = 1.1F;
-            this.picture2.HyperLink = null;
-            this.picture2.ImageData = ((System.IO.Stream)(resources.GetObject("picture2.ImageData")));
-            this.picture2.Left = 0F;
-            this.picture2.Name = "picture2";
-            this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture2.Top = 0.27F;
-            this.picture2.Width = 3F;
-            // 
-            // ptIOSLogo
-            // 
-            this.ptIOSLogo.Height = 0.6F;
-            this.ptIOSLogo.ImageData = ((System.IO.Stream)(resources.GetObject("ptIOSLogo.ImageData")));
-            this.ptIOSLogo.Left = 12.899F;
-            this.ptIOSLogo.Name = "ptIOSLogo";
-            this.ptIOSLogo.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.ptIOSLogo.Top = 1.04F;
-            this.ptIOSLogo.Width = 1.8F;
-            // 
-            // ptAndroid
-            // 
-            this.ptAndroid.Height = 0.6F;
-            this.ptAndroid.HyperLink = null;
-            this.ptAndroid.ImageData = ((System.IO.Stream)(resources.GetObject("ptAndroid.ImageData")));
-            this.ptAndroid.Left = 15.363F;
-            this.ptAndroid.Name = "ptAndroid";
-            this.ptAndroid.Top = 1.03F;
-            this.ptAndroid.Width = 1.8F;
-            // 
-            // ptQRIOS
-            // 
-            this.ptQRIOS.Height = 1F;
-            this.ptQRIOS.HyperLink = null;
-            this.ptQRIOS.ImageData = ((System.IO.Stream)(resources.GetObject("ptQRIOS.ImageData")));
-            this.ptQRIOS.Left = 13.3F;
-            this.ptQRIOS.Name = "ptQRIOS";
-            this.ptQRIOS.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.ptQRIOS.Top = 0.05F;
-            this.ptQRIOS.Width = 1F;
-            // 
-            // ptQRAndroid
-            // 
-            this.ptQRAndroid.Height = 1F;
-            this.ptQRAndroid.HyperLink = null;
-            this.ptQRAndroid.ImageData = ((System.IO.Stream)(resources.GetObject("ptQRAndroid.ImageData")));
-            this.ptQRAndroid.Left = 15.699F;
-            this.ptQRAndroid.Name = "ptQRAndroid";
-            this.ptQRAndroid.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.ptQRAndroid.Top = 0.04F;
-            this.ptQRAndroid.Width = 1F;
-            // 
-            // txtAppMsg
-            // 
-            this.txtAppMsg.Height = 1.495F;
-            this.txtAppMsg.HyperLink = null;
-            this.txtAppMsg.Left = 9.498F;
-            this.txtAppMsg.Name = "txtAppMsg";
-            this.txtAppMsg.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtAppMsg.Text = "下載太陽城APPS\r\n查詢最新帳戶信息";
-            this.txtAppMsg.Top = 0.04F;
-            this.txtAppMsg.Width = 2.5F;
-            // 
-            // picture3
-            // 
-            this.picture3.Height = 1.1F;
-            this.picture3.HyperLink = null;
-            this.picture3.ImageData = ((System.IO.Stream)(resources.GetObject("picture3.ImageData")));
-            this.picture3.Left = 3.063F;
-            this.picture3.Name = "picture3";
-            this.picture3.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture3.Top = 0.27F;
-            this.picture3.Width = 3F;
-            // 
-            // picture4
-            // 
-            this.picture4.Height = 1.1F;
-            this.picture4.HyperLink = null;
-            this.picture4.ImageData = ((System.IO.Stream)(resources.GetObject("picture4.ImageData")));
-            this.picture4.Left = 6.113F;
-            this.picture4.Name = "picture4";
-            this.picture4.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture4.Top = 0.27F;
-            this.picture4.Width = 3F;
-            // 
-            // line32
-            // 
-            this.line32.Height = 1.632F;
-            this.line32.Left = 6.393F;
-            this.line32.LineWeight = 1F;
-            this.line32.Name = "line32";
-            this.line32.Top = 0.41F;
-            this.line32.Width = 0F;
-            this.line32.X1 = 6.393F;
-            this.line32.X2 = 6.393F;
-            this.line32.Y1 = 2.042F;
-            this.line32.Y2 = 0.41F;
+            // line36
+            // 
+            this.line36.Height = 0.007000208F;
+            this.line36.Left = 2.970998F;
+            this.line36.LineWeight = 1F;
+            this.line36.Name = "line36";
+            this.line36.Top = 0.62F;
+            this.line36.Width = 5.610003F;
+            this.line36.X1 = 2.970998F;
+            this.line36.X2 = 8.581F;
+            this.line36.Y1 = 0.6270002F;
+            this.line36.Y2 = 0.62F;
             // 
             // line33
             // 
@@ -3979,6 +3236,32 @@
             this.textBox39.Text = "本月應得";
             this.textBox39.Top = 0.42F;
             this.textBox39.Width = 1.16F;
+            // 
+            // line31
+            // 
+            this.line31.Height = 1.632F;
+            this.line31.Left = 5.244F;
+            this.line31.LineWeight = 1F;
+            this.line31.Name = "line31";
+            this.line31.Top = 0.41F;
+            this.line31.Width = 0F;
+            this.line31.X1 = 5.244F;
+            this.line31.X2 = 5.244F;
+            this.line31.Y1 = 2.042F;
+            this.line31.Y2 = 0.41F;
+            // 
+            // line35
+            // 
+            this.line35.Height = 0.001000017F;
+            this.line35.Left = 2.958F;
+            this.line35.LineWeight = 1F;
+            this.line35.Name = "line35";
+            this.line35.Top = 0.41F;
+            this.line35.Width = 5.623F;
+            this.line35.X1 = 2.958F;
+            this.line35.X2 = 8.581F;
+            this.line35.Y1 = 0.41F;
+            this.line35.Y2 = 0.411F;
             // 
             // tbEXTRACOMM_EXPIRE_KRW
             // 
@@ -4302,6 +3585,723 @@
             this.tbEXTRACOMM_COMM_USD.Top = 1.822F;
             this.tbEXTRACOMM_COMM_USD.Width = 0.75F;
             // 
+            // line32
+            // 
+            this.line32.Height = 1.632F;
+            this.line32.Left = 6.393F;
+            this.line32.LineWeight = 1F;
+            this.line32.Name = "line32";
+            this.line32.Top = 0.41F;
+            this.line32.Width = 0F;
+            this.line32.X1 = 6.393F;
+            this.line32.X2 = 6.393F;
+            this.line32.Y1 = 2.042F;
+            this.line32.Y2 = 0.41F;
+            // 
+            // line18
+            // 
+            this.line18.Height = 2.032F;
+            this.line18.Left = 2.578F;
+            this.line18.LineWeight = 1F;
+            this.line18.Name = "line18";
+            this.line18.Top = 0.0200001F;
+            this.line18.Width = 0F;
+            this.line18.X1 = 2.578F;
+            this.line18.X2 = 2.578F;
+            this.line18.Y1 = 2.052F;
+            this.line18.Y2 = 0.0200001F;
+            // 
+            // pageFooter
+            // 
+            this.pageFooter.Height = 0F;
+            this.pageFooter.Name = "pageFooter";
+            // 
+            // groupHeader1
+            // 
+            this.groupHeader1.Height = 0F;
+            this.groupHeader1.Name = "groupHeader1";
+            // 
+            // groupFooter1
+            // 
+            this.groupFooter1.Height = 0F;
+            this.groupFooter1.Name = "groupFooter1";
+            // 
+            // reportHeader1
+            // 
+            this.reportHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
+            this.picture1,
+            this.txtTitle,
+            this.textBox8,
+            this.label16,
+            this.textBox7,
+            this.txtMacau,
+            this.txtPhilippines,
+            this.txtAustralia,
+            this.txtKorea,
+            this.txtSimplifiedChinese,
+            this.txtEnglish,
+            this.txtKorean,
+            this.txtTranditionalChinese,
+            this.label18,
+            this.tbTranditionalChinese,
+            this.tbSimplifiedChinese,
+            this.tbEnglish,
+            this.txtUnitedStates,
+            this.txtItaly,
+            this.txtCambodia,
+            this.txtVietnam,
+            this.txtMalaysia,
+            this.txtSingapore,
+            this.txtCzechRepublic,
+            this.label9,
+            this.label10,
+            this.label11,
+            this.label23,
+            this.label27,
+            this.label28,
+            this.label29,
+            this.label30,
+            this.label31,
+            this.label32,
+            this.textBox10,
+            this.txtThailand,
+            this.tbThailand,
+            this.tbJapanese,
+            this.txtJapanese,
+            this.tbKorean});
+            this.reportHeader1.Height = 1.340417F;
+            this.reportHeader1.Name = "reportHeader1";
+            this.reportHeader1.Format += new System.EventHandler(this.reportHeader1_Format);
+            // 
+            // picture1
+            // 
+            this.picture1.Height = 0.8200001F;
+            this.picture1.HyperLink = null;
+            this.picture1.ImageData = ((System.IO.Stream)(resources.GetObject("picture1.ImageData")));
+            this.picture1.Left = 14.972F;
+            this.picture1.Name = "picture1";
+            this.picture1.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture1.Top = 0.03F;
+            this.picture1.Width = 2F;
+            // 
+            // txtTitle
+            // 
+            this.txtTitle.Height = 0.8F;
+            this.txtTitle.HyperLink = null;
+            this.txtTitle.Left = 3.7F;
+            this.txtTitle.Name = "txtTitle";
+            this.txtTitle.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
+    "lign: left; vertical-align: middle; ddo-char-set: 136";
+            this.txtTitle.Text = "第一部份 - 賬戶業績報表概況";
+            this.txtTitle.Top = 0F;
+            this.txtTitle.Width = 6.627001F;
+            // 
+            // textBox8
+            // 
+            this.textBox8.DataField = "=param: pAgentCode";
+            this.textBox8.Height = 0.2F;
+            this.textBox8.Left = 1.5F;
+            this.textBox8.MultiLine = false;
+            this.textBox8.Name = "textBox8";
+            this.textBox8.Style = "background-color: #494529; color: White; font-family: 微軟正黑體; font-size: 11.25pt; " +
+    "text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.textBox8.Text = "@pAgentCode";
+            this.textBox8.Top = 0.404F;
+            this.textBox8.Width = 2F;
+            // 
+            // label16
+            // 
+            this.label16.DataField = "=param: pAgentCName";
+            this.label16.Height = 0.4F;
+            this.label16.HyperLink = null;
+            this.label16.Left = 1.5F;
+            this.label16.Name = "label16";
+            this.label16.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 15.75pt; " +
+    "font-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 136" +
+    "";
+            this.label16.Text = "@pAgentCName";
+            this.label16.Top = 0F;
+            this.label16.Width = 2F;
+            // 
+            // textBox7
+            // 
+            this.textBox7.DataField = "=param: pAccountType";
+            this.textBox7.Height = 0.2F;
+            this.textBox7.Left = 1.5F;
+            this.textBox7.MultiLine = false;
+            this.textBox7.Name = "textBox7";
+            this.textBox7.Style = "background-color: #494529; color: White; font-family: 微軟正黑體; font-size: 12pt; tex" +
+    "t-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.textBox7.Text = "@pAccountType";
+            this.textBox7.Top = 0.6F;
+            this.textBox7.Width = 2F;
+            // 
+            // txtMacau
+            // 
+            this.txtMacau.Height = 0.479F;
+            this.txtMacau.HyperLink = null;
+            this.txtMacau.Left = 0F;
+            this.txtMacau.Name = "txtMacau";
+            this.txtMacau.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtMacau.Text = "澳門";
+            this.txtMacau.Top = 0.83F;
+            this.txtMacau.Width = 1.251F;
+            // 
+            // txtPhilippines
+            // 
+            this.txtPhilippines.Height = 0.479F;
+            this.txtPhilippines.HyperLink = null;
+            this.txtPhilippines.Left = 1.401F;
+            this.txtPhilippines.Name = "txtPhilippines";
+            this.txtPhilippines.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtPhilippines.Text = "菲律賓";
+            this.txtPhilippines.Top = 0.83F;
+            this.txtPhilippines.Width = 1.407F;
+            // 
+            // txtAustralia
+            // 
+            this.txtAustralia.Height = 0.479F;
+            this.txtAustralia.HyperLink = null;
+            this.txtAustralia.Left = 2.958F;
+            this.txtAustralia.Name = "txtAustralia";
+            this.txtAustralia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtAustralia.Text = "澳洲";
+            this.txtAustralia.Top = 0.83F;
+            this.txtAustralia.Width = 1.511F;
+            // 
+            // txtKorea
+            // 
+            this.txtKorea.Height = 0.479F;
+            this.txtKorea.HyperLink = null;
+            this.txtKorea.Left = 4.619F;
+            this.txtKorea.Name = "txtKorea";
+            this.txtKorea.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtKorea.Text = "韓國";
+            this.txtKorea.Top = 0.83F;
+            this.txtKorea.Width = 1.626F;
+            // 
+            // txtSimplifiedChinese
+            // 
+            this.txtSimplifiedChinese.Height = 0.19F;
+            this.txtSimplifiedChinese.Left = 11.954F;
+            this.txtSimplifiedChinese.MultiLine = false;
+            this.txtSimplifiedChinese.Name = "txtSimplifiedChinese";
+            this.txtSimplifiedChinese.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
+    "ddo-char-set: 136";
+            this.txtSimplifiedChinese.Text = "簡體中文";
+            this.txtSimplifiedChinese.Top = 0.21F;
+            this.txtSimplifiedChinese.Width = 1.562999F;
+            // 
+            // txtEnglish
+            // 
+            this.txtEnglish.Height = 0.19F;
+            this.txtEnglish.Left = 11.954F;
+            this.txtEnglish.MultiLine = false;
+            this.txtEnglish.Name = "txtEnglish";
+            this.txtEnglish.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
+    "ddo-char-set: 136";
+            this.txtEnglish.Text = "English";
+            this.txtEnglish.Top = 0.42F;
+            this.txtEnglish.Width = 1.562999F;
+            // 
+            // txtKorean
+            // 
+            this.txtKorean.Height = 0.19F;
+            this.txtKorean.Left = 11.954F;
+            this.txtKorean.MultiLine = false;
+            this.txtKorean.Name = "txtKorean";
+            this.txtKorean.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
+    "ddo-char-set: 136";
+            this.txtKorean.Text = "韓文";
+            this.txtKorean.Top = 0.6300002F;
+            this.txtKorean.Width = 1.562999F;
+            // 
+            // txtTranditionalChinese
+            // 
+            this.txtTranditionalChinese.Height = 0.19F;
+            this.txtTranditionalChinese.Left = 11.954F;
+            this.txtTranditionalChinese.MultiLine = false;
+            this.txtTranditionalChinese.Name = "txtTranditionalChinese";
+            this.txtTranditionalChinese.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
+    "ddo-char-set: 136";
+            this.txtTranditionalChinese.Text = "繁體中文";
+            this.txtTranditionalChinese.Top = 1.490116E-08F;
+            this.txtTranditionalChinese.Width = 1.562999F;
+            // 
+            // label18
+            // 
+            this.label18.DataField = "=param: pYear";
+            this.label18.Height = 0.4F;
+            this.label18.HyperLink = null;
+            this.label18.Left = 0F;
+            this.label18.Name = "label18";
+            this.label18.Style = "color: #C4BD97; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
+    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.label18.Text = "@pYear";
+            this.label18.Top = 0.4F;
+            this.label18.Width = 1.5F;
+            // 
+            // tbTranditionalChinese
+            // 
+            this.tbTranditionalChinese.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbTranditionalChinese.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbTranditionalChinese.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbTranditionalChinese.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbTranditionalChinese.Height = 0.19F;
+            this.tbTranditionalChinese.Left = 11.685F;
+            this.tbTranditionalChinese.MultiLine = false;
+            this.tbTranditionalChinese.Name = "tbTranditionalChinese";
+            this.tbTranditionalChinese.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 136";
+            this.tbTranditionalChinese.Text = "✓";
+            this.tbTranditionalChinese.Top = 1.490116E-08F;
+            this.tbTranditionalChinese.Width = 0.19F;
+            // 
+            // tbSimplifiedChinese
+            // 
+            this.tbSimplifiedChinese.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbSimplifiedChinese.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbSimplifiedChinese.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbSimplifiedChinese.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbSimplifiedChinese.Height = 0.19F;
+            this.tbSimplifiedChinese.Left = 11.685F;
+            this.tbSimplifiedChinese.MultiLine = false;
+            this.tbSimplifiedChinese.Name = "tbSimplifiedChinese";
+            this.tbSimplifiedChinese.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 136";
+            this.tbSimplifiedChinese.Text = null;
+            this.tbSimplifiedChinese.Top = 0.21F;
+            this.tbSimplifiedChinese.Width = 0.19F;
+            // 
+            // tbEnglish
+            // 
+            this.tbEnglish.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbEnglish.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbEnglish.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbEnglish.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbEnglish.Height = 0.19F;
+            this.tbEnglish.Left = 11.685F;
+            this.tbEnglish.MultiLine = false;
+            this.tbEnglish.Name = "tbEnglish";
+            this.tbEnglish.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 136";
+            this.tbEnglish.Text = null;
+            this.tbEnglish.Top = 0.42F;
+            this.tbEnglish.Width = 0.19F;
+            // 
+            // txtUnitedStates
+            // 
+            this.txtUnitedStates.Height = 0.479F;
+            this.txtUnitedStates.HyperLink = null;
+            this.txtUnitedStates.Left = 6.395F;
+            this.txtUnitedStates.Name = "txtUnitedStates";
+            this.txtUnitedStates.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtUnitedStates.Text = "美國";
+            this.txtUnitedStates.Top = 0.83F;
+            this.txtUnitedStates.Width = 1.674F;
+            // 
+            // txtItaly
+            // 
+            this.txtItaly.Height = 0.479F;
+            this.txtItaly.HyperLink = null;
+            this.txtItaly.Left = 8.219001F;
+            this.txtItaly.Name = "txtItaly";
+            this.txtItaly.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtItaly.Text = "意大利";
+            this.txtItaly.Top = 0.83F;
+            this.txtItaly.Width = 1.583F;
+            // 
+            // txtCambodia
+            // 
+            this.txtCambodia.Height = 0.479F;
+            this.txtCambodia.HyperLink = null;
+            this.txtCambodia.Left = 9.952001F;
+            this.txtCambodia.Name = "txtCambodia";
+            this.txtCambodia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtCambodia.Text = "柬埔寨";
+            this.txtCambodia.Top = 0.83F;
+            this.txtCambodia.Width = 1.564F;
+            // 
+            // txtVietnam
+            // 
+            this.txtVietnam.Height = 0.479F;
+            this.txtVietnam.HyperLink = null;
+            this.txtVietnam.Left = 13.404F;
+            this.txtVietnam.Name = "txtVietnam";
+            this.txtVietnam.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtVietnam.Text = "越南";
+            this.txtVietnam.Top = 0.83F;
+            this.txtVietnam.Width = 1.528F;
+            // 
+            // txtMalaysia
+            // 
+            this.txtMalaysia.Height = 0.479F;
+            this.txtMalaysia.HyperLink = null;
+            this.txtMalaysia.Left = 11.659F;
+            this.txtMalaysia.Name = "txtMalaysia";
+            this.txtMalaysia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtMalaysia.Text = "馬來西亞";
+            this.txtMalaysia.Top = 0.83F;
+            this.txtMalaysia.Width = 1.598001F;
+            // 
+            // txtSingapore
+            // 
+            this.txtSingapore.Height = 0.479F;
+            this.txtSingapore.HyperLink = null;
+            this.txtSingapore.Left = 15.03F;
+            this.txtSingapore.Name = "txtSingapore";
+            this.txtSingapore.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtSingapore.Text = "新加坡";
+            this.txtSingapore.Top = 0.83F;
+            this.txtSingapore.Width = 1.518999F;
+            // 
+            // txtCzechRepublic
+            // 
+            this.txtCzechRepublic.Height = 0.479F;
+            this.txtCzechRepublic.HyperLink = null;
+            this.txtCzechRepublic.Left = 16.699F;
+            this.txtCzechRepublic.Name = "txtCzechRepublic";
+            this.txtCzechRepublic.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.txtCzechRepublic.Text = "捷克";
+            this.txtCzechRepublic.Top = 0.83F;
+            this.txtCzechRepublic.Width = 1.251F;
+            // 
+            // label9
+            // 
+            this.label9.Height = 0.479F;
+            this.label9.HyperLink = null;
+            this.label9.Left = 1.251F;
+            this.label9.Name = "label9";
+            this.label9.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label9.Text = "。";
+            this.label9.Top = 0.83F;
+            this.label9.Width = 0.15F;
+            // 
+            // label10
+            // 
+            this.label10.Height = 0.479F;
+            this.label10.HyperLink = null;
+            this.label10.Left = 2.808F;
+            this.label10.Name = "label10";
+            this.label10.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label10.Text = "。";
+            this.label10.Top = 0.83F;
+            this.label10.Width = 0.15F;
+            // 
+            // label11
+            // 
+            this.label11.Height = 0.479F;
+            this.label11.HyperLink = null;
+            this.label11.Left = 4.469F;
+            this.label11.Name = "label11";
+            this.label11.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label11.Text = "。";
+            this.label11.Top = 0.83F;
+            this.label11.Width = 0.15F;
+            // 
+            // label23
+            // 
+            this.label23.Height = 0.479F;
+            this.label23.HyperLink = null;
+            this.label23.Left = 6.245F;
+            this.label23.Name = "label23";
+            this.label23.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label23.Text = "。";
+            this.label23.Top = 0.83F;
+            this.label23.Width = 0.15F;
+            // 
+            // label27
+            // 
+            this.label27.Height = 0.479F;
+            this.label27.HyperLink = null;
+            this.label27.Left = 8.069F;
+            this.label27.Name = "label27";
+            this.label27.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label27.Text = "。";
+            this.label27.Top = 0.83F;
+            this.label27.Width = 0.15F;
+            // 
+            // label28
+            // 
+            this.label28.Height = 0.479F;
+            this.label28.HyperLink = null;
+            this.label28.Left = 9.802002F;
+            this.label28.Name = "label28";
+            this.label28.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label28.Text = "。";
+            this.label28.Top = 0.83F;
+            this.label28.Width = 0.15F;
+            // 
+            // label29
+            // 
+            this.label29.Height = 0.479F;
+            this.label29.HyperLink = null;
+            this.label29.Left = 11.509F;
+            this.label29.Name = "label29";
+            this.label29.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label29.Text = "。";
+            this.label29.Top = 0.83F;
+            this.label29.Width = 0.15F;
+            // 
+            // label30
+            // 
+            this.label30.Height = 0.479F;
+            this.label30.HyperLink = null;
+            this.label30.Left = 13.257F;
+            this.label30.Name = "label30";
+            this.label30.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label30.Text = "。";
+            this.label30.Top = 0.83F;
+            this.label30.Width = 0.15F;
+            // 
+            // label31
+            // 
+            this.label31.Height = 0.479F;
+            this.label31.HyperLink = null;
+            this.label31.Left = 14.932F;
+            this.label31.Name = "label31";
+            this.label31.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label31.Text = "。";
+            this.label31.Top = 0.83F;
+            this.label31.Width = 0.15F;
+            // 
+            // label32
+            // 
+            this.label32.Height = 0.479F;
+            this.label32.HyperLink = null;
+            this.label32.Left = 16.549F;
+            this.label32.Name = "label32";
+            this.label32.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
+    "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
+            this.label32.Text = "。";
+            this.label32.Top = 0.83F;
+            this.label32.Width = 0.15F;
+            // 
+            // textBox10
+            // 
+            this.textBox10.CanGrow = false;
+            this.textBox10.DataField = "=param: pMonth";
+            this.textBox10.Height = 0.4F;
+            this.textBox10.Left = 0F;
+            this.textBox10.Name = "textBox10";
+            this.textBox10.OutputFormat = "";
+            this.textBox10.Style = "color: #C4BD97; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
+    "lign: center; vertical-align: middle; ddo-char-set: 1";
+            this.textBox10.SummaryFunc = DataDynamics.ActiveReports.SummaryFunc.Avg;
+            this.textBox10.Text = "@pMonth";
+            this.textBox10.Top = 0F;
+            this.textBox10.Width = 1.5F;
+            // 
+            // txtThailand
+            // 
+            this.txtThailand.Height = 0.19F;
+            this.txtThailand.Left = 13.94F;
+            this.txtThailand.MultiLine = false;
+            this.txtThailand.Name = "txtThailand";
+            this.txtThailand.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
+    "ddo-char-set: 136";
+            this.txtThailand.Text = "泰文";
+            this.txtThailand.Top = 1.490116E-08F;
+            this.txtThailand.Width = 1.031999F;
+            // 
+            // tbThailand
+            // 
+            this.tbThailand.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbThailand.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbThailand.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbThailand.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbThailand.Height = 0.19F;
+            this.tbThailand.Left = 13.671F;
+            this.tbThailand.MultiLine = false;
+            this.tbThailand.Name = "tbThailand";
+            this.tbThailand.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 136";
+            this.tbThailand.Text = null;
+            this.tbThailand.Top = 1.490116E-08F;
+            this.tbThailand.Width = 0.19F;
+            // 
+            // tbJapanese
+            // 
+            this.tbJapanese.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbJapanese.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbJapanese.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbJapanese.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbJapanese.Height = 0.19F;
+            this.tbJapanese.Left = 13.672F;
+            this.tbJapanese.MultiLine = false;
+            this.tbJapanese.Name = "tbJapanese";
+            this.tbJapanese.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 136";
+            this.tbJapanese.Text = null;
+            this.tbJapanese.Top = 0.21F;
+            this.tbJapanese.Width = 0.19F;
+            // 
+            // txtJapanese
+            // 
+            this.txtJapanese.Height = 0.19F;
+            this.txtJapanese.Left = 13.931F;
+            this.txtJapanese.MultiLine = false;
+            this.txtJapanese.Name = "txtJapanese";
+            this.txtJapanese.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: left; vertical-align: middle; " +
+    "ddo-char-set: 136";
+            this.txtJapanese.Text = "日文";
+            this.txtJapanese.Top = 0.2F;
+            this.txtJapanese.Width = 1.031999F;
+            // 
+            // tbKorean
+            // 
+            this.tbKorean.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbKorean.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbKorean.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbKorean.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.tbKorean.Height = 0.19F;
+            this.tbKorean.Left = 11.685F;
+            this.tbKorean.MultiLine = false;
+            this.tbKorean.Name = "tbKorean";
+            this.tbKorean.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 136";
+            this.tbKorean.Text = null;
+            this.tbKorean.Top = 0.6300001F;
+            this.tbKorean.Width = 0.19F;
+            // 
+            // reportFooter1
+            // 
+            this.reportFooter1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
+            this.line55,
+            this.picture2,
+            this.ptIOSLogo,
+            this.ptAndroid,
+            this.ptQRIOS,
+            this.ptQRAndroid,
+            this.txtAppMsg,
+            this.picture3,
+            this.picture4});
+            this.reportFooter1.Height = 1.64F;
+            this.reportFooter1.KeepTogether = true;
+            this.reportFooter1.Name = "reportFooter1";
+            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
+            // 
+            // line55
+            // 
+            this.line55.Height = 0F;
+            this.line55.Left = 0F;
+            this.line55.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(138)))), ((int)(((byte)(84)))));
+            this.line55.LineWeight = 8F;
+            this.line55.Name = "line55";
+            this.line55.Top = 0F;
+            this.line55.Width = 17.95F;
+            this.line55.X1 = 0F;
+            this.line55.X2 = 17.95F;
+            this.line55.Y1 = 0F;
+            this.line55.Y2 = 0F;
+            // 
+            // picture2
+            // 
+            this.picture2.Height = 1.1F;
+            this.picture2.HyperLink = null;
+            this.picture2.ImageData = ((System.IO.Stream)(resources.GetObject("picture2.ImageData")));
+            this.picture2.Left = 0F;
+            this.picture2.Name = "picture2";
+            this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture2.Top = 0.27F;
+            this.picture2.Width = 3F;
+            // 
+            // ptIOSLogo
+            // 
+            this.ptIOSLogo.Height = 0.6F;
+            this.ptIOSLogo.ImageData = ((System.IO.Stream)(resources.GetObject("ptIOSLogo.ImageData")));
+            this.ptIOSLogo.Left = 12.899F;
+            this.ptIOSLogo.Name = "ptIOSLogo";
+            this.ptIOSLogo.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.ptIOSLogo.Top = 1.04F;
+            this.ptIOSLogo.Width = 1.8F;
+            // 
+            // ptAndroid
+            // 
+            this.ptAndroid.Height = 0.6F;
+            this.ptAndroid.HyperLink = null;
+            this.ptAndroid.ImageData = ((System.IO.Stream)(resources.GetObject("ptAndroid.ImageData")));
+            this.ptAndroid.Left = 15.363F;
+            this.ptAndroid.Name = "ptAndroid";
+            this.ptAndroid.Top = 1.03F;
+            this.ptAndroid.Width = 1.8F;
+            // 
+            // ptQRIOS
+            // 
+            this.ptQRIOS.Height = 1F;
+            this.ptQRIOS.HyperLink = null;
+            this.ptQRIOS.ImageData = ((System.IO.Stream)(resources.GetObject("ptQRIOS.ImageData")));
+            this.ptQRIOS.Left = 13.3F;
+            this.ptQRIOS.Name = "ptQRIOS";
+            this.ptQRIOS.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.ptQRIOS.Top = 0.05F;
+            this.ptQRIOS.Width = 1F;
+            // 
+            // ptQRAndroid
+            // 
+            this.ptQRAndroid.Height = 1F;
+            this.ptQRAndroid.HyperLink = null;
+            this.ptQRAndroid.ImageData = ((System.IO.Stream)(resources.GetObject("ptQRAndroid.ImageData")));
+            this.ptQRAndroid.Left = 15.699F;
+            this.ptQRAndroid.Name = "ptQRAndroid";
+            this.ptQRAndroid.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.ptQRAndroid.Top = 0.04F;
+            this.ptQRAndroid.Width = 1F;
+            // 
+            // txtAppMsg
+            // 
+            this.txtAppMsg.Height = 1.495F;
+            this.txtAppMsg.HyperLink = null;
+            this.txtAppMsg.Left = 9.498F;
+            this.txtAppMsg.Name = "txtAppMsg";
+            this.txtAppMsg.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtAppMsg.Text = "下載太陽城APPS\r\n查詢最新帳戶信息";
+            this.txtAppMsg.Top = 0.04F;
+            this.txtAppMsg.Width = 2.5F;
+            // 
+            // picture3
+            // 
+            this.picture3.Height = 1.1F;
+            this.picture3.HyperLink = null;
+            this.picture3.ImageData = ((System.IO.Stream)(resources.GetObject("picture3.ImageData")));
+            this.picture3.Left = 3.063F;
+            this.picture3.Name = "picture3";
+            this.picture3.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture3.Top = 0.27F;
+            this.picture3.Width = 3F;
+            // 
+            // picture4
+            // 
+            this.picture4.Height = 1.1F;
+            this.picture4.HyperLink = null;
+            this.picture4.ImageData = ((System.IO.Stream)(resources.GetObject("picture4.ImageData")));
+            this.picture4.Left = 6.113F;
+            this.picture4.Name = "picture4";
+            this.picture4.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture4.Top = 0.27F;
+            this.picture4.Width = 3F;
+            // 
             // AtRptSalaryStatement_Summary_ExtraComm
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
@@ -4451,54 +4451,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_CUR_HOLD_CNY)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_CUR_HOLD_AUD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_CUR_HOLD_TWD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label16)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtAustralia)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtKorea)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtSimplifiedChinese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtEnglish)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtKorean)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label18)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbSimplifiedChinese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbEnglish)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbKorean)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUnitedStates)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtItaly)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCambodia)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMalaysia)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtSingapore)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCzechRepublic)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label9)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label10)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label11)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label23)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label27)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label28)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label29)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label30)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label31)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label32)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbThailand)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ptIOSLogo)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ptAndroid)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ptQRAndroid)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox24)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox39)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_EXPIRE_KRW)).EndInit();
@@ -4529,6 +4481,54 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_COMM_AUD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_COMM_TWD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_COMM_USD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox8)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label16)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox7)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtPhilippines)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtAustralia)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtKorea)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtSimplifiedChinese)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtEnglish)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtKorean)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label18)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbSimplifiedChinese)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbEnglish)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUnitedStates)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtItaly)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCambodia)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMalaysia)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtSingapore)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCzechRepublic)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label9)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label10)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label11)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label23)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label27)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label28)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label29)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label30)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label31)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label32)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbThailand)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbKorean)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptIOSLogo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptAndroid)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptQRAndroid)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
 		}

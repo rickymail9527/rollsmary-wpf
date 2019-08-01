@@ -2080,6 +2080,21 @@ namespace RollsMary.Queue.Infos {
                                 _smsDataObj = _SCMv3_GetSMSTelbAgentWebPwResult;
                                 break;
                             #endregion
+                            case SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW:
+                                #region SMS_SCMV3_TELB_AGENT_RESET_WEBPW
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "vwAgent";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
+                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                                _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+                                _agentModel.wAgentLoginPW = _symCrpt.Decrypt(_agentModel.wWebPassword ?? "");
+                                _smsDataObj = _agentModel;
+                                break;
+                            #endregion
                             case SMSTemplateType.SMS_CRM_DEPTRESPROOM:
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 if (pRt.pTranType == "DEPTRESPROOM_CL2SMS") {
@@ -4408,6 +4423,32 @@ namespace RollsMary.Queue.Infos {
                 pRt.pLineGrp = "";
                 pRt.pUpdBy = 1000000000;
                 pRt.pSMSType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
+
+                try {
+                    SetTransferSMS(pRt, ref pMsg);
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex); ;
+                    throw new Exception(_ex.Message);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetSCMv3TelbAgentResetWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                string pMsg = string.Empty;
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.bActionType = 'I';
+                pRt.bMainCompNo = 33;
+                pRt.pAgentCodeIn = pAgentCodeIn;
+                pRt.pCompNo = 33;
+                pRt.pCageCodeIn = "3300000001";
+                pRt.pLineGrp = "";
+                pRt.pUpdBy = 1000000000;
+                pRt.pSMSType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
 
                 try {
                     SetTransferSMS(pRt, ref pMsg);

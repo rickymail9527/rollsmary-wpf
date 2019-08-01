@@ -916,9 +916,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
-                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null 
+                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null
                             && new int[] { 999
-                            ,9999 
+                            ,9999
                             ,10016004
                             ,10016005
                             ,10016006
@@ -1352,7 +1352,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wIDNo = _saad.pIdCardNo,
                                                 wUpdBy = 1000000000,
                                                 wSync_IMMEDIATE = "Y",
-                                                wIDExpireDate = _saad.pIdExpireDate
+                                                wPassptExpiry = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -2325,7 +2325,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
                                                 wUpdBy = 1000000000,
-                                                wIDExpireDate = _saad.pIdExpireDate
+                                                wPassptExpiry = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
