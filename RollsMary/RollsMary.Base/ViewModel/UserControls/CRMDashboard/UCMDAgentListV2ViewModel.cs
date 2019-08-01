@@ -582,8 +582,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private void OnEditMDAgent(object pRecord) {
             GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
-            //Check_ActionCodeProcess("INSERT", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, "MDAGENTINFODTL");
-            CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, true, ActionType.EDIT, true, false);
+            //CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, true, ActionType.EDIT, true, true, true);
+            //CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn });
+
+            //CreatePopup(typeof(RollsMary.Base.View.Popup.PopupRemarkView), "", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, false, ActionType.NONE, true, false, true, ScrollBarVisibility.Hidden);
+            CreatePopup_MDAgentInfo(AgentResult.wAgentCodeIn);
         }
 
 

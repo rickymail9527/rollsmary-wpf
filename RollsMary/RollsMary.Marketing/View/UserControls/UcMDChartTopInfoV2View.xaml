@@ -113,7 +113,8 @@
                 <StackPanel
                     Margin="0,2,0,0"
                     HorizontalAlignment="Left"
-                    Orientation="Horizontal">
+                    Orientation="Horizontal"
+                    Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKETING_ACCOUNTDATAANALYSIS}">
 
                     <!--<Image Source="../Resources/CustTop1.png" />-->
                     <Grid b:AdornerBehaviour.Control="{StaticResource UserBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}">

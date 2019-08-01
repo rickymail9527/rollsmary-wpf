@@ -33,8 +33,7 @@
             HorizontalAlignment="Stretch"
             DockPanel.Dock="Top"
             HorizontalScrollBarVisibility="Auto"
-            VerticalScrollBarVisibility="Auto" 
-            Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKETING_ACCOUNTDATAANALYSIS}">
+            VerticalScrollBarVisibility="Auto" >
             <ucMkt:UcMDChartTopInfoV2View DataContext="{Binding UcMDChartTopInfoVM}" />
         </ScrollViewer>
             <!--  Display Control Bar  -->
