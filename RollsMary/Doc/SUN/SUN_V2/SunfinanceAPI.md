@@ -1033,8 +1033,8 @@ Basic response json format
 
 <pre>
 {
-"agentProfileCreditSetData": { 
-            "AgentCodeIn": "1000010181",
+"agentProfileCreditSetData": [{ 
+            "AgentCodeIn": "1000010180",
 			"List":[{
 				"CurrCode": "HKD",   
 				"CreditAmtTemp": 500,
@@ -1044,7 +1044,7 @@ Basic response json format
 				"CreditAmtTemp": 322,
 				"CreditStatus":"O"
 				}]
-	} 
+	} ]
 }
 </pre>
 

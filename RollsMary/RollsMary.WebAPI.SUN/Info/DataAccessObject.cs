@@ -704,33 +704,34 @@ namespace RollsMary.WebAPI.SUN.Info {
             if (pRt.AgentProfileCreditSetData.Count == 0) {
                 _rp.code = "1000";
                 _rp.msg = "ERR_REQUIRED_ATTR_MISSING";
-            }
-            BaseJsonModel _baseJsonModel = new BaseJsonModel() {
-                TestMode = "",
-                NonceToken = "",
-                LastUpdDT = ""
-            };
-            int? _errCode = 0;
-            string _errMsg = "";
+            } else {
+                BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                    TestMode = "",
+                    NonceToken = "",
+                    LastUpdDT = ""
+                };
+                int? _errCode = 0;
+                string _errMsg = "";
 
-            try {
-                using (SUN_SUNERPDataContext _dc = new SUN_SUNERPDataContext(__cs)) {
-                    _dc.CommandTimeout = 45;
-                    string _pBaseJson = string.Empty;
-                    string _pJson = string.Empty;
-                    _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
-                    _pJson = JsonConvert.SerializeObject(pRt.AgentProfileCreditSetData);
-                    _dc.SUN_CheckForSetAgentProfileCreditSet(_pBaseJson, _pJson, 'N', ref _errCode, ref _errMsg);
-                    if (_errCode != 0) {
-                        _rp.code = Convert.ToString(_errCode);
-                        _rp.msg = _errMsg;
-                    } else {
-                        _rp.msg = "OK";
+                try {
+                    using (SUN_SUNERPDataContext _dc = new SUN_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        string _pBaseJson = string.Empty;
+                        string _pJson = string.Empty;
+                        _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                        _pJson = JsonConvert.SerializeObject(pRt.AgentProfileCreditSetData);
+                        _dc.SUN_CheckForSetAgentProfileCreditSet(_pBaseJson, _pJson, 'N', ref _errCode, ref _errMsg);
+                        if (_errCode != 0) {
+                            _rp.code = Convert.ToString(_errCode);
+                            _rp.msg = _errMsg;
+                        } else {
+                            _rp.msg = "OK";
+                        }
                     }
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
                 }
-            } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
             }
             return _rp;
 
