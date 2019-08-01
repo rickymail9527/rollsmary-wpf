@@ -126,30 +126,6 @@
       <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetAgentProfileDownConditionSet" Method="SUN_GetAgentProfileDownConditionSet">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="SUN_GetAgentProfileDownConditionSetResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="IsDefaultSetting" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsBeforeMarkerNotify" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="CreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="CreditAmtTemp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="HighestCreditAmtCurrMonth" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="CreditStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsHoldCredit" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="MarkerReturnDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="IsMappingAssistantContact" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsChipIOrCashNotify" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsReceiveCashCheckInSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsReceivePromoSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetAgentProfileOverdueMarkerSet" Method="SUN_GetAgentProfileOverdueMarkerSet">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SUN_GetAgentProfileOverdueMarkerSetResult">
@@ -390,6 +366,27 @@
       <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
       <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="DefaultCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentProfileDownConditionSet" Method="SUN_GetAgentProfileDownConditionSet">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentProfileDownConditionSetResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="IsDefaultSetting" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsBeforeMarkerNotify" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsHoldCredit" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="MarkerReturnDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsMappingAssistantContact" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsChipIOrCashNotify" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsReceiveCashCheckInSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsReceivePromoSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DefaultMarkerReturnDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

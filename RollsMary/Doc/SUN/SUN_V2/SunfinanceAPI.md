@@ -913,6 +913,7 @@ Basic response json format
 | isChipIOrCashNotify               | string    | 離場存單/取現通知 （Y/N）（只有本戶能Set）|   * |
 | isReceiveCashCheckInSMS           | string    | 接收現金開工信息（Y/N）|   * |
 | isReceivePromoSMS                 | string    | 接收公司推廣訊息 （Y/N）|   * |
+| defaultMarkerReturnDay            | int       | 默認回M數期  （天）（股東預設）|   * |
 
 ### Sample Response
 
@@ -928,7 +929,8 @@ Basic response json format
 			"isMappingAssistantContact" : "Y",
 		    "isChipIOrCashNotify" : "Y",
 	        "isReceiveCashCheckInSMS" : "Y",
-	        "isReceivePromoSMS" : "Y"
+	        "isReceivePromoSMS" : "Y",
+			"defaultMarkerReturnDay": 30
 	}
 }
 </pre>
