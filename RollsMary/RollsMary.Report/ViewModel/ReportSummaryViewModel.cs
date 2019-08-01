@@ -1764,7 +1764,7 @@ namespace RollsMary.Report.ViewModel {
 
                                 if (_UcDateTimePeriodVM.wToDateTime != null) {
                                     DateTime _toTime = (DateTime)_UcDateTimePeriodVM.wToDateTime;
-                                    if (__crtFunCd != "AGENTCREDITPRESET") { //代理臨時批額報表 日期不加1
+                                    if (__crtFunCd != "AGENTCREDITPRESET" && __crtFunCd != "ROPERATERPT") { //營運報表,代理臨時批額報表 日期不加1
                                         _toTime = _toTime.AddDays(1).AddSeconds(-1);
                                     }
                                     _value = string.Format(_item.wParamName, Utils.DateTimeToString(_UcDateTimePeriodVM.wFmDateTime), Utils.DateTimeToString(_toTime));

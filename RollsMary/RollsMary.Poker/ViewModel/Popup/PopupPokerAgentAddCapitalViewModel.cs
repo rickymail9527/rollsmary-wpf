@@ -337,10 +337,10 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 //} else {
                 //    IsEnableBalChipAmtField = false;
                 //}
-                GetPokerInsuranceRatioRp _rp3 = await __repositoryDb.GetPokerInsuranceRatioAsync(new GetPokerInsuranceRatioRt() {
-                    pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID,
+                //GetPokerInsuranceRatioRp _rp3 = await __repositoryDb.GetPokerInsuranceRatioAsync(new GetPokerInsuranceRatioRt() {
+                //    pPokerTranRID = (ParamIn == null) ? -1 : ParamIn.bRowID,
 
-                });
+                //});
 
                 if (ParamIn.bFunctionCd == "POPUPPOKERINSURANCEADDCAPITAL") {
                     IsNewPlayer = false;
@@ -377,7 +377,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     IsShowCapital_ByCard = Visibility.Collapsed;
                     IsShowCapital_IOU = Visibility.Collapsed;
                 }
-                if (_rp.msg == "OK" && _rp3.msg == "OK") {
+                if (_rp.msg == "OK") {
                     UcAgentCodeVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     //PokerInsuranceRatioLst = new DataList<GetPokerInsuranceRatioResult>(_rp3.wLst);
                     __PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_rp.wLst);

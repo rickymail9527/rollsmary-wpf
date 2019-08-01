@@ -2570,5 +2570,17 @@ namespace RollsMary.Data.Infos {
             }
         }
         #endregion
+
+        public List<GetSettleTranPokerComm_ReportResult> GetSettleTranPokerComm_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
+            try {
+                List<GetSettleTranPokerComm_ReportResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetSettleTranPokerComm_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -82,6 +82,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_RESENDPW.ToString(), Title = Lang.txtSMSSCMv3TelbResendPw });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_RESETPW.ToString(), Title = Lang.txtSMSSCMv3TelbResetPw });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW.ToString(), Title = Lang.txtSMSSCMv3TelbAgentWebPw });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW.ToString(), Title = Lang.txtSMSSCMv3TelbAgentResetWebPw });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_CUSTSTORE.ToString(), Title = Lang.txtSMSSCMv3CustStore });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_WALLET, Title = Lang.txtTelbWallet });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP.ToString(), Title = Lang.txtSMSSCMv3BuyChip });

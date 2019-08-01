@@ -8,16 +8,16 @@
 
     <!--
         Points   Pixels        Points   Pixels        Points   Pixels
-        10	      13.33        20	      26.66        30	      40
-        11	      14.66        21	      28
-        12	      16           22	      29.33
-        13	      17.33        23	      30.66
-        14	      18.66        24	      32
-        15	      20           25	      33.33
-        16	      21.33        26	      34.66
-        17	      22.66        27	      36
-        18	      24           28	      37.33
-        19	      25.33        29	      38.66
+        10        13.33        20         26.66        30         40
+        11        14.66        21         28
+        12        16           22         29.33
+        13        17.33        23         30.66
+        14        18.66        24         32
+        15        20           25         33.33
+        16        21.33        26         34.66
+        17        22.66        27         36
+        18        24           28         37.33
+        19        25.33        29         38.66
     -->
 
     <!--  New  -->
@@ -47,6 +47,14 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalAlignment" Value="Left" />
     </Style>
+    <Style x:Key="TextStyle_AgentSummary_LabelV2" TargetType="TextBlock">
+        <Setter Property="Width" Value="200" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="#000000" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
 
     <Style x:Key="TextStyle_Data" TargetType="TextBlock">
         <Setter Property="FontSize" Value="16" />
