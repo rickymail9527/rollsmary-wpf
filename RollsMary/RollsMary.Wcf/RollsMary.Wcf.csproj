@@ -538,6 +538,7 @@
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
+    <Compile Include="ResponseModels\Agent\SendTelbAgentResetWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentAppsAuthAccessRp.cs" />
     <Compile Include="ResponseModels\Agent\SetApiGoogleTranslateRp.cs" />

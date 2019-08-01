@@ -1232,6 +1232,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SendTelbAgentResetWebPasswordSMS")]
+        SendTelbAgentResetWebPasswordSMSRp SendTelbAgentResetWebPasswordSMS(SendTelbAgentResetWebPasswordSMSRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAgentAccountType")]
         ResponseModels.SetBaseRp SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt);
 
