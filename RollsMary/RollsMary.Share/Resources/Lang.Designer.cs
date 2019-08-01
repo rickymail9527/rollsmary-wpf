@@ -10807,7 +10807,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投.
+        ///   Looks up a localized string similar to 活動.
         /// </summary>
         public static string global_txtTelB {
             get {
@@ -21733,7 +21733,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 前累電投積分.
+        ///   Looks up a localized string similar to 前累活動積分.
         /// </summary>
         public static string txtBFTelbDrink {
             get {
@@ -28264,7 +28264,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 本月電投積分.
+        ///   Looks up a localized string similar to 本月活動積分.
         /// </summary>
         public static string txtCurTelbDrink {
             get {
@@ -47133,6 +47133,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金佣金率(%).
+        /// </summary>
+        public static string txtPokerIOUCommRate {
+            get {
+                return ResourceManager.GetString("txtPokerIOUCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離枱動作.
         /// </summary>
         public static string txtPokerLeaveAnctionType {
@@ -47615,6 +47624,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerTranRefNoCanNotBeNull {
             get {
                 return ResourceManager.GetString("txtPokerTranRefNoCanNotBeNull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker輸贏數(萬).
+        /// </summary>
+        public static string txtPokerWinLoss {
+            get {
+                return ResourceManager.GetString("txtPokerWinLoss", resourceCulture);
             }
         }
         
@@ -56410,6 +56428,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSMSSCMv3TelbAgentDailySum {
             get {
                 return ResourceManager.GetString("txtSMSSCMv3TelbAgentDailySum", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 重設代理登入密碼.
+        /// </summary>
+        public static string txtSMSSCMv3TelbAgentResetWebPw {
+            get {
+                return ResourceManager.GetString("txtSMSSCMv3TelbAgentResetWebPw", resourceCulture);
             }
         }
         
@@ -72672,6 +72699,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker 出碼記錄管理.
+        /// </summary>
+        public static string typePOKERAGENTROLLMANAGEMENT_Core {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTROLLMANAGEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Poker 出碼總數表.
         /// </summary>
         public static string typePOKERAGENTTOTALROLLING_Core {
@@ -75161,6 +75197,15 @@ namespace RollsMary.Share.Resources {
         public static string typeROPERATEEXTERNALRPT_Report {
             get {
                 return ResourceManager.GetString("typeROPERATEEXTERNALRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 營運報表.
+        /// </summary>
+        public static string typeROPERATERPT_Report {
+            get {
+                return ResourceManager.GetString("typeROPERATERPT_Report", resourceCulture);
             }
         }
         
@@ -88708,6 +88753,15 @@ namespace RollsMary.Share.Resources {
         public static string wOutAmountPoint {
             get {
                 return ResourceManager.GetString("wOutAmountPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離場日期.
+        /// </summary>
+        public static string wOutDate {
+            get {
+                return ResourceManager.GetString("wOutDate", resourceCulture);
             }
         }
         

@@ -268,5 +268,13 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
             List<OPDB_GetValue_BindingOperateRefNoResult> _rtnList = _webApiInfo.OPDB_GetValue_BindingOperateRefNo(pRt, ref pMsg);
             return _rtnList;
         }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<GetRptOperateResult> GetRptOperate(GetRptOperateRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<GetRptOperateResult> _rtnList = _webApiInfo.GetRptOperate(pRt, ref pMsg);
+            return _rtnList;
+        }
     }
 }

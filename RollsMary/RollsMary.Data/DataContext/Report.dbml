@@ -14709,7 +14709,6 @@
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pTryRunMode" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetSettleTranPokerComm_ReportResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
@@ -14725,6 +14724,18 @@
       <Column Name="wTotalCashAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wTotalIOUAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wTotalCommAmt" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
+      <Column Name="wIOUCommRate" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wCashCommRate" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.OP_GetValue_RptOperate" Method="OP_GetValue_RptOperate">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="OP_GetValue_RptOperateResult">
+      <Column Name="wTableName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wKey" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wValueFirst" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValueSecond" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValueThird" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

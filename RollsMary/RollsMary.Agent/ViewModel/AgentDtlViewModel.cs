@@ -4690,7 +4690,7 @@ namespace RollsMary.Agent.ViewModel {
                             SendSMSToLvl4To9();
 
                             //Insert new agent exclude V line and ZU Share Group Agent
-                            SendAgentWebPasswordTelebet(AgentDtlResult.wLineGrp, AgentDtlResult.wShareGrp);
+                            SendAgentWebPasswordTelebet(AgentDtlResult.wLineGrp, AgentDtlResult.wShareGrp, false);
                             BaseSetSMS(smsModelList);
 
                             SendSpecialCreateSMS(); //2018-07-23 OP#20576,會計開戶條件，特批開戶
@@ -5201,7 +5201,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
                             //Edit need send web password to agent
-                            SendAgentWebPasswordTelebet("", "");
+                            SendAgentWebPasswordTelebet("", "", true);
                             BaseSetSMS(smsModelList);
                         }
 
@@ -5309,11 +5309,15 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
-        private void SendAgentWebPasswordTelebet(string pLineGrp, string pShareGrp) {
+        private void SendAgentWebPasswordTelebet(string pLineGrp, string pShareGrp, bool pIsResend) {
             if ((!(pLineGrp == "V" || pShareGrp.StartsWith("ZU"))) && IsSendSMS == true) {
                 if (__IsGenWebPassword) {
                     if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
-                        SCMv3SendTelbAgentWebPasswordSMS(AgentDtlResult.wAgentCodeIn);
+                        if (pIsResend) {//2019-07-31 R#60822,重設代理登入密碼（代理戶口）（E城）
+                            SCMv3SendTelbAgentResetWebPasswordSMS(AgentDtlResult.wAgentCodeIn);
+                        } else {
+                            SCMv3SendTelbAgentWebPasswordSMS(AgentDtlResult.wAgentCodeIn);
+                        }
                     } else {
                         List<object> _smsResultList = new List<object>();
                         if (smsModelList == null)
@@ -5336,6 +5340,19 @@ namespace RollsMary.Agent.ViewModel {
                 SendTelbAgentWebPasswordSMSRt _rt = new SendTelbAgentWebPasswordSMSRt() { };
                 _rt.pAgentCodeIn = pAgentCodeIn;
                 SendTelbAgentWebPasswordSMSRp _c = await _repository.SendTelbAgentWebPasswordSMSAsync(_rt);
+                if (_c.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _c.msg);
+                }
+            } catch (System.Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + ex.Message);
+            }
+        }
+
+        private async void SCMv3SendTelbAgentResetWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                SendTelbAgentResetWebPasswordSMSRt _rt = new SendTelbAgentResetWebPasswordSMSRt() { };
+                _rt.pAgentCodeIn = pAgentCodeIn;
+                SendTelbAgentResetWebPasswordSMSRp _c = await _repository.SendTelbAgentResetWebPasswordSMSAsync(_rt);
                 if (_c.msg != "OK") {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _c.msg);
                 }
