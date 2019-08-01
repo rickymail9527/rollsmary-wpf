@@ -35,5 +35,8 @@ namespace RollsMary.WebAPI.SUN.Models.ResponseModels.V2 {
         [JsonProperty(PropertyName = "commRateNextMonth")]
         public decimal? CommRateNextMonth { get; set; }
 
+        [JsonProperty(PropertyName = "defaultCommRate")]
+        public decimal? DefaultCommRate { get; set; }
+
     }
 }

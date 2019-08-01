@@ -219,7 +219,8 @@ namespace RollsMary.WebAPI.SUN.Info {
                                         RollTypeGroup = s.RollTypeGroup,
                                         UseAdvanced = s.UseAdvanced,
                                         CommRateCurrMonth = s.CommRateCurrMonth ?? 0,
-                                        CommRateNextMonth = s.CommRateNextMonth
+                                        CommRateNextMonth = s.CommRateNextMonth,
+                                        DefaultCommRate = s.DefaultCommRate
                                     }));
                                 _rp.Data = new GetAgentProfileCommSetDataModel() {
                                     AgentCodeIn = _agentCommSet.AgentCodeIn,
@@ -274,7 +275,8 @@ namespace RollsMary.WebAPI.SUN.Info {
                                         UseAdvancedLoc = s.UseAdvanced,
                                         CommRateCurrMonth = s.CommRateCurrMonth ?? 0,
                                         CommRateNextMonth = s.CommRateNextMonth,
-                                        HavePoint = s.HavePoint
+                                        HavePoint = s.HavePoint,
+                                        DefaultCommRate = s.DefaultCommRate
                                     }));
                                 _rp.Data = new GetAgentProfileCommSetLocationDataModel() {
                                     AgentCodeIn = _agentCommSet.AgentCodeIn,
@@ -332,7 +334,8 @@ namespace RollsMary.WebAPI.SUN.Info {
                                         UseAdvancedComp = s.UseAdvanced,
                                         CommRateCurrMonth = s.CommRateCurrMonth ?? 0,
                                         CommRateNextMonth = s.CommRateNextMonth,
-                                        HavePoint = s.HavePoint
+                                        HavePoint = s.HavePoint,
+                                        DefaultCommRate = s.DefaultCommRate
                                     }));
                                 _rp.Data = new GetAgentProfileCommSetCompDataModel() {
                                     AgentCodeIn = _agentCommSet.AgentCodeIn,
@@ -391,7 +394,8 @@ namespace RollsMary.WebAPI.SUN.Info {
                                         UseAdvancedCurrCode = s.UseAdvanced,
                                         CommRateCurrMonth = s.CommRateCurrMonth ?? 0,
                                         CommRateNextMonth = s.CommRateNextMonth,
-                                        HavePoint = s.HavePoint
+                                        HavePoint = s.HavePoint,
+                                        DefaultCommRate = s.DefaultCommRate
                                     }));
                                 _rp.Data = new GetAgentProfileCommSetCurrCodeDataModel() {
                                     AgentCodeIn = _agentCommSet.AgentCodeIn,

@@ -51,5 +51,8 @@ namespace RollsMary.WebAPI.SUN.Models.ResponseModels.V2 {
 
         [JsonProperty(PropertyName = "havePoint")]
         public string HavePoint { get; set; }
+
+        [JsonProperty(PropertyName = "defaultCommRate")]
+        public decimal? DefaultCommRate { get; set; }
     }
 }

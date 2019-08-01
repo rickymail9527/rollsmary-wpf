@@ -359,6 +359,7 @@ Basic response json format
 | useAdvanced          | string     |  基本或進階（Y/N）| 
 | commRateCurrMonth    | numeric(18,4)|本月佣金(每10萬)| 
 | commRateNextMonth    | numeric(18,4)|下月佣金(每10萬)  (頁面填寫)| 
+| defaultCommRate      | numeric(18,4)|默認佣金(每10萬)  (頁面填寫)| 
 
 ### Sample Response
 
@@ -372,20 +373,23 @@ Basic response json format
                     "RollTypeGroup":"CAPTITAL",
                     "useAdvanced":"N",
 					"commRateCurrMonth":200,
-					"commRateNextMonth":null    
+					"commRateNextMonth":null,
+                    "defaultCommRate":200				
 					
                 },
                  {  
                     "RollTypeGroup":"CASH",
                     "UseAdvanced":"N",
 					"commRateCurrMonth":200,
-					"commRateNextMonth":null    
+					"commRateNextMonth":null,
+                    "defaultCommRate":200					
                 },
                 {   
                     "RollTypeGroup":"IOU",
                     "useAdvanced":"Y",
 					"commRateCurrMonth":200,
-					"commRateNextMonth":null    
+					"commRateNextMonth":null,
+                    "defaultCommRate":200					
                 }
             ]
 	}
@@ -432,6 +436,7 @@ Basic response json format
 | commRateCurrMonth    | numeric(18,4)|本月佣金(每10萬)| 
 | commRateNextMonth    | numeric(18,4)|下月佣金(每10萬)   （頁面填寫）| 
 | havePoint            | string     |  是否有積分（Y/N） | 
+| defaultCommRate      | numeric(18,4)|默認佣金(每10萬)  (頁面填寫)| 
 
 ### Sample Response
 
@@ -449,7 +454,8 @@ Basic response json format
                     "useAdvancedLoc":"Y",
 					"commRateCurrMonth":200,
 					"commRateNextMonth":null,
-					"havePoint":"Y"
+					"havePoint":"Y",
+					"defaultCommRate":200
                 },
                  { 
                     "locationGrp":"philip02",
@@ -457,7 +463,8 @@ Basic response json format
                     "useAdvancedLoc":"Y",
 					"commRateCurrMonth":200,
 					"commRateNextMonth":null,
-					"havePoint":"Y"
+					"havePoint":"Y",
+					"defaultCommRate":200
                 },
                 {   
                     "locationGrp":"kor01",
@@ -465,7 +472,8 @@ Basic response json format
                     "useAdvancedLoc":"Y",
 					"commRateCurrMonth":200,
 					"commRateNextMonth":null,
-					"havePoint":"N"
+					"havePoint":"N",
+					"defaultCommRate":200
                 }
             ]
 	}
@@ -517,6 +525,7 @@ Basic response json format
 | commRateCurrMonth    | numeric(18,4)|本月佣金(每10萬)| 
 | commRateNextMonth    | numeric(18,4)|下月佣金(每10萬)   （頁面填寫）| 
 | havePoint            | string     |  是否有積分（Y/N） | 
+| defaultCommRate      | numeric(18,4)|默認佣金(每10萬)  (頁面填寫)| 
 
 ### Sample Response
 
@@ -536,7 +545,8 @@ Basic response json format
                     "useAdvancedComp":"Y",
 					"commRateCurrMonth":200,
 					"commRateNextMonth":null,
-					"havePoint":"Y"
+					"havePoint":"Y",
+					"defaultCommRate":200
                 },
                  {  
                     "compNo":23,
@@ -545,7 +555,8 @@ Basic response json format
                     "useAdvancedComp":"Y",
 					"commRateCurrMonth":200,
 					"commRateNextMonth":null,
-					"havePoint":"Y"
+					"havePoint":"Y",
+					"defaultCommRate":200
                 },
                  {   
                     "compNo":34,
@@ -554,7 +565,8 @@ Basic response json format
                     "useAdvancedComp":"Y",
 					"commRateCurrMonth":200,
 					"commRateNextMonth":null,
-					"havePoint":"Y"
+					"havePoint":"Y",
+					"defaultCommRate":200
                 }
             ]
 	}
@@ -604,6 +616,7 @@ Basic response json format
 | commRateCurrMonth    | numeric(18,4)|本月佣金(每10萬)| 
 | commRateNextMonth    | numeric(18,4)|下月佣金(每10萬)   （頁面填寫）| 
 | havePoint            | string     |  是否有積分（Y/N） | 
+| defaultCommRate      | numeric(18,4)|默認佣金(每10萬)  (頁面填寫)| 
 
 ### Sample Response
 
@@ -622,7 +635,8 @@ Basic response json format
                     "useAdvancedCurrCode":"Y",
 					"commRateCurrMonth":200,
 					"commRateNextMonth":null,
-					"havePoint":"Y"
+					"havePoint":"Y",
+					"defaultCommRate":200
                 }
             ]
 	}
@@ -1089,7 +1103,7 @@ Basic response json format
 |  holdChipAmt         | decimal | 凍結金額 |
 |  confirmUser         | string | 確認的經手人 |
 |  confirmComp         | string | 確認經手人的公司 |
-|  holdStatus          | string | 狀態(O 待處理/C 已完成/T 取消) |
+|  holdStatus          | string | 狀態(O 已凍結/C 已解凍) |
 |  crtTimestamp        | datetime | 創建日期
 |  updDt               | datetime | 更新日期
 

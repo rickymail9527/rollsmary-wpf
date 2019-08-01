@@ -10,112 +10,6 @@
       <Column Name="AuthCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetAgentProfileCommSetLocationList" Method="SUN_GetAgentProfileCommSetLocationList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pProfileTranType" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pRollTypeGroup" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="SUN_GetAgentProfileCommSetLocationListResult">
-      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="ProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="BaseLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="UseAdvanced" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="LocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CageYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CageMonth" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="RollTypeGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="CommRateCurrMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetAgentProfileCommSetList" Method="SUN_GetAgentProfileCommSetList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pProfileTranType" Type="System.String" DbType="VarChar(5)" />
-    <ElementType Name="SUN_GetAgentProfileCommSetListResult">
-      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="ProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="BaseLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="UseAdvanced" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="LocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CageYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CageMonth" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="RollTypeGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="CommRateCurrMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetAgentProfileCommSetCurrCodeList" Method="SUN_GetAgentProfileCommSetCurrCodeList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pProfileTranType" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pRollTypeGroup" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="SUN_GetAgentProfileCommSetCurrCodeListResult">
-      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="ProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="BaseLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="UseAdvanced" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="LocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CageYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CageMonth" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="RollTypeGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="CommRateCurrMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetAgentProfileCommSetCompList" Method="SUN_GetAgentProfileCommSetCompList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pProfileTranType" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pRollTypeGroup" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
-    <ElementType Name="SUN_GetAgentProfileCommSetCompListResult">
-      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="ProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="BaseLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="UseAdvanced" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="LocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CageYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CageMonth" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="RollTypeGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="CommRateCurrMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetAgentProfileConditionSet" Method="SUN_GetAgentProfileConditionSet">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SUN_GetAgentProfileConditionSetResult">
@@ -387,5 +281,115 @@
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentProfileCommSetCompList" Method="SUN_GetAgentProfileCommSetCompList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pProfileTranType" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pRollTypeGroup" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <ElementType Name="SUN_GetAgentProfileCommSetCompListResult">
+      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="BaseLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UseAdvanced" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="LocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CageYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CageMonth" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="RollTypeGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CommRateCurrMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="DefaultCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentProfileCommSetCurrCodeList" Method="SUN_GetAgentProfileCommSetCurrCodeList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pProfileTranType" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pRollTypeGroup" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentProfileCommSetCurrCodeListResult">
+      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="BaseLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UseAdvanced" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="LocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CageYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CageMonth" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="RollTypeGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CommRateCurrMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="DefaultCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentProfileCommSetList" Method="SUN_GetAgentProfileCommSetList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pProfileTranType" Type="System.String" DbType="VarChar(5)" />
+    <ElementType Name="SUN_GetAgentProfileCommSetListResult">
+      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="BaseLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UseAdvanced" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="LocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CageYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CageMonth" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="RollTypeGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CommRateCurrMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="DefaultCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentProfileCommSetLocationList" Method="SUN_GetAgentProfileCommSetLocationList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pProfileTranType" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pRollTypeGroup" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SUN_GetAgentProfileCommSetLocationListResult">
+      <Column Name="RowNum" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="JsonType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="BaseLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UseAdvanced" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="LocationGrpName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CageYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CageMonth" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="RollTypeGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CommRateCurrMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="CommRateNextMonth" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="HavePoint" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="DefaultCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
   </Function>
 </Database>
