@@ -64,6 +64,11 @@ namespace RollsMary.Data.Infos.Report {
                 __excel.Worksheets[0].Delete();
 
                 _ws.Cells["K" + _startRow].Value = "";
+                _startRow++;
+                _ws.Cells["K" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd hh:mm");
+                _startRow++;
+                //_ws.Cells["A" + _startRow].Value = Lang.global_txtLevel + ": " + (pShowSubLevel == "Y" ? Lang.txtGLAcc : Lang.global_txtStanda);
+
                 if (String.IsNullOrEmpty(pAgentCodeIn)) {
                     _ws.Cells["B" + _startRow].Value = Lang.txtAll;
                 } else {
@@ -71,11 +76,12 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = Agentinfo.wAgentCode_Display;
                 }
                 _startRow++;
-                _ws.Cells["K" + _startRow].Value = __localDateTimeNow.ToString("yyyy-MM-dd hh:mm");
-                //_ws.Cells["A" + _startRow].Value = Lang.global_txtLevel + ": " + (pShowSubLevel == "Y" ? Lang.txtGLAcc : Lang.global_txtStanda);
-                _ws.Cells["A" + _startRow].Value = Lang.txtDateTitle + ": " + Lang.txtFr + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)) + " " + Lang.txtTo + " " + ((pTDate == null) ? "" : pTDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY));
-                _ws.Cells["A" + _startRow].Value = Lang.global_txtYearMth + ": " + pYearMth;
+                //_ws.Cells["A" + _startRow].Value = Lang.txtDateTitle + ": " + Lang.txtFr + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)) + " " + Lang.txtTo + " " + ((pTDate == null) ? "" : pTDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY));
+                _ws.Cells["C" + _startRow].Value = Lang.global_txtYearMth + ": " + pYearMth;
                 _startRow++;//line 6
+
+                _startRow++;
+
 
 
                 if (GetRptPokerSettleCommLst.Count > 0) {
