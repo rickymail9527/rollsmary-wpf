@@ -2487,9 +2487,10 @@ namespace RollsMary.Agent.ViewModel {
 
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR" && q.wAuthIdentity != "MDBOSS").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
+
                         //turn AuCode To Lang
                         foreach (var auth in AgentAuthByCodeInDataList) {
-                            //auth.wRoomAuthDataList = new ObservableCollection<string>();
+                            //auth.wRoomAuthDataList = new ObservableCollection<string>();                     
                             if (!string.IsNullOrWhiteSpace(auth.wRoomAuTypeCode)) {
                                 string _cageAuthDataStr = string.Empty;
                                 string[] cageAuthList = auth.wRoomAuTypeCode.Split(',');
@@ -2571,9 +2572,10 @@ namespace RollsMary.Agent.ViewModel {
                         bool __isSHR_InterfaceOn = false;
 
                         if (AgentSummaryData.wType == "AGENT") {
-                            VisVIPPersonButton = Visibility.Visible;
-                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisRollingCentre = VisEditAgentSMSType = Visibility.Visible;
 
+                            VisVIPPersonButton = Visibility.Visible;
+                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisEditAgentSMSType = Visibility.Visible;
+                            VisRollingCentre = (LoginInfo.wLineGrp == "") ? Visibility.Visible : Visibility.Collapsed;
                             VisAuthentication = Visibility.Visible;
                             //wDisplay = "N";
 
@@ -2608,10 +2610,8 @@ namespace RollsMary.Agent.ViewModel {
                         Load_RelateAgent_OtherData(_rtn.wAgentCodeIn);
                         Load_AgentData(_rtn.wAgentCodeIn);
 
-
                         VisAgentAuth = VisChipTranConvert = Visibility.Visible;
                         VisGroupMarkerInfo = AgentSummaryData.wIsExtGrp == 'Y' && !base.IsPopup ? Visibility.Visible : Visibility.Collapsed;
-
                         VisChipTranCurrExchange = SysInfo.mSysTable.Where(w => w.wItemCode == "RATE_CARD").Select(m => m.wValue).FirstOrDefault() == AgentCodeIn ? Visibility.Visible : Visibility.Collapsed;
 
 
@@ -5166,6 +5166,7 @@ namespace RollsMary.Agent.ViewModel {
         private Visibility _VisAgentAuth = Visibility.Collapsed;
         public Visibility VisAgentAuth { get { return _VisAgentAuth; } set { Set(() => VisAgentAuth, ref _VisAgentAuth, value); } }
 
+
         private Visibility _VisShowAdvButton = Visibility.Visible;
         public Visibility VisShowAdvButton { get { return _VisShowAdvButton; } set { Set(() => VisShowAdvButton, ref _VisShowAdvButton, value); } }
 
@@ -5178,6 +5179,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private Visibility _VisEditAgentSMSType = Visibility.Collapsed;
         public Visibility VisEditAgentSMSType { get { return _VisEditAgentSMSType; } set { Set(() => VisEditAgentSMSType, ref _VisEditAgentSMSType, value); } }
+
 
 
         #endregion Button Visibilty
