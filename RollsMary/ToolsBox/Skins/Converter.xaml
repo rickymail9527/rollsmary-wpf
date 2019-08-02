@@ -4,7 +4,7 @@
                     xmlns:local="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
 
     <!-- Elysium Converters -->
-   <!-- <elysiumConverters:DoubleToGridLengthConverter x:Key="DoubleToGridLengthConverter" />
+   <elysiumConverters:DoubleToGridLengthConverter x:Key="DoubleToGridLengthConverter" />
     <elysiumConverters:DoubleToThicknessConverter x:Key="DoubleToThicknessConverter" />
     <elysiumConverters:GridLengthToDoubleConverter x:Key="GridLengthToDoubleConverter" />
     <elysiumConverters:ThicknessToDoubleConverter x:Key="ThicknessToDoubleConverter" />
@@ -13,7 +13,7 @@
     <elysiumConverters:NumberPositiveToNegativeConverter x:Key="NumberPositiveToNegativeConverter" />
     <elysiumConverters:ThicknessPositiveToNegativeConverter x:Key="ThicknessPositiveToNegativeConverter" />
     <elysiumConverters:ThicknessConverter x:Key="ThicknessConverter" />
-    <elysiumConverters:IsGreaterThanConverter x:Key="IsGreaterThanConverter" />-->
+    <elysiumConverters:IsGreaterThanConverter x:Key="IsGreaterThanConverter" />
 
     <!-- Converters -->
     <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />

@@ -8,6 +8,7 @@
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:ignore="http://www.ignore.com"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -18,9 +19,12 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+            <converter:SmallerRedElseGreenConverter x:Key="SmallerRedElseGreenConverter" />
+            <sys:Int32 x:Key="zero">0</sys:Int32>
             <Style TargetType="{x:Type GridViewColumnHeader}">
                 <Setter Property="MinWidth" Value="180" />
                 <Setter Property="HorizontalContentAlignment" Value="Left" />
+                
             </Style>
 
         </DockPanel.Resources>
@@ -416,7 +420,7 @@
                                                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                                                     <Setter Property="VerticalContentAlignment" Value="Center" />
                                                     <Setter Property="VerticalAlignment" Value="Stretch" />
-
+                                                    
                                                     <Style.Triggers>
 
 
@@ -541,8 +545,16 @@
                                                                         
                                                                          <GridView>
                                                                             <GridViewColumn DisplayMemberBinding="{Binding CustName}" Header="{x:Static lang:Lang.wCustName}" />
-                                                                            <GridViewColumn DisplayMemberBinding="{Binding PitDate, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.PitDate}" />
-                                                                            <GridViewColumn DisplayMemberBinding="{Binding WinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wWinLossAmt}" />
+                                                                            <GridViewColumn DisplayMemberBinding="{Binding PitDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.PitDate}" />
+                                                                             
+                                                                            <GridViewColumn Header="{x:Static lang:Lang.wWinLossAmt}">
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <TextBlock Text="{Binding WinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{Binding WinLoss, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter={StaticResource zero}}" />
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
+                                                                            
                                                                         </GridView>
 
                                                                     </b:ListViewEx.View>

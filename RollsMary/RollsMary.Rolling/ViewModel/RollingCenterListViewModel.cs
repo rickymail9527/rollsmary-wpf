@@ -13,7 +13,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
 using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
@@ -180,7 +179,7 @@ namespace RollsMary.Rolling.ViewModel {
                 return __ShowPitCommand;
             }
         }
-
+        
         #endregion
 
 
@@ -217,6 +216,7 @@ namespace RollsMary.Rolling.ViewModel {
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
+		
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             GetRollingCenterLstRst = null;
@@ -300,6 +300,7 @@ namespace RollsMary.Rolling.ViewModel {
                 IsBusy2 = false;
             }
         }
+        
         private void OnShowPit(object pData)
         {
             _GetRollingCenterDetailsRst = ((GetRollingCenterDetailsLstResult)pData);
