@@ -87,8 +87,10 @@ namespace RollsMary.Data.Infos.Report {
                 if (GetRptPokerSettleCommLst.Count > 0) {
 
 
-                    List<string> AgentLst = GetRptPokerSettleCommLst.Select(a => a.AgentCodeIn).Distinct().ToList();
-                    foreach (string AgentCodeIn in AgentLst) {
+                    List<GetRptPokerSettleCommResult> AgentLst = GetRptPokerSettleCommLst.GroupBy(q => new { q.AgentCodeIn, q.PokerDate }).Select(g => g.First()).ToList();
+                    // List<string> AgentLst = GetRptPokerSettleCommLst.Select(a => a.AgentCodeIn).Distinct().ToList();
+
+                    foreach (GetRptPokerSettleCommResult AgentItem in AgentLst) {
 
                         _ws.Cells["A" + _startRow].Value = _ws.Cells["A" + 7].Value;
                         _ws.Cells["A" + _startRow].Style = _ws.Cells["A" + 7].Style;
@@ -113,8 +115,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["K" + _startRow].Value = _ws.Cells["K" + 7].Value;
                         _ws.Cells["K" + _startRow].Style = _ws.Cells["K" + 7].Style;
                         _startRow++;
-                        GetRptPokerSettleCommResult GetRptPokerSettleCommLstByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.AgentCodeIn == AgentCodeIn).FirstOrDefault();
-                        List<GetRptPokerSettleCommResult> GetRptPokerSettleCommLstFilterByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.AgentCodeIn == AgentCodeIn).ToList();
+                        GetRptPokerSettleCommResult GetRptPokerSettleCommLstByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.AgentCodeIn == AgentItem.AgentCodeIn && a.PokerDate == AgentItem.PokerDate).FirstOrDefault();
+                        List<GetRptPokerSettleCommResult> GetRptPokerSettleCommLstFilterByAgentCodeIn = GetRptPokerSettleCommLst.Where(a => a.AgentCodeIn == AgentItem.AgentCodeIn && a.PokerDate == AgentItem.PokerDate).ToList();
                         _ws.Cells["A" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.CompCName;
                         _ws.Cells["B" + _startRow].Value = ((DateTime)GetRptPokerSettleCommLstByAgentCodeIn.PokerDate).ToString("yyyy-MM-dd");
                         _ws.Cells["C" + _startRow].Value = GetRptPokerSettleCommLstByAgentCodeIn.AgentCode_Display;
