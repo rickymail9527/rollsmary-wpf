@@ -4444,110 +4444,6 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetBaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.SetQNDataRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.SetDeviceIdentityMappingRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.SetUsrRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.WriteApiLog_CoreRp))]
-    public partial class SetBaseRp : RollsMary.Base.BaseService.BaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long ReturnRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long[] ReturnRowIDListField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long ReturnRowID {
-            get {
-                return this.ReturnRowIDField;
-            }
-            set {
-                this.ReturnRowIDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long[] ReturnRowIDList {
-            get {
-                return this.ReturnRowIDListField;
-            }
-            set {
-                this.ReturnRowIDListField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetQNDataRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
-    [System.SerializableAttribute()]
-    public partial class SetQNDataRp : RollsMary.Core.CoreService.SetBaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeviceIdentityMappingRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
-    [System.SerializableAttribute()]
-    public partial class SetDeviceIdentityMappingRp : RollsMary.Core.CoreService.SetBaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetUsrRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
-    [System.SerializableAttribute()]
-    public partial class SetUsrRp : RollsMary.Core.CoreService.SetBaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsGenActionCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NewActionCodeField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsGenActionCode {
-            get {
-                return this.IsGenActionCodeField;
-            }
-            set {
-                if ((this.IsGenActionCodeField.Equals(value) != true)) {
-                    this.IsGenActionCodeField = value;
-                    this.RaisePropertyChanged("IsGenActionCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string NewActionCode {
-            get {
-                return this.NewActionCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NewActionCodeField, value) != true)) {
-                    this.NewActionCodeField = value;
-                    this.RaisePropertyChanged("NewActionCode");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="WriteApiLog_CoreRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
-    [System.SerializableAttribute()]
-    public partial class WriteApiLog_CoreRp : RollsMary.Core.CoreService.SetBaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OnlyMsgRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class OnlyMsgRp : RollsMary.Base.BaseService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="LoginRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
     [System.SerializableAttribute()]
     public partial class LoginRp : RollsMary.Base.BaseService.BaseRp {
@@ -10223,6 +10119,110 @@ namespace RollsMary.Core.CoreService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetBaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.SetQNDataRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.SetDeviceIdentityMappingRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.SetUsrRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.WriteApiLog_CoreRp))]
+    public partial class SetBaseRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ReturnRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long[] ReturnRowIDListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long ReturnRowID {
+            get {
+                return this.ReturnRowIDField;
+            }
+            set {
+                this.ReturnRowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long[] ReturnRowIDList {
+            get {
+                return this.ReturnRowIDListField;
+            }
+            set {
+                this.ReturnRowIDListField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetQNDataRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class SetQNDataRp : RollsMary.Core.CoreService.SetBaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeviceIdentityMappingRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class SetDeviceIdentityMappingRp : RollsMary.Core.CoreService.SetBaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetUsrRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class SetUsrRp : RollsMary.Core.CoreService.SetBaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsGenActionCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NewActionCodeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsGenActionCode {
+            get {
+                return this.IsGenActionCodeField;
+            }
+            set {
+                if ((this.IsGenActionCodeField.Equals(value) != true)) {
+                    this.IsGenActionCodeField = value;
+                    this.RaisePropertyChanged("IsGenActionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NewActionCode {
+            get {
+                return this.NewActionCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NewActionCodeField, value) != true)) {
+                    this.NewActionCodeField = value;
+                    this.RaisePropertyChanged("NewActionCode");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="WriteApiLog_CoreRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class WriteApiLog_CoreRp : RollsMary.Core.CoreService.SetBaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OnlyMsgRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    public partial class OnlyMsgRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

@@ -13,6 +13,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
@@ -133,6 +134,10 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => GetRollingCenterLstRst, ref _GetRollingCenterLstRst, value); }
         }
 
+        private GetRollingCenterDetailsLstResult _GetRollingCenterDetailsRst;
+
+       
+
         #region ICommand
         //private ICommand __ChangeSetTypeCommand;
         //public ICommand ChangeSetTypeCommand {
@@ -163,6 +168,19 @@ namespace RollsMary.Rolling.ViewModel {
                 return __ShowSubCardCommand;
             }
         }
+        private RelayCommand<object> __ShowPitCommand;
+        public RelayCommand<object> ShowPitCommand
+        {
+            get
+            {
+                if (__ShowPitCommand == null)
+                {
+                    __ShowPitCommand = new RelayCommand<object>((param) => OnShowPit(param));
+                }
+                return __ShowPitCommand;
+            }
+        }
+
         #endregion
 
 
@@ -248,7 +266,7 @@ namespace RollsMary.Rolling.ViewModel {
                 GetRollingCenterLstRp _a = await _repository.GetRollingCenterLstAsync(_rt);
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
                     this.GetRollingCenterLstRst = _a.wLst.ToList();
-                    LoadDetailsData(this.GetRollingCenterLstRst.Select(x => x.wBatchGuid).ToList());
+                    //LoadDetailsData(this.GetRollingCenterLstRst.Select(x => x.wBatchGuid).ToList());
                     UcPagerVM.RecordCount = GetRollingCenterLstRst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     if (_spvm != null) {
                         _spvm.ShowShortSearchPanel();
@@ -262,7 +280,37 @@ namespace RollsMary.Rolling.ViewModel {
                 IsBusy = false;
             }
         }
+        private async void LoadPitData(string jsonString)
+        {
+            try
+            {
+                IsBusy2 = true;
+                List<GetRollingCenterPitLstRp> pitList = new List<GetRollingCenterPitLstRp>();
+                List<GetRollingCenterPitLstResult> pitListRst = new List<GetRollingCenterPitLstResult>();
+                GetRollingCenterPitLstRt _rt = new GetRollingCenterPitLstRt()
+                {
+                    pJson = jsonString
+                };
+                GetRollingCenterPitLstRp _tmp = await _repository.GetRollingCenterPitLstAsync(_rt);
+                pitListRst = _tmp.wLst.ToList();
+                _GetRollingCenterDetailsRst.wPitTranSubList = pitListRst;
+            }
+            finally
+            {
+                IsBusy2 = false;
+            }
+        }
+        private void OnShowPit(object pData)
+        {
+            _GetRollingCenterDetailsRst = ((GetRollingCenterDetailsLstResult)pData);
+            _GetRollingCenterDetailsRst.wIsSelected = !((GetRollingCenterDetailsLstResult)pData).wIsSelected;
 
+            if (_GetRollingCenterDetailsRst.wIsSelected && _GetRollingCenterDetailsRst.wPitTranSubList == null)
+            {
+                string pJson = "{\"sRollTranNo\":\"" + ((GetRollingCenterDetailsLstResult)pData).wTranNo + "\"}";
+                LoadPitData(pJson);
+            }
+        }
         private async void LoadDetailsData(List<String> pGuidBatchString) {
             try {
                 IsBusy2 = true;
@@ -302,7 +350,6 @@ namespace RollsMary.Rolling.ViewModel {
                 IsBusy2 = false;
             }
         }
-
         private void OnShowSubCard(object pData) {
             var selectedItem = ((GetRollingCenterLstResult)pData);
             selectedItem.wIsSelected = !((GetRollingCenterLstResult)pData).wIsSelected;
@@ -313,6 +360,7 @@ namespace RollsMary.Rolling.ViewModel {
                 LoadDetailsData(pGuidBatchString);
             }
         }
+        
         #endregion
 
 

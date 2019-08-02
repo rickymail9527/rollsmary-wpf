@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.RollingContext" ContextNamespace="RollsMary.Data.DataContext.RollingContext" Class="RollingDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetCounterBal" Method="GetCounterBal">
     <Parameter Name="pType" Type="System.String" DbType="NVarChar(3)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -2323,22 +2323,6 @@
       <Column Name="wKey" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRollingCenterDetailsLst" Method="GetRollingCenterDetailsLst">
-    <Parameter Name="pBatchGuidXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <ElementType Name="GetRollingCenterDetailsLstResult">
-      <Column Name="wExchangeCardCode" Type="System.String" DbType="NVarChar(35)" CanBeNull="true" />
-      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wInDateTime" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wOutDateTime" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wIsSuspend" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCardStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetCardCodeV2" Method="GetCardCodeV2">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -3236,6 +3220,37 @@
       <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wPlaceUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRollingCenterPitLst" Method="GetRollingCenterPitLst">
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="GetRollingCenterPitLstResult">
+      <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="PitDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="AgentType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="CustName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RollTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRollingCenterDetailsLst" Method="GetRollingCenterDetailsLst">
+    <Parameter Name="pBatchGuidXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetRollingCenterDetailsLstResult">
+      <Column Name="wExchangeCardCode" Type="System.String" DbType="NVarChar(35)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wInDateTime" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsSuspend" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCardStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

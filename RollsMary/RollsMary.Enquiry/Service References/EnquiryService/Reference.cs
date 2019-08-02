@@ -1732,67 +1732,6 @@ namespace RollsMary.Enquiry.EnquiryService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSMessageLangRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Enquiry")]
-    [System.SerializableAttribute()]
-    public partial class GetSMSMessageLangRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pRefRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pSourceField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pRefRowID {
-            get {
-                return this.pRefRowIDField;
-            }
-            set {
-                if ((this.pRefRowIDField.Equals(value) != true)) {
-                    this.pRefRowIDField = value;
-                    this.RaisePropertyChanged("pRefRowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pSource {
-            get {
-                return this.pSourceField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pSourceField, value) != true)) {
-                    this.pSourceField = value;
-                    this.RaisePropertyChanged("pSource");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="WriteUserEnquiryLogRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     public partial class WriteUserEnquiryLogRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -1982,6 +1921,67 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((this.pUserRIDField.Equals(value) != true)) {
                     this.pUserRIDField = value;
                     this.RaisePropertyChanged("pUserRID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSMessageLangRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Enquiry")]
+    [System.SerializableAttribute()]
+    public partial class GetSMSMessageLangRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pRefRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSourceField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pRefRowID {
+            get {
+                return this.pRefRowIDField;
+            }
+            set {
+                if ((this.pRefRowIDField.Equals(value) != true)) {
+                    this.pRefRowIDField = value;
+                    this.RaisePropertyChanged("pRefRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSource {
+            get {
+                return this.pSourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSourceField, value) != true)) {
+                    this.pSourceField = value;
+                    this.RaisePropertyChanged("pSource");
                 }
             }
         }

@@ -187,6 +187,11 @@
     <Compile Include="BaseService\BaseSMSService.cs" />
     <Compile Include="BaseService\BaseSMSCentreService.cs" />
     <Compile Include="BaseService\BaseTransferService.cs" />
+    <Compile Include="Service Reference\BaseService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Helpers\BindingEvaluator.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
     <Compile Include="Helpers\DatePickerCalendar.cs" />
@@ -322,12 +327,7 @@
     <Compile Include="Model\TelebetRollingRequestModel.cs" />
     <Compile Include="Model\UploadFileModel.cs" />
     <Compile Include="Provider\AutoCompleteProvider.cs" />
-    <Compile Include="Service References\BaseService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
-    <Compile Include="Service References\IVRService\Reference.cs">
+    <Compile Include="Service Reference\IVRService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -1840,9 +1840,6 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
     <Fakes Include="Fakes\RollsMary.SMS.fakes" />
   </ItemGroup>
   <ItemGroup>
@@ -1857,670 +1854,670 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Service Reference\BaseService\BaseService.wsdl" />
+    <None Include="Service Reference\BaseService\BaseService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService17.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService18.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService19.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService20.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\BaseService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GenBaseAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GenStaffCardActCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAccountingSummaryValuesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_AgentCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_ByCNameRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentAuthTelByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentAuth_UserControlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentByAgentCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCheckinActivitiesDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCheckinActivitiesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCheckInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCheckIn_tagsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCommentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCreditLabelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCredit_SUNCRMRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCredit_tagsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentCustomerList_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentExpensesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentFavoriteVIPHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentFollowRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentFollow_LeaderRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentFurtherInfoByAgentCodeUCRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentGamingProductsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentIdentityLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentInfoForRollingUCRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentLabelMDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentLabelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentLastActivityRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentLock_ByAgentActionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentLock_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentPerformanceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentPerformance_RollingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentPointAndCommByYearMthRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentPointExp_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_DetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_MasterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentRelationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentRelation_DisplayRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentRemarkHistoryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentScheduleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentShoppingRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSubLevelList_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_Dtl_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_Dtl_V3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_FreezeDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_IOUPenalty_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_OverdueCntRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummaryPhotoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentSummary_RollingMonthLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentTreeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentTreeViewRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentTripListByRollInTimeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentType_tagsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgentWinLossDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetAgent_ByKeyRp_Base.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetBaseExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetBFPointSummary_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCalendarInfoByDateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCalendarInfoListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCalendarInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCapitalTran_Base_ByRowIDResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCardCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCentroidPersonCheckHTMLRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCheckActionAuthorityRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCheckIVRRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetChipTran_Base_ByGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetChipTran_Base_ByRowIDResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCustomerByTelbCustIdOrRIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCustomerRemarkRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetCustomerUCRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetDataTableRp_Base.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetDeptCommunicationListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetDocumentByGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetDocumentByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetDocumentLstByRefRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetExpTranCard_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetFlowSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetFollowTeamMember_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetFoodDrinkBalSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetFoodDrinkBalSummary_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetFunctionFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetFunctionSearchPanelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetHtmlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetIOUDialDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetIOUDialRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_ByRowIDResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_GroupIOURp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_PrintDataResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_RptAustResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetIVRAuthPersonRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDAgentTransferList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDAgentTripDtlList_Month_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDAgentTripList_MonthSchedule_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDAgentTripList_Month_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDTeamAnalysisRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMDTeamContactRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMthEndCurrListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMthEndFxRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetMUserByUsrIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetNameCardLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetNameCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetPreviewPrintOutInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetPrintoutAlignLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetRollComboRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSettlePeriodListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSettleTranCommSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSettleTranDtlSumDeduct_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSettleTranDtlSumPointExpDtl_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSMSHistoryBySMSTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSMSLang_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSMSTemplateByTemplatePrefixRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSpecialIOUTran_Base_ByRowIDResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetSpecialIOUTran_Base_PrintDataResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetTeamList_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetTeamMemberList_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetTeamMemberList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetTransferAllTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetTransferAllTran_PrintRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetUser_UserControlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_BASERp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.OnlyMsgRp_Base.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetAgentLockRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetAgentRelationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetAgentRp_Base.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetApiGoogleTranslateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetDeptCommunicationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetDocumentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetDocumentWithAgentContractRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetFunctionFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetIOUDialRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetMthEndFxRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetNameCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetPrintoutAlignRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetTransferCentreRollBackRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetTransferCentreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetUserEnquiryLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SetUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentActivityDateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentScheduleByDateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="packages.config" />
-    <None Include="Service References\BaseService\BaseService.wsdl" />
-    <None Include="Service References\BaseService\BaseService.xsd">
+    <None Include="Service Reference\IVRService\IVRService.wsdl" />
+    <None Include="Service Reference\IVRService\IVRService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService1.xsd">
+    <None Include="Service Reference\IVRService\IVRService1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService10.xsd">
+    <None Include="Service Reference\IVRService\IVRService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService11.xsd">
+    <None Include="Service Reference\IVRService\IVRService3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService12.xsd">
+    <None Include="Service Reference\IVRService\IVRService4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService13.xsd">
+    <None Include="Service Reference\IVRService\IVRService5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService14.xsd">
+    <None Include="Service Reference\IVRService\IVRService6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService15.xsd">
+    <None Include="Service Reference\IVRService\IVRService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService16.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService17.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService18.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService19.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService20.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService21.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService22.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService23.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService231.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GenBaseAccessTokenRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GenStaffCardActCodeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAccountingSummaryValuesRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_AgentCodeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_ByCNameRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuthTelByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuth_UserControlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentByAgentCodeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCardRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCheckinActivitiesDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCheckinActivitiesRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCheckInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCheckIn_tagsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCommentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCreditLabelRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCredit_SUNCRMRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCredit_tagsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCustomerList_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentExpensesRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFavoriteVIPHotelRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFollowRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFollow_LeaderRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFurtherInfoByAgentCodeUCRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentGamingProductsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentIdentityLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentInfoForRollingUCRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLabelMDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLabelRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLastActivityRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLock_ByAgentActionRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLock_ByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpV2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPerformanceRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPerformance_RollingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointAndCommByYearMthRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointExp_V2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_DetailsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_MasterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelationRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelation_DisplayRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRemarkHistoryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentScheduleRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentShoppingRecordRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSubLevelList_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_Dtl_V2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_Dtl_V3Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_FreezeDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_IOUPenalty_V2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_OverdueCntRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryPhotoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummary_RollingMonthLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTreeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTreeViewRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTripListByRollInTimeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentType_tagsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentWinLossDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgent_ByKeyRp_Base.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBaseExcelExportRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBFPointSummary_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoByDateRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCapitalTran_Base_ByRowIDResultRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCardCodeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCentroidPersonCheckHTMLRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCheckActionAuthorityRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCheckIVRRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetChipTran_Base_ByGuidRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetChipTran_Base_ByRowIDResultRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCustomerByTelbCustIdOrRIdRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCustomerRemarkRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCustomerUCRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDataTableRp_Base.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDeptCommunicationListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByGuidRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentLstByRefRIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetExpTranCard_ByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFlowSetRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFollowTeamMember_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFoodDrinkBalSummaryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFoodDrinkBalSummary_V2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFunctionFilterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFunctionSearchPanelRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetHtmlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUDialDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUDialRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_ByRowIDResultRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_GroupIOURp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_PrintDataResultRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_RptAustResultRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRAuthPersonRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentTransferList_MDDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentTripDtlList_Month_MDDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentTripList_MonthSchedule_MDDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentTripList_Month_MDDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDTeamAnalysisRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDTeamContactRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_BaseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMthEndCurrListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMthEndFxRateRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMUserByUsrIdRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetNameCardLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetNameCardRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetPreviewPrintOutInfoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetPrintoutAlignLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetRollComboRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettlePeriodListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettleTranCommSummaryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettleTranDtlSumDeduct_BaseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettleTranDtlSumPointExpDtl_BaseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSMSHistoryBySMSTypeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSMSLang_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSMSTemplateByTemplatePrefixRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSpecialIOUTran_Base_ByRowIDResultRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSpecialIOUTran_Base_PrintDataResultRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTeamList_BaseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTeamMemberList_BaseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTeamMemberList_MDDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTransferAllTranRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTransferAllTran_PrintRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUserRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUser_UserControlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_BASERp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.OnlyMsgRp_Base.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetAgentLockRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetAgentRelationRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetAgentRp_Base.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetApiGoogleTranslateRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetDeptCommunicationRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetDocumentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetDocumentWithAgentContractRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetFunctionFilterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetIOUDialRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetMthEndFxRateRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetNameCardRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetPrintoutAlignRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetTransferCentreRollBackRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetTransferCentreRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetUserEnquiryLogRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetUserRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentActivityDateRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentScheduleByDateRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\IVRService\IVRService.wsdl" />
-    <None Include="Service References\IVRService\IVRService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetApiLookUpRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.GetApiLookUpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetAppsLatestStatusRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.GetAppsLatestStatusRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetPasswordByTokenRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.GetPasswordByTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetPasswordByToken_QueueRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.GetPasswordByToken_QueueRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetQueueMessageByTokenRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.GetQueueMessageByTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.PostAgentPasswordActionRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.PostAgentPasswordActionRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetApiAuthDoneRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.SetApiAuthDoneRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetCiscoAPIRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.SetCiscoAPIRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.Setdb_ivr1_bufferRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.Setdb_ivr1_bufferRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.Setdb_ivr_queueRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.Setdb_ivr_queueRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetIVRActionVerifyRequestRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.SetIVRActionVerifyRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRp.datasource">
+    <None Include="Service Reference\IVRService\RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\BaseService\" />
-    <WCFMetadataStorage Include="Service References\IVRService\" />
+    <WCFMetadata Include="Service Reference\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IVRService\IVRService.disco" />
+    <WCFMetadataStorage Include="Service Reference\BaseService\" />
+    <WCFMetadataStorage Include="Service Reference\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IVRService\configuration91.svcinfo" />
+    <None Include="Service Reference\BaseService\BaseService.disco" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IVRService\configuration.svcinfo" />
+    <None Include="Service Reference\BaseService\configuration91.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IVRService\Reference.svcmap">
+    <None Include="Service Reference\BaseService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service Reference\BaseService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\BaseService\BaseService.disco" />
+    <None Include="Service Reference\IVRService\IVRService.disco" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\BaseService\configuration91.svcinfo" />
+    <None Include="Service Reference\IVRService\configuration91.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\BaseService\configuration.svcinfo" />
+    <None Include="Service Reference\IVRService\configuration.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\BaseService\Reference.svcmap">
+    <None Include="Service Reference\IVRService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

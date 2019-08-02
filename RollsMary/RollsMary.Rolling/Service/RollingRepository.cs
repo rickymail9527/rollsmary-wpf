@@ -993,6 +993,22 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+        public async Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt)
+        {
+            GetRollingCenterPitLstRp _rtn = new GetRollingCenterPitLstRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = await _client.GetRollingCenterPitLstAsync(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<GetRollingCenterDetailsLstRp> GetRollingCenterDetailsLstAsync(GetRollingCenterDetailsLstRt pRt) {
             GetRollingCenterDetailsLstRp _rtn = new GetRollingCenterDetailsLstRp();

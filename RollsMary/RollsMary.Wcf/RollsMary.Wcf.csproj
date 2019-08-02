@@ -337,8 +337,8 @@
     <Content Include="ExcelTemplate\RptAgentTypeLog.xlsx" />
     <Content Include="ExcelTemplate\RptMDAssistTemp.xlsx" />
     <Content Include="ExcelTemplate\RptReCalAgentTypeTemp.xlsx" />
-	<Content Include="ExcelTemplate\RptPokerAgentRollAndWinLoss.xlsx" />
-	<Content Include="ExcelTemplate\RptPokerMthWinLoss.xlsx" />
+    <Content Include="ExcelTemplate\RptPokerAgentRollAndWinLoss.xlsx" />
+    <Content Include="ExcelTemplate\RptPokerMthWinLoss.xlsx" />
     <Content Include="ExcelTemplate\RptTableFollower.xlsx" />
     <Content Include="ExcelTemplate\AtRptTelebetConfirmTemp.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossForm.xlsx" />
@@ -896,6 +896,7 @@
     <Compile Include="ResponseModels\Poker\SetProcessPokerTranAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerInsuranceTranDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestDtlRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollingCenterPitLstRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentrePreCheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingSummaryByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_PrintRp.cs" />

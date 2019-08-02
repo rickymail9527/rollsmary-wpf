@@ -452,18 +452,6 @@
     <None Include="Service References\MarketingService\MarketingService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService93.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService94.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -759,9 +747,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetDocument_MarketingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEAgentMDCompInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEReturnMCommSetRp.datasource">

@@ -8,7 +8,7 @@ namespace RollsMary.Rolling.Service {
         Task<GetRollTranForUpdateByCageRp> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt);
 
         Task<GetRollTranDtlForUpdateRp> GetRollTranDtlForUpdate(long pRollTranTranNo);
-
+        Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt);
         Task<GetRollTranDtlRatioRp> GetRollTranDtlRatio(long pReferRID);
 
         Task<GetIOUTranForRollingRefRp> GetIOUTranForRollingRef(GetIOUTranForRollingRefRt pRt);

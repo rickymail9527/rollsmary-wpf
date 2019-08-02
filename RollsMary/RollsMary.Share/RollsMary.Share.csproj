@@ -354,6 +354,7 @@
     <Compile Include="Helper\APIMsg.cs" />
     <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\CallApiRpMsg.cs" />
+    <Compile Include="Helper\Converters\AmountWordConvertorDec.cs" />
     <Compile Include="Helper\Converters\CRM\CRMOptionProvider.cs" />
     <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />

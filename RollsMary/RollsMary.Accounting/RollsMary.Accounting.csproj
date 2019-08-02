@@ -57,8 +57,10 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
@@ -80,6 +82,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Service Reference\AccountingService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Design\DesignDataService.cs" />
     <Compile Include="Model\CheckDebitCreditSumResultType.cs" />
     <Compile Include="Model\DataItem.cs" />
@@ -102,11 +109,6 @@
     <Compile Include="Model\Messages\EditGlVouMessage.cs" />
     <Compile Include="Model\SumValuesModel.cs" />
     <Compile Include="Model\VouValuesModel.cs" />
-    <Compile Include="Service References\AccountingService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service\AccountingRepository.cs" />
     <Compile Include="Service\IAccountingRepository.cs" />
     <Compile Include="ViewModel\BalanceSheetViewModel.cs" />
@@ -406,6 +408,166 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="app.config" />
+    <None Include="Service Reference\AccountingService\AccountingService.wsdl" />
+    <None Include="Service Reference\AccountingService\AccountingService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\AccountingService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GenAccessTokenRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingAgentShareRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionLstRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeItemRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstByGrpRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstByGrpRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetCOAOptionsRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpGrpRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpShareListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpShare_ByRowIDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetExcelExportRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetFxMasterLstRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetFxRateListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetFxRate_ByRowIDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetGlCoaLstRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetGlDeptListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetGlDept_ByRowIDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetGlVouDtl_ByVouIDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetGlVouImageListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetGlVou_ByRowIDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetLatestCurrentRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetNormalFxMasterRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetRoleProgDtlListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetSysPeriodListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetUniqueIDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlEventCodeRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetVouListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.GetVouPrefixListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.OnlyMsgRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingConditionRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingIncomeRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingMiscRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service Reference\AccountingService\RollsMary.Accounting.AccountingService.SetBaseRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.GenAccessTokenRp.datasource" />
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.GetExcelExportRp.datasource" />
     <None Include="Properties\Settings.settings">
@@ -413,172 +575,6 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <None Include="Service References\AccountingService\AccountingService.wsdl" />
-    <None Include="Service References\AccountingService\AccountingService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\AccountingService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GenAccessTokenRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingAgentShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeItemRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstByGrpRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstByGrpRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCOAOptionsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpGrpRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpShareListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpShare_ByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetExcelExportRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetFxMasterLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetFxRateListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetFxRate_ByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlCoaLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlDeptListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlDept_ByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlVouDtl_ByVouIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlVouImageListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlVou_ByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetLatestCurrentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetNormalFxMasterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetRoleProgDtlListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetSysPeriodListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetUniqueIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlEventCodeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouPrefixListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.OnlyMsgRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingConditionRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingIncomeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingMiscRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetBaseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
@@ -591,9 +587,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
+    <WCFMetadata Include="Service Reference\" />
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
@@ -611,19 +605,19 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\AccountingService\" />
+    <WCFMetadataStorage Include="Service Reference\AccountingService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\AccountingService\AccountingService.disco" />
+    <None Include="Service Reference\AccountingService\AccountingService.disco" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\AccountingService\configuration91.svcinfo" />
+    <None Include="Service Reference\AccountingService\configuration91.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\AccountingService\configuration.svcinfo" />
+    <None Include="Service Reference\AccountingService\configuration.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\AccountingService\Reference.svcmap">
+    <None Include="Service Reference\AccountingService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

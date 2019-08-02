@@ -11,6 +11,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterPitLst")]
+        GetRollingCenterPitLstRp GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranForUpdateByCage")]
         GetRollTranForUpdateByCageRp GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt);
 

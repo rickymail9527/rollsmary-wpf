@@ -14659,6 +14659,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 入場日期.
+        /// </summary>
+        public static string PitDate {
+            get {
+                return ResourceManager.GetString("PitDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 生日.
         /// </summary>
         public static string Place_txtBirthday {

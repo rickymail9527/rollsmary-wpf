@@ -31419,7 +31419,7 @@
     <value>新增客戶背景資料報告</value>
   </data>
   <data name="txtRollSourceWithDiffChip" xml:space="preserve">
-    <value>泥碼或POKER碼不能與其他來源同時操作</value>s
+    <value>s</value>
   </data>
   <data name="txtTeamLocation" xml:space="preserve">
     <value>組別地區</value>
@@ -31925,9 +31925,6 @@
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
   </data>
-  <data name="typeROOMALLOTMENTDAILYRECORDLST_Core" xml:space="preserve">
-    <value>每日房間配置</value>
-  </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
     <value>POKER玩家出碼及上下數報表</value>
   </data>
@@ -31978,5 +31975,8 @@
   </data>
   <data name="typeADVICEFOLLOWDTL_Core" xml:space="preserve">
     <value>意見需求跟進</value>
+  </data>
+  <data name="PitDate" xml:space="preserve">
+    <value>入場日期</value>
   </data>
 </root>

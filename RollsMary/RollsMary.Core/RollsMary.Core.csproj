@@ -155,6 +155,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Service References\CoreService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="CoreService\CoreSysInfoService.cs" />
     <Compile Include="Design\ViewModel\AgentNavigateHistoryViewModel.cs" />
     <Compile Include="Design\ViewModel\NavigationBarViewModel.cs" />
@@ -177,11 +182,6 @@
     <Compile Include="Model\Extend\GetUsr_ByRowIDResult.cs" />
     <Compile Include="Model\USBDeviceInfoModel.cs" />
     <Compile Include="Model\NavigateHistory.cs" />
-    <Compile Include="Service References\CoreService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service\CoreRepository.cs" />
     <Compile Include="Service\iCoreRepository.cs" />
     <Compile Include="ViewModel\ChangeCompViewModel.cs" />
@@ -340,17 +340,6 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="NLog_Trace.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="packages.config" />
-    <None Include="Properties\app.manifest" />
-    <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <AppDesigner Include="Properties\" />
     <None Include="Service References\CoreService\CoreService.wsdl" />
     <None Include="Service References\CoreService\CoreService.xsd">
       <SubType>Designer</SubType>
@@ -365,18 +354,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService123.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService13.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
@@ -514,10 +491,10 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetmLookUpListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerCompanyLstRp.datasource">
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPitRequestCountRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPitRequestCountRp.datasource">
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerCompanyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerTranCentreCountRp.datasource">
@@ -589,6 +566,17 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.WriteApiLog_CoreRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="NLog_Trace.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
     <Resource Include="Resources\fontawesome-webfont.ttf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -603,9 +591,6 @@
   <ItemGroup>
     <Folder Include="Design\Data\" />
     <Folder Include="Scripts\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
@@ -668,6 +653,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\icoLogo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\CoreService\" />
