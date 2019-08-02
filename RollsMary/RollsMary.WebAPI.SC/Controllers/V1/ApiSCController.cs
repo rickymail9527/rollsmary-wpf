@@ -948,7 +948,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                 string notify_errmsg = "";
                                 int? notify_errCode = 0;
-                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
+                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'L', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
 
                             }
 
@@ -2631,24 +2631,32 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                 if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null) {
-                    string _url = _rp.wNotifyUrl;
+                    try {
+                        string _url = _rp.wNotifyUrl;
 
-                    Dictionary<string, string> _dict = new Dictionary<string, string>();
-                    if (_url.Contains("AuthAccess")) {
-                        _dict.Add("wAgentCodeIn", _newAgentCodeIn);
+                        Dictionary<string, string> _dict = new Dictionary<string, string>();
+                        if (_url.Contains("AuthAccess")) {
+                            _dict.Add("wAgentCodeIn", _newAgentCodeIn);
+                        }
+
+                        _dict.Add("wMachineName", _rtn.wMachineName);
+                        _dict.Add("wMsg", _rtn.wMsg);
+                        _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
+                        _dict.Add("wRequestID", _rp.wRequestID.ToString());
+                        _dict.Add("wStatus", _rtn.wStatus);
+                        _dict.Add("wStatusMsg", _rtn.wStatusMsg);
+                        _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
+                        string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                        string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                        _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                    } catch (Exception ex) {
+
+                        string notify_errmsg = "";
+                        int? notify_errCode = 0;
+                        _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'L', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
+
                     }
-
-                    _dict.Add("wMachineName", _rtn.wMachineName);
-                    _dict.Add("wMsg", _rtn.wMsg);
-                    _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
-                    _dict.Add("wRequestID", _rp.wRequestID.ToString());
-                    _dict.Add("wStatus", _rtn.wStatus);
-                    _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                    _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
-                    string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
-                    string _postData = Utils.CreateFormattedPostRequest(_dict);
-
-                    _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
                 }
 
 
