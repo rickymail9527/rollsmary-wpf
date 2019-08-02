@@ -981,10 +981,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             __xmpp = XMPPChatService.GetSingleton();
             __xmpp.NewGroupChatMessage += OnNewGroupChatMessage;
             __xmpp.UserLeaveRoom += OnUserLeaveRoom;
+            __xmpp.Error += OnIMError;
             var _dept_crm = SysInfo.Department
                             .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
                             .Select(x => x.wDeptCode_CRM).FirstOrDefault();
             __deptCd_CRM = _dept_crm.IsNull(LoginInfo.wDept?.ToUpper());
+        }
+
+        private void OnIMError(string meesage) {
+            ShowMessage(DialogType.Error, meesage);
         }
 
         private void CleanupWeChat() {
@@ -998,7 +1003,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         [MethodImpl(MethodImplOptions.Synchronized)]
         private void OnNewGroupChatMessage(RollsMary.Share.IM.Model.User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
             var _requestNo = roomid.Substring(roomid.IndexOf("_") + 1);
-            var _reqRoom = RoomRequestLst.FirstOrDefault(item => item.RequestNo == _requestNo);
+            var _reqRoom = RoomRequestLst.FirstOrDefault(item => String.Compare(item.RequestNo, _requestNo,true) == 0);
             if (_reqRoom != null) {
                 try {
                     if (user.Dept == __deptCd_CRM) {

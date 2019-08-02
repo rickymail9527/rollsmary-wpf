@@ -1,5 +1,6 @@
 ﻿using RollsMary.Share.IM.IMChatService;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace RollsMary.Share.IM.Service {
     public interface IIMChatRepository {
@@ -24,5 +25,7 @@ namespace RollsMary.Share.IM.Service {
         List<eFile> GetChatFiles(GetChatFilesRt pRt);
 
         bool SetChatFiles(SetChatFilesRt pRt);
+
+        Task<bool> SetXmppLog(SetXmppLogRt pRt);
     }
 }
