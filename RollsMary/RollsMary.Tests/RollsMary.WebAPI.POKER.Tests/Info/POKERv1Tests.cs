@@ -153,6 +153,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void GetPokerEndTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "GetPokerEnd")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerEnd").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -202,10 +203,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
         public void GetPokerInsTranDtlTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "GetPokerInsTranDtl")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerInsTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -255,6 +258,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -312,6 +316,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void GetPokerInsTranEditTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "GetPokerInsTranEdit")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerInsTranEdit").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -361,6 +366,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -672,6 +678,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void SetPokerInsRatioTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerInsRatio")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerInsRatio").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -720,10 +727,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
         public void SetPokerInsTranDtlTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerInsTranDtl")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerInsTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -772,6 +781,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -828,6 +838,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void SetPokerTranTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerTran")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerTran").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -876,10 +887,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
         public void SetPokerTranAgentLeaveTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerTranAgentLeave")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerTranAgentLeave").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -928,6 +941,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -1150,6 +1164,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void GenInsuranceRatioTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "GenInsuranceRatio")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GenInsuranceRatio").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -1198,6 +1213,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
