@@ -340,6 +340,9 @@
         //R#52777,OP#23490, 代理登入密碼（代理戶口）（E城）
         SMS_SCMV3_TELB_AGENT_WEBPW,
 
+        //R#60822,重設代理登入密碼（代理戶口）（E城）
+        SMS_SCMV3_TELB_AGENT_RESET_WEBPW,
+
         //R#54739,OP#23490,電投存卡（代理戶口）（E城）
         SMS_SCMV3_CUSTSTORE,
 

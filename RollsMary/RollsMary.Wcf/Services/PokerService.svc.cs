@@ -1,11 +1,8 @@
-﻿using RollsMary.Data.DataContext;
-using RollsMary.Data.Infos.Poker;
+﻿using RollsMary.Data.Infos.Poker;
 using RollsMary.Data.RequestModels.Poker;
 using RollsMary.Wcf.Interfaces;
-using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.Poker;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
 
@@ -53,37 +50,37 @@ namespace RollsMary.Wcf.Services {
 
 
 
-        public GetPokerInsuranceTranDtl_byInsRIDRp GetPokerInsuranceTranDtl_byInsRID(GetPokerInsuranceTranDtl_byInsRIDRt pRt) {
-            GetPokerInsuranceTranDtl_byInsRIDRp _rp = new GetPokerInsuranceTranDtl_byInsRIDRp();
-            string _msg = string.Empty;
-            try {
-                PokerInfo _info = new PokerInfo();
-                _rp.wLst = _info.GetPokerInsuranceTranDtl_byInsRID(pRt, ref _msg);
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //public GetPokerInsuranceTranDtl_byInsRIDRp GetPokerInsuranceTranDtl_byInsRID(GetPokerInsuranceTranDtl_byInsRIDRt pRt) {
+        //    GetPokerInsuranceTranDtl_byInsRIDRp _rp = new GetPokerInsuranceTranDtl_byInsRIDRp();
+        //    string _msg = string.Empty;
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _rp.wLst = _info.GetPokerInsuranceTranDtl_byInsRID(pRt, ref _msg);
+        //        _rp.msg = _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
-        public GetPokerInsuranceTranDtlRp GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt) {
-            GetPokerInsuranceTranDtlRp _rp = new GetPokerInsuranceTranDtlRp();
-            string _msg = string.Empty;
-            try {
-                PokerInfo _info = new PokerInfo();
-                _rp.wResult = _info.GetPokerInsuranceTranDtl(pRt, ref _msg);
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wResult = null;
-            }
+        //public GetPokerInsuranceTranDtlRp GetPokerInsuranceTranDtl(GetPokerInsuranceTranDtlRt pRt) {
+        //    GetPokerInsuranceTranDtlRp _rp = new GetPokerInsuranceTranDtlRp();
+        //    string _msg = string.Empty;
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _rp.wResult = _info.GetPokerInsuranceTranDtl(pRt, ref _msg);
+        //        _rp.msg = _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wResult = null;
+        //    }
 
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         public GetTableRp GetTable(GetTableRt pRt) {
             GetTableRp _rp = new GetTableRp();
@@ -133,21 +130,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GenPokerInsuranceRatioLstRp GenPokerInsuranceRatioLst(GenPokerInsuranceRatioLstRt pRt) {
-            GenPokerInsuranceRatioLstRp _rp = new GenPokerInsuranceRatioLstRp();
-            string _msg = string.Empty;
-            try {
-                PokerInfo _info = new PokerInfo();
-                _rp.wLst = _info.GenPokerInsuranceRatioLst(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count();
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //public GenPokerInsuranceRatioLstRp GenPokerInsuranceRatioLst(GenPokerInsuranceRatioLstRt pRt) {
+        //    GenPokerInsuranceRatioLstRp _rp = new GenPokerInsuranceRatioLstRp();
+        //    string _msg = string.Empty;
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _rp.wLst = _info.GenPokerInsuranceRatioLst(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count();
+        //        _rp.msg = _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
 
 
@@ -168,79 +165,79 @@ namespace RollsMary.Wcf.Services {
         }
 
 
-        public GetPokerTranDtlRp GetPokerTranDtl(long pPokerTranRID) {
+        //public GetPokerTranDtlRp GetPokerTranDtl(long pPokerTranRID) {
 
-            GetPokerTranDtlRp _rp = new GetPokerTranDtlRp();
+        //    GetPokerTranDtlRp _rp = new GetPokerTranDtlRp();
 
-            List<GetPokerTranAgentLstResult> PokerTranAgentLst;
-            List<GetPokerInsuranceTranResult> PokerInsuranceTranLst;
-            List<GetPokerInsuranceRatioResult> PokerInsuranceRatioLst;
-
-
-            string _msg = string.Empty;
-            try {
-                PokerInfo _info = new PokerInfo();
-                PokerInsuranceRatioLst = _info.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt { pPokerTranRID = pPokerTranRID }, ref _msg);
-
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                //  _rp.wResult = null;
-            }
-
-            return _rp;
-        }
+        //    List<GetPokerTranAgentLstResult> PokerTranAgentLst;
+        //    List<GetPokerInsuranceTranResult> PokerInsuranceTranLst;
+        //    List<GetPokerInsuranceRatioResult> PokerInsuranceRatioLst;
 
 
-        public GetPokerInsuranceTranRp GetPokerInsuranceTran(GetPokerInsuranceTranRt pRt) {
-            GetPokerInsuranceTranRp _rp = new GetPokerInsuranceTranRp();
-            string _msg = string.Empty;
-            try {
-                PokerInfo _info = new PokerInfo();
-                _rp.wLst = _info.GetPokerInsuranceTran(pRt, ref _msg);
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    string _msg = string.Empty;
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        PokerInsuranceRatioLst = _info.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt { pPokerTranRID = pPokerTranRID }, ref _msg);
 
-            return _rp;
-        }
+        //        _rp.msg = _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        //  _rp.wResult = null;
+        //    }
 
-
-        public GetPokerInsuranceRatioRp GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt) {
-            GetPokerInsuranceRatioRp _rp = new GetPokerInsuranceRatioRp();
-            string _msg = string.Empty;
-            try {
-                PokerInfo _info = new PokerInfo();
-                _rp.wLst = _info.GetPokerInsuranceRatio(pRt, ref _msg);
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
 
+        //public GetPokerInsuranceTranRp GetPokerInsuranceTran(GetPokerInsuranceTranRt pRt) {
+        //    GetPokerInsuranceTranRp _rp = new GetPokerInsuranceTranRp();
+        //    string _msg = string.Empty;
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _rp.wLst = _info.GetPokerInsuranceTran(pRt, ref _msg);
+        //        _rp.msg = _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
+
+
+        //public GetPokerInsuranceRatioRp GetPokerInsuranceRatio(GetPokerInsuranceRatioRt pRt) {
+        //    GetPokerInsuranceRatioRp _rp = new GetPokerInsuranceRatioRp();
+        //    string _msg = string.Empty;
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _rp.wLst = _info.GetPokerInsuranceRatio(pRt, ref _msg);
+        //        _rp.msg = _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
 
 
 
-        public GetPokerInsuranceTran_ByInsTranRIDRp GetPokerInsuranceTran_ByInsTranRID(GetPokerInsuranceTran_ByInsTranRIDRt pRt) {
-            GetPokerInsuranceTran_ByInsTranRIDRp _rp = new GetPokerInsuranceTran_ByInsTranRIDRp();
-            string _msg = string.Empty;
-            try {
-                PokerInfo _info = new PokerInfo();
-                _rp.wResult = _info.GetPokerInsuranceTran_ByInsTranRID(pRt, ref _msg);
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wResult = null;
-            }
 
-            return _rp;
-        }
+
+        //public GetPokerInsuranceTran_ByInsTranRIDRp GetPokerInsuranceTran_ByInsTranRID(GetPokerInsuranceTran_ByInsTranRIDRt pRt) {
+        //    GetPokerInsuranceTran_ByInsTranRIDRp _rp = new GetPokerInsuranceTran_ByInsTranRIDRp();
+        //    string _msg = string.Empty;
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _rp.wResult = _info.GetPokerInsuranceTran_ByInsTranRID(pRt, ref _msg);
+        //        _rp.msg = _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wResult = null;
+        //    }
+
+        //    return _rp;
+        //}
 
 
         public SetProcessPokerAddCapitalRequestRp SetProcessPokerAddCapitalRequest(SetProcessPokerAddCapitalRequestRt pRt) {
@@ -262,22 +259,22 @@ namespace RollsMary.Wcf.Services {
 
 
 
-        public SetPokerInsuranceTranRp SetPokerInsuranceTran(SetPokerInsuranceTranRt pRt) {
-            SetPokerInsuranceTranRp _rp = new SetPokerInsuranceTranRp();
-            int? _errCode = 0;
-            string _msg = String.Empty;
+        //public SetPokerInsuranceTranRp SetPokerInsuranceTran(SetPokerInsuranceTranRt pRt) {
+        //    SetPokerInsuranceTranRp _rp = new SetPokerInsuranceTranRp();
+        //    int? _errCode = 0;
+        //    string _msg = String.Empty;
 
-            try {
-                PokerInfo _info = new PokerInfo();
-                _info.SetPokerInsuranceTran(pRt, ref _errCode, ref _msg);
-                _rp.ErrCode = _errCode;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _info.SetPokerInsuranceTran(pRt, ref _errCode, ref _msg);
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
 
         public SetPokerTranRp SetPokerTran(SetPokerTranRt pRt) {
@@ -324,22 +321,22 @@ namespace RollsMary.Wcf.Services {
 
 
 
-        public SetPokerInsuranceRatioRp SetPokerInsuranceRatio(SetPokerInsuranceRatioRt pRt) {
-            SetPokerInsuranceRatioRp _rp = new SetPokerInsuranceRatioRp();
-            int? _errCode = 0;
-            string _msg = String.Empty;
+        //public SetPokerInsuranceRatioRp SetPokerInsuranceRatio(SetPokerInsuranceRatioRt pRt) {
+        //    SetPokerInsuranceRatioRp _rp = new SetPokerInsuranceRatioRp();
+        //    int? _errCode = 0;
+        //    string _msg = String.Empty;
 
-            try {
-                PokerInfo _info = new PokerInfo();
-                _info.SetPokerInsuranceRatio(pRt, ref _errCode, ref _msg);
-                _rp.ErrCode = _errCode;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _info.SetPokerInsuranceRatio(pRt, ref _errCode, ref _msg);
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         public GetPokerTranCentreRequestRp GetPokerTranCentreRequest(GetPokerTranCentreRequestRt pRt) {
             GetPokerTranCentreRequestRp _rp = new GetPokerTranCentreRequestRp();
@@ -447,39 +444,39 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetPokerInsuranceTranDtlRp SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt) {
-            SetPokerInsuranceTranDtlRp _rp = new SetPokerInsuranceTranDtlRp();
-            int? _errCode = 0;
-            string _msg = String.Empty;
+        //public SetPokerInsuranceTranDtlRp SetPokerInsuranceTranDtl(SetPokerInsuranceTranDtlRt pRt) {
+        //    SetPokerInsuranceTranDtlRp _rp = new SetPokerInsuranceTranDtlRp();
+        //    int? _errCode = 0;
+        //    string _msg = String.Empty;
 
-            try {
-                PokerInfo _info = new PokerInfo();
-                _info.SetPokerInsuranceTranDtl(pRt, ref _errCode, ref _msg);
-                _rp.ErrCode = _errCode;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _info.SetPokerInsuranceTranDtl(pRt, ref _errCode, ref _msg);
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
-        public SetBaseRp SetProcessPokerInsuranceTranDtl(SetProcessPokerInsuranceTranDtlRt pRt) {
-            SetBaseRp _rp = new SetBaseRp();
-            int? _errCode = 0;
-            string _msg = String.Empty;
+        //public SetBaseRp SetProcessPokerInsuranceTranDtl(SetProcessPokerInsuranceTranDtlRt pRt) {
+        //    SetBaseRp _rp = new SetBaseRp();
+        //    int? _errCode = 0;
+        //    string _msg = String.Empty;
 
-            try {
-                PokerInfo _info = new PokerInfo();
-                _info.SetProcessPokerInsuranceTranDtl(pRt, ref _errCode, ref _msg);
-                _rp.ErrCode = _errCode;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
+        //    try {
+        //        PokerInfo _info = new PokerInfo();
+        //        _info.SetProcessPokerInsuranceTranDtl(pRt, ref _errCode, ref _msg);
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         public GetPokerChipAmtAndLeaveAmtTypeRp GetPokerChipAmtAndLeaveAmtType() {
             GetPokerChipAmtAndLeaveAmtTypeRp _rp = new GetPokerChipAmtAndLeaveAmtTypeRp();
@@ -725,6 +722,51 @@ namespace RollsMary.Wcf.Services {
             try {
                 PokerInfo _info = new PokerInfo();
                 _rp.wLst = _info.GetAgentByCode(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public ResponseModels.OnlyMsgRp SetPokerSettleItemSet_Special(SetPokerSettleItemSet_SpecialRt pRt) {
+            string _msg = String.Empty;
+            var _rtn = new ResponseModels.OnlyMsgRp();
+            try {
+                PokerInfo _info = new PokerInfo();
+                _info.SetPokerSettleItemSet_Special(pRt, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
+
+        public GetPokerAgentRollDtl_ByAgentCodeInRp GetPokerAgentRollDtl_ByAgentCodeIn(GetPokerAgentRollDtl_ByAgentCodeInRt pRt) {
+            GetPokerAgentRollDtl_ByAgentCodeInRp _rp = new GetPokerAgentRollDtl_ByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wResult = _info.GetPokerAgentRollDtl_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wResult?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
+
+        public GetPokerAgentRollManagementLstRp GetPokerAgentRollManagementLst(GetPokerAgentRollManagementLstRt pRt) {
+            GetPokerAgentRollManagementLstRp _rp = new GetPokerAgentRollManagementLstRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.GetPokerAgentRollManagementLst(pRt, ref _msg);
                 _rp.msg = _msg;
                 _rp.wRecordCount = _rp.wLst?.Count();
             } catch (Exception _ex) {

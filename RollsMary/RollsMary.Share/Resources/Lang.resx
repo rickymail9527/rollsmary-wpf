@@ -3154,7 +3154,7 @@
     <value>電話</value>
   </data>
   <data name="global_txtTelB" xml:space="preserve">
-    <value>電投</value>
+    <value>活動</value>
   </data>
   <data name="global_txtTelbDetail" xml:space="preserve">
     <value>電投</value>
@@ -5248,7 +5248,7 @@
     <value>請檢查上更資料是否已結算.</value>
   </data>
   <data name="txtBFTelbDrink" xml:space="preserve">
-    <value>前累電投積分</value>
+    <value>前累活動積分</value>
   </data>
   <data name="txtBF_Card_Expense" xml:space="preserve">
     <value>前累卡欠費</value>
@@ -6583,7 +6583,7 @@
     <value>換率為匯至港幣換率</value>
   </data>
   <data name="txtCurTelbDrink" xml:space="preserve">
-    <value>本月電投積分</value>
+    <value>本月活動積分</value>
   </data>
   <data name="txtCurYear" xml:space="preserve">
     <value>本年</value>
@@ -14990,7 +14990,7 @@
     <value>轉碼</value>
   </data>
   <data name="typeROLLINGEDITREFNO_Core" xml:space="preserve">
-    <value>聯絡記錄</value>
+    <value>轉碼離場及修改</value>
   </data>
   <data name="typeROLLINGENQUIRY_Core" xml:space="preserve">
     <value>轉碼查詢</value>
@@ -31979,7 +31979,61 @@
   <data name="typePOKERCENTREDTL_Core" xml:space="preserve">
     <value>Poker 出碼確認</value>
   </data>
+  <data name="typeROPERATERPT_Report" xml:space="preserve">
+    <value>營運報表</value>
+  </data>
+  <data name="wOutDate" xml:space="preserve">
+    <value>離場日期</value>
+  </data>
   <data name="typeADVICEFOLLOWDTL_Core" xml:space="preserve">
     <value>意見需求跟進</value>
+  </data>
+  <data name="txtRollingCallRtnSMS" xml:space="preserve">
+    <value>現金退碼</value>
+  </data>
+  <data name="txtSMSSCMv3TelbAgentResetWebPw" xml:space="preserve">
+    <value>重設代理登入密碼</value>
+  </data>
+  <data name="typePOKERSETTLEITEMSETLST_Core" xml:space="preserve">
+    <value>POKER 佣金設定表</value>
+  </data>
+  <data name="typePOKERSETTLEITEMSETDTL_Core" xml:space="preserve">
+    <value>POKER 佣金設定紀錄</value>
+  </data>
+  <data name="poker_msgCommRateMustEqualTo" xml:space="preserve">
+    <value>佣金總和必須等於{0}%</value>
+  </data>
+  <data name="txtPokerTranAgentRollInfo" xml:space="preserve">
+    <value>帳房資訊</value>
+  </data>
+  <data name="txtPokerAgentRollInfo_Edit" xml:space="preserve">
+    <value>場面客人編輯</value>
+  </data>
+  <data name="txtStatusPokerTranAgentRoll" xml:space="preserve">
+    <value>帳房狀態</value>
+  </data>
+  <data name="txtPokerAgentRollInfo_AddNew" xml:space="preserve">
+    <value>新增場面客人</value>
+  </data>
+  <data name="typePOKERLSTV2_Core" xml:space="preserve">
+    <value>Poker 場面管理V2</value>
+  </data>
+  <data name="typePOKERDTLV2_Core" xml:space="preserve">
+    <value>Poker 場面管理V2</value>
+  </data>
+  <data name="typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report" xml:space="preserve">
+    <value>簽碼戶口及上線佣金報表</value>
+  </data>
+  <data name="typePOKERAGENTROLLMANAGEMENT_Core" xml:space="preserve">
+    <value>Poker 出碼記錄管理</value>
+  </data>
+  <data name="txtPokerWinLoss" xml:space="preserve">
+    <value>Poker輸贏數(萬)</value>
+  </data>
+  <data name="txtPokerIOUCommRate" xml:space="preserve">
+    <value>IOU佣金率(%)</value>
+  </data>
+  <data name="txtPokerIOUCommRate" xml:space="preserve">
+    <value>現金佣金率(%)</value>
   </data>
 </root>

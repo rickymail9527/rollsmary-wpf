@@ -21,8 +21,6 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -446,7 +444,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         string _smsResultMsg = "";
                         if (!(_rp.sys_source == "TG" && _rp.sys_function == "SETEXPTRANSFER_V2")
                         && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT" }.Contains(_rp.sys_function))
-                        && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2"}.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
                         ) {
@@ -498,7 +496,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                         if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                             ////call SUN api 
-         
+
                             string pToken = _rp.BTM_SubmitExpense_Data[0].token;
                             string[] tokenParams;
                             tokenParams = Func.DecryptAgentQRCode(pToken);
@@ -517,7 +515,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             string _res = Utils.PostDataToRESTSimple(_RequestAppsExpense_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
                             string _postData = Utils.CreateFormattedPostRequest(_dict);
 
-                            _webApiInfo.SetPostrUrlLog("BTM_QRCODE_REQUEST",_RequestAppsExpense_url, _postData, _res, _rec.wRequestID);
+                            _webApiInfo.SetPostrUrlLog("BTM_QRCODE_REQUEST", _RequestAppsExpense_url, _postData, _res, _rec.wRequestID);
 
 
                             _webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), _rec.wRequestID, ref __errNo, ref __errMsg);
@@ -683,7 +681,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, _symCrpt.Decrypt(_request.wIVRPwd));
 
-                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN", "SUNTRIP", "BTM" }.Contains(_systemCode) 
+                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN", "SUNTRIP", "BTM" }.Contains(_systemCode)
                             && !new string[] { "SYNC_EXPENSE_V2", "SETEXPTRANSFER_V2", "QR_EXPENSE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT" }.Contains(_actionName)) {
                             _rtn.wMsgNo = 20000008;
                             _rtn.wSuccess = false;
@@ -912,22 +910,42 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
-                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null) {
-                            string _url = _rp.wNotifyUrl;
+                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null
+                            && new int[] { 999
+                            ,9999
+                            ,10016004
+                            ,10016005
+                            ,10016006
+                            ,10019001
+                            ,10019002
+                            ,10019003
+                            ,10019004
+                            }.Contains(__errNo ?? 0)) {
 
-                            Dictionary<string, string> _dict = new Dictionary<string, string>();
+                            try {
+                                string _url = _rp.wNotifyUrl;
 
-                            _dict.Add("wMachineName", _rtn.wMachineName);
-                            _dict.Add("wMsg", _rtn.wMsg);
-                            _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
-                            _dict.Add("wRequestID", _rp.wRequestID.ToString());
-                            _dict.Add("wStatus", _rtn.wStatus);
-                            _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                            _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
-                            string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
-                            string _postData = Utils.CreateFormattedPostRequest(_dict);
+                                Dictionary<string, string> _dict = new Dictionary<string, string>();
 
-                            _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                                _dict.Add("wMachineName", _rtn.wMachineName);
+                                _dict.Add("wMsg", _rtn.wMsg);
+                                _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
+                                _dict.Add("wRequestID", _rp.wRequestID.ToString());
+                                _dict.Add("wStatus", _rtn.wStatus);
+                                _dict.Add("wStatusMsg", _rtn.wStatusMsg);
+                                _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
+                                string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                                string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                                _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                            } catch (Exception ex) {
+
+                                string notify_errmsg = "";
+                                int? notify_errCode = 0;
+                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'L', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
+
+                            }
+
                         }
 
                         return _rtn;
@@ -1554,7 +1572,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
                                                 wUpdBy = 1000000000,
-                                                wSync_IMMEDIATE = "Y"
+                                                wSync_IMMEDIATE = "Y",
+                                                wPassptExpiry = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -1804,7 +1823,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         }
                                         #endregion
-                                        break;                                    
+                                        break;
                                     case "SET_AUTH_ACCESS":
                                         #region SET_AUTH_ACCESS
                                         if (_requestData.SetAuthAccess_Data.Any()) {
@@ -1910,7 +1929,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             //Generate AgentDtlResult
                                             GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
                                             List<GetAgent_ByKeyResult> _agentDtlResultList = new List<GetAgent_ByKeyResult>();
-                                            GetAgent_ByKeyResult UpLvAgent = _webApiInfo.GetAgent_ByKey(_saad.pAgentCodeIn).FirstOrDefault();
+                                            GetAgent_ByKeyResult UpLvAgent = _webApiInfo.GetAgent_ByKey(_requestData.agentcodein).FirstOrDefault();
                                             if (UpLvAgent.RowID > 0) {
                                                 _thisLv = (Convert.ToInt32(UpLvAgent.wAgentLevel) + 1);
                                                 _Level_wo_ShareGrp = Convert.ToInt16(_thisLv) - (UpLvAgent.wShareLevel ?? 1);
@@ -1963,7 +1982,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wAgentType = _saad.pAgentType,
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
-                                                wUpdBy = 1000000000
+                                                wUpdBy = 1000000000,
+                                                wPassptExpiry = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -2183,7 +2203,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             SC_GetRequestResult _Otherrequest = _webApiInfo.SC_GetRequest(_request.wOtherRequest ?? 0);
 
                             SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_Otherrequest.wQueryStr);
-                                                        
+
                             try {
                                 switch (_OtherrequestQueryData.sys_source) {
                                     case "IPAD3BO":
@@ -2229,7 +2249,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             } catch (Exception) {
 
                             }
-                            
+
 
                         }
 
@@ -2268,24 +2288,32 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                 if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null) {
-                    string _url = _rp.wNotifyUrl;
+                    try {
+                        string _url = _rp.wNotifyUrl;
 
-                    Dictionary<string, string> _dict = new Dictionary<string, string>();
-                    if (_url.Contains("AuthAccess")) {
-                        _dict.Add("wAgentCodeIn", _newAgentCodeIn);
+                        Dictionary<string, string> _dict = new Dictionary<string, string>();
+                        if (_url.Contains("AuthAccess")) {
+                            _dict.Add("wAgentCodeIn", _newAgentCodeIn);
+                        }
+
+                        _dict.Add("wMachineName", _rtn.wMachineName);
+                        _dict.Add("wMsg", _rtn.wMsg);
+                        _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
+                        _dict.Add("wRequestID", _rp.wRequestID.ToString());
+                        _dict.Add("wStatus", _rtn.wStatus);
+                        _dict.Add("wStatusMsg", _rtn.wStatusMsg);
+                        _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
+                        string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                        string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                        _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                    } catch (Exception ex) {
+
+                        string notify_errmsg = "";
+                        int? notify_errCode = 0;
+                        _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'L', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
+
                     }
-
-                    _dict.Add("wMachineName", _rtn.wMachineName);
-                    _dict.Add("wMsg", _rtn.wMsg);
-                    _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
-                    _dict.Add("wRequestID", _rp.wRequestID.ToString());
-                    _dict.Add("wStatus", _rtn.wStatus);
-                    _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                    _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
-                    string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
-                    string _postData = Utils.CreateFormattedPostRequest(_dict);
-
-                    _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
                 }
 
 
