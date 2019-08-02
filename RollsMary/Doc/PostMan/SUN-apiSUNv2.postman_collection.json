@@ -44,7 +44,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\n\t\"agentCodeIn\":\"100000180\"\n}"
+					"raw": "{\n\t\n\t\"agentCodeIn\":\"1000010180\"\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNv2/v2/getAgentProfile",
@@ -524,7 +524,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\n\t\"agentCodeIn\":\"100000180\"\n}"
+					"raw": "{\n\t\n\t\"agentCodeIn\":\"1000010180\"\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNv2/v2/getAgentProfileTelList",
@@ -645,7 +645,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\n\t\"agentCodeIn\":\"100000180\"\n}"
+					"raw": "{\n\t\n\t\"agentCodeIn\":\"1000010180\"\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNv2/v2/getAgentProfileOverdueMarkerSet",
@@ -677,7 +677,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"agentCodeIn\" : \"1000010030\"\r\n}"
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010180\"\r\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNv2/v2/getAgentProfileConditionSet",
@@ -805,7 +805,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"agentCodeIn\" : \"1000010180\",\r\n\t\"profileTranType\" : \"I\",\r\n\t\"rollTypeGroup\"  : \"CAPTITAL\",\r\n\t\"compNo\":10,\r\n\t\"cageCodeIn\":\"100000001\"\r\n}"
+					"raw": "{\r\n    \"agentCodeIn\" : \"1000010180\",\r\n\t\"profileTranType\" : \"I\",\r\n\t\"rollTypeGroup\"  : \"CAPTITAL\",\r\n\t\"compNo\":10,\r\n\t\"cageCodeIn\":\"1000000001\"\r\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNv2/v2/GetAgentProfileCommSetCurrCodeList",
@@ -1059,7 +1059,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"lvlAgentCodeIn\" : \"1000010030\"\r\n}"
+					"raw": "{\r\n    \"lvlAgentCodeIn\" : \"1000010180\"\r\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNv2/v2/getAgentProfileHoldChipTranList",
