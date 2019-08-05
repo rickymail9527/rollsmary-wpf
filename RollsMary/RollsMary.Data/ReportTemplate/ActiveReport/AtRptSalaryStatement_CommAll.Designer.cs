@@ -2840,7 +2840,7 @@
             this.picture2.Left = 0F;
             this.picture2.Name = "picture2";
             this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture2.Top = 0.974F;
+            this.picture2.Top = 1.096F;
             this.picture2.Width = 3F;
             // 
             // picture3
@@ -2851,7 +2851,7 @@
             this.picture3.Left = 3.063F;
             this.picture3.Name = "picture3";
             this.picture3.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture3.Top = 0.974F;
+            this.picture3.Top = 1.096F;
             this.picture3.Width = 3F;
             // 
             // picture4
@@ -2862,7 +2862,7 @@
             this.picture4.Left = 6.113F;
             this.picture4.Name = "picture4";
             this.picture4.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture4.Top = 0.974F;
+            this.picture4.Top = 1.096F;
             this.picture4.Width = 3F;
             // 
             // AtRptSalaryStatement_CommAll
