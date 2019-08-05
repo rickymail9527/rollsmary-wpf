@@ -1,0 +1,32 @@
+﻿1.[RollsMary].[dbo].[eSettleItemSetVersion]
+[RollsMary].[dbo].[eSettleItemSetVersionDtl]
+[RollsMary].[spa].[SetSettleItemSetVersionDtl]
+[RollsMary].[spa].[SetSettleItemSetVersion]
+[RollsMary].[spa].[SetProcessSettleItemSetVersion]
+[SUNERP].[spa].[Sync_AgentProfileCommSet_To_eSettleItemSet_Monthly]
+[SUNERP].[spa].[SetProcessAgentProfileSetEnableAppsSetting]
+
+2.insert data into RollsMary.dbo.mQueProcsGroup
+
+INSERT INTO RollsMary.dbo.mQueProcsGroup
+(
+    wGroupCode,
+    wProcsType,
+    wStatus,
+    wProcsTypeDesc,
+    wUpdDt
+)
+VALUES
+(   'KEEP_VERSION',           -- wGroupCode - varchar(20)
+    'AGENTPROFILE_COMMSET_VERSION',           -- wProcsType - varchar(50)
+    'A',           -- wStatus - varchar(3)
+    N'Keep AgentProfileCommSet的版本',          -- wProcsTypeDesc - nvarchar(500)
+    '2019-08-02 20:05:34.4918803' -- wUpdDt - datetime2(7)
+    ),
+(   'KEEP_VERSION',           -- wGroupCode - varchar(20)
+    'ESETTLEITEMSET_VERSION',           -- wProcsType - varchar(50)
+    'A',           -- wStatus - varchar(3)
+    N'Keep eSettleItemSet的版本',          -- wProcsTypeDesc - nvarchar(500)
+    '2019-08-02 20:05:34.4918803' -- wUpdDt - datetime2(7)
+    )
+
