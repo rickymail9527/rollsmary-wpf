@@ -73,7 +73,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helper\Utils.cs" />
-    <Compile Include="Model\AgentFollowUpTeamMemberTran.cs" />
     <Compile Include="Model\Extend\GetComplaintLstResult.cs" />
     <Compile Include="Model\Extend\GetAdviceLstResult.cs" />
     <Compile Include="Model\Extend\GetPointsTradingHistoryLstResult.cs" />
@@ -157,18 +156,6 @@
     <None Include="Service References\OtherService\CRM.Other.OtherService.GetAgentAuthList_ByAgentCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAgentFollowUpDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAgentFollowUpRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAgentFollowUpTeamMemberListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\OtherService\CRM.Other.OtherService.GetCasinoCardRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\OtherService\CRM.Other.OtherService.GetCompByUserRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -224,15 +211,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OtherService\CRM.Other.OtherService.SetAdviceRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\OtherService\CRM.Other.OtherService.SetAgentFollowUpDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\OtherService\CRM.Other.OtherService.SetAgentFollowUpRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\OtherService\CRM.Other.OtherService.SetCasinoCardRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OtherService\CRM.Other.OtherService.SetComplaintFollowRp.datasource">

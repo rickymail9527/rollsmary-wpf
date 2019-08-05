@@ -97,7 +97,6 @@
     <Compile Include="Helper\SerializeLoginInfo.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\Messages\EditTaskSheetTypeMessage.cs" />
-    <Compile Include="Model\TeamMemberTransaction.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Provider\HotelRoomSuggestionProvider.cs" />
     <Compile Include="Provider\CitySuggestionProvider.cs" />
@@ -702,9 +701,6 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetCmpLineGrpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetDepartmentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetDepartmentTeamRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -742,9 +738,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetLookupTypeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetNonTeamMemberListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonAuthByAgentCodeInRp.datasource">
@@ -831,9 +824,6 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetTaskSheetTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTeamMemberListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetTicketCollectionPointRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -885,12 +875,6 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetLookUpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetParentChildRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetPassportIssuedCountryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetPersonRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -928,12 +912,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetTaskSheetTypeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetTeamMemberRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetTeamRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetTicketCollectionPointRp.datasource">
