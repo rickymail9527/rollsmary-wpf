@@ -54,5 +54,8 @@ namespace RollsMary.WebAPI.SUN.Models.ResponseModels.V2 {
         [JsonProperty(PropertyName = "isReceivePromoSMS")]
         public string IsReceivePromoSMS { get; set; }
 
+        [JsonProperty(PropertyName = "defaultMarkerReturnDay")]
+        public int? DefaultMarkerReturnDay { get; set; }
+
     }
 }

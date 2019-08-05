@@ -310,6 +310,7 @@ Basic response json format
 | isMappingAssistantContact | string | 配對助手接觸(Y/N) |
 | isReceiveCashCheckInSMS     | string | 接收現金開工信息(Y/N) 	|
 | isReceivePromoSMS   | string | 收公司推廣訊息(Y/N) |
+| defaultMarkerReturnDay       | int       | 默認回M數期  （天）|   * |
 
 ### Sample Response
 <pre>
@@ -319,7 +320,8 @@ Basic response json format
         "markerReturnDay": 20,
         "isMappingAssistantContact": "Y",
         "isReceiveCashCheckInSMS": "Y",
-        "isReceivePromoSMS": "Y"
+        "isReceivePromoSMS": "Y",
+		"defaultMarkerReturnDay":30
     }
 }
 </pre>

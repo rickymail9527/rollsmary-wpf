@@ -69,13 +69,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SUN_GetAuthAgentTelListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentProfileConditionSet")]
-		public ISingleResult<SUN_GetAgentProfileConditionSetResult> SUN_GetAgentProfileConditionSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<SUN_GetAgentProfileConditionSetResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentProfileBPlayRatio")]
 		public ISingleResult<SUN_GetAgentProfileBPlayRatioResult> SUN_GetAgentProfileBPlayRatio([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pProfileTranType)
 		{
@@ -233,6 +226,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUN_GetAgentProfileDownConditionSetResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentProfileConditionSet")]
+		public ISingleResult<SUN_GetAgentProfileConditionSetResult> SUN_GetAgentProfileConditionSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUN_GetAgentProfileConditionSetResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUN_GetAuthAgentTelListResult
@@ -328,176 +328,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._AuthCName != value))
 				{
 					this._AuthCName = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUN_GetAgentProfileConditionSetResult
-	{
-		
-		private long _RowID;
-		
-		private System.Nullable<System.DateTime> _CrtTimestamp;
-		
-		private string _AgentCodeIn;
-		
-		private System.Nullable<int> _MarkerReturnDay;
-		
-		private string _IsMappingAssistantContact;
-		
-		private string _IsReceiveCashCheckInSMS;
-		
-		private string _IsReceivePromoSMS;
-		
-		private System.Nullable<long> _UpdBy;
-		
-		private System.Nullable<System.DateTime> _UpdDT;
-		
-		public SUN_GetAgentProfileConditionSetResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> CrtTimestamp
-		{
-			get
-			{
-				return this._CrtTimestamp;
-			}
-			set
-			{
-				if ((this._CrtTimestamp != value))
-				{
-					this._CrtTimestamp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MarkerReturnDay", DbType="Int")]
-		public System.Nullable<int> MarkerReturnDay
-		{
-			get
-			{
-				return this._MarkerReturnDay;
-			}
-			set
-			{
-				if ((this._MarkerReturnDay != value))
-				{
-					this._MarkerReturnDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsMappingAssistantContact", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string IsMappingAssistantContact
-		{
-			get
-			{
-				return this._IsMappingAssistantContact;
-			}
-			set
-			{
-				if ((this._IsMappingAssistantContact != value))
-				{
-					this._IsMappingAssistantContact = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReceiveCashCheckInSMS", DbType="VarChar(1)")]
-		public string IsReceiveCashCheckInSMS
-		{
-			get
-			{
-				return this._IsReceiveCashCheckInSMS;
-			}
-			set
-			{
-				if ((this._IsReceiveCashCheckInSMS != value))
-				{
-					this._IsReceiveCashCheckInSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReceivePromoSMS", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string IsReceivePromoSMS
-		{
-			get
-			{
-				return this._IsReceivePromoSMS;
-			}
-			set
-			{
-				if ((this._IsReceivePromoSMS != value))
-				{
-					this._IsReceivePromoSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt")]
-		public System.Nullable<long> UpdBy
-		{
-			get
-			{
-				return this._UpdBy;
-			}
-			set
-			{
-				if ((this._UpdBy != value))
-				{
-					this._UpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> UpdDT
-		{
-			get
-			{
-				return this._UpdDT;
-			}
-			set
-			{
-				if ((this._UpdDT != value))
-				{
-					this._UpdDT = value;
 				}
 			}
 		}
@@ -4906,6 +4736,194 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._DefaultMarkerReturnDay != value))
 				{
 					this._DefaultMarkerReturnDay = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetAgentProfileConditionSetResult
+	{
+		
+		private long _RowID;
+		
+		private System.Nullable<System.DateTime> _CrtTimestamp;
+		
+		private string _AgentCodeIn;
+		
+		private System.Nullable<int> _MarkerReturnDay;
+		
+		private string _IsMappingAssistantContact;
+		
+		private string _IsReceiveCashCheckInSMS;
+		
+		private string _IsReceivePromoSMS;
+		
+		private int _DefaultMarkerReturnDay;
+		
+		private System.Nullable<long> _UpdBy;
+		
+		private System.Nullable<System.DateTime> _UpdDT;
+		
+		public SUN_GetAgentProfileConditionSetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MarkerReturnDay", DbType="Int")]
+		public System.Nullable<int> MarkerReturnDay
+		{
+			get
+			{
+				return this._MarkerReturnDay;
+			}
+			set
+			{
+				if ((this._MarkerReturnDay != value))
+				{
+					this._MarkerReturnDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsMappingAssistantContact", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsMappingAssistantContact
+		{
+			get
+			{
+				return this._IsMappingAssistantContact;
+			}
+			set
+			{
+				if ((this._IsMappingAssistantContact != value))
+				{
+					this._IsMappingAssistantContact = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReceiveCashCheckInSMS", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsReceiveCashCheckInSMS
+		{
+			get
+			{
+				return this._IsReceiveCashCheckInSMS;
+			}
+			set
+			{
+				if ((this._IsReceiveCashCheckInSMS != value))
+				{
+					this._IsReceiveCashCheckInSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReceivePromoSMS", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsReceivePromoSMS
+		{
+			get
+			{
+				return this._IsReceivePromoSMS;
+			}
+			set
+			{
+				if ((this._IsReceivePromoSMS != value))
+				{
+					this._IsReceivePromoSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DefaultMarkerReturnDay", DbType="Int NOT NULL")]
+		public int DefaultMarkerReturnDay
+		{
+			get
+			{
+				return this._DefaultMarkerReturnDay;
+			}
+			set
+			{
+				if ((this._DefaultMarkerReturnDay != value))
+				{
+					this._DefaultMarkerReturnDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt")]
+		public System.Nullable<long> UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
 				}
 			}
 		}
