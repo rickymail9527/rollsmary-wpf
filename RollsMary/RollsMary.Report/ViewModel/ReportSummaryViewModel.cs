@@ -1908,8 +1908,11 @@ namespace RollsMary.Report.ViewModel {
                         default:
                             break;
                     }
-                    if (!string.IsNullOrWhiteSpace(_value))
+                    if (!string.IsNullOrWhiteSpace(_value)) {
                         _strExtend += @"&" + _value;
+                        //2019-08-02 19:45 Fix 頁面有些控件沒顯示出來, 取參數時有Bug
+                        _value = string.Empty;
+                    }
                 }
                 //報表-->營運借貸表 這個比較特殊，選擇下線的時候必須填戶口，這個單獨處理
                 if (__crtFunCd == "RSPECIALMARKERRPT" && _strExtend.Contains("pShowSubLevel=Y") && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {

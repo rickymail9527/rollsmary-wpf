@@ -10,47 +10,6 @@ namespace CRM.Wcf.Interfaces {
     [ServiceContract]
     public interface IOtherService {
 
-        #region CasinoCard
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetCasinoCard")]
-        GetCasinoCardRp GetCasinoCard(GetCasinoCardRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetCasinoCard")]
-        SetCasinoCardRp SetCasinoCard(SetCasinoCardRt pRt, ActionType type);
-
-        #endregion
-
-        #region 戶口跟進組別管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowUp")]
-        GetAgentFollowUpRp GetAgentFollowUp(GetAgentFollowUpRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowUpDtl")]
-        GetAgentFollowUpDtlRp GetAgentFollowUpDtl(GetAgentFollowUpDtlRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowUpTeamMemberList")]
-        GetAgentFollowUpTeamMemberListRp GetAgentFollowUpTeamMemberList(GetAgentFollowUpTeamMemberListRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentFollowUp")]
-        SetAgentFollowUpRp SetAgentFollowUp(SetAgentFollowUpRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentFollowUpDtl")]
-        SetAgentFollowUpDtlRp SetAgentFollowUpDtl(SetAgentFollowUpDtlRt pRt, ActionType type);
-        #endregion
-
         #region 投訴管理
         [OperationInspectorBehavior]
         [OperationContract]
