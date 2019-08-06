@@ -94,7 +94,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wYear}" Header="{x:Static lang:Lang.txtYearOption}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wMonth}" Header="{x:Static lang:Lang.wMontly}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wGroupID, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDTeamLst.Options}}" Header="{x:Static lang:Lang.txtGroup}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wTeamLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" Header="{x:Static lang:Lang.txtLocation}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wTeamLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" Header="{x:Static lang:Lang.txtLocation}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDt}" />
                     </GridView>
