@@ -883,6 +883,7 @@
     <Compile Include="ResponseModels\Others\GetRemittanceTranExchangeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerCompanyLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerLevelRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />

@@ -1253,6 +1253,7 @@
         public const string POKERSETTLEITEMSETDTL = "POKERSETTLEITEMSETDTL";
         public const string POKERLSTV2 = "POKERLSTV2";
         public const string POKERAGENTROLLMANAGEMENT = "POKERAGENTROLLMANAGEMENT";
+        public const string POKERLEVEL = "POKERLEVEL";
 
 
         // KPI

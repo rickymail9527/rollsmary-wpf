@@ -146,6 +146,7 @@
     <Compile Include="Service\IPokerRepository.cs" />
     <Compile Include="Service\PokerRepository.cs" />
     <Compile Include="ViewModel\PokerDtlV2ViewModel.cs" />
+    <Compile Include="ViewModel\PokerLevelViewModel.cs" />
     <Compile Include="ViewModel\PokerLstV2ViewModel.cs" />
     <Compile Include="ViewModel\PokerAgentRollManagementViewModel.cs" />
     <Compile Include="ViewModel\PokerQueueLstManagementViewModel.cs" />
@@ -172,6 +173,9 @@
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\PokerDtlV2View.xaml.cs">
       <DependentUpon>PokerDtlV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerLevel.xaml.cs">
+      <DependentUpon>PokerLevel.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PokerLstV2View.xaml.cs">
       <DependentUpon>PokerLstV2View.xaml</DependentUpon>
@@ -347,6 +351,9 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerLevelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerReserveLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -463,6 +470,10 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\PokerDtlV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerLevel.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
