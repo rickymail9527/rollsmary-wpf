@@ -379,7 +379,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private bool IsHoldChipTranComp() {
-            return true;
+            return false; //先不顯示
         }
 
         private void OnMessageReceived(object sender, XDMessageEventArgs e) {
