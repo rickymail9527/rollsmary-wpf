@@ -554,7 +554,7 @@ namespace RollsMary.Agent.ViewModel {
 
             }
 
-            if (AgentExtResult.wSunAppTransferLimit > 1000000) {
+            if (AgentExtResult.wSunAppTransferLimit > 5000000) {
                 ShowMessage(DialogType.Error, Lang.msgSunAppTransferLimitError);
                 return false;
             }
