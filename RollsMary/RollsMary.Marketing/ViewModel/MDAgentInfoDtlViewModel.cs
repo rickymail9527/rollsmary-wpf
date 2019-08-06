@@ -2440,15 +2440,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
 
-            if (GetEAgentMDOtherInfoLst_OtherRolling.Count > 0) {
-                foreach (var item in GetEAgentMDOtherInfoLst_OtherRolling.Where(x => x.RecordState != "N")) {
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        item.wRefRID = 0;
-                        item.RowID = 0;
-                    }
-                    this.GetEAgentMDOtherInfoLst.Add(item);
-                }
-            }
+            this.GetEAgentMDOtherInfoLst.AddRange(GetEAgentMDOtherInfoLst_OtherRolling.GetChange());
 
         }
 
@@ -2827,6 +2819,7 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wTel = !string.IsNullOrEmpty(_data.wTel) ? _data.wTel : "";
                             //_oldData.wUpdBy = _data.wUpdBy ?? 0;
                             //_oldData.wUpdDt = _data.wUpdDt ?? DateTime.Now;
+                            _oldData.wCountryCode = !string.IsNullOrEmpty(_data.wCountryCode) ? _data.wCountryCode : "";
                         }
                         RaisePropertyChanged("GetEAgentMDCompInfoRst");
                     }

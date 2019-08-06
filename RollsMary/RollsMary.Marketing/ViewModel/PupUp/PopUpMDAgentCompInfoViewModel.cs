@@ -415,7 +415,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         wCompNationality = !string.IsNullOrEmpty(UcNationCompVM.EnteredCountry.wCountryCode) ? UcNationCompVM.EnteredCountry.wCountryCode : "",
                         wCompScale = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompScale) ? GetEAgentMDCompInfoRst.wCompScale : "",
                         wCompType = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompType) ? GetEAgentMDCompInfoRst.wCompType : "",
-                        wCountyCode = !string.IsNullOrEmpty(UcNationCompVM.EnteredCountry.wCountryCode) ? UcNationCompVM.EnteredCountry.wCountryCode : "",
+                        wCountyCode = !string.IsNullOrEmpty(UcNationCompVM.EnteredCounty.wCountryCode) ? UcNationCompVM.EnteredCounty.wCountryCode : "",
                         wEstablishment = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wEstablishment) ? GetEAgentMDCompInfoRst.wEstablishment : "",
                         wFloor = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wFloor) ? GetEAgentMDCompInfoRst.wFloor : "",
                         wHasAssetCert = GetEAgentMDCompInfoRst.wHasAssetCert,

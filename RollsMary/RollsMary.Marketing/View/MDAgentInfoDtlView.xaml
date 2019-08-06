@@ -741,8 +741,8 @@
                         </Grid>
                     </StackPanel>
                 </AdornerDecorator>
-                
-                <!--第三部分: 過往博彩經驗歷史-->
+
+                <!--  第三部分: 過往博彩經驗歷史  -->
                 <AdornerDecorator>
                     <StackPanel Margin="0,0,0,10">
                         <Border Style="{StaticResource BorderStyle_Header}">
@@ -772,9 +772,9 @@
                         <Grid Margin="0,0,0,3">
 
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="525"/>
-                                <ColumnDefinition Width="225" />
-                                <ColumnDefinition Width="400" />
+                                <ColumnDefinition Width="625" />
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="375" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
@@ -782,18 +782,14 @@
                                 <RowDefinition Height="25*" />
                             </Grid.RowDefinitions>
 
-                            <!--  營運經驗  -->
-                            
-                            <!--Empty Title-->
+                            <!--  Empty Title  -->
                             <Border
                                 Grid.Row="0"
                                 Grid.Column="0"
                                 Grid.ColumnSpan="4"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Background="#4286f4" Style="{StaticResource BorderStyle_Label}">
-                                    <DockPanel>
-                                        
-                                    </DockPanel>
+                                    <DockPanel />
                                 </Border>
                             </Border>
 
@@ -815,7 +811,7 @@
                                 </Border>
                             </Border>
 
-                            <!--轉碼-->
+                            <!--  轉碼  -->
                             <Border
                                 Grid.Row="0"
                                 Grid.Column="2"
@@ -833,7 +829,7 @@
                                 </Border>
                             </Border>
 
-                            <!--股本及借貸額-->
+                            <!--  股本及借貸額  -->
                             <Border
                                 Grid.Row="0"
                                 Grid.Column="3"
@@ -884,7 +880,7 @@
                                         <b:ListViewEx.View>
                                             <GridView>
 
-                                                <!--加入Button-->
+                                                <!--  加入Button  -->
                                                 <GridViewColumn>
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
@@ -919,7 +915,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  賭廳  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtCasino}" Width="170">
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtCasino}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -933,6 +929,23 @@
                                                                 SelectedValue="{Binding wOtherComp}"
                                                                 SelectedValuePath="Key" />
 
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  其它賭廳  -->
+                                                <GridViewColumn Width="110" Header="{x:Static lang:Lang.txtOtherCasino}">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox
+                                                                IsEnabled="{Binding wIsEnableOtherCasino}"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wOtherCasino, Mode=TwoWay}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1037,8 +1050,8 @@
                                         <b:ListViewEx.View>
                                             <GridView>
 
-                                                <!--最高開營運金額(萬)-->
-                                                <GridViewColumn>
+                                                <!--  最高開營運金額(萬)  -->
+                                                <GridViewColumn Width="100">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -1060,7 +1073,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  平均開營運金額(萬)  -->
-                                                <GridViewColumn>
+                                                <GridViewColumn Width="100">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -1124,7 +1137,7 @@
                                             <GridView>
 
                                                 <!--  月轉碼(萬)  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtMonthRollingM}">
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtMonthRollingM}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -1139,7 +1152,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  佣金設定  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}" Width="115">
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtCommissionSetting}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -1154,7 +1167,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  合作內容  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtCooperateContent}" Width="175">
+                                                <GridViewColumn Width="175" Header="{x:Static lang:Lang.txtCooperateContent}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -1210,7 +1223,7 @@
                                             <GridView>
 
                                                 <!--  股本(萬)  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtShowShareCredit}" Width="120">
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtShowShareCredit}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -1225,7 +1238,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  借貸額(萬)  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtMarkerAmount10K}" Width="120">
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtMarkerAmount10K}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -1239,7 +1252,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  欠款(萬)  -->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtArrears_M}" Width="120">
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtArrears_M}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -1263,7 +1276,7 @@
                         </Grid>
                     </StackPanel>
                 </AdornerDecorator>
-                
+
                 <AdornerDecorator Visibility="{Binding ShowLoyaltyRating}">
                     <StackPanel Margin="0,0,0,10">
                         <Border Style="{StaticResource BorderStyle_Header}">
@@ -1369,16 +1382,16 @@
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <!--<TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailValue}" TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True"  Height="100" VerticalScrollBarVisibility="Visible"/>-->
                                     <TextBox
-                                                        MinWidth="500"
-                                                        AcceptsReturn="True"
-                                                        AcceptsTab="True"
-                                                        FontSize="18"
-                                                        Height="100"
-                                                        MaxLength="1000"
-                                                        SpellCheck.IsEnabled="True"
-                                                        Text="{Binding wFundSourceRemark}"
-                                                        TextWrapping="Wrap" 
-                                                        VerticalScrollBarVisibility="Auto"/>
+                                        Height="100"
+                                        MinWidth="500"
+                                        AcceptsReturn="True"
+                                        AcceptsTab="True"
+                                        FontSize="18"
+                                        MaxLength="1000"
+                                        SpellCheck.IsEnabled="True"
+                                        Text="{Binding wFundSourceRemark}"
+                                        TextWrapping="Wrap"
+                                        VerticalScrollBarVisibility="Auto" />
                                 </Border>
                             </Border>
                         </Grid>
