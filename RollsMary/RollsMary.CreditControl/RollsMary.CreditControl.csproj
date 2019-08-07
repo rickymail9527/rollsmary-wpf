@@ -184,6 +184,7 @@
     </Compile>
     <Compile Include="Service\CreditControlRepository.cs" />
     <Compile Include="Service\ICreditControlRepository.cs" />
+    <Compile Include="ViewModel\AgentProfileCefCCViewModel.cs" />
     <Compile Include="ViewModel\CCAgentAccessHistoryV2ViewModel.cs" />
     <Compile Include="ViewModel\CCAgentAccessHistoryViewModel.cs" />
     <Compile Include="ViewModel\CCAgentChipAmountByCurrCodeViewModel.cs" />
@@ -224,6 +225,9 @@
     <Compile Include="ViewModel\UserControls\FilterLabelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentFollowViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AgentProfileCefCCView.xaml.cs">
+      <DependentUpon>AgentProfileCefCCView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CCAgentAssessHistoryV2View.xaml.cs">
       <DependentUpon>CCAgentAssessHistoryV2View.xaml</DependentUpon>
     </Compile>
@@ -702,6 +706,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\AgentProfileCefCCView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\CCAgentAssessHistoryV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

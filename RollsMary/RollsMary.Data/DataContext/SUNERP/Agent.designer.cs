@@ -31,12 +31,6 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
-	         public AgentDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
-
 		
 		public AgentDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -85,6 +79,13 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
 			pErrMsg = ((string)(result.GetParameterValue(2)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummaryProfileNotifyByAgentCodeIn")]
+		public ISingleResult<GetAgentSummaryProfileNotifyByAgentCodeInResult> GetAgentSummaryProfileNotifyByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentSummaryProfileNotifyByAgentCodeInResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -433,6 +434,158 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 				if ((this._IsOverCondition != value))
 				{
 					this._IsOverCondition = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentSummaryProfileNotifyByAgentCodeInResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _IsOverdueMarkerNotify;
+		
+		private int _IOUOverdueDay;
+		
+		private decimal _OverIOUAmt;
+		
+		private string _IsChipBNotify;
+		
+		private string _IsReturnIOUNotify;
+		
+		private string _IsCashInRolling;
+		
+		private string _IsBeforeMarkerNotify;
+		
+		public GetAgentSummaryProfileNotifyByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsOverdueMarkerNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsOverdueMarkerNotify
+		{
+			get
+			{
+				return this._IsOverdueMarkerNotify;
+			}
+			set
+			{
+				if ((this._IsOverdueMarkerNotify != value))
+				{
+					this._IsOverdueMarkerNotify = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUOverdueDay", DbType="Int NOT NULL")]
+		public int IOUOverdueDay
+		{
+			get
+			{
+				return this._IOUOverdueDay;
+			}
+			set
+			{
+				if ((this._IOUOverdueDay != value))
+				{
+					this._IOUOverdueDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OverIOUAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal OverIOUAmt
+		{
+			get
+			{
+				return this._OverIOUAmt;
+			}
+			set
+			{
+				if ((this._OverIOUAmt != value))
+				{
+					this._OverIOUAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsChipBNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsChipBNotify
+		{
+			get
+			{
+				return this._IsChipBNotify;
+			}
+			set
+			{
+				if ((this._IsChipBNotify != value))
+				{
+					this._IsChipBNotify = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReturnIOUNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsReturnIOUNotify
+		{
+			get
+			{
+				return this._IsReturnIOUNotify;
+			}
+			set
+			{
+				if ((this._IsReturnIOUNotify != value))
+				{
+					this._IsReturnIOUNotify = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsCashInRolling", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsCashInRolling
+		{
+			get
+			{
+				return this._IsCashInRolling;
+			}
+			set
+			{
+				if ((this._IsCashInRolling != value))
+				{
+					this._IsCashInRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsBeforeMarkerNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsBeforeMarkerNotify
+		{
+			get
+			{
+				return this._IsBeforeMarkerNotify;
+			}
+			set
+			{
+				if ((this._IsBeforeMarkerNotify != value))
+				{
+					this._IsBeforeMarkerNotify = value;
 				}
 			}
 		}

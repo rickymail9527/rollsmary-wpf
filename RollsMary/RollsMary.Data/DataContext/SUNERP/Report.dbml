@@ -192,6 +192,24 @@
       <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptAgentProfileLog" Method="GetRptAgentProfileLog">
+    <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pLogGroup" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptAgentProfileLogResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LogGroup" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="LogType" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="DownAgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="RecOldDesc" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="RecNewDesc" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdPlatform" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="Operator" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptPokerAgentRollInfo" Method="GetRptPokerAgentRollInfo">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />

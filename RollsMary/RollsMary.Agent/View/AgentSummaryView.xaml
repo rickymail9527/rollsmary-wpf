@@ -2750,20 +2750,20 @@
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.txtCallBeforeIOU}"
-                                    Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <TextBlock
                                     Margin="30,0,0,0"
                                     VerticalAlignment="Center"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.txtApproveWithdrawa}"
-                                    Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <TextBlock
                                     Margin="30,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.txtApproveRolling}"
-                                    Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <b:ListViewEx
@@ -5080,7 +5080,7 @@
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.txtCallBeforeIOU}"
-                                    Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -5122,13 +5122,13 @@
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.txtApproveWithdrawa}"
-                                    Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <TextBlock
                                     Margin="30,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.txtApproveRolling}"
-                                    Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
 
                             <dxg:GridControl

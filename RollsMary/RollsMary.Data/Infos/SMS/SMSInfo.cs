@@ -470,6 +470,8 @@ namespace RollsMary.Data.Infos.SMS {
 
                         string _SpecialEnquiryTel = "";
 
+                        GetAgentProfileCheckInSMSSetResult _smsSet = new GetAgentProfileCheckInSMSSetResult();
+
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
                             case SMSTemplateType.SMS_TELB_RESENDPW:
@@ -2191,6 +2193,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH.ToString()) {
                                 _SMSRollingCash = _dc.GetSMSRollingCash(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSRollingCashModel>()).FirstOrDefault();
                                 _agent = _dc.GetAgent_ByKey(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
+                                //2019-06-19 個人化設定-接收現金開工信息 
+                                _smsSet = _dc.GetAgentProfileCheckInSMSSet(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _AgentIOUOutStanding = _dc.GetAgentIOUOutstandingHKD(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
                                 _SMSLineBPlayList = _dc.GetSMSLineBPlay(_SMSRollingCash.wAgentcodeIn, _SMSRollingCash.wBPlayRefNo).ToList();
@@ -3814,6 +3819,14 @@ namespace RollsMary.Data.Infos.SMS {
                                                 (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))*/) {
                                                 smsSend = false;
                                             }
+                                        }
+                                    }
+
+
+                                    //2019-06-19 個人化設定,是否接收現金開工信息 
+                                    if (smsSend && pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH) {
+                                        if (_smsSet.wLvlAgentCodeIn == _agent.wAgentCodeIn && _smsSet.wIsReceiveCashCheckInSMS == "N") {
+                                            smsSend = false;
                                         }
                                     }
                                     #endregion check send sms

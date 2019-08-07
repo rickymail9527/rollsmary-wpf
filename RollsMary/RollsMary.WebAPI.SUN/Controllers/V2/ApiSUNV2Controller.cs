@@ -25,257 +25,343 @@ namespace RollsMary.WebAPI.SUN.Controllers.V2 {
             return "V2";
         }
 
+        #region "18.1"
         /// <summary>
-        /// 1
+        ///18.1 Get Agent Chip Tran  存款結賒
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfile")]
+        [ActionName("getAgentChipTranList")]
         [HttpPost]
-        public JsonResult<GetAgentProfileRp> GetAgentProfile([FromBody] GetAgentProfileRt pRt) {
+        public JsonResult<GetAgentChipTranListRp> GetAgentChipTranList([FromBody] GetAgentChipTranListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfile(pRt);
-
+            var _rp = _dao.GetAgentChipTranList(pRt);
             return Json(_rp);
         }
 
         /// <summary>
-        /// 2. Set Agent Profile 個人化設定(貸款到期前通知)
+        ///18.1.1 Get Agent Chip Tran Dtl 存款結賒Details
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("setAgentProfile")]
+        [ActionName("getAgentChipTranDtl")]
         [HttpPost]
-        public JsonResult<SetAgentProfileRp> SetAgentProfile([FromBody] SetAgentProfileRt pRt) {
+        public JsonResult<GetAgentChipTranDtlRp> GetAgentChipTranDtl([FromBody] GetAgentProfileChipTranDtlRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetAgentProfile(pRt);
+            var _rp = _dao.GetAgentChipTranDtl(pRt);
+            return Json(_rp);
+        }
+
+        #endregion "end 18.1"
+
+        #region "18.2"
+        /// <summary>
+        /// 18.2.1 Get Agent Profile OverdueMarkerSet 下線過期出碼通知
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [ActionName("getAgentProfileOverdueMarkerSet")]
+        [HttpPost]
+        public JsonResult<GetAgentProfileOverdueMarkerSetRp> GetAgentProfileOverdueMarkerSet([FromBody] GetAgentProfileOverdueMarkerSetRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetAgentProfileOverdueMarkerSet(pRt);
 
             return Json(_rp);
         }
 
+        #endregion "18.2"
 
+        #region "18.3"
         /// <summary>
-        /// 3. Get Agent Profile DefaultSet 下線預設條件
+        ///18.3.1 Get Agent Profile Condition Set  下線戶口條件設定
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfileDefaultSet")]
+        [ActionName("getAgentProfileConditionSet")]
         [HttpPost]
-        public JsonResult<GetAgentProfileDefaultSetRp> GetAgentProfileDefaultSet([FromBody] GetAgentProfileDefaultSetRt pRt) {
+        public JsonResult<GetAgentProfileConditionSetRp> GetAgentProfileConditionSet([FromBody] GetAgentProfileConditionSetRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileDefaultSet(pRt);
-
+            var _rp = _dao.GetAgentProfileConditionSet(pRt);
             return Json(_rp);
         }
 
+        #endregion "end 18.3"
+
+        #region  "18.4"
+
         /// <summary>
-        /// 4. Set Agent Profile DefaultSet 下線預設條件
+        /// 18.4.1 Get Agent Profile CommSet List   佣金設定
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("setAgentProfileDefaultSet")]
+        [ActionName("getAgentProfileCommSetList")]
         [HttpPost]
-        public JsonResult<SetAgentProfileDefaultSetRp> SetAgentProfileDefaultSet([FromBody] SetAgentProfileDefaultSetRt pRt) {
+        public JsonResult<GetAgentProfileCommSetListRp> GetAgentProfileCommSetList([FromBody] GetAgentProfileCommSetListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetAgentProfileDefaultSet(pRt);
-
-            return Json(_rp);
-        }
-
-        /// <summary>
-        ///5. Get Agent Profile Set List 下線戶口設定列表
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        [ActionName("getAgentProfileSetList")]
-        [HttpPost]
-        public JsonResult<GetAgentProfileSetListRp> GetAgentProfileSetList([FromBody] GetAgentProfileSetListRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileSetList(pRt);
-
-            return Json(_rp);
-        }
-
-
-        /// <summary>
-        /// 6. Get Agent Profile Set 下線戶口設定
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        [ActionName("getAgentProfileSet")]
-        [HttpPost]
-        public JsonResult<GetAgentProfileSetRp> GetAgentProfileSet([FromBody] GetAgentProfileSetRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileSet(pRt);
+            var _rp = _dao.GetAgentProfileCommSetList(pRt);
 
             return Json(_rp);
         }
 
 
+
         /// <summary>
-        /// 7. Set Agent Profile Set   下線戶口設定
+        /// 18.4.2 Get Agent Profile CommSet Location List    佣金設定-地区
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("setAgentProfileSet")]
+        [ActionName("getAgentProfileCommSetLocationList")]
         [HttpPost]
-        public JsonResult<SetAgentProfileSetRp> SetAgentProfileSet([FromBody] SetAgentProfileSetRt pRt) {
+        public JsonResult<GetAgentProfileCommSetLocationListRp> GetAgentProfileCommSetLocationList([FromBody] GetAgentProfileCommSetLocationListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetAgentProfileSet(pRt);
+            var _rp = _dao.GetAgentProfileCommSetLocationList(pRt);
 
             return Json(_rp);
         }
 
 
+
+
         /// <summary>
-        /// 8. Get Agent Profile Overdue Approval 下線過期貸款批示
+        /// 18.4.3 Get Agent Profile CommSet Comp List   佣金設定-公司(按地區列表該地區所有公司)
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfileOverdueApproval")]
+        [ActionName("getAgentProfileCommSetCompList")]
         [HttpPost]
-        public JsonResult<GetAgentProfileOverdueApprovalRp> GetAgentProfileOverdueApproval([FromBody]GetAgentProfileOverdueApprovalRt pRt) {
+        public JsonResult<GetAgentProfileCommSetCompListRp> GetAgentProfileCommSetCompList([FromBody] GetAgentProfileCommSetCompListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileOverdueApproval(pRt);
+            var _rp = _dao.GetAgentProfileCommSetCompList(pRt);
 
             return Json(_rp);
         }
 
 
+
+
         /// <summary>
-        ///  9. Set Agent Profile Overdue Approval 下線過期借款批示
+        /// 18.4.4  Get Agent Profile CommSet CurrCode List   佣金設定-按貨幣
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("setAgentProfileOverdueApproval")]
+        [ActionName("getAgentProfileCommSetCurrCodeList")]
         [HttpPost]
-        public JsonResult<SetAgentProfileOverdueApprovalRp> SetAgentProfileOverdueApproval([FromBody] SetAgentProfileOverdueApprovalRt pRt) {
+        public JsonResult<GetAgentProfileCommSetCurrCodeListRp> GetAgentProfileCommSetCurrCodeList([FromBody] GetAgentProfileCommSetCurrCodeListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetAgentProfileOverdueApproval(pRt);
+            var _rp = _dao.GetAgentProfileCommSetCurrCodeList(pRt);
 
             return Json(_rp);
         }
 
 
+        #endregion "18.4"
+
+        #region  "18.5"
+
         /// <summary>
-        /// 10. Get Agent Profile Cust Credit List 獨立客人批額列表
+        /// 18.5.1 Get Agent Profile BPlayRatio List  B仔佔成
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfileCustCreditList")]
+        [ActionName("getAgentProfileBPlayRatioList")]
         [HttpPost]
-        public JsonResult<GetAgentProfileCustCreditListRp> GetAgentProfileCustCreditList([FromBody] GetAgentProfileCustCreditListRt pRt) {
+        public JsonResult<GetAgentProfileBPlayRatioListRp> GetAgentProfileBPlayRatioList([FromBody] GetAgentProfileBPlayRatioListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileCustCreditList(pRt);
+            var _rp = _dao.GetAgentProfileBPlayRatioList(pRt);
 
             return Json(_rp);
         }
 
 
+
         /// <summary>
-        /// 11. Get Agent Profile Cust Credit  獨立客人批額
+        /// 18.5.2 Get Agent Profile BPlayRatio  Comp List  B仔佔成-地區（澳門） 
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfileCustCredit")]
+        [ActionName("getAgentProfileBPlayRatioCompList")]
         [HttpPost]
-        public JsonResult<GetAgentProfileCustCreditRp> GetAgentProfileCustCredit([FromBody] GetAgentProfileCustCreditRt pRt) {
+        public JsonResult<GetAgentProfileBPlayRatioCompListRp> GetAgentProfileBPlayRatioCompList([FromBody] GetAgentProfileBPlayRatioCompListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileCustCredit(pRt);
+            var _rp = _dao.GetAgentProfileBPlayRatioCompList(pRt);
 
             return Json(_rp);
         }
 
 
+        #endregion "END 18.5"
+
+        #region "18.6"
         /// <summary>
-        /// 12. Get Agent Profile Cust List  取得客人名單
+        /// 18.6.1 Get Agent Profile ConditionSet List  下線獨立戶口設置 
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfileCustList")]
+        [ActionName("getAgentProfileConditionSetList")]
         [HttpPost]
-        public JsonResult<GetAgentProfileCustListRp> GetAgentProfileCustList([FromBody] GetAgentProfileCustListRt pRt) {
+        public JsonResult<GetAgentProfileConditionSetListRp> GetAgentProfileConditionSetList([FromBody] GetAgentProfileConditionSetListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileCustList(pRt);
-
-            return Json(_rp);
-        }
-
-
-        /// <summary>
-        /// 13. Set Agent Profile Cust Credit  獨立客人批額
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        [ActionName("setAgentProfileCustCredit")]
-        [HttpPost]
-        public JsonResult<SetAgentProfileCustCreditRp> SetAgentProfileCustCredit([FromBody] SetAgentProfileCustCreditRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetAgentProfileCustCredit(pRt);
+            var _rp = _dao.GetAgentProfileConditionSetList(pRt);
 
             return Json(_rp);
         }
 
 
         /// <summary>
-        /// 14. Get Agent Profile Call Period 接收電話時段
+        /// 18.6.2 Get Agent Profile SelfConditionSet    下線獨立戶口設置 （本戶口設定）
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfileCallPeriod")]
+        [ActionName("getAgentProfileSelfConditionSet")]
         [HttpPost]
-        public JsonResult<GetAgentProfileCallPeriodRp> GetAgentProfileCallPeriod([FromBody] GetAgentProfileCallPeriodRt pRt) {
+        public JsonResult<GetAgentProfileSelfConditionSetRp> GetAgentProfileSelfConditionSet([FromBody] GetAgentProfileSelfConditionSetRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileCallPeriod(pRt);
+            var _rp = _dao.GetAgentProfileSelfConditionSet(pRt);
 
             return Json(_rp);
         }
 
 
         /// <summary>
-        /// 15. Set Agent Profile Call Period 接收電話時段
+        /// 18.6.3 Get Agent Profile DownConditionSet    下線獨立戶口設置 （下線戶口設定）
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("setAgentProfileCallPeriod")]
+        [ActionName("getAgentProfileDownConditionSet")]
         [HttpPost]
-        public JsonResult<SetAgentProfileCallPeriodRp> SetAgentProfileCallPeriod([FromBody] SetAgentProfileCallPeriodRt pRt) {
+        public JsonResult<GetAgentProfileDownConditionSetRp> GetAgentProfileDownConditionSet([FromBody] GetAgentProfileDownConditionSetRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.SetAgentProfileCallPeriod(pRt);
+            var _rp = _dao.GetAgentProfileDownConditionSet(pRt);
 
             return Json(_rp);
         }
 
 
         /// <summary>
-        /// 16. Get Auth Agent Tel List  授權人電話號碼
+        /// 18.6.4 Get Agent Profile CreditSet  List   下線獨立戶口設置 （批額設定）
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfileTelList")]
+        [ActionName("getAgentProfileCreditSetList")]
         [HttpPost]
-        public JsonResult<GetAgentProfileTelListRp> GetAgentProfileTelList([FromBody] GetAgentProfileTelListRt pRt) {
+        public JsonResult<GetAgentProfileCreditSetListRp> GetAgentProfileCreditSetList([FromBody] GetAgentProfileCreditSetListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileTelList(pRt);
+            var _rp = _dao.GetAgentProfileCreditSetList(pRt);
 
             return Json(_rp);
         }
-
 
         /// <summary>
-        ///17. Get Agent Profile Location List  地區列表
+        /// 18.6.5 Check For SetAgentProfileCreditSet   (Check 批額設定）
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        [ActionName("getAgentProfileLocationList")]
+        /// 
+        [ActionName("checkForSetAgentProfileCreditSet")]
         [HttpPost]
-        public JsonResult<GetAgentProfileLocationListRp> GetAgentProfileLocationList([FromBody] GetAgentProfileLocationListRt pRt) {
+        public JsonResult<CheckForSetAgentProfileCreditSetRp> CheckForSetAgentProfileCreditSet([FromBody] CheckForSetAgentProfileCreditSetRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetAgentProfileLocationList(pRt);
-
+            var _rp = _dao.CheckForSetAgentProfileCreditSet(pRt);
             return Json(_rp);
         }
 
+        #endregion "END 18.6"
+
+        #region "18.7"
+        /// <summary>
+        ///18.7.1 Get Agent Profile Hold Chip Tran 凍結下線存款
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+
+        [ActionName("getAgentProfileHoldChipTranList")]
+        [HttpPost]
+        public JsonResult<GetAgentProfileHoldChipTranListRp> GetAgentProfileHoldChipTranList([FromBody] GetAgentProfileHoldChipTranListRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetAgentProfileHoldChipTranList(pRt);
+            return Json(_rp);
+        }
+
+
+        #endregion "end 18.7"
+
+        #region "18.8"
+        /// <summary>
+        ///18.8  取得APP Setting(股東是否可在APP進行修改)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [ActionName("getAgentProfileSetting")]
+        [HttpPost]
+        public JsonResult<GetAgentProfileSettingRp> GetAgentProfileSetting(GetAgentProfileSettingRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            GetAgentProfileSettingRp _rp = _dao.GetAgentProfileSetting(pRt);
+            return Json(_rp);
+
+        }
+
+        #endregion "18.8"
+
+        #region "18.9"
+        /// <summary>
+        ///18.9 Get CurrList ByCompNo 取得地區公司
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [ActionName("getCurrListByCompNo")]
+        [HttpPost]
+        public JsonResult<GetCurrListByCompNoRp> GetCurrListByCompNo(GetCurrListByCompNoRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            GetCurrListByCompNoRp _rp = _dao.GetCurrListByCompNo(pRt);
+            return Json(_rp);
+
+        }
+
+        #endregion "18.9"
+
+        #region "18.10"
+        /// <summary>
+        ///18.10 Get All CurrList  取得所有地區公司貨幣
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [ActionName("getAllCurrList")]
+        [HttpPost]
+        public JsonResult<GetAllCurrListRp> GetAllCurrList(GetAllCurrListRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            GetAllCurrListRp _rp = _dao.GetAllCurrList(pRt);
+            return Json(_rp);
+
+        }
+
+        #endregion "18.10"
+
+        #region "18.11"
+        /// <summary>
+        ///18.11 Get AgentList By UpLvlAgentCodeIn 取得下線戶口List
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [ActionName("getAgentListByUpLvlAgentCodeIn")]
+        [HttpPost]
+        public JsonResult<GetAgentListByUpLvlAgentCodeInRp> GetAgentListByUpLvlAgentCodeIn(GetAgentListByUpLvlAgentCodeInRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            GetAgentListByUpLvlAgentCodeInRp _rp = _dao.GetAgentListByUpLvlAgentCodeIn(pRt);
+            return Json(_rp);
+
+        }
+
+        #endregion "18.11"
+
+        #region "18.12"
+        [ActionName("checkForSetAgentProfileDownConditionSet")]
+        [HttpPost]
+        public JsonResult<CheckForSetAgentProfileDownConditionSetRp> CheckForSetAgentProfileDownConditionSet([FromBody] CheckForSetAgentProfileDownConditionSetRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.CheckForSetAgentProfileDownConditionSet(pRt);
+            return Json(_rp);
+        }
+        #endregion
 
     }
 }

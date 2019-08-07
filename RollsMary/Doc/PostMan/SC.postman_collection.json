@@ -164,7 +164,7 @@
 			"name": "1.1 SetRequestID",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUNTRIP\",\n \"sys_function\":\"SYNC_EXPENSE\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"00002\", \n \"SunTrip_SyncExpense_Data\":[\n  {\n \"acsRowId\": 0,\n\"dataSource\": \"SUNTRIP\",\n\"compNo\": 10,\n\"agentCodeIn\": \"123456789\",\n\"customerName\": \"Chen Siu Siu\",\n\"debitDate\": \"2018-03-01\",\n\"expenseDatetime\": \"2018-03-01 12:34:56\",\n\"type\": \"HELICOPTER\",\n\"unit\": 2,\n\"unitPrice\": 1000,\n\"voucherNo\": \"135748\",\n\"referenceNo\": \"suntripOrderNo eg. 10000000123\",\n\"debitAmount\": 2000,\n\"expenseAmount\": 2000,\n\"remark\": \"[確認] 2018-03-01 直昇機票由澳門港澳碼頭 > 香港上環碼頭 2張, 客人 : 陳小小, 陳小明\",\n\t\"expCategory\": \"TRAVEL\"\n  }\n  ]  \n}",
+					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUNTRIP\",\n \"sys_function\":\"SYNC_EXPENSE\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"00002\", \n \"SunTrip_SyncExpense_Data\":[\n  {\n \"acsRowId\": 0,\n\"dataSource\": \"SUNTRIP\",\n\"compNo\": 10,\n\"agentCodeIn\": \"123456789\",\n\"customerName\": \"Chen Siu Siu\",\n\"debitDate\": \"2018-03-01\",\n\"expenseDatetime\": \"2018-03-01 12:34:56\",\n\"type\": \"HELICOPTER\",\n\"unit\": 2,\n\"unitPrice\": 1000,\n\"voucherNo\": \"135748\",\n\"referenceNo\": \"suntripOrderNo eg. 100000000123\",\n\"debitAmount\": 2000,\n\"expenseAmount\": 2000,\n\"remark\": \"[確認] 2018-03-01 直昇機票由澳門港澳碼頭 > 香港上環碼頭 2張, 客人 : 陳小小, 陳小明\",\n\t\"expCategory\": \"TRAVEL\"\n  }\n  ]  \n}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -173,13 +173,388 @@
 						"RollsMary.WebAPI.SC",
 						"apiSC",
 						"V1",
-						""
+						"SetRequestID"
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUNTRIP\",\n \"sys_function\":\"SYNC_EXPENSE\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"00002\", \n \"SunTrip_SyncExpense_Data\":[\n  {\n \"acsRowId\": 0,\n\"dataSource\": \"SUNTRIP\",\n\"compNo\": 10,\n\"agentCodeIn\": \"123456789\",\n\"customerName\": \"Chen Siu Siu\",\n\"debitDate\": \"2018-03-01\",\n\"expenseDatetime\": \"2018-03-01 12:34:56\",\n\"type\": \"HELICOPTER\",\n\"unit\": 2,\n\"unitPrice\": 1000,\n\"voucherNo\": \"135748\",\n\"referenceNo\": \"suntripOrderNo eg. 10000000123\",\n\"debitAmount\": 2000,\n\"expenseAmount\": 2000,\n\"remark\": \"[確認] 2018-03-01 直昇機票由澳門港澳碼頭 > 香港上環碼頭 2張, 客人 : 陳小小, 陳小明\",\n\t\"expCategory\": \"TRAVEL\"\n  }\n  ]  \n}\n",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUNTRIP\",\n \"sys_function\":\"SYNC_EXPENSE\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"00002\", \n \"SunTrip_SyncExpense_Data\":[\n  {\n \"acsRowId\": 0,\n\"dataSource\": \"SUNTRIP\",\n\"compNo\": 10,\n\"agentCodeIn\": \"123456789\",\n\"customerName\": \"Chen Siu Siu\",\n\"debitDate\": \"2018-03-01\",\n\"expenseDatetime\": \"2018-03-01 12:34:56\",\n\"type\": \"HELICOPTER\",\n\"unit\": 2,\n\"unitPrice\": 1000,\n\"voucherNo\": \"135748\",\n\"referenceNo\": \"suntripOrderNo eg. 100000000123\",\n\"debitAmount\": 2000,\n\"expenseAmount\": 2000,\n\"remark\": \"[確認] 2018-03-01 直昇機票由澳門港澳碼頭 > 香港上環碼頭 2張, 客人 : 陳小小, 陳小明\",\n\t\"expCategory\": \"TRAVEL\"\n  }\n  ]  \n}\n",
 							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e2 SetRequestID for Set AgentProfileOverdueMarkerSet",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_OVERDUE_MARKER_SET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0003\", \n \"AgentProfile_OverdueMarkerSet_Data\":[\n  {\n \"AgentCodeIn\": \"1000010180\",\n\"IsOverdueMarkerNotify\": \"Y\",\n\"IOUOverdueDay\": 12,\n\"OverIOUAmout\": 123,\n\"IsChipBNotify\": \"Y\",\n\"IsReturnIOUNotify\": \"Y\",\n\"IsCashInRolling\": \"Y\"\n  }\n  ]  \n}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_OVERDUE_MARKER_SET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0003\", \n \"AgentProfile_OverdueMarkerSet_Data\":[\n  {\n \"AgentCodeIn\": \"1000010180\",\n\"IsOverdueMarkerNotify\": \"Y\",\n\"IOUOverdueDay\": 12,\n\"OverIOUAmout\": 123,\n\"IsChipBNotify\": \"Y\",\n\"IsReturnIOUNotify\": \"Y\",\n\"IsCashInRolling\": \"Y\"\n  }\n  ]  \n}",
+					        "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e3 SetRequestID for Set AgentProfileConditionSet",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_CONDITION_SET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0004\", \n \"AgentProfile_ConditionSet_Data\":[\n  {\n \"AgentCodeIn\": \"1000012222\",\n\"MarkerReturnDay\": 20,\n\"IsMappingAssistantContact\": \"Y\",\n\"IsReceiveCashCheckInSMS\": \"Y\",\n\"IsReceivePromoSMS\": \"Y\"\n  }\n  ]  \n}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_CONDITION_SET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0004\", \n \"AgentProfile_ConditionSet_Data\":[\n  {\n \"AgentCodeIn\": \"1000012222\",\n\"MarkerReturnDay\": 20,\n\"IsMappingAssistantContact\": \"Y\",\n\"IsReceiveCashCheckInSMS\": \"Y\",\n\"IsReceivePromoSMS\": \"Y\"\n  }\n  ]  \n}",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e4a SetRequestID for Set AgentProfileCommSet",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_COMMSET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0005\", \n \"AgentProfile_CommSet_Data\":[\n  {\n \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"CommList\":[\n  {\n \"RollTypeGroup\": \"CAPTITAL\",\n\"UseAdvanced\": \"N\",\n\"CommRateNextMonth\":200 \n  },{\n \"RollTypeGroup\": \"CASH\",\n\"UseAdvanced\": \"N\",\n\"CommRateNextMonth\":200 \n  },{\n \"RollTypeGroup\": \"CHIP\",\n\"UseAdvanced\": \"Y\",\n\"CommRateNextMonth\":200 \n  } \n  ]\n  }\n  ]  \n}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_COMMSET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0005\", \n \"AgentProfile_CommSet_Data\":[\n  {\n \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"CommList\":[\n  {\n \"RollTypeGroup\": \"CAPTITAL\",\n\"UseAdvanced\": \"N\",\n\"CommRateNextMonth\":200 \n  },{\n \"RollTypeGroup\": \"CASH\",\n\"UseAdvanced\": \"N\",\n\"CommRateNextMonth\":200 \n  },{\n \"RollTypeGroup\": \"CHIP\",\n\"UseAdvanced\": \"Y\",\n\"CommRateNextMonth\":200 \n  } \n  ]\n  }\n  ]  \n}",
+				        	"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e4b SetRequestID for Set AgentProfileCommSetLocation",
+			"request": {
+				"url": {
+				"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_COMMSET_LOCATION\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0006\", \n \"AgentProfile_CommSetLocation_Data\":[\n  {\n \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"RollTypeGroup\": \"CAPTITAL\",\n\"UseAdvanced\": \"Y\",\n\"CommList\":[\n  {\n \"LocationGrp\": \"mac\",\n\"UseAdvancedLoc\": \"Y\",\n\"CommRateNextMonth\":200,\n\"HavePoint\": \"Y\" \n  },{\n \"LocationGrp\": \"php\",\n\"UseAdvancedLoc\": \"Y\",\n\"CommRateNextMonth\":200,\n\"HavePoint\": \"Y\" \n  },{\n \"LocationGrp\": \"sih\",\n\"UseAdvancedLoc\": \"Y\",\n\"CommRateNextMonth\":200,\n\"HavePoint\": \"N\"\n  } \n  ]\n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_COMMSET_LOCATION\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0006\", \n \"AgentProfile_CommSetLocation_Data\":[\n  {\n \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"RollTypeGroup\": \"CAPTITAL\",\n\"UseAdvanced\": \"Y\",\n\"CommList\":[\n  {\n \"LocationGrp\": \"mac\",\n\"UseAdvancedLoc\": \"Y\",\n\"CommRateNextMonth\":200,\n\"HavePoint\": \"Y\" \n  },{\n \"LocationGrp\": \"php\",\n\"UseAdvancedLoc\": \"Y\",\n\"CommRateNextMonth\":200,\n\"HavePoint\": \"Y\" \n  },{\n \"LocationGrp\": \"sih\",\n\"UseAdvancedLoc\": \"Y\",\n\"CommRateNextMonth\":200,\n\"HavePoint\": \"N\"\n  } \n  ]\n  }\n  ]  \n}",
+                            "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e4c SetRequestID for Set AgentProfileCommSetComp",
+			"request": {
+				"url": {
+			    "raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_COMMSET_COMP\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0008\",\n \"AgentProfile_CommSetComp_Data\":[\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"RollTypeGroup\": \"CAPTITAL\",\n\"UseAdvanced\": \"Y\",\n\"LocationGrp\": \"mac\",\n\"CommList\":[\n  {\n \"CompNo\": 10,\n\"CageCodeIn\": \"1000000001\",\n\"UseAdvancedComp\":\"Y\",\n \"CommRateNextMonth\": 200,\n\"HavePoint\": \"Y\" \n  },{\n \"CompNo\": 23,\n\"CageCodeIn\": \"2300000001\",\n\"UseAdvancedComp\":\"Y\",\n \"CommRateNextMonth\": 200,\n\"HavePoint\": \"Y\" \n  },{\n \"CompNo\": 34,\n\"CageCodeIn\": \"3400000001\",\n\"UseAdvancedComp\":\"Y\",\n \"CommRateNextMonth\": 200,\n\"HavePoint\": \"Y\" \n  } \n  ]\n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_COMMSET_COMP\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0008\",\n \"AgentProfile_CommSetComp_Data\":[\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"RollTypeGroup\": \"CAPTITAL\",\n\"UseAdvanced\": \"Y\",\n\"LocationGrp\": \"mac\",\n\"CommList\":[\n  {\n \"CompNo\": 10,\n\"CageCodeIn\": \"1000000001\",\n\"UseAdvancedComp\":\"Y\",\n \"CommRateNextMonth\": 200,\n\"HavePoint\": \"Y\" \n  },{\n \"CompNo\": 23,\n\"CageCodeIn\": \"2300000001\",\n\"UseAdvancedComp\":\"Y\",\n \"CommRateNextMonth\": 200,\n\"HavePoint\": \"Y\" \n  },{\n \"CompNo\": 34,\n\"CageCodeIn\": \"3400000001\",\n\"UseAdvancedComp\":\"Y\",\n \"CommRateNextMonth\": 200,\n\"HavePoint\": \"Y\" \n  } \n  ]\n  }\n  ]  \n}",
+                            "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e4d SetRequestID for Set AgentProfileCommSetCurrCode",
+			"request": {
+				"url": {
+			    "raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_COMMSET_CURRCODE\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0009\",\n \"AgentProfile_CommSetCurrCode_Data\":[\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"RollTypeGroup\": \"CAPTITAL\",\n\"UseAdvanced\": \"Y\",\n\"CompNo\": 10,\n\"CageCodeIn\": \"1000000001\",\n\"CommList\":[\n  {\n\"CurrCode\": \"HKD\",\n\"UseAdvancedCurrCode\":\"Y\",\n \"CommRateNextMonth\": 200,\n\"HavePoint\": \"Y\" \n  } \n  ]\n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_COMMSET_CURRCODE\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0009\",\n \"AgentProfile_CommSetCurrCode_Data\":[\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"RollTypeGroup\": \"CAPTITAL\",\n\"UseAdvanced\": \"Y\",\n\"CompNo\": 10,\n\"CageCodeIn\": \"1000000001\",\n\"CommList\":[\n  {\n\"CurrCode\": \"HKD\",\n\"UseAdvancedCurrCode\":\"Y\",\n \"CommRateNextMonth\": 200,\n\"HavePoint\": \"Y\" \n  } \n  ]\n  }\n  ]  \n}",
+                            "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e5a SetRequestID for Set AgentProfileBPlayRatio",
+			"request": {
+				"url": {
+			    "raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_BPLAYRATIO\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0011\",\n \"AgentProfile_BPlayRatio_Data\":[\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"UseAdvanced\": \"Y\",\n\"CommList\":[\n  {\n\"LocationGrp\": \"mac\",\n\"UseAdvancedLoc\":\"Y\",\n\"CanBPlayMaxRatio\": \"Y\" \n  },{\n\"LocationGrp\": \"php\",\n\"UseAdvancedLoc\":\"Y\",\n\"CanBPlayMaxRatio\": \"Y\" \n  },{\n\"LocationGrp\": \"sih\",\n\"UseAdvancedLoc\":\"Y\",\n\"CanBPlayMaxRatio\": \"N\" \n  } \n  ]\n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_BPLAYRATIO\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0011\",\n \"AgentProfile_BPlayRatio_Data\":[\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"UseAdvanced\": \"Y\",\n\"CommList\":[\n  {\n\"LocationGrp\": \"mac\",\n\"UseAdvancedLoc\":\"Y\",\n\"CanBPlayMaxRatio\": \"Y\" \n  },{\n\"LocationGrp\": \"php\",\n\"UseAdvancedLoc\":\"Y\",\n\"CanBPlayMaxRatio\": \"Y\" \n  },{\n\"LocationGrp\": \"sih\",\n\"UseAdvancedLoc\":\"Y\",\n\"CanBPlayMaxRatio\": \"N\" \n  } \n  ]\n  }\n  ]  \n}",
+                            "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e5b SetRequestID for Set SetAgentProfileBPlayRatioComp",
+			"request": {
+				"url": {
+	            "raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_BPLAYRATIO_COMP\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0012\",\n \"AgentProfile_BPlayRatioComp_Data\":[\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"LocationGrp\": \"mac\",\n\"UseAdvanced\": \"Y\",\n\"CommList\":[\n  {\n\"CompNo\": 10,\n\"CageCodeIn\":\"1000000001\",\n\"UseAdvancedComp\":\"Y\",\n\"CanBPlayMaxRatio\": \"Y\" \n  },{\n\"CompNo\": 23,\n\"CageCodeIn\":\"2300000001\",\n\"UseAdvancedComp\":\"Y\",\n\"CanBPlayMaxRatio\": \"Y\" \n  } \n  ]\n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_BPLAYRATIO_COMP\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0012\",\n \"AgentProfile_BPlayRatioComp_Data\":[\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"ProfileTranType\": \"I\",\n\"LocationGrp\": \"mac\",\n\"UseAdvanced\": \"Y\",\n\"CommList\":[\n  {\n\"CompNo\": 10,\n\"CageCodeIn\":\"1000000001\",\n\"UseAdvancedComp\":\"Y\",\n\"CanBPlayMaxRatio\": \"Y\" \n  },{\n\"CompNo\": 23,\n\"CageCodeIn\":\"2300000001\",\n\"UseAdvancedComp\":\"Y\",\n\"CanBPlayMaxRatio\": \"Y\" \n  } \n  ]\n  }\n  ]  \n}",
+                            "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e6a SetRequestID for Set SetAgentProfileSelfConditionSet",
+			"request": {
+				"url": {
+	            "raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_SELF_CONDITIONSET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0013\",\n \"AgentProfile_SelfConditionSet_Data\": [\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"IsDefaultSetting\": \"Y\",\n\"IsBeforeMarkerNotify\": \"Y\" ,\n\"IsMappingAssistantContact\": \"Y\" ,\n\"IsChipIOrCashNotify\": \"Y\" ,\n\"IsReceiveCashCheckInSMS\": \"Y\"  ,\n\"IsReceivePromoSMS\": \"Y\" \n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_SELF_CONDITIONSET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0013\",\n \"AgentProfile_SelfConditionSet_Data\": [\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"IsDefaultSetting\": \"Y\",\n\"IsBeforeMarkerNotify\": \"Y\" ,\n\"IsMappingAssistantContact\": \"Y\" ,\n\"IsChipIOrCashNotify\": \"Y\" ,\n\"IsReceiveCashCheckInSMS\": \"Y\"  ,\n\"IsReceivePromoSMS\": \"Y\" \n  }\n  ]  \n}",
+                            "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e6b SetRequestID for Set SetAgentProfileDownConditionSet",
+			"request": {
+				"url": {
+	            "raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_DOWN_CONDITIONSET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0014\",\n \"AgentProfile_DownConditionSet_Data\": [\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"IsDefaultSetting\": \"Y\",\n\"IsBeforeMarkerNotify\": \"Y\",\n\"CreditAmout\": 400 ,\n\"CreditAmoutTemp\": 500 ,\n\"CreditStatus\": \"O\" ,\n\"IsHoldCredit\": \"Y\" ,\n\"MarkerReturnDay\": 12 ,\n\"IsMappingAssistantContact\": \"Y\" ,\n\"IsChipIOrCashNotify\": \"Y\",\n\"IsReceiveCashCheckInSMS\": \"Y\",\n\"IsReceivePromoSMS\": \"Y\"\n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_DOWN_CONDITIONSET\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0014\",\n \"AgentProfile_DownConditionSet_Data\": [\n  {\n  \"AgentCodeIn\": \"1000010180\",\n\"IsDefaultSetting\": \"Y\",\n\"IsBeforeMarkerNotify\": \"Y\",\n\"CreditAmout\": 400 ,\n\"CreditAmoutTemp\": 500 ,\n\"CreditStatus\": \"O\" ,\n\"IsHoldCredit\": \"Y\" ,\n\"MarkerReturnDay\": 12 ,\n\"IsMappingAssistantContact\": \"Y\" ,\n\"IsChipIOrCashNotify\": \"Y\",\n\"IsReceiveCashCheckInSMS\": \"Y\",\n\"IsReceivePromoSMS\": \"Y\"\n  }\n  ]  \n}",
+                            "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e7a SetRequestID for Set AgentProfileHoldChipTran",
+			"request": {
+				"url": {
+	            "raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_HOLD_CHIP_TRAN\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0015\",\n \"AgentProfile_HoldChipTran_Data\":[\n {\n  \"AgentCodeIn\": \"1000010180\",\n\"CrtTimeStamp\": \"2019-06-21\",\n\"RequestRefNo\": \"23456\",\n\"HoldType\": \"NORETURNM\",\n\"HoldStatus\": \"O\",\n\"ExpiryType\": \"ONETIME\",\n\"ExpiryDate\": \"2019-12-31\",\n\"CurrCode\": \"HKD\",\n\"ConfirmBy\":1,\n\"ConfirmCompNo\": 10,\n\"HoldChipAmt\": 20\n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_HOLD_CHIP_TRAN\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0015\",\n \"AgentProfile_HoldChipTran_Data\":[\n {\n  \"AgentCodeIn\": \"1000010180\",\n\"CrtTimeStamp\": \"2019-06-21\",\n\"RequestRefNo\": \"23456\",\n\"HoldType\": \"NORETURNM\",\n\"HoldStatus\": \"O\",\n\"ExpiryType\": \"ONETIME\",\n\"ExpiryDate\": \"2019-12-31\",\n\"CurrCode\": \"HKD\",\n\"ConfirmBy\":1,\n\"ConfirmCompNo\": 10,\n\"HoldChipAmt\": 20\n  }\n  ]  \n}",
+                            "equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1e7b SetRequestID for Set AgentProfileCancelHoldChipTran",
+			"request": {
+				"url": {
+	            "raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_CANCEL_HOLD_CHIP_TRAN\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0015\",\n \"AgentProfile_CancelHoldChipTran_Data\":[\n  {\n  \"RowID\": 200001\n  }\n  ]  \n}",
+                "host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SC",
+						"apiSC",
+						"V1",
+						"SetRequestID"
+					],
+					"query": [
+						{
+							"key": "pData",
+							"value": "{\n \"license_key\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\n \"sys_source\":\"SUN\",\n \"sys_function\":\"SET_AGENTPROFILE_CANCEL_HOLD_CHIP_TRAN\",\n \"agentcodein\":\"1000048718\",\n \"agentcodein_auth\":\"1000048720\",\n  \"dial_code\":\"852\",\n \"tel\":\"66663300\",\n \"guid\":\"0015\",\n \"AgentProfile_CancelHoldChipTran_Data\":[\n  {\n  \"RowID\": 200001\n  }\n  ]  \n}",
+                            "equals": true,
 							"description": ""
 						}
 					],
@@ -730,7 +1105,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{ \r\n   \"operation\": \"INSERT\",\r\n\t\"acsRowId\": 0,\r\n\t\"dataSource\": \"SUNTRIP\",\r\n\t\"compNo\": 10,\r\n\t\"agentCodeIn\": \"123456789\",\r\n\t\"customerName\": \"Chen Siu Siu\",\r\n\t\"debitDate\": \"2018-03-01\",\r\n\t\"expenseDatetime\": \"2018-03-01 12:34:56\",\r\n\t\"type\": \"HELICOPTER\",\r\n\t\"unit\": 2,\r\n\t\"unitPrice\": 1000,\r\n\t\"voucherNo\": \"02314689\",\r\n\t\"referenceNo\": \"suntripOrderNo eg. 10000000123\",\r\n\t\"debitAmount\": 2000,\r\n\t\"expenseAmount\": 2000,\r\n\t\"remark\": \"[確認] 2018-03-01 直昇機票由澳門港澳碼頭 > 香港上環碼頭 2張, 客人 : 陳小小, 陳小明\",\r\n\t\"expCategory\": \"TRAVEL\" ,\r\n\t\"refundAcsRowId\": 0\r\n\r\n    \r\n}"
+					"raw": "{ \r\n   \"operation\": \"INSERT\",\r\n\t\"acsRowId\": 0,\r\n\t\"dataSource\": \"SUNTRIP\",\r\n\t\"compNo\": 10,\r\n\t\"agentCodeIn\": \"123456789\",\r\n\t\"customerName\": \"Chen Siu Siu\",\r\n\t\"debitDate\": \"2018-03-01\",\r\n\t\"expenseDatetime\": \"2018-03-01 12:34:56\",\r\n\t\"type\": \"HELICOPTER\",\r\n\t\"unit\": 2,\r\n\t\"unitPrice\": 1000,\r\n\t\"voucherNo\": \"02314689\",\r\n\t\"referenceNo\": \"suntripOrderNo eg. 100000000123\",\r\n\t\"debitAmount\": 2000,\r\n\t\"expenseAmount\": 2000,\r\n\t\"remark\": \"[確認] 2018-03-01 直昇機票由澳門港澳碼頭 > 香港上環碼頭 2張, 客人 : 陳小小, 陳小明\",\r\n\t\"expCategory\": \"TRAVEL\" ,\r\n\t\"refundAcsRowId\": 0\r\n\r\n    \r\n}"
 				},
 				"description": ""
 			},

@@ -11,6 +11,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel.Popup {
@@ -72,6 +73,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
 
             UcCustomerVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+            LoadAgentProfileConditionSet(ParamIn.bAgentCodeIn);
 
             base.Preload();
         }
@@ -112,7 +114,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 return false;
             }
 
-
+            // OP#30229 20190626 離場存單/取現 電話通知 符合條件時 保存需彈出提示框
+            if (IsChipIOrCashNotify) {
+                if (MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                    return false;
+                }
+            }
 
             return base.Before_SaveCommand();
         }
@@ -300,6 +307,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
+        private bool __IsChipIOrCashNotify = false;
+        public bool IsChipIOrCashNotify {
+            get { return __IsChipIOrCashNotify; }
+            set {
+                Set(() => IsChipIOrCashNotify, ref __IsChipIOrCashNotify, value);
+            }
+        }
+
 
         private DataList<GetRollingCenterSourceHistory_RollingCardResult> _GetRollingCenterSourceHistory_RollingCardLst;
 
@@ -476,8 +491,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                             decimal _RollingAmt = pTCM.TransferCentreResult.Sum(s => s.wRolling) ?? 0;
                             if (_RollingAmt < 0) {
                                 SendSMSRollingAsync(_rp_Confirm.wGUID, _RollingAmt);
-                            }                           
-                                
+                            }
+
 
                             if (IsPrint) {
                                 if (pTCM.TransferCentreResult != null && pTCM.TransferCentreResult.Count > 0) {
@@ -707,6 +722,23 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     }
                 }
             }
+        }
+
+        private async void LoadAgentProfileConditionSet(string agentCodeIn) {
+            IsChipIOrCashNotify = false;
+            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
+                return;
+            }
+
+            var _rp = await _repository.GetAgentProfileConditionSetByAgentCodeIn(new GetAgentProfileConditionSetByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
+            if (_rp.msg == "OK") {
+                if (_rp.wLst.Count() > 0) {
+                    IsChipIOrCashNotify = _rp.wLst[0].IsChipIOrCashNotify == "Y" ? true : false;
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
         }
         #endregion
 

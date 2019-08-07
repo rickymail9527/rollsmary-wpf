@@ -135,11 +135,23 @@ namespace RollsMary.Rolling.ViewModel {
                     UcNationVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
                     wIsSkipNation = 'N';
                 }
+                //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 增加紅色文字提示
+                LoadAgentProfileConditionSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
             }
 
 
 
 
+        }
+
+        private bool __IsBeforeMarkerNotify = false;
+        public bool IsBeforeMarkerNotify {
+            get {
+                return __IsBeforeMarkerNotify;
+            }
+            set {
+                Set(() => IsBeforeMarkerNotify, ref __IsBeforeMarkerNotify, value);
+            }
         }
 
         private bool __VisIsViewMode = false;
@@ -1943,10 +1955,16 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-
             if (!Save_Checking()) {
                 return false;
             }
+            //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 保存彈出提示框  
+            if (IsBeforeMarkerNotify) {
+                if (MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                    return false;
+                }
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -3813,6 +3831,23 @@ namespace RollsMary.Rolling.ViewModel {
                     }
                 }
             }
+        }
+
+        private async void LoadAgentProfileConditionSet(string agentCodeIn) {
+            IsBeforeMarkerNotify = false;
+            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
+                return;
+            }
+
+            var _rp = await _repository.GetAgentProfileConditionSetByAgentCodeIn(new GetAgentProfileConditionSetByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
+            if (_rp.msg == "OK") {
+                if (_rp.wLst.Count() > 0) {
+                    IsBeforeMarkerNotify = _rp.wLst[0].IsBeforeMarkerNotify == "Y" ? true : false;
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
         }
 
         #endregion
