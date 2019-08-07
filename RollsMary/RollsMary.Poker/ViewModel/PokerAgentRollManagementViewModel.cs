@@ -215,6 +215,16 @@ namespace RollsMary.Poker.ViewModel {
         private async void LoadData() {
             IsBusy = true;
             try {
+                char _RecStatus = ' ';
+                if (_spvm.UcList1VM.SelectedValue == "O") {
+                    _RecStatus = Convert.ToChar("A");
+                } else if (_spvm.UcList1VM.SelectedValue == "C") {
+                    _RecStatus = Convert.ToChar("T");
+                } else {
+                    _RecStatus = ' ';
+                }
+
+
                 GetPokerAgentRollManagementLstRt _rt = new GetPokerAgentRollManagementLstRt() {
                     pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn,
                     pCompNo = _spvm.UcCompanyVM.wCompNo,
@@ -222,7 +232,7 @@ namespace RollsMary.Poker.ViewModel {
                     pRefTranNo = _spvm.wText2,
                     pStartDate = _spvm.UcDateTimePeriodVM.wFmDate,
                     pEndDate = _spvm.UcDateTimePeriodVM.wToDate,
-                    pStatus = _spvm.UcList1VM.SelectedValue == "" ? ' ' : Convert.ToChar(_spvm.UcList1VM.SelectedValue),
+                    pStatus = _RecStatus,
                     pCurrCode = _spvm.UcCompanyVM.wCurrCode,
                     pPageNum = UcPagerVM.PageNum,
                     pPageSize = UcPagerVM.PageSize
