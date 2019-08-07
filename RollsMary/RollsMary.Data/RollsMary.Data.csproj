@@ -612,6 +612,7 @@
     <Compile Include="Extend\Place\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentCheckinActivitiesResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerLevelResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerReserveLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentCapitalLstResult.cs" />
@@ -2025,6 +2026,7 @@
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerLevelRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollManagementLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetAgentByCodeRt.cs" />

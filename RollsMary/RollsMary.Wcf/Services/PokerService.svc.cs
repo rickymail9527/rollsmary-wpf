@@ -776,5 +776,21 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetPokerLevelRp GetPokerLevel(GetPokerLevelRt pRt) {
+            GetPokerLevelRp _rp = new GetPokerLevelRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.GetPokerLevel(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

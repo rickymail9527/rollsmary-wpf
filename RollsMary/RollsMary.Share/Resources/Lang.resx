@@ -32129,4 +32129,37 @@
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
+  <data name="txtGameType_Poker" xml:space="preserve">
+    <value>遊戲類</value>
+  </data>
+  <data name="txtPokerLevelRank" xml:space="preserve">
+    <value>排名</value>
+  </data>
+  <data name="txtPokerLevelChanged" xml:space="preserve">
+    <value>上週</value>
+  </data>
+  <data name="txtPokerLevel" xml:space="preserve">
+    <value>等級</value>
+  </data>
+  <data name="txtPokerLevelExp" xml:space="preserve">
+    <value>經驗</value>
+  </data>
+  <data name="txtPokerAvgBetUnit" xml:space="preserve">
+    <value>平均下注(底)</value>
+  </data>
+  <data name="txtPokerAvgEngagedTime" xml:space="preserve">
+    <value>平均遊戲時間(小時)</value>
+  </data>
+  <data name="txtTotalPokerGame" xml:space="preserve">
+    <value>遊戲</value>
+  </data>
+  <data name="txtTotalPokerCompetition" xml:space="preserve">
+    <value>比賽</value>
+  </data>
+  <data name="txtTotalPokerWin" xml:space="preserve">
+    <value>贏出</value>
+  </data>
+  <data name="typePOKERLEVEL_Core" xml:space="preserve">
+    <value>Poker 排行榜</value>
+  </data>
 </root>

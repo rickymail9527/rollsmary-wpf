@@ -655,5 +655,17 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetPokerLevelRp> GetPokerLevelAsync(GetPokerLevelRt pRt) {
+            GetPokerLevelRp _rtn = new GetPokerLevelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerLevelAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

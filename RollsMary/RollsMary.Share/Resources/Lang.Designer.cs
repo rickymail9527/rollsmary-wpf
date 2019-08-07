@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -33693,6 +33693,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 遊戲類.
+        /// </summary>
+        public static string txtGameType_Poker {
+            get {
+                return ResourceManager.GetString("txtGameType_Poker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 百家樂.
         /// </summary>
         public static string txtGameType1 {
@@ -46971,6 +46980,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 平均下注(底).
+        /// </summary>
+        public static string txtPokerAvgBetUnit {
+            get {
+                return ResourceManager.GetString("txtPokerAvgBetUnit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 平均遊戲時間(小時).
+        /// </summary>
+        public static string txtPokerAvgEngagedTime {
+            get {
+                return ResourceManager.GetString("txtPokerAvgEngagedTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本金(萬).
         /// </summary>
         public static string txtPokerBalance {
@@ -47273,6 +47300,42 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerLeaveAnctionType {
             get {
                 return ResourceManager.GetString("txtPokerLeaveAnctionType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 等級.
+        /// </summary>
+        public static string txtPokerLevel {
+            get {
+                return ResourceManager.GetString("txtPokerLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上週.
+        /// </summary>
+        public static string txtPokerLevelChanged {
+            get {
+                return ResourceManager.GetString("txtPokerLevelChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 經驗.
+        /// </summary>
+        public static string txtPokerLevelExp {
+            get {
+                return ResourceManager.GetString("txtPokerLevelExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 排名.
+        /// </summary>
+        public static string txtPokerLevelRank {
+            get {
+                return ResourceManager.GetString("txtPokerLevelRank", resourceCulture);
             }
         }
         
@@ -61069,6 +61132,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 比賽.
+        /// </summary>
+        public static string txtTotalPokerCompetition {
+            get {
+                return ResourceManager.GetString("txtTotalPokerCompetition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 總出碼額(萬).
         /// </summary>
         public static string txtTotalPokerFundInAmt10k {
@@ -61083,6 +61155,24 @@ namespace RollsMary.Share.Resources {
         public static string txtTotalPokerFundOutAmt10k {
             get {
                 return ResourceManager.GetString("txtTotalPokerFundOutAmt10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 遊戲.
+        /// </summary>
+        public static string txtTotalPokerGame {
+            get {
+                return ResourceManager.GetString("txtTotalPokerGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 贏出.
+        /// </summary>
+        public static string txtTotalPokerWin {
+            get {
+                return ResourceManager.GetString("txtTotalPokerWin", resourceCulture);
             }
         }
         
@@ -73091,6 +73181,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOKERLASTESTWINLOSS_Core {
             get {
                 return ResourceManager.GetString("typePOKERLASTESTWINLOSS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 排行榜.
+        /// </summary>
+        public static string typePOKERLEVEL_Core {
+            get {
+                return ResourceManager.GetString("typePOKERLEVEL_Core", resourceCulture);
             }
         }
         
