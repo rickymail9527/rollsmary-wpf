@@ -1970,7 +1970,7 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
             //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 保存彈出提示框  
-            if (IsBeforeMarkerNotify) {
+            if (IsBeforeMarkerNotify ||  IsCashInRolling) {
                 if (MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                     return false;
                 }
