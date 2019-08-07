@@ -29,7 +29,7 @@ namespace CRM.Data.Infos.Master.Tests {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM_DOC");
 
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Master", "CRM");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Master");
 
             if (__info == null)
                 __info = new MasterInfo();

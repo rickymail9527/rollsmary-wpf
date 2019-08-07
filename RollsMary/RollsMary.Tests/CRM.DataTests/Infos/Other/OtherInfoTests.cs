@@ -27,7 +27,7 @@ namespace CRM.Data.Infos.Other.Tests {
         public void Setup() {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Other", "CRM");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Other");
 
             if (__info == null)
                 __info = new OtherInfo();

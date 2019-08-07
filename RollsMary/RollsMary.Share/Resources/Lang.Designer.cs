@@ -14470,7 +14470,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 每日轉賬上限為100萬.
+        ///   Looks up a localized string similar to 每日轉賬上限為500萬.
         /// </summary>
         public static string msgSunAppTransferLimitError {
             get {

@@ -248,6 +248,7 @@
             this.txtJapanese = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.line55 = new DataDynamics.ActiveReports.Line();
+            this.picture2 = new DataDynamics.ActiveReports.Picture();
             this.ptIOSLogo = new DataDynamics.ActiveReports.Picture();
             this.ptAndroid = new DataDynamics.ActiveReports.Picture();
             this.ptQRIOS = new DataDynamics.ActiveReports.Picture();
@@ -255,7 +256,6 @@
             this.txtAppMsg = new DataDynamics.ActiveReports.Label();
             this.picture3 = new DataDynamics.ActiveReports.Picture();
             this.picture4 = new DataDynamics.ActiveReports.Picture();
-            this.picture2 = new DataDynamics.ActiveReports.Picture();
             ((System.ComponentModel.ISupportInitialize)(this.textBox23)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalPaidCommHKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox16)).BeginInit();
@@ -391,6 +391,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbThailand)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptIOSLogo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptAndroid)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).BeginInit();
@@ -398,7 +399,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -3139,6 +3139,17 @@
             this.line55.Y1 = 0F;
             this.line55.Y2 = 0F;
             // 
+            // picture2
+            // 
+            this.picture2.Height = 1.1F;
+            this.picture2.HyperLink = null;
+            this.picture2.ImageData = ((System.IO.Stream)(resources.GetObject("picture2.ImageData")));
+            this.picture2.Left = 0F;
+            this.picture2.Name = "picture2";
+            this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture2.Top = 0.27F;
+            this.picture2.Width = 3F;
+            // 
             // ptIOSLogo
             // 
             this.ptIOSLogo.Height = 0.6F;
@@ -3214,17 +3225,6 @@
             this.picture4.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
             this.picture4.Top = 0.27F;
             this.picture4.Width = 3F;
-            // 
-            // picture2
-            // 
-            this.picture2.Height = 1.1F;
-            this.picture2.HyperLink = null;
-            this.picture2.ImageData = ((System.IO.Stream)(resources.GetObject("picture2.ImageData")));
-            this.picture2.Left = 0F;
-            this.picture2.Name = "picture2";
-            this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture2.Top = 0.27F;
-            this.picture2.Width = 3F;
             // 
             // AtRptSalaryStatement_Summary
             // 
@@ -3381,6 +3381,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbThailand)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptIOSLogo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptAndroid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).EndInit();
@@ -3388,7 +3389,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
 		}
