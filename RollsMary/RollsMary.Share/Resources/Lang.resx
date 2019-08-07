@@ -32012,7 +32012,7 @@
   <data name="txtPokerIOUCommRate" xml:space="preserve">
     <value>IOU佣金率(%)</value>
   </data>
-  <data name="txtPokerIOUCommRate" xml:space="preserve">
+  <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
   <data name="txtPokerLevelRank" xml:space="preserve">
@@ -32044,5 +32044,11 @@
   </data>
   <data name="typePOKERLEVEL_Core" xml:space="preserve">
     <value>Poker 排行榜</value>
+  </data>
+  <data name="txtPokerIOUComm" xml:space="preserve">
+    <value>IOU佣金(萬)</value>
+  </data>
+  <data name="txtPokerCashComm" xml:space="preserve">
+    <value>現金佣金(萬)</value>
   </data>
 </root>

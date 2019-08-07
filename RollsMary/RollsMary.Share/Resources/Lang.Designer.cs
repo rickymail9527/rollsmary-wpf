@@ -46890,6 +46890,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金佣金(萬).
+        /// </summary>
+        public static string txtPokerCashComm {
+            get {
+                return ResourceManager.GetString("txtPokerCashComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 現金佣金率(%).
+        /// </summary>
+        public static string txtPokerCashCommRate {
+            get {
+                return ResourceManager.GetString("txtPokerCashCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to POKER開場.
         /// </summary>
         public static string txtPokerCheckIn {
@@ -47142,7 +47160,16 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 現金佣金率(%).
+        ///   Looks up a localized string similar to IOU佣金(萬).
+        /// </summary>
+        public static string txtPokerIOUComm {
+            get {
+                return ResourceManager.GetString("txtPokerIOUComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IOU佣金率(%).
         /// </summary>
         public static string txtPokerIOUCommRate {
             get {
