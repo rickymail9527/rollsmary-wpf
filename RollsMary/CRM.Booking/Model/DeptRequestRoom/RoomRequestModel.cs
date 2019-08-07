@@ -116,6 +116,13 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isCalling, value); }
         }
 
+        // 模擬
+        private bool __isTestMode = true;
+        public bool IsTestMode {
+            get { return __isTestMode; }
+            set { this.SetValue(ref __isTestMode, value); }
+        }
+
         private long __rowId;
         public long RowId {
             get { return __rowId; }
@@ -140,6 +147,14 @@ namespace CRM.Booking.Model {
                     this.SetRoomResponse(nameof(RequestNo), value);
                 }
             }
+        }
+
+        // 特別事件類型（優先/節日/一般）
+        private string __eventType;
+        [JsonIgnore]
+        public string EventType {
+            get { return __eventType; }
+            set { this.SetValue(ref __eventType, value); }
         }
 
         // 特別事件
@@ -656,6 +671,14 @@ namespace CRM.Booking.Model {
         public int CompletedRoomQty {
             get { return __completedRoomQty; }
             set { this.SetValue(ref __completedRoomQty, value); }
+        }
+
+        // 同一戶口處理中的大單總數
+        private int __agentReqRoomQty;
+        [JsonIgnore]
+        public int AgentReqRoomQty {
+            get { return __agentReqRoomQty; }
+            set { this.SetValue(ref __agentReqRoomQty, value); }
         }
 
         // 創建人

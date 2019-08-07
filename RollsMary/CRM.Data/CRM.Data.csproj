@@ -359,6 +359,7 @@
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptReqRoomLogRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
+    <Compile Include="RequestModels\Booking\SetDeptRequsetRoomTestModeRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SUNTrip_GetHotelChangeRt.cs" />
     <Compile Include="RequestModels\IM\EditMessageRt.cs" />

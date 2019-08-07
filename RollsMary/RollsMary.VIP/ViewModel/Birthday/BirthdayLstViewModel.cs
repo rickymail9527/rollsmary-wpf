@@ -148,11 +148,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                         if (!string.IsNullOrWhiteSpace(this.__region?.Key))
                             _filterStr += $" {Lang.txtRegionTitle}：{this.__region.Title}";
 
-                        _calendar.Inorge = true;
-                        _birthdayRange.Inorge = true;
+                        _calendar.Ignore = true;
+                        _birthdayRange.Ignore = true;
                         _filterStr += "  " + this.FilterVM.FilterString;
-                        _calendar.Inorge = false;
-                        _birthdayRange.Inorge = false;
+                        _calendar.Ignore = false;
+                        _birthdayRange.Ignore = false;
 
                         this.FilterStr = _filterStr;
                     }
