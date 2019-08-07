@@ -434,6 +434,7 @@
     <Content Include="ExcelTemplate\RptTelebetTipsSCMv3.xlsx" />
     <Content Include="ExcelTemplate\RptPokerAgentAndUpLvlAgentCommAmt.xlsx" />
     <Content Include="ExcelTemplate\RptPitContact.xlsx" />
+    <Content Include="ExcelTemplate\RptPitFollower.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
