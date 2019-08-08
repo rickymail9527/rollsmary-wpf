@@ -29,6 +29,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
                 pShowSubLevel = __valCollect["pShowSubLevel"];
                 pYearMth = __valCollect["pYearMth"].ToString();
+                pYearMth = "201510";
                 if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
 
 
@@ -45,12 +46,12 @@ namespace RollsMary.Data.Infos.Report {
                 decimal __UpLvlIOUCommRatetal = 0;
                 decimal __UpLvlCashCommAmttal = 0;
                 decimal __UpLvCashCommRatetal = 0;
-
                 decimal __UpLvlIOUCommAmttalAll = 0;
                 decimal __UpLvlCashCommAmttalAll = 0;
                 decimal __UpLvlCommAmttalAll = 0;
                 decimal __AgentCommAmttalAll = 0;
-                //
+                string __RecStatus = string.Empty;
+
                 CellStyle _styleA = new CellStyle {
                     Font = new ExcelFont {
                         Weight = ExcelFont.BoldWeight
@@ -66,6 +67,10 @@ namespace RollsMary.Data.Infos.Report {
                     VerticalAlignment = VerticalAlignmentStyle.Center,
                 };
                 _styleB.FillPattern.SetSolid(Color.FromArgb(244, 204, 204));
+
+                Color _ColorBlue = Color.FromArgb(0, 0, 255);
+                Color _ColorRed = Color.FromArgb(255, 0, 0);
+                Color _ColorGreen = Color.FromArgb(0, 255, 0);
 
 
 
@@ -150,6 +155,17 @@ namespace RollsMary.Data.Infos.Report {
                         //  _ws.Cells["G" + _startRow].Value = (GetRptPokerSettleCommLstByAgentCodeIn.IOUCommRate ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
                         //  _ws.Cells["H" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.TotalIOUCommAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
                         _ws.Cells["I" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
+                        if (GetRptPokerSettleCommLstByAgentCodeIn.RecStatus == ' ') {
+                            __RecStatus = "N/A";
+                            _ws.Cells["O" + _startRow].Style.Font.Color = _ColorGreen;
+                        } else if (GetRptPokerSettleCommLstByAgentCodeIn.RecStatus == 'O') {
+                            __RecStatus = Lang.SettleSetNotConfirm;
+                            _ws.Cells["O" + _startRow].Style.Font.Color = _ColorRed;
+                        } else if (GetRptPokerSettleCommLstByAgentCodeIn.RecStatus == 'C') {
+                            __RecStatus = Lang.txtShowConfirmed;
+                            _ws.Cells["O" + _startRow].Style.Font.Color = _ColorBlue;
+                        } else { }
+                        _ws.Cells["O" + _startRow].Value = __RecStatus;
                         //  _ws.Cells["J" + _startRow].Value = (GetRptPokerSettleCommLstByAgentCodeIn.CashCommRate ?? 0).ToString(ConstantString.STR_AMT_FORMAT);
                         //  _ws.Cells["K" + _startRow].Value = (((GetRptPokerSettleCommLstByAgentCodeIn.TotalCashCommAmt ?? 0) / 10000)).ToString(ConstantString.STR_AMT_FORMAT);
 
