@@ -824,7 +824,7 @@
                             <!-- 3 -->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}"
                                             DisplayMemberBinding="{Binding wPlayTypeCode,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll}}"/>
-
+                            <!-- 4 -->
                             <GridViewColumn Header="{x:Static lang:Lang.wEnableAppsSetting}"
                                             DisplayMemberBinding="{Binding wEnableAppsSetting,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:DoubleIdentityOptLst.Options}}" />
 
