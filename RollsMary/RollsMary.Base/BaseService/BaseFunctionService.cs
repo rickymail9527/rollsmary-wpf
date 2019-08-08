@@ -430,6 +430,9 @@ namespace RollsMary.Base.ViewModel {
                         case "kor01":
                             tableName = "Marker_korea";
                             break;
+                        case "mac01": //OP#32518, M單 背景樣本更改, 所有澳門場館(永利集團除外)在Rollsmary系統中的MARKER 單樣本統一與銀河集團相同
+                            tableName = "Marker_Cage";
+                            break;
                         default:
                             tableName = "Marker";
                             break;
@@ -445,6 +448,18 @@ namespace RollsMary.Base.ViewModel {
                     string[] __MarkerCagePrintList = { "1000000001", "2100000001", "2900000001" };//暫時只有星際、銀河1、銀河2需要
                     if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_PRINT_MARKER_CAGE", "") == "Y" && tableName == "Marker" && __MarkerCagePrintList.Contains(printObject.wCageCodeIn)) {
                         tableName = "Marker_Cage";
+                    }
+
+                    //OP#32518, M單 背景樣本更改, 永利集團在Rollsmary系統中的MARKER 單樣本要求和其它澳門場館不同
+                    List<string> __WynnGroupCompList = new List<string> {
+                        "1800000001",
+                        "2200000001",
+                        "6000000001",
+                        "6100000001",
+                        "7000000001"
+                    };
+                    if (__WynnGroupCompList.Contains(printObject.wCageCodeIn)) {
+                        tableName = "Marker_Wynn";
                     }
 
                     //tableName = printObject.wAmount == 0 ? "Marker_Return" : tableName;
@@ -496,7 +511,7 @@ namespace RollsMary.Base.ViewModel {
                         tableName = "SpecialMarker";
                     }
 
-                    if ((_u4.wResult.wCompLocationGrp == "aust01" || _u4.wResult.wCompLocationGrp == "aust02") && _u4.wResult.wCompLocationGrp.Equals("R"))
+                    if ((_u4.wResult.wCompLocationGrp == "aust01" || _u4.wResult.wCompLocationGrp == "aust02") && _u4.wResult.wTranType.Contains("R"))
                         tableName = "Return_Aust";
 
                     printObj = new PrintMessageBase() {
@@ -674,7 +689,7 @@ namespace RollsMary.Base.ViewModel {
                     } else {
                         _CashChip += _tempObjData.wCashChip;
                     }
-                    
+
 
                     if (i == rowIdList.Count() - 1) {
                         _printObjData.wGrpTotAmt_Cash = _p.wResult.wGrpTotAmt_Cash;
@@ -693,7 +708,7 @@ namespace RollsMary.Base.ViewModel {
                     _printObjData.wTxtWithdraw = "";
                 }
                 _printObjData.wCashChip = Math.Abs(_CashChip);
-                
+
                 printObj = new PrintMessageBase() {
                     RowID = -1,
                     wCompGroupID = LoginInfo.wCompGroupID,
@@ -793,7 +808,7 @@ namespace RollsMary.Base.ViewModel {
                     var _groupList =
                         (from t in
                         list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1)
-                         group t by new { t.wAgentCodeIn,  t.wCurrCode }
+                         group t by new { t.wAgentCodeIn, t.wCurrCode }
                         into grp
                          select new {
                              grp.Key.wAgentCodeIn,
@@ -838,7 +853,7 @@ namespace RollsMary.Base.ViewModel {
             } finally {
                 if (pClose) {
                     Run_CloseCommand(true);
-                }                
+                }
             }
 
         }
@@ -926,8 +941,7 @@ namespace RollsMary.Base.ViewModel {
             return await _repository.GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
         }
 
-        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return await _repository.GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
         }
 
@@ -935,8 +949,7 @@ namespace RollsMary.Base.ViewModel {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V2(_pRt);
         }
 
-        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V3(_pRt);
         }
 
@@ -944,8 +957,7 @@ namespace RollsMary.Base.ViewModel {
             return _repository.GetAgentSummaryCredit_Dtl_V2(_pRt);
         }
 
-        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return _repository.GetAgentSummaryCredit_Dtl_V3(_pRt);
         }
 

@@ -1779,6 +1779,9 @@
   <ItemGroup>
     <Resource Include="Resources\Images\lock_icon.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Wynn.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

@@ -72,6 +72,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Cage.png")));
                 Width = 680;
                 Height = 394;
+            } else if (Msg.wTableName == "Marker_Wynn") {//OP#32518, M單 背景樣本更改
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Wynn.jpg")));
+                Width = 680;
+                Height = 394;
             }
 
             //2019-07-17 SCM獨立版本時去掉Logo
