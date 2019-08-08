@@ -32162,4 +32162,7 @@
   <data name="typePOKERLEVEL_Core" xml:space="preserve">
     <value>Poker 排行榜</value>
   </data>
+  <data name="txtAgentGeneralLabel" xml:space="preserve">
+    <value>一般設定</value>
+  </data>
 </root>
