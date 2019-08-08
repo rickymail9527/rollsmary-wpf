@@ -37,22 +37,27 @@
       <Column Name="EndDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetPitContactReport" Method="GetPitContactReport">
+  <Function Name="spq.GetRptPitContact" Method="GetRptPitContact">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetPitContactReportResult">
-      <Column Name="PitContactRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    <ElementType Name="GetRptPitContactResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="Step" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CheckInDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CheckOutDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="ContactCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CustName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CapitalDisplay" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="ContactCodeDisplay" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="ContactDetail" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="CreateBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="LabelName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
