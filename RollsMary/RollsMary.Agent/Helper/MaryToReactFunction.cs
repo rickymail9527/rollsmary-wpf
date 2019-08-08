@@ -22,6 +22,10 @@ namespace RollsMary.Agent.Helper {
             __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, Lang.global_msgFail + "," + errmsg);
         }
 
+        public void showFailMessage(string errmsg) {
+            __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, Lang.global_msgFail + "," + errmsg);
+        }
+
         //public void PassObjectToMary(object test) {
         //    var t = test;
 

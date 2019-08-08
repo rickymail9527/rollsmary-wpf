@@ -135,7 +135,7 @@ namespace RollsMary.Queue {
             string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS", "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS",
             "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
             "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS","SCMV3_TELEBET_EXCHANGE","SCMV3_TELB_AGENT_DAILY_SUM_SMS","SCMV3_EASYBET_AGENT_DAILY_SMS","SCMV3_TELB_DATA_MONITORING_SMS","SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS",
-            "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS"};
+            "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS"};
 
             //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
             //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
@@ -1569,6 +1569,26 @@ namespace RollsMary.Queue {
                             if (pMsg == "OK")
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
                             //    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+                    case "AGENTPROFILECREDITSET_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+
+                            string _pCreditStatus = string.Empty;
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pRowID")) {
+                                    pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pCreditStatus")) {
+                                    _pCreditStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+                            ProcessAgentProfileCreditSetSMS(pRowID, _pCreditStatus);
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));

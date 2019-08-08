@@ -16,6 +16,9 @@ namespace RollsMary.Data.RequestModels.BPlay {
         public int CompNo { get; set; }
 
         [DataMember]
+        public string CageCodeIn { get; set; }
+
+        [DataMember]
         public string CapitalType { get; set; }
 
         [DataMember]

@@ -1210,10 +1210,6 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRemittanceLabel")]
         GetRemittanceLabelRp GetRemittanceLabel(Data.RequestModels.GetByAgentCodeIn pRt);
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileAppsSetting")]
-        GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -1248,5 +1244,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAccountTypeLabel")]
         GetAgentAccountTypeLabelRp GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummaryProfileNotifyByAgentCodeIn")]
+        GetAgentSummaryProfileNotifyByAgentCodeInRp GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt);
     }
 }

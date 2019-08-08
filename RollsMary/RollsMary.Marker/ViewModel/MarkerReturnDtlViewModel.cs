@@ -48,6 +48,8 @@ namespace RollsMary.Marker.ViewModel {
                 if (ParamIn.bData != null) {
                     var pData = ParamIn.bData.CastWithPropertyNames<GetIOUTran_ByRowIDResult>();
                     LoadData(pData.RowID);
+                    //2019-06-24 OP#30229 獲取個人化設定提示
+                    LoadAgentOverdueMarkerSummaryByAgentCodeIn(pData.wAgentCodeIn);
                 }
             }
         }
@@ -132,6 +134,17 @@ namespace RollsMary.Marker.ViewModel {
             }
             set { }
         }
+
+        private bool __IsReturnIOUNotify = false;
+        public bool IsReturnIOUNotify {
+            get {
+                return __IsReturnIOUNotify;
+            }
+            set {
+                Set(() => IsReturnIOUNotify, ref __IsReturnIOUNotify, value);
+            }
+        }
+
         #endregion
 
         #region ICommand
@@ -307,14 +320,40 @@ namespace RollsMary.Marker.ViewModel {
             RaisePropertyChanged("wRefNo");
         }
 
+
+        private async void LoadAgentOverdueMarkerSummaryByAgentCodeIn(string pAgentCodeIn) {
+            IsReturnIOUNotify = false;
+            if (string.IsNullOrWhiteSpace(pAgentCodeIn)) {
+                return;
+            }
+            var _rp = await _repository.GetAgentOverdueMarkerSummaryByAgentCodeIn(new GetAgentOverdueMarkerSummaryByAgentCodeInRt { pAgentCodeIn = pAgentCodeIn });
+            if (_rp.msg == "OK") {
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    if (_rp.wLst[0].IsReturnIOUNotify == "Y") {
+                        IsReturnIOUNotify = true;
+                    }
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
+        }
+
         private bool Validation() {
-            return DoValidation(new Dictionary<string, bool>() {
+            var _bRe = DoValidation(new Dictionary<string, bool>() {
                 {string.Format(Lang.global_msgErrFieldCannotBeZero,Lang.wSumAmount), UcAmountVM.wAmount == 0 && wPenaltyRtnAmount == 0 },
                 { Lang.global_msgInfoReturnTypeIsRequired,string.IsNullOrEmpty(IOUTranData.wReturnType) && UcAmountVM.wAmount != 0 },
                 {Lang.global_msgErrBorrowerRequired, string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName)},
                 {Lang.global_msgErrOverSettleAmount, UcAmountVM.wAmount > __MaxPendingAmount},
                 {Lang.global_msgErrOverSettlePenaltyAmount, wPenaltyRtnAmount > __MaxPenaltyAmount}
             });
+
+            //2019-06-24 OP#30229 提示已電話通知上線
+            if (_bRe && IsReturnIOUNotify) {
+                return MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
+            }
+
+            return _bRe;
             /*
             if (UcAmountVM.wAmount == 0 && IOUTranData.wPenaltyRtnAmount == 0) {
                 //AcsUtils.SetHelpMsg(MessageType.Error, Lang.msgErrCannotBeZero);
@@ -706,7 +745,7 @@ namespace RollsMary.Marker.ViewModel {
                         });
 
                         wPenaltyRtnAmount = item.wTTLPenalty;
-                        UcAmountVM.wAmount = ParamIn.bType == ViewModelCode.POKERCENTREDTL ? 0: item.wTTLPendingAmount;   //OP#25936,Poker 退碼,wAmount 默認0
+                        UcAmountVM.wAmount = ParamIn.bType == ViewModelCode.POKERCENTREDTL ? 0 : item.wTTLPendingAmount;   //OP#25936,Poker 退碼,wAmount 默認0
 
 
                         __MaxPendingAmount = item.wTTLPendingAmount;

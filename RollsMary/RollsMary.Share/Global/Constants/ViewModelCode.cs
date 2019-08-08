@@ -358,6 +358,7 @@
         public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
         public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
         public const string CREDITCONTROLV3FOLLOWERMANAGEMENT = "CREDITCONTROLV3FOLLOWERMANAGEMENT";
+        public const string AGENTPROFILE_CREDITCONTROL = "AGENTPROFILE_CREDITCONTROL";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -458,6 +459,8 @@
 
         public const string CHIPTRAN_B_LST_DICJ = "CHIPTRAN_B_LST_DICJ";
         public const string CHIPTRAN_I_LST_DICJ = "CHIPTRAN_I_LST_DICJ";
+
+        public const string AGENTPROFILEHOLDCHIPTRANLST = "AGENTPROFILEHOLDCHIPTRANLST";
 
         //MARKER
         public const string CREDITLST = "CREDITLST";
@@ -1254,6 +1257,7 @@
         public const string POKERSETTLEITEMSETDTL = "POKERSETTLEITEMSETDTL";
         public const string POKERLSTV2 = "POKERLSTV2";
         public const string POKERAGENTROLLMANAGEMENT = "POKERAGENTROLLMANAGEMENT";
+        public const string POKERLEVEL = "POKERLEVEL";
 
 
         // KPI

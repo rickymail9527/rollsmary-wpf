@@ -2437,7 +2437,20 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(e.Message);
             }
         }
-
+        // 2019-07-12 OP#31598 Add 報表: 股東下線設定->操作日誌報表 
+        public List<DataContext.SUNERP.ReportContext.GetRptAgentProfileLogResult> GetRptAgentProfileLog(string pAgentCodeIn, DateTime? pFDate, DateTime? pToDate, string pLogGroup) {
+            List<DataContext.SUNERP.ReportContext.GetRptAgentProfileLogResult> _rtnList = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtnList = _dc.GetRptAgentProfileLog(pFDate, pToDate, pLogGroup, pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentProfileLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+		
         public List<WS_OPDB.GetRptOperateResult> GetRptOperate(WS_OPDB.GetRptOperateRt pRt) {
             List<WS_OPDB.GetRptOperateResult> _lst = new List<WS_OPDB.GetRptOperateResult>();
             WS_OPDB.OperateDbSoapClient _opDbs = new WS_OPDB.OperateDbSoapClient();

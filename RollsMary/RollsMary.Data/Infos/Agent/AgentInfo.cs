@@ -4959,17 +4959,18 @@ namespace RollsMary.Data.Infos.Agent {
         }
 
         #region SUNERP
-        public List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+
+        public List<DataContext.SUNERP.AgentContext.GetAgentSummaryProfileNotifyByAgentCodeInResult> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetAgentSummaryProfileNotifyByAgentCodeInResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetAgentSummaryProfileNotifyByAgentCodeIn(pRt.pAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                AcsUtils.WriteEvtLog("GetAgentSummaryProfileNotifyByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
             }
         }

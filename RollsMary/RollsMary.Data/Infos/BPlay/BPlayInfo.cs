@@ -571,25 +571,6 @@ namespace RollsMary.Data.Infos.BPlay {
             }
         }
 
-        public List<DataContext.SUNERP.BPlaytContext.GetBPlayAgentProfileExtResult> GetBPlayAgentProfileExt(GetBPlayAgentProfileExtRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.BPlaytContext.GetBPlayAgentProfileExtResult> _rtnList = null;
-            try {
-                using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _dc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBPlayAgentProfileExt(pRt.pAgentCodeIn).ToList();
-                    pMsg = "OK";
-                }
-
-                return _rtnList;
-
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBPlayAgentProfileExt", _ex);
-                throw new Exception(_ex.Message);
-            }
-
-        }
-
         public List<DataContext.SUNERP.BPlaytContext.CheckCanBPlayMaxRatioResult> CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.BPlaytContext.CheckCanBPlayMaxRatioResult> _rtnList = null;
             try {

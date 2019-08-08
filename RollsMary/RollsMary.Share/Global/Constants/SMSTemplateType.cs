@@ -416,5 +416,8 @@
 
         //OP#30626 卡消費管理增加發送信息功能
         public const string SMS_EXPENSE = "SMS_EXPENSE";
+
+        //R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
+        public const string SMS_AGENTPROFILECREDITSET = "SMS_AGENTPROFILECREDITSET";
     }
 }

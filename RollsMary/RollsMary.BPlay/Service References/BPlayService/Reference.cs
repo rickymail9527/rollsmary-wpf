@@ -7518,51 +7518,6 @@ namespace RollsMary.BPlay.BPlayService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayAgentProfileExtRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.BPlay")]
-    [System.SerializableAttribute()]
-    public partial class GetBPlayAgentProfileExtRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CheckCanBPlayMaxRatioRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.BPlay")]
     [System.SerializableAttribute()]
     public partial class CheckCanBPlayMaxRatioRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -7619,6 +7574,9 @@ namespace RollsMary.BPlay.BPlayService {
         private string AgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CapitalTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7658,6 +7616,19 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
                     this.AgentCodeInField = value;
                     this.RaisePropertyChanged("AgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
+                    this.CageCodeInField = value;
+                    this.RaisePropertyChanged("CageCodeIn");
                 }
             }
         }
@@ -12022,184 +11993,6 @@ namespace RollsMary.BPlay.BPlayService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayAgentProfileExtRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.BPlay")]
-    [System.SerializableAttribute()]
-    public partial class GetBPlayAgentProfileExtRp : RollsMary.Base.BaseService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayAgentProfileExtResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.BPlaytC" +
-        "ontext")]
-    [System.SerializableAttribute()]
-    public partial class GetBPlayAgentProfileExtResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal BPlayMaxLimitMultipleField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CanBPlayMaxRatioField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UpLvlAgentCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UpLvlAgentCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UpLvlAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UpLvlAgentCode_DisplayField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> UpLvlAgentLevelField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal BPlayMaxLimitMultiple {
-            get {
-                return this.BPlayMaxLimitMultipleField;
-            }
-            set {
-                if ((this.BPlayMaxLimitMultipleField.Equals(value) != true)) {
-                    this.BPlayMaxLimitMultipleField = value;
-                    this.RaisePropertyChanged("BPlayMaxLimitMultiple");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CanBPlayMaxRatio {
-            get {
-                return this.CanBPlayMaxRatioField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CanBPlayMaxRatioField, value) != true)) {
-                    this.CanBPlayMaxRatioField = value;
-                    this.RaisePropertyChanged("CanBPlayMaxRatio");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UpLvlAgentCName {
-            get {
-                return this.UpLvlAgentCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UpLvlAgentCNameField, value) != true)) {
-                    this.UpLvlAgentCNameField = value;
-                    this.RaisePropertyChanged("UpLvlAgentCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UpLvlAgentCode {
-            get {
-                return this.UpLvlAgentCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UpLvlAgentCodeField, value) != true)) {
-                    this.UpLvlAgentCodeField = value;
-                    this.RaisePropertyChanged("UpLvlAgentCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UpLvlAgentCodeIn {
-            get {
-                return this.UpLvlAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UpLvlAgentCodeInField, value) != true)) {
-                    this.UpLvlAgentCodeInField = value;
-                    this.RaisePropertyChanged("UpLvlAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UpLvlAgentCode_Display {
-            get {
-                return this.UpLvlAgentCode_DisplayField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UpLvlAgentCode_DisplayField, value) != true)) {
-                    this.UpLvlAgentCode_DisplayField = value;
-                    this.RaisePropertyChanged("UpLvlAgentCode_Display");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> UpLvlAgentLevel {
-            get {
-                return this.UpLvlAgentLevelField;
-            }
-            set {
-                if ((this.UpLvlAgentLevelField.Equals(value) != true)) {
-                    this.UpLvlAgentLevelField = value;
-                    this.RaisePropertyChanged("UpLvlAgentLevel");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CheckCanBPlayMaxRatioRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.BPlay")]
     [System.SerializableAttribute()]
     public partial class CheckCanBPlayMaxRatioRp : RollsMary.Base.BaseService.BaseListRp {
@@ -12516,12 +12309,6 @@ namespace RollsMary.BPlay.BPlayService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/SetBPlayTranCommRateHistory", ReplyAction="http://tempuri.org/IBPlayService/SetBPlayTranCommRateHistoryResponse")]
         System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRp> SetBPlayTranCommRateHistoryAsync(RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/GetBPlayAgentProfileExt", ReplyAction="http://tempuri.org/IBPlayService/GetBPlayAgentProfileExtResponse")]
-        RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRp GetBPlayAgentProfileExt(RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/GetBPlayAgentProfileExt", ReplyAction="http://tempuri.org/IBPlayService/GetBPlayAgentProfileExtResponse")]
-        System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRp> GetBPlayAgentProfileExtAsync(RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRt pRt);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBPlayService/CheckCanBPlayMaxRatio", ReplyAction="http://tempuri.org/IBPlayService/CheckCanBPlayMaxRatioResponse")]
         RollsMary.BPlay.BPlayService.CheckCanBPlayMaxRatioRp CheckCanBPlayMaxRatio(RollsMary.BPlay.BPlayService.CheckCanBPlayMaxRatioRt pRt);
         
@@ -12778,14 +12565,6 @@ namespace RollsMary.BPlay.BPlayService {
         
         public System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRp> SetBPlayTranCommRateHistoryAsync(RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRt pRt) {
             return base.Channel.SetBPlayTranCommRateHistoryAsync(pRt);
-        }
-        
-        public RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRp GetBPlayAgentProfileExt(RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRt pRt) {
-            return base.Channel.GetBPlayAgentProfileExt(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRp> GetBPlayAgentProfileExtAsync(RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRt pRt) {
-            return base.Channel.GetBPlayAgentProfileExtAsync(pRt);
         }
         
         public RollsMary.BPlay.BPlayService.CheckCanBPlayMaxRatioRp CheckCanBPlayMaxRatio(RollsMary.BPlay.BPlayService.CheckCanBPlayMaxRatioRt pRt) {

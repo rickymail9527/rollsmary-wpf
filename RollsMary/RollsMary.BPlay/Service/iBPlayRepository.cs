@@ -55,8 +55,6 @@ namespace RollsMary.BPlay.Service {
         Task<GetBPlayTranCommRateHistoryRp> GetBPlayTranCommRateHistoryAsync(GetBPlayTranCommRateHistoryRt pRt);
         Task<SetBPlayTranCommRateHistoryRp> SetBPlayTranCommRateHistoryAsync(SetBPlayTranCommRateHistoryRt pRt);
 
-        Task<GetBPlayAgentProfileExtRp> GetBPlayAgentProfileExtAsync(GetBPlayAgentProfileExtRt pRt);
-
         CheckCanBPlayMaxRatioRp CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt);
     }
 }

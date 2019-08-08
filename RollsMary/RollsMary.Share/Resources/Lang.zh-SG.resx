@@ -22160,7 +22160,7 @@
     <value>資深戶口 - 是/否 :</value>
   </data>
   <data name="msgSunAppTransferLimitError" xml:space="preserve">
-    <value>每日轉賬上限為100萬</value>
+    <value>每日轉賬上限為500萬</value>
   </data>
   <data name="txtSMSCRMWarning" xml:space="preserve">
     <value>提示: 本戶已設定不接收此類型SMS.</value>

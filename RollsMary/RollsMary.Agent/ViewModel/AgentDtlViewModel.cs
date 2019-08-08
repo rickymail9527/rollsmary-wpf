@@ -485,7 +485,7 @@ namespace RollsMary.Agent.ViewModel {
                 for (int i = 0; i < __AppData.Count; i++) {
                     if (UcTelVM.AppData[i] != null &&
                        (!__AppData[i].wSMSGrp.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
-                        !__AppData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
+                        !__AppData[i].wStatus.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wStatus) ||
                         !__AppData[i].wOutputType.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
                         !__AppData[i].wAgentCodeIn.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn) ||
                         !ParamIn.bActionType.Equals(ActionType.INSERT))) {
@@ -515,7 +515,7 @@ namespace RollsMary.Agent.ViewModel {
                 for (int i = 0; i < __SMSCRMData.Count; i++) {
                     if (UcTelVM.SMSCRMData[i] != null &&
                         (!__SMSCRMData[i].wTemplateType.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wTemplateType) ||
-                        !__SMSCRMData[i].wStatus.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wStatus) ||
+                        !__SMSCRMData[i].wStatus.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wStatus)) && (
                         !ParamIn.bActionType.Equals(ActionType.INSERT))) {
 
                         __IsAuthNeeded = true;
@@ -528,7 +528,7 @@ namespace RollsMary.Agent.ViewModel {
                 for (int i = 0; i < __SMSEXPData.Count; i++) {
                     if (UcTelVM.SMSEXPData[i] != null &&
                         (!__SMSEXPData[i].wTemplateType.Equals((UcTelVM.SMSEXPData[i] as GetCRMAgentSMSPreferenceResult).wTemplateType) ||
-                        !__SMSEXPData[i].wStatus.Equals((UcTelVM.SMSEXPData[i] as GetCRMAgentSMSPreferenceResult).wStatus) ||
+                        !__SMSEXPData[i].wStatus.Equals((UcTelVM.SMSEXPData[i] as GetCRMAgentSMSPreferenceResult).wStatus)) && (
                         !ParamIn.bActionType.Equals(ActionType.INSERT))) {
 
                         __IsAuthNeeded = true;
@@ -554,7 +554,7 @@ namespace RollsMary.Agent.ViewModel {
 
             }
 
-            if (AgentExtResult.wSunAppTransferLimit > 1000000) {
+            if (AgentExtResult.wSunAppTransferLimit > 5000000) {
                 ShowMessage(DialogType.Error, Lang.msgSunAppTransferLimitError);
                 return false;
             }
@@ -3317,7 +3317,8 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void AgentExtResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wRollSMSUnderAgent", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse" };
+            List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse" };
+            //List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wRollSMSUnderAgent", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse" };
 
             if (_AuthList.Contains(e.PropertyName))
                 __IsAuthNeeded = true;

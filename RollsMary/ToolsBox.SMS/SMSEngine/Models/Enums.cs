@@ -399,6 +399,9 @@
         SMS_AGENT_TIERS_N,
 
         //OP#30626 卡消費管理增加發送信息功能
-        SMS_EXPENSE
+        SMS_EXPENSE,
+
+        //R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
+        SMS_AGENTPROFILECREDITSET
     }
 }

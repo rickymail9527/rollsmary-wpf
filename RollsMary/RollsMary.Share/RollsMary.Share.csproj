@@ -163,6 +163,9 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
+    <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
+    <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />

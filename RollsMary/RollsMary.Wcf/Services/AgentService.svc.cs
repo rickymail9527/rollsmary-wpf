@@ -4149,14 +4149,15 @@ namespace RollsMary.Wcf.Services {
         }
 
         #region SUNERP
-        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
+
+        public GetAgentSummaryProfileNotifyByAgentCodeInRp GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt) {
+            GetAgentSummaryProfileNotifyByAgentCodeInRp _rp = new GetAgentSummaryProfileNotifyByAgentCodeInRp();
 
             string _msg = String.Empty;
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
+                _rp.wLst = _info.GetAgentSummaryProfileNotifyByAgentCodeIn(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
 
@@ -4167,7 +4168,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-
         #endregion
 
 
