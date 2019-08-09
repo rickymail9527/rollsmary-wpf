@@ -160,6 +160,7 @@
     <Compile Include="Model\Extend\GetAgentExpCreditResult.cs" />
     <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummayResult.cs" />
     <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummay_MDDResult.cs" />
+    <Compile Include="Model\Extend\GetAgentSummary_BAmountByCurrCodeResult.cs" />
     <Compile Include="Model\Extend\GetAgentTypeImportDtlResult.cs" />
     <Compile Include="Model\Extend\GetDLAgentExpCreditResult.cs" />
     <Compile Include="Model\Extend\GetDocumentByRefRidResult.cs" />
@@ -227,6 +228,7 @@
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentSummaryListV2ViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgent_AgentFollowHistoryViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgent_eCommunicationViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
@@ -301,6 +303,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupAgentAccountTypeDtlView.xaml.cs">
       <DependentUpon>PopupAgentAccountTypeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentSummaryListViewV2.xaml.cs">
+      <DependentUpon>PopupAgentSummaryListViewV2.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml.cs">
       <DependentUpon>PopUpAgent_AgentFollowHistoryView.xaml</DependentUpon>
@@ -507,6 +512,10 @@
     <Page Include="View\Popup\PopupAgentAccountTypeDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupAgentSummaryListViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml">
       <Generator>MSBuild:Compile</Generator>
