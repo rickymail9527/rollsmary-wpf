@@ -3109,6 +3109,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     var pRt = JsonConvert.DeserializeObject<SetTicketPricingRt>(_t.wInputJson);
                     long? pRowId = pRt.pLst.FirstOrDefault().RowID;
                     try {
+                        // Insert
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.SetTicketPricing(pRt, ActionType.INSERT, ref _errCode, ref _rtnMsg, ref pRowId);
                             _t.wRtnMsg = _rtnMsg;
@@ -3120,6 +3121,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.SetTicketPricing(pRt, ActionType.UPDATE, ref _errCode, ref _rtnMsg, ref pRowId);
                             _t.wRtnMsg = _rtnMsg;
@@ -3132,6 +3135,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.SetTicketPricing(pRt, ActionType.DELETE, ref _errCode, ref _rtnMsg, ref pRowId);
                             _t.wRtnMsg = _rtnMsg;
