@@ -1421,11 +1421,11 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetPitTranReportResult> GetPitTranReport(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
+        public List<GetRptPitFollowerResult> GetRptPitFollower(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
             try {
-                List<GetPitTranReportResult> _return = null;
+                List<GetRptPitFollowerResult> _return = null;
                 using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
-                    _return = _spDbSUNERPCtx.GetPitTranReport(pCompNo, pCageCodeIn, pFromDate, pToDate).ToList();
+                    _return = _spDbSUNERPCtx.GetRptPitFollower(pCompNo, pCageCodeIn, pFromDate, pToDate).ToList();
 
                 }
                 return _return;
