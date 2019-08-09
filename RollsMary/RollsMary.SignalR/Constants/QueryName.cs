@@ -36,5 +36,6 @@
         public const string SUNERP_PokerTranCentreRequest = "PokerTranCentre";
         public const string RemittanceTranExchange = "RemittanceTranExchange";
         public const string SUNERP_HoldChipTranRequest = "HoldChipTran";
+        public const string RemittanceShift = "RemittanceShift";
     }
 }
