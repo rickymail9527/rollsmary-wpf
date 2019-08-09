@@ -3273,21 +3273,24 @@ namespace CRM.Data.Infos.Share.Tests {
         public void testLog() {
             CRM.Data.Infos.Log.LogInfo _info = new CRM.Data.Infos.Log.LogInfo();
             int __threadID = System.Threading.Thread.CurrentThread.ManagedThreadId;
-            _info.WriteRequestLog(
-                    "CRM",
-                    Environment.MachineName,
-                     __threadID,
-                    "REQUEST",
-                     "TESTLOG",
-                     "TESTLOG",
-                    "",
-                     0,
-                    new TimeSpan(),
-                    "TEST",
-                    "192.168.0.131",
-                    DateTime.Now,
-                    ""
-                );
+
+            using (TransactionScope scope = new TransactionScope()) { 
+                _info.WriteRequestLog(
+                        "CRM",
+                        Environment.MachineName,
+                         __threadID,
+                        "REQUEST",
+                         "TESTLOG",
+                         "TESTLOG",
+                        "",
+                         0,
+                        new TimeSpan(),
+                        "TEST",
+                        "192.168.0.131",
+                        DateTime.Now,
+                        ""
+                    );
+            }
         }
     }
 }

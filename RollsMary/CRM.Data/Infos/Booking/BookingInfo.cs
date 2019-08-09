@@ -1952,7 +1952,7 @@ namespace CRM.Data.Infos.Booking {
                 ref _bookingRefNo,
                 ref _errCode,
                 ref _msg
-            ), pRt, ref pMsg);
+            ), pRt, ref _msg);
 
             wBookingRid = _bookingRid;
             wBookingRestaurantRid = _bookingRestaurantRid;
