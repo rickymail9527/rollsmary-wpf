@@ -1,0 +1,41 @@
+﻿using FluentValidation;
+using RollsMary.WebAPI.SUN.DomainService.OptionList;
+using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
+using System.Linq;
+
+namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
+{
+    public class SetCreditApplicationCreatedRtValidator : AbstractValidator<SetCreditApplicationCreatedRt>
+    {
+        private IOptionListService _optionListService;
+        public SetCreditApplicationCreatedRtValidator(IOptionListService pOptionListService) : base()
+        {
+            _optionListService = pOptionListService;
+            RuleFor(r => r.AgentCodeIn).NotEmpty();
+            RuleFor(r => r.AppliedAmt).NotNull().GreaterThan(0);
+            RuleFor(r => r.AppliedReason).NotEmpty();
+            RuleFor(r => r.CreatedBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid createdBy id.");
+            RuleFor(r => r.CreditExpiryDate).NotEmpty();
+            RuleFor(r => r.CreditType).NotEmpty().Must(CheckCreditTypeValid).WithMessage("The credit type is not supported.");
+            RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
+            RuleFor(r => r).Must(CheckEffectiveDateNotGreaterThanExpiryDate).WithMessage("Effective Date cannot be greater than Expiry Date.");
+        }
+
+        private bool CheckEffectiveDateNotGreaterThanExpiryDate(SetCreditApplicationCreatedRt r)
+        {
+            return r.EffectiveDate.CompareTo(r.CreditExpiryDate) <= 0;
+        }
+
+        private bool CheckCreditTypeValid(string pCreditType)
+        {
+            return _optionListService.GetOptionListBy<string>(OptionListKey.CREDITTYPE).Any(opt => opt.Key.Equals(pCreditType));
+        }
+
+        private bool CheckCurrCodeValid(string pCurrCode)
+        {
+            
+            return _optionListService.GetOptionListBy<string>(OptionListKey.CURRCODE).Any(opt => opt.Key.Equals(pCurrCode));
+        }
+    }
+}
