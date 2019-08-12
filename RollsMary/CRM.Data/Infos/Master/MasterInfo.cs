@@ -425,7 +425,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPerson_Master(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pCName, pRt.pRole, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetPerson_Master(pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

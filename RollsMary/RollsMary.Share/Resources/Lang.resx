@@ -32000,6 +32000,9 @@
   <data name="msg_PokerAgentPlsSelect" xml:space="preserve">
     <value>請選擇玩家</value>
   </data>
+  <data name="typeCOMPLAINTREQUESTSUMMARY_Core" xml:space="preserve">
+    <value>投訴意見需求統計</value>
+  </data>
   <data name="txtPokerShift" xml:space="preserve">
     <value>更數</value>
   </data>
@@ -32164,5 +32167,26 @@
   </data>
   <data name="txtAgentGeneralLabel" xml:space="preserve">
     <value>一般設定</value>
+  </data>
+  <data name="txtTestMode" xml:space="preserve">
+    <value>模擬</value>
+  </data>
+  <data name="btnTestMode" xml:space="preserve">
+    <value>解除模擬</value>
+  </data>
+  <data name="msgTestMode" xml:space="preserve">
+    <value>確定解除模擬狀態？</value>
+  </data>
+  <data name="txtDeptRoomCheckInLstPrice" xml:space="preserve">
+    <value>售价</value>
+  </data>
+  <data name="txtAgentReqRoomQty" xml:space="preserve">
+    <value>處理需求</value>
+  </data>
+  <data name="wLongRoom" xml:space="preserve">
+    <value>長房</value>
+  </data>
+  <data name="txtIncludeLongRoom" xml:space="preserve">
+    <value>包含長房</value>
   </data>
 </root>

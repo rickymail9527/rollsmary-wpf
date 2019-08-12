@@ -60,7 +60,7 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         // 是否忽略此條件
-        public bool Inorge { get; set; }
+        public bool Ignore { get; set; }
         // Filter是系統默認，還是Usr自選
         public bool IsManual { get; }
         // Filter名稱
@@ -120,11 +120,11 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.Text) ? null : $"{this.Title}：{this.Text}";
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.Text) ? null : $"{this.Title}：{this.Text}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
         }
     }
     #endregion
@@ -186,11 +186,11 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
         }
 
         public void SelectedItemChanged(string text) {
@@ -251,11 +251,11 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
         }
     }
 
@@ -309,11 +309,11 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : this.SelectedDate == null ? null : $"{this.Title}：{this.SelectedDate?.ToString(this.DateFormat)}";
+            return Ignore ? string.Empty : this.SelectedDate == null ? null : $"{this.Title}：{this.SelectedDate?.ToString(this.DateFormat)}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(this.DateFormat));
+            return Ignore ? string.Empty : this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(this.DateFormat));
         }
     }
     #endregion
@@ -404,11 +404,38 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : this.StartDate == null && this.EndDate == null ? null : $"{this.Title}：{this.StartDate?.ToString(this.DateFormat)} {(this.StartDate != null && this.EndDate != null ? " —— " : "")} {this.EndDate?.ToString(this.DateFormat)}";
+            return Ignore ? string.Empty : this.StartDate == null && this.EndDate == null ? null : $"{this.Title}：{this.StartDate?.ToString(this.DateFormat)} {(this.StartDate != null && this.EndDate != null ? " —— " : "")} {this.EndDate?.ToString(this.DateFormat)}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : this.StartDate == null && this.EndDate == null ? null : string.Format(this.StringFormat, this.StartDate?.ToString(this.DateFormat), this.EndDate?.ToString(this.DateFormat));
+            return Ignore ? string.Empty : this.StartDate == null && this.EndDate == null ? null : string.Format(this.StringFormat, this.StartDate?.ToString(this.DateFormat), this.EndDate?.ToString(this.DateFormat));
+        }
+    }
+    #endregion
+
+    #region ToggleButton
+    public class ToggleButtonFilterItem : FilterItem {
+        public static readonly DependencyProperty IsCheckedProperty = DependencyProperty.Register(nameof(IsChecked), typeof(bool), typeof(ToggleButtonFilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as ToggleButtonFilterItem;
+            _item.NotifyPropertyChanged(nameof(IsChecked));
+        }));
+        public bool IsChecked {
+            get { return (bool)this.GetValue(IsCheckedProperty); }
+            set { this.SetValue(IsCheckedProperty, value); }
+        }
+
+        public ToggleButtonFilterItem(string name, int sort, bool isManual = false) : base(name, sort, isManual) { }
+
+        public override void Clearup() {
+            this.IsChecked = false;
+        }
+
+        public override string ToTitleString() {
+            return Ignore ? string.Empty : $"{this.Title}：{(this.IsChecked ? 'Y' : 'N')}";
+        }
+
+        public override string ToString() {
+            return Ignore ? string.Empty : string.Format(this.StringFormat, this.IsChecked ? 'Y' : 'N');
         }
     }
     #endregion

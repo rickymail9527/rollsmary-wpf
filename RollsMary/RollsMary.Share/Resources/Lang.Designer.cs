@@ -2131,6 +2131,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 解除模擬.
+        /// </summary>
+        public static string btnTestMode {
+            get {
+                return ResourceManager.GetString("btnTestMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to VIP三寶認證.
         /// </summary>
         public static string btnVIP3BOAuth {
@@ -14533,6 +14542,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 確定解除模擬狀態？.
+        /// </summary>
+        public static string msgTestMode {
+            get {
+                return ResourceManager.GetString("msgTestMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 改票條款輸入不正確，請重新填寫.
         /// </summary>
         public static string msgTicketChangePolicyError {
@@ -19659,6 +19677,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentRemarkHisLst {
             get {
                 return ResourceManager.GetString("txtAgentRemarkHisLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 處理需求.
+        /// </summary>
+        public static string txtAgentReqRoomQty {
+            get {
+                return ResourceManager.GetString("txtAgentReqRoomQty", resourceCulture);
             }
         }
         
@@ -29830,6 +29857,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 售价.
+        /// </summary>
+        public static string txtDeptRoomCheckInLstPrice {
+            get {
+                return ResourceManager.GetString("txtDeptRoomCheckInLstPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 建立日期.
         /// </summary>
         public static string txtDeptRoomCrtDate {
@@ -35237,6 +35273,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIncludeInactiveAccount {
             get {
                 return ResourceManager.GetString("txtIncludeInactiveAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包含長房.
+        /// </summary>
+        public static string txtIncludeLongRoom {
+            get {
+                return ResourceManager.GetString("txtIncludeLongRoom", resourceCulture);
             }
         }
         
@@ -60177,6 +60222,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 模擬.
+        /// </summary>
+        public static string txtTestMode {
+            get {
+                return ResourceManager.GetString("txtTestMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 測試號碼.
         /// </summary>
         public static string txtTestNumber {
@@ -67880,6 +67934,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCOMPLAINTNOTIFICATIONSETTING_Core {
             get {
                 return ResourceManager.GetString("typeCOMPLAINTNOTIFICATIONSETTING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 投訴意見需求統計.
+        /// </summary>
+        public static string typeCOMPLAINTREQUESTSUMMARY_Core {
+            get {
+                return ResourceManager.GetString("typeCOMPLAINTREQUESTSUMMARY_Core", resourceCulture);
             }
         }
         
@@ -87988,6 +88051,15 @@ namespace RollsMary.Share.Resources {
         public static string wLongitude {
             get {
                 return ResourceManager.GetString("wLongitude", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 長房.
+        /// </summary>
+        public static string wLongRoom {
+            get {
+                return ResourceManager.GetString("wLongRoom", resourceCulture);
             }
         }
         

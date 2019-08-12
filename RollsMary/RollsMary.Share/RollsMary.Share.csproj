@@ -120,11 +120,15 @@
     <Compile Include="CRM\Controls\Filter.xaml.cs">
       <DependentUpon>Filter.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CRM\Controls\MultiComboBox.xaml.cs">
+      <DependentUpon>MultiComboBox.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CRM\Controls\PageNavigator.xaml.cs">
       <DependentUpon>PageNavigator.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\ComparisonExtension.cs" />
+    <Compile Include="CRM\Converter\EndsWithExtension.cs" />
     <Compile Include="CRM\Converter\InListExtension.cs" />
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\DigitalValidatorExtension.cs" />
@@ -134,6 +138,7 @@
     <Compile Include="CRM\Converter\MultiBooleanToVisibilityExtension.cs" />
     <Compile Include="CRM\Converter\NotInListExtension.cs" />
     <Compile Include="CRM\Converter\OptionSuggestionProviderExtension.cs" />
+    <Compile Include="CRM\Converter\StartsWithExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
     <Compile Include="CRM\Converter\ValueSelectorExtension.cs" />
     <Compile Include="CRM\Converter\ValueToVisibilityExtension.cs" />
@@ -1151,15 +1156,15 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>DbLang.resx</DependentUpon>
     </Compile>
-    <Compile Include="Resources\Lang.zh-SG.Designer.cs">
-      <DependentUpon>Lang.zh-SG.resx</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-    </Compile>
     <Compile Include="Resources\Lang.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Lang.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Lang.zh-SG.Designer.cs">
+      <DependentUpon>Lang.zh-SG.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Resources\MsgLang.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -1727,6 +1732,10 @@
     <Page Include="CRM\Controls\Calendar.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CRM\Controls\MultiComboBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="CRM\Controls\PageNavigator.xaml">
       <Generator>MSBuild:Compile</Generator>

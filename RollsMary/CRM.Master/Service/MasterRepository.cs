@@ -306,18 +306,6 @@ namespace CRM.Master.Service {
         }
 
         #region Person
-        public async Task<GetPersonRp> GetPersonAsync(GetPersonRt GetPersonRt) {
-            GetPersonRp _rtn = new GetPersonRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPersonAsync(GetPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public GetPersonRp GetPerson(GetPersonRt GetPersonRt) {
             GetPersonRp _rtn = new GetPersonRp();
             using (var _client = CreateClient()) {

@@ -241,7 +241,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 } else {
                     _roomResponse.IsBusy = true;
                     await this.SaveDeptResponseRoom(_roomResponse);
-                    this.IsBusy = false;
+                    _roomResponse.IsBusy = false;
                 }
             }
         }
@@ -383,9 +383,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void CreateBookingHotel(RoomResponseModel roomResponse) {
-            if (this.RequestNo.StartsWith("T")) {
+            if (this.RequestNo.StartsWith("T")) { // SunTrip
                 roomResponse.ShowSunTripBookingHotelView = true;
             } else {
+                var _reqCountRid = default(long?);
+
+                if (this.RequestNo.StartsWith("P")) // SunPeople
+                    _reqCountRid = SysInfo.mServiceCounter?.Where(item => item.wStatus == 'A').FirstOrDefault(item => item.wCode == "CR")?.RowID;
+
                 var result = new GetHotelBookingRequestResult {
                     wHotelRid = roomResponse.HotelRid?.ToString(),
                     wNumberOfRoom = roomResponse.TotalRoomQty,
@@ -396,9 +401,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     wAgentCodeIn = this.AgentCodeIn,
                     wDebitAgentCodeIn = this.AgentCodeIn,
                     wDebitCounterRid = LoginInfo.wServiceCounterRid,
-                    wReqCounterRid = LoginInfo.wServiceCounterRid,
+                    wReqCounterRid = _reqCountRid ?? LoginInfo.wServiceCounterRid,
                     wReqDepartment = DeptRoomStaffLst.GetUsrDept(this.ApplyStaffRid.GetValueOrDefault()),
-                    wReqUserRid = this.ApplyStaffRid
+                    wReqUserRid = this.ApplyStaffRid,
+                    wAsstBooker = DeptRoomStaffLst.GetUsrName(this.ApplyStaffRid.GetValueOrDefault()),
+                    wAssBookerTel = DeptRoomStaffLst.GetUsrTel(this.ApplyStaffRid.GetValueOrDefault())
                 };
 
                 ModelBase _param = new ModelBase() { bRowID = roomResponse.RowId, bData = result, bActionType = ActionType.INSERT, bPageActionType = "DeptRequestRoom", bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
@@ -625,7 +632,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private RoomResponseModel SetRoomResponseModel(GetDeptResponseRoomLstResult result) {
-            return result == null ? null : new RoomResponseModel(result.wDeptReqRoomRid, result.wDeptStatus, result.wRepStatus) {
+            var _result = result == null ? null : new RoomResponseModel(result.wDeptReqRoomRid, result.wDeptStatus, result.wRepStatus) {
                 RowId = result.RowID,
                 BigBedRoomQty = result.wBigBedQty,
                 DoubleBedRoomQty = result.wTwinBedQty,
@@ -635,11 +642,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 CheckInDate = result.wStartDate,
                 CheckOutDate = result.wEndDate,
                 RegionCd = result.wRegionCd,
+                EventType = result.wEventType,
                 HotelRid = result.wHotelRid,
                 RoomTypeRid = result.wRoomRid,
                 Remark = result.wRemark,
                 TotalAmount = result.wTotalAmount,
-                IsApproved = result.wIsApproved,
+                IsApproved = result.wIsApproved == "Y" ? 'Y' : 'N',
                 DeptStatus = result.wDeptStatus,
                 ResponseStatus = result.wRepStatus,
                 CrtByRid = result.wCrtBy,
@@ -652,8 +660,23 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 HotelBookingRid = result.wBookingRid,
                 HotelRefNo = result.wHotelRefNo,
                 GUID = result.wGUID,
-                IsExtRoom = result.wIsExtRoom == 'Y'
+                IsExtRoom = result.wIsExtRoom == "Y"
             };
+
+            if (_result != null && result.wCheckInLst?.Length > 0) {
+                _result.CheckInLst = new ObservableCollection<CheckInModel>(
+                    result.wCheckInLst.OrderBy(item => item.wBookDate).Select(item => new CheckInModel {
+                        BookDate = item.wBookDate,
+                        CurrCode = item.wCurrCode,
+                        Cost = item.wCost,
+                        Price = item.wPrice,
+                        BreakfastPrice = item.wBreakfastPrice,
+                        ExtraBedPrice = item.wExtraBedPrice
+                    })
+                );
+            }
+
+            return _result;
         }
 
         // 最後三則消息
@@ -699,7 +722,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     BgWorker.DoWork(
                         () => {
                             var _rt = new GetDeptReqRoomHotelDailyLstRt {
-                                pHotemRoomRid = _roomResponse.RoomTypeRid.Value,
+                                pRoomRid = _roomResponse.RoomTypeRid.Value,
                                 pStartDate = _roomResponse.CheckInDate.Value,
                                 pEndDate = _roomResponse.CheckOutDate.Value
                             };
@@ -709,8 +732,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         () => {
                             if (_rp?.wLst?.Length > 0) {
                                 _roomResponse.TotalAmount = _rp.wLst.Sum(item => item.wRoomPrice + item.wBreakfastPrice) * _roomResponse.TotalRoomQty;
+                                _roomResponse.CheckInLst = new ObservableCollection<CheckInModel>(
+                                 _rp.wLst.OrderBy(item => item.wDate).Select(item => new CheckInModel {
+                                     BookDate = item.wDate,
+                                     CurrCode = item.wCurrCode,
+                                     Cost = item.wRoomCost,
+                                     Price = item.wRoomPrice,
+                                     BreakfastPrice = item.wBreakfastPrice,
+                                     ExtraBedPrice = item.wExtraBedPrice
+                                 })
+                                );
                             } else {
                                 _roomResponse.TotalAmount = 0;
+                                _roomResponse.CheckInLst = new ObservableCollection<CheckInModel>();
                             }
                         }
                     );

@@ -60,8 +60,6 @@ namespace CRM.Master.Service {
         #region Person      
         SetPersonRp SetPerson(SetPersonRt SetVoucherRt, ActionType type);
 
-        Task<GetPersonRp> GetPersonAsync(GetPersonRt GetPersonRt);
-
         GetPersonRp GetPerson(GetPersonRt GetPersonRt);
 
         GetPersonAuthRp GetPersonAuth(GetPersonAuthRt getPersonRt);
