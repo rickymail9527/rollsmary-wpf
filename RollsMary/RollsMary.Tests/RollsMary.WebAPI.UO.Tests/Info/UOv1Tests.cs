@@ -2693,9 +2693,18 @@ namespace RollsMary.WebAPI.UO.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetSMSNotifySetting(_t.wInputJson);
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.wSuccess == true) {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.wMsg != null) {
+                                        _t.wRtnMsg = _rtnList.wMsg;
+                                        _rtnMsg = _rtnList.wMsg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }

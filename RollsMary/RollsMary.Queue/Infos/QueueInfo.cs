@@ -1071,7 +1071,6 @@ namespace RollsMary.Queue.Infos {
                         string _upLvCustWrittenLang = "";
                         bool _isUpLvCust = false;
                         string _identityStr = "";
-                        bool _isToFollow = true;
 
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
                         List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
@@ -1083,7 +1082,8 @@ namespace RollsMary.Queue.Infos {
 														   SMSTemplateType.SMS_IOURTN_FOREIGN, SMSTemplateType.SMS_IOURTN_OPERATE,
                                                            SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY,
                                                            SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
-                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT
+                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
+                                                           SMSTemplateType.SMS_AGENTPROFILECREDITSET
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN,
                                                           SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
@@ -2068,12 +2068,27 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW:
                                 #region SMS_SCMV3_TELB_AGENT_WEBPW
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-                                AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
+                                SCMv3_GetSMSTelbAgentWebPwResult _SCMv3_GetSMSTelbAgentWebPwResult = _dc.SCMv3_GetSMSTelbAgentWebPw(pRt.pAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "vwAgent";
                                 _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
+                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                                _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+                                _SCMv3_GetSMSTelbAgentWebPwResult.wAgentLoginPW = _symCrpt.Decrypt(_SCMv3_GetSMSTelbAgentWebPwResult.wWebPassword ?? "");
+                                _smsDataObj = _SCMv3_GetSMSTelbAgentWebPwResult;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW:
+                                #region SMS_SCMV3_TELB_AGENT_RESET_WEBPW
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "vwAgent";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
                                 _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                                 _symCrpt.Salt = Lang.wSaltAgentWebPassword;
                                 _agentModel.wAgentLoginPW = _symCrpt.Decrypt(_agentModel.wWebPassword ?? "");
@@ -2089,17 +2104,35 @@ namespace RollsMary.Queue.Infos {
                                 } else if (pRt.pTranType == "DEPTRESPROOM_CL3SMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CL3;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL3;
-                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _agent.wAgentLevel = 0;
                                     if (!string.IsNullOrEmpty(pRt.pExtNo))
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
-
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = _lang,
+                                            wTelNo = pRt.pExtNo,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
                                 } else if (pRt.pTranType == "DEPTRESPROOM_CSAHCSMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
-                                    _smsRecipientType = RecipientType.AGENT;
-
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _agent.wAgentLevel = 0;
                                     if (!string.IsNullOrEmpty(pRt.pExtNo))
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = _lang,
+                                            wTelNo = pRt.pExtNo,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
                                 }
                                 _lang = "zh-TW";
                                 _smsType = SMSTemplateType.SMS_CRM_DEPTRESPROOM;
@@ -2520,10 +2553,6 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY:
                                 #region SMS_SCMV3_EASYBET_AGENT_DAILY
-                                string _isOnTelb = _dc.GetSysTable_ByItemCode_SMS("ON_TELB").Select(s => s.wValue).FirstOrDefault() ?? "N";//因為這個SMS既發給跟進人和跟進組，又發給戶口，但新SCM系統不会再發給SUNCITY了，所以發給跟進人部分要停了，又不好在源頭控制，只能在code停了
-                                if (_isOnTelb == "Y") {
-                                    _isToFollow = false;
-                                }
                                 SMSSCMv3EasyBetAgentDailyModel _SCMv3EasyBetAgentDaily = _dc.SCMv3_GetSMSEasyBetAgentDailyInfo(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSSCMv3EasyBetAgentDailyModel>()).FirstOrDefault();
                                 List<SMSSCMv3EasyBetAgentDaily_CustModel> _SCMv3EasyBetCust = _dc.SCMv3_GetSMSEasyBetAgentDailyCustLst(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSSCMv3EasyBetAgentDaily_CustModel>()).ToList();
                                 _SCMv3EasyBetAgentDaily.wDate = pRt.pDate;
@@ -2625,6 +2654,19 @@ namespace RollsMary.Queue.Infos {
                                 _smsEbolaKey = "scmv3";
                                 _smsDataObj = _SCMv3MoreThanEightMillionDaily;
                                 break;
+                            #endregion
+                            case SMSTemplateType.SMS_AGENTPROFILECREDITSET:
+                                #region SMS_AGENTPROFILECONDITIONSET_CREDIT
+                                GetSMSAgentProfileCreditSetResult _agentProfileConditionSetCredit = _dc.GetSMSAgentProfileCreditSet(pRt.pRowID, pRt.pStatus).FirstOrDefault();
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentProfileConditionSetCredit.wShareAgentCodeIn, "", "Y").ToList();//發給股東的MD和VIP主跟進人
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTPROFILECREDITSET;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTPROFILECREDITSET;
+                                _smsType = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString();
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "AgentProfile";
+                                _smsDataObj = _agentProfileConditionSetCredit;
+                                break;
                                 #endregion
 
                         }
@@ -2671,6 +2713,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY:
                             case SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE:
                             case SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY:
+                            case SMSTemplateType.SMS_AGENTPROFILECREDITSET:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -2818,7 +2861,7 @@ namespace RollsMary.Queue.Infos {
                                 pRt.pSMSType != SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW && _smsTemplateType != SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2 &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY) {
+                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY && pRt.pSMSType != SMSTemplateType.SMS_AGENTPROFILECREDITSET) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_SCMV3_TELB_NEWCUSTOMER)) {
 
@@ -3026,7 +3069,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
 
                             #region MD Follow SMS OP#11497
-                            if ((_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()) || pRt.pSMSType.ToString() == SMSTemplateType.SMS_AGENT_FOLLOW_UPD)&& _isToFollow) {
+                            if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()) || pRt.pSMSType.ToString() == SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
 
                                 //SMSTemplateType.SMS_ACCOUNTTYPE比較特別，因為內容跟wWrittenLang有關係，所以這裡特殊處理
                                 if (pRt.pSMSType == SMSTemplateType.SMS_ACCOUNTTYPE) {
@@ -3435,7 +3478,7 @@ namespace RollsMary.Queue.Infos {
                                     }
 
                                     //#region MD Follow SMS OP#11497
-                                    if ((_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()))&&_isToFollow) {
+                                    if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
                                         if ((_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && _agent.wAgentLevel == 3) ||
                                             (_FollowNoUpLevelLst.Contains(pRt.pSMSType.ToString()) && _IOU.wAgentCodeIn == pRt.pAgentCodeIn) ||
                                             (!_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && !_FollowNoUpLevelLst.Contains(pRt.pSMSType.ToString()))
@@ -4394,6 +4437,32 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
+        public void SetSCMv3TelbAgentResetWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                string pMsg = string.Empty;
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.bActionType = 'I';
+                pRt.bMainCompNo = 33;
+                pRt.pAgentCodeIn = pAgentCodeIn;
+                pRt.pCompNo = 33;
+                pRt.pCageCodeIn = "3300000001";
+                pRt.pLineGrp = "";
+                pRt.pUpdBy = 1000000000;
+                pRt.pSMSType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
+
+                try {
+                    SetTransferSMS(pRt, ref pMsg);
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex); ;
+                    throw new Exception(_ex.Message);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void SetSCMv3TelbExitSMS(long pAdmissionID) {
             try {
                 string pMsg = string.Empty;
@@ -4675,6 +4744,28 @@ namespace RollsMary.Queue.Infos {
                 pRt.pDate = pDate;
                 pRt.pTranType = pTranType;
                 pRt.pSMSType = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
+                pRt.bMainCompNo = 95;
+                try {
+                    SetTransferSMS(pRt, ref pMsg);
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex);
+                    throw new Exception(_ex.Message);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileCreditSetSMS(long pRowID, string pCreditStatus) {
+            try {
+                string pMsg = string.Empty;
+
+                // Send SMS	
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pRowID = pRowID;
+                pRt.pStatus = pCreditStatus;
+                pRt.pSMSType = SMSTemplateType.SMS_AGENTPROFILECREDITSET;
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);

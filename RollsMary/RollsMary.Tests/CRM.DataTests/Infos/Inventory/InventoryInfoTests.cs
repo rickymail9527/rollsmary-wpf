@@ -26,7 +26,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
         public void Setup() {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Inventory", "CRM");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Inventory");
 
             if (__info == null)
                 __info = new InventoryInfo();
@@ -1247,9 +1247,13 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
-                            _rtnList = __info.SetPurchase(JsonConvert.DeserializeObject<SetPurchaseRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                            _t.wRtnErrCode = _rtnErrCode;
-                            _t.wRtnMsg = _rtnMsg;
+                            var _transactionOptions = new TransactionOptions();
+                            _transactionOptions.IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted;
+                            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, _transactionOptions)) {
+                                _rtnList = __info.SetPurchase(JsonConvert.DeserializeObject<SetPurchaseRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1297,10 +1301,13 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
-                            _rtnList = __info.SetPurchaseDtl(JsonConvert.DeserializeObject<SetPurchaseDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                            _t.wRtnErrCode = _rtnErrCode;
-                            _t.wRtnMsg = _rtnMsg;
-
+                            var _transactionOptions = new TransactionOptions();
+                            _transactionOptions.IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted;
+                            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, _transactionOptions)) {
+                                _rtnList = __info.SetPurchaseDtl(JsonConvert.DeserializeObject<SetPurchaseDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1670,9 +1677,13 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
-                            _rtnList = __info.SetStockAdjustmentItem(JsonConvert.DeserializeObject<SetStockAdjustmentItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                            _t.wRtnErrCode = _rtnErrCode;
-                            _t.wRtnMsg = _rtnMsg;
+                            var _transactionOptions = new TransactionOptions();
+                            _transactionOptions.IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted;
+                            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, _transactionOptions)) {
+                                _rtnList = __info.SetStockAdjustmentItem(JsonConvert.DeserializeObject<SetStockAdjustmentItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2081,9 +2092,13 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
+                            var _transactionOptions = new TransactionOptions();
+                            _transactionOptions.IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted;
+                            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, _transactionOptions)) {
                                 _rtnList = __info.SetStockSalesDtl(JsonConvert.DeserializeObject<SetStockSalesDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
+                            }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -2131,9 +2146,13 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
+                            var _transactionOptions = new TransactionOptions();
+                            _transactionOptions.IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted;
+                            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, _transactionOptions)) {
                                 _rtnList = __info.SetStockSalesItem(JsonConvert.DeserializeObject<SetStockSalesItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
+                            }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -3083,9 +3102,13 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
-                            _rtnList = __info.SetStockMovementItem(JsonConvert.DeserializeObject<SetStockMovementItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                            _t.wRtnErrCode = _rtnErrCode;
-                            _t.wRtnMsg = _rtnMsg;
+                            var _transactionOptions = new TransactionOptions();
+                            _transactionOptions.IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted;
+                            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, _transactionOptions)) {
+                                _rtnList = __info.SetStockMovementItem(JsonConvert.DeserializeObject<SetStockMovementItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

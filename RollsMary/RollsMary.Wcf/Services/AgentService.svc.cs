@@ -4149,14 +4149,15 @@ namespace RollsMary.Wcf.Services {
         }
 
         #region SUNERP
-        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
+
+        public GetAgentSummaryProfileNotifyByAgentCodeInRp GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt) {
+            GetAgentSummaryProfileNotifyByAgentCodeInRp _rp = new GetAgentSummaryProfileNotifyByAgentCodeInRp();
 
             string _msg = String.Empty;
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
+                _rp.wLst = _info.GetAgentSummaryProfileNotifyByAgentCodeIn(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
 
@@ -4167,7 +4168,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-
         #endregion
 
 
@@ -4196,6 +4196,24 @@ namespace RollsMary.Wcf.Services {
             try {
                 AgentInfo _info = new AgentInfo();
                 _info.SendTelbAgentWebPasswordSMS(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+
+        }
+
+        public SendTelbAgentResetWebPasswordSMSRp SendTelbAgentResetWebPasswordSMS(SendTelbAgentResetWebPasswordSMSRt pRt) {
+            SendTelbAgentResetWebPasswordSMSRp _rp = new SendTelbAgentResetWebPasswordSMSRp();
+
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _info.SendTelbAgentResetWebPasswordSMS(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

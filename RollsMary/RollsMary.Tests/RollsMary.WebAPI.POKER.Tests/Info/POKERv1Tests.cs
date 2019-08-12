@@ -59,13 +59,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetAgentProfileRp _result = null;
                     List<GetAgentProfileRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentProfile(JsonConvert.DeserializeObject<GetAgentProfileRt>(_t.wInputJson));
-                        _rtnList = new List<GetAgentProfileRp>();
-                        if (_result == null) {
-                            _result = new GetAgentProfileRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetAgentProfileRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetAgentProfileRp();
+                                _rtnList = new List<GetAgentProfileRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -108,11 +112,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetCompRp _result = null;
                     List<GetCompRp> _rtnList = null;
                     try {
-                        _rtnList = new List<GetCompRp>();
-                        if (_result == null) {
-                            _result = new GetCompRp();
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetComp();
+                            if (_result != null) {
+                                _rtnList = new List<GetCompRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetCompRp();
+                                _rtnList = new List<GetCompRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCompRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -143,6 +153,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void GetPokerEndTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "GetPokerEnd")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerEnd").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -155,13 +166,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetPokerEndRp _result = null;
                     List<GetPokerEndRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerEnd(JsonConvert.DeserializeObject<GetPokerEndRt>(_t.wInputJson));
-                        _rtnList = new List<GetPokerEndRp>();
-                        if (_result == null) {
-                            _result = new GetPokerEndRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetPokerEndRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetPokerEndRp();
+                                _rtnList = new List<GetPokerEndRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerEndRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -188,10 +203,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
         public void GetPokerInsTranDtlTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "GetPokerInsTranDtl")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerInsTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -204,13 +221,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetPokerInsTranDtlRp _result = null;
                     List<GetPokerInsTranDtlRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerInsTranDtl(JsonConvert.DeserializeObject<GetPokerInsTranDtlRt>(_t.wInputJson));
-                        _rtnList = new List<GetPokerInsTranDtlRp>();
-                        if (_result == null) {
-                            _result = new GetPokerInsTranDtlRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetPokerInsTranDtlRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetPokerInsTranDtlRp();
+                                _rtnList = new List<GetPokerInsTranDtlRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerInsTranDtlRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -237,6 +258,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -253,13 +275,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetTeamAgentListRp _result = null;
                     List<GetTeamAgentListRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetTeamAgentList(JsonConvert.DeserializeObject<GetTeamAgentListRt>(_t.wInputJson));
-                        _rtnList = new List<GetTeamAgentListRp>();
-                        if (_result == null) {
-                            _result = new GetTeamAgentListRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetTeamAgentListRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetTeamAgentListRp();
+                                _rtnList = new List<GetTeamAgentListRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTeamAgentListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -290,6 +316,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void GetPokerInsTranEditTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "GetPokerInsTranEdit")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerInsTranEdit").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -302,13 +329,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetPokerInsTranEditRp _result = null;
                     List<GetPokerInsTranEditRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerInsTranEdit(JsonConvert.DeserializeObject<GetPokerInsTranEditRt>(_t.wInputJson));
-                        _rtnList = new List<GetPokerInsTranEditRp>();
-                        if (_result == null) {
-                            _result = new GetPokerInsTranEditRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetPokerInsTranEditRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetPokerInsTranEditRp();
+                                _rtnList = new List<GetPokerInsTranEditRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerInsTranEditRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -335,6 +366,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -394,13 +426,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetPokerTranAgentLstRp _result = null;
                     List<GetPokerTranAgentLstRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerTranAgentLst(JsonConvert.DeserializeObject<GetPokerTranAgentLstRt>(_t.wInputJson));
-                        _rtnList = new List<GetPokerTranAgentLstRp>();
-                        if (_result == null) {
-                            _result = new GetPokerTranAgentLstRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetPokerTranAgentLstRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetPokerTranAgentLstRp();
+                                _rtnList = new List<GetPokerTranAgentLstRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerTranAgentLstRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -443,13 +479,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetPokerTranLstRp _result = null;
                     List<GetPokerTranLstRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerTranLst(JsonConvert.DeserializeObject<GetPokerTranLstRt>(_t.wInputJson));
-                        _rtnList = new List<GetPokerTranLstRp>();
-                        if (_result == null) {
-                            _result = new GetPokerTranLstRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetPokerTranLstRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetPokerTranLstRp();
+                                _rtnList = new List<GetPokerTranLstRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerTranLstRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -492,11 +532,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetTeamRp _result = null;
                     List<GetTeamRp> _rtnList = null;
                     try {
-                        _rtnList = new List<GetTeamRp>();
-                        if (_result == null) {
-                            _result = new GetTeamRp();
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            _result = __info.GetTeam();
+                            if (_result != null) {
+                                _rtnList = new List<GetTeamRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetTeamRp();
+                                _rtnList = new List<GetTeamRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTeamRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -539,13 +585,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetUserInfoByActionCodeRp _result = null;
                     List<GetUserInfoByActionCodeRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetUserInfoByActionCode(JsonConvert.DeserializeObject<GetUserInfoByActionCodeRt>(_t.wInputJson));
-                        _rtnList = new List<GetUserInfoByActionCodeRp>();
-                        if (_result == null) {
-                            _result = new GetUserInfoByActionCodeRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetUserInfoByActionCodeRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetUserInfoByActionCodeRp();
+                                _rtnList = new List<GetUserInfoByActionCodeRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetUserInfoByActionCodeRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -628,6 +678,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void SetPokerInsRatioTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerInsRatio")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerInsRatio").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -676,10 +727,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
         public void SetPokerInsTranDtlTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerInsTranDtl")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerInsTranDtl").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -728,6 +781,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -784,6 +838,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void SetPokerTranTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerTran")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerTran").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -832,10 +887,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
         public void SetPokerTranAgentLeaveTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerTranAgentLeave")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerTranAgentLeave").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -884,6 +941,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -1106,6 +1164,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void GenInsuranceRatioTest() {
+            /* no use
             if (__testCaseList.Any(x => x.wFunctionName == "GenInsuranceRatio")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GenInsuranceRatio").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -1154,6 +1213,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test()]
@@ -1222,13 +1282,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     GetPokerTranDtlRp _result = null;
                     List<GetPokerTranDtlRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetPokerTranDtl(JsonConvert.DeserializeObject<GetPokerTranDtlRt>(_t.wInputJson));
-                        _rtnList = new List<GetPokerTranDtlRp>();
-                        if (_result == null) {
-                            _result = new GetPokerTranDtlRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetPokerTranDtlRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetPokerTranDtlRp();
+                                _rtnList = new List<GetPokerTranDtlRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerTranDtlRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1246,6 +1310,132 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 }
                 if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetPokerAgentAddCapitalDtlTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerAgentAddCapitalDtl")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerAgentAddCapitalDtl").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetPokerAgentAddCapitalDtlRp> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
+                            _rtnList = __info.GetPokerAgentAddCapitalDtl(JsonConvert.DeserializeObject<GetPokerAgentAddCapitalDtlRt>(_t.wInputJson));
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerAgentAddCapitalDtlRp), __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetPokerReserveLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerReserveLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerReserveLst").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    GetPokerReserveLstRp _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
+                            _rtnList = __info.GetPokerReserveLst(JsonConvert.DeserializeObject<GetPokerReserveLstRt>(_t.wInputJson));
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerReserveLstRp), __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetPokerTableSeatLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetPokerTableSeatLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerTableSeatLst").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetPokerTableSeatLstRp> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
+                            _rtnList = __info.GetPokerTableSeatLst(JsonConvert.DeserializeObject<GetPokerTableSeatLstRt>(_t.wInputJson));
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerTableSeatLstRp), __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
                 } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }

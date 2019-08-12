@@ -433,8 +433,10 @@ namespace RollsMary.UnitTest {
                 _sqlCmd.Parameters.Add("@pFeature", SqlDbType.VarChar).Value = pTestFlowCase.wFeature;
                 _sqlCmd.Parameters.Add("@pProcessGrp", SqlDbType.VarChar).Value = pTestFlowCase.wProcessGrp;
                 _sqlCmd.Parameters.Add("@pMethod", SqlDbType.VarChar).Value = pTestFlowCase.wMethod;
+                _sqlCmd.Parameters.Add("@pIsReplaceOldData", SqlDbType.VarChar).Value = "N";
+                _sqlCmd.Parameters.Add("@pPartialResultName", SqlDbType.NVarChar).Value = pTestFlowCase.wParamExt;
                 _sqlCmd.Parameters.Add("@pRefKey", SqlDbType.VarChar).Value = pRefKey;
-                _sqlCmd.Parameters.Add("@pDelayTime", SqlDbType.Int).Value = pDelayTime; 
+                _sqlCmd.Parameters.Add("@pDelayTime", SqlDbType.Int).Value = pDelayTime;
                 _sqlCmd.Parameters.Add("@pRtn", SqlDbType.NVarChar, 3000);
                 _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
                 _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, int.MaxValue);
@@ -491,7 +493,7 @@ namespace RollsMary.UnitTest {
                 _sqlCmd.Parameters.Add("@pBatchID", SqlDbType.VarChar).Value = pBatchID;
                 _sqlCmd.Parameters.Add("@pFlowRID", SqlDbType.BigInt).Value = pFlowRID;
                 _sqlCmd.Parameters.Add("@pRefKey", SqlDbType.NVarChar).Value = pRefKey;
-                _sqlCmd.Parameters.Add("@pProjectName", SqlDbType.VarChar).Value = pProjectName;                               
+                _sqlCmd.Parameters.Add("@pProjectName", SqlDbType.VarChar).Value = pProjectName;
                 _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
                 _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 3000);
                 _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
@@ -518,8 +520,8 @@ namespace RollsMary.UnitTest {
             }
             return _rtn;
         }
-        public static bool SetTestFlowTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
-            bool _rtn = false;
+        public static void SetTestFlowTranDel(string pBatchID, long pFlowRID, TestFlowCaseModel pTestFlowCase, string sConnectionString, ref string pRtnMsg) {
+            //bool _rtn = false;
             try {
                 sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
                 StringBuilder _sbOutput = new StringBuilder();
@@ -548,19 +550,22 @@ namespace RollsMary.UnitTest {
                 _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
                 _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
 
-
-                pErrCode = _sErrCode;
-                pErrMsg = _sErrMsg;
-                if (pErrCode == 0)
-                    _rtn = true;
-                else
-                    _rtn = false;
+                if (_sErrCode == 0) {
+                    pTestFlowCase.wRtnErrCode = _sErrCode;
+                    pTestFlowCase.wRtnMsg = "OK";
+                } else {
+                    pTestFlowCase.wRtnErrCode = _sErrCode;
+                    pTestFlowCase.wRtnMsg = _sErrMsg;
+                }
+                pRtnMsg = pTestFlowCase.wRtnMsg;
 
             } catch (Exception ex) {
-                _rtn = false;
+                // _rtn = false;
+                pTestFlowCase.wRtnErrCode = 999;
+                pTestFlowCase.wRtnMsg = ex.Message;
                 throw;
             }
-            return _rtn;
+            //return _rtn;
         }
 
 
@@ -580,22 +585,22 @@ namespace RollsMary.UnitTest {
                 _sqlCmd.Parameters.Clear();
                 _sqlCmd.Parameters.Add("@pTelebetTranDtlRID", SqlDbType.BigInt).Value = pTestCase.pRowID;
                 _sqlCmd.Parameters.Add("@pResponseStatus", SqlDbType.Char).Value = pTestCase.pStatus;
-                _sqlCmd.Parameters.Add("@pUpdBy", SqlDbType.BigInt).Value =  pTestCase.pUpdBy;
+                _sqlCmd.Parameters.Add("@pUpdBy", SqlDbType.BigInt).Value = pTestCase.pUpdBy;
                 _sqlCmd.Parameters.Add("@pMainCompNo", SqlDbType.Int).Value = pTestCase.pCompNo;
                 _sqlCmd.Parameters.Add("@pTestMode", SqlDbType.Int).Value = 0;
-                _sqlCmd.Parameters.Add("@pNonceToken", SqlDbType.VarChar).Value = "";  
+                _sqlCmd.Parameters.Add("@pNonceToken", SqlDbType.VarChar).Value = "";
                 _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
-                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);                
+                _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);
                 _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
                 _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
 
                 _sqlConn.Open();
                 _sqlCmd.ExecuteNonQuery();
                 _sqlConn.Close();
-            
+
                 _sErrCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
                 _sErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
-              
+
                 pErrCode = _sErrCode;
                 pErrMsg = _sErrMsg;
                 if (pErrCode == 0)
@@ -611,7 +616,7 @@ namespace RollsMary.UnitTest {
             return _rtn;
         }
 
-        public static bool RecalTelebetWalletBal_ByAgentCodeIn(string pConnectionString, TestCaseRt pTestCase, ref int pErrCode, ref string pErrMsg) {
+        public static bool RecalTelebetWalletBal_ByAgentCodeIn(string pConnectionString, string pAgentCodeIn, ref object pRtnList, ref string pRtnMsg) {
             bool _rtn = false;
             try {
                 StringBuilder _sbOutput = new StringBuilder();
@@ -620,19 +625,19 @@ namespace RollsMary.UnitTest {
                 SqlCommand _sqlCmd = new SqlCommand("util.RecalTelebetWalletBal_ByAgentCodeIn", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
-                _sqlCmd.Parameters.Add("@pAgentCodeIn", SqlDbType.VarChar).Value = pTestCase.pAgentCodeIn;
+                _sqlCmd.Parameters.Add("@pAgentCodeIn", SqlDbType.VarChar).Value = pAgentCodeIn;
                 _sqlCmd.Parameters.Add("@pActionType", SqlDbType.VarChar).Value = "";
-                _sqlCmd.Parameters.Add("@pTestMode", SqlDbType.Int).Value = 0;                                
+                _sqlCmd.Parameters.Add("@pTestMode", SqlDbType.Int).Value = 0;
 
                 _sqlConn.Open();
                 _sqlCmd.ExecuteNonQuery();
                 _sqlConn.Close();
                 _rtn = true;
-                pErrCode = 0;
+                pRtnList = "Deleted";
 
             } catch (Exception ex) {
                 _rtn = false;
-                pErrMsg += " Exception:" + ex.Message;
+                pRtnMsg += " Exception:" + ex.Message;
                 throw;
             }
             return _rtn;
@@ -895,7 +900,7 @@ namespace RollsMary.UnitTest {
                                     _testResult = "Pass";
 
                                 } else if (pRtnMsg == "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
-                                    _sMessage = "Expected Case [Fail] but--> SP return passed";
+                                    _sMessage = "CASE: " + pTestCase.wDesc + ", Expect Result is Fail but the return is Passed";
                                     _testResult = "Fail";
 
                                 } else {
@@ -907,6 +912,13 @@ namespace RollsMary.UnitTest {
                         } else {
                             _testResult = "Fail";
                             _sMessage = pRtnMsg;
+
+                            if (pRtnMsg != "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
+                                _sMessage = "Expected Case [Fail]: " + "Set Test case is passed.";
+                                _sMessage += " (SP Return Error Code: " + pTestCase.wRtnErrCode.ToString() + " Error Message: " + pTestCase.wRtnMsg + ")";
+                                _testResult = "Pass";
+
+                            }
                         }
                     } else {
                         _testResult = "Fail";

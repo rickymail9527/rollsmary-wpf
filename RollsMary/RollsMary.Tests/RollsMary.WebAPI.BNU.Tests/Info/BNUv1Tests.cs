@@ -69,11 +69,14 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                             }
                         }
 
-                        _rtnList = new List<PushDataResultModel>();
-                        if (_result == null) {
+                        if (_result != null) {
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
                             _result = new PushDataResultModel();
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(PushDataResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -127,11 +130,14 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                                 }
                             }
                         }
-                        _rtnList = new List<PushDataResultModel>();
-                        if (_result == null) {
+                        if (_result != null) {
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
                             _result = new PushDataResultModel();
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(PushDataResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -186,11 +192,14 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                             }
                         }
 
-                        _rtnList = new List<PushDataResultModel>();
-                        if (_result == null) {
+                        if (_result != null) {
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
                             _result = new PushDataResultModel();
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(PushDataResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

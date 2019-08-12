@@ -358,6 +358,7 @@
         public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
         public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
         public const string CREDITCONTROLV3FOLLOWERMANAGEMENT = "CREDITCONTROLV3FOLLOWERMANAGEMENT";
+        public const string AGENTPROFILE_CREDITCONTROL = "AGENTPROFILE_CREDITCONTROL";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -459,6 +460,8 @@
         public const string CHIPTRAN_B_LST_DICJ = "CHIPTRAN_B_LST_DICJ";
         public const string CHIPTRAN_I_LST_DICJ = "CHIPTRAN_I_LST_DICJ";
 
+        public const string AGENTPROFILEHOLDCHIPTRANLST = "AGENTPROFILEHOLDCHIPTRANLST";
+
         //MARKER
         public const string CREDITLST = "CREDITLST";
 
@@ -546,6 +549,7 @@
 
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
+        public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
@@ -1142,6 +1146,7 @@
         public const string COMPLAINTFOLLOWDTL = "COMPLAINTFOLLOWDTL";
         public const string ADVICELST = "ADVICELST";
         public const string ADVICEDTL = "ADVICEDTL";
+        public const string ADVICEFOLLOWDTL = "ADVICEFOLLOWDTL";
         public const string POINTSTRADINGLST = "POINTSTRADINGLST";
         public const string POINTSTRADINGDTL = "POINTSTRADINGDTL";
         public const string POINTSTRADINGREMARKSDTL = "POINTSTRADINGREMARKSDTL";
@@ -1230,6 +1235,7 @@
         //Poker
         public const string POKERLST = "POKERLST";
         public const string POKERDTL = "POKERDTL";
+        public const string POKERDTLV2 = "POKERDTLV2";
         public const string POPUPPOKERINSURANCETRAN = "POPUPPOKERINSURANCETRAN";
         public const string POPUPPOKERINSURANCEBETTING = "POPUPPOKERINSURANCEBETTING";
         public const string POPUPPOKERPLAYEREND = "POPUPPOKERPLAYEREND";
@@ -1250,6 +1256,9 @@
         public const string POPUPPOKERSENDSMS = "POPUPPOKERSENDSMS";
         public const string POKERSETTLEITEMSETLST = "POKERSETTLEITEMSETLST";
         public const string POKERSETTLEITEMSETDTL = "POKERSETTLEITEMSETDTL";
+        public const string POKERLSTV2 = "POKERLSTV2";
+        public const string POKERAGENTROLLMANAGEMENT = "POKERAGENTROLLMANAGEMENT";
+        public const string POKERLEVEL = "POKERLEVEL";
 
 
         // KPI

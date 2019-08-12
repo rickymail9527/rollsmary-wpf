@@ -40,7 +40,7 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetRptPokerAgentRollAndWinLossResult> GetRptPokerAgentRollAndWinLoss(string AgentCodeIn, DateTime FmDate, DateTime? ToDate, int CompNo, string CageCodeIn, string CurrCode) {
+        public List<GetRptPokerAgentRollAndWinLossResult> GetRptPokerAgentRollAndWinLoss(string AgentCodeIn, DateTime? FmDate, DateTime? ToDate, int CompNo, string CageCodeIn, string CurrCode) {
             try {
                 List<GetRptPokerAgentRollAndWinLossResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
@@ -69,6 +69,18 @@ namespace RollsMary.Data.Infos {
                 List<GetRptPokerAgentTotalRollingResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
                     _return = _spDbCtx.GetRptPokerAgentTotalRolling(pAgentCodeIn, pShowSubLevel, pLocation, pYearMth, pCompNo, pCageCodeIn, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptPokerSettleCommResult> GetRptPokerSettleComm(string pYearMth, string pAgentCodeIn, string pShowSubLevel, DateTime? pFDate, DateTime? pTDate) {
+            try {
+                List<GetRptPokerSettleCommResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerSettleComm(pYearMth, pAgentCodeIn, pShowSubLevel, pFDate, pTDate).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

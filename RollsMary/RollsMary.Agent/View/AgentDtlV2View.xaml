@@ -640,21 +640,7 @@
                                                 ValidatesOnExceptions="True" />
                                         </CheckBox.IsChecked>
                                     </CheckBox>
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLevelType}" />
-                                    <ComboBox
-                                        x:Name="cbLevelType"
-                                        MinWidth="120"
-                                        DisplayMemberPath="wTitle"
-                                        ItemsSource="{Binding AgentLevelList}"
-                                        SelectedValuePath="wCode">
-                                        <ComboBox.SelectedValue>
-                                            <Binding
-                                                Mode="TwoWay"
-                                                NotifyOnValidationError="True"
-                                                Path="AgentDtlResult.wLevelType"
-                                                ValidatesOnExceptions="True" />
-                                        </ComboBox.SelectedValue>
-                                    </ComboBox>
+
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentTypeRemark}" />
@@ -1172,28 +1158,6 @@
                                 </StackPanel>
                             </StackPanel>
 
-                            <StackPanel
-                                Margin="0,0,0,5"
-                                Orientation="Horizontal"
-                                Visibility="Collapsed">
-                                <TextBlock
-                                    FontSize="10"
-                                    Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.txtBindingMobileSunAppsPhoneNum}" />
-                                <TextBox
-                                    Width="500"
-                                    MaxLength="200"
-                                    Style="{StaticResource TextBoxStyle}"
-                                    TextWrapping="Wrap">
-                                    <TextBox.Text>
-                                        <Binding
-                                            Mode="TwoWay"
-                                            NotifyOnValidationError="True"
-                                            Path="AgentExtResult.wBindingSunAppTel"
-                                            ValidatesOnExceptions="True" />
-                                    </TextBox.Text>
-                                </TextBox>
-                            </StackPanel>
                             <!--<StackPanel x:Name="spAgentRemarkHis" Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsNew,Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                                 <StackPanel>
                                     <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.global_txtGroupRemark}" />
@@ -1567,22 +1531,7 @@
                             <StackPanel Margin="105,0,0,5" Orientation="Horizontal">
                                 <StackPanel IsEnabled="{Binding IsEnabledOtherD}" Orientation="Horizontal">
                                     <CheckBox
-                                        x:Name="chkIsBindingMobileSunApps"
-                                        VerticalAlignment="Center"
-                                        VerticalContentAlignment="Center"
-                                        Content="{x:Static lang:Lang.txtIsBindingMobileSunApps}">
-                                        <CheckBox.IsChecked>
-                                            <Binding
-                                                Converter="{StaticResource CheckBoxValConverter}"
-                                                Mode="TwoWay"
-                                                NotifyOnValidationError="True"
-                                                Path="AgentDtlResult.wIsBindingMobileSunApps"
-                                                ValidatesOnExceptions="True" />
-                                        </CheckBox.IsChecked>
-                                    </CheckBox>
-                                    <CheckBox
                                         x:Name="chkIsNameCardProvided"
-                                        Margin="20,0,0,0"
                                         VerticalAlignment="Center"
                                         VerticalContentAlignment="Center"
                                         Content="{x:Static lang:Lang.txtIsNameCardProvided}">
@@ -1648,52 +1597,6 @@
                                     </CheckBox.IsChecked>
                                 </CheckBox>
                             </StackPanel>
-
-                            <StackPanel
-                                Margin="105,0,0,5"
-                                IsEnabled="{Binding IsEnabledOtherE}"
-                                Orientation="Horizontal">
-                                <CheckBox
-                                    x:Name="chkOverseasVIPExp"
-                                    VerticalAlignment="Center"
-                                    VerticalContentAlignment="Center"
-                                    Command="{Binding OverseasVIPExpCommand}"
-                                    Content="{x:Static lang:Lang.txtOverseasVIPExp}">
-                                    <CheckBox.IsChecked>
-                                        <Binding
-                                            Converter="{StaticResource CheckBoxValConverter}"
-                                            Mode="TwoWay"
-                                            NotifyOnValidationError="True"
-                                            Path="AgentDtlResult.wOverseasVIPExp"
-                                            ValidatesOnExceptions="True" />
-                                    </CheckBox.IsChecked>
-                                    <i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="Unchecked">
-                                            <i:InvokeCommandAction Command="{Binding SetEmptyStringCommand}" CommandParameter="{Binding ElementName=tbOverseasVIPExpDtl}" />
-                                        </i:EventTrigger>
-                                    </i:Interaction.Triggers>
-                                </CheckBox>
-                                <TextBox
-                                    x:Name="tbOverseasVIPExpDtl"
-                                    Margin="20,0,0,0"
-                                    IsEnabled="{Binding IsChecked, ElementName=chkOverseasVIPExp}"
-                                    MaxLength="25"
-                                    Style="{StaticResource TextBoxStyle}">
-                                    <i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="LostFocus">
-                                            <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
-                                        </i:EventTrigger>
-                                    </i:Interaction.Triggers>
-                                    <TextBox.Text>
-                                        <Binding
-                                            Mode="TwoWay"
-                                            NotifyOnValidationError="True"
-                                            Path="AgentDtlResult.wOverseasVIPExpDtl"
-                                            ValidatesOnExceptions="True" />
-                                    </TextBox.Text>
-                                </TextBox>
-                            </StackPanel>
-
 
                             <StackPanel IsEnabled="{Binding IsEnabledOtherF}">
                                 <StackPanel Margin="37,0,0,0">
@@ -2342,59 +2245,7 @@
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
                                             </StackPanel>-->
                                         </StackPanel>
-                                        <StackPanel Grid.Row="2" Grid.Column="1">
-                                            <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
-                                                <ListBox
-                                                    x:Name="SunAppAuthAccessRight"
-                                                    ItemsSource="{Binding SunAppAuthRight, NotifyOnSourceUpdated=True}"
-                                                    SelectionMode="Multiple">
-                                                    <ListBox.Template>
-                                                        <ControlTemplate TargetType="{x:Type ListBox}">
-                                                            <WrapPanel
-                                                                Width="700"
-                                                                Margin="-5,0,0,0"
-                                                                IsItemsHost="True"
-                                                                Orientation="Horizontal" />
-                                                        </ControlTemplate>
-                                                    </ListBox.Template>
-                                                    <ListBox.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <CheckBox
-                                                                Width="200"
-                                                                Padding="5,5"
-                                                                VerticalAlignment="Center"
-                                                                Content="{Binding Title}"
-                                                                IsChecked="{Binding IsSelected, Mode=TwoWay}" />
-                                                        </DataTemplate>
-                                                    </ListBox.ItemTemplate>
-                                                    <ListBox.ItemContainerStyle>
-                                                        <Style TargetType="{x:Type ListBoxItem}">
-                                                            <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
-                                                            <Setter Property="Template">
-                                                                <Setter.Value>
-                                                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                                                        <Grid Background="{TemplateBinding Background}">
-                                                                            <ContentPresenter
-                                                                                Margin="{TemplateBinding Padding}"
-                                                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                                                Content="{TemplateBinding Content}"
-                                                                                ContentTemplate="{TemplateBinding ContentTemplate}" />
-                                                                        </Grid>
-                                                                    </ControlTemplate>
-                                                                </Setter.Value>
-                                                            </Setter>
-                                                        </Style>
-                                                    </ListBox.ItemContainerStyle>
 
-                                                </ListBox>
-                                                <!--<StackPanel Margin="0" Orientation="Horizontal">
-                                                <TextBlock
-                                                    Width="auto"
-                                                    Style="{StaticResource LabelStyle}"
-                                                    Text="{x:Static lang:Lang.wAuShoppingHint}" />
-                                            </StackPanel>-->
-                                            </StackPanel>
-                                        </StackPanel>
                                     </Grid>
                                 </Border>
                             </StackPanel>

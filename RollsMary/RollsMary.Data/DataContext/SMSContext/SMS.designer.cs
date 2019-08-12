@@ -774,6 +774,13 @@ namespace RollsMary.Data.DataContext.SMSContext
 			pErrMsg = ((string)(result.GetParameterValue(13)));
 			return ((int)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentProfileCheckInSMSSet")]
+		public ISingleResult<GetAgentProfileCheckInSMSSetResult> GetAgentProfileCheckInSMSSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentProfileCheckInSMSSetResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class CheckGetTelFromCRMResult
@@ -40637,6 +40644,68 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentProfileCheckInSMSSetResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wLvlAgentCodeIn;
+		
+		private string _wIsReceiveCashCheckInSMS;
+		
+		public GetAgentProfileCheckInSMSSetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLvlAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wLvlAgentCodeIn != value))
+				{
+					this._wLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsReceiveCashCheckInSMS", DbType="VarChar(1)")]
+		public string wIsReceiveCashCheckInSMS
+		{
+			get
+			{
+				return this._wIsReceiveCashCheckInSMS;
+			}
+			set
+			{
+				if ((this._wIsReceiveCashCheckInSMS != value))
+				{
+					this._wIsReceiveCashCheckInSMS = value;
 				}
 			}
 		}

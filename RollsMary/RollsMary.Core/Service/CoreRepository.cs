@@ -900,5 +900,18 @@ namespace RollsMary.Core.Service {
             }
             return _rtnList;
         }
+
+        public async Task<GetHoldChipTranCountRp> GetHoldChipTranCount(GetHoldChipTranCountRt pRt) {
+            GetHoldChipTranCountRp _rtn = new GetHoldChipTranCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetHoldChipTranCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

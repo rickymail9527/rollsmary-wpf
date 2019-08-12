@@ -60,6 +60,9 @@
     <None Include="DBConfigForAll.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="DBConfigForAllUAT.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>	
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>

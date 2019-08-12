@@ -1,7 +1,7 @@
 ﻿
 using System.Collections.Generic;
 
-namespace RollsMary.UnitTest.Models {   
+namespace RollsMary.UnitTest.Models {
     public class TestCaseRt {
         public long pRowID { get; set; }
         public int pCompNo { get; set; }
@@ -18,6 +18,7 @@ namespace RollsMary.UnitTest.Models {
         public List<long> pDelCompRIDLst { get; set; }
         public bool pIsSMSResend { get; set; }
         public string pXMLFilterStr { get; set; }
+        public string pFilterXML { get; set; }
         public long? pEventRid { get; set; }
         public string pLangCd { get; set; }
         public long[] pXMLDeptReqRoom { get; set; }
@@ -25,10 +26,10 @@ namespace RollsMary.UnitTest.Models {
         public string pDBName { get; set; }
         public string pTableName { get; set; }
         public string pFieldLst { get; set; }
-        public object pDataStr { get; set; } 
+        public object pDataStr { get; set; }
         public string pRefKey { get; set; }
         public string pApplyKeyName { get; set; }
-        public int pDelayTime { get; set; }        
+        public int pDelayTime { get; set; }
         public string pStatus { get; set; }
         public long pUpdBy { get; set; }
 

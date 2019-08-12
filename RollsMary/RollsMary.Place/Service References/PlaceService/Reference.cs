@@ -24192,9 +24192,6 @@ namespace RollsMary.Place.PlaceService {
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCityField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24210,7 +24207,7 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<int> wCustomerCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wFollowByField;
+        private System.Nullable<long> wFollowByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFollowByCNameField;
@@ -24326,19 +24323,6 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCity {
-            get {
-                return this.wCityField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCityField, value) != true)) {
-                    this.wCityField = value;
-                    this.RaisePropertyChanged("wCity");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCompCName {
             get {
                 return this.wCompCNameField;
@@ -24404,12 +24388,12 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wFollowBy {
+        public System.Nullable<long> wFollowBy {
             get {
                 return this.wFollowByField;
             }
             set {
-                if ((object.ReferenceEquals(this.wFollowByField, value) != true)) {
+                if ((this.wFollowByField.Equals(value) != true)) {
                     this.wFollowByField = value;
                     this.RaisePropertyChanged("wFollowBy");
                 }

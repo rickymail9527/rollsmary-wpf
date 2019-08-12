@@ -3104,7 +3104,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0));
                         SendChangedPwdSMS(__PageAgentCodeIn);
-                        if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
+                        if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoOut.IsPassReset == true) {
                             pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
                         } else {
                             SysInfo.CiscoOut.Status = "1200";    //已接通客戶                        

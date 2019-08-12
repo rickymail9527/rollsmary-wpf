@@ -511,33 +511,33 @@ namespace RollsMary.Agent.ViewModel {
         #endregion commands
 
         #region getters and setters
-        private bool __IsCallBeforeIOU = false;
-        public bool IsCallBeforeIOU {
+        private bool __IsReturnIOUNotify = false;
+        public bool IsReturnIOUNotify {
             get {
-                return __IsCallBeforeIOU;
+                return __IsReturnIOUNotify;
             }
             set {
-                Set(() => IsCallBeforeIOU, ref __IsCallBeforeIOU, value);
+                Set(() => IsReturnIOUNotify, ref __IsReturnIOUNotify, value);
             }
         }
 
-        private bool __IsApproveWithdrawa = false;
-        public bool IsApproveWithdrawa {
+        private bool __IsChipBNotify = false;
+        public bool IsChipBNotify {
             get {
-                return __IsApproveWithdrawa;
+                return __IsChipBNotify;
             }
             set {
-                Set(() => IsApproveWithdrawa, ref __IsApproveWithdrawa, value);
+                Set(() => IsChipBNotify, ref __IsChipBNotify, value);
             }
         }
 
-        private bool __IsApproveRolling = false;
-        public bool IsApproveRolling {
+        private bool __IsBeforeMarkerNotify = false;
+        public bool IsBeforeMarkerNotify {
             get {
-                return __IsApproveRolling;
+                return __IsBeforeMarkerNotify;
             }
             set {
-                Set(() => IsApproveRolling, ref __IsApproveRolling, value);
+                Set(() => IsBeforeMarkerNotify, ref __IsBeforeMarkerNotify, value);
             }
         }
 
@@ -1330,6 +1330,11 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => ShowHighlyValued, ref __showHighlyValued, value); }
         }
 
+        private string __highlyValuedRemark;
+        public string HighlyValuedRemark {
+            get { return __highlyValuedRemark; }
+            set { Set(() => HighlyValuedRemark, ref __highlyValuedRemark, value); }
+        }
         //IsBusy
 
         private bool __IsCompAllStatusBusy = false;
@@ -2319,30 +2324,20 @@ namespace RollsMary.Agent.ViewModel {
         #endregion public functions
 
         #region private functions
-
-        private async void LoadAgentProfileAppsSetting(string agentCodeIn) {
-            //OP#24155 2019-01-04 根據個人化設定，顯示提示
-            IsCallBeforeIOU = false;
-            IsApproveWithdrawa = false;
-            IsApproveRolling = false;
+        private async void LoadAgentSummaryProfileNotify(string agentCodeIn) {
+            //OP#30229 2019-06-25 根據個人化設定，顯示提示
+            IsReturnIOUNotify = false;
+            IsChipBNotify = false;
+            IsBeforeMarkerNotify = false;
             if (string.IsNullOrWhiteSpace(agentCodeIn)) {
                 return;
             }
-            var _rp = await __repository.GetAgentProfileAppsSetting(new GetAgentProfileAppsSettingRt { pAgentCodeIn = agentCodeIn });
+            var _rp = await __repository.GetAgentSummaryProfileNotifyByAgentCodeIn(new GetAgentSummaryProfileNotifyByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
             if (_rp.msg == "OK") {
                 if (_rp.wLst.Count() > 0) {
-                    if (_rp.wLst[0].EnableAppsSetting == "Y") {
-                        if (_rp.wLst[0].CallBeforeIOU == "Y") {
-                            IsCallBeforeIOU = true;
-                        }
-                        if (_rp.wLst[0].ApproveWithdrawal == "Y" && _rp.wLst[0].IsOverCondition == "Y") {
-                            IsApproveWithdrawa = true;
-                        }
-                        if (_rp.wLst[0].ApproveRolling == "Y" && _rp.wLst[0].IsOverCondition == "Y") {
-                            IsApproveRolling = true;
-                        }
-
-                    }
+                    IsReturnIOUNotify = (_rp.wLst[0].IsReturnIOUNotify == "Y");
+                    IsChipBNotify = (_rp.wLst[0].IsChipBNotify == "Y");
+                    IsBeforeMarkerNotify = (_rp.wLst[0].IsBeforeMarkerNotify == "Y");
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -2647,8 +2642,11 @@ namespace RollsMary.Agent.ViewModel {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _agentSummaryRp.msg);
                 }
 
-                //OP#24155, 加載個人化設定 20190106
-                LoadAgentProfileAppsSetting(GetAgentSummaryRt.pAgentCodeIn);
+                ////OP#24155, 加載個人化設定 20190106
+                //LoadAgentProfileAppsSetting(GetAgentSummaryRt.pAgentCodeIn);
+
+                //OP#30229 2019-06-25 根據個人化設定，顯示提示
+                LoadAgentSummaryProfileNotify(GetAgentSummaryRt.pAgentCodeIn);
             } finally {
                 this.IsBusy = false;
             }
@@ -5441,6 +5439,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_txtAmount = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
             GridViewColumn _Col_txtOutstandAmt = new GridViewColumn { Header = Lang.txtOutstandAmt, DisplayMemberBinding = new Binding("wOutstandAmt") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
             GridViewColumn _Col_wRollTypeCodeCName = new GridViewColumn { Header = Lang.txtRollTypeCode, DisplayMemberBinding = new Binding("wRollTypeCodeCName") };
+            GridViewColumn _Col_wGameType = new GridViewColumn { Header = Lang.txtGameType_Poker, DisplayMemberBinding = new Binding("wGameType") };
 
             //DateTime
             GridViewColumn _Col_wCheckOutDateTime = new GridViewColumn { Header = Lang.txtIOUTime, DisplayMemberBinding = new Binding("wCheckOutDateTime") { StringFormat = ConstantString.STR_DATETIME } };
@@ -6112,6 +6111,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wDnAgentCode_wAgentCode);
                     _GridView.Columns.Add(_Col_wDnAgentCName);
+                    _GridView.Columns.Add(_Col_wGameType);
                     _GridView.Columns.Add(_Col_wRollTypeCodeCName);
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wRollingOrg);
@@ -10006,6 +10006,7 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCelebrity = AgentIdentityLstData.Where(m => m.wType == "CELEBRITY").Any();
                     ShowSpecialAcct = AgentIdentityLstData.Where(m => m.wType == "SPECIAL_ACCT").Any();
                     ShowHighlyValued = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").Any();
+                    HighlyValuedRemark = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").FirstOrDefault()?.wRemark;  //2019-07-16 OP#30769,鼠標移過加上提示
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);

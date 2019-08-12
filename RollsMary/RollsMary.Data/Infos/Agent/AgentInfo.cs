@@ -1322,13 +1322,19 @@ namespace RollsMary.Data.Infos.Agent {
 
         #region RoveTran
 
+        /// <summary>
+        /// outdated
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
         public List<GetRoveTranListResult> GetRoveTranList(GetRoveTranListRt pRt, ref string pMsg) {
-            List<GetRoveTranListResult> _rtnList = null;
+            List<GetRoveTranListResult> _rtnList = new List<GetRoveTranListResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRoveTranList(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo, pRt.pCompNo,
-                        pRt.pCustName, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //_rtnList = _dc.GetRoveTranList(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo, pRt.pCompNo,
+                    //    pRt.pCustName, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     pMsg = "OK";
                     return _rtnList;
@@ -1339,13 +1345,18 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
-
+        /// <summary>
+        /// outdated
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
         public GetRoveTran_ByRowIDResult GetRoveTran_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
-            GetRoveTran_ByRowIDResult _rtn = null;
+            GetRoveTran_ByRowIDResult _rtn = new GetRoveTran_ByRowIDResult();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetRoveTran_ByRowID(pRt.RowID).FirstOrDefault();
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //_rtn = _dc.GetRoveTran_ByRowID(pRt.RowID).FirstOrDefault();
 
                     pMsg = "OK";
                     return _rtn;
@@ -4948,17 +4959,18 @@ namespace RollsMary.Data.Infos.Agent {
         }
 
         #region SUNERP
-        public List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+
+        public List<DataContext.SUNERP.AgentContext.GetAgentSummaryProfileNotifyByAgentCodeInResult> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetAgentSummaryProfileNotifyByAgentCodeInResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetAgentSummaryProfileNotifyByAgentCodeIn(pRt.pAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                AcsUtils.WriteEvtLog("GetAgentSummaryProfileNotifyByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -5068,7 +5080,22 @@ namespace RollsMary.Data.Infos.Agent {
 
         }
 
+        public void SendTelbAgentResetWebPasswordSMS(SendTelbAgentResetWebPasswordSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SCM_TelbAgentResetWebPasswordSMS(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SendTelbAgentResetWebPasswordSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
 
+        }
 
         #endregion
 
