@@ -1646,6 +1646,24 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_RollSub.designer.cs">
       <DependentUpon>AtRptSalaryStatement_Summary_RollSub.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_DnLine.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_DnLine.Designer.cs">
+      <DependentUpon>AtRptSalaryStatement_UE_DnLine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_MarkerSumDtl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_MarkerSumDtl.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_UE_MarkerSumDtl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_Summary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_Summary.Designer.cs">
+      <DependentUpon>AtRptSalaryStatement_UE_Summary.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalarySummary.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -5215,6 +5233,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_RollSub.resx">
       <DependentUpon>AtRptSalaryStatement_Summary_RollSub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_DnLine.resx">
+      <DependentUpon>AtRptSalaryStatement_UE_DnLine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_MarkerSumDtl.resx">
+      <DependentUpon>AtRptSalaryStatement_UE_MarkerSumDtl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_Summary.resx">
+      <DependentUpon>AtRptSalaryStatement_UE_Summary.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalarySummary.resx">
       <DependentUpon>AtRptSalarySummary.cs</DependentUpon>
