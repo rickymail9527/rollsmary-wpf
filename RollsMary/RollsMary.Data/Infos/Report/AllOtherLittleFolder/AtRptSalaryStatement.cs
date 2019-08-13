@@ -53,7 +53,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__IsTelB)
                 return ExportAtRptSalaryStatement_UE();
             else
-                return ExportAtRptSalaryStatement_UE();
+                return ExportAtRptSalaryStatement();
         }
 
         private byte[] ExportAtRptSalaryStatement() {
