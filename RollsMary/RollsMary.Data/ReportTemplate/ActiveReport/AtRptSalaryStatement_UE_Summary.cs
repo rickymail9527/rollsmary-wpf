@@ -96,6 +96,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //txtCzechRepublic.Text = __LangList.Where(w => w.wFieldName == "txtCzechRepublic").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             txtTitle.Text = __LangList.Where(w => w.wFieldName == "txtTitle").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtRolling.Text = __LangList.Where(w => w.wFieldName == "txtRolling").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtCommission.Text = __LangList.Where(w => w.wFieldName == "txtCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtDeductMarkerInterest.Text = __LangList.Where(w => w.wFieldName == "txtDeductMarkerInterest").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtActualreceivablesAmt.Text = __LangList.Where(w => w.wFieldName == "txtActualreceivablesAmt").Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -139,43 +140,52 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbComm_TWD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbComm_USD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
-            if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
-                if (__LangCode == "en-GB") {
-                    txtExpOrPointToCash.Text = "Point to Cash this month";
-                } else {
-                    txtExpOrPointToCash.Text = "本月應收積分折現";
-                }
-                // textBox2.Text = "+";
-                tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_USD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            } else {
-                if (__LangCode == "en-GB") {
-                    txtExpOrPointToCash.Text = "Expenses Payable this month";
-                } else if (__LangCode == "ko-KR") {
-                    txtExpOrPointToCash.Text = "금월 미지급 소비";
-                } else if (__LangCode == "ja-JP") {
-                    txtExpOrPointToCash.Text = "今月の未払消費";
-                } else if (__LangCode == "th-TH") {
-                    txtExpOrPointToCash.Text = "จำนวนเงินที่ต้องชำระเดือนนี้";
 
-                } else {
-                    txtExpOrPointToCash.Text = "佣金";
-                }
+            textBox2.Text = "-";
+            tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbExp_USD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
+            //    if (__LangCode == "en-GB") {
+            //        txtExpOrPointToCash.Text = "Point to Cash this month";
+            //    } else {
+            //        txtExpOrPointToCash.Text = "本月應收積分折現";
+            //    }
+            //    textBox2.Text = "+";
+            //    tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_USD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //} else {
+            //    if (__LangCode == "en-GB") {
+            //        txtExpOrPointToCash.Text = "Expenses Payable this month";
+            //    } else if (__LangCode == "ko-KR") {
+            //        txtExpOrPointToCash.Text = "금월 미지급 소비";
+            //    } else if (__LangCode == "ja-JP") {
+            //        txtExpOrPointToCash.Text = "今月の未払消費";
+            //    } else if (__LangCode == "th-TH") {
+            //        txtExpOrPointToCash.Text = "จำนวนเงินที่ต้องชำระเดือนนี้";
 
-                //textBox2.Text = "-";
-                tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_USD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-            }
+            //    } else {
+            //        txtExpOrPointToCash.Text = "佣金";
+            //    }
+
+            //    textBox2.Text = "-";
+            //    tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //    tbExp_USD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //}
 
             tbPenalty_HKD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbPenalty_CNY.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();

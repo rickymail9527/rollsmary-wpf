@@ -51,6 +51,7 @@
             this.tbExp_PHP = new DataDynamics.ActiveReports.TextBox();
             this.tbExp_AUD = new DataDynamics.ActiveReports.TextBox();
             this.txtCommission = new DataDynamics.ActiveReports.TextBox();
+            this.txtRolling = new DataDynamics.ActiveReports.TextBox();
             this.textBox34 = new DataDynamics.ActiveReports.TextBox();
             this.textBox31 = new DataDynamics.ActiveReports.TextBox();
             this.tbPenalty_HKD = new DataDynamics.ActiveReports.TextBox();
@@ -76,6 +77,7 @@
             this.tbTotalCommHKD = new DataDynamics.ActiveReports.TextBox();
             this.tbTotalPenaltyHKD = new DataDynamics.ActiveReports.TextBox();
             this.txtExpOrPointToCash = new DataDynamics.ActiveReports.TextBox();
+            this.txtDeductMarkerInterest = new DataDynamics.ActiveReports.TextBox();
             this.txtActualreceivablesAmt = new DataDynamics.ActiveReports.TextBox();
             this.line1 = new DataDynamics.ActiveReports.Line();
             this.line2 = new DataDynamics.ActiveReports.Line();
@@ -112,6 +114,9 @@
             this.line14 = new DataDynamics.ActiveReports.Line();
             this.line5 = new DataDynamics.ActiveReports.Line();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
+            this.line6 = new DataDynamics.ActiveReports.Line();
+            this.line7 = new DataDynamics.ActiveReports.Line();
+            this.line8 = new DataDynamics.ActiveReports.Line();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
@@ -122,10 +127,6 @@
             this.label18 = new DataDynamics.ActiveReports.Label();
             this.textBox10 = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.txtDeductMarkerInterest = new DataDynamics.ActiveReports.TextBox();
-            this.line6 = new DataDynamics.ActiveReports.Line();
-            this.line7 = new DataDynamics.ActiveReports.Line();
-            this.line8 = new DataDynamics.ActiveReports.Line();
             ((System.ComponentModel.ISupportInitialize)(this.textBox23)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalPaidCommHKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox16)).BeginInit();
@@ -153,6 +154,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbExp_PHP)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbExp_AUD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCommission)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtRolling)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox34)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox31)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_HKD)).BeginInit();
@@ -178,6 +180,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalCommHKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalPenaltyHKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpOrPointToCash)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtActualreceivablesAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbComm_TWD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbExp_TWD)).BeginInit();
@@ -197,7 +200,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.label16)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label18)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -236,6 +238,7 @@
             this.tbExp_CNY,
             this.tbExp_PHP,
             this.tbExp_AUD,
+            this.txtRolling,
             this.txtCommission,
             this.textBox34,
             this.textBox31,
@@ -261,7 +264,6 @@
             this.textBox5,
             this.tbTotalCommHKD,
             this.tbTotalPenaltyHKD,
-            this.txtExpOrPointToCash,
             this.txtDeductMarkerInterest,
             this.txtActualreceivablesAmt,
             this.line1,
@@ -301,7 +303,8 @@
             this.textBox2,
             this.line6,
             this.line7,
-            this.line8});
+            this.line8,
+            this.txtExpOrPointToCash});
             this.detail.Height = 7.647833F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
@@ -604,16 +607,16 @@
             this.tbExp_AUD.Top = 1.251999F;
             this.tbExp_AUD.Width = 1.15F;
             // 
-            // txtCommission
+            // txtRolling
             // 
-            this.txtCommission.Height = 0.603F;
-            this.txtCommission.Left = 0F;
-            this.txtCommission.Name = "txtCommission";
-            this.txtCommission.Style = "color: #494529; font-family: 微軟正黑體; font-size: 14pt; font-weight: bold; text-alig" +
+            this.txtRolling.Height = 0.603F;
+            this.txtRolling.Left = 0F;
+            this.txtRolling.Name = "txtRolling";
+            this.txtRolling.Style = "color: #494529; font-family: 微軟正黑體; font-size: 14pt; font-weight: bold; text-alig" +
     "n: center; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
-            this.txtCommission.Text = "轉碼";
-            this.txtCommission.Top = 0F;
-            this.txtCommission.Width = 3.5F;
+            this.txtRolling.Text = "轉碼";
+            this.txtRolling.Top = 0F;
+            this.txtRolling.Width = 3.5F;
             // 
             // textBox34
             // 
@@ -891,7 +894,18 @@
             this.tbTotalPenaltyHKD.Top = 0.6F;
             this.tbTotalPenaltyHKD.Width = 1.3F;
             // 
-            // txtExpOrPointToCash
+            // txtCommission
+            // 
+            this.txtCommission.Height = 0.6F;
+            this.txtCommission.Left = 4F;
+            this.txtCommission.Name = "txtCommission";
+            this.txtCommission.Style = "color: #494529; font-family: 微軟正黑體; font-size: 14pt; font-weight: bold; text-alig" +
+    "n: center; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
+            this.txtCommission.Text = "佣金";
+            this.txtCommission.Top = 0F;
+            this.txtCommission.Width = 3.3F;
+            // 
+            // txtDeductMarkerInterest
             // 
             this.txtExpOrPointToCash.Height = 0.6F;
             this.txtExpOrPointToCash.Left = 4F;
@@ -1351,6 +1365,45 @@
             this.textBox2.Top = 2.479F;
             this.textBox2.Width = 2.927F;
             // 
+            // line6
+            // 
+            this.line6.Height = 1.439F;
+            this.line6.Left = 6F;
+            this.line6.LineWeight = 1F;
+            this.line6.Name = "line6";
+            this.line6.Top = 0.6030002F;
+            this.line6.Width = 0F;
+            this.line6.X1 = 6F;
+            this.line6.X2 = 6F;
+            this.line6.Y1 = 2.042F;
+            this.line6.Y2 = 0.6030002F;
+            // 
+            // line7
+            // 
+            this.line7.Height = 1.439F;
+            this.line7.Left = 9.8F;
+            this.line7.LineWeight = 1F;
+            this.line7.Name = "line7";
+            this.line7.Top = 0.6000001F;
+            this.line7.Width = 0F;
+            this.line7.X1 = 9.8F;
+            this.line7.X2 = 9.8F;
+            this.line7.Y1 = 2.039F;
+            this.line7.Y2 = 0.6000001F;
+            // 
+            // line8
+            // 
+            this.line8.Height = 1.439F;
+            this.line8.Left = 13.59F;
+            this.line8.LineWeight = 1F;
+            this.line8.Name = "line8";
+            this.line8.Top = 0.6030002F;
+            this.line8.Width = 0F;
+            this.line8.X1 = 13.59F;
+            this.line8.X2 = 13.59F;
+            this.line8.Y1 = 2.042F;
+            this.line8.Y2 = 0.6030002F;
+            // 
             // pageFooter
             // 
             this.pageFooter.Height = 0F;
@@ -1451,56 +1504,6 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // txtDeductMarkerInterest
-            // 
-            this.txtDeductMarkerInterest.Height = 0.603F;
-            this.txtDeductMarkerInterest.Left = 7.800002F;
-            this.txtDeductMarkerInterest.Name = "txtDeductMarkerInterest";
-            this.txtDeductMarkerInterest.Style = "color: #494529; font-family: 微軟正黑體; font-size: 14pt; font-weight: bold; text-alig" +
-    "n: center; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
-            this.txtDeductMarkerInterest.Text = "M息";
-            this.txtDeductMarkerInterest.Top = 0F;
-            this.txtDeductMarkerInterest.Width = 3.3F;
-            // 
-            // line6
-            // 
-            this.line6.Height = 1.439F;
-            this.line6.Left = 6F;
-            this.line6.LineWeight = 1F;
-            this.line6.Name = "line6";
-            this.line6.Top = 0.6030002F;
-            this.line6.Width = 0F;
-            this.line6.X1 = 6F;
-            this.line6.X2 = 6F;
-            this.line6.Y1 = 2.042F;
-            this.line6.Y2 = 0.6030002F;
-            // 
-            // line7
-            // 
-            this.line7.Height = 1.439F;
-            this.line7.Left = 9.8F;
-            this.line7.LineWeight = 1F;
-            this.line7.Name = "line7";
-            this.line7.Top = 0.6000001F;
-            this.line7.Width = 0F;
-            this.line7.X1 = 9.8F;
-            this.line7.X2 = 9.8F;
-            this.line7.Y1 = 2.039F;
-            this.line7.Y2 = 0.6000001F;
-            // 
-            // line8
-            // 
-            this.line8.Height = 1.439F;
-            this.line8.Left = 13.59F;
-            this.line8.LineWeight = 1F;
-            this.line8.Name = "line8";
-            this.line8.Top = 0.6030002F;
-            this.line8.Width = 0F;
-            this.line8.X1 = 13.59F;
-            this.line8.X2 = 13.59F;
-            this.line8.Y1 = 2.042F;
-            this.line8.Y2 = 0.6030002F;
-            // 
             // AtRptSalaryStatement_UE_Summary
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
@@ -1548,6 +1551,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbExp_PHP)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbExp_AUD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCommission)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtRolling)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox34)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox31)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPenalty_HKD)).EndInit();
@@ -1573,6 +1577,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalCommHKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTotalPenaltyHKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpOrPointToCash)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtActualreceivablesAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbComm_TWD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbExp_TWD)).EndInit();
@@ -1592,7 +1597,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.label16)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label18)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -1600,6 +1604,7 @@
         private DataDynamics.ActiveReports.GroupHeader groupHeader1;
         private DataDynamics.ActiveReports.GroupFooter groupFooter1;
         private DataDynamics.ActiveReports.TextBox txtCommission;
+        private DataDynamics.ActiveReports.TextBox txtRolling;
         private DataDynamics.ActiveReports.TextBox tbTotalCommHKD;
         private DataDynamics.ActiveReports.TextBox textBox3;
         private DataDynamics.ActiveReports.TextBox textBox6;

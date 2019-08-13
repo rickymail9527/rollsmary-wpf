@@ -49,10 +49,11 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pUseOldFormat"] is string) _useOldFormat = __valCollect["pUseOldFormat"].ToString();
             if (__valCollect["pLocationGrp"] is string) _LocationGrp = __valCollect["pLocationGrp"].ToString();
+            //2019-08-13 OP#32688 UE糧單 
             if (__IsTelB)
                 return ExportAtRptSalaryStatement_UE();
             else
-                return ExportAtRptSalaryStatement();
+                return ExportAtRptSalaryStatement_UE();
         }
 
         private byte[] ExportAtRptSalaryStatement() {
@@ -1132,14 +1133,14 @@ namespace RollsMary.Data.Infos.Report {
             List<GetBFPointSummary_ReportResult> _BFPointSummaryList = __info.GetBFPointSummary_Report(pAgentCodeIns, __year, __month);
 
             // Get lang list record
-            __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_UE_Summary");
+            __langList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
 
             __lookupLangList = __info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" || q.wType == "TT_LOCATION" || q.wType == "TT_LINEGRP" || q.wType == "TT_EXPENSE_TYPE").ToList();
 
             __compNameByLang = __info.GetRptCompNameByLang(pLangCode).ToList();
 
-            List<GetRptLangResult> _PointLangList = __info.GetRptLang(__langCode, "SalaryStatementSum_PointSub");
-            List<GetRptLangResult> _RollLangList = __info.GetRptLang(__langCode, "SalaryStatementSum_RollSub");
+            List<GetRptLangResult> _PointLangList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
+            List<GetRptLangResult> _RollLangList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
 
 
 
@@ -1171,14 +1172,13 @@ namespace RollsMary.Data.Infos.Report {
 
             #endregion
 
-
             #region 佣金單 - 下線收益
             //if (pIsIncludeSummaryDownDtl == "Y") {
             //2019-08-13 佣金單 - 下線收益
             AtRptSalaryStatement_UE_DnLine rptSalarySummaryDownDtl_UE = new AtRptSalaryStatement_UE_DnLine();
 
             // Get lang list record
-            __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_UE_DnLine");
+            __langList = __info.GetRptLang(__langCode, "AtRptSS_UE_DnLine");
 
             List<GetMthEndRpt_V2Result> _monthEndDtlLst = __info.GetMthEndRptDetailComplex(0, string.Empty, pYearMth, pAgentCodeIns, pLineGrp, "N", pLocationGrpDtl, pTryRunMode).OrderBy(q => q.wSettleLevel).ThenBy(q => q.wDnAgentCode).ThenBy(q => q.wCompNo).ToList();
 
@@ -1734,7 +1734,7 @@ namespace RollsMary.Data.Infos.Report {
             // MultiLang
             string _langCode = pLangCode;
 
-            __langList = __info.GetRptLang(_langCode, "rMarkerReport").ToList();
+            __langList = __info.GetRptLang(_langCode, "AtRptSS_UE_MarkerSumDtl").ToList();
 
             List<GetRptMarker_ReportResult> _markerDataLst = __info.GetMarker_Report(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
                                                                                  pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, pLangCode);
@@ -1761,9 +1761,9 @@ namespace RollsMary.Data.Infos.Report {
             AtRptSalaryStatement_UE_MarkerSumDtl rptMarker = new AtRptSalaryStatement_UE_MarkerSumDtl();
 
             // Get lang list record
-            __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_UE_MarkerSumDtl");
+            __langList = __info.GetRptLang(__langCode, "AtRptSS_UE_MarkerSumDtl");
 
-            List<GetRptLangResult> _MarkerSumSubLangList = __info.GetRptLang(__langCode, "SalaryStatementMarkerSum_Sub");
+            List<GetRptLangResult> _MarkerSumSubLangList = __info.GetRptLang(__langCode, "SS_UEMarkerSum");
 
             try {
                 rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
