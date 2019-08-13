@@ -1,27 +1,27 @@
 ﻿namespace RollsMary.Data.ReportTemplate.ActiveReport {
-	/// <summary>
-	/// Summary description for AtRptSalarySummary_V2.
-	/// </summary>
-	partial class AtRptSalaryStatement_UE_Summary {
-		private DataDynamics.ActiveReports.PageHeader pageHeader;
-		private DataDynamics.ActiveReports.Detail detail;
-		private DataDynamics.ActiveReports.PageFooter pageFooter;
+    /// <summary>
+    /// Summary description for AtRptSalarySummary_V2.
+    /// </summary>
+    partial class AtRptSalaryStatement_UE_Summary {
+        private DataDynamics.ActiveReports.PageHeader pageHeader;
+        private DataDynamics.ActiveReports.Detail detail;
+        private DataDynamics.ActiveReports.PageFooter pageFooter;
 
-		/// <summary>
-		/// Clean up any resources being used.
-		/// </summary>
-		protected override void Dispose(bool disposing) {
-			if (disposing) {
-			}
-			base.Dispose(disposing);
-		}
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        protected override void Dispose(bool disposing) {
+            if (disposing) {
+            }
+            base.Dispose(disposing);
+        }
 
-		#region ActiveReport Designer generated code
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
-		/// </summary>
-		private void InitializeComponent() {
+        #region ActiveReport Designer generated code
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent() {
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.detail = new DataDynamics.ActiveReports.Detail();
             this.tbComm_HKD = new DataDynamics.ActiveReports.TextBox();
@@ -72,7 +72,6 @@
             this.label18 = new DataDynamics.ActiveReports.Label();
             this.textBox10 = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.line55 = new DataDynamics.ActiveReports.Line();
             this.line7 = new DataDynamics.ActiveReports.Line();
             this.line8 = new DataDynamics.ActiveReports.Line();
             this.line3 = new DataDynamics.ActiveReports.Line();
@@ -562,7 +561,7 @@
     "";
             this.txtCommission.Text = "佣金";
             this.txtCommission.Top = 0.27F;
-            this.txtCommission.Width = 1.502F;
+            this.txtCommission.Width = 1.45F;
             // 
             // line32
             // 
@@ -696,8 +695,8 @@
             this.textBox8.Left = 1.5F;
             this.textBox8.MultiLine = false;
             this.textBox8.Name = "textBox8";
-            this.textBox8.Style = "background-color: White; color: Black; font-family: 微軟正黑體; font-size: 11.25pt; te" +
-    "xt-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.textBox8.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.textBox8.Text = "@pAgentCode";
             this.textBox8.Top = 0.404F;
             this.textBox8.Width = 2F;
@@ -745,26 +744,10 @@
             // 
             // reportFooter1
             // 
-            this.reportFooter1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.line55});
             this.reportFooter1.Height = 1.59225F;
             this.reportFooter1.KeepTogether = true;
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
-            // 
-            // line55
-            // 
-            this.line55.Height = 0F;
-            this.line55.Left = 0F;
-            this.line55.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(138)))), ((int)(((byte)(84)))));
-            this.line55.LineWeight = 8F;
-            this.line55.Name = "line55";
-            this.line55.Top = 0F;
-            this.line55.Width = 15.55F;
-            this.line55.X1 = 0F;
-            this.line55.X2 = 15.55F;
-            this.line55.Y1 = 0F;
-            this.line55.Y2 = 0F;
             // 
             // line7
             // 
@@ -980,7 +963,7 @@
             this.PageSettings.Orientation = DataDynamics.ActiveReports.Document.PageOrientation.Landscape;
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 16.22883F;
+            this.PrintWidth = 13.73925F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -1030,28 +1013,27 @@
             ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
-		}
-		#endregion
-		private DataDynamics.ActiveReports.GroupHeader groupHeader1;
-		private DataDynamics.ActiveReports.GroupFooter groupFooter1;
-		private DataDynamics.ActiveReports.ReportHeader reportHeader1;
-		private DataDynamics.ActiveReports.ReportFooter reportFooter1;
-		private DataDynamics.ActiveReports.TextBox tbComm_HKD;
-		private DataDynamics.ActiveReports.TextBox tbComm_CNY;
-		private DataDynamics.ActiveReports.TextBox tbComm_PHP;
-		private DataDynamics.ActiveReports.TextBox tbPenalty_HKD;
-		private DataDynamics.ActiveReports.TextBox tbPenalty_CNY;
-		private DataDynamics.ActiveReports.TextBox tbPenalty_PHP;
-		private DataDynamics.ActiveReports.TextBox tbPaidComm_HKD;
-		private DataDynamics.ActiveReports.TextBox tbPaidComm_CNY;
-		private DataDynamics.ActiveReports.TextBox tbPaidComm_PHP;
-		private DataDynamics.ActiveReports.TextBox textBox5;
-		private DataDynamics.ActiveReports.Label txtTitle;
-		private DataDynamics.ActiveReports.TextBox textBox8;
-		private DataDynamics.ActiveReports.Label label16;
-		private DataDynamics.ActiveReports.Label label18;
-		private DataDynamics.ActiveReports.Line line55;
-		protected DataDynamics.ActiveReports.TextBox textBox10;
+        }
+        #endregion
+        private DataDynamics.ActiveReports.GroupHeader groupHeader1;
+        private DataDynamics.ActiveReports.GroupFooter groupFooter1;
+        private DataDynamics.ActiveReports.ReportHeader reportHeader1;
+        private DataDynamics.ActiveReports.ReportFooter reportFooter1;
+        private DataDynamics.ActiveReports.TextBox tbComm_HKD;
+        private DataDynamics.ActiveReports.TextBox tbComm_CNY;
+        private DataDynamics.ActiveReports.TextBox tbComm_PHP;
+        private DataDynamics.ActiveReports.TextBox tbPenalty_HKD;
+        private DataDynamics.ActiveReports.TextBox tbPenalty_CNY;
+        private DataDynamics.ActiveReports.TextBox tbPenalty_PHP;
+        private DataDynamics.ActiveReports.TextBox tbPaidComm_HKD;
+        private DataDynamics.ActiveReports.TextBox tbPaidComm_CNY;
+        private DataDynamics.ActiveReports.TextBox tbPaidComm_PHP;
+        private DataDynamics.ActiveReports.TextBox textBox5;
+        private DataDynamics.ActiveReports.Label txtTitle;
+        private DataDynamics.ActiveReports.TextBox textBox8;
+        private DataDynamics.ActiveReports.Label label16;
+        private DataDynamics.ActiveReports.Label label18;
+        protected DataDynamics.ActiveReports.TextBox textBox10;
         private DataDynamics.ActiveReports.TextBox tbComm_TWD;
         private DataDynamics.ActiveReports.TextBox tbPaidComm_TWD;
         private DataDynamics.ActiveReports.TextBox tbPenalty_TWD;
