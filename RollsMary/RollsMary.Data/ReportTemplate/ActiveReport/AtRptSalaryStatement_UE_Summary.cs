@@ -6,7 +6,6 @@ using RollsMary.Data.DataContext.ReportContext;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Linq;
 
@@ -109,11 +108,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //txtTotalValueInHKD_1.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtTotalValueInHKD_2.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtTotalValueInHKD_3.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
-          //  txtCommissionStar.Text = __LangList.Where(w => w.wFieldName == "txtCommissionStar").Select(s => s.wValue).FirstOrDefault() ?? "";
-         //   txtPointsBalanceStar.Text = __LangList.Where(w => w.wFieldName == "txtPointsBalanceStar").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //  txtCommissionStar.Text = __LangList.Where(w => w.wFieldName == "txtCommissionStar").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //   txtPointsBalanceStar.Text = __LangList.Where(w => w.wFieldName == "txtPointsBalanceStar").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtStarRefOne.Text = __LangList.Where(w => w.wFieldName == "txtStarRefOne").Select(s => s.wValue).FirstOrDefault() ?? txtStarRefOne.Text;
             //txtStarRefTwo.Text = __LangList.Where(w => w.wFieldName == "txtStarRefTwo").Select(s => s.wValue).FirstOrDefault() ?? "";
-          //  txtStarRefThree.Text = __LangList.Where(w => w.wFieldName == "txtStarRefThree").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //  txtStarRefThree.Text = __LangList.Where(w => w.wFieldName == "txtStarRefThree").Select(s => s.wValue).FirstOrDefault() ?? "";
         }
 
         private void ChangeOutputFormat(TextBox txb) {
@@ -139,7 +138,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //tbComm_AUD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //tbComm_KRW.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbComm_TWD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-           // tbComm_USD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // tbComm_USD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
             if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
                 //if (__LangCode == "en-GB") {
@@ -151,10 +150,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
-               // tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-               // tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                // tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                // tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-              //  tbExp_USD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                //  tbExp_USD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             } else {
                 //if (__LangCode == "en-GB") {
                 //    txtRolling.Text = "Expenses Payable this month";
@@ -173,29 +172,29 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
-               // tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-              //  tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                // tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                //  tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-              //  tbExp_USD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                //  tbExp_USD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             }
 
             tbPenalty_HKD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbPenalty_CNY.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbPenalty_PHP.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
-          //  tbPenalty_AUD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-           // tbPenalty_KRW.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            //  tbPenalty_AUD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // tbPenalty_KRW.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbPenalty_TWD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-           // tbPenalty_USD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // tbPenalty_USD.Value = __DataList.Where(w => w.wDataType == "PENALTY" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
             tbPaidComm_HKD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbPaidComm_CNY.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbPaidComm_PHP.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
-           // tbPaidComm_AUD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-           // tbPaidComm_KRW.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // tbPaidComm_AUD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // tbPaidComm_KRW.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbPaidComm_TWD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-           // tbPaidComm_USD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            // tbPaidComm_USD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
-         //   tbTotalCommHKD.Value = __DataList.Where(w => w.wDataType == "COMM").Sum(s => s.wAmountHKD ?? 0);
+            //   tbTotalCommHKD.Value = __DataList.Where(w => w.wDataType == "COMM").Sum(s => s.wAmountHKD ?? 0);
             //if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
             //    tbTotalExpHKD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash").Sum(s => s.wAmountHKD ?? 0);
             //} else {
@@ -205,8 +204,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //tbTotalPenaltyHKD.Value = __DataList.Where(w => w.wDataType == "PENALTY").Sum(s => s.wAmountHKD ?? 0);
             //tbTotalPaidCommHKD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM").Sum(s => s.wAmountHKD ?? 0);
 
-           // tbPaidAmount.Value = (__DataList.Where(w => w.wDataType == "PAIDCOMM").Sum(s => s.wAmountHKD ?? 0)) / 10000;
-          //  tbPointRemain.Value = (__DataList.Where(w => w.wDataType == "DRINKREMAIN").Sum(s => s.wAmountHKD ?? 0)) / 10000;
+            // tbPaidAmount.Value = (__DataList.Where(w => w.wDataType == "PAIDCOMM").Sum(s => s.wAmountHKD ?? 0)) / 10000;
+            //  tbPointRemain.Value = (__DataList.Where(w => w.wDataType == "DRINKREMAIN").Sum(s => s.wAmountHKD ?? 0)) / 10000;
 
 
             //Sub report 01
@@ -238,14 +237,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //this.subReport1.Report.Parameters.Add(new Parameter() { Key = "pRollAgentCount", Value = _rollAgentCount.ToString(), PromptUser = false });
 
             _subReport_Roll.SetParam(__RollLangList, __LangCode);
-           // this.subReport1.Report.DataSource = _rptSalaryStatement_CommAll_DataList;
+            // this.subReport1.Report.DataSource = _rptSalaryStatement_CommAll_DataList;
             //Sub report 01
 
             //Sub report 02
             AtRptSalaryStatement_Summary_PointSub _subReport_Point = new AtRptSalaryStatement_Summary_PointSub();
-          //  this.srBFPointSummary.Report = _subReport_Point;
+            //  this.srBFPointSummary.Report = _subReport_Point;
             _subReport_Point.SetParam(__PointLangList, __LangCode);
-          //  this.srBFPointSummary.Report.DataSource = __BFPointSummaryList;
+            //  this.srBFPointSummary.Report.DataSource = __BFPointSummaryList;
 
             //Sub report 02
 
@@ -257,7 +256,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                                 }).ToList();
             ////chartControl1
-          //  Series _Series = this.chartControl1.Series["Series1"];
+            //  Series _Series = this.chartControl1.Series["Series1"];
 
             string _tmpStr = "";
             if (_rptSalaryStatement_Location_DataList.Count > 0) {
@@ -325,7 +324,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         //_dp.XValue = (__LangCode == "en-US") ? "Australia" : "澳洲";
                         _dp.YValues = arrData;
                         _dp.Backdrop = new Backdrop { Color = Color.FromArgb(255, 129, 158, 67) };
-                      //  _Series.Points.Add(_dp);
+                        //  _Series.Points.Add(_dp);
                         //_Series.Backdrop.Color = System.Drawing.Color.FromArgb(255, 129, 158, 67);
                     } else if (item.wLocationGrp == "kor01") {
                         //_Series.Points.AddXY("韓國", (double)item.wAllAgent_RollOrg);
@@ -346,7 +345,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         //_dp.XValue = (__LangCode == "en-US") ? "Korea" : "韓國";
                         _dp.YValues = arrData;
                         _dp.Backdrop = new Backdrop { Color = Color.FromArgb(255, 209, 201, 162) };
-                       // _Series.Points.Add(_dp);
+                        // _Series.Points.Add(_dp);
                         //_Series.Backdrop.Color = System.Drawing.Color.FromArgb(255, 209, 201, 162);
                     }
                 }
@@ -419,7 +418,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     _xValue = item.wYearMth.Substring(2, 2) + "年" + item.wYearMth.Substring(4, 2) + "月";
                 }
 
-               // _series_comm.Points.AddXY(_xValue, (double)item.wAmount);
+                // _series_comm.Points.AddXY(_xValue, (double)item.wAmount);
             }
             List<GetSettleTranSumLastSixMth_ReportResult> _exp = __LastSixMthList.Where(w => w.wDataType == "EXPENSE").OrderBy(o => o.wYearMth).ToList();
             //ccExpense
@@ -436,7 +435,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     _xValue = item.wYearMth.Substring(2, 2) + "年" + item.wYearMth.Substring(4, 2) + "月";
                 }
 
-               // _series_exp.Points.AddXY(_xValue, (double)item.wAmount);
+                // _series_exp.Points.AddXY(_xValue, (double)item.wAmount);
             }
 
             //if (__MthEndAgentRankingList.Any()) {
