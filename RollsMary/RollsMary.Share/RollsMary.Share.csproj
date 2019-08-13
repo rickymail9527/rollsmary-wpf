@@ -1791,6 +1791,16 @@
   <ItemGroup>
     <Resource Include="Resources\Images\IOU_Wynn.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_WynnJoli.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_OCHO.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_OCHO.png" />
+    <Resource Include="Resources\Images\IOU_Return_WynnJoli.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

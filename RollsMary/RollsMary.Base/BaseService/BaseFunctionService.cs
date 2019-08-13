@@ -430,7 +430,7 @@ namespace RollsMary.Base.ViewModel {
                         case "kor01":
                             tableName = "Marker_korea";
                             break;
-                        case "mac01": //OP#32518, M單 背景樣本更改, 所有澳門場館(永利集團除外)在Rollsmary系統中的MARKER 單樣本統一與銀河集團相同
+                        case "mac01": //OP#32559
                             tableName = "Marker_Cage";
                             break;
                         default:
@@ -450,16 +450,30 @@ namespace RollsMary.Base.ViewModel {
                         tableName = "Marker_Cage";
                     }
 
-                    //OP#32518, M單 背景樣本更改, 永利集團在Rollsmary系統中的MARKER 單樣本要求和其它澳門場館不同
+                    //OP#32559
                     List<string> __WynnGroupCompList = new List<string> {
-                        "1800000001",
-                        "2200000001",
-                        "6000000001",
-                        "6100000001",
-                        "7000000001"
+                        "1800000001"
                     };
                     if (__WynnGroupCompList.Contains(printObject.wCageCodeIn)) {
                         tableName = "Marker_Wynn";
+                    }
+
+                    //OP#32559
+                    List<string> __OchoGroupCompList = new List<string> {
+                        "4000000001"
+                    };
+                    if (__OchoGroupCompList.Contains(printObject.wCageCodeIn)) {
+                        tableName = "Marker_OCHO";
+                    }
+
+                    //OP#32632
+                    if (__WynnGroupCompList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_Wynn";
+                    }
+
+                    //OP#32632
+                    if (__OchoGroupCompList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_OCHO";
                     }
 
                     //tableName = printObject.wAmount == 0 ? "Marker_Return" : tableName;
