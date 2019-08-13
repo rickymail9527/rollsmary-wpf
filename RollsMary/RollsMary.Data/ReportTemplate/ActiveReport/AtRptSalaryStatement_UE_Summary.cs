@@ -131,7 +131,12 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void detail_Format(object sender, EventArgs e) {
-            //
+            //2019-08-13  轉碼綁定數據 
+            tbRoll_HKD.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbRoll_CNY.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbRoll_PHP.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbRoll_TWD.Value = __DataList.Where(w => w.wDataType == "Roll" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+
             tbComm_HKD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbComm_CNY.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbComm_PHP.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
@@ -168,13 +173,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 //    txtRolling.Text = "本月應付消費";
                 //}
 
-                tbPaidCommTotalToHKD.Text = "-";
-                tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                //tbPaidCommTotalToHKD.Text = "-";
+                //tbExp_HKD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                //tbExp_CNY.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                //tbExp_PHP.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 // tbExp_AUD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 //  tbExp_KRW.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
-                tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+                //tbExp_TWD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
                 //  tbExp_USD.Value = __DataList.Where(w => w.wDataType == "EXP" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             }
 
