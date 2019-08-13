@@ -1537,7 +1537,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                     List<GetPokerReserveLstResult> _lst = new List<GetPokerReserveLstResult>();
                     GetPokerReserveLstResult _data = new GetPokerReserveLstResult();
-                    _lst = _dc.GetPokerReserveLst(pRt.PokaiAppRID, 0, pRt.AgentcodeIn, pRt.CompNo, pRt.CageCodeIn, pRt.GameType).ToList();
+                    _lst = _dc.GetPokerReserveLst(pRt.PokaiAppRID, 0, pRt.AgentcodeIn, pRt.CompNo, pRt.CageCodeIn, pRt.GameType, pRt.PokerDate).ToList();
                     foreach (GetPokerReserveLstResult item in _lst) {
                         _pokerReserveLst.Add(new PokerReserveItem {
                             PokerReserveRID = item.PokerReserveRID,
@@ -1612,7 +1612,6 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-
 
             Logging("set_poker_reserve", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;

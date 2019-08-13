@@ -690,7 +690,7 @@ namespace RollsMary.Data.Infos.Poker {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPokerReserveLst("", pRt.pPokerTranRID, pRt.pAgentCodeIn, pRt.pCompNo, pRt.pCageCodeIn, pRt.pGameType).ToList();
+                    _rtnList = _dc.GetPokerReserveLst("", pRt.pPokerTranRID, pRt.pAgentCodeIn, pRt.pCompNo, pRt.pCageCodeIn, pRt.pGameType, null).ToList();
                 }
                 return _rtnList;
             } catch (Exception _ex) {
