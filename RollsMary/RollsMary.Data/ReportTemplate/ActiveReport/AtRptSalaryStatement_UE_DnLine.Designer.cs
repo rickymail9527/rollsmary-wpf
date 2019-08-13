@@ -390,8 +390,8 @@
             this.txtTotal_1.HyperLink = null;
             this.txtTotal_1.Left = 5.400001F;
             this.txtTotal_1.Name = "txtTotal_1";
-            this.txtTotal_1.Style = "background-color: #EEECE1; text-align: center; vertical-align: bottom; white-spac" +
-    "e: inherit";
+            this.txtTotal_1.Style = "background-color: White; text-align: center; vertical-align: bottom; white-space:" +
+    " inherit";
             this.txtTotal_1.Text = "合計";
             this.txtTotal_1.Top = 0.5F;
             this.txtTotal_1.Width = 0.9F;
@@ -402,8 +402,8 @@
             this.txtTotal_2.HyperLink = null;
             this.txtTotal_2.Left = 9.910002F;
             this.txtTotal_2.Name = "txtTotal_2";
-            this.txtTotal_2.Style = "background-color: #EEECE1; text-align: center; vertical-align: bottom; white-spac" +
-    "e: inherit";
+            this.txtTotal_2.Style = "background-color: White; text-align: center; vertical-align: bottom; white-space:" +
+    " inherit";
             this.txtTotal_2.Text = "合計";
             this.txtTotal_2.Top = 0.5F;
             this.txtTotal_2.Width = 0.9F;
@@ -450,8 +450,8 @@
             this.txtTotal_3.HyperLink = null;
             this.txtTotal_3.Left = 14.424F;
             this.txtTotal_3.Name = "txtTotal_3";
-            this.txtTotal_3.Style = "background-color: #EEECE1; text-align: center; vertical-align: bottom; white-spac" +
-    "e: inherit";
+            this.txtTotal_3.Style = "background-color: White; text-align: center; vertical-align: bottom; white-space:" +
+    " inherit";
             this.txtTotal_3.Text = "合計";
             this.txtTotal_3.Top = 0.5F;
             this.txtTotal_3.Width = 0.879001F;
@@ -489,7 +489,7 @@
             this.wAllDrink.Left = 14.414F;
             this.wAllDrink.Name = "wAllDrink";
             this.wAllDrink.OutputFormat = "#,###.#;-#,###.#";
-            this.wAllDrink.Style = "background-color: #EEECE1; text-align: right";
+            this.wAllDrink.Style = "background-color: White; text-align: right";
             this.wAllDrink.Text = "wAllDrink";
             this.wAllDrink.Top = 0F;
             this.wAllDrink.Width = 0.9F;
@@ -554,7 +554,7 @@
             this.wAllComm.Left = 9.910001F;
             this.wAllComm.Name = "wAllComm";
             this.wAllComm.OutputFormat = "#,###.#;-#,###.#";
-            this.wAllComm.Style = "background-color: #EEECE1; text-align: right";
+            this.wAllComm.Style = "background-color: White; text-align: right";
             this.wAllComm.Text = "AllComm";
             this.wAllComm.Top = 0F;
             this.wAllComm.Width = 0.9050001F;
@@ -567,7 +567,7 @@
             this.wAllRoll.Left = 5.4F;
             this.wAllRoll.Name = "wAllRoll";
             this.wAllRoll.OutputFormat = "#,###.#萬;-#,###.#萬";
-            this.wAllRoll.Style = "background-color: #EEECE1; text-align: right";
+            this.wAllRoll.Style = "background-color: White; text-align: right";
             this.wAllRoll.Text = "AllRoll\r\n";
             this.wAllRoll.Top = 0F;
             this.wAllRoll.Width = 0.9F;
@@ -1013,7 +1013,7 @@
             this.gAllDrink.Left = 14.405F;
             this.gAllDrink.Name = "gAllDrink";
             this.gAllDrink.OutputFormat = "#,###.#;-#,###.#";
-            this.gAllDrink.Style = "background-color: #C4BD97; text-align: right";
+            this.gAllDrink.Style = "background-color: White; text-align: right";
             this.gAllDrink.SummaryGroup = "grpCurrCodeHeader";
             this.gAllDrink.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gAllDrink.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1029,7 +1029,7 @@
             this.gwI_Drink.Left = 13.524F;
             this.gwI_Drink.Name = "gwI_Drink";
             this.gwI_Drink.OutputFormat = "#,###.#;-#,###.#";
-            this.gwI_Drink.Style = "background-color: #C4BD97; text-align: right";
+            this.gwI_Drink.Style = "background-color: White; text-align: right";
             this.gwI_Drink.SummaryGroup = "grpCurrCodeHeader";
             this.gwI_Drink.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwI_Drink.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1045,7 +1045,7 @@
             this.gwS_Drink.Left = 12.63F;
             this.gwS_Drink.Name = "gwS_Drink";
             this.gwS_Drink.OutputFormat = "#,###.#;-#,###.#";
-            this.gwS_Drink.Style = "background-color: #C4BD97; text-align: right";
+            this.gwS_Drink.Style = "background-color: White; text-align: right";
             this.gwS_Drink.SummaryGroup = "grpCurrCodeHeader";
             this.gwS_Drink.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwS_Drink.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1061,7 +1061,7 @@
             this.gwMI_Drink.Left = 11.72F;
             this.gwMI_Drink.Name = "gwMI_Drink";
             this.gwMI_Drink.OutputFormat = "#,###.#;-#,###.#";
-            this.gwMI_Drink.Style = "background-color: #C4BD97; text-align: right";
+            this.gwMI_Drink.Style = "background-color: White; text-align: right";
             this.gwMI_Drink.SummaryGroup = "grpCurrCodeHeader";
             this.gwMI_Drink.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwMI_Drink.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1077,7 +1077,7 @@
             this.gwC_Drink.Left = 10.815F;
             this.gwC_Drink.Name = "gwC_Drink";
             this.gwC_Drink.OutputFormat = "#,###.#;-#,###.#";
-            this.gwC_Drink.Style = "background-color: #C4BD97; text-align: right";
+            this.gwC_Drink.Style = "background-color: White; text-align: right";
             this.gwC_Drink.SummaryGroup = "grpCurrCodeHeader";
             this.gwC_Drink.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwC_Drink.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1093,7 +1093,7 @@
             this.gAllComm.Left = 9.910002F;
             this.gAllComm.Name = "gAllComm";
             this.gAllComm.OutputFormat = "#,###.#;-#,###.#";
-            this.gAllComm.Style = "background-color: #C4BD97; text-align: right";
+            this.gAllComm.Style = "background-color: White; text-align: right";
             this.gAllComm.SummaryGroup = "grpCurrCodeHeader";
             this.gAllComm.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gAllComm.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1109,7 +1109,7 @@
             this.gwI_Comm.Left = 9.010001F;
             this.gwI_Comm.Name = "gwI_Comm";
             this.gwI_Comm.OutputFormat = "#,###.#;-#,###.#";
-            this.gwI_Comm.Style = "background-color: #C4BD97; text-align: right";
+            this.gwI_Comm.Style = "background-color: White; text-align: right";
             this.gwI_Comm.SummaryGroup = "grpCurrCodeHeader";
             this.gwI_Comm.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwI_Comm.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1125,7 +1125,7 @@
             this.gwS_Comm.Left = 8.100001F;
             this.gwS_Comm.Name = "gwS_Comm";
             this.gwS_Comm.OutputFormat = "#,###.#;-#,###.#";
-            this.gwS_Comm.Style = "background-color: #C4BD97; text-align: right";
+            this.gwS_Comm.Style = "background-color: White; text-align: right";
             this.gwS_Comm.SummaryGroup = "grpCurrCodeHeader";
             this.gwS_Comm.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwS_Comm.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1141,7 +1141,7 @@
             this.gwC_Comm.Left = 6.300001F;
             this.gwC_Comm.Name = "gwC_Comm";
             this.gwC_Comm.OutputFormat = "#,###.#;-#,###.#";
-            this.gwC_Comm.Style = "background-color: #C4BD97; text-align: right";
+            this.gwC_Comm.Style = "background-color: White; text-align: right";
             this.gwC_Comm.SummaryGroup = "grpCurrCodeHeader";
             this.gwC_Comm.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwC_Comm.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1157,7 +1157,7 @@
             this.gAllRoll.Left = 5.400001F;
             this.gAllRoll.Name = "gAllRoll";
             this.gAllRoll.OutputFormat = "#,###.#萬;-#,###.#萬";
-            this.gAllRoll.Style = "background-color: #C4BD97; text-align: right";
+            this.gAllRoll.Style = "background-color: White; text-align: right";
             this.gAllRoll.SummaryGroup = "grpCurrCodeHeader";
             this.gAllRoll.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gAllRoll.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1173,7 +1173,7 @@
             this.gwI_Roll.Left = 4.500001F;
             this.gwI_Roll.Name = "gwI_Roll";
             this.gwI_Roll.OutputFormat = "#,###.#萬;-#,###.#萬";
-            this.gwI_Roll.Style = "background-color: #C4BD97; text-align: right";
+            this.gwI_Roll.Style = "background-color: White; text-align: right";
             this.gwI_Roll.SummaryGroup = "grpCurrCodeHeader";
             this.gwI_Roll.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwI_Roll.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1189,7 +1189,7 @@
             this.gwS_Roll.Left = 3.600001F;
             this.gwS_Roll.Name = "gwS_Roll";
             this.gwS_Roll.OutputFormat = "#,###.#萬;-#,###.#萬";
-            this.gwS_Roll.Style = "background-color: #C4BD97; text-align: right";
+            this.gwS_Roll.Style = "background-color: White; text-align: right";
             this.gwS_Roll.SummaryGroup = "grpCurrCodeHeader";
             this.gwS_Roll.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwS_Roll.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1205,7 +1205,7 @@
             this.gwMI_Comm.Left = 7.215001F;
             this.gwMI_Comm.Name = "gwMI_Comm";
             this.gwMI_Comm.OutputFormat = "#,###.#;-#,###.#";
-            this.gwMI_Comm.Style = "background-color: #C4BD97; text-align: right";
+            this.gwMI_Comm.Style = "background-color: White; text-align: right";
             this.gwMI_Comm.SummaryGroup = "grpCurrCodeHeader";
             this.gwMI_Comm.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwMI_Comm.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1221,7 +1221,7 @@
             this.gwMI_Roll.Left = 2.700001F;
             this.gwMI_Roll.Name = "gwMI_Roll";
             this.gwMI_Roll.OutputFormat = "#,###.#萬;-#,###.#萬";
-            this.gwMI_Roll.Style = "background-color: #C4BD97; text-align: right";
+            this.gwMI_Roll.Style = "background-color: White; text-align: right";
             this.gwMI_Roll.SummaryGroup = "grpCurrCodeHeader";
             this.gwMI_Roll.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwMI_Roll.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1237,7 +1237,7 @@
             this.gwC_Roll.Left = 1.800001F;
             this.gwC_Roll.Name = "gwC_Roll";
             this.gwC_Roll.OutputFormat = "#,###.#萬;-#,###.#萬";
-            this.gwC_Roll.Style = "background-color: #C4BD97; text-align: right";
+            this.gwC_Roll.Style = "background-color: White; text-align: right";
             this.gwC_Roll.SummaryGroup = "grpCurrCodeHeader";
             this.gwC_Roll.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwC_Roll.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
@@ -1252,7 +1252,7 @@
             this.textBox7.Height = 0.2F;
             this.textBox7.Left = 0.850001F;
             this.textBox7.Name = "textBox7";
-            this.textBox7.Style = "background-color: #C4BD97; text-align: center";
+            this.textBox7.Style = "background-color: White; text-align: center";
             this.textBox7.Text = "wCurrCode";
             this.textBox7.Top = 0F;
             this.textBox7.Width = 0.95F;
@@ -1264,7 +1264,7 @@
             this.txtTotal.Height = 0.2F;
             this.txtTotal.Left = 9.536743E-07F;
             this.txtTotal.Name = "txtTotal";
-            this.txtTotal.Style = "background-color: #C4BD97; text-align: center";
+            this.txtTotal.Style = "background-color: White; text-align: center";
             this.txtTotal.Text = "合計:";
             this.txtTotal.Top = 0F;
             this.txtTotal.Width = 0.85F;
@@ -1326,7 +1326,7 @@
             this.textBox9.Left = 5.4F;
             this.textBox9.Name = "textBox9";
             this.textBox9.OutputFormat = "#,###.#萬;-#,###.#萬";
-            this.textBox9.Style = "background-color: #EEECE1; text-align: right";
+            this.textBox9.Style = "background-color: White; text-align: right";
             this.textBox9.Text = null;
             this.textBox9.Top = 0.03199997F;
             this.textBox9.Width = 0.9F;
@@ -1337,7 +1337,7 @@
             this.textBox10.Left = 9.910001F;
             this.textBox10.Name = "textBox10";
             this.textBox10.OutputFormat = "#,###.#;-#,###.#";
-            this.textBox10.Style = "background-color: #EEECE1; text-align: right";
+            this.textBox10.Style = "background-color: White; text-align: right";
             this.textBox10.Text = null;
             this.textBox10.Top = -3.72529E-09F;
             this.textBox10.Width = 0.8999996F;
@@ -1348,7 +1348,7 @@
             this.textBox13.Left = 14.415F;
             this.textBox13.Name = "textBox13";
             this.textBox13.OutputFormat = "#,###.#;-#,###.#";
-            this.textBox13.Style = "background-color: #EEECE1; text-align: right";
+            this.textBox13.Style = "background-color: White; text-align: right";
             this.textBox13.Text = null;
             this.textBox13.Top = -9.313226E-10F;
             this.textBox13.Width = 0.9F;
@@ -1644,8 +1644,8 @@
             this.txtTitle.HyperLink = null;
             this.txtTitle.Left = 3.6F;
             this.txtTitle.Name = "txtTitle";
-            this.txtTitle.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
-    "lign: left; vertical-align: middle; ddo-char-set: 0";
+            this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
+    "gn: left; vertical-align: middle; ddo-char-set: 0";
             this.txtTitle.Text = "佣金單 - 下線收益";
             this.txtTitle.Top = 0F;
             this.txtTitle.Width = 6.236F;
@@ -1657,8 +1657,8 @@
             this.label2.HyperLink = null;
             this.label2.Left = 0F;
             this.label2.Name = "label2";
-            this.label2.Style = "color: #494529; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.label2.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.label2.Text = "@pMonth";
             this.label2.Top = 0F;
             this.label2.Width = 1.5F;
@@ -1670,8 +1670,8 @@
             this.label18.HyperLink = null;
             this.label18.Left = 0F;
             this.label18.Name = "label18";
-            this.label18.Style = "color: #494529; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.label18.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.label18.Text = "@pYear";
             this.label18.Top = 0.4F;
             this.label18.Width = 1.5F;
@@ -1683,8 +1683,8 @@
             this.textBox8.Left = 1.5F;
             this.textBox8.MultiLine = false;
             this.textBox8.Name = "textBox8";
-            this.textBox8.Style = "color: #494529; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.textBox8.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.textBox8.Text = "@pAgentCode";
             this.textBox8.Top = 0.404F;
             this.textBox8.Width = 2F;
@@ -1696,8 +1696,8 @@
             this.label1.HyperLink = null;
             this.label1.Left = 1.5F;
             this.label1.Name = "label1";
-            this.label1.Style = "color: #494529; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.label1.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.label1.Text = "@pAgentCName";
             this.label1.Top = 0F;
             this.label1.Width = 2F;

@@ -312,8 +312,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtTitle.HyperLink = null;
             this.txtTitle.Left = 3.643F;
             this.txtTitle.Name = "txtTitle";
-            this.txtTitle.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
-    "lign: left; vertical-align: middle";
+            this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
+    "gn: left; vertical-align: middle";
             this.txtTitle.Text = "佣金單 - 借款概況";
             this.txtTitle.Top = 0F;
             this.txtTitle.Width = 3.38F;
@@ -336,8 +336,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.label17.HyperLink = null;
             this.label17.Left = 0F;
             this.label17.Name = "label17";
-            this.label17.Style = "color: #494529; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.label17.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.label17.Text = "@pMonth";
             this.label17.Top = 0F;
             this.label17.Width = 1.5F;
@@ -349,8 +349,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.label18.HyperLink = null;
             this.label18.Left = 0F;
             this.label18.Name = "label18";
-            this.label18.Style = "color: #494529; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.label18.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.label18.Text = "@pYear";
             this.label18.Top = 0.4F;
             this.label18.Width = 1.5F;
@@ -362,8 +362,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox1.Left = 1.5F;
             this.textBox1.MultiLine = false;
             this.textBox1.Name = "textBox1";
-            this.textBox1.Style = "color: #494529; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.textBox1.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.textBox1.Text = "@pAgentCode";
             this.textBox1.Top = 0.404F;
             this.textBox1.Width = 2F;
@@ -375,8 +375,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.label16.HyperLink = null;
             this.label16.Left = 1.5F;
             this.label16.Name = "label16";
-            this.label16.Style = "color: #494529; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-a" +
-    "lign: center; vertical-align: middle; ddo-char-set: 136";
+            this.label16.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
+    "gn: center; vertical-align: middle; ddo-char-set: 136";
             this.label16.Text = "@pAgentCName";
             this.label16.Top = 0F;
             this.label16.Width = 2F;
@@ -388,7 +388,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // AtRptSalaryStatement_MarkerSumDtl
+            // AtRptSalaryStatement_UE_MarkerSumDtl
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;

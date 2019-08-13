@@ -188,8 +188,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     wPenalty = cl.Sum(c => c.wPenalty) ?? 0,
                     wOutstanding = cl.Sum(c => c.wOutstanding) ?? 0
                 }).ToList();
-
-            AtRptSalaryStatement_MarkerSum_Sub _markerSum_Sub = new AtRptSalaryStatement_MarkerSum_Sub();
+            
+            AtRptSalaryStatement_UE_MarkerSum_Sub _markerSum_Sub = new AtRptSalaryStatement_UE_MarkerSum_Sub();
             this.subReport1.Report = _markerSum_Sub;
             _markerSum_Sub.SetParam(__MarkerSumSubLangList, __LangCode);
 
