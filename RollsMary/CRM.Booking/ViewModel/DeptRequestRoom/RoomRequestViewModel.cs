@@ -1049,7 +1049,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void OnIMError(string meesage) {
-            ShowMessage(DialogType.Error, meesage);
+            //ShowMessage(DialogType.Error, meesage);
         }
 
         private void CleanupWeChat() {
