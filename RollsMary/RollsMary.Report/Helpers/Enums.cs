@@ -75,6 +75,10 @@
         /// <summary>
         /// 搜尋類型, 月息單 UcDepositSearchView.xaml 帶有月息日的輸入
         /// </summary>
+        UC_DATE_SD,
+        /// <summary>
+        /// 搜尋類型，用 UcDateShiftView.xaml 來進行搜尋
+        /// </summary>
         UC_DEPS_D,
         /// <summary>
         /// 搜尋類型, 當類型為 M,H,I 時有 text box 用於輸入單編號 UcDepositSearchView.xaml

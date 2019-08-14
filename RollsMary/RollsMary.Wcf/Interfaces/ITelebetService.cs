@@ -435,5 +435,38 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTeleBetGameRollingHistByAdmissionID")]
         GetTeleBetGameRollingHistByAdmissionIDRp GetTeleBetGameRollingHistByAdmissionID(GetTeleBetGameRollingHistByAdmissionIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SCMv3_SetTelebetTranDtl")]
+        SCMv3_SetTelebetTranDtlRp SCMv3_SetTelebetTranDtl(SCMv3_SetTelebetTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelbCustAvailCredit")]
+        GetTelbCustAvailCreditRp GetTelbCustAvailCredit(GetTelbCustAvailCreditRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranCheckOutByAdmissionID")]
+        GetTelebetTranCheckOutByAdmissionIDRp GetTelebetTranCheckOutByAdmissionID(GetTelebetTranCheckOutByAdmissionIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/RetryTeleBetApprovalFundInComplete")]
+        RetryTeleBetApprovalFundInCompleteRp RetryTeleBetApprovalFundInComplete(RetryTeleBetApprovalFundInCompleteRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SCMv3_ActionExtGrpConfirm")]
+        SCMv3_ActionExtGrpConfirmRp SCMv3_ActionExtGrpConfirm(SCMv3_ActionExtGrpConfirmRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetTranDtlExt")]
+        SetTelebetTranDtlExtRp SetTelebetTranDtlExt(SetTelebetTranDtlExtRt pRt);
+
+
     }
 }

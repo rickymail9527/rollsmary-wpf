@@ -860,21 +860,21 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
-        public List<GetCRMLookUpResult> GetCRMLookUp(GetCRMLookUpRt pRt, ref string pMsg) {
-            List<GetCRMLookUpResult> _rtnList = null;
-            try {
-                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCRMLookUp(pRt.pType, pRt.pCode, pRt.pRowID, pRt.pTitle, pRt.pActive, pRt.pLineGrp).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetCRMLookup", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //public List<GetCRMLookUpResult> GetCRMLookUp(GetCRMLookUpRt pRt, ref string pMsg) {
+        //    List<GetCRMLookUpResult> _rtnList = null;
+        //    try {
+        //        using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            _rtnList = _dc.GetCRMLookUp(pRt.pType, pRt.pCode, pRt.pRowID, pRt.pTitle, pRt.pActive, pRt.pLineGrp).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtnList;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetCRMLookup", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public List<GetCRMDBLookupResult> GetCRMDBLookUp(GetCRMDBLookupRt pRt, ref string pMsg) {
             List<GetCRMDBLookupResult> _rtncrmList = null;
@@ -902,6 +902,21 @@ namespace RollsMary.Data.Infos.Core {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetServiceCounter", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetReqBookingQtyResult> GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt, ref string pMsg) {
+            List<GetReqBookingQtyResult> _rtnList = null;
+            try {
+                using (var _dc = new CRMDataContext(__connectionStringCRM)) {
+                    _rtnList = _dc.GetReqBookingQty(pRt.pUserRid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetReqBookingQty", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1079,6 +1094,21 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
+        public List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult> GetPitRequestCount(GetPitRequestCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult> _rtn = new List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult>();
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetPitRequestCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPitRequestCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
         public List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> _rtnList = null;
             try {
@@ -1109,6 +1139,85 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
+        public List<GetALLRollComboResult> GetALLRollCombo(ref string pMsg) {
+            List<GetALLRollComboResult> _rtnList = new List<GetALLRollComboResult>();
+
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.GetALLRollCombo().ToList();
+                }
+                pMsg = "OK";
+
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetALLRollCombo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPokerCompanyLstResult> GetPokerCompanyLst(ref string pMsg) {
+            List<GetPokerCompanyLstResult> _rtnList = new List<GetPokerCompanyLstResult>();
+
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.GetPokerCompanyLst().ToList();
+                }
+                pMsg = "OK";
+
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerCompanyLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.CoreContext.GetPokerTranCentreCountResult> GetPokerTranCentreCount(GetPokerTranCentreCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetPokerTranCentreCountResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPokerTranCentreCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerTranCentreCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.CoreContext.GetRemittanceTranExchangeCountResult> GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetRemittanceTranExchangeCountResult> _rtn = new List<DataContext.SUNERP.CoreContext.GetRemittanceTranExchangeCountResult>();
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetRemittanceTranExchangeCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRemittanceTranExchangeCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<DataContext.SUNERP.CoreContext.GetHoldChipTranCountResult> GetHoldChipTranCount(GetHoldChipTranCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetHoldChipTranCountResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetHoldChipTranCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetHoldChipTranCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         #region Private Function
 

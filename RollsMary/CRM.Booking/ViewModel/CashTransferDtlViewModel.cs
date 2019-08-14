@@ -440,7 +440,7 @@ namespace CRM.Booking.ViewModel {
                         RaisePropertyChanged("txtExchange");
                         Reset_ExchangeRate();
 
-                        if (!AmountLock) {
+                        if (!AmountLock && wExchangeFxRate != 0) {
                             AmountLock = true;
                             UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
                             AmountLock = false;
@@ -512,7 +512,7 @@ namespace CRM.Booking.ViewModel {
                     }
                     break;
                 case "wAmount_Win":
-                    if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                    if (!AmountLock && UcAmountVM_To.wAmount_Win > 0 && wExchangeFxRate != 0) {
                         AmountLock = true;
                         UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
                         AmountLock = false;
@@ -961,7 +961,7 @@ namespace CRM.Booking.ViewModel {
                     LoadServiceCounter(CashTransferResultData.wInCounterRid);
                     UcInAgentVM.wAgentCodeIn = CashTransferResultData.wInAgentCodeIn;
                     UcOutAgentVM.wAgentCodeIn = CashTransferResultData.wOutAgentCodeIn;
-
+                    wExchangeFxRate = CashTransferResultData.wExchangeFxRate;
                     UcAmountVM_To.wCurrCode = CashTransferResultData.wInCurrCd;
                     UcAmountVM_To.wFxRate = CashTransferResultData.wInCurrRate;
                     UcAmountVM_To.wAmount_Win = CashTransferResultData.wInAmount;
@@ -1404,7 +1404,8 @@ namespace CRM.Booking.ViewModel {
                 wRelatedBookingRefNo = CashTransferResultData.wRelatedBookingRefNo,
                 wUpdBy = CashTransferResultData.wUpdBy,
                 wUpdDt = CashTransferResultData.wUpdDt,
-                RecordState = Utils.ParseActionType(PageActionType).ToString()
+                RecordState = Utils.ParseActionType(PageActionType).ToString(),
+                wExchangeFxRate = wExchangeFxRate
             };
             return _cashTransferLstData;
         }
@@ -1547,14 +1548,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
         private void Reset_ExchangeRate() {
-
-            if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_To.wCurrCode).Any()) {
-                wExchangeFxRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_To.wCurrCode).FirstOrDefault().wFxRate;
-                UcAmountVM_To.wFxRate = 0;
-            } else if (!string.IsNullOrEmpty(UcAmountVM.wCurrCode)) {
-                ShowMessage(DialogType.Caution, Lang.global_msgMissingFxRate_All);
-                UcAmountVM_To.wFxRate = 0;
-            }
+            if (ParamIn.bActionType.Equals(ActionType.INSERT) || wExchangeFxRate <= 0)
+                if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_To.wCurrCode).Any()) {
+                    wExchangeFxRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_To.wCurrCode).FirstOrDefault().wFxRate;
+                    UcAmountVM_To.wFxRate = 0;
+                } else if (!string.IsNullOrEmpty(UcAmountVM.wCurrCode)) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgMissingFxRate_All);
+                    UcAmountVM_To.wFxRate = 0;
+                }
         }
         private void Gen_Remark() {
 

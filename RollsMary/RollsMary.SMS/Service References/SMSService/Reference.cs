@@ -970,6 +970,8 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSCentreRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetMonthlyInterest_MissingSMSRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSCRMRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetOneTimePWRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetLastRowDataWithNameRt))]
     public partial class BaseSMSRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -1292,6 +1294,8 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetMonthlyInterest_MissingSMSRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSCRMRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetSMSRecoveryRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetOneTimePWRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SetProcessSMSModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten))]
@@ -1305,6 +1309,7 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSBirthdayReminderModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSExpenseModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSFirstRollFollowModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSIOURejectModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSMDMonitorLstModel))]
@@ -1417,6 +1422,9 @@ namespace RollsMary.SMS.SMSService {
         private decimal pRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pRollingCentreCashAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1430,6 +1438,9 @@ namespace RollsMary.SMS.SMSService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Global.Constants.SMSDb pSMSDbField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.SMS.SMSExpenseModel pSMSExpenseModelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SMS.SMSFirstRollFollowModel pSMSFirstRollFollowModelField;
@@ -1456,7 +1467,13 @@ namespace RollsMary.SMS.SMSService {
         private string pSettleTranNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal pStoreAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelNoField;
@@ -1949,6 +1966,19 @@ namespace RollsMary.SMS.SMSService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pRollingCentreCashAmt {
+            get {
+                return this.pRollingCentreCashAmtField;
+            }
+            set {
+                if ((this.pRollingCentreCashAmtField.Equals(value) != true)) {
+                    this.pRollingCentreCashAmtField = value;
+                    this.RaisePropertyChanged("pRollingCentreCashAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long pRowID {
             get {
                 return this.pRowIDField;
@@ -2009,6 +2039,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((this.pSMSDbField.Equals(value) != true)) {
                     this.pSMSDbField = value;
                     this.RaisePropertyChanged("pSMSDb");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.SMS.SMSExpenseModel pSMSExpenseModel {
+            get {
+                return this.pSMSExpenseModelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSMSExpenseModelField, value) != true)) {
+                    this.pSMSExpenseModelField = value;
+                    this.RaisePropertyChanged("pSMSExpenseModel");
                 }
             }
         }
@@ -2118,6 +2161,19 @@ namespace RollsMary.SMS.SMSService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal pStoreAmt {
             get {
                 return this.pStoreAmtField;
@@ -2126,6 +2182,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((this.pStoreAmtField.Equals(value) != true)) {
                     this.pStoreAmtField = value;
                     this.RaisePropertyChanged("pStoreAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableName {
+            get {
+                return this.pTableNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTableNameField, value) != true)) {
+                    this.pTableNameField = value;
+                    this.RaisePropertyChanged("pTableName");
                 }
             }
         }
@@ -2866,6 +2935,8 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSCentreRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetMonthlyInterest_MissingSMSRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetSMSRecoveryRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetOneTimePWRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SetProcessSMSModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten))]
@@ -2879,6 +2950,7 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSBirthdayReminderModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSExpenseModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSFirstRollFollowModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSIOURejectModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSMDMonitorLstModel))]
@@ -3499,6 +3571,181 @@ namespace RollsMary.SMS.SMSService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BaseSMSListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetOneTimePWRt))]
+    public partial class BaseSMSListRt : RollsMary.SMS.SMSService.BaseSMSRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bSortField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bLangCd {
+            get {
+                return this.bLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bLangCdField, value) != true)) {
+                    this.bLangCdField = value;
+                    this.RaisePropertyChanged("bLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageNum {
+            get {
+                return this.bPageNumField;
+            }
+            set {
+                if ((this.bPageNumField.Equals(value) != true)) {
+                    this.bPageNumField = value;
+                    this.RaisePropertyChanged("bPageNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageSize {
+            get {
+                return this.bPageSizeField;
+            }
+            set {
+                if ((this.bPageSizeField.Equals(value) != true)) {
+                    this.bPageSizeField = value;
+                    this.RaisePropertyChanged("bPageSize");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bSort {
+            get {
+                return this.bSortField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bSortField, value) != true)) {
+                    this.bSortField = value;
+                    this.RaisePropertyChanged("bSort");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetOneTimePWRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
+    [System.SerializableAttribute()]
+    public partial class SetOneTimePWRt : RollsMary.SMS.SMSService.BaseSMSListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDialCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pOneTimePasswordField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRequestIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTelField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDialCode {
+            get {
+                return this.pDialCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDialCodeField, value) != true)) {
+                    this.pDialCodeField = value;
+                    this.RaisePropertyChanged("pDialCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pOneTimePassword {
+            get {
+                return this.pOneTimePasswordField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pOneTimePasswordField, value) != true)) {
+                    this.pOneTimePasswordField = value;
+                    this.RaisePropertyChanged("pOneTimePassword");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRequestID {
+            get {
+                return this.pRequestIDField;
+            }
+            set {
+                if ((this.pRequestIDField.Equals(value) != true)) {
+                    this.pRequestIDField = value;
+                    this.RaisePropertyChanged("pRequestID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTel {
+            get {
+                return this.pTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTelField, value) != true)) {
+                    this.pTelField = value;
+                    this.RaisePropertyChanged("pTel");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetLastRowDataWithNameRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
     public partial class GetLastRowDataWithNameRt : RollsMary.SMS.SMSService.BaseSMSRt {
@@ -3879,6 +4126,12 @@ namespace RollsMary.SMS.SMSService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISMSService/SetSMSRecovery", ReplyAction="http://tempuri.org/ISMSService/SetSMSRecoveryResponse")]
         System.Threading.Tasks.Task<string> SetSMSRecoveryAsync(RollsMary.SMS.SMSService.SetSMSRecoveryRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISMSService/SetOneTimePassword", ReplyAction="http://tempuri.org/ISMSService/SetOneTimePasswordResponse")]
+        string SetOneTimePassword(RollsMary.SMS.SMSService.SetOneTimePWRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISMSService/SetOneTimePassword", ReplyAction="http://tempuri.org/ISMSService/SetOneTimePasswordResponse")]
+        System.Threading.Tasks.Task<string> SetOneTimePasswordAsync(RollsMary.SMS.SMSService.SetOneTimePWRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -3994,6 +4247,14 @@ namespace RollsMary.SMS.SMSService {
         
         public System.Threading.Tasks.Task<string> SetSMSRecoveryAsync(RollsMary.SMS.SMSService.SetSMSRecoveryRt pRt) {
             return base.Channel.SetSMSRecoveryAsync(pRt);
+        }
+        
+        public string SetOneTimePassword(RollsMary.SMS.SMSService.SetOneTimePWRt pRt) {
+            return base.Channel.SetOneTimePassword(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<string> SetOneTimePasswordAsync(RollsMary.SMS.SMSService.SetOneTimePWRt pRt) {
+            return base.Channel.SetOneTimePasswordAsync(pRt);
         }
     }
 }

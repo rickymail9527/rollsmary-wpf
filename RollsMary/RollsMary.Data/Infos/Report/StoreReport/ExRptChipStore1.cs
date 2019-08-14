@@ -47,6 +47,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             var _info = new ReportInfo();
             try {
@@ -111,7 +112,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 string _prevAgentName = "";
 
                 // List<spqGetRptChipTran2Result> _TranDataLstMain = __wcf.GetRptChipTran2(pType, pCompNo, pFAgentCode, pTAgentCode, pFDate, pTDate, pSearchType, pLineGrp, _pIsInternal, pLocation, pLocationGrp).OrderBy(c => c.wAgentCode).ToList();
-                List<GetRptChipTranDtlResult> _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran).OrderBy(c => c.wAgentCode).ToList();
+                List<GetRptChipTranDtlResult> _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pIncludeInactiveAccount).OrderBy(c => c.wAgentCode).ToList();
                 if (_TranDataLstMain.Count() > 0) {
                     foreach (GetRptChipTranDtlResult _r in _TranDataLstMain) {
                         _r.wUpUserName = (_r.wRptType == "D" ? _r.wUpUserName : Lang.txtSystem);
@@ -127,7 +128,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                             _r.wAgentName = "";
                         else
                             _prevAgentName = _r.wAgentName;
-						*/
+                        */
                         if (!__isMacauTime) {
                             if (_r.wTranDate != null) {
                                 _r.wTranDate = ((DateTime)_r.wTranDate).AddHours(-8).AddHours(__timeZoneDiff);
@@ -229,9 +230,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                 foreach (var _Curr in _Currlst) {
                     _sheet = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _sheet = __excel.Worksheets.AddCopy(_Curr.Key.wCurrCode, _sheet);
+                        _sheet = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode, _sheet);
                     } else {
-                        _sheet.Name = _Curr.Key.wCurrCode;
+                        _sheet.Name = string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                     }
 
                     _sheet.Cells["D2"].Value = _Curr.Key.wCurrCode;// __wcf.GetCurrCode(pLocation);

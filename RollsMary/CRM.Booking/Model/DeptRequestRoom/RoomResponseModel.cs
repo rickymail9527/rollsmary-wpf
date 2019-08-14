@@ -1,5 +1,4 @@
-﻿using CRM.Booking.Helper.OptionLst;
-using Microstar.Navigator.MvvmSharp;
+﻿using Microstar.Navigator.MvvmSharp;
 using Newtonsoft.Json;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
@@ -16,6 +15,14 @@ namespace CRM.Booking.Model {
             this.OldDeptStatus = deptStatus;
             this.OldResponseStatus = responseStatus;
         }
+
+        static RoomResponseModel() {
+            // 酒店
+            __hotelLst = new ReadOnlyObservableCollection<Option>(Helper.OptionLst.HotelLst.Get(null, false));
+        }
+
+        // Save Session，每次Update都要把上一次Get到的GUID回傳到DB
+        public Guid GUID { get; set; }
 
         private bool __isEditabled = true;
         [JsonIgnore]
@@ -52,12 +59,10 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public string RegionCd { get; set; }
 
-        // 酒店
-        private ObservableCollection<Option> __hotelLst;
+        // 酒店（酒店所有Record都是一樣的，只需要Get一次就可以了）
+        private static ReadOnlyObservableCollection<Option> __hotelLst;
         [JsonIgnore]
-        public ObservableCollection<Option> HotelLst {
-            get { return __hotelLst ?? (__hotelLst = Helper.OptionLst.HotelLst.Get(null, false)); }
-        }
+        public ReadOnlyObservableCollection<Option> HotelLst => __hotelLst;
 
         // 酒店
         // 酒店不允許為空，如果選擇了空值，用oldvalue替換回去
@@ -75,6 +80,21 @@ namespace CRM.Booking.Model {
             }
         }
 
+        // 續房
+        private bool __isExtRoom;
+        public bool IsExtRoom {
+            get { return __isExtRoom; }
+            set { this.SetValue(ref __isExtRoom, value); }
+        }
+
+        // 特別事件類型（優先/節日/一般）
+        private string __eventType;
+        [JsonIgnore]
+        public string EventType {
+            get { return __eventType; }
+            set { this.SetValue(ref __eventType, value); }
+        }
+
         // 酒店
         private long? __hotelRid;
         [Required(ErrorMessage = nameof(Lang.txtHotelNameTitle))]
@@ -86,7 +106,7 @@ namespace CRM.Booking.Model {
                     this.SetValue(ref __hotelRid, value);
 
                     this.SelectedHotel = this.HotelLst?.FirstOrDefault(item => item.KeyID == value);
-                    this.HotelRoomLst = Helper.OptionLst.HotelRoomLst.Get(value ?? 0);
+                    this.HotelRoomLst = new ReadOnlyObservableCollection<Option>(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
                     this.SelectedHotelRoom = null;
                     this.__oldSelectedHotelRoom = null;
                 }
@@ -94,9 +114,9 @@ namespace CRM.Booking.Model {
         }
 
         // 酒店房間
-        private ObservableCollection<Option> __hotelRoomLst;
+        private ReadOnlyObservableCollection<Option> __hotelRoomLst;
         [JsonIgnore]
-        public ObservableCollection<Option> HotelRoomLst {
+        public ReadOnlyObservableCollection<Option> HotelRoomLst {
             get { return __hotelRoomLst; }
             private set { this.SetValue(ref __hotelRoomLst, value); }
         }
@@ -130,36 +150,56 @@ namespace CRM.Booking.Model {
 
         // 房間總數（值不能小於等於0）
         [JsonIgnore]
-        [Range(1, int.MaxValue, ErrorMessage = nameof(Lang.txtTotalRoomAmtTitle))]
-        public int TotalRoomAmt => this.BigBedRoomAmt + this.DoubleBedRoomAmt + this.SuiteRoomAmt;
+        [Range(1, int.MaxValue, ErrorMessage = nameof(Lang.txtTotalRoomTitle))]
+        public int TotalRoomQty => this.BigBedRoomQty + this.DoubleBedRoomQty + this.SuiteRoom1Qty + this.SuiteRoom2Qty + this.SuiteRoom3Qty;
 
         // 大床房數量
-        private int __bigBedRoomAmt;
-        public int BigBedRoomAmt {
-            get { return __bigBedRoomAmt; }
+        private int __bigBedRoomQty;
+        public int BigBedRoomQty {
+            get { return __bigBedRoomQty; }
             set {
-                if (this.SetValue(ref __bigBedRoomAmt, value))
-                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+                if (this.SetValue(ref __bigBedRoomQty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
             }
         }
 
         // 雙床房數量
-        private int __doubleBedRoomAmt;
-        public int DoubleBedRoomAmt {
-            get { return __doubleBedRoomAmt; }
+        private int __doubleBedRoomQty;
+        public int DoubleBedRoomQty {
+            get { return __doubleBedRoomQty; }
             set {
-                if (this.SetValue(ref __doubleBedRoomAmt, value))
-                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+                if (this.SetValue(ref __doubleBedRoomQty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
             }
         }
 
-        // 套房數量
-        private int __suiteRoomAmt;
-        public int SuiteRoomAmt {
-            get { return __suiteRoomAmt; }
+        // 套房1數量
+        private int __suiteRoom1Qty;
+        public int SuiteRoom1Qty {
+            get { return __suiteRoom1Qty; }
             set {
-                if (this.SetValue(ref __suiteRoomAmt, value))
-                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+                if (this.SetValue(ref __suiteRoom1Qty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
+            }
+        }
+
+        // 套房2數量
+        private int __suiteRoom2Qty;
+        public int SuiteRoom2Qty {
+            get { return __suiteRoom2Qty; }
+            set {
+                if (this.SetValue(ref __suiteRoom2Qty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
+            }
+        }
+
+        // 套房3數量
+        private int __suiteRoom3Qty;
+        public int SuiteRoom3Qty {
+            get { return __suiteRoom3Qty; }
+            set {
+                if (this.SetValue(ref __suiteRoom3Qty, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomQty));
             }
         }
 
@@ -228,18 +268,18 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isApproved, value == 'Y' ? 'Y' : 'N'); }
         }
 
-        // 部門狀態
+        // 部門狀態（不能用Static，因為每條Record的IsEnable都不一樣）
         private ObservableCollection<Option> __deptStatusLst;
         [JsonIgnore]
         public ObservableCollection<Option> DeptStatusLst {
             get { return __deptStatusLst ?? (__deptStatusLst = Helper.OptionLst.DeptStatusLst.Get()); }
         }
 
-        // 需求狀態
+        // 需求狀態（不能用Static，因為每條Record的IsEnable都不一樣）
         private ObservableCollection<Option> __respStatusLst;
         [JsonIgnore]
         public ObservableCollection<Option> RespStatusLst {
-            get { return __respStatusLst ?? (__respStatusLst = RequestRoomStatusLst.Get()); }
+            get { return __respStatusLst ?? (__respStatusLst = Helper.OptionLst.RequestRoomStatusLst.Get()); }
         }
 
         // 部門狀態
@@ -259,9 +299,11 @@ namespace CRM.Booking.Model {
                         case "CS_AH":
                             this.ResponseStatus = this.OldResponseStatus;
                             break;
-                        case "CL":
-                        // case "CL2": 留待房務部取消確認
-                        case "CL3":
+                        case "CS_MM": // 部門狀態 --> “輸入錯誤”，需要狀態 --> “取消”
+                        case "CS_UQ": // 部門狀態 --> “不達標”，需求狀態 --> “取消”
+                        case "CL":    // 部門狀態 --> “行程取消”，需求狀態 --> “取消”
+                        case "CL2":   // 部門狀態 --> “行程取消(2)”，需求狀態 --> “取消”(OP#28681，Old: 留待房務部取消確認, New: 自動轉為取消)
+                        case "CL3":   // 部門狀態 --> “行程取消(3)”，需求狀態 --> “取消”
                             this.ResponseStatus = "CL";
                             break;
                         case "CS_RJ": // 部門狀態 --> “CS拒絕”，需求狀態 --> “已拒絕”
@@ -276,7 +318,7 @@ namespace CRM.Booking.Model {
         }
 
         // 完成狀態
-        private string __responseStatus = "P";
+        private string __responseStatus = "NEW";
         public string ResponseStatus {
             get { return __responseStatus; }
             set {
@@ -298,6 +340,7 @@ namespace CRM.Booking.Model {
 
         // 酒店預訂編號
         private string __hotelRefNo;
+        [JsonIgnore]
         public string HotelRefNo {
             get { return __hotelRefNo.IsNull(string.Empty); }
             set { this.SetValue(ref __hotelRefNo, value); }
@@ -305,9 +348,17 @@ namespace CRM.Booking.Model {
 
         // eBooking.RowID
         private long __hotelBookingRid;
+        [JsonIgnore]
         public long HotelBookingRid {
             get { return __hotelBookingRid; }
             set { this.SetValue(ref __hotelBookingRid, value); }
+        }
+
+        // 取消原因
+        private string __cancelReason;
+        public string CancelReason {
+            get { return __cancelReason; }
+            set { this.SetValue(ref __cancelReason, value); }
         }
 
         // 創建人
@@ -353,9 +404,26 @@ namespace CRM.Booking.Model {
 
         // 顯示CS更正Message View
         private bool __showDeptRoomMsg;
+        [JsonIgnore]
         public bool ShowDeptRoomMsg {
             get { return __showDeptRoomMsg; }
             set { this.SetValue(ref __showDeptRoomMsg, value); }
+        }
+
+        // 顯示SunTrip Mapping酒店訂單View
+        private bool __showSunTripBookingHotelView;
+        [JsonIgnore]
+        public bool ShowSunTripBookingHotelView {
+            get { return __showSunTripBookingHotelView; }
+            set { this.SetValue(ref __showSunTripBookingHotelView, value); }
+        }
+
+        // 入住记录
+        private ObservableCollection<CheckInModel> __checkInLst;
+        [JsonIgnore]
+        public ObservableCollection<CheckInModel> CheckInLst {
+            get { return __checkInLst ?? (__checkInLst = new ObservableCollection<CheckInModel>()); }
+            set { this.SetValue(ref __checkInLst, value); }
         }
 
         #region AutoCompleteTextBox Events（當輸入的數據在集合中找不到時，自動怕得上一次輸入的數據）
@@ -373,5 +441,51 @@ namespace CRM.Booking.Model {
             }
         }
         #endregion
+    }
+
+    public class CheckInModel : MvvmObserver {
+        private DateTime __bookDate;
+        public DateTime BookDate {
+            get { return __bookDate; }
+            set { this.SetValue(ref __bookDate, value); }
+        }
+
+        private string __currCode;
+        public string CurrCode {
+            get { return __currCode; }
+            set { this.SetValue(ref __currCode, value); }
+        }
+
+        private decimal __cost;
+        public decimal Cost {
+            get { return __cost; }
+            set { this.SetValue(ref __cost, value); }
+        }
+
+        private decimal __price;
+        public decimal Price {
+            get { return __price; }
+            set {
+                this.SetValue(ref __price, value);
+                this.NotifyPropertyChanged(nameof(TotalAmount));
+            }
+        }
+
+        private decimal __breakfastPrice;
+        public decimal BreakfastPrice {
+            get { return __breakfastPrice; }
+            set {
+                this.SetValue(ref __breakfastPrice, value);
+                this.NotifyPropertyChanged(nameof(TotalAmount));
+            }
+        }
+
+        private decimal __extraBedPrice;
+        public decimal ExtraBedPrice {
+            get { return __extraBedPrice; }
+            set { this.SetValue(ref __extraBedPrice, value); }
+        }
+
+        public decimal TotalAmount => this.Price + this.BreakfastPrice;
     }
 }

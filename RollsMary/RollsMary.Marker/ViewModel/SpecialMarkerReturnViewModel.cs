@@ -325,6 +325,8 @@ namespace RollsMary.Marker.ViewModel {
                 _tranType = "IR";
             else if (_data.wTranType == "SO")
                 _tranType = "SR";
+            else if (_data.wTranType == "PO")
+                _tranType = "PR";
             else if (_data.wTranType == "CIO")
                 _tranType = "CIR";
             else if (_data.wTranType == "TSO")

@@ -171,6 +171,8 @@ namespace RollsMary.Rolling.ViewModel {
                         pUcList_ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_EAB : ((base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A),
                         pUcList_ItemListName = Lang.wChipCode
                     });
+
+
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtLineGrp, pIsEnable = false });
 
                     _spvm.UcDateShiftVM.wDateShiftText = Lang.wShift;
@@ -252,6 +254,13 @@ namespace RollsMary.Rolling.ViewModel {
         public ObservableCollection<GetCounterRollInfoV2Result> CounterRollInfoV2Result {
             get { return _CounterRollInfoV2Result; }
             set { Set(() => CounterRollInfoV2Result, ref _CounterRollInfoV2Result, value); }
+        }
+
+        private ObservableCollection<GetPokerAgentRollInfoResult> _PokerRollInfoResult;
+
+        public ObservableCollection<GetPokerAgentRollInfoResult> PokerRollInfoResult {
+            get { return _PokerRollInfoResult; }
+            set { Set(() => PokerRollInfoResult, ref _PokerRollInfoResult, value); }
         }
 
 
@@ -447,6 +456,12 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => IsCounterBalV2Busy, ref __IsCounterRollInfoV2Busy, value); RaisePropertyChanged("IsMainBusy"); }
         }
 
+        private bool __IsPokerRollInfoBusy;
+        public bool IsPokerRollInfoBusy {
+            get { return __IsPokerRollInfoBusy; }
+            set { Set(() => IsPokerRollInfoBusy, ref __IsPokerRollInfoBusy, value); RaisePropertyChanged("IsMainBusy"); }
+        }
+
         private bool __IsCounterBalAuditBusy;
         public bool IsCounterBalAuditBusy {
             get { return __IsCounterBalAuditBusy; }
@@ -474,6 +489,12 @@ namespace RollsMary.Rolling.ViewModel {
         public Visibility VisCounterBalRollingAmtDetail {
             get { return _VisCounterBalRollingAmtDetail; }
             set { Set(() => VisCounterBalRollingAmtDetail, ref _VisCounterBalRollingAmtDetail, value); }
+        }
+
+        private Visibility _VisIsPokerBal = Visibility.Collapsed;
+        public Visibility VisIsPokerBal {
+            get { return _VisIsPokerBal; }
+            set { Set(() => VisIsPokerBal, ref _VisIsPokerBal, value); }
         }
         #endregion "getters and setters"
 
@@ -508,7 +529,7 @@ namespace RollsMary.Rolling.ViewModel {
         public override void Run_SaveCommand() {
             bool _isSavecounterBalAudit = false;
             //非B數 三更時要保存BalAudit
-            if (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B") {
+            if (_spvm.UcDateShiftVM.wShift == "3" && (CounterBalV3Rt.pShowType != "B" && FunctionCd != ViewModelCode.COUNTERBAL_POKER)) {
                 //OldCode:btnUpdate.Visibility = Visibility.Collapsed;
                 // btnSaveCounterBalAudit.Visibility = Visibility.Visible;
                 _isSavecounterBalAudit = true;
@@ -588,6 +609,12 @@ namespace RollsMary.Rolling.ViewModel {
                 Set_CommandEnable(CommandLst.ExportCommand, true, false);
                 Set_CommandEnable(CommandLst.PrintCommand, true, false);
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);
+            } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
+                FunctionCd = ViewModelCode.COUNTERBAL_POKER;
+                this.TitleName = Lang.typeCOUNTERBAL_POKER_Core;
+                CounterBalV3Rt.pShowType = "";
+                VisHiddenIsBShowType = Visibility.Visible;
+                VisHiddenIsEasyBetShowType = Visibility.Collapsed;
             } else {
                 FunctionCd = ViewModelCode.COUNTERBAL;
                 //@@ModuleTitle = Lang.txtCounterBal;
@@ -750,6 +777,10 @@ namespace RollsMary.Rolling.ViewModel {
             }
             //GetCounterBal V2
             VisPanel = Visibility.Visible;
+
+            //Show/Hide Poker Section
+            VisIsPokerBal = _spvm.UcList2VM.SelectedItem.Key == "POKER" ? Visibility.Visible : Visibility.Collapsed;
+
             //LoadCompSummaryData();
             LoadCompSummaryTotalData();
             LoadCompSummaryTotal_AppsPayData();
@@ -790,7 +821,14 @@ namespace RollsMary.Rolling.ViewModel {
                 CounterBalV3Rt.pCompNo = _spvm.UcCompanyVM.wCompNo;
                 CounterBalV3Rt.pShift = string.IsNullOrEmpty(_spvm.UcDateShiftVM.wShift) ? LoginInfo.wInputShift : _spvm.UcDateShiftVM.wShift;
                 if (_spvm.UcList2VM.SelectedItem == null) {
-                    Option _op = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B[0] : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A[0];
+                    Option _op;
+
+                    if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
+                        _op = Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_POKER[0];
+                    } else {
+                        _op = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B[0] : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A[0];
+                    }
+
                     _spvm.UcList2VM.SelectedItem = _op;
 
                     CounterBalV3Rt.pCounterChipCode = _op.Key;
@@ -836,13 +874,15 @@ namespace RollsMary.Rolling.ViewModel {
                     if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) {
                         CounterBalV3Rt.pShowType = "B";
                     } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
-                        if (_spvm.UcList2VM.SelectedItem.Key == "EB") {
-                            //2018-08-13 好E投櫃數表
-                            CounterBalV3Rt.pShowType = "EAB";
-                        } else {
-                            //2019-01-13 電投櫃數表
-                            CounterBalV3Rt.pShowType = "TAB";
-                        }
+                        //2019-02-23，EAB和TAB一樣，現在統一為EAB，sp中的TAB暫時沒去除
+                        CounterBalV3Rt.pShowType = "EAB";
+                        //if (_spvm.UcList2VM.SelectedItem.Key == "EB") {
+                        //    //2018-08-13 好E投櫃數表
+                        //    CounterBalV3Rt.pShowType = "EAB";
+                        //} else {
+                        //    //2019-01-13 電投櫃數表
+                        //    CounterBalV3Rt.pShowType = "TAB";
+                        //}
 
                     } else {
                         CounterBalV3Rt.pShowType = "";
@@ -865,7 +905,11 @@ namespace RollsMary.Rolling.ViewModel {
                                 //根據VisHiddenIsBShowType
                             }
                             //轉碼列表
-                            LoadRollInfoListData();
+                            if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
+                                LoadPokerRollInfoListData();
+                            } else {
+                                LoadRollInfoListData();
+                            }
                         }
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -886,8 +930,8 @@ namespace RollsMary.Rolling.ViewModel {
             // For Hidden 第三更 每日日結表
             IsCounterBalAuditBusy = true;
             try {  //2018-08-13 B數 & 好E投 不顯示日結表
-                VisCounterBalAuditV2 = (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B" && CounterBalV3Rt.pShowType != "EAB" && CounterBalV3Rt.pShowType != "TAB") ? Visibility.Visible : Visibility.Collapsed;
-                if (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B" && CounterBalV3Rt.pShowType != "EAB" && CounterBalV3Rt.pShowType != "TAB") {
+                VisCounterBalAuditV2 = (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B" && CounterBalV3Rt.pShowType != "EAB" && CounterBalV3Rt.pShowType != "TAB" && FunctionCd != ViewModelCode.COUNTERBAL_POKER) ? Visibility.Visible : Visibility.Collapsed;
+                if (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B" && CounterBalV3Rt.pShowType != "EAB" && CounterBalV3Rt.pShowType != "TAB" && FunctionCd != ViewModelCode.COUNTERBAL_POKER) {
                     //原來用於控件顯示兩個Button其中之一，改為Save時判斷，
                     //btnUpdate.Visibility = ....
 
@@ -951,6 +995,34 @@ namespace RollsMary.Rolling.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
+            } finally {
+                IsCounterRollInfoV2Busy = false;
+            }
+
+
+
+        }
+
+        private async void LoadPokerRollInfoListData() {
+            //OldCode: LoadRollInfoList()
+            IsPokerRollInfoBusy = true;
+            try {
+                GetPokerAgentRollInfoRt _rt = new GetPokerAgentRollInfoRt() {
+                    pCompNo = _spvm.UcCompanyVM.wCompNo,
+                    pCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn,
+                    pDate = _spvm.UcDateShiftVM.wDate,
+                    pShift = _spvm.UcDateShiftVM.wShift,
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pCounterChipCode = _spvm.UcList2VM.SelectedItem.Key,
+
+                };
+                PokerRollInfoResult = new ObservableCollection<GetPokerAgentRollInfoResult>();
+                GetPokerAgentRollInfoRp _rp = await _repository.GetPokerAgentRollInfo(_rt);
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    PokerRollInfoResult = new ObservableCollection<GetPokerAgentRollInfoResult>(_rp.wLst.OrderBy(s => s.Sort1).ThenBy(s => s.Sort2));
+                } //else {
+                  //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                  //}
             } finally {
                 IsCounterRollInfoV2Busy = false;
             }
@@ -1175,11 +1247,23 @@ namespace RollsMary.Rolling.ViewModel {
             if (ParamIn is ModelBase) {
                 ModelBase _ParamIn = ParamIn as ModelBase;
                 if (_ParamIn != null) {
-                    _spvm.UcList2VM.ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_EAB : ((base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B_CounterBal : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A);
+                    if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
+                        _spvm.UcList2VM.ItemList = Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_POKER;
+                    } else {
+                        _spvm.UcList2VM.ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_EAB : ((base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B_CounterBal : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A);
+                    }
                     //這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用
                     _spvm.UcCompanyVM.wCompNo = _spvm.UcCompanyVM.CompanyResult.Where(p => p.wCName == ParamIn.bAgentCodeIn).FirstOrDefault() == null ? LoginInfo.wCompNo : _spvm.UcCompanyVM.CompanyResult.Where(p => p.wCName == ParamIn.bAgentCodeIn).FirstOrDefault().wCompNo;
                     if (_spvm.UcList2VM.ItemList.Where(p => p.Key == ParamIn.bRefNo).FirstOrDefault() != null) {
                         _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(p => p.Key == ParamIn.bRefNo).FirstOrDefault();
+                    }
+
+                    //2019-03-19  Mary問題PART8.docx->1.    預設tick住e城碼
+                    if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+                        var _ecItem = _spvm.UcList2VM.ItemList.Where(s => s.Key == "EC").FirstOrDefault();
+                        if (_ecItem != null) {
+                            _spvm.UcList2VM.SelectedItem = _ecItem;
+                        }
                     }
                 }
             }
@@ -1297,7 +1381,9 @@ namespace RollsMary.Rolling.ViewModel {
             }
             _Chipcode = "";
             if (CounterBalV3Result != null) {
-                if (FunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+                if (FunctionCd == ViewModelCode.COUNTERBAL_POKER) {
+                    _Chipcode = "POKER";
+                } else if (FunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
                     //2018-08-13 OP#20985 好E投櫃數表
                     _Chipcode = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wChipCode == _spvm.UcList2VM.SelectedItem.Key).FirstOrDefault().wChipCode;
 
@@ -1520,11 +1606,13 @@ namespace RollsMary.Rolling.ViewModel {
         void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "SelectedItem") {
                 if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
-                    if (_spvm.UcList2VM.SelectedItem.Key == "EB") {
-                        CounterBalV3Rt.pShowType = "EAB";
-                    } else {
-                        CounterBalV3Rt.pShowType = "TAB";
-                    }
+                    //2019-02-23，EAB和TAB一樣，現在統一為EAB，sp中的TAB暫時沒去除
+                    CounterBalV3Rt.pShowType = "EAB";
+                    //if (_spvm.UcList2VM.SelectedItem.Key == "EB") {
+                    //    CounterBalV3Rt.pShowType = "EAB";
+                    //} else {
+                    //    CounterBalV3Rt.pShowType = "TAB";
+                    //}
                 }
                 //舊代碼這一句未加上 (SPanel1.Visibility == System.Windows.Visibility.Visible) 
                 if (CounterBalV3Rt.pShowType == "") {

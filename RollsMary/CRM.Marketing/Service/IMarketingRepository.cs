@@ -29,7 +29,8 @@ namespace CRM.Marketing.Service {
         #endregion
 
         #region 節目管理
-        Task<GetCorpEventLstRp> GetCorpEventLstAsync(GetCorpEventLstRt pRt);
+        GetCorpEventLstRp GetCorpEventLst(GetCorpEventLstRt pRt);
+
         Task<GetCorpEventRp> GetCorpEventAsync(GetCorpEventRt pRt);
         Task<GetCorpEventAgentLstRp> GetCorpEventAgentLstAsync(GetCorpEventAgentLstRt pRt);
         Task<GetCorpEventGuestLstRp> GetCorpEventGuestLstAsync(GetCorpEventGuestLstRt pRt);
@@ -42,6 +43,8 @@ namespace CRM.Marketing.Service {
         GetAgentLstByAngentCodeLstRp GetAgentLstByAngentCodeLst(GetAgentLstByAngentCodeLstRt pRt);
 
         SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt);
+
+        GetCorpEventReportRp GetCorpEventReport(GetCorpEventReportRt pRt);
         #endregion
 
         #region "送禮/特批"

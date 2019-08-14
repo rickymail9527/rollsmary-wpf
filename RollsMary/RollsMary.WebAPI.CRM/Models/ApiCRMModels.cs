@@ -1,9 +1,6 @@
-﻿using System;
+﻿using RollsMary.Share.Helper;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Runtime.Serialization;
-using RollsMary.Share.Helper;
 
 namespace RollsMary.WebAPI.CRM.Models {
 
@@ -69,6 +66,7 @@ namespace RollsMary.WebAPI.CRM.Models {
         public string IsShareholder { get; set; }
         public string AgentName { get; set; }
         public string AccountType { get; set; }
+        public string AgentTiers { get; set; }
         public string AgentType { get; set; }
         public string LevelType { get; set; }
         public string Type { get; set; }
@@ -91,7 +89,7 @@ namespace RollsMary.WebAPI.CRM.Models {
         public List<CRM_UsrSMSTel> smstel { get; set; }
         public CRM_AgentInfo() {
             this.Reset();
-        }     
+        }
         public override void Reset() {
             base.Reset();
             desc = new List<CRM_AgentRemarkHis>();
@@ -135,7 +133,7 @@ namespace RollsMary.WebAPI.CRM.Models {
         public char ContactStatus { get; set; }
     }
 
-    public class CRM_UsrSMSTel {        
+    public class CRM_UsrSMSTel {
         public string SMSGrp { get; set; }
         public string DialCode { get; set; }
         public string Tel { get; set; }
@@ -181,7 +179,7 @@ namespace RollsMary.WebAPI.CRM.Models {
         public decimal RollingInstantSettled { get; set; }
         public decimal RollingInstantSettledHKD { get; set; }
         public decimal RollingBPlay { get; set; }
-        public decimal RollingBPlayHKD { get; set; }     
+        public decimal RollingBPlayHKD { get; set; }
     }
     /*---------------------------*/
 
@@ -273,6 +271,6 @@ namespace RollsMary.WebAPI.CRM.Models {
     //    public string pAgentCodeIn { get; set; }
     //}
 
-  
+
 
 }

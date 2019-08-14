@@ -324,6 +324,15 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             }
         }
 
+        private CreditTabItemViewModel __UcCreditTabItemVM_MarkerT;
+        public CreditTabItemViewModel UcCreditTabItemVM_MarkerT {
+            get {
+                if (__UcCreditTabItemVM_MarkerT == null) {
+                    __UcCreditTabItemVM_MarkerT = new CreditTabItemViewModel();
+                }
+                return __UcCreditTabItemVM_MarkerT;
+            }
+        }
 
         #endregion UC Control
 
@@ -2015,6 +2024,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             //UcCreditTabItemVM_Marker.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerC);
             UcCreditTabItemVM_MarkerC.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerC);
             UcCreditTabItemVM_MarkerM.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerM);
+            UcCreditTabItemVM_MarkerT.Load_AgentContactDetail(pAgentCodeIn, CreditTabItemVisType.MarkerT);
         }
         #endregion
 
@@ -3576,7 +3586,8 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                             pLocation = "",
                             bPageNum = 1,
                             bPageSize = int.MaxValue,
-                            bCageCodeIn = ""
+                            bCageCodeIn = "",
+                            pIsSysTran = "Y"
                         });
                     if (_PopChipTranRp.msg == "OK") {
                         if (_PopChipTranRp.wRecordCount > 0) {

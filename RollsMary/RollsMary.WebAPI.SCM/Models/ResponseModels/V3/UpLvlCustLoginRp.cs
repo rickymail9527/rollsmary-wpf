@@ -12,6 +12,9 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels.V3 {
         [JsonProperty(PropertyName = "custCName")]
         public string CustCName { get; set; }
 
+        [JsonProperty(PropertyName = "currCode")]
+        public string TelbCurrCode { get; set; }
+
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string AgentCodeIn { get; set; }
 

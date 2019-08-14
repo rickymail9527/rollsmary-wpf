@@ -164,9 +164,47 @@ namespace RollsMary.Share.Models {
 
 
         /// <summary>
+        /// RollingCentre AgentCodeIn
+        /// </summary>
+        private string _wRollingAgentCodeIn = "";
+        public string wRollingAgentCodeIn { get { return _wRollingAgentCodeIn; } set { _wRollingAgentCodeIn = value; } }
+
+        /// <summary>
+        /// RollingCentre BatchGuid
+        /// </summary>
+        private string _wRollingBatchGuid = "";
+        public string wRollingBatchGuid { get { return _wRollingBatchGuid; } set { _wRollingBatchGuid = value; } }
+
+        /// <summary>
+        /// RollingCentre RefNo
+        /// </summary>
+        private string _wRollingCentreRefNo = "";
+        public string wRollingCentreRefNo { get { return _wRollingCentreRefNo; } set { _wRollingCentreRefNo = value; } }
+
+        /// <summary>
+        /// RollingCentre PlayType
+        /// </summary>
+        private string _wRollingCentrePlayType = "";
+        public string wRollingCentrePlayType { get { return _wRollingCentrePlayType; } set { _wRollingCentrePlayType = value; } }
+
+        /// <summary>
+        /// SUNERP, 場面V3 PitTranRequest RID
+        /// </summary>
+        private long _wRequestRID = 0;
+        public long wRequestRID { get { return _wRequestRID; } set { _wRequestRID = value; } }
+
+        /// <summary>
+        /// Skip IVR with CRM Call
+        /// </summary>
+        private char _wRequestSkipIVR = 'N';
+        public char wRequestSkipIVR { get { return _wRequestSkipIVR; } set { _wRequestSkipIVR = value; } }
+
+        /// <summary>
         /// Transfer Detail
         /// </summary>
         public List<TransferModelDtl> TransferDtl { get; set; }
+        public TransferRollingModel RollingDtl { get; set; }
+
     }
 
     public class TransferModelDtl {
@@ -312,6 +350,24 @@ namespace RollsMary.Share.Models {
         public List<IOUTranSourceDtl> IOUSourceDtl { get; set; }
 
         public List<ChipTranMappingDtl> ChipMapping { get; set; }
+    }
+
+    public class TransferRollingModel {
+        public string wChipCode { get; set; }
+        public string wCurrCode { get; set; }
+        public Char wRateType { get; set; }
+        public Char wIsSkipNation { get; set; }
+        public string wSettleCurrCode { get; set; }
+        public decimal wMthRate { get; set; }
+    }
+
+    public class RequestModel {
+        public string TranType { get; set; }
+        public string CashFlow { get; set; }
+        public string Action { get; set; }
+        public string ToAgentCodeIn { get; set; }
+        public string CurrCode { get; set; }
+        public Char HaveIVR { get; set; }        
     }
 
     public class TranDtl {

@@ -29,6 +29,7 @@ namespace RollsMary.Data.Infos.Report {
             string pLocation = "";
             string pLocationName = "";
             bool pShowUsrId = true;
+            string pIncludeInactiveAccount = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pSelectedCompany = __valCollect["pCompanies"].ToString();
@@ -44,12 +45,13 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             DateTime startTime = __localDateTimeNow;
 
             //*wcf start
             ReportInfo _info = new ReportInfo();
-            List<GetRptMarkerListTranResult> _allLst = _info.GetMakrerListTran2(pAgentCodeIn, pSelectedCompany, pCages, pFDate, pTDate, pRefNo, pShowSubLevel, pLineGrp, pType, pRollSource, pLangCode);
+            List<GetRptMarkerListTranResult> _allLst = _info.GetMakrerListTran2(pAgentCodeIn, pSelectedCompany, pCages, pFDate, pTDate, pRefNo, pShowSubLevel, pLineGrp, pType, pRollSource, pLangCode, pIncludeInactiveAccount);
 
             langDict = new Dictionary<string, string>();
             List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rMarkerLstTran");
@@ -84,7 +86,7 @@ namespace RollsMary.Data.Infos.Report {
                 AddLangDict(iou.Key, _info.GetRptTranslatedCode(_langLst, pLangCode, iou.Key, iou.Title, "rMarkerLstTran"));
 
             Dictionary<string, List<GetRptMarkerListTranResult>> _dict = new Dictionary<string, List<GetRptMarkerListTranResult>>();
-
+            string _curCode = "";
             foreach (GetRptMarkerListTranResult _rec in _allLst) {
                 if (!__isMacauTime && _rec.wCurDateTime != null) {
                     _rec.wCurDateTime = ((DateTime)_rec.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
@@ -94,11 +96,11 @@ namespace RollsMary.Data.Infos.Report {
                     _rec.wLastSettleDate = ((DateTime)_rec.wLastSettleDate).AddHours(-8).AddHours(__timeZoneDiff);
                     ((DateTime)_rec.wLastSettleDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wLastSettleDate)) ? 1 : 0);
                 }
-
-                if (_dict.ContainsKey(_rec.wCurrCode)) {
-                    _dict[_rec.wCurrCode].Add(_rec);
+                _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                if (_dict.ContainsKey(_curCode)) {
+                    _dict[_curCode].Add(_rec);
                 } else {
-                    _dict.Add(_rec.wCurrCode, new List<GetRptMarkerListTranResult>() { _rec });
+                    _dict.Add(_curCode, new List<GetRptMarkerListTranResult>() { _rec });
                 }
             }
 
@@ -150,7 +152,7 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["P" + _headerRowStr].Value = langDict["txtUpdBy"];
 
                 foreach (KeyValuePair<string, List<GetRptMarkerListTranResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     int startRow = _startRow;
 
                     _ws.Cells["E2"].Value = _itemLst.Key;

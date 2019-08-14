@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pCurrCode"] is string) pCurrCode = __valCollect["pCurrCode"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptStoreTypeTranLstTemp.xlsx";
             var _info = new ReportInfo();
@@ -61,7 +62,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                     }
                 }
 
-                List<GetRptStoreTypeTranLstResult> _lstMain = _info.GetRptStoreTypeTranLst(pFDate ?? DateTime.Now, pTDate ?? DateTime.Now, pCompNo, pAgentCodeIn, pCurrCode, pType, pLineGrp);
+                List<GetRptStoreTypeTranLstResult> _lstMain = _info.GetRptStoreTypeTranLst(pFDate ?? DateTime.Now, pTDate ?? DateTime.Now, pCompNo, pAgentCodeIn, pCurrCode, pType, pLineGrp, pIncludeInactiveAccount);
 
 
                 //=================================
@@ -95,9 +96,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                 foreach (var _Curr in _Currlst) {
                     _ws = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _ws = __excel.Worksheets.AddCopy(_Curr.Key.wCurrCode, _ws);
+                        _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode, _ws);
                     } else {
-                        _ws.Name = _Curr.Key.wCurrCode;
+                        _ws.Name = string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                     }
 
                     _ws.Cells["E2"].Value = _Curr.Key.wCurrCode;//__wcf.GetCurrCode(pLocation);

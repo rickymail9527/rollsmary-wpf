@@ -44,6 +44,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pShowByCurrCode"] is string) pShowByCurrCode = __valCollect["pShowByCurrCode"].ToString();
             if (__valCollect["pIncludeNonSettle"] is string) pIncludeNonSettle = __valCollect["pIncludeNonSettle"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             try {
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptSpecialMarkerLst.xlsx";
@@ -59,7 +60,7 @@ namespace RollsMary.Data.Infos.Report {
                 //*wcf start
                 ReportInfo _info = new ReportInfo();
                 List<GetRptSpecialMarkerLstResult> _lst = _info.GetSpecialMarkerList(pAgentCodeIn, pSelectedCompany, pCages, pRefNo, pShowSubLevel, pLineGrp, pShowOverDueOnly,
-                                                                      pSettleDate, pShowLineGrp, pIncludeOthLineGrp, _pType, pLangCode, pShowByCurrCode, pIncludeNonSettle).Where(x => x.wOutstanding != 0).ToList();
+                                                                      pSettleDate, pShowLineGrp, pIncludeOthLineGrp, _pType, pLangCode, pShowByCurrCode, pIncludeNonSettle, pIncludeInactiveAccount).Where(x => x.wOutstanding != 0).ToList();
                 if (!__isMacauTime && _lst.Count() > 0) {
                     foreach (GetRptSpecialMarkerLstResult _rec in _lst) {
                         if (_rec.wLoanDateTime != null) {

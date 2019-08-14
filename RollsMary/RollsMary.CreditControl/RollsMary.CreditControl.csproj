@@ -184,6 +184,7 @@
     </Compile>
     <Compile Include="Service\CreditControlRepository.cs" />
     <Compile Include="Service\ICreditControlRepository.cs" />
+    <Compile Include="ViewModel\AgentProfileCefCCViewModel.cs" />
     <Compile Include="ViewModel\CCAgentAccessHistoryV2ViewModel.cs" />
     <Compile Include="ViewModel\CCAgentAccessHistoryViewModel.cs" />
     <Compile Include="ViewModel\CCAgentChipAmountByCurrCodeViewModel.cs" />
@@ -224,6 +225,9 @@
     <Compile Include="ViewModel\UserControls\FilterLabelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentFollowViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AgentProfileCefCCView.xaml.cs">
+      <DependentUpon>AgentProfileCefCCView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CCAgentAssessHistoryV2View.xaml.cs">
       <DependentUpon>CCAgentAssessHistoryV2View.xaml</DependentUpon>
     </Compile>
@@ -688,10 +692,6 @@
       <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
       <Name>Acs.Gz.ServiceModel</Name>
     </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Agent\RollsMary.Agent.csproj">
-      <Project>{f659fc96-5008-4b2c-8f58-d648001b3493}</Project>
-      <Name>RollsMary.Agent</Name>
-    </ProjectReference>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
@@ -706,6 +706,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\AgentProfileCefCCView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\CCAgentAssessHistoryV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

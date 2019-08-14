@@ -5,7 +5,8 @@
         ERollTranRecordInsertXML,
         SetRollingTranDtl,
         OP_SetExt_EOperateSettleProcess,
-        OP_SetExt_EOPTranDtlSection
+        OP_SetExt_EOPTranDtlSection,
+        BindingOperateRefNo
     }
 
     public enum LogSourceType {

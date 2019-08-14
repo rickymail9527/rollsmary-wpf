@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollexAcct" EntityNamespace="RollsMary.Data.DataContext.ReportAccountContext" ContextNamespace="RollsMary.Data.DataContext.ReportAccountContext" Class="ReportAccountDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollexAcct;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollexAcctConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollexAcct;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollexAcctConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptBalanceSheet" Method="GetRptBalanceSheet">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pDeptCode" Type="System.String" DbType="NVarChar(10)" />
@@ -285,7 +285,8 @@
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime" />
     <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pChipType" Type="System.String" DbType="NVarChar(10)" />
     <ElementType Name="GetRptAccountRateDiffResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
@@ -307,6 +308,7 @@
       <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wRefNoBPlay" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
       <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wIOURowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wIOUDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wIOURefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />

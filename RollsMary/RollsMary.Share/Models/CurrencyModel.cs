@@ -1,13 +1,15 @@
 ﻿namespace RollsMary.Share.Models {
 
     public class CurrencyModel {
+
         public string wCurrCode { get; set; }
 
         public string wCName { get; set; }
 
         public string wEName { get; set; }
 
-        /// <summary>
+        public string wCNameWithCurrCode { get { return wCName + wCurrCode; } }
+
         /// 日 RATE
         /// </summary>
         public System.Nullable<decimal> wFxRate { get; set; }
@@ -28,5 +30,8 @@
         public string wToCName { get; set; }
 
         public string wToEName { get; set; }
+
+
+
     }
 }

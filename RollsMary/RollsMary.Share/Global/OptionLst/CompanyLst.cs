@@ -11,7 +11,10 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static CompanyLst() {
             foreach (var item in SysInfo.UcCompany) {
-                __lstAll.Add(new Option() { Key = item.wCompNo.ToString(), Title = item.wCName });
+
+                if (__lstAll.Where(q => q.Key == item.wCompNo.ToString()).Count() == 0) {
+                    __lstAll.Add(new Option() { Key = item.wCompNo.ToString(), Title = item.wCName });
+                }
             }
 
             __lst.AddRange(__lstAll.Where(q => q.Key != "0"));

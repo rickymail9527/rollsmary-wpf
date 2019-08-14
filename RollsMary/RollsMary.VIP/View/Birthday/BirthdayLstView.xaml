@@ -585,7 +585,7 @@
                                                                         Height="32"
                                                                         Style="{StaticResource InputTextBoxStyle}"
                                                                         Text="{Binding BudgetAmt, Mode=TwoWay, StringFormat='{}{0:#,##0.####}'}"
-                                                                        IsReadOnly="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={In List='001,002'}}">
+                                                                        IsReadOnly="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={InList}, ConverterParameter='001,002'}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostFocus">
                                                                                 <i:Interaction.Behaviors>
@@ -615,7 +615,7 @@
                                                                                             <ei:ConditionalExpression>
                                                                                                 <ei:ComparisonCondition LeftOperand="{Binding IsEditabled}" RightOperand="True" />
                                                                                                 <ei:ComparisonCondition LeftOperand="{Binding IsEdit}" RightOperand="True" />
-                                                                                                <ei:ComparisonCondition LeftOperand="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={NotIn List='001,002'}}" RightOperand="True" />
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={NotInList}, ConverterParameter='001,002'}" RightOperand="True" />
                                                                                             </ei:ConditionalExpression>
                                                                                         </ei:ConditionBehavior>
                                                                                     </i:Interaction.Behaviors>
@@ -678,7 +678,7 @@
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
                                                                                                 <Condition Binding="{Binding IsEdit}" Value="True" />
-                                                                                                <Condition Binding="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={In List='001,002'}}" Value="True" />
+                                                                                                <Condition Binding="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={InList}, ConverterParameter='001,002'}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="Cursor" Value="No" />
                                                                                         </MultiDataTrigger>
@@ -750,7 +750,7 @@
                                                                         Height="32"
                                                                         Style="{StaticResource InputTextBoxStyle}"
                                                                         Text="{Binding CostAmt, Mode=TwoWay, StringFormat='{}{0:#,##0.####}'}"
-                                                                        IsReadOnly="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={In List='001,002'}}">
+                                                                        IsReadOnly="{Binding Source={StaticResource GiftTypeProxy}, Path=Value, Converter={InList}, ConverterParameter='001,002'}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostFocus">
                                                                                 <i:Interaction.Behaviors>

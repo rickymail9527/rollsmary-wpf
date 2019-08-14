@@ -62,6 +62,8 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<CompanyGPSViewModel>();
 
                 SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
+                SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
+                SimpleIoc.Default.Register<SysSupportToolsViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -115,6 +117,9 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<CompanyGPSViewModel>();
 
                 SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
+                SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
+                SimpleIoc.Default.Register<SysSupportToolsViewModel>();
+
             }
 
         }
@@ -454,6 +459,23 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static RollingCentreSpecialSetLstViewModel RollingCentreSpecialSetLst(string pKey) {
+            string _key = Func.Get_RealKey<RollingCentreSpecialSetLstViewModel>(pKey);
+            RollingCentreSpecialSetLstViewModel _vm = ServiceLocator.Current.GetInstance<RollingCentreSpecialSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SysSupportToolsViewModel SysSupportTools(string pKey) {
+            string _key = Func.Get_RealKey<SysSupportToolsViewModel>(pKey);
+            SysSupportToolsViewModel _vm = ServiceLocator.Current.GetInstance<SysSupportToolsViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+
+        }
+
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
             SimpleIoc.Default.Unregister<AgentCategoryDtlViewModel>();
@@ -501,6 +523,8 @@ namespace RollsMary.Master.ViewModel {
             SimpleIoc.Default.Unregister<CompanyGPSViewModel>();
 
             SimpleIoc.Default.Unregister<SMSRecoveryLstViewModel>();
+            SimpleIoc.Default.Unregister<SysSupportToolsViewModel>();
+
         }
     }
 }

@@ -119,7 +119,7 @@ namespace RollsMary.Enquiry.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel
                     });
                     //搜索類型
-                    List<Option> options1 = SMSTypeLst.Options;
+                    List<Option> options1 = BaseIsTelB ? SMSTypeLst.TelBOptions : SMSTypeLst.Options;
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList1,
                         pVisibility = true,
@@ -477,7 +477,8 @@ namespace RollsMary.Enquiry.ViewModel {
                     pMessage = _spvm.wText1,
                     pStatus = _spvm.UcList2VM.SelectedItem == null ? "" : _spvm.UcList2VM.SelectedItem.Key,
                     bPageNum = UcPagerVM.PageNum,
-                    bPageSize = UcPagerVM.PageSize
+                    bPageSize = UcPagerVM.PageSize,
+                    pSource = ""
                 };
                 GetSMSRp _u = await __repository.GetSMS(_rt);
                 if (_u.msg == "OK") {
@@ -512,7 +513,7 @@ namespace RollsMary.Enquiry.ViewModel {
                     SMSDtl.Clear();
                 }
                 if (SMSResult != null) {
-                    GetSMSDtlRt _rt = new GetSMSDtlRt() { pRefRowID = SMSResult.RowID };
+                    GetSMSDtlRt _rt = new GetSMSDtlRt() { pRefRowID = SMSResult.RowID, pSource = SMSResult.wSource };
                     GetSMSDtlRp _u = await __repository.GetSMSDtl(_rt);
                     if (_u.msg == "OK") {
                         if (_u.wRecordCount > 0) {
@@ -535,7 +536,7 @@ namespace RollsMary.Enquiry.ViewModel {
                     SMSMsgLst.Clear();
                 }
                 if (SMSResult != null) {
-                    GetSMSMessageLangRt _rt = new GetSMSMessageLangRt() { pRefRowID = SMSResult.RowID };
+                    GetSMSMessageLangRt _rt = new GetSMSMessageLangRt() { pRefRowID = SMSResult.RowID, pSource = SMSResult.wSource };
                     GetSMSMessageLangRp _u = await __repository.GetSMSMessageLang(_rt);
                     if (_u.msg == "OK") {
                         if (_u.wRecordCount > 0) {
@@ -631,6 +632,14 @@ namespace RollsMary.Enquiry.ViewModel {
                 }
             }
         }
+
+        //For SMS Record in RollsMarys and SUNCRM DB
+        private async void OnResendSMSIncludeDBSUNCRM(GetSMSDtlResult pData) {
+            if (pData != null) {
+
+            }
+        }
+
 
         private void OnSendSMS() {
             //CreatePopup(typeof(PopupSMSPreviewView), SMSTemplateType.SMS_MANUAL.ToString(), new ModelBase() { });

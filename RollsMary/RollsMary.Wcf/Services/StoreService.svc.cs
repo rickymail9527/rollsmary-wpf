@@ -940,115 +940,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetBPlayTranDtl_StoreRp GetBPlayTranDtl_Store(GetBPlayTranDtl_StoreRt pRt) {
+            GetBPlayTranDtl_StoreRp _rp = new GetBPlayTranDtl_StoreRp();
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetBPlayTranDtl_Store(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region "SUNERP"
-        /// <summary>
-        ///  2018-11-14 R#52752  SCM V3 
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-
-        public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
-            GetTelebetWalletTranByRowIDRp _rp = new GetTelebetWalletTranByRowIDRp();
-            string _msg = string.Empty;
-            try {
-                StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetTelebetWalletTranByRowID(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-        /// <summary>
-        /// 2018-11-14 R#52752  SCM V3 
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        public SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
-            SetProcessTelebetWalletTranRp _rp = new SetProcessTelebetWalletTranRp();
-            string _msg = String.Empty;
-            int? _errCode = -1;
-
-            try {
-                StoreInfo _info = new StoreInfo();
-                _rp.ReturnRowID = _info.SetProcessTelebetWalletTran(pRt, ref _errCode, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.ReturnRowID = -1;
-            }
-            return _rp;
-        }
-
-        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            GetAgentProfileOthers_ByAgentCodeInRp _rp = new GetAgentProfileOthers_ByAgentCodeInRp();
-            string _msg = string.Empty;
-            try {
-                StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetAgentProfileOthers_ByAgentCodeIn(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count();
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
-            }
-            return _rp;
-        }
-
-        public SCMv3TeleBetApprovalFundInCompleteRp SCMv3TeleBetApprovalFundInComplete(SCMv3TeleBetApprovalFundInCompleteRt pRt) {
-            SCMv3TeleBetApprovalFundInCompleteRp _rp = new SCMv3TeleBetApprovalFundInCompleteRp();
-            string _msg = String.Empty;
-            int? _errCode = -1;
-
-            try {
-                StoreInfo _info = new StoreInfo();
-                _info.SCMv3TeleBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rp;
-        }
-
-        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
-
-            string _msg = String.Empty;
-
-            try {
-                StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public SCMv3EasyBetApprovalFundInCompleteRp SCMv3EasyBetApprovalFundInComplete(SCMv3EasyBetApprovalFundInCompleteRt pRt) {
-            SCMv3EasyBetApprovalFundInCompleteRp _rp = new SCMv3EasyBetApprovalFundInCompleteRp();
-            string _msg = String.Empty;
-            int? _errCode = -1;
-
-            try {
-                StoreInfo _info = new StoreInfo();
-                _info.SCMv3EasyBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rp;
-        }
 
         public SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt) {
             SendOpTeleBetMonitoringSMSRp _rp = new SendOpTeleBetMonitoringSMSRp();
@@ -1062,6 +971,36 @@ namespace RollsMary.Wcf.Services {
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rp = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetAgentProfileHoldChipTranListRp GetAgentProfileHoldChipTranList(GetAgentProfileHoldChipTranListRt pRt) {
+            GetAgentProfileHoldChipTranListRp _rp = new GetAgentProfileHoldChipTranListRp();
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentProfileHoldChipTranList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
             return _rp;
         }

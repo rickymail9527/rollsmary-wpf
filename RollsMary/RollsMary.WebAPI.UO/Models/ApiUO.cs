@@ -932,6 +932,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public string gender { get; set; }
         public string account_type_code_TT { get; set; }
         public string account_type_code { get; set; }
+        public string agent_tiers { get; set; }
         public string account_type { get; set; }
         public string id_no { get; set; }
         public DateTime? create_date { get; set; }

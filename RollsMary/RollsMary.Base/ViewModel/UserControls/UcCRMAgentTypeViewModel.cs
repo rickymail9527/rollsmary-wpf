@@ -167,14 +167,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return __wGamblersCapitalPct > 0 ? Visibility.Visible : Visibility.Collapsed; }
         }
 
-        private ObservableCollection<GetAgentTypeCRMDashResult> __AgentTypeCRMDashList;
-        public ObservableCollection<GetAgentTypeCRMDashResult> AgentTypeCRMDashList {
-            get { return __AgentTypeCRMDashList; }
-            set {
-                if (AgentTypeCRMDashList == value) return;
-                Set(() => AgentTypeCRMDashList, ref __AgentTypeCRMDashList, value);
-            }
-        }
+        //private ObservableCollection<GetAgentTypeCRMDashResult> __AgentTypeCRMDashList;
+        //public ObservableCollection<GetAgentTypeCRMDashResult> AgentTypeCRMDashList {
+        //    get { return __AgentTypeCRMDashList; }
+        //    set {
+        //        if (AgentTypeCRMDashList == value) return;
+        //        Set(() => AgentTypeCRMDashList, ref __AgentTypeCRMDashList, value);
+        //    }
+        //}
 
         //private GetAgentRollRankResult __AgentRollRankData = new GetAgentRollRankResult();
 
@@ -194,56 +194,56 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         #region Function
         private async void Load_AgentTypeData() {
-            IsBusy = true;
-            if (!string.IsNullOrEmpty(wAgentCodeIn)) {
-                GetAgentTypeCRMDashRp _u = await __repository.GetAgentTypeCRMDashAsync(
-                    new GetAgentTypeCRMDashRt() {
-                        pAgentCodeIn = wAgentCodeIn,
-                        pEndYear = LoginInfo.wYearMth.Substring(0, 4),
-                        pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
-                        pNumOfMonth = 3
-                    });
+            //IsBusy = true;
+            //if (!string.IsNullOrEmpty(wAgentCodeIn)) {
+            //    GetAgentTypeCRMDashRp _u = await __repository.GetAgentTypeCRMDashAsync(
+            //        new GetAgentTypeCRMDashRt() {
+            //            pAgentCodeIn = wAgentCodeIn,
+            //            pEndYear = LoginInfo.wYearMth.Substring(0, 4),
+            //            pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
+            //            pNumOfMonth = 3
+            //        });
 
-                if (_u.wRecordCount > 0) {
-                    AgentTypeCRMDashList = new ObservableCollection<GetAgentTypeCRMDashResult>(_u.wLst);
-                    if (AgentTypeCRMDashList.Where(s => s.wAgentType == "AGENT").Any()) {
-                        wAgentCount = AgentTypeCRMDashList.Where(s => s.wAgentType == "AGENT").FirstOrDefault().wCount ?? 0;
-                        wAgentCapital = AgentTypeCRMDashList.Where(s => s.wAgentType == "AGENT").FirstOrDefault().wCapital ?? 0;
-                    }
-                    if (AgentTypeCRMDashList.Where(s => s.wAgentType == "GAMBLERS").Any()) {
-                        wGamblersCount = AgentTypeCRMDashList.Where(s => s.wAgentType == "GAMBLERS").FirstOrDefault().wCount ?? 0;
-                        wGamblersCapital = AgentTypeCRMDashList.Where(s => s.wAgentType == "GAMBLERS").FirstOrDefault().wCapital ?? 0;
-                    }
+            //    if (_u.wRecordCount > 0) {
+            //        AgentTypeCRMDashList = new ObservableCollection<GetAgentTypeCRMDashResult>(_u.wLst);
+            //        if (AgentTypeCRMDashList.Where(s => s.wAgentType == "AGENT").Any()) {
+            //            wAgentCount = AgentTypeCRMDashList.Where(s => s.wAgentType == "AGENT").FirstOrDefault().wCount ?? 0;
+            //            wAgentCapital = AgentTypeCRMDashList.Where(s => s.wAgentType == "AGENT").FirstOrDefault().wCapital ?? 0;
+            //        }
+            //        if (AgentTypeCRMDashList.Where(s => s.wAgentType == "GAMBLERS").Any()) {
+            //            wGamblersCount = AgentTypeCRMDashList.Where(s => s.wAgentType == "GAMBLERS").FirstOrDefault().wCount ?? 0;
+            //            wGamblersCapital = AgentTypeCRMDashList.Where(s => s.wAgentType == "GAMBLERS").FirstOrDefault().wCapital ?? 0;
+            //        }
 
-                    wCountPctBar = 100 * __chartValue;
-                    wCapitalPctBar = 100 * __chartValue;
-                    if (wAgentCount + wGamblersCount > 0) {
-                        wAgentCountPct = ((decimal)wAgentCount / (wAgentCount + wGamblersCount)) * 100;
-                        wGamblersCountPct = (100 - wAgentCountPct);
-                        wAgentCountPctBar = (wAgentCountPct * __chartValue);
-                        wGamblersCountPctBar = (wGamblersCountPct * __chartValue);
-                        wCountPctBar = (100 - wGamblersCountPct - wAgentCountPct) * __chartValue;
-                    }
-                    if (wAgentCapital + wGamblersCapital > 0) {
-                        wAgentCapitalPct = ((decimal)wAgentCapital / (wAgentCapital + wGamblersCapital)) * 100;
-                        wGamblersCapitalPct = (100 - wAgentCapitalPct);
-                        wAgentCapitalPctBar = (wAgentCapitalPct * __chartValue);
-                        wGamblersCapitalPctBar = (wGamblersCapitalPct * __chartValue);
-                        wCapitalPctBar = (100 - wGamblersCapitalPct - wAgentCapitalPct) * __chartValue;
-                    }
-                    RaisePropertyChanged("wCapitalPctBar");
-                    RaisePropertyChanged("wCountPctBar");
-                    RaisePropertyChanged("wAgentCountPctVis");
-                    RaisePropertyChanged("wAgentCapitalPctVis");
-                    RaisePropertyChanged("wGamblersCapitalPctVis");
-                    RaisePropertyChanged("wGamblersCountPctVis");
-                } else {
-                    AgentTypeCRMDashList = null;
-                }
-            } else {
-                AgentTypeCRMDashList = null;
-            }
-            IsBusy = false;
+            //        wCountPctBar = 100 * __chartValue;
+            //        wCapitalPctBar = 100 * __chartValue;
+            //        if (wAgentCount + wGamblersCount > 0) {
+            //            wAgentCountPct = ((decimal)wAgentCount / (wAgentCount + wGamblersCount)) * 100;
+            //            wGamblersCountPct = (100 - wAgentCountPct);
+            //            wAgentCountPctBar = (wAgentCountPct * __chartValue);
+            //            wGamblersCountPctBar = (wGamblersCountPct * __chartValue);
+            //            wCountPctBar = (100 - wGamblersCountPct - wAgentCountPct) * __chartValue;
+            //        }
+            //        if (wAgentCapital + wGamblersCapital > 0) {
+            //            wAgentCapitalPct = ((decimal)wAgentCapital / (wAgentCapital + wGamblersCapital)) * 100;
+            //            wGamblersCapitalPct = (100 - wAgentCapitalPct);
+            //            wAgentCapitalPctBar = (wAgentCapitalPct * __chartValue);
+            //            wGamblersCapitalPctBar = (wGamblersCapitalPct * __chartValue);
+            //            wCapitalPctBar = (100 - wGamblersCapitalPct - wAgentCapitalPct) * __chartValue;
+            //        }
+            //        RaisePropertyChanged("wCapitalPctBar");
+            //        RaisePropertyChanged("wCountPctBar");
+            //        RaisePropertyChanged("wAgentCountPctVis");
+            //        RaisePropertyChanged("wAgentCapitalPctVis");
+            //        RaisePropertyChanged("wGamblersCapitalPctVis");
+            //        RaisePropertyChanged("wGamblersCountPctVis");
+            //    } else {
+            //        AgentTypeCRMDashList = null;
+            //    }
+            //} else {
+            //    AgentTypeCRMDashList = null;
+            //}
+            //IsBusy = false;
         }
         #endregion
 

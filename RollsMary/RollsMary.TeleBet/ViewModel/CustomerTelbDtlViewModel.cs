@@ -270,7 +270,7 @@ namespace RollsMary.TeleBet.ViewModel {
             }
 
             TelBplayRatioVis = ParamIn.bFunctionCd == "CUSTOMERTELBLST" ? Visibility.Collapsed : Visibility.Visible;
-            OneTimeBtnVis = ParamIn.bFunctionCd == "CUSTOMERTELBLST" ? Visibility.Visible : Visibility.Collapsed;
+            OneTimeBtnVis = ParamIn.bFunctionCd == "CUSTOMERTELBLST" && SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") != "Y" ? Visibility.Visible : Visibility.Collapsed;
 
             base.Preload();
         }
@@ -430,7 +430,19 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private async void GetTelbCustCreditAvaliable() {
-            if (!string.IsNullOrEmpty(CustomerResult.wTelbCustomerID)) {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y" && CustomerResult.RowID > 0) {
+                GetTelbCustAvailCreditRt _rt = new GetTelbCustAvailCreditRt();
+                _rt.pCustomerRID = CustomerResult.RowID;
+                GetTelbCustAvailCreditRp _c = await _repository.GetTelbCustAvailCreditAsync(_rt);
+                if (_c.msg == "OK") {
+                    if (_c != null) {
+                        TxtNumTelbCreditAvaliable = _c.wTelbAvailCredit / Utils.AmtBase();
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _c.msg);
+                }
+
+            } else if (!string.IsNullOrEmpty(CustomerResult.wTelbCustomerID)) {
                 GetTelbCustCreditRt _rt = new GetTelbCustCreditRt();
                 _rt.pTelbCustId = CustomerResult.wTelbCustomerID;
                 GetTelbCustCreditRp _c = await _repository.GetTelbCustCredit(_rt);

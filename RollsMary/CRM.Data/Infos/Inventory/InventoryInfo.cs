@@ -376,7 +376,7 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPurchaseDtlLst(pRt.pPurchaseRid, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetPurchaseDtlLst(pRt.pPurchaseRid, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -478,7 +478,7 @@ namespace CRM.Data.Infos.Inventory {
                                     List<GetItemSerialLstByItemResult> _itemSerialDtl = new List<GetItemSerialLstByItemResult>();
                                     List<GetItemSerialResult> _itemSerialChg = new List<GetItemSerialResult>();
                                     foreach (GetPurchaseResult _hdr in pRt.pLst.Where(q => q.RecordState == "D").ToList()) {
-                                        List<GetPurchaseDtlLstResult> _rtnDtlLst = _dc.GetPurchaseDtlLst(_hdr.RowID, "zh-TW", 'A', 1, 9999).ToList();
+                                        List<GetPurchaseDtlLstResult> _rtnDtlLst = _dc.GetPurchaseDtlLst(_hdr.RowID, "zh-TW").ToList();
                                         foreach (GetPurchaseDtlLstResult _dtlLst in _rtnDtlLst) {
                                             _itemSerialDtl = _dc.GetItemSerialLstByItem(_dtlLst.wItemRid, _dtlLst.wPurchaseRid, "zh-TW", 'A', 1, 9999).ToList();
                                             foreach (GetItemSerialLstByItemResult _itemSerial in _itemSerialDtl) {
@@ -591,7 +591,7 @@ namespace CRM.Data.Infos.Inventory {
 
                                 if (_refRid > 0) {
                                     // Get Details List
-                                    List<GetPurchaseDtlLstResult> _dtlList = _dc.GetPurchaseDtlLst(_refRid, "zh-TW", 'A', 1, 999999).ToList();
+                                    List<GetPurchaseDtlLstResult> _dtlList = _dc.GetPurchaseDtlLst(_refRid, "zh-TW").ToList();
                                     if (_dtlList != null && _dtlList.Count() > 0) {
                                         _totalCost = _dtlList.Sum(x => x.wUnitCost * x.wQty * x.wCurrRate);
                                     }
@@ -774,61 +774,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<SetStockAdjustmentDtlResult> SetStockAdjustmentDtl(SetStockAdjustmentDtlRt pRt, ref int? pErrCode, ref string pMsg) {
-            List<SetStockAdjustmentDtlResult> _rtnLst = new List<SetStockAdjustmentDtlResult>();
-            try {
-                var option = new TransactionOptions {
-                    IsolationLevel = IsolationLevel.ReadCommitted,
-                    Timeout = TimeSpan.FromSeconds(_TransactionScopeTimeOut)
-                };
-                using (var _ts = new TransactionScope(TransactionScopeOption.Required, option)) {
-                    try {
-                        using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
-                            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                            XElement pXML = null;
-                            string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            pXML.Element("Record").SetAttributeValue("TempRowID", 0);
-                            _rtnLst = _dc.SetStockAdjustmentDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
-                            // Get and Update Top Level
-                            if (_rtnLst != null && _rtnLst.Count() > 0) {
-                                List<GetStockAdjustmentResult> _topLvlList = _dc.GetStockAdjustment(pRt.pLst.FirstOrDefault().wStockAdjustmentRid).ToList();
-                                if (_topLvlList != null && _topLvlList.Count() > 0) {
-                                    GetStockAdjustmentResult _topLvlRec = _topLvlList.FirstOrDefault();
-                                    _topLvlRec.wUpdDt = (DateTime)DateTime.Now;
-                                    _topLvlRec.RecordState = "U";
-                                    List<GetStockAdjustmentResult> _changeTopLst = new List<GetStockAdjustmentResult>();
-                                    _changeTopLst.Add(_topLvlRec);
-                                    _pXMLStr = Transform.ToXML(_changeTopLst).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    List<SetStockAdjustmentResult> _rtnChangeTopLst = _dc.SetStockAdjustment(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                                }
-                            }
-
-                        }
-
-                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
-                            _ts.Dispose();
-                            pMsg = "OK";
-                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                            _ts.Complete();
-                            pMsg = "OK";
-                        }
-                    } catch (System.Exception _ex) {
-                        _ts.Dispose();
-                        pMsg = _ex.Message;
-                        AcsUtils.WriteEvtLog("", _ex);
-                        throw new Exception(_ex.Message);
-                    }
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
         public List<SetStockAdjustmentItemResult> SetStockAdjustmentItem(SetStockAdjustmentItemRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetStockAdjustmentItemResult> _rtnLst = new List<SetStockAdjustmentItemResult>();
 
@@ -986,7 +932,7 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetStockSalesDtlLst(pRt.pStockSalesRid, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetStockSalesDtlLst(pRt.pStockSalesRid, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1072,7 +1018,7 @@ namespace CRM.Data.Infos.Inventory {
                         _warehouseRidXML = XElement.Parse(_pXMLStr);
                     }
 
-                    _rtnList = _dc.GetStockSalesLst(pRt.pWarehouseRid, pRt.pRefNo, pRt.pSalesFromDt, pRt.pSalesToDt, pRt.pPickupFromDt, pRt.pPickupToDt, pRt.pSalesStatus, pRt.pAgentCodeIn, pRt.pDepartmentCode, _warehouseRidXML, pRt.pIsBorrowGoods, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetStockSalesLst(pRt.pWarehouseRid, pRt.pRefNo, pRt.pSalesFromDt, pRt.pSalesToDt, pRt.pPickupFromDt, pRt.pPickupToDt, pRt.pSalesStatus, pRt.pRecipientAgentCodeIn, pRt.pAgentCodeIn, pRt.pDepartmentCode, _warehouseRidXML, pRt.pIsBorrowGoods, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1132,7 +1078,7 @@ namespace CRM.Data.Infos.Inventory {
                                 }
 
                                 if (_refRid > 0) {
-                                    List<GetStockSalesDtlLstResult> _recList = _dc.GetStockSalesDtlLst(_refRid, "zh-TW", 'A', 1, 999999).ToList();
+                                    List<GetStockSalesDtlLstResult> _recList = _dc.GetStockSalesDtlLst(_refRid, "zh-TW").ToList();
                                     _refTargetRid = _recList.Select(s => s.wStockSalesRid).FirstOrDefault();
                                     _totalPrice = _recList.Sum(x => x.wTotalPriceHKD);
 
@@ -1798,60 +1744,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<SetStockMovementDtlResult> SetStockMovementDtl(SetStockMovementDtlRt pRt, ref int? pErrCode, ref string pMsg) {
-            List<SetStockMovementDtlResult> _rtnLst = new List<SetStockMovementDtlResult>();
-            try {
-                var option = new TransactionOptions {
-                    IsolationLevel = IsolationLevel.ReadCommitted,
-                    Timeout = TimeSpan.FromSeconds(_TransactionScopeTimeOut)
-                };
-                using (var _ts = new TransactionScope(TransactionScopeOption.Required, option)) {
-                    try {
-                        using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
-                            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                            XElement pXML = null;
-                            string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            pXML.Element("Record").SetAttributeValue("TempRowID", 0);
-                            _rtnLst = _dc.SetStockMovementDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
-                            // Get and Update Top Level
-                            if (_rtnLst != null && _rtnLst.Count() > 0) {
-                                List<GetStockMovementResult> _topLvlList = _dc.GetStockMovement(pRt.pLst.FirstOrDefault().wStockMovementRid).ToList();
-                                if (_topLvlList != null && _topLvlList.Count() > 0) {
-                                    GetStockMovementResult _topLvlRec = _topLvlList.FirstOrDefault();
-                                    _topLvlRec.wUpdDt = (DateTime)DateTime.Now;
-                                    _topLvlRec.RecordState = "U";
-                                    List<GetStockMovementResult> _changeTopLst = new List<GetStockMovementResult>();
-                                    _changeTopLst.Add(_topLvlRec);
-                                    _pXMLStr = Transform.ToXML(_changeTopLst).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    List<SetStockMovementResult> _rtnChangeTopLst = _dc.SetStockMovement(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                                }
-                            }
-
-                        }
-
-                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
-                            _ts.Dispose();
-                            pMsg = "OK";
-                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                            _ts.Complete();
-                            pMsg = "OK";
-                        }
-                    } catch (System.Exception _ex) {
-                        pMsg = _ex.Message;
-                        AcsUtils.WriteEvtLog("", _ex);
-                        throw new Exception(_ex.Message);
-                    }
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
         public List<SetStockMovementItemResult> SetStockMovementItem(SetStockMovementItemRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetStockMovementItemResult> _rtnLst = new List<SetStockMovementItemResult>();
 

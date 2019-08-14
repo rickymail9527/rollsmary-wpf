@@ -513,5 +513,25 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSRecovery")]
         GetSMSRecoveryRp GetSMSRecovery(GetSMSRecoveryRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreSpecialSetLst")]
+        GetRollingCentreSpecialSetLstRp GetRollingCentreSpecialSetLst(GetRollingCentreSpecialSetLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessRollingCentreSpecialSet")]
+        SetProcessRollingCentreSpecialSetRp SetProcessRollingCentreSpecialSet(SetProcessRollingCentreSpecialSetRt pRt);
+		
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamTelByRid")]
+        GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetUsrSMSTel1")]
+        string SetUsrSMSTel1(SetUsrSMSTel1Rt pRt);
+
     }
 }

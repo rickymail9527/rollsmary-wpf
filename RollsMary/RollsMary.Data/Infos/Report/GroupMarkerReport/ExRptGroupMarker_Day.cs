@@ -69,9 +69,9 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (var _currCode in _currCodelst) {
                     _ws = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _ws = __excel.Worksheets.AddCopy(_currCode.Key.wCurrCode, _ws);
+                        _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_currCode.Key.wCurrCode) ? "NIL" : _currCode.Key.wCurrCode, _ws);
                     } else {
-                        _ws.Name = _currCode.Key.wCurrCode;
+                        _ws.Name = string.IsNullOrWhiteSpace(_currCode.Key.wCurrCode) ? "NIL" : _currCode.Key.wCurrCode;
                     }
 
                     _ws.Cells["B2"].Value = _currCode.Key.wCurrCode;// __wcf.GetCurrCode(pLocation);

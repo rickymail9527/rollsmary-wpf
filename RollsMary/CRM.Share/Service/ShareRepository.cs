@@ -1035,6 +1035,26 @@ namespace CRM.Share.Service {
 
             return response;
         }
+
+        public GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt) {
+            GetServiceCounterDeptTel_ShareRp _rtn = new GetServiceCounterDeptTel_ShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetServiceCounterDeptTel(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+        #region 戶口跟進人
+        public GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetAgentFollowLst(pRt);
+            }
+        }
         #endregion
     }
 }

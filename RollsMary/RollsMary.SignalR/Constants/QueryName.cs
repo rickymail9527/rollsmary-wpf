@@ -20,12 +20,22 @@
         public const string TelebetTranDtl = "TelebetTranDtl";
         public const string QuickTranRequest = "QuickTranRequest";
         public const string IVRActionVerifyRequest = "IVRActionVerifyRequest";
+        public const string RollingCentre = "RollingCentre";
 
         public const string CRM_DeptReqRoom = "DeptReqRoom";
         public const string CRM_DeptRespRoom = "DeptRespRoom";
         public const string CRM_AllotmentHotelDaily = "AllotmentHotelDaily";
+        public const string CRM_ReqBookingFilterLog = "ReqBookingFilterLog";
+
+        //SUNERP
+        public const string PitRequest = "PitRequest";
+        public const string PitShift = "PitShift";
 
         public const string SUNERP_TelebetTranFundInRequest = "TelebetTranFundInRequest";
         public const string SUNERP_TelebetTranList = "TelebetTranList";
+        public const string SUNERP_PokerTranCentreRequest = "PokerTranCentre";
+        public const string RemittanceTranExchange = "RemittanceTranExchange";
+        public const string SUNERP_HoldChipTranRequest = "HoldChipTran";
+        public const string RemittanceShift = "RemittanceShift";
     }
 }

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="EnquiryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetIOEnquiry" Method="GetIOEnquiry">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -79,38 +79,6 @@
       <Column Name="wDrinkNonShareAmount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSMessageLang" Method="GetSMSMessageLang">
-    <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetSMSMessageLangResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetSMSDtl" Method="GetSMSDtl">
-    <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetSMSDtlResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wTranID" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wReportDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wDoneDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wSeqNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAppsID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAppsStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAppReadStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSMSDtlById" Method="GetSMSDtlById">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetSMSDtlByIdResult">
@@ -131,60 +99,6 @@
       <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetSMS" Method="GetSMS">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pSeqNo" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pAgentLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pAgentViewGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pFromDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pIsSpecialType" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pMessage" Type="System.String" DbType="NVarChar(4000)" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetSMSResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wShift" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wSendGrp" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRelatedAgentCodeIn" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wIsSentUpLvl" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wAgentLevel" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
-      <Column Name="wBatchNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wRoomId" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
-      <Column Name="wReferRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wActionDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSuccessCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wFailCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wNotSendCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTranID" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSeqNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentViewGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wSMSLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wSendType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spa.SetSMSDtl" Method="SetSMSDtl">
@@ -374,6 +288,97 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetIVRActionVerifyRequestDtl_Enquiry" Method="GetIVRActionVerifyRequestDtl_Enquiry">
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetIVRActionVerifyRequestDtl_EnquiryResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wIVRActionVerifyRequestRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsTeleBet" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wActionType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wRatio" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wTranGuid" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wSourceCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wSourceAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wFrAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFrAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFrAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wToAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wToAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wToAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSDtl" Method="GetSMSDtl">
+    <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSource" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSDtlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wTranID" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wReportDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDoneDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAppsID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAppsStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAppReadStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSendSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wSMSProvider" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSource" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSMessageLang" Method="GetSMSMessageLang">
+    <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSource" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSMessageLangResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLang" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+      <Column Name="wSource" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMS" Method="GetSMS">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSeqNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(60)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pAgentLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pAgentViewGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pFromDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pIsSpecialType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pMessage" Type="System.String" DbType="NVarChar(4000)" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pSource" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wSendType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSource" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRollEnq" Method="GetRollEnq">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCompNo" Type="System.String" DbType="VarChar(200)" />
@@ -391,11 +396,14 @@
     <Parameter Name="pCustType" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pChipType" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pIncludeRollingInstant" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeLineGrpType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSettleCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pExcludePropsChipAcct" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRollEnqResult">
       <Column Name="wRowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
@@ -430,13 +438,16 @@
     <Parameter Name="pChipType" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pAgentCodeIn_CompRelate" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pIncludeRollingInstant" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeLineGrpType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSettleCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pExcludePropsChipAcct" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRollEnq_GrpResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wDnAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wDnAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wDnAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDnAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
@@ -453,30 +464,6 @@
       <Column Name="wMIOURoll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wRecType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetIVRActionVerifyRequestDtl_Enquiry" Method="GetIVRActionVerifyRequestDtl_Enquiry">
-    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(200)" />
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetIVRActionVerifyRequestDtl_EnquiryResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wIVRActionVerifyRequestRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wGuid" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsTeleBet" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wActionType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wRatio" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wTranGuid" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wSourceCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wSourceAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wFrAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wFrAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wFrAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wToAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wToAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wToAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

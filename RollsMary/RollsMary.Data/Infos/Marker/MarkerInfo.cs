@@ -734,7 +734,7 @@ namespace RollsMary.Data.Infos.Marker {
         public int GetCustWinLossTranOnBoard(GetCustWinLossTranOnBoardRt pRt, ref string pMsg) {
             int? _rtn = 0;
             try {
-                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                using (MarkerDataContext _dc = new MarkerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetCustWinLossTranOnBoard(pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pLineGrp, ref _rtn, ref pMsg);
                 }
@@ -799,7 +799,7 @@ namespace RollsMary.Data.Infos.Marker {
             List<GetChipTranResult> _rtnList = new List<GetChipTranResult>();
             try {
                 using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
-                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsIncForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsIncForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pIsSysTran).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1519,6 +1519,36 @@ namespace RollsMary.Data.Infos.Marker {
             return _rtnRid ?? 0;
         }
 
+        public List<GetBPlayTranDtl_MarkerResult> GetBPlayTranDtl_Marker(GetBPlayTranDtl_MarkerRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtl_MarkerResult> _rtnList = null;
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+
+                    _rtnList = _dc.GetBPlayTranDtl_Marker(
+                        pRt.pRowID,
+                        pRt.pAgentCodeIn,
+                        pRt.pBPlayTranRefNo,
+                        pRt.pStartDate,
+                        pRt.pEndDate,
+                        pRt.pSettleDate,
+                        pRt.pStatusBPlay,
+                        pRt.pGameSite,
+                        pRt.pRollTranYearMth,
+                        pRt.pLineGrp,
+                        pRt.pCageCodeIn,
+                        pRt.bPageSize,
+                        pRt.bPageNum
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         // "SUNERP db"
         #region "SUNERP db"
         public List<DataContext.SUNERP.MarkerContext.GetTelebetWalletTranByRowIDResult> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt, ref string pMsg) {
@@ -1571,17 +1601,17 @@ namespace RollsMary.Data.Infos.Marker {
             }
         }
 
-        public List<DataContext.SUNERP.MarkerContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.MarkerContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+        public List<DataContext.SUNERP.MarkerContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MarkerContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt.pAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                AcsUtils.WriteEvtLog("GetAgentOverdueMarkerSummaryByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
             }
         }

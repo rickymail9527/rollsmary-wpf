@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -132,7 +134,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 var _info = new VIP.VIPInfo();
                 var _msg = string.Empty;
-                var _lst = _info.GetRptBirthdayApproval(new RequestModels.VIP.GetRptBirthdayApprovalRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\" pDeptFollow=\"{pDeptFollow}\" pRegion=\"MFM\"/>", pLangCd = pLangCd }, ref _msg);
+                var _lst = _info.GetRptBirthdayApproval(new RequestModels.VIP.GetRptBirthdayApprovalRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\" pDeptFollow=\"VIP\" pRegion=\"MFM\"/>", pLangCd = pLangCd }, ref _msg);
                 if (_msg != "OK")
                     throw new Exception(_msg);
                 else {
@@ -324,7 +326,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 var _info = new VIP.VIPInfo();
                 var _msg = string.Empty;
-                var _lst = _info.GetRptBirthdayApproval(new RequestModels.VIP.GetRptBirthdayApprovalRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\" pDeptFollow=\"{pDeptFollow}\" pRegion=\"MNL\"/>", pLangCd = pLangCd }, ref _msg);
+                var _lst = _info.GetRptBirthdayApproval(new RequestModels.VIP.GetRptBirthdayApprovalRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\" pDeptFollow=\"VIP\" pRegion=\"MNL\"/>", pLangCd = pLangCd }, ref _msg);
                 if (_msg != "OK")
                     throw new Exception(_msg);
                 else {
@@ -459,7 +461,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 var _info = new VIP.VIPInfo();
                 var _msg = string.Empty;
-                var _lst = _info.GetRptBirthdayApproval(new RequestModels.VIP.GetRptBirthdayApprovalRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\" pDeptFollow=\"{pDeptFollow}\" pIsMDStar=\"Y\"/>", pLangCd = pLangCd }, ref _msg);
+                var _lst = _info.GetRptBirthdayApproval(new RequestModels.VIP.GetRptBirthdayApprovalRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\" pDeptFollow=\"MD\" pIsMDStar=\"Y\"/>", pLangCd = pLangCd }, ref _msg);
                 if (_msg != "OK")
                     throw new Exception(_msg);
                 else {
@@ -557,6 +559,16 @@ namespace RollsMary.Data.Infos.Report {
 
             _ws.Rows[_row].Cells[0].Value = null;
 
+            // _圖片轉換成png，否則excel出不來
+            var _png = new Func<byte[], MemoryStream>(buffer => {
+                using (var _bgBitmap = new Bitmap(new MemoryStream(buffer))) {
+                    var _ms = new MemoryStream();
+                    _bgBitmap.Save(_ms, ImageFormat.Png);
+
+                    return _ms;
+                }
+            });
+
             foreach (var group in _lst.OrderBy(item => item.wSortNo).GroupBy(item => item.wSortNo / 2)) {
                 for (int i = 0; i < 2; i++) {
                     _ws.Cells.GetSubrangeAbsolute(_row, _column, _row + 7, _column + 2).Merged = true;
@@ -572,7 +584,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 foreach (var item in group.OrderBy(item => item.wSortNo)) {
                     if (item.wGiftImage?.Length > 0)
-                        _ws.Pictures.Add(new MemoryStream(item.wGiftImage.ToArray()), ExcelPictureFormat.Png, new AnchorCell(_ws.Columns[_column], _ws.Rows[_row], true), _columnWidth * 3, _rowHeight * 8, LengthUnit.Pixel);
+                        _ws.Pictures.Add(_png(item.wGiftImage.ToArray()), ExcelPictureFormat.Png, new AnchorCell(_ws.Columns[_column], _ws.Rows[_row], true), _columnWidth * 3, _rowHeight * 8, LengthUnit.Pixel);
 
                     _column += 3;
 
@@ -585,6 +597,7 @@ namespace RollsMary.Data.Infos.Report {
                     text = text.Replace("[wGiftRemark]", item.wGiftRemark);
 
                     _ws.Rows[_row].Cells[_column].Value = text;
+                    _ws.Rows[_row].Cells[_column].Style.VerticalAlignment = VerticalAlignmentStyle.Top;
 
                     _column += 4;
                 }

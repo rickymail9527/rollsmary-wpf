@@ -169,11 +169,12 @@ namespace RollsMary.Data.Infos.Report {
             }
         }
 
-        public List<GetRptAccountRateDiffResult> GetRptAccountRateDiff(string pLocationGrp, int pCompNo, string pAgentCodeIn, DateTime pFDate, DateTime pTDate, string pLineGrp) {
+        public List<GetRptAccountRateDiffResult> GetRptAccountRateDiff(string pLocationGrp, int pCompNo, string pAgentCodeIn, DateTime pFDate, DateTime pTDate, string pLineGrp, string pChipType) {
             try {
                 List<GetRptAccountRateDiffResult> _return = null;
                 using (ReportAccountDataContext _dc = new ReportAccountDataContext(connectionString)) {
-                    _return = _dc.GetRptAccountRateDiff(pLocationGrp, pCompNo, pAgentCodeIn, pFDate, pTDate, pLineGrp).ToList();
+                    _return = _dc.GetRptAccountRateDiff(pLocationGrp, pCompNo, pAgentCodeIn, pFDate, pTDate, pLineGrp, pChipType).ToList();
+                    //_return = _dc.GetRptAccountRateDiff("philip02", 0, "", pFDate, pTDate, "").ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

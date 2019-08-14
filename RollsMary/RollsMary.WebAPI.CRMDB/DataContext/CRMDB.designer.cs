@@ -94,13 +94,6 @@ namespace RollsMary.WebAPI.CRMDB.DataContext
 			return ((ISingleResult<CRMDB_GetAgentRelatedAccountResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.CRMDB_GetAgentTreeView")]
-		public ISingleResult<CRMDB_GetAgentTreeViewResult> CRMDB_GetAgentTreeView([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<CRMDB_GetAgentTreeViewResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.CRMDB_GetAgentHSCheckIn")]
 		public ISingleResult<CRMDB_GetAgentHSCheckInResult> CRMDB_GetAgentHSCheckIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMthInterval, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
 		{
@@ -171,6 +164,13 @@ namespace RollsMary.WebAPI.CRMDB.DataContext
 			pRtnCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.CRMDB_GetAgentTreeView")]
+		public ISingleResult<CRMDB_GetAgentTreeViewResult> CRMDB_GetAgentTreeView([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<CRMDB_GetAgentTreeViewResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2168,158 +2168,6 @@ namespace RollsMary.WebAPI.CRMDB.DataContext
 		}
 	}
 	
-	public partial class CRMDB_GetAgentTreeViewResult
-	{
-		
-		private int _wLevel;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCodeDisplay;
-		
-		private string _wAgentName;
-		
-		private string _wAccountIdentity;
-		
-		private string _wAccountLevel;
-		
-		private decimal _wAccountTypePlayerRatio;
-		
-		private decimal _wAccountTypeAgentRatio;
-		
-		public CRMDB_GetAgentTreeViewResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevel", DbType="Int NOT NULL")]
-		public int wLevel
-		{
-			get
-			{
-				return this._wLevel;
-			}
-			set
-			{
-				if ((this._wLevel != value))
-				{
-					this._wLevel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeDisplay", DbType="NVarChar(60) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeDisplay
-		{
-			get
-			{
-				return this._wAgentCodeDisplay;
-			}
-			set
-			{
-				if ((this._wAgentCodeDisplay != value))
-				{
-					this._wAgentCodeDisplay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentName", DbType="NVarChar(60) NOT NULL", CanBeNull=false)]
-		public string wAgentName
-		{
-			get
-			{
-				return this._wAgentName;
-			}
-			set
-			{
-				if ((this._wAgentName != value))
-				{
-					this._wAgentName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountIdentity", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wAccountIdentity
-		{
-			get
-			{
-				return this._wAccountIdentity;
-			}
-			set
-			{
-				if ((this._wAccountIdentity != value))
-				{
-					this._wAccountIdentity = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountLevel", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wAccountLevel
-		{
-			get
-			{
-				return this._wAccountLevel;
-			}
-			set
-			{
-				if ((this._wAccountLevel != value))
-				{
-					this._wAccountLevel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypePlayerRatio", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wAccountTypePlayerRatio
-		{
-			get
-			{
-				return this._wAccountTypePlayerRatio;
-			}
-			set
-			{
-				if ((this._wAccountTypePlayerRatio != value))
-				{
-					this._wAccountTypePlayerRatio = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeAgentRatio", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wAccountTypeAgentRatio
-		{
-			get
-			{
-				return this._wAccountTypeAgentRatio;
-			}
-			set
-			{
-				if ((this._wAccountTypeAgentRatio != value))
-				{
-					this._wAccountTypeAgentRatio = value;
-				}
-			}
-		}
-	}
-	
 	public partial class CRMDB_GetAgentHSCheckInResult
 	{
 		
@@ -3467,6 +3315,176 @@ namespace RollsMary.WebAPI.CRMDB.DataContext
 				if ((this._wNoOfCheckIn != value))
 				{
 					this._wNoOfCheckIn = value;
+				}
+			}
+		}
+	}
+	
+	public partial class CRMDB_GetAgentTreeViewResult
+	{
+		
+		private int _wLevel;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCodeDisplay;
+		
+		private string _wAgentName;
+		
+		private string _wAccountIdentity;
+		
+		private string _wAccountLevel;
+		
+		private string _wAgentTiers;
+		
+		private decimal _wAccountTypePlayerRatio;
+		
+		private decimal _wAccountTypeAgentRatio;
+		
+		public CRMDB_GetAgentTreeViewResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevel", DbType="Int NOT NULL")]
+		public int wLevel
+		{
+			get
+			{
+				return this._wLevel;
+			}
+			set
+			{
+				if ((this._wLevel != value))
+				{
+					this._wLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeDisplay", DbType="NVarChar(60) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeDisplay
+		{
+			get
+			{
+				return this._wAgentCodeDisplay;
+			}
+			set
+			{
+				if ((this._wAgentCodeDisplay != value))
+				{
+					this._wAgentCodeDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentName", DbType="NVarChar(60) NOT NULL", CanBeNull=false)]
+		public string wAgentName
+		{
+			get
+			{
+				return this._wAgentName;
+			}
+			set
+			{
+				if ((this._wAgentName != value))
+				{
+					this._wAgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountIdentity", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wAccountIdentity
+		{
+			get
+			{
+				return this._wAccountIdentity;
+			}
+			set
+			{
+				if ((this._wAccountIdentity != value))
+				{
+					this._wAccountIdentity = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountLevel", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wAccountLevel
+		{
+			get
+			{
+				return this._wAccountLevel;
+			}
+			set
+			{
+				if ((this._wAccountLevel != value))
+				{
+					this._wAccountLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTiers", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wAgentTiers
+		{
+			get
+			{
+				return this._wAgentTiers;
+			}
+			set
+			{
+				if ((this._wAgentTiers != value))
+				{
+					this._wAgentTiers = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypePlayerRatio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAccountTypePlayerRatio
+		{
+			get
+			{
+				return this._wAccountTypePlayerRatio;
+			}
+			set
+			{
+				if ((this._wAccountTypePlayerRatio != value))
+				{
+					this._wAccountTypePlayerRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeAgentRatio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAccountTypeAgentRatio
+		{
+			get
+			{
+				return this._wAccountTypeAgentRatio;
+			}
+			set
+			{
+				if ((this._wAccountTypeAgentRatio != value))
+				{
+					this._wAccountTypeAgentRatio = value;
 				}
 			}
 		}

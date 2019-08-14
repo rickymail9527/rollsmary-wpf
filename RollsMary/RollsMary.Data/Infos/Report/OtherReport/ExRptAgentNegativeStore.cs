@@ -1,14 +1,12 @@
-﻿using RollsMary.Share;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using GemBox.Spreadsheet;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Resources;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
     public class ExRptAgentNegativeStore : BaseExcelReport, IExcelReport {
@@ -27,6 +25,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pIncludeAll"] is string) ckBoxStatus = __valCollect["pIncludeAll"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             if (!String.IsNullOrWhiteSpace(pYearMth)) {
                 pYear = pYearMth.Substring(0, 4);
@@ -37,7 +36,7 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetRptAgentNegativeStoreResult> _list = _info.GetRptAgentNegativeStore(pFDate, pTDate, pLineGrp, pAgentCodeIn, ckBoxStatus);
+                List<GetRptAgentNegativeStoreResult> _list = _info.GetRptAgentNegativeStore(pFDate, pTDate, pLineGrp, pAgentCodeIn, ckBoxStatus, pIncludeInactiveAccount);
                 string __templatePath = __currDirectory + "ExcelTemplate\\RptAgentNegativeStore.xlsx";
                 __excel = ExcelFile.Load(__templatePath);
 

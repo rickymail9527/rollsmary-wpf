@@ -17,6 +17,6 @@ namespace RollsMary.Data.RequestModels.Base
         [DataMember]
         public DateTime pRollInTime { get; set; }
         [DataMember]
-        public int pCustWinLossTranRowID { get; set; }
+        public long pCustWinLossTranRowID { get; set; }
     }
 }

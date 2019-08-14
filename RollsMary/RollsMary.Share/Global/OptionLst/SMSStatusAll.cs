@@ -82,6 +82,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_RESENDPW.ToString(), Title = Lang.txtSMSSCMv3TelbResendPw });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_RESETPW.ToString(), Title = Lang.txtSMSSCMv3TelbResetPw });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW.ToString(), Title = Lang.txtSMSSCMv3TelbAgentWebPw });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW.ToString(), Title = Lang.txtSMSSCMv3TelbAgentResetWebPw });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_CUSTSTORE.ToString(), Title = Lang.txtSMSSCMv3CustStore });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_WALLET, Title = Lang.txtTelbWallet });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP.ToString(), Title = Lang.txtSMSSCMv3BuyChip });
@@ -89,6 +90,17 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT.ToString(), Title = Lang.txtSMSSCMv3TelbWalletAgentAssignPoint });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_WALLET_CUST_FUND_OUT.ToString(), Title = Lang.txtSMSSCMv3TelbWalletCustFundOut });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET.ToString(), Title = Lang.txtSMSSCMv3TelbFundInFromEasyBet });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET.ToString(), Title = Lang.txtSMSSCMv3TelbFundOutToEasyBet });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_AGENT_DAILY_SUM.ToString(), Title = Lang.txtSMSSCMv3TelbAgentDailySum });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY.ToString(), Title = Lang.txtSMSSCMv3EasyBetAgentDaily });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY.ToString(), Title = Lang.txtSMSSCMv3EasyBetSunPeopleDaily });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT.ToString(), Title = Lang.txtSMSSCMv3SunPeopleEasyBetAssignPoint });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT.ToString(), Title = Lang.txtSMSSCMv3SunPeopleEasyBetFundOut });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE.ToString(), Title = Lang.txtSMSSCMv3TelebetChangeZone });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT.ToString(), Title = Lang.txtSMSSCMv3TelebetAgentBuyPoint });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY.ToString(), Title = Lang.txtSMSSCMv3MoreThanEightMillionDaily });
+
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString(), Title = Lang.txtSMSAgentProfileCreditSet });
         }
 
         public static List<Option> OptionsType {

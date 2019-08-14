@@ -22,7 +22,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public class DeptReqRoomLogViewModel : MvvmObserver {
         private string __agentCodeIn;
         private BackgroundWorker __bgWorker;
-        private IBookingRepository __repositoty;
+        private readonly IBookingRepository __repositoty = new BookingRepository();
         private List<DeptRoomLogModel> __editdeptRoomLogHistory = new List<DeptRoomLogModel>();
 
         // 當前選中的訂房備註（保存、刪除需要用，Click界面保存、刪除Button會傳參數過來）
@@ -62,12 +62,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public ICommand DeptRoomLogDeleteCommand => this.Binding_RelayCommand(CommandLst.DelCommand);
 
         public ICommand ReqRoomFollowSortCommand => new RelayCommand<object>(param => this.SortReqRoomFollow(param));
-        #endregion
-
-        #region CONSTRUCTOR
-        public DeptReqRoomLogViewModel() {
-            this.__repositoty = new BookingRepository();
-        }
         #endregion
 
         #region OVERRIDE

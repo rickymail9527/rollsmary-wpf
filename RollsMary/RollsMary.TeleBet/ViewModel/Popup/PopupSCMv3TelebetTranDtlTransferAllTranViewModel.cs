@@ -56,13 +56,17 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                 };
 
                 GetTelebetTranDtlTransferAllTranRp _rp = await __repository.GetTelebetTranDtlTransferAllTranAsync(_rt);
-                if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
-                    DataSet = new ObservableCollection<GetTelebetTranDtlTransferAllTranResult>(_rp.wLst);
-                } else {
-                    if (DataSet != null) {
-                        DataSet.Clear();
+                if (_rp.msg == "OK") {
+                    if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
+                        DataSet = new ObservableCollection<GetTelebetTranDtlTransferAllTranResult>(_rp.wLst);
+                    } else {
+                        if (DataSet != null) {
+                            DataSet.Clear();
+                        }
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
             } finally {
                 IsBusy = false;
@@ -91,8 +95,8 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
             GridViewColumn _Col_Penalty = new GridViewColumn { Header = Lang.txtPenaltyRtnAmount10k, DisplayMemberBinding = new Binding("Penalty") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
             GridViewColumn _Col_SubType = new GridViewColumn { Header = Lang.wTranType, DisplayMemberBinding = new Binding("SubType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipStoreTypeLst.Options_ALL } };
             GridViewColumn _Col_RefNo = new GridViewColumn { Header = Lang.wRefNo, CellTemplate = Application.Current.FindResource("Template_IOURefNo") as DataTemplate };
-            GridViewColumn _Col_Remark = new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate };
-            GridViewColumn _Col_SysRemark = new GridViewColumn { Header = Lang.wInternalRemark, CellTemplate = Application.Current.FindResource("Template_SysRemark") as DataTemplate };
+            GridViewColumn _Col_Remark = new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_SUNERP_Remark") as DataTemplate };
+            GridViewColumn _Col_SysRemark = new GridViewColumn { Header = Lang.wInternalRemark, CellTemplate = Application.Current.FindResource("Template_SUNERP_SysRemark") as DataTemplate };
 
             GridViewColumn _Col_ServiceType = new GridViewColumn { Header = Lang.txtServiceType, DisplayMemberBinding = new Binding("TranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.TelbAgentWalletTranTypeLst.Options } };
             GridViewColumn _Col_ActionType = new GridViewColumn { Header = Lang.wAction, DisplayMemberBinding = new Binding("ActionType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.TelbAgentWalletActionTypeLst.Options } };
@@ -108,6 +112,7 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
             GridViewColumn _Col_FundOutAgentCName = new GridViewColumn { Header = Lang.txtOutAgentCName, DisplayMemberBinding = new Binding("PairAgentCName") };
 
             string _actionType = ParamIn.bType;
+            string _isTelebetWalletTranExchange = ParamIn.bMsg;
             switch (_actionType) {
                 case "FUND_IN":
                 case "FUND_OUT_SUCCESS":
@@ -122,8 +127,6 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                     _GridView.Columns.Add(_Col_UpdByCName);
                     break;
                 case "FUND_IN_REQUEST":
-                case "EXCHANGE":
-                case "ROLLBACK_EXCHANGE":
                     _GridView.Columns.Add(_Col_CrtTimestamp);
                     _GridView.Columns.Add(_Col_CageCName);
                     _GridView.Columns.Add(_Col_TransferName);
@@ -168,6 +171,35 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                 default:
                     break;
 
+            }
+
+            if (_actionType == "EXCHANGE" || _actionType == "ROLLBACK_EXCHANGE") {
+                if (_isTelebetWalletTranExchange == "Y") {
+                    _GridView.Columns.Add(_Col_CrtTimestamp);
+                    _GridView.Columns.Add(_Col_AgentCode);
+                    _GridView.Columns.Add(_Col_ServiceType);
+                    _GridView.Columns.Add(_Col_ActionType);
+                    _GridView.Columns.Add(_Col_CapitalType);
+                    _GridView.Columns.Add(_Col_CurrCode);
+                    _GridView.Columns.Add(_Col_AmountPoint);
+                    _GridView.Columns.Add(_Col_Ratio);
+                    _GridView.Columns.Add(_Col_UpdByCName);
+                } else {
+                    _GridView.Columns.Add(_Col_CrtTimestamp);
+                    _GridView.Columns.Add(_Col_CageCName);
+                    _GridView.Columns.Add(_Col_TransferName);
+                    _GridView.Columns.Add(_Col_TranType);
+                    _GridView.Columns.Add(_Col_AgentCode);
+                    _GridView.Columns.Add(_Col_AgentCName);
+                    _GridView.Columns.Add(_Col_CustName);
+                    _GridView.Columns.Add(_Col_CurrCode);
+                    _GridView.Columns.Add(_Col_Amount);
+                    _GridView.Columns.Add(_Col_Penalty);
+                    _GridView.Columns.Add(_Col_SubType);
+                    _GridView.Columns.Add(_Col_RefNo);
+                    _GridView.Columns.Add(_Col_Remark);
+                    _GridView.Columns.Add(_Col_SysRemark);
+                }
             }
 
             DisplayView = _GridView;

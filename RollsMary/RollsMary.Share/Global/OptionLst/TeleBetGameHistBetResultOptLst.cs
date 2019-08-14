@@ -9,10 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static TeleBetGameHistBetResultOptLst() {
             _list.Add(new Option() { Key = "W", Title = Lang.global_txtChipWin });
             _list.Add(new Option() { Key = "L", Title = Lang.typeChip_Lose });
-            _list.Add(new Option() { Key = "T", Title = Lang.txtBet });
-            _list.Add(new Option() { Key = "MFI", Title = Lang.Capital });
-            _list.Add(new Option() { Key = "MFO", Title = Lang.Capital });
-            _list.Add(new Option() { Key = "MEX", Title = Lang.Capital });
+            _list.Add(new Option() { Key = "C", Title = Lang.Capital });
         }
 
         public static List<Option> Options {

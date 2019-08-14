@@ -43,6 +43,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pOperateCompRID"] is string) Int64.TryParse(__valCollect["pOperateCompRID"].ToString(), out pOperateCompRID);
             if (__valCollect["pIncludeInfo"] is string) pIncludeInfo = __valCollect["pIncludeInfo"].ToString();
             if (__valCollect["pCurrCodeType"] is string) pCurrCodeType = __valCollect["pCurrCodeType"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             pIncludeInfo = RollsMary.Share.Global.OptionLst.OperateInfoDetailOptLst.Options.Where(p => p.Key == pIntroduceMode.ToString()).Select(P => P.Title).FirstOrDefault();
             string _templatePath = __currDirectory + (pCurrCodeType == "A" ? "ExcelTemplate\\RptOperateCustWinLossTemp.xlsx" : "ExcelTemplate\\RptOperateCustWinLossByCurrCodeTemp.xlsx");
@@ -68,7 +69,7 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["T3"].Value = __compMainName;
                 _ws.Cells["N3"].Value = pIncludeInfo;
 
-                List<GetRptOperateWinLossCustResult> _lst = _info.GetRptOperateWinLossCust(pCurrCodeType, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pOperateCompRID).ToList();
+                List<GetRptOperateWinLossCustResult> _lst = _info.GetRptOperateWinLossCust(pCurrCodeType, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pOperateCompRID, pIncludeInactiveAccount).ToList();
 
                 _ws = LoadInfo(_ws, _lst, pShowCompWinLoss, _sBase, pCurrCodeType);
 
@@ -105,7 +106,7 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (KeyValuePair<string, List<GetRptOperateWinLossCustResult>> _itemLst in _dict) {
                     int _rowNum = _startRow;
                     string _rowNumStr = _rowNum.ToString();
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
 
                     string _wCapitalCurrCode = _itemLst.Value.Where(r => !string.IsNullOrEmpty(r.wCapitalCurrCode)).Select(s => s.wCapitalCurrCode).FirstOrDefault();
                     string _wSettleCurrCode = _itemLst.Value.Where(r => !string.IsNullOrEmpty(r.wSettleCurrCode)).Select(s => s.wSettleCurrCode).FirstOrDefault();

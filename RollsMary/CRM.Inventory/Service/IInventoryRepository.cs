@@ -87,7 +87,6 @@ namespace CRM.Inventory.Service {
         GetStockMovementLstRp GetStockMovementLst(GetStockMovementLstRt pRt);
         Task<GetStockMovementLstRp> GetStockMovementLstAsync(GetStockMovementLstRt pRt);
         SetStockMovementRp SetStockMovement(SetStockMovementRt pRt);
-        SetStockMovementDtlRp SetStockMovementDtl(SetStockMovementDtlRt pRt);
         SetStockMovementItemRp SetStockMovementItem(SetStockMovementItemRt pRt);
         #endregion
 

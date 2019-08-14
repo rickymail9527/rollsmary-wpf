@@ -719,7 +719,7 @@
                                             Style="{StaticResource BorderStyle_LeftTop}">
                                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wShareDate}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wShareDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                                                 </StackPanel>
                                             </Border>
                                         </Border>
@@ -1360,9 +1360,8 @@
                             DockPanel.Dock="Top">
 
                             <DockPanel
-                                Width="700"
+                                Width="450"
                                 HorizontalAlignment="Left"
-                                DockPanel.Dock="Left"
                                 Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <AdornerDecorator>
                                     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="{Binding ReturnScrollVis}">
@@ -1370,19 +1369,26 @@
                                     </ScrollViewer>
                                 </AdornerDecorator>
                             </DockPanel>
+
                             <DockPanel
-                                Width="100"
+                                Width="450"
                                 HorizontalAlignment="Left"
-                                DockPanel.Dock="Left"
-                                Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}" />
-                            <DockPanel
-                                Width="700"
-                                HorizontalAlignment="Left"
-                                DockPanel.Dock="Right"
                                 Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <AdornerDecorator>
                                     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="{Binding ReturnScrollVis}">
                                         <ccctl:CreditTabItemView DataContext="{Binding UcCreditTabItemVM_MarkerM}" />
+                                    </ScrollViewer>
+                                </AdornerDecorator>
+
+                            </DockPanel>
+
+                            <DockPanel
+                                Width="450"
+                                HorizontalAlignment="Left"
+                                Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <AdornerDecorator>
+                                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="{Binding ReturnScrollVis}">
+                                        <ccctl:CreditTabItemView DataContext="{Binding UcCreditTabItemVM_MarkerT}" />
                                     </ScrollViewer>
                                 </AdornerDecorator>
 

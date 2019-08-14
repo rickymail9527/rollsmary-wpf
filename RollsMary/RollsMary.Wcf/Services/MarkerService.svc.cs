@@ -8,10 +8,10 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Marker;
+using SwaggerWcf.Attributes;
 using System;
 using System.Linq;
 using System.ServiceModel;
-using SwaggerWcf.Attributes;
 
 namespace RollsMary.Wcf.Services {
 
@@ -1334,6 +1334,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetBPlayTranDtl_MarkerRp GetBPlayTranDtl_Marker(GetBPlayTranDtl_MarkerRt pRt) {
+            GetBPlayTranDtl_MarkerRp _rp = new GetBPlayTranDtl_MarkerRp();
+            string _msg = String.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetBPlayTranDtl_Marker(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region "SUNERP"
         /// <summary>
         ///  2018-11-14 R#52752  SCM V3 
@@ -1377,14 +1394,14 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
+        public GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rp = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
 
             string _msg = String.Empty;
 
             try {
                 MarkerInfo _info = new MarkerInfo();
-                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
+                _rp.wLst = _info.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
 

@@ -113,6 +113,7 @@
     <Compile Include="ViewModel\Popup\PopupSCMv3TelebetAdjustRollingConfirmViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSCMv3TelebetGameHistViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSCMv3TeleBetGameRollingHistViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupSCMv3TelebetTranCheckOutViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSCMv3TelebetTranDtlTransferAllTranViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSCMv3TelebetTranPlayTypeInfoViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupTelbWalletTranAmountInfoViewModel.cs" />
@@ -172,6 +173,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupSCMv3TeleBetGameRollingHistView.xaml.cs">
       <DependentUpon>PopupSCMv3TeleBetGameRollingHistView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupSCMv3TelebetTranCheckOutView.xaml.cs">
+      <DependentUpon>PopupSCMv3TelebetTranCheckOutView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupSCMv3TelebetTranDtlTransferAllTranView.xaml.cs">
       <DependentUpon>PopupSCMv3TelebetTranDtlTransferAllTranView.xaml</DependentUpon>
@@ -288,6 +292,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupSCMv3TeleBetGameRollingHistView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupSCMv3TelebetTranCheckOutView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -487,6 +495,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetPropsChipTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelbCustAvailCreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelbCustCreditRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -512,6 +523,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetRollingRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetTranCheckOutByAdmissionIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByAdmissionIDRp.datasource">
@@ -580,7 +594,16 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.RejectReserveRollingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.RetryTeleBetApprovalFundInCompleteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SCMv3_ActionExtGrpConfirmRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SCMv3_ActionTelebetExchangeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SCMv3_SetTelebetTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SendTelebetSMSRp.datasource">
@@ -626,6 +649,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetTelebetRollingRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetTelebetTranDtlRp.datasource">
@@ -680,6 +706,9 @@
     <None Include="Service References\TelebetService\TelebetService91.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\TelebetService\TelebetService910.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\TelebetService\TelebetService92.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -687,6 +716,21 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\TelebetService\TelebetService94.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TelebetService\TelebetService95.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TelebetService\TelebetService96.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TelebetService\TelebetService97.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TelebetService\TelebetService98.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TelebetService\TelebetService99.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

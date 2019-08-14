@@ -117,11 +117,17 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>CRMApiSC.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\RollsmarySync.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RollsmarySync.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\SUNERPApiSC.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
     </Compile>
+    <Compile Include="Extend\GetAgent_ByKeyResult.cs" />
     <Compile Include="Models\RequestModel\OP_GetSysTable_ByItemCodeRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceAndReqRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceTypeRt.cs" />
@@ -164,7 +170,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="favicon.ico" />
-    <Content Include="DBConfigForAPISC.config" />
+    <Content Include="DBConfigForAPISC.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -219,9 +227,19 @@
       <LastGenOutput>SUNERPApiSC.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="DataContext\RollsmarySync.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>RollsmarySync.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\RollsmarySync.dbml.layout">
+      <DependentUpon>RollsmarySync.dbml</DependentUpon>
+    </None>
     <None Include="DataContext\SUNERPApiSC.dbml.layout">
       <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
     </None>
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\RollsMary.WebAPI.SC.pubxml" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

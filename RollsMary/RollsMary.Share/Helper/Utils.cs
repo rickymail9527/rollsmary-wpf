@@ -494,7 +494,19 @@ namespace RollsMary.Share {
 
         #region HTTP Post method
 
-        public static T CallApi<T>(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000) where T : new() {
+        public enum CallApiMethod {
+            GET = 0,
+            POST = 1,
+            PUT = 2,
+            DELETE = 3,
+            HEAD = 4,
+            OPTIONS = 5,
+            PATCH = 6,
+            MERGE = 7,
+            COPY = 8,
+        }
+
+        public static T CallApi<T>(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000, CallApiMethod pMethod = CallApiMethod.POST) where T : new() {
             DateTime _utcNow = DateTime.UtcNow;
             IRestResponse<T> _response = null;
 
@@ -502,13 +514,18 @@ namespace RollsMary.Share {
                 Timeout = pTimeout
             };
 
-            var _request = new RestRequest(pAction, Method.POST);
-            _request.AddJsonBody(reqParam);
-            _response = _client.Execute<T>(_request);
-
-            if (_response.StatusCode != HttpStatusCode.OK) {
-                throw new Exception();
+            var _request = new RestRequest(pAction, (Method)pMethod);
+            if (pMethod == CallApiMethod.GET) {//因為Get的話，暫時只有Key-value的形式，所以改用下面的方式
+                if (reqParam != null) {
+                    Dictionary<string, string> _dictParam = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(reqParam));
+                    foreach (var param in _dictParam) {
+                        _request.AddQueryParameter(param.Key, param.Value);
+                    }
+                }
+            } else {
+                _request.AddJsonBody(reqParam);
             }
+            _response = _client.Execute<T>(_request);
 
             // Logging
 
@@ -516,7 +533,7 @@ namespace RollsMary.Share {
 
             APICallLoggingModel _log = new APICallLoggingModel() {
                 RequestTimeUTC = _utcNow,
-                ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                ClientIP = Environment.MachineName,
                 App = "rollsmary",
                 Direction = LoggingDirection.OUT,
                 ApiName = pAction,
@@ -524,24 +541,125 @@ namespace RollsMary.Share {
                 ResponseTimeUTC = DateTime.UtcNow,
                 RequestBody = JsonConvert.SerializeObject(reqParam),
                 ResponseStatus = _response.StatusCode.ToString(),
-                ResponseBody = JsonConvert.SerializeObject(_response.Data),
+                ResponseBody = _response.Data == null ? _response.ErrorMessage : JsonConvert.SerializeObject(_response.Data),
                 UserRID = 0
             };
 
             LoggingApiCall(_elasticIndexName, _log);
 
+            if (_response.StatusCode != HttpStatusCode.OK) {
+                if (_response.Data != null) {
+                    PropertyInfo _propCode = _response.Data.GetType().GetProperty("code");
+                    PropertyInfo _propMsg = _response.Data.GetType().GetProperty("message");
+                    object _objCode = _propCode.GetValue(_response.Data);
+                    object _objMsg = _propMsg.GetValue(_response.Data);
+                    if (_objCode == null || _objMsg == null) {
+                        if (string.IsNullOrEmpty(_response.ErrorMessage)) {
+                            throw new Exception();
+                        } else {
+                            throw new Exception(_response.ErrorMessage);
+                        }
+                    } else {
+                        //這裡不做處理，因為_response已經有code和message了,所以可以直接判斷
+                    }
+                } else {
+                    if (string.IsNullOrEmpty(_response.ErrorMessage)) {
+                        throw new Exception();
+                    } else {
+                        throw new Exception(_response.ErrorMessage);
+                    }
+                }
+            }
+
             return _response.Data;
         }
 
-        public static bool CallApi(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000) {
+        public static T CallApi_JsonStr<T>(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000, CallApiMethod pMethod = CallApiMethod.POST) where T : new() {
+            DateTime _utcNow = DateTime.UtcNow;
+            IRestResponse<T> _response = null;
+
+            var _client = new RestClient(pBaseUrl) {
+                Timeout = pTimeout
+            };
+
+            var _request = new RestRequest(pAction, (Method)pMethod);
+            if (pMethod == CallApiMethod.GET) {//因為Get的話，暫時只有Key-value的形式，所以改用下面的方式
+                if (reqParam != null) {
+                    Dictionary<string, string> _dictParam = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(reqParam));
+                    foreach (var param in _dictParam) {
+                        _request.AddQueryParameter(param.Key, param.Value);
+                    }
+                }
+            } else {
+                _request.AddParameter("application/json", reqParam, ParameterType.RequestBody);
+            }
+            _response = _client.Execute<T>(_request);
+
+            // Logging
+
+            string _elasticIndexName = "rollsmary-callout-" + DateTime.Now.ToString("yyyyMMdd");
+
+            APICallLoggingModel _log = new APICallLoggingModel() {
+                RequestTimeUTC = _utcNow,
+                ClientIP = Environment.MachineName,
+                App = "rollsmary",
+                Direction = LoggingDirection.OUT,
+                ApiName = pAction,
+                ClientRequestTime = new DateTime(1990, 1, 1),
+                ResponseTimeUTC = DateTime.UtcNow,
+                RequestBody = JsonConvert.SerializeObject(reqParam),
+                ResponseStatus = _response.StatusCode.ToString(),
+                ResponseBody = _response.Data == null ? _response.ErrorMessage : JsonConvert.SerializeObject(_response.Data),
+                UserRID = 0
+            };
+
+            LoggingApiCall(_elasticIndexName, _log);
+
+            if (_response.StatusCode != HttpStatusCode.OK) {
+                if (_response.Data != null) {
+                    PropertyInfo _propCode = _response.Data.GetType().GetProperty("code");
+                    PropertyInfo _propMsg = _response.Data.GetType().GetProperty("message");
+                    object _objCode = _propCode.GetValue(_response.Data);
+                    object _objMsg = _propMsg.GetValue(_response.Data);
+                    if (_objCode == null || _objMsg == null) {
+                        if (string.IsNullOrEmpty(_response.ErrorMessage)) {
+                            throw new Exception();
+                        } else {
+                            throw new Exception(_response.ErrorMessage);
+                        }
+                    } else {
+                        //這裡不做處理，因為_response已經有code和message了,所以可以直接判斷
+                    }
+                } else {
+                    if (string.IsNullOrEmpty(_response.ErrorMessage)) {
+                        throw new Exception();
+                    } else {
+                        throw new Exception(_response.ErrorMessage);
+                    }
+                }
+            }
+
+            return _response.Data;
+        }
+
+        public static bool CallApi(string pBaseUrl, string pAction, Object reqParam, int pTimeout = 5000, CallApiMethod pMethod = CallApiMethod.POST) {
             DateTime _utcNow = DateTime.UtcNow;
 
             var _client = new RestClient(pBaseUrl) {
                 Timeout = pTimeout
             };
 
-            var _request = new RestRequest(pAction, Method.POST);
-            _request.AddJsonBody(reqParam);
+            var _request = new RestRequest(pAction, (Method)pMethod);
+            if (pMethod == CallApiMethod.GET) {//因為Get的話，暫時只有Key-value的形式，所以改用下面的方式
+                if (reqParam != null) {
+                    Dictionary<string, string> _dictParam = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(reqParam));
+                    foreach (var param in _dictParam) {
+                        _request.AddQueryParameter(param.Key, param.Value);
+                    }
+                }
+            } else {
+                _request.AddJsonBody(reqParam);
+            }
             var _response = _client.Execute(_request);
 
             // Logging
@@ -550,7 +668,7 @@ namespace RollsMary.Share {
 
             APICallLoggingModel _log = new APICallLoggingModel() {
                 RequestTimeUTC = _utcNow,
-                ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                ClientIP = Environment.MachineName,
                 App = "rollsmary",
                 EndPoint = pBaseUrl,
                 Direction = LoggingDirection.OUT,
@@ -594,6 +712,10 @@ namespace RollsMary.Share {
                 } else if (pHeaderType == "AgentSunAppsAuthAccess") {
                     request = CreateWebRequest_JSON(endPoint, bytes.Length);
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
+                } else if (pHeaderType == "PokerAgentRollSMSPreview") {
+                    request = CreateWebRequest_JSON(endPoint, bytes.Length);
+                } else if (pHeaderType == "PokerAgentRollSendSMSResult") {
+                    request = CreateWebRequest_JSON(endPoint, bytes.Length);
                 }
 
 
@@ -646,7 +768,7 @@ namespace RollsMary.Share {
 
                 APICallLoggingModel _log = new APICallLoggingModel() {
                     RequestTimeUTC = _utcNow,
-                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    ClientIP = Environment.MachineName,
                     App = "rollsmary",
                     EndPoint = endPoint,
                     Direction = LoggingDirection.OUT,
@@ -908,6 +1030,8 @@ namespace RollsMary.Share {
             return "{" + paramterBuilder.ToString() + "}";
         }
 
+
+
         public static string PostDataToRESTSimpleUrl(string url, int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimpleUrl") {
             string _responseStr = string.Empty;
             string _responseStatus = string.Empty;
@@ -959,32 +1083,20 @@ namespace RollsMary.Share {
 
                 APICallLoggingModel _log = new APICallLoggingModel() {
                     RequestTimeUTC = _utcNow,
-                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    ClientIP = Environment.MachineName,
                     App = "rollsmary",
                     EndPoint = url,
                     Direction = LoggingDirection.OUT,
                     ApiName = operationName,
                     ClientRequestTime = new DateTime(1990, 1, 1),
                     ResponseTimeUTC = DateTime.UtcNow,
-                    RequestBody = "",
+                    RequestBody = url,
                     ResponseStatus = _responseStatus,
                     ResponseBody = _responseStr,
                     UserRID = 0
                 };
 
                 LoggingApiCall(_elasticIndexName, _log);
-
-                //LogEventInfo theEvent = new LogEventInfo(NLog.LogLevel.Trace, "", "");
-                //theEvent.Properties["operationName"] = operationName;
-                //theEvent.Properties["type"] = "RESPONSE";
-               // theEvent.Properties["url"] = _responseStr;
-                //theEvent.Properties["queryParams"] = string.Empty;
-                //theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
-                //theEvent.Properties["reponse"] = _responseStr;
-
-                ////NLog
-                //Logger _log = LogManager.GetLogger("requestApiLogger");
-                //_log.Log(theEvent);
             }
 
             return _responseStr;
@@ -1244,6 +1356,13 @@ namespace RollsMary.Share {
 
         public static ResourceManager GetResourceManager() {
             if (__manager != null) return __manager;
+
+            if (SysInfo.IsTelB) {
+                string _appLang = "zh-SG";
+                Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
+                Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+            }
+
             __manager = new ResourceManager(typeof(Resources.Lang)) { IgnoreCase = true };
             return __manager;
         }
@@ -1746,6 +1865,7 @@ namespace RollsMary.Share {
             _thisEvent.Properties["ApiName"] = pLog.ApiName;
             _thisEvent.Properties["ClientIP"] = pLog.ClientIP;
             _thisEvent.Properties["ClientRequestTime"] = pLog.ClientRequestTime;
+            _thisEvent.Properties["EndPoint"] = pLog.EndPoint;
             _thisEvent.Properties["RequestTime"] = pLog.RequestTimeUTC;
             _thisEvent.Properties["RequestBody"] = pLog.RequestBody;
             _thisEvent.Properties["ResponseStatus"] = pLog.ResponseStatus;

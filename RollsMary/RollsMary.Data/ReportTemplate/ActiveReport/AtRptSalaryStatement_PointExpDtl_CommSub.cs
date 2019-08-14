@@ -4,7 +4,6 @@ using RollsMary.Data.DataContext.ReportContext;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
@@ -68,7 +67,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
         private void detail_Format(object sender, EventArgs e) {
             CheckField(tbHKDShareDtl_M);
+            CheckField(tbHKDShareDtlWynn_M);
             CheckField(tbCNYShareDtl_M);
+            CheckField(tbCNYShareDtlWynn_M);
             CheckField(tbHKDNonShareDtl_M);
             CheckField(tbCNYNonShareDtl_M);
             CheckField(tbPHPDtl_P);

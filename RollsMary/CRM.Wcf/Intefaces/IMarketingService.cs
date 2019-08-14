@@ -10,96 +10,6 @@ namespace CRM.Wcf.Interfaces {
     [ServiceContract]
     public interface IMarketingService {
 
-
-        #region ParentChild
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetParentChild")]
-        SetParentChildRp SetParentChild(SetParentChildRt pRt, ActionType type);
-        #endregion
-
-        #region 工作場所管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetCounter")]
-        SetCounterRp SetCounter(SetCounterRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterDtl")]
-        SetCounterDtlRp SetCounterDtl(SetCounterDtlRt pRt, ActionType type);
-        #endregion
-
-        #region 場館日誌
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetDiary")]
-        SetDiaryRp SetDiary(SetDiaryRt pRt, ActionType type);
-
-        #endregion
-
-        #region 交更記錄
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterShift")]
-        SetCounterShiftRp SetCounterShift(SetCounterShiftRt pRt, ActionType type);
-
-        #endregion
-
-        #region 部門更期管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetDeptShift")]
-        SetDeptShiftRp SetDeptShift(SetDeptShiftRt pRt, ActionType type);
-        #endregion
-
-        #region 股東上/下線服務管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentRequestSet")]
-        SetAgentRequestSetRp SetAgentRequestSet(SetAgentRequestSetRt pRt, ActionType type);
-        #endregion
-
-        #region 戶口會藉部相關資料管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentMembershipInfo")]
-        SetAgentMembershipInfoRp SetAgentMembershipInfo(SetAgentMembershipInfoRt pRt, ActionType type);
-
-        #endregion
-
-        #region 工作日誌管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetWorkDiary")]
-        SetWorkDiaryRp SetWorkDiary(SetWorkDiaryRt pRt, ActionType type);
-        #endregion
-
-        #region 客人/授權人喜好表記錄管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetAuthCustHabit")]
-        SetAuthCustHabitRp SetAuthCustHabit(SetAuthCustHabitRt pRt, ActionType type);
-
-        #endregion
-
-        #region 客人/授權人之間的關係記錄
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetAuthCustRelationship")]
-        SetAuthCustRelationshipRp SetAuthCustRelationship(SetAuthCustRelationshipRt pRt, ActionType type);
-        #endregion
-
         #region 約會管理
         [OperationInspectorBehavior]
         [OperationContract]
@@ -212,6 +122,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCorpEventImport")]
         SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCorpEventReport")]
+        GetCorpEventReportRp GetCorpEventReport(GetCorpEventReportRt pRt);
         #endregion
 
         #region "送禮/特批"

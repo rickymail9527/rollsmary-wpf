@@ -1,4 +1,5 @@
-﻿using RollsMary.Data.Infos.Report;
+﻿using Newtonsoft.Json;
+using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
@@ -66,6 +67,7 @@ namespace RollsMary.Queue {
                 }
             }
         }
+
 
         public void ProcessEasyBetAgentDailySMS(string pAgentCodeIn, DateTime pDate) {
             SMSInfo _smsInfo = new SMSInfo();
@@ -919,7 +921,7 @@ namespace RollsMary.Queue {
             SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
 
             try {
-                _lst = __info.GetSMSAgentFollow("SMS_AGENT_FOLLOW_UPD", 0, pAgentCodeIn, "", "N");
+                _lst = __info.GetSMSAgentFollow("SMS_AGENT_FOLLOW_UPD", 0, pAgentCodeIn, "DEVELOP", "N");
                 _rtn = __info.GetSMSAccountStructure(pAgentCodeIn);
 
                 foreach (var s in _lst) {
@@ -1588,6 +1590,15 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessSCMv3TelbAgentResetWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                __info.SetSCMv3TelbAgentResetWebPasswordSMS(pAgentCodeIn);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void ProcessSCMv3TelbExitSMS(long pAdmissionID) {
             try {
                 __info.SetSCMv3TelbExitSMS(pAdmissionID);
@@ -1624,6 +1635,141 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessSCMv3TelbAgentDailySumSMS(string pAgentCodeIn, DateTime pDate) {
+            try {
+                __info.SetSCMv3TelbAgentDailySumSMS(pAgentCodeIn, pDate);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3EasyBetAgentDailySMS(string pAgentCodeIn, DateTime pDate) {
+            try {
+                __info.SetSCMv3EasyBetAgentDailySMS(pAgentCodeIn, pDate);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3EasyBetSunPeopleDailySMS(DateTime pDate) {
+            try {
+                __info.SetSCMv3EasyBetSunPeopleDailySMS(pDate);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3SunPeopleEasyBetAssignPointSMS(long pRowID) {
+            try {
+                __info.SetSCMv3SunPeopleEasyBetAssignPointSMS(pRowID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3SunPeopleEasyBetFundOutSMS(long pRowID) {
+            try {
+                __info.SetSCMv3SunPeopleEasyBetFundOutSMS(pRowID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMv3TelebetChangeZoneSMS(long pRowID, string pStatus, string pTableName) {
+            try {
+                __info.SetSCMv3TelebetChangeZoneSMS(pRowID, pStatus, pTableName);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessProcessPokerShiftCut(DateTime PokerShiftDate, int CompNo, string CageCodeIn, ref int? pErrCode, ref string pMsg) {
+            pMsg = String.Empty;
+            List<SetProcessPokerShiftResult> wLst = new List<SetProcessPokerShiftResult>();
+            try {
+
+                // string pMsg;
+                wLst = __info.SetProcessPokerShiftInfo(PokerShiftDate, CompNo, CageCodeIn, ref pErrCode, ref pMsg);
+                foreach (SetProcessPokerShiftResult item in wLst) {
+                    if (!((item.RowID ?? 0) == 0)) {
+                        GetPokerTran_ByRowIDResult result = __info.GetPokerTran_ByRowIDInfo(item.RowID ?? 0);
+                        __info.SetProcessSyncPokerGame(result);
+                    }
+                }
+
+                if (pMsg == "")
+                    pMsg = "OK";
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                pMsg = (_ex.Message ?? "") + (pMsg ?? "");
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate, string pTranType) {
+            try {
+                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate, pTranType);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessAgentProfileCreditSetSMS(long pRowID, string pCreditStatus) {
+            try {
+                __info.SetAgentProfileCreditSetSMS(pRowID, pCreditStatus);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessSCMV3CustWinLossSMS(long pRowID, string pLocation, string pIsAddCapital, ref string pMsg) {
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pRowID;
+            pRt.pSMSType = SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN;
+            pRt.pLocation = pLocation;
+            pRt.pIsAddCapital = pIsAddCapital == "Y" ? true : false;
+            pMsg = String.Empty;
+
+            try {
+                SMSInfo _info = new SMSInfo();
+
+                _info.SetTransferSMS(pRt, ref pMsg);
+                if (pMsg == "")
+                    pMsg = "OK";
+
+            } catch (Exception _ex) {
+                pMsg = (_ex.Message ?? "") + (pMsg ?? "");
+            }
+        }
+
+        //新會籍一次性SMS
+        public void ProcessAgentAccountUpdateSMS(string pAgentCodeIn, ref string pMsg) {
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pSMSType = SMSTemplateType.SMS_AGENT_TIERS;
+            pMsg = String.Empty;
+
+            try {
+                SMSInfo _info = new SMSInfo();
+
+                _info.SetTransferSMS(pRt, ref pMsg);
+                if (pMsg == "")
+                    pMsg = "OK";
+
+            } catch (Exception _ex) {
+                pMsg = (_ex.Message ?? "") + (pMsg ?? "");
+            }
+        }
+
         //部門酒店訂房 SMS 通知
         public void ProcessDeptrespRoomSMSCRM(long pRowID, DateTime pSendDateTime, string pProcsType) {
 
@@ -1637,19 +1783,432 @@ namespace RollsMary.Queue {
                 if (_smsDataSet != null) {
                     pRt.pAgentCodeIn = _smsDataSet.wAgentCodeIn;
                     pRt.pData = _smsDataSet;
-                    var _telNumber = _smsDataSet.wStaffTel;
-                    var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
-                    if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
-                        pRt.pExtNo = _telNumber;
-                    } else {
-                        pRt.pExtNo = string.Empty;
-                    }
+                    pRt.pExtNo = _smsDataSet.wStaffADAccount;
+                    //var _telNumber = _smsDataSet.wStaffTel;
+                    //var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
+                    //if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
+                    //    pRt.pExtNo = _telNumber;
+                    //} else {
+                    //    pRt.pExtNo = string.Empty;
+                    //}
                     __info.SetTransferSMS(pRt, ref pMsg);
                 }
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }
+        }
+
+        //R#55392, OP#19874  ExchangeData加上Queue處理發SMS
+        public void ProcessSendExchangeSMS(string pBatchNo) {
+            /*用返回的Guid Call SMS
+            實現\RollsMary.TeleBet\ViewModel\SCMv3TelbTranLstViewModel.cs
+            Line 597 ---SendExchangeSMS的功能
+            */
+            string pViewModel = "";
+            string _SMSType = "";
+            List<long> _TranRowIDLst = new List<long>();
+            List<long> _IOURowIDLst = new List<long>();
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+            Share.Models.SMS.SetSMSModel _tmpSMSModel = new Share.Models.SMS.SetSMSModel();
+            List<GetTransferAllTranResult> transferAllTranLst = new List<GetTransferAllTranResult>();
+            //2019-01-28 2019-01-28下一行未實現（要處理）， 要改爲從__info.GetTransferAllTra取
+            // GetByGUIDRt pRt = new GetByGUIDRt() { pGuid = pBatchNo };
+            //GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+            transferAllTranLst = __info.GetTransferAllTran(pBatchNo);
+            decimal chipBAmt = decimal.Zero;
+            if (transferAllTranLst != null && transferAllTranLst.Count() > 0) {
+                // transferAllTranLst = _u.wLst.ToList();
+                List<long> _excludeTranIDLst = new List<long>();
+                foreach (GetTransferAllTranResult _result in transferAllTranLst) {
+                    //var lineGrp = __info.GetLineGrpCompanyName(_result.wCompNo, "").FirstOrDefault();
+                    chipBAmt = decimal.Zero;
+                    long _RowIDForSetSMS = (long)_result.RowID;
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    if (!_excludeTranIDLst.Contains(_RowIDForSetSMS)) {
+                        //IOU
+                        if (_result.wTransferType == TransferType.IOU.ToString()) {
+                            if (_result.wTranType.EndsWith("R")) {
+                                _SMSType = SMSTemplateType.SMS_IOURTN;
+                                _IOURowIDLst.Add(_RowIDForSetSMS);
+                            } else {
+                                _SMSType = SMSTemplateType.SMS_IOU;
+                            }
+                        }//存卡, 存單
+                        else if (_result.wTransferType == TransferType.CHIP.ToString()) {
+                            //只是測試一下SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER SettleInstant的情況
+                            //pViewModel = "SettleInstant";
+                            if (pViewModel == "CashTransferDtlViewModel")
+                                _SMSType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
+                            else if (pViewModel == "SettleInstant")
+                                _SMSType = SMSTemplateType.SMS_STORE;
+                            else
+                                _SMSType = SMSTemplateType.SMS_BPLAY_SETTLEPROCESS;
+                            if (_result.wIsInternal == "N") {
+                                foreach (GetTransferAllTranResult _tmpResult in transferAllTranLst) {
+                                    if (_result.wAgentCodeIn == _tmpResult.wAgentCodeIn
+                                        //BPlay 結算同agent 存取會以一條訊息出 所以Type B不用同TranType
+                                        && ((_result.wTranType == _tmpResult.wTranType && _tmpResult.wType == "I") || _tmpResult.wType == "B")
+                                        && _result.wCurrCode == _tmpResult.wCurrCode
+                                        && _result.wTransferType == _tmpResult.wTransferType) {
+                                        //if (_tmpResult.wIsInternal == "N") {  //ref EXEC [spq].[GetTransferAllTran] '20171108185723780_3400_TBE' < 內部數唔平,引致SMS 出現問題
+                                        _TranRowIDLst.Add((long)_tmpResult.RowID);
+                                        _excludeTranIDLst.Add((long)_tmpResult.RowID);
+                                        //}
+                                        if (_tmpResult.wType == "B") {
+                                            chipBAmt = chipBAmt + ((_tmpResult.wAmount ?? 0) * ((_tmpResult.wTranType == "CS") ? 1 : -1));
+                                        }
+                                    }
+                                }
+                                _smsModel.pRowIDList = _TranRowIDLst;
+                                _TranRowIDLst = new List<long>();
+                            }
+                        } else if (_result.wTransferType == TransferType.CAPITAL.ToString() && _result.wType != "H")
+                            _SMSType = SMSTemplateType.SMS_CAPITAL;
+                        else if (_result.wTransferType == TransferType.SPIOU.ToString()) {
+                            string _IS_ENABLE_SMS_SPECIALIOU = "";
+                            // 2019-01-28下一行未實現（要處理）， 要改爲從GetSysTableValue_ByItemCode
+                            // _IS_ENABLE_SMS_SPECIALIOU = SysInfo.GetLoginInfoCtrlParam("IS_ENABLE_SMS_SPECIALIOU")
+                            _IS_ENABLE_SMS_SPECIALIOU = __info.GetSysTableValue_ByItemCode("IS_ENABLE_SMS_SPECIALIOU");
+                            if (_result.wTranType != "TSR" && _result.wTranType != "TSO" && _result.wTranType != "CWR" && _result.wTranType != "CWO" && !_result.wTranType.Contains("O") && _IS_ENABLE_SMS_SPECIALIOU == "Y") {
+                                if (_result.wType == "F") {
+                                    _SMSType = SMSTemplateType.SMS_IOURTN_FOREIGN;
+                                } else {
+                                    _SMSType = SMSTemplateType.SMS_IOURTN_OPERATE;
+                                }
+                                _IOURowIDLst.Add(_RowIDForSetSMS);
+                            }
+                        } else if (_result.wTransferType == TransferType.CUSTCHIP.ToString()) {
+                            string _isEnable_SCMV3 = "";
+                            // 2019-01-28下一行未實現（要處理）， 要改爲從GetSysTableValue_ByItemCode
+                            // _isEnable_SCMV3 =  SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "")
+                            _isEnable_SCMV3 = __info.GetSysTableValue_ByItemCode("IS_ENABLE_SCMV3");
+                            if (_isEnable_SCMV3 == "Y") {
+                                _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                            } else {
+                                _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                            }
+
+                        }
+
+                        _smsModel.RowID = _RowIDForSetSMS;
+                        _smsModel.pGuid = pBatchNo;
+                        _smsModel.SMSType = _SMSType;
+                        // 2019-01-28下一行未實現（要處理） 這行要確認一下
+                        _smsModel.MainCompNo = _result.wCompNo;
+                        _smsModel.ActionType = 'I';
+                        _smsModel.pDate = _result.wCurDateTime.Value;
+                        _smsModel.wAgentCodeIn = _result.wAgentCodeIn;
+                        _smsModel.wCurrCode = _result.wCurrCode;
+                        _smsModel.pCageCodeIn = _result.wCageCodeIn;
+                        //_smsModel.pCageCName = lineGrp?.wLineGrpCompCName;
+                        //_smsModel.pCageEName = lineGrp?.wLineGrpCompEName;
+                        // 2019-01-28下一行未實現（要處理） 
+                        //_smsModel.pUpdBy = UpdateUserRid;
+
+                        if (_result.wTransferType == TransferType.IOU.ToString() && _result.wTranType.EndsWith("R")) {
+                            _tmpSMSModel = _smsModel;
+                        }
+                        //else if (_result.wTransferType == TransferType.CHIP.ToString() && _result.wType == "B" && _result.wTranType == "CS") {
+                        //    _tmpSMSModel = _smsModel;
+                        //} 
+                        else {
+                            if (_result.wTransferType == TransferType.CHIP.ToString()) {
+                                if (_result.wIsInternal == "N" && (_result.wType != "B" || (_result.wType == "B" && chipBAmt != 0)))
+                                    smsModelList.Add(_smsModel);
+                            } else {
+                                if (_result.wType != "H")
+                                    smsModelList.Add(_smsModel);
+                            }
+                        }
+                        //    _smsList.AddRange(_sms.wData);
+                    }
+                }
+                if (_IOURowIDLst.Count > 0) {
+                    _tmpSMSModel.pRowIDList = _IOURowIDLst;
+                    smsModelList.Add(_tmpSMSModel);
+                }
+
+                if (!string.IsNullOrEmpty(_SMSType)) {  //2019-01-28 下一行未實現（要處理）
+                                                        // BaseSetSMS(smsModelList);
+                    foreach (SetSMSModel _smsModel in smsModelList) {
+                        string pMsg = "";
+                        //SetTransferSMSRt pRt = new SetTransferSMSRt {
+                        //    pRowID = _smsModel.RowID,
+                        //    pSMSType = _smsModel.SMSType,
+                        //   pRowIDList = _smsModel.pRowIDList,
+                        //    bMainCompNo = _smsModel.MainCompNo
+                        //};
+                        SetTransferSMSRt _smsRt = new SetTransferSMSRt();
+                        _smsRt = GenSetTransferSMSRt(_smsModel);
+                        __info.SetTransferSMS(_smsRt, ref pMsg);
+                    }
+                }
+            }
+
+        }
+
+        private SetTransferSMSRt GenSetTransferSMSRt(Share.Models.SMS.SetSMSModel model) {
+            string _SMSType = model.SMSType;
+            long _RowIDForSetSMS = (long)model.RowID;
+            SetTransferSMSRt _smsRt = new SetTransferSMSRt();
+            var lineGrp = __info.GetLineGrpCompanyName(model.MainCompNo, "").FirstOrDefault();
+
+            if (model.pSMSRecoveryModel != null && !string.IsNullOrEmpty(model.pSMSRecoveryModel?.wJsonRequest)) {
+                _smsRt = JsonConvert.DeserializeObject<SetTransferSMSRt>(model.pSMSRecoveryModel.wJsonRequest);
+                _smsRt.pSMSRecoveryModel = model.pSMSRecoveryModel;
+            } else {
+                _smsRt.pRowID = _RowIDForSetSMS;
+                _smsRt.pSMSType = model.SMSType;
+                _smsRt.pSMSDb = model.pSMSDb;
+                _smsRt.bMainCompNo = model.MainCompNo;
+                _smsRt.bActionType = 'I';
+                _smsRt.pAgentCodeIn = model.wAgentCodeIn;
+                _smsRt.pDate = model.pDate;
+                _smsRt.pTelNo = model.pTelNo;
+                _smsRt.pCurrCode = model.wCurrCode;
+                _smsRt.pData = model.pData;
+                _smsRt.pAgentUpdateModel = model.pAgnetUpdateModel;
+                _smsRt.pOperateCustStatusModel = model.pOperateCustStatusModel;
+                _smsRt.pCompNo = model.MainCompNo;
+                _smsRt.pLocation = "";
+                _smsRt.pCageCodeIn = model.pCageCodeIn;
+                _smsRt.pCageCName = lineGrp?.wLineGrpCompCName;
+                _smsRt.pCageEName = lineGrp?.wLineGrpCompEName;
+                _smsRt.pLineGrp = "";
+                _smsRt.pUpdBy = model.pUpdBy;
+                _smsRt.pSettleTranNo = model.pSettleTranNo;
+                _smsRt.pSendUpAgent = model.pSendUpAgent;
+                _smsRt.pRollTranID = model.pRollTranID;
+                _smsRt.pRefNoBPlay = model.pRefNoBPlay;
+                _smsRt.pIOUCompNo = model.MainCompNo;
+                _smsRt.pGuid = model.pGuid;
+                _smsRt.pRolling = model.pRolling;
+                _smsRt.pExtNo = model.pExtNo;
+                _smsRt.pPreviewMode = model.pPreviewMode;
+                _smsRt.pNotSendMode = model.pNotSendSMS;
+                _smsRt.wShift = lineGrp?.wShift?.ToString();
+                _smsRt.wIsVoid = model.pIsVoid ?? "N";
+                _smsRt.wActionType = model.ActionType;
+                //Out store limit
+                _smsRt.pToAgentCodeIn = model.pToAgentCodeIn;
+                _smsRt.pAuthBy = model.pAuthBy;
+                _smsRt.pStoreAmt = model.pStoreAmt;
+                _smsRt.pResult = model.pResult;
+                _smsRt.pTranType = model.pTranType;
+                _smsRt.pRemark = model.pRemark;
+                _smsRt.pPrevStatus = model.pPrevStatus;
+                _smsRt.pCustWinLossDiffStr = model.pCustWinLossDiffStr;
+                _smsRt.pSMSFirstRollFollowModel = model.pSMSFirstRollFollowModel;
+                _smsRt.pOrgSMSTel = model.pOrgSMSTel != null ? model.pOrgSMSTel : null;
+                _smsRt.pSMSAgentFollowUpdModel = model.pSMSAgentFollowUpdModel;
+                _smsRt.pSMSIOURejectModel = model.pSMSIOURejectModel;
+
+                _smsRt.pIsAddCapital = model.pIsAddCapital;
+                _smsRt.pIsPreStatusAddCap = model.pIsPreStatusAddCap;
+
+                _smsRt.pSMSSpecialAgentCategoryModel = model.pSMSSpecialAgentCategoryModel;
+                _smsRt.pTripTableName = model.pTripTableName;
+                _smsRt.pResend = model.pResend;
+                _smsRt.pFlowCd = model.pFlowCd;
+                _smsRt.pRollingCentreCashAmt = model.pRollingCentreCashAmt;
+
+                if (model.pRowIDList != null)
+                    _smsRt.pRowIDList = model.pRowIDList;
+            }
+
+            return _smsRt;
+        }
+
+        //R#56862,OP#26103,PitShift場面截更要call api:api/v3/common/zoneDayCutOff,通知SCM
+        public void ProcessZoneDayCutOff(string pZoneCd, string pSettleMonth, string pSettleDay, DateTime pCageStartTime) {
+            try {
+                __info.SetProcessZoneDayCutOff(pZoneCd, pSettleMonth, pSettleDay, pCageStartTime);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// OP#27076, 營運SMS
+        /// </summary>
+        private void ProcessOperateRmSMS(int pCompNo, long rowID, string pAgentCodeIn, int pSeqNo, string pIntroducer, int pLastSectionNo, string pStatusOperate, string pSetStatusPlace) {
+
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            string _reqSendSMS = "Y";// RollsMary直接用"Y",不用看那一支FLAG 了...可能ROLLEX 還有用...改了有錯 // SysInfo.GetLoginInfoCtrlParam("IS_OPERATESMS_SEND_BY_PLACE", LoginInfo.wLineGrp);//
+                                     // Utils.GetLoginInfoCtrlParam("IS_OPERATESMS_SEND_BY_PLACE", LoginInfo.wLineGrp);
+                                     // Send SMS for 確認開場, 確認加彩, 確認離場
+            string[] _statusOperateSendSMS = { "2", "5", "6", "7" };
+            //string _setStatusPlace = pSetStatusPlace;
+            if (_reqSendSMS == "Y" && pSetStatusPlace == "2" && _statusOperateSendSMS.Contains(pStatusOperate)) {
+                //if (Utils.GetLoginInfoCtrlParam("IS_ENABLE_SMS_MULTLANG") == "Y") {
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                if (pStatusOperate == "2") {
+                    if (pSeqNo == 1) //第一場用SMS_OPERATE_RM_OPEN，因為場內開局是不會在這裡確認的
+                        _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_OPEN;
+                    else if (pSeqNo > 1) //第二場開始的開場用SMS_OPERATE_RM_OPENCONT，因為場內開局是不會在這裡確認的
+                        _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_OPENCONT;
+                } else if (pStatusOperate == "5") {
+                    _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_ADDCAPITAL;
+                } else if (pStatusOperate == "6") {
+                    if (pSeqNo == 1) //第一場用SMS_OPERATE_RM_CLOSE，因為場內離場是不會在這裡確認的
+                        _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_CLOSE;
+                    else if (pSeqNo > 1) //第二場開始的離場用SMS_OPERATE_RM_OPENCONT，因為場內離場是不會在這裡確認的
+                        _smsModel.SMSType = SMSTemplateType.SMS_OPERATE_RM_CLOSECONT;
+                }
+                if (pStatusOperate != "7") {
+                    _smsModel.wAgentCodeIn = pAgentCodeIn;
+                    _smsModel.RowID = rowID;
+                    //wSeqNo還沒設置    pData.wSeqNo
+                    _smsModel.MainCompNo = pCompNo;
+                    _smsModel.pTelNo = pIntroducer;
+                    //_smsModel.pData = pData;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.pUpdBy = 0;
+                    _smsModel.pSectionNo = pLastSectionNo;
+                    smsModelList.Add(_smsModel);
+                    // BaseSetSMS(smsModelList);
+                    //SendSMSOperateDb(smsModelList, false, null, null);
+                    SetTransferSMSOperate(smsModelList, null, null);
+                } else {
+                    ProcessUpdateRatioSMS(pCompNo, rowID, pAgentCodeIn, pLastSectionNo);
+
+                }
+            }
+
+        }
+
+        private void ProcessUpdateRatioSMS(int pCompNo, long rowID, string pAgentCodeIn, int pLastSectionNo) {
+            GetOperateTranSectionTempResult _tempLst = new GetOperateTranSectionTempResult();
+            _tempLst = __info.GetOperateTranSectionTemp(rowID).FirstOrDefault();
+            if (_tempLst != null) {
+                // 1 設定中, 2 要求開場, 
+                // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+                // 9 已取消, 10 已離場, 11 己結算
+                string _smsType = "";
+                List<Share.Models.SMS.SetSMSModel> _smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                ////修改佔成局數會有變化, 所以需要發離場SMS.
+                ////注意：從第一場的第二局開始離場SMS的template是SMS_OPERATE_CLOSECONT
+                //if (wSeqNo > 1 || (wSeqNo == 1 && wLastSectionNo > 1)) {
+                //    _smsType = SMSTemplateType.SMS_OPERATE_RM_CLOSECONT;
+                //} else {
+                //    _smsType = SMSTemplateType.SMS_OPERATE_RM_CLOSE;
+                //}
+
+                //如果是修改佔成的l離場，直接用開場的template
+                _smsType = SMSTemplateType.SMS_OPERATE_RM_CLOSE;
+
+                if (!string.IsNullOrEmpty(_smsType)) {
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = pAgentCodeIn;
+                    _smsModel.SMSType = _smsType;
+                    _smsModel.MainCompNo = pCompNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = rowID;
+                    _smsModel.pUpdBy = 0;
+                    _smsModel.pSectionNo = pLastSectionNo;
+                    _smsModel.pIsUpdateRatio = true;
+                    _smsModelList.Add(_smsModel);
+                }
+
+                //加彩SMS
+                if (_tempLst.wNextCapitalTemp > 0) {
+                    _smsType = SMSTemplateType.SMS_OPERATE_RM_ADDCAPITAL;
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = pAgentCodeIn;
+                    _smsModel.SMSType = _smsType;
+                    _smsModel.MainCompNo = pCompNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = rowID;
+                    _smsModel.pUpdBy = 0;
+                    _smsModel.pSectionNo = _tempLst.wLastSectionNo;
+                    _smsModel.pIsUpdateRatio = true;
+                    _smsModelList.Add(_smsModel);
+                }
+
+                //如果是修改佔成的開場，直接用開場的template
+                _smsType = SMSTemplateType.SMS_OPERATE_RM_OPEN;
+
+                if (!string.IsNullOrEmpty(_smsType)) {
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = pAgentCodeIn;
+                    _smsModel.SMSType = _smsType;
+                    _smsModel.MainCompNo = pCompNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = rowID;
+                    _smsModel.pUpdBy = 0;
+                    _smsModel.pSectionNo = _tempLst.wLastSectionNo;
+                    _smsModel.pIsUpdateRatio = true;
+                    _smsModelList.Add(_smsModel);
+                }
+
+                if (_smsModelList != null && _smsModelList.Count > 0) {
+                    List<string> _compStrLst = System.Text.RegularExpressions.Regex.Split(_tempLst.wOperateTranCompChgLst, ",").ToList();
+                    List<long> _compChgLst = _compStrLst.Select(long.Parse).ToList();
+                    //SendSMSOperateDb(_smsModelList, false, _compChgLst, null);
+                    SetTransferSMSOperate(_smsModelList, _compChgLst, null);
+                }
+            }
+        }
+
+        public List<object> SetTransferSMSOperate(List<Share.Models.SMS.SetSMSModel> setSMSList, List<long> ratioChgCompIDLst = null, List<long> delCompRIDLst = null, bool pIsResend = false, bool pIsSMSPreview = false) {
+            List<object> _smsList = new List<object>();
+            WS_OP.OP_GetLineGrpCompanyNameResult linegrp = null;
+            foreach (Share.Models.SMS.SetSMSModel _result in setSMSList) {
+                linegrp = __info.OP_GetLineGrpCompanyName(_result.MainCompNo, "").FirstOrDefault();
+                string _SMSType = _result.SMSType;
+                long _RowIDForSetSMS = (long)_result.RowID;
+                RollsMary.Data.RequestModels.SMSOperateDb.SetTransferSMSRt _smsRt = new RollsMary.Data.RequestModels.SMSOperateDb.SetTransferSMSRt();
+                _smsRt.pRowID = _RowIDForSetSMS;
+                _smsRt.pSMSType = _result.SMSType;
+                _smsRt.pSMSDb = _result.pSMSDb;
+                _smsRt.bMainCompNo = _result.MainCompNo;
+                _smsRt.bActionType = 'I';
+                _smsRt.pAgentCodeIn = _result.wAgentCodeIn;
+                _smsRt.pDate = _result.pDate;
+                _smsRt.pTelNo = _result.pTelNo;
+                _smsRt.pCurrCode = _result.wCurrCode;
+                _smsRt.pData = _result.pData;
+                _smsRt.pAgentUpdateModel = _result.pAgnetUpdateModel;
+                _smsRt.pOperateCustStatusModel = _result.pOperateCustStatusModel;
+                _smsRt.pCompNo = _result.MainCompNo;
+                _smsRt.pCageCodeIn = linegrp?.wCageCodeIn;
+                _smsRt.pCageCName = linegrp?.wLineGrpCompCName;
+                _smsRt.pCageEName = linegrp?.wLineGrpCompEName;
+                _smsRt.pLineGrp = "";
+                _smsRt.pUpdBy = _result.pUpdBy;
+                _smsRt.pSettleTranNo = _result.pSettleTranNo;
+                _smsRt.pSendUpAgent = _result.pSendUpAgent;
+                _smsRt.pRollTranID = _result.pRollTranID;
+                _smsRt.pRefNoBPlay = _result.pRefNoBPlay;
+                _smsRt.pIOUCompNo = _result.pIOUCompNo;
+                _smsRt.pGuid = _result.pGuid;
+                _smsRt.pRolling = _result.pRolling;
+                _smsRt.pExtNo = _result.pExtNo;
+                _smsRt.pPreviewMode = _result.pPreviewMode;
+                _smsRt.pNotSendMode = _result.pNotSendSMS;
+                _smsRt.wShift = linegrp?.wShift?.ToString();
+                _smsRt.wIsVoid = _result.pIsVoid ?? "N";
+                _smsRt.pRatioChgCompIDLst = ratioChgCompIDLst == null ? null : ratioChgCompIDLst;
+                _smsRt.pDelCompRIDLst = delCompRIDLst == null ? null : delCompRIDLst;
+                _smsRt.pSectionNo = _result.pSectionNo;
+                _smsRt.pIsUpdateRatio = _result.pIsUpdateRatio;
+                if (_result.pRowIDList != null)
+                    _smsRt.pRowIDList = _result.pRowIDList;
+
+                string retMsg = "";
+                var _sms = __info.SetTransferSMS_Operate(_smsRt, ref retMsg, pIsResend, pIsSMSPreview);
+                if (string.IsNullOrEmpty(retMsg) || retMsg == "OK") {
+                    _smsList.AddRange(_sms);
+                } else {
+                    throw new Exception(retMsg);
+                }
+            }
+
+            return _smsList;
         }
     }
 }

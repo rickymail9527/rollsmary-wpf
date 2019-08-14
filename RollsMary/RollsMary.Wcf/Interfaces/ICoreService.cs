@@ -277,10 +277,10 @@ namespace RollsMary.Wcf.Interfaces {
         GetDepartmentRp GetDepartment();
 
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMLookUp")]
-        GetCRMLookUpRp GetCRMLookUp(GetCRMLookUpRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetCRMLookUp")]
+        //GetCRMLookUpRp GetCRMLookUp(GetCRMLookUpRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -291,6 +291,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounter")]
         GetServiceCounterRp GetServiceCounter();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMReqBookingQty")]
+        GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -339,6 +344,10 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestCount")]
+        GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranFundInRequestCount")]
         GetTelebetTranFundInRequestCountRp GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt);
 
@@ -346,5 +355,30 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranListCount")]
         GetTelebetTranListCountRp GetTelebetTranListCount(GetTelebetTranListCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetALLRollCombo")]
+        GetALLRollComboRp GetALLRollCombo();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranCentreCount")]
+        GetPokerTranCentreCountRp GetPokerTranCentreCount(GetPokerTranCentreCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCompanyLst")]
+        GetPokerCompanyLstRp GetPokerCompanyLst();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRemittanceTranExchangeCount")]
+        GetRemittanceTranExchangeCountRp GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHoldChipTranCount")]
+        GetHoldChipTranCountRp GetHoldChipTranCount(GetHoldChipTranCountRt pRt);
     }
 }

@@ -73,7 +73,7 @@ namespace RollsMary.Data.Infos.Report {
                                 orderby e.wAgentCode, e.wRefNo, e.wPenaltyRID, ((e.wRtnDate_Dtl.HasValue) ? __localDateTimeNow : e.wRtnDate_Dtl)
                                 select e).ToList();
                         if (_excelSheet + 1 != _excelSheetCount) {
-                            __excel.Worksheets.AddCopy(_header.wCompLocation, __excel.Worksheets[_excelSheet]);
+                            __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_header.wCompLocation) ? "NIL" : _header.wCompLocation, __excel.Worksheets[_excelSheet]);
                         }
                         ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
                         _ws.Name = _countryName.Where(q => q.wCode == _header.wCompLocation).FirstOrDefault().wTitle;

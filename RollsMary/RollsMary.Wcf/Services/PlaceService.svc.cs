@@ -1744,5 +1744,21 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt) {
+            GetTelebetCompSetRp _rp = new GetTelebetCompSetRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wResult = _info.GetTelebetCompSet(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
     }
 }

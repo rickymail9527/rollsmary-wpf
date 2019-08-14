@@ -98,7 +98,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtRuleTwo.Text = __LangList.Where(w => w.wFieldName == "txtRuleTwo").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtRuleThree.Text = __LangList.Where(w => w.wFieldName == "txtRuleThree").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtUniversal.Text = __LangList.Where(w => w.wFieldName == "txtUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtNotUniversal.Text = __LangList.Where(w => w.wFieldName == "txtNotUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtUniversal2.Text = __LangList.Where(w => w.wFieldName == "txtUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtUniversalWynn.Text = __LangList.Where(w => w.wFieldName == "txtUniversalWynn").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtUniversalWynn2.Text = __LangList.Where(w => w.wFieldName == "txtUniversalWynn").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtNotUniversal.Text = __LangList.Where(w => w.wFieldName == "txtNotUniversalWynn").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtBFCardExp.Text = __LangList.Where(w => w.wFieldName == "txtBFCardExp").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtIncludeCardExp.Text = __LangList.Where(w => w.wFieldName == "txtIncludeCardExp").Select(s => s.wValue).FirstOrDefault() ?? "";
         }
@@ -162,7 +165,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "BF_TELB_POINT").ToList();
                 if (_rtn.Count() > 0) {
                     txtBFTelbDrinkHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtBFTelbDrinkWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtBFTelbDrinkCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtBFTelbDrinkWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtBFTelbDrinkHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtBFTelbDrinkCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -190,7 +195,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "MTHINT_POINT").ToList();
                 if (_rtn.Count() > 0) {
                     txtMthIntDrinkHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtMthIntDrinkWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtMthIntDrinkCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtMthIntDrinkWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtMthIntDrinkHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtMthIntDrinkCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -218,7 +225,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "CUR_TELB_POINT").ToList();
                 if (_rtn.Count() > 0) {
                     txtCurTelbDrinkHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtCurTelbDrinkWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtCurTelbDrinkCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtCurTelbDrinkWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtCurTelbDrinkHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtCurTelbDrinkCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -246,7 +255,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "BF_POINT").ToList();
                 if (_rtn.Count() > 0) {
                     txtBFDrinkHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtBFDrinkWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtBFDrinkCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtBFDrinkWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtBFDrinkHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtBFDrinkCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -274,7 +285,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "CURRENT_POINT").ToList();
                 if (_rtn.Count() > 0) {
                     txtCurTotDrinkHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtCurTotDrinkWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtCurTotDrinkCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtCurTotDrinkWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtCurTotDrinkHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtCurTotDrinkCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -302,8 +315,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wDataType == "Sub_Total_Point").ToList();
                 if (_rtn.Count() > 0) {
                     txtTotalPointHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
-                    txtTotalPointHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtTotalPointWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtTotalPointCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtTotalPointWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtTotalPointHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtTotalPointCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -332,7 +346,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "BF_EXP").ToList();
                 if (_rtn.Count() > 0) {
                     txtBFExpHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtBFExpWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtBFExpCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtBFExpWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtBFExpHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtBFExpCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -360,7 +376,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "BF_EXP_CARD").ToList();
                 if (_rtn.Count() > 0) {
                     txtBFExp_CardHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtBFExp_CardWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtBFExp_CardCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtBFExp_CardWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
+
 
                     txtBFExp_CardHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtBFExp_CardCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -388,7 +407,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "CUR_EXP").ToList();
                 if (_rtn.Count() > 0) {
                     txtCurTotExpHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtCurTotExpWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtCurTotExpCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtCurTotExpWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtCurTotExpHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtCurTotExpCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -416,7 +437,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "CUR_EXP_CARD").ToList();
                 if (_rtn.Count() > 0) {
                     txtCurTotExp_CardHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtCurTotExp_CardWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtCurTotExp_CardCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtCurTotExp_CardWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
+
 
                     txtCurTotExp_CardHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtCurTotExp_CardCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -444,7 +468,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wProcessType == "BPOINT_EXP").ToList();
                 if (_rtn.Count() > 0) {
                     txtCurTotBPoint_HKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtCurTotBPointWynn_HKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtCurTotBPoint_CNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtCurTotBPointWynn_CNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtCurTotBPoint_HKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtCurTotBPoint_CNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -470,7 +496,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 } else {
                     txtBPointExp.Value =
                     txtCurTotBPoint_HKD_M.Value =
+                    txtCurTotBPointWynn_HKD_M.Value =
                     txtCurTotBPoint_CNY_M.Value =
+                    txtCurTotBPointWynn_CNY_M.Value =
                     txtCurTotBPoint_HKDNonShare_M.Value =
                     txtCurTotBPoint_CNYNonShare_M.Value =
                     txtCurTotBPoint_PHP_P.Value =
@@ -491,7 +519,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wDataType == "Sub_Total_Exp").ToList();
                 if (_rtn.Count() > 0) {
                     txtTotalExpHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtTotalExpWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtTotalExpCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtTotalExpWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtTotalExpHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtTotalExpCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -519,7 +549,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 _rtn = __SubDataList.Where(q => q.wDataType == "GrandTotal").ToList();
                 if (_rtn.Count() > 0) {
                     txtGrandTotalPointExpHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_Share;
+                    txtGrandTotalPointExpWynnHKD_M.Value = _rtn.FirstOrDefault().wMacau_HKD_WynnShare;
                     txtGrandTotalPointExpCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_Share;
+                    txtGrandTotalPointExpWynnCNY_M.Value = _rtn.FirstOrDefault().wMacau_CNY_WynnShare;
 
                     txtGrandTotalPointExpHKDNonShare_M.Value = _rtn.FirstOrDefault().wMacau_HKD_NonShare;
                     txtGrandTotalPointExpCNYNonShare_M.Value = _rtn.FirstOrDefault().wMacau_CNY_NonShare;
@@ -680,7 +712,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
         private void groupFooter1_Format(object sender, EventArgs e) {
             txtGrandTotalHKD_M.Value = Convert.ToDecimal((txtGrandTotalPointExpHKD_M.Value ?? 0)) + __deductLst.Where((w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire")).Sum(s => s.wMacau_HKD_Share ?? 0);
+            txtGrandTotalWynnHKD_M.Value = Convert.ToDecimal((txtGrandTotalPointExpWynnHKD_M.Value ?? 0)) + __deductLst.Where((w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire")).Sum(s => s.wMacau_HKD_WynnShare ?? 0);
             txtGrandTotalCNY_M.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_M.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wMacau_CNY_Share ?? 0);
+            txtGrandTotalWynnCNY_M.Value = Convert.ToDecimal((txtGrandTotalPointExpWynnCNY_M.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wMacau_CNY_WynnShare ?? 0);
 
             txtGrandTotalHKDNonShare_M.Value = Convert.ToDecimal((txtGrandTotalPointExpHKDNonShare_M.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wMacau_HKD_NonShare ?? 0);
             txtGrandTotalCNYNonShare_M.Value = Convert.ToDecimal((txtGrandTotalPointExpCNYNonShare_M.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wMacau_CNY_NonShare ?? 0);
@@ -705,7 +739,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtGrandTotalUSD_C.Value = Convert.ToDecimal((txtGrandTotalPointExpUSD_C.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wCambodia_USD ?? 0);
 
             CheckField(txtGrandTotalPointExpHKD_M);
+            CheckField(txtGrandTotalPointExpWynnHKD_M);
             CheckField(txtGrandTotalPointExpCNY_M);
+            CheckField(txtGrandTotalPointExpWynnCNY_M);
             CheckField(txtGrandTotalPointExpHKDNonShare_M);
             CheckField(txtGrandTotalPointExpCNYNonShare_M);
             CheckField(txtGrandTotalPointExpPHP_P);
@@ -746,7 +782,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //Sub report 02
 
             CheckField(txtGrandTotalHKD_M);
+            CheckField(txtGrandTotalWynnHKD_M);
             CheckField(txtGrandTotalCNY_M);
+            CheckField(txtGrandTotalWynnCNY_M);
+
             CheckField(txtGrandTotalHKDNonShare_M);
             CheckField(txtGrandTotalCNYNonShare_M);
 

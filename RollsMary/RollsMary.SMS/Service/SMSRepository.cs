@@ -115,5 +115,17 @@ namespace RollsMary.SMS.Service {
             }
             return _rtn;
         }
+
+        public async Task<string> SetOneTimePassword(SetOneTimePWRt pRt) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetOneTimePasswordAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
     }
 }

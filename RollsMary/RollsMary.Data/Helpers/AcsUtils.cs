@@ -813,6 +813,8 @@ namespace RollsMary.Data {
                     if (_fld.GetValue(_rec, null) != null) {
                         if (_fld.GetValue(_rec, null) is List<TransferModelDtl>) {
                             Set_SubAttribute((List<TransferModelDtl>)_fld.GetValue(_rec, null), "TransferModelDtl", _xdoc, _rootNode);
+                        } else if (_fld.GetValue(_rec, null) is TransferRollingModel) {
+                            Set_SubAttribute((TransferRollingModel)_fld.GetValue(_rec, null), "RollingDtl", _xdoc, _rootNode);
                         }
 
                         // Model in TransferModel
@@ -922,6 +924,8 @@ namespace RollsMary.Data {
                     }
                 case "IOUSTORE":
                     return Lang.global_txtIOUStore;
+                case "POKER":
+                    return Lang.RollSourceType_POKER;
                 default:
                     return "";
             }

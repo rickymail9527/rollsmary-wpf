@@ -52,6 +52,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             if (pDateOptType.Equals(DateOptType.ID.ToString())) {
                 pFIntDate = pFDate.GetValueOrDefault(DateTime.MinValue);
@@ -147,9 +148,9 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var _Curr in _Currlst) {
                         _ws = __excel.Worksheets[0];
                         if (_CurWorksheets > 0) {
-                            _ws = __excel.Worksheets.AddCopy(_Curr.Key.wCurrCode, _ws);
+                            _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode, _ws);
                         } else {
-                            _ws.Name = _Curr.Key.wCurrCode;
+                            _ws.Name = string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                         }
                         _ws.Cells["E2"].Value = _Curr.Key.wCurrCode;//__wcf.GetCurrCode(pLocation);
                         _CurWorksheets++;

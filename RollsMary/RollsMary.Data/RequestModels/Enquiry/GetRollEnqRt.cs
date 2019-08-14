@@ -60,5 +60,15 @@ namespace RollsMary.Data.RequestModels.Enquiry {
         [DataMember]
         public string pIncludeRollingInstant { get; set; }
 
+        [DataMember]
+        public string pSettleCurrCode { get; set; }
+
+        [DataMember]
+        public string pIncludeLineGrpType { get; set; }
+
+        [DataMember]
+        public string pExcludePropsChipAcct { get; set; }
+
+
     }
 }

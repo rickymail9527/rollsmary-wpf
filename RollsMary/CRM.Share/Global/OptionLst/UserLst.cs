@@ -24,7 +24,7 @@ namespace CRM.Share.Global.OptionLst {
                 var _repository = new ShareRepository();
                 var _rt = new GetUsers_ByDept_ShareRt {
                     pDept = pDeptCd,
-                    pStatus = pStatus,
+                    pStatus = string.Empty,
                     bLangCd = pLangCd,
                     bIp = LoginInfo.wCurrentIp
                 };

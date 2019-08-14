@@ -31,7 +31,7 @@
             DockPanel.Dock="Top"
             Style="{StaticResource Header1Style}"
             Text="{x:Static lang:Lang.typeSCMV3TELBAPPROVALDTL_Core}" />
-        <DockPanel Margin="0,10,0,5" DockPanel.Dock="Top">
+        <DockPanel Margin="0,10,0,5" DockPanel.Dock="Top" x:Name="dpTelebet" >
             <TextBlock
                 Margin="0,0,0,0"
                 DockPanel.Dock="Top"
@@ -48,29 +48,49 @@
                     ScrollViewer.VerticalScrollBarVisibility="Visible">
                     <b:ListViewEx.View>
                         <GridView>
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtFollowing}">
+                            <GridViewColumn Header="{x:Static lang:Lang.txtFollowing}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox
-                                            Margin="30,0,0,0"
-                                            VerticalAlignment="Center"
-                                            Command="{Binding Path=DataContext.ReserveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Content=""
-                                            IsChecked="{Binding wIsReserved, Converter={StaticResource CheckBoxValConverter}}"
-                                            IsEnabled="{Binding wIsReserved, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}" />
+                                        <CheckBox Content="" VerticalAlignment="Center" Margin="30,0,0,0" 
+                                                        IsChecked="{Binding IsReserved , Converter={StaticResource CheckBoxValConverter}}" 
+                                                        IsEnabled="{Binding IsReserved , Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter= 'N' }" 
+                                                        Command="{Binding Path=DataContext.ReserveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>-->
+                            </GridViewColumn>
 
 
                             <GridViewColumn Header="">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button
+                                            IsEnabled="{Binding ResponseStatus, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter= 'S' }" 
                                             Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
                                             Content="{x:Static lang:Lang.btnReject}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Width="150">
+                                            <b:ListBoxEx
+                                                IsEnabled="{Binding IsEnableChipType}"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{x:Static opt:TelebetBuyChipOptLst.OptionsNormal}"
+                                                SelectedValue="{Binding ChipType}"
+                                                SelectedValuePath="Key" 
+                                                Visibility="{Binding ChipType, Converter={converter:ComparisonConverter CompareType=Equals ,IsInverse=True}, ConverterParameter='EG'}"/>
+                                            <b:ListBoxEx
+                                                IsEnabled="{Binding IsEnableChipType}"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{x:Static opt:TelebetBuyChipOptLst.OptionsSpecial}"
+                                                SelectedValue="{Binding ChipType}"
+                                                SelectedValuePath="Key" 
+                                                Visibility="{Binding ChipType, Converter={converter:ComparisonConverter CompareType=Equals ,IsInverse=False}, ConverterParameter='EG'}"/>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -85,93 +105,14 @@
                                             Content="{x:Static lang:Lang.btnApprove}"
                                             DataContext="{Binding}">
                                             <Button.Style>
-
                                                 <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="{x:Type Button}">
                                                     <Setter Property="Background" Value="#017BCD" />
                                                     <Style.Triggers>
-                                                        <!--<DataTrigger Binding="{Binding wType}" Value="ADDCAPITAL">
-                                                                        <Setter Property="IsEnabled" Value="True"/>
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding wIsExtGrp}" Value="Y">
-                                                                        <Setter Property="IsEnabled" Value="False"/>
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding wIsBPlay}" Value="Y">
-                                                                        <Setter Property="IsEnabled" Value="False"/>
-                                                                    </DataTrigger>-->
-                                                        <!--<DataTrigger Binding="{Binding wIsExtGrp}" Value="Y">
-                                                            <Setter Property="IsEnabled" Value="False" />
-                                                        </DataTrigger>-->
-                                                        <MultiDataTrigger>
-                                                            <MultiDataTrigger.Conditions>
-                                                                <Condition Binding="{Binding IsBPlay}" Value="Y" />
-                                                                <Condition Binding="{Binding RecType, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='ADDCAPITAL'}" Value="true" />
-                                                            </MultiDataTrigger.Conditions>
-                                                            <Setter Property="Button.IsEnabled" Value="False" />
-                                                        </MultiDataTrigger>
-
 
                                                         <Trigger Property="IsMouseOver" Value="True">
                                                             <Setter Property="Background" Value="Black" />
                                                             <Setter Property="Cursor" Value="Arrow" />
                                                         </Trigger>
-                                                    </Style.Triggers>
-
-                                                </Style>
-
-                                            </Button.Style>
-                                        </Button>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Button
-                                            x:Name="BPlayBtn"
-                                            Command="{Binding Path=DataContext.BPlayApproveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Content="{x:Static lang:Lang.btnBPlayApprove}"
-                                            DataContext="{Binding}">
-                                            <Button.Style>
-                                                <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="{x:Type Button}">
-                                                    <Setter Property="Background" Value="#017BCD" />
-                                                    <Style.Triggers>
-
-                                                        <!--<DataTrigger Binding="{Binding wIsExtGrp}" Value="Y">
-                                                                        <Setter Property="IsEnabled" Value="False"/>
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding wIsBPlay}" Value="N">
-                                                                        <Setter Property="IsEnabled" Value="False"/>
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding wType}" Value="ADDCAPITAL">
-                                                                        <Setter Property="IsEnabled" Value="True"/>
-                                                                    </DataTrigger>
-                                                                    <MultiDataTrigger>
-                                                                        <MultiDataTrigger.Conditions>
-                                                                            <Condition Binding="{Binding wIsExtGrp}" Value="Y" />
-                                                                            <Condition Binding="{Binding wIsBPlay}" Value="N" />
-                                                                            <Condition Binding ="{Binding wType, Converter={StaticResource ShowMatchedUnitStrConverter},ConverterParameter='ADDCAPITAL'}" Value="N" />
-                                                                        </MultiDataTrigger.Conditions>
-                                                                        <Setter Property="Button.IsEnabled" Value="False" />
-                                                                    </MultiDataTrigger>-->
-
-                                                        <!--<DataTrigger Binding="{Binding wIsExtGrp}" Value="Y">
-                                                            <Setter Property="IsEnabled" Value="False" />
-                                                        </DataTrigger>-->
-
-                                                        <MultiDataTrigger>
-                                                            <MultiDataTrigger.Conditions>
-                                                                <Condition Binding="{Binding IsBPlay}" Value="N" />
-                                                                <Condition Binding="{Binding RecType, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='ADDCAPITAL'}" Value="true" />
-                                                            </MultiDataTrigger.Conditions>
-                                                            <Setter Property="Button.IsEnabled" Value="False" />
-                                                        </MultiDataTrigger>
-                                                        <Trigger Property="IsMouseOver" Value="True">
-                                                            <Setter Property="Background" Value="Black" />
-                                                            <Setter Property="Cursor" Value="Arrow" />
-                                                        </Trigger>
-
                                                     </Style.Triggers>
                                                 </Style>
                                             </Button.Style>
@@ -179,38 +120,12 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-
-                            <!--<GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Button
-                                            Command="{Binding Path=DataContext.Call_GroupMarkerInfoCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Content="{x:Static lang:Lang.btnCapitalTranG_Cfrm}"
-                                            DataContext="{Binding}"
-                                            IsEnabled="{Binding wIsExtGrp, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>-->
-
-                            <!--<GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Button
-                                            Command="{Binding Path=DataContext.PrintTelebetTranCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Content="{x:Static lang:Lang.global_btnPrint}"
-                                            DataContext="{Binding}"
-                                            Visibility="{Binding wRequestStatus, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='I'}" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>-->
 
                             <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding RecType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_GroupBy}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wTelebetDateTime}" />
                             <GridViewColumn DisplayMemberBinding="{Binding TelbCustomerID}" Header="{x:Static lang:Lang.wTelbCustomerID}" />
-                            <!--<GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_SUNERP_Remark}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding CustCName}" Header="{x:Static lang:Lang.txtTelbCName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
 
@@ -226,7 +141,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wTelbCreditAvaliable}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding AvailCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding AvailCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding TelbNotifyAgent,Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NO_NEED'}"/>
 
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -245,7 +160,7 @@
                 </b:ListViewEx>
             </AdornerDecorator>
         </DockPanel>
-        <DockPanel Margin="0,10,0,5">
+        <DockPanel Margin="0,10,0,5" Visibility="{Binding IsShowEasyBet, Converter={StaticResource BoolToVisibilityConverter}}" x:Name="dpEasyBet" >
             <TextBlock
                 Margin="0,0,0,0"
                 DockPanel.Dock="Top"
@@ -262,6 +177,17 @@
                     ScrollViewer.VerticalScrollBarVisibility="Visible">
                     <b:ListViewEx.View>
                         <GridView>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtFollowing}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="" VerticalAlignment="Center" Margin="30,0,0,0" 
+                                                        IsChecked="{Binding IsReserved , Converter={StaticResource CheckBoxValConverter}}" 
+                                                        IsEnabled="{Binding IsReserved , Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter= 'N' }" 
+                                                        Command="{Binding Path=DataContext.ReserveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            
                             <GridViewColumn Header="">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -305,6 +231,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding RecType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_GroupBy}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wTelebetDateTime}" />
                             <GridViewColumn DisplayMemberBinding="{Binding TelbCustomerID}" Header="{x:Static lang:Lang.wTelbCustomerID}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_SUNERP_Remark}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding CustCName}" Header="{x:Static lang:Lang.txtTelbCName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
 
@@ -319,7 +246,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wTelbCreditAvaliable}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding AvailCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding AvailCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding TelbNotifyAgent,Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NO_NEED'}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

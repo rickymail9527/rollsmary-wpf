@@ -664,7 +664,7 @@ namespace CRM.Booking.ViewModel {
         private void SendSMS(GetBookingFerryLstResult result) {
             try {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_FERRYBOOKING,
+                    bPageActionType = result.wBookingStatus == "RF" ? SMSTemplateType.SMS_CRM_FERRYBOOKING_CANCEL : SMSTemplateType.SMS_CRM_FERRYBOOKING,
                     bRowID = result.wBookingRid,
                     bRefNo = "SMS_CRM_FERRYBOOKING"
                 }, true);

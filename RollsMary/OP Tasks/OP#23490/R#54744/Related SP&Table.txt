@@ -38,8 +38,6 @@ BEGIN
 <wtxtAvailCredit>: 
 <wFundInCurrCode>: <wAvailCredit>
 
-<wtxtUpdBy>: <wUpdByCName> 
-<wtxtAuthBy>: <wAuthByCName>
 <wtxtUpdDt>: <wUpdDt>
 <wtxtInquiryCall>'  -- wTemplateValue - nvarchar(4000)
 	    )
@@ -234,42 +232,6 @@ BEGIN
 	    'SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET',  -- wTemplateType - varchar(50)
 	    'zh-TW',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
-	    'wUpdByCName',  -- wTemplateName - varchar(50)
-	    NULL, -- wPreCondition - nvarchar(1000)
-	    NULL, -- wIfCondition - nvarchar(1000)
-	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
-	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
-	    N'fund.wUpdByCName', -- wL2FunctionCall - nvarchar(500)
-	    NULL, -- wL3FormatCode - nvarchar(100)
-	    NULL, -- wPostPrependText - nvarchar(50)
-	    NULL, -- wPostAppendText - nvarchar(50)
-	    NULL, -- wRemarks - nvarchar(200)
-	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
-	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
-	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
-	    ),
-	(   NULL,   -- wSMSLex2Id - int
-	    'SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    'wAuthByCName',  -- wTemplateName - varchar(50)
-	    NULL, -- wPreCondition - nvarchar(1000)
-	    NULL, -- wIfCondition - nvarchar(1000)
-	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
-	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
-	    N'fund.wAuthByCName', -- wL2FunctionCall - nvarchar(500)
-	    NULL, -- wL3FormatCode - nvarchar(100)
-	    NULL, -- wPostPrependText - nvarchar(50)
-	    NULL, -- wPostAppendText - nvarchar(50)
-	    NULL, -- wRemarks - nvarchar(200)
-	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
-	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
-	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
-	    ),
-	(   NULL,   -- wSMSLex2Id - int
-	    'SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
 	    'wUpdDt',  -- wTemplateName - varchar(50)
 	    NULL, -- wPreCondition - nvarchar(1000)
 	    NULL, -- wIfCondition - nvarchar(1000)
@@ -346,22 +308,6 @@ BEGIN
 	    N'txtAvailCredit', -- wTemplateName - nvarchar(40)
 	    N'電投可用上限 - 繁體中文', -- wTemplateDesc - nvarchar(100)
 	    N'電投可用上限'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtUpdBy', -- wTemplateName - nvarchar(40)
-	    N'跟單員工 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟單員工'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAuthBy', -- wTemplateName - nvarchar(40)
-	    N'授權主管 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'授權主管'  -- wValue - nvarchar(3000)
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET',  -- wTemplateType - varchar(50)

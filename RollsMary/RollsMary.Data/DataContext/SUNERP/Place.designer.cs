@@ -68,6 +68,13 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustWinLossTranRID);
 			return ((ISingleResult<GetPitGamingInfoTotalAmtResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTelebetCompSet_Rolling")]
+		public ISingleResult<GetTelebetCompSet_RollingResult> GetTelebetCompSet_Rolling([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pZoneCD)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pZoneCD);
+			return ((ISingleResult<GetTelebetCompSet_RollingResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetPitGamingInfoTotalAmtResult
@@ -163,6 +170,68 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 				if ((this._CheckOutAmt != value))
 				{
 					this._CheckOutAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTelebetCompSet_RollingResult
+	{
+		
+		private string _ZoneCD;
+		
+		private int _CompNo;
+		
+		private string _CageCodeIn;
+		
+		public GetTelebetCompSet_RollingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ZoneCD", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string ZoneCD
+		{
+			get
+			{
+				return this._ZoneCD;
+			}
+			set
+			{
+				if ((this._ZoneCD != value))
+				{
+					this._ZoneCD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int NOT NULL")]
+		public int CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string CageCodeIn
+		{
+			get
+			{
+				return this._CageCodeIn;
+			}
+			set
+			{
+				if ((this._CageCodeIn != value))
+				{
+					this._CageCodeIn = value;
 				}
 			}
 		}

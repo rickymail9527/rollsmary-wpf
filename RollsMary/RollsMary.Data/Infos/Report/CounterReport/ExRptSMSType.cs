@@ -24,9 +24,10 @@ namespace RollsMary.Data.Infos.Report {
             string _pTel = "";
             if (__valCollect["pTel"] is string) _pTel = __valCollect["pTel"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetRptSMSTypeResult> _RptSMSTypet = _info.GetRptSMSType(_pTel, pLineGrp);
+                List<GetRptSMSTypeResult> _RptSMSTypet = _info.GetRptSMSType(_pTel, pLineGrp, pIncludeInactiveAccount);
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptSMSType.xlsx"; // Server.MapPath("~/ExcelTemplate/RptSMSType.xlsx");
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];

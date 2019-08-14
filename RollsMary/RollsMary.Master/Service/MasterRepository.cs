@@ -168,7 +168,7 @@ namespace RollsMary.Master.Service {
 
         public async Task<SetBaseRp> SetFunction(SetFunctionRt pRt) {
             SetBaseRp _rtn = new SetBaseRp();
-            using (var _client = CreateClient()) {
+            using (MasterServiceClient _client = CreateClient()) {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.SetFunctionAsync(pRt);
@@ -418,7 +418,8 @@ namespace RollsMary.Master.Service {
                 try {
                     _rtn = await _client.SetShiftAuthAsync(pRt);
 
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -989,7 +990,8 @@ namespace RollsMary.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTeamLst_ByUsrAsync(pRt);
-                } catch (Exception ex) {
+                }
+                catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1114,6 +1116,71 @@ namespace RollsMary.Master.Service {
                 }
             }
             return _rtn;
+        }
+
+        #endregion
+
+        public async Task<GetRollingCentreSpecialSetLstRp> GetRollingCentreSpecialSetLstAsync(GetRollingCentreSpecialSetLstRt pRt) {
+            GetRollingCentreSpecialSetLstRp _rtn = new GetRollingCentreSpecialSetLstRp();
+            try {
+                using (var _client = CreateClient()) {
+                    _rtn = await _client.GetRollingCentreSpecialSetLstAsync(pRt);
+                }
+
+            }
+            catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+
+        }
+
+        public async Task<SetProcessRollingCentreSpecialSetRp> SetProcessRollingCentreSpecialSetAsync(SetProcessRollingCentreSpecialSetRt pRt) {
+            SetProcessRollingCentreSpecialSetRp _rtn = new SetProcessRollingCentreSpecialSetRp();
+            try {
+                using (var _client = CreateClient()) {
+                    _rtn = await _client.SetProcessRollingCentreSpecialSetAsync(pRt);
+                }
+            }
+            catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+        }
+        #region sunerp UsrSMSTel
+        public GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt) {
+            GetTeamTelByRidRp _rtn = new GetTeamTelByRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTeamTelByRid(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetTeamTelByRidRp> GetTeamTelByRidAsync(GetTeamTelByRidRt pRt) {
+            GetTeamTelByRidRp _rtn = new GetTeamTelByRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamTelByRidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public string SetUsrSMSTel1(SetUsrSMSTel1Rt pRt) {
+            string _msg = "";
+            using (var _client = CreateClient()) {
+                try {
+                    _msg = _client.SetUsrSMSTel1(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _msg;
         }
         #endregion
 

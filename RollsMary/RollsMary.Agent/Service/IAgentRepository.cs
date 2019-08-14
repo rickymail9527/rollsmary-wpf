@@ -34,6 +34,7 @@ namespace RollsMary.Agent.Service {
 
         Task<GetAgentRemarkHisForAgentSummay_MDDRp> GetAgentRemarkHisForAgentSummay_MDD(GetAgentRemarkHisForAgentSummay_MDDRt pRt);
         Task<GetCustWinLossTranListRp> GetCustWinLossTranList(GetCustWinLossTranListRt pRt);
+        Task<GetPokerCustWinLossTranListRp> GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt);
         Task<GetCustWinLossTranList_MDDRp> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt);
 
         Task<GetAgentCardInfoListRp> GetAgentCardInfoList(GetAgentCardInfoListRt pRt);
@@ -95,6 +96,9 @@ namespace RollsMary.Agent.Service {
         //Rove
         Task<GetRoveTranListRp> GetRoveTranList(GetRoveTranListRt pRt);
         Task<SetBaseRp> SetRoveTran(SetRoveTranRt pRt);
+
+
+
         Task<GetAgentRoveSameCodeRp> GetAgentRoveSameCode(string pAgentCodeOld);
 
         Task<GenAccessTokenRp> GenAccessToken(string pRt);
@@ -167,6 +171,7 @@ namespace RollsMary.Agent.Service {
         Task<GetAgentExpCreditRp> GetAgentExpCredit(GetAgentExpCreditRt pRt);
         GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt);
         Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt);
+
         Task<GetDLAgentExpCreditRp> GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt);
 
         Task<string> SetAgentExpCredit(SetAgentExpCreditRt pRt);
@@ -317,6 +322,9 @@ namespace RollsMary.Agent.Service {
 
         GetCustWinLossTranLogRp GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);
 
+        GetCustWinLossTranEditLogRp GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt);
+
+
         Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize);
 
         SetDocument_AgentRp SetDocumentTmp(SetDocument_AgentRt pSetDocumentRt, double imgSize);
@@ -375,13 +383,23 @@ namespace RollsMary.Agent.Service {
         Task<GetRemittanceLabelRp> GetRemittanceLabelAsync(GetByAgentCodeIn pRt);
 
         #region SUNERP
-        Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+
+        Task<GetAgentSummaryProfileNotifyByAgentCodeInRp> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt);
         #endregion
 
         Task<GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(GetAgentAppsAuthAccessRt pRt);
 
+
+
+
+
+
         Task<SetAgentAppsAuthAccessRp> SetAgentAppsAuthAccessAsync(SetAgentAppsAuthAccessRt pRt);
 
         Task<SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(SendTelbAgentWebPasswordSMSRt pRt);
+        Task<SetBaseRp> SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt);
+        Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt);
+        Task<GetAgentAccountTypeLabelRp> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt);
+        Task<SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(SendTelbAgentResetWebPasswordSMSRt pRt);
     }
 }

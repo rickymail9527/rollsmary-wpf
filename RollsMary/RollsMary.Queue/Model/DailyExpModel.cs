@@ -40,6 +40,10 @@ namespace RollsMary.Queue.Model {
 
         public decimal wMonthlyRollAmt_KRW { get; set; }
 
+        public decimal wMonthlyRollAmt_TWD { get; set; }
+
+        public decimal wMonthlyRollAmt_USD { get; set; }
+
         public string wMonthlyRollAmtStr_HKD {
             get {
                 return Func.FormatAmtWithBillionString(Func.GetValueByBase(wMonthlyRollAmt_HKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
@@ -70,6 +74,22 @@ namespace RollsMary.Queue.Model {
             }
         }
 
+        public string wMonthlyRollAmtStr_TWD
+        {
+            get
+            {
+                return Func.FormatAmtWithBillionString(Func.GetValueByBase(wMonthlyRollAmt_TWD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+            }
+        }
+
+        public string wMonthlyRollAmtStr_USD
+        {
+            get
+            {
+                return Func.FormatAmtWithBillionString(Func.GetValueByBase(wMonthlyRollAmt_USD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+            }
+        }
+
         public string wRollAmt_Str {
             get {
                 string _rtn = string.Empty;
@@ -87,7 +107,13 @@ namespace RollsMary.Queue.Model {
                     _rtn += "<wtxtAUD>: " + wMonthlyRollAmtStr_AUD + "\r\n";
 
                 if (wMonthlyRollAmt_KRW > 0)
-                    _rtn += "<wtxtKRW>: " + wMonthlyRollAmtStr_KRW + "\r\n";                
+                    _rtn += "<wtxtKRW>: " + wMonthlyRollAmtStr_KRW + "\r\n";
+
+                //if (wMonthlyRollAmt_TWD > 0)
+                //    _rtn += "<wtxtTWD>: " + wMonthlyRollAmtStr_TWD + "\r\n";
+
+                if (wMonthlyRollAmt_USD > 0)
+                    _rtn += "<wtxtUSD>: " + wMonthlyRollAmtStr_USD + "\r\n";
 
                 return _rtn;
             }

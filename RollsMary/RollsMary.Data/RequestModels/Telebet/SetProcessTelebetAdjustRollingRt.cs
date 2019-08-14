@@ -25,5 +25,8 @@ namespace RollsMary.Data.RequestModels.Telebet {
 
         [DataMember]
         public long pAdmissionID { get; set; }
+
+        [DataMember]
+        public string pChipCode { get; set; }
     }
 }

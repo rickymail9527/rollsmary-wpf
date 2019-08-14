@@ -7,6 +7,8 @@ import { JSEncrypt } from "jsencrypt";
 import SfPageLock from "../../components/PageLock";
 import { pageLock, showAlert, hideAlert } from "../../actions/AlertServices";
 import strings from "../../constants/lang";
+import convertSCToken from "../../utils/convertSCToken";
+
 
 class AuthRoutesContainers extends Component {
   componentDidMount() {
@@ -14,8 +16,11 @@ class AuthRoutesContainers extends Component {
 
     const decrypt = new JSEncrypt();
     decrypt.setPrivateKey(getPrivateKey("SCSERVICE"));
-    var uncrypted = decrypt.decrypt(params.sctoken);
-    if (uncrypted) {
+    var uncrypted_s = decrypt.decrypt(params.sctoken);   
+    console.log(uncrypted_s);
+    if (uncrypted_s) {
+      console.log(convertSCToken(uncrypted_s))
+      var uncrypted = convertSCToken(uncrypted_s)
       this.setState({ sctoken: JSON.parse(uncrypted) });
 
       // console.log(JSON.parse(uncrypted));
@@ -23,6 +28,8 @@ class AuthRoutesContainers extends Component {
 
       switch (JSON.parse(uncrypted).sys_function) {
         case "IVR_PARTIAL":
+          this.props.history.push("/AUTH_FIVR_OTP" + this.props.location.search);
+          break
         case "SETAUTH":
         case "SETTRANSFERCENTRE":
         case "SET_AUTH_ACCESS":
@@ -31,12 +38,26 @@ class AuthRoutesContainers extends Component {
           break;
         case "QR_EXPENSE":
         case "SETCREDIT":
-        case "SET_NOTIFY_DATE":
-        case "SET_DNAGENT_PROFILE":
-        case "SET_OVERDUE_APPROVAL":
-        case "SET_DNAGENT_DEFAULT_SET":
-        case "SET_AGENT_CALL_PERIOD":
-        case "SET_AGENT_CUST_CREDIT":
+        // case "SET_NOTIFY_DATE":
+        // case "SET_DNAGENT_PROFILE":
+        // case "SET_OVERDUE_APPROVAL":
+        // case "SET_DNAGENT_DEFAULT_SET":
+        // case "SET_AGENT_CALL_PERIOD":
+        // case "SET_AGENT_CUST_CREDIT":
+        case "SET_AG_OVERDUE_MARKER_SET":
+        case "SET_AG_CONDITION_SET":
+        case "SET_AG_COMMSET":
+        case "SET_AG_COMMSET_LOCATION":
+        case "SET_AG_COMMSET_COMP":
+        case "SET_AG_COMMSET_CURRCODE":
+        case "SET_AG_BPLAYRATIO":
+        case "SET_AG_BPLAYRATIO_COMP":
+        case "SET_AG_SELF_CONDITIONSET":
+        case "SET_AG_DOWN_CONDITIONSET":
+        case "SET_AG_HOLD_CHIP_TRAN":
+        case "SET_AG_CANCEL_HOLD_CHIP_TRAN":
+        case "SET_AG_CREDIT_SET" :
+        case "SET_AG_ENABLE_APPS_SETTING" :
           this.props.history.push(
             "/AUTH_IVR_CAPTCHA" + this.props.location.search
           );
@@ -48,7 +69,7 @@ class AuthRoutesContainers extends Component {
           break;
         case "IVR_CHANGE":
           this.props.history.push(
-            "/AUTH_CHANGE_IVR_OTP" + this.props.location.search
+            "/AUTH_CHANGE_FIVR_OTP" + this.props.location.search
           );
           break;
         case "SYNC_EXPENSE_V2":

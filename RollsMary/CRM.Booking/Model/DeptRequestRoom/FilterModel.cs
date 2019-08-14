@@ -31,6 +31,12 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isManual, value); }
         }
 
+        private bool __isEnabled = true;
+        public bool IsEnabled {
+            get { return __isEnabled; }
+            set { this.SetValue(ref __isEnabled, value); }
+        }
+
         // Filter名稱
         private string __title;
         public string Title {
@@ -69,13 +75,28 @@ namespace CRM.Booking.Model {
         private DateTime? __startDate;
         public DateTime? StartDate {
             get { return __startDate; }
-            set { this.SetValue(ref __startDate, value); }
+            set {
+                value = value ?? DateTime.Today;
+                this.SetValue(ref __startDate, value);
+                if (value.HasValue && this.EndDate.HasValue) {
+                    if (this.EndDate.Value < value.Value) {
+                        this.EndDate = value.Value;
+                    }
+                }
+            }
         }
 
         private DateTime? __endDate;
         public DateTime? EndDate {
             get { return __endDate; }
-            set { this.SetValue(ref __endDate, value); }
+            set {
+                this.SetValue(ref __endDate, value);
+                if (value.HasValue) {
+                    if (this.StartDate.GetValueOrDefault() > value.Value) {
+                        this.StartDate = value.Value;
+                    }
+                }
+            }
         }
         #endregion
 
@@ -92,6 +113,14 @@ namespace CRM.Booking.Model {
         public ObservableCollection<Option> ItemLst {
             get { return __itemLst; }
             set { this.SetValue(ref __itemLst, value); }
+        }
+        #endregion
+
+        #region MultiComboBox
+        private ObservableCollection<Option> __selectedItems = new ObservableCollection<Option>();
+        public ObservableCollection<Option> SelectedItems {
+            get { return __selectedItems; }
+            set { this.SetValue(ref __selectedItems, value); }
         }
         #endregion
 
@@ -126,6 +155,7 @@ namespace CRM.Booking.Model {
                             _result = this.StartDate == null && this.EndDate == null ? null : string.Format(this.StringFormat, this.StartDate?.ToString(dateFormat), this.EndDate?.ToString(dateFormat));
                         break;
                     case FilterType.AutoCompleteTextBox:
+                    case FilterType.StaffAutoCompleteTextBox:
                         _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
                         break;
                     default:
@@ -179,8 +209,10 @@ namespace CRM.Booking.Model {
     public enum FilterType : byte {
         TextBox,
         ComboBox,
+        MultiComboBox,
         Date,
-        AutoCompleteTextBox
+        AutoCompleteTextBox,
+        StaffAutoCompleteTextBox
     }
 
     public enum DateType : byte {

@@ -1,13 +1,11 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Drawing;
 using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Models;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -31,13 +29,15 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pRefNo"] is string) pRefNo = __valCollect["pRefNo"].ToString();
             if (__valCollect["pSettleDate"] is string) DateTime.TryParse(__valCollect["pSettleDate"].ToString(), out pSettleDate);
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+
             // if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
 
             string _Path = __currDirectory + "ExcelTemplate\\RptExtraCommissionByIOU.xlsx";
             string _locationGrp = pLocationGrp;
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetExtraCommissionByIOUReportResult> Lst = _info.GetExtraCommissionByIOUReport(pLocationGrp, pCompNo, pAgentCodeIn, pYearMth, pRefNo, pSettleDate, pLineGrp);
+                List<GetExtraCommissionByIOUReportResult> Lst = _info.GetExtraCommissionByIOUReport(pLocationGrp, pCompNo, pAgentCodeIn, pYearMth, pRefNo, pSettleDate, pLineGrp, pIncludeInactiveAccount);
 
 
                 __excel = ExcelFile.Load(_Path);

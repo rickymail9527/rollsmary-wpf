@@ -27,8 +27,8 @@ namespace CRM.Other.ViewModel {
                 SimpleIoc.Default.Register<PointsTradingDtlViewModel>();
                 SimpleIoc.Default.Register<PointsTradingRemarksDtlViewModel>();
                 SimpleIoc.Default.Register<PointsTradingHistoryDtlViewModel>();
-            }
-            else {
+                SimpleIoc.Default.Register<ComplaintDtlViewModel>();
+            } else {
                 SimpleIoc.Default.Register<IOtherRepository, OtherRepository>();
                 SimpleIoc.Default.Register<ComplaintLstViewModel>();
                 SimpleIoc.Default.Register<ComplaintDtlViewModel>();
@@ -39,6 +39,7 @@ namespace CRM.Other.ViewModel {
                 SimpleIoc.Default.Register<PointsTradingDtlViewModel>();
                 SimpleIoc.Default.Register<PointsTradingRemarksDtlViewModel>();
                 SimpleIoc.Default.Register<PointsTradingHistoryDtlViewModel>();
+                SimpleIoc.Default.Register<ComplaintRequestSummaryViewModel>();
             }
 
         }
@@ -107,6 +108,12 @@ namespace CRM.Other.ViewModel {
 
         #endregion
 
+        internal static ComplaintRequestSummaryViewModel ComplaintRequestSummary(string pKey) {
+            string _key = Func.Get_RealKey<ComplaintRequestSummaryViewModel>(pKey);
+            ComplaintRequestSummaryViewModel _vm = ServiceLocator.Current.GetInstance<ComplaintRequestSummaryViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -122,6 +129,7 @@ namespace CRM.Other.ViewModel {
             SimpleIoc.Default.Unregister<PointsTradingDtlViewModel>();
             SimpleIoc.Default.Unregister<PointsTradingRemarksDtlViewModel>();
             SimpleIoc.Default.Unregister<PointsTradingHistoryDtlViewModel>();
+            SimpleIoc.Default.Unregister<ComplaintRequestSummaryViewModel>();
         }
     }
 }

@@ -26,27 +26,29 @@ BEGIN
 	INTO #DataSet_SetHotelCheckIn
 	FROM OPENXML (@sDocHandle, 'DataSet/GetHotelDailyCheckInRecordByRoombookingIdResult', 1)
 	WITH (
-					RowID BIGINT,
-					wBookingDate DATE,
-					wRoomBookingRid BIGINT,
-					wHotelBookingRid BIGINT,
-					wHotelRid BIGINT,
-					wRoomRid BIGINT,
-					wRoomNo NVARCHAR(20),
-					wAllotmentGroupRid BIGINT,
-					wCurrCode CHAR(3),
-					wPrice NUMERIC(18,4),
-					wIncludeBreakfast CHAR(1),
-					wExtraRoom CHAR(1),
-					wCost NUMERIC(18,4),
-					wExtent CHAR(1),
-					wCrtDt DATETIME2(7),
-					wUpdBy BIGINT,
-					wAgencyRoom CHAR(1),
-					wDismiss CHAR(1),
-					wStatus CHAR(1),
-					wBookingStatus VARCHAR(5)
-				);
+		RowID BIGINT,
+		wBookingDate DATE,
+		wRoomBookingRid BIGINT,
+		wHotelBookingRid BIGINT,
+		wHotelRid BIGINT,
+		wRoomRid BIGINT,
+		wRoomNo NVARCHAR(20),
+		wAllotmentGroupRid BIGINT,
+		wCurrCode CHAR(3),
+		wPrice NUMERIC(18,4),
+		wCost NUMERIC(18,4),
+		wBreakfastPrice NUMERIC(18, 4),
+		wExtraBedPrice NUMERIC(18, 4),
+		wIncludeBreakfast CHAR(1),
+		wExtraRoom CHAR(1),
+		wExtent CHAR(1),
+		wCrtDt DATETIME2(7),
+		wUpdBy BIGINT,
+		wAgencyRoom CHAR(1),
+		wDismiss CHAR(1),
+		wStatus CHAR(1),
+		wBookingStatus VARCHAR(5)
+	);
 
 	SELECT TOP 1 @updatedBy=wUpdBy FROM #DataSet_SetHotelCheckIn;
 	IF(@updatedBy IS NULL OR @updatedBy <= 0)
@@ -118,6 +120,8 @@ BEGIN
 				   ,[wCurrCode]
 				   ,[wPrice]
 				   ,[wCost]
+				   ,[wBreakfastPrice]
+				   ,[wExtraBedPrice]
 				   ,[wIncludeBreakfast]
 				   ,[wExtraRoom]
 				   ,[wDismiss]
@@ -138,6 +142,8 @@ BEGIN
 				   ,@sCurrCode
 				   ,wPrice
 				   ,wCost
+				   ,wBreakfastPrice
+				   ,wExtraBedPrice
 				   ,wIncludeBreakfast
 				   ,wExtraRoom
 				   ,wDismiss

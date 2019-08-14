@@ -271,13 +271,6 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 			return ((ISingleResult<GetBPlayCommResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayTranDtl")]
-		public ISingleResult<GetBPlayTranDtlResult> GetBPlayTranDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pBPlayTranRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pSettleDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pStatusBPlay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pGameSite, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pRollTranYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pAgentCodeIn, pBPlayTranRefNo, pStartDate, pEndDate, pSettleDate, pStatusBPlay, pGameSite, pRollTranYearMth, pLineGrp, pCageCodeIn, pPageSize, pPageNum);
-			return ((ISingleResult<GetBPlayTranDtlResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayTranCommRateHistory")]
 		public ISingleResult<GetBPlayTranCommRateHistoryResult> GetBPlayTranCommRateHistory([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
@@ -290,6 +283,20 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pPageNum, pPageSize);
 			return ((ISingleResult<GetBPlayTranCommRateHistoryLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayTranDtl")]
+		public ISingleResult<GetBPlayTranDtlResult> GetBPlayTranDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pBPlayTranRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pSettleDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pStatusBPlay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pGameSite, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pRollTranYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pAgentCodeIn, pBPlayTranRefNo, pStartDate, pEndDate, pSettleDate, pStatusBPlay, pGameSite, pRollTranYearMth, pLineGrp, pCageCodeIn, pPageSize, pPageNum);
+			return ((ISingleResult<GetBPlayTranDtlResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSysTable")]
+		public ISingleResult<GetSysTableResult> GetSysTable()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetSysTableResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -7181,6 +7188,436 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 		}
 	}
 	
+	public partial class GetBPlayTranCommRateHistoryResult
+	{
+		
+		private long _RowID;
+		
+		private string _wRefNo;
+		
+		private decimal _wCommRateFrom;
+		
+		private decimal _wCommRateTo;
+		
+		private decimal _wDrinkRateFrom;
+		
+		private decimal _wDrinkRateTo;
+		
+		private decimal _wRewardCommRateFrom;
+		
+		private decimal _wRewardCommRateTo;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _RecordState;
+		
+		public GetBPlayTranCommRateHistoryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRateFrom", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCommRateFrom
+		{
+			get
+			{
+				return this._wCommRateFrom;
+			}
+			set
+			{
+				if ((this._wCommRateFrom != value))
+				{
+					this._wCommRateFrom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRateTo", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCommRateTo
+		{
+			get
+			{
+				return this._wCommRateTo;
+			}
+			set
+			{
+				if ((this._wCommRateTo != value))
+				{
+					this._wCommRateTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkRateFrom", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wDrinkRateFrom
+		{
+			get
+			{
+				return this._wDrinkRateFrom;
+			}
+			set
+			{
+				if ((this._wDrinkRateFrom != value))
+				{
+					this._wDrinkRateFrom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkRateTo", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wDrinkRateTo
+		{
+			get
+			{
+				return this._wDrinkRateTo;
+			}
+			set
+			{
+				if ((this._wDrinkRateTo != value))
+				{
+					this._wDrinkRateTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRewardCommRateFrom", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRewardCommRateFrom
+		{
+			get
+			{
+				return this._wRewardCommRateFrom;
+			}
+			set
+			{
+				if ((this._wRewardCommRateFrom != value))
+				{
+					this._wRewardCommRateFrom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRewardCommRateTo", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRewardCommRateTo
+		{
+			get
+			{
+				return this._wRewardCommRateTo;
+			}
+			set
+			{
+				if ((this._wRewardCommRateTo != value))
+				{
+					this._wRewardCommRateTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string RecordState
+		{
+			get
+			{
+				return this._RecordState;
+			}
+			set
+			{
+				if ((this._RecordState != value))
+				{
+					this._RecordState = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetBPlayTranCommRateHistoryLstResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _wRefNo;
+		
+		private System.Nullable<decimal> _wCommRateFrom;
+		
+		private System.Nullable<decimal> _wCommRateTo;
+		
+		private System.Nullable<decimal> _wDrinkRateFrom;
+		
+		private System.Nullable<decimal> _wDrinkRateTo;
+		
+		private System.Nullable<decimal> _wRewardCommRateFrom;
+		
+		private System.Nullable<decimal> _wRewardCommRateTo;
+		
+		private System.Nullable<long> _wUpdBy;
+		
+		private System.Nullable<System.DateTime> _wUpdDt;
+		
+		private string _RecordState;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		public GetBPlayTranCommRateHistoryLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRateFrom", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCommRateFrom
+		{
+			get
+			{
+				return this._wCommRateFrom;
+			}
+			set
+			{
+				if ((this._wCommRateFrom != value))
+				{
+					this._wCommRateFrom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRateTo", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCommRateTo
+		{
+			get
+			{
+				return this._wCommRateTo;
+			}
+			set
+			{
+				if ((this._wCommRateTo != value))
+				{
+					this._wCommRateTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkRateFrom", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDrinkRateFrom
+		{
+			get
+			{
+				return this._wDrinkRateFrom;
+			}
+			set
+			{
+				if ((this._wDrinkRateFrom != value))
+				{
+					this._wDrinkRateFrom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkRateTo", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDrinkRateTo
+		{
+			get
+			{
+				return this._wDrinkRateTo;
+			}
+			set
+			{
+				if ((this._wDrinkRateTo != value))
+				{
+					this._wDrinkRateTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRewardCommRateFrom", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRewardCommRateFrom
+		{
+			get
+			{
+				return this._wRewardCommRateFrom;
+			}
+			set
+			{
+				if ((this._wRewardCommRateFrom != value))
+				{
+					this._wRewardCommRateFrom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRewardCommRateTo", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRewardCommRateTo
+		{
+			get
+			{
+				return this._wRewardCommRateTo;
+			}
+			set
+			{
+				if ((this._wRewardCommRateTo != value))
+				{
+					this._wRewardCommRateTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
+		public System.Nullable<long> wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1)")]
+		public string RecordState
+		{
+			get
+			{
+				return this._RecordState;
+			}
+			set
+			{
+				if ((this._RecordState != value))
+				{
+					this._RecordState = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetBPlayTranDtlResult
 	{
 		
@@ -7441,6 +7878,8 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 		private System.Nullable<int> _wCnt;
 		
 		private decimal _wRewardCommRate;
+		
+		private string _wIsTelebetTranV3;
 		
 		public GetBPlayTranDtlResult()
 		{
@@ -9509,433 +9948,135 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 				}
 			}
 		}
-	}
-	
-	public partial class GetBPlayTranCommRateHistoryResult
-	{
 		
-		private long _RowID;
-		
-		private string _wRefNo;
-		
-		private decimal _wCommRateFrom;
-		
-		private decimal _wCommRateTo;
-		
-		private decimal _wDrinkRateFrom;
-		
-		private decimal _wDrinkRateTo;
-		
-		private decimal _wRewardCommRateFrom;
-		
-		private decimal _wRewardCommRateTo;
-		
-		private long _wUpdBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private string _RecordState;
-		
-		public GetBPlayTranCommRateHistoryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTelebetTranV3", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsTelebetTranV3
 		{
 			get
 			{
-				return this._RowID;
+				return this._wIsTelebetTranV3;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._wIsTelebetTranV3 != value))
 				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wRefNo
-		{
-			get
-			{
-				return this._wRefNo;
-			}
-			set
-			{
-				if ((this._wRefNo != value))
-				{
-					this._wRefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRateFrom", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wCommRateFrom
-		{
-			get
-			{
-				return this._wCommRateFrom;
-			}
-			set
-			{
-				if ((this._wCommRateFrom != value))
-				{
-					this._wCommRateFrom = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRateTo", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wCommRateTo
-		{
-			get
-			{
-				return this._wCommRateTo;
-			}
-			set
-			{
-				if ((this._wCommRateTo != value))
-				{
-					this._wCommRateTo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkRateFrom", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wDrinkRateFrom
-		{
-			get
-			{
-				return this._wDrinkRateFrom;
-			}
-			set
-			{
-				if ((this._wDrinkRateFrom != value))
-				{
-					this._wDrinkRateFrom = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkRateTo", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wDrinkRateTo
-		{
-			get
-			{
-				return this._wDrinkRateTo;
-			}
-			set
-			{
-				if ((this._wDrinkRateTo != value))
-				{
-					this._wDrinkRateTo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRewardCommRateFrom", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wRewardCommRateFrom
-		{
-			get
-			{
-				return this._wRewardCommRateFrom;
-			}
-			set
-			{
-				if ((this._wRewardCommRateFrom != value))
-				{
-					this._wRewardCommRateFrom = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRewardCommRateTo", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wRewardCommRateTo
-		{
-			get
-			{
-				return this._wRewardCommRateTo;
-			}
-			set
-			{
-				if ((this._wRewardCommRateTo != value))
-				{
-					this._wRewardCommRateTo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string RecordState
-		{
-			get
-			{
-				return this._RecordState;
-			}
-			set
-			{
-				if ((this._RecordState != value))
-				{
-					this._RecordState = value;
+					this._wIsTelebetTranV3 = value;
 				}
 			}
 		}
 	}
 	
-	public partial class GetBPlayTranCommRateHistoryLstResult
+	public partial class GetSysTableResult
 	{
 		
-		private System.Nullable<long> _RowID;
+		private string _wItemCode;
 		
-		private string _wRefNo;
+		private string _wDesc;
 		
-		private System.Nullable<decimal> _wCommRateFrom;
+		private string _wValue;
 		
-		private System.Nullable<decimal> _wCommRateTo;
+		private string _wType;
 		
-		private System.Nullable<decimal> _wDrinkRateFrom;
+		private System.Nullable<int> _wCompNo;
 		
-		private System.Nullable<decimal> _wDrinkRateTo;
+		private string _wLocationGrp;
 		
-		private System.Nullable<decimal> _wRewardCommRateFrom;
-		
-		private System.Nullable<decimal> _wRewardCommRateTo;
-		
-		private System.Nullable<long> _wUpdBy;
-		
-		private System.Nullable<System.DateTime> _wUpdDt;
-		
-		private string _RecordState;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetBPlayTranCommRateHistoryLstResult()
+		public GetSysTableResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wItemCode", DbType="VarChar(50)")]
+		public string wItemCode
 		{
 			get
 			{
-				return this._RowID;
+				return this._wItemCode;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._wItemCode != value))
 				{
-					this._RowID = value;
+					this._wItemCode = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
-		public string wRefNo
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDesc", DbType="NVarChar(100)")]
+		public string wDesc
 		{
 			get
 			{
-				return this._wRefNo;
+				return this._wDesc;
 			}
 			set
 			{
-				if ((this._wRefNo != value))
+				if ((this._wDesc != value))
 				{
-					this._wRefNo = value;
+					this._wDesc = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRateFrom", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCommRateFrom
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(3000)")]
+		public string wValue
 		{
 			get
 			{
-				return this._wCommRateFrom;
+				return this._wValue;
 			}
 			set
 			{
-				if ((this._wCommRateFrom != value))
+				if ((this._wValue != value))
 				{
-					this._wCommRateFrom = value;
+					this._wValue = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRateTo", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCommRateTo
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10)")]
+		public string wType
 		{
 			get
 			{
-				return this._wCommRateTo;
+				return this._wType;
 			}
 			set
 			{
-				if ((this._wCommRateTo != value))
+				if ((this._wType != value))
 				{
-					this._wCommRateTo = value;
+					this._wType = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkRateFrom", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wDrinkRateFrom
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
 		{
 			get
 			{
-				return this._wDrinkRateFrom;
+				return this._wCompNo;
 			}
 			set
 			{
-				if ((this._wDrinkRateFrom != value))
+				if ((this._wCompNo != value))
 				{
-					this._wDrinkRateFrom = value;
+					this._wCompNo = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkRateTo", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wDrinkRateTo
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrp", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wLocationGrp
 		{
 			get
 			{
-				return this._wDrinkRateTo;
+				return this._wLocationGrp;
 			}
 			set
 			{
-				if ((this._wDrinkRateTo != value))
+				if ((this._wLocationGrp != value))
 				{
-					this._wDrinkRateTo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRewardCommRateFrom", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRewardCommRateFrom
-		{
-			get
-			{
-				return this._wRewardCommRateFrom;
-			}
-			set
-			{
-				if ((this._wRewardCommRateFrom != value))
-				{
-					this._wRewardCommRateFrom = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRewardCommRateTo", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRewardCommRateTo
-		{
-			get
-			{
-				return this._wRewardCommRateTo;
-			}
-			set
-			{
-				if ((this._wRewardCommRateTo != value))
-				{
-					this._wRewardCommRateTo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
-		public System.Nullable<long> wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1)")]
-		public string RecordState
-		{
-			get
-			{
-				return this._RecordState;
-			}
-			set
-			{
-				if ((this._RecordState != value))
-				{
-					this._RecordState = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
+					this._wLocationGrp = value;
 				}
 			}
 		}

@@ -43,6 +43,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string agent_en_name { get; set; }
         public string sex { get; set; }
         public string account_type_name { get; set; }
+        public string account_subtype_name { get; set; }
+        public char highly_valued { get; set; }
+        public string card_no { get; set; }
         public string nationality { get; set; }
         public DateTime? birth_date { get; set; }
         public string id_card_no { get; set; }
@@ -55,6 +58,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string location { get; set; }
         public int company_no { get; set; }
         public string company_name { get; set; }
+        public string agent_tiers { get; set; }
+        public char is_activate_poker { get; set; }
     }
 
 
@@ -1200,6 +1205,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string account_type_code_TT { get; set; }
         public string account_type_code { get; set; }
         public string account_type { get; set; }
+
+        public string agent_tiers { get; set; }
         public string id_no { get; set; }
         public DateTime? create_date { get; set; }
         public string phone_no { get; set; }

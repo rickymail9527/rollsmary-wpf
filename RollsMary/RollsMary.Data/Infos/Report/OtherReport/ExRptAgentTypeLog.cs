@@ -24,13 +24,14 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pAgentID"] is string) pAgentID = __valCollect["pAgentID"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             if (pFDate == null)
                 pFDate = pTDate.Value.AddMonths(-1).AddDays(-1).AddSeconds(1);
 
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetRptAgentTypeLogResult> _agentLevelInfoLst = _info.GetRptAgentTypeLog(pAgentCodeIn, pFDate, pTDate);
+                List<GetRptAgentTypeLogResult> _agentLevelInfoLst = _info.GetRptAgentTypeLog(pAgentCodeIn, pFDate, pTDate, pIncludeInactiveAccount);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptAgentTypeLog.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptAgentTypeLog.xlsx");
                 __excel = ExcelFile.Load(_templatePath);

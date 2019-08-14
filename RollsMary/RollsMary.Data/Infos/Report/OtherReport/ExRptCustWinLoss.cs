@@ -29,6 +29,7 @@ namespace RollsMary.Data.Infos.Report {
             string pLocationName = "";
             string pAgentData_AgentCode = "";
             string pIsSummary = "";
+            string pChipType = "";
 
             if (__valCollect["pCompanies"] is string) int.TryParse(__valCollect["pCompanies"].ToString(), out pCompNo);
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
@@ -46,6 +47,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pIsSummary"] is string) pIsSummary = __valCollect["pIsSummary"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = "";
             if (pIsSummary == "Y")
@@ -86,6 +88,7 @@ namespace RollsMary.Data.Infos.Report {
                 AddLangDict("txtSum", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSum", Lang.txtSum, _langType));
                 AddLangDict("txtAmt", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAmt", Lang.wAmount, _langType));                                  //金額
                 AddLangDict("txtTo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtTo", Lang.txtTo));
+                AddLangDict("txtChipType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtChipType", Lang.txtChipType));                                     //數類
 
                 //string _companiesStr = _info.GetRptFnCompaniesStr(pLocation, pLocationGrp, pCompNo);
                 string _companiesStr = _info.GetRptFnCagesStr(pLocation, pLocationGrp, pCageCodeIn);
@@ -114,7 +117,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 string _mainCompanyStr = _info.GetRptFnCompaniesStrByCompNoByLang(String.Empty, String.Empty, __compMainNo, pLangCode);
 
-                List<GetRptCustWinLossResult> _lstMain = _info.GetWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentData_AgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp);
+                List<GetRptCustWinLossResult> _lstMain = _info.GetWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentData_AgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount);
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptCustWinLossResult _rec in _lstMain) {
                         if (_rec.rStartTime != null) {
@@ -167,6 +170,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["L" + _headerRowStr].Value = langDict["txtStatus"];
                     _ws.Cells["M" + _headerRowStr].Value = langDict["txtType"];
                     _ws.Cells["N" + _headerRowStr].Value = langDict["txtPlayType"];
+                    _ws.Cells["O" + _headerRowStr].Value = langDict["txtChipType"];
 
                     //上下數報表
                     _ws.Cells["A1"].Value = lookUplangDict["COMPANY_GRPNAME"] + langDict["txtTitle"];
@@ -189,6 +193,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["G4"].Value = langDict["txtPrintLocation"] + ":";
                     //_ws.Cells["H4"].Value = lookUplangDict["TT_COMPANY_" + __compMainNo.ToString()]; // __compMainName;
                     _ws.Cells["H4"].Value = _mainCompanyStr;
+                    _ws.Cells["G2"].Value = langDict["txtChipType"] + ":";
+                    _ws.Cells["H2"].Value = string.IsNullOrWhiteSpace(pChipType) ? langDict["txtAll"] : pChipType + "數";
                 } else if (pIsSummary == "Y") {
 
                     int _startRow = 6;
@@ -236,6 +242,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["Q" + _headerRowStr].Value = langDict["txtStatus"];
                     _ws.Cells["R" + _headerRowStr].Value = langDict["txtType"];
                     _ws.Cells["S" + _headerRowStr].Value = langDict["txtPlayType"];
+                    _ws.Cells["T" + _headerRowStr].Value = langDict["txtChipType"];
 
                     _ws.Cells["A1"].Value = lookUplangDict["TT_LINEGRP" + __compLineGrp.ToString()] + langDict["txtTitle"] + "(" + Lang.txtSummaryLst + ")";
                     _ws.Cells["A2"].Value = langDict["txtLocation"] + ":";
@@ -250,6 +257,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["J4"].Value = langDict["txtPrintDate"] + ": " + __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                     //_ws.Cells["H4"].Value = langDict["txtPrintLocation"] + ":" + __compMainName;
                     _ws.Cells["H4"].Value = _mainCompanyStr;
+                    _ws.Cells["G2"].Value = langDict["txtChipType"] + ":";
+                    _ws.Cells["H2"].Value = string.IsNullOrWhiteSpace(pChipType) ? langDict["txtAll"] : pChipType + "數";
 
                 }
 
@@ -318,11 +327,12 @@ namespace RollsMary.Data.Infos.Report {
 
                         //loop for add sheets
                         foreach (var _Curr in _Currlst) {
+                            string _currCode = string.IsNullOrEmpty(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                             _ws = __excel.Worksheets[0];
                             if (_CurWorksheets > 0) {
-                                _ws = __excel.Worksheets.AddCopy(_Curr.Key.wCurrCode ?? "NIL", _ws);
+                                _ws = __excel.Worksheets.AddCopy(_currCode, _ws);
                             } else {
-                                _ws.Name = _Curr.Key.wCurrCode;
+                                _ws.Name = _currCode;
                             }
                             _ws.Cells["E2"].Value = _Curr.Key.wCurrCode;//__wcf.GetCurrCode(pLocation);
                             _CurWorksheets++;
@@ -370,6 +380,7 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["L" + _rowNumStr].Value = item.rStatus;
                                     _ws.Cells["M" + _rowNumStr].Value = item.wAgentType;
                                     _ws.Cells["N" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPlayType) ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType) == null ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType).Title;
+                                    _ws.Cells["O" + _rowNumStr].Value = item.wShowType;
 
                                     _rowNum++;
                                     _rowNumStr = _rowNum.ToString();
@@ -482,6 +493,7 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["Q" + _rowNumStr].Value = item.rStatus;
                                 _ws.Cells["R" + _rowNumStr].Value = item.wAgentType;
                                 _ws.Cells["S" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPlayType) ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType) == null ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType).Title;
+                                _ws.Cells["T" + _rowNumStr].Value = item.wShowType;
 
                                 _rowNum++;
                                 _rowNumStr = _rowNum.ToString();

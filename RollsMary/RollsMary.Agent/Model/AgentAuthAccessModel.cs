@@ -216,6 +216,15 @@ namespace RollsMary.Agent.Model {
             }
         }
 
+        private bool _wAu_Check_Point;
+        public bool wAu_Check_Point {
+            get { return _wAu_Check_Point; }
+            set {
+                _wAu_Check_Point = value;
+                OnPropertyChanged("wAu_Check_Point");
+            }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void OnPropertyChanged(string propertyName) {

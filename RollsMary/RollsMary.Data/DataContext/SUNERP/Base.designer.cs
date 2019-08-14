@@ -31,12 +31,6 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
-	
-		public BaseDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
 		
 		public BaseDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -69,13 +63,6 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			return ((ISingleResult<GetDocumentByCategoryDocTypeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTelebetTranDtlByRowID")]
-		public ISingleResult<GetTelebetTranDtlByRowIDResult> GetTelebetTranDtlByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowId)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowId);
-			return ((ISingleResult<GetTelebetTranDtlByRowIDResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessTelebetTranDtlFundInRef")]
 		public ISingleResult<SetProcessTelebetTranDtlFundInRefResult> SetProcessTelebetTranDtlFundInRef([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -85,11 +72,88 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			return ((ISingleResult<SetProcessTelebetTranDtlFundInRefResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentProfileOthers_ByAgentCodeIn")]
-		public ISingleResult<GetAgentProfileOthers_ByAgentCodeInResult> GetAgentProfileOthers_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTelebetTranDtlByRowID")]
+		public ISingleResult<GetTelebetTranDtlByRowIDResult> GetTelebetTranDtlByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowId)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetAgentProfileOthers_ByAgentCodeInResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowId);
+			return ((ISingleResult<GetTelebetTranDtlByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFundInBPlayInfo")]
+		public ISingleResult<GetFundInBPlayInfoResult> GetFundInBPlayInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetTranDtlRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRID);
+			return ((ISingleResult<GetFundInBPlayInfoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessTeleBetApprovalFundInComplete_Begin")]
+		public int SetProcessTeleBetApprovalFundInComplete_Begin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTelebetTranDtlFundInRefXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pChipTranMappingXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsFundInComplete, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRID, pTelebetTranDtlFundInRefXML, pChipTranMappingXML, pIsFundInComplete, pUpdBy, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
+			pErrMsg = ((string)(result.GetParameterValue(9)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTelebetApprovalFundInCompleteByRowID")]
+		public ISingleResult<GetTelebetApprovalFundInCompleteByRowIDResult> GetTelebetApprovalFundInCompleteByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetTranDtlRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRowID);
+			return ((ISingleResult<GetTelebetApprovalFundInCompleteByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessTeleBetApprovalFundInComplete_End")]
+		public int SetProcessTeleBetApprovalFundInComplete_End([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pResponseStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRID, pResponseStatus, pUpdBy, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessEasyBetApprovalFundInComplete_End")]
+		public int SetProcessEasyBetApprovalFundInComplete_End([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pResponseStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRID, pResponseStatus, pUpdBy, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessTelebetWalletTranComplete")]
+		public int SetProcessTelebetWalletTranComplete([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetWalletTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUUIDChipB, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUUIDMarker, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetWalletTranRID, pUUIDChipB, pUUIDMarker, pUpdBy, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(7)));
+			pErrMsg = ((string)(result.GetParameterValue(8)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessEasyBetApprovalFundInComplete_Begin")]
+		public int SetProcessEasyBetApprovalFundInComplete_Begin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUUIDChipB, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUUIDMarker, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTelebetWalletTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsFundInComplete, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRID, pUUIDChipB, pUUIDMarker, pTelebetWalletTranRID, pIsFundInComplete, pUpdBy, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
+			pErrMsg = ((string)(result.GetParameterValue(10)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPokerTranCentreResponse")]
+		public ISingleResult<SetPokerTranCentreResponseResult> SetPokerTranCentreResponse([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pAgentCodeIn, pUUID, pRecType, pUpdBy, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
+			pErrMsg = ((string)(result.GetParameterValue(9)));
+			return ((ISingleResult<SetPokerTranCentreResponseResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessAgentProfileHoldChipTranStatus")]
+		public ISingleResult<SetProcessAgentProfileHoldChipTranStatusResult> SetProcessAgentProfileHoldChipTranStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SetProcessAgentProfileHoldChipTranStatusResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -443,6 +507,32 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		}
 	}
 	
+	public partial class SetProcessTelebetTranDtlFundInRefResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessTelebetTranDtlFundInRefResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetTelebetTranDtlByRowIDResult
 	{
 		
@@ -478,6 +568,18 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		
 		private decimal _AmountMI;
 		
+		private decimal _TotAmount;
+		
+		private decimal _TotAmountC;
+		
+		private decimal _TotAmountS;
+		
+		private decimal _TotAmountI;
+		
+		private decimal _TotAmountCI;
+		
+		private decimal _TotAmountMI;
+		
 		private decimal _WithdrawalCapital;
 		
 		private decimal _WithdrawalWin;
@@ -490,9 +592,11 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		
 		private long _RefRID;
 		
-		private int _UpdBy;
+		private long _UpdBy;
 		
 		private System.DateTime _UpdDT;
+		
+		private long _ReservedBy;
 		
 		public GetTelebetTranDtlByRowIDResult()
 		{
@@ -754,6 +858,102 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotAmount
+		{
+			get
+			{
+				return this._TotAmount;
+			}
+			set
+			{
+				if ((this._TotAmount != value))
+				{
+					this._TotAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotAmountC", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotAmountC
+		{
+			get
+			{
+				return this._TotAmountC;
+			}
+			set
+			{
+				if ((this._TotAmountC != value))
+				{
+					this._TotAmountC = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotAmountS", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotAmountS
+		{
+			get
+			{
+				return this._TotAmountS;
+			}
+			set
+			{
+				if ((this._TotAmountS != value))
+				{
+					this._TotAmountS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotAmountI", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotAmountI
+		{
+			get
+			{
+				return this._TotAmountI;
+			}
+			set
+			{
+				if ((this._TotAmountI != value))
+				{
+					this._TotAmountI = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotAmountCI", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotAmountCI
+		{
+			get
+			{
+				return this._TotAmountCI;
+			}
+			set
+			{
+				if ((this._TotAmountCI != value))
+				{
+					this._TotAmountCI = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotAmountMI", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotAmountMI
+		{
+			get
+			{
+				return this._TotAmountMI;
+			}
+			set
+			{
+				if ((this._TotAmountMI != value))
+				{
+					this._TotAmountMI = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WithdrawalCapital", DbType="Decimal(18,4) NOT NULL")]
 		public decimal WithdrawalCapital
 		{
@@ -850,8 +1050,8 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="Int NOT NULL")]
-		public int UpdBy
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
 		{
 			get
 			{
@@ -881,14 +1081,298 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReservedBy", DbType="BigInt NOT NULL")]
+		public long ReservedBy
+		{
+			get
+			{
+				return this._ReservedBy;
+			}
+			set
+			{
+				if ((this._ReservedBy != value))
+				{
+					this._ReservedBy = value;
+				}
+			}
+		}
 	}
 	
-	public partial class SetProcessTelebetTranDtlFundInRefResult
+	public partial class GetFundInBPlayInfoResult
+	{
+		
+		private System.Nullable<long> _AdmissionID;
+		
+		private decimal _BPlayRatio;
+		
+		private string _BPlayRefNo;
+		
+		public GetFundInBPlayInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdmissionID", DbType="BigInt")]
+		public System.Nullable<long> AdmissionID
+		{
+			get
+			{
+				return this._AdmissionID;
+			}
+			set
+			{
+				if ((this._AdmissionID != value))
+				{
+					this._AdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayRatio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal BPlayRatio
+		{
+			get
+			{
+				return this._BPlayRatio;
+			}
+			set
+			{
+				if ((this._BPlayRatio != value))
+				{
+					this._BPlayRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayRefNo", DbType="VarChar(20)")]
+		public string BPlayRefNo
+		{
+			get
+			{
+				return this._BPlayRefNo;
+			}
+			set
+			{
+				if ((this._BPlayRefNo != value))
+				{
+					this._BPlayRefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTelebetApprovalFundInCompleteByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private long _AdmissionID;
+		
+		private long _RefRID;
+		
+		private decimal _Amount;
+		
+		private string _CurrCode;
+		
+		private decimal _Ratio;
+		
+		private string _AgentCodeIn;
+		
+		private long _CustomerRID;
+		
+		private string _TelbCustomerID;
+		
+		private System.Nullable<decimal> _AvailCredit;
+		
+		private string _BPlayRefNo;
+		
+		public GetTelebetApprovalFundInCompleteByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdmissionID", DbType="BigInt NOT NULL")]
+		public long AdmissionID
+		{
+			get
+			{
+				return this._AdmissionID;
+			}
+			set
+			{
+				if ((this._AdmissionID != value))
+				{
+					this._AdmissionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefRID", DbType="BigInt NOT NULL")]
+		public long RefRID
+		{
+			get
+			{
+				return this._RefRID;
+			}
+			set
+			{
+				if ((this._RefRID != value))
+				{
+					this._RefRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Amount
+		{
+			get
+			{
+				return this._Amount;
+			}
+			set
+			{
+				if ((this._Amount != value))
+				{
+					this._Amount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Ratio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Ratio
+		{
+			get
+			{
+				return this._Ratio;
+			}
+			set
+			{
+				if ((this._Ratio != value))
+				{
+					this._Ratio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustomerRID", DbType="BigInt NOT NULL")]
+		public long CustomerRID
+		{
+			get
+			{
+				return this._CustomerRID;
+			}
+			set
+			{
+				if ((this._CustomerRID != value))
+				{
+					this._CustomerRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelbCustomerID", DbType="VarChar(30)")]
+		public string TelbCustomerID
+		{
+			get
+			{
+				return this._TelbCustomerID;
+			}
+			set
+			{
+				if ((this._TelbCustomerID != value))
+				{
+					this._TelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AvailCredit", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> AvailCredit
+		{
+			get
+			{
+				return this._AvailCredit;
+			}
+			set
+			{
+				if ((this._AvailCredit != value))
+				{
+					this._AvailCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BPlayRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string BPlayRefNo
+		{
+			get
+			{
+				return this._BPlayRefNo;
+			}
+			set
+			{
+				if ((this._BPlayRefNo != value))
+				{
+					this._BPlayRefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetPokerTranCentreResponseResult
 	{
 		
 		private System.Nullable<long> _RowID;
 		
-		public SetProcessTelebetTranDtlFundInRefResult()
+		public SetPokerTranCentreResponseResult()
 		{
 		}
 		
@@ -909,171 +1393,27 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		}
 	}
 	
-	public partial class GetAgentProfileOthers_ByAgentCodeInResult
+	public partial class SetProcessAgentProfileHoldChipTranStatusResult
 	{
 		
-		private string _AgentCodeIn;
+		private System.Nullable<long> _RowID;
 		
-		private string _UseDefaultSet;
-		
-		private string _CallBeforeIOU;
-		
-		private System.Nullable<decimal> _CreditAmt;
-		
-		private System.Nullable<int> _CreditDay;
-		
-		private string _ReceivePromoSMS;
-		
-		private string _AllowChipInvoice;
-		
-		private string _AllowWithdrawWin;
-		
-		private string _NotifyRollingCash;
-		
-		public GetAgentProfileOthers_ByAgentCodeInResult()
+		public SetProcessAgentProfileHoldChipTranStatusResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
 		{
 			get
 			{
-				return this._AgentCodeIn;
+				return this._RowID;
 			}
 			set
 			{
-				if ((this._AgentCodeIn != value))
+				if ((this._RowID != value))
 				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UseDefaultSet", DbType="VarChar(1)")]
-		public string UseDefaultSet
-		{
-			get
-			{
-				return this._UseDefaultSet;
-			}
-			set
-			{
-				if ((this._UseDefaultSet != value))
-				{
-					this._UseDefaultSet = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CallBeforeIOU", DbType="VarChar(1)")]
-		public string CallBeforeIOU
-		{
-			get
-			{
-				return this._CallBeforeIOU;
-			}
-			set
-			{
-				if ((this._CallBeforeIOU != value))
-				{
-					this._CallBeforeIOU = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> CreditAmt
-		{
-			get
-			{
-				return this._CreditAmt;
-			}
-			set
-			{
-				if ((this._CreditAmt != value))
-				{
-					this._CreditAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditDay", DbType="Int")]
-		public System.Nullable<int> CreditDay
-		{
-			get
-			{
-				return this._CreditDay;
-			}
-			set
-			{
-				if ((this._CreditDay != value))
-				{
-					this._CreditDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReceivePromoSMS", DbType="VarChar(1)")]
-		public string ReceivePromoSMS
-		{
-			get
-			{
-				return this._ReceivePromoSMS;
-			}
-			set
-			{
-				if ((this._ReceivePromoSMS != value))
-				{
-					this._ReceivePromoSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AllowChipInvoice", DbType="VarChar(1)")]
-		public string AllowChipInvoice
-		{
-			get
-			{
-				return this._AllowChipInvoice;
-			}
-			set
-			{
-				if ((this._AllowChipInvoice != value))
-				{
-					this._AllowChipInvoice = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AllowWithdrawWin", DbType="VarChar(1)")]
-		public string AllowWithdrawWin
-		{
-			get
-			{
-				return this._AllowWithdrawWin;
-			}
-			set
-			{
-				if ((this._AllowWithdrawWin != value))
-				{
-					this._AllowWithdrawWin = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NotifyRollingCash", DbType="VarChar(1)")]
-		public string NotifyRollingCash
-		{
-			get
-			{
-				return this._NotifyRollingCash;
-			}
-			set
-			{
-				if ((this._NotifyRollingCash != value))
-				{
-					this._NotifyRollingCash = value;
+					this._RowID = value;
 				}
 			}
 		}

@@ -1216,14 +1216,35 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-        private string __wKeepExpireTxt;
+        //private string __wKeepExpireTxt;
 
-        public string wKeepExpireTxt {
-            get { return __wKeepExpireTxt; }
+        //public string wKeepExpireTxt {
+        //    get { return __wKeepExpireTxt; }
+        //    set {
+        //        Set(() => wKeepExpireTxt, ref __wKeepExpireTxt, value);
+        //    }
+        //}
+        //2019-05-17 添加會籍日期  級別日期
+        private string __ToShowMemberDate;
+
+        public string ToShowMemberDate {
+            get { return __ToShowMemberDate; }
             set {
-                Set(() => wKeepExpireTxt, ref __wKeepExpireTxt, value);
+                Set(() => ToShowMemberDate, ref __ToShowMemberDate, value);
             }
         }
+
+        private string __ToShowLevelDate;
+
+        public string ToShowLevelDate {
+            get { return __ToShowLevelDate; }
+            set {
+                Set(() => ToShowLevelDate, ref __ToShowLevelDate, value);
+            }
+        }
+        //2019-05-23 是否顯示會籍日期 級別日期
+        public Visibility VisMemberDate { get { return ToShowMemberDate == "" ? Visibility.Collapsed : Visibility.Visible; } }
+        public Visibility VisLevelDate { get { return ToShowLevelDate == "" ? Visibility.Collapsed : Visibility.Visible; } }
 
         private string __wUpgradePercentTxt;
 
@@ -1303,7 +1324,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 case ViewModelCode.AGENTLST:
-                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    if (base.BaseIsTelB) {
+                        CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    } else {
+                        CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    }
                     break;
 
                 case ViewModelCode.AGENTREMARKHISLST:
@@ -1337,7 +1362,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                     break;
                 case "AGENTDTL":
-                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    if (base.BaseIsTelB) {
+                        CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    } else {
+                        CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    }
                     break;
             }
         }
@@ -1648,6 +1677,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     return RollsMary.Share.Resources.Lang.txtAu_Yacht;
                 case "AU_SUN_TRIP":
                     return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
+                case "AU_WALLET":
+                    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
+                case "AU_CHECK_POINT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Check_Point;
                 default:
                     return code;
             }
@@ -1868,10 +1901,40 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             if (_v2rp.msg == "OK" && _v2rp.wRecordCount > 0) {
                 this.GetAgentAccountTypeTranV2List = _v2rp.wLst.ToList();
                 _UcPagerVM.PageSize = 4;
-                _UcPagerVM.RecordCount = _v2rp.wLst.FirstOrDefault().wRecordCount ?? 0;
+                _UcPagerVM.RecordCount = _v2rp.wLst.FirstOrDefault().wRecordCount;
 
                 if (_UcPagerVM.PageNum == 1) {
-                    wKeepExpireTxt = Lang.txtExpireTo + _v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wValidDate.ToString(ConstantString.STR_DATE);
+                    //wKeepExpireTxt = Lang.txtExpireTo + _v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wValidDate.ToString(ConstantString.STR_DATE);
+                    //2019-05-17 尊華會 OP#28415, (新會籍) 新查數易介面)  判斷會籍日期 級別日期是否為2099-12-31,若是 顯示永久
+                    string _wMemberDateStr = string.Empty;
+                    string _wLevelDateStr = string.Empty;
+                    DateTime? _wMemberDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wMemberDate).FirstOrDefault();
+                    if (_wMemberDate != null) {
+                        _wMemberDateStr = ((DateTime)_wMemberDate).ToString(ConstantString.STR_DATE);
+                        if (_wMemberDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
+                            ToShowMemberDate = Lang.txtMemberDate + ":" + Lang.DatePermanent;
+                        } else
+                            ToShowMemberDate = Lang.txtMemberDate + ":" + _wMemberDateStr;
+                    } else {
+                        ToShowMemberDate = "";
+                        RaisePropertyChanged("VisMemberDate");
+                    }
+                    DateTime? _wLevelDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wLevelDate).FirstOrDefault();
+                    if (_wLevelDate != null) {
+                        _wLevelDateStr = ((DateTime)_wLevelDate).ToString(ConstantString.STR_DATE);
+                        //2019-05-17 需要顯示級別日期的是 : A02, A03, S01, S02, G02
+                        string[] showLevelDatewAccountType = { "A02", "A03", "S01", "S02", "G02" };
+                        if (showLevelDatewAccountType.Contains(AgentSummaryData.wAccountType)) {
+                            if (_wLevelDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
+                                ToShowLevelDate = Lang.txtLevelDate + ":" + Lang.DatePermanent;
+                            } else {
+                                ToShowLevelDate = Lang.txtLevelDate + ":" + _wLevelDateStr;
+                            }
+                        }
+                    } else {
+                        ToShowLevelDate = "";
+                        RaisePropertyChanged("VisLevelDate");
+                    }
                 }
 
             }

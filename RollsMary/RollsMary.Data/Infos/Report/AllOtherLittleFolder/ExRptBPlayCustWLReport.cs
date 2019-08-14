@@ -34,6 +34,7 @@ namespace RollsMary.Data.Infos.Report {
             string pIsCompSummary = "N";
             string pRollTranYearMth = "";
             string pShowEasyBetBOnly = "";
+            string pShowSCMv3BOnly = "";
 
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
@@ -49,6 +50,8 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pRollTranYearMth"] is string) pRollTranYearMth = __valCollect["pRollTranYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pShowEasyBetBOnly"] is string) pShowEasyBetBOnly = __valCollect["pShowEasyBetBOnly"].ToString();
+            if (__valCollect["pShowSCMv3BOnly"] is string) pShowSCMv3BOnly = __valCollect["pShowSCMv3BOnly"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptBPlayCustWinLossTemp.xlsx";// Server.MapPath("~/ExcelTemplate/RptBPlayCustWinLossTemp.xlsx");
             try {
@@ -60,7 +63,7 @@ namespace RollsMary.Data.Infos.Report {
                 else {
                     pCompaniesStr = rptInfo.GetRptFnCompaniesStr(String.Empty, String.Empty, pCompNo, StatusType.ALL);
                 }
-                List<GetRptBPlayWinLossCustResult> _lst = rptInfo.GetRptBPlayWinLossCustList(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly).ToList();//2017-05-22 R#30577 加上wLineGrp處理
+                List<GetRptBPlayWinLossCustResult> _lst = rptInfo.GetRptBPlayWinLossCustList(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount).ToList();//2017-05-22 R#30577 加上wLineGrp處理
                 if (!__isMacauTime && _lst.Count() > 0) {
                     foreach (GetRptBPlayWinLossCustResult _rec in _lst) {
                         if (_rec.wStartDateTime != null) {
@@ -120,7 +123,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["M" + _rowNumStr].Value = (item.wWinLoss == 0) ? 0 : item.wWinLoss / _sBase;
                             _ws.Cells["N" + _rowNumStr].Value = (item.wTips == 0) ? 0 : item.wTips / _sBase;
                             _ws.Cells["O" + _rowNumStr].Value = (item.wCashOut == 0) ? 0 : item.wCashOut / _sBase;
-                            _ws.Cells["P" + _rowNumStr].Value = ((item.wWinLoss ?? 0) + (item.wTips ?? 0)) / _sBase;
+                            _ws.Cells["P" + _rowNumStr].Value = ((item.wWinLoss ?? 0) + (item.wTips ?? 0) + (item.wCashOut ?? 0)) / _sBase;
 
                             _ws.Cells["Q" + _rowNumStr].Value = (item.wRolling == 0) ? 0 : item.wRolling / _sBase;
                             _ws.Cells["R" + _rowNumStr].Value = item.wCommRate;

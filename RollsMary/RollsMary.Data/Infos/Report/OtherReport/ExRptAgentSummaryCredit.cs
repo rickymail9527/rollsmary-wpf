@@ -28,9 +28,10 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pAgentID"] is string) pAgentID = __valCollect["pAgentID"].ToString();
                 if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
                 if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+                if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
                 var _info = new ReportInfo();
-                List<GetRptAgentSummaryCreditResult> _agentSummaryCreditReportLst = _info.GetRptAgentSummaryCredit(pAgentCodeIn, pLocation, pIncludeDownLine, pLineGrp);
+                List<GetRptAgentSummaryCreditResult> _agentSummaryCreditReportLst = _info.GetRptAgentSummaryCredit(pAgentCodeIn, pLocation, pIncludeDownLine, pLineGrp, pIncludeInactiveAccount);
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptAgentSummary_Credit.xlsx"; //Server.MapPath("~/ExcelTemplate/RptAgentSummary_Credit.xlsx");
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];

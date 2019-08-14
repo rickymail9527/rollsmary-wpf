@@ -29,5 +29,16 @@ namespace CRM.Booking.Helper.OptionLst {
 
             return _hotelLst;
         }
+
+        // 酒店默認扣數櫃檯
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static long GetDebitServiceCounter(long pHotelRid) {
+            if (__hotelLst?.Any() != true) {
+                var _rp = Share.Global.OptionLst.HotelLst.Get(' ');
+                __hotelLst = (_rp?.msg == "OK" && _rp.wLst?.Length > 0) ? _rp.wLst : null;
+            }
+
+            return __hotelLst?.FirstOrDefault(item => item.RowID == pHotelRid)?.wDebitServiceCounter ?? 0;
+        }
     }
 }

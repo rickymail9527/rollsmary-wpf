@@ -301,6 +301,10 @@ namespace CRM.Share.ViewModel.Popup {
                         __SmsLang = _rp.wLst.FirstOrDefault().wLangCd;
                     if (__SmsLang == "jp-JP" || __SmsLang == "th-TH")
                         __SmsLang = "en-US";
+                    var _telRp = __repository.GetServiceCounterDeptTel(new GetServiceCounterDeptTel_ShareRt() { pRowID = LoginInfo.wServiceCounterRid, pDeptCd = "MEMBER" });
+                    if (_telRp.wLst.Count() > 0)
+                        __ReferData = _telRp.wLst.FirstOrDefault().wServiceCounterTel;
+
                 } else {
                     __SmsLang = "zh-TW";
                 }

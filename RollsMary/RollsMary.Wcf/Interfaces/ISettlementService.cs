@@ -680,5 +680,24 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstant_ChipTranGuid")]
         GetSettleInstant_ChipTranGuidRp GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentWynnPointSpecialSetLst")]
+        GetAgentWynnPointSpecialSetLstRp GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentWynnPointSpecialSetByRowID")]
+        GetAgentWynnPointSpecialSetByRowIDRp GetAgentWynnPointSpecialSetByRowID(GetAgentWynnPointSpecialSetByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAgentWynnPointSpecialSet")]
+        SetProcessAgentWynnPointSpecialSetRp SetProcessAgentWynnPointSpecialSet(SetProcessAgentWynnPointSpecialSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetWynnPointByAgent")]
+        GetWynnPointByAgentRp GetWynnPointByAgent(GetWynnPointByAgentRt pRt);
     }
 }

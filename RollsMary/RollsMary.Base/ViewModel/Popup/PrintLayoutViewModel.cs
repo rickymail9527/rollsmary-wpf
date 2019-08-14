@@ -1,6 +1,7 @@
 ﻿using RollsMary.Base.Helpers;
 using RollsMary.Base.Model.Messages;
 using RollsMary.Base.Service;
+using RollsMary.Share.Global;
 using System;
 using System.Linq;
 using System.Windows;
@@ -21,7 +22,10 @@ namespace RollsMary.Base.ViewModel.Popup {
             _repository = pRepository;
         }
 
+
+
         protected override void LoadData() {
+
             if (Msg.wTableName == "Marker" || Msg.wTableName == "SpecialMarker" || Msg.wTableName == "OperateMarkerReceipt") {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU.jpg")));
                 Width = 680;
@@ -68,6 +72,27 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Cage.png")));
                 Width = 680;
                 Height = 394;
+            } else if (Msg.wTableName == "Marker_Wynn") {//OP#32559
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_WynnJoli.png")));
+                Width = 680;
+                Height = 394;
+            } else if (Msg.wTableName == "Marker_OCHO") {//OP#32559
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_OCHO.png")));
+                Width = 680;
+                Height = 394;
+            } else if (Msg.wTableName == "Marker_Return_Wynn") {//OP#32632
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Return_WynnJoli.png")));
+                Width = 680;
+                Height = 394;
+            } else if (Msg.wTableName == "Marker_Return_OCHO") {//OP#32632
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Return_OCHO.png")));
+                Width = 680;
+                Height = 394;
+            }
+
+            //2019-07-17 SCM獨立版本時去掉Logo
+            if (SysInfo.IsTelB) {
+                PrintBackground = null;
             }
         }
 
@@ -99,5 +124,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Set(() => BalanceVisibility, ref __BalanceVisibility, value);
             }
         }
+
+
+
+
     }
 }

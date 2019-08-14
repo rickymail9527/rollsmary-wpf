@@ -425,6 +425,16 @@ namespace RollsMary.Rolling.ViewModel {
                 return _refGrid;
             }
         }
+
+        private ICommand __EditRollingCentreCommand;
+        public ICommand EditRollingCentreCommand {
+            get {
+                if (__EditRollingCentreCommand == null) {
+                    __EditRollingCentreCommand = new RelayCommand<object>((param) => OnEditRollingCentre(param));
+                }
+                return __EditRollingCentreCommand;
+            }
+        }
         #endregion
 
         #region Function
@@ -602,13 +612,79 @@ namespace RollsMary.Rolling.ViewModel {
 
                 wCanEditTableCheckOut = true,
                 wRollingKey = pRecord.wRollingKey ?? 0,
-                wTableCheckOutAmt = pRecord.wTableCheckOutAmt,
-                wTips = pRecord.wTips,
-                wWinLoss = pRecord.wWinLoss,
+                wTableCheckOutAmt = pRecord.wTableCheckOutAmt.Value,
+                wTips = pRecord.wTips.Value,
+                wWinLoss = pRecord.wWinLoss.Value,
 
 
             }, true);
         }
+
+        private void OnEditRollingCentre(Object pRecord) {
+            //Call Edit Rolling Centre Model 
+            if (pRecord == null || !(pRecord is GetRollTranForUpdateByCageResult)) {
+                return;
+            }
+            
+            if (String.IsNullOrEmpty((pRecord as GetRollTranForUpdateByCageResult).wRelatedRefNo)) {
+                return;
+            } else if ((pRecord as GetRollTranForUpdateByCageResult).wPlayType.ToUpper() == "A") {
+
+                if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString())) {
+                    return;
+                }
+
+                //-------------For edit unit "A' Record---
+                CreatePage(typeof(RollingCenterDtlView).Module.Name
+                    , typeof(RollingCenterDtlView).FullName
+                    , ViewModelCode.ROLLCENTERDTL
+                    , new ModelBase() {
+                        bActionType = ActionType.EDIT
+                                        , bAgentCodeIn = (pRecord as GetRollTranForUpdateByCageResult).wAgentCodeIn
+                                        , bGuid = (pRecord as GetRollTranForUpdateByCageResult).wBatchGuid
+                                        , bRefNo = (pRecord as GetRollTranForUpdateByCageResult).wRelatedRefNo
+                    }
+                    , ActionType.EDIT);
+            } else if ((pRecord as GetRollTranForUpdateByCageResult).wPlayType.ToUpper() == "B") {
+                //---------------For edit unit "B" Record---
+                call_B_unit_popup(pRecord);
+            }
+        }
+
+        private async void call_B_unit_popup(Object pRecord) {
+            try {
+                IsBusy = true;
+                GetRollTranForUpdateByCageResult objGetRollTranForUpdateByCageResult = (GetRollTranForUpdateByCageResult)pRecord;
+
+                if (!string.IsNullOrEmpty(objGetRollTranForUpdateByCageResult.wRelatedRefNo)) {
+                    GetBPlayTranDtlRp _u = await new RollingRepository().GetBPlayTranDtlAsync(new GetBPlayTranDtlRt() {
+                        pAgentCodeIn = objGetRollTranForUpdateByCageResult.wAgentCodeIn,
+                        pStartDate = null,
+                        pEndDate = null,
+                        pGameSite = 0,
+                        pBPlayTranRefNo = objGetRollTranForUpdateByCageResult.wRelatedRefNo,
+                        pSettleDate = null,
+                        pStatusBPlay = null,
+                        pRollTranYearMth = null,
+                        pLineGrp = LoginInfo.wLineGrp,
+                        pCageCodeIn = "",
+                        bPageNum = 1,
+                        bPageSize = 20
+                    });
+                    if (_u.wRecordCount > 0) {
+                        GetBPlayTranDtlResult _bRst = new GetBPlayTranDtlResult();
+                        _bRst = _u.wLst.FirstOrDefault();
+                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
+                            new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },
+                            new BPlayModel() { bRowID = _bRst.RowID, bRefNo = _bRst.wRefNo, pBPlayTranRID = _bRst.wBPlayTranRID }, ActionType.EDIT);
+                    }
+                }
+            } catch (Exception) {
+            } finally {
+                IsBusy = false;
+            }
+        }
+
 
         public override bool Before_SaveCommand() {
             if (SelectedRollTranDtl == null)

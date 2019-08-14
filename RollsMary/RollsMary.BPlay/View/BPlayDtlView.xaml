@@ -426,13 +426,13 @@
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <StackPanel Orientation="Horizontal">
                                             <b:TextBoxEx
-                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wMaxIOUHoldAmt'}"
+                                                IsEnabled="{Binding IsEnabled_MaxIOUHoldAmt, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wMaxIOUHoldAmt'}"
                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                 Text="{Binding BPlayTranDtlData.wMaxIOUHoldAmt, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
                                             <b:ListBoxEx
                                                 DisplayMemberPath="Title"
-                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wRollSource'}"
+                                                IsEnabled="{Binding IsEnabled_RollSourceListBox, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wRollSource'}"
                                                 ItemsSource="{x:Static optBPlay:BPlayRollSourceLst.Options}"
                                                 SelectedValue="{Binding BPlayTranDtlData.wRollSource}"
                                                 SelectedValuePath="Key" />

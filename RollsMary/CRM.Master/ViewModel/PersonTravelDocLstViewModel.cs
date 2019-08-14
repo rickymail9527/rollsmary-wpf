@@ -351,13 +351,7 @@ namespace CRM.Master.ViewModel {
             ObservableCollection<Option> personTravePersons = new ObservableCollection<Option>();
             // string test = "";
             var temp = new GetPersonRt {
-                pAgentCodeIn = null,
-                pCName = null,
-                pRole = null,
-                pStatus = null,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

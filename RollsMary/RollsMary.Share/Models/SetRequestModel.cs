@@ -21,16 +21,81 @@ namespace RollsMary.Share.Models {
         public List<SUN_APPIVR_Data> SUN_APPIVR_Data { get; set; }
         public List<SunTrip_SyncExpense_Data> SunTrip_SyncExpense_Data { get; set; }
         public List<BTM_SubmitExpense_Data> BTM_SubmitExpense_Data { get; set; }
-        public List<AgentProfile_NotifyBeforeDueDate_Data> AgentProfile_NotifyBeforeDueDate_Data { get; set; }
-        public List<AgentProfile_DnAgentProfile_Data> AgentProfile_DnAgentProfile_Data { get; set; }
-        public List<AgentProfile_OverdueApproval_Data> AgentProfile_OverdueApproval_Data { get; set; }
-        public List<AgentProfile_DefaultSet_Data> AgentProfile_DefaultSet_Data { get; set; }
-        public List<AgentProfile_CallPeriod_Data> AgentProfile_CallPeriod_Data { get; set; }
-        public List<AgentProfile_AgentCustCredit_Data> AgentProfile_AgentCustCredit_Data { get; set; }
 
         public List<SetAuthAccess_Data> SetAuthAccess_Data { get; set; }
         public List<SetAgentAuth_Data> SetAgentAuth_Data { get; set; }
 
+        //2019-06-17 個人化 (OP#30231, 股東下線管理 API)
+
+        /// <summary>
+        /// SC1.1.7 SetAgentProfileOverdueMarkerSet 下線過期出碼通知
+        /// </summary>
+        public List<AgentProfile_OverdueMarkerSet_Data> AgentProfile_OverdueMarkerSet_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.8 SetAgentProfileConditionSet 下線戶口條件設定
+        /// </summary>
+        public List<AgentProfile_ConditionSet_Data> AgentProfile_ConditionSet_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.9  SetAgentProfileCommSet 佣金設定
+        /// </summary>
+        public List<AgentProfile_CommSet_Data> AgentProfile_CommSet_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.10  SetAgentProfileCommSetLocation 佣金設定-地区 Set
+        /// </summary>
+        public List<AgentProfile_CommSetLocation_Data> AgentProfile_CommSetLocation_Data { get; set; }
+
+
+        /// <summary>
+        /// SC1.1.11 SetAgentProfileCommSetComp 佣金設定-公司 Set
+        /// </summary>
+        public List<AgentProfile_CommSetComp_Data> AgentProfile_CommSetComp_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.12  SetAgentProfileCommSetCurrCode  佣金設定-貨幣 Set
+        /// </summary>
+        public List<AgentProfile_CommSetCurrCode_Data> AgentProfile_CommSetCurrCode_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.13  SetAgentProfileBPlayRatio B仔佔成
+        /// </summary>
+        public List<AgentProfile_BPlayRatio_Data> AgentProfile_BPlayRatio_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.14 SetAgentProfileBPlayRatioComp B仔佔成-地區
+        /// </summary>
+        public List<AgentProfile_BPlayRatioComp_Data> AgentProfile_BPlayRatioComp_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.15 SetAgentProfileSelfConditionSet 下線獨立戶口設置 （本戶口設定）
+        /// </summary>
+        public List<AgentProfile_SelfConditionSet_Data> AgentProfile_SelfConditionSet_Data { get; set; }
+        /// <summary>
+        /// SC1.1.16 SetAgentProfileDownConditionSet 下線獨立戶口設置 （下線戶口設定)
+        /// </summary>
+        public List<AgentProfile_DownConditionSet_Data> AgentProfile_DownConditionSet_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.17 SetAgentProfileHoldChipTran 凍結下線存款
+        /// </summary>
+        public List<AgentProfile_HoldChipTran_Data> AgentProfile_HoldChipTran_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.18 SetAgentProfileCancelHoldChipTran 凍結下線存款 (取消)
+        /// </summary>
+        public List<AgentProfile_CancelHoldChipTran_Data> AgentProfile_CancelHoldChipTran_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.19 SetAgentProfileSetEnableAppsSetting 股東是否可在APP進行修改
+        /// </summary>
+        public List<AgentProfile_EnableAppsSetting_Data> AgentProfile_EnableAppsSetting_Data { get; set; }
+
+        /// <summary>
+        /// SC1.1.20 SetAgentProfileCreditSet 下線獨立戶口設置 （批額設定）
+        /// </summary>
+        public List<AgentProfile_CreditSet_Data> AgentProfile_CreditSet_Data { get; set; }
 
 
         public SetRequest() {
@@ -40,18 +105,30 @@ namespace RollsMary.Share.Models {
             SUN_APPIVR_Data = new List<SUN_APPIVR_Data>();
             SunTrip_SyncExpense_Data = new List<SunTrip_SyncExpense_Data>();
             BTM_SubmitExpense_Data = new List<BTM_SubmitExpense_Data>();
-            AgentProfile_NotifyBeforeDueDate_Data = new List<AgentProfile_NotifyBeforeDueDate_Data>();
-            AgentProfile_DnAgentProfile_Data = new List<AgentProfile_DnAgentProfile_Data>();
-            AgentProfile_OverdueApproval_Data = new List<AgentProfile_OverdueApproval_Data>();
-            AgentProfile_DefaultSet_Data = new List<AgentProfile_DefaultSet_Data>();
-            AgentProfile_CallPeriod_Data = new List<AgentProfile_CallPeriod_Data>();
-            AgentProfile_AgentCustCredit_Data = new List<AgentProfile_AgentCustCredit_Data>();
 
             SetAuthAccess_Data = new List<SetAuthAccess_Data>();
             SetAgentAuth_Data = new List<SetAgentAuth_Data>();
+
+            //2019-06-17 個人化 (OP#30231, 股東下線管理 API)
+            AgentProfile_OverdueMarkerSet_Data = new List<AgentProfile_OverdueMarkerSet_Data>();
+            AgentProfile_ConditionSet_Data = new List<AgentProfile_ConditionSet_Data>();
+            AgentProfile_CommSet_Data = new List<AgentProfile_CommSet_Data>();
+            AgentProfile_CommSetLocation_Data = new List<AgentProfile_CommSetLocation_Data>();
+            AgentProfile_CommSetComp_Data = new List<AgentProfile_CommSetComp_Data>();
+            AgentProfile_CommSetCurrCode_Data = new List<AgentProfile_CommSetCurrCode_Data>();
+            AgentProfile_BPlayRatio_Data = new List<AgentProfile_BPlayRatio_Data>();
+            AgentProfile_BPlayRatioComp_Data = new List<AgentProfile_BPlayRatioComp_Data>();
+            AgentProfile_SelfConditionSet_Data = new List<AgentProfile_SelfConditionSet_Data>();
+            AgentProfile_DownConditionSet_Data = new List<AgentProfile_DownConditionSet_Data>();
+            AgentProfile_HoldChipTran_Data = new List<AgentProfile_HoldChipTran_Data>();
+            AgentProfile_CancelHoldChipTran_Data = new List<AgentProfile_CancelHoldChipTran_Data>();
+            AgentProfile_EnableAppsSetting_Data = new List<AgentProfile_EnableAppsSetting_Data>();
+            AgentProfile_CreditSet_Data = new List<AgentProfile_CreditSet_Data>();
         }
     }
     public class TG_SetExpTransfer {
+        //一熊KEY
+        public string referenceNo { get; set; }
         public string wAgentCodeIn { get; set; }
         public int wAmount { get; set; }
         public string wCurrCode { get; set; }
@@ -155,71 +232,6 @@ namespace RollsMary.Share.Models {
 
     }
 
-    public class AgentProfile_NotifyBeforeDueDate_Data {
-        public string AgentCodeIn { get; set; }
-        public int NotifyDay { get; set; }
-
-    }
-
-    public class AgentProfile_DnAgentProfile_Data {
-        public string AgentCodeIn { get; set; }
-        public string UseDefaultSet { get; set; }
-        public string CallBeforeIOU { get; set; }
-        public decimal CreditAmt { get; set; }
-        public int CreditDay { get; set; }
-        public string NotifyRollingCash { get; set; }
-        public string ReceivePromoSMS { get; set; }
-        public string AllowChipInvoice { get; set; }
-        public string AllowWithdrawWin { get; set; }
-    }
-
-    public class AgentProfile_OverdueApproval_Data {
-        public string AgentCodeIn { get; set; }
-        public string EnableOverdueApproval { get; set; }
-        public int ConditionOverdueDay { get; set; }
-        public decimal ConditionOverAmout { get; set; }
-        public string ApproveRolling { get; set; }
-        public string ApproveWithdrawal { get; set; }
-    }
-
-    public class AgentProfile_DefaultSet_Data {
-        public string AgentCodeIn { get; set; }
-        public string CallBeforeIOU { get; set; }
-        public string NotifyRollingCash { get; set; }
-        public string ReceivePromoSMS { get; set; }
-        public string AllowChipInvoice { get; set; }
-        public string AllowWithdrawWin { get; set; }
-        public decimal CreditAmt { get; set; }
-        public int CreditDay { get; set; }
-        public decimal MthEndComm { get; set; }
-        public decimal MthEndSharePoint { get; set; }
-        public decimal MthEndNoSharePoint { get; set; }
-
-    }
-
-    public class AgentProfile_CallPeriod_Data {
-        public long CallPeriodRID { get; set; }
-        public string AgentCodeIn { get; set; }
-        public string AuthAgentCodeIn { get; set; }
-        public char TelStatus { get; set; }
-        public char RecStatus { get; set; }
-        public long UsrSMSTelRID { get; set; }
-        public string WeekDayList { get; set; }
-        public TimeSpan StartTime { get; set; }
-        public TimeSpan EndTime { get; set; }
-
-    }
-
-    public class AgentProfile_AgentCustCredit_Data {
-        public string AgentCodeIn { get; set; }
-        public string LocationGrp { get; set; }
-        public long CustomerRID { get; set; }
-        public decimal CustCreditAmount { get; set; }
-        public DateTime ExpiryDate { get; set; }
-        public char IsDelete { get; set; }
-    }
-
-
     public class SetAuthAccess_Data {
         public string AgentCodeInAuth { get; set; }
         //  public string pLst { get; set; }
@@ -241,9 +253,187 @@ namespace RollsMary.Share.Models {
         public string pIdCardType { get; set; }
         public string pIdCardNo { get; set; }
         public string pIdCardPhoto { get; set; }
+        public char pSex { get; set; }
+        public string pLang { get; set; }
+        public DateTime? pIdExpireDate { get; set; }
         //  public string pLst { get; set; }
         public List<SUNTrip_GetAuthPermissionDataModel> Lst { get; set; }
     }
+
+    //2019-06-17 個人化 (OP#30231, 股東下線管理 API)
+    public class AgentProfile_OverdueMarkerSet_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string IsOverdueMarkerNotify { get; set; }
+        public int IOUOverdueDay { get; set; }
+        public decimal OverIOUAmt { get; set; }
+        public string IsChipBNotify { get; set; }
+        public string IsReturnIOUNotify { get; set; }
+        public string IsCashInRolling { get; set; }
+    }
+
+    public class AgentProfile_ConditionSet_Data {
+
+        public string AgentCodeIn { get; set; }
+        public int MarkerReturnDay { get; set; }
+        public string IsMappingAssistantContact { get; set; }
+        public string IsReceiveCashCheckInSMS { get; set; }
+        //public string IsReceiveCashCheckOutSMS { get; set; }
+        public string IsReceivePromoSMS { get; set; }
+    }
+
+    public class AgentProfile_CommSet_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string ProfileTranType { get; set; }
+        public List<SetAgentProfileCommSetCommListModel> CommList { get; set; }
+
+    }
+    public class SetAgentProfileCommSetCommListModel {
+        public string RollTypeGroup { get; set; }
+        public string UseAdvanced { get; set; }
+        public decimal CommRateNextMonth { get; set; }
+    }
+
+    public class AgentProfile_CommSetLocation_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string ProfileTranType { get; set; }
+        public string RollTypeGroup { get; set; }
+        public string UseAdvanced { get; set; }
+        public List<SetAgentProfileCommSetLocationCommListModel> CommList { get; set; }
+
+    }
+    public class SetAgentProfileCommSetLocationCommListModel {
+        public string LocationGrp { get; set; }
+        public string UseAdvancedLoc { get; set; }
+        public decimal? CommRateNextMonth { get; set; }
+        public string HavePoint { get; set; }
+    }
+
+    public class AgentProfile_CommSetComp_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string ProfileTranType { get; set; }
+        public string RollTypeGroup { get; set; }
+        public string UseAdvanced { get; set; }
+        public string LocationGrp { get; set; }
+        public List<SetAgentProfileCommSetCompCommListModel> CommList { get; set; }
+    }
+    public class SetAgentProfileCommSetCompCommListModel {
+        public int CompNo { get; set; }
+        public string CageCodeIn { get; set; }
+        public string UseAdvancedComp { get; set; }
+        public decimal? CommRateNextMonth { get; set; }
+        public string HavePoint { get; set; }
+    }
+
+    public class AgentProfile_CommSetCurrCode_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string ProfileTranType { get; set; }
+        public string RollTypeGroup { get; set; }
+        public string UseAdvanced { get; set; }
+        public int CompNo { get; set; }
+        public string CageCodeIn { get; set; }
+        public List<SetAgentProfileCommSetCurrCodeCommListModel> CommList { get; set; }
+    }
+    public class SetAgentProfileCommSetCurrCodeCommListModel {
+        public string CurrCode { get; set; }
+        public string UseAdvancedCurrCode { get; set; }
+        public decimal? CommRateNextMonth { get; set; }
+        public string HavePoint { get; set; }
+    }
+
+    public class AgentProfile_BPlayRatio_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string ProfileTranType { get; set; }
+        public string UseAdvanced { get; set; }
+        public List<SetAgentProfileBPlayRatioCommListModel> CommList { get; set; }
+    }
+    public class SetAgentProfileBPlayRatioCommListModel {
+        public string LocationGrp { get; set; }
+        public string UseAdvancedLoc { get; set; }
+        public string CanBPlayMaxRatio { get; set; }
+    }
+
+    public class AgentProfile_BPlayRatioComp_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string ProfileTranType { get; set; }
+        public string LocationGrp { get; set; }
+        public string UseAdvanced { get; set; }
+        public List<SetAgentProfileBPlayRatioCompCommListModel> CommList { get; set; }
+    }
+    public class SetAgentProfileBPlayRatioCompCommListModel {
+        public int CompNo { get; set; }
+        public string CageCodeIn { get; set; }
+        public string UseAdvancedComp { get; set; }
+        public string CanBPlayMaxRatio { get; set; }
+    }
+
+
+    public class AgentProfile_SelfConditionSet_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string IsDefaultSetting { get; set; }
+        public string IsBeforeMarkerNotify { get; set; }
+        public string IsMappingAssistantContact { get; set; }
+        public string IsChipIOrCashNotify { get; set; }
+        public string IsReceiveCashCheckInSMS { get; set; }
+        // public string IsReceiveCashCheckOutSMS { get; set; }
+        public string IsReceivePromoSMS { get; set; }
+    }
+
+    public class AgentProfile_DownConditionSet_Data {
+
+        public string AgentCodeIn { get; set; }
+        public string IsDefaultSetting { get; set; }
+        public string IsBeforeMarkerNotify { get; set; }
+        public decimal CreditAmt { get; set; }
+        public string CreditStatus { get; set; }
+        public string IsHoldCredit { get; set; }
+        public int MarkerReturnDay { get; set; }
+        public string IsMappingAssistantContact { get; set; }
+        public string IsChipIOrCashNotify { get; set; }
+        public string IsReceiveCashCheckInSMS { get; set; }
+        // public string IsReceiveCashCheckOutSMS { get; set; }
+        public string IsReceivePromoSMS { get; set; }
+    }
+
+
+    public class AgentProfile_HoldChipTran_Data {
+        public string AgentCodeIn { get; set; }
+        public string HoldType { get; set; }
+        public string ExpiryType { get; set; }
+        public DateTime ExpiryDate { get; set; }
+        public string CurrCode { get; set; }
+        public decimal HoldChipAmt { get; set; }
+        public string LoginAgentCodeIn { get; set; }
+    }
+
+    public class AgentProfile_CancelHoldChipTran_Data {
+        public long RowID { get; set; }
+    }
+
+    public class AgentProfile_EnableAppsSetting_Data {
+        public string AgentCodeIn { get; set; }
+        public string EnableAppsSetting { get; set; }
+    }
+
+
+    public class AgentProfile_CreditSet_Data {
+        public string AgentCodeIn { get; set; }
+        public List<SetAgentProfileCreditSetListModel> List { get; set; }
+    }
+    public class SetAgentProfileCreditSetListModel {
+        public string CurrCode { get; set; }
+        public decimal CreditAmtTemp { get; set; }
+        public string CreditStatus { get; set; }
+    }
+
+
 
     public class GetUsrSMSGroupSetModel {
         public long RowID { get; set; }
@@ -268,5 +458,12 @@ namespace RollsMary.Share.Models {
         public int wSeq { get; set; }
         public string wCountryCode { get; set; }
         public string RecordState { get; set; }
+    }
+
+
+    public class BaseJsonModel {
+        public string TestMode { get; set; }
+        public string NonceToken { get; set; }
+        public string LastUpdDT { get; set; }
     }
 }

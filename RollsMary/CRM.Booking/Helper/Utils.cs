@@ -41,9 +41,9 @@ namespace CRM.Booking.Helper {
             if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
                 foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(x => x.wType == pType && x.wStatus == 'A').ToList()) {
                     if (pIsShowCodeTitle)
-                        lookupList.Add(new Option { Title = result.wCode.Trim() + " - " + result.wTitle.Trim(), Key = result.wCode });
+                        lookupList.Add(new Option { Title = result.wCode.Trim() + " - " + result.wTitle.Trim(), Key = result.wCode, IsEnabled = result.wCanSelect == 'Y' });
                     else
-                        lookupList.Add(new Option { Title = result.wTitle.Trim(), Key = result.wCode });
+                        lookupList.Add(new Option { Title = result.wTitle.Trim(), Key = result.wCode, IsEnabled = result.wCanSelect == 'Y' });
                 }
             }
             return lookupList;

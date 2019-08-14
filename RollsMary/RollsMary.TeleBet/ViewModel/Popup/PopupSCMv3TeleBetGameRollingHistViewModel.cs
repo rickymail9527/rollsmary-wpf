@@ -81,15 +81,19 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                 };
 
                 GetTeleBetGameRollingHistByAdmissionIDRp _rp = await __repository.GetTeleBetGameRollingHistByAdmissionIDAsync(_rt);
-                if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
-                    TelebetGameRollingHistLst = new ObservableCollection<GetTeleBetGameRollingHistByAdmissionIDResult>(_rp.wLst);
-                    _UcPagerVM.RecordCount = RecordCount = TelebetGameRollingHistLst.Select(s => s.RecordCount).FirstOrDefault() ?? 0;
-                } else {
-                    if (TelebetGameRollingHistLst != null) {
-                        TelebetGameRollingHistLst.Clear();
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                        TelebetGameRollingHistLst = new ObservableCollection<GetTeleBetGameRollingHistByAdmissionIDResult>(_rp.wLst);
+                        _UcPagerVM.RecordCount = RecordCount = TelebetGameRollingHistLst.Select(s => s.RecordCount).FirstOrDefault() ?? 0;
+                    } else {
+                        if (TelebetGameRollingHistLst != null) {
+                            TelebetGameRollingHistLst.Clear();
+                        }
+                        _UcPagerVM.RecordCount = RecordCount = 0;
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-                    _UcPagerVM.RecordCount = RecordCount = 0;
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
             } finally {
                 IsBusy = false;

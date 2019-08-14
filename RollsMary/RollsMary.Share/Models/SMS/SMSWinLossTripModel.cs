@@ -497,6 +497,8 @@ namespace RollsMary.Share.Models.SMS {
         public string wCounty { get; set; }
         public string wStreet { get; set; }
 
+        public string wAgentIdentityLstStr { get; set; }
+
         public string wStayArea {
             get {
                 string _rtn = "";

@@ -7,5 +7,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public string pTranNo { get; set; }
+
+        [DataMember]
+        public long pRowID { get; set; }
     }
 }

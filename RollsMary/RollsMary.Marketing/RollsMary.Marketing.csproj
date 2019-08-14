@@ -180,6 +180,7 @@
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
     <Compile Include="ViewModel\KPIRoleCommissionSettingViewModel.cs" />
+    <Compile Include="ViewModel\PupUp\PopUpMDAgentCompInfoViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
     <Compile Include="ViewModel\KPICommSetDtlViewModel.cs" />
@@ -218,6 +219,9 @@
     </Compile>
     <Compile Include="View\MDVIPAgentFollowActionView.xaml.cs">
       <DependentUpon>MDVIPAgentFollowActionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PopUp\PopUpMDAgentCompInfoView.xaml.cs">
+      <DependentUpon>PopUpMDAgentCompInfoView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ReturnMCommisionSettingUsrView.xaml.cs">
       <DependentUpon>ReturnMCommisionSettingUsrView.xaml</DependentUpon>
@@ -448,6 +452,18 @@
     <None Include="Service References\MarketingService\MarketingService9.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService91.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService93.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService94.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -485,6 +501,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDCompInfoByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDCompInfoRp.datasource">
@@ -532,7 +551,7 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportV2Rp2.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementRp.datasource">
@@ -742,6 +761,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetDocument_MarketingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEAgentMDCompInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -820,6 +842,10 @@
     <Page Include="View\MDVIPAgentFollowActionView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PopUp\PopUpMDAgentCompInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ReturnMCommisionSettingUsrView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1012,10 +1038,6 @@
     <Page Include="View\MDPeriodFollowView.xaml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ViewModel\PupUp\" />
-    <Folder Include="View\PopUp\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\MarketingService\" />

@@ -340,6 +340,9 @@
         //R#52777,OP#23490, 代理登入密碼（代理戶口）（E城）
         SMS_SCMV3_TELB_AGENT_WEBPW,
 
+        //R#60822,重設代理登入密碼（代理戶口）（E城）
+        SMS_SCMV3_TELB_AGENT_RESET_WEBPW,
+
         //R#54739,OP#23490,電投存卡（代理戶口）（E城）
         SMS_SCMV3_CUSTSTORE,
 
@@ -355,13 +358,50 @@
         //R#54743, OP#23490, 電投戶口錢包(好E投客人退點)（E城）
         SMS_SCMV3_TELB_WALLET_CUST_FUND_OUT,
 
-        //R#54744, OP#23490, [API+SP] 好E投錢包至電投賬戶（E城）
+        //R#54744, OP#23490, 好E投錢包至電投賬戶（E城）
         SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET,
+
+        //R#54745, OP#23490, 電投賬戶至好E投錢包（E城）
+        SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET,
+
+        //R#52773, OP#23490, 每日電投總結(代理戶口)（E城）
+        SMS_SCMV3_TELB_AGENT_DAILY_SUM,
+
+        //R#54663,OP#23490, 好E投戶口日結(代理戶口)（E城）
+        SMS_SCMV3_EASYBET_AGENT_DAILY,
+
+        //R#55694,OP#23490,[SP] 好E投戶口日結 SMS (SUNPEOPLE)（E城）
+        SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY,
+
+        //R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(買點)（E城）
+        SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
+
+        //R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(退點)（E城）
+        SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
+
+        //R#55695, OP#23490, 轉場的入場/離場SMS（E城）
+        SMS_SCMV3_TELEBET_CHANGE_ZONE,
+
+        //電投買點（E城）
+        SMS_SCMV3_TELB_AGENT_BUYPOINT,
+
+        //R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+        SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY,
 
         //酒店訂房--SunPeople群組
         SMS_CRM_DEPTRESPROOM_CL2,
         //酒店訂房--跟進人
         SMS_CRM_DEPTRESPROOM_CL3,
-        SMS_CRM_DEPTRESPROOM_CSAHC
+        SMS_CRM_DEPTRESPROOM_CSAHC,
+        //一次性新會籍通知
+        SMS_AGENT_TIERS_AG,
+        SMS_AGENT_TIERS_S,
+        SMS_AGENT_TIERS_N,
+
+        //OP#30626 卡消費管理增加發送信息功能
+        SMS_EXPENSE,
+
+        //R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
+        SMS_AGENTPROFILECREDITSET
     }
 }

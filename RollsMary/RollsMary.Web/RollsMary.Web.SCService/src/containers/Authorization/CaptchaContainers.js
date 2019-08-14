@@ -16,6 +16,7 @@ import {
 } from "../../actions/CaptchaServices";
 import { rtnFail } from "../../utils/apiUtils"
 import { PostLog } from "../../actions/LogServices";
+import convertSCToken from "../../utils/convertSCToken";
 
 class CaptchaContainers extends Component {
   constructor(props) {
@@ -28,8 +29,9 @@ class CaptchaContainers extends Component {
 
     const decrypt = new JSEncrypt();
     decrypt.setPrivateKey(getPrivateKey("SCSERVICE"));
-    var uncrypted = decrypt.decrypt(params.sctoken);
-    if (uncrypted) {
+    var uncrypted_s = decrypt.decrypt(params.sctoken);    
+    if (uncrypted_s) {
+      var uncrypted = convertSCToken(uncrypted_s)
       this.setState({ sctoken: JSON.parse(uncrypted) });
 
       // console.log(JSON.parse(uncrypted));
@@ -42,7 +44,7 @@ class CaptchaContainers extends Component {
       let params = {
         RequestID: JSON.parse(uncrypted).requestId,
         ProcessID: 'CALL_SCSERVICE',
-        QueryStr: JSON.stringify(JSON.parse(uncrypted))
+        QueryStr: JSON.stringify(JSON.parse(uncrypted)) + ' ' + this.props.location.search
       };
 
       this.props.PostLog(params);
@@ -82,9 +84,9 @@ class CaptchaContainers extends Component {
 
     if (
       this.props.PostVerifyStore.processState === 2 &&
-      this.props.PostVerifyStore.response.wSuccess &&
-      this.props.showAlertFlag === false &&
-      prevProps.showAlertFlag === true
+      this.props.PostVerifyStore.response.wSuccess //&&
+      // this.props.showAlertFlag === false &&
+      // prevProps.showAlertFlag === true
     ) {
       window.location = successURL;
     }

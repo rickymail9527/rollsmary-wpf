@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
+﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Drawing;
+using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
     public class ExRptAgentSpecialCreate : BaseExcelReport, IExcelReport {
@@ -19,15 +19,16 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
                 if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
                 if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
+                if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
                 ReportInfo _info = new ReportInfo();
-                List<GetRptAgentSpecialCreateResult> _agentSpecialCreateLst = _info.GetRptAgentSpecialCreate(pAgentCodeIn, pFDate, pTDate);
+                List<GetRptAgentSpecialCreateResult> _agentSpecialCreateLst = _info.GetRptAgentSpecialCreate(pAgentCodeIn, pFDate, pTDate, pIncludeInactiveAccount);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptAgentSpecialCreate.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                
+
 
                 _ws.Cells["P1"].Value += " " + __localDateTimeNow.ToString("yyyy/MM/dd HH:mm");
 
@@ -65,7 +66,8 @@ namespace RollsMary.Data.Infos.Report {
                         }
 
                         switch (item.wIsSpecialCreateQualified) {
-                            case "S": _ws.Cells["O" + _rowNumStr].Value = Lang.txtSpecialCreateQualified;
+                            case "S":
+                                _ws.Cells["O" + _rowNumStr].Value = Lang.txtSpecialCreateQualified;
                                 break;
                             case "I":
                                 _ws.Cells["O" + _rowNumStr].Value = item.wDiffCreateDateDayCnt.ToString() + Lang.txtSpecialCreateUnQualifiedInDays;

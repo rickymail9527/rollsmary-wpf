@@ -38,8 +38,8 @@
         <TextBlock
             MinWidth="{Binding wTextMinWidth}"
             Style="{StaticResource LabelStyle}"
-            Text="{Binding ItemListName}" 
-            Visibility="{Binding IsShowText, Converter={StaticResource BoolToVisibilityConverter}}"/>
+            Text="{Binding ItemListName}"
+            Visibility="{Binding IsShowText, Converter={StaticResource BoolToVisibilityConverter}}" />
         <StackPanel Visibility="{Binding IsShowListBox}">
             <b:ListBoxEx
                 Width="600"
@@ -82,8 +82,12 @@
             SelectedValue="{Binding SelectedItem}"
             Visibility="{Binding IsShowComboBox}" />
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="100" Visibility="{Binding IsShowCheckList}" Background="Transparent">
-            <ItemsControl ItemsSource="{Binding ItemList}" Background="Transparent">
+        <ScrollViewer
+            MaxHeight="100"
+            Background="Transparent"
+            VerticalScrollBarVisibility="Auto"
+            Visibility="{Binding IsShowCheckList}">
+            <ItemsControl Background="Transparent" ItemsSource="{Binding ItemList}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <CheckBox
@@ -95,6 +99,6 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
-        
+
     </StackPanel>
 </local:BaseCore>

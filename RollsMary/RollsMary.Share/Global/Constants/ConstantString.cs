@@ -172,6 +172,8 @@ namespace RollsMary.Share.Global.Constants {
         /// value = "dd/MM/yyyy"
         /// </summary>
         public const string STR_DATE_DAY_MONTH_YEAR = "dd/MM/yyyy";
+        //2019-05-17 用戶 (OP#28415  (新會籍) 新查數易介面)
+        public const string STR_VALID_DATE_PERMANENT = "2099-12-31"; //永久
 
         #endregion "Date & Time 後來參照舊版View或Report加入的Formart"
 

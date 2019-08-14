@@ -52,7 +52,6 @@ namespace RollsMary.BPlay.ViewModel {
         private bool _afterload_Data = false;
         private bool _afterload_Ratio = false;
         private bool _afterCommRateInit = false;
-        private GetBPlayAgentProfileExtResult __BPlayAgentProfileExtResult = null;
 
         public BPlayDtlViewModel(IBPlayRepository pRepository) { __repository = pRepository; }
 
@@ -76,9 +75,10 @@ namespace RollsMary.BPlay.ViewModel {
                 PageActionType = ActionType.INSERT;
             }
             if (ParamIn != null) {
-                if (!string.IsNullOrEmpty(ParamIn.bRefNo) && ((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2") {
+                if (!string.IsNullOrEmpty(ParamIn.bRefNo) && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay")) {
                     PageActionType = ActionType.EDIT;
                 }
+
             }
             RaisePropertyChanged("RollComboSource");
 
@@ -357,15 +357,16 @@ namespace RollsMary.BPlay.ViewModel {
                 if (value.wExchangeStatus == 'Y') {
                     IsEnabled_ExChangeStatus = BPlayStatusType.EXCHANGESTATUS_Off;
                 }
-                if (value.wGameSite != LoginInfo.wCompNo) {
+                IsEnabled_ExchangeBtn = true;
+                if (value.wGameSite != LoginInfo.wCompNo) { // && !(IsFlow && ((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") //E城出碼電投部分跨館已經需要在開數場館出現，其他場館入來只能看，不能改
                     IsEnabled = BPlayStatusType.VIEW;
                     IsEnabled_ExChangeStatus = BPlayStatusType.VIEW;
                     Set_CommandEnable(CommandLst.SaveCommand, false);
                     Set_CommandEnable(CommandLst.SavePrintCommand, false);
                     IsEnabled_ExchangeBtn = false;
                 }
-
-                if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || value.wTelebetTranDtlRowID != null) {
+                //2019-02-20 如果是電投的B單 不能在B數裡按交易（直接在B數Menu->B數管理） wChipCode == "TB"
+                if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || ((BPlayModel)ParamIn).wFmFunctionCd == "SCMV3TELBTRANLST" || value.wTelebetTranDtlRowID != null || value.wIsTelebetTranV3 == "Y") {
                     IsEnabled_ExchangeBtn = false;
                 }
             }
@@ -378,13 +379,36 @@ namespace RollsMary.BPlay.ViewModel {
             set {
                 Set(() => IsEnabled, ref __IsEnabled, value);
                 UcAgentVM.wIsEnabled = value == BPlayStatusType.NEW;
+                if (IsFlow && FlowCd == "SCMv3_BPlay" && __IsEnabled == BPlayStatusType.NEW) {//如果是E城出碼的確認的B數，DISABLE 凍結柴金額後面的選擇
+                    IsEnabled_MaxIOUHoldAmt = BPlayStatusType.VIEW;
+                    IsEnabled_RollSourceListBox = BPlayStatusType.VIEW;
+                } else {
+                    IsEnabled_MaxIOUHoldAmt = __IsEnabled;
+                    IsEnabled_RollSourceListBox = __IsEnabled;
+                }
+            }
+        }
+
+        private BPlayStatusType __IsEnabled_MaxIOUHoldAmt = BPlayStatusType.VIEW;
+        public BPlayStatusType IsEnabled_MaxIOUHoldAmt {
+            get { return __IsEnabled_MaxIOUHoldAmt; }
+            set {
+                Set(() => IsEnabled_MaxIOUHoldAmt, ref __IsEnabled_MaxIOUHoldAmt, value);
+            }
+        }
+
+        private BPlayStatusType __IsEnabled_RollSourceListBox = BPlayStatusType.VIEW;
+        public BPlayStatusType IsEnabled_RollSourceListBox {
+            get { return __IsEnabled_RollSourceListBox; }
+            set {
+                Set(() => IsEnabled_RollSourceListBox, ref __IsEnabled_RollSourceListBox, value);
             }
         }
 
         private BPlayStatusType __IsEnabled_ExChangeStatus = BPlayStatusType.EXCHANGESTATUS_On;
         public BPlayStatusType IsEnabled_ExChangeStatus { get { return __IsEnabled_ExChangeStatus; } set { Set(() => IsEnabled_ExChangeStatus, ref __IsEnabled_ExChangeStatus, value); } }
 
-        private bool __IsEnabled_ExchangeBtn = true;
+        private bool __IsEnabled_ExchangeBtn = false;
         public bool IsEnabled_ExchangeBtn { get { return __IsEnabled_ExchangeBtn; } set { Set(() => IsEnabled_ExchangeBtn, ref __IsEnabled_ExchangeBtn, value); } }
 
         private bool __VisSecondCurr = false;
@@ -546,7 +570,7 @@ namespace RollsMary.BPlay.ViewModel {
                 if (_afterload_Data) {
                     Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.BPLAY_DTL);
                     value = BPlayTranDtlData.wExchangeStatus ?? 'N';
-                }                
+                }
                 Set(() => wExchangeStatus, ref _wExchangeStatus, value);
             }
         }
@@ -688,7 +712,7 @@ namespace RollsMary.BPlay.ViewModel {
                         UcCustomerVM.wAgentCodeIn = null;
                     }
 
-                    LoadBPlayAgentProfileExtData();
+                    //LoadBPlayAgentProfileExtData();//2019-07-07 舊版個人化設定停用
                     Cal_MaxIOU();
                 }
             }
@@ -739,13 +763,10 @@ namespace RollsMary.BPlay.ViewModel {
                     Cal_Amount();
                     BPlayTranDtlData.wOnTableCapitalAmt = BPlayTranDtlData.wCapital;
                     Cal_WinLoss();
-                    if (__BPlayAgentProfileExtResult != null && __BPlayAgentProfileExtResult.BPlayMaxLimitMultiple > 0) {
-                        BPlayTranDtlData.wCapLimitAmt = BPlayTranDtlData.wCapital * __BPlayAgentProfileExtResult.BPlayMaxLimitMultiple;
-                    }
                     break;
                 case "wTableCheckOutAmt":
                     Cal_WinLoss();
-                    if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST") {
+                    if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || ((BPlayModel)ParamIn).wFmFunctionCd == "SCMV3TELBTRANLST") {
                         BPlayTranDtlData.wStoreLocal = 0;
                     } else {
                         BPlayTranDtlData.wStoreLocal = BPlayTranDtlData.wTableCheckOutAmt ?? 0;
@@ -831,19 +852,21 @@ namespace RollsMary.BPlay.ViewModel {
                 } else {
                     List<CurrencyModel> _tmpCompCurrCodeSource = this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
 
-                    this.CompCurrCodeSource = new List<CurrencyModel>();
-                    this.CompCurrCodeSource.Add(new CurrencyModel() { wCurrCode = "", wCName = "", wEName = "" });
+                    List<CurrencyModel> _tmpResult = new List<CurrencyModel>();
+
+                    _tmpResult.Add(new CurrencyModel() { wCurrCode = "", wCName = "", wEName = "" });
 
                     if (SysInfo.RollCombo != null) {
                         string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
 
-                        this.CompCurrCodeSource.AddRange(_tmpCompCurrCodeSource.Where(x => wSettleCurrCode.Contains(x.wCurrCode) && x.wCurrCode != BPlayTranDtlData.wCurrCode).ToList());
+                        _tmpResult.AddRange(_tmpCompCurrCodeSource.Where(x => wSettleCurrCode.Contains(x.wCurrCode) && x.wCurrCode != BPlayTranDtlData.wCurrCode).ToList());
 
                         //BPlayTranDtlData.wSourceCurrCode = wSettleCurrCode[0];
                     } else {
-                        this.CompCurrCodeSource.AddRange(_tmpCompCurrCodeSource);
+                        _tmpResult.AddRange(_tmpCompCurrCodeSource);
                     }
 
+                    this.CompCurrCodeSource = new List<CurrencyModel>(_tmpResult);
                     BPlayTranDtlData.wSourceCurrCode = "";
 
 
@@ -857,6 +880,7 @@ namespace RollsMary.BPlay.ViewModel {
                 RaisePropertyChanged("BPlayTranDtlData");
             }
 
+            RaisePropertyChanged("CompCurrCodeSource");
         }
 
         private void BPlayDtlViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e) {
@@ -934,7 +958,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                             wTelebetTranDtlRowID = BPlayTranDtlData.wTelebetTranDtlRowID ?? 0;
                             //電投V2 再存入做B數加彩自動跳
-                            if (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2") {
+                            if (IsFlow && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") && (((BPlayModel)ParamIn).wIsAddCapital == "Y")))) {//E城出碼電投部分加彩自動跳
                                 BPlayTranDtlData.wStatusBPlay = "5";
                                 wTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID;
                                 BPlayTranDtlData.wCapitalTemp = ((BPlayModel)ParamIn).wAmount;
@@ -1105,6 +1129,10 @@ namespace RollsMary.BPlay.ViewModel {
                 }
             }
 
+            if (IsFlow && FlowCd == "SCMv3_BPlay" && RollComboSource.Count > 0 && RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).Count() > 0) {
+                wRollCombo = RollComboSource.Where(q => (q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)) && q.wChipCode == ((BPlayModel)ParamIn).wChipCode).FirstOrDefault().wRollCombo;
+            }
+
             ////set default
             //if (RollComboSource.Where(q => q.wCurrCode == "HKD" && q.wChipCode == "HKD").Any()) {
             //    wRollCombo = RollComboSource.Where(q => q.wCurrCode == "HKD" && q.wChipCode == "HKD").FirstOrDefault().wRollCombo;
@@ -1203,6 +1231,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                 }
             }
+            BPlayTranRatioData = BaseIsTelB ? new DataList<GetBPlayTranAgentResult>(BPlayTranRatioData.Where(a => a.wParticipantType != "Operate").ToList()) : BPlayTranRatioData;
 
             _afterload_Ratio = true;
         }
@@ -1363,7 +1392,10 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
             if (BPlayTranDtlData.wTelebetTranDtlRowID != null || wTelebetTranDtlRowID != 0) {
-                if (BPlayTranDtlData.wIsSecretPlay == 'Y') {
+                //2019-03-10 R#56561 Fix 電投玩法的B數出現 Warn “好E投B數單不能偷食”
+                //電投玩法的B數去掉這個Warn
+                bool _isSCMV3BPlay = IsFlow && FlowCd == "SCMv3_BPlay";
+                if (BPlayTranDtlData.wIsSecretPlay == 'Y' && !_isSCMV3BPlay) {
                     ShowMessage(DialogType.Caution, Lang.msgBPlayEasyBetCannotSecretPlay);
                     return false;
                 }
@@ -1381,7 +1413,7 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
             if (BPlayTranRatioData != null && BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).Any()) {
-                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, BPlayTranDtlData.wCapitalType, BPlayTranDtlData.wCustType, BPlayTranDtlData.wPlayType, BPlayTranDtlData.wChipCode, BPlayTranDtlData.wCustCurrCode, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList());
+                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, UcCompanyVM.wCageCodeIn, BPlayTranDtlData.wCapitalType, BPlayTranDtlData.wCustType, BPlayTranDtlData.wPlayType, BPlayTranDtlData.wChipCode, BPlayTranDtlData.wCustCurrCode, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList());
                 if (_isCanBPlayMaxRatio == false) {
                     return false;
                 }
@@ -1419,9 +1451,9 @@ namespace RollsMary.BPlay.ViewModel {
 
             BPlayModelExtend bExt = null;
             if (IsFlow) {
-                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay" && PageActionType == ActionType.INSERT) {
+                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") { //&& PageActionType == ActionType.INSERT) {   //2019-03-18 後面有判斷，update也要處理
                     bExt = new BPlayModelExtend() {
-                        pTelebetTranDtlRowID = wTelebetTranDtlRowID,
+                        pTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID,
                         pFlowCd = "SCMv3_BPlay"
                     };
                 }
@@ -1595,7 +1627,7 @@ namespace RollsMary.BPlay.ViewModel {
                         BPlayTranDtlData.wDrinkRate = _u.wLst.FirstOrDefault().wConsumeRate;
                         BPlayTranDtlData.wRewardCommRate = _u.wLst.FirstOrDefault().wRewardCommRate;
                     } else {
-                        
+
                         //偷食...食津變佣金
                         if (BPlayTranDtlData.wIsSecretPlay == 'Y') {
                             BPlayTranDtlData.wCommRate = _u.wLst.FirstOrDefault().wCommRate + _u.wLst.FirstOrDefault().wConsumeRate;
@@ -1867,8 +1899,8 @@ namespace RollsMary.BPlay.ViewModel {
                 if (CommRateHistory == null || string.IsNullOrEmpty(pRefNo))
                     return;
 
-                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo 
-                    && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo 
+                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo
+                    && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo
                     && CommRateHistory.wRewardCommRateFrom == CommRateHistory.wRewardCommRateTo)
                     return;
 
@@ -1907,55 +1939,14 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
-        private async void LoadBPlayAgentProfileExtData() {
-            if (PageActionType == ActionType.INSERT) {
-                if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-                    try {
-                        GetBPlayAgentProfileExtRt _rt = new GetBPlayAgentProfileExtRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn };
-                        GetBPlayAgentProfileExtRp _u = await __repository.GetBPlayAgentProfileExtAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
-                                __BPlayAgentProfileExtResult = _u.wLst.FirstOrDefault();
-                                if (_u.wLst.Where(s => !string.IsNullOrEmpty(s.UpLvlAgentCodeIn)).Any()) {
-                                    List<GetBPlayAgentProfileExtResult> _upLvlList = _u.wLst.Where(s => !string.IsNullOrEmpty(s.UpLvlAgentCodeIn)).ToList();
-                                    foreach (GetBPlayAgentProfileExtResult _tempResult in _upLvlList) {
-                                        BPlayTranRatioData.Add(new GetBPlayTranAgentResult() {
-                                            RowID = 0,
-                                            wBPlayTranRID = 0,
-                                            wAgentCodeIn = _tempResult.UpLvlAgentCodeIn,
-                                            wAgentCode = _tempResult.UpLvlAgentCode,
-                                            wParticipantType = "",
-                                            wParticipantName = "",
-                                            wRatio = 0,
-                                            wShareRatio = 0,
-                                            wCommRate = 0,
-                                            wCName = _tempResult.UpLvlAgentCName,
-                                            wAgentCode_Display = _tempResult.UpLvlAgentCode_Display
-                                        });
-                                    }
-                                }
-                            }
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                        }
-                    } catch (Exception ex) {
-                        ShowMessage(DialogType.Error, ex.Message);
-                    }
-
-                } else {
-                    __BPlayAgentProfileExtResult = null;
-                }
-
-            }
-        }
-
-        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCapitalType, char? pCustType, string pPlayType, string pChipCode, string pCurrCode, List<GetBPlayTranAgentResult> pAgentRatioList) {
+        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCageCodeIn, string pCapitalType, char? pCustType, string pPlayType, string pChipCode, string pCurrCode, List<GetBPlayTranAgentResult> pAgentRatioList) {
             bool _isCanBPlayMaxRatio = true;
             try {
                 List<CheckCanBPlayMaxRatioModel> _modelList = new List<CheckCanBPlayMaxRatioModel>();
                 if (pAgentRatioList != null && pAgentRatioList.Count > 0) {
                     pAgentRatioList.ForEach(s => _modelList.Add(new CheckCanBPlayMaxRatioModel() {
                         CompNo = pCompNo,
+                        CageCodeIn = pCageCodeIn,
                         CapitalType = pCapitalType,
                         CustType = pCustType,
                         PlayType = pPlayType,

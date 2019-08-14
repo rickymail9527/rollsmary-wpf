@@ -17,6 +17,11 @@
         public string FinancialTranType { get; set; }
         public long BPlayRefRowID { get; set; }
         public string BPlayRefNo { get; set; }
+        public long PokerTranCentreRowID { get; set; }
+        public string RecType { get; set; }
+        public string IsFundInComplete { get; set; }
+        public long RowID { get; set; }
+        public string RefNo { get; set; }
     }
 
     public class EasybetDataModel {

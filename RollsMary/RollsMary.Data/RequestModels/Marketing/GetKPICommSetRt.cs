@@ -23,6 +23,7 @@ namespace RollsMary.Data.RequestModels.Marketing {
         [DataMember]
         public string pAddRecord { get; set; }
 
-
+        [DataMember]
+        public string pTeamLocation { get; set; }
     }
 }

@@ -35,10 +35,13 @@ namespace RollsMary.Base.ViewModel.Popup {
             Messenger.Default.Register<DialogMessage>(this, message => {
                 //OP#24422,2019-01-23 ,"所有UI" 加入保存失敗提示確認
                 if (message.dialogType == DialogType.Error || message.dialogType == DialogType.Warning) {
-                    var msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel() { Title = Lang.msgErrorNotice, Message = message.Message });
-                    ((NotifyMessageBoxViewModel)msgBox.DataContext).ParentWindow = msgBox;
-                    msgBox.ShowDialog();
-                    msgBox = null;
+                    if (Thread.CurrentThread == Dispatcher.CurrentDispatcher.Thread) {
+                        System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, (ThreadStart)delegate () {
+                            OnDialogMessageBox(message);
+                        });
+                    } else {
+                        OnDialogMessageBox(message);
+                    }
                 } else {
                     if (Thread.CurrentThread == Dispatcher.CurrentDispatcher.Thread) {
                         System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, (ThreadStart)delegate () {
@@ -49,6 +52,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                     }
                 }
             });
+        }
+
+        private void OnDialogMessageBox(DialogMessage pMessage) {
+            var msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel() { Title = Lang.msgErrorNotice, Message = pMessage.Message });
+            ((NotifyMessageBoxViewModel)msgBox.DataContext).ParentWindow = msgBox;
+            msgBox.ShowDialog();
         }
 
         public BaseCore CurrentNotification {

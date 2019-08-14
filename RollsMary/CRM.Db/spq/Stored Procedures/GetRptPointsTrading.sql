@@ -20,7 +20,16 @@ AS
         SET @pFromDate = ISNULL(@pFromDate, CAST('1900-01-01' AS DATETIME2));
         SET @pToDate = ISNULL(@pToDate, CAST('2099-12-31' AS DATETIME2));    					            
 	
-        WITH cteData AS (
+        WITH tmp AS(
+            SELECT ptr.wPointsTradingRid , 
+                   wRemark = STUFF((SELECT DISTINCT CONCAT( ',', CHAR(10), pr.wRemarks) 
+                                   FROM dbo.ePointsTradingRemarks pr
+                                   WHERE ptr.wPointsTradingRid = pr.wPointsTradingRid
+                                   FOR XML PATH('')), 1, 2, N'')
+            FROM   dbo.ePointsTradingRemarks ptr
+            GROUP BY ptr.wPointsTradingRid
+        ),
+        cteData AS (
             SELECT
                 pt.RowID , 
                 pt.wRequestDt , 
@@ -37,13 +46,15 @@ AS
                 pt.wTradingStatus ,
                 pts.wTitle AS wTradingStatusName ,
                 wOutstandAmt=pt.wTargetAmt-pt.wAmtDone,
-                wFollowStaffName=CASE WHEN @pLangCd = 'en-GB' THEN staff.wName ELSE staff.wCName END 
+                wFollowStaffName=CASE WHEN @pLangCd = 'en-GB' THEN staff.wName ELSE staff.wCName END ,
+                wRemark = ISNULL(tmp.wRemark,'')
             FROM dbo.ePointsTrading pt 
             LEFT JOIN RollsMary.dbo.mAgent ag ON pt.wAgentCodeIn = ag.wAgentCodeIn
             LEFT JOIN RollsMary.dbo.mUsr staff ON staff.RowID = pt.wFollowStaffRid
             LEFT JOIN CRM.dbo.mLookUp ptt ON ptt.wCode = pt.wTradingType AND ptt.wType = 'POINTS_TRADING_TYPE' AND ptt.wLangCd = @pLangCd
             LEFT JOIN CRM.dbo.mLookUp ps ON ps.wCode = pt.wPointsType AND ps.wType = 'POINTS_TYPE' AND ps.wLangCd = @pLangCd
             LEFT JOIN CRM.dbo.mLookUp pts ON pts.wCode = pt.wTradingStatus AND pts.wType = 'POINTS_TRADING_STATUS' AND pts.wLangCd = @pLangCd
+            LEFT JOIN tmp ON tmp.wPointsTradingRid = pt.RowID
             WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = '' OR pt.wAgentCodeIn = @pAgentCodeIn )
                 AND ( @pTradingStatus IS NULL OR @pTradingStatus = '' OR pt.wTradingStatus = @pTradingStatus )
                 AND (@pTradingType IS NULL OR @pTradingType = ''OR pt.wTradingType = @pTradingType)

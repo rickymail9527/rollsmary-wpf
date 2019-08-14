@@ -148,6 +148,7 @@
                                         b:GridViewSort.PropertyName="AdmissionID"
                                         DisplayMemberBinding="{Binding AdmissionID}"
                                         Header="{x:Static lang:Lang.txtSession}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding TelbTranVer, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTranVerOptLst.OptionsAll}}" Header="{x:Static lang:Lang.txtTelbTranVer}" />
                                     <GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -195,7 +196,7 @@
                     <Grid>
                         <Grid.RowDefinitions>
                             <!--<RowDefinition Height="150" />-->
-                            <RowDefinition Height="180" />
+                            <RowDefinition Height="220" />
                             <RowDefinition Height="*" />
 
                         </Grid.RowDefinitions>
@@ -214,8 +215,8 @@
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="*" />
+                                    <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
-
 
                                 <!--  Row 0  -->
                                 <Border
@@ -323,7 +324,13 @@
                                     Grid.Column="0"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wWinLossAmt}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wWinLossAmt}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="PreviewMouseUp">
+                                                    <i:InvokeCommandAction Command="{Binding ShowSCMv3TeleBetTranCheckOutCommand}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBlock>
                                     </Border>
                                 </Border>
                                 <Border
@@ -335,6 +342,32 @@
                                             IsEnabled="False"
                                             Style="{StaticResource TextBoxStyle_Text}"
                                             Text="{Binding wTotWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </Border>
+                                </Border>
+                                <!-- Row 5 20190409 添加水錢-->
+                                <Border
+                                    Grid.Row="5"
+                                    Grid.Column="0"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wTips_M}">
+                                            <!--<i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="PreviewMouseUp">
+                                                    <i:InvokeCommandAction Command="{Binding ShowSCMv3TeleBetTranCheckOutCommand}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>-->
+                                        </TextBlock>
+                                    </Border>
+                                </Border>
+                                <Border
+                                    Grid.Row="5"
+                                    Grid.Column="1"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wTotTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </Border>
                                 </Border>
                             </Grid>
@@ -369,22 +402,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding DataContext.RetryFundOutCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.txtRetry}"
-                                                        DataContext="{Binding}"
-                                                        ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
-                                                        Visibility="{Binding VisRetryFundOutProcess, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}" />
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                        <GridViewColumn DisplayMemberBinding="{Binding ActionType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options_V3}}" Header="{x:Static lang:Lang.wType}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding ActionType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options_V3}}" Header="{x:Static lang:Lang.wType}" />
                                     <GridViewColumn
                                         b:GridViewSort.PropertyName="CrtTimestamp"
                                         DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
@@ -393,7 +411,10 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding Amount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding CustCurTableBal, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountPoint}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding UpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
-                                </GridView>
+                                        <!--2019-04-08 添加狀態-->
+                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtStatus}" DisplayMemberBinding="{Binding SysStatus,Converter={StaticResource OptionConverter},
+                                        ConverterParameter={x:Static opt:TelebetTranSysStatusOptLst.OptionsAll}}"/>
+                                    </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
                         </AdornerDecorator>

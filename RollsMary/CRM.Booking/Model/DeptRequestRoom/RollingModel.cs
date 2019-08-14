@@ -15,10 +15,10 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __date, value.Date); }
         }
 
-        private decimal __rollingSummary;
-        public decimal RollingSummary {
-            get { return __rollingSummary; }
-            set { this.SetValue(ref __rollingSummary, value); }
+        private decimal __rollingAmt;
+        public decimal RollingAmt {
+            get { return __rollingAmt; }
+            set { this.SetValue(ref __rollingAmt, value); }
         }
 
         private decimal __rollingPercent;

@@ -1633,5 +1633,18 @@ namespace RollsMary.Place.Service {
 
             return _rtn;
         }
+
+        public GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt) {
+            GetTelebetCompSetRp _rtn = new GetTelebetCompSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTelebetCompSet(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

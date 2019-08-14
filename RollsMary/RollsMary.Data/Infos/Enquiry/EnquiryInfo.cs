@@ -60,7 +60,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                         _isSpecial = "N";
                     }
                     _rtnList = _dc.GetSMS(_sRowID, _seqNo, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pType, pRt.pTel,
-                                        pRt.pLineGrp, "", "", pRt.pFromDate, pRt.pToDate, _isSpecial, pRt.pSMSType, pRt.pMessage, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                                        pRt.pLineGrp, "", "", pRt.pFromDate, pRt.pToDate, _isSpecial, pRt.pSMSType, pRt.pMessage, pRt.pStatus, pRt.bPageNum, pRt.bPageSize, pRt.pSource).ToList();
 
                 }
                 pMsg = "OK";
@@ -78,7 +78,7 @@ namespace RollsMary.Data.Infos.Enquiry {
             try {
                 using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetSMSDtl(pRt.pRefRowID).ToList();
+                    _rtnList = _dc.GetSMSDtl(pRt.pRefRowID, pRt.pSource).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -95,7 +95,7 @@ namespace RollsMary.Data.Infos.Enquiry {
             try {
                 using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetSMSMessageLang(pRt.pRefRowID).ToList();
+                    _rtnList = _dc.GetSMSMessageLang(pRt.pRefRowID, pRt.pSource).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -116,7 +116,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                     _dc.CommandTimeout = 180;
                     _rtnList = _dc.GetRollEnq(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pCageLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
                         pRt.pRollingAmt, pRt.pLineGrp, pRt.pRtnCur, pRt.pLocationGrp, pRt.pChipCode, pRt.pCurrCode,
-                        pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pIncludeRollingInstant).ToList();
+                        pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pIncludeRollingInstant, pRt.pIncludeLineGrpType, pRt.pSettleCurrCode, pRt.pExcludePropsChipAcct).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -135,7 +135,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                     _dc.CommandTimeout = 180;
                     _rtnList = _dc.GetRollEnq_Grp(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pCageLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
                         pRt.pRollingAmt, pRt.pShowLevel, pRt.pLineGrp, pRt.pRtnCur, pRt.pLocationGrp, pRt.pChipCode, pRt.pCurrCode,
-                        pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pAgentCodeIn_CompRelate, pRt.pIncludeRollingInstant).ToList();
+                        pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pAgentCodeIn_CompRelate, pRt.pIncludeRollingInstant, pRt.pIncludeLineGrpType, pRt.pSettleCurrCode, pRt.pExcludePropsChipAcct).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

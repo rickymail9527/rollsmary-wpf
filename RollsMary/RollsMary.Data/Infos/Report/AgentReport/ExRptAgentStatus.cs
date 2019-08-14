@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
                 if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
                 if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
+                if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
 
                 //DateTime? pFromDate;
@@ -37,7 +38,7 @@ namespace RollsMary.Data.Infos.Report {
                 //  if (__valCollect["pFDate"] is string) pFromDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
                 //    if (__valCollect["pTDate"] is string) pToDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
 
-                List<GetRptAgentStatusResult> agentStatusResultsLst = rptInfo.GetRptAgentStatus(pAgentCodeIn, 0, "", pFDate, pTDate);
+                List<GetRptAgentStatusResult> agentStatusResultsLst = rptInfo.GetRptAgentStatus(pAgentCodeIn, 0, "", pFDate, pTDate, pIncludeInactiveAccount);
 
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\ExRptAgentStatusTemp.xlsx";

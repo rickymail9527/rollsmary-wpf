@@ -651,11 +651,12 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
-        public async Task<GetCRMLookUpRp> GetCRMLookUp(GetCRMLookUpRt pRt) {
-            GetCRMLookUpRp _rtn = new GetCRMLookUpRp();
+        //服務端已刪除該方法，這裡去掉
+        public GetServiceCounterRp GetServiceCounter() {
+            GetServiceCounterRp _rtn = new GetServiceCounterRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetCRMLookUpAsync(pRt);
+                    _rtn = _client.GetServiceCounter();
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -663,11 +664,11 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
-        public GetServiceCounterRp GetServiceCounter() {
-            GetServiceCounterRp _rtn = new GetServiceCounterRp();
+        public GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt) {
+            var _rtn = new GetCRMReqBookingQtyRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetServiceCounter();
+                    _rtn = _client.GetCRMReqBookingQty(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -811,6 +812,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt) {
+            GetPitRequestCountRp _rtnList = new GetPitRequestCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetPitRequestCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt) {
             GetTelebetTranFundInRequestCountRp _rtn = new GetTelebetTranFundInRequestCountRp();
             using (var _client = CreateClient()) {
@@ -829,6 +842,70 @@ namespace RollsMary.Core.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTelebetTranListCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetALLRollComboRp> GetALLRollCombo() {
+            GetALLRollComboRp _rtn = new GetALLRollComboRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetALLRollComboAsync();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetPokerCompanyLstRp GetPokerCompanyLst() {
+            GetPokerCompanyLstRp _rtn = new GetPokerCompanyLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerCompanyLst();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetPokerTranCentreCountRp> GetPokerTranCentreCountAsync(GetPokerTranCentreCountRt pRt) {
+            GetPokerTranCentreCountRp _rtn = new GetPokerTranCentreCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranCentreCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetRemittanceTranExchangeCountRp> GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt) {
+            GetRemittanceTranExchangeCountRp _rtnList = new GetRemittanceTranExchangeCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetRemittanceTranExchangeCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
+        public async Task<GetHoldChipTranCountRp> GetHoldChipTranCount(GetHoldChipTranCountRt pRt) {
+            GetHoldChipTranCountRp _rtn = new GetHoldChipTranCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetHoldChipTranCountAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

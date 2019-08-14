@@ -18,7 +18,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstV2.Add(new Option() { Key = "S", Title = Lang.global_txtShare });
             __lstV2.Add(new Option() { Key = "S2", Title = Lang.global_txtShareS2 });
             __lstV2.Add(new Option() { Key = "Y", Title = Lang.txtIsDirectCreditAcc });
-            //__lstV2.Add(new Option() { Key = "N", Title = Lang.wAgent });
+            __lstV2.Add(new Option() { Key = "N", Title = Lang.wAgent });
 
             //Title = BG Color, Color = text Color, Descr = Text Color Code
             __lstColor.Add(new Option() { Key = "S", Title = "#fefefe", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#b9a46d")), wDescr = "#b9a46d" });

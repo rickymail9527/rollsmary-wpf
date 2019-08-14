@@ -60,7 +60,7 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         // 是否忽略此條件
-        public bool Inorge { get; set; }
+        public bool Ignore { get; set; }
         // Filter是系統默認，還是Usr自選
         public bool IsManual { get; }
         // Filter名稱
@@ -120,11 +120,11 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.Text) ? null : $"{this.Title}：{this.Text}";
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.Text) ? null : $"{this.Title}：{this.Text}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
         }
     }
     #endregion
@@ -137,13 +137,24 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(OptionTypeProperty, value); }
         }
 
-        private Func<Option, bool> __predicate;
-        public Func<Option, bool> Predicate {
+        public event Action<AutoCompleteTextBoxFilterItem> LostFocus;
+
+        private Func<Option, string, bool> __predicate;
+        public Func<Option, string, bool> Predicate {
             get { return __predicate; }
             set {
                 __predicate = value;
                 this.SetValue(ItemsProviderProperty, new OptionSuggestionProvider<Option>(this.ItemsSource, value));
             }
+        }
+
+        public static readonly DependencyProperty TextProperty = DependencyProperty.Register(nameof(Text), typeof(string), typeof(AutoCompleteTextBoxFilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as AutoCompleteTextBoxFilterItem;
+            _item.NotifyPropertyChanged(nameof(Text));
+        }));
+        public string Text {
+            get { return (string)this.GetValue(TextProperty); }
+            set { this.SetValue(TextProperty, value); }
         }
 
         public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register(nameof(SelectedItem), typeof(Option), typeof(AutoCompleteTextBoxFilterItem), new FrameworkPropertyMetadata((sender, e) => {
@@ -175,18 +186,26 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+        }
+
+        public void SelectedItemChanged(string text) {
+            if (!string.IsNullOrWhiteSpace(text) && this.SelectedItem == null) {
+                this.SelectedItem = this.ItemsSource?.FirstOrDefault(item => Predicate?.Invoke(item, text) == true);
+            }
+
+            this.LostFocus?.Invoke(this);
         }
 
         class OptionSuggestionProvider<T> : ISuggestionProvider {
             private IEnumerable<T> __itemsSource;
-            private Func<T, bool> __predicate;
+            private Func<T, string, bool> __predicate;
 
-            public OptionSuggestionProvider(IEnumerable<T> itemsSource, Func<T, bool> predicate) {
+            public OptionSuggestionProvider(IEnumerable<T> itemsSource, Func<T, string, bool> predicate) {
                 this.__itemsSource = itemsSource;
                 this.__predicate = predicate;
             }
@@ -195,7 +214,7 @@ namespace RollsMary.Share.CRM.Controls {
                 if (string.IsNullOrWhiteSpace(filter))
                     return this.__itemsSource;
                 else
-                    return this.__itemsSource?.Where(item => __predicate?.Invoke(item) == true).ToArray();
+                    return this.__itemsSource?.Where(item => __predicate?.Invoke(item, filter) == true).ToArray();
             }
         }
     }
@@ -232,17 +251,17 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+            return Ignore ? string.Empty : string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
         }
     }
 
     public enum OptionType {
         Key,
-        keyID
+        KeyID
     }
     #endregion
 
@@ -290,11 +309,11 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : this.SelectedDate == null ? null : $"{this.Title}：{this.SelectedDate?.ToString(this.DateFormat)}";
+            return Ignore ? string.Empty : this.SelectedDate == null ? null : $"{this.Title}：{this.SelectedDate?.ToString(this.DateFormat)}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(this.DateFormat));
+            return Ignore ? string.Empty : this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(this.DateFormat));
         }
     }
     #endregion
@@ -324,6 +343,12 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(IsChineseFormatProperty, value); }
         }
 
+        public static readonly DependencyProperty IsStartDateReadOnlyProperty = DependencyProperty.Register(nameof(IsStartDateReadOnly), typeof(bool), typeof(DateRangeFilterItem), new FrameworkPropertyMetadata(false));
+        public bool IsStartDateReadOnly {
+            get { return (bool)this.GetValue(IsStartDateReadOnlyProperty); }
+            set { this.SetValue(IsStartDateReadOnlyProperty, value); }
+        }
+
         // 開始日期
         public static readonly DependencyProperty StartDateProperty = DependencyProperty.Register(nameof(StartDate), typeof(DateTime?), typeof(DateRangeFilterItem), new FrameworkPropertyMetadata((sender, e) => {
             var _item = sender as DateRangeFilterItem;
@@ -338,6 +363,12 @@ namespace RollsMary.Share.CRM.Controls {
         public DateTime? StartDate {
             get { return (DateTime?)this.GetValue(StartDateProperty); }
             set { this.SetValue(StartDateProperty, value); }
+        }
+
+        public static readonly DependencyProperty IsEndDateReadOnlyProperty = DependencyProperty.Register(nameof(IsEndDateReadOnly), typeof(bool), typeof(DateRangeFilterItem), new FrameworkPropertyMetadata(false));
+        public bool IsEndDateReadOnly {
+            get { return (bool)this.GetValue(IsEndDateReadOnlyProperty); }
+            set { this.SetValue(IsEndDateReadOnlyProperty, value); }
         }
 
         // 結束日期
@@ -373,11 +404,38 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public override string ToTitleString() {
-            return Inorge ? string.Empty : this.StartDate == null && this.EndDate == null ? null : $"{this.Title}：{this.StartDate?.ToString(this.DateFormat)} {(this.StartDate != null && this.EndDate != null ? " —— " : "")} {this.EndDate?.ToString(this.DateFormat)}";
+            return Ignore ? string.Empty : this.StartDate == null && this.EndDate == null ? null : $"{this.Title}：{this.StartDate?.ToString(this.DateFormat)} {(this.StartDate != null && this.EndDate != null ? " —— " : "")} {this.EndDate?.ToString(this.DateFormat)}";
         }
 
         public override string ToString() {
-            return Inorge ? string.Empty : this.StartDate == null && this.EndDate == null ? null : string.Format(this.StringFormat, this.StartDate?.ToString(this.DateFormat), this.EndDate?.ToString(this.DateFormat));
+            return Ignore ? string.Empty : this.StartDate == null && this.EndDate == null ? null : string.Format(this.StringFormat, this.StartDate?.ToString(this.DateFormat), this.EndDate?.ToString(this.DateFormat));
+        }
+    }
+    #endregion
+
+    #region ToggleButton
+    public class ToggleButtonFilterItem : FilterItem {
+        public static readonly DependencyProperty IsCheckedProperty = DependencyProperty.Register(nameof(IsChecked), typeof(bool), typeof(ToggleButtonFilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as ToggleButtonFilterItem;
+            _item.NotifyPropertyChanged(nameof(IsChecked));
+        }));
+        public bool IsChecked {
+            get { return (bool)this.GetValue(IsCheckedProperty); }
+            set { this.SetValue(IsCheckedProperty, value); }
+        }
+
+        public ToggleButtonFilterItem(string name, int sort, bool isManual = false) : base(name, sort, isManual) { }
+
+        public override void Clearup() {
+            this.IsChecked = false;
+        }
+
+        public override string ToTitleString() {
+            return Ignore ? string.Empty : $"{this.Title}：{(this.IsChecked ? 'Y' : 'N')}";
+        }
+
+        public override string ToString() {
+            return Ignore ? string.Empty : string.Format(this.StringFormat, this.IsChecked ? 'Y' : 'N');
         }
     }
     #endregion

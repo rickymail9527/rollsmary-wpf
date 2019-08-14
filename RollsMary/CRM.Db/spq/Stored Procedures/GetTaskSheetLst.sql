@@ -94,7 +94,8 @@ AS
                                                               ts.wRelatedRid) AS wRelatedRidByNo ,
                                 rAgent.wAgentCode_Display AS wReqAgentCode_Display,
                                 mu.wUsrId AS wStaff,
-                                mu.wCName AS wStaffName
+                                mu.wCName AS wStaffName ,
+                                wAgentCodeIn = ts.wRelateAgentCodeIn
                        FROM     dbo.eTaskSheet ts
                                 LEFT JOIN dbo.mServiceCounter sc ON sc.RowID = ts.wCounterRid
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ts.wUpdBy

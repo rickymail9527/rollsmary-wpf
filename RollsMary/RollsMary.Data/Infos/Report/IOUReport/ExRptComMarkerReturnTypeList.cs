@@ -88,6 +88,7 @@ namespace RollsMary.Data.Infos.Report {
             AddLangDict("txtReturnType_C10K", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtReturnType_C10K", Lang.txtMarkerReturnTypeC10K, "rMarkerReturnTypeList")); //現碼還M(萬)
             AddLangDict("txtReturnType_W10K", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtReturnType_W10K", Lang.txtGRM10K, "rMarkerReturnTypeList"));                //贏錢回舊M(萬)
             AddLangDict("txtReturnType_S10K", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtReturnType_S10K", Lang.txtCommRetM10K, "rMarkerReturnTypeList"));                //佣金回M(萬)
+            AddLangDict("txtReturnType_T10K", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtReturnType_T10K", Lang.txtMarkerReturnTypeT10K, "rMarkerReturnTypeList"));       //匯款回M(萬)
             AddLangDict("txtReturnDate", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtReturnDate", Lang.txtReturnDate, "rMarkerReturnTypeList"));                //還款日期
             AddLangDict("txtUpdBy", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtUpdBy", Lang.wUpdBy, "rMarkerReturnTypeList"));                //經手人
             AddLangDict("txt_Day", _info.GetRptTranslatedCode(_langLst, pLangCode, "txt_Day", Lang.txt_DAY, "rMarkerReturnTypeList"));                //日數
@@ -119,7 +120,7 @@ namespace RollsMary.Data.Infos.Report {
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptComMarkerReturnTypeList.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
 
-                string[] MarkerTypeLst = new string[] { "N", "Y", "F" };
+                string[] MarkerTypeLst = new string[] { "O", "Y", "F" };   //2019-03-26 OP#26372,將N改為O狀態,O狀態不包括營運和海外
                 foreach (var pMarkerType in MarkerTypeLst) {
                     ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
@@ -193,10 +194,11 @@ namespace RollsMary.Data.Infos.Report {
                     _tempWS.Cells["S" + _headerRowStr].Value = langDict["txtReturnType_C10K"];
                     _tempWS.Cells["T" + _headerRowStr].Value = langDict["txtReturnType_W10K"];
                     _tempWS.Cells["U" + _headerRowStr].Value = langDict["txtReturnType_S10K"];
-                    _tempWS.Cells["V" + _headerRowStr].Value = langDict["txtReturnDate"];
-                    _tempWS.Cells["W" + _headerRowStr].Value = langDict["txtUpdBy"];
-                    _tempWS.Cells["X" + _headerRowStr].Value = langDict["txtIOURtnDays"];
-                    _tempWS.Cells["Y" + _headerRowStr].Value = langDict["txtIOUNoOfOverDue"];
+                    _tempWS.Cells["V" + _headerRowStr].Value = langDict["txtReturnType_T10K"];
+                    _tempWS.Cells["W" + _headerRowStr].Value = langDict["txtReturnDate"];
+                    _tempWS.Cells["X" + _headerRowStr].Value = langDict["txtUpdBy"];
+                    _tempWS.Cells["Y" + _headerRowStr].Value = langDict["txtIOURtnDays"];
+                    _tempWS.Cells["Z" + _headerRowStr].Value = langDict["txtIOUNoOfOverDue"];
 
                     foreach (KeyValuePair<string, List<GetRptMarkerReturnTypeLstResult>> _itemLst in _dict) {
                         ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_tempWS.Name + "-" + _itemLst.Key, _tempWS);
@@ -229,10 +231,11 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["S" + _rowId].Value = ((item.wCashChip_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
                             _ws.Cells["T" + _rowId].Value = ((item.wWinCash_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
                             _ws.Cells["U" + _rowId].Value = ((item.wComm_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
-                            _ws.Cells["V" + _rowId].Value = item.wRtnDate.Value.ToString("yy-MM-dd HH:mm");
-                            _ws.Cells["W" + _rowId].Value = pShowUsrId ? item.wUsrId : item.wUpdByName;
-                            _ws.Cells["X" + _rowId].Value = item.wRtnDays;
-                            _ws.Cells["Y" + _rowId].Value = item.wNoOfOverDue;
+                            _ws.Cells["V" + _rowId].Value = ((item.wRemittance_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
+                            _ws.Cells["W" + _rowId].Value = item.wRtnDate.Value.ToString("yy-MM-dd HH:mm");
+                            _ws.Cells["X" + _rowId].Value = pShowUsrId ? item.wUsrId : item.wUpdByName;
+                            _ws.Cells["Y" + _rowId].Value = item.wRtnDays;
+                            _ws.Cells["Z" + _rowId].Value = item.wNoOfOverDue;
 
                             _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 25, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                             for (int i = 0; i < 25; i++) {
@@ -251,7 +254,8 @@ namespace RollsMary.Data.Infos.Report {
                                          wCashChip_toM = _lst.Sum(s => s.wCashChip_toM),
                                          wDeposit_toM = _lst.Sum(s => s.wDeposit_toM),
                                          wWinCash_toM = _lst.Sum(s => s.wWinCash_toM),
-                                         wComm_toM = _lst.Sum(s => s.wComm_toM)
+                                         wComm_toM = _lst.Sum(s => s.wComm_toM),
+                                         wRemittance_toM = _lst.Sum(s => s.wRemittance_toM)
                                      }).FirstOrDefault();
 
                         _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 25, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
@@ -269,6 +273,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["S" + _rowId].Value = (((Total.wCashChip_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
                         _ws.Cells["T" + _rowId].Value = (((Total.wWinCash_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
                         _ws.Cells["U" + _rowId].Value = (((Total.wComm_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                        _ws.Cells["V" + _rowId].Value = (((Total.wRemittance_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
 
                         if (pReport == "RMARKRETTYLSTRPT") {
                             _ws.Columns["I"].Hidden = true;

@@ -41,6 +41,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             string _groupByCardCode = "N";
             if (__valCollect["pGroupByCardCode"] is string) _groupByCardCode = __valCollect["pGroupByCardCode"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             //
             /// <summary>
@@ -62,9 +63,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             List<GetRptRollRatioEnqResult> _dataLst = new List<GetRptRollRatioEnqResult>();
             if (pFDate <= new DateTime(1900, 1, 1) && pTDate <= new DateTime(1900, 1, 1)) {
-                _dataLst = _info.GetRptRollRatioEnq(pAgentCodeIns, pSelectedCompany, pCageCodeIn, null, null, pYearMth, pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate).ToList();
+                _dataLst = _info.GetRptRollRatioEnq(pAgentCodeIns, pSelectedCompany, pCageCodeIn, null, null, pYearMth, pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate, pIncludeInactiveAccount).ToList();
             } else {
-                _dataLst = _info.GetRptRollRatioEnq(pAgentCodeIns, pSelectedCompany, pCageCodeIn, pFDate, pTDate, pYearMth, pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate).ToList();
+                _dataLst = _info.GetRptRollRatioEnq(pAgentCodeIns, pSelectedCompany, pCageCodeIn, pFDate, pTDate, pYearMth, pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate, pIncludeInactiveAccount).ToList();
             }
             string _Path = __currDirectory + "ExcelTemplate\\AtRptRolling2Temp.xlsx"; // Server.MapPath("~/ExcelTemplate/AtRptRolling2Temp.xlsx");
             try {
@@ -92,7 +93,15 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         pShowTourDesc = Lang.txtAbroad;
                         break;
                 }
-                _sheet.Cells["B2"].Value = pShowTourDesc;
+
+                //2019-07-19 SCM時不顯示類別
+                if (__IsTelB) {
+                    _sheet.Cells["A2"].Value = "";
+                    _sheet.Cells["B2"].Value = "";
+                } else {
+                    _sheet.Cells["B2"].Value = pShowTourDesc;
+                }
+
 
                 int _startRow = 6;
 

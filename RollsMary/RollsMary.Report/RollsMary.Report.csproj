@@ -102,6 +102,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\CompanyLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryClassLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\DeptRoomEventLst.cs" />
@@ -110,6 +111,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\FerryTicketTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliRouteLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\HotelLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\PrivatePlaneSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogTypeList.cs" />
@@ -122,10 +124,17 @@
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
     <Compile Include="Helpers\InsertAutoCompleteTextBox.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\ChipTypeAllLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentAccountTypeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranCategoryLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranStatusLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranSubCategoryLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\LogGroupTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateGameSiteOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PokerChipCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PokerCurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelebCurrCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\DepCondSearchTypeLst_DICJ.cs" />
@@ -315,6 +324,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCompanyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCRMReportLstRp.datasource">

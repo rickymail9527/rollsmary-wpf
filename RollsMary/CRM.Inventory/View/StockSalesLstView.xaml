@@ -48,6 +48,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wSalesDateTime}" DisplayMemberBinding="{Binding wSalesDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wSalesman}" DisplayMemberBinding="{Binding wSalesmanName}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wSalesStatus}" DisplayMemberBinding="{Binding wSalesStatusName}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPickupAccount}" CellTemplate="{StaticResource Template_RecipientAgentCode}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wDebitAccount}" CellTemplate="{StaticResource Template_DebitAgentCode}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wTotalPrice}" DisplayMemberBinding="{Binding wSalesTotalPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wTotalCost}" DisplayMemberBinding="{Binding wTotalCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" />

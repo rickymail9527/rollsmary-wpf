@@ -229,6 +229,38 @@ namespace RollsMary.SysRetryProcess.Infos {
             }
 
         }
+
+        public List<Data.WS_OPDB.OPDB_GetValue_BindingOperateRefNoResult> OPDB_GetValue_BindingOperateRefNo(Data.WS_OPDB.OPDB_GetValue_BindingOperateRefNoRt pRt, ref string pMsg) {
+            var _rtnList = new List<Data.WS_OPDB.OPDB_GetValue_BindingOperateRefNoResult>();
+            Data.WS_OPDB.OperateDbSoapClient _opDbS = new Data.WS_OPDB.OperateDbSoapClient();
+            try {
+                _rtnList = _opDbS.OPDB_GetValue_BindingOperateRefNo(pRt, ref pMsg).ToList();
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public int BindingOperateRefNo_OP_SysRetryProcess(long? pRollTranDtlRID, long? pOperateTranDtlRID, string pOperateTranRefNo, long pUpdBy, ref int? pRtnCode, ref string pErrMessage) {
+            int _rtn = 0;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.BindingOperateRefNo_OP_SysRetryProcess(pRollTranDtlRID, pOperateTranDtlRID, pOperateTranRefNo, pUpdBy, ref pRtnCode, ref pErrMessage);
+                }
+                if (string.IsNullOrEmpty(pErrMessage)) {
+                    pErrMessage = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pErrMessage = _ex.Message;
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
         #endregion
     }
 }

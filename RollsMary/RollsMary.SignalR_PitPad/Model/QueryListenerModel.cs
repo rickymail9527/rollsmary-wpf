@@ -1,9 +1,10 @@
 ﻿using Microsoft.AspNet.SignalR;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using RollsMary.SignalR_PitPad.Constants;
 using RollsMary.SignalR_PitPad.Helper;
 using RollsMary.SignalR_PitPad.Hubs;
+using RollsMary.SignalR_PitPad.Infos;
+using RollsMary.SignalR_PitPad.Model.RollsMary;
+using RollsMary.SignalR_PitPad.Model.SUNERP;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -22,6 +23,9 @@ namespace RollsMary.SignalR_PitPad.Model {
         private string __connectionStr = "";
         private string __queryName = QueryName.NONE;
         private string __queryType = QueryType.COUNT;
+        private string __group = "";
+        private string __queryDBName = "";
+        SignalRInfo __info = new SignalRInfo();
         //public event UserChangeLogDelegate OnUserChangeLogChanged;
         //public event SessionChangedDelegate OnSessionChanged;
         //public event UserCreditAdjTranChangedDelegate OnUserCreditAdjTranChanged;
@@ -33,7 +37,7 @@ namespace RollsMary.SignalR_PitPad.Model {
         #endregion private properties
 
         //Constructor
-        public QueryListenerModel(string pConnectionStr, string pQueryName, string pQueryType, string pObserveCmd, string pAnalyseCmd, DateTime pLastestUpdatetime, string pTableName, string pExtraCondition) {
+        public QueryListenerModel(string pConnectionStr, string pQueryName, string pQueryType, string pObserveCmd, string pAnalyseCmd, DateTime pLastestUpdatetime, string pTableName, string pExtraCondition, string pDBName) {
             __connectionStr = pConnectionStr;
             __observeCmd = pObserveCmd;
             __analyseCmd = pAnalyseCmd;
@@ -42,6 +46,7 @@ namespace RollsMary.SignalR_PitPad.Model {
             __lastValue = pLastestUpdatetime;
             __tableName = pTableName;
             __extraCondition = pExtraCondition;
+            __queryDBName = pDBName;
             __conn = new SqlConnection(__connectionStr);
             //Init(__connectionStr);
         }
@@ -110,7 +115,11 @@ namespace RollsMary.SignalR_PitPad.Model {
                 if (LastValue == null || LastValue.ToString() == "" || ObserveCmd.ToUpper().Contains("EXEC"))
                     return "";
 
-                return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
+                if (__queryDBName == "SUNERP") {
+                    return Constants.ConstantString.SUNERPCONDITION_UPDATE_DATE_STR;
+                } else {
+                    return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
+                }
             }
         }
 
@@ -119,7 +128,11 @@ namespace RollsMary.SignalR_PitPad.Model {
                 if (LastValue == null || LastValue.ToString() == "" || AnalyseCmd.ToUpper().Contains("EXEC"))
                     return "";
 
-                return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
+                if (__queryDBName == "SUNERP") {
+                    return Constants.ConstantString.SUNERPCONDITION_UPDATE_DATE_STR;
+                } else {
+                    return Constants.ConstantString.CONDITION_UPDATE_DATE_STR;
+                }
             }
         }
 
@@ -229,28 +242,109 @@ namespace RollsMary.SignalR_PitPad.Model {
                         using (SqlDataReader _reader = _sqlAnalyseCmd.ExecuteReader()) {
                             _tbl.Load(_reader);
                             if (__queryType == QueryType.COUNT) {
-                                List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
-                                if (_dataList.Count() > 0) {
-                                    DataAnalyseCountModel _model = _tbl.DataTableToList<DataAnalyseCountModel>().OrderByDescending(od => od.wUpdDt).FirstOrDefault();
-                                    _model.wCount = _dataList.Count();
+                                if (__queryDBName == "SUNERP") {
+                                    List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
+                                    if (_dataList.Count() > 0) {
+                                        SUNERPDataAnalyseCountModel _model = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>().OrderByDescending(od => od.UpdDT).FirstOrDefault();
+                                        _model.RecCount = _dataList.Count();
 
-                                    var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<PitHub>();
 
-                                    if (__queryName == QueryName.NotificationPush.ToString()) {
-                                        List<NotificationPushModel> _modelList = _tbl.DataTableToList<NotificationPushModel>().ToList();
-                                        foreach (var item in _modelList) {
-                                            _context.Clients.Group(item.CompNo.ToString()).pushPitNotification(item.RefreshType);
+                                        if (__queryName == QueryName.NotificationPush.ToString()) {
+                                            List<NotificationPushModel> _modelList = _tbl.DataTableToList<NotificationPushModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPitNotification(item.RefreshType);
+                                            }
+                                        } else if (__queryName == QueryName.PitShift.ToString()) {
+                                            List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
+                                            }
+                                        } else if (__queryName == QueryName.PitTran.ToString()) {
+                                            List<NotificationPushModel> _modelList = _tbl.DataTableToList<NotificationPushModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
+                                            }
+                                            //CallPitCustDataListApi(_modelList);
+                                            CallPitCustDataRedisApi(_modelList);
+                                        } else if (__queryName == QueryName.PitNotification.ToString()) {
+                                            List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                __group = item.CompNo.ToString() + "_" + item.FollowBy.ToString();
+                                                _context.Clients.Group(__group).pushPitNotificationCount(item);
+                                            }
+                                        } else if (__queryName == QueryName.PitTablePushMsg.ToString()) {
+                                            List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPitTablePushMsgCount(item);
+                                            }
+                                        } else if (__queryName == QueryName.UserAppInfoLog.ToString()) {
+                                            List<AppInfoModel> _modelList = _tbl.DataTableToList<AppInfoModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.UserRID.ToString()).pushAppInfo(item);
+                                            }
+                                        } else if (__queryName == QueryName.PokerTranCentre) {
+                                            List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
+                                            }
+                                        } else if (__queryName == QueryName.PokerAgentRollCapital) {
+                                            List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
+                                            }
+                                        } else if (__queryName == QueryName.PokerTranAgentRoll) {
+                                            List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
+                                            }
+                                        } else {
+                                            //_context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         }
-                                    } else {
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                     }
-                                }
 
-                                DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
-                                Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
-                                LastValue = _latestUpdateTime;
-                                //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
-                                //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
+                                    DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    __info.SetLatestUpdateTime(__queryName, null);
+                                    LastValue = _latestUpdateTime;
+                                    //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
+                                    //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
+                                } else {
+                                    // RollsMary
+                                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
+                                    if (_dataList.Count() > 0) {
+                                        DataAnalyseCountModel _model = _tbl.DataTableToList<DataAnalyseCountModel>().OrderByDescending(od => od.wUpdDt).FirstOrDefault();
+                                        _model.wCount = _dataList.Count();
+
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<PitHub>();
+                                        List<NotificationPushModel> _pushList = new List<NotificationPushModel>();
+
+                                        if (__queryName == QueryName.CounterRolling.ToString()) {
+                                            List<DataAnalyseCountModel> _modelList = _tbl.DataTableToList<DataAnalyseCountModel>().ToList();
+                                            CompanyModel _comp = new CompanyModel();
+                                            _comp.compList = __info.GetCompanyList_Pit();
+                                            foreach (var item in _modelList) {
+                                                NotificationPushModel _push = new NotificationPushModel();
+                                                _push.CompNo = item.wCompNo;
+                                                _push.RefreshType = "ROLL";
+
+                                                // Push Msg
+                                                _context.Clients.Group(_push.CompNo.ToString()).pushPitNotification(_push.RefreshType);
+
+                                                foreach (var cage in _comp.compList.Where(x => x.wCompNo == item.wCompNo).ToList()) {
+                                                    _push.CageCodeIn = cage.wCageCodeIn;
+                                                    _pushList.Add(_push);
+                                                }
+                                            }
+
+                                            //CallPitCustDataListApi(_pushList);
+                                            CallPitCustDataRedisApi(_pushList);
+                                        }
+                                    }
+
+                                    DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    __info.SetLatestUpdateTime(__queryName, null);
+                                    LastValue = _latestUpdateTime;
+                                }
                             } else if (__queryType == QueryType.CHANGE) {
                                 //if (__queryName == QueryName.Version.ToString()) {
                                 //    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
@@ -281,7 +375,7 @@ namespace RollsMary.SignalR_PitPad.Model {
                 }
             } catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
-                EventLog.WriteEntry("RollsMarySignalR_PitPadService", "SignalR Push Data Error:" + _ex.Message, EventLogEntryType.Error);
+                EventLog.WriteEntry("RollsMarySignalR_PitPadService", "SignalR Push Data Error:" + __queryName + " " + _ex.Message, EventLogEntryType.Error);
             } finally {
                 RebindDependency();
             }
@@ -301,6 +395,39 @@ namespace RollsMary.SignalR_PitPad.Model {
         //        throw ex;
         //    }
         //}
+
+        private void CallPitCustDataListApi(List<NotificationPushModel> _modelList) {
+            string _urlValue = __info.GetSysTableValue_ByItemCode("Pit_Server_URL");
+
+            foreach (var item in _modelList) {
+                string _url = _urlValue + "/api/v3/pit/GetPitTranCustDataList";
+
+
+                Dictionary<string, string> _dict = new Dictionary<string, string>();
+                _dict.Add("compNo", item.CompNo.ToString());
+                _dict.Add("cageCodeIn", item.CageCodeIn);
+                _dict.Add("followBy", "0");
+                _dict.Add("isShiftCut", "N");
+
+                string _res = string.Empty;
+                _res = Utils.PostDataToRESTSimple2(_url, Utils.CreateFormattedPostRequest(_dict));
+            }
+        }
+
+        private void CallPitCustDataRedisApi(List<NotificationPushModel> _modelList) {
+            string _urlValue = __info.GetSysTableValue_ByItemCode("Pit_Server_URL");
+
+            foreach (var item in _modelList) {
+                string _url = _urlValue + "/api/v3/pit/ClearCustDataRedis";
+
+
+                Dictionary<string, string> _dict = new Dictionary<string, string>();
+                _dict.Add("cageCodeIn", item.CageCodeIn);
+
+                string _res = string.Empty;
+                _res = Utils.PostDataToRESTSimple2(_url, Utils.CreateFormattedPostRequest(_dict));
+            }
+        }
 
         private bool CheckUserPermissions() {
             try {

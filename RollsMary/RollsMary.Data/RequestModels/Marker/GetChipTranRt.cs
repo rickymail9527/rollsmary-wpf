@@ -48,5 +48,8 @@ namespace RollsMary.Data.RequestModels.Marker {
 
         [DataMember]
         public string pIsShowBPlay_B { get; set; }
+
+        [DataMember]
+        public string pIsSysTran { get; set; }
     }
 }

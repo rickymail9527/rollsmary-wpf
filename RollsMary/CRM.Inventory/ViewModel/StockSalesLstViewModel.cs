@@ -49,6 +49,7 @@ namespace CRM.Inventory.ViewModel {
         private string __statusKey = "A";
         private string __refnoKey = string.Empty;
         private string __agentCodeKey = string.Empty;
+        private string __recipientAgentCodeKey = string.Empty;
         private string __salesStatusKey = string.Empty;
         private string __borrowGoodsKey = string.Empty;
         private string __departmentKey = string.Empty;
@@ -406,6 +407,7 @@ namespace CRM.Inventory.ViewModel {
         private GetStockSalesLstRp LoadData(int pPageNum, int pPageSize) {
             var _rt = new GetStockSalesLstRt() {
                 pRefNo = __refnoKey.IsNull(string.Empty),
+                pRecipientAgentCodeIn = __recipientAgentCodeKey.IsNull(string.Empty),
                 pAgentCodeIn = __agentCodeKey.IsNull(string.Empty),
                 pDepartmentCode = __departmentKey.IsNull(string.Empty),
                 pWarehouseRidXML = __warehouseRidXMLKeys?.ToArray(),
@@ -509,6 +511,7 @@ namespace CRM.Inventory.ViewModel {
         private void GetFilterResult(bool pIsInit) {
             __refnoKey = string.Empty;
             __agentCodeKey = string.Empty;
+            __recipientAgentCodeKey = string.Empty;
             __fromDate = null;
             __toDate = null;
             __pickupFromDt = null;
@@ -521,6 +524,7 @@ namespace CRM.Inventory.ViewModel {
 
             if (!pIsInit) {
                 __refnoKey = SearchPanelVM.wText1;
+                __recipientAgentCodeKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn.IsNull(string.Empty);
                 __agentCodeKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn.IsNull(string.Empty);
                 __fromDate = SearchPanelVM.UcDateTimePeriodVM?.wFmDate;
                 __toDate = SearchPanelVM.UcDateTimePeriodVM?.wToDate;
@@ -575,12 +579,20 @@ namespace CRM.Inventory.ViewModel {
                     pParentPanel = ParentPanel.NormalPanel,
                     pText_Text = Lang.wRefNo
                 });
+            _spvm.SearchPanelModel.Add(
+              new SearchPanelModel {
+                  pControl = SearchControl.AgentCode2,
+                  _pAgentCode_Text = Lang.txtPickupAccount,
+                  pSeq = 4,
+                  pVisibility = true,
+                  pParentPanel = ParentPanel.NormalPanel
+              });
 
             _spvm.SearchPanelModel.Add(
               new SearchPanelModel {
                   pControl = SearchControl.AgentCode,
                   _pAgentCode_Text = Lang.txtOrderAccount,
-                  pSeq = 4,
+                  pSeq = 5,
                   pVisibility = true,
                   pParentPanel = ParentPanel.NormalPanel
               });
@@ -588,7 +600,7 @@ namespace CRM.Inventory.ViewModel {
             _spvm.SearchPanelModel.Add(
                 new SearchPanelModel {
                     pControl = SearchControl.DateTimePeriod,
-                    pSeq = 5,
+                    pSeq = 6,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
                     pDatePeriod_txtDatePeriod = Lang.wSalesDateTime,
@@ -599,7 +611,7 @@ namespace CRM.Inventory.ViewModel {
             _spvm.SearchPanelModel.Add(
                new SearchPanelModel {
                    pControl = SearchControl.DateTimePeriod2,
-                   pSeq = 6,
+                   pSeq = 7,
                    pVisibility = true,
                    pParentPanel = ParentPanel.NormalPanel,
                    pDatePeriod_txtDatePeriod = Lang.txtPickupDt,
@@ -612,7 +624,7 @@ namespace CRM.Inventory.ViewModel {
                      pControl = SearchControl.UcList2,
                      pUcList_ItemListName = Lang.wSalesStatus,
                      pVisibility = true,
-                     pSeq = 7,
+                     pSeq = 8,
                      pParentPanel = ParentPanel.NormalPanel,
                      pUcList_ItemList = SalesStatusLst?.ToList() ?? new List<Option>(),
                      pUcList_SelectionMode = SelectionMode.Single,
@@ -624,7 +636,7 @@ namespace CRM.Inventory.ViewModel {
                     pControl = SearchControl.UcList6,
                     pUcList_ItemListName = Lang.txtBorrowGoods,
                     pVisibility = true,
-                    pSeq = 8,
+                    pSeq = 9,
                     pParentPanel = ParentPanel.NormalPanel,
                     pUcList_ItemList = BorrowGoodsLst?.ToList() ?? new List<Option>(),
                     pUcList_SelectionMode = SelectionMode.Single,
@@ -636,7 +648,7 @@ namespace CRM.Inventory.ViewModel {
                      pControl = SearchControl.UcList3,
                      pUcList_ItemListName = Lang.wStatus,
                      pVisibility = true,
-                     pSeq = 9,
+                     pSeq = 10,
                      pParentPanel = ParentPanel.NormalPanel,
                      pUcList_ItemList = StatusLst?.ToList() ?? new List<Option>(),
                      pUcList_SelectionMode = SelectionMode.Single,

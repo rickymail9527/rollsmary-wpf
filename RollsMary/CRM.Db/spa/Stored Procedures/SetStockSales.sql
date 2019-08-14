@@ -82,7 +82,8 @@ AS
             RecordState VARCHAR(1),
             wTotalCost NUMERIC(18, 4),
             wRemark NVARCHAR(500),
-            wIsBorrowGoods CHAR(1)
+            wIsBorrowGoods CHAR(1),
+            wPickupDt datetime2(7)
         );        
         BEGIN TRY	                
             -- check next step valid or not
@@ -222,7 +223,8 @@ AS
                                                 tmp.wDebitAgentCodeIn AS wReqAgentCodeIn ,
                                                 GETDATE() AS wDate ,
                                                 a.wCName AS wRecipient ,
-                                                'HKD' AS wCurrCode ,
+                                                -- 'HKD' AS wCurrCode , --2018-12-14： OP#24284，送禮特批中的金額貨幣現在默認為HKD，應該跟Booking中的貨幣
+                                                tmp.wCurrCode AS wCurrCode ,
                                                 tmp.wSalesTotalPrice * CASE WHEN tmp.RecordState = 'D' THEN -1
                                                                             ELSE 1
                                                                        END AS wAmount ,
@@ -455,7 +457,8 @@ AS
                             wCancelOtherReason = ISNULL(tmp.wCancelOtherReason ,''),
                             wTotalCost =tmp.wTotalCost,
                             wRemark =tmp.wRemark,
-                            wIsBorrowGoods =tmp.wIsBorrowGoods 
+                            wIsBorrowGoods =tmp.wIsBorrowGoods,
+                            wPickupDt =tmp.wPickupDt 
                     FROM    [dbo].[eStockSales] ss_t
                             INNER JOIN #sDataSet_SetStockSales tmp ON ss_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';

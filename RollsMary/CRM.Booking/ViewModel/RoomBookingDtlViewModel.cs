@@ -75,7 +75,7 @@ namespace CRM.Booking.ViewModel {
         // 首次进入此页面时的ActionType，在Preload设置此值，      
         // private ActionType? elderActionType; // need to remove
 
-        private string __oldBookingStatus = "P"; // 订单Get到数据后，Save后的状态，Save时此值需要回传，除了LoadBookingVisaDataCallback，其他地方禁止设置此值 
+        private string __oldBookingStatus = "P"; // 订单Get到数据后，Save后的状态，Save时此值需要回传，除了LoadBookingRoomDataCallback，其他地方禁止设置此值 
 
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __originalBookingStatus = string.Empty;
@@ -446,7 +446,7 @@ namespace CRM.Booking.ViewModel {
                 if (PaymentMethod == "GC" || PaymentMethod == "RC0") {
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                     IsVisPaymentMethod_GC_RC0 = Visibility.Visible;
-                } else if (PaymentMethod == "DC") {
+                } else if (PaymentMethod == "DA" || PaymentMethod == "DC") {
                     IsVisPaymentMethod_DC = Visibility.Visible;
                     IsVisPaymentMethod_GC_RC0 = Visibility.Collapsed;
                 } else {
@@ -468,6 +468,7 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsUseUpAllotmentEnable, ref __isUseUpAllotmentEnable, value); }
         }
 
+        // 用盡房額
         private char __isUseUpAllotment = 'N';
         public char IsUseUpAllotment {
             get { return __isUseUpAllotment; }
@@ -477,6 +478,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        // 使用額外房
         private bool __useExtraAllotment;
         public bool UseExtraAllotment {
             get { return __useExtraAllotment; }
@@ -491,6 +493,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        // 外館房
         private bool __useAgencyAllotment;
         public bool UseAgencyAllotment {
             get { return __useAgencyAllotment; }
@@ -800,11 +803,13 @@ namespace CRM.Booking.ViewModel {
                             if (item.wBookingDate == result.wBookingDate) {
                                 item.wCost = result.wCost;
                                 item.wPrice = result.wPrice;
+                                item.wBreakfastPrice = result.wBreakfastPrice;
+                                item.wExtraBedPrice = result.wExtraBedPrice;
                             }
                         }
                     }
-                    TotalAmount = actionBooking.pHotelDailyCheckInLst.Sum(item => item.wPrice);
-                    TotalCost = actionBooking.pHotelDailyCheckInLst.Sum(item => item.wCost);
+                    TotalAmount = actionBooking.pHotelDailyCheckInLst.Sum(item => item.wPrice + item.wBreakfastPrice + item.wExtraBedPrice);
+                    TotalCost = actionBooking.pHotelDailyCheckInLst.Sum(item => item.wCost + item.wBreakfastPrice + item.wExtraBedPrice);
                 }
 
                 ParamIn.bActionType = ActionType.INSERT;
@@ -891,10 +896,10 @@ namespace CRM.Booking.ViewModel {
             if (!UseAgencyAllotment && !IsRoomAllotmentValid())
                 return false;
 
-            //如果是退款状态，需要成总值和成本归零
+            //如果是退款状态，需要將总值和成本归零
             if (BookingRoomResult.wBookingStatus != "RF") {
-                TotalAmount = HotelCheckInLst.Sum(x => x.wPrice);
-                TotalCost = HotelCheckInLst.Sum(x => x.wCost);
+                TotalAmount = HotelCheckInLst.Sum(x => x.wPrice + x.wBreakfastPrice + x.wExtraBedPrice);
+                TotalCost = HotelCheckInLst.Sum(x => x.wCost + x.wBreakfastPrice + x.wExtraBedPrice);
                 SetExpAmt();
             } else {
                 TotalAmount = 0;
@@ -1017,7 +1022,9 @@ namespace CRM.Booking.ViewModel {
                         __oldBookingRoomResult.wRoomExpenseState != BookingRoomResult.wRoomExpenseState ||
                         __oldBookingRoomResult.wTotalAmount != TotalAmount ||
                         __oldBookingRoomResult.wActualTotalAmount != BookingRoomResult.wActualTotalAmount ||
-                        __oldBookingRoomResult.wTotalCost != TotalCost)
+                        __oldBookingRoomResult.wTotalCost != TotalCost ||
+                        __oldBookingRoomResult.wIsSmoke != BookingRoomResult.wIsSmoke ||
+                        __oldBookingRoomResult.wIsExtraBed != BookingRoomResult.wIsExtraBed)
                         IsDirty = true;
                 }
             }
@@ -1182,7 +1189,7 @@ namespace CRM.Booking.ViewModel {
         private void BookingRoomResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wBookingStatus":
-                    if (new[] { "CL", "RF", "UQ" }.Contains(BookingRoomResult.wBookingStatus)) {
+                    if (new[] { "CL", "UQ", "RF" }.Contains(BookingRoomResult.wBookingStatus)) {
                         BookingRoomResult.wCancelDt = BookingRoomResult.wCancelDt ?? DateTime.Now.Date;
                         UcDebitDateVM.wCancelDate = BookingRoomResult.wCancelDt;
                     }
@@ -1302,8 +1309,8 @@ namespace CRM.Booking.ViewModel {
             if (BookingRoomResult.wHotelRid > 0) {
                 var _roomLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
-                var _hotelRoomLst = HotelRoomLst.Get(BookingRoomResult.wHotelRid);
-                _roomLst.AddRange(_hotelRoomLst.Select(item => new Option { Title = item.Key + " - " + item.Title.Trim(), Key = item.KeyID.ToString(), IsEnabled = item.IsEnabled }));
+                var _hotelRoomLst = Helper.OptionLst.AllotmentRoomLst.Get(BookingRoomResult.wHotelRid, this.AllotmentGroupRid, UcStrCounterAndAccountVM.wDebitStrCounter.TryParse<long>());
+                _roomLst.AddRange(_hotelRoomLst.Select(item => new Option { Title = item.Title, Key = item.KeyID.ToString(), IsEnabled = item.IsEnabled }));
 
                 RoomLst = _roomLst;
             }
@@ -1359,6 +1366,7 @@ namespace CRM.Booking.ViewModel {
 
                     hasError = this.LoadBookingHotelDataCallback(_hotelRp);
                     BookingRoomResult.wGetKeyPasscode = _keyPasscode;
+                    PaymentMethod = BookingHotelResult.wPaymentMethod;
 
                     if (!hasError) {
                         var _bookingRp = LoadBookingData(BookingHotelResult.wBookingRid);
@@ -2147,6 +2155,8 @@ namespace CRM.Booking.ViewModel {
                 wWarmReminderSMS = BookingRoomResult.wWarmReminderSMS,
                 wNoteRemark = BookingRoomResult.wNoteRemark,
                 wIsConnectedRoom = BookingRoomResult.wIsConnectedRoom,
+                wIsSmoke = BookingRoomResult.wIsSmoke,
+                wIsExtraBed = BookingRoomResult.wIsExtraBed,
                 wRemark = BookingRoomResult.wRemark,
                 wCheckoutRemarks = BookingRoomResult.wCheckoutRemarks,
                 wRoomSMSSent = BookingRoomResult.wRoomSMSSent,
@@ -2230,6 +2240,9 @@ namespace CRM.Booking.ViewModel {
                 wHotelRid = item.wHotelRid,
                 wIncludeBreakfast = item.wIncludeBreakfast == 'Y' ? 'Y' : 'N',
                 wPrice = item.wPrice,
+                wExtraBed = item.wExtraBed == 'Y' ? 'Y' : 'N',
+                wBreakfastPrice = item.wBreakfastPrice,
+                wExtraBedPrice = item.wExtraBedPrice,
                 wRoomBookingRid = item.wRoomBookingRid,
                 WRoomName = item.WRoomName,
                 wRoomNo = item.wRoomNo,
@@ -2260,6 +2273,8 @@ namespace CRM.Booking.ViewModel {
             BookingRoomResult.wWarmReminderSMS = BookingRoomResult.wWarmReminderSMS == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wNoteRemark = BookingRoomResult.wNoteRemark == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wIsConnectedRoom = BookingRoomResult.wIsConnectedRoom == 'Y' ? 'Y' : 'N';
+            BookingRoomResult.wIsSmoke = BookingRoomResult.wIsSmoke == 'Y' ? 'Y' : 'N';
+            BookingRoomResult.wIsExtraBed = BookingRoomResult.wIsExtraBed == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wRoomSMSSent = BookingRoomResult.wRoomSMSSent == 'Y' ? 'Y' : 'N';
             BookingRoomResult.wOrderNo = BookingRoomResult.wOrderNo.IsNull(string.Empty);
             BookingRoomResult.wConfirmationNo = BookingRoomResult.wConfirmationNo.IsNull(string.Empty);
@@ -2300,7 +2315,7 @@ namespace CRM.Booking.ViewModel {
 
         private void SetDefualtValue(ActionRoomBookingDetailsRt rt) {
             string _bookingStatus = rt.pRoomBookingResult.wBookingStatus.IsNull("P");
-            if ((_bookingStatus == "P" || _bookingStatus == "RF" || _bookingStatus == "CL" || _bookingStatus == "UQ")) {
+            if (new[] { "P", "CL", "UQ", "RF" }.Contains(_bookingStatus)) {
                 rt.pRoomBookingResult.wPaymentMethod = rt.pRoomBookingResult.wPaymentMethod.IsNull(__oldBookingRoomResult.wPaymentMethod);
                 rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment.IsNull("0");
             }
@@ -2391,6 +2406,8 @@ namespace CRM.Booking.ViewModel {
             BookingRoomResult.wIsCleaning = pRoomBookingResult.wIsCleaning;
             BookingRoomResult.wNoteRemark = pRoomBookingResult.wNoteRemark;
             BookingRoomResult.wIsConnectedRoom = pRoomBookingResult.wIsConnectedRoom;
+            BookingRoomResult.wIsSmoke = pRoomBookingResult.wIsSmoke;
+            BookingRoomResult.wIsExtraBed = pRoomBookingResult.wIsExtraBed;
         }
         #endregion
 
@@ -2506,6 +2523,11 @@ namespace CRM.Booking.ViewModel {
             IsUseUpAllotment = BookingRoomResult.wUseUpAllotment;
             BookingRoomResult.wHotelRoomRid = BookingRoomResult.wHotelRoomRid;
             AllotmentGroupRid = BookingRoomResult.wAllotmentGroupRid;
+
+            if (new[] { "P", "C" }.Contains(BookingRoomResult.wBookingStatus)) {
+                UcDebitDateVM.IsCancelVisible = false;
+                UcDebitDateVM.IsCancelDebitVisible = false;
+            }
         }
 
         private void SendSMS(GetHotelChangeCheckInListByRoomBookingRIdResult result) {
@@ -2532,7 +2554,7 @@ namespace CRM.Booking.ViewModel {
                     }, true);
                 } else {
                     CreatePopup(typeof(PopupCRMSMSPreviewView), string.Empty, new ModelBase() {
-                        bPageActionType = BookingRoomResult.wGetKeyMethod == "1" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY : SMSTemplateType.SMS_CRM_ROOMBOOKING_HOTELCOLLECTKEY,
+                        bPageActionType = _action == "RF" ? (BookingRoomResult.wGetKeyMethod == "1" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY_CANCEL : SMSTemplateType.SMS_CRM_ROOMBOOKING_HOTELCOLLECTKEY_CANCEL) : (BookingRoomResult.wGetKeyMethod == "1" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY : SMSTemplateType.SMS_CRM_ROOMBOOKING_HOTELCOLLECTKEY),
                         bRowID = result.wRoomBookingRid,
                         bRefNo = "SMS_CRM_ROOMBOOKING"
                     }, true);
@@ -2542,7 +2564,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
         #endregion
-
 
         #region CashTransfer
         private async void AddCashTransfer() {
@@ -2891,9 +2912,14 @@ namespace CRM.Booking.ViewModel {
                 __setPassengerTravelDocLst.Remove(doc);
             }
         }
+        #endregion
 
-        private void UpdatePassengerStatus(string pBookingStatus) {
-            pBookingStatus = pBookingStatus.IsNull("P").ToUpper();
+        #region Event
+        // 加床，重新計算總值、成本
+        public void ExtraBed() {
+            if (__oldBookingStatus.IsNull("P") == "P") {
+                CalculateAmount();
+            }
         }
         #endregion
 
@@ -2928,16 +2954,16 @@ namespace CRM.Booking.ViewModel {
         public void CalculateAmountAndCost() {
             if (UseAgencyAllotment) {
                 if (!(new[] { "CL", "UQ", "C", "RF" }.Contains(__originalBookingStatus))) {
-                    TotalAmount = HotelCheckInLst.Sum(x => x.wPrice);
+                    TotalAmount = HotelCheckInLst.Sum(x => x.wPrice + x.wBreakfastPrice + x.wExtraBedPrice);
                 }
                 //成本開放在任何的狀態下都可以修改, 而且修改後要update 大單的總成本
-                TotalCost = HotelCheckInLst.Sum(x => x.wCost);
+                TotalCost = HotelCheckInLst.Sum(x => x.wCost + x.wBreakfastPrice + x.wExtraBedPrice);
             } else {
                 if (new[] { "C" }.Contains(__originalBookingStatus)) {
-                    TotalCost = HotelCheckInLst.Sum(x => x.wCost);
+                    TotalCost = HotelCheckInLst.Sum(x => x.wCost + x.wBreakfastPrice + x.wExtraBedPrice);
                 } else {
-                    TotalCost = HotelCheckInLst.Sum(x => x.wCost);
-                    TotalAmount = HotelCheckInLst.Sum(x => x.wPrice);
+                    TotalCost = HotelCheckInLst.Sum(x => x.wCost + x.wBreakfastPrice + x.wExtraBedPrice);
+                    TotalAmount = HotelCheckInLst.Sum(x => x.wPrice + x.wBreakfastPrice + x.wExtraBedPrice);
                 }
             }
         }
@@ -2994,21 +3020,34 @@ namespace CRM.Booking.ViewModel {
                                         var _result = _oldHotelCheckInLst.FirstOrDefault(x => x.wBookingDate == date);
                                         if (_result != null) {
                                             _result.wIncludeBreakfast = IsIncludeBreakfast;
-                                            _result.wPrice = _roomPrice.wRoomPrice + (IsIncludeBreakfast == 'Y' ? _roomPrice.wBreakfastPrice : 0);
+                                            // 2019-03-19
+                                            //_result.wPrice = _roomPrice.wRoomPrice + (IsIncludeBreakfast == 'Y' ? _roomPrice.wBreakfastPrice : 0);
+                                            _result.wPrice = _roomPrice.wRoomPrice;
                                             _result.wCost = _roomPrice.wRoomCost;
+                                            _result.wBreakfastPrice = IsIncludeBreakfast == 'Y' ? _roomPrice.wBreakfastPrice : 0;
+                                            _result.wExtraBedPrice = BookingRoomResult.wIsExtraBed == 'Y' ? _roomPrice.wExtraBedPrice : 0;
+                                            _result.wExtraBed = BookingRoomResult.wIsExtraBed;
                                             HotelCheckInLst.Add(_result);
                                         }
-                                    } else if ((UseExtraAllotment && IsUseUpAllotment == 'N'))
+                                    } else if ((UseExtraAllotment && IsUseUpAllotment != 'Y'))
+                                        // 使用額外房
                                         HotelCheckInLst.Add(CreateHotelCheckInForAllotmentRoom(_roomPrice, 'Y'));
                                     else if (UseExtraAllotment && IsUseUpAllotment == 'Y') {
-                                        if (_roomPrice.wAllotmentQty < 1 || _roomPrice.wAllotmentQty <= (_roomPrice.wBookedQty - _roomPrice.wExtraQty)) {
-                                            HotelCheckInLst.Add(CreateHotelCheckInForAllotmentRoom(_roomPrice, 'Y'));
-                                        } else
-                                            HotelCheckInLst.Add(CreateHotelCheckInForAllotmentRoom(_roomPrice, 'N'));
+                                        //if (_roomPrice.wAllotmentQty < 1 || _roomPrice.wAllotmentQty <= (_roomPrice.wBookedQty - _roomPrice.wExtraQty)) {
+                                        //    HotelCheckInLst.Add(CreateHotelCheckInForAllotmentRoom(_roomPrice, 'Y'));
+                                        //} else {
+                                        //    HotelCheckInLst.Add(CreateHotelCheckInForAllotmentRoom(_roomPrice, 'N'));
+                                        //}
+
+                                        // 優先使用房間配額，如果沒有才使用額外房
+                                        HotelCheckInLst.Add(CreateHotelCheckInForAllotmentRoom(_roomPrice, _roomPrice.wRoomLeftQty > 0 ? 'N' : 'Y'));
                                     } else {
-                                        if (_roomPrice.wAllotmentQty > 0 && _roomPrice.wAllotmentQty > (_roomPrice.wBookedQty - _roomPrice.wExtraQty))
+                                        //if (_roomPrice.wAllotmentQty > 0 && _roomPrice.wAllotmentQty > (_roomPrice.wBookedQty - _roomPrice.wExtraQty)) {
+                                        //    HotelCheckInLst.Add(CreateHotelCheckInForAllotmentRoom(_roomPrice, 'N'));
+                                        //} 
+                                        if (_roomPrice.wRoomLeftQty > 0) {
                                             HotelCheckInLst.Add(CreateHotelCheckInForAllotmentRoom(_roomPrice, 'N'));
-                                        else {
+                                        } else {
                                             ShowNoRoomMessage();
                                             isValid = false;
                                             break;
@@ -3028,9 +3067,10 @@ namespace CRM.Booking.ViewModel {
                         dayOfStayCounter++;
                     }
 
-                    var _totalAmount = HotelCheckInLst.Sum(x => x.wPrice);
-                    var _totalCost = HotelCheckInLst.Sum(x => x.wCost);
+                    var _totalAmount = HotelCheckInLst.Sum(x => x.wPrice + x.wBreakfastPrice + x.wExtraBedPrice);
+                    var _totalCost = HotelCheckInLst.Sum(x => x.wCost + x.wBreakfastPrice + x.wExtraBedPrice);
 
+                    // 本館房
                     if (!UseAgencyAllotment) {
                         if (_totalAmount > 0) {
                             IsTotalAmountEnable = false;
@@ -3110,7 +3150,10 @@ namespace CRM.Booking.ViewModel {
                 wCrtDt = RollsMary.Share.Utils.Now,
                 wCName = LoginInfo.wUserId,
                 wCost = roomPrice.wRoomCost,
-                wPrice = roomPrice.wRoomPrice + (IsIncludeBreakfast == 'Y' ? roomPrice.wBreakfastPrice : 0),
+                wPrice = roomPrice.wRoomPrice,
+                wBreakfastPrice = IsIncludeBreakfast == 'Y' ? roomPrice.wBreakfastPrice : 0,
+                wExtraBedPrice = BookingRoomResult.wIsExtraBed == 'Y' ? roomPrice.wExtraBedPrice : 0,
+                wExtraBed = BookingRoomResult.wIsExtraBed,
                 wBookingStatus = "P"
             };
 
@@ -3139,6 +3182,9 @@ namespace CRM.Booking.ViewModel {
                 wCName = LoginInfo.wUserId,
                 wPrice = 0,
                 wCost = 0,
+                wBreakfastPrice = 0,
+                wExtraBedPrice = 0,
+                wExtraBed = BookingRoomResult.wIsExtraBed,
                 wBookingStatus = "P"
             };
 
@@ -3147,6 +3193,8 @@ namespace CRM.Booking.ViewModel {
             if (_hotelCheckIn != null) {
                 _result.wPrice = _hotelCheckIn.wPrice;
                 _result.wCost = _hotelCheckIn.wCost;
+                _result.wBreakfastPrice = IsIncludeBreakfast == 'Y' ? _hotelCheckIn.wBreakfastPrice : 0;
+                _result.wExtraBedPrice = BookingRoomResult.wIsExtraBed == 'Y' ? _hotelCheckIn.wExtraBedPrice : 0;
             }
 
             return _result;

@@ -1,5 +1,4 @@
 ﻿using RollsMary.Expense.ExpenseService;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -9,7 +8,7 @@ namespace RollsMary.Expense.Service {
 
         Task<GetExpTranCard_ByRowIDRp> GetExpTranCard_ByRowId(long RowID);
 
-        Task<String> SetExpTranCard(List<GetExpTranCard_ByRowIDResult> pExpTranCardData, char pActionType);
+        Task<SetExpTranCardRp> SetExpTranCard(List<GetExpTranCard_ByRowIDResult> pExpTranData, char pActionType);
 
         Task<GetCompCageListRp> GetCompCageLst(GetCompCageRt pRt);
 
@@ -63,3 +62,4 @@ namespace RollsMary.Expense.Service {
 
     }
 }
+

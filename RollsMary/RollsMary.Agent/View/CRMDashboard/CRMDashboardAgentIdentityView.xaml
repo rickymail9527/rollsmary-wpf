@@ -349,11 +349,10 @@
                                             <Border Visibility="{Binding ShowAccountType, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Offset="0" Color="#E51400" />
-                                                        <GradientStop Offset="0.5" Color="#D61300" />
+                                                        <GradientStop Offset="0.5" Color="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
-                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
+                                                <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
                                             </Border>
                                             <Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
@@ -907,12 +906,22 @@
                                                 Foreground="#4286f4"
                                                 Text="{Binding AgentSummaryData.wAccountType, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}, Converter={StaticResource OptionConverter}}" />
                                             <!--<TextBlock Text="{Binding wLevelCondition}" HorizontalAlignment="Center" Margin="0,5,0,0"  FontSize="12"/>-->
+                                            <!--<TextBlock
+                                                HorizontalAlignment="Center"
+                                                Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                                Text="{Binding wKeepExpireTxt}" />-->
+
+                                            <!--2019-05-17 添加會籍日期 級別日期 BEGIN-->
                                             <TextBlock
                                                 HorizontalAlignment="Center"
                                                 Style="{StaticResource TextStyle_CRMAgent_Label}"
-                                                Text="{Binding wKeepExpireTxt}" />
+                                                Text="{Binding ToShowMemberDate}" Visibility="{Binding VisMemberDate}"/>
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                                Text="{Binding ToShowLevelDate}"  Visibility="{Binding VisLevelDate}"/>
+                                            <!--2019-05-17 添加會籍日期 級別日期 END-->
                                         </StackPanel>
-
                                         <!--<StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
                                             <Grid>
 
@@ -1006,8 +1015,22 @@
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
-
                                                     <GridViewColumn DisplayMemberBinding="{Binding wAccountTypeTo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
+                                                    <!--2019-05-15 添加經手人、升級註釋、類別（尊華會） BEGIN-->
+                                                    <GridViewColumn
+                                                        Width="200"
+                                                        DisplayMemberBinding="{Binding wUpdBy_name}"
+                                                        Header="{x:Static lang:Lang.wUpdBy}" />
+                                                    <GridViewColumn
+                                                        Width="150"
+                                                        DisplayMemberBinding="{Binding wRemark}"
+                                                        Header="{x:Static lang:Lang.txtUpgradeRemark}"  />
+                                                    <!--2019-05-27 升降級類別的益改爲'', 這個位置Value先預留-->
+                                                    <GridViewColumn
+                                                        Width="150"    
+                                                       DisplayMemberBinding="{Binding wCategory}"
+                                                        Header="{x:Static lang:Lang.txtCategoryZHH}" />
+                                                    <!--2019-05-15 添加經手人、升級註釋、類別（尊華會） END-->
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>

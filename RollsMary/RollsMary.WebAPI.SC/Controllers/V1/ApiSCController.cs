@@ -13,8 +13,10 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.WebAPI.SC.DataContext.ApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext;
 using RollsMary.WebAPI.SC.DataContext.RequestModel;
+using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.Models;
 using RollsMary.WebAPI.SC.Models.RequestModel;
+using RollsMary.WebAPI.SC.Service;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -42,6 +44,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         private string __errMsg = string.Empty;
         private int? __errNo = 0;
+
+        #region Key
+
 
         private const string __publickey_SC_XML = "-----BEGIN PUBLIC KEY-----"
                                             + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCroL6e0rWJdFZua4CfyYlb9fCi"
@@ -71,14 +76,14 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         private const string __privatekey_IPAD3BO = "BwIAAACkAABSU0EyAAQAAAEAAQCJ/AWOMVS1ngsV98x9CaPwQz8Qx1As+JM4HYtl3bkc/y3FTNapEPIQmMk3W+ufNh0nOt5vYDtsP3JDcFcgtpTT3jf1Z8ZE5KbTUciGllX8dNwn1lXDNOseiZR8BAQfBKbR2iO6AVLG/dn3jbWK2dJfiQW3xz4YGCZm/lbyT33QpHfSnPHUPkGByjx7EFNw0UPEitQ+ogsc9SpvtjZQ2kbD81f8mRv9uHUpXDJznclZxSQEF0kPkkVSUgyFj8GgRuf/aDDBdhct4bD5t5x6XVv2hpVTa5G3P4cmxViTHM1O+nLf0Zy5V8Fwli/YUuHzLIb/wNj7CbQIrgfQMD1W/262qR+CvMoyoP48Hh44obZvREkf+q4sAyBrdGXp3Gn/HnePOsGwCXlkXwiCSp+CEB3zt8wAtP1sGSSMHZUjwYlKSk2FOdpBly1h/PJ1FEG7H7lwNCba7xVR6KTtETbBegLpTBogBcISWVSQyLuQqS7GxEP9oeIQXCiGiBxC7wKt4SNVBkZafu6lzkPW2S88n6TJSzjNnXziSmDj7sMOsW5CmaiMo2IqhRwzgG2Xd7jet0Lc8YR9TgsR/Ue2TW9uqk7VpYK6FC5pu1A8e1UN4zWxBdNbpahGliErECMWWJH+gfI/FJvg/bhFrd8fp7rv7KqJe0jQoaNYK9IvJs4NDHXOsLLOowu2n9UK5HAFecTQCjHEqhU7KMsDuqPp+3hK0H6Xr0IijrfrG+PO9k18y4DTx/08bIBStSrduku2Teyjg0c=";
 
 
-        //private const string __publickey_BTM_XML = "-----BEGIN PUBLIC KEY-----"
-        //                                        + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDTCgO10eQS1ANAki5Av6TILOTJ"
-        //                                        + "cHfZxzDjE77+dP5/DzSxUnOBRbP5SGVtjkUPHsnxrvZ6UOvVf3ZavjeAfkuztomB"
-        //                                        + "9RZF0ZLX3f9/pumtvzQQ8bgDMi5Td+QFJ2egru8KEkKi4vlrAP0gn2fODMldx6mF"
-        //                                        + "L9wCaTnAEnmfcYITfQIDAQAB"
-        //                                        + "-----END PUBLIC KEY-----";
-        //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
-        //private const string __privatekey_BTM = "BwIAAACkAABSU0EyAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK06d5MpeSrIiRObIFLM6t/2Eh7hHciwcrWr0RCSANm2li83cZ7B/YRczXCExmcYCfU/DSBHpAtDWxFlr/9bdFBfg75kwORObPpnFDDVslEjeQlrjJJKYem6cFvCVwhd69ocEajaVgY2ilSjfLcAopAoXxJdwifbNV3bEuj2OCKNTZyQ8sAnTp6Eu4FFHV1eEncNwmw24yBT/ZaToe/8ZyNRgByVX4NlgatfZ4IRJMhI4660/vg/7WBDPzWLyhXko/03PQCrC3Q7LjBdXY0E2vAsTKgXpjP4aIdhv5lv429dP6XMY3cz410EH17NmXyZLICCr/ZLaDkEIykYTN6iq8S2+YXgx6O+YuazPwegCzu8fxeyjLJYzC6ndJsVrKxHKREnTw6F30//9sNf/g3Wdub4eXbh0iSk3kq25CVN//Zp2L7cdvj2HsEI82F/LVaC2SlSRMg+h0dIjptEdnBSXpvFQMqNpjDPVSTng+Fr9QDZB0fBKaUhzx4Rqq8kYOHCZNmTP2OTAUrYhi/a/QYT5X6P9YK0AtH3oglmCg584ElzQidrgl3hPzP1DF5x8mfFDewThrnGu5bMNYY5kAFOq00Jo=";
+        private const string __publickey_BTM_XML = "-----BEGIN PUBLIC KEY-----"
+                                                + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDTCgO10eQS1ANAki5Av6TILOTJ"
+                                                + "cHfZxzDjE77+dP5/DzSxUnOBRbP5SGVtjkUPHsnxrvZ6UOvVf3ZavjeAfkuztomB"
+                                                + "9RZF0ZLX3f9/pumtvzQQ8bgDMi5Td+QFJ2egru8KEkKi4vlrAP0gn2fODMldx6mF"
+                                                + "L9wCaTnAEnmfcYITfQIDAQAB"
+                                                + "-----END PUBLIC KEY-----";
+        private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
+        private const string __privatekey_BTM = "BwIAAACkAABSU0EyAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK06d5MpeSrIiRObIFLM6t/2Eh7hHciwcrWr0RCSANm2li83cZ7B/YRczXCExmcYCfU/DSBHpAtDWxFlr/9bdFBfg75kwORObPpnFDDVslEjeQlrjJJKYem6cFvCVwhd69ocEajaVgY2ilSjfLcAopAoXxJdwifbNV3bEuj2OCKNTZyQ8sAnTp6Eu4FFHV1eEncNwmw24yBT/ZaToe/8ZyNRgByVX4NlgatfZ4IRJMhI4660/vg/7WBDPzWLyhXko/03PQCrC3Q7LjBdXY0E2vAsTKgXpjP4aIdhv5lv429dP6XMY3cz410EH17NmXyZLICCr/ZLaDkEIykYTN6iq8S2+YXgx6O+YuazPwegCzu8fxeyjLJYzC6ndJsVrKxHKREnTw6F30//9sNf/g3Wdub4eXbh0iSk3kq25CVN//Zp2L7cdvj2HsEI82F/LVaC2SlSRMg+h0dIjptEdnBSXpvFQMqNpjDPVSTng+Fr9QDZB0fBKaUhzx4Rqq8kYOHCZNmTP2OTAUrYhi/a/QYT5X6P9YK0AtH3oglmCg584ElzQidrgl3hPzP1DF5x8mfFDewThrnGu5bMNYY5kAFOq00Jo=";
 
 
         private const string __privateKey_SUNTRIP = __privatekey_SC;
@@ -127,6 +132,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                    + "kfiILB5Afm/7e90RQeEx4AVwx8A="
                                                    + "-----END RSA PRIVATE KEY-----";
 
+        #endregion
 
         [HttpPost]
         public string GetVersion() {
@@ -219,7 +225,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
-        }            
+        }
 
         /// <summary>
         /// 1.1B Set Request ID
@@ -242,20 +248,23 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 _rtn.wMsg = _r.wMsg;
 
                 string sctokenstr = "{\"requestId\":\"" + _r.RequestID + "\" , "
-                    + "\"sys_source\":\"" + _r.sys_source + "\" , "
-                    + "\"sys_function\":\"" + _r.sys_function + "\" , "
-                    + "\"agentcodein\":\"" + _r.agentcodein + "\" , "
-                    + "\"verify_digits\":\"" + _r.verify_digits + "\" , "
-                    + "\"dial_code\":\"" + _r.dial_code + "\" , "
-                    + "\"phone_no\":\"" + _r.phone_no + "\" , "
-                    + "\"curr_code\":\"" + _r.curr_code + "\" , "
-                    + "\"amount\":\"" + _r.amount + "\""
-                    + "}";
+                                    + "\"ss\":\"" + _r.sys_source + "\" , "
+                                    + "\"sst\":\"" + _r.sys_source_theme + "\" , "
+                                    + "\"sf\":\"" + _r.sys_function + "\" , "
+                                    + "\"agent\":\"" + _r.agentcodein + "\" , "
+                                    + "\"vd\":\"" + _r.verify_digits + "\" , "
+                                    + "\"dc\":\"" + _r.dial_code + "\" , "
+                                    + "\"phn\":\"" + _r.phone_no + "\" , "
+                                    + "\"curr\":\"" + _r.curr_code + "\" , "
+                                    + "\"amt\":\"" + _r.amount + "\""
+                                    + "}";
                 _rtn.sctoken = _rtn.wSuccess ? Share.Helper.API_Cryptography.Encrypt(__publickey_SCService, sctokenstr) : "";
 
                 try {
                     int? _tmpErrCode = 0;
                     string _tmpErrMsg = "";
+
+
                     List<SetApiAuthLogResult> _log = _webApiInfo.SetApiAuthLog(_rtn.RequestID, "SETREQUESTIDV2", JsonConvert.SerializeObject(_rtn), ref _tmpErrCode, ref _tmpErrMsg);
                 } catch (Exception) {
                 }
@@ -273,7 +282,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
 
             SC_SetRequestID_Dtl _rtn = new SC_SetRequestID_Dtl();
-
+            string _sys_source_theme = "";
             bool _isValid = true;
             try {
                 //checking parameters
@@ -293,7 +302,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: sys_function ";
                         _isValid = false;
-                    } else if (new string[] { "SUN", "SUNTRIP" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                    } else if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                         string[] tokenParams;
                         string token = _rp.BTM_SubmitExpense_Data[0].token;
                         tokenParams = Func.DecryptAgentQRCode(token);
@@ -306,16 +315,17 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
                     } else if (!(_rp.sys_source == "TG" && (_rp.sys_function == "SETEXPTRANSFER" || _rp.sys_function == "SETEXPTRANSFER_V2"))
-                        && !(_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETIVR", "QR_EXPENSE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
-                        && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE", "SYNC_EXPENSE_V2", "QR_EXPENSE", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETIVR", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE", "SYNC_EXPENSE_V2", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
+                        && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
                         ) {
                         _rtn.wMsgNo = 20000004;
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Parameter: sys_source and sys_function not match";
                         _isValid = false;
                     } else if (_rp.sys_source != "PITPAD"
-                        && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
                         && _rp.TG_SetExpTransfer_Data.Count == 0
                         && _rp.SUN_SetTransferCentre_Data.Count == 0
@@ -331,6 +341,25 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: guid ";
                         _isValid = false;
+                    } else if (_rp.sys_function == "SET_AGENT_AUTH") {
+                        SetAgentAuth_Data _saad = new SetAgentAuth_Data();
+                        _saad = _rp.SetAgentAuth_Data.FirstOrDefault();
+                        if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
+                            _rtn.wMsgNo = 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "AuthIdentity cannot be null.";
+                            _isValid = false;
+                        } else if (_saad.Lst == null) {
+                            _rtn.wMsgNo = 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "AgentAuthAceessRight List cannot be null.";
+                            _isValid = false;
+                        } else if (_saad.pSex == '\0') {
+                            _rtn.wMsgNo = 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Sex cannot be null.";
+                            _isValid = false;
+                        }
                     }
                 }
 
@@ -340,8 +369,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                     //Add verify_digits
-                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "QR_EXPENSE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
-                            (_rp.sys_source == "SUNTRIP" && new string[] { "QR_EXPENSE", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))) {
+                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function)) ||
+                            (_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
+                            (_rp.sys_source == "BTM" && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
                         if (_ivr != null) {
                             if (!string.IsNullOrEmpty(_ivr.wIVRPwd)) {
                                 _rp.verify_digits = Share.Global.Func.GetVerifyDigits(_ivr.wIVRPwd, 4, IVRType.CHECKING_PWD);
@@ -365,12 +395,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     }
 
                     //如果TOKEN 綁定個個REQUEST ID 未用過先可以GET 新REQUEST ID
-                    if (new string[] { "SUN", "SUNTRIP" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                    if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
 
                         try {
                             string pToken = _rp.BTM_SubmitExpense_Data[0].token;
                             string[] tokenParams;
                             tokenParams = Func.DecryptAgentQRCode(pToken);
+                            _sys_source_theme = tokenParams[6];
 
                             SC_GetQRCodeRequestResult _qrCodeResult = _webApiInfo.SC_GetQRCodeRequest(Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), 'Y');
                             if (_qrCodeResult == null || _qrCodeResult.wRequestId != 0) {
@@ -412,11 +443,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                         string _smsResultMsg = "";
                         if (!(_rp.sys_source == "TG" && _rp.sys_function == "SETEXPTRANSFER_V2")
-                        && !(_rp.sys_source == "SUN" && new string[] { "QR_EXPENSE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT" }.Contains(_rp.sys_function))
-                        && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2", "QR_EXPENSE" }.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT" ,
+                         "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
+                        && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
                         ) {
                             _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                            //if (_rp.dial_code == "86")
+                            //    _smsInfo.SetOneTimePassword("86", "13926992852",/*_rp.dial_code, _rp.tel,*/ _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
                         } else {
                             _smsResultMsg = "OK";
                         }
@@ -428,6 +463,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
                         _rtn.wMsg = _smsResultMsg == "OK" ? "Success" : _smsResultMsg;
                         _rtn.sys_source = _rp.sys_source;
+                        _rtn.sys_source_theme = _rp.sys_source;
                         _rtn.sys_function = _rp.sys_function;
                         _rtn.agentcodein = _rp.agentcodein;
                         _rtn.agentcname = _ivr.wCName;
@@ -437,6 +473,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             case "QR_EXPENSE":
                                 _rtn.curr_code = _rp.BTM_SubmitExpense_Data.FirstOrDefault().currency;
                                 _rtn.amount = _rp.BTM_SubmitExpense_Data.Sum(btmData => btmData.amount);
+                                _rtn.sys_source_theme = _sys_source_theme;
                                 break;
                             case "SYNC_EXPENSE_V2":
                                 var _comp = _webApiInfo.GetCompany_ByCompNo(_rp.SunTrip_SyncExpense_Data.FirstOrDefault().compNo, ref __errMsg).FirstOrDefault();
@@ -458,28 +495,31 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 break;
                         }
 
-                        if (new string[] { "SUN", "SUNTRIP" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
-                            ////call BTM api 
-                            //HttpClient client = new HttpClient();
-                            //client.BaseAddress = new Uri("http://localhost:64195/");
-                            //client.DefaultRequestHeaders.Accept.Clear();
-                            //client.DefaultRequestHeaders.Accept.Add(
-                            //    new MediaTypeWithQualityHeaderValue("application/json"));
+                        if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                            ////call SUN api 
 
-                            //string pToken = _rp.BTM_SubmitExpense_Data[0].token;
-                            //string[] tokenParams;
-                            //tokenParams = Func.DecryptAgentQRCode(pToken);
-                            //string pDeviceId = tokenParams[5];
+                            string pToken = _rp.BTM_SubmitExpense_Data[0].token;
+                            string[] tokenParams;
+                            tokenParams = Func.DecryptAgentQRCode(pToken);
+                            string pDeviceId = tokenParams[5];
 
-                            //BTMInfoSuccessRt pRt = new BTMInfoSuccessRt() {
-                            //    requestId = _rec.wRequestID,
-                            //    deviceId = pDeviceId,
-                            //    token = pToken
-                            //};
-                            ////HttpResponseMessage response = client.PostAsJsonAsync("BTMapi", pRt).Result;
-                            ////response.EnsureSuccessStatusCode(); _webApiInfo.SC_GetAgentIVR(string.IsNullOrEmpty(_rp.agentcodein_auth) ? _rp.agentcodein : _rp.agentcodein_auth);
 
-                            //_webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), _rec.wRequestID, ref __errNo, ref __errMsg);
+                            string _RequestAppsExpense_url = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "SUN_WALLET_URL" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+                            _RequestAppsExpense_url = _RequestAppsExpense_url + "/btmPosQrSCan/requestExpense";
+
+                            Dictionary<string, string> _dict = new Dictionary<string, string>();
+
+                            _dict.Add("requestID", _rec.wRequestID.ToString());
+                            _dict.Add("device_id", pDeviceId);
+                            _dict.Add("token", pToken);
+
+                            string _res = Utils.PostDataToRESTSimple(_RequestAppsExpense_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                            string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                            _webApiInfo.SetPostrUrlLog("BTM_QRCODE_REQUEST", _RequestAppsExpense_url, _postData, _res, _rec.wRequestID);
+
+
+                            _webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), _rec.wRequestID, ref __errNo, ref __errMsg);
                         }
                     }
 
@@ -551,6 +591,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             string _appIVRNew = "";
             int _appIVRRtnCode = -1;
             string _appIVRRtnMessage = "";
+            string _newAgentCodeIn = string.Empty;
             //------------------------
 
             bool _IsPARTIAL_IVR = false;
@@ -641,7 +682,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, _symCrpt.Decrypt(_request.wIVRPwd));
 
-                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN", "SUNTRIP" }.Contains(_systemCode) && !new string[] { "SYNC_EXPENSE_V2", "SETEXPTRANSFER_V2", "QR_EXPENSE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT" }.Contains(_actionName)) {
+                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN", "SUNTRIP", "BTM" }.Contains(_systemCode)
+                            && !new string[] { "SYNC_EXPENSE_V2", "SETEXPTRANSFER_V2", "QR_EXPENSE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT",
+                             "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_actionName)) {
                             _rtn.wMsgNo = 20000008;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Missing parameter: wOneTimePassword ";
@@ -659,7 +702,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
-                        if (new string[] { "SUN", "SUNTRIP" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                        if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                             //Check eQRCodeToken wGuid & wRequestId is correct ?
                             try {
                                 string[] tokenParams;
@@ -698,7 +741,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     switch (_systemCode) {
                         case "SUN":
                             _privatekey = __privatekey_SUN;
-                            if (new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "QR_EXPENSE" }.Contains(_actionName)) {
+                            if (new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT",
+                            "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN","SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_actionName)) {
                                 _CheckOTP = false;
                             }
                             break;
@@ -715,13 +759,20 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         case "SUNTRIP":
                             _privatekey = __privateKey_SUNTRIP;
                             _IsPARTIAL_IVR = false;
-                            if (new string[] { "SYNC_EXPENSE_V2", "QR_EXPENSE" }.Contains(_actionName)) {
+                            if (new string[] { "SYNC_EXPENSE_V2" }.Contains(_actionName)) {
                                 _CheckOTP = false;
                             }
                             break;
                         case "PITPAD":
                             _privatekey = __privatekey_PIT;
                             _CheckOTP = false;
+                            break;
+                        case "BTM":
+                            _privatekey = __privatekey_BTM;
+                            _CheckOTP = false;
+                            if (new string[] { "QR_EXPENSE" }.Contains(_actionName)) {
+                                _CheckOTP = false;
+                            }
                             break;
                         default:
                             break;
@@ -793,6 +844,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _isValid = false;
 
                     }
+
+
+
                 }
 
                 #endregion
@@ -862,12 +916,55 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
+                        if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null
+                            && new int[] { 999
+                            ,9999
+                            ,10016004
+                            ,10016005
+                            ,10016006
+                            ,10019001
+                            ,10019002
+                            ,10019003
+                            ,10019004
+                            }.Contains(__errNo ?? 0)) {
+
+                            try {
+                                string _url = _rp.wNotifyUrl;
+
+                                Dictionary<string, string> _dict = new Dictionary<string, string>();
+
+                                _dict.Add("wMachineName", _rtn.wMachineName);
+                                _dict.Add("wMsg", _rtn.wMsg);
+                                _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
+                                _dict.Add("wRequestID", _rp.wRequestID.ToString());
+                                _dict.Add("wStatus", _rtn.wStatus);
+                                _dict.Add("wStatusMsg", _rtn.wStatusMsg);
+                                _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
+                                string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                                string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                                _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                            } catch (Exception ex) {
+
+                                string notify_errmsg = "";
+                                int? notify_errCode = 0;
+                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'L', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
+
+                            }
+
+                        }
+
                         return _rtn;
                     } else {
+                        //2019-06-21  pBaseJson
+                        BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                            TestMode = "",
+                            NonceToken = "",
+                            LastUpdDT = ""
+                        };
+
                         SC_SetVerifyAllPassResult _rec = _resultLst.FirstOrDefault();
-
                         SetRequest _requestData = JsonConvert.DeserializeObject<SetRequest>(_rec.wQuery_Src);
-
                         switch (_requestData.sys_source) {
                             case "TG":
                                 switch (_requestData.sys_function) {
@@ -907,6 +1004,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 }
                                 break;
                             case "SUN":
+                                CaseSUN:
                                 switch (_requestData.sys_function) {
                                     case "SETTRANSFERCENTRE":
                                         #region SETTRANSFERCENTRE
@@ -1048,48 +1146,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         }
                                         #endregion
                                         break;
-                                    case "QR_EXPENSE":
-                                        #region QR_EXPENSE
-                                        int? _rtnErrCd = 0;
-                                        string _rtnMsg = string.Empty;
-                                        var requestSubData = _requestData.BTM_SubmitExpense_Data.FirstOrDefault();
-                                        try {
-                                            BTMSubmitExpenseRt _rt = new BTMSubmitExpenseRt() {
-                                                wAgentCodeIn = _requestData.agentcodein,
-                                                wRequestAgentCodeIn = requestSubData.agent_codein,
-                                                wType = (EXP_TYPE)Enum.Parse(typeof(EXP_TYPE), requestSubData.tx_type, true),
-                                                wCurrCode = requestSubData.currency,
-                                                wExpenseAmount = requestSubData.amount,
-                                                wRemark = requestSubData.exp_remarks,
-                                                wExpLocation = requestSubData.pos_position,
-                                                wCardCodeIn = requestSubData.btm_card_no
-                                            };
-                                            using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
-                                                _dc.BTM_SetExpTran(_rt.wAgentCodeIn, _rt.wRequestAgentCodeIn, _rt.wType.ToString(), _rt.wCurrCode, _rt.wExpenseAmount, _rt.wRemark, _rt.wExpLocation, _rt.wCardCodeIn, ref _rtnErrCd, ref _rtnMsg);
-                                            }
-                                            if (_rtnErrCd == 0) {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "BTM Expense Transfered";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                            } else {
-                                                throw new Exception(_rtnMsg);
-                                            }
-
-                                        } catch (Exception _ex) {
-                                            _rtn.wStatus = "BTM SetExpTransfer Failed";
-                                            _rtn.wStatusMsg = "All Password OK But SetExpTransfer Failed";
-                                            _rtn.wMsgNo = _rtnErrCd ?? 999;
-                                            _rtn.wSuccess = false;
-                                            _rtn.wMsg += _ex.Message;
-                                            _isValid = false;
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                        }
-                                        #endregion
-                                        break;
                                     case "SETCREDIT":
                                         #region SETCREDIT
 
@@ -1100,238 +1156,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         _rtn.wMsg = "Success";
 
                                         _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                        #endregion
-                                        break;
-                                    case "SET_NOTIFY_DATE":
-                                        #region SET_NOTIFY_DATE
-                                        if (_requestData.AgentProfile_NotifyBeforeDueDate_Data.Any()) {
-                                            AgentProfile_NotifyBeforeDueDate_Data _agentProfile_NotifyBeforeDueDate_Data = new AgentProfile_NotifyBeforeDueDate_Data();
-                                            _agentProfile_NotifyBeforeDueDate_Data = _requestData.AgentProfile_NotifyBeforeDueDate_Data.FirstOrDefault();
-                                            _webApiInfo.SetAgentProfile(_agentProfile_NotifyBeforeDueDate_Data.AgentCodeIn, _agentProfile_NotifyBeforeDueDate_Data.NotifyDay, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            if (_apiDone_ErrCode != 0) {
-                                                _rtn.wStatus = "SET_NOTIFY_DATE Failed";
-                                                _rtn.wStatusMsg = "All Password OK But SetAgentProfile Failed";
-                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
-                                                _rtn.wSuccess = false;
-                                                _rtn.wMsg += _apiDone_ErrMsg;
-                                                _isValid = false;
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                return _rtn;
-                                            } else {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "SET_NOTIFY_DATE Success";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            }
-                                        } else {
-                                            _rtn.wStatus = "OK";
-                                            _rtn.wStatusMsg = "Password OK";
-                                            _rtn.wMsgNo = 0;
-                                            _rtn.wSuccess = true;
-                                            _rtn.wMsg = "Success";
-
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                        }
-                                        #endregion
-                                        break;
-                                    case "SET_DNAGENT_PROFILE":
-                                        #region SET_DNAGENT_PROFILE
-                                        if (_requestData.AgentProfile_DnAgentProfile_Data.Any()) {
-                                            string _pXMLString = string.Empty;
-                                            _pXMLString = Transform.ToXML<AgentProfile_DnAgentProfile_Data>(_requestData.AgentProfile_DnAgentProfile_Data).InnerXml;
-
-                                            _webApiInfo.SetAgentProfileSet(_pXMLString, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            if (_apiDone_ErrCode != 0) {
-                                                _rtn.wStatus = "SET_DNAGENT_PROFILE Failed";
-                                                _rtn.wStatusMsg = "All Password OK But SET_DNAGENT_PROFILE Failed";
-                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
-                                                _rtn.wSuccess = false;
-                                                _rtn.wMsg += _apiDone_ErrMsg;
-                                                _isValid = false;
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                return _rtn;
-                                            } else {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "SET_DNAGENT_PROFILE Success";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            }
-                                        } else {
-                                            _rtn.wStatus = "OK";
-                                            _rtn.wStatusMsg = "Password OK";
-                                            _rtn.wMsgNo = 0;
-                                            _rtn.wSuccess = true;
-                                            _rtn.wMsg = "Success";
-
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                        }
-                                        #endregion
-                                        break;
-                                    case "SET_OVERDUE_APPROVAL":
-                                        #region SET_OVERDUE_APPROVAL
-                                        if (_requestData.AgentProfile_OverdueApproval_Data.Any()) {
-                                            string _pXMLString = string.Empty;
-                                            _pXMLString = Transform.ToXML<AgentProfile_OverdueApproval_Data>(_requestData.AgentProfile_OverdueApproval_Data).InnerXml;
-
-                                            _webApiInfo.SetAgentProfileOverdueApproval(_pXMLString, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            if (_apiDone_ErrCode != 0) {
-                                                _rtn.wStatus = "SET_OVERDUE_APPROVAL Failed";
-                                                _rtn.wStatusMsg = "All Password OK But SET_OVERDUE_APPROVAL Failed";
-                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
-                                                _rtn.wSuccess = false;
-                                                _rtn.wMsg += _apiDone_ErrMsg;
-                                                _isValid = false;
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                return _rtn;
-                                            } else {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "SET_OVERDUE_APPROVAL Success";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            }
-                                        } else {
-                                            _rtn.wStatus = "OK";
-                                            _rtn.wStatusMsg = "Password OK";
-                                            _rtn.wMsgNo = 0;
-                                            _rtn.wSuccess = true;
-                                            _rtn.wMsg = "Success";
-
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                        }
-                                        #endregion
-                                        break;
-                                    case "SET_DNAGENT_DEFAULT_SET":
-                                        #region SET_DNAGENT_DEFAULT_SET
-                                        if (_requestData.AgentProfile_DefaultSet_Data.Any()) {
-                                            string _pXMLString = string.Empty;
-                                            _pXMLString = Transform.ToXML<AgentProfile_DefaultSet_Data>(_requestData.AgentProfile_DefaultSet_Data).InnerXml;
-
-                                            _webApiInfo.SetAgentProfileDefaultSet(_pXMLString, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            if (_apiDone_ErrCode != 0) {
-                                                _rtn.wStatus = "SET_DNAGENT_DEFAULT_SET Failed";
-                                                _rtn.wStatusMsg = "All Password OK But SET_DNAGENT_DEFAULT_SET Failed";
-                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
-                                                _rtn.wSuccess = false;
-                                                _rtn.wMsg += _apiDone_ErrMsg;
-                                                _isValid = false;
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                return _rtn;
-                                            } else {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "SET_DNAGENT_DEFAULT_SET Success";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            }
-                                        } else {
-                                            _rtn.wStatus = "OK";
-                                            _rtn.wStatusMsg = "Password OK";
-                                            _rtn.wMsgNo = 0;
-                                            _rtn.wSuccess = true;
-                                            _rtn.wMsg = "Success";
-
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                        }
-                                        #endregion
-                                        break;
-                                    case "SET_AGENT_CALL_PERIOD":
-                                        #region SET_AGENT_CALL_PERIOD
-                                        if (_requestData.AgentProfile_CallPeriod_Data.Any()) {
-                                            string _pXMLString = string.Empty;
-                                            _pXMLString = Transform.ToXML<AgentProfile_CallPeriod_Data>(_requestData.AgentProfile_CallPeriod_Data).InnerXml;
-
-                                            _webApiInfo.SetAgentProfileCallPeriod(_pXMLString, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            if (_apiDone_ErrCode != 0) {
-                                                _rtn.wStatus = "SET_AGENT_CALL_PERIOD Failed";
-                                                _rtn.wStatusMsg = "All Password OK But SET_AGENT_CALL_PERIOD Failed";
-                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
-                                                _rtn.wSuccess = false;
-                                                _rtn.wMsg += _apiDone_ErrMsg;
-                                                _isValid = false;
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                return _rtn;
-                                            } else {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "SET_AGENT_CALL_PERIOD Success";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            }
-                                        } else {
-                                            _rtn.wStatus = "OK";
-                                            _rtn.wStatusMsg = "Password OK";
-                                            _rtn.wMsgNo = 0;
-                                            _rtn.wSuccess = true;
-                                            _rtn.wMsg = "Success";
-
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                        }
-                                        #endregion
-                                        break;
-                                    case "SET_AGENT_CUST_CREDIT":
-                                        #region SET_AGENT_CUST_CREDIT
-                                        if (_requestData.AgentProfile_AgentCustCredit_Data.Any()) {
-                                            AgentProfile_AgentCustCredit_Data _apaccd = new AgentProfile_AgentCustCredit_Data();
-                                            _apaccd = _requestData.AgentProfile_AgentCustCredit_Data.FirstOrDefault();
-                                            _webApiInfo.SetAgentProfileCustCredit(_apaccd.AgentCodeIn, _apaccd.LocationGrp, _apaccd.CustomerRID, _apaccd.CustCreditAmount, _apaccd.ExpiryDate, _apaccd.IsDelete, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            if (_apiDone_ErrCode != 0) {
-                                                _rtn.wStatus = "SET_AGENT_CUST_CREDIT Failed";
-                                                _rtn.wStatusMsg = "All Password OK But SetAgentProfile Failed";
-                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
-                                                _rtn.wSuccess = false;
-                                                _rtn.wMsg += _apiDone_ErrMsg;
-                                                _isValid = false;
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                return _rtn;
-                                            } else {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "SET_AGENT_CUST_CREDIT Success";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            }
-                                        } else {
-                                            _rtn.wStatus = "OK";
-                                            _rtn.wStatusMsg = "Password OK";
-                                            _rtn.wMsgNo = 0;
-                                            _rtn.wSuccess = true;
-                                            _rtn.wMsg = "Success";
-
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                        }
                                         #endregion
                                         break;
                                     case "IVR_RESET":
@@ -1423,7 +1247,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         if (_requestData.SetAgentAuth_Data.Any()) {
                                             SetAgentAuth_Data _saad = new SetAgentAuth_Data();
                                             _saad = _requestData.SetAgentAuth_Data.FirstOrDefault();
-
                                             int _thisLv = 0;
                                             int _Level_wo_ShareGrp = 0;
                                             string[] _byTel = _saad.pTel.Split(',');
@@ -1458,7 +1281,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 for (int i = 0; i < _byTel.Length; i++) {
                                                     _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
                                                         RowID = 0,
-                                                        wAgentCodeIn = ".",
+                                                        wAgentCodeIn = "",
                                                         wSMSGrp = "TEL_GRP_TEL",
                                                         wType = "AUTH",
                                                         RecordState = "I",
@@ -1475,7 +1298,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             //Generate AgentDtlResult
                                             GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
                                             List<GetAgent_ByKeyResult> _agentDtlResultList = new List<GetAgent_ByKeyResult>();
-                                            GetAgent_ByKeyResult UpLvAgent = _webApiInfo.GetAgent_ByKey(_saad.pAgentCodeIn).FirstOrDefault();
+                                            GetAgent_ByKeyResult UpLvAgent = _webApiInfo.GetAgent_ByKey(_requestData.agentcodein).FirstOrDefault();
                                             if (UpLvAgent.RowID > 0) {
                                                 _thisLv = (Convert.ToInt32(UpLvAgent.wAgentLevel) + 1);
                                                 _Level_wo_ShareGrp = Convert.ToInt16(_thisLv) - (UpLvAgent.wShareLevel ?? 1);
@@ -1485,13 +1308,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wStatus = 'A',
                                                 wType = _saad.pAgentType,
                                                 wCompNo = 95,
-                                                wSex = 'M',
-                                                wLang1 = "CN",
+                                                wSex = _saad.pSex,
+                                                wLang1 = _saad.pLang,
                                                 wLang2 = "EN",
                                                 wCageCodeIn = "9500000001",
                                                 wGroupNo = UpLvAgent.wGroupNo,
                                                 wAgentNo = "",
-                                                wAgentCodeIn = ".",
+                                                wAgentCodeIn = "",
                                                 wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn,
                                                 wAgentLevel = _thisLv,
                                                 wRelateAgentCodeIn = "",
@@ -1528,7 +1351,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wAgentType = _saad.pAgentType,
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
-                                                wUpdBy = 1000000000
+                                                wUpdBy = 1000000000,
+                                                wSync_IMMEDIATE = "Y",
+                                                wPassptExpiry = _saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -1554,12 +1379,12 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             string _pXMLStr_UsrSMSGroupSet = string.Empty;
                                             string _pXMLStrAuthAccess = string.Empty;
 
-                                            string _newAgentCodeIn = string.Empty;
                                             _pXMLString = Transform.ToXML<GetAgent_ByKeyResult>(_agentDtlResultList).InnerXml;
                                             _pXMLStr_UsrSMSTel = Transform.ToXML<GetUsrSMSTel_ByUserModel>(_usrSMSTelChangeList).InnerXml;
                                             _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetModel>(UsrSMSGroupSet).InnerXml;
 
                                             _newAgentCodeIn = _webApiInfo.SetAgentInsert(_pXMLString, _pXMLStr_UsrSMSTel, _pXMLStr_UsrSMSGroupSet, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
 
                                             if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
                                                 List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
@@ -1599,6 +1424,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     wDocName = "IDPhoto",
                                                     wUpdBy = 1000000000,
                                                     wSysRemark = "",
+                                                    wSizeType = 'O'
 
                                                 });
                                                 SetDocumentRt rt = new SetDocumentRt() {
@@ -1629,6 +1455,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 }
                                             }
 
+                                            //Sync Agent "SUNAppAgent"
+                                            if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
+                                                List<GetApiLogQueue_ReferRIDResult> _apilogData = _webApiInfo.GetApiLogQueue_ReferRID("SUNAppAgent_IMMEDIATE", long.Parse(_newAgentCodeIn));
+                                                if (_apilogData.Count() > 0) {
+                                                    foreach (var item in _apilogData) {
+                                                        AcsUtils.ProcessSUNApp(item);
+                                                    }
+                                                }
+                                            }
 
                                             if (_apiDone_ErrCode != 0) {
                                                 _rtn.wStatus = "SET_AGENT_AUTH Failed";
@@ -1650,6 +1485,570 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
 
                                             }
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_OVERDUE_MARKER_SET": // SC1.1.7 SetAgentProfileOverdueMarkerSet 下線過期出碼通知
+                                        #region SET_AG_OVERDUE_MARKER_SET
+                                        if (_requestData.AgentProfile_OverdueMarkerSet_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_OverdueMarkerSet_Data);
+                                            _webApiInfo.SetAgentProfileOverdueMarkerSet(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_OVERDUE_MARKER_SET Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_OVERDUE_MARKER_SET Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_OVERDUE_MARKER_SET Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+
+                                    case "SET_AG_CONDITION_SET":  // SC1.1.8  SetAgentProfileConditionSet 下線戶口條件設定
+                                        #region SET_AG_CONDITION_SET
+                                        if (_requestData.AgentProfile_ConditionSet_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_ConditionSet_Data);
+
+                                            _webApiInfo.SetAgentProfileConditionSet(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_CONDITION_SET Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_CONDITION_SET Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_CONDITION_SET Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_COMMSET":  // SC1.1.9  SetAgentProfileCommSet 佣金設定
+                                        #region SET_AG_COMMSET
+                                        if (_requestData.AgentProfile_CommSet_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_CommSet_Data);
+                                            _webApiInfo.SetAgentProfileCommSet(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_COMMSET Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_COMMSET Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_COMMSET Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_COMMSET_LOCATION": // SC1.1.10  SetAgentProfileCommSetLocation 佣金設定-地区 Set
+                                        #region SET_AG_COMMSET_LOCATION
+                                        if (_requestData.AgentProfile_CommSetLocation_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_CommSetLocation_Data);
+                                            _webApiInfo.SetAgentProfileCommSetLocation(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_COMMSET_LOCATION Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_COMMSET_LOCATION Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_COMMSET_LOCATION Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_COMMSET_COMP":   // SC1.1.11   SetAgentProfileCommSetComp 佣金設定-公司 Set
+                                        #region SET_AG_COMMSET_COMP
+                                        if (_requestData.AgentProfile_CommSetComp_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_CommSetComp_Data);
+
+                                            _webApiInfo.SetAgentProfileCommSetComp(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_COMMSET_COMP Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_COMMSET_COMP Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_COMMSET_COMP Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_COMMSET_CURRCODE": //SC1.1.12  SetAgentProfileCommSetCurrCode  佣金設定-貨幣 Set
+                                        #region SET_AG_COMMSET_CURRCODE
+                                        if (_requestData.AgentProfile_CommSetCurrCode_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_CommSetCurrCode_Data);
+                                            _webApiInfo.SetAgentProfileCommSetCurrCode(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_COMMSET_CURRCODE Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_COMMSET_CURRCODE Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_COMMSET_CURRCODE Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_BPLAYRATIO":  // SC1.1.13  SetAgentProfileBPlayRatio B仔佔成
+                                        #region SET_AG_BPLAYRATIO
+                                        if (_requestData.AgentProfile_BPlayRatio_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_BPlayRatio_Data);
+
+                                            _webApiInfo.SetAgentProfileBPlayRatio(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_BPLAYRATIO Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_BPLAYRATIO Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_BPLAYRATIO Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_BPLAYRATIO_COMP":  // SC1.1.14 SetAgentProfileBPlayRatioComp B仔佔成-地區
+                                        #region SET_AG_BPLAYRATIO_COMP
+                                        if (_requestData.AgentProfile_BPlayRatioComp_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_BPlayRatioComp_Data);
+                                            _webApiInfo.SetAgentProfileBPlayRatioComp(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_BPLAYRATIO_COMP Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_BPLAYRATIO_COMP Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_BPLAYRATIO_COMP Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_SELF_CONDITIONSET": // SC1.1.15 SetAgentProfileSelfConditionSet 下線獨立戶口設置 （本戶口設定）
+                                        #region SET_AG_SELF_CONDITIONSET
+                                        if (_requestData.AgentProfile_SelfConditionSet_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_SelfConditionSet_Data);
+                                            _webApiInfo.SetAgentProfileSelfConditionSet(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_SELF_CONDITIONSET Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_SELF_CONDITIONSET Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_SELF_CONDITIONSET Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_DOWN_CONDITIONSET": // SC1.1.16 SetAgentProfileDownConditionSet 下線獨立戶口設置 （下線戶口設定)
+                                        #region SET_AG_DOWN_CONDITIONSET
+                                        if (_requestData.AgentProfile_DownConditionSet_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_DownConditionSet_Data);
+                                            _webApiInfo.SetAgentProfileDownConditionSet(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_DOWN_CONDITIONSET Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_DOWN_CONDITIONSET Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_DOWN_CONDITIONSET Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_HOLD_CHIP_TRAN": // SC1.1.17 SetAgentProfileHoldChipTran 凍結下線存款
+                                        #region SET_AG_HOLD_CHIP_TRAN
+                                        if (_requestData.AgentProfile_HoldChipTran_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_HoldChipTran_Data);
+                                            _webApiInfo.SetAgentProfileHoldChipTran(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_HOLD_CHIP_TRAN Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_HOLD_CHIP_TRAN Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_HOLD_CHIP_TRAN Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_CANCEL_HOLD_CHIP_TRAN": // SC1.1.18 SetAgentProfileCancelHoldChipTran 凍結下線存款  (取消)
+                                        #region SET_AG_CANCEL_HOLD_CHIP_TRAN
+                                        if (_requestData.AgentProfile_CancelHoldChipTran_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_CancelHoldChipTran_Data);
+                                            _webApiInfo.SetAgentProfileCancelHoldChipTran(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_CANCEL_HOLD_CHIP_TRAN Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_CANCEL_HOLD_CHIP_TRAN Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_CANCEL_HOLD_CHIP_TRAN Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_ENABLE_APPS_SETTING":// SC1.1.19 SetAgentProfileSetEnableAppsSetting 股東是否可在APP進行修改
+                                        #region SET_AG_ENABLE_APPS_SETTING
+                                        if (_requestData.AgentProfile_EnableAppsSetting_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_EnableAppsSetting_Data);
+                                            _webApiInfo.SetAgentProfileSetEnableAppsSetting(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_ENABLE_APPS_SETTING Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_ENABLE_APPS_SETTING Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_ENABLE_APPS_SETTING Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
+                                    case "SET_AG_CREDIT_SET":// SC1.1.20 SetAgentProfileCreditSet 下線獨立戶口設置 （批額設定）
+                                        #region SET_AG_CREDIT_SET
+                                        if (_requestData.AgentProfile_CreditSet_Data.Any()) {
+                                            string _pBaseJson = string.Empty;
+                                            string _pJson = string.Empty;
+                                            _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                                            _pJson = JsonConvert.SerializeObject(_requestData.AgentProfile_CreditSet_Data);
+                                            _webApiInfo.SetAgentProfileCreditSet(_pBaseJson, _pJson, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            if (_apiDone_ErrCode != 0) {
+                                                _rtn.wStatus = "SET_AG_CREDIT_SET Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SET_AG_CREDIT_SET Failed";
+                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _apiDone_ErrMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                return _rtn;
+                                            } else {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "SET_AG_CREDIT_SET Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Password OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         }
                                         #endregion
                                         break;
@@ -1721,9 +2120,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 }
                                 break;
                             case "SUNTRIP":
+                                // 如果 sys_function = SET_AGENT_AUTH / SET_AUTH_ACCESS, 會用番 SUN logic
+                                if (_requestData.sys_function == "SET_AGENT_AUTH" || _requestData.sys_function == "SET_AUTH_ACCESS") {
+                                    goto CaseSUN;
+                                }
+
                                 switch (_requestData.sys_function) {
                                     case "SYNC_EXPENSE":
                                     case "SYNC_EXPENSE_V2":
+                                        #region SYNC_EXPENSE
                                         List<SyncExpenseRt> _rtLst = new List<SyncExpenseRt>();
                                         List<string> _rtnExpenseRid = new List<string>();
                                         SyncExpenseRtn _syncExpRtn = new SyncExpenseRtn();
@@ -1766,7 +2171,21 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         if (_rtnExpenseRid.Count > 0) {
                                             _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         }
+                                        #endregion
                                         break;
+                                }
+                                break;
+                            case "PITPAD":
+                                _rtn.wStatus = "OK";
+                                _rtn.wStatusMsg = "IVR SUCCESS";
+                                _rtn.wMsgNo = 0;
+                                _rtn.wSuccess = true;
+                                _rtn.wMsg = "Success";
+
+                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                break;
+                            case "BTM":
+                                switch (_requestData.sys_function) {
                                     case "QR_EXPENSE":
                                         #region QR_EXPENSE
                                         int? _rtnErrCd = 0;
@@ -1795,7 +2214,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                                 _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                             } else {
-                                                throw new Exception(_rtnMsg);
+                                                _rtn.wStatus = "BTM SetExpTransfer Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SetExpTransfer Failed";
+                                                _rtn.wMsgNo = _rtnErrCd ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _rtnMsg;
+                                                _isValid = false;
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
                                             }
 
                                         } catch (Exception _ex) {
@@ -1809,298 +2236,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         }
                                         #endregion
                                         break;
-                                    case "SET_AUTH_ACCESS":
-                                        #region SET_AUTH_ACCESS
-                                        if (_requestData.SetAuthAccess_Data.Any()) {
-                                            SetAuthAccess_Data _saad = new SetAuthAccess_Data();
-                                            _saad = _requestData.SetAuthAccess_Data.FirstOrDefault();
-
-                                            List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
-                                            string _agentCodeIn = _saad.AgentCodeInAuth;
-                                            long _updBy = 1000000000;
-                                            DateTime _updDt = DateTime.UtcNow.AddHours(8);
-                                            foreach (var item in _saad.Lst) {
-                                                _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
-                                                    wAgentCodeIn = _agentCodeIn,
-                                                    wAuTypeCode = item.wType,
-                                                    wValue = Convert.ToChar(item.wValue),
-                                                    wUpdBy = _updBy,
-                                                    wUpdDt = _updDt
-                                                });
-                                            }
-
-                                            string _pXMLString = string.Empty;
-                                            _pXMLString = Transform.ToXML<GetAgentAuthAccessLstResult>(_tempAgentAuthAccessLstResult).InnerXml;
-
-                                            _webApiInfo.SetAgentAuthAccess(_pXMLString, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            if (_apiDone_ErrCode != 0) {
-                                                _rtn.wStatus = "SET_AUTH_ACCESS Failed";
-                                                _rtn.wStatusMsg = "All Password OK But SET_AUTH_ACCESS Failed";
-                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
-                                                _rtn.wSuccess = false;
-                                                _rtn.wMsg += _apiDone_ErrMsg;
-                                                _isValid = false;
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                return _rtn;
-                                            } else {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "SET_AUTH_ACCESS Success";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            }
-                                        }
-                                        #endregion
-                                        break;
-                                    case "SET_AGENT_AUTH":
-                                        #region SET_AGENT_AUTH
-                                        if (_requestData.SetAgentAuth_Data.Any()) {
-                                            SetAgentAuth_Data _saad = new SetAgentAuth_Data();
-                                            _saad = _requestData.SetAgentAuth_Data.FirstOrDefault();
-
-                                            int _thisLv = 0;
-                                            int _Level_wo_ShareGrp = 0;
-                                            string[] _byTel = _saad.pTel.Split(',');
-                                            string[] _byTelCode = _saad.pTelCode.Split(',');
-
-                                            //Generate UsrSMSGroupSet
-                                            List<GetUsrSMSGroupSetModel> UsrSMSGroupSet = new List<GetUsrSMSGroupSetModel>();
-                                            List<Option> _sMSGroupTypeLst = new List<Option>();
-                                            List<GetLookUpResult> _mlookup = _webApiInfo.GetLookUp().ToList();
-                                            foreach (GetLookUpResult item in _mlookup.Where(q => q.wType == "SMSTYPE_AGENT" && q.wLang == "CHN_T" && (q.wCanSelect == 'Y')).OrderBy(o => o.wSeqNo)) {
-                                                _sMSGroupTypeLst.Add(new Option() { Key = item.wCode, Title = item.wTitle });
-                                            }
-                                            foreach (var item in _sMSGroupTypeLst) {
-                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', RecordState = "I" });
-                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', RecordState = "I" });
-                                            }
-
-                                            //Generate CountryCode List
-                                            List<GetCountryCodeResult> _getCountryCode = _webApiInfo.GetCountryCode().ToList();
-
-                                            //Generate GetUsrSMSTel_ByUserResult
-                                            List<GetUsrSMSTel_ByUserModel> _usrSMSTelChangeList = new List<GetUsrSMSTel_ByUserModel>();
-                                            GetUsrSMSTel_ByUserModel _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel();
-
-                                            if (!string.IsNullOrWhiteSpace(_saad.pAuthIdentity) && !string.IsNullOrWhiteSpace(_saad.pAuthIdentity)) {
-                                                _usrSMSTelChangeListItem.RowID = 0;
-                                                _usrSMSTelChangeListItem.wAgentCodeIn = ".";
-                                                _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
-                                                _usrSMSTelChangeListItem.wType = "AUTH";
-                                                _usrSMSTelChangeListItem.RecordState = "I";
-
-                                                for (int i = 0; i < _byTel.Length; i++) {
-                                                    _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
-                                                        RowID = 0,
-                                                        wAgentCodeIn = ".",
-                                                        wSMSGrp = "TEL_GRP_TEL",
-                                                        wType = "AUTH",
-                                                        RecordState = "I",
-                                                        wDialCode = _byTelCode[i],
-                                                        wTel = _byTel[i],
-                                                        wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
-
-                                                    };
-                                                    _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
-                                                }
-
-                                            }
-
-                                            //Generate AgentDtlResult
-                                            GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
-                                            List<GetAgent_ByKeyResult> _agentDtlResultList = new List<GetAgent_ByKeyResult>();
-                                            GetAgent_ByKeyResult UpLvAgent = _webApiInfo.GetAgent_ByKey(_saad.pAgentCodeIn).FirstOrDefault();
-                                            if (UpLvAgent.RowID > 0) {
-                                                _thisLv = (Convert.ToInt32(UpLvAgent.wAgentLevel) + 1);
-                                                _Level_wo_ShareGrp = Convert.ToInt16(_thisLv) - (UpLvAgent.wShareLevel ?? 1);
-                                            }
-                                            _agentDtlResult = new GetAgent_ByKeyResult() {
-                                                RowID = 0,
-                                                wStatus = 'A',
-                                                wType = _saad.pAgentType,
-                                                wCompNo = 95,
-                                                wSex = 'M',
-                                                wLang1 = "CN",
-                                                wLang2 = "EN",
-                                                wCageCodeIn = "9500000001",
-                                                wGroupNo = UpLvAgent.wGroupNo,
-                                                wAgentNo = "",
-                                                wAgentCodeIn = ".",
-                                                wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn,
-                                                wAgentLevel = _thisLv,
-                                                wRelateAgentCodeIn = "",
-                                                wAccountType = "1",
-                                                wStoreLock = 'N',
-                                                wStoreNegative = 'N',
-                                                wStoreNoInt = "N",
-                                                wCreateDate = LoginInfo.wInputDate ?? DateTime.Now.Date,
-                                                wIsShareGrp = _thisLv == 2 ? 'Y' : 'N',
-                                                wShareLevel = UpLvAgent.wShareLevel,
-                                                wShareGrp = UpLvAgent.wShareGrp,
-                                                wLineGrp = UpLvAgent.wLineGrp,
-                                                wCanBeElite = ' ',
-                                                wIsInterestedInGoft = ' ',
-                                                wIsBindingMobileSunApps = ' ',
-                                                wIsNameCardProvided = ' ',
-                                                wOverseasVIPExp = ' ',
-                                                wOverseasVIPExpDtl = "",
-                                                wSpokenLang = "",
-                                                wSpokenOther = "",
-                                                wWrittenLang = "",
-                                                wContactMethod = "",
-                                                wLevelType = "",
-                                                wHoldStoreCashChip = 0,
-                                                wStoreNegativeAmt = 0,
-                                                wIOUContractNo = "",
-                                                wCashIOUContractNo = "",
-                                                wIsDirectCreditAcc = 'N',
-                                                wNoIVR = "N",
-                                                wTelebetCurrCode = "CNY",
-                                                wTelbCashType = "CREDIT",
-                                                wCName = _saad.pName,
-                                                wAuthIdentity = _saad.pAuthIdentity,
-                                                wAgentType = _saad.pAgentType,
-                                                wIDType = _saad.pIdCardType,
-                                                wIDNo = _saad.pIdCardNo,
-                                                wUpdBy = 1000000000
-                                            };
-                                            _agentDtlResult.wType = "AUTH";
-                                            _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
-                                            _agentDtlResult.wAgentNo = UpLvAgent.wAgentNo;
-                                            _agentDtlResult.wAgentCode = UpLvAgent.wAgentCode;
-                                            _agentDtlResult.wAgentCode_Src = UpLvAgent.wAgentCode_Src;
-                                            _agentDtlResult.wAgentCode_Old = UpLvAgent.wAgentCode_Old;
-                                            _agentDtlResult.wAgentCode_Display = UpLvAgent.wAgentCode_Display;
-                                            _agentDtlResult.wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn;
-                                            _agentDtlResult.wAgentLevel = UpLvAgent.wAgentLevel;
-                                            _agentDtlResult.wStoreLock = 'N';
-                                            _agentDtlResult.wStoreNegative = 'N';
-                                            if (UpLvAgent.wAgentLevel.Equals("1")) {
-                                                _agentDtlResult.wIsShareGrp = 'Y';
-                                            }
-
-                                            _agentDtlResult.wEliteMember = "";
-
-                                            _agentDtlResultList.Add(_agentDtlResult);
-
-                                            string _pXMLString = string.Empty;
-                                            string _pXMLStr_UsrSMSTel = string.Empty;
-                                            string _pXMLStr_UsrSMSGroupSet = string.Empty;
-                                            string _pXMLStrAuthAccess = string.Empty;
-
-                                            string _newAgentCodeIn = string.Empty;
-                                            _pXMLString = Transform.ToXML<GetAgent_ByKeyResult>(_agentDtlResultList).InnerXml;
-                                            _pXMLStr_UsrSMSTel = Transform.ToXML<GetUsrSMSTel_ByUserModel>(_usrSMSTelChangeList).InnerXml;
-                                            _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetModel>(UsrSMSGroupSet).InnerXml;
-
-                                            _newAgentCodeIn = _webApiInfo.SetAgentInsert(_pXMLString, _pXMLStr_UsrSMSTel, _pXMLStr_UsrSMSGroupSet, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            if (!string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
-                                                List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
-                                                string _agentCodeIn = _newAgentCodeIn;
-                                                long _updBy = 1000000000;
-                                                DateTime _updDt = DateTime.UtcNow.AddHours(8);
-                                                foreach (var item in _saad.Lst) {
-                                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
-                                                        wAgentCodeIn = _agentCodeIn,
-                                                        wAuTypeCode = item.wType,
-                                                        wValue = Convert.ToChar(item.wValue),
-                                                        wUpdBy = _updBy,
-                                                        wUpdDt = _updDt
-                                                    });
-                                                }
-
-                                                _pXMLStrAuthAccess = Transform.ToXML<GetAgentAuthAccessLstResult>(_tempAgentAuthAccessLstResult).InnerXml;
-
-                                                _webApiInfo.SetAgentAuthAccess(_pXMLStrAuthAccess, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                            }
-
-                                            //InsertIdPhoto2DB
-                                            if (!string.IsNullOrWhiteSpace(_saad.pIdCardPhoto) && !string.IsNullOrWhiteSpace(_newAgentCodeIn)) {
-                                                List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
-                                                photoLst.Add(new GetDocumentResult() {
-                                                    RowID = 0,
-                                                    wCageCodeIn = "9500000001",
-                                                    wCompNo = 95,
-                                                    wRefTable = "mAgent",
-                                                    wRefRID = Convert.ToInt64(_newAgentCodeIn),
-                                                    wStatus = 'A',
-                                                    wType = "ID",
-                                                    wUpdDt = DateTime.UtcNow.AddHours(8),
-                                                    wCategory = "AGENT",
-                                                    wDesc = "",
-                                                    wDocExt = "jpg",
-                                                    wDocName = "IDPhoto",
-                                                    wUpdBy = 1000000000,
-                                                    wSysRemark = "",
-
-                                                });
-                                                SetDocumentRt rt = new SetDocumentRt() {
-                                                    bActionType = 'I',
-                                                    pDocumentModel = photoLst,
-                                                    pByteFile = Convert.FromBase64String(_saad.pIdCardPhoto),
-                                                    bMainCompNo = 95
-                                                };
-                                                string[] _fileExt = { "JPG", "JPEG", "PNG" };
-                                                if (rt.pDocumentModel.Any()) {
-                                                    if (_fileExt.Contains(rt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
-                                                        rt.pByteFile = Share.Utils.ResampleJPG(rt.pByteFile);
-                                                }
-
-                                                var _docGuid = string.IsNullOrEmpty(rt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
-                                                    Share.Global.Func.GenGuid("DOC") :
-                                                    rt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
-
-                                                rt.pDocumentModel.Foreach(m => m.wGuid = _docGuid);
-
-                                                string _pXMLStrPhoto = Transform.ToXML<GetDocumentResult>(rt.pDocumentModel).InnerXml;
-                                                if (_fileExt.Contains(rt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && rt.bActionType == 'I' && rt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
-                                                    _webApiInfo.SetDocumentWithThumbnail(_pXMLStrPhoto, rt.pByteFile, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                                } else {
-                                                    _webApiInfo.SetDocument(_pXMLStrPhoto, rt.pByteFile, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                }
-                                            }
-
-
-                                            if (_apiDone_ErrCode != 0) {
-                                                _rtn.wStatus = "SET_AGENT_AUTH Failed";
-                                                _rtn.wStatusMsg = "All Password OK But SET_AGENT_AUTH Failed";
-                                                _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
-                                                _rtn.wSuccess = false;
-                                                _rtn.wMsg += _apiDone_ErrMsg;
-                                                _isValid = false;
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                return _rtn;
-                                            } else {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "SET_AGENT_AUTH Success";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
-
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
-                                            }
-                                        }
-                                        #endregion
-                                        break;
                                 }
-                                break;
-                            case "PITPAD":
-                                _rtn.wStatus = "OK";
-                                _rtn.wStatusMsg = "IVR SUCCESS";
-                                _rtn.wMsgNo = 0;
-                                _rtn.wSuccess = true;
-                                _rtn.wMsg = "Success";
-
-                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                 break;
                         }
 
@@ -2113,52 +2249,52 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_Otherrequest.wQueryStr);
 
-                            switch (_OtherrequestQueryData.sys_source) {
-                                case "IPAD3BO":
+                            try {
+                                switch (_OtherrequestQueryData.sys_source) {
+                                    case "IPAD3BO":
 
-                                    List<GetAgentByCodeInResult> _agent = _webApiInfo.GetAgentByCodeIn(String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth);
+                                        List<GetAgentByCodeInResult> _agent = _webApiInfo.GetAgentByCodeIn(String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth);
 
-                                    Ipad3Bo_PostAgentPasswordActionModel _IPAD3BOpostrt = new Ipad3Bo_PostAgentPasswordActionModel();
-                                    _IPAD3BOpostrt.ptoken = _request.wOtherRequest.ToString();
-                                    _IPAD3BOpostrt.pdevice = _OtherrequestQueryData.SUN_APPIVR_Data.FirstOrDefault().Device;
-                                    _IPAD3BOpostrt.pAction = "Q";
-                                    _IPAD3BOpostrt.wAgentCode = _agent.FirstOrDefault().wAgentCode;
-                                    _IPAD3BOpostrt.wAgentCodeIn = _agent.FirstOrDefault().wAgentCodeIn;
-                                    _IPAD3BOpostrt.wCName = _agent.FirstOrDefault().wCName;
-                                    _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
-                                    _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
+                                        Ipad3Bo_PostAgentPasswordActionModel _IPAD3BOpostrt = new Ipad3Bo_PostAgentPasswordActionModel();
+                                        _IPAD3BOpostrt.ptoken = _request.wOtherRequest.ToString();
+                                        _IPAD3BOpostrt.pdevice = _OtherrequestQueryData.SUN_APPIVR_Data.FirstOrDefault().Device;
+                                        _IPAD3BOpostrt.pAction = "Q";
+                                        _IPAD3BOpostrt.wAgentCode = _agent.FirstOrDefault().wAgentCode;
+                                        _IPAD3BOpostrt.wAgentCodeIn = _agent.FirstOrDefault().wAgentCodeIn;
+                                        _IPAD3BOpostrt.wCName = _agent.FirstOrDefault().wCName;
+                                        _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
+                                        _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
 
-                                    Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
-                                    _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+                                        Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
+                                        _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction_Internal(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
 
-                                    _rtn.wMsgNo = __errNo ?? 0;
-                                    _rtn.wMsg = __errMsg;
-                                    break;
-                                case "SUN":
+                                        break;
+                                    case "SUN":
 
-                                    string _sunlicenseKey = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "APPIVR_TOKEN" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+                                        string _sunlicenseKey = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "APPIVR_TOKEN" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
 
-                                    SetIVRAction _Sunpostrt = new SetIVRAction();
+                                        SetIVRAction _Sunpostrt = new SetIVRAction();
 
-                                    _Sunpostrt.token = _sunlicenseKey;
-                                    _Sunpostrt.request_id = _request.wOtherRequest ?? 0;
-                                    _Sunpostrt.GUID = _OtherrequestQueryData.guid;
-                                    _Sunpostrt.agent_codein = String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth;
-                                    _Sunpostrt.SMS_number = _request.wOtherRequest.ToString().Substring(6, 8);
-                                    _Sunpostrt.action = "T";
-                                    _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
-                                    _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
-                                    _Sunpostrt.Tel = _OtherrequestQueryData.tel;
+                                        _Sunpostrt.token = _sunlicenseKey;
+                                        _Sunpostrt.request_id = _request.wOtherRequest ?? 0;
+                                        _Sunpostrt.GUID = _OtherrequestQueryData.guid;
+                                        _Sunpostrt.agent_codein = String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth;
+                                        _Sunpostrt.SMS_number = _request.wOtherRequest.ToString().Substring(6, 8);
+                                        _Sunpostrt.action = "T";
+                                        _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
+                                        _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
+                                        _Sunpostrt.Tel = _OtherrequestQueryData.tel;
 
-                                    _IVRInfo.SetIVRAction(_Sunpostrt);
+                                        _IVRInfo.SetIVRAction(_Sunpostrt);
 
-                                    _rtn.wMsgNo = __errNo ?? 0;
-                                    _rtn.wMsg = __errMsg;
+                                        break;
+                                    default:
+                                        break;
+                                }
+                            } catch (Exception) {
 
-                                    break;
-                                default:
-                                    break;
                             }
+
 
                         }
 
@@ -2197,19 +2333,36 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                 if (_rp.wNotifyUrl != "" && _rp.wNotifyUrl != null) {
-                    string _url = _rp.wNotifyUrl;
+                    try {
+                        string _url = _rp.wNotifyUrl;
 
-                    Dictionary<string, string> _dict = new Dictionary<string, string>();
-                    _dict.Add("wMachineName", _rtn.wMachineName);
-                    _dict.Add("wMsg", _rtn.wMsg);
-                    _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
-                    _dict.Add("wRequestID", _rp.wRequestID.ToString());
-                    _dict.Add("wStatus", _rtn.wStatus);
-                    _dict.Add("wStatusMsg", _rtn.wStatusMsg);
-                    _dict.Add("wSuccess", _rtn.wSuccess.ToString());
-                    string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                        Dictionary<string, string> _dict = new Dictionary<string, string>();
+                        if (_url.Contains("AuthAccess")) {
+                            _dict.Add("wAgentCodeIn", _newAgentCodeIn);
+                        }
 
+                        _dict.Add("wMachineName", _rtn.wMachineName);
+                        _dict.Add("wMsg", _rtn.wMsg);
+                        _dict.Add("wMsgNo", _rtn.wMsgNo.ToString());
+                        _dict.Add("wRequestID", _rp.wRequestID.ToString());
+                        _dict.Add("wStatus", _rtn.wStatus);
+                        _dict.Add("wStatusMsg", _rtn.wStatusMsg);
+                        _dict.Add("wSuccess", _rtn.wSuccess.ToString().ToLower());
+                        string _res = Utils.PostDataToRESTSimple(_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
+                        string _postData = Utils.CreateFormattedPostRequest(_dict);
+
+                        _webApiInfo.SetPostrUrlLog("NotifyUrl", _url, _postData, _res, _rp.wRequestID);
+                    } catch (Exception ex) {
+
+                        string notify_errmsg = "";
+                        int? notify_errCode = 0;
+                        _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'L', ex.Message + "  " + pData, ref notify_errCode, ref notify_errmsg);
+
+                    }
                 }
+
+
+
 
             } catch (Exception ex) {
 
@@ -2224,7 +2377,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                 _rtn.ThrowException(ex);
 
-               
+
             }
 
             return _rtn;
@@ -2295,6 +2448,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 };
                                 string _smsResultMsg = "";
                                 _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                                //if (_rp.dial_code == "86")
+                                //    _smsInfo.SetOneTimePassword("86", "13926992852",/*_rp.dial_code, _rp.tel,*/ _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
 
                                 _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
                                 _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
@@ -3248,6 +3403,52 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
         }
 
+        [HttpPost]
+        public SC_SetResetAgentLockRtn SetResetAgentLockV2(SC_SetResetAgentLockRt rt) {
+            {
+
+                bool _isValid = true;
+
+                //SC_SetResetAgentLockRt _rt = JsonConvert.DeserializeObject<SC_SetResetAgentLockRt>(pData);
+
+                SC_SetResetAgentLockRtn _rtn = new SC_SetResetAgentLockRtn();
+                try {
+                    //checking parameters
+                    if (rt != null) {
+                        if (string.IsNullOrEmpty(rt.agent_codein)) {
+                            _rtn.wMsgNo = 301;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: agent_codein";
+                            _isValid = false;
+                        }
+                    }
+                    if (_isValid) {
+
+                        SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(rt.agent_codein, rt.agent_codein_auth, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+
+                            _rtn.wMsgNo = 0;
+                            _rtn.wSuccess = true;
+                            _rtn.wMsg = "Success";
+
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
         /// <summary>
         /// 4.1 Sync Expense SUNTrip / SunTravel 用佣金 / 積分去扣數
         /// </summary>
@@ -3522,7 +3723,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             int? _tmpErrCode = 0;
             string _tmpErrMsg = "";
 
-            try {    
+            try {
                 List<SetApiAuthLogResult> _log = _webApiInfo.SetApiAuthLog(pData.RequestID, pData.ProcessID, pData.QueryStr, ref _tmpErrCode, ref _tmpErrMsg);
 
                 _rp.wMsgNo = 0;

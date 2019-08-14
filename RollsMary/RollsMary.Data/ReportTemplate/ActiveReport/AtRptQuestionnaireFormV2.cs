@@ -94,9 +94,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             // Q4
             CheckField(txtQ4_Dignity, _queFormData.wQ4_Dignity);
-            CheckField(txtQ4_Others, _queFormData.wQ4_Diversity);
+            CheckField(txtQ4_Diversity, _queFormData.wQ4_Diversity);
             CheckField(txtQ4_Innovation, _queFormData.wQ4_Innovation);
-            CheckField(txtQ4_Diversity, _queFormData.wQ4_Others);
+            CheckField(txtQ4_Others, _queFormData.wQ4_Others);
 
             txtQ4_OthersStr.Visible = _queFormData.wQ4_OtherStr == "" ? false : true;
             txtQ4_OthersStr.Text = _queFormData.wQ4_OtherStr;

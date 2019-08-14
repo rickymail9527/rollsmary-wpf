@@ -729,7 +729,7 @@ namespace RollsMary.Settlement.ViewModel {
                 //__periodCodeIn = ucYearMth.BindingPeriodCodeIn;
                 string __rollTypeCode = rollTypeCode.wRollTypeCode;
                 //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
                 __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) || _locationGrp == "mac01" ? currCode : null;
                 GetSettleItemSetRt _rt = new GetSettleItemSetRt() {
                     pCompNo = __pxCompNo,
@@ -805,7 +805,7 @@ namespace RollsMary.Settlement.ViewModel {
                 //__periodCodeIn = ucYearMth.BindingPeriodCodeIn;
                 string __rollTypeCode = rollTypeCode == null ? "" : rollTypeCode.wRollTypeCode;
                 //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
                 __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) || _locationGrp == "mac01" ? currCode : null;
                 string _status = _spvm.UcList3VM.SelectedItem.Key;
                 string _agentCodeIn = (_spvm.UcAgentCodeVM.AgentData != null) ? _spvm.UcAgentCodeVM.wAgentCodeIn : "";
@@ -1219,28 +1219,31 @@ namespace RollsMary.Settlement.ViewModel {
                 14 <-- (股東,代理) 回現金%
                 16 <-- 澳門結算
 
-                HideColumns:
+                HideColumns: 2019-08-08 12:44:51 加了第4列, HideColumns後面的都要往後加 1
                 1  <-- 籌碼代號
                 2  <-- 貨幣
                 3  <-- 投注方法
-                5  <-- txtAgentCode08D
-                13 <-- 公司
-                18 <-- 澳門結算
+                6  <-- txtAgentCode08D
+                14 <-- 公司
+                19 <-- 澳門結算
             */
 
             if (SysInfo.IsAllSelectRollModeComp(_spvm.UcCompanyVM.wCompNo)) {
                 // 馬尼拉 case
                 HideColumnsDef = "4,12,14,16";
-                HideColumns = "5,13,18";
+                // HideColumns = "5,13,18";
+                HideColumns = "6,14,19";
             } else {
                 if (_locationGrp == "mac01") {
                     // 澳門 case
                     HideColumnsDef = "0,2,4,12,14,16";
-                    HideColumns = "1,3,5,13,18";
+                    // HideColumns = "1,3,5,13,18";
+                    HideColumns = "1,3,6,14,19";
                 } else {
                     // 非 馬尼拉 & 澳門 case
                     HideColumnsDef = "0,1,2,4,12,13";
-                    HideColumns = "1,2,3,5,13";
+                    //HideColumns = "1,2,3,5,13";
+                    HideColumns = "1,2,3,6,14";
                 }
             }
 
@@ -1249,8 +1252,11 @@ namespace RollsMary.Settlement.ViewModel {
                 HideColumnsDef = HideColumnsDef.Replace(",4", "");
                 HideColumnsDef = HideColumnsDef.Replace(",12", "");
 
-                HideColumns = HideColumns.Replace(",5", "");
-                HideColumns = HideColumns.Replace(",13", "");
+                //HideColumns = HideColumns.Replace(",5", "");
+                //HideColumns = HideColumns.Replace(",13", "");
+
+                HideColumns = HideColumns.Replace(",6", "");
+                HideColumns = HideColumns.Replace(",14", "");
             }
 
             // Roll Type 現金 case 出返
@@ -1269,7 +1275,7 @@ namespace RollsMary.Settlement.ViewModel {
                 __pxCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn;
             }
             //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-            __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+            __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
             __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) ? currCode : null;
             string _status = _spvm.UcList3VM.SelectedItem.Key;
             string _agentCodeIn = (_spvm.UcAgentCodeVM.AgentData != null) ? _spvm.UcAgentCodeVM.wAgentCodeIn : "";

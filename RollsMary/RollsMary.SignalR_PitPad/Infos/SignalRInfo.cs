@@ -31,7 +31,22 @@ namespace RollsMary.SignalR_PitPad.Infos {
 			return _rtnList;
 		}
 
-		public string GetSysTableValue_ByItemCode(string pItemCode) {
+        public void SetLatestUpdateTime(string pQueryName, DateTime? pLatestUpdateTime) {
+            try {
+                using (QueryNotificationDataContext _db = new QueryNotificationDataContext(__connectionStr)) {
+                    string _errMsg = "";
+                    long _currRowID = _db.SetQueryNotification_PitPadLatestUpdateTime(pQueryName, pLatestUpdateTime, ref _errMsg);
+
+                    if (_errMsg != "")
+                        throw new Exception(_errMsg);
+                }
+            } catch (Exception ex) {
+                Console.WriteLine(ex.ToString());
+                throw ex;
+            }
+        }
+
+        public string GetSysTable_ByItemCode(string pItemCode) {
 			string _value = string.Empty;
 			try {
 				using (QueryNotificationDataContext _dc = new QueryNotificationDataContext(__maryconnectionStr)) {
@@ -44,5 +59,36 @@ namespace RollsMary.SignalR_PitPad.Infos {
 			}
 			return _value;
 		}
-	}
+
+        public string GetSysTableValue_ByItemCode(string pItemCode) {
+            string _value = string.Empty;
+            try {
+                using (QueryNotificationDataContext _dc = new QueryNotificationDataContext(__connectionStr)) {
+                    GetSysTableValue_ByItemCodeResult _rtn = _dc.GetSysTableValue_ByItemCode(pItemCode).FirstOrDefault();
+                    _value = (_rtn != null) ? _rtn.ItemValue : null;
+                }
+            } catch (Exception ex) {
+                Console.WriteLine(ex.ToString());
+                throw new Exception(ex.Message); ;
+            }
+            return _value;
+        }
+
+        public List<GetCompanyList_PitResult> GetCompanyList_Pit() {
+            List<GetCompanyList_PitResult> _rtnList = new List<GetCompanyList_PitResult>();
+            try {
+                using (QueryNotificationDataContext _db = new QueryNotificationDataContext(__maryconnectionStr)) {
+                    string _errMsg = "";
+                    _rtnList = _db.GetCompanyList_Pit().ToList();
+
+                    if (_errMsg != "")
+                        throw new Exception(_errMsg);
+                }
+            } catch (Exception ex) {
+                Console.WriteLine(ex.ToString());
+                throw ex;
+            }
+            return _rtnList;
+        }
+    }
 }

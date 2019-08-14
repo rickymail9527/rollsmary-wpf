@@ -1659,5 +1659,110 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public SCMv3_SetTelebetTranDtlRp SCMv3_SetTelebetTranDtl(SCMv3_SetTelebetTranDtlRt pRt) {
+            SCMv3_SetTelebetTranDtlRp _rp = new SCMv3_SetTelebetTranDtlRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _info.SCMv3_SetTelebetTranDtl(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetTelbCustAvailCreditRp GetTelbCustAvailCredit(GetTelbCustAvailCreditRt pRt) {
+            GetTelbCustAvailCreditRp _rp = new GetTelbCustAvailCreditRp();
+            string _msg = string.Empty;
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wTelbAvailCredit = _info.GetTelbCustAvailCredit(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wTelbAvailCredit = 0;
+            }
+            return _rp;
+        }
+
+        public GetTelebetTranCheckOutByAdmissionIDRp GetTelebetTranCheckOutByAdmissionID(GetTelebetTranCheckOutByAdmissionIDRt pRt) {
+            GetTelebetTranCheckOutByAdmissionIDRp _rp = new GetTelebetTranCheckOutByAdmissionIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetTranCheckOutByAdmissionID(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public RetryTeleBetApprovalFundInCompleteRp RetryTeleBetApprovalFundInComplete(RetryTeleBetApprovalFundInCompleteRt pRt) {
+            RetryTeleBetApprovalFundInCompleteRp _rp = new RetryTeleBetApprovalFundInCompleteRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _info.RetryTeleBetApprovalFundInComplete(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SCMv3_ActionExtGrpConfirmRp SCMv3_ActionExtGrpConfirm(SCMv3_ActionExtGrpConfirmRt pRt) {
+            SCMv3_ActionExtGrpConfirmRp _rp = new SCMv3_ActionExtGrpConfirmRp();
+
+            int? _errCode = 0;
+            string _msg = string.Empty;
+            string _UUID = string.Empty;
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.SCMv3_ActionExtGrpConfirm(pRt, ref _errCode, ref _msg, ref _UUID);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+                _rp.msg = _msg;
+                _rp.pUUID = _UUID;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SetTelebetTranDtlExtRp SetTelebetTranDtlExt(SetTelebetTranDtlExtRt pRt) {
+            SetTelebetTranDtlExtRp _rp = new SetTelebetTranDtlExtRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wData = _info.SetTelebetTranDtlExt(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = -1;
+            }
+
+            return _rp;
+        }
     }
+
+
+
+
+
 }

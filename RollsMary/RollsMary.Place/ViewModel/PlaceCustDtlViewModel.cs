@@ -50,6 +50,8 @@ namespace RollsMary.Place.ViewModel {
         private const string EXPO_PREFIX = "#";
         private string __opPrefixStr = "(" + Lang.txtOperating + ")";
         private string __compExclude = SysInfo.GetLoginInfoSysParam("COMP_EXCLUDE_FOLLOWER", "");
+        private string __IsEnableSCMv3 = SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "");
+        private GetTelebetCompSet_RollingResult __telebetCompSetResult = null;
 
         #endregion private properties
 
@@ -602,6 +604,18 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => NotConnectedRoute, ref __showNotConnectedRoute, value); }
         }
 
+        private bool __IsEnableAdmissionID = false;
+        public bool IsEnableAdmissionID {
+            get { return __IsEnableAdmissionID; }
+            set { Set(() => IsEnableAdmissionID, ref __IsEnableAdmissionID, value); }
+        }
+
+        private bool __ShowCreateLiveGameAdmission = false;
+        public bool ShowCreateLiveGameAdmission {
+            get { return __ShowCreateLiveGameAdmission; }
+            set { Set(() => ShowCreateLiveGameAdmission, ref __ShowCreateLiveGameAdmission, value); }
+        }
+
         private bool __IsEnableCreateLiveGameAdmission = false;
         public bool IsEnableCreateLiveGameAdmission {
             get { return __IsEnableCreateLiveGameAdmission; }
@@ -915,7 +929,7 @@ namespace RollsMary.Place.ViewModel {
             decimal _capitalCashAmt = decimal.Zero;
             GetCapitalLeaveAmt(ref _capitalRemarkAmt, ref _leaveRemarkAmt, ref _capitalCashAmt);
             PreCapitalAmt = _capitalRemarkAmt;
-
+            GetTelebetCompSet();
             LoadData();
 
             GameCName = CustWinLossData.wGameCName;
@@ -1202,6 +1216,25 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        public void GetTelebetCompSet() {
+            try {
+                GetTelebetCompSetRt _getRt = new GetTelebetCompSetRt() {
+                    pCompNo = LoginInfo.wCompNo,
+                    pCageCodeIn = LoginInfo.wCageCodeIn
+                };
+                GetTelebetCompSetRp _getRp = __repository.GetTelebetCompSet(_getRt);
+                if (_getRp.msg == "OK") {
+                    if (_getRp.wResult != null) {
+                        __telebetCompSetResult = _getRp.wResult;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getRp.msg);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         // Change to RollsMary\RollsMary.Wcf\Helpers\CalWinLoss by Nick at 2016-07-25
         //public List<GetCustWinLossTranByCustomerResult> GetCustWinLossTranByCustomer() {
         //    List<GetCustWinLossTranByCustomerResult> _custWinLossLst = new List<GetCustWinLossTranByCustomerResult>();
@@ -1478,11 +1511,6 @@ namespace RollsMary.Place.ViewModel {
                     if (CustWinLossData.wSeatID != null)
                         SeatID = CustWinLossData.wSeatID.ToString();
 
-                    //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
-                    if ((CustWinLossData.wAdmissionID ?? 0) == 0 && !string.IsNullOrEmpty(CustWinLossData.wZoneCD)) {
-                        IsEnableCreateLiveGameAdmission = true;
-                    }
-
                     GetCustWinLossRemarkRp _remarkRp = await __repository.GetCustWinLossRemark(CustWinLossData.RowID, 99999, 1);
 
                     bool _hasL = false;
@@ -1502,11 +1530,11 @@ namespace RollsMary.Place.ViewModel {
                         }
                     }
 
-                    GetSMSCustWinLossRemarkRp _smsRemarkRp = await __repository.GetSMSCustWinLossRemark(CustWinLossData.wLastRowID ?? CustWinLossData.RowID);
+                    //GetSMSCustWinLossRemarkRp _smsRemarkRp = await __repository.GetSMSCustWinLossRemark(CustWinLossData.wLastRowID ?? CustWinLossData.RowID);
 
-                    if (_smsRemarkRp.msg == "OK") {
-                        SMSPreRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>(_smsRemarkRp.wLst.ToList());
-                    }
+                    //if (_smsRemarkRp.msg == "OK") {
+                    //    SMSPreRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>(_smsRemarkRp.wLst.ToList());
+                    //}
 
                     UcCustomerVM.wIsEnabled = true;
                     if (_remarkRp.wLst.Any()) {
@@ -1522,7 +1550,8 @@ namespace RollsMary.Place.ViewModel {
 
                     GetSMSCustWinLossTripRp _TripRp = await __repository.GetSMSCustWinLossTripAsync(new GetSMSCustWinLossTripRt {
                         pTableName = "eCustWinLossTran",
-                        pTableRid = CustWinLossData.wLastRowID ?? CustWinLossData.RowID
+                        pTableRid = CustWinLossData.wLastRowID ?? CustWinLossData.RowID,
+                        pSMSType = SMSTemplateType.SMS_MD_TRIP // Using SMS_MD_TRIP as pSMSType can make sure that both SMS_MD_TRIP and SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 can get data
                     });
 
                     if ((_TripRp.msg == "" || _TripRp.msg == "OK") && _TripRp.wLst.Count() > 0) {
@@ -1560,6 +1589,20 @@ namespace RollsMary.Place.ViewModel {
 
                 } else {
                     CustWinLossData.wOccupiedTable = 'N';
+                }
+
+                if (__IsEnableSCMv3 == "Y") {//R#56132, OP#25532，[UI]如果SCMv3 flag on了，要改成手動輸入入場編號，不自動生成
+                    if ((CustWinLossData.RowID <= 0 && __telebetCompSetResult != null) || (CustWinLossData.RowID > 0 && !string.IsNullOrEmpty(CustWinLossData.wZoneCD))) {//SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                        IsEnableAdmissionID = true;
+                    }
+                    ShowCreateLiveGameAdmission = false;
+                } else {
+                    //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+                    if ((CustWinLossData.wAdmissionID ?? 0) == 0 && !string.IsNullOrEmpty(CustWinLossData.wZoneCD)) {
+                        IsEnableCreateLiveGameAdmission = true;
+                    }
+                    IsEnableAdmissionID = false;
+                    ShowCreateLiveGameAdmission = true;
                 }
             } catch (Exception ex) {
                 throw ex;
@@ -1699,6 +1742,12 @@ namespace RollsMary.Place.ViewModel {
         private async void SetCustWinLossData(char pSPActionType) {
             IsBusy = true;
             try {
+                GetSMSCustWinLossRemarkRp _orgSmsRemarkRp = await __repository.GetSMSCustWinLossRemark(CustWinLossData.wLastRowID ?? CustWinLossData.RowID);
+
+                if (_orgSmsRemarkRp.msg == "OK") {
+                    SMSPreRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>(_orgSmsRemarkRp.wLst.ToList());
+                }
+
                 bool _isPotentialSMS = false;
                 bool _isGamblersFollow = false;
                 string IsSameFollower = SysInfo.GetLoginInfoSysParam("IS_SAME_PLACE_USER", "");
@@ -1848,21 +1897,24 @@ namespace RollsMary.Place.ViewModel {
                         bool _isOpenSMS = false;
                         bool _isUpdateCapital = false;
 
-                        if (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')
-                            _isUpdateSMSTrip = true;
+                        //if (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')
+                        //    _isUpdateSMSTrip = true;
 
                         smsStatusLog += "V1 _CurRemarkCount : " + _CurRemarkCount + " _PreRemarkCount : " + _PreRemarkCount + " CapitalAmt : " + CapitalAmt + " PreCapitalAmt : " + PreCapitalAmt;
                         smsStatusLog += " wLastStatus : " + CustWinLossData.wLastStatus + " wStatus : " + CustWinLossData.wStatus + " IsUpdateCapital : " + IsUpdateCapital();
 
-                        if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O'))) {
+                        //if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O'))) {
+                        if (_CurRemarkCount == 1 && CustWinLossData.wStatus == 'O' && IsUpdateCapital()) {
                             _isOpenSMS = true;
                             _isUpdateSMS = true;
+                            _isUpdateSMSTrip = true;
                             _isAddCapital = false;
                         } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital() || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
                             if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount ||
                                 (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
                                 _isPreStatusAddCap = true;
                                 _isUpdateSMS = true;
+                                _isUpdateSMSTrip = true;
                                 _isUpdateCapital = true;
                                 _isAddCapital = false;
                             } else {
@@ -1960,9 +2012,9 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     if ((CustWinLossData.wStatus == 'C' || pSPActionType != 'D') && IsCalAgentTypeV2 == "Y")
-                        UpdateAgentTypeRatio();
-                    SetQuickTranRequest(pSPActionType);
-                    Run_CloseCommand();
+                        //             UpdateAgentTypeRatio();
+                        //   SetQuickTranRequest(pSPActionType);
+                        Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }
@@ -2051,7 +2103,7 @@ namespace RollsMary.Place.ViewModel {
         private async Task<string> GetCustWinLossSMSDiff(bool isPotentialSMS, bool isUpdateSMS) {
             var _returnStr = "";
 
-            if (__custWinLossDiff.Where(m => m.IsDiff == true).Count() > 0 && (PrevStatus == 'C' || isPotentialSMS || isUpdateSMS)) {
+            if ((__custWinLossDiff.Where(m => m.IsDiff == true).Count() > 0 || wCapitalRemarkChange) && (PrevStatus == 'C' || isPotentialSMS || isUpdateSMS)) {
                 _returnStr += "----更正前內容----" + Environment.NewLine;
 
                 var preUpdDt = GetOrgValueByProp("wUpdDt", false) as DateTime?;
@@ -2119,6 +2171,8 @@ namespace RollsMary.Place.ViewModel {
                         _playTypeDesc = Lang.global_txtTel;
                     } else if (wPlayType == "TEL_RM") {
                         _playTypeDesc = Lang.global_txtTel + " (" + Lang.global_txtGunnerMachine + ")";
+                    } else if (wPlayType == "EASYBET") {
+                        _playTypeDesc = Lang.global_txtEasyBet;
                     }
 
                     _returnStr += "投注方法：" + _playTypeDesc + Environment.NewLine;
@@ -2237,7 +2291,7 @@ namespace RollsMary.Place.ViewModel {
         private async Task<string> GetCustWinLossSMSDiff_Trip(bool isPotentialSMS, bool isUpdateSMSTrip) {
             var _returnStr = "";
 
-            if (__custWinLossDiff.Where(m => m.IsDiff == true).Count() > 0 && (PrevStatus == 'C' || isUpdateSMSTrip)) {
+            if ((__custWinLossDiff.Where(m => m.IsDiff == true).Count() > 0 || wCapitalRemarkChange) && (PrevStatus == 'C' || isUpdateSMSTrip)) {
                 _returnStr += "----更正前內容----" + Environment.NewLine;
 
                 var preUpdDt = GetOrgValueByProp("wUpdDt", false) as DateTime?;
@@ -2557,7 +2611,8 @@ namespace RollsMary.Place.ViewModel {
 
                     GetSMSCustWinLossTripRp _rp = await __repository.GetSMSCustWinLossTripAsync(new GetSMSCustWinLossTripRt {
                         pTableName = "eCustWinLossTran",
-                        pTableRid = pCustWinLossRowID
+                        pTableRid = pCustWinLossRowID,
+                        pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2
                     });
 
                     if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0 && pIsSendTrip) {
@@ -2567,6 +2622,35 @@ namespace RollsMary.Place.ViewModel {
                         _sms_GamblersV2Model.wCurrCode = pCustWinLossData.wCurrCode;
                         _sms_GamblersV2Model.pRefNoBPlay = pCustWinLossData.wRefNoBPlay;
                         _sms_GamblersV2Model.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2;
+                        _sms_GamblersV2Model.MainCompNo = LoginInfo.wCompMainNo;
+                        _sms_GamblersV2Model.ActionType = pAction;
+                        _sms_GamblersV2Model.RowID = pCustWinLossRowID;
+                        _sms_GamblersV2Model.pUpdBy = base.UpdateUserRid ?? 0;
+                        _sms_GamblersV2Model.pRolling = CapitalAmt * 10000;
+                        _sms_GamblersV2Model.pPrevStatus = PrevStatus;
+                        _sms_GamblersV2Model.pIsAddCapital = pIsAddCapital;
+                        _sms_GamblersV2Model.pIsPreStatusAddCap = _isPreStatusAddCap;
+                        _sms_GamblersV2Model.pCustWinLossDiffStr = pSmsDiff;
+                        _sms_GamblersV2Model.pTripTableName = "eCustWinLossTran";
+                        _sms_GamblersV2Model.pCustWinLossDiffStr = pSMSDiff_Trip;
+
+                        smsModelList.Add(_sms_GamblersV2Model);
+                    }
+
+                    // SMS_MD_TRIP
+                    GetSMSCustWinLossTripRp _rp2 = await __repository.GetSMSCustWinLossTripAsync(new GetSMSCustWinLossTripRt {
+                        pTableName = "eCustWinLossTran",
+                        pTableRid = pCustWinLossRowID,
+                        pSMSType = SMSTemplateType.SMS_MD_TRIP
+                    });
+
+                    if ((_rp2.msg == "" || _rp2.msg == "OK") && _rp2.wLst.Count() > 0 && pIsSendTrip) {
+
+                        Share.Models.SMS.SetSMSModel _sms_GamblersV2Model = new Share.Models.SMS.SetSMSModel();
+                        _sms_GamblersV2Model.wAgentCodeIn = pCustWinLossData.wAgentCodeIn;
+                        _sms_GamblersV2Model.wCurrCode = pCustWinLossData.wCurrCode;
+                        _sms_GamblersV2Model.pRefNoBPlay = pCustWinLossData.wRefNoBPlay;
+                        _sms_GamblersV2Model.SMSType = SMSTemplateType.SMS_MD_TRIP;
                         _sms_GamblersV2Model.MainCompNo = LoginInfo.wCompMainNo;
                         _sms_GamblersV2Model.ActionType = pAction;
                         _sms_GamblersV2Model.RowID = pCustWinLossRowID;

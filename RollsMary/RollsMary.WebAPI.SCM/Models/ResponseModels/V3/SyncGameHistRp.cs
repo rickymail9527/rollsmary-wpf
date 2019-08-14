@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels.V3 {
     public class SyncGameHistRp {
@@ -17,13 +16,12 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels.V3 {
         public long AdmissionID { get; set; }
 
         public string TranTypeCd { get; set; }
-
-        public DateTime TranDateTime { get; set; }
+        //Using string, in case there is any timezone problem, make sure it is UTC+8
+        public string TranDateTime { get; set; }
 
         public decimal BetAmt { get; set; }
 
         public string BetResult { get; set; }
-
 
         public decimal WinlossAmt { get; set; }
         public decimal CashChipAmt { get; set; }
