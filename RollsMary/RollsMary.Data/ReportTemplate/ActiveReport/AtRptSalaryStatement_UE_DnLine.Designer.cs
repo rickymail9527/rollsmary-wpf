@@ -82,6 +82,7 @@
             this.textBox7 = new DataDynamics.ActiveReports.TextBox();
             this.txtTotal = new DataDynamics.ActiveReports.TextBox();
             this.line7 = new DataDynamics.ActiveReports.Line();
+            this.line11 = new DataDynamics.ActiveReports.Line();
             this.grpDnAgentCodeHeader = new DataDynamics.ActiveReports.GroupHeader();
             this.gepDnAgentCodeFooter = new DataDynamics.ActiveReports.GroupFooter();
             this.textBox9 = new DataDynamics.ActiveReports.TextBox();
@@ -141,7 +142,6 @@
             this.grpSettleLevelHeader = new DataDynamics.ActiveReports.GroupHeader();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.grpSettleLevelFooter = new DataDynamics.ActiveReports.GroupFooter();
-            this.line11 = new DataDynamics.ActiveReports.Line();
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblPage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtName)).BeginInit();
@@ -1004,6 +1004,19 @@
             this.line7.Y1 = 0.2F;
             this.line7.Y2 = 0.2F;
             // 
+            // line11
+            // 
+            this.line11.Height = 0.2F;
+            this.line11.Left = 8.529F;
+            this.line11.LineWeight = 1F;
+            this.line11.Name = "line11";
+            this.line11.Top = 0F;
+            this.line11.Width = 0F;
+            this.line11.X1 = 8.529F;
+            this.line11.X2 = 8.529F;
+            this.line11.Y1 = 0.2F;
+            this.line11.Y2 = 0F;
+            // 
             // grpDnAgentCodeHeader
             // 
             this.grpDnAgentCodeHeader.DataField = "wSettleLevel";
@@ -1356,7 +1369,7 @@
             // 
             this.label5.Height = 0.4F;
             this.label5.HyperLink = null;
-            this.label5.Left = 10.071F;
+            this.label5.Left = 10.227F;
             this.label5.Name = "label5";
             this.label5.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
     "ign: middle; ddo-char-set: 0";
@@ -1862,19 +1875,6 @@
             // 
             this.grpSettleLevelFooter.Height = 0F;
             this.grpSettleLevelFooter.Name = "grpSettleLevelFooter";
-            // 
-            // line11
-            // 
-            this.line11.Height = 0.2F;
-            this.line11.Left = 8.529F;
-            this.line11.LineWeight = 1F;
-            this.line11.Name = "line11";
-            this.line11.Top = 0F;
-            this.line11.Width = 0F;
-            this.line11.X1 = 8.529F;
-            this.line11.X2 = 8.529F;
-            this.line11.Y1 = 0.2F;
-            this.line11.Y2 = 0F;
             // 
             // AtRptSalaryStatement_UE_DnLine
             // 
