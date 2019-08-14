@@ -711,6 +711,21 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetRollTranDtlByTranNo_PrintResult> GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt, ref string pMsg) {
+            List<GetRollTranDtlByTranNo_PrintResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranDtlByTranNo_Print(pRt.pTranNo, pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public List<GetRollTranDtlByTranNo_CheckOutResult> GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt, ref string pMsg) {
             List<GetRollTranDtlByTranNo_CheckOutResult> _rtnList = null;
@@ -2910,22 +2925,77 @@ namespace RollsMary.Data.Infos.Rolling {
             return _rtnList;
         }
 
-
-        #region sunerp
-        public List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+        public List<SetRollingCentrePokerResult> SetRollingCentrePoker(SetRollingCentrePokerRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentrePokerResult> _rtnList = new List<SetRollingCentrePokerResult>();
             try {
-                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentrePokerModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetRollingCentrePoker(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
                 }
-                pMsg = "OK";
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                AcsUtils.WriteEvtLog("SetRollingCentreChipI", _ex);
                 throw new Exception(_ex.Message);
             }
         }
+
+        #region sunerp
+
+        public List<DataContext.SUNERP.RollingContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentOverdueMarkerSummaryByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.RollingContext.GetAgentProfileConditionSetByAgentCodeInResult> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetAgentProfileConditionSetByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileConditionSetByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileConditionSetByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.RollingContext.GetPokerAgentRollInfoResult> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
+            List<DataContext.SUNERP.RollingContext.GetPokerAgentRollInfoResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerAgentRollInfo(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pLineGrp, pRt.pCounterChipCode).ToList();
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerCommRateByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         #endregion
 

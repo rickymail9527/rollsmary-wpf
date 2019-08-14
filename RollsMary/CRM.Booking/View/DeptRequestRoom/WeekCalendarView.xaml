@@ -438,7 +438,14 @@
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                                             <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                                                                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Name}" />
+                                                                <TextBlock  Padding="16,0,16,0" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap">
+                                                                    <TextBlock.Text>
+                                                                        <MultiBinding StringFormat="{}{0} - {1}">
+                                                                            <Binding Path="Code" />
+                                                                            <Binding Path="Name" />
+                                                                        </MultiBinding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
                                                             </Border>
                                                         </ControlTemplate>
                                                     </Setter.Value>
@@ -488,7 +495,14 @@
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                                             <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                                                                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Name}" />
+                                                                <TextBlock  Padding="16,0,16,0" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap">
+                                                                    <TextBlock.Text>
+                                                                        <MultiBinding StringFormat="{}{0} - {1}">
+                                                                            <Binding Path="Code" />
+                                                                            <Binding Path="Name" />
+                                                                        </MultiBinding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
                                                             </Border>
                                                         </ControlTemplate>
                                                     </Setter.Value>
@@ -609,7 +623,24 @@
 
     <DockPanel>
         <DockPanel DockPanel.Dock="Top" LastChildFill="False" Background="{StaticResource Faded_LightBlue_FFB6C7DA}">
-            <ToggleButton Width="50" Height="50" IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Style="{StaticResource DropDownToggleButtonStyle}">
+            <ToggleButton
+                Width="50"
+                Height="50"
+                Style="{StaticResource DropDownToggleButtonStyle}"
+                IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}"
+                Visibility="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Mode=OneWay, Converter={ValueToVisibility Operator=NotEqual,VisibleMode=VisibleOrHidden}, ConverterParameter='Hotel'}">
+                <i:Interaction.Triggers>
+                    <ei:PropertyChangedTrigger Binding="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value}">
+                        <i:Interaction.Behaviors>
+                            <ei:ConditionBehavior>
+                                <ei:ConditionalExpression>
+                                    <ei:ComparisonCondition LeftOperand="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value}" RightOperand="Hotel" />
+                                </ei:ConditionalExpression>
+                            </ei:ConditionBehavior>
+                        </i:Interaction.Behaviors>
+                        <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource ExpandProxy}}" PropertyName="Value" Value="True" />
+                    </ei:PropertyChangedTrigger>
+                </i:Interaction.Triggers>
                 <Path Style="{StaticResource DropdownPathStyle}" />
             </ToggleButton>
             <Button
@@ -631,7 +662,12 @@
                     <Run Text="{x:Static lang:Lang.txtFilterTitle}" />
                 </TextBlock>
             </Button>
-            <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="Bold" Foreground="{StaticResource Faded_Black_FF3A3F4B}" Text="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueSelector TrueValue={x:Static lang:Lang.txtHotelTotalAllotmentQtyTitle}, FalseValue={x:Static lang:Lang.txtHotelRoomQtyTitle}}, ConverterParameter='Hotel'}" />
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="16"
+                FontWeight="Bold"
+                Foreground="{StaticResource Faded_Black_FF3A3F4B}"
+                Text="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueSelector TrueValue={x:Static lang:Lang.txtHotelTotalAllotmentQtyTitle}, FalseValue={x:Static lang:Lang.txtHotelRoomQtyTitle}}, ConverterParameter='Hotel'}" />
         </DockPanel>
         <AdornerDecorator>
             <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
@@ -677,6 +713,18 @@
                     BorderThickness="0,0,0,1"
                     Style="{StaticResource FilterListStyle}"
                     DataContext="{Binding HotelFilterVM, Mode=OneWay}">
+                    <ListBox.Resources>
+                        <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource StandardToggleButtonStyle}">
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="Padding" Value="16, 0" />
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="BorderProxy.CornerRadius" Value="3" />
+                            <Setter Property="Toggle.TrueForeground" Value="White" />
+                            <Setter Property="Toggle.FalseForeground" Value="White" />
+                            <Setter Property="Toggle.TrueBackground" Value="{StaticResource Faded_Blue_FF347BCC}" />
+                            <Setter Property="Toggle.FalseBackground" Value="{StaticResource Faded_Gray_FF848484}" />
+                        </Style>
+                    </ListBox.Resources>
                     <ListBox.Visibility>
                         <MultiBinding Converter="{MultiBooleanToVisibility Operation=And, VisibleMode=VisibleOrCollapsed}">
                             <Binding Source="{StaticResource ExpandProxy}" Path="Value" />

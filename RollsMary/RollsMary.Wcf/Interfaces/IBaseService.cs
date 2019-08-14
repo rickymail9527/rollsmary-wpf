@@ -898,11 +898,6 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByCategoryDocType")]
         GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileOthers_ByAgentCodeIn")]
-        GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt);
         #endregion
     }
 }

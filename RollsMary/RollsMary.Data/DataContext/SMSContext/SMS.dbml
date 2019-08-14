@@ -2802,4 +2802,12 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="spq.GetAgentProfileCheckInSMSSet" Method="GetAgentProfileCheckInSMSSet">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAgentProfileCheckInSMSSetResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLvlAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsReceiveCashCheckInSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -244,13 +244,27 @@ namespace RollsMary.Wcf.Services {
                         _setProcessTelebetWalletTranCompleteRt.bMainCompNo = pRt.pTransferModel.wCompNo;
                         _setProcessTelebetWalletTranCompleteRt.pUpdBy = pRt.pTransferModel.wUpdBy ?? 0;
                         _info.SetProcessTelebetWalletTranComplete(_setProcessTelebetWalletTranCompleteRt, ref _ErrCode, ref _msg);
-                    } else if (pRt.pTransferModelExtend.FlowCd == "POKERCENTREDTL") {
+                    } else if (pRt.pTransferModelExtend.FlowCd == "POKERCENTREDTL" || pRt.pTransferModelExtend.FlowCd == "POKERAGENTROLLLST") {
                         SetPokerTranCentreResponseRt rt = new SetPokerTranCentreResponseRt() {
                             pRowID = pRt.pTransferModelExtend.PokerTranCentreRowID,
                             pRecType = pRt.pTransferModelExtend.RecType,
-                            pUUID = pGUID
+                            pUUID = pGUID,
+                            pAgentCodeIn = pRt.pTransferModel.wAgentCodeIn,
+                            pUpdBy = pRt.pTransferModel.wUpdBy ?? 0,
+                            bMainCompNo = pRt.pTransferModel.wCompNo
                         };
                         _info.SetPokerTranCentreResponse(rt, ref _ErrCode, ref _msg);
+                    } else if (pRt.pTransferModelExtend.FlowCd == "AGENTPROFILEHOLDCHIPTRANLST") {
+                        SetProcessAgentProfileHoldChipTranStatusRt _rt = new SetProcessAgentProfileHoldChipTranStatusRt() {
+                            CapitalTranRefNo = pRt.pTransferModelExtend.RefNo,
+                            UUID = pGUID,
+                            bMainCompNo = pRt.pTransferModel.wCompNo
+                            //FreezeType = pRt.pTransferModelExtend.RecType == "DEPOSIT" ? "F" : "U",
+                            //ConfirmBy = pRt.pTransferModel.wUpdBy ?? 0,
+                            //ConfirmCompNo = pRt.pTransferModel.wCompNo
+                        };
+
+                        _info.SetProcessAgentProfileHoldChipTranStatus(_rt, ref _ErrCode, ref _msg);
                     }
                 }
             } catch (Exception _ex) {
@@ -3158,22 +3172,6 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = _info.GetDocumentByCategoryDocType(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 // _rp.wRecordCount = _rp.wLst.Count();
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
-            }
-            return _rp;
-        }
-
-        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            GetAgentProfileOthers_ByAgentCodeInRp _rp = new GetAgentProfileOthers_ByAgentCodeInRp();
-            string _msg = string.Empty;
-            try {
-                BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAgentProfileOthers_ByAgentCodeIn(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count();
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;

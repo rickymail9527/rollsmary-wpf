@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.BaseContext" ContextNamespace="RollsMary.Data.DataContext.BaseContext" Class="BaseDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString3" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetInvokeUpdateMUsr" Method="SetInvokeUpdateMUsr">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -3709,33 +3709,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetIVRAuthPerson" Method="GetIVRAuthPerson">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
-    <ElementType Name="GetIVRAuthPersonResult">
-      <Column Name="wGrpSeq" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
-      <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wHasIVRPwd" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wAuStore" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wAuIOU" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wAuComm" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(27)" CanBeNull="true" />
-      <Column Name="wAppCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wSIPNumber" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
-      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCallPeriod" Type="System.String" DbType="VarChar(11) NOT NULL" CanBeNull="false" />
-      <Column Name="wWeekDayListTitle" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsEnableCallPeriod" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spa.WriteRequestLog" Method="WriteRequestLog">
     <Parameter Name="pDBName" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pIISName" Type="System.String" DbType="VarChar(50)" />
@@ -4327,5 +4300,28 @@
     <Parameter Name="pUserId" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="oLineGrp" Type="System.String" DbType="NVarChar(10)" Direction="InOut" />
     <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetIVRAuthPerson" Method="GetIVRAuthPerson">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetIVRAuthPersonResult">
+      <Column Name="wGrpSeq" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wHasIVRPwd" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuStore" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuIOU" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuComm" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(27)" CanBeNull="true" />
+      <Column Name="wAppCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wSIPNumber" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
   </Function>
 </Database>

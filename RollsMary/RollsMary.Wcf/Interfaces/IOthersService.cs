@@ -288,5 +288,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetShiftUserLst")]
         SetShiftUserLstRp SetShiftUserLst(SetShiftUserLstRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRemittanceTranExchange")]
+        GetRemittanceTranExchangeRp GetRemittanceTranExchange(GetRemittanceTranExchangeRt pRt);
+
     }
 }

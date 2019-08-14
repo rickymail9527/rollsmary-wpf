@@ -10,5 +10,9 @@ namespace RollsMary.Data.RequestModels.Base {
         public string pUUID { get; set; }
         [DataMember]
         public string pRecType { get; set; }
+        [DataMember]
+        public string pAgentCodeIn { get; set; }
+        [DataMember]
+        public long pUpdBy { get; set; }
     }
 }

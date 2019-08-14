@@ -46,7 +46,7 @@
                                 DataContext="{Binding UcAgentCodeVM}"
                                 DockPanel.Dock="Top" />
                         </StackPanel>
-                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                        <!--    <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
                                 Width="130"
                                 Style="{StaticResource LabelStyle}"
@@ -63,7 +63,7 @@
                                 ItemsSource="{Binding AgentStageOptLst}"
                                 SelectedValue="{Binding wPokerPlayerStatus}"
                                 SelectedValuePath="Key" />
-                        </StackPanel>
+                        </StackPanel>-->
                         <StackPanel
                             Margin="0,5,0,5"
                             Orientation="Horizontal"
@@ -81,7 +81,7 @@
                                 Margin="10,0,0,0"
                                 Text="{Binding wPokerAddedCapitalAmt_ByCard, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
 
-                                <TextBox.Style>
+                                <!--  <TextBox.Style>
                                     <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsSetToActive}" Value="True">
@@ -90,7 +90,7 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </TextBox.Style>
+                                </TextBox.Style>-->
                             </sc:TextBoxEx>
                         </StackPanel>
                         <StackPanel
@@ -108,7 +108,7 @@
                                 Width="150"
                                 Margin="10,0,0,0"
                                 Text="{Binding wPokerAddedCapitalAmt_IOU, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                <TextBox.Style>
+                                <!--   <TextBox.Style>
                                     <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsSetToActive}" Value="True">
@@ -117,7 +117,7 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </TextBox.Style>
+                                </TextBox.Style>-->
                             </sc:TextBoxEx>
                         </StackPanel>
                         <StackPanel
@@ -128,14 +128,14 @@
                                 Width="130"
                                 Style="{StaticResource LabelStyle}"
                                 TextAlignment="Right">
-                                <Run Text="{x:Static lang:Lang.txtPokerChipAmt}" />
+                                <Run Text="{x:Static lang:Lang.txtCash}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
                             <sc:TextBoxEx
                                 Width="150"
                                 Margin="10,0,0,0"
-                                Text="{Binding wPokerChipAmt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                <TextBox.Style>
+                                Text="{Binding wPokerAddedCapitalAmt_Cash, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <!--   <TextBox.Style>
                                     <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsSetToActive}" Value="True">
@@ -144,7 +144,7 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </TextBox.Style>
+                                </TextBox.Style>-->
 
                             </sc:TextBoxEx>
                         </StackPanel>

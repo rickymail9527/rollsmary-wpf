@@ -55,7 +55,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "finished")]
         public string RecStage2 { get; set; }
 
-        [JsonProperty(PropertyName = "is_tournament_event")]
+        [JsonProperty(PropertyName = "event_cd")]
         public string GameType { get; set; }
 
         [JsonProperty(PropertyName = "join_mode")]

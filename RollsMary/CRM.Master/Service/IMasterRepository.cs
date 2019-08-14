@@ -5,23 +5,6 @@ using System.Threading.Tasks;
 namespace CRM.Master.Service {
     public interface IMasterRepository {
 
-        #region 部門組別管理
-        GetDepartmentRp GetDepartment();
-        Task<GetTeamMemberListRp> GetTeamMemberListAsync(GetTeamMemberListRt GetTeamMemberListRt);
-        Task<GetNonTeamMemberListRp> GetNonTeamMemberListAsync(GetNonTeamMemberListRt GetNonTeamMemberListRt);
-        SetTeamRp SetTeam(SetTeamRt pRt, ActionType type);
-        Task<SetTeamMemberRp> SetTeamMember(SetTeamMemberRt pRt, ActionType type);
-        #endregion
-
-        #region 證件簽發地管理       
-        SetPassportIssuedCountryRp SetPassportIssuedCountry(SetPassportIssuedCountryRt pRt, ActionType pType);
-
-        #endregion
-
-        #region ParentChild        
-        SetParentChildRp SetParentChild(SetParentChildRt pRt, ActionType type);
-        #endregion        
-
         #region      
         GetLookupByLangCdRp GetLookupByLangCd(GetCounterRt GetCounterRt);
         #endregion
@@ -76,8 +59,6 @@ namespace CRM.Master.Service {
 
         #region Person      
         SetPersonRp SetPerson(SetPersonRt SetVoucherRt, ActionType type);
-
-        Task<GetPersonRp> GetPersonAsync(GetPersonRt GetPersonRt);
 
         GetPersonRp GetPerson(GetPersonRt GetPersonRt);
 

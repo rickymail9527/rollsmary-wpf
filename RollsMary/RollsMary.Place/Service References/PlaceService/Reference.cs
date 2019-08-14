@@ -24180,10 +24180,10 @@ namespace RollsMary.Place.PlaceService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wBookingCountField;
+        private System.Nullable<int> wBookingCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
@@ -24198,13 +24198,13 @@ namespace RollsMary.Place.PlaceService {
         private string wCompENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wCompSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCustomerCountField;
+        private System.Nullable<int> wCustomerCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wFollowByField;
@@ -24219,7 +24219,7 @@ namespace RollsMary.Place.PlaceService {
         private string wGameNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wGameRidField;
+        private System.Nullable<long> wGameRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
@@ -24271,7 +24271,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -24284,7 +24284,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wBookingCount {
+        public System.Nullable<int> wBookingCount {
             get {
                 return this.wBookingCountField;
             }
@@ -24349,7 +24349,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -24375,7 +24375,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCustomerCount {
+        public System.Nullable<int> wCustomerCount {
             get {
                 return this.wCustomerCountField;
             }
@@ -24440,7 +24440,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wGameRid {
+        public System.Nullable<long> wGameRid {
             get {
                 return this.wGameRidField;
             }

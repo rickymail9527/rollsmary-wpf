@@ -370,15 +370,6 @@
     <None Include="Service References\CoreService\CoreService121.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\CoreService\CoreService122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService123.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -454,6 +445,9 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMDBLookupRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMReqBookingQtyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCurrencyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -490,6 +484,9 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetFunctionSortRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetHoldChipTranCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetIOURefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -511,13 +508,16 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetmLookUpListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerCompanyLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPitRequestCountRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerCompanyLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerTranCentreCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetRoleFunctionListRp.datasource">

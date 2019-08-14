@@ -55,7 +55,8 @@ AS
 				wUpdBy BIGINT ,
 				wUpdDt DATETIME2(7),
 				wAddress NVARCHAR(500),
-                wSMSName NVARCHAR(50)
+                wSMSName NVARCHAR(50),
+                wTransferSMSName NVARCHAR(50)
 			);
 		
 		 --better don't put everything within try, for example
@@ -118,7 +119,8 @@ AS
                               [wUpdBy] ,
                               [wUpdDt] ,
                               [wAddress],
-                              [wSMSName]
+                              [wSMSName],
+                              [wTransferSMSName]
                             )
                             SELECT  s.RowID ,
                                     s.wCode ,
@@ -138,7 +140,8 @@ AS
                                     s.wUpdBy ,
                                     dbo.fnUTC8Now(),
                                     s.wAddress,
-                                    ISNULL(s.wSMSName,'')
+                                    ISNULL(s.wSMSName,''),
+                                    ISNULL(s.wTransferSMSName,'')
                             FROM    #sDataSet_SetServiceCounter s;
 
 
@@ -163,7 +166,8 @@ AS
                                 msc.wUpdBy = tmp.wUpdBy ,
                                 msc.wUpdDt = dbo.fnUTC8Now(),
                                 msc.wAddress =tmp.wAddress ,
-                                msc.wSMSName = tmp.wSMSName
+                                msc.wSMSName = tmp.wSMSName,
+                                msc.wTransferSMSName = tmp.wTransferSMSName
                         FROM    dbo.mServiceCounter AS msc
                                 INNER JOIN #sDataSet_SetServiceCounter tmp ON msc.RowID = tmp.RowID
                         WHERE   msc.RowID = tmp.RowID;

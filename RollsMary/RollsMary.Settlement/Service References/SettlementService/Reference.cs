@@ -23173,6 +23173,9 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<decimal> wDrinkToCashRate_ShareField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wEnableAppsSettingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wFxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24201,6 +24204,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wDrinkToCashRate_ShareField.Equals(value) != true)) {
                     this.wDrinkToCashRate_ShareField = value;
                     this.RaisePropertyChanged("wDrinkToCashRate_Share");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wEnableAppsSetting {
+            get {
+                return this.wEnableAppsSettingField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wEnableAppsSettingField, value) != true)) {
+                    this.wEnableAppsSettingField = value;
+                    this.RaisePropertyChanged("wEnableAppsSetting");
                 }
             }
         }

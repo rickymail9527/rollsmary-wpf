@@ -462,7 +462,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptCalAgentType(__valCollect);
                     break;
 
-                #endregion 
+                #endregion
+
+                #region 操作日誌報表(RAGENT_AGENTPROFILELOG_RPT)
+                // 2019-07-12 OP#31598 Add 報表: 股東下線設定->操作日誌報表  
+                case "RAGENT_AGENTPROFILELOG_RPT":
+                    _rpt = new ExRptAgentProfileLog(__valCollect);
+                    break;
+                #endregion
 
                 #region 賬房銀頭報表(RCOUNTERBALAUDITRPT)
                 //賬房銀頭報表
@@ -680,6 +687,14 @@ namespace RollsMary.Data.Infos {
                 case "RPITTRANFOLLOWERRPT":
                     _rpt = new ExRptPitFollower(__valCollect);
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 埸面接觸報表(RIOUPENASETTLERPT)
+                // 埸面接觸報表
+                case "RPITCONTACTRPT":
+                    _rpt = new ExRptPitContact(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
                     break;
                 #endregion
 
@@ -1241,6 +1256,11 @@ namespace RollsMary.Data.Infos {
                         _rpt = new ExRptOperateCapitalTranMonthlyReport(__valCollect);
                     }
                     break;
+
+                // 營運系統-->營運報表
+                case "ROPERATERPT":
+                    _rpt = new ExRptOperateReport(__valCollect);
+                    break;
                 #endregion GrpReport_Operate
 
                 #region GrpReport_Foreign
@@ -1520,6 +1540,37 @@ namespace RollsMary.Data.Infos {
                 #region VIP見客管理報表
                 case "VIPROllTRANINTOUCHMANAGEMENTRPT":
                     _rpt = new ExRptRollTranInTouchManagement(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 玩家出碼及上下數報表
+                case "POKERAGENTROLLANDWINLOSSRPT":
+                    _rpt = new ExRptPokerAgentRollAndWinLoss(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 上下數月結總表
+                case "POKERMTHWINLOSSRPT":
+                    _rpt = new ExRptPokerMthWinLoss(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 出碼總數表
+                case "POKERAGENTTOTALROLLING":
+                    _rpt = new ExRptRptPokerTotalRolling(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 簽碼戶口及上線佣金報表
+                case "POKERAGENTANDUPLVLAGENTCOMMAMT":
+                    _rpt = new ExRptPokerAgentAndUpLvlAgentCommAmt(__valCollect);
+                    break;
+                #endregion
+
+
+                #region 
+                case "POKERCOUNTERBAL":
+                    _rpt = new ExRptRptPokerCounterBal(__valCollect);
                     break;
                 #endregion
 

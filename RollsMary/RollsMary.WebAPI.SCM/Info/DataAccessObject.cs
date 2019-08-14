@@ -1756,7 +1756,7 @@ namespace RollsMary.WebAPI.SCM.Info {
                                     using (SCM_SUNERPDataContext _sunerpDc = new SCM_SUNERPDataContext(__cs)) {
                                         _sunerpDc.CommandTimeout = 45;
 
-                                        _sunerpDc.SCM_TelbAgentWebPasswordSMS(pRt.AgentCodeIn, ref _errCode, ref _errMsg);
+                                        _sunerpDc.SCM_TelbAgentResetWebPasswordSMS(pRt.AgentCodeIn, ref _errCode, ref _errMsg);
                                     }
 
                                 }

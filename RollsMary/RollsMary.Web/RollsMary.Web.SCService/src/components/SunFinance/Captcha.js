@@ -10,13 +10,13 @@ import { rtnMsgTitle, rtnMsg } from "../../utils/apiUtils"
 
 export default class Captcha extends Component {
   componentDidUpdate(prevProps, prevState) {
-    if (
-      this.props.verifyResult.processState === 2 &&
-      this.props.verifyResult.response.wSuccess
-    ) {
-      // this.props.history.push(this.props.successurl);
-      this.props.showAlert("", strings.success);
-    }
+    // if (
+    //   this.props.verifyResult.processState === 2 &&
+    //   this.props.verifyResult.response.wSuccess
+    // ) {
+    //   this.props.history.push(this.props.successurl);
+    //   // this.props.showAlert("", strings.success);
+    // }
 
     if (
       prevProps.verifyResult !== this.props.verifyResult &&

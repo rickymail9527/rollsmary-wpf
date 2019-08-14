@@ -13,7 +13,7 @@ AS
     BEGIN
         SET NOCOUNT ON;
 		
- 		 --SELECT top 1 * FROM eHotelRequest;
+ 		-- SELECT top 1 * FROM eHotelRequest;
 
         DECLARE @sThisTableName VARCHAR(50) = 'eHotelRequest' , -- For RowID
             @sBeginTranCount INT = 0 ,
@@ -74,7 +74,8 @@ AS
 				wOwnerAuthTelephone VARCHAR(100),
                 wCoordinator  NVARCHAR(50),
                 wIsUser  CHAR(1),
-                wUser  NVARCHAR(50)
+                wUser  NVARCHAR(50),
+                wHotelRidSVC  VARCHAR(2000)
 			);
 
 			--- Hotel Request Field Validation Start
@@ -197,7 +198,8 @@ AS
                               wOwnerAuthTelephone,
                               wCoordinator,
                               wIsUser,
-                              wUser
+                              wUser,
+                              wHotelRidSVC
 							)
                             SELECT  s.RowID ,
                                     s.wRequestNo ,
@@ -238,7 +240,8 @@ AS
                                     ISNULL(s.wOwnerAuthTelephone, ''),
                                     ISNULL(s.wCoordinator, '') ,
                                     s.wIsUser ,
-                                    ISNULL(s.wUser, '') 
+                                    ISNULL(s.wUser, '') ,
+                                    s.wHotelRidSVC
                             FROM    #DataSet_SetHotelBookingRequest s;
                 
                 END;
@@ -288,7 +291,8 @@ AS
                                 ehr.wOwnerAuthTelephone = ISNULL(tmp.wOwnerAuthTelephone, ''),
                                 ehr.wCoordinator = ISNULL(tmp.wCoordinator, '') ,
                                 ehr.wIsUser = tmp.wIsUser ,
-                                ehr.wUser = ISNULL(tmp.wUser, '') 
+                                ehr.wUser = ISNULL(tmp.wUser, '') ,
+                                ehr.wHotelRidSVC = tmp.wHotelRidSVC
                         FROM    dbo.eHotelRequest AS ehr
                                 INNER JOIN #DataSet_SetHotelBookingRequest tmp ON ehr.RowID = tmp.RowID
                         WHERE   ehr.RowID = tmp.RowID;

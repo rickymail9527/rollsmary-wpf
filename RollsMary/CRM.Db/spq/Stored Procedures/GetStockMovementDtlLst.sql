@@ -37,12 +37,20 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                'N' AS RecordState
+                                'N' AS RecordState,
+                                smd_t.wPurchaseRid,
+                                RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) AS wLotNo ,
+                                p.wBatchNo ,
+                                mi.wCategoryRid,
+                                wCategoryName = IIF(@pLang = 'en-gb', mc.wEName, mc.wCName)
                        FROM     dbo.eStockMovementDtl smd_t
                                 INNER JOIN dbo.eStockMovement sm_t ON sm_t.RowID=smd_t.wStockMovementRid
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = smd_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = smd_t.wUpdBy
 								LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = smd_t.wAgentCodeIn
+                                LEFT JOIN dbo.ePurchase p ON p.RowID = smd_t.wPurchaseRid AND smd_t.wPurchaseRid > 0
+                                LEFT JOIN dbo.mItem mi ON mi.RowID = smd_t.wItemRid 
+                                LEFT JOIN dbo.mItemCategory mc ON mc.RowID = mi.wCategoryRid 
                        WHERE    smd_t.wStockMovementRid = @pStockMovementRid
                                 AND ( @pStatus = ' '
                                       OR smd_t.wStatus = @pStatus

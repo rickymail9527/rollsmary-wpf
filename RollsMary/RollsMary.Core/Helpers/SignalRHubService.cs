@@ -143,6 +143,8 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranListCount", OnUpdateTelebetTranListCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdatePitRequestCount", OnUpdatePitRequestCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateRemittanceTranExchangeCount", OnUpdateRemittanceTranExchangeCount);
+                __proxy.On<string, int, DateTime, string>("pushUpdateRemittanceShiftCount", OnUpdateRemittanceShiftCount);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
                 __proxy.On<string, string>("pushIVRActionVerifyRequestData", OnPushIVRActionVerifyRequestData);
                 __proxy.On<string, string>("pushDeviceData", OnPushDeviceData);
@@ -370,6 +372,19 @@ namespace RollsMary.Core {
             });
         }
 
+        private static void OnUpdateRemittanceTranExchangeCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateRemittanceTranExchangeCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateRemittanceTranExchangeCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
         private static void OnPushRollsMaryVersion(string pVersion, char pForceUpdate) {
             Messenger.Default.Send(new UpdateVersionMessage {
                 Version = pVersion,
@@ -377,6 +392,19 @@ namespace RollsMary.Core {
             });
         }
 
+        private static void OnUpdateRemittanceShiftCount(string pType, int pCount, DateTime pShiftDate, string pUpdByName) {
+            Messenger.Default.Send(new UpdateRemittanceShiftCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateRemittanceShiftCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+        
         private static void OnPushDeviceData(string pValue, string pType) {
             if (pType == "CISCO") {
                 string[] _valueArr = pValue.Split('|');

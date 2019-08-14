@@ -26,7 +26,7 @@
                             <TextBlock
                                 FontWeight="Bold"
                                 Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtPokerInsuranceBetting}" />
+                                Text="{Binding ViewModeTitle}" />
                         </StackPanel>
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
@@ -95,8 +95,14 @@
                             <sc:TextBoxEx
                                 Width="100"
                                 Margin="10,0,0,0"
-                                IsEnabled="False"
-                                Text="{Binding PokerInsuranceTranDtlResult.InsuranceRate}" />
+                                Text="{Binding PokerInsuranceTranDtlResult.InsuranceRate}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <i:InvokeCommandAction Command="{Binding CalOutRateCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </sc:TextBoxEx>
+
                         </StackPanel>
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
@@ -153,20 +159,14 @@
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <sc:ListViewEx
                                 x:Name="dgOperateRollTran"
-                                Width="187"
                                 MinHeight="50"
                                 ItemsSource="{Binding PokerInsuranceRatioLst}"
                                 Visibility="Visible">
                                 <sc:ListViewEx.View>
                                     <GridView>
-                                        <GridViewColumn
-                                            Width="80"
-                                            DisplayMemberBinding="{Binding AgentCode_Display}"
-                                            Header="{x:Static lang:Lang.wAgentCode_Display}" />
-                                        <GridViewColumn
-                                            Width="120"
-                                            DisplayMemberBinding="{Binding Ratio}"
-                                            Header="{x:Static lang:Lang.wPokerRatio}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.wAgentCode_Display}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPokerRatio}" />
                                     </GridView>
                                 </sc:ListViewEx.View>
                             </sc:ListViewEx>

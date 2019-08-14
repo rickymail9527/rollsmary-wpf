@@ -340,6 +340,9 @@
         //R#52777,OP#23490, 代理登入密碼（代理戶口）（E城）
         SMS_SCMV3_TELB_AGENT_WEBPW,
 
+        //R#60822,重設代理登入密碼（代理戶口）（E城）
+        SMS_SCMV3_TELB_AGENT_RESET_WEBPW,
+
         //R#54739,OP#23490,電投存卡（代理戶口）（E城）
         SMS_SCMV3_CUSTSTORE,
 
@@ -396,6 +399,9 @@
         SMS_AGENT_TIERS_N,
 
         //OP#30626 卡消費管理增加發送信息功能
-        SMS_EXPENSE
+        SMS_EXPENSE,
+
+        //R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
+        SMS_AGENTPROFILECREDITSET
     }
 }

@@ -11,6 +11,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "event_id")]
         public string PokaiAppRID { get; set; }
 
+        [JsonProperty(PropertyName = "poker_agent_roll_rid")]
+        public long? PokerAgentRollRID { get; set; }
+
         [JsonProperty(PropertyName = "agent_code_in")]
         public string AgentCodeIn { get; set; }
 
@@ -25,6 +28,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "capital_cash_amt")]
         public decimal? CapitalCashAmt { get; set; }
+
+        [JsonProperty(PropertyName = "buy_poker_amt")]
+        public decimal? BuyPokerAmt { get; set; }
 
         [JsonProperty(PropertyName = "comp_comm_rate")]
         public decimal? CompCommRate { get; set; }

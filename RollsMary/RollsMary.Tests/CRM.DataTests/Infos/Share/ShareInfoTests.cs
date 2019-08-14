@@ -28,7 +28,7 @@ namespace CRM.Data.Infos.Share.Tests {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
             RollsMary.UnitTest.Data.Repository.InitRepository("ROLLSMARY");
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Share", "CRM");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Share");
 
             if (__info == null)
                 __info = new ShareInfo();
@@ -183,57 +183,69 @@ namespace CRM.Data.Infos.Share.Tests {
 
         [Test()]
         public void SetTaskSheetTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetTaskSheet").ToList();
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "SetTaskSheet")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetTaskSheet").ToList();
                 DateTime dtStart = DateTime.Now;
-                string _rtnMsg = "";
-                int? _errCode = -1;
-                List<SetTaskSheetResult> _rtnList;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetTaskSheetResult> _rtnList = null;
+                    int? _errCode = -1;
+
+                    ActionType actiontype;
+                    switch (JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson).bActionType) {
+                        case 'I':
+                            actiontype = ActionType.INSERT;
+                            break;
+                        case 'U':
+                            actiontype = ActionType.UPDATE;
+                            break;
+                        case 'D':
+                            actiontype = ActionType.DELETE;
+                            break;
+                        default:
+                            actiontype = ActionType.INSERT;
+                            break;
+                    }
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetTaskSheet(JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-
-                ActionType actiontype;
-                switch (JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson).bActionType) {
-                    case 'I':
-                        actiontype = ActionType.INSERT;
-                        break;
-                    case 'U':
-                        actiontype = ActionType.UPDATE;
-                        break;
-                    case 'D':
-                        actiontype = ActionType.DELETE;
-                        break;
-                    default:
-                        actiontype = ActionType.INSERT;
-                        break;
-                }
-                using (TransactionScope scope = new TransactionScope()) {
-                    _rtnList = __info.SetTaskSheet(JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
-                }
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-
-                    Assert.Fail(sMessage);
-                }
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
-
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
-
-            //if (_mismatchColList.Count() > 0)
-            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
         [Test()]
@@ -2097,56 +2109,69 @@ namespace CRM.Data.Infos.Share.Tests {
 
         [Test()]
         public void SetVoucherTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetVoucher").ToList();
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
-                List<SetVoucherResult> _rtnList;
+            if (__testCaseList.Any(x => x.wFunctionName == "SetVoucher")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetVoucher").ToList();
                 DateTime dtStart = DateTime.Now;
-                string _rtnMsg = "";
-                int? _errCode = -1;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetVoucherResult> _rtnList = null;
+                    int? _errCode = -1;
+
+                    ActionType actiontype;
+                    switch (JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson).bActionType) {
+                        case 'I':
+                            actiontype = ActionType.INSERT;
+                            break;
+                        case 'U':
+                            actiontype = ActionType.UPDATE;
+                            break;
+                        case 'D':
+                            actiontype = ActionType.DELETE;
+                            break;
+                        default:
+                            actiontype = ActionType.INSERT;
+                            break;
+                    }
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetVoucher(JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-
-                ActionType actiontype;
-                switch (JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson).bActionType) {
-                    case 'I':
-                        actiontype = ActionType.INSERT;
-                        break;
-                    case 'U':
-                        actiontype = ActionType.UPDATE;
-                        break;
-                    case 'D':
-                        actiontype = ActionType.DELETE;
-                        break;
-                    default:
-                        actiontype = ActionType.INSERT;
-                        break;
-                }
-                using (TransactionScope scope = new TransactionScope()) {
-                    _rtnList = __info.SetVoucher(JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
-                }
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-
-                    Assert.Fail(sMessage);
-                }
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
-
-            //if (_mismatchColList.Count() > 0)
-            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
         [Test()]
@@ -2658,41 +2683,54 @@ namespace CRM.Data.Infos.Share.Tests {
 
         [Test()]
         public void SetUnqualifiedTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUnqualified").ToList();
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "SetUnqualified")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUnqualified").ToList();
                 DateTime dtStart = DateTime.Now;
-                string _rtnMsg = "";
-                int? _errCode = -1;
-                List<SetUnqualifiedResult> _rtnList;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetUnqualifiedResult> _rtnList = null;
+                    int? _errCode = -1;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetUnqualified(JsonConvert.DeserializeObject<SetUnqualifiedRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-
-                using (TransactionScope scope = new TransactionScope()) {
-                    _rtnList = __info.SetUnqualified(JsonConvert.DeserializeObject<SetUnqualifiedRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                }
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-
-                    Assert.Fail(sMessage);
-                }
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
-
-            //if (_mismatchColList.Count() > 0)
-            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
         [Test()]
@@ -2785,43 +2823,54 @@ namespace CRM.Data.Infos.Share.Tests {
 
         [Test()]
         public void SetCustomQueryTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQuery").ToList();
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
+            if (__testCaseList.Any(x => x.wFunctionName == "SetCustomQuery")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQuery").ToList();
                 DateTime dtStart = DateTime.Now;
-                string _rtnMsg = "";
-                int? _errCode = -1;
-                List<SetCustomQueryResult> _rtnList;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetCustomQueryResult> _rtnList = null;
+                    int? _errCode = -1;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetCustomQuery(JsonConvert.DeserializeObject<SetCustomQuery_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-
-                using (TransactionScope scope = new TransactionScope()) {
-                    _rtnList = __info.SetCustomQuery(JsonConvert.DeserializeObject<SetCustomQuery_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                }
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-
-                    Assert.Fail(sMessage);
-                }
-
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
-
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
-
-            //if (_mismatchColList.Count() > 0)
-            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
         [Test()]
@@ -2914,41 +2963,54 @@ namespace CRM.Data.Infos.Share.Tests {
 
         [Test()]
         public void SetCustomQueryColumnTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQueryColumn").ToList();
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
-                List<SetCustomQueryColumnResult> _rtnList;
+            if (__testCaseList.Any(x => x.wFunctionName == "SetCustomQueryColumn")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQueryColumn").ToList();
                 DateTime dtStart = DateTime.Now;
-                string _rtnMsg = "";
-                int? _errCode = -1;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetCustomQueryColumnResult> _rtnList = null;
+                    int? _errCode = -1;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetCustomQueryColumn(JsonConvert.DeserializeObject<SetCustomQueryColumn_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-
-                using (TransactionScope scope = new TransactionScope()) {
-                    _rtnList = __info.SetCustomQueryColumn(JsonConvert.DeserializeObject<SetCustomQueryColumn_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                }
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-
-                    Assert.Fail(sMessage);
-                }
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
-
-            //if (_mismatchColList.Count() > 0)
-            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
         [Test()]
@@ -3041,42 +3103,54 @@ namespace CRM.Data.Infos.Share.Tests {
 
         [Test()]
         public void SetCustomQueryFilterTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQueryFilter").ToList();
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
-                List<SetCustomQueryFilterResult> _rtnList;
+            if (__testCaseList.Any(x => x.wFunctionName == "SetCustomQueryFilter")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQueryFilter").ToList();
                 DateTime dtStart = DateTime.Now;
-                string _rtnMsg = "";
-                int? _errCode = -1;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetCustomQueryFilterResult> _rtnList = null;
+                    int? _errCode = -1;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetCustomQueryFilter(JsonConvert.DeserializeObject<SetCustomQueryFilter_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
-
-                using (TransactionScope scope = new TransactionScope()) {
-                    _rtnList = __info.SetCustomQueryFilter(JsonConvert.DeserializeObject<SetCustomQueryFilter_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                }
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-
-                    Assert.Fail(sMessage);
-                }
-
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
             }
-
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
-
-            //if (_mismatchColList.Count() > 0)
-            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
         [Test()]
@@ -3096,6 +3170,56 @@ namespace CRM.Data.Infos.Share.Tests {
                             _rtnList = __info.GetCustomQueryLstByTargetGroup(JsonConvert.DeserializeObject<GetCustomQueryLstByTargetGroup_ShareRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCustomQueryLstByTargetGroupResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test]
+        public void GetAgentFollowLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentFollowLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentFollowLst").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    GetAgentFollowLstResult[] _result = null;
+                    List<GetAgentFollowLstResult[]> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            _result = __info.GetAgentFollowLst(JsonConvert.DeserializeObject<GetAgentFollowLstRt>(_t.wInputJson), ref _rtnMsg);
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
+                                _rtnList = new List<GetAgentFollowLstResult[]>();
+                                _rtnList.Add(_result);
+                            }
+                        }
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentFollowLstResult), __testresultlist);
 
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -3149,21 +3273,24 @@ namespace CRM.Data.Infos.Share.Tests {
         public void testLog() {
             CRM.Data.Infos.Log.LogInfo _info = new CRM.Data.Infos.Log.LogInfo();
             int __threadID = System.Threading.Thread.CurrentThread.ManagedThreadId;
-            _info.WriteRequestLog(
-                    "CRM",
-                    Environment.MachineName,
-                     __threadID,
-                    "REQUEST",
-                     "TESTLOG",
-                     "TESTLOG",
-                    "",
-                     0,
-                    new TimeSpan(),
-                    "TEST",
-                    "192.168.0.131",
-                    DateTime.Now,
-                    ""
-                );
+
+            using (TransactionScope scope = new TransactionScope()) { 
+                _info.WriteRequestLog(
+                        "CRM",
+                        Environment.MachineName,
+                         __threadID,
+                        "REQUEST",
+                         "TESTLOG",
+                         "TESTLOG",
+                        "",
+                         0,
+                        new TimeSpan(),
+                        "TEST",
+                        "192.168.0.131",
+                        DateTime.Now,
+                        ""
+                    );
+            }
         }
     }
 }

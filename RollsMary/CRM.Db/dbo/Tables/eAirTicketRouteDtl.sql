@@ -22,8 +22,11 @@
     [wUpdBy]               BIGINT        NOT NULL,
     [wIsWaiting]           CHAR (1)      DEFAULT ('N') NOT NULL,
     [wExpiryDt]            DATETIME2 (7) NULL,
+    [wIsDestination]       CHAR (1)      CONSTRAINT [DF__eAirTicke__wIsDe__4F6A2379] DEFAULT ('N') NOT NULL,
     CONSTRAINT [PK_eAirTicketRouteDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

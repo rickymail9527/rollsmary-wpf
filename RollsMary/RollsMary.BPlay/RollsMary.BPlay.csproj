@@ -206,9 +206,6 @@
     <None Include="Service References\BPlayService\BPlayService91.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BPlayService\BPlayService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.CheckCanBPlayMaxRatioRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -219,9 +216,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetAgentByCodeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayCommRp.datasource">

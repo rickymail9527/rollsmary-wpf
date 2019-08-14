@@ -494,6 +494,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+        public GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt) {
+            GetRollTranDtlByTranNo_PrintRp _rp = new GetRollTranDtlByTranNo_PrintRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetRollTranDtlByTranNo_Print(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetRollTranDtlByTranNo_CheckOutRp GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt) {
             GetRollTranDtlByTranNo_CheckOutRp _rp = new GetRollTranDtlByTranNo_CheckOutRp();
             string _msg = String.Empty;
@@ -1096,7 +1114,7 @@ namespace RollsMary.Wcf.Services {
             int? _ErrCode = 0;
             string _msg = String.Empty;
             string _GUID = pRt.pGUID;
-            XElement _TansferCentreXML  = null;
+            XElement _TansferCentreXML = null;
 
             SetRollingCentreExchangeRp _rp = new SetRollingCentreExchangeRp();
 
@@ -1712,21 +1730,66 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        #region SUNERP
-
-        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
-
+        public SetRollingCentrePokerRp SetRollingCentrePoker(SetRollingCentrePokerRt pRt) {
+            int? _ErrCode = 0;
             string _msg = String.Empty;
+            string _GUID = pRt.pGUID;
+
+            SetRollingCentrePokerRp _rp = new SetRollingCentrePokerRp();
 
             try {
                 RollingInfo _info = new RollingInfo();
-                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.wLst = _info.SetRollingCentrePoker(pRt, ref _GUID, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+                _rp.wGUID = _GUID;
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        #region SUNERP
+
+        public GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rp = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+            string _msg = String.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetAgentProfileConditionSetByAgentCodeInRp GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt) {
+            GetAgentProfileConditionSetByAgentCodeInRp _rp = new GetAgentProfileConditionSetByAgentCodeInRp();
+            string _msg = String.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetAgentProfileConditionSetByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+		
+        public GetPokerAgentRollInfoRp GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
+            GetPokerAgentRollInfoRp _rp = new GetPokerAgentRollInfoRp();
+            string _msg = string.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetPokerAgentRollInfo(pRt);
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
                 _rp.wLst = null;
             }
 

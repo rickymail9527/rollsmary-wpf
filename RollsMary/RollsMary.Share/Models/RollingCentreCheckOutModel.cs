@@ -34,6 +34,7 @@ namespace RollsMary.Share.Models {
         public decimal wChip { get; set; }
 
         public decimal wCashChip { get; set; }
+        public decimal wPokerChip { get; set; }
 
         public string wDepositor { get; set; }
 

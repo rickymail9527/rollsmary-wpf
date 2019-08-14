@@ -40,7 +40,8 @@ AS
                                 wUpdByCName = CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END,
                                 wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END,
                                 msv.wAddress ,
-                                msv.wSMSName
+                                msv.wSMSName ,
+                                msv.wTransferSMSName
                        FROM     [CRM].[dbo].mServiceCounter msv
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = msv.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = msv.wCrtBy

@@ -59,10 +59,22 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentBal(JsonConvert.DeserializeObject<TG_GetAgentBalRt>(_t.wInputJson));
                         _rtnList = new List<TG_GetAgentBalLst>();
-                        if (_result == null) {
-                            _result = new TG_GetAgentBalLst();
+                        if (_result != null) {
+                            if (_result.wSuccess == true) {
+                                _result = new TG_GetAgentBalLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.wMsg != null) {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(TG_GetAgentBalLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -114,10 +126,22 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetRequestIDRemainTime(JsonConvert.DeserializeObject<TG_GetRequestIDRemainTimeRt>(_t.wInputJson));
                         _rtnList = new List<TG_GetRequestIDRemainTime>();
-                        if (_result == null) {
-                            _result = new TG_GetRequestIDRemainTime();
+                        if (_result != null) {
+                            if (_result.wSuccess == true) {
+                                _result = new TG_GetRequestIDRemainTime();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.wMsg != null) {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(TG_GetRequestIDRemainTime), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

@@ -10,47 +10,6 @@ namespace CRM.Wcf.Interfaces {
     [ServiceContract]
     public interface IOtherService {
 
-        #region CasinoCard
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetCasinoCard")]
-        GetCasinoCardRp GetCasinoCard(GetCasinoCardRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetCasinoCard")]
-        SetCasinoCardRp SetCasinoCard(SetCasinoCardRt pRt, ActionType type);
-
-        #endregion
-
-        #region 戶口跟進組別管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowUp")]
-        GetAgentFollowUpRp GetAgentFollowUp(GetAgentFollowUpRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowUpDtl")]
-        GetAgentFollowUpDtlRp GetAgentFollowUpDtl(GetAgentFollowUpDtlRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowUpTeamMemberList")]
-        GetAgentFollowUpTeamMemberListRp GetAgentFollowUpTeamMemberList(GetAgentFollowUpTeamMemberListRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentFollowUp")]
-        SetAgentFollowUpRp SetAgentFollowUp(SetAgentFollowUpRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentFollowUpDtl")]
-        SetAgentFollowUpDtlRp SetAgentFollowUpDtl(SetAgentFollowUpDtlRt pRt, ActionType type);
-        #endregion
-
         #region 投訴管理
         [OperationInspectorBehavior]
         [OperationContract]
@@ -109,6 +68,21 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRptAdvice")]
         GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt);
+
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/SetAdviceFollow")]
+        //SetAdviceFollowRp SetAdviceFollow(SetAdviceFollowRt pRt);
+
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAdviceFollow")]
+        //GetAdviceFollowRp GetAdviceFollow(GetAdviceFollowRt pRt);
+
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAdviceFollowLst")]
+        //GetAdviceFollowLstRp GetAdviceFollowLst(GetAdviceFollowLstRt pRt);
         #endregion
 
         #region 積分買賣管理

@@ -54,15 +54,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentCheckInByCageLst _result = null;
-                    List<CRMDB_GetAgentCheckInByCageLst> _rtnList = null;
+                    List<CRMDB_GetAgentCheckInByCage> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentCheckInByCage(JsonConvert.DeserializeObject<CRMDB_GetAgentCheckInByCageRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentCheckInByCageLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentCheckInByCageLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.data;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentCheckInByCageLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -103,15 +109,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentFollowLst _result = null;
-                    List<CRMDB_GetAgentFollowLst> _rtnList = null;
+                    List<CRMDB_GetFollowTeam> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentFollow(JsonConvert.DeserializeObject<CRMDB_GetAgentFollowRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentFollowLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentFollowLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.DataSet_Team;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentFollowLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -152,15 +164,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentHSCheckInLst _result = null;
-                    List<CRMDB_GetAgentHSCheckInLst> _rtnList = null;
+                    List<CRMDB_GetAgentHSCheckIn> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSCheckIn(JsonConvert.DeserializeObject<CRMDB_GetAgentHSCheckInRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentHSCheckInLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSCheckInLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.data;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentHSCheckInLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -201,15 +219,22 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentHSCreditLst _result = null;
-                    List<CRMDB_GetAgentHSCreditLst> _rtnList = null;
+                    List<CRMDB_GetAgentHSCredit> _rtnList = null;
+
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSCredit(JsonConvert.DeserializeObject<CRMDB_GetAgentHSCreditRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentHSCreditLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSCreditLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.data;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentHSCreditLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -250,15 +275,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentHSExpenseLst _result = null;
-                    List<CRMDB_GetAgentHSExpenseLst> _rtnList = null;
+                    List<CRMDB_GetAgentHSExpense> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSExpense(JsonConvert.DeserializeObject<CRMDB_GetAgentHSExpenseRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentHSExpenseLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSExpenseLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.data;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentHSExpenseLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -299,15 +330,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentHSRollingLst _result = null;
-                    List<CRMDB_GetAgentHSRollingLst> _rtnList = null;
+                    List<CRMDB_GetAgentHSRolling> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSRolling(JsonConvert.DeserializeObject<CRMDB_GetAgentHSRollingRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentHSRollingLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSRollingLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.data;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentHSRollingLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -348,15 +385,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentHSWinLoss _result = null;
-                    List<CRMDB_GetAgentHSWinLoss> _rtnList = null;
+                    decimal? _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentHSWinLoss(JsonConvert.DeserializeObject<CRMDB_GetAgentHSWinLossRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentHSWinLoss>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentHSWinLoss();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.AccoumulateWinLossRatio;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentHSWinLoss), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -397,15 +440,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentInfo _result = null;
-                    List<CRMDB_GetAgentInfo> _rtnList = null;
+                    string _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentInfo(JsonConvert.DeserializeObject<CRMDB_GetAgentInfoRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentInfo>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentInfo();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.AgentCode;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentInfo), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -446,15 +495,22 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentSummaryPlaceLst _result = null;
-                    List<AgentSummaryPlaceLst> _rtnList = null;
+                    List<AgentSummaryPlace> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentInHouseSummary(JsonConvert.DeserializeObject<CRMDB_GetAgentInHouseSummaryRt>(_t.wInputJson));
-                        _rtnList = new List<AgentSummaryPlaceLst>();
-                        if (_result == null) {
-                            _result = new AgentSummaryPlaceLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.data;
+                                _result = new AgentSummaryPlaceLst();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentSummaryPlaceLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -495,15 +551,22 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentLastTran _result = null;
-                    List<CRMDB_GetAgentLastTran> _rtnList = null;
+                    string _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentLastTran(JsonConvert.DeserializeObject<CRMDB_GetAgentLastTranRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentLastTran>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentLastTran();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.TranDesc;
+                                _result = new CRMDB_GetAgentLastTran();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentLastTran), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -544,15 +607,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentRelatedAccountLst _result = null;
-                    List<CRMDB_GetAgentRelatedAccountLst> _rtnList = null;
+                    List<CRMDB_GetAgentRelatedAccount> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentRelatedAccount(JsonConvert.DeserializeObject<CRMDB_GetAgentRelatedAccountRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentRelatedAccountLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentRelatedAccountLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.data;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentRelatedAccountLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -593,15 +662,21 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentTreeViewLst _result = null;
-                    List<CRMDB_GetAgentTreeViewLst> _rtnList = null;
+                    List<CRMDB_GetAgentTreeView> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentTreeView(JsonConvert.DeserializeObject<CRMDB_GetAgentTreeViewRt>(_t.wInputJson));
-                        _rtnList = new List<CRMDB_GetAgentTreeViewLst>();
-                        if (_result == null) {
-                            _result = new CRMDB_GetAgentTreeViewLst();
+
+                        if (_result != null) {
+                            if (_result.wMsg != "") {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                            } else {
+                                _rtnList = _result.data;
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CRMDB_GetAgentTreeViewLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

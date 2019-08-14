@@ -48,7 +48,7 @@ namespace RollsMary.Queue {
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
                     request.ContentType = "application/json";
                 }
-                if (pApiName == QueueType.SUNPBX || pApiName == QueueType.SMS_SC) {
+                if (pApiName == QueueType.SUNPBX || pApiName == QueueType.SMS_SC || pApiName == QueueType.SUN_POKER || pApiName == QueueType.SUNFACE) {
                     request.ContentType = "application/json";
                 }
                 if (endPoint.StartsWith("https")) {

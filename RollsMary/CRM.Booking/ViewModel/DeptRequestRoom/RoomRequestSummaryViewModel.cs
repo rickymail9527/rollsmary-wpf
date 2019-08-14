@@ -334,10 +334,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private GetDeptRoomRequestSummaryLstRp LoadRoomRequestSummaryData(Dictionary<string, string> filterLst, int pPageNum, int pPageSize) {
+            pPageNum = pPageNum > 0 ? pPageNum : 1;
+            pPageSize = pPageSize > 0 ? pPageSize : 20;
+
             var _rt = new GetDeptRoomRequestSummaryLstRt {
-                pFilterXML = $"<Filter {string.Join(" ", filterLst.Where(item => !string.IsNullOrWhiteSpace(item.Value)).Select(item => $"{item.Key}=\"{item.Value}\""))} />",
-                bPageNum = pPageNum > 0 ? pPageNum : 1,
-                bPageSize = pPageSize > 0 ? pPageSize : 20,
+                pFilterXML = $"<Filter pPageNum=\"{pPageNum}\" pPageSize=\"{pPageSize}\" {string.Join(" ", filterLst.Where(item => !string.IsNullOrWhiteSpace(item.Value)).Select(item => $"{item.Key}=\"{item.Value}\""))} />",
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

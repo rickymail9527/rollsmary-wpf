@@ -147,5 +147,16 @@ namespace IM.WebAPI.WebServices {
             IMInfo _imInfo = new IMInfo();
             _imInfo.SetChatFiles(pRt, ref pMsg);
         }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public void SetXmppLog(SetXmppLogRt pRt) {
+            if (TOKEN != pRt.pToken) {
+                //pMsg = "Invalid Token";
+                throw new System.Exception("Invalid Token");
+            }
+            IMInfo _imInfo = new IMInfo();
+            _imInfo.SetXmppLog(pRt);
+        }
     }
 }

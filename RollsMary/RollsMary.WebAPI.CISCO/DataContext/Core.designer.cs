@@ -22,7 +22,7 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Rollsmary")]
 	public partial class CoreDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -147,6 +147,13 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<SetApiAuthDone_ReferGuidResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetRequest_ReferGuid")]
+		public ISingleResult<SC_GetRequest_ReferGuidResult> SC_GetRequest_ReferGuid([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pReferGuid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferGuid);
+			return ((ISingleResult<SC_GetRequest_ReferGuidResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -4079,6 +4086,50 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 				if ((this._Column1 != value))
 				{
 					this._Column1 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_GetRequest_ReferGuidResult
+	{
+		
+		private long _wRequestID;
+		
+		private string _wQueryStr;
+		
+		public SC_GetRequest_ReferGuidResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestID", DbType="BigInt NOT NULL")]
+		public long wRequestID
+		{
+			get
+			{
+				return this._wRequestID;
+			}
+			set
+			{
+				if ((this._wRequestID != value))
+				{
+					this._wRequestID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wQueryStr
+		{
+			get
+			{
+				return this._wQueryStr;
+			}
+			set
+			{
+				if ((this._wQueryStr != value))
+				{
+					this._wQueryStr = value;
 				}
 			}
 		}

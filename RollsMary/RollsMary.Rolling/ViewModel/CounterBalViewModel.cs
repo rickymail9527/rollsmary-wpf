@@ -256,6 +256,13 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => CounterRollInfoV2Result, ref _CounterRollInfoV2Result, value); }
         }
 
+        private ObservableCollection<GetPokerAgentRollInfoResult> _PokerRollInfoResult;
+
+        public ObservableCollection<GetPokerAgentRollInfoResult> PokerRollInfoResult {
+            get { return _PokerRollInfoResult; }
+            set { Set(() => PokerRollInfoResult, ref _PokerRollInfoResult, value); }
+        }
+
 
         //櫃數表V2 -> 帳戶日結表
         private GetCounterBalAuditV2Result _CounterBalAuditV2Result;
@@ -449,6 +456,12 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => IsCounterBalV2Busy, ref __IsCounterRollInfoV2Busy, value); RaisePropertyChanged("IsMainBusy"); }
         }
 
+        private bool __IsPokerRollInfoBusy;
+        public bool IsPokerRollInfoBusy {
+            get { return __IsPokerRollInfoBusy; }
+            set { Set(() => IsPokerRollInfoBusy, ref __IsPokerRollInfoBusy, value); RaisePropertyChanged("IsMainBusy"); }
+        }
+
         private bool __IsCounterBalAuditBusy;
         public bool IsCounterBalAuditBusy {
             get { return __IsCounterBalAuditBusy; }
@@ -600,7 +613,7 @@ namespace RollsMary.Rolling.ViewModel {
                 FunctionCd = ViewModelCode.COUNTERBAL_POKER;
                 this.TitleName = Lang.typeCOUNTERBAL_POKER_Core;
                 CounterBalV3Rt.pShowType = "";
-                VisHiddenIsBShowType = Visibility.Collapsed;
+                VisHiddenIsBShowType = Visibility.Visible;
                 VisHiddenIsEasyBetShowType = Visibility.Collapsed;
             } else {
                 FunctionCd = ViewModelCode.COUNTERBAL;
@@ -892,7 +905,11 @@ namespace RollsMary.Rolling.ViewModel {
                                 //根據VisHiddenIsBShowType
                             }
                             //轉碼列表
-                            LoadRollInfoListData();
+                            if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
+                                LoadPokerRollInfoListData();
+                            } else {
+                                LoadRollInfoListData();
+                            }
                         }
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -978,6 +995,34 @@ namespace RollsMary.Rolling.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
+            } finally {
+                IsCounterRollInfoV2Busy = false;
+            }
+
+
+
+        }
+
+        private async void LoadPokerRollInfoListData() {
+            //OldCode: LoadRollInfoList()
+            IsPokerRollInfoBusy = true;
+            try {
+                GetPokerAgentRollInfoRt _rt = new GetPokerAgentRollInfoRt() {
+                    pCompNo = _spvm.UcCompanyVM.wCompNo,
+                    pCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn,
+                    pDate = _spvm.UcDateShiftVM.wDate,
+                    pShift = _spvm.UcDateShiftVM.wShift,
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pCounterChipCode = _spvm.UcList2VM.SelectedItem.Key,
+
+                };
+                PokerRollInfoResult = new ObservableCollection<GetPokerAgentRollInfoResult>();
+                GetPokerAgentRollInfoRp _rp = await _repository.GetPokerAgentRollInfo(_rt);
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    PokerRollInfoResult = new ObservableCollection<GetPokerAgentRollInfoResult>(_rp.wLst.OrderBy(s => s.Sort1).ThenBy(s => s.Sort2));
+                } //else {
+                  //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                  //}
             } finally {
                 IsCounterRollInfoV2Busy = false;
             }
