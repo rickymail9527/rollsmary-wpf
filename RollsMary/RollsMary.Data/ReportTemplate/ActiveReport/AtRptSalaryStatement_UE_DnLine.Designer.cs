@@ -141,6 +141,7 @@
             this.grpSettleLevelHeader = new DataDynamics.ActiveReports.GroupHeader();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.grpSettleLevelFooter = new DataDynamics.ActiveReports.GroupFooter();
+            this.line11 = new DataDynamics.ActiveReports.Line();
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblPage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtName)).BeginInit();
@@ -801,7 +802,8 @@
             this.gwC_Roll,
             this.textBox7,
             this.txtTotal,
-            this.line7});
+            this.line7,
+            this.line11});
             this.grpCurrCodeFooter.Height = 0.4416667F;
             this.grpCurrCodeFooter.Name = "grpCurrCodeFooter";
             // 
@@ -1861,6 +1863,19 @@
             this.grpSettleLevelFooter.Height = 0F;
             this.grpSettleLevelFooter.Name = "grpSettleLevelFooter";
             // 
+            // line11
+            // 
+            this.line11.Height = 0.2F;
+            this.line11.Left = 8.529F;
+            this.line11.LineWeight = 1F;
+            this.line11.Name = "line11";
+            this.line11.Top = 0F;
+            this.line11.Width = 0F;
+            this.line11.X1 = 8.529F;
+            this.line11.X2 = 8.529F;
+            this.line11.Y1 = 0.2F;
+            this.line11.Y2 = 0F;
+            // 
             // AtRptSalaryStatement_UE_DnLine
             // 
             this.PageSettings.PaperHeight = 11F;
@@ -2074,5 +2089,6 @@
         private DataDynamics.ActiveReports.TextBox textBox3;
         private DataDynamics.ActiveReports.Line line6;
         private DataDynamics.ActiveReports.Line line7;
+        private DataDynamics.ActiveReports.Line line11;
     }
 }

@@ -1,5 +1,4 @@
-﻿using RollsMary.Share.Global.Constants;
-namespace RollsMary.Data.ReportTemplate.ActiveReport {
+﻿namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
     /// Summary description for AtRptMarker.
     /// </summary>
@@ -351,7 +350,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtTotIOURateDiff.HyperLink = null;
             this.txtTotIOURateDiff.Left = 11.768F;
             this.txtTotIOURateDiff.Name = "txtTotIOURateDiff";
-            this.txtTotIOURateDiff.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtTotIOURateDiff.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtTotIOURateDiff.Text = "特批差佣";
             this.txtTotIOURateDiff.Top = 0.26F;
@@ -366,7 +365,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtInterest.Left = 8.914001F;
             this.txtInterest.Name = "txtInterest";
             this.txtInterest.Padding = new DataDynamics.ActiveReports.PaddingEx(3, 0, 0, 0);
-            this.txtInterest.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtInterest.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtInterest.Text = "利息";
             this.txtInterest.Top = 0.26F;
@@ -380,7 +379,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtOrderNumber.HyperLink = null;
             this.txtOrderNumber.Left = 2.614F;
             this.txtOrderNumber.Name = "txtOrderNumber";
-            this.txtOrderNumber.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtOrderNumber.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtOrderNumber.Text = "單號";
             this.txtOrderNumber.Top = 0.26F;
@@ -394,7 +393,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtClub.HyperLink = null;
             this.txtClub.Left = 4.214F;
             this.txtClub.Name = "txtClub";
-            this.txtClub.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtClub.Style = "color: #494529;font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtClub.Text = "場館";
             this.txtClub.Top = 0.26F;
@@ -408,7 +407,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtBorrower.HyperLink = null;
             this.txtBorrower.Left = 4.914F;
             this.txtBorrower.Name = "txtBorrower";
-            this.txtBorrower.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtBorrower.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtBorrower.Text = "借款人";
             this.txtBorrower.Top = 0.26F;
@@ -422,7 +421,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtExpirationDate.HyperLink = null;
             this.txtExpirationDate.Left = 6.314F;
             this.txtExpirationDate.Name = "txtExpirationDate";
-            this.txtExpirationDate.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtExpirationDate.Style = "color: #494529;font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtExpirationDate.Text = "到期日";
             this.txtExpirationDate.Top = 0.26F;
@@ -436,7 +435,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtLoanAmount.HyperLink = null;
             this.txtLoanAmount.Left = 9.914001F;
             this.txtLoanAmount.Name = "txtLoanAmount";
-            this.txtLoanAmount.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtLoanAmount.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtLoanAmount.Text = "借貸額";
             this.txtLoanAmount.Top = 0.26F;
@@ -450,7 +449,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtAmountNotYetReturn.HyperLink = null;
             this.txtAmountNotYetReturn.Left = 10.914F;
             this.txtAmountNotYetReturn.Name = "txtAmountNotYetReturn";
-            this.txtAmountNotYetReturn.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtAmountNotYetReturn.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtAmountNotYetReturn.Text = "未歸還額";
             this.txtAmountNotYetReturn.Top = 0.26F;
@@ -464,7 +463,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtDate.HyperLink = null;
             this.txtDate.Left = 0.5990002F;
             this.txtDate.Name = "txtDate";
-            this.txtDate.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtDate.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtDate.Text = "日期";
             this.txtDate.Top = 0.26F;
@@ -478,9 +477,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtDays.HyperLink = null;
             this.txtDays.Left = 7.314001F;
             this.txtDays.Name = "txtDays";
-            this.txtDays.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtDays.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtDays.Text = "天數*";
+            this.txtDays.Text = "天數";
             this.txtDays.Top = 0.26F;
             this.txtDays.Width = 0.8F;
             // 
@@ -492,9 +491,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtAgentName.HyperLink = null;
             this.txtAgentName.Left = 1.599F;
             this.txtAgentName.Name = "txtAgentName";
-            this.txtAgentName.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtAgentName.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtAgentName.Text = "代理 (姓名)";
+            this.txtAgentName.Text = "代理名稱";
             this.txtAgentName.Top = 0.26F;
             this.txtAgentName.Width = 1F;
             // 
@@ -506,7 +505,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtCurrency.HyperLink = null;
             this.txtCurrency.Left = 8.114F;
             this.txtCurrency.Name = "txtCurrency";
-            this.txtCurrency.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtCurrency.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtCurrency.Text = "貨幣";
             this.txtCurrency.Top = 0.26F;
@@ -520,7 +519,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtArea.HyperLink = null;
             this.txtArea.Left = 3.514F;
             this.txtArea.Name = "txtArea";
-            this.txtArea.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+            this.txtArea.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
     "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
             this.txtArea.Text = "地區";
             this.txtArea.Top = 0.26F;
@@ -744,21 +743,21 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private DataDynamics.ActiveReports.TextBox wPenalty;
         private DataDynamics.ActiveReports.TextBox wPassDays;
         private DataDynamics.ActiveReports.TextBox wCurrCode;
-		private DataDynamics.ActiveReports.Label txtDate;
-		private DataDynamics.ActiveReports.Label txtOrderNumber;
-		private DataDynamics.ActiveReports.Label txtClub;
-		private DataDynamics.ActiveReports.Label txtBorrower;
-		private DataDynamics.ActiveReports.Label txtExpirationDate;
-		private DataDynamics.ActiveReports.Label txtLoanAmount;
-		private DataDynamics.ActiveReports.Label txtAmountNotYetReturn;
-		private DataDynamics.ActiveReports.Label txtInterest;
-		private DataDynamics.ActiveReports.Label txtDays;
-		private DataDynamics.ActiveReports.Label txtAgentName;
-		private DataDynamics.ActiveReports.Label txtCurrency;
-		private DataDynamics.ActiveReports.Label txtTitle;
-		private DataDynamics.ActiveReports.Label txtArea;
-		private DataDynamics.ActiveReports.TextBox wAgentCode;
-		private DataDynamics.ActiveReports.TextBox textBox8;
+        private DataDynamics.ActiveReports.Label txtDate;
+        private DataDynamics.ActiveReports.Label txtOrderNumber;
+        private DataDynamics.ActiveReports.Label txtClub;
+        private DataDynamics.ActiveReports.Label txtBorrower;
+        private DataDynamics.ActiveReports.Label txtExpirationDate;
+        private DataDynamics.ActiveReports.Label txtLoanAmount;
+        private DataDynamics.ActiveReports.Label txtAmountNotYetReturn;
+        private DataDynamics.ActiveReports.Label txtInterest;
+        private DataDynamics.ActiveReports.Label txtDays;
+        private DataDynamics.ActiveReports.Label txtAgentName;
+        private DataDynamics.ActiveReports.Label txtCurrency;
+        private DataDynamics.ActiveReports.Label txtTitle;
+        private DataDynamics.ActiveReports.Label txtArea;
+        private DataDynamics.ActiveReports.TextBox wAgentCode;
+        private DataDynamics.ActiveReports.TextBox textBox8;
         private DataDynamics.ActiveReports.Label txtTotIOURateDiff;
         private DataDynamics.ActiveReports.TextBox wTotIOURateDiff;
         private DataDynamics.ActiveReports.Label label17;
