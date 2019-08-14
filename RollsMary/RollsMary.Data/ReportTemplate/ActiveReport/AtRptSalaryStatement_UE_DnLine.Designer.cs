@@ -1,5 +1,4 @@
-﻿namespace RollsMary.Data.ReportTemplate.ActiveReport
-{
+﻿namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
     /// Summary description for AtRptSalarySummayDownDTL.
     /// </summary>
@@ -131,6 +130,8 @@
             this.label18 = new DataDynamics.ActiveReports.Label();
             this.textBox8 = new DataDynamics.ActiveReports.TextBox();
             this.label1 = new DataDynamics.ActiveReports.Label();
+            this.label3 = new DataDynamics.ActiveReports.Label();
+            this.label4 = new DataDynamics.ActiveReports.Label();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.txtGrandTotal = new DataDynamics.ActiveReports.TextBox();
             this.fwC_Roll = new DataDynamics.ActiveReports.TextBox();
@@ -162,6 +163,8 @@
             this.grpSettleLevelHeader = new DataDynamics.ActiveReports.GroupHeader();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.grpSettleLevelFooter = new DataDynamics.ActiveReports.GroupFooter();
+            this.label5 = new DataDynamics.ActiveReports.Label();
+            this.textBox3 = new DataDynamics.ActiveReports.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblPage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtName)).BeginInit();
@@ -228,6 +231,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.label18)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fwC_Roll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fwS_Roll)).BeginInit();
@@ -243,6 +248,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.fwI_Drink)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fAllDrink)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -1633,7 +1640,11 @@
             this.label2,
             this.label18,
             this.textBox8,
-            this.label1});
+            this.label1,
+            this.label3,
+            this.label4,
+            this.label5,
+            this.textBox3});
             this.reportHeader1.Height = 1.496167F;
             this.reportHeader1.Name = "reportHeader1";
             this.reportHeader1.Format += new System.EventHandler(this.reportHeader1_Format);
@@ -1642,65 +1653,89 @@
             // 
             this.txtTitle.Height = 0.8F;
             this.txtTitle.HyperLink = null;
-            this.txtTitle.Left = 3.6F;
+            this.txtTitle.Left = 6.315001F;
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
     "gn: left; vertical-align: middle; ddo-char-set: 0";
             this.txtTitle.Text = "佣金單 - 下線收益";
             this.txtTitle.Top = 0F;
-            this.txtTitle.Width = 6.236F;
+            this.txtTitle.Width = 2.715001F;
             // 
             // label2
             // 
             this.label2.DataField = "=param: pMonth";
             this.label2.Height = 0.4F;
             this.label2.HyperLink = null;
-            this.label2.Left = 0F;
+            this.label2.Left = 1.329F;
             this.label2.Name = "label2";
-            this.label2.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.label2.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
             this.label2.Text = "@pMonth";
-            this.label2.Top = 0F;
-            this.label2.Width = 1.5F;
+            this.label2.Top = 1.031F;
+            this.label2.Width = 0.9060001F;
             // 
             // label18
             // 
             this.label18.DataField = "=param: pYear";
             this.label18.Height = 0.4F;
             this.label18.HyperLink = null;
-            this.label18.Left = 0F;
+            this.label18.Left = 0.5790001F;
             this.label18.Name = "label18";
-            this.label18.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.label18.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
             this.label18.Text = "@pYear";
-            this.label18.Top = 0.4F;
-            this.label18.Width = 1.5F;
+            this.label18.Top = 1.035F;
+            this.label18.Width = 0.7500001F;
             // 
             // textBox8
             // 
             this.textBox8.DataField = "=param: pAgentCode";
             this.textBox8.Height = 0.396F;
-            this.textBox8.Left = 1.5F;
+            this.textBox8.Left = 6.879F;
             this.textBox8.MultiLine = false;
             this.textBox8.Name = "textBox8";
-            this.textBox8.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.textBox8.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
             this.textBox8.Text = "@pAgentCode";
-            this.textBox8.Top = 0.404F;
-            this.textBox8.Width = 2F;
+            this.textBox8.Top = 1.035F;
+            this.textBox8.Width = 1.153F;
             // 
             // label1
             // 
             this.label1.DataField = "=param: pAgentCName";
             this.label1.Height = 0.4F;
             this.label1.HyperLink = null;
-            this.label1.Left = 1.5F;
+            this.label1.Left = 8.032001F;
             this.label1.Name = "label1";
-            this.label1.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.label1.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
             this.label1.Text = "@pAgentCName";
-            this.label1.Top = 0F;
-            this.label1.Width = 2F;
+            this.label1.Top = 1.031F;
+            this.label1.Width = 1.508999F;
+            // 
+            // label3
+            // 
+            this.label3.Height = 0.4F;
+            this.label3.HyperLink = null;
+            this.label3.Left = 0F;
+            this.label3.Name = "label3";
+            this.label3.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
+    "ign: middle; ddo-char-set: 0";
+            this.label3.Text = "週期：";
+            this.label3.Top = 1.031F;
+            this.label3.Width = 0.579F;
+            // 
+            // label4
+            // 
+            this.label4.Height = 0.4F;
+            this.label4.HyperLink = null;
+            this.label4.Left = 6.3F;
+            this.label4.Name = "label4";
+            this.label4.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
+    "ign: middle; ddo-char-set: 0";
+            this.label4.Text = "戶口：";
+            this.label4.Top = 1.035F;
+            this.label4.Width = 0.579F;
             // 
             // reportFooter1
             // 
@@ -2188,11 +2223,36 @@
             this.grpSettleLevelFooter.Height = 0F;
             this.grpSettleLevelFooter.Name = "grpSettleLevelFooter";
             // 
+            // label5
+            // 
+            this.label5.Height = 0.4F;
+            this.label5.HyperLink = null;
+            this.label5.Left = 13.403F;
+            this.label5.Name = "label5";
+            this.label5.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
+    "ign: middle; ddo-char-set: 0";
+            this.label5.Text = "列印日期:";
+            this.label5.Top = 1.035F;
+            this.label5.Width = 0.8700007F;
+            // 
+            // textBox3
+            // 
+            this.textBox3.DataField = "=param: pPrintTime";
+            this.textBox3.Height = 0.3999999F;
+            this.textBox3.Left = 14.273F;
+            this.textBox3.MultiLine = false;
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
+            this.textBox3.Text = " @pPrintTime";
+            this.textBox3.Top = 1.035F;
+            this.textBox3.Width = 1.238F;
+            // 
             // AtRptSalaryStatement_UE_DnLine
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 15.40675F;
+            this.PrintWidth = 15.511F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.grpSettleLevelHeader);
@@ -2278,6 +2338,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.label18)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotal)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fwC_Roll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fwS_Roll)).EndInit();
@@ -2293,6 +2355,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.fwI_Drink)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fAllDrink)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -2381,58 +2445,62 @@
         private DataDynamics.ActiveReports.Line line30;
         private DataDynamics.ActiveReports.Line line31;
         private DataDynamics.ActiveReports.TextBox grpCurrCode;
-		private DataDynamics.ActiveReports.Label txtTitle;
-		private DataDynamics.ActiveReports.TextBox textBox1;
-		private DataDynamics.ActiveReports.TextBox txtRolling;
-		private DataDynamics.ActiveReports.TextBox txtCommission;
-		private DataDynamics.ActiveReports.TextBox txtPoints;
-		private DataDynamics.ActiveReports.TextBox textBox7;
-		private DataDynamics.ActiveReports.TextBox textBox9;
-		private DataDynamics.ActiveReports.TextBox textBox10;
-		private DataDynamics.ActiveReports.TextBox textBox13;
-		private DataDynamics.ActiveReports.Line line1;
-		private DataDynamics.ActiveReports.Line line2;
-		private DataDynamics.ActiveReports.Line line3;
-		private DataDynamics.ActiveReports.Line line4;
-		private DataDynamics.ActiveReports.Line line5;
-		private DataDynamics.ActiveReports.Line line6;
-		private DataDynamics.ActiveReports.Line line7;
-		private DataDynamics.ActiveReports.Line line8;
-		private DataDynamics.ActiveReports.Line line9;
-		private DataDynamics.ActiveReports.Line line11;
-		private DataDynamics.ActiveReports.Line line12;
-		private DataDynamics.ActiveReports.Line line13;
-		private DataDynamics.ActiveReports.Line line14;
-		private DataDynamics.ActiveReports.Line line15;
-		private DataDynamics.ActiveReports.Line line16;
-		private DataDynamics.ActiveReports.Line line17;
-		private DataDynamics.ActiveReports.Line line32;
-		private DataDynamics.ActiveReports.Line line33;
-		private DataDynamics.ActiveReports.Line line34;
-		private DataDynamics.ActiveReports.Line line35;
-		private DataDynamics.ActiveReports.Line line36;
-		private DataDynamics.ActiveReports.Line line37;
-		private DataDynamics.ActiveReports.Line line38;
-		private DataDynamics.ActiveReports.Line line39;
-		private DataDynamics.ActiveReports.Line line40;
-		private DataDynamics.ActiveReports.Line line41;
-		private DataDynamics.ActiveReports.Line line42;
-		private DataDynamics.ActiveReports.Label label2;
-		private DataDynamics.ActiveReports.Label label18;
-		private DataDynamics.ActiveReports.TextBox textBox8;
-		private DataDynamics.ActiveReports.Label label1;
-		private DataDynamics.ActiveReports.Label txtMthIntRolling;
-		private DataDynamics.ActiveReports.Label txtMthIntCommission;
-		private DataDynamics.ActiveReports.Label txtMthIntPoints;
-		private DataDynamics.ActiveReports.TextBox wMI_Drink;
-		private DataDynamics.ActiveReports.TextBox wMI_Comm;
-		private DataDynamics.ActiveReports.TextBox wMI_Roll;
-		private DataDynamics.ActiveReports.Line line43;
-		private DataDynamics.ActiveReports.Line line44;
-		private DataDynamics.ActiveReports.Line line45;
-		private DataDynamics.ActiveReports.Line line10;
-		private DataDynamics.ActiveReports.TextBox gwMI_Drink;
-		private DataDynamics.ActiveReports.TextBox gwMI_Comm;
-		private DataDynamics.ActiveReports.TextBox gwMI_Roll;
+        private DataDynamics.ActiveReports.Label txtTitle;
+        private DataDynamics.ActiveReports.TextBox textBox1;
+        private DataDynamics.ActiveReports.TextBox txtRolling;
+        private DataDynamics.ActiveReports.TextBox txtCommission;
+        private DataDynamics.ActiveReports.TextBox txtPoints;
+        private DataDynamics.ActiveReports.TextBox textBox7;
+        private DataDynamics.ActiveReports.TextBox textBox9;
+        private DataDynamics.ActiveReports.TextBox textBox10;
+        private DataDynamics.ActiveReports.TextBox textBox13;
+        private DataDynamics.ActiveReports.Line line1;
+        private DataDynamics.ActiveReports.Line line2;
+        private DataDynamics.ActiveReports.Line line3;
+        private DataDynamics.ActiveReports.Line line4;
+        private DataDynamics.ActiveReports.Line line5;
+        private DataDynamics.ActiveReports.Line line6;
+        private DataDynamics.ActiveReports.Line line7;
+        private DataDynamics.ActiveReports.Line line8;
+        private DataDynamics.ActiveReports.Line line9;
+        private DataDynamics.ActiveReports.Line line11;
+        private DataDynamics.ActiveReports.Line line12;
+        private DataDynamics.ActiveReports.Line line13;
+        private DataDynamics.ActiveReports.Line line14;
+        private DataDynamics.ActiveReports.Line line15;
+        private DataDynamics.ActiveReports.Line line16;
+        private DataDynamics.ActiveReports.Line line17;
+        private DataDynamics.ActiveReports.Line line32;
+        private DataDynamics.ActiveReports.Line line33;
+        private DataDynamics.ActiveReports.Line line34;
+        private DataDynamics.ActiveReports.Line line35;
+        private DataDynamics.ActiveReports.Line line36;
+        private DataDynamics.ActiveReports.Line line37;
+        private DataDynamics.ActiveReports.Line line38;
+        private DataDynamics.ActiveReports.Line line39;
+        private DataDynamics.ActiveReports.Line line40;
+        private DataDynamics.ActiveReports.Line line41;
+        private DataDynamics.ActiveReports.Line line42;
+        private DataDynamics.ActiveReports.Label label2;
+        private DataDynamics.ActiveReports.Label label18;
+        private DataDynamics.ActiveReports.TextBox textBox8;
+        private DataDynamics.ActiveReports.Label label1;
+        private DataDynamics.ActiveReports.Label txtMthIntRolling;
+        private DataDynamics.ActiveReports.Label txtMthIntCommission;
+        private DataDynamics.ActiveReports.Label txtMthIntPoints;
+        private DataDynamics.ActiveReports.TextBox wMI_Drink;
+        private DataDynamics.ActiveReports.TextBox wMI_Comm;
+        private DataDynamics.ActiveReports.TextBox wMI_Roll;
+        private DataDynamics.ActiveReports.Line line43;
+        private DataDynamics.ActiveReports.Line line44;
+        private DataDynamics.ActiveReports.Line line45;
+        private DataDynamics.ActiveReports.Line line10;
+        private DataDynamics.ActiveReports.TextBox gwMI_Drink;
+        private DataDynamics.ActiveReports.TextBox gwMI_Comm;
+        private DataDynamics.ActiveReports.TextBox gwMI_Roll;
+        private DataDynamics.ActiveReports.Label label3;
+        private DataDynamics.ActiveReports.Label label4;
+        private DataDynamics.ActiveReports.Label label5;
+        private DataDynamics.ActiveReports.TextBox textBox3;
     }
 }

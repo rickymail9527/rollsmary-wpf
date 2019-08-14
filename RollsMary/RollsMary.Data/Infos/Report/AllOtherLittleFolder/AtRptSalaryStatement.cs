@@ -34,6 +34,7 @@ namespace RollsMary.Data.Infos.Report {
         private List<GetRptCompNameByLangResult> __compNameByLang;
         private string __langCode;
         private ReportInfo __info;
+        private string __rptPrintTime = "";
 
 
         public AtRptSalaryStatement(NameValueCollection valCollect) {
@@ -1094,6 +1095,7 @@ namespace RollsMary.Data.Infos.Report {
             __AgentCode_Display = _mAgent.wAgentCode_Display;
             __AgentCode = _mAgent.wAgentCode;
             __langCode = pLangCode;
+            __rptPrintTime = DateTime.Now.ToString("yyyy-MM-dd");
             if (__langCode == "en-GB" || __langCode == "ko-KR" || __langCode == "th-TH") {
                 string _fullMonthName = new DateTime(2016, Int32.Parse(__month), 1).ToString("MMMM", CultureInfo.InvariantCulture);
                 __rptYear = __year;
@@ -1150,6 +1152,7 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
                 rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
                 rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+                rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
 
                 rptSalaryStatementSummary_ExtraComm.SetParam(_settleTranSummary, _settleTranDtl, _settleTranSumLastSixMth, _etSettleTranDtlCountList,
                                                     _BFPointSummaryList, _mthEndAgentRanking, __langList, __langCode, _PointLangList, _RollLangList);
@@ -1162,6 +1165,7 @@ namespace RollsMary.Data.Infos.Report {
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
                 rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+                rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
 
                 rptSalaryStatementSummary.SetParam(_settleTranSummary, _settleTranDtl, _settleTranSumLastSixMth, _etSettleTranDtlCountList,
                                                     _BFPointSummaryList, _mthEndAgentRanking, __langList, __langCode, _PointLangList, _RollLangList);
@@ -1238,6 +1242,7 @@ namespace RollsMary.Data.Infos.Report {
             rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
             rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
             rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+            rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
 
             if (!string.IsNullOrEmpty(pWatermark)) rptSalarySummaryDownDtl_UE.Watermark = _watermark;
             rptSalarySummaryDownDtl_UE.Run(false);
@@ -1771,6 +1776,7 @@ namespace RollsMary.Data.Infos.Report {
                 rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
                 rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
                 rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
 
                 rptMarker.SetParam(_markerDataLst, __langList, __langCode, _MarkerSumSubLangList);
 

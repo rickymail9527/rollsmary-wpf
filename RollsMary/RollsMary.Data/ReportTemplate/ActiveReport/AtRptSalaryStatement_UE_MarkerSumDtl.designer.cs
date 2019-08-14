@@ -1,5 +1,4 @@
-﻿using RollsMary.Share.Global.Constants;
-namespace RollsMary.Data.ReportTemplate.ActiveReport {
+﻿namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
     /// Summary description for AtRptMarker.
     /// </summary>
@@ -48,7 +47,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.label18 = new DataDynamics.ActiveReports.Label();
             this.textBox1 = new DataDynamics.ActiveReports.TextBox();
             this.label16 = new DataDynamics.ActiveReports.Label();
+            this.label1 = new DataDynamics.ActiveReports.Label();
+            this.label3 = new DataDynamics.ActiveReports.Label();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
+            this.label4 = new DataDynamics.ActiveReports.Label();
+            this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.wAmount)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wOutstanding)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCodeIn)).BeginInit();
@@ -67,6 +70,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.label18)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label16)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -301,7 +308,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.label17,
             this.label18,
             this.textBox1,
-            this.label16});
+            this.label16,
+            this.label1,
+            this.label3,
+            this.label4,
+            this.textBox2});
             this.reportHeader1.Height = 2.93275F;
             this.reportHeader1.Name = "reportHeader1";
             this.reportHeader1.Format += new System.EventHandler(this.reportHeader1_Format);
@@ -310,7 +321,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             // 
             this.txtTitle.Height = 0.8F;
             this.txtTitle.HyperLink = null;
-            this.txtTitle.Left = 3.643F;
+            this.txtTitle.Left = 4.713F;
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
     "gn: left; vertical-align: middle";
@@ -334,52 +345,76 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.label17.DataField = "=param: pMonth";
             this.label17.Height = 0.4F;
             this.label17.HyperLink = null;
-            this.label17.Left = 0F;
+            this.label17.Left = 3.042F;
             this.label17.Name = "label17";
-            this.label17.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.label17.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
             this.label17.Text = "@pMonth";
-            this.label17.Top = 0F;
-            this.label17.Width = 1.5F;
+            this.label17.Top = 0.973F;
+            this.label17.Width = 0.9300002F;
             // 
             // label18
             // 
             this.label18.DataField = "=param: pYear";
             this.label18.Height = 0.4F;
             this.label18.HyperLink = null;
-            this.label18.Left = 0F;
+            this.label18.Left = 2.312F;
             this.label18.Name = "label18";
-            this.label18.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.label18.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
             this.label18.Text = "@pYear";
-            this.label18.Top = 0.4F;
-            this.label18.Width = 1.5F;
+            this.label18.Top = 0.969F;
+            this.label18.Width = 0.73F;
             // 
             // textBox1
             // 
             this.textBox1.DataField = "=param: pAgentCode";
             this.textBox1.Height = 0.396F;
-            this.textBox1.Left = 1.5F;
+            this.textBox1.Left = 5.307F;
             this.textBox1.MultiLine = false;
             this.textBox1.Name = "textBox1";
-            this.textBox1.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.textBox1.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
             this.textBox1.Text = "@pAgentCode";
-            this.textBox1.Top = 0.404F;
-            this.textBox1.Width = 2F;
+            this.textBox1.Top = 0.973F;
+            this.textBox1.Width = 1.156F;
             // 
             // label16
             // 
             this.label16.DataField = "=param: pAgentCName";
             this.label16.Height = 0.4F;
             this.label16.HyperLink = null;
-            this.label16.Left = 1.5F;
+            this.label16.Left = 6.463F;
             this.label16.Name = "label16";
-            this.label16.Style = "color: Black; font-family: 微軟正黑體; font-size: 15.75pt; font-weight: bold; text-ali" +
-    "gn: center; vertical-align: middle; ddo-char-set: 136";
+            this.label16.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
             this.label16.Text = "@pAgentCName";
-            this.label16.Top = 0F;
-            this.label16.Width = 2F;
+            this.label16.Top = 0.973F;
+            this.label16.Width = 1.494001F;
+            // 
+            // label1
+            // 
+            this.label1.Height = 0.4F;
+            this.label1.HyperLink = null;
+            this.label1.Left = 1.733F;
+            this.label1.Name = "label1";
+            this.label1.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
+    "ign: middle; ddo-char-set: 0";
+            this.label1.Text = "週期：";
+            this.label1.Top = 0.973F;
+            this.label1.Width = 0.579F;
+            // 
+            // label3
+            // 
+            this.label3.Height = 0.4F;
+            this.label3.HyperLink = null;
+            this.label3.Left = 4.713F;
+            this.label3.Name = "label3";
+            this.label3.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
+    "ign: middle; ddo-char-set: 0";
+            this.label3.Text = "戶口：";
+            this.label3.Top = 0.969F;
+            this.label3.Width = 0.579F;
             // 
             // reportFooter1
             // 
@@ -387,6 +422,31 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.reportFooter1.KeepTogether = true;
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
+            // 
+            // label4
+            // 
+            this.label4.Height = 0.4F;
+            this.label4.HyperLink = null;
+            this.label4.Left = 8.293F;
+            this.label4.Name = "label4";
+            this.label4.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
+    "ign: middle; ddo-char-set: 0";
+            this.label4.Text = "列印日期:";
+            this.label4.Top = 0.973F;
+            this.label4.Width = 0.8700007F;
+            // 
+            // textBox2
+            // 
+            this.textBox2.DataField = "=param: pPrintTime";
+            this.textBox2.Height = 0.3999999F;
+            this.textBox2.Left = 9.163F;
+            this.textBox2.MultiLine = false;
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
+    "gn: middle; ddo-char-set: 0";
+            this.textBox2.Text = " @pPrintTime";
+            this.textBox2.Top = 0.973F;
+            this.textBox2.Width = 1.217F;
             // 
             // AtRptSalaryStatement_UE_MarkerSumDtl
             // 
@@ -425,6 +485,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.label18)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label16)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -438,20 +502,24 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private DataDynamics.ActiveReports.ReportHeader reportHeader1;
         private DataDynamics.ActiveReports.ReportFooter reportFooter1;
         private DataDynamics.ActiveReports.TextBox wCurrCode;
-		private DataDynamics.ActiveReports.Label txtLoanAmount;
-		private DataDynamics.ActiveReports.Label txtAmountNotYetReturn;
-		private DataDynamics.ActiveReports.Label txtInterest;
-		private DataDynamics.ActiveReports.Label txtAgentName;
-		private DataDynamics.ActiveReports.Label txtCurrency;
-		private DataDynamics.ActiveReports.Label txtTitle;
-		private DataDynamics.ActiveReports.Label txtArea;
-		private DataDynamics.ActiveReports.TextBox wAgentCode;
-		private DataDynamics.ActiveReports.TextBox textBox8;
-		private DataDynamics.ActiveReports.SubReport subReport1;
-		private DataDynamics.ActiveReports.TextBox wPenalty;
-		private DataDynamics.ActiveReports.Label label17;
-		private DataDynamics.ActiveReports.Label label18;
-		private DataDynamics.ActiveReports.TextBox textBox1;
-		private DataDynamics.ActiveReports.Label label16;
+        private DataDynamics.ActiveReports.Label txtLoanAmount;
+        private DataDynamics.ActiveReports.Label txtAmountNotYetReturn;
+        private DataDynamics.ActiveReports.Label txtInterest;
+        private DataDynamics.ActiveReports.Label txtAgentName;
+        private DataDynamics.ActiveReports.Label txtCurrency;
+        private DataDynamics.ActiveReports.Label txtTitle;
+        private DataDynamics.ActiveReports.Label txtArea;
+        private DataDynamics.ActiveReports.TextBox wAgentCode;
+        private DataDynamics.ActiveReports.TextBox textBox8;
+        private DataDynamics.ActiveReports.SubReport subReport1;
+        private DataDynamics.ActiveReports.TextBox wPenalty;
+        private DataDynamics.ActiveReports.Label label17;
+        private DataDynamics.ActiveReports.Label label18;
+        private DataDynamics.ActiveReports.TextBox textBox1;
+        private DataDynamics.ActiveReports.Label label16;
+        private DataDynamics.ActiveReports.Label label1;
+        private DataDynamics.ActiveReports.Label label3;
+        private DataDynamics.ActiveReports.Label label4;
+        private DataDynamics.ActiveReports.TextBox textBox2;
     }
 }
