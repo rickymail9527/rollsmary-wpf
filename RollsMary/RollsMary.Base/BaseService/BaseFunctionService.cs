@@ -451,10 +451,10 @@ namespace RollsMary.Base.ViewModel {
                     }
 
                     //OP#32559
-                    List<string> __WynnGroupCompList = new List<string> {
+                    List<string> __WynnJoliList = new List<string> {
                         "1800000001"
                     };
-                    if (__WynnGroupCompList.Contains(printObject.wCageCodeIn)) {
+                    if (__WynnJoliList.Contains(printObject.wCageCodeIn)) {
                         tableName = "Marker_Wynn";
                     }
 
@@ -466,14 +466,28 @@ namespace RollsMary.Base.ViewModel {
                         tableName = "Marker_OCHO";
                     }
 
+                    List<string> __WynnReturnList = new List<string> {
+                        "6100000001"
+                    };
+
+                    //OP#32727
+                    if (_u3.wResult.wTranType.Contains("R") && printObject.wCompLocationGrp == "mac01") {
+                        tableName = "Marker_Return_Mac";
+                    }
+
                     //OP#32632
-                    if (__WynnGroupCompList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
-                        tableName = "Marker_Return_Wynn";
+                    if (__WynnJoliList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_WynnJoli";
                     }
 
                     //OP#32632
                     if (__OchoGroupCompList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
                         tableName = "Marker_Return_OCHO";
+                    }
+
+                    //OP#32727
+                    if (__WynnReturnList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_Wynn";
                     }
 
                     //tableName = printObject.wAmount == 0 ? "Marker_Return" : tableName;
