@@ -13580,26 +13580,6 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentProfileOthers_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
-    [System.SerializableAttribute()]
-    public partial class GetAgentProfileOthers_ByAgentCodeInRt : RollsMary.SMS.SMSService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                this.pAgentCodeInField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
     public partial class GetDocumentByRowIDRt : RollsMary.SMS.SMSService.BaseListRt {
@@ -13699,9 +13679,6 @@ namespace RollsMary.Base.BaseService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pLocationField;
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -13709,16 +13686,6 @@ namespace RollsMary.Base.BaseService {
             }
             set {
                 this.pAgentCodeInField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pLocation {
-            get {
-                return this.pLocationField;
-            }
-            set {
-                this.pLocationField = value;
             }
         }
     }
@@ -21164,180 +21131,6 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentProfileOthers_ByAgentCodeInResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.BaseCon" +
-        "text")]
-    [System.SerializableAttribute()]
-    public partial class GetAgentProfileOthers_ByAgentCodeInResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AllowChipInvoiceField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AllowWithdrawWinField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CallBeforeIOUField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> CreditAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> CreditDayField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NotifyRollingCashField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ReceivePromoSMSField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UseDefaultSetField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AllowChipInvoice {
-            get {
-                return this.AllowChipInvoiceField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AllowChipInvoiceField, value) != true)) {
-                    this.AllowChipInvoiceField = value;
-                    this.RaisePropertyChanged("AllowChipInvoice");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AllowWithdrawWin {
-            get {
-                return this.AllowWithdrawWinField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AllowWithdrawWinField, value) != true)) {
-                    this.AllowWithdrawWinField = value;
-                    this.RaisePropertyChanged("AllowWithdrawWin");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CallBeforeIOU {
-            get {
-                return this.CallBeforeIOUField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CallBeforeIOUField, value) != true)) {
-                    this.CallBeforeIOUField = value;
-                    this.RaisePropertyChanged("CallBeforeIOU");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> CreditAmt {
-            get {
-                return this.CreditAmtField;
-            }
-            set {
-                if ((this.CreditAmtField.Equals(value) != true)) {
-                    this.CreditAmtField = value;
-                    this.RaisePropertyChanged("CreditAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> CreditDay {
-            get {
-                return this.CreditDayField;
-            }
-            set {
-                if ((this.CreditDayField.Equals(value) != true)) {
-                    this.CreditDayField = value;
-                    this.RaisePropertyChanged("CreditDay");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string NotifyRollingCash {
-            get {
-                return this.NotifyRollingCashField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NotifyRollingCashField, value) != true)) {
-                    this.NotifyRollingCashField = value;
-                    this.RaisePropertyChanged("NotifyRollingCash");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ReceivePromoSMS {
-            get {
-                return this.ReceivePromoSMSField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ReceivePromoSMSField, value) != true)) {
-                    this.ReceivePromoSMSField = value;
-                    this.RaisePropertyChanged("ReceivePromoSMS");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UseDefaultSet {
-            get {
-                return this.UseDefaultSetField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UseDefaultSetField, value) != true)) {
-                    this.UseDefaultSetField = value;
-                    this.RaisePropertyChanged("UseDefaultSet");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetApiGoogleTranslateRp))]
@@ -21424,7 +21217,6 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetTransferAllTran_PrintRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentCardRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetExpTranCard_ByRowIDRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
@@ -22742,7 +22534,6 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetTransferAllTran_PrintRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentCardRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetExpTranCard_ByRowIDRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
@@ -23627,29 +23418,6 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
-                    this.wLstField = value;
-                    this.RaisePropertyChanged("wLst");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentProfileOthers_ByAgentCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
-    [System.SerializableAttribute()]
-    public partial class GetAgentProfileOthers_ByAgentCodeInRp : RollsMary.Base.BaseService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -54628,9 +54396,6 @@ namespace RollsMary.Base.BaseService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCallPeriodField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDialCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -54644,9 +54409,6 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIVRPwdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wIsEnableCallPeriodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLang1Field;
@@ -54665,9 +54427,6 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpLvlAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wWeekDayListTitleField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -54784,19 +54543,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCallPeriod {
-            get {
-                return this.wCallPeriodField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCallPeriodField, value) != true)) {
-                    this.wCallPeriodField = value;
-                    this.RaisePropertyChanged("wCallPeriod");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wDialCode {
             get {
                 return this.wDialCodeField;
@@ -54857,19 +54603,6 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wIVRPwdField, value) != true)) {
                     this.wIVRPwdField = value;
                     this.RaisePropertyChanged("wIVRPwd");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wIsEnableCallPeriod {
-            get {
-                return this.wIsEnableCallPeriodField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wIsEnableCallPeriodField, value) != true)) {
-                    this.wIsEnableCallPeriodField = value;
-                    this.RaisePropertyChanged("wIsEnableCallPeriod");
                 }
             }
         }
@@ -54948,19 +54681,6 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wUpLvlAgentCodeInField, value) != true)) {
                     this.wUpLvlAgentCodeInField = value;
                     this.RaisePropertyChanged("wUpLvlAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wWeekDayListTitle {
-            get {
-                return this.wWeekDayListTitleField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wWeekDayListTitleField, value) != true)) {
-                    this.wWeekDayListTitleField = value;
-                    this.RaisePropertyChanged("wWeekDayListTitle");
                 }
             }
         }
@@ -71841,12 +71561,6 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetDocumentByCategoryDocType", ReplyAction="http://tempuri.org/IBaseService/GetDocumentByCategoryDocTypeResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentProfileOthers_ByAgentCodeIn", ReplyAction="http://tempuri.org/IBaseService/GetAgentProfileOthers_ByAgentCodeInResponse")]
-        RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentProfileOthers_ByAgentCodeIn", ReplyAction="http://tempuri.org/IBaseService/GetAgentProfileOthers_ByAgentCodeInResponse")]
-        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp> GetAgentProfileOthers_ByAgentCodeInAsync(RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRt pRt);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckActionAuthority", ReplyAction="http://tempuri.org/IBaseService/GetCheckActionAuthorityResponse")]
         RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt);
         
@@ -72937,14 +72651,6 @@ namespace RollsMary.Base.BaseService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRt pRt) {
             return base.Channel.GetDocumentByCategoryDocTypeAsync(pRt);
-        }
-        
-        public RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            return base.Channel.GetAgentProfileOthers_ByAgentCodeIn(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp> GetAgentProfileOthers_ByAgentCodeInAsync(RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            return base.Channel.GetAgentProfileOthers_ByAgentCodeInAsync(pRt);
         }
         
         public RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt) {

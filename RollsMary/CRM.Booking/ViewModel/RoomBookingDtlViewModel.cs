@@ -446,7 +446,7 @@ namespace CRM.Booking.ViewModel {
                 if (PaymentMethod == "GC" || PaymentMethod == "RC0") {
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                     IsVisPaymentMethod_GC_RC0 = Visibility.Visible;
-                } else if (PaymentMethod == "DC") {
+                } else if (PaymentMethod == "DA" || PaymentMethod == "DC") {
                     IsVisPaymentMethod_DC = Visibility.Visible;
                     IsVisPaymentMethod_GC_RC0 = Visibility.Collapsed;
                 } else {

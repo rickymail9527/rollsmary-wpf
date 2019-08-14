@@ -172,6 +172,19 @@
 
                 </StackPanel>
 
+                <!--OP#30229 20190626 離場存單/取現 電話通知 符合條件時  增加紅色文字提示-->
+                <StackPanel
+                    Grid.Row="4"
+                    Grid.Column="3"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Foreground="Red"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.txtCashICRNotify}"
+                        Visibility="{Binding IsChipIOrCashNotify,Converter={StaticResource BoolToVisibilityConverter}}"
+                     />
+                </StackPanel>
+
 
 
             </Grid>

@@ -27,8 +27,11 @@
     [wBookingStatus]   VARCHAR (3)    CONSTRAINT [DF_eBookingHotel_wBookingStatus] DEFAULT ('P') NOT NULL,
     [wCounterRid]      BIGINT         CONSTRAINT [DF_eBookingHotel_wCounterRid_1] DEFAULT ((-1)) NOT NULL,
     [wStatus]          CHAR (1)       CONSTRAINT [DF_eBookingHotel_wStatus] DEFAULT ('A') NOT NULL,
+    [wSource]          VARCHAR (30)   DEFAULT ('CRM') NOT NULL,
     CONSTRAINT [PK_eBookingHotel] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

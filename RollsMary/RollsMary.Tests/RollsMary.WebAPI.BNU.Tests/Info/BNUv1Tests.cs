@@ -57,13 +57,26 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                     PushDataResultModel _result = null;
                     List<PushDataResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.NewCardResult(JsonConvert.DeserializeObject<NewCardRt>(_t.wInputJson));
-                        _rtnList = new List<PushDataResultModel>();
-                        if (_result == null) {
-                            _result = new PushDataResultModel();
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _result = __info.NewCardResult(JsonConvert.DeserializeObject<NewCardRt>(_t.wInputJson));
+
+                                if (_result != null) {
+                                    _t.wRtnErrCode = System.Convert.ToInt32(_result.errCode);
+                                    _t.wRtnMsg = _result.errReason;
+                                    _rtnMsg = _result.errReason;
+                                }
+                            }
                         }
-                        _rtnList.Add(_result);
+
+                        if (_result != null) {
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                            _result = new PushDataResultModel();
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(PushDataResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -106,15 +119,25 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                     PushDataResultModel _result = null;
                     List<PushDataResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.ChangeCreditResult(JsonConvert.DeserializeObject<CreditChangeRt>(_t.wInputJson));
+
+                                if (_result != null) {
+                                    _t.wRtnErrCode = System.Convert.ToInt32(_result.errCode);
+                                    _t.wRtnMsg = _result.errReason;
+                                    _rtnMsg = _result.errReason;
+                                }
                             }
-                        _rtnList = new List<PushDataResultModel>();
-                        if (_result == null) {
-                            _result = new PushDataResultModel();
                         }
-                        _rtnList.Add(_result);
+                        if (_result != null) {
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                            _result = new PushDataResultModel();
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(PushDataResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -157,15 +180,26 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                     PushDataResultModel _result = null;
                     List<PushDataResultModel> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.UpdateCardProfile(JsonConvert.DeserializeObject<CardProfileRt>(_t.wInputJson));
+
+                                if (_result != null) {
+                                    _t.wRtnErrCode = System.Convert.ToInt32(_result.errCode);
+                                    _t.wRtnMsg = _result.errReason;
+                                    _rtnMsg = _result.errReason;
+                                }
                             }
-                        _rtnList = new List<PushDataResultModel>();
-                        if (_result == null) {
-                            _result = new PushDataResultModel();
                         }
-                        _rtnList.Add(_result);
+
+                        if (_result != null) {
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                            _result = new PushDataResultModel();
+                            _rtnList = new List<PushDataResultModel>();
+                            _rtnList.Add(_result);
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(PushDataResultModel), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

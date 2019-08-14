@@ -59,6 +59,18 @@ namespace RollsMary.WebAPI.BTM.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.CheckExpense(JsonConvert.DeserializeObject<CheckExpenseRt>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.wCode);
+                            if (_rtnList.Content.wCode != 1) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CheckExpenseRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {

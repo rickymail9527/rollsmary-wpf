@@ -162,7 +162,8 @@ AS
                                 cbc.wBookingStatus ,
                                 eb.wCrtDt ,
                                 eb.wBookingType ,
-                                CAST('N' AS CHAR(1)) AS wIsSelected -- Pseudo Column
+                                CAST('N' AS CHAR(1)) AS wIsSelected, -- Pseudo Column
+                                wAgentCodeIn = eb.wDebitAgentCodeIn
                        FROM     eBooking eb
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] agent ON eb.wDebitAgentCodeIn = agent.wAgentCodeIn
                                 INNER JOIN cteBookingContent cbc ON eb.RowID = cbc.wBookingRid

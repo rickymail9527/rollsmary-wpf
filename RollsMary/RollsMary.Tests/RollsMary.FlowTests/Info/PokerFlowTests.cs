@@ -105,7 +105,7 @@ namespace RollsMary.Data.FlowTests {
                             bool _status = false;
                             long _rid = 0;
                            // TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wParams);
-                            _status = Func.SetKeyAndCompareTran(__sGUIDForTestBatchNo, _t, refKey, 0,  __testLogConnection, ref _rtn, ref _rtnErrorCode, ref _rtnErrMsg);
+                          //  _status = Func.SetKeyAndCompareTran(__sGUIDForTestBatchNo, _t, refKey, 0,  __testLogConnection, ref _rtn, ref _rtnErrorCode, ref _rtnErrMsg);
                             _refTestRID = _t.RowID;
                             if (_status) {
                                 //_refTestRID = _rt.pRowID;
@@ -122,7 +122,7 @@ namespace RollsMary.Data.FlowTests {
                             bool _status = false;
                             _rtnErrCode = 0;
                             _rtnErrMsg = "";
-                            _status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _refTestRID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
+                            //_status = Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _refTestRID, _t, __testLogConnection, ref _rtnErrorCode, ref _rtnErrMsg);
 
                             if (_status) {
                                 _rtnList = new ResponseBaseModel();

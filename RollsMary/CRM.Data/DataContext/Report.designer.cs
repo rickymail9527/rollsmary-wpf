@@ -348,6 +348,13 @@ namespace CRM.Data.DataContext.ReportDataContext
 			return ((ISingleResult<GetRptDeptRequestRoomResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCompanyLstForReport")]
+		public ISingleResult<GetCompanyLstForReportResult> GetCompanyLstForReport()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetCompanyLstForReportResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptDeptRequestRoomRolling")]
 		public ISingleResult<GetRptDeptRequestRoomRollingResult> GetRptDeptRequestRoomRolling([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -17304,6 +17311,104 @@ namespace CRM.Data.DataContext.ReportDataContext
 		}
 	}
 	
+	public partial class GetCompanyLstForReportResult
+	{
+		
+		private long _RowID;
+		
+		private int _wCompNo;
+		
+		private string _wCName;
+		
+		private string _wEName;
+		
+		private string _wShortName;
+		
+		public GetCompanyLstForReportResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wEName
+		{
+			get
+			{
+				return this._wEName;
+			}
+			set
+			{
+				if ((this._wEName != value))
+				{
+					this._wEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShortName", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string wShortName
+		{
+			get
+			{
+				return this._wShortName;
+			}
+			set
+			{
+				if ((this._wShortName != value))
+				{
+					this._wShortName = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetRptDeptRequestRoomRollingResult
 	{
 		
@@ -17312,6 +17417,10 @@ namespace CRM.Data.DataContext.ReportDataContext
 		private string _wAgentCode_Display;
 		
 		private string _wAgentCodeName;
+		
+		private string _wAgentType;
+		
+		private string _wAgentLevel;
 		
 		private string _wHotelName;
 		
@@ -17375,6 +17484,38 @@ namespace CRM.Data.DataContext.ReportDataContext
 				if ((this._wAgentCodeName != value))
 				{
 					this._wAgentCodeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wAgentType
+		{
+			get
+			{
+				return this._wAgentType;
+			}
+			set
+			{
+				if ((this._wAgentType != value))
+				{
+					this._wAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
 				}
 			}
 		}

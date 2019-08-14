@@ -33,7 +33,7 @@ namespace RollsMary.Marker.ViewModel {
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.CREDITDTL;
-            //ModuleTitle = "Currency Rate";
+            //ModuleTitle = "Currency Rate";IsNotCentralCredit
             SetDtlTitleName(Lang.typeCREDITDTL_Core);
             base.Set_ViewModel();
         }

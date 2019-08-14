@@ -48,7 +48,7 @@ AS
             wDateFrom DATETIME2, 
             wDateTo DATETIME2, 
             wContactStatus VARCHAR(20), 
-            wRemark NVARCHAR(500), 
+            wRemark NVARCHAR(4000), 
             wStatus CHAR(1), 
             wCrtDt DATETIME2, 
             wCrtBy BIGINT, 

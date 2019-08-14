@@ -211,7 +211,15 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         pShowTourDesc = Lang.txtAbroad;
                         break;
                 }
-                _tempWS.Cells["J3"].Value = pShowTourDesc;
+
+                //2019-07-19 SCM時不顯示類別
+                if (__IsTelB) {
+                    _tempWS.Cells["K5"].Value = "";
+                    _tempWS.Cells["J3"].Value = "";
+                } else {
+                    _tempWS.Cells["J3"].Value = pShowTourDesc;
+                }
+
 
                 int _tempStartRowNum = 10;
                 string _RowNumStr = (_tempStartRowNum - 1).ToString();

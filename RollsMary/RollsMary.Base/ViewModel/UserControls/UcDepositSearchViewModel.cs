@@ -40,9 +40,23 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public List<Option> DepSearchResult {
             get {
                 if (RptFunctionCd == "CHIPSTORE2RPT") {
-                    return LoginInfo.wIsDICJ ? DepositSearchTypeLst.OptionsDIJC : DepositSearchTypeLst.OptionsCHIPSTORE2RPT;
+                    if (LoginInfo.wIsDICJ) {
+                        return DepositSearchTypeLst.OptionsDIJC;
+                    } else if (SysInfo.IsTelB) {
+                        return DepositSearchTypeLst.OptionsTelB;
+                    } else {
+                        return DepositSearchTypeLst.OptionsCHIPSTORE2RPT;
+                    }
+
                 } else {
-                    return LoginInfo.wIsDICJ ? DepositSearchTypeLst.OptionsDIJC : DepositSearchTypeLst.Options;
+
+                    if (LoginInfo.wIsDICJ) {
+                        return DepositSearchTypeLst.OptionsDIJC;
+                    } else if (SysInfo.IsTelB) {
+                        return DepositSearchTypeLst.OptionsTelB;
+                    } else {
+                        return DepositSearchTypeLst.Options;
+                    }
                 }
             }
         }

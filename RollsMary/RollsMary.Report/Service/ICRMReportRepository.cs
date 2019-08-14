@@ -12,5 +12,6 @@ namespace RollsMary.Report.Service {
         GetServiceCounter_ReportRp GetServiceCounter(GetServiceCounterRt pRt);
         GetEventLstRp GetEventLst(GetEventLstRt pRt);
         GetHotel_ReportRp GetHotel(GetHotel_ReportRt pRt);
+        GetCompanyLstRp GetCompanyLst(GetCompanyLstRt pRt);
     }
 }

@@ -200,7 +200,7 @@ namespace RollsMary.Data.Infos.Base {
             List<GetIVRAuthPersonResult> _rtnList = null;
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetIVRAuthPerson(pRt.pAgentCodeIn, pRt.pLocation).ToList();
+                    _rtnList = _dc.GetIVRAuthPerson(pRt.pAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3319,27 +3319,10 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public List<DataContext.SUNERP.BaseContext.GetAgentProfileOthers_ByAgentCodeInResult> GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt, ref string pMsg) {
-
-            List<DataContext.SUNERP.BaseContext.GetAgentProfileOthers_ByAgentCodeInResult> _rtnList = null;
-            try {
-                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
-                    _rtnList = _dc.GetAgentProfileOthers_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                    pMsg = "OK";
-                }
-
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileOthers_ByAgentCodeIn", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         public void SetPokerTranCentreResponse(SetPokerTranCentreResponseRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
-                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pUUID, pRt.pRecType, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
+                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pAgentCodeIn, pRt.pUUID, pRt.pRecType, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
 
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                         pMsg = "OK";
@@ -3351,6 +3334,27 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+        public void SetProcessAgentProfileHoldChipTranStatus(SetProcessAgentProfileHoldChipTranStatusRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    string _pBaseJson = JsonConvert.SerializeObject(new BaseJsonModel { TestMode = "0", NonceToken = "", LastUpdDT = null });
+                    string _pJson = JsonConvert.SerializeObject(pRt);
+
+                    _dc.SetProcessAgentProfileHoldChipTranStatus(_pBaseJson, _pJson, pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg);
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerTranCentreResponse", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 
 }

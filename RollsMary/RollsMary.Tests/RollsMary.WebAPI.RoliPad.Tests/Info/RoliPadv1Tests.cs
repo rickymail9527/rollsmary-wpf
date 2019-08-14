@@ -61,6 +61,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.CheckActionCode(JsonConvert.DeserializeObject<CheckAuthCodeRt>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -111,10 +126,22 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.CheckAgentCodeOldExist(JsonConvert.DeserializeObject<CheckAgentExistCodeRt>(_t.wInputJson));
                         _rtnList = new List<WsMsg>();
-                        if (_result == null) {
-                            _result = new WsMsg();
+                        if (_result != null) {
+                            if (_result.wSuccess == true) {
+                                _result = new WsMsg();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.wMsg != null) {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(WsMsg), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -160,10 +187,22 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.CheckAgentNoExist(JsonConvert.DeserializeObject<CheckAgentExistCodeRt>(_t.wInputJson));
                         _rtnList = new List<WsMsg>();
-                        if (_result == null) {
-                            _result = new WsMsg();
+                        if (_result != null) {
+                            if (_result.wSuccess == true) {
+                                _result = new WsMsg();
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                                _rtnList.Add(_result);
+                            } else if (_result.wMsg != null) {
+                                _t.wRtnMsg = _result.wMsg;
+                                _rtnMsg = _result.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong parameter.";
+                                _rtnMsg = "Wrong parameter.";
+                                _rtnList = null;
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(WsMsg), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -208,6 +247,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.CheckAuthCode(JsonConvert.DeserializeObject<CheckAuthCodeRt>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -250,6 +304,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAddressItemList(JsonConvert.DeserializeObject<GetCountryItemListRt>(_t.wInputJson));
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -294,6 +363,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetCompList();
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCompListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -336,6 +420,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetCountryItemList(JsonConvert.DeserializeObject<GetCountryItemListRt>(_t.wInputJson));
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -380,6 +479,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetCountryList();
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -422,6 +536,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetLookupLangs(JsonConvert.DeserializeObject<GetLookupRt>(_t.wInputJson));
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookupListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -466,6 +595,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetLookups(JsonConvert.DeserializeObject<GetLookupRt>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookupListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -508,6 +652,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.RoliPadLogin(JsonConvert.DeserializeObject<GetLoginRt>(_t.wInputJson));
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -552,6 +711,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SearchAgentByCode(JsonConvert.DeserializeObject<GetAgentByCodeRt>(_t.wInputJson));
 
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -594,6 +768,21 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.SearchAgentDtlByCode(JsonConvert.DeserializeObject<GetAgentByCodeRt>(_t.wInputJson));
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wSuccess == true) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMsg != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMsg;
+                                _rtnMsg = _rtnList.Content.wMsg;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentDtlRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

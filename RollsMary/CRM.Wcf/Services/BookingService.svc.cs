@@ -1644,8 +1644,15 @@ namespace CRM.Wcf.Services {
             var _rp = new GetDeptResponseRoomLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetDeptResponseRoomLst(pRt, ref _msg), ref _msg);
+            var _lst = this.Invoke(_info => _info.GetDeptResponseRoomLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
+
+            if (_lst?.FirstOrDefault()?.wValue != null) {
+                var _serializer = new XmlSerializer(typeof(GetDeptResponseRoomLstRp));
+                var _result = ((GetDeptResponseRoomLstRp)_serializer.Deserialize(new StringReader(string.Format($"<{nameof(GetDeptResponseRoomLstRp)}>{{0}}</{nameof(GetDeptResponseRoomLstRp)}>", _lst[0].wValue.ToString()))));
+
+                _rp.wLst = _result.wLst;
+            }
 
             return _rp;
         }
@@ -1816,6 +1823,40 @@ namespace CRM.Wcf.Services {
             var _lst = this.Invoke(_info => _info.GetDeptRoomActionLogByDeptRespRoomRid(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
             _rp.wLst = _lst;
+
+            return _rp;
+        }
+
+        public GetDeptRoomOptionsRp GetDeptRoomOptions(GetDeptRoomOptionsRt pRt) {
+            var _rp = new GetDeptRoomOptionsRp();
+            var _msg = string.Empty;
+
+            var _result = this.Invoke(_info => _info.GetDeptRoomOptions(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.Options = _result;
+
+            return _rp;
+        }
+
+        public GetBookingHotelOfSunTripRp GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt) {
+            var _rp = new GetBookingHotelOfSunTripRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetBookingHotelOfSunTrip(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
+
+            return _rp;
+        }
+
+        public SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt) {
+            var _rp = new SetDeptRequsetRoomTestModeRp();
+            var _msg = string.Empty;
+            int? _errCode = 0;
+
+            _rp.wLst = this.Invoke(_info => _info.SetDeptRequsetRoomTestMode(pRt, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }

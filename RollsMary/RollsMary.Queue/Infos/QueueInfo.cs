@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
@@ -10,6 +11,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
@@ -1064,7 +1066,7 @@ namespace RollsMary.Queue.Infos {
                         string _SCMv3WebSite = "https://scm888.com";
                         string _SCDNv3WebSite = "https://scdn888.com";
                         string _SCPPv3WebSite = "https://scpp888.com";
-
+                        
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _upLvCustWrittenLang = "";
                         bool _isUpLvCust = false;
@@ -1080,7 +1082,8 @@ namespace RollsMary.Queue.Infos {
 														   SMSTemplateType.SMS_IOURTN_FOREIGN, SMSTemplateType.SMS_IOURTN_OPERATE,
                                                            SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY,
                                                            SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
-                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT
+                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
+                                                           SMSTemplateType.SMS_AGENTPROFILECREDITSET
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN,
                                                           SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
@@ -2065,12 +2068,27 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW:
                                 #region SMS_SCMV3_TELB_AGENT_WEBPW
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-                                AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
+                                SCMv3_GetSMSTelbAgentWebPwResult _SCMv3_GetSMSTelbAgentWebPwResult = _dc.SCMv3_GetSMSTelbAgentWebPw(pRt.pAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "vwAgent";
                                 _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_WEBPW;
+                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                                _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+                                _SCMv3_GetSMSTelbAgentWebPwResult.wAgentLoginPW = _symCrpt.Decrypt(_SCMv3_GetSMSTelbAgentWebPwResult.wWebPassword ?? "");
+                                _smsDataObj = _SCMv3_GetSMSTelbAgentWebPwResult;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW:
+                                #region SMS_SCMV3_TELB_AGENT_RESET_WEBPW
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "vwAgent";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
                                 _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                                 _symCrpt.Salt = Lang.wSaltAgentWebPassword;
                                 _agentModel.wAgentLoginPW = _symCrpt.Decrypt(_agentModel.wWebPassword ?? "");
@@ -2086,17 +2104,35 @@ namespace RollsMary.Queue.Infos {
                                 } else if (pRt.pTranType == "DEPTRESPROOM_CL3SMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CL3;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL3;
-                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _agent.wAgentLevel = 0;
                                     if (!string.IsNullOrEmpty(pRt.pExtNo))
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
-
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = _lang,
+                                            wTelNo = pRt.pExtNo,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
                                 } else if (pRt.pTranType == "DEPTRESPROOM_CSAHCSMS") {
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
                                     _smsTemplateType = SMSTemplateType.SMS_CRM_DEPTRESPROOM_CSAHC;
-                                    _smsRecipientType = RecipientType.AGENT;
-
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _agent.wAgentLevel = 0;
                                     if (!string.IsNullOrEmpty(pRt.pExtNo))
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = _lang,
+                                            wTelNo = pRt.pExtNo,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
                                 }
                                 _lang = "zh-TW";
                                 _smsType = SMSTemplateType.SMS_CRM_DEPTRESPROOM;
@@ -2608,7 +2644,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY:
                                 #region SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY
-                                SCMv3_GetSMSMoreThanEightMillionDailyResult _SCMv3MoreThanEightMillionDaily = _dc.SCMv3_GetSMSMoreThanEightMillionDaily(pRt.pDate).FirstOrDefault();
+                                SCMv3_GetSMSMoreThanEightMillionDailyResult _SCMv3MoreThanEightMillionDaily = _dc.SCMv3_GetSMSMoreThanEightMillionDaily(pRt.pDate, pRt.pTranType).FirstOrDefault();
 
                                 _smsEbolaTemplateType = TemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
                                 _smsTemplateType = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
@@ -2617,6 +2653,19 @@ namespace RollsMary.Queue.Infos {
 
                                 _smsEbolaKey = "scmv3";
                                 _smsDataObj = _SCMv3MoreThanEightMillionDaily;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_AGENTPROFILECREDITSET:
+                                #region SMS_AGENTPROFILECONDITIONSET_CREDIT
+                                GetSMSAgentProfileCreditSetResult _agentProfileConditionSetCredit = _dc.GetSMSAgentProfileCreditSet(pRt.pRowID, pRt.pStatus).FirstOrDefault();
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentProfileConditionSetCredit.wShareAgentCodeIn, "", "Y").ToList();//發給股東的MD和VIP主跟進人
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTPROFILECREDITSET;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTPROFILECREDITSET;
+                                _smsType = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString();
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "AgentProfile";
+                                _smsDataObj = _agentProfileConditionSetCredit;
                                 break;
                                 #endregion
 
@@ -2664,6 +2713,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY:
                             case SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE:
                             case SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY:
+                            case SMSTemplateType.SMS_AGENTPROFILECREDITSET:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -2811,7 +2861,7 @@ namespace RollsMary.Queue.Infos {
                                 pRt.pSMSType != SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW && _smsTemplateType != SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2 &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY) {
+                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY && pRt.pSMSType != SMSTemplateType.SMS_AGENTPROFILECREDITSET) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_SCMV3_TELB_NEWCUSTOMER)) {
 
@@ -4387,6 +4437,32 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
+        public void SetSCMv3TelbAgentResetWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                string pMsg = string.Empty;
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.bActionType = 'I';
+                pRt.bMainCompNo = 33;
+                pRt.pAgentCodeIn = pAgentCodeIn;
+                pRt.pCompNo = 33;
+                pRt.pCageCodeIn = "3300000001";
+                pRt.pLineGrp = "";
+                pRt.pUpdBy = 1000000000;
+                pRt.pSMSType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_RESET_WEBPW;
+
+                try {
+                    SetTransferSMS(pRt, ref pMsg);
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex); ;
+                    throw new Exception(_ex.Message);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void SetSCMv3TelbExitSMS(long pAdmissionID) {
             try {
                 string pMsg = string.Empty;
@@ -4659,14 +4735,37 @@ namespace RollsMary.Queue.Infos {
         }
 
 
-        public void SetSCMv3MoreThanEightMillionDailySMS(DateTime pDate) {
+        public void SetSCMv3MoreThanEightMillionDailySMS(DateTime pDate, string pTranType) {
             try {
                 string pMsg = string.Empty;
 
                 // Send SMS	
                 SetTransferSMSRt pRt = new SetTransferSMSRt();
                 pRt.pDate = pDate;
+                pRt.pTranType = pTranType;
                 pRt.pSMSType = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
+                pRt.bMainCompNo = 95;
+                try {
+                    SetTransferSMS(pRt, ref pMsg);
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex);
+                    throw new Exception(_ex.Message);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileCreditSetSMS(long pRowID, string pCreditStatus) {
+            try {
+                string pMsg = string.Empty;
+
+                // Send SMS	
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pRowID = pRowID;
+                pRt.pStatus = pCreditStatus;
+                pRt.pSMSType = SMSTemplateType.SMS_AGENTPROFILECREDITSET;
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
@@ -6198,6 +6297,171 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return pMsg;
+        }
+
+
+
+
+        public List<SetProcessPokerShiftResult> SetProcessPokerShiftInfo(DateTime pDate, int pCompNo, string CageCodeIn, ref int? pErrCode, ref string pMsg) {
+            List<SetProcessPokerShiftResult> _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.SetProcessPokerShift(pDate, CageCodeIn, pCompNo, 0, "", ref pErrCode, ref pMsg).ToList();
+
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessPokerShift", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
+
+        public void SetProcessSyncPokerGame(GetPokerTran_ByRowIDResult result) {
+            PokerSyncEventIDModel _rtn = new PokerSyncEventIDModel();
+
+            int? pErrCode = 0;
+            string pErrMsg = "";
+
+            string _errorMsg = string.Empty;
+            string __res = string.Empty;
+            try {
+
+                ApiPokerMapping __mapping = new ApiPokerMapping();
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string _AdminSiteAPIEndPoint = _dc.GetSysTable_ByItemCode("POKERADMINSITE_API_URL").Select(s => s.wValue).FirstOrDefault();
+                    if (!string.IsNullOrEmpty(_AdminSiteAPIEndPoint)) {
+                        PokerSyncEventIDRt _rt = new PokerSyncEventIDRt();
+                        _rt.PokerTranRID = result.PokerTranRID.ToString();
+                        _rt.PokaiAppRID = result.PokaiAppRID == result.PokerTranRID.ToString() ? "" : result.PokaiAppRID;
+                        _rt.CompetitionRID = result.CompetitionRID;
+                        _rt.timezone = 8;
+                        _rt.CurrCode = result.CurrCode;
+                        _rt.PokerDate = result.PokerDate;
+                        //  _rt.PokerDate = DateTime.ParseExact(result.PokerDate.ToString(), "yyyy-MM-dd'T'HH:mm:ss.FFF'Z'", CultureInfo.InvariantCulture);
+                        _rt.MinPlayer = result.MinPlayer;
+                        _rt.MaxPlayer = result.MaxPlayer;
+                        _rt.StartDT = result.StartDT.ToString("HH:mm:ss");
+                        _rt.CageCodeIn = result.CageCodeIn;
+                        _rt.TableRID = result.TableRID;
+                        _rt.Location = result.Location;
+                        _rt.state = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", result.RecStage, "PokerTran"));
+                        _rt.Posted = "O";
+                        _rt.finished = Convert.ToString(__mapping.ReturnToPokerOption("RecStage2", result.RecStage, "PokerTran"));
+
+                        var setting = new JsonSerializerSettings();
+                        setting.DateTimeZoneHandling = DateTimeZoneHandling.Utc;
+
+                        string json = JsonConvert.SerializeObject(_rt, setting);
+                        // CreateFormattedPostRequest(ApiUtil.GetPostDataDictionary(JsonConvert.SerializeObject(_rt), "i"));
+
+                        _AdminSiteAPIEndPoint = _AdminSiteAPIEndPoint + "/api/event/sync";
+                        //   _AdminSiteAPIEndPoint = "http://pkserv.qwe123.ga/api/event/sync";
+
+
+                        try {
+                            ApiProcess apiProcess = new ApiProcess();
+                            __res = apiProcess.PostDataToRESTSimple(_AdminSiteAPIEndPoint, json);
+                            _rtn = JsonConvert.DeserializeObject<PokerSyncEventIDModel>(__res);
+                            //rrorMsg = _AdminSiteAPIEndPoint;
+
+                        } catch (Exception _apiEx) {
+
+                            _errorMsg = "Call Api Sync Poker Game Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                        }
+                        if (!string.IsNullOrEmpty(_errorMsg)) {
+                            throw new Exception(_errorMsg);
+                        }
+
+
+
+
+                        //  _rtn =
+
+                        //apiProcess.PostDataToRESTSimple(, json + (string.IsNullOrEmpty(json) ? "" : "&fromRollexSVC=1&" + "actionDatetime=" + DateTime.Now.ToString(ConstantString.STR_DATETIME)));
+
+
+                        //    ApiProcess.PostDataToRESTSimple(_AdminSiteAPIEndPoint, json, false, "", null, QueueType.SUN_POKER);
+
+                        /*   try {
+
+                               _rtn = Utils.CallApi<PokerSyncEventIDModel>(_AdminSiteAPIEndPoint, "/api/event/sync", _rt, 5000, Utils.CallApiMethod.POST);
+
+
+                           } catch (Exception _apiEx) {
+                               _errorMsg = "Call Api Sync Poker Game Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                           }
+                           if (!string.IsNullOrEmpty(_errorMsg)) {
+                               throw new Exception(_errorMsg);
+                           }
+                           */
+                    }
+                }
+
+
+                using (SUNERPDataContext _sunerpdc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    //result.PokaiAppRID = _rtn.PokaiAppRID;
+
+                    XElement pPokerXML = null;
+                    List<Data.RequestModels.Poker.setPokerTranItem> Item = new List<Data.RequestModels.Poker.setPokerTranItem>();
+                    Item.Add(new Data.RequestModels.Poker.setPokerTranItem {
+                        RowID = result.PokerTranRID,
+                        PokaiAppRID = (string.IsNullOrEmpty(_rtn.PokaiAppRID)) ? result.PokaiAppRID : _rtn.PokaiAppRID,
+                        RefNo = result.RefNo,
+                        GameType = result.GameType,
+                        CompetitionRID = result.CompetitionRID,
+                        CageCodeIn = result.CageCodeIn,
+                        TableRID = result.TableRID,
+                        CurrCode = result.CurrCode,
+                        PokerDate = result.PokerDate,
+                        StartDT = result.StartDT,
+                        EndDT = result.EndDT,
+                        BigBlind = result.BigBlind,
+                        SmallBlind = result.SmallBlind,
+                        MinCapital = result.MinCapital,
+                        CompNo = result.CompNo,
+                        EntryFee = result.EntryFee,
+                        RecStatus = result.RecStage == "FINISHED" ? 'T' : 'A',
+                        RecStage = result.RecStage,
+                        MinPlayer = result.MinPlayer,
+                        MaxPlayer = result.MaxPlayer,
+                        PrivacyJoin = result.PrivacyJoin,
+                        PrivacyView = result.PrivacyView,
+                        CrtTimestamp = result.CrtTimestamp,
+                        UpdDT = result.UpdDT,
+                        UpdBy = 1000000000,
+                        Remark = result.Remark,
+                        RecordState = 'U'
+                    });
+
+                    string _pPokerXMLStr = Transform.ToXML<Data.RequestModels.Poker.setPokerTranItem>(Item).InnerXml;
+                    pPokerXML = XElement.Parse(_pPokerXMLStr);
+
+                    _sunerpdc.SetPokerTran(pPokerXML, result.CompNo, 0, "", ref pErrCode, ref pErrMsg);
+
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetProcessSyncPokerGame", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
+        public GetPokerTran_ByRowIDResult GetPokerTran_ByRowIDInfo(long RowID) {
+            GetPokerTran_ByRowIDResult _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.GetPokerTran_ByRowID("", RowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerTran_ByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
 
         public GetFundInBPlayInfoResult GetFundInBPlayInfo(long? pReferRID) {

@@ -51,7 +51,8 @@ AS
 				wStatus CHAR(1),
 				wCurrCode VARCHAR(6),
 				wUpdDt DATETIME2(7),
-				wUpdBy BIGINT
+				wUpdBy BIGINT,
+                wCalculateCostWay VARCHAR(5)
 			);
 
 		 --better don't put everything within try, for example    
@@ -131,7 +132,8 @@ AS
 								[wCrtBy],
 								[wCrtDt],
 								[wUpdBy],						    
-								[wUpdDt]
+								[wUpdDt],
+                                wCalculateCostWay
 							)
                             SELECT
 	            	                s.RowID,
@@ -151,7 +153,8 @@ AS
 									s.wUpdBy ,
 									dbo.fnUTC8Now(),
 									s.wUpdBy ,
-									dbo.fnUTC8Now()
+									dbo.fnUTC8Now(),
+                                    wCalculateCostWay
                             FROM    #sDataSet_SetUpdateFerryHelicopterTicketsCost s;
                 END;
 			ELSE IF @pActionType = 'U'
@@ -171,7 +174,8 @@ AS
 						UFAH.wCurrCode = tmp.wCurrCode,
 						UFAH.wStatus = tmp.wStatus,
 						UFAH.wUpdBy = tmp.wUpdBy,
-                        UFAH.wUpdDt = dbo.fnUTC8Now()
+                        UFAH.wUpdDt = dbo.fnUTC8Now(),
+                        UFAH.wCalculateCostWay = tmp.wCalculateCostWay
                 FROM    dbo.eUpdateFerryAndHeliCost AS UFAH
                         INNER JOIN #sDataSet_SetUpdateFerryHelicopterTicketsCost tmp ON UFAH.RowID = tmp.RowID;
 			END
@@ -196,21 +200,22 @@ AS
 					,@FerryClass VARCHAR(5)
 					,@VehicleType VARCHAR(30)
 					,@Cost NUMERIC(18,4)
-					,@status CHAR(1);
+					,@status CHAR(1)
+                    ,@CalculateCostWay VARCHAR(10);
 	
 			-- cost will update to all status record --ligy 2017-08-26
 			DECLARE cur_update_ferry CURSOR
 			STATIC FOR 
-				SELECT wTax,wRate,wPrice,wTicketType,wStartDate,wEndDate,wRouteID,wClassCd,wVehicleType,wSellingAmt,wStatus FROM #sDataSet_SetUpdateFerryHelicopterTicketsCost
+				SELECT wTax,wRate,wPrice,wTicketType,wStartDate,wEndDate,wRouteID,wClassCd,wVehicleType,wSellingAmt,wStatus,wCalculateCostWay FROM #sDataSet_SetUpdateFerryHelicopterTicketsCost
 				OPEN cur_update_ferry
 				IF @@CURSOR_ROWS > 0
 				BEGIN 
-					FETCH NEXT FROM cur_update_ferry INTO  @tax,@rate,@Price,@TicType,@startDate,@endDate,@routeId,@FerryClass,@VehicleType,@Cost,@status
+					FETCH NEXT FROM cur_update_ferry INTO  @tax,@rate,@Price,@TicType,@startDate,@endDate,@routeId,@FerryClass,@VehicleType,@Cost,@status,@CalculateCostWay
 					WHILE @@FETCH_STATUS = 0
 					BEGIN
 						IF @VehicleType = 'FERRY' AND @status <> 'T'
 						BEGIN
-							IF @TicType='ST'
+							IF @CalculateCostWay='FT'
 							BEGIN 
 								IF @pActionType = 'D'
 								BEGIN
@@ -239,7 +244,7 @@ AS
 									AND (((wUnitAmt + @tax) * @rate) = 0);															
 								END
 							END
-							ELSE IF  @TicType='SC' OR  @TicType='L'
+							ELSE IF  @CalculateCostWay='ME' 
 							BEGIN
 								IF @pActionType = 'D'
 								BEGIN
@@ -254,19 +259,19 @@ AS
 									WHERE wClassCd = @FerryClass and (CAST(wDepartDt AS DATE) BETWEEN @startDate AND @endDate ) AND wTicketType = @TicType -- And wBookingStatus = 'P'
 								END
 							END
-							ELSE IF  @TicType='CO'
+							ELSE IF  @CalculateCostWay='DP'
 							BEGIN
 								IF @pActionType = 'D'
 								BEGIN
 									UPDATE dbo.eBookingFerry 
 									SET wCost = 0 
-									WHERE (CAST(wDepartDt AS DATE) BETWEEN @startDate AND @endDate ) AND wTicketType = @TicType  AND wUnitAmt=@Price -- And wBookingStatus = 'P'
+									WHERE (CAST(wDepartDt AS DATE) BETWEEN @startDate AND @endDate ) AND wTicketType = @TicType  AND wUnitAmt=@Price AND wRouteRid = @routeId -- And wBookingStatus = 'P'
 								END
 								ELSE
 								BEGIN
 									UPDATE dbo.eBookingFerry 
 									SET wCost = @Cost
-									WHERE (CAST(wDepartDt AS DATE) BETWEEN @startDate AND @endDate ) AND wTicketType = @TicType AND wUnitAmt=@Price --  And wBookingStatus = 'P'
+									WHERE (CAST(wDepartDt AS DATE) BETWEEN @startDate AND @endDate ) AND wTicketType = @TicType AND wUnitAmt=@Price AND wRouteRid = @routeId --  And wBookingStatus = 'P'
 								END
 							END
 						END
@@ -277,7 +282,7 @@ AS
 							ELSE
 								UPDATE dbo.eBookingHeli SET wCost = (@Cost * wQuantity) WHERE wRouteRid = @routeId AND (CAST(wDepartDt AS DATE) BETWEEN @startDate AND @endDate) -- AND wBookingStatus = 'P'
 						END
-					FETCH NEXT FROM cur_update_ferry INTO @tax,@rate,@Price,@TicType,@startDate,@endDate,@routeId,@FerryClass,@VehicleType,@Cost,@status
+					FETCH NEXT FROM cur_update_ferry INTO @tax,@rate,@Price,@TicType,@startDate,@endDate,@routeId,@FerryClass,@VehicleType,@Cost,@status,@CalculateCostWay
 				END
 			END
 			CLOSE cur_update_ferry

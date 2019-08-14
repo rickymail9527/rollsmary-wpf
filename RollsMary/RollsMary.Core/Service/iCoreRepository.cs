@@ -140,5 +140,9 @@ namespace RollsMary.Core.Service {
         GetPokerCompanyLstRp GetPokerCompanyLst();
 
         Task<GetPokerTranCentreCountRp> GetPokerTranCentreCountAsync(GetPokerTranCentreCountRt pRt);
+
+        Task<GetRemittanceTranExchangeCountRp> GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt);
+
+        Task<GetHoldChipTranCountRp> GetHoldChipTranCount(GetHoldChipTranCountRt pRt);
     }
 }

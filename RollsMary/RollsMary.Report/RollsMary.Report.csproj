@@ -130,6 +130,10 @@
     <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranStatusLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranSubCategoryLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\LogGroupTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateGameSiteOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PokerChipCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PokerCurrCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelebCurrCodeLst.cs" />
@@ -320,6 +324,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCompanyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCRMReportLstRp.datasource">

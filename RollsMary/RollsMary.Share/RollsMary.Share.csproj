@@ -120,11 +120,15 @@
     <Compile Include="CRM\Controls\Filter.xaml.cs">
       <DependentUpon>Filter.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CRM\Controls\MultiComboBox.xaml.cs">
+      <DependentUpon>MultiComboBox.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CRM\Controls\PageNavigator.xaml.cs">
       <DependentUpon>PageNavigator.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\ComparisonExtension.cs" />
+    <Compile Include="CRM\Converter\EndsWithExtension.cs" />
     <Compile Include="CRM\Converter\InListExtension.cs" />
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\DigitalValidatorExtension.cs" />
@@ -134,6 +138,7 @@
     <Compile Include="CRM\Converter\MultiBooleanToVisibilityExtension.cs" />
     <Compile Include="CRM\Converter\NotInListExtension.cs" />
     <Compile Include="CRM\Converter\OptionSuggestionProviderExtension.cs" />
+    <Compile Include="CRM\Converter\StartsWithExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
     <Compile Include="CRM\Converter\ValueSelectorExtension.cs" />
     <Compile Include="CRM\Converter\ValueToVisibilityExtension.cs" />
@@ -163,16 +168,28 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
+    <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
+    <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerLeaveActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCompOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerInsuranceStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerOutsRateOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPlayerEndGameTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyJoinOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAmtTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerPrivacyViewOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerRecTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranCentreStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerRollTypeCodeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTranTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentRollOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerType.cs" />
     <Compile Include="Global\Constants\SMSTemplateType.cs" />
     <Compile Include="Global\Constants\Enum.cs" />
@@ -200,6 +217,7 @@
     <Compile Include="Global\OptionLst\Pit\RequestCashFlowLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestStatusLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerSeatNumberList.cs" />
     <Compile Include="Global\OptionLst\RecStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\AgentStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerGameStageOptLst.cs" />
@@ -208,10 +226,12 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
+    <Compile Include="Global\OptionLst\SeatNumberList.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
@@ -924,6 +944,7 @@
     <Compile Include="Models\mPokerCompanyModel.cs" />
     <Compile Include="Models\mRollComboModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
+    <Compile Include="Models\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\RegionModel.cs" />
     <Compile Include="Models\GetAgentTypeIdentityRtModel.cs" />
     <Compile Include="Models\GetCustWinLossTableStaffModel.cs" />
@@ -967,6 +988,7 @@
     <Compile Include="Models\NationModel.cs" />
     <Compile Include="Models\RollingCardCodeModel.cs" />
     <Compile Include="Models\RollingCentreCheckOutModel.cs" />
+    <Compile Include="Models\RollingCentrePokerModel.cs" />
     <Compile Include="Models\RollingCentreRtnCurr_TransferModel.cs" />
     <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />
     <Compile Include="Models\RollingCentreChipIDtlModel.cs" />
@@ -1041,6 +1063,7 @@
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />
     <Compile Include="Models\SMS\SMSOperateShareTelModel.cs" />
     <Compile Include="Models\SMS\SMSRecoveryModel.cs" />
+    <Compile Include="Models\SMS\PokerSMSResultModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetAgentDailyModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSSCMv3EasyBetSunPeopleDailyModel.cs" />
@@ -1068,6 +1091,9 @@
     <Compile Include="Models\SUNAPP\SUNAppResultModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeHeaderModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
+    <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />
@@ -1135,6 +1161,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Lang.resx</DependentUpon>
     </Compile>
+    <Compile Include="Resources\Lang.zh-SG.Designer.cs">
+      <DependentUpon>Lang.zh-SG.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Resources\MsgLang.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -1145,6 +1176,11 @@
     <EmbeddedResource Include="Resources\DbLang.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>DbLang.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Lang.zh-SG.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Lang.zh-SG.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\Lang.en-GB.resx">
@@ -1697,6 +1733,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="CRM\Controls\MultiComboBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="CRM\Controls\PageNavigator.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1747,6 +1787,19 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\lock_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Wynn.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_WynnJoli.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_OCHO.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_OCHO.png" />
+    <Resource Include="Resources\Images\IOU_Return_WynnJoli.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

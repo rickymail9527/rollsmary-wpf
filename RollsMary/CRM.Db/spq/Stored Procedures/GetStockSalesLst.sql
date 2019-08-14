@@ -4,7 +4,10 @@ CREATE PROCEDURE [spq].[GetStockSalesLst]
     @pRefNo VARCHAR(50) ,
     @pSalesFromDt DATETIME2 ,
     @pSalesToDt DATETIME2 ,
+    @pPickupFromDt DATETIME2,
+    @pPickupToDt DATETIME2,
     @pSalesStatus VARCHAR(30) ,
+    @pRecipientAgentCodeIn VARCHAR(14) ,
     @pAgentCodeIn VARCHAR(14) ,
     @pDepartmentCode VARCHAR(30) ,
     @pWarehouseRidXML XML ,
@@ -24,10 +27,18 @@ AS
         SET @pRefNo = ISNULL(@pRefNo, '');	
         SET @pSalesStatus = ISNULL(@pSalesStatus, '');	
         SET @pSalesFromDt = ISNULL(@pSalesFromDt, '1900-01-01');
-        SET @pSalesToDt = ISNULL(@pSalesToDt, '2099-12-31');   	
+        SET @pSalesToDt = ISNULL(@pSalesToDt, '2099-12-31');       	
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
+        SET @pRecipientAgentCodeIn = ISNULL(@pRecipientAgentCodeIn,'');
         SET @pLang = LOWER(ISNULL(@pLang, 'zh-tw'));
         SET @pDepartmentCode = ISNULL(@pDepartmentCode, '');
+
+        IF @pPickupFromDt IS NOT NULL OR @pPickupToDt IS NOT NULL
+        BEGIN
+           SET @pPickupFromDt =ISNULL(@pPickupFromDt,'1900-01-01');
+           SET @pPickupToDt =ISNULL(@pPickupToDt,'2099-12-31')  
+        END
+
 
         DECLARE @vWarehouseRidCount INT;
         DECLARE @vData_WarehouseRid AS TABLE ( SelectionItem BIGINT );
@@ -118,7 +129,9 @@ AS
                                 'N' AS RecordState,
                                 ss_t.wDebitCounterRid,
                                 sa.wAgentCodeIn,
-                                ss_t.wIsBorrowGoods
+                                ss_t.wIsBorrowGoods,
+                                ss_t.wPickupDt,
+                                ss_t.wTotalCost
                        FROM     dbo.eStockSales ss_t
                                 LEFT JOIN cteSalesAgent sa ON sa.wStockSalesRid = ss_t.RowID
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss_t.wDebitAgentCodeIn
@@ -139,6 +152,9 @@ AS
                                 AND ( ss_t.wSalesDt >= @pSalesFromDt
                                       AND ss_t.wSalesDt <= @pSalesToDt
                                     )
+                                AND ( (@pPickupFromDt IS NULL AND @pPickupToDt IS NULL) 
+                                      OR (ss_t.wPickupDt >= @pPickupFromDt AND ss_t.wPickupDt <= @pPickupToDt)
+                                    )
                                 AND ( @pSalesStatus = ''
                                       OR ss_t.wSalesStatus = @pSalesStatus
                                     )
@@ -154,17 +170,24 @@ AS
                                 AND ( @pIsBorrowGoods = ' '
                                       OR ss_t.wIsBorrowGoods = @pIsBorrowGoods
                                     )
+                                AND (@pAgentCodeIn = ''
+                                      OR ss_t.wDebitAgentCodeIn = @pAgentCodeIn
+                                      )
+                                AND (@pRecipientAgentCodeIn = ''
+                                      OR ss_t.wRecipientAgentCodeIn = @pRecipientAgentCodeIn
+                                      )
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)
-                       FROM     cteData
+                       FROM     cteData 
+                       WHERE @pAgentCodeIn = '' OR wAgentCodeIn=@pAgentCodeIn
                      )
             SELECT  d.* ,
                     c.wRecordCount
             FROM    cteData d ,
                     cteCount c
             WHERE @pAgentCodeIn = '' OR d.wAgentCodeIn=@pAgentCodeIn
-            ORDER BY d.RowID DESC
+            ORDER BY d.wCrtDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 	    FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );

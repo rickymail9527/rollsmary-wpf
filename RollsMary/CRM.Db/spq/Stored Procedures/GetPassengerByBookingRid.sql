@@ -31,6 +31,7 @@ AS
                                         p.wAgentCodeIn wAccount , 
 			   -- CASE WHEN @pLangCd = 'en-gb' THEN ma.wEName ELSE ma.wCName END AS wAccountName,
                                         ma.wAgentCode_Display ,
+                                        ma.wAgentCodeIn ,
                                         p.wCName ,
                                         p.wGender ,
 										p.wBirthdate,
@@ -123,7 +124,7 @@ AS
                                         LEFT JOIN RollsMary.dbo.mAgent daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
 
 		--- for default routes
-                                        INNER JOIN ( SELECT *
+                                        LEFT JOIN ( SELECT *
                                                      FROM   dbo.eAirTicketRouteDtl
                                                      WHERE  wType = 'AIRTICKET'
                                                             AND wLine = 1
@@ -261,6 +262,7 @@ AS
                                             p.wAgentCodeIn wAccount , 
 			   -- CASE WHEN @pLangCd = 'en-gb' THEN ma.wEName ELSE ma.wCName END AS wAccountName,
                                             ma.wAgentCode_Display ,
+                                            ma.wAgentCodeIn ,
                                             p.wCName ,
                                             p.wGender ,
 											p.wBirthdate,
@@ -365,6 +367,7 @@ AS
                                                 CAST('N' AS CHAR(1)) AS wIsLessThanHalfYear ,
                                                 p.wAgentCodeIn wAccount ,
                                                 ma.wAgentCode_Display ,
+                                                ma.wAgentCodeIn ,
                                                 p.wCName ,
                                                 p.wGender ,
 												p.wBirthdate,

@@ -79,12 +79,12 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SEARCH','{this.FunctionCd}','{base.UpdateUserRid}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SEARCH','REQBOOKING','{base.UpdateUserRid}')");
             base.Run_SearchCommand();
         }
 
         public override void Run_ResetCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('RESET','{this.FunctionCd}','{base.UpdateUserRid}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('RESET','REQBOOKING','{base.UpdateUserRid}')");
             base.Run_ResetCommand();
         }
 
@@ -128,7 +128,7 @@ namespace CRM.Booking.ViewModel {
             string _errorMsg = string.Empty;
 
             this.__dailWorker?.CancelAsync();
-            this.__dailWorker = BgWorker.DoWork(
+            this.__dailWorker = RollsMary.Share.Helper.BgWorker.DoWork(
                 () => {
                     if (string.IsNullOrWhiteSpace(pAgentCodeIn)) {
                         _errorMsg = Lang.txtMissingDialAgentCodeIn;
@@ -215,5 +215,6 @@ namespace CRM.Booking.ViewModel {
                 });
         }
         #endregion
+
     }
 }

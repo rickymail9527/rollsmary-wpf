@@ -191,6 +191,18 @@
                                     Text="{Binding wCheckOutChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </StackPanel>
 
+                            <StackPanel
+                                Margin="5,0"
+                                Orientation="Horizontal"
+                                Visibility="{Binding VisRtnPokerChip, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTableCheckOutPokerChip}" />
+                                <b:TextBoxEx
+                                    MinWidth="100"
+                                    PreviewTextInput="NumberValidationTextBox"
+                                    Text="{Binding wCheckOutPokerChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+
+
                         </StackPanel>
 
                     </StackPanel>
@@ -233,6 +245,17 @@
                                 <b:TextBoxEx MinWidth="100" Text="{Binding wCheckOutChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </StackPanel>
 
+                            <StackPanel
+                                Margin="5,0"
+                                Orientation="Horizontal"
+                                Visibility="{Binding VisRtnPokerChip, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTableCheckOutPokerChip}" />
+                                <b:TextBoxEx
+                                    MinWidth="100"
+                                    PreviewTextInput="NumberValidationTextBox"
+                                    Text="{Binding wCheckOutPokerChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+
                         </StackPanel>
 
                     </StackPanel>
@@ -270,6 +293,18 @@
                             <StackPanel Margin="5,0" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTableCheckOutNChip}" />
                                 <b:TextBoxEx MinWidth="100" Text="{Binding wCheckOutChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+
+
+                            <StackPanel
+                                Margin="5,0"
+                                Orientation="Horizontal"
+                                Visibility="{Binding VisRtnPokerChip, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTableCheckOutPokerChip}" />
+                                <b:TextBoxEx
+                                    MinWidth="100"
+                                    PreviewTextInput="NumberValidationTextBox"
+                                    Text="{Binding wCheckOutPokerChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </StackPanel>
 
 

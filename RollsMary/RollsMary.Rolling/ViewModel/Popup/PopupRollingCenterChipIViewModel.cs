@@ -11,6 +11,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 
@@ -56,6 +57,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
             UcCustomerVM.wAgentCodeIn = (((RollingTranModel)ParamIn).wAgentCodeIn);
 
+            LoadAgentProfileConditionSet(wAgentCodeIn);
             base.Preload();
         }
 
@@ -81,7 +83,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCustCName));
                 return false;
             }
-
+            // OP#30229 20190626 離場存單/取現 電話通知 符合條件時  保存彈出提示框
+            if (IsChipIOrCashNotify) {
+                if (MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                    return false;
+                }
+            }
             return base.Before_SaveCommand();
         }
         public override void Run_SaveCommand() {
@@ -212,6 +219,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             get { return __ChipStoreType; }
             set {
                 Set(() => ChipStoreType, ref __ChipStoreType, value);
+            }
+        }
+
+        private bool __IsChipIOrCashNotify = false;
+        public bool IsChipIOrCashNotify {
+            get { return __IsChipIOrCashNotify; }
+            set {
+                Set(() => IsChipIOrCashNotify, ref __IsChipIOrCashNotify, value);
             }
         }
 
@@ -470,6 +485,23 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                 BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
             }
+        }
+
+        private async void LoadAgentProfileConditionSet(string agentCodeIn) {
+            IsChipIOrCashNotify = false;
+            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
+                return;
+            }
+
+            var _rp = await _repository.GetAgentProfileConditionSetByAgentCodeIn(new GetAgentProfileConditionSetByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
+            if (_rp.msg == "OK") {
+                if (_rp.wLst.Count() > 0) {
+                    IsChipIOrCashNotify = _rp.wLst[0].IsChipIOrCashNotify == "Y" ? true : false;
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
         }
 
         #endregion

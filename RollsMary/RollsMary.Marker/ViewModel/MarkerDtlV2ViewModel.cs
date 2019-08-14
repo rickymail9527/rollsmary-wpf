@@ -272,7 +272,7 @@ namespace RollsMary.Marker.ViewModel {
                         break;
 
                     case "POKER":
-                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);                        
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);
                         break;
                 }
 
@@ -288,8 +288,6 @@ namespace RollsMary.Marker.ViewModel {
                 RaisePropertyChanged("Vis_MaxIOUHoldAmt");
                 RaisePropertyChanged("Vis_TTLMaxIOUHoldAmt");
 
-                //OP#24155，新增借貸單時，符合設定需要顯示提示,2019-01-04
-                LoadAgentProfileAppsSetting(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
             }
         }
 
@@ -535,8 +533,8 @@ namespace RollsMary.Marker.ViewModel {
                     Create_IOUSplitLst();
                 }
 
-                //OP#24155，新增借貸單時，符合設定需要顯示提示,2019-01-04
-                LoadAgentProfileAppsSetting(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
+                //2019-07-09 R#60046，OP#30229 股東下線設定 附屬功能 --> 出M提示
+                LoadAgentOverdueMarkerSummaryByAgentCodeIn(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
             }
         }
 
@@ -1146,14 +1144,14 @@ namespace RollsMary.Marker.ViewModel {
             set { }
         }
 
-        private bool __IsCallBeforeIOU = false;
+        private bool __IsReturnIOUNotify = false;
 
-        public bool IsCallBeforeIOU {
+        public bool IsReturnIOUNotify {
             get {
-                return __IsCallBeforeIOU;
+                return __IsReturnIOUNotify;
             }
             set {
-                Set(() => IsCallBeforeIOU, ref __IsCallBeforeIOU, value);
+                Set(() => IsReturnIOUNotify, ref __IsReturnIOUNotify, value);
             }
         }
 
@@ -1240,6 +1238,23 @@ namespace RollsMary.Marker.ViewModel {
 
         public bool Vis_IOUSource { get { return SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2_IOUSOURCE", "") == "Y"; } }
 
+        public bool Vis_MarkerActionType {
+            get {
+                if (string.IsNullOrEmpty(MarkerActionType))
+                    return true;
+                else
+                    return MarkerActionType != "POKER";
+            }
+        }
+
+        public bool Vis_PokerActionTypeLst {
+            get {
+                if (string.IsNullOrEmpty(MarkerActionType))
+                    return false;
+                else
+                    return MarkerActionType == "POKER";
+            }
+        }
         #endregion Visibility
 
         #region ReadOnly
@@ -1269,7 +1284,7 @@ namespace RollsMary.Marker.ViewModel {
 
         public bool IsEnabled_IOUSource_M { get { return false; } }
 
-        public bool IsEnabled_Auto { get { return IsPageActionNew && SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2_AUTO", "") == "Y" && PageMarkerType == MarkerType.IOU; } }
+        public bool IsEnabled_Auto { get { return IsPageActionNew && SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2_AUTO", "") == "Y" && PageMarkerType == MarkerType.IOU && ParamIn.bFunctionCd != "POKERCENTREDTL"; } }
 
         public bool IsEnabled_IOUSource { get { return IsEnabled && PageMarkerType == MarkerType.IOU; } }
 
@@ -1481,12 +1496,6 @@ namespace RollsMary.Marker.ViewModel {
                     string[] _amt = ParamIn.bMsg.Split(';');
                     UcAmountVM.wCurrCode = _amt[0];
                     UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
-                } else if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL) {
-                    string[] _amt = ParamIn.bMsg.Split(';');
-                    UcAmountVM.wCurrCode = _amt[0];
-                    UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
-                    UcCustomerVM.wCustCName = _amt[2];
-                    wRemark = ParamIn.bRefNo;
                 } else if (ParamIn is IVRActionVerifyRequestModel) {
                     __isFromIVRAction = true;
                     if (!string.IsNullOrEmpty(((IVRActionVerifyRequestModel)ParamIn).wSourceCurrCode)) {
@@ -1525,6 +1534,19 @@ namespace RollsMary.Marker.ViewModel {
 
                         UcAmountVM.wSourceFxRate = ((FinancialCentreModel)ParamIn).RollingDtl.wMthRate;
                         RaisePropertyChanged("IsRateTypeEnable");
+                    }
+
+                    //POKER
+                    if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL || ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
+                        MarkerActionType = "POKER";
+                        RaisePropertyChanged("Vis_MarkerActionType");
+                        RaisePropertyChanged("Vis_PokerActionTypeLst");
+                        string[] _amt = ParamIn.bMsg.Split(';');
+                        UcAmountVM.wCurrCode = _amt[0];
+                        UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
+                        UcCustomerVM.wCustCName = _amt[2];
+                        wRemark = ParamIn.bRefNo;
+                        //IOUTranResult.wRollSource = "POKER";
                     }
 
                 }
@@ -1691,6 +1713,8 @@ namespace RollsMary.Marker.ViewModel {
                             MarkerActionType = "HOLD_MAXIOU";
                         } else if (IOUTranResult.wRollSource == "POKER") {
                             MarkerActionType = "POKER";
+                            RaisePropertyChanged("Vis_MarkerActionType");
+                            RaisePropertyChanged("Vis_PokerActionTypeLst");
                         } else {
                             MarkerActionType = "IOU";
                         }
@@ -1849,8 +1873,8 @@ namespace RollsMary.Marker.ViewModel {
 
             if (!Validation()) return false;
 
-            if (MarkerActionType == "IOU" && IsCallBeforeIOU) {
-                return MessageBox.Show(Lang.msgCallBeforeIOU, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
+            if (IsReturnIOUNotify) {
+                return MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
             }
 
             return true;
@@ -2136,14 +2160,14 @@ namespace RollsMary.Marker.ViewModel {
                     pTCM.pTME = new TransferModelExtend();
                 }
                 pTCM.pTME.FlowCd = ((MarkerModel)ParamIn).bFlowCd;
-                if(ParamIn.bActionType == ActionType.INSERT) {
+                if (ParamIn.bActionType == ActionType.INSERT) {
                     if (((MarkerModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((MarkerModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
                         pTCM.pTME.TelebetTranDtlRowID = wTelebetTranDtlRowID;
                         pTCM.pTME.ActionType = "MARKER";//((MarkerModel)ParamIn).bType;
                     } else if (((MarkerModel)ParamIn).bFlowCd == "EasyBetWallet_V3" || ((MarkerModel)ParamIn).bFlowCd == "SCMv3_EasyBet") {
                         pTCM.pTME.wTelebetWalletRowID = wTelebetWalletRowID;
                         pTCM.pTME.ActionType = "MARKER";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDMarker
-                    } 
+                    }
                 }
             }
 
@@ -2152,6 +2176,15 @@ namespace RollsMary.Marker.ViewModel {
                     pTCM.pTME = new TransferModelExtend();
                 }
                 pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
+                pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
+                pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
+            }
+
+            if (ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
+                if (pTCM.pTME == null) {
+                    pTCM.pTME = new TransferModelExtend();
+                }
+                pTCM.pTME.FlowCd = ViewModelCode.POKERAGENTROLLLST;
                 pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                 pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
             }
@@ -3065,10 +3098,13 @@ namespace RollsMary.Marker.ViewModel {
                                     _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
 
                                     _wRealAmount = 0;
-                                    if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                    /*if (_OutStandingAmountHKD > 0 && _Bal > 0)*/
+                                    {
                                         _wRollSource = "POKER";
+                                        _Over = _OutStandingAmountHKD > _Bal;
+                                        //_tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
 
-                                        _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                        _tmpIOUAmountHKD = _OutStandingAmountHKD;
 
                                         Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
 
@@ -3602,10 +3638,12 @@ namespace RollsMary.Marker.ViewModel {
                                     _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
 
                                     _wRealAmount = 0;
-                                    if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                    /*if (_OutStandingAmountHKD > 0 && _Bal > 0)*/
+                                    {
                                         _wIOUSource = "POKER";
 
-                                        _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                        //_tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                        _tmpIOUAmountHKD = _OutStandingAmountHKD;
 
                                         Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
 
@@ -4002,7 +4040,9 @@ namespace RollsMary.Marker.ViewModel {
                     }
 
                     foreach (var item in IOUSplitLst_IOUSource) {
-                        item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).FirstOrDefault().wTranType;
+                        //2019-07-22 15:15:29 Fix Options_RollSource_All沒有對應的Record時, 會有Error
+                        item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).Select(s=>s.wTranType).FirstOrDefault();
+                        ///item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).FirstOrDefault().wTranType;
                         item.wMaxIOUHoldAmt = wTTLMaxIOUHoldAmt * item.wPendingAmount / UcAmountVM.wAmount;
                     }
                 }
@@ -4504,41 +4544,40 @@ namespace RollsMary.Marker.ViewModel {
 
         }
 
-        private void SendTelbWalletSMS(string pAgentCodeIn, string pGuid) {
-            // if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+        //private void SendTelbWalletSMS(string pAgentCodeIn, string pGuid) {
+        //    // if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
+        //    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.wAgentCodeIn = pAgentCodeIn;
-            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
-            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-            _smsModel.ActionType = 'I';
-            _smsModel.pGuid = pGuid;
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            smsModelList.Add(_smsModel);
-            BaseSetSMS(smsModelList);
-            // }
+        //    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+        //    _smsModel.wAgentCodeIn = pAgentCodeIn;
+        //    _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
+        //    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+        //    _smsModel.ActionType = 'I';
+        //    _smsModel.pGuid = pGuid;
+        //    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+        //    smsModelList.Add(_smsModel);
+        //    BaseSetSMS(smsModelList);
+        //    // }
 
-        }
+        //}
 
-        private async void LoadAgentProfileAppsSetting(string agentCodeIn) {
-            IsCallBeforeIOU = false;
-            if (MarkerActionType != "IOU") {
+        private async void LoadAgentOverdueMarkerSummaryByAgentCodeIn(string pAgentCodeIn) {
+            IsReturnIOUNotify = false;
+
+            if (string.IsNullOrWhiteSpace(pAgentCodeIn)) {
                 return;
             }
-            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
-                return;
-            }
-            var _rp = await __repository.GetAgentProfileAppsSetting(new GetAgentProfileAppsSettingRt { pAgentCodeIn = agentCodeIn });
+            var _rp = await __repository.GetAgentOverdueMarkerSummaryByAgentCodeIn(new GetAgentOverdueMarkerSummaryByAgentCodeInRt { pAgentCodeIn = pAgentCodeIn });
             if (_rp.msg == "OK") {
-                if (_rp.wLst.Count() > 0) {
-                    if (_rp.wLst[0].EnableAppsSetting == "Y" && _rp.wLst[0].CallBeforeIOU == "Y") {
-                        IsCallBeforeIOU = true;
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    if (_rp.wLst[0].IsReturnIOUNotify == "Y") {
+                        IsReturnIOUNotify = true;
                     }
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
+
         }
 
     }

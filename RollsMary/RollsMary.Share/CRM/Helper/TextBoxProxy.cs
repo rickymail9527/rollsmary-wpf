@@ -73,14 +73,14 @@ namespace RollsMary.Share.CRM.Helper {
         private static void OnLostFocus(object sender, RoutedEventArgs e) {
             var _tb = sender as TextBox;
             if (_tb != null) {
-                long _value = 0;
+                double _value = 0;
                 var _exp = _tb.GetBindingExpression(TextBox.TextProperty);
                 if (_exp != null) {
-                    if (!long.TryParse(_tb.Text, out _value)) {
+                    if (!double.TryParse(_tb.Text, out _value)) {
                         _tb.Text = GetTargetNullValue(_tb)?.ToString();
                     }
                 } else {
-                    if (!long.TryParse(_tb.Text, out _value)) {
+                    if (!double.TryParse(_tb.Text, out _value)) {
                         _tb.Text = GetTargetNullValue(_tb)?.ToString();
                     }
                 }
