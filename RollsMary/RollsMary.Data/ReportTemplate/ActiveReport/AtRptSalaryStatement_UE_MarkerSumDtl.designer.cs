@@ -49,9 +49,9 @@
             this.label16 = new DataDynamics.ActiveReports.Label();
             this.label1 = new DataDynamics.ActiveReports.Label();
             this.label3 = new DataDynamics.ActiveReports.Label();
-            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.label4 = new DataDynamics.ActiveReports.Label();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
+            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             ((System.ComponentModel.ISupportInitialize)(this.wAmount)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wOutstanding)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCodeIn)).BeginInit();
@@ -102,7 +102,7 @@
             // 
             this.wAmount.DataField = "wAmount";
             this.wAmount.Height = 0.25F;
-            this.wAmount.Left = 7.023F;
+            this.wAmount.Left = 7.252F;
             this.wAmount.Name = "wAmount";
             this.wAmount.OutputFormat = "#,##0.####萬";
             this.wAmount.Style = "font-family: PMingLiU; font-size: 9pt; text-align: right; vertical-align: middle;" +
@@ -115,7 +115,7 @@
             // 
             this.wOutstanding.DataField = "wOutstanding";
             this.wOutstanding.Height = 0.25F;
-            this.wOutstanding.Left = 9.163F;
+            this.wOutstanding.Left = 9.392F;
             this.wOutstanding.Name = "wOutstanding";
             this.wOutstanding.OutputFormat = "#,##0.####萬";
             this.wOutstanding.Style = "color: Red; font-family: PMingLiU; font-size: 9pt; text-align: right; vertical-al" +
@@ -141,7 +141,7 @@
             // 
             this.wPenalty.DataField = "wPenalty";
             this.wPenalty.Height = 0.25F;
-            this.wPenalty.Left = 8.093F;
+            this.wPenalty.Left = 8.322001F;
             this.wPenalty.Name = "wPenalty";
             this.wPenalty.OutputFormat = "#,##0.####萬";
             this.wPenalty.Padding = new DataDynamics.ActiveReports.PaddingEx(3, 0, 0, 0);
@@ -155,7 +155,7 @@
             // 
             this.wCurrCode.DataField = "wCurrCode";
             this.wCurrCode.Height = 0.25F;
-            this.wCurrCode.Left = 5.523F;
+            this.wCurrCode.Left = 5.752F;
             this.wCurrCode.Name = "wCurrCode";
             this.wCurrCode.OutputFormat = "";
             this.wCurrCode.Style = "font-family: PMingLiU; font-size: 9pt; text-align: right; vertical-align: middle;" +
@@ -168,7 +168,7 @@
             // 
             this.wAgentCode.DataField = "wAgentCode";
             this.wAgentCode.Height = 0.25F;
-            this.wAgentCode.Left = 1.823F;
+            this.wAgentCode.Left = 2.052F;
             this.wAgentCode.Name = "wAgentCode";
             this.wAgentCode.OutputFormat = "";
             this.wAgentCode.Style = "font-family: PMingLiU; font-size: 9pt; text-align: right; vertical-align: middle;" +
@@ -181,7 +181,7 @@
             // 
             this.textBox8.DataField = "wLocationCName";
             this.textBox8.Height = 0.25F;
-            this.textBox8.Left = 4.023F;
+            this.textBox8.Left = 4.252F;
             this.textBox8.Name = "textBox8";
             this.textBox8.OutputFormat = "({0})";
             this.textBox8.Style = "font-family: PMingLiU; font-size: 9pt; text-align: right; vertical-align: middle;" +
@@ -214,7 +214,7 @@
             this.txtInterest.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtInterest.Height = 0.25F;
             this.txtInterest.HyperLink = null;
-            this.txtInterest.Left = 8.093F;
+            this.txtInterest.Left = 8.322001F;
             this.txtInterest.Name = "txtInterest";
             this.txtInterest.Padding = new DataDynamics.ActiveReports.PaddingEx(3, 0, 0, 0);
             this.txtInterest.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
@@ -229,7 +229,7 @@
             this.txtLoanAmount.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtLoanAmount.Height = 0.25F;
             this.txtLoanAmount.HyperLink = null;
-            this.txtLoanAmount.Left = 7.023F;
+            this.txtLoanAmount.Left = 7.252F;
             this.txtLoanAmount.Name = "txtLoanAmount";
             this.txtLoanAmount.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
     "ign: right; vertical-align: middle; ddo-char-set: 136";
@@ -243,7 +243,7 @@
             this.txtAmountNotYetReturn.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtAmountNotYetReturn.Height = 0.25F;
             this.txtAmountNotYetReturn.HyperLink = null;
-            this.txtAmountNotYetReturn.Left = 9.163F;
+            this.txtAmountNotYetReturn.Left = 9.392F;
             this.txtAmountNotYetReturn.Name = "txtAmountNotYetReturn";
             this.txtAmountNotYetReturn.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
     "ign: right; vertical-align: middle; ddo-char-set: 136";
@@ -257,7 +257,7 @@
             this.txtAgentName.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtAgentName.Height = 0.25F;
             this.txtAgentName.HyperLink = null;
-            this.txtAgentName.Left = 1.823F;
+            this.txtAgentName.Left = 2.052F;
             this.txtAgentName.Name = "txtAgentName";
             this.txtAgentName.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
     "ign: right; vertical-align: middle; ddo-char-set: 136";
@@ -271,7 +271,7 @@
             this.txtCurrency.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtCurrency.Height = 0.25F;
             this.txtCurrency.HyperLink = null;
-            this.txtCurrency.Left = 5.523F;
+            this.txtCurrency.Left = 5.752F;
             this.txtCurrency.Name = "txtCurrency";
             this.txtCurrency.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
     "ign: right; vertical-align: middle; ddo-char-set: 136";
@@ -285,7 +285,7 @@
             this.txtArea.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtArea.Height = 0.25F;
             this.txtArea.HyperLink = null;
-            this.txtArea.Left = 4.023F;
+            this.txtArea.Left = 4.252F;
             this.txtArea.Name = "txtArea";
             this.txtArea.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
     "ign: right; vertical-align: middle; ddo-char-set: 136";
@@ -321,7 +321,7 @@
             // 
             this.txtTitle.Height = 0.8F;
             this.txtTitle.HyperLink = null;
-            this.txtTitle.Left = 4.713F;
+            this.txtTitle.Left = 4.942F;
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
     "gn: left; vertical-align: middle";
@@ -333,7 +333,7 @@
             // 
             this.subReport1.CloseBorder = false;
             this.subReport1.Height = 1.447F;
-            this.subReport1.Left = 1.733F;
+            this.subReport1.Left = 1.962F;
             this.subReport1.Name = "subReport1";
             this.subReport1.Report = null;
             this.subReport1.ReportName = "subReport1";
@@ -345,7 +345,7 @@
             this.label17.DataField = "=param: pMonth";
             this.label17.Height = 0.4F;
             this.label17.HyperLink = null;
-            this.label17.Left = 3.042F;
+            this.label17.Left = 3.271F;
             this.label17.Name = "label17";
             this.label17.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
     "gn: middle; ddo-char-set: 0";
@@ -358,7 +358,7 @@
             this.label18.DataField = "=param: pYear";
             this.label18.Height = 0.4F;
             this.label18.HyperLink = null;
-            this.label18.Left = 2.312F;
+            this.label18.Left = 2.541F;
             this.label18.Name = "label18";
             this.label18.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
     "gn: middle; ddo-char-set: 0";
@@ -370,7 +370,7 @@
             // 
             this.textBox1.DataField = "=param: pAgentCode";
             this.textBox1.Height = 0.396F;
-            this.textBox1.Left = 5.307F;
+            this.textBox1.Left = 5.536F;
             this.textBox1.MultiLine = false;
             this.textBox1.Name = "textBox1";
             this.textBox1.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
@@ -384,7 +384,7 @@
             this.label16.DataField = "=param: pAgentCName";
             this.label16.Height = 0.4F;
             this.label16.HyperLink = null;
-            this.label16.Left = 6.463F;
+            this.label16.Left = 6.692F;
             this.label16.Name = "label16";
             this.label16.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
     "gn: middle; ddo-char-set: 0";
@@ -396,7 +396,7 @@
             // 
             this.label1.Height = 0.4F;
             this.label1.HyperLink = null;
-            this.label1.Left = 1.733F;
+            this.label1.Left = 1.962F;
             this.label1.Name = "label1";
             this.label1.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
     "ign: middle; ddo-char-set: 0";
@@ -408,7 +408,7 @@
             // 
             this.label3.Height = 0.4F;
             this.label3.HyperLink = null;
-            this.label3.Left = 4.713F;
+            this.label3.Left = 4.942F;
             this.label3.Name = "label3";
             this.label3.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
     "ign: middle; ddo-char-set: 0";
@@ -416,18 +416,11 @@
             this.label3.Top = 0.969F;
             this.label3.Width = 0.579F;
             // 
-            // reportFooter1
-            // 
-            this.reportFooter1.Height = 0F;
-            this.reportFooter1.KeepTogether = true;
-            this.reportFooter1.Name = "reportFooter1";
-            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
-            // 
             // label4
             // 
             this.label4.Height = 0.4F;
             this.label4.HyperLink = null;
-            this.label4.Left = 8.293F;
+            this.label4.Left = 8.522F;
             this.label4.Name = "label4";
             this.label4.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
     "ign: middle; ddo-char-set: 0";
@@ -439,7 +432,7 @@
             // 
             this.textBox2.DataField = "=param: pPrintTime";
             this.textBox2.Height = 0.3999999F;
-            this.textBox2.Left = 9.163F;
+            this.textBox2.Left = 9.392F;
             this.textBox2.MultiLine = false;
             this.textBox2.Name = "textBox2";
             this.textBox2.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
@@ -448,11 +441,18 @@
             this.textBox2.Top = 0.973F;
             this.textBox2.Width = 1.217F;
             // 
+            // reportFooter1
+            // 
+            this.reportFooter1.Height = 0F;
+            this.reportFooter1.KeepTogether = true;
+            this.reportFooter1.Name = "reportFooter1";
+            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
+            // 
             // AtRptSalaryStatement_UE_MarkerSumDtl
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 12.20425F;
+            this.PrintWidth = 12.91258F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);

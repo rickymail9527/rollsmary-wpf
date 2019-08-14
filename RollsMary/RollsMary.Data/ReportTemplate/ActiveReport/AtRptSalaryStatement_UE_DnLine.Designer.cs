@@ -65,6 +65,7 @@
             this.line2 = new DataDynamics.ActiveReports.Line();
             this.line5 = new DataDynamics.ActiveReports.Line();
             this.line8 = new DataDynamics.ActiveReports.Line();
+            this.line6 = new DataDynamics.ActiveReports.Line();
             this.line4 = new DataDynamics.ActiveReports.Line();
             this.line9 = new DataDynamics.ActiveReports.Line();
             this.grpCurrCodeFooter = new DataDynamics.ActiveReports.GroupFooter();
@@ -80,6 +81,7 @@
             this.gwC_Roll = new DataDynamics.ActiveReports.TextBox();
             this.textBox7 = new DataDynamics.ActiveReports.TextBox();
             this.txtTotal = new DataDynamics.ActiveReports.TextBox();
+            this.line7 = new DataDynamics.ActiveReports.Line();
             this.grpDnAgentCodeHeader = new DataDynamics.ActiveReports.GroupHeader();
             this.gepDnAgentCodeFooter = new DataDynamics.ActiveReports.GroupFooter();
             this.textBox9 = new DataDynamics.ActiveReports.TextBox();
@@ -139,8 +141,6 @@
             this.grpSettleLevelHeader = new DataDynamics.ActiveReports.GroupHeader();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.grpSettleLevelFooter = new DataDynamics.ActiveReports.GroupFooter();
-            this.line6 = new DataDynamics.ActiveReports.Line();
-            this.line7 = new DataDynamics.ActiveReports.Line();
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblPage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtName)).BeginInit();
@@ -736,7 +736,7 @@
             // 
             // line8
             // 
-            this.line8.Height = 0.00999999F;
+            this.line8.Height = 0.009999871F;
             this.line8.Left = 1.329F;
             this.line8.LineWeight = 3F;
             this.line8.Name = "line8";
@@ -747,9 +747,22 @@
             this.line8.Y1 = 0.5100001F;
             this.line8.Y2 = 0.52F;
             // 
+            // line6
+            // 
+            this.line6.Height = 0.7F;
+            this.line6.Left = 12.139F;
+            this.line6.LineWeight = 1F;
+            this.line6.Name = "line6";
+            this.line6.Top = 0F;
+            this.line6.Width = 0F;
+            this.line6.X1 = 12.139F;
+            this.line6.X2 = 12.139F;
+            this.line6.Y1 = 0.7F;
+            this.line6.Y2 = 0F;
+            // 
             // line4
             // 
-            this.line4.Height = 0.71F;
+            this.line4.Height = 0.7099999F;
             this.line4.Left = 1.329F;
             this.line4.LineWeight = 1F;
             this.line4.Name = "line4";
@@ -975,6 +988,19 @@
             this.txtTotal.Text = "合計:";
             this.txtTotal.Top = 0F;
             this.txtTotal.Width = 0.85F;
+            // 
+            // line7
+            // 
+            this.line7.Height = 0F;
+            this.line7.Left = 1.329F;
+            this.line7.LineWeight = 1F;
+            this.line7.Name = "line7";
+            this.line7.Top = 0.2F;
+            this.line7.Width = 10.81F;
+            this.line7.X1 = 1.329F;
+            this.line7.X2 = 12.139F;
+            this.line7.Y1 = 0.2F;
+            this.line7.Y2 = 0.2F;
             // 
             // grpDnAgentCodeHeader
             // 
@@ -1834,32 +1860,6 @@
             // 
             this.grpSettleLevelFooter.Height = 0F;
             this.grpSettleLevelFooter.Name = "grpSettleLevelFooter";
-            // 
-            // line6
-            // 
-            this.line6.Height = 0.7F;
-            this.line6.Left = 12.139F;
-            this.line6.LineWeight = 1F;
-            this.line6.Name = "line6";
-            this.line6.Top = 0F;
-            this.line6.Width = 0F;
-            this.line6.X1 = 12.139F;
-            this.line6.X2 = 12.139F;
-            this.line6.Y1 = 0.7F;
-            this.line6.Y2 = 0F;
-            // 
-            // line7
-            // 
-            this.line7.Height = 0F;
-            this.line7.Left = 1.329F;
-            this.line7.LineWeight = 1F;
-            this.line7.Name = "line7";
-            this.line7.Top = 0.2F;
-            this.line7.Width = 10.81F;
-            this.line7.X1 = 1.329F;
-            this.line7.X2 = 12.139F;
-            this.line7.Y1 = 0.2F;
-            this.line7.Y2 = 0.2F;
             // 
             // AtRptSalaryStatement_UE_DnLine
             // 
