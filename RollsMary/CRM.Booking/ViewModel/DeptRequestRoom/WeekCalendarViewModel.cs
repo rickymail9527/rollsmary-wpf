@@ -184,6 +184,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 TitleWidth = 0,
                 StringFormat = "pIncludeLongRoom=\"{0}\""
             };
+            _longRoom.PropertyChanged += (sender, e) => {
+                switch (e.PropertyName) {
+                    case nameof(_longRoom.IsChecked):
+                        this.FilterButton_Click("Hotel");
+                        break;
+                }
+            };
 
             this.HotelFilterVM.FilterLst.Add(_region);
             this.HotelFilterVM.FilterLst.Add(_startDate);
