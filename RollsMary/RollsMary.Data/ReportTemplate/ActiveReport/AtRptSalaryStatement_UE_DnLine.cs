@@ -89,18 +89,18 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtTotal.Text = __LangList.Where(w => w.wFieldName == "txtTotal").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtTotal_1.Text = __LangList.Where(w => w.wFieldName == "txtTotal").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtTotal_2.Text = __LangList.Where(w => w.wFieldName == "txtTotal").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtTotal_3.Text = __LangList.Where(w => w.wFieldName == "txtTotal").Select(s => s.wValue).FirstOrDefault() ?? "";
+            // txtTotal_3.Text = __LangList.Where(w => w.wFieldName == "txtTotal").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtCashCommission.Text = __LangList.Where(w => w.wFieldName == "txtCashCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtMthIntCommission.Text = __LangList.Where(w => w.wFieldName == "txtMthIntCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtCapitalCommission.Text = __LangList.Where(w => w.wFieldName == "txtCapitalCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtIOUCommission.Text = __LangList.Where(w => w.wFieldName == "txtIOUCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtCashPoints.Text = __LangList.Where(w => w.wFieldName == "txtCashPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtMthIntPoints.Text = __LangList.Where(w => w.wFieldName == "txtMthIntPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtCapitalPoints.Text = __LangList.Where(w => w.wFieldName == "txtCapitalPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtIOUPoints.Text = __LangList.Where(w => w.wFieldName == "txtIOUPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
+            // txtCashPoints.Text = __LangList.Where(w => w.wFieldName == "txtCashPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
+            // txtMthIntPoints.Text = __LangList.Where(w => w.wFieldName == "txtMthIntPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
+            // txtCapitalPoints.Text = __LangList.Where(w => w.wFieldName == "txtCapitalPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtIOUPoints.Text = __LangList.Where(w => w.wFieldName == "txtIOUPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtRolling.Text = __LangList.Where(w => w.wFieldName == "txtRolling").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtCommission.Text = __LangList.Where(w => w.wFieldName == "txtCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtPoints.Text = __LangList.Where(w => w.wFieldName == "txtPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
+            // txtPoints.Text = __LangList.Where(w => w.wFieldName == "txtPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             lblPage.Text = __LangList.Where(w => w.wFieldName == "txtPage").Select(s => s.wValue).FirstOrDefault() ?? "";
         }
@@ -122,18 +122,18 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private void detail_Format(object sender, EventArgs e) {
             CheckField(wAllComm);
             CheckField(wAllRoll);
-            CheckField(wAllDrink);
+            //CheckField(wAllDrink);
             CheckField(wC_Comm);
-            CheckField(wC_Drink);
+            //CheckField(wC_Drink);
             CheckField(wC_Roll);
             CheckField(wMI_Comm);
-            CheckField(wMI_Drink);
+            //CheckField(wMI_Drink);
             CheckField(wMI_Roll);
             CheckField(wS_Comm);
-            CheckField(wS_Drink);
+            //CheckField(wS_Drink);
             CheckField(wS_Roll);
             CheckField(wI_Comm);
-            CheckField(wI_Drink);
+            //CheckField(wI_Drink);
             CheckField(wI_Roll);
 
         }
@@ -141,18 +141,18 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private void groupFooter1_Format(object sender, EventArgs e) {
             CheckField(gAllComm);
             CheckField(gAllRoll);
-            CheckField(gAllDrink);
+            //CheckField(gAllDrink);
             CheckField(gwC_Comm);
-            CheckField(gwC_Drink);
+            //CheckField(gwC_Drink);
             CheckField(gwC_Roll);
             //CheckField(gwCI_Comm);
             CheckField(gwS_Comm);
             //CheckField(gwCI_Drink);
             //CheckField(gwCI_Roll);
             CheckField(gwI_Comm);
-            CheckField(gwI_Drink);
+            //CheckField(gwI_Drink);
             CheckField(gwI_Roll);
-            CheckField(gwS_Drink);
+            //CheckField(gwS_Drink);
             CheckField(gwS_Roll);
 
         }
