@@ -212,10 +212,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             // tbPaidAmount.Value = (__DataList.Where(w => w.wDataType == "PAIDCOMM").Sum(s => s.wAmountHKD ?? 0)) / 10000;
             //  tbPointRemain.Value = (__DataList.Where(w => w.wDataType == "DRINKREMAIN").Sum(s => s.wAmountHKD ?? 0)) / 10000;
             //2019-08-15 實出佣金
-            tbPaidCommTotalToHKD.Value = "$" + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault()
-                                             + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault()
-                                             + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault()
-                                             + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbPaidCommTotalToHKD.Value = "$" + (__DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                + __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault()
+                                                );
             //Sub report 01
             int _rollAgentCount = 0;
             _rollAgentCount = __RollAgentCountList.FirstOrDefault().wRollCount ?? 0;
