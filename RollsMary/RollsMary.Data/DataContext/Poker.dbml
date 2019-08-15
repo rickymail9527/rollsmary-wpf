@@ -245,39 +245,6 @@
       <Column Name="IOURefNoLst" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetPokerReserveLst" Method="GetPokerReserveLst">
-    <Parameter Name="PokaiAppRID" Parameter="pokaiAppRID" Type="System.String" DbType="VarChar(36)" />
-    <Parameter Name="PokerTranRID" Parameter="pokerTranRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="AgentCodeIn" Parameter="agentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="CompNo" Parameter="compNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="CageCodeIn" Parameter="cageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="GameType" Parameter="gameType" Type="System.String" DbType="VarChar(15)" />
-    <ElementType Name="GetPokerReserveLstResult">
-      <Column Name="PokerReserveRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="GameType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="PokerAgentRollRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="TableRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="TableCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CompEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="RefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="PokerDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="ReservedDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="ReservedCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="RecStage" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UptDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="RankingOrder" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetPokerTranAgentCapitalLst" Method="GetPokerTranAgentCapitalLst">
     <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
     <Parameter Name="pPokerTranRID" Type="System.Int64" DbType="BigInt" />
@@ -928,100 +895,38 @@
       <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetPokerNewsByRowID" Method="GetPokerNewsByRowID">
-    <Parameter Name="pPokerNewsRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetPokerNewsByRowIDResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="EffectDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="ExpireDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="PrivacyView" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="PrivacyViewData" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
-      <Column Name="NewsDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="IsPinTop" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetPokerNewsContent" Method="GetPokerNewsContent">
-    <Parameter Name="pPokerNewsContentRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pPokerNewsRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetPokerNewsContentResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="PokerNewsRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="Lang" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="Title" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="Subtitle" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="Details" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="IsDefault" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetPokerNewsContentByRowID" Method="GetPokerNewsContentByRowID">
-    <Parameter Name="pPokerNewsContentRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetPokerNewsContentByRowIDResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="PokerNewsRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="Lang" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="Title" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="Subtitle" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="Details" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="IsDefault" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetPokerNewsGroup" Method="GetPokerNewsGroup">
-    <Parameter Name="pPokerNewsRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="GetPokerNewsGroupResult">
-      <Column Name="PokerNewsRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="[Group]" Member="Group" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetPokerNews" Method="GetPokerNews">
-    <Parameter Name="pPokerNewsRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pPokerTranRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetPokerNewsResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="EffectDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="ExpireDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="PrivacyView" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="PrivacyViewData" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
-      <Column Name="NewsDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="IsPinTop" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="Title" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="Subtitle" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+  <Function Name="spq.GetPokerReserveLst" Method="GetPokerReserveLst">
+    <Parameter Name="PokaiAppRID" Parameter="pokaiAppRID" Type="System.String" DbType="VarChar(36)" />
+    <Parameter Name="PokerTranRID" Parameter="pokerTranRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="AgentCodeIn" Parameter="agentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="CompNo" Parameter="compNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CageCodeIn" Parameter="cageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="GameType" Parameter="gameType" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="PokerDate" Parameter="pokerDate" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="GetPokerReserveLstResult">
+      <Column Name="PokerReserveRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="GameType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spa.SetProcessPokerNews" Method="SetProcessPokerNews">
-    <Parameter Name="pPokerNewsInfoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pPokerNewsContentInfoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pPokerNewsGroupInfoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetProcessPokerNewsResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PokerAgentRollRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="TableRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="TableCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CompEName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="PokerDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="ReservedDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="ReservedCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RecStage" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UptDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="RankingOrder" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
