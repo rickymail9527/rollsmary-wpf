@@ -275,16 +275,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentOverdueMarkerSummaryByAgentCodeIn")]
         GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt);
-		
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileHoldChipTranList")]
         GetAgentProfileHoldChipTranListRp GetAgentProfileHoldChipTranList(GetAgentProfileHoldChipTranListRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SendOpTeleBetMonitoringSMS")]
-        SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

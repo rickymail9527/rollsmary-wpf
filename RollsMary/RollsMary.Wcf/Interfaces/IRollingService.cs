@@ -546,11 +546,6 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileAppsSetting")]
-        GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetPropsChipTranByRowId")]
         SetTelebetPropsChipTranByRowIdRp SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt);
 

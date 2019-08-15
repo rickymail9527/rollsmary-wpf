@@ -606,6 +606,7 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPitRequestListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp3.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRemoteOperationRp.datasource">
