@@ -5376,12 +5376,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion
-        [HttpPost]
-        public JsonResult<GetAgentByAgentCode_UserControlResult> GetAgentByAgentCodeUserControl(GetAgentByAgentCode_UserControlRt pAgentByAgentCode_UserControl)
-        {
-            GetAgentByAgentCode_UserControlResult result = _dc_api.GetAgentByAgentCode_UserControl(pAgentByAgentCode_UserControl.LineGrp, pAgentByAgentCode_UserControl.AgentCode, string.Empty, pAgentByAgentCode_UserControl.CompNo, pAgentByAgentCode_UserControl.UserRID, null, pAgentByAgentCode_UserControl.Location).FirstOrDefault();
-            return Json(result);
-        }
         #region ActionVerify
         public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
             ActionVerifyRtn _rtn = new ActionVerifyRtn();

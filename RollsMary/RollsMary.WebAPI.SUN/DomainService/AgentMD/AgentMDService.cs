@@ -21,7 +21,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
             _autoMapper = pAutoMapper;
             _countryOptionRepository = pCountryOptionRepository;
         }
-        public GetEAgentMDLstRp RetrieveEAgentMD(string pAgentCodeIn)
+        public GetEAgentMDResult RetrieveEAgentMD(string pAgentCodeIn)
         {
             return _agentMDRepository.RetrieveEAgentMD(string.Empty, pAgentCodeIn, null, 0, 0, null, string.Empty);
         }

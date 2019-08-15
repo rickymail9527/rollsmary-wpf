@@ -9,7 +9,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
 {
     public interface IAgentMDRepository
     {
-        GetEAgentMDLstRp RetrieveEAgentMD(string pRefNo, string pAgentCodeIn, string pAgentCName, long pTeamRid, long pUserRid, string pIDNo, string pIsAgent);
+        GetEAgentMDResult RetrieveEAgentMD(string pRefNo, string pAgentCodeIn, string pAgentCName, long pTeamRid, long pUserRid, string pIDNo, string pIsAgent);
 
         List<GetEAgentMDCompInfoRp> RetrieveEAgentMDCompInfo(long pRefRID);
 

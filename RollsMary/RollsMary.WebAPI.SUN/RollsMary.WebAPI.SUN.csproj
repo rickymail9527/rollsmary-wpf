@@ -310,6 +310,7 @@
     <Compile Include="IMService\XMPPHelper.cs" />
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiAgentMD\GetAgentAchievementSummary.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDResult.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDInfoBase.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDCompInfoListRp.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDCompInfoRp.cs" />

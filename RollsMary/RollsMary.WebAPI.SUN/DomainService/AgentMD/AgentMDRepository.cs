@@ -20,10 +20,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
         {
             _autoMapper = pAutoMapper;
         }
-        public GetEAgentMDLstRp RetrieveEAgentMD(string pRefNo, string pAgentCodeIn, string pAgentCName, long pTeamRid, long pUserRid, string pIDNo, string pIsAgent)
+        public GetEAgentMDResult RetrieveEAgentMD(string pRefNo, string pAgentCodeIn, string pAgentCName, long pTeamRid, long pUserRid, string pIDNo, string pIsAgent)
         {
-            Func<SUNCRMDataContext, GetEAgentMDLstRp> logic = 
-                dc => _autoMapper.Mapper.Map<GetEAgentMDLstResult, GetEAgentMDLstRp>(dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pAgentCName, pTeamRid, pUserRid, pIDNo, pIsAgent).FirstOrDefault());
+            Func<SUNCRMDataContext, GetEAgentMDResult> logic = 
+                dc => _autoMapper.Mapper.Map<GetEAgentMDLstResult, GetEAgentMDResult>(dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pAgentCName, pTeamRid, pUserRid, pIDNo, pIsAgent).FirstOrDefault());
             return RetrieveDataFromRollsMary(logic);
         }
 

@@ -47,7 +47,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             Func<SUNCRMApiResponseBase, GetEAgentMDLstRp> logic = pRp =>
             {
                 GetEAgentMDLstRp response = (GetEAgentMDLstRp)pRp;
-                response = _agentMDService.RetrieveEAgentMD(pGetEAgentMDLstRt.AgentCodeIn);
+                response.Result = _agentMDService.RetrieveEAgentMD(pGetEAgentMDLstRt.AgentCodeIn);
                 return response;
             };
             return Json(Execute(rp, logic));

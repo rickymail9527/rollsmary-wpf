@@ -32,8 +32,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         [JsonIgnore]
         public DateTime wCurDateTime = DateTime.Now;
         [XmlAttribute]
-        [JsonProperty("authBy")]
-        public long wAuthBy { get; set; }
+        [JsonIgnore]
+        public long wAuthBy = 0;
         [XmlAttribute]
         [JsonIgnore]
         public DateTime wAuthDt = DateTime.Now;

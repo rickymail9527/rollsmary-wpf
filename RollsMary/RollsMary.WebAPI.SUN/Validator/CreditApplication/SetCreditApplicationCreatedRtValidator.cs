@@ -16,6 +16,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
             RuleFor(r => r.AppliedAmt).NotNull().GreaterThan(0);
             RuleFor(r => r.AppliedReason).NotEmpty();
             RuleFor(r => r.CreatedBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid createdBy id.");
+            RuleFor(r => r.EffectiveDate).NotEmpty();
             RuleFor(r => r.CreditExpiryDate).NotEmpty();
             RuleFor(r => r.CreditType).NotEmpty().Must(CheckCreditTypeValid).WithMessage("The credit type is not supported.");
             RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
