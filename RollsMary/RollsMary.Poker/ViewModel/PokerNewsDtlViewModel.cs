@@ -98,6 +98,7 @@ namespace RollsMary.Poker.ViewModel {
 
         #region private
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            LoadData();
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
