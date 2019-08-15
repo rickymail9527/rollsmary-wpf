@@ -59,8 +59,8 @@ namespace RollsMary.Poker.ViewModel {
                         wTitleName = Lang.txtEditPokerNews;
                         PokerNewsData = ParamIn.bData as GetPokerNewsResult;
                         if (PokerNewsData != null) {
-                            wRecstatus = PokerNewsData.RecStatus.ToString();
-                            wIsPinTop = PokerNewsData.IsPinTop.ToString();
+                            wRecstatus = PokerNewsData.RecStatus.ToString() == "A" ? true : false;
+                            wIsPinTop = PokerNewsData.IsPinTop.ToString() == "Y" ? true : false;
                             wGameType = PokerNewsData.GameType;
                             wPrivacyView = PokerNewsData.PrivacyView;
                             PokerTranRID = PokerNewsData.PokerTranRID;
@@ -153,8 +153,8 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private string _wRecstatus = "T";
-        public string wRecstatus {
+        private bool _wRecstatus = false;
+        public bool wRecstatus {
 
             get { return _wRecstatus; }
             set {
@@ -162,8 +162,8 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private string _wIsPinTop = "N";
-        public string wIsPinTop {
+        private bool _wIsPinTop = false;
+        public bool wIsPinTop {
 
             get { return _wIsPinTop; }
             set {
@@ -468,7 +468,7 @@ namespace RollsMary.Poker.ViewModel {
                     PrivacyView = wPrivacyView,
                     PrivacyViewData = "",
                     NewsDT = pActionType == ActionType.INSERT ? DateTime.UtcNow.AddHours(8) : PokerNewsData.NewsDT,
-                    IsPinTop = Convert.ToChar(wIsPinTop),
+                    IsPinTop = Convert.ToChar(wIsPinTop ? "Y" : "N"),
                     RecStatus = Convert.ToChar("A"),
                     UpdBy = base.UpdateAuthRid ?? 0,
                     UpdDT = DateTime.UtcNow.AddHours(8),
