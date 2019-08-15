@@ -32051,4 +32051,67 @@
   <data name="txtPokerCashComm" xml:space="preserve">
     <value>現金佣金(萬)</value>
   </data>
+  <data name="txtPokerNewsLst" xml:space="preserve">
+    <value>消息列表</value>
+  </data>
+  <data name="txtPokerNewsDtl" xml:space="preserve">
+    <value>消息詳情</value>
+  </data>
+  <data name="txtPokerNewsDT" xml:space="preserve">
+    <value>消息日期</value>
+  </data>
+  <data name="txtPokerNewsEffectDT" xml:space="preserve">
+    <value>生效日期</value>
+  </data>
+  <data name="txtPokerNewsExpireDT" xml:space="preserve">
+    <value>失效日期</value>
+  </data>
+  <data name="txtPokerNewsIsPinTop" xml:space="preserve">
+    <value>置頂</value>
+  </data>
+  <data name="txtPokerNewsRelatedCategory" xml:space="preserve">
+    <value>相關內容類別</value>
+  </data>
+  <data name="txtPokerNewsContent" xml:space="preserve">
+    <value>消息內容</value>
+  </data>
+  <data name="txtPokerNewsSubTitle" xml:space="preserve">
+    <value>次標題</value>
+  </data>
+  <data name="txtPokerNewsContentDtl" xml:space="preserve">
+    <value>詳細內容</value>
+  </data>
+  <data name="txtPokerNewsIsDefault" xml:space="preserve">
+    <value>定位預設</value>
+  </data>
+  <data name="txtPokerBannerUpload" xml:space="preserve">
+    <value>橫額圖片將於內容儲存後開放上載</value>
+  </data>
+  <data name="txtNoPokerNewsRelatedCategory" xml:space="preserve">
+    <value>沒有相關內容</value>
+  </data>
+  <data name="txtPageShowPokerNews" xml:space="preserve">
+    <value>頁面顯示</value>
+  </data>
+  <data name="txtPageShowPokerNews_Home" xml:space="preserve">
+    <value>於首頁顯示</value>
+  </data>
+  <data name="txtPageShowPokerNews_Appointment" xml:space="preserve">
+    <value>於約局頁顯示</value>
+  </data>
+  <data name="typePOKERNEWSLST_Core" xml:space="preserve">
+    <value>Poker 消息及橫額</value>
+  </data>
+  <data name="typePOKERNEWSDTL_Core" xml:space="preserve">
+    <value>Poker 消息及橫額管理</value>
+  </data>
+  <data name="txtPlsChoosePokerTable" xml:space="preserve">
+    <value>請選擇枱號</value>
+  </data>
+  <data name="txtNewPokerNews" xml:space="preserve">
+    <value>新增消息</value>
+  </data>
+  <data name="txtEditPokerNews" xml:space="preserve">
+    <value>編輯消息及橫額</value>
+  </data>
 </root>

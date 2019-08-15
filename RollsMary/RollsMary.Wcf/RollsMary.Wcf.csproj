@@ -883,9 +883,15 @@
     <Compile Include="ResponseModels\Others\GetRemittanceTranExchangeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerCompanyLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsGroupRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsContentByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsContentRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerLevelRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetProcessPokerNewsRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerReserveLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByRowIDRp.cs" />

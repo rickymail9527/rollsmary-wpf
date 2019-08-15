@@ -165,6 +165,9 @@
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRelatedCategoryOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRoleStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />

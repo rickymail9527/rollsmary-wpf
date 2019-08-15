@@ -2517,6 +2517,90 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeSUNERPAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt) {
+            GetDocumentByCategoryTypeRp _rtn = new GetDocumentByCategoryTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetDocumentByCategoryTypeSUNERPAsync(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetDocumentByCategoryTypeRp GetDocumentByCategoryTypeSUNERP(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt) {
+            GetDocumentByCategoryTypeRp _rtn = new GetDocumentByCategoryTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetDocumentByCategoryTypeSUNERP(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
+                } catch (Exception) {
+                    throw;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetDocumentRp> SetDocumentSUNERPAsync(SetDocumentRt pSetDocumentRt) {
+            SetDocumentRp _rtn = new SetDocumentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pSetDocumentRt.bActionType == 'I')
+                            pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile);
+                    }
+                    _rtn = await _client.SetDocumentSUNERPAsync(pSetDocumentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public SetDocumentRp SetDocumentSUNERP(SetDocumentRt pSetDocumentRt) {
+            SetDocumentRp _rtn = new SetDocumentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                            pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile);
+                    }
+                    _rtn = _client.SetDocumentSUNERP(pSetDocumentRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+
+            return _rtn;
+        }
         #endregion
     }
 

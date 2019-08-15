@@ -330,6 +330,14 @@ namespace RollsMary.Base.Service {
         GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);
 
         GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt);
+
+        Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeSUNERPAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
+
+        GetDocumentByCategoryTypeRp GetDocumentByCategoryTypeSUNERP(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
+
+        Task<SetDocumentRp> SetDocumentSUNERPAsync(SetDocumentRt pSetDocumentRt);
+
+        SetDocumentRp SetDocumentSUNERP(SetDocumentRt pSetDocumentRt);
         #endregion  "SUNERP"
     }
 }

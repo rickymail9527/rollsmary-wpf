@@ -526,6 +526,7 @@
     <Compile Include="ViewModel\UserControls\UcMthEndFxRateViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPagerViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoEnlargeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcPhotoV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcQuestionnaireViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStaffViewModel.cs" />
@@ -847,6 +848,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRM\UcDateRangeView.xaml.cs">
       <DependentUpon>UcDateRangeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcPhotoV2View.xaml.cs">
+      <DependentUpon>UcPhotoV2View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcPrintLayoutView.xaml.cs">
       <DependentUpon>UcPrintLayoutView.xaml</DependentUpon>
@@ -1357,6 +1361,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\CRMDashboard\UCMDAgentTripListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcPhotoV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1890,9 +1898,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService23.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService231.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService3.xsd">
