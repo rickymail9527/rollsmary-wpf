@@ -8,6 +8,9 @@ namespace RollsMary.WebAPI.POKER.Models {
     public class GetAgentProfileRt {
         [JsonProperty(PropertyName = "agent_code_in")]
         public string pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "search_key")]
+        public string pSearchKey { get; set; }
     }
 
     public class GetTeamAgentListRt {
@@ -16,6 +19,9 @@ namespace RollsMary.WebAPI.POKER.Models {
     }
 
     public class GetPokerTranLstRt {
+        [JsonProperty(PropertyName = "agent_code_in")]
+        public string pAgentCodeIn { get; set; }
+
         [JsonProperty(PropertyName = "from_poker_date")]
         public DateTime? pFromPokerDate { get; set; }
 
@@ -395,6 +401,13 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "upd_dt")]
         public DateTime? UpdDT { get; set; }
+
+
+        [JsonProperty(PropertyName = "agent_code_in")]
+        public string AgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "join_state")]
+        public string AgentRecStage { get; set; }
     }
 
     public class PokerTranAgentItem {

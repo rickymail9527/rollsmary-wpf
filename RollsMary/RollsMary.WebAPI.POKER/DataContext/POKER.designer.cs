@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.POKER.DataContext
     #endregion
 		
 		public POKERDataContext() : 
-				base(global::RollsMary.WebAPI.POKER.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["SUNERPConnectionString3"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -140,15 +140,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetPokerAgentLeaveResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.POKER_AgentLogin")]
-		public ISingleResult<POKER_AgentLoginResult> POKER_AgentLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pAreaCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pPhoneNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAreaCode, pPhoneNo, pPassword, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
-			pErrMsg = ((string)(result.GetParameterValue(4)));
-			return ((ISingleResult<POKER_AgentLoginResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.SetPokerInsTranDtl")]
@@ -286,13 +277,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			return ((ISingleResult<GetPokerTranAgentLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerTranLst")]
-		public ISingleResult<GetPokerTranLstResult> GetPokerTranLst([global::System.Data.Linq.Mapping.ParameterAttribute(Name="AgentCodeIn", DbType="VarChar(14)")] string agentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="TranAgentRecStatus", DbType="VarChar(10)")] string tranAgentRecStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="CompNo", DbType="Int")] System.Nullable<int> compNo, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="StartDateTime", DbType="Date")] System.Nullable<System.DateTime> startDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="EndDateTime", DbType="Date")] System.Nullable<System.DateTime> endDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="CurrCode", DbType="VarChar(3)")] string currCode, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RecStatus", DbType="VarChar(10)")] string recStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="TableCodeIn", DbType="VarChar(14)")] string tableCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), agentCodeIn, tranAgentRecStatus, compNo, startDateTime, endDateTime, currCode, recStatus, tableCodeIn);
-			return ((ISingleResult<GetPokerTranLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerTableSeatLst")]
 		public ISingleResult<GetPokerTableSeatLstResult> GetPokerTableSeatLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID)
 		{
@@ -314,6 +298,22 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetPokerRollingCardResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.POKER_AgentLogin")]
+		public ISingleResult<POKER_AgentLoginResult> POKER_AgentLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pAreaCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pPhoneNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAreaCode, pPhoneNo, pPassword, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<POKER_AgentLoginResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerTranLst")]
+		public ISingleResult<GetPokerTranLstResult> GetPokerTranLst([global::System.Data.Linq.Mapping.ParameterAttribute(Name="AgentCodeIn", DbType="VarChar(14)")] string agentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="TranAgentRecStatus", DbType="VarChar(10)")] string tranAgentRecStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="CompNo", DbType="Int")] System.Nullable<int> compNo, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="StartDateTime", DbType="Date")] System.Nullable<System.DateTime> startDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="EndDateTime", DbType="Date")] System.Nullable<System.DateTime> endDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="CurrCode", DbType="VarChar(3)")] string currCode, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RecStatus", DbType="VarChar(100)")] string recStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="TableCodeIn", DbType="VarChar(14)")] string tableCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), agentCodeIn, tranAgentRecStatus, compNo, startDateTime, endDateTime, currCode, recStatus, tableCodeIn);
+			return ((ISingleResult<GetPokerTranLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1814,158 +1814,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class POKER_AgentLoginResult
-	{
-		
-		private long _ID;
-		
-		private string _AgentType;
-		
-		private string _AgentCode;
-		
-		private string _AgentCodeOld;
-		
-		private string _AuthAgentCodeIn;
-		
-		private string _AgentCodeIn;
-		
-		private string _AgentCName;
-		
-		private string _AgentEName;
-		
-		public POKER_AgentLoginResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", DbType="BigInt NOT NULL")]
-		public long ID
-		{
-			get
-			{
-				return this._ID;
-			}
-			set
-			{
-				if ((this._ID != value))
-				{
-					this._ID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentType", DbType="VarChar(50)")]
-		public string AgentType
-		{
-			get
-			{
-				return this._AgentType;
-			}
-			set
-			{
-				if ((this._AgentType != value))
-				{
-					this._AgentType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
-		public string AgentCode
-		{
-			get
-			{
-				return this._AgentCode;
-			}
-			set
-			{
-				if ((this._AgentCode != value))
-				{
-					this._AgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeOld", DbType="NVarChar(20)")]
-		public string AgentCodeOld
-		{
-			get
-			{
-				return this._AgentCodeOld;
-			}
-			set
-			{
-				if ((this._AgentCodeOld != value))
-				{
-					this._AgentCodeOld = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AuthAgentCodeIn
-		{
-			get
-			{
-				return this._AuthAgentCodeIn;
-			}
-			set
-			{
-				if ((this._AuthAgentCodeIn != value))
-				{
-					this._AuthAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
-		public string AgentCName
-		{
-			get
-			{
-				return this._AgentCName;
-			}
-			set
-			{
-				if ((this._AgentCName != value))
-				{
-					this._AgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentEName", DbType="NVarChar(40)")]
-		public string AgentEName
-		{
-			get
-			{
-				return this._AgentEName;
-			}
-			set
-			{
-				if ((this._AgentEName != value))
-				{
-					this._AgentEName = value;
 				}
 			}
 		}
@@ -5005,6 +4853,524 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		}
 	}
 	
+	public partial class GetPokerTableSeatLstResult
+	{
+		
+		private System.Nullable<long> _PokerTranRID;
+		
+		private string _PokaiAppRID;
+		
+		private System.Nullable<long> _TableRID;
+		
+		private System.Nullable<int> _SeatID;
+		
+		private string _SeatType;
+		
+		public GetPokerTableSeatLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerTranRID", DbType="BigInt")]
+		public System.Nullable<long> PokerTranRID
+		{
+			get
+			{
+				return this._PokerTranRID;
+			}
+			set
+			{
+				if ((this._PokerTranRID != value))
+				{
+					this._PokerTranRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokaiAppRID", DbType="VarChar(36)")]
+		public string PokaiAppRID
+		{
+			get
+			{
+				return this._PokaiAppRID;
+			}
+			set
+			{
+				if ((this._PokaiAppRID != value))
+				{
+					this._PokaiAppRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableRID", DbType="BigInt")]
+		public System.Nullable<long> TableRID
+		{
+			get
+			{
+				return this._TableRID;
+			}
+			set
+			{
+				if ((this._TableRID != value))
+				{
+					this._TableRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatID", DbType="Int")]
+		public System.Nullable<int> SeatID
+		{
+			get
+			{
+				return this._SeatID;
+			}
+			set
+			{
+				if ((this._SeatID != value))
+				{
+					this._SeatID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatType", DbType="VarChar(5)")]
+		public string SeatType
+		{
+			get
+			{
+				return this._SeatType;
+			}
+			set
+			{
+				if ((this._SeatType != value))
+				{
+					this._SeatType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPokerAgentRollDtl_ByRowIDResult
+	{
+		
+		private long _PokerCentreRID;
+		
+		private System.Nullable<decimal> _Amount;
+		
+		private System.Nullable<decimal> _ChipAmt;
+		
+		private System.Nullable<decimal> _CommAmt;
+		
+		private System.Nullable<System.DateTime> _RollDT;
+		
+		private string _CurrCode;
+		
+		private decimal _ChipBAmt;
+		
+		private decimal _IOUAmt;
+		
+		private decimal _CashAmt;
+		
+		private decimal _ChipBAmtCommRate;
+		
+		private decimal _IOUAmtCommRate;
+		
+		private decimal _CashAmtCommRate;
+		
+		public GetPokerAgentRollDtl_ByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerCentreRID", DbType="BigInt NOT NULL")]
+		public long PokerCentreRID
+		{
+			get
+			{
+				return this._PokerCentreRID;
+			}
+			set
+			{
+				if ((this._PokerCentreRID != value))
+				{
+					this._PokerCentreRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(29,4)")]
+		public System.Nullable<decimal> Amount
+		{
+			get
+			{
+				return this._Amount;
+			}
+			set
+			{
+				if ((this._Amount != value))
+				{
+					this._Amount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipAmt", DbType="Decimal(29,4)")]
+		public System.Nullable<decimal> ChipAmt
+		{
+			get
+			{
+				return this._ChipAmt;
+			}
+			set
+			{
+				if ((this._ChipAmt != value))
+				{
+					this._ChipAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommAmt", DbType="Decimal(19,4)")]
+		public System.Nullable<decimal> CommAmt
+		{
+			get
+			{
+				return this._CommAmt;
+			}
+			set
+			{
+				if ((this._CommAmt != value))
+				{
+					this._CommAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> RollDT
+		{
+			get
+			{
+				return this._RollDT;
+			}
+			set
+			{
+				if ((this._RollDT != value))
+				{
+					this._RollDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal ChipBAmt
+		{
+			get
+			{
+				return this._ChipBAmt;
+			}
+			set
+			{
+				if ((this._ChipBAmt != value))
+				{
+					this._ChipBAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal IOUAmt
+		{
+			get
+			{
+				return this._IOUAmt;
+			}
+			set
+			{
+				if ((this._IOUAmt != value))
+				{
+					this._IOUAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal CashAmt
+		{
+			get
+			{
+				return this._CashAmt;
+			}
+			set
+			{
+				if ((this._CashAmt != value))
+				{
+					this._CashAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal ChipBAmtCommRate
+		{
+			get
+			{
+				return this._ChipBAmtCommRate;
+			}
+			set
+			{
+				if ((this._ChipBAmtCommRate != value))
+				{
+					this._ChipBAmtCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal IOUAmtCommRate
+		{
+			get
+			{
+				return this._IOUAmtCommRate;
+			}
+			set
+			{
+				if ((this._IOUAmtCommRate != value))
+				{
+					this._IOUAmtCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
+		public decimal CashAmtCommRate
+		{
+			get
+			{
+				return this._CashAmtCommRate;
+			}
+			set
+			{
+				if ((this._CashAmtCommRate != value))
+				{
+					this._CashAmtCommRate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetPokerRollingCardResult
+	{
+		
+		private string _RollTranNo;
+		
+		public SetPokerRollingCardResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string RollTranNo
+		{
+			get
+			{
+				return this._RollTranNo;
+			}
+			set
+			{
+				if ((this._RollTranNo != value))
+				{
+					this._RollTranNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class POKER_AgentLoginResult
+	{
+		
+		private long _ID;
+		
+		private string _AgentType;
+		
+		private string _AgentCode;
+		
+		private string _AgentCodeOld;
+		
+		private string _AuthAgentCodeIn;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCName;
+		
+		private string _AgentEName;
+		
+		private string _AgentCode_Display;
+		
+		public POKER_AgentLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", DbType="BigInt NOT NULL")]
+		public long ID
+		{
+			get
+			{
+				return this._ID;
+			}
+			set
+			{
+				if ((this._ID != value))
+				{
+					this._ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentType", DbType="VarChar(50)")]
+		public string AgentType
+		{
+			get
+			{
+				return this._AgentType;
+			}
+			set
+			{
+				if ((this._AgentType != value))
+				{
+					this._AgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string AgentCode
+		{
+			get
+			{
+				return this._AgentCode;
+			}
+			set
+			{
+				if ((this._AgentCode != value))
+				{
+					this._AgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeOld", DbType="NVarChar(20)")]
+		public string AgentCodeOld
+		{
+			get
+			{
+				return this._AgentCodeOld;
+			}
+			set
+			{
+				if ((this._AgentCodeOld != value))
+				{
+					this._AgentCodeOld = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AuthAgentCodeIn
+		{
+			get
+			{
+				return this._AuthAgentCodeIn;
+			}
+			set
+			{
+				if ((this._AuthAgentCodeIn != value))
+				{
+					this._AuthAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentEName", DbType="NVarChar(40)")]
+		public string AgentEName
+		{
+			get
+			{
+				return this._AgentEName;
+			}
+			set
+			{
+				if ((this._AgentEName != value))
+				{
+					this._AgentEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetPokerTranLstResult
 	{
 		
@@ -5073,6 +5439,12 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		private string _Location;
 		
 		private int _TimeZone;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentRecStage;
+		
+		private System.Nullable<char> _PokerTranAgentRollStatus;
 		
 		public GetPokerTranLstResult()
 		{
@@ -5174,7 +5546,7 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
 		public string CompCName
 		{
 			get
@@ -5190,7 +5562,7 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompEName", DbType="NVarChar(40)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompEName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
 		public string CompEName
 		{
 			get
@@ -5238,7 +5610,7 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
 		public string TableCName
 		{
 			get
@@ -5605,351 +5977,51 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				}
 			}
 		}
-	}
-	
-	public partial class GetPokerTableSeatLstResult
-	{
 		
-		private System.Nullable<long> _PokerTranRID;
-		
-		private string _PokaiAppRID;
-		
-		private System.Nullable<long> _TableRID;
-		
-		private System.Nullable<int> _SeatID;
-		
-		private string _SeatType;
-		
-		public GetPokerTableSeatLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerTranRID", DbType="BigInt")]
-		public System.Nullable<long> PokerTranRID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
 		{
 			get
 			{
-				return this._PokerTranRID;
+				return this._AgentCodeIn;
 			}
 			set
 			{
-				if ((this._PokerTranRID != value))
+				if ((this._AgentCodeIn != value))
 				{
-					this._PokerTranRID = value;
+					this._AgentCodeIn = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokaiAppRID", DbType="VarChar(36)")]
-		public string PokaiAppRID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentRecStage", DbType="VarChar(14)")]
+		public string AgentRecStage
 		{
 			get
 			{
-				return this._PokaiAppRID;
+				return this._AgentRecStage;
 			}
 			set
 			{
-				if ((this._PokaiAppRID != value))
+				if ((this._AgentRecStage != value))
 				{
-					this._PokaiAppRID = value;
+					this._AgentRecStage = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableRID", DbType="BigInt")]
-		public System.Nullable<long> TableRID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerTranAgentRollStatus", DbType="Char(1)")]
+		public System.Nullable<char> PokerTranAgentRollStatus
 		{
 			get
 			{
-				return this._TableRID;
+				return this._PokerTranAgentRollStatus;
 			}
 			set
 			{
-				if ((this._TableRID != value))
+				if ((this._PokerTranAgentRollStatus != value))
 				{
-					this._TableRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatID", DbType="Int")]
-		public System.Nullable<int> SeatID
-		{
-			get
-			{
-				return this._SeatID;
-			}
-			set
-			{
-				if ((this._SeatID != value))
-				{
-					this._SeatID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatType", DbType="VarChar(5)")]
-		public string SeatType
-		{
-			get
-			{
-				return this._SeatType;
-			}
-			set
-			{
-				if ((this._SeatType != value))
-				{
-					this._SeatType = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetPokerAgentRollDtl_ByRowIDResult
-	{
-		
-		private long _PokerCentreRID;
-		
-		private System.Nullable<decimal> _Amount;
-		
-		private System.Nullable<decimal> _ChipAmt;
-		
-		private System.Nullable<decimal> _CommAmt;
-		
-		private System.Nullable<System.DateTime> _RollDT;
-		
-		private string _CurrCode;
-		
-		private decimal _ChipBAmt;
-		
-		private decimal _IOUAmt;
-		
-		private decimal _CashAmt;
-		
-		private decimal _ChipBAmtCommRate;
-		
-		private decimal _IOUAmtCommRate;
-		
-		private decimal _CashAmtCommRate;
-		
-		public GetPokerAgentRollDtl_ByRowIDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerCentreRID", DbType="BigInt NOT NULL")]
-		public long PokerCentreRID
-		{
-			get
-			{
-				return this._PokerCentreRID;
-			}
-			set
-			{
-				if ((this._PokerCentreRID != value))
-				{
-					this._PokerCentreRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(29,4)")]
-		public System.Nullable<decimal> Amount
-		{
-			get
-			{
-				return this._Amount;
-			}
-			set
-			{
-				if ((this._Amount != value))
-				{
-					this._Amount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipAmt", DbType="Decimal(29,4)")]
-		public System.Nullable<decimal> ChipAmt
-		{
-			get
-			{
-				return this._ChipAmt;
-			}
-			set
-			{
-				if ((this._ChipAmt != value))
-				{
-					this._ChipAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommAmt", DbType="Decimal(19,4)")]
-		public System.Nullable<decimal> CommAmt
-		{
-			get
-			{
-				return this._CommAmt;
-			}
-			set
-			{
-				if ((this._CommAmt != value))
-				{
-					this._CommAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollDT", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> RollDT
-		{
-			get
-			{
-				return this._RollDT;
-			}
-			set
-			{
-				if ((this._RollDT != value))
-				{
-					this._RollDT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string CurrCode
-		{
-			get
-			{
-				return this._CurrCode;
-			}
-			set
-			{
-				if ((this._CurrCode != value))
-				{
-					this._CurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmt", DbType="Decimal(38,4) NOT NULL")]
-		public decimal ChipBAmt
-		{
-			get
-			{
-				return this._ChipBAmt;
-			}
-			set
-			{
-				if ((this._ChipBAmt != value))
-				{
-					this._ChipBAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmt", DbType="Decimal(38,4) NOT NULL")]
-		public decimal IOUAmt
-		{
-			get
-			{
-				return this._IOUAmt;
-			}
-			set
-			{
-				if ((this._IOUAmt != value))
-				{
-					this._IOUAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashAmt", DbType="Decimal(38,4) NOT NULL")]
-		public decimal CashAmt
-		{
-			get
-			{
-				return this._CashAmt;
-			}
-			set
-			{
-				if ((this._CashAmt != value))
-				{
-					this._CashAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
-		public decimal ChipBAmtCommRate
-		{
-			get
-			{
-				return this._ChipBAmtCommRate;
-			}
-			set
-			{
-				if ((this._ChipBAmtCommRate != value))
-				{
-					this._ChipBAmtCommRate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
-		public decimal IOUAmtCommRate
-		{
-			get
-			{
-				return this._IOUAmtCommRate;
-			}
-			set
-			{
-				if ((this._IOUAmtCommRate != value))
-				{
-					this._IOUAmtCommRate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashAmtCommRate", DbType="Decimal(38,6) NOT NULL")]
-		public decimal CashAmtCommRate
-		{
-			get
-			{
-				return this._CashAmtCommRate;
-			}
-			set
-			{
-				if ((this._CashAmtCommRate != value))
-				{
-					this._CashAmtCommRate = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetPokerRollingCardResult
-	{
-		
-		private string _RollTranNo;
-		
-		public SetPokerRollingCardResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranNo", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string RollTranNo
-		{
-			get
-			{
-				return this._RollTranNo;
-			}
-			set
-			{
-				if ((this._RollTranNo != value))
-				{
-					this._RollTranNo = value;
+					this._PokerTranAgentRollStatus = value;
 				}
 			}
 		}

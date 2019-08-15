@@ -1241,42 +1241,32 @@ namespace RollsMary.Data.Infos.Store {
             }
         }
 
-        // "SUNERP db"
-        #region "SUNERP db"
-        public List<DataContext.SUNERP.StoreContext.GetAgentProfileOthers_ByAgentCodeInResult> GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.StoreContext.GetAgentProfileOthers_ByAgentCodeInResult> _rtnList = null;
+        public List<DataContext.SUNERP.StoreContext.GetAgentProfileHoldChipTranListResult> GetAgentProfileHoldChipTranList(GetAgentProfileHoldChipTranListRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetAgentProfileHoldChipTranListResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAgentProfileOthers_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                    pMsg = "OK";
-                }
-
-                return _rtnList;
-
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileOthers_ByAgentCodeIn", _ex);
-                throw new Exception(_ex.Message);
-            }
-
-        }
-
-        public List<DataContext.SUNERP.StoreContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.StoreContext.GetAgentProfileAppsSettingResult> _rtnList = null;
-            try {
-                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetAgentProfileHoldChipTranList(
+                            pRt.bMainCompNo,
+                            pRt.pAgentCodeIn,
+                            pRt.pRefNo,
+                            pRt.pStartDate,
+                            pRt.pEndDate,
+                            pRt.pHoldStatus,
+                            pRt.bPageSize,
+                            pRt.bPageNum
+                        ).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
-
         }
+
+        // "SUNERP db"
+        #region "SUNERP db"
 
         public void SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
@@ -1363,6 +1353,21 @@ namespace RollsMary.Data.Infos.Store {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+		        
+		public List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentOverdueMarkerSummaryByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
             }
         }

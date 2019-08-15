@@ -135,7 +135,7 @@ namespace RollsMary.Queue {
             string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS", "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS",
             "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
             "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS","SCMV3_TELEBET_EXCHANGE","SCMV3_TELB_AGENT_DAILY_SUM_SMS","SCMV3_EASYBET_AGENT_DAILY_SMS","SCMV3_TELB_DATA_MONITORING_SMS","SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS",
-            "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS"};
+            "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS"};
 
             //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
             //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
@@ -152,37 +152,42 @@ namespace RollsMary.Queue {
             if (!_retryProcsType.Contains(pData.wProcsType)) {
                 switch (pData.wProcsType) {
                     case "OPERATERMSMS":
-                        //OP#27076, 營運SMS
-                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
-                        spParamLst = pData.wSpParam.Split(',');
-                        string sRowID = "";
-                        string sSeqNo = "";
-                        string sAgentCodeIn = "";
-                        string sIntroducer = "";
-                        string sLastSectionNo = "";
-                        string sStatusOperate = "";
-                        string sSetStatusPlace = "";
-                        string sValue = "";
-                        foreach (string spParam in spParamLst) {
-                            sValue = spParam.Substring(spParam.IndexOf("=") + 1, spParam.Length - spParam.IndexOf("=") - 1);
-                            if (spParam.StartsWith("@RowID")) {
-                                sRowID = sValue;
-                            } else if (spParam.StartsWith("@pSeqNo")) {
-                                sSeqNo = sValue;
-                            } else if (spParam.StartsWith("@pAgentCodeIn")) {
-                                sAgentCodeIn = sValue;
-                            } else if (spParam.StartsWith("@pIntroducer")) {
-                                sIntroducer = sValue;
-                            } else if (spParam.StartsWith("@pLastSectionNo")) {
-                                sLastSectionNo = sValue;
-                            } else if (spParam.StartsWith("@pStatusOperate")) {
-                                sStatusOperate = sValue;
-                            } else if (spParam.StartsWith("@pSetStatusPlace")) {
-                                sSetStatusPlace = sValue;
+                        try {
+                            //OP#27076, 營運SMS
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            string sRowID = "";
+                            string sSeqNo = "";
+                            string sAgentCodeIn = "";
+                            string sIntroducer = "";
+                            string sLastSectionNo = "";
+                            string sStatusOperate = "";
+                            string sSetStatusPlace = "";
+                            string sValue = "";
+                            foreach (string spParam in spParamLst) {
+                                sValue = spParam.Substring(spParam.IndexOf("=") + 1, spParam.Length - spParam.IndexOf("=") - 1);
+                                if (spParam.StartsWith("@RowID")) {
+                                    sRowID = sValue;
+                                } else if (spParam.StartsWith("@pSeqNo")) {
+                                    sSeqNo = sValue;
+                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                    sAgentCodeIn = sValue;
+                                } else if (spParam.StartsWith("@pIntroducer")) {
+                                    sIntroducer = sValue;
+                                } else if (spParam.StartsWith("@pLastSectionNo")) {
+                                    sLastSectionNo = sValue;
+                                } else if (spParam.StartsWith("@pStatusOperate")) {
+                                    sStatusOperate = sValue;
+                                } else if (spParam.StartsWith("@pSetStatusPlace")) {
+                                    sSetStatusPlace = sValue;
+                                }
                             }
+                            ProcessOperateRmSMS(pData.wCompNo.Value, Convert.ToInt64(sRowID), sAgentCodeIn, Convert.ToInt32(sSeqNo), sIntroducer, Convert.ToInt32(sLastSectionNo), sStatusOperate, sSetStatusPlace);
+                            ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
-                        ProcessOperateRmSMS(pData.wCompNo.Value, Convert.ToInt64(sRowID), sAgentCodeIn, Convert.ToInt32(sSeqNo), sIntroducer, Convert.ToInt32(sLastSectionNo), sStatusOperate, sSetStatusPlace);
-                        ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
                         break;
                     case "CHIPINTGRP":
                         if (pData.wSpName == "spq.GetChipIntTmpBatchNo")
@@ -1243,6 +1248,24 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
+                    case "SCMV3_TELB_AGENT_RESET_WEBPW_SMS":
+                        try {
+
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            pAgentCodeIn = "";
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pAgentCodeIn")) {
+                                    pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+                            ProcessSCMv3TelbAgentResetWebPasswordSMS(pAgentCodeIn);
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
                     case "SCMV3_TELB_EXIT_SMS":
                         try {
 
@@ -1551,6 +1574,26 @@ namespace RollsMary.Queue {
                             if (pMsg == "OK")
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
                             //    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+                    case "AGENTPROFILECREDITSET_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+
+                            string _pCreditStatus = string.Empty;
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pRowID")) {
+                                    pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pCreditStatus")) {
+                                    _pCreditStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+                            ProcessAgentProfileCreditSetSMS(pRowID, _pCreditStatus);
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
@@ -1949,6 +1992,9 @@ namespace RollsMary.Queue {
             if (pData.wApiName.Contains(ENUM_API_NAME.SUNERP_API_FundInBPlayInfo.ToString())) {
                 pIsFind = true;
                 ProcssFundInBPlayInfo(pData);
+            } else if (pData.wApiName.Contains(ENUM_API_NAME.SUNERP_API_SCMv3_ResetPassword.ToString())) {
+                pIsFind = true;
+                ProcessApiSUNERPSCMv3ResetPassword(pData);
             }
         }
 

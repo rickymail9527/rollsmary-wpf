@@ -266,6 +266,8 @@ namespace RollsMary.SignalR.Model {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         } else if (__queryName == QueryName.SUNERP_PokerTranCentreRequest) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.RemittanceShift.ToString()) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceShiftCount(__queryName, _model.RecCount, _model.ShiftDate, _model.UpdByName);
                                         } else {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         }
@@ -306,6 +308,8 @@ namespace RollsMary.SignalR.Model {
                                     //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
                                 }
                             } else if (__queryType == QueryType.CHANGE) {
+                                DateTime? _latestUpdateTime = null;
+
                                 if (__queryName == QueryName.Version.ToString()) {
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
                                     if (_dataList.Count() > 0) {
@@ -402,6 +406,8 @@ namespace RollsMary.SignalR.Model {
                                         foreach (PushDataChangeModel _pd in _pushDataList) {
                                             _context.Clients.Group(_pd.wType + "_" + _pd.wTarget).pushDeviceData(_pd.wValue, _pd.wType);
                                         }
+
+                                        _latestUpdateTime = _pushDataList.Max(x => x.wUpdDt);
                                     }
                                 } else if (__queryName == QueryName.CompleteDeptNotification.ToString()) {
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
@@ -505,7 +511,9 @@ namespace RollsMary.SignalR.Model {
                                     }
                                 }
 
-                                DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                if(_latestUpdateTime == null)
+                                    _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+
                                 Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
                                 LastValue = _latestUpdateTime;
                             }

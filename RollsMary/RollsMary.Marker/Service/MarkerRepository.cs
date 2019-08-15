@@ -1111,11 +1111,11 @@ namespace RollsMary.Marker.Service {
             }
         }
 
-        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+        public async Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rtn = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                    _rtn = await _client.GetAgentOverdueMarkerSummaryByAgentCodeInAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

@@ -93,7 +93,15 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         pShowTourDesc = Lang.txtAbroad;
                         break;
                 }
-                _sheet.Cells["B2"].Value = pShowTourDesc;
+
+                //2019-07-19 SCM時不顯示類別
+                if (__IsTelB) {
+                    _sheet.Cells["A2"].Value = "";
+                    _sheet.Cells["B2"].Value = "";
+                } else {
+                    _sheet.Cells["B2"].Value = pShowTourDesc;
+                }
+
 
                 int _startRow = 6;
 

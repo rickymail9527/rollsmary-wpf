@@ -1752,22 +1752,18 @@ namespace RollsMary.Wcf.Services {
 
         #region SUNERP
 
-        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
-
+        public GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rp = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
             string _msg = String.Empty;
-
             try {
                 RollingInfo _info = new RollingInfo();
-                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
+                _rp.wLst = _info.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
-
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
-
             return _rp;
         }
         
@@ -1788,6 +1784,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentProfileConditionSetByAgentCodeInRp GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt) {
+            GetAgentProfileConditionSetByAgentCodeInRp _rp = new GetAgentProfileConditionSetByAgentCodeInRp();
+            string _msg = String.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetAgentProfileConditionSetByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+		
         public GetPokerAgentRollInfoRp GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
             GetPokerAgentRollInfoRp _rp = new GetPokerAgentRollInfoRp();
             string _msg = string.Empty;

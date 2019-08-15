@@ -17,7 +17,7 @@
         public const string NewDeptNotification = "NewDeptNotification";
         public const string CompleteDeptNotification = "CompleteDeptNotification";
         public const string CustTelB_ROLLING = "CustTelB_ROLLING";
-        public const string TelebetTranDtl = "TelebetTranDtl";        
+        public const string TelebetTranDtl = "TelebetTranDtl";
         public const string QuickTranRequest = "QuickTranRequest";
         public const string IVRActionVerifyRequest = "IVRActionVerifyRequest";
         public const string RollingCentre = "RollingCentre";
@@ -36,5 +36,7 @@
         public const string SUNERP_PokerTranCentreRequest = "PokerTranCentre";
         public const string RemittanceTranExchange = "RemittanceTranExchange";
         public const string SUNERP_TelebetPropsChipTranRequest = "TelebetPropsChipTranRequest";
+        public const string SUNERP_HoldChipTranRequest = "HoldChipTran";
+        public const string RemittanceShift = "RemittanceShift";
     }
 }

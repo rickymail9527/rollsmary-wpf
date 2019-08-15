@@ -40,6 +40,7 @@ AS
                 wRoomPrice ,
                 wBreakfastPrice ,
                 wRoomCost ,
+                AHD.wExtraBedPrice,
                 wIsCustomized ,
                 AHD.wStatus ,
                 wAllotmentStatus = IIF(AHD.wStatus = 'A', 'P', 'C'),
@@ -50,7 +51,8 @@ AS
                 AHD.wAllotmentQty ,
                 AHD.wBookedQty ,
                 AHD.wExtraQty,
-                wRoomsLeft = ( AHD.wAllotmentQty + AHD.wExtraQty ) - AHD.wBookedQty,
+                AHD.wOnHoldQty, -- 停用數量
+                wRoomsLeft = ( AHD.wAllotmentQty + AHD.wExtraQty ) - AHD.wOnHoldQty - AHD.wBookedQty, -- 剩餘房額 = 房間配額 + 額外房 - 停用 - 已訂
                 wUpdByCName = IIF(@pLangCd = 'en-GB', USR.wName, USR.wCName),
                 wCreatedByCName = IIF(@pLangCd = 'en-GB', CRUSR.wName, CRUSR.wCName)
             FROM dbo.eAllotmentHotelDaily AS AHD

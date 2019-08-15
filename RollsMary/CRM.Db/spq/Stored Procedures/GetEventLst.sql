@@ -35,6 +35,8 @@ AS
                 me.wStatus ,
                 me.wBookingStartDate,
                 me.wBookingEndDate,
+                me.wSunCRMStartDate,
+                me.wSunCRMEndDate,
                 me.wCrtDt ,
                 me.wCrtBy ,
                 me.wUpdDt ,

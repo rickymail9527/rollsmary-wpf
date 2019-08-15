@@ -137,11 +137,11 @@ AS
 
         IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ( 'I', 'U' )
         BEGIN
-            SELECT @sErrorMsg = CASE WHEN ISNULL(eb.wReqCounterRid, 0) <= 0   THEN N'要求櫃台不能為空。'
-                                     WHEN ISNULL(eb.wDebitCounterRid, 0) <= 0 THEN N'扣數櫃台不能為空。'
-                                     WHEN NULLIF(eb.wReqAgentCodeIn, '') IS NULL   THEN N'使用戶口不能為空。'
-                                     WHEN NULLIF(eb.wDebitAgentCodeIn, '') IS NULL THEN N'扣數戶口不能為空。'
-                                     WHEN NULLIF(eb.wReqDepartment, '') IS NULL    THEN N'要不部門不能為空。'
+            SELECT @sErrorMsg = CASE WHEN ISNULL(eb.wReqCounterRid, 0) <= 0         THEN N'要求櫃台不能為空。'
+                                     WHEN ISNULL(eb.wDebitCounterRid, 0) <= 0       THEN N'扣數櫃台不能為空。'
+                                     WHEN NULLIF(eb.wReqAgentCodeIn, '') IS NULL    THEN N'使用戶口不能為空。'
+                                     WHEN NULLIF(eb.wDebitAgentCodeIn, '') IS NULL  THEN N'扣數戶口不能為空。'
+                                     WHEN NULLIF(eb.wReqDepartment, '') IS NULL     THEN N'要求部門不能為空。'
                                 END
             FROM #sDataSet_SetBooking eb
         END
@@ -317,11 +317,12 @@ AS
         ELSE
             IF @pActionType = 'U'
                 BEGIN
-            -- 扣數戶口 / 按金金額有變動
+            -- 扣數戶口 / 按金金額有變動、按金日期修改為確認按金日期之後的日子
                     SELECT  @sAnyDepositChange = COUNT(1)
                     FROM    #sDataSet_SetBooking tmp
                             INNER JOIN dbo.eBooking b ON tmp.RowID = b.RowID
-                    WHERE   tmp.wDepositAmt != b.wDepositAmt OR tmp.wDebitAgentCodeIn != b.wDebitAgentCodeIn
+                    WHERE   tmp.wDepositAmt != b.wDepositAmt OR tmp.wDebitAgentCodeIn != b.wDebitAgentCodeIn OR (CAST(FORMAT(tmp.wDepositDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2)>b.wDepositDebitDt)
+
                 END
             ELSE
                 IF @pActionType = 'D'
@@ -342,6 +343,39 @@ AS
                 CONCAT(sp.wYear, sp.wMonth) <= @vMthEndYearMth
         ) BEGIN
             SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that.');
+            THROW 50001, @pErrMsg, 1;
+        END
+
+        --所有預訂->取消按金的日期 不可早於 確認該筆按金時的日期
+        DECLARE @sOldBookingStatus VARCHAR(10)
+        SELECT  @sOldBookingStatus=b.wBookingStatus
+        FROM    #sDataSet_SetBooking tmp
+        INNER JOIN dbo.eBooking b ON tmp.RowID = b.RowID
+
+        IF @pActionType IN ('U','D')AND EXISTS(
+            SELECT 1 
+            FROM    #sDataSet_SetBooking tmp
+            INNER JOIN dbo.eBooking b ON tmp.RowID = b.RowID
+            WHERE   tmp.wDepositAmt != b.wDepositAmt AND b.wDepositAmt!=0 AND ((CAST(FORMAT(tmp.wDepositDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2)<b.wDepositDebitDt)
+                    OR (tmp.wBookingStatus IN ('CL','UQ','C') AND @sOldBookingStatus !='C' AND (CAST(FORMAT(tmp.wDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2)<b.wDepositDebitDt))
+                    OR (tmp.wBookingStatus='RF' AND tmp.wBookingType = 'ROOM' AND (CAST(FORMAT(tmp.wCancelDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2)<b.wDepositDebitDt))
+                     )
+        ) BEGIN
+            SET @pErrMsg = N'取消按金的日期 不可早於 確認該筆按金時的日期';
+            THROW 50001, @pErrMsg, 1;
+        END
+
+        --按金相同的話，不能更改按金日期
+        IF @pActionType IN ('U','D')AND EXISTS(
+            SELECT 1 
+            FROM    #sDataSet_SetBooking tmp
+            INNER JOIN dbo.eBooking b ON tmp.RowID = b.RowID
+            WHERE   tmp.wDepositAmt = b.wDepositAmt  AND 
+                    (CAST(FORMAT(tmp.wDepositDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2)<b.wDepositDebitDt)
+                    AND b.wDepositAmt!=0
+                   
+        ) BEGIN
+            SET @pErrMsg = N'如要更改按金日期到之前的日子，請先把按金歸0。';
             THROW 50001, @pErrMsg, 1;
         END
         --------------------------------------------------------
@@ -385,6 +419,7 @@ AS
                 tmp.wOwnerAuthTelephone ,
                 tmp.wDepositAmt ,
                 wOriginalDepositAmt = b.wDepositAmt,
+                wOriginalDepositDebitDt=b.wDepositDebitDt,
                 tmp.wDepositDebitDt, -- 按金日期
                 tmp.wBookingStatus, -- 預訂狀態
                 tmp.wCoordinator ,
@@ -907,7 +942,10 @@ AS
                                       )
                                       OR @pActionType = 'D'
                                       OR ( @pActionType = 'U'
-                                           AND tmp.wDepositAmt != tmp.wOriginalDepositAmt
+                                           AND ((tmp.wDepositAmt != tmp.wOriginalDepositAmt) 
+                                                OR( CAST(FORMAT(tmp.wDepositDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2)>CAST(FORMAT(tmp.wOriginalDepositDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2)
+                                                   AND tmp.wDepositAmt = tmp.wOriginalDepositAmt AND tmp.wDepositAmt!=0)
+                                               )
                                          )
                                     )
 
@@ -1003,14 +1041,25 @@ AS
                                                          WHEN @vwBookingStatus = 'RF' THEN @vwCancelDebitDt -- @vwDepositAmt = 0
                                                          WHEN @vwBookingType = 'CHANGEHOTEL' THEN @vwDepositDebitDt -- @vwDepositAmt > 0
                                                          ELSE @vwDepositDebitDt END;
+                                    
+                                    SET @sDebitDt = ISNULL(@sDebitDt, GETDATE());
 
                                     SET @vRemark = CONCAT(N'<預訂按金>', dbo.fnGetBookingTypeName(@vwBookingType), N', 編號: ', @vwRefNo);
 
-                                    IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
+                                    IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(@sDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
                                     BEGIN
-                                        DECLARE @zTmpDate DATE;
-                                        SET @zTmpDate =  CAST(ISNULL(@vwCancelDebitDt, @vwDebitDt) AS date);
-                                        EXEC RollsMary.dbo.spqGetCompPeriod @vwCompNo, @vwCompNo, @zTmpDate, 'Y', 'N';
+                                        -- 日期不對？
+                                         DECLARE @zTmpDate DATE;
+                                         SET @zTmpDate =  CAST(ISNULL(@vwCancelDebitDt, @vwDebitDt) AS date);
+                                        -- EXEC RollsMary.dbo.spqGetCompPeriod @vwCompNo, @vwCompNo, @zTmpDate, 'Y', 'N';
+                                        EXEC RollsMary.dbo.spqGetCompPeriod @vwCompNo, @vwCompNo, @sDebitDt, 'Y', 'N';
+
+                                        -- wPeriodCodeIn獲取失敗，拋出異常
+                                        IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(@sDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
+                                        BEGIN
+                                            SET @pErrMsg = CONCAT('{', 'wErrMsg:''wPeriodCodeIn IS NULL''', ',vwCompNo:', CAST(@vwCompNo AS VARCHAR), ',sDebitDt:''', FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd  12:00:00'), ''',zTmpDate:''', FORMAT(@zTmpDate, 'yyyy-MM-dd'), '''}');
+                                            THROW 50001, @pErrMsg, 1;
+                                        END;
                                     END
 
                                     SET @vXMLInsertExp = (
@@ -1044,7 +1093,7 @@ AS
                                                 wVoucherNo = '' ,
                                                 wVoucherDt = FORMAT(@sDebitDt, 'yyyy-MM-dd') ,
                                                 wRemark = @vRemark ,
-                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime ORDER BY sp.wPeriodCodeIn) ,
+                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(@sDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime ORDER BY sp.wPeriodCodeIn) ,
                                                 wExpType = 'I' ,
                                                 wExpGroup = 'RCRM' ,
                                                 wDeductType = 'DC' ,
@@ -1100,6 +1149,11 @@ AS
                                                     SET @pErrMsg = @vErrMsg;
                                                     THROW 50001, @pErrMsg, 1;
                                                 END;
+                                            IF NOT EXISTS( SELECT 1 FROM RollsMary.dbo.eExpTran e INNER JOIN @tExpTran et ON e.RowID=et.RowId)
+                                                BEGIN
+                                                   SET @pErrMsg = N'沒有對應的射數記錄，保存失敗';
+                                                    THROW 50001, @pErrMsg, 1;
+                                                END;
                                         END;
 /*                                    EXEC RollsMary.apiSet.CRM_SetExpTran @pRowID = 0, -- bigint
                                         @pCRMRefSysId = @vRowID, -- varchar(40)
@@ -1146,7 +1200,7 @@ AS
             IF @pReturnResultSet = 'Y'
                 SELECT  RowID
                 FROM    #sDataSet_SetBooking;	
-                    
+           
             RETURN;
         END TRY
         BEGIN CATCH

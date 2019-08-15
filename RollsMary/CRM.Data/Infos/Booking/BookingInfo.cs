@@ -1952,7 +1952,7 @@ namespace CRM.Data.Infos.Booking {
                 ref _bookingRefNo,
                 ref _errCode,
                 ref _msg
-            ), pRt, ref pMsg);
+            ), pRt, ref _msg);
 
             wBookingRid = _bookingRid;
             wBookingRestaurantRid = _bookingRestaurantRid;
@@ -3068,15 +3068,22 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        // 同一filter，同一時間，只能有一個線程Get數據
+        private static Dictionary<string, object> __getDeptRoomRequestSummaryLstToken = new Dictionary<string, object>();
         public List<GetDeptRoomRequestSummaryLstResult> GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomRequestSummaryLst(
-                XElement.Parse(pRt.pFilterXML),
-                pRt.bPageSize,
-                pRt.bPageNum,
-                pRt.bLangCd
-            ), pRt, ref pMsg);
+            if (!__getDeptRoomRequestSummaryLstToken.ContainsKey(pRt.pFilterXML ?? string.Empty))
+                __getDeptRoomRequestSummaryLstToken.Add(pRt.pFilterXML ?? string.Empty, new Object());
 
-            return _lst;
+            lock (__getDeptRoomRequestSummaryLstToken[pRt.pFilterXML ?? string.Empty]) {
+                var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomRequestSummaryLst(
+                    XElement.Parse(pRt.pFilterXML),
+                    pRt.bPageSize,
+                    pRt.bPageNum,
+                    pRt.bLangCd
+                ), pRt, ref pMsg);
+
+                return _lst;
+            }
         }
 
         public List<SetDeptRequsetRoomResult> SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt, ref int? pErrCode, ref string pMsg) {
@@ -3149,21 +3156,35 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        // 同一filter，同一時間，只能有一個線程Get數據
+        private static Dictionary<string, object> __getDeptReqRoomSummaryToken = new Dictionary<string, object>();
         public List<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomSummary(
-                XElement.Parse(pRt.pFilterXML)
-            ), pRt, ref pMsg);
+            if (!__getDeptReqRoomSummaryToken.ContainsKey(pRt.pFilterXML ?? string.Empty))
+                __getDeptReqRoomSummaryToken.Add(pRt.pFilterXML ?? string.Empty, new Object());
 
-            return _lst;
+            lock (__getDeptReqRoomSummaryToken[pRt.pFilterXML ?? string.Empty]) {
+                var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomSummary(
+                    XElement.Parse(pRt.pFilterXML)
+                ), pRt, ref pMsg);
+
+                return _lst;
+            }
         }
 
+        // 同一filter，同一時間，只能有一個線程Get數據
+        private static Dictionary<string, object> __getDeptRoomCalendarSummaryToken = new Dictionary<string, object>();
         public List<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomCalendarSummary(
-                XElement.Parse(pRt.pFilterXML),
-                pRt.pLangCd
-            ), pRt, ref pMsg);
+            if (!__getDeptRoomCalendarSummaryToken.ContainsKey(pRt.pFilterXML ?? string.Empty))
+                __getDeptRoomCalendarSummaryToken.Add(pRt.pFilterXML ?? string.Empty, new Object());
 
-            return _lst;
+            lock (__getDeptRoomCalendarSummaryToken[pRt.pFilterXML ?? string.Empty]) {
+                var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomCalendarSummary(
+                    XElement.Parse(pRt.pFilterXML),
+                    pRt.pLangCd
+                ), pRt, ref pMsg);
+
+                return _lst;
+            }
         }
 
         public List<GetEventCalendarSummaryResult> GetEventCalendarSummary(GetEventCalendarSummaryRt pRt, ref string pMsg) {
@@ -3177,13 +3198,20 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        // 同一filter，同一時間，只能有一個線程Get數據
+        private static Dictionary<string, object> __getDeptRoomWeekCalendarSummaryToken = new Dictionary<string, object>();
         public List<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomWeekCalendarSummary(
-                XElement.Parse(pRt.pFilterXML),
-                pRt.pLangCd
-           ), pRt, ref pMsg);
+            if (!__getDeptRoomWeekCalendarSummaryToken.ContainsKey(pRt.pFilterXML ?? string.Empty))
+                __getDeptRoomWeekCalendarSummaryToken.Add(pRt.pFilterXML ?? string.Empty, new Object());
 
-            return _lst;
+            lock (__getDeptRoomWeekCalendarSummaryToken[pRt.pFilterXML ?? string.Empty]) {
+                var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomWeekCalendarSummary(
+                    XElement.Parse(pRt.pFilterXML),
+                    pRt.pLangCd
+               ), pRt, ref pMsg);
+
+                return _lst;
+            }
         }
 
         public List<GetRollingWinLossForDeptRoomResult> GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt, ref string pMsg) {
@@ -3206,7 +3234,7 @@ namespace CRM.Data.Infos.Booking {
         // Get每日房間配置計算總值
         public List<GetDeptReqRoomHotelDailyLstResult> GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomHotelDailyLst(
-                pRt.pHotemRoomRid,
+                pRt.pRoomRid,
                 pRt.pStartDate,
                 pRt.pEndDate
             ), pRt, ref pMsg);
@@ -3294,6 +3322,31 @@ namespace CRM.Data.Infos.Booking {
             }
 
             return _result;
+        }
+
+        public List<GetBookingHotelOfSunTripResult> GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHotelOfSunTrip(), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<SetDeptRequsetRoomTestModeResult> SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptRequsetRoomTestMode(
+                null,
+                pRt.pUpdBy,
+                pRt.bMainCompNo,
+                0,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
+
+            return _lst;
         }
         #endregion
 

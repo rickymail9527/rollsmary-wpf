@@ -132,6 +132,11 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
+            // 2019-07-24: OP#31780
+            if (ParamIn.bActionType == ActionType.INSERT) {
+                UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedDepartment = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst?.FirstOrDefault(item => item.Key == "ROOM");
+            }
+
             var _bookingStatus = AdditionalExpenseResult.wBookingStatus?.ToUpper() ?? "P";
 
             if (ParamIn?.bActionType == ActionType.INSERT && ParamIn.bRowID > 0) {
@@ -1399,8 +1404,8 @@ namespace CRM.Booking.ViewModel {
                     pSeviceCounter.wDebitAccount, pSeviceCounter.wAssistantBooker,
                     pSeviceCounter.wAssistantBookerPhn,
                     pSeviceCounter.wDebitAccount.TryParse<long>(),
-                    pSeviceCounter.wDepartmentRequested,
-                    pSeviceCounter.wStaffRequested.TryParse<long>(),
+                    "ROOM", // pSeviceCounter.wDepartmentRequested,
+                    0, //pSeviceCounter.wStaffRequested.TryParse<long>(),
                     pSeviceCounter.wDebitAccount.TryParse<long>(),
                     pSeviceCounter.wDebitAccount,
                     pSeviceCounter.wCoordinator,
@@ -1424,8 +1429,8 @@ namespace CRM.Booking.ViewModel {
                     pServiceCounter.wAssistantBooker,
                     pServiceCounter.wAssistantBookerPhn,
                     pServiceCounter.wClientRequested.TryParse<long>(),
-                    pServiceCounter.wDepartmentRequested,
-                    pServiceCounter.wStaffRequested.TryParse<long>(),
+                    "ROOM", //pServiceCounter.wDepartmentRequested,
+                    0, // pServiceCounter.wStaffRequested.TryParse<long>(),
                     pServiceCounter.wDebitClientAccount.TryParse<long>(),
                     pServiceCounter.wOwnerCode,
                     pServiceCounter.wCoordinator,
@@ -1579,8 +1584,8 @@ namespace CRM.Booking.ViewModel {
                     pBookingResult.wAsstBooker,
                     pBookingResult.wAssBookerTel,
                     pBookingResult.wReqCustomerRid,
-                    pBookingResult.wReqDepartment,
-                    pBookingResult.wReqUserRid,
+                    "ROOM", // pBookingResult.wReqDepartment,
+                    0, //pBookingResult.wReqUserRid,
                     pBookingResult.wDebitCustomerRid,
                     pBookingResult.wApprovalAgentCodeIn,
                     pBookingResult.wCoordinator,

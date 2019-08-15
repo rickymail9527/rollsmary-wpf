@@ -109,11 +109,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private void InitialRoomFilter() {
             // 地區
             var _region = new AutoCompleteTextBoxFilterItem("Region", 1) {
-                Inorge = true,
+                Ignore = true,
                 Title = Lang.txtRegionTitle,
                 Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
             };
             _region.PropertyChanged += RoomRegionFilter_PropertyChanged;
+            _region.LostFocus += filter => {
+                if (filter.SelectedItem == null)
+                    filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, this.__defaultRegion) == true);
+            };
 
             var _hotel = new AutoCompleteTextBoxFilterItem("Hotel", 2) {
                 Title = Lang.txtHotelTitle,
@@ -161,8 +165,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
                 StringFormat = "pRegion=\"{0}\""
             };
+            _region.LostFocus += filter => {
+                if (filter.SelectedItem == null)
+                    filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, this.__defaultRegion) == true);
+            };
 
-            var _startDate = new DateFilterItem("StartDate", 3) {
+            var _startDate = new DateFilterItem("StartDate", 2) {
                 AllowNull = false,
                 DisplayMode = CalendarMode.Month,
                 Title = Lang.wStartDate,
@@ -170,8 +178,23 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 StringFormat = "pHotelStartDate=\"{0}\""
             };
 
+            var _longRoom = new ToggleButtonFilterItem("IncludeLongRoom", 3) {
+                AllowNull = false,
+                Title = Lang.txtIncludeLongRoom,
+                TitleWidth = 0,
+                StringFormat = "pIncludeLongRoom=\"{0}\""
+            };
+            _longRoom.PropertyChanged += (sender, e) => {
+                switch (e.PropertyName) {
+                    case nameof(_longRoom.IsChecked):
+                        this.FilterButton_Click("Hotel");
+                        break;
+                }
+            };
+
             this.HotelFilterVM.FilterLst.Add(_region);
             this.HotelFilterVM.FilterLst.Add(_startDate);
+            this.HotelFilterVM.FilterLst.Add(_longRoom);
         }
         #endregion
 
@@ -290,7 +313,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => Parallel.Invoke(
-                    () => _regionLst = this.__isInitial ? RegionLst.Get(false) : null,
+                    () => _regionLst = this.__isInitial ? RegionLst.Get(true) : null,
                     () => _hotelLst = this.__isInitial ? HotelLst.Get(__defaultRegion, false) : null,
                     // 如果是初始化或沒有權限，不Load Summary數據
                     () => _weekRp = (!this.__isInitial && this.__isWeekCalendarVisible) ? this.LoadDeptRoomWeekCalendarSummaryData(_filterLst) : null

@@ -52,7 +52,6 @@ namespace RollsMary.BPlay.ViewModel {
         private bool _afterload_Data = false;
         private bool _afterload_Ratio = false;
         private bool _afterCommRateInit = false;
-        private GetBPlayAgentProfileExtResult __BPlayAgentProfileExtResult = null;
 
         public BPlayDtlViewModel(IBPlayRepository pRepository) { __repository = pRepository; }
 
@@ -713,7 +712,7 @@ namespace RollsMary.BPlay.ViewModel {
                         UcCustomerVM.wAgentCodeIn = null;
                     }
 
-                    LoadBPlayAgentProfileExtData();
+                    //LoadBPlayAgentProfileExtData();//2019-07-07 舊版個人化設定停用
                     Cal_MaxIOU();
                 }
             }
@@ -764,9 +763,6 @@ namespace RollsMary.BPlay.ViewModel {
                     Cal_Amount();
                     BPlayTranDtlData.wOnTableCapitalAmt = BPlayTranDtlData.wCapital;
                     Cal_WinLoss();
-                    if (__BPlayAgentProfileExtResult != null && __BPlayAgentProfileExtResult.BPlayMaxLimitMultiple > 0) {
-                        BPlayTranDtlData.wCapLimitAmt = BPlayTranDtlData.wCapital * __BPlayAgentProfileExtResult.BPlayMaxLimitMultiple;
-                    }
                     break;
                 case "wTableCheckOutAmt":
                     Cal_WinLoss();
@@ -857,7 +853,7 @@ namespace RollsMary.BPlay.ViewModel {
                     List<CurrencyModel> _tmpCompCurrCodeSource = this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
 
                     List<CurrencyModel> _tmpResult = new List<CurrencyModel>();
-                                        
+
                     _tmpResult.Add(new CurrencyModel() { wCurrCode = "", wCName = "", wEName = "" });
 
                     if (SysInfo.RollCombo != null) {
@@ -1235,6 +1231,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                 }
             }
+            BPlayTranRatioData = BaseIsTelB ? new DataList<GetBPlayTranAgentResult>(BPlayTranRatioData.Where(a => a.wParticipantType != "Operate").ToList()) : BPlayTranRatioData;
 
             _afterload_Ratio = true;
         }
@@ -1416,7 +1413,7 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
             if (BPlayTranRatioData != null && BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).Any()) {
-                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, BPlayTranDtlData.wCapitalType, BPlayTranDtlData.wCustType, BPlayTranDtlData.wPlayType, BPlayTranDtlData.wChipCode, BPlayTranDtlData.wCustCurrCode, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList());
+                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, UcCompanyVM.wCageCodeIn, BPlayTranDtlData.wCapitalType, BPlayTranDtlData.wCustType, BPlayTranDtlData.wPlayType, BPlayTranDtlData.wChipCode, BPlayTranDtlData.wCustCurrCode, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList());
                 if (_isCanBPlayMaxRatio == false) {
                     return false;
                 }
@@ -1942,55 +1939,14 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
-        private async void LoadBPlayAgentProfileExtData() {
-            if (PageActionType == ActionType.INSERT) {
-                if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-                    try {
-                        GetBPlayAgentProfileExtRt _rt = new GetBPlayAgentProfileExtRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn };
-                        GetBPlayAgentProfileExtRp _u = await __repository.GetBPlayAgentProfileExtAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
-                                __BPlayAgentProfileExtResult = _u.wLst.FirstOrDefault();
-                                if (_u.wLst.Where(s => !string.IsNullOrEmpty(s.UpLvlAgentCodeIn)).Any()) {
-                                    List<GetBPlayAgentProfileExtResult> _upLvlList = _u.wLst.Where(s => !string.IsNullOrEmpty(s.UpLvlAgentCodeIn)).ToList();
-                                    foreach (GetBPlayAgentProfileExtResult _tempResult in _upLvlList) {
-                                        BPlayTranRatioData.Add(new GetBPlayTranAgentResult() {
-                                            RowID = 0,
-                                            wBPlayTranRID = 0,
-                                            wAgentCodeIn = _tempResult.UpLvlAgentCodeIn,
-                                            wAgentCode = _tempResult.UpLvlAgentCode,
-                                            wParticipantType = "",
-                                            wParticipantName = "",
-                                            wRatio = 0,
-                                            wShareRatio = 0,
-                                            wCommRate = 0,
-                                            wCName = _tempResult.UpLvlAgentCName,
-                                            wAgentCode_Display = _tempResult.UpLvlAgentCode_Display
-                                        });
-                                    }
-                                }
-                            }
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                        }
-                    } catch (Exception ex) {
-                        ShowMessage(DialogType.Error, ex.Message);
-                    }
-
-                } else {
-                    __BPlayAgentProfileExtResult = null;
-                }
-
-            }
-        }
-
-        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCapitalType, char? pCustType, string pPlayType, string pChipCode, string pCurrCode, List<GetBPlayTranAgentResult> pAgentRatioList) {
+        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCageCodeIn, string pCapitalType, char? pCustType, string pPlayType, string pChipCode, string pCurrCode, List<GetBPlayTranAgentResult> pAgentRatioList) {
             bool _isCanBPlayMaxRatio = true;
             try {
                 List<CheckCanBPlayMaxRatioModel> _modelList = new List<CheckCanBPlayMaxRatioModel>();
                 if (pAgentRatioList != null && pAgentRatioList.Count > 0) {
                     pAgentRatioList.ForEach(s => _modelList.Add(new CheckCanBPlayMaxRatioModel() {
                         CompNo = pCompNo,
+                        CageCodeIn = pCageCodeIn,
                         CapitalType = pCapitalType,
                         CustType = pCustType,
                         PlayType = pPlayType,

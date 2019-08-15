@@ -56,7 +56,9 @@ AS
                 wUpdByCName = CASE WHEN @pLangCd = 'en-GB' THEN u.wName ELSE u.wCName END ,
                 wCreatedByCName = CASE WHEN @pLangCd = 'en-GB' THEN cu.wName ELSE cu.wCName END,
                 wRelateAgentCode_Display = a_r.wAgentCode_Display ,
-                wRelateAgentName  = CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName ELSE a_r.wCName END
+                wRelateAgentName  = CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName ELSE a_r.wCName END ,
+                wAgentCode_Display = a_r.wAgentCode_Display ,
+                wAgentCodeIn = ts.wRelateAgentCodeIn
             FROM dbo.eTaskSheet ts
             LEFT JOIN dbo.mServiceCounter sc ON sc.RowID = ts.wCounterRid
             LEFT JOIN [RollsMary].[dbo].[mUsr] u ON u.RowID = ts.wUpdBy

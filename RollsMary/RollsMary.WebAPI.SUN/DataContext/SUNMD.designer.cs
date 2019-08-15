@@ -506,6 +506,15 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUNMD_SetAssistantMonitorReadRecordV2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetComplaintRequestListV3")]
+		public ISingleResult<SUNMD_GetComplaintRequestListV3Result> SUNMD_GetComplaintRequestListV3([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pPageSize, pPageNum, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SUNMD_GetComplaintRequestListV3Result>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNMD_GetAgentFollowListResult
@@ -13405,6 +13414,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 				if ((this._Column1 != value))
 				{
 					this._Column1 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetComplaintRequestListV3Result
+	{
+		
+		private System.Xml.Linq.XElement _wValue;
+		
+		public SUNMD_GetComplaintRequestListV3Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Xml")]
+		public System.Xml.Linq.XElement wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
 				}
 			}
 		}

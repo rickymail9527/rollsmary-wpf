@@ -216,7 +216,7 @@ namespace RollsMary.Share.Global {
         [XmlElement("ISCOUNTER")]
         public string IsCounter { get; set; }
         [XmlElement("TELNO")]
-        public int TelExtNo { get; set; }
+        public string TelExtNo { get; set; }
         [XmlElement("CRMCOUNTERRID")]
         public long CRMCounterRid { get; set; }
 

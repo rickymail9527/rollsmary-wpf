@@ -1,18 +1,19 @@
 ﻿
+
 CREATE VIEW [mdRpt].[vwAdditionalExpensesData]
 AS
     WITH tDepartment AS (
         SELECT DISTINCT 
             wDeptCode = wCode,
             wDeptName = wCName
-        FROM RollsMary.dbo.mDepartment
+        FROM RollsMary.[mdRpt].[vwDepartment]
         WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
     ),
     tUsr AS (
-        SELECT RowID, wCName FROM RollsMary.dbo.mUsr
+        SELECT RowID, wCName FROM RollsMary.[mdRpt].[vwUsr]
     ),
     tAgent AS (
-        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.dbo.mAgent
+        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.[mdRpt].[vwAgent]
     )
 
     SELECT

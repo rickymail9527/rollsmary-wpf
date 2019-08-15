@@ -656,31 +656,6 @@ namespace RollsMary.Store.Service {
         }
 
         #region "SUNERP"
-
-        public async Task<GetAgentProfileOthers_ByAgentCodeInRp> GetAgentProfileOthers_ByAgentCodeInAsync(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            GetAgentProfileOthers_ByAgentCodeInRp _rtn = new GetAgentProfileOthers_ByAgentCodeInRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAgentProfileOthers_ByAgentCodeInAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
             using (var _client = CreateClient()) {
                 try {
@@ -689,6 +664,30 @@ namespace RollsMary.Store.Service {
                     throw _ex;
                 }
             }
+        }
+
+        public async Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeInAsync(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rtn = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentOverdueMarkerSummaryByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentProfileHoldChipTranListRp> GetAgentProfileHoldChipTranListAsync(GetAgentProfileHoldChipTranListRt pRt) {
+            GetAgentProfileHoldChipTranListRp _rtn = new GetAgentProfileHoldChipTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentProfileHoldChipTranListAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
         }
 
         public async Task<SetTelebetPropsChipTranByRowIdRp> SetTelebetPropsChipTranByRowIdAsync(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {

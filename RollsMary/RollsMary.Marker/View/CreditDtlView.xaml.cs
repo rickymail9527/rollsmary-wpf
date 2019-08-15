@@ -23,5 +23,9 @@ namespace RollsMary.Marker.View {
             base.ResetViewModel();
             this.DataContext = ViewModel.ViewModelLocator.CreditDtl(null);
         }
+
+        private void LbForeignCreditType_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e) {
+
+        }
     }
 }

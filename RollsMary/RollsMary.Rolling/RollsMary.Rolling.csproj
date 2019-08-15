@@ -438,7 +438,10 @@
     <None Include="Service References\RollingService\RollingService116.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\RollingService\RollingService117.xsd">
+    <None Include="Service References\RollingService\RollingService112.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService113.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\RollingService\RollingService12.xsd">
@@ -492,7 +495,10 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentProfileAppsSettingRp.datasource">
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentOverdueMarkerSummaryByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentProfileConditionSetByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetBPlayTranDtlRp.datasource">
@@ -600,7 +606,6 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPitRequestListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRemoteOperationRp.datasource">

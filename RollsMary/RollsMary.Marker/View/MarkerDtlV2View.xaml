@@ -21,6 +21,8 @@
     mc:Ignorable="d ignore">
 
     <local:BaseCore.Resources>
+
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
@@ -112,13 +114,13 @@
                             Grid.Row="0"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
-                            Style="{StaticResource BorderStyle_LeftTop}">
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_MarkerActionType, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <sc:ListBoxEx
                                     HorizontalAlignment="Left"
                                     DisplayMemberPath="Title"
                                     IsEnabled="{Binding IsPageActionNew}"
-                                    Visibility="{Binding Vis_MarkerActionType, Converter={StaticResource BoolToVisibilityConverter}}"
                                     ItemsSource="{x:Static optMarker:MarkerActionTypeLst.Options}"
                                     SelectedValue="{Binding MarkerActionType}"
                                     SelectedValuePath="Key" />
@@ -128,13 +130,13 @@
                             Grid.Row="0"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
-                            Style="{StaticResource BorderStyle_LeftTop}">
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_PokerActionTypeLst, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <sc:ListBoxEx
                                     HorizontalAlignment="Left"
                                     DisplayMemberPath="Title"
                                     IsEnabled="{Binding IsPageActionNew}"
-                                    Visibility="{Binding Vis_PokerActionTypeLst, Converter={StaticResource BoolToVisibilityConverter}}"
                                     ItemsSource="{x:Static optMarker:MarkerActionTypeLst.PokerOptions}"
                                     SelectedValue="POKER"
                                     SelectedValuePath="Key" />
@@ -287,8 +289,8 @@
                                         VerticalAlignment="Center"
                                         Foreground="Red"
                                         Style="{StaticResource TextStyle_Data}"
-                                        Text="{x:Static lang:Lang.txtCallBeforeIOU}"
-                                        Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        Text="{x:Static lang:Lang.txtIOUNotify}"
+                                        Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                             </Border>
                         </Border>
@@ -1623,7 +1625,8 @@
                                     <Border
                                         Grid.Row="3"
                                         Grid.Column="0"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
                                             <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCasinoCreditAmt}" />
                                         </Border>
@@ -1657,7 +1660,8 @@
                                     <Border
                                         Grid.Row="6"
                                         Grid.Column="0"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
                                             <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wPokerCredit}" />
                                         </Border>
@@ -1665,7 +1669,8 @@
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="0"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
                                             <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_optCashType_CH}" />
                                         </Border>
@@ -1689,7 +1694,8 @@
                                     <Border
                                         Grid.Row="10"
                                         Grid.Column="0"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
                                             <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtForeign}" />
                                         </Border>
@@ -1697,7 +1703,8 @@
                                     <Border
                                         Grid.Row="11"
                                         Grid.Column="0"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_Label}">
                                             <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtOperate}" />
                                         </Border>
@@ -1733,7 +1740,8 @@
                                     <Border
                                         Grid.Row="3"
                                         Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -1772,7 +1780,8 @@
                                     <Border
                                         Grid.Row="6"
                                         Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -1785,7 +1794,8 @@
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -1827,7 +1837,8 @@
                                     <Border
                                         Grid.Row="10"
                                         Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -1840,7 +1851,8 @@
                                     <Border
                                         Grid.Row="11"
                                         Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -1883,20 +1895,22 @@
                                     <Border
                                         Grid.Row="6"
                                         Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_4_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wOutstanding_POKER, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    Text="{Binding wTTLOutstanding_POKER, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -1909,7 +1923,8 @@
                                     <Border
                                         Grid.Row="10"
                                         Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel>
                                                 <TextBlock
@@ -1922,7 +1937,8 @@
                                     <Border
                                         Grid.Row="11"
                                         Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel>
                                                 <TextBlock
@@ -1970,7 +1986,8 @@
                                         Grid.Row="3"
                                         Grid.Column="3"
                                         VerticalAlignment="Stretch"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                                                 <TextBlock
@@ -2013,20 +2030,22 @@
                                     <Border
                                         Grid.Row="6"
                                         Grid.Column="3"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
                                                     Foreground="{StaticResource Brush_AgentSummary_5_Text}"
                                                     Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wRealOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    Text="{Binding wOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
                                     <Border
                                         Grid.Row="7"
                                         Grid.Column="3"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -2039,7 +2058,8 @@
                                     <Border
                                         Grid.Row="10"
                                         Grid.Column="3"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -2052,7 +2072,8 @@
                                     <Border
                                         Grid.Row="11"
                                         Grid.Column="3"
-                                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        Style="{StaticResource BorderStyle_CreditLeftTop}"
+                                        Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                                         <Border Style="{StaticResource BorderStyle_OddRow}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
@@ -2262,7 +2283,7 @@
                         </sc:ListViewEx.View>
                     </sc:ListViewEx>
                 </StackPanel>
-                <StackPanel HorizontalAlignment="Left">
+                <StackPanel HorizontalAlignment="Left" Visibility="{Binding DataContext.BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}">
                     <Button
                         Width="140"
                         Height="40"

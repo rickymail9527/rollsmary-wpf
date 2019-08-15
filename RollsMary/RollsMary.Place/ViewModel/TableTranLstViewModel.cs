@@ -336,7 +336,7 @@ namespace RollsMary.Place.ViewModel {
                 return;
             CreatePopup(typeof(TableTranView),
                 "",
-                new ModelBase() { bRowID = pRecord.RowID, bData = pRecord.wCompNo },
+                new ModelBase() { bRowID = pRecord.RowID ?? 0, bData = pRecord.wCompNo },
                 true,
                 ActionType.EDIT);
         }

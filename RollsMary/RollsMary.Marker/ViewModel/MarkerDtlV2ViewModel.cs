@@ -288,8 +288,6 @@ namespace RollsMary.Marker.ViewModel {
                 RaisePropertyChanged("Vis_MaxIOUHoldAmt");
                 RaisePropertyChanged("Vis_TTLMaxIOUHoldAmt");
 
-                //OP#24155，新增借貸單時，符合設定需要顯示提示,2019-01-04
-                LoadAgentProfileAppsSetting(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
             }
         }
 
@@ -535,8 +533,8 @@ namespace RollsMary.Marker.ViewModel {
                     Create_IOUSplitLst();
                 }
 
-                //OP#24155，新增借貸單時，符合設定需要顯示提示,2019-01-04
-                LoadAgentProfileAppsSetting(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
+                //2019-07-09 R#60046，OP#30229 股東下線設定 附屬功能 --> 出M提示
+                LoadAgentOverdueMarkerSummaryByAgentCodeIn(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
             }
         }
 
@@ -1146,14 +1144,14 @@ namespace RollsMary.Marker.ViewModel {
             set { }
         }
 
-        private bool __IsCallBeforeIOU = false;
+        private bool __IsReturnIOUNotify = false;
 
-        public bool IsCallBeforeIOU {
+        public bool IsReturnIOUNotify {
             get {
-                return __IsCallBeforeIOU;
+                return __IsReturnIOUNotify;
             }
             set {
-                Set(() => IsCallBeforeIOU, ref __IsCallBeforeIOU, value);
+                Set(() => IsReturnIOUNotify, ref __IsReturnIOUNotify, value);
             }
         }
 
@@ -1885,8 +1883,8 @@ namespace RollsMary.Marker.ViewModel {
 
             if (!Validation()) return false;
 
-            if (MarkerActionType == "IOU" && IsCallBeforeIOU) {
-                return MessageBox.Show(Lang.msgCallBeforeIOU, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
+            if (IsReturnIOUNotify) {
+                return MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
             }
 
             return true;
@@ -4052,7 +4050,9 @@ namespace RollsMary.Marker.ViewModel {
                     }
 
                     foreach (var item in IOUSplitLst_IOUSource) {
-                        item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).FirstOrDefault().wTranType;
+                        //2019-07-22 15:15:29 Fix Options_RollSource_All沒有對應的Record時, 會有Error
+                        item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).Select(s=>s.wTranType).FirstOrDefault();
+                        ///item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).FirstOrDefault().wTranType;
                         item.wMaxIOUHoldAmt = wTTLMaxIOUHoldAmt * item.wPendingAmount / UcAmountVM.wAmount;
                     }
                 }
@@ -4554,41 +4554,40 @@ namespace RollsMary.Marker.ViewModel {
 
         }
 
-        private void SendTelbWalletSMS(string pAgentCodeIn, string pGuid) {
-            // if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+        //private void SendTelbWalletSMS(string pAgentCodeIn, string pGuid) {
+        //    // if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
+        //    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.wAgentCodeIn = pAgentCodeIn;
-            _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
-            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-            _smsModel.ActionType = 'I';
-            _smsModel.pGuid = pGuid;
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            smsModelList.Add(_smsModel);
-            BaseSetSMS(smsModelList);
-            // }
+        //    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+        //    _smsModel.wAgentCodeIn = pAgentCodeIn;
+        //    _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
+        //    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+        //    _smsModel.ActionType = 'I';
+        //    _smsModel.pGuid = pGuid;
+        //    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+        //    smsModelList.Add(_smsModel);
+        //    BaseSetSMS(smsModelList);
+        //    // }
 
-        }
+        //}
 
-        private async void LoadAgentProfileAppsSetting(string agentCodeIn) {
-            IsCallBeforeIOU = false;
-            if (MarkerActionType != "IOU") {
+        private async void LoadAgentOverdueMarkerSummaryByAgentCodeIn(string pAgentCodeIn) {
+            IsReturnIOUNotify = false;
+
+            if (string.IsNullOrWhiteSpace(pAgentCodeIn)) {
                 return;
             }
-            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
-                return;
-            }
-            var _rp = await __repository.GetAgentProfileAppsSetting(new GetAgentProfileAppsSettingRt { pAgentCodeIn = agentCodeIn });
+            var _rp = await __repository.GetAgentOverdueMarkerSummaryByAgentCodeIn(new GetAgentOverdueMarkerSummaryByAgentCodeInRt { pAgentCodeIn = pAgentCodeIn });
             if (_rp.msg == "OK") {
-                if (_rp.wLst.Count() > 0) {
-                    if (_rp.wLst[0].EnableAppsSetting == "Y" && _rp.wLst[0].CallBeforeIOU == "Y") {
-                        IsCallBeforeIOU = true;
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    if (_rp.wLst[0].IsReturnIOUNotify == "Y") {
+                        IsReturnIOUNotify = true;
                     }
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
+
         }
 
     }

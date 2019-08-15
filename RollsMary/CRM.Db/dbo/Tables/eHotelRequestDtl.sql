@@ -1,4 +1,4 @@
-CREATE TABLE [dbo].[eHotelRequestDtl] (
+﻿CREATE TABLE [dbo].[eHotelRequestDtl] (
     [RowID]                BIGINT          NOT NULL,
     [wHotelRequestRid]     BIGINT          NOT NULL,
     [wHotelCode]           VARCHAR (20)    NOT NULL,
@@ -14,8 +14,11 @@ CREATE TABLE [dbo].[eHotelRequestDtl] (
     [wCrtByCounterRid]     BIGINT          NOT NULL,
     [wPriority]            INT             CONSTRAINT [DF_eHotelRequestDtl_wPriority] DEFAULT ((0)) NOT NULL,
     [wRemark]              NVARCHAR (4000) CONSTRAINT [DF_eHotelRequestDtl_wRemark] DEFAULT (N'') NOT NULL,
+    [wHotelRid]            BIGINT          DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eHotelRequestDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

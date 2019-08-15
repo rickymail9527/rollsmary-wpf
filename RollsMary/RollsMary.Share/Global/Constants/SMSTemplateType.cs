@@ -346,6 +346,9 @@
         //R#52777,OP#23490, 代理登入密碼（代理戶口）（E城）
         public const string SMS_SCMV3_TELB_AGENT_WEBPW = "SMS_SCMV3_TELB_AGENT_WEBPW";
 
+        //R#52777,OP#23490, 重設代理登入密碼（代理戶口）（E城）
+        public const string SMS_SCMV3_TELB_AGENT_RESET_WEBPW = "SMS_SCMV3_TELB_AGENT_RESET_WEBPW";
+
         //R#54739,OP#23490, 電投存卡（代理戶口）（E城）
         public const string SMS_SCMV3_CUSTSTORE = "SMS_SCMV3_CUSTSTORE";
 
@@ -408,8 +411,13 @@
         public const string PITTRAN_CHECKIN = "PITTRAN_CHECKIN";
         public const string PITTRAN_TRIP = "PITTRAN_TRIP";
         public const string TABLEROLL = "TABLEROLL";
+        public const string POKER_CHECKIN = "POKER_CHECKIN";
+        public const string POKER_CHECKOUT = "POKER_CHECKOUT";
 
         //OP#30626 卡消費管理增加發送信息功能
         public const string SMS_EXPENSE = "SMS_EXPENSE";
+
+        //R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
+        public const string SMS_AGENTPROFILECREDITSET = "SMS_AGENTPROFILECREDITSET";
     }
 }

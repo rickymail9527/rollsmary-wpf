@@ -134,7 +134,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 //*wcf start
                 List<GetRptRollingSumDailyResult> _allLst = _info.GetRollingSumDaily(pAgentLevel, pAgentCodeIn, pCages, pShowLineGrp, pShowSubLevel, pSelectedCompany, pDate,
                                                                                  pIncludeOthLineGrp, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                                 pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode, 
+                                                                                 pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLangCode,
                                                                                  pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling).ToList();
                 Dictionary<string, List<GetRptRollingSumDailyResult>> _dict = new Dictionary<string, List<GetRptRollingSumDailyResult>>();
 
@@ -207,7 +207,12 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 _tempWS.Cells["L3"].Value = langDict["txtNonDoubleIdentity"] + ":";
                 _tempWS.Cells["L4"].Value = langDict["txtChipType"] + ":";
                 _tempWS.Cells["L5"].Value = langDict["txtLineGrp"] + ":";
-                _tempWS.Cells["L6"].Value = langDict["txtTypeGrp"] + ":";
+                //2019-07-19 SCM時不顯示類別
+                if (__IsTelB) {
+                    _tempWS.Cells["L6"].Value = "";
+                } else {
+                    _tempWS.Cells["L6"].Value = langDict["txtTypeGrp"] + ":";
+                }
                 _tempWS.Cells["L7"].Value = langDict["txtPrintLocation"] + ":";
                 _tempWS.Cells["L8"].Value = langDict["txtPrintDate"] + ":";
 

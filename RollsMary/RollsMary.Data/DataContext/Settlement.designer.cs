@@ -54579,6 +54579,8 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		
 		private string _wAgentCodeIn;
 		
+		private string _wEnableAppsSetting;
+		
 		private string _wCompCodeIn;
 		
 		private string _wAgentCodeIn01;
@@ -54903,6 +54905,22 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wAgentCodeIn != value))
 				{
 					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEnableAppsSetting", DbType="VarChar(1)")]
+		public string wEnableAppsSetting
+		{
+			get
+			{
+				return this._wEnableAppsSetting;
+			}
+			set
+			{
+				if ((this._wEnableAppsSetting != value))
+				{
+					this._wEnableAppsSetting = value;
 				}
 			}
 		}

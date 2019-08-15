@@ -428,6 +428,38 @@ namespace RollsMary.Data.Infos.Report {
             }
             #endregion
 
+            #region 2019-07-30 OP#31645, Poker佣金明細
+            var pokerCommlst = __info.GetSettleTranPokerComm_Report(pYearMth, pAgentCodeIns, pTryRunMode);
+            if (pokerCommlst != null && pokerCommlst.Count > 0) {
+                AtRptSalaryStatement_MPokerComm rptSalaryStatement_MPokerComm = new AtRptSalaryStatement_MPokerComm();
+                __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_MPokerComm");
+
+                rptSalaryStatement_MPokerComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+                rptSalaryStatement_MPokerComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+                rptSalaryStatement_MPokerComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+                rptSalaryStatement_MPokerComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
+                rptSalaryStatement_MPokerComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+
+                foreach (var item in pokerCommlst) {
+                    item.wTotalCashAmt = item.wTotalCashAmt / 10000;
+                    item.wTotalIOUAmt = item.wTotalIOUAmt / 10000;
+                    item.wTotalCommAmt = item.wTotalCommAmt / 10000;
+                }
+
+                rptSalaryStatement_MPokerComm.SetParam(__langList, __langCode);
+                rptSalaryStatement_MPokerComm.DataSource = pokerCommlst;
+                if (!string.IsNullOrEmpty(pWatermark)) rptSalaryStatement_MPokerComm.Watermark = _watermark;
+                rptSalaryStatement_MPokerComm.Run(false);
+
+
+                if (pIsExtraComm == "Y") {
+                    rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_MPokerComm.Document.Pages);
+                } else {
+                    rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_MPokerComm.Document.Pages);
+                }
+            }
+            #endregion
+
             var _sysTable = __info.GetRptSysTableFirst("IS_MTHEND_BPLAYCOMMRPT_NEWLAYOUT");
             string _useNewLayout = string.Empty;
             if (_sysTable != null) {

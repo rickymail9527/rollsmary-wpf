@@ -225,6 +225,8 @@
                             SelectedValuePath="Key"
                             SelectedValue="{Binding HotelRoomResult.wStatus, Mode=TwoWay}"
                             ItemsSource="{Binding StatusLst, Mode=OneWay}" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Visibility="Hidden" />
+                        <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wLongRoom}" IsChecked="{Binding HotelRoomResult.wIsLongRoom, Converter={StaticResource YNBoolConverter}}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Margin="10,6,0,0">

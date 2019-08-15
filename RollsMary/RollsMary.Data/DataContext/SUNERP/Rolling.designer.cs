@@ -56,18 +56,18 @@ namespace RollsMary.Data.DataContext.SUNERP.RollingContext
 			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentProfileAppsSetting")]
-		public ISingleResult<GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetAgentProfileAppsSettingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTelebetCompSet_Rolling")]
 		public ISingleResult<GetTelebetCompSet_RollingResult> GetTelebetCompSet_Rolling([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pZoneCD)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pZoneCD);
 			return ((ISingleResult<GetTelebetCompSet_RollingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentOverdueMarkerSummaryByAgentCodeIn")]
+		public ISingleResult<GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentOverdueMarkerSummaryByAgentCodeInResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetTelebetPropChipByRowId")]
@@ -85,355 +85,12 @@ namespace RollsMary.Data.DataContext.SUNERP.RollingContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pDate, pShift, pLineGrp, pCounterChipCode);
 			return ((ISingleResult<GetPokerAgentRollInfoResult>)(result.ReturnValue));
 		}
-	}
-	
-	public partial class GetAgentProfileAppsSettingResult
-	{
 		
-		private string _AgentCodeIn;
-		
-		private string _EnableAppsSetting;
-		
-		private int _NotifyBeforeDueDate;
-		
-		private string _EnableOverdueApproval;
-		
-		private int _ConditionOverdueDay;
-		
-		private decimal _ConditionOverAmout;
-		
-		private string _ApproveRolling;
-		
-		private string _ApproveWithdrawal;
-		
-		private string _CallBeforeIOU;
-		
-		private decimal _CreditAmt;
-		
-		private int _CreditDay;
-		
-		private string _ReceivePromoSMS;
-		
-		private string _AllowChipInvoice;
-		
-		private string _AllowWithdrawWin;
-		
-		private string _NotifyRollingCash;
-		
-		private decimal _MthEndComm;
-		
-		private decimal _MthEndSharePoint;
-		
-		private decimal _MthEndNoSharePoint;
-		
-		private string _IsOverCondition;
-		
-		public GetAgentProfileAppsSettingResult()
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentProfileConditionSetByAgentCodeIn")]
+		public ISingleResult<GetAgentProfileConditionSetByAgentCodeInResult> GetAgentProfileConditionSetByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EnableAppsSetting", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string EnableAppsSetting
-		{
-			get
-			{
-				return this._EnableAppsSetting;
-			}
-			set
-			{
-				if ((this._EnableAppsSetting != value))
-				{
-					this._EnableAppsSetting = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NotifyBeforeDueDate", DbType="Int NOT NULL")]
-		public int NotifyBeforeDueDate
-		{
-			get
-			{
-				return this._NotifyBeforeDueDate;
-			}
-			set
-			{
-				if ((this._NotifyBeforeDueDate != value))
-				{
-					this._NotifyBeforeDueDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EnableOverdueApproval", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string EnableOverdueApproval
-		{
-			get
-			{
-				return this._EnableOverdueApproval;
-			}
-			set
-			{
-				if ((this._EnableOverdueApproval != value))
-				{
-					this._EnableOverdueApproval = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConditionOverdueDay", DbType="Int NOT NULL")]
-		public int ConditionOverdueDay
-		{
-			get
-			{
-				return this._ConditionOverdueDay;
-			}
-			set
-			{
-				if ((this._ConditionOverdueDay != value))
-				{
-					this._ConditionOverdueDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConditionOverAmout", DbType="Decimal(18,4) NOT NULL")]
-		public decimal ConditionOverAmout
-		{
-			get
-			{
-				return this._ConditionOverAmout;
-			}
-			set
-			{
-				if ((this._ConditionOverAmout != value))
-				{
-					this._ConditionOverAmout = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApproveRolling", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string ApproveRolling
-		{
-			get
-			{
-				return this._ApproveRolling;
-			}
-			set
-			{
-				if ((this._ApproveRolling != value))
-				{
-					this._ApproveRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApproveWithdrawal", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string ApproveWithdrawal
-		{
-			get
-			{
-				return this._ApproveWithdrawal;
-			}
-			set
-			{
-				if ((this._ApproveWithdrawal != value))
-				{
-					this._ApproveWithdrawal = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CallBeforeIOU", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string CallBeforeIOU
-		{
-			get
-			{
-				return this._CallBeforeIOU;
-			}
-			set
-			{
-				if ((this._CallBeforeIOU != value))
-				{
-					this._CallBeforeIOU = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal CreditAmt
-		{
-			get
-			{
-				return this._CreditAmt;
-			}
-			set
-			{
-				if ((this._CreditAmt != value))
-				{
-					this._CreditAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditDay", DbType="Int NOT NULL")]
-		public int CreditDay
-		{
-			get
-			{
-				return this._CreditDay;
-			}
-			set
-			{
-				if ((this._CreditDay != value))
-				{
-					this._CreditDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReceivePromoSMS", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string ReceivePromoSMS
-		{
-			get
-			{
-				return this._ReceivePromoSMS;
-			}
-			set
-			{
-				if ((this._ReceivePromoSMS != value))
-				{
-					this._ReceivePromoSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AllowChipInvoice", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string AllowChipInvoice
-		{
-			get
-			{
-				return this._AllowChipInvoice;
-			}
-			set
-			{
-				if ((this._AllowChipInvoice != value))
-				{
-					this._AllowChipInvoice = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AllowWithdrawWin", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string AllowWithdrawWin
-		{
-			get
-			{
-				return this._AllowWithdrawWin;
-			}
-			set
-			{
-				if ((this._AllowWithdrawWin != value))
-				{
-					this._AllowWithdrawWin = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NotifyRollingCash", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string NotifyRollingCash
-		{
-			get
-			{
-				return this._NotifyRollingCash;
-			}
-			set
-			{
-				if ((this._NotifyRollingCash != value))
-				{
-					this._NotifyRollingCash = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthEndComm", DbType="Decimal(18,4) NOT NULL")]
-		public decimal MthEndComm
-		{
-			get
-			{
-				return this._MthEndComm;
-			}
-			set
-			{
-				if ((this._MthEndComm != value))
-				{
-					this._MthEndComm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthEndSharePoint", DbType="Decimal(18,4) NOT NULL")]
-		public decimal MthEndSharePoint
-		{
-			get
-			{
-				return this._MthEndSharePoint;
-			}
-			set
-			{
-				if ((this._MthEndSharePoint != value))
-				{
-					this._MthEndSharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthEndNoSharePoint", DbType="Decimal(18,4) NOT NULL")]
-		public decimal MthEndNoSharePoint
-		{
-			get
-			{
-				return this._MthEndNoSharePoint;
-			}
-			set
-			{
-				if ((this._MthEndNoSharePoint != value))
-				{
-					this._MthEndNoSharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsOverCondition", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string IsOverCondition
-		{
-			get
-			{
-				return this._IsOverCondition;
-			}
-			set
-			{
-				if ((this._IsOverCondition != value))
-				{
-					this._IsOverCondition = value;
-				}
-			}
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentProfileConditionSetByAgentCodeInResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -494,6 +151,158 @@ namespace RollsMary.Data.DataContext.SUNERP.RollingContext
 				if ((this._CageCodeIn != value))
 				{
 					this._CageCodeIn = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentOverdueMarkerSummaryByAgentCodeInResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _IsOverdueMarkerNotify;
+		
+		private int _IOUOverdueDay;
+		
+		private decimal _OverIOUAmt;
+		
+		private string _IsChipBNotify;
+		
+		private string _IsReturnIOUNotify;
+		
+		private string _IsCashInRolling;
+		
+		private string _IsOverCondition;
+		
+		public GetAgentOverdueMarkerSummaryByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsOverdueMarkerNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsOverdueMarkerNotify
+		{
+			get
+			{
+				return this._IsOverdueMarkerNotify;
+			}
+			set
+			{
+				if ((this._IsOverdueMarkerNotify != value))
+				{
+					this._IsOverdueMarkerNotify = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUOverdueDay", DbType="Int NOT NULL")]
+		public int IOUOverdueDay
+		{
+			get
+			{
+				return this._IOUOverdueDay;
+			}
+			set
+			{
+				if ((this._IOUOverdueDay != value))
+				{
+					this._IOUOverdueDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OverIOUAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal OverIOUAmt
+		{
+			get
+			{
+				return this._OverIOUAmt;
+			}
+			set
+			{
+				if ((this._OverIOUAmt != value))
+				{
+					this._OverIOUAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsChipBNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsChipBNotify
+		{
+			get
+			{
+				return this._IsChipBNotify;
+			}
+			set
+			{
+				if ((this._IsChipBNotify != value))
+				{
+					this._IsChipBNotify = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReturnIOUNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsReturnIOUNotify
+		{
+			get
+			{
+				return this._IsReturnIOUNotify;
+			}
+			set
+			{
+				if ((this._IsReturnIOUNotify != value))
+				{
+					this._IsReturnIOUNotify = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsCashInRolling", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsCashInRolling
+		{
+			get
+			{
+				return this._IsCashInRolling;
+			}
+			set
+			{
+				if ((this._IsCashInRolling != value))
+				{
+					this._IsCashInRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsOverCondition", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsOverCondition
+		{
+			get
+			{
+				return this._IsOverCondition;
+			}
+			set
+			{
+				if ((this._IsOverCondition != value))
+				{
+					this._IsOverCondition = value;
 				}
 			}
 		}
@@ -844,6 +653,284 @@ namespace RollsMary.Data.DataContext.SUNERP.RollingContext
 				if ((this._rLineGrp != value))
 				{
 					this._rLineGrp = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentProfileConditionSetByAgentCodeInResult
+	{
+		
+		private long _RowID;
+		
+		private System.DateTime _CrtTimestamp;
+		
+		private string _AgentCodeIn;
+		
+		private string _ProfileTranType;
+		
+		private string _IsDefaultSetting;
+		
+		private string _IsBeforeMarkerNotify;
+		
+		private string _IsHoldCredit;
+		
+		private int _MarkerReturnDay;
+		
+		private string _IsMappingAssistantContact;
+		
+		private string _IsChipIOrCashNotify;
+		
+		private string _IsReceiveCashCheckInSMS;
+		
+		private string _IsReceivePromoSMS;
+		
+		private char _RecStatus;
+		
+		private long _UpdBy;
+		
+		private System.DateTime _UpdDT;
+		
+		public GetAgentProfileConditionSetByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProfileTranType", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string ProfileTranType
+		{
+			get
+			{
+				return this._ProfileTranType;
+			}
+			set
+			{
+				if ((this._ProfileTranType != value))
+				{
+					this._ProfileTranType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDefaultSetting", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsDefaultSetting
+		{
+			get
+			{
+				return this._IsDefaultSetting;
+			}
+			set
+			{
+				if ((this._IsDefaultSetting != value))
+				{
+					this._IsDefaultSetting = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsBeforeMarkerNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsBeforeMarkerNotify
+		{
+			get
+			{
+				return this._IsBeforeMarkerNotify;
+			}
+			set
+			{
+				if ((this._IsBeforeMarkerNotify != value))
+				{
+					this._IsBeforeMarkerNotify = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsHoldCredit", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsHoldCredit
+		{
+			get
+			{
+				return this._IsHoldCredit;
+			}
+			set
+			{
+				if ((this._IsHoldCredit != value))
+				{
+					this._IsHoldCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MarkerReturnDay", DbType="Int NOT NULL")]
+		public int MarkerReturnDay
+		{
+			get
+			{
+				return this._MarkerReturnDay;
+			}
+			set
+			{
+				if ((this._MarkerReturnDay != value))
+				{
+					this._MarkerReturnDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsMappingAssistantContact", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsMappingAssistantContact
+		{
+			get
+			{
+				return this._IsMappingAssistantContact;
+			}
+			set
+			{
+				if ((this._IsMappingAssistantContact != value))
+				{
+					this._IsMappingAssistantContact = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsChipIOrCashNotify", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsChipIOrCashNotify
+		{
+			get
+			{
+				return this._IsChipIOrCashNotify;
+			}
+			set
+			{
+				if ((this._IsChipIOrCashNotify != value))
+				{
+					this._IsChipIOrCashNotify = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReceiveCashCheckInSMS", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsReceiveCashCheckInSMS
+		{
+			get
+			{
+				return this._IsReceiveCashCheckInSMS;
+			}
+			set
+			{
+				if ((this._IsReceiveCashCheckInSMS != value))
+				{
+					this._IsReceiveCashCheckInSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReceivePromoSMS", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string IsReceivePromoSMS
+		{
+			get
+			{
+				return this._IsReceivePromoSMS;
+			}
+			set
+			{
+				if ((this._IsReceivePromoSMS != value))
+				{
+					this._IsReceivePromoSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
 				}
 			}
 		}

@@ -92,6 +92,7 @@
                                     Width="100"
                                     DisplayMemberBinding="{Binding RankingOrder}"
                                     Header="{x:Static lang:Lang.txtPokerReserveQueueRanking}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerReserveStageOptLst.Options}}" Header="{x:Static lang:Lang.txtPokerReserveStatus}" />
                             </GridView>
                         </sc:ListViewEx.View>
                     </sc:ListViewEx>

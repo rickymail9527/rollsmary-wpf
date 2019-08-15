@@ -11,6 +11,9 @@ namespace RollsMary.WebAPI.POKER.Models.ResponseModels {
         [JsonProperty(PropertyName = "agent_code")]
         public string AgentCode { get; set; }
 
+        [JsonProperty(PropertyName = "agent_code_display")]
+        public string AgentCode_Display { get; set; }
+
         [JsonProperty(PropertyName = "old_agent_code")]
         public string AgentCodeOld { get; set; }
 

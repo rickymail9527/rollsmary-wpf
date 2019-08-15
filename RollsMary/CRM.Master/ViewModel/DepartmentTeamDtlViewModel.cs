@@ -4,6 +4,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -212,14 +213,10 @@ namespace CRM.Master.ViewModel {
         private void LoadDepartmentData() {
             IsBusy = true;
             try {
-                ObservableCollection<Option> departmentList = new ObservableCollection<Option>();
-                CRM.Master.MasterService.GetDepartmentRp _u = _repository.GetDepartment();
-                departmentList.Add(new Option { Title = string.Empty, Key = " " });
-                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                    foreach (CRM.Master.MasterService.GetDepartmentResult result in _u.wLst)
-                        departmentList.Add(new Option { Title = result.wCName, Key = result.wCName.ToString() });
-                }
-                DepartmentLst = departmentList;
+                var _list = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+                _list.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+
+                DepartmentLst = _list;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {

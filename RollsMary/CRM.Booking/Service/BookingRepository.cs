@@ -709,6 +709,14 @@ namespace CRM.Booking.Service {
         public GetDeptRoomOptionsRp GetDeptRoomOptions(GetDeptRoomOptionsRt pRt) {
             return this.Invoke(_client => _client.GetDeptRoomOptions(pRt));
         }
+
+        public GetBookingHotelOfSunTripRp GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt) {
+            return this.Invoke(_client => _client.GetBookingHotelOfSunTrip(pRt));
+        }
+
+        public SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt) {
+            return this.Invoke(_client => _client.SetDeptRequsetRoomTestMode(pRt));
+        }
         #endregion
 
         #region Cash Transfer

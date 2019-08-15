@@ -32,6 +32,7 @@ AS
                         BR.[wUseUpAllotment] ,
                         BR.[wTotalAmount] ,
                         BR.[wTotalCost] ,
+                        BR.wIsExtraBed,
                         CONCAT((SELECT TOP 1 splitdata FROM dbo.Split(EBK.wRefNo, '-')), '-',
                                FORMAT(BR.wSeqNo, '000')) AS wRoomBookingRefNo ,
                         BR.wRoomNo ,
@@ -78,17 +79,14 @@ AS
                          EBK.wCoordinator,
                          EBK.wIsUser,
                          EBK.wUser
-                FROM    ( SELECT    *
-                          FROM      [dbo].[eBookingRoom] (NOLOCK) BR
-                          WHERE     RowID = @pBookingRoomId
-                                    AND BR.wStatus = 'A'
-                        ) BR
-                        INNER JOIN dbo.eBooking (NOLOCK) EBK ON EBK.RowID = BR.wBookingRid
-                        LEFT JOIN dbo.mAllotmentGroup (NOLOCK) ALT ON ALT.RowID = BR.wAllotmentGroupRid
-                        LEFT JOIN RollsMary.dbo.[mUsr] (NOLOCK) USR ON USR.RowID = EBK.wReqUserRid
-                        LEFT JOIN [dbo].[mLookUp] (NOLOCK) LUPC ON LUPC.wCode = BR.wCurrCode
-                                                              AND LUPC.wLangCd = @pLangCd
-                                                              AND LUPC.wType = 'CURRENCY'
+                FROM    [dbo].[eBookingRoom] (NOLOCK) BR
+                INNER JOIN dbo.eBooking (NOLOCK) EBK ON EBK.RowID = BR.wBookingRid
+                LEFT JOIN dbo.mAllotmentGroup (NOLOCK) ALT ON ALT.RowID = BR.wAllotmentGroupRid
+                LEFT JOIN RollsMary.dbo.[mUsr] (NOLOCK) USR ON USR.RowID = EBK.wReqUserRid
+                LEFT JOIN [dbo].[mLookUp] (NOLOCK) LUPC ON LUPC.wCode = BR.wCurrCode
+                                                        AND LUPC.wLangCd = @pLangCd
+                                                        AND LUPC.wType = 'CURRENCY'
+                WHERE BR.RowID = @pBookingRoomId AND BR.wStatus = 'A'
                 ORDER BY BR.[wUpdDt] DESC;
             END;
         ELSE
@@ -117,6 +115,7 @@ AS
                         CNG.[wUseUpAllotment] ,
                         BR.[wTotalAmount] ,
                         BR.[wTotalCost] ,
+                        BR.wIsExtraBed,
                         CONCAT((SELECT TOP 1 splitdata FROM dbo.Split(EBK.wRefNo, '-')), '-',
                                 FORMAT(BR.wSeqNo, '000')) AS wRoomBookingRefNo ,
                         BR.wRoomNo ,

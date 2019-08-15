@@ -30,7 +30,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM_DOC");
 
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Booking", "CRM");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Booking");
 
             if (__info == null)
                 __info = new BookingInfo();
@@ -418,16 +418,15 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
 
-                        _rt.pAdditionalExpenseResult.wBookingRid = iBookingRowID ?? 0;
-
-                        // To get RowID from eAdditionalExpense for updating and deleting 
+                        // To get RowID from eAdditionalExpense for updating and deleting
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtAdditionalExpenseByBooking = new GetAdditionalExpenseByBookingRefRidRt();
                         _rtAdditionalExpenseByBooking.pBookingRefRid = iBookingRowID ?? 0;
 
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnListAdditionalExpense = __info.GetAdditionalExpenseByBookingRefRid(_rtAdditionalExpenseByBooking, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
-
                         }
                         _testResultDtlModel = Func.AddToTestResult(_rtnListAdditionalExpense, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
 
@@ -436,7 +435,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRowID ?? 0;
+                        _rt.pAdditionalExpenseResult.wBookingRid = iBookingRowID ?? 0;
                         _rt.pAdditionalExpenseResult.RowID = _rtnListAdditionalExpense[0].RowID;
                         _rt.pAdditionalExpenseResult.wRemark = "After UnitTest update";
 
@@ -445,7 +447,6 @@ namespace CRM.Data.Infos.Booking.Tests {
                             _t.wRtnMsg = _rtnMsg;
 
                         }
-
                         _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
 
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -453,6 +454,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingAdditionalExpenses(_rt, ActionType.DELETE, ref iBookingRowID, ref iErrorCode, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
@@ -845,6 +848,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<ActionBookingShowTicketResult> _rtnList = null;
                     List<GetBookingShowByBookingRidResult> _rtnBookingShowTicket = null;
+                    List<GetShowTicketPriceByBookingShowIdResult> _rtnShowTicketPrice = null;
                     var _rt = new ActionBookingShowTicketRt();
                     _rt = JsonConvert.DeserializeObject<ActionBookingShowTicketRt>(_t.wInputJson);
 
@@ -868,7 +872,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        // To get RowID of newly insert eTicketCollection for updating and deleting 
+
+                        // To get RowID of newly insert BookingShowTicket for updating and deleting
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingShowTicket = new GetBookingShowByBookingRidRt();
                         _rtGetBookingShowTicket.pBookingRid = iBookingRID ?? 0;
 
@@ -883,13 +890,11 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRID ?? 0;
                         _rt.pBookingShowResult.RowID = _rtnBookingShowTicket[0].RowID;
                         _rt.pBookingShowResult.wBookingRid = iBookingRID ?? 0;
-
-                        // To get RowID of newly insert BookingShowTicket for updating and deleting 
-                        var _rtGetBookingShowTicketPrice = new GetShowTicketPriceByBookingShowIdRt();
-                        _rtGetBookingShowTicketPrice.pBookingShowRid = iBookingShowRID ?? 0;
 
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingShowTicket(_rt, ActionType.UPDATE, 0, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingShowRID);
@@ -903,6 +908,27 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Get
+                        iTestCaseSeqNo++;
+                        var _rtGetShowTicketPrice = new GetShowTicketPriceByBookingShowIdRt();
+                        _rtGetShowTicketPrice.pBookingShowRid = _rtnBookingShowTicket[0].RowID;
+
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            _rtnShowTicketPrice = __info.GetShowTicketPriceByBookingShowId(_rtGetShowTicketPrice, ref _rtnMsg);
+                            _t.wRtnMsg = _rtnMsg;
+                        }
+                        _testResultDtlModel = Func.AddToTestResult(_rtnShowTicketPrice, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
+                        }
+
+                        // Delete
+                        iTestCaseSeqNo++;
+                        foreach (GetShowTicketPriceByBookingShowIdResult _rec in _rt.pShowTicketPriceLst) {
+                            _rec.RowID = (_rtnShowTicketPrice.Count() == 0) ? 0 : _rtnShowTicketPrice.FirstOrDefault().RowID;
+                        }
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingShowTicket(_rt, ActionType.DELETE, 0, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingShowRID);
                             _t.wRtnMsg = _rtnMsg;
@@ -1194,10 +1220,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        var _rtGetBookingLeading = new GetBookingLeadingByBookingRidRt();
-                        _rtGetBookingLeading.pBookingRid = iBookingRID ?? 0;
 
                         // To get RowID of newly insert BookingLeading for updating and deleting 
+                        // Get
+                        iTestCaseSeqNo++;
+                        var _rtGetBookingLeading = new GetBookingLeadingByBookingRidRt();
+                        _rtGetBookingLeading.pBookingRid = iBookingRID ?? 0;
 
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnListBookingLeading = __info.GetBookingLeadingByBookingRid(_rtGetBookingLeading, ref _rtnMsg);
@@ -1210,6 +1238,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRID ?? 0;
                         _rt.pBookingLeadingResult.RowID = _rtnListBookingLeading[0].RowID;
                         _rt.pBookingLeadingResult.wOldBookingStatus = _rtnListBookingLeading[0].wBookingStatus;
@@ -1226,6 +1256,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingLeading(_rt, ActionType.DELETE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingShowID);
                             _t.wRtnMsg = _rtnMsg;
@@ -1426,11 +1458,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        _rt.pBookingTourResult.wBookingRid = iBookingRID ?? 0;
-                        _rt.pBookingResult.RowID = iBookingRID ?? 0;
 
-
-                        // To get RowID from eBookingFerry
+                        // To get RowID of newly insert for updating and deleting 
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingTour = new GetBookingTourGuideByBookingRidRt();
                         List<GetBookingTourGuideByBookingRidResult> _rtnListBookingTour = null;
                         _rtGetBookingTour.pBookingRid = iBookingRID ?? 0;
@@ -1446,6 +1477,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
+                        _rt.pBookingResult.RowID = iBookingRID ?? 0;
+                        _rt.pBookingTourResult.wBookingRid = iBookingRID ?? 0;
                         _rt.pBookingTourResult.RowID = _rtnListBookingTour[0].RowID;
                         _rt.pBookingTourResult.wOldBookingStatus = _rtnListBookingTour[0].wBookingStatus;
                         _rt.pBookingTourResult.wRemark = "After Unit Test update";
@@ -1462,6 +1497,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingTour(_rt, ActionType.DELETE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingTourID);
                             _t.wRtnMsg = _rtnMsg;
@@ -1665,11 +1702,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                        var _rtGetBookingAirTicket = new GetBookingAirTicketByBookingRidRt();
-                        _rtGetBookingAirTicket.pBookingRid = iBookingID ?? 0;
 
                         // To get RowID of newly insert BookingPrivatePlane for updating and deleting 
-
+                        // Get
+                        iTestCaseSeqNo++;
+                        var _rtGetBookingAirTicket = new GetBookingAirTicketByBookingRidRt();
+                        _rtGetBookingAirTicket.pBookingRid = iBookingID ?? 0;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnListBookingAirTicket = __info.GetBookingAirTicketByBookingRid(_rtGetBookingAirTicket, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
@@ -1681,6 +1719,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingID ?? 0;
                         _rt.pBookingAirTicketResult.RowID = _rtnListBookingAirTicket[0].RowID;
                         _rt.pBookingAirTicketResult.wBookingRid = _rtnListBookingAirTicket[0].wBookingRid;
@@ -1698,6 +1738,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingAirTicket(_rt, ActionType.DELETE, ref iBookingID, ref iErrorCode, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
@@ -1992,9 +2034,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        _rt.pBookingCheckInServiceResult.wBookingRid = iBookingRowID ?? 0;
 
-
+                        // To get RowID of newly insert for updating and deleting 
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingCheckInServiceByBookingRid = new GetBookingCheckInServiceByBookingRidRt();
                         _rtGetBookingCheckInServiceByBookingRid.pBookingRid = iBookingRowID ?? 0;
 
@@ -2009,7 +2052,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRowID ?? 0;
+                        _rt.pBookingCheckInServiceResult.wBookingRid = iBookingRowID ?? 0;
                         _rt.pBookingCheckInServiceResult.RowID = _rtnListBookingCheckInServiceByBookingRid[0].RowID;
                         _rt.pBookingCheckInServiceResult.wOldBookingStatus = _rtnListBookingCheckInServiceByBookingRid[0].wBookingStatus;
 
@@ -2025,6 +2071,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionCheckInService(_rt, ActionType.DELETE, _rt.pBookingCheckInServiceResult.wBookingRid, ref iErrorCode, ref _rtnMsg, ref iBookingRowID, ref iTicketCollRid, ref iCheckinServiceRid);
                             _t.wRtnMsg = _rtnMsg;
@@ -2315,6 +2363,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
+
+                        // To get RowID of newly insert for updating and deleting 
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingPickUp = new GetBookingPickUpByBookingRidRt();
                         _rtGetBookingPickUp.pBookingRid = iBookingRID ?? 0;
 
@@ -2329,6 +2381,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRID ?? 0;
                         _rt.pBookingPickUpResult.RowID = _rtnListBookingPickup[0].RowID;
                         _rt.pBookingPickUpResult.wOldBookingStatus = _rtnListBookingPickup[0].wBookingStatus;
@@ -2345,6 +2399,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingPickUp(_rt, ActionType.DELETE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingShowID);
                             _t.wRtnMsg = _rtnMsg;
@@ -2546,11 +2602,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        var _rtGetBookingHeli = new GetBookingHeliByBookingRidRt();
-                        _rtGetBookingHeli.pBookingRid = iBookingID ?? 0;
 
                         // To get RowID of newly insert BookingPrivatePlane for updating and deleting 
-
+                        // Get
+                        iTestCaseSeqNo++;
+                        var _rtGetBookingHeli = new GetBookingHeliByBookingRidRt();
+                        _rtGetBookingHeli.pBookingRid = iBookingID ?? 0;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnListBookingHeli = __info.GetBookingHeliByBookingRid(_rtGetBookingHeli, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
@@ -2562,6 +2619,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingID ?? 0;
                         _rt.pBookingHeliResult.RowID = _rtnListBookingHeli[0].RowID;
                         _rt.pBookingHeliResult.wOldBookingStatus = _rtnListBookingHeli[0].wBookingStatus;
@@ -2579,6 +2638,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingHeli(_rt, ActionType.DELETE, ref iBookingID, ref iErrorCode, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
@@ -2780,10 +2841,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        _rt.pBookingFerryResult.wBookingRid = iBookingRowID ?? 0;
-                        _rt.pTicketCollectionResult.wBookingRid = iBookingRowID ?? 0;
 
                         // To get RowID from eBookingFerry
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingFerryByBookingRid = new GetBookingFerryByBookingRidRt();
                         _rtGetBookingFerryByBookingRid.pBookingRid = iBookingRowID ?? 0;
 
@@ -2798,7 +2859,11 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRowID ?? 0;
+                        _rt.pTicketCollectionResult.wBookingRid = iBookingRowID ?? 0;
+                        _rt.pBookingFerryResult.wBookingRid = iBookingRowID ?? 0;
                         _rt.pBookingFerryResult.RowID = _rtnListBookingFerryByBookingRid[0].RowID;
 
                         if (Func.IsSetUnitTestCase(_t.wType)) {
@@ -2813,6 +2878,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingFerry(_rt, ActionType.DELETE, ref iBookingRowID, ref iErrorCode, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
@@ -3042,6 +3109,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     var pRt = JsonConvert.DeserializeObject<SetTicketPricingRt>(_t.wInputJson);
                     long? pRowId = pRt.pLst.FirstOrDefault().RowID;
                     try {
+                        // Insert
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.SetTicketPricing(pRt, ActionType.INSERT, ref _errCode, ref _rtnMsg, ref pRowId);
                             _t.wRtnMsg = _rtnMsg;
@@ -3053,6 +3121,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.SetTicketPricing(pRt, ActionType.UPDATE, ref _errCode, ref _rtnMsg, ref pRowId);
                             _t.wRtnMsg = _rtnMsg;
@@ -3065,6 +3135,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.SetTicketPricing(pRt, ActionType.DELETE, ref _errCode, ref _rtnMsg, ref pRowId);
                             _t.wRtnMsg = _rtnMsg;
@@ -3369,6 +3441,192 @@ namespace CRM.Data.Infos.Booking.Tests {
             }
         }
 
+        [Test]
+        public void GetAllotmentRoomLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAllotmentRoomLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAllotmentRoomLst").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetAllotmentRoomLstForBookingResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))
+                            _rtnList = __info.GetAllotmentRoomLst(JsonConvert.DeserializeObject<GetAllotmentRoomLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAllotmentRoomLstForBookingResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test]
+        public void GetBookingHotelOfSunTripTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetBookingHotelOfSunTrip")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingHotelOfSunTrip").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetBookingHotelOfSunTripResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))
+                            _rtnList = __info.GetBookingHotelOfSunTrip(JsonConvert.DeserializeObject<GetBookingHotelOfSunTripRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetBookingHotelOfSunTripResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test]
+        public void GetDeptRoomOptionsTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetDeptRoomOptions")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDeptRoomOptions").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    GetDeptRoomOptionsResult _result = null;
+                    List<GetDeptRoomOptionsResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            _result = __info.GetDeptRoomOptions(JsonConvert.DeserializeObject<GetDeptRoomOptionsRt>(_t.wInputJson), ref _rtnMsg);
+
+                            if (_result != null) {
+                                _rtnList = new List<GetDeptRoomOptionsResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetDeptRoomOptionsResult();
+                                _rtnList = new List<GetDeptRoomOptionsResult>();
+                                _rtnList.Add(_result);
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetDeptRoomOptionsResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test]
+        public void GetRollingWinLossForDeptRoomTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetRollingWinLossForDeptRoom")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRollingWinLossForDeptRoom").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetRollingWinLossForDeptRoomResult> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))
+                            _rtnList = __info.GetRollingWinLossForDeptRoom(JsonConvert.DeserializeObject<GetRollingWinLossForDeptRoomRt>(_t.wInputJson), ref _rtnMsg);
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollingWinLossForDeptRoomResult), __testresultlist);
+
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
         //這個test在CRM.util.mUnitTest應該要有對應3種操作類型的記錄供測試，包括新增、更新、刪除操作
         [Test()]
         public void SetUnitPriceAndCostByRowIdTest() {
@@ -3516,6 +3774,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
+
+                        // To get RowID of newly insert for updating and deleting 
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingPrivatePlane = new GetBookingPrivatePlaneByBookingRidRt();
                         _rtGetBookingPrivatePlane.pBookingRid = iBookingRID ?? 0;
 
@@ -3530,8 +3792,9 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingPrivatePlaneResult.RowID = _rtnListBookingPrivatePlane[0].RowID;
-
                         _rt.pBookingResult.RowID = _rtnListBookingPrivatePlane[0].wBookingRid;
                         _rt.pBookingPrivatePlaneResult.RowID = _rtnListBookingPrivatePlane[0].RowID;
                         _rt.pBookingPrivatePlaneResult.wBookingRid = _rtnListBookingPrivatePlane[0].wBookingRid;
@@ -3549,6 +3812,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingPrivatePlane(_rt, ActionType.DELETE, iBookingID, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingPrivatePlaneRID);
                             _t.wRtnMsg = _rtnMsg;
@@ -3796,11 +4061,11 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        _rt.pBookingVisaResult.wBookingRid = iBookingRID ?? 0;
-                        _rt.pVisaCollectionResult.wBookingRid = iBookingRID ?? 0;
-                        _rt.pVisaCollectionResult.RowID = iVisaInfoRID ?? 0;
+
 
                         // To get RowID from eBookingFerry
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingVisa = new GetBookingVisaByBookingRidRt();
                         _rtGetBookingVisa.pBookingRid = iBookingRID ?? 0;
 
@@ -3815,7 +4080,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRID ?? 0;
+                        _rt.pVisaCollectionResult.wBookingRid = iBookingRID ?? 0;
+                        _rt.pVisaCollectionResult.RowID = iVisaInfoRID ?? 0;
+                        _rt.pBookingVisaResult.wBookingRid = iBookingRID ?? 0;
                         _rt.pBookingVisaResult.RowId = _rtnListBookingVisa[0].RowId;
                         _rt.pBookingVisaResult.wOldBookingStatus = _rtnListBookingVisa[0].wBookingStatus;
 
@@ -3831,6 +4101,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingVisa(_rt, ActionType.DELETE, iBookingRID.Value, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iVisaInfoRID);
                             _t.wRtnMsg = _rtnMsg;
@@ -4076,9 +4348,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        _rt.pBookingTravelPkgResult.wBookingRid = iBookingRID ?? 0;
 
                         // To get RowID from eBookingTravelPackage for updating and deleting 
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingTravelPackage = new GetBookingTravelPkgByBookingRidRt();
                         _rtGetBookingTravelPackage.pBookingRid = iBookingRID ?? 0;
 
@@ -4093,7 +4366,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRID ?? 0;
+                        _rt.pBookingTravelPkgResult.wBookingRid = iBookingRID ?? 0;
                         _rt.pBookingTravelPkgResult.RowID = _rtnListBookingTravelPackage[0].RowID;
                         _rt.pBookingTravelPkgResult.wRemark = "After UnitTest update";
                         _rt.pBookingTravelPkgResult.wOldBookingStatus = _rtnListBookingTravelPackage[0].wBookingStatus;
@@ -4110,6 +4386,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingTravelPackage(_rt, ActionType.DELETE, ref iBookingRID, ref iTravelPackageRowID, ref iErrorCode, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
@@ -4297,6 +4575,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                     List<ActionBookingRestaurantResult> _rtnList = null;
                     List<GetBookingRestaurantByBookingRidResult> _rtnListBookingRestaurant = null;
                     var _rt = new ActionBookingRestaurantRt();
+
+
                     _rt = JsonConvert.DeserializeObject<ActionBookingRestaurantRt>(_t.wInputJson);
                     _rt.pBookingRestaurantResult.wCrtDt = DateTime.Now;
                     _rt.pBookingRestaurantResult.wUpdDt = DateTime.Now;
@@ -4317,10 +4597,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
-                        var _rtGetBookingRestaurant = new GetBookingRestaurantByBookingRidRt();
-                        _rtGetBookingRestaurant.pBookingRid = iBookingRID ?? 0;
 
                         // To get RowID of newly insert BookingPrivatePlane for updating and deleting 
+                        // Get
+                        iTestCaseSeqNo++;
+                        var _rtGetBookingRestaurant = new GetBookingRestaurantByBookingRidRt();
+                        _rtGetBookingRestaurant.pBookingRid = iBookingRID ?? 0;
 
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnListBookingRestaurant = __info.GetBookingRestaurantByBookingRid(_rtGetBookingRestaurant, ref _rtnMsg);
@@ -4333,6 +4615,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pBookingResult.RowID = iBookingRID ?? 0;
                         _rt.pBookingRestaurantResult.wBookingRid = iBookingRID ?? 0;
                         _rt.pBookingRestaurantResult.RowID = _rtnListBookingRestaurant[0].RowID;
@@ -4350,6 +4634,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingRestaurant(_rt, ActionType.DELETE, iBookingID, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingResturantID, ref iRefNo);
                             _t.wRtnMsg = _rtnMsg;
@@ -5305,6 +5591,9 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
+
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetBookingHotel = new GetBookingHotelByBookingRidRt();
                         _rtGetBookingHotel.pBookingHotelRid = iBookingHotelID ?? 0;
 
@@ -5319,6 +5608,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         iBookingRID = _rtnListBookingHotel[0].wBookingRid;
                         _rt.pBookingResult.RowID = iBookingRID ?? 0;
                         _rt.pBookingHotelResult.wBookingRid = iBookingRID ?? 0;
@@ -5336,6 +5627,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionBookingHotel(_rt, ActionType.DELETE, ref iErrorCode, ref _rtnMsg, ref iBookingRID, ref iBookingHotelID);
                             _t.wRtnMsg = _rtnMsg;
@@ -6440,7 +6733,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 Assert.Fail(msg);
             }
         }
-                #endregion
+        #endregion
 
         #region 更改入住日期
         [Test()]
@@ -6459,15 +6752,19 @@ namespace CRM.Data.Infos.Booking.Tests {
                     ActionHotelChangeCheckInResult _result = null;
                     List<ActionHotelChangeCheckInResult> _rtnList = null;
                     try {
-                        if (Func.IsSetUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsSetUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.ActionHotelChangeCheckIn(JsonConvert.DeserializeObject<ActionHotelChangeCheckInRt>(_t.wInputJson), ref _errCode, ref _rtnMsg, ref pRoomBookingRid);
                             }
-                        _rtnList = new List<ActionHotelChangeCheckInResult>();
-                        if (_result == null) {
-                            _result = new ActionHotelChangeCheckInResult();
+                            if (_result != null) {
+                                _rtnList = new List<ActionHotelChangeCheckInResult>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new ActionHotelChangeCheckInResult();
+                                _rtnList = new List<ActionHotelChangeCheckInResult>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -6632,6 +6929,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         #region 乘客
         [Test()]
         public void ActionPassengerDetailsTest() {
+            /* how to add record at ui ? */
             if (__testCaseList.Any(x => x.wFunctionName == "ActionPassengerDetails")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ActionPassengerDetails").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -7943,6 +8241,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<ActionCashTransferResult> _rtnList = null;
                     List<GetCashTransferResult> _rtnListCashTransfer = null;
+                    string _transferRefNo = "";
                     var _rt = new ActionCashTransferRt();
                     _rt = JsonConvert.DeserializeObject<ActionCashTransferRt>(_t.wInputJson);
 
@@ -7957,6 +8256,9 @@ namespace CRM.Data.Infos.Booking.Tests {
                     _rt.pCashTransferDtlLst?.ForEach(obj => obj.RecordState = "I");
 
                     try {
+                        _transferRefNo = __info.GetCashTransferRefNo();
+                        _rt.pCashTransferResult.wRefNo = _transferRefNo;
+                        _rt.pCashTransferResult.wRemark = _transferRefNo;
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionCashTransfer(_rt, ref iCashTransferRid, ref iTransferGUID, ref iErrorCode, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;
@@ -7967,6 +8269,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             TestResult = "Fail";
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
+
+                        // To get RowID of newly insert for updating and deleting 
+                        // Get
+                        iTestCaseSeqNo++;
                         var _rtGetCashTransfer = new GetCashTransferRt();
                         _rtGetCashTransfer.pRowID = iCashTransferRid ?? 0;
 
@@ -7981,6 +8287,8 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Update
+                        iTestCaseSeqNo++;
                         _rt.pCashTransferResult.RowID = iCashTransferRid ?? 0;
                         _rt.pCashTransferResult.wRefNo = _rtnListCashTransfer[0].wRefNo;
                         _rt.pCashTransferResult.RecordState = "U";
@@ -8001,6 +8309,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                             rtnMsg += _testResultDtlModel.wTestResultMessage + "\n";
                         }
 
+                        // Delete
+                        iTestCaseSeqNo++;
+                        _rt.pCashTransferResult.wCashTransferStatus = "DL";
+                        _rt.pCashTransferResult.RecordState = "D";
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             _rtnList = __info.ActionCashTransfer(_rt, ref iCashTransferRid, ref iTransferGUID, ref iErrorCode, ref _rtnMsg);
                             _t.wRtnMsg = _rtnMsg;

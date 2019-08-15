@@ -375,5 +375,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRemittanceTranExchangeCount")]
         GetRemittanceTranExchangeCountRp GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHoldChipTranCount")]
+        GetHoldChipTranCountRp GetHoldChipTranCount(GetHoldChipTranCountRt pRt);
     }
 }

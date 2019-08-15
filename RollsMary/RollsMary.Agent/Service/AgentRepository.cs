@@ -3205,11 +3205,12 @@ namespace RollsMary.Agent.Service {
         }
 
         #region SUNERP
-        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+
+        public async Task<GetAgentSummaryProfileNotifyByAgentCodeInRp> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt) {
+            GetAgentSummaryProfileNotifyByAgentCodeInRp _rtn = new GetAgentSummaryProfileNotifyByAgentCodeInRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                    _rtn = await _client.GetAgentSummaryProfileNotifyByAgentCodeInAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -3284,6 +3285,18 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetAgentAccountTypeLabelAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(SendTelbAgentResetWebPasswordSMSRt pRt) {
+            SendTelbAgentResetWebPasswordSMSRp _rtn = new SendTelbAgentResetWebPasswordSMSRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendTelbAgentResetWebPasswordSMSAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

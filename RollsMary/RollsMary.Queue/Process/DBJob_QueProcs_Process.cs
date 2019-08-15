@@ -1590,6 +1590,15 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessSCMv3TelbAgentResetWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                __info.SetSCMv3TelbAgentResetWebPasswordSMS(pAgentCodeIn);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void ProcessSCMv3TelbExitSMS(long pAdmissionID) {
             try {
                 __info.SetSCMv3TelbExitSMS(pAdmissionID);
@@ -1704,9 +1713,18 @@ namespace RollsMary.Queue {
         }
 
 
-        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate,string pTranType) {
+        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate, string pTranType) {
             try {
-                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate,pTranType);
+                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate, pTranType);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessAgentProfileCreditSetSMS(long pRowID, string pCreditStatus) {
+            try {
+                __info.SetAgentProfileCreditSetSMS(pRowID, pCreditStatus);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);
@@ -1765,13 +1783,14 @@ namespace RollsMary.Queue {
                 if (_smsDataSet != null) {
                     pRt.pAgentCodeIn = _smsDataSet.wAgentCodeIn;
                     pRt.pData = _smsDataSet;
-                    var _telNumber = _smsDataSet.wStaffTel;
-                    var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
-                    if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
-                        pRt.pExtNo = _telNumber;
-                    } else {
-                        pRt.pExtNo = string.Empty;
-                    }
+                    pRt.pExtNo = _smsDataSet.wStaffADAccount;
+                    //var _telNumber = _smsDataSet.wStaffTel;
+                    //var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
+                    //if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
+                    //    pRt.pExtNo = _telNumber;
+                    //} else {
+                    //    pRt.pExtNo = string.Empty;
+                    //}
                     __info.SetTransferSMS(pRt, ref pMsg);
                 }
 
@@ -1869,6 +1888,7 @@ namespace RollsMary.Queue {
                             } else {
                                 _SMSType = SMSTemplateType.SMS_CUSTSTORE;
                             }
+
                         }
 
                         _smsModel.RowID = _RowIDForSetSMS;

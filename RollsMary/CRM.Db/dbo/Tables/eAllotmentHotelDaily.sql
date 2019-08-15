@@ -16,8 +16,12 @@
     [wCrtBy]             BIGINT          NOT NULL,
     [wUpdDt]             DATETIME2 (7)   NOT NULL,
     [wUpdBy]             BIGINT          NOT NULL,
+    [wExtraBedPrice]     NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
+    [wOnHoldQty]         INT             DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eRoomAllotmentDailyRecord] PRIMARY KEY CLUSTERED ([RowId] ASC)
 );
+
+
 
 
 
@@ -60,4 +64,19 @@ GO
 CREATE NONCLUSTERED INDEX [PI_eAllotmentHotelDaily_01]
     ON [dbo].[eAllotmentHotelDaily]([wRoomRid] ASC, [wAllotmentGroupRid] ASC, [wDate] ASC)
     INCLUDE([RowId], [wBookedQty], [wExtraQty]);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IX_eAllotmentHotelDaily_01]
+    ON [dbo].[eAllotmentHotelDaily]([wStatus] ASC)
+    INCLUDE([wRoomRid], [wAllotmentGroupRid], [wDate])
+    ON [CRM_IDX];
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'停用房額數量：SunTrip新加', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eAllotmentHotelDaily', @level2type = N'COLUMN', @level2name = N'wOnHoldQty';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'加床費用', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eAllotmentHotelDaily', @level2type = N'COLUMN', @level2name = N'wExtraBedPrice';
 

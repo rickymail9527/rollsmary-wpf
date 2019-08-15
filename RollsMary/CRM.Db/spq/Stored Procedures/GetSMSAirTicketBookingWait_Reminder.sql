@@ -131,7 +131,7 @@ AS
                 LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
                                                         AND sc.wStatus = 'A'
                 LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
-                                                                AND scc.wContactType = 'CSSMS'
+                                                                AND scc.wContactType = 'CSSMS' AND scc.wDepartmentCode = 'ROOM'
                 LEFT JOIN #sData_WaitLst w ON w.wLineIsWait = atrd.wLine
         WHERE   b.wApprovalAgentCodeIn = @pAgentCodeIn;
 		

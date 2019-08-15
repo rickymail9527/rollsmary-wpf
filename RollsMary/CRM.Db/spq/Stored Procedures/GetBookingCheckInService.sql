@@ -1,54 +1,52 @@
 ﻿
-CREATE PROCEDURE [spq].[GetBookingCheckInService]
-	@pRowID BIGINT
+CREATE PROCEDURE [spq].[GetBookingCheckInService] 
+    @pRowID BIGINT
 AS
-BEGIN
-    SET NOCOUNT ON;	  	
+    BEGIN
+        SET NOCOUNT ON;	  	
 				
-    IF @@trancount = 0
-        SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
-	
-    SELECT 
-		bcis_t.RowId, 
-		bcis_t.wBookingRid,
-		bcis_t.wBookDt, 
-		bcis_t.wExpAmt, 
-		bcis_t.wTotalAmt, 
-		bcis_t.wPaymentMethod, 
-		bcis_t.wReceiptNo, 
-		bcis_t.wCurrCode, 
-		bcis_t.wExtraFee, 
-		bcis_t.wRemark, 
-		bcis_t.wCrtBy, 
-		bcis_t.wCrtDt, 
-		bcis_t.wTicketCollectionRid, 
-		bcis_t.wBookingDateRid, 
-		bcis_t.wServiceCounterRid, 
-		bcis_t.wOrderNo, 
-		bcis_t.wUpdBy, 
-		bcis_t.wUpdDt, 
-		bcis_t.wSupplier, 
-		bcis_t.wRelatedOrderNo, 
-		bcis_t.wArrivalTimeToG15nG16, 
-		bcis_t.wNoOfBaggage, 
-		bcis_t.wPassengerName, 
-		bcis_t.wPassengerPhoneTel, 
-		bcis_t.wVIPRoom, 
-		bcis_t.wVIPRoomPrice, 
-		bcis_t.wUnitPrice, 
-		bcis_t.wQuantity, 
-		bcis_t.wCost, 
-		bcis_t.wSeatRequest, 
-		bcis_t.wAdditionalFee, 
-		bcis_t.wCheckInRemarks, 
-		bcis_t.wFlightNo, 
-		bcis_t.wDepartAirport, 
-		bcis_t.wDestination, 
-		bcis_t.wDepartDt, 
-		bcis_t.wArrivalDt, 
-		bcis_t.wUnqualifiedRid, 
-		bcis_t.wBookingStatus, 
-		bcis_t.wStatus
-	FROM dbo.eBookingCheckInService bcis_t
-	WHERE @pRowID = bcis_t.RowID                                                 
-END;
+        SELECT
+            RowID = RowId ,
+            wBookingRid ,
+            wBookDt ,
+            wExpAmt ,
+            wTotalAmt ,
+            wPaymentMethod ,
+            wReceiptNo ,
+            wCurrCode ,
+            wExtraFee ,
+            wRemark ,
+            wCrtBy ,
+            wCrtDt ,
+            wTicketCollectionRid ,
+            wBookingDateRid ,
+            wServiceCounterRid ,
+            wOrderNo ,
+            wUpdBy ,
+            wUpdDt ,
+            wSupplier ,
+            wRelatedOrderNo ,
+            wArrivalTimeToG15nG16 ,
+            wNoOfBaggage ,
+            wPassengerName ,
+            wPassengerPhoneTel ,
+            wVIPRoom ,
+            wVIPRoomPrice ,
+            wUnitPrice ,
+            wQuantity ,
+            wCost ,
+            wSeatRequest ,
+            wAdditionalFee ,
+            wCheckInRemarks ,
+            wFlightNo ,
+            wDepartAirport ,
+            wDestination ,
+            wDepartDt ,
+            wArrivalDt ,
+            wUnqualifiedRid ,
+            wBookingStatus ,
+            wOldBookingStatus = wBookingStatus, -- Update时，Record获取与保存，DB的前后两次状态是否发生变化，如果发生变化，不能Save（可能预订已经被另外一个用户确认过，同时只能有一个用户可以做状态转换保存）
+            wStatus
+        FROM dbo.eBookingCheckInService
+        WHERE @pRowID = RowId;                                                 
+    END;

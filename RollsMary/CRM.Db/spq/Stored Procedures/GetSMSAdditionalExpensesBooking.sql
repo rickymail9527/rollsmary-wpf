@@ -24,8 +24,53 @@ AS
 
         SET @pLangCd = LOWER(ISNULL(@pLangCd, ''));  
 
-        DECLARE @sGuidRelatedBookingRid AS BIGINT;      
-      
+        DECLARE @sGuidRelatedBookingRid AS BIGINT; 
+
+        DECLARE @sIsMD CHAR(1)='N';    
+        IF EXISTS(  SELECT  1
+                    FROM    RollsMary.dbo.mAgent AS a
+                            INNER JOIN RollsMary.dbo.mAgentFollow AS saf ON saf.wAgentCodeIn = a.wAgentCodeIn AND saf.wStatus = 'A'
+                            INNER JOIN RollsMary.dbo.mAgentFollowDtl AS safd ON safd.wAgentFollowRid = saf.RowID AND safd.wStatus = 'A'
+                            INNER JOIN RollsMary.dbo.mDepartment AS sd ON sd.RowID = saf.wDeptRid
+                            INNER JOIN RollsMary.dbo.mUsr AS u ON u.RowID = safd.wUsrRid
+                            INNER JOIN dbo.eBooking b ON b.wReqAgentCodeIn = a.wAgentCodeIn
+                    WHERE   NULLIF(sd.wUserLineGrp, '') IS NULL
+                            AND NULLIF(saf.wYearMth, '') IS NULL
+                            AND NULLIF(safd.wYearMth, '') IS NULL
+                            AND a.wAgentType = 'GAMBLERS'
+                            AND b.RowID =  @pBookingRid
+                            AND sd.wCode = 'DEVELOP') 
+        BEGIN
+            SET @sIsMD = 'Y'
+        END;
+        
+        WITH tmp
+            AS(
+                   SELECT TOP 1 
+                          b.RowID,
+                          wReqByName = CASE WHEN @pLangCd = 'en-gb' THEN ISNULL(u_fol.wName, '')
+                                       ELSE ISNULL(u_fol.wCName, '')
+                                       END ,
+                          wServiceCounterTel = ISNULL(wStaffTelephone, '')
+                   FROM   dbo.eBooking b
+                          INNER JOIN dbo.eAdditionalExpense ae ON ae.wBookingRefRid = b.RowID
+                          LEFT JOIN RollsMary.dbo.mUsr u_fol ON u_fol.RowID = b.wStaffFollwedRid --跟進同事
+                          LEFT JOIN dbo.mExpenseType met ON ae.wExpenseType = met.RowID
+                   WHERE  b.RowID = @pBookingRid AND @sIsMD = 'Y' AND met.wCode !='000' AND met.wCode !='001' 
+                   
+                   UNION ALL
+
+                   SELECT b.RowID ,
+                          wReqByName = CASE WHEN @pLangCd = 'en-gb'  THEN ISNULL(u_crt.wName,'') ELSE ISNULL(u_crt.wCName,'') END ,
+                          wServiceCounterTel =   STUFF((SELECT CONCAT(',', scc.wTel)  FROM CRM.dbo.mServiceCounterContact scc WHERE scc.wSeriverCounterRid = sc.RowID AND scc.wContactType = 'CSSMS' AND scc.wDepartmentCode = 'ROOM' FOR XML PATH('')), 1, 1, N'')
+                   FROM   dbo.eBooking b
+                          INNER JOIN dbo.eAdditionalExpense ae ON ae.wBookingRefRid = b.RowID
+                          LEFT JOIN dbo.mExpenseType met ON ae.wExpenseType = met.RowID
+                          LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wUpdBy --經手人
+                          LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
+                   WHERE  b.RowID = @pBookingRid AND (@sIsMD = 'N' OR met.wCode ='000' OR met.wCode ='001' )
+              )
+
         SELECT  ae.RowID ,
                 ae.wOrderNo ,
                 ae.wBookingRid ,
@@ -54,13 +99,7 @@ AS
                 b.wDebitCustomerRid ,
                 b.wReqDepartment ,
                 b.wReqUserRid ,
-                CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
-                                                                 ELSE u_req.wCName
-                                                            END
-                     ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
-                               ELSE u_crt.wCName
-                          END
-                END AS wReqByName ,
+                tmp.wReqByName ,
                 b.wAsstBooker ,
                 b.wAssBookerTel ,
                 b.wDebitDt ,
@@ -96,30 +135,28 @@ AS
                 CASE WHEN @pLangCd = 'en-gb' THEN u.wName
                      ELSE u.wCName
                 END AS wUpdByName ,
-                --scc.wTel AS wServiceCounterTel ,
-                ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
-                                                                   ELSE ''
-                                                              END
-                       ELSE scc.wTel
-                  END ) AS wServiceCounterTel ,
-                sc_debit.wSMSName AS wServiceCounterName
+                tmp.wServiceCounterTel ,
+                sc_debit.wSMSName AS wServiceCounterName,
+                br.wRoomNo
         FROM    dbo.eAdditionalExpense ae
                 INNER JOIN dbo.mExpenseType et ON et.RowID = ae.wExpenseType
                 LEFT JOIN dbo.mExpenseSubtype est ON est.RowID = ae.wExpenseSubtype
                 LEFT JOIN dbo.eBooking b ON ae.wBookingRefRid = b.RowID
                 LEFT JOIN dbo.mRestaurant rs ON rs.RowID = ae.wRestaurantRid
                 LEFT JOIN dbo.mSpa s ON s.RowID = ae.wSpaRid
+                LEFT JOIN dbo.eBookingRoom br ON br.RowID=ae.wRoomBookingRid
                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
                 LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wCrtBy
                 LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                 LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                 LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
-                LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
-                                                        AND sc.wStatus = 'A'
-                LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
-                                                                AND scc.wContactType = 'CSSMS'
+                --LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                --                                        AND sc.wStatus = 'A'
+                --LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                --                                                AND scc.wContactType = 'CSSMS'
                 LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
-                LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
+                --LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid --要求同事
+                LEFT JOIN tmp ON tmp.RowID = ae.wBookingRefRid
         WHERE   ae.wBookingRefRid = @pBookingRid;
         --WHERE   ae.wBookingRid = @pBookingRid;
     END;

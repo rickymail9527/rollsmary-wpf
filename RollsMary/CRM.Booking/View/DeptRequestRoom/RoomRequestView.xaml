@@ -839,6 +839,23 @@
                     <Path Stroke="{StaticResource Faded_Blue_FF347BCC}" Style="{StaticResource PlusSignPathStyle}" />
                 </Button>
             </StackPanel>
+            <Button
+                DockPanel.Dock="Right"
+                Cursor="Hand"
+                Width="90"
+                Height="26"
+                Margin="0,0,10,0"
+                BorderProxy.CornerRadius="3"
+                Background="{StaticResource Faded_Gray_FF848484}"
+                Style="{StaticResource StandardButtonStyle}"
+                Content="{x:Static lang:Lang.btnTestMode}"
+                Visibility="{Binding IsSaveEnabled, Mode=OneWay, Converter={ValueToVisibility}, ConverterParameter='True'}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Click">
+                        <ei:CallMethodAction MethodName="TestModeButton_Click" TargetObject="{Binding}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </Button>
             <TextBlock
                 VerticalAlignment="Center"
                 FontSize="16"
@@ -1729,6 +1746,12 @@
                                                                         <DatePicker.Resources>
                                                                             <Style TargetType="{x:Type DatePicker}" BasedOn="{StaticResource InputDatePickerStyle}">
                                                                                 <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding EventType}" Value="PRIORITY">
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                                                    </DataTrigger>
+                                                                                    <DataTrigger Binding="{Binding EventType}" Value="HOLIDAY">
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                                                    </DataTrigger>
                                                                                     <MultiDataTrigger>
                                                                                         <MultiDataTrigger.Conditions>
                                                                                             <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
@@ -1759,6 +1782,12 @@
                                                                         <DatePicker.Resources>
                                                                             <Style TargetType="{x:Type DatePicker}" BasedOn="{StaticResource InputDatePickerStyle}">
                                                                                 <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding EventType}" Value="PRIORITY">
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                                                    </DataTrigger>
+                                                                                    <DataTrigger Binding="{Binding EventType}" Value="HOLIDAY">
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                                                    </DataTrigger>
                                                                                     <MultiDataTrigger>
                                                                                         <MultiDataTrigger.Conditions>
                                                                                             <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
@@ -1804,7 +1833,69 @@
                                                             </GridViewColumnHeader>
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox Height="32" TextAlignment="Center" Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding TotalAmount, Mode=OneWay, StringFormat='{}{0:#,##0.####}'}" />
+                                                                    <StackPanel>
+                                                                        <ToggleButton x:Name="TotalAmount" Height="32" IsEnabled="{Binding CheckInLst.Count, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" IsChecked="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}">
+                                                                            <ToggleButton.Style>
+                                                                                <Style BasedOn="{StaticResource StandardToggleButtonStyle}" TargetType="{x:Type ToggleButton}">
+                                                                                    <Setter Property="Cursor" Value="Hand" />
+                                                                                    <Setter Property="Background" Value="{x:Null}" />
+                                                                                    <Style.Triggers>
+                                                                                        <MultiDataTrigger>
+                                                                                            <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="True" />
+                                                                                                <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                                                                            </MultiDataTrigger.Conditions>
+                                                                                            <Setter Property="Background" Value="{StaticResource Faded_LightGray_FFE0E0E0}" />
+                                                                                        </MultiDataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </ToggleButton.Style>
+                                                                            <TextBlock TextAlignment="Center" Text="{Binding TotalAmount, Mode=OneWay, StringFormat='{}{0:#,##0.####}'}" />
+                                                                        </ToggleButton>
+                                                                        <Popup
+                                                                            AllowsTransparency="True"
+                                                                            StaysOpen="False"
+                                                                            IsOpen="{Binding ElementName=TotalAmount, Path=IsChecked, Mode=TwoWay}"
+                                                                            Placement="Top"
+                                                                            PlacementTarget="{Binding ElementName=TotalAmount, Mode=OneWay}">
+                                                                            <Label
+                                                                                Background="White"
+                                                                                MaxHeight="300"
+                                                                                VerticalContentAlignment="Center"
+                                                                                HorizontalContentAlignment="Center"
+                                                                                BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
+                                                                                Style="{StaticResource PopupLabelStyle}">
+                                                                                <DockPanel>
+                                                                                    <TextBlock DockPanel.Dock="Top" Padding="0,2" TextAlignment="Center" Text="{x:Static lang:Lang.txtDeptRoomCheckInLstPrice}" />
+                                                                                    <ListBox ItemsSource="{Binding CheckInLst, Mode=OneWay, IsAsync=True}">
+                                                                                        <ListBox.Resources>
+                                                                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                                                                <Setter Property="Template">
+                                                                                                    <Setter.Value>
+                                                                                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                                                                            <TextBlock Padding="0,2">
+                                                                                                                <TextBlock Padding="8,0,0,0" FontWeight="Bold" Text="{Binding BookDate, Mode=OneTime, StringFormat={}{0:MM-dd}}" />
+                                                                                                                <TextBlock Padding="8,0" Text="{Binding CurrCode, Mode=OneTime}" />
+                                                                                                                <TextBlock Width="64" UseLayoutRounding="True" Text="{Binding TotalAmount, Mode=OneWay, StringFormat='{}{0:#,##0.####}'}">
+                                                                                                                    <TextBlock.Background>
+                                                                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                                                            <GradientStop Color="Transparent" Offset="0.95" />
+                                                                                                                            <GradientStop Color="Black" Offset="0.95" />
+                                                                                                                            <GradientStop Color="Black" Offset="1" />
+                                                                                                                        </LinearGradientBrush>
+                                                                                                                    </TextBlock.Background>
+                                                                                                                </TextBlock>
+                                                                                                            </TextBlock>
+                                                                                                        </ControlTemplate>
+                                                                                                    </Setter.Value>
+                                                                                                </Setter>
+                                                                                            </Style>
+                                                                                        </ListBox.Resources>
+                                                                                    </ListBox>
+                                                                                </DockPanel>
+                                                                            </Label>
+                                                                        </Popup>
+                                                                    </StackPanel>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -2028,13 +2119,41 @@
                                                                             FontFamily="{IconFontFamily}"
                                                                             VerticalContentAlignment="Center"
                                                                             HorizontalContentAlignment="Center"
-                                                                            Visibility="{Binding RowId, Converter={ValueToVisibility Operator=GreaterThan}, ConverterParameter=0}"
-                                                                            Content="{Binding HotelRefNo, Converter={ValueSelector Operator=Equal, TrueValue='&#xF711;', FalseValue='&#xF705;'}, ConverterParameter=''}"
-                                                                            Background="{Binding HotelRefNo, Converter={ValueSelector Operator=Equal, TrueValue={StaticResource Faded_Blue_FF347BCC}, FalseValue={StaticResource Faded_Blue_FF2CA2DD}}, ConverterParameter=''}">
+                                                                            Visibility="{Binding RowId, Converter={ValueToVisibility Operator=GreaterThan}, ConverterParameter=0}">
                                                                             <Button.Style>
                                                                                 <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
                                                                                     <Setter Property="IsEnabled" Value="False" />
                                                                                     <Style.Triggers>
+                                                                                        <DataTrigger Binding="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
+                                                                                            <Setter Property="Content" Value="&#xF711;" />
+                                                                                            <Setter Property="Background" Value="{StaticResource Faded_Blue_FF347BCC}" />
+                                                                                        </DataTrigger>
+                                                                                        <MultiDataTrigger>
+                                                                                            <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="False"/>
+                                                                                                <Condition Binding="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" Value="False" />
+                                                                                            </MultiDataTrigger.Conditions>
+                                                                                            <Setter Property="Content" Value="&#xF705;" />
+                                                                                            <Setter Property="Background" Value="{StaticResource Faded_Blue_FF2CA2DD}" />
+                                                                                        </MultiDataTrigger>
+                                                                                        <MultiDataTrigger>
+                                                                                            <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="True"/>
+                                                                                                <Condition Binding="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" Value="False" />
+                                                                                                <Condition Binding="{Binding DataContext.RequestNo, RelativeSource={RelativeSource AncestorType=ListView}, Converter={StartsWith}, ConverterParameter='T'}" Value="True" />
+                                                                                            </MultiDataTrigger.Conditions>
+                                                                                            <Setter Property="Content" Value="&#xF711;" />
+                                                                                            <Setter Property="Background" Value="{StaticResource Faded_Blue_FF347BCC}" />
+                                                                                        </MultiDataTrigger>
+                                                                                        <MultiDataTrigger>
+                                                                                            <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="True"/>
+                                                                                                <Condition Binding="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" Value="False" />
+                                                                                                <Condition Binding="{Binding DataContext.RequestNo, RelativeSource={RelativeSource AncestorType=ListView}, Converter={StartsWith}, ConverterParameter='T'}" Value="False" />
+                                                                                            </MultiDataTrigger.Conditions>
+                                                                                            <Setter Property="Content" Value="&#xF705;" />
+                                                                                            <Setter Property="Background" Value="{StaticResource Faded_Blue_FF2CA2DD}" />
+                                                                                        </MultiDataTrigger>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
                                                                                                 <Condition Binding="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True" />
@@ -2084,12 +2203,50 @@
                                                                                     <i:Interaction.Behaviors>
                                                                                         <ei:ConditionBehavior>
                                                                                             <ei:ConditionalExpression>
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding IsEdit}" RightOperand="True" />
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" RightOperand="False" />
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding DataContext.RequestNo, RelativeSource={RelativeSource AncestorType=ListView}, Converter={StartsWith}, ConverterParameter='T'}" RightOperand="True" />
+                                                                                            </ei:ConditionalExpression>
+                                                                                        </ei:ConditionBehavior>
+                                                                                    </i:Interaction.Behaviors>
+                                                                                    <i:CallMethodAction MethodName="CreateBookingHotel" Parameter="{Binding}" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
+                                                                                </i:EventTrigger>
+                                                                                <i:EventTrigger EventName="Click">
+                                                                                    <i:Interaction.Behaviors>
+                                                                                        <ei:ConditionBehavior>
+                                                                                            <ei:ConditionalExpression>
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding IsEdit}" RightOperand="False" />
                                                                                                 <ei:ComparisonCondition LeftOperand="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" RightOperand="False" />
                                                                                             </ei:ConditionalExpression>
                                                                                         </ei:ConditionBehavior>
                                                                                     </i:Interaction.Behaviors>
                                                                                     <i:CallMethodAction MethodName="OpenBookingHotel" Parameter="{Binding}" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
                                                                                 </i:EventTrigger>
+                                                                                <i:EventTrigger EventName="Click">
+                                                                                    <i:Interaction.Behaviors>
+                                                                                        <ei:ConditionBehavior>
+                                                                                            <ei:ConditionalExpression>
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding IsEdit}" RightOperand="True" />
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" RightOperand="False" />
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding DataContext.RequestNo, RelativeSource={RelativeSource AncestorType=ListView}, Converter={StartsWith}, ConverterParameter='T'}" RightOperand="False" />
+                                                                                            </ei:ConditionalExpression>
+                                                                                        </ei:ConditionBehavior>
+                                                                                    </i:Interaction.Behaviors>
+                                                                                    <i:CallMethodAction MethodName="OpenBookingHotel" Parameter="{Binding}" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
+                                                                                </i:EventTrigger>
+                                                                                <ei:DataTrigger Binding="{Binding ShowSunTripBookingHotelView}" Value="True">
+                                                                                    <ei:ChangePropertyAction TargetObject="{Binding}" PropertyName="ShowSunTripBookingHotelView" Value="False" />
+                                                                                    <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                                                                        <crm_util:CallMethodAction.Parameter>
+                                                                                            <i:ParameterCollection>
+                                                                                                <i:Parameter Key="parent" Value="{Binding Source={StaticResource RootGridProxy}, Path=Value}" />
+                                                                                                <i:Parameter Key="childrenType" Value="{x:Type local:SunTripBookingHotelView}" />
+                                                                                                <i:Parameter Key="parameter1" Value="{Binding Source={StaticResource RespDataContextProxy}, Path=Value.SaveDeptRespRoom}" />
+                                                                                                <i:Parameter Key="parameter2" Value="{Binding}" />
+                                                                                            </i:ParameterCollection>
+                                                                                        </crm_util:CallMethodAction.Parameter>
+                                                                                    </crm_util:CallMethodAction>
+                                                                                </ei:DataTrigger>
                                                                             </i:Interaction.Triggers>
                                                                         </Button>
                                                                         <!--  編輯  -->
@@ -2371,7 +2528,12 @@
                             </GridViewColumn>
                             <!--  重視程度  -->
                             <GridViewColumn Width="26">
-                                <GridViewColumnHeader Width="10" skin:GridViewHeader.CanResizeColumn="False" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" SortBehavior.SortMethod="Manual" SortBehavior.SortProperty="ImportantLevel" />
+                                <GridViewColumnHeader
+                                    Width="10"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
+                                    SortBehavior.SortMethod="Manual"
+                                    SortBehavior.SortProperty="ImportantLevel" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -2544,7 +2706,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  戶口號碼  -->
-                            <GridViewColumn Width="120">
+                            <GridViewColumn Width="105">
                                 <GridViewColumnHeader SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" SortBehavior.SortMethod="Manual" SortBehavior.SortProperty="AgentCode_Display">
                                     <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtAgentCodeInTitle}" />
                                 </GridViewColumnHeader>
@@ -2574,7 +2736,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  三個月總轉碼  -->
-                            <GridViewColumn Width="70">
+                            <GridViewColumn Width="64">
                                 <GridViewColumnHeader>
                                     <TextBlock TextAlignment="Center">
                                         <Run Text="{x:Static lang:Lang.global_txtRollingAmt}" />
@@ -2584,7 +2746,18 @@
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding TotalRollingAmt, StringFormat='{}{0:#,##0.##}'}" />
+                                        <TextBlock Text="{Binding TotalRollingAmt, StringFormat='{}{0:#,##0}'}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!-- 处理需求 -->
+                            <GridViewColumn Width="36">
+                                <GridViewColumnHeader>
+                                    <TextBlock MaxWidth="32" TextWrapping="Wrap" Text="{x:Static lang:Lang.txtAgentReqRoomQty}" />
+                                </GridViewColumnHeader>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding AgentReqRoomQty}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -2624,7 +2797,17 @@
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Height="32" Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding RequestNo, Mode=OneWay}" />
+                                        <TextBox Height="32" Text="{Binding RequestNo, Mode=OneWay}">
+                                            <TextBox.Style>
+                                                <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource ReadOnlyTextBoxStyle}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding EventType}" Value="PRIORITY">
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBox.Style>
+                                        </TextBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -2817,13 +3000,25 @@
                             <GridViewColumn Width="110" Header="{x:Static lang:Lang.txtCheckInDateTitle}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <DatePicker Height="32" Style="{StaticResource InputDatePickerStyle}" SelectedDate="{Binding CheckInDate, Mode=TwoWay}" IsDropDownOpen="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}">
+                                        <DatePicker Height="32" SelectedDate="{Binding CheckInDate, Mode=TwoWay}" IsDropDownOpen="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}">
                                             <skin:CalendarSkin.IsReadOnly>
                                                 <MultiBinding Converter="{StaticResource And}">
                                                     <Binding Path="RowId" Converter="{StaticResource NotEqual}" ConverterParameter="0" />
                                                     <Binding Path="RequestStatus" Converter="{StaticResource NotEqual}" ConverterParameter="NEW" />
                                                 </MultiBinding>
                                             </skin:CalendarSkin.IsReadOnly>
+                                            <DatePicker.Style>
+                                                <Style TargetType="{x:Type DatePicker}" BasedOn="{StaticResource InputDatePickerStyle}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding EventType}" Value="PRIORITY">
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding EventType}" Value="HOLIDAY">
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </DatePicker.Style>
                                         </DatePicker>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -2832,19 +3027,31 @@
                             <GridViewColumn Width="110" Header="{x:Static lang:Lang.txtCheckOutDateTitle}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <DatePicker Height="32" Style="{StaticResource InputDatePickerStyle}" SelectedDate="{Binding CheckOutDate, Mode=TwoWay}" IsDropDownOpen="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}">
+                                        <DatePicker Height="32" SelectedDate="{Binding CheckOutDate, Mode=TwoWay}" IsDropDownOpen="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}">
                                             <skin:CalendarSkin.IsReadOnly>
                                                 <MultiBinding Converter="{StaticResource And}">
                                                     <Binding Path="RowId" Converter="{StaticResource NotEqual}" ConverterParameter="0" />
                                                     <Binding Path="RequestStatus" Converter="{StaticResource NotEqual}" ConverterParameter="NEW" />
                                                 </MultiBinding>
                                             </skin:CalendarSkin.IsReadOnly>
+                                            <DatePicker.Style>
+                                                <Style TargetType="{x:Type DatePicker}" BasedOn="{StaticResource InputDatePickerStyle}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding EventType}" Value="PRIORITY">
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding EventType}" Value="HOLIDAY">
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </DatePicker.Style>
                                         </DatePicker>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  備註  -->
-                            <GridViewColumn Width="290" Header="{x:Static lang:Lang.txtRemarkTitle}">
+                            <GridViewColumn Width="240" Header="{x:Static lang:Lang.txtRemarkTitle}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox
@@ -3135,6 +3342,15 @@
                                                 </TextBlock.Style>
                                             </TextBlock>
                                         </DockPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--  模擬  -->
+                            <GridViewColumn Width="36">
+                                <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtTestMode}" Foreground="{StaticResource Faded_Red_FFD0021B}" />
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Width="20" Height="20" Style="{StaticResource InputCheckBoxStyle}" IsChecked="{Binding IsTestMode, Mode=TwoWay}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

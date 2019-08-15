@@ -49,7 +49,9 @@ AS
 			 wUpdBy bigint  
 		  			 			)
 
-		BEGIN TRANSACTION;
+		IF @sBeginTranCount = 0 BEGIN
+			BEGIN TRANSACTION;
+	    END		
 
 		 IF @pActionType ='U'
 			BEGIN
