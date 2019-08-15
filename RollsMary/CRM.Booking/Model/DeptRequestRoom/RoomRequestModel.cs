@@ -1,4 +1,5 @@
-﻿using CRM.Booking.Helper.OptionLst;
+﻿using CRM.Booking.BookingService;
+using CRM.Booking.Helper.OptionLst;
 using Microstar.Navigator.MvvmSharp;
 using Newtonsoft.Json;
 using RollsMary.Share.Global;
@@ -6,6 +7,7 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -14,11 +16,14 @@ using System.Windows.Media;
 
 namespace CRM.Booking.Model {
     public sealed class RoomRequestModel<T> : MvvmObserver where T : class, new() {
-        public RoomRequestModel(string applyDept, string reqDept, string followedDept, long eventRid) {
+        private readonly GetEventCalendarSummaryResult[] __eventLst;
+
+        public RoomRequestModel(string applyDept, string reqDept, string followedDept, long eventRid, List<GetEventCalendarSummaryResult> eventLst) {
             this.ApplyDeptCd = applyDept;
             this.RequestDeptCd = reqDept;
             this.FollowedDeptCd = followedDept;
             this.EventRid = eventRid;
+            this.__eventLst = eventLst?.ToArray();
 
             // 2019-02-23：OP#25033，跟進部門只能為房務部，跟進人默認為空
             // this.FollowedDeptCd = new[] { "DEVELOP", "ROOM", "HOUSEKEEPER" }.Contains(LoginInfo.wDept) ? LoginInfo.wDept : "DEVELOP";
@@ -117,7 +122,7 @@ namespace CRM.Booking.Model {
         }
 
         // 模擬
-        private bool __isTestMode = true;
+        private bool __isTestMode = false;
         public bool IsTestMode {
             get { return __isTestMode; }
             set { this.SetValue(ref __isTestMode, value); }
@@ -409,6 +414,8 @@ namespace CRM.Booking.Model {
                         this.CheckOutDate = value.Value.AddDays(1);
                     }
                 }
+
+                this.SetEvent();
             }
         }
 
@@ -432,6 +439,8 @@ namespace CRM.Booking.Model {
                         this.CheckInDate = value.Value.AddDays(-1);
                     }
                 }
+
+                this.SetEvent();
             }
         }
 
@@ -581,6 +590,7 @@ namespace CRM.Booking.Model {
                     }
                 }
 
+                this.SetEvent();
                 this.SetRoomResponse(nameof(ApplyStaffRid), value);
             }
         }
@@ -753,6 +763,25 @@ namespace CRM.Booking.Model {
             var property = typeof(T).GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.SetProperty);
             if (property?.CanWrite == true && property.PropertyType == typeof(TValue)) {
                 property.SetValue(this.RoomResponse, value);
+            }
+        }
+
+        private void SetEvent() {
+            if (this.IsEdit) {
+                var _event = default(GetEventCalendarSummaryResult);
+                if ((RequestNo == null || !RequestNo.StartsWith("T"))) {
+                    _event = this.__eventLst.FirstOrDefault(@event =>
+                           (@event.wStartDate <= this.CheckInDate && this.CheckInDate <= @event.wEndDate)
+                        || (@event.wStartDate < this.CheckOutDate && this.CheckOutDate <= @event.wEndDate)
+                        || (this.CheckInDate <= @event.wStartDate && @event.wStartDate < this.CheckOutDate)
+                        || (this.CheckInDate <= @event.wEndDate && @event.wEndDate <= this.CheckOutDate)
+                    );
+                }
+
+                this.EventRid = _event?.RowID ?? 0;
+                var applyStaffDept = DeptRoomStaffLst.GetUsrDept(this.ApplyStaffRid.GetValueOrDefault());
+                // default模擬為Tick: 優先 = VIP部門 + 在特別事件預訂日期
+                this.IsTestMode = applyStaffDept == "HOUSEKEEPER" && this.EventRid > 0 && (_event.wBookingEndDate == null || _event.wBookingEndDate.Value.Date >= DateTime.Today);
             }
         }
 

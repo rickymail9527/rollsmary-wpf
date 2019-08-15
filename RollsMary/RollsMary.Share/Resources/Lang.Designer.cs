@@ -29857,7 +29857,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 售价.
+        ///   Looks up a localized string similar to 售價.
         /// </summary>
         public static string txtDeptRoomCheckInLstPrice {
             get {

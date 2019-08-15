@@ -794,7 +794,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             //} else if (_event != null && _event.wEndDate < DateTime.Now.Date) {
             //    ShowMessage(DialogType.Information, string.Format(Lang.txtBookingDeptRoomHasEnd, _event.wName, _event.wEndDate.ToString("yyyy-MM-dd")));
             //} else {
-            var _roomReq = new RoomRequestModel<RoomResponseViewModel>(this.LoginDept, this.__deptCd, "ROOM", _eventRid) { // 2019-02-23：OP#25033，跟進部門只能為房務部 
+            var _roomReq = new RoomRequestModel<RoomResponseViewModel>(this.LoginDept, this.__deptCd, "ROOM", _eventRid, this.__eventLst) { // 2019-02-23：OP#25033，跟進部門只能為房務部 
                 IsEdit = true,
                 CheckInDate = DateTime.Today
                 //CheckInDate = _event == null || _event.wStartDate < DateTime.Now.Date ? DateTime.Now.Date : _event.wStartDate
@@ -808,7 +808,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (roomRequest?.IsEditabled == true) {
                 roomRequest.IsEdit = true;
 
-                var copyRoomRequest = new RoomRequestModel<RoomResponseViewModel>(roomRequest.ApplyDeptCd, roomRequest.RequestDeptCd, roomRequest.FollowedDeptCd, roomRequest.EventRid);
+                var copyRoomRequest = new RoomRequestModel<RoomResponseViewModel>(roomRequest.ApplyDeptCd, roomRequest.RequestDeptCd, roomRequest.FollowedDeptCd, roomRequest.EventRid, this.__eventLst);
 
                 // Copy不Load戶口轉碼
                 var _isExpanded = roomRequest.IsExpanded;
@@ -1049,7 +1049,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void OnIMError(string meesage) {
-            ShowMessage(DialogType.Error, meesage);
+            //ShowMessage(DialogType.Error, meesage);
         }
 
         private void CleanupWeChat() {
@@ -1634,7 +1634,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private RoomRequestModel<RoomResponseViewModel> SetRoomRequestModel(GetDeptRequestRoomLstResult result) {
-            var roomReq = new RoomRequestModel<RoomResponseViewModel>(result.wApplyDepartment, result.wRequestDepartment, result.wFollowedDeptCode, result.wEventRid);
+            var roomReq = new RoomRequestModel<RoomResponseViewModel>(result.wApplyDepartment, result.wRequestDepartment, result.wFollowedDeptCode, result.wEventRid, this.__eventLst);
 
             if (result != null) {
                 roomReq.RowId = result.RowID;
@@ -1697,8 +1697,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private void SetRoomRequestModel(ref RoomRequestModel<RoomResponseViewModel> roomReq, GetDeptRequestRoomLstResult result) {
             if (result != null) {
                 if (roomReq == null)
-                    roomReq = new RoomRequestModel<RoomResponseViewModel>(result.wApplyDepartment, result.wRequestDepartment, result.wFollowedDeptCode, result.wEventRid);
+                    roomReq = new RoomRequestModel<RoomResponseViewModel>(result.wApplyDepartment, result.wRequestDepartment, result.wFollowedDeptCode, result.wEventRid, this.__eventLst);
 
+                roomReq.IsEdit = false;
                 roomReq.RowId = result.RowID;
                 roomReq.AgentCodeIn = result.wAgentCodeIn;
                 roomReq.AgentCode_Display = result.wAgentCode_Display;
@@ -1740,7 +1741,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentReqRoomQty = result.wAgentReqRoomQty;
                 roomReq.IsNewRequest = result.wIsNewReqRoom == 'Y';
                 roomReq.IsCancel = result.wIsCancel == 'Y';
-                roomReq.IsEdit = false;
                 roomReq.IsEditabled = result.wIsBookingExpired != 'Y';
                 roomReq.CrtDt = result.wCrtDt;
                 roomReq.CrtByRid = result.wCrtBy;
