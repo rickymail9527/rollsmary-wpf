@@ -46926,6 +46926,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 橫額圖片上載.
+        /// </summary>
+        public static string txtPokerBannerImageUpload {
+            get {
+                return ResourceManager.GetString("txtPokerBannerImageUpload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 橫額圖片將於內容儲存後開放上載.
         /// </summary>
         public static string txtPokerBannerUpload {

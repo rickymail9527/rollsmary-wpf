@@ -32114,4 +32114,7 @@
   <data name="txtEditPokerNews" xml:space="preserve">
     <value>編輯消息及橫額</value>
   </data>
+  <data name="txtPokerBannerImageUpload" xml:space="preserve">
+    <value>橫額圖片上載</value>
+  </data>
 </root>

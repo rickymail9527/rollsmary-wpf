@@ -111,7 +111,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
         public UcPhotoV2ViewModel UcPhotoVM1 {
             get {
                 if (_ucPhotoVM1 == null) {
-                    _ucPhotoVM1 = new UcPhotoV2ViewModel(Lang.txtUploadID, FileCategory.POKERNEWS.ToString(), "Document", null, FileType.ID.ToString(), true);
+                    _ucPhotoVM1 = new UcPhotoV2ViewModel(Lang.txtPokerBannerImageUpload, FileCategory.POKERNEWS.ToString(), "Document", null, FileType.ID.ToString(), true);
                     _ucPhotoVM1.borderThickness = 0;
                     _ucPhotoVM1.IsUseWaterMark = true;
                     _ucPhotoVM1.IsAutoSave = true;
@@ -129,8 +129,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
         #region public function
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.POKERNEWSCONTENTDTL;
-            ModuleTitle = Lang.typePOKERINSURANCETRAN_Core;
-            this.TitleName = Lang.typePOKERINSURANCETRAN_Core;
+            ModuleTitle = Lang.txtPokerNewsContent;
+            this.TitleName = Lang.txtPokerNewsContent;
             base.Set_ViewModel();
         }
 
