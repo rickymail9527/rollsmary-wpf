@@ -26,10 +26,11 @@
 
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtEditPokerInsTran}" />
+                                Height="50"
+                                Style="{StaticResource TextStyle_ModuleHeader}"
+                                Text="{x:Static lang:Lang.txtPokerNewsContent}" />
                         </StackPanel>
+
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <WrapPanel x:Name="spAgentPhotoThumbnail" Width="600">
                                 <Border
