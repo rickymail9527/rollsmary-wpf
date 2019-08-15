@@ -12338,13 +12338,13 @@ namespace RollsMary.Poker.PokerService {
         private string TableCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> TableRIDField;
+        private long TableRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UpdByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> UptDTField;
+        private System.DateTime UptDTField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -12630,7 +12630,7 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> TableRID {
+        public long TableRID {
             get {
                 return this.TableRIDField;
             }
@@ -12656,7 +12656,7 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> UptDT {
+        public System.DateTime UptDT {
             get {
                 return this.UptDTField;
             }
