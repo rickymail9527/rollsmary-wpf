@@ -19,6 +19,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = FileType.SIGNATURE.ToString(), Title = Lang.txtSignature });
             __lst.Add(new Option() { Key = FileType.OTHER.ToString(), Title = Lang.txtOther });
             __lst.Add(new Option() { Key = FileType.RECORD.ToString(), Title = Lang.txtRecord });
+            __lst.Add(new Option() { Key = FileType.MD_AGENT_DOC.ToString(), Title = Lang.txtMDAgentDocument });
 
             __clstAll.Add(new Option() { Key = "", Title = Lang.txtAll });
             __clstAll.AddRange(__lst);

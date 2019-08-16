@@ -1103,6 +1103,18 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ObservableCollection<GetDocumentByRefRidResult> __agentDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+        public ObservableCollection<GetDocumentByRefRidResult> AgentDocList {
+            get {
+                ObservableCollection<GetDocumentByRefRidResult> _lst;
+                _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentDocList);
+                return _lst;
+            }
+            private set {
+                Set(() => AgentDocList, ref __agentDocList, value);
+            }
+        }
+
 
         private long _curRefID = 0;
         public long curRefID {
@@ -1426,7 +1438,7 @@ namespace RollsMary.Marketing.ViewModel {
                     UcMDPhotoVM.wRefRID = _Lst.RowID;
                     UcMDPhotoVM.title = "";
                     IsEnableGetAgentMDInfo = false;
-
+                    Load_AgentDoc(_Lst.wAgentCodeIn);
 
 
                     //UcMDPhotoVM.isVisReadOnly = Visibility.Collapsed;
@@ -1726,9 +1738,11 @@ namespace RollsMary.Marketing.ViewModel {
                     if (curRefID == 0 && AllowEditIDNo) {
                         LoadGetEAgentLastRecord("", GetEAgentMDInfoRst.wIDNo);
                         AllowEditAgent = false;
+
                     }
                     if (curRefID != 0 && string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) && AllowEditIDNo) {
                         UcMDPhotoVM.wRefRID = curRefID;
+                        Load_AgentDoc(UcAgentVM.wAgentCodeIn);
                     }
                     break;
 
@@ -1980,6 +1994,43 @@ namespace RollsMary.Marketing.ViewModel {
 
                         //UcFollowDateVM.wDate = DateTime.Now;
                     }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private async void Load_AgentDoc(string pAgentCodeIn) {
+            try {
+                //IsAgentDocBusy = true;
+                GetDocumentByRefRidRp _docRp = await _repository.GetDocumentByRefRid(new GetDocumentByRefRidRt() {
+                    pRefRID = Int32.Parse(pAgentCodeIn),
+                    pCategory = FileCategory.AGENT.ToString()
+                });
+                if (_docRp.msg == "OK") {
+                    AgentDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+                    List<GetDocumentByRefRidResult> _lst = new List<GetDocumentByRefRidResult>(_docRp.wLst.Where(x => x.wType.Contains("MD_AGENT_DOC")).ToList());
+                    AgentDocList = new ObservableCollection<GetDocumentByRefRidResult>(_lst);
+                } else {
+                    AgentDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _docRp.msg);
+                }
+            } finally {
+                //IsAgentDocBusy = false;
+            }
+        }
+
+        private void OnAddNewAgentDocCommand() {
+            try {
+                if ((!string.IsNullOrEmpty(__ucAgentVM.wAgentCodeIn)) || __ucAgentVM.wAgentCodeIn != ".") {
+                    Check_ActionCodeProcess("UPDATE", new UploadFileModel() {
+                        wRefRID = __ucAgentVM.wAgentCodeIn,
+                        wCategory = FileCategory.AGENT.ToString(),
+                        wRefTable = "mAgent",
+                        pShowType = FileType.MD_AGENT_DOC,
+                        wType = "MD_AGENT_DOC",
+                        bActionType = ActionType.INSERT
+                    }, ViewModelCode.POPUPUPLOADFILE);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
@@ -2694,21 +2745,21 @@ namespace RollsMary.Marketing.ViewModel {
                 }, ViewModelCode.POPUPUPLOADFILE);
         }
 
-        private void OnAddNewAgentDocCommand() {
-            try {
-                if (curRefID != 0) {
-                    Check_ActionCodeProcess("UPDATE", new UploadFileModel() {
-                        wRefRID = curRefID.ToString(),
-                        wCategory = FileCategory.AgentMD.ToString(),
-                        wRefTable = "eAgentMD",
-                        pShowType = FileType.DOC,
-                        bActionType = ActionType.INSERT
-                    }, ViewModelCode.POPUPUPLOADFILE);
-                }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
-            }
-        }
+        //private void OnAddNewAgentDocCommand() {
+        //    try {
+        //        if (curRefID != 0) {
+        //            Check_ActionCodeProcess("UPDATE", new UploadFileModel() {
+        //                wRefRID = curRefID.ToString(),
+        //                wCategory = FileCategory.AgentMD.ToString(),
+        //                wRefTable = "eAgentMD",
+        //                pShowType = FileType.DOC,
+        //                bActionType = ActionType.INSERT
+        //            }, ViewModelCode.POPUPUPLOADFILE);
+        //        }
+        //    } catch (Exception _ex) {
+        //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+        //    }
+        //}
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {

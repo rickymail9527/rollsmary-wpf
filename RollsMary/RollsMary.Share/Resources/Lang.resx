@@ -32219,4 +32219,10 @@
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
   </data>
+  <data name="txtPart6_Doc" xml:space="preserve">
+    <value>第六部分: 文件</value>
+  </data>
+  <data name="txtMDAgentDocument" xml:space="preserve">
+    <value>背景資料</value>
+  </data>
 </root>

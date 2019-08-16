@@ -39363,6 +39363,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 背景資料.
+        /// </summary>
+        public static string txtMDAgentDocument {
+            get {
+                return ResourceManager.GetString("txtMDAgentDocument", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客戶背景資料.
         /// </summary>
         public static string txtMDAGENTINFO {
@@ -45968,6 +45977,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPart6_CreditDoc_Rule3 {
             get {
                 return ResourceManager.GetString("txtPart6_CreditDoc_Rule3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 第六部分: 文件.
+        /// </summary>
+        public static string txtPart6_Doc {
+            get {
+                return ResourceManager.GetString("txtPart6_Doc", resourceCulture);
             }
         }
         
