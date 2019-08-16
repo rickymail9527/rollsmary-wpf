@@ -31,8 +31,11 @@
         <uc:UcBusyCtrl x:Key="UcBusy5" />
         <uc:UcBusyCtrl x:Key="UcBusy6" />
 
-
-        <Style x:Key="TitleLabel_Style" TargetType="TextBlock">
+        <Button x:Key="PrintButton"
+                Command="{Binding PrintRollDtlLstCommand}"
+                CommandParameter="{Binding ElementName=RollingDtlList, Mode=OneWay}"
+                Content="{x:Static lang:Lang.global_btnPrint}" />
+            <Style x:Key="TitleLabel_Style" TargetType="TextBlock">
 
             <Setter Property="FontSize" Value="16" />
             <Setter Property="Foreground" Value="#000000" />
@@ -1263,6 +1266,8 @@
                                             </Grid.RowDefinitions>
 
                                             <!--  Header  -->
+                                            
+                                            
                                             <Border
                                                 Grid.Row="0"
                                                 Grid.Column="1"
@@ -1318,6 +1323,8 @@
                                             </Border>
 
                                             <!--  Header  -->
+
+                                           
                                             <Border
                                                 Grid.Row="1"
                                                 Grid.Column="0"
@@ -2207,6 +2214,7 @@
 
                                     <Border Style="{StaticResource BorderStyle_Header}">
                                         <StackPanel Orientation="Horizontal">
+                                            
                                             <TextBlock
                                                 Margin="10,0,0,0"
                                                 HorizontalAlignment="Left"
@@ -2241,7 +2249,7 @@
                                         Tag="GetRollTranDtlByTranNoResult">
                                         <b:ListViewEx.View>
                                             <GridView>
-                                                <GridViewColumn Header="{}">
+                                                <GridViewColumn Header="{StaticResource PrintButton}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal">
