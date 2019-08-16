@@ -10,52 +10,6 @@ namespace CRM.Wcf.Interfaces {
     [ServiceContract]
     public interface IMasterService {
 
-
-        #region 部門組別管理
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetDepartment")]
-        GetDepartmentRp GetDepartment();
-
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamMembers")]
-        GetTeamMemberListRp GetTeamMembers(GetTeamMemberListRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetNonTeamMembers")]
-        GetNonTeamMemberListRp GetNonTeamMembers(GetNonTeamMemberListRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetTeam")]
-        SetTeamRp SetTeam(SetTeamRt pRt, ActionType type);
-
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetTeamMember")]
-        SetTeamMemberRp SetTeamMember(SetTeamMemberRt pRt, ActionType type);
-        #endregion
-
-        #region 證件簽發地管理
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetPassportIssuedCountry")]
-        SetPassportIssuedCountryRp SetPassportIssuedCountry(SetPassportIssuedCountryRt pRt, ActionType type);
-        #endregion
-
-        #region ParentChild
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetParentChild")]
-        SetParentChildRp SetParentChild(SetParentChildRt pRt, ActionType type);
-        #endregion
-
         #region HotelRoomPricing
         [OperationInspectorBehavior]
         [OperationContract]

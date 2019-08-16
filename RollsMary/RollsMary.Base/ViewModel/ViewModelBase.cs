@@ -664,7 +664,7 @@ namespace RollsMary.Base.ViewModel {
 
                             if (__AgentLockData != null) {
                                 __AgentLockData.FirstOrDefault().wHasIVR = true;
-                                __AgentLockData.FirstOrDefault().wExt = LoginInfo.wExt;
+                                __AgentLockData.FirstOrDefault().wExt = string.IsNullOrEmpty(LoginInfo.wExt) ? 0 : int.Parse(LoginInfo.wExt);
                                 __AgentLockData.FirstOrDefault().wIVRInputPwd = SysInfo.IVR.wIVRpw;
                                 __AgentLockData.FirstOrDefault().wIVRAgentCodeIn = SysInfo.IVR.wCheckAgentCodeIn;
 
@@ -860,7 +860,7 @@ namespace RollsMary.Base.ViewModel {
 
                         if (__AgentLockData != null) {
                             __AgentLockData.FirstOrDefault().wHasIVR = true;
-                            __AgentLockData.FirstOrDefault().wExt = LoginInfo.wExt;
+                            __AgentLockData.FirstOrDefault().wExt = string.IsNullOrEmpty(LoginInfo.wExt) ? 0 : int.Parse(LoginInfo.wExt);
                         }
 
                         //once time listen, so Unregister when call
@@ -1249,7 +1249,7 @@ namespace RollsMary.Base.ViewModel {
                             wAgentCodeIn = __PageAgentCodeIn,
                             wActionCode = pFunctionCd + "_" + pActionType,
                             wToken = __wToken,
-                            wExt = LoginInfo.wExt,
+                            wExt = string.IsNullOrEmpty(LoginInfo.wExt) ? 0 : int.Parse(LoginInfo.wExt),
                             wFailCnt = 0,
                             wStatus = 'O',
                             wReqLock = true,

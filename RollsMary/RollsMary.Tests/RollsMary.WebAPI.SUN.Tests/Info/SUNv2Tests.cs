@@ -47,6 +47,12 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         }
 
         [Test()]
+        public void GetVersionTest() {
+            //Get version
+        }
+
+        /* removed
+        [Test()]
         public void GetAgentProfileTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentProfile")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentProfile").ToList();
@@ -685,11 +691,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         }
 
         [Test()]
-        public void GetVersionTest() {
-            //Get version
-        }
-
-        [Test()]
         public void SetAgentProfileTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SetAgentProfile")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAgentProfile").ToList();
@@ -706,9 +707,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAgentProfile(JsonConvert.DeserializeObject<SetAgentProfileRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.code == "0") {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.msg != null) {
+                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _rtnMsg = _rtnList.Content.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }
@@ -758,9 +768,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAgentProfileCallPeriod(JsonConvert.DeserializeObject<SetAgentProfileCallPeriodRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.code == "0") {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.msg != null) {
+                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _rtnMsg = _rtnList.Content.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }
@@ -810,9 +829,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAgentProfileCustCredit(JsonConvert.DeserializeObject<SetAgentProfileCustCreditRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.code == "0") {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.msg != null) {
+                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _rtnMsg = _rtnList.Content.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }
@@ -862,9 +890,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAgentProfileDefaultSet(JsonConvert.DeserializeObject<SetAgentProfileDefaultSetRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.code == "0") {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.msg != null) {
+                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _rtnMsg = _rtnList.Content.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }
@@ -914,9 +951,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAgentProfileOverdueApproval(JsonConvert.DeserializeObject<SetAgentProfileOverdueApprovalRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.code == "0") {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.msg != null) {
+                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _rtnMsg = _rtnList.Content.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }
@@ -966,9 +1012,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAgentProfileSet(JsonConvert.DeserializeObject<SetAgentProfileSetRt>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.Content.code == "0") {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.Content.msg != null) {
+                                        _t.wRtnMsg = _rtnList.Content.msg;
+                                        _rtnMsg = _rtnList.Content.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }
@@ -1000,6 +1055,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
         [OneTimeTearDown]
         public void AfterAllTest() {

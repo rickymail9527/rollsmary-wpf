@@ -2974,17 +2974,33 @@ namespace RollsMary.Data.Infos.Rolling {
         }
 
         #region sunerp
-        public List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.RollingContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+
+        public List<DataContext.SUNERP.RollingContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt.pAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
-            } catch (System.Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                AcsUtils.WriteEvtLog("GetAgentOverdueMarkerSummaryByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.RollingContext.GetAgentProfileConditionSetByAgentCodeInResult> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetAgentProfileConditionSetByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileConditionSetByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileConditionSetByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
             }
         }

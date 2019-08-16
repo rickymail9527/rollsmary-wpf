@@ -135,11 +135,34 @@ namespace RollsMary.Rolling.ViewModel {
                     UcNationVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
                     wIsSkipNation = 'N';
                 }
+                //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 增加紅色文字提示
+                LoadAgentProfileConditionSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
+                LoadAgentProfileOverdueMarkerSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
             }
 
 
 
 
+        }
+
+        private bool __IsBeforeMarkerNotify = false;
+        public bool IsBeforeMarkerNotify {
+            get {
+                return __IsBeforeMarkerNotify;
+            }
+            set {
+                Set(() => IsBeforeMarkerNotify, ref __IsBeforeMarkerNotify, value);
+            }
+        }
+
+        private bool __IsCashInRolling = false;
+        public bool IsCashInRolling {
+            get {
+                return __IsCashInRolling;
+            }
+            set {
+                Set(() => IsCashInRolling, ref __IsCashInRolling, value);
+            }
         }
 
         private bool __VisIsViewMode = false;
@@ -1951,10 +1974,16 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-
             if (!Save_Checking()) {
                 return false;
             }
+            //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 保存彈出提示框  
+            if (IsBeforeMarkerNotify ||  IsCashInRolling) {
+                if (MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                    return false;
+                }
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -3798,7 +3827,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wExchangeType = "RTNCHIP",
                 wCardStatus = pRecord.wCardStatus,
                 wTranNo = pRecord.wTranNo,
-                wAgentCardCodeDisplay = pRecord.wCardCode
+                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAPlayRefNo = wRefNo
             }, true);
         }
 
@@ -3822,7 +3852,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wExchangeType = "RTNIOU",
                 wCardStatus = pRecord.wCardStatus,
                 wTranNo = pRecord.wTranNo,
-                wAgentCardCodeDisplay = pRecord.wCardCode
+                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAPlayRefNo = wRefNo
 
             }, true);
 
@@ -3861,6 +3892,40 @@ namespace RollsMary.Rolling.ViewModel {
 
                         __TmpCashAmt = 0;
                     }
+                }
+            }
+        }
+
+        private async void LoadAgentProfileConditionSet(string agentCodeIn) {
+            IsBeforeMarkerNotify = false;
+            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
+                return;
+            }
+
+            var _rp = await _repository.GetAgentProfileConditionSetByAgentCodeIn(new GetAgentProfileConditionSetByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
+            if (_rp.msg == "OK") {
+                if (_rp.wLst.Count() > 0) {
+                    IsBeforeMarkerNotify = _rp.wLst[0].IsBeforeMarkerNotify == "Y" ? true : false;
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
+        }
+
+        private async void LoadAgentProfileOverdueMarkerSet(string agentCodeIn) {
+            IsCashInRolling = false;
+            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
+                return;
+            }
+            if (!IsFlow) {
+                var _rp = await _repository.GetAgentOverdueMarkerSummaryByAgentCodeIn(new GetAgentOverdueMarkerSummaryByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Count() > 0) {
+                        IsCashInRolling = (_rp.wLst[0].IsCashInRolling == "Y");
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
             }
         }

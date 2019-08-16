@@ -183,7 +183,7 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetPitRequestDtlRp> GetPitRequestDtl(GetPitRequestDtlRt pRt);
 
-        Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+        Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt);
         Task<GetRollingCentreSpecialRatioCheckRp> GetRollingCentreSpecialRatioCheckAsync(GetRollingCentreSpecialRatioCheckRt pRt);
 
         Task<GetRollingCentreRatioRp> GetRollingCentreRatioAsync(GetRollingCentreInfoRt pRt);
@@ -203,7 +203,9 @@ namespace RollsMary.Rolling.Service {
         SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt);
 
         Task<SetRollingCentrePokerRp> SetRollingCentrePokerAsync(SetRollingCentrePokerRt pRt);
-
-        Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
+		
+        Task<GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt);
+		
+		Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
     }
 }

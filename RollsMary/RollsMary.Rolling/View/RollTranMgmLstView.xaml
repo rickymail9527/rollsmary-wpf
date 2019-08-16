@@ -43,7 +43,7 @@
                         <TextBlock Text="{x:Static lang:Lang.txtInfoRollTranHasAdjust}" 
                                    Visibility="{Binding SelectedItem.wShift4TranNo,ElementName=dgRollingTranDtl,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,FallbackValue=Collapsed}"
                                        Foreground="Brown" TextWrapping="Wrap" MaxWidth="300" />
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding DataContext.PanelNormVisibility,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding DataContext.PanelNormVisibility,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" IsEnabled="False">
                             <TextBlock Text="{x:Static lang:Lang.wAmount}" />
                             <b:TextBoxEx MinWidth="80">
                                 <TextBox.Text>
@@ -56,7 +56,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.wRefNo}"  />
                                 <b:TextBoxEx MinWidth="80" Text="{Binding DataContext.wIOURef,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" IsEnabled="False">
                                 <TextBlock Text="{x:Static lang:Lang.wCapitalAmt}"  />
                                 <b:TextBoxEx MinWidth="80">
                                     <TextBox.Text>
@@ -70,7 +70,7 @@
                                     </TextBox.Text>
                                 </b:TextBoxEx>
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" IsEnabled="False">
                                 <TextBlock Text="{x:Static lang:Lang.txtSpending}"  />
                                 <b:TextBoxEx MinWidth="80">
                                     <TextBox.Text>
@@ -84,7 +84,7 @@
                                     </TextBox.Text>
                                 </b:TextBoxEx>
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" IsEnabled="False">
                                 <TextBlock Text="{x:Static lang:Lang.txtShowMthInt}"  />
                                 <b:TextBoxEx MinWidth="80">
                                     <TextBox.Text>
@@ -96,7 +96,7 @@
                             <StackPanel Orientation="Horizontal" Margin="0,5,0,0" 
                                         Visibility="{Binding DataContext.PanelRollChipOptVisibility,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}">
                                 <TextBlock Text="{x:Static lang:Lang.txtRollChipOpt}" />
-                                <ComboBox x:Name="cbRollChipOpt" DisplayMemberPath="wRollComboCName" SelectedValuePath="wRollCombo" 
+                                <ComboBox x:Name="cbRollChipOpt" DisplayMemberPath="wRollComboCName" SelectedValuePath="wRollCombo" IsEnabled="False"
                                           ItemsSource="{Binding DataContext.RollComboLst,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                           SelectedValue="{Binding DataContext.wRollCombo,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" >
                                     <i:Interaction.Triggers>
@@ -161,12 +161,12 @@
                                 </ComboBox>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                                <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsMthInterestRoll}" Margin="80,0,0,0" >
+                                <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsMthInterestRoll}" Margin="80,0,0,0" IsEnabled="False">
                                     <CheckBox.IsChecked>
                                         <Binding Mode="TwoWay" Path="wIsMthInterestRoll" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
                                     </CheckBox.IsChecked>
                                 </CheckBox>
-                                <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsLocalCapital}" Margin="20,0,0,0" >
+                                <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsLocalCapital}" Margin="20,0,0,0" IsEnabled="False">
                                     <CheckBox.IsChecked>
                                         <Binding Mode="TwoWay" Path="wIsLocalCapital" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
                                     </CheckBox.IsChecked>
@@ -357,7 +357,7 @@
                                             </TextBlock>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
-                                </GridViewColumn>                               
+                                </GridViewColumn>
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>

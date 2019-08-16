@@ -144,7 +144,8 @@ namespace RollsMary.Data.Infos.Report {
         protected long pTeamRid = 0;
         protected string pRegion = string.Empty;
         protected string pIncludeInactiveAccount = string.Empty;
-
+        //2019-07-12 OP#31598 Add 報表: 股東下線設定->操作日誌報表  修改類型
+        protected string pLogGroup = "";
 
         #endregion Properties
 
@@ -191,7 +192,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (_OnTelb != null && _OnTelb.wCompNo == 0 && _OnTelb.wType == "SYS" && !string.IsNullOrEmpty(_OnTelb.wValue)) {
                     __IsTelB = _OnTelb.wValue == "Y";
 
-                    string _appLang = "af-ZA";
+                    string _appLang = "zh-SG";
                     Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
                     Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
                 }

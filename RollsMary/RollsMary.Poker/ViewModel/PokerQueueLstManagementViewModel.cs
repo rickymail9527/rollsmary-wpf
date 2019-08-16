@@ -12,7 +12,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Poker.ViewModel {
@@ -94,13 +93,13 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
-        private DataList<GetPokerReserveLstResult> _PokerReserveLst = new DataList<GetPokerReserveLstResult>();
-        public DataList<GetPokerReserveLstResult> PokerReserveLst {
-            get { return _PokerReserveLst; }
-            set {
-                Set(() => PokerReserveLst, ref _PokerReserveLst, value);
-            }
-        }
+        //private DataList<GetPokerReserveLstResult> _PokerReserveLst = new DataList<GetPokerReserveLstResult>();
+        //public DataList<GetPokerReserveLstResult> PokerReserveLst {
+        //    get { return _PokerReserveLst; }
+        //    set {
+        //        Set(() => PokerReserveLst, ref _PokerReserveLst, value);
+        //    }
+        //}
 
         private DataList<GetPokerReserveLstResult> _PokerReserveLst_Old = new DataList<GetPokerReserveLstResult>();
         public DataList<GetPokerReserveLstResult> PokerReserveLst_Old {
@@ -275,18 +274,27 @@ namespace RollsMary.Poker.ViewModel {
                 if (SearchPanelVM != null)
                     SearchPanelVM.ShowShortSearchPanel();
 
-                var _Task_GetPokerReserveLst = Task.Run(() => _repository.GetPokerReserveLstAsync(rt));
-                await Task.WhenAll(_Task_GetPokerReserveLst);
-                if (_Task_GetPokerReserveLst.Result.wRecordCount > 0) {
+                GetPokerReserveLstRp _rtn = new GetPokerReserveLstRp();
+                _rtn = await _repository.GetPokerReserveLstAsync(rt);
+                if (_rtn.wRecordCount > 0) {
+                    PokerReserveLst_Org = new DataList<GetPokerReserveLstResult>(_rtn.wLst);
+                    //PokerReserveLst = new DataList<GetPokerReserveLstResult>(_rtn.wLst);
+                    EReturnPokerReserveLst = new DataList<GetPokerReserveLstResult>(_rtn.wLst.Skip(pageNum * pageSize).Take(pageSize));
+                    _UcPagerVM.RecordCount = _rtn.wLst.Count();
 
-                    PokerReserveLst_Org = new DataList<GetPokerReserveLstResult>(_Task_GetPokerReserveLst.Result.wLst);
-                    PokerReserveLst = new DataList<GetPokerReserveLstResult>(_Task_GetPokerReserveLst.Result.wLst);
-                    EReturnPokerReserveLst = new DataList<GetPokerReserveLstResult>(_Task_GetPokerReserveLst.Result.wLst.Skip(pageNum * pageSize).Take(pageSize));
-                    _UcPagerVM.RecordCount = _Task_GetPokerReserveLst.Result.wLst.Count();
+
+                    //var _Task_GetPokerReserveLst = Task.Run(() => _repository.GetPokerReserveLstAsync(rt));
+                    //await Task.WhenAll(_Task_GetPokerReserveLst);
+                    //if (_Task_GetPokerReserveLst.Result.wRecordCount > 0) {
+
+                    //    PokerReserveLst_Org = new DataList<GetPokerReserveLstResult>(_Task_GetPokerReserveLst.Result.wLst);
+                    //    PokerReserveLst = new DataList<GetPokerReserveLstResult>(_Task_GetPokerReserveLst.Result.wLst);
+                    //    EReturnPokerReserveLst = new DataList<GetPokerReserveLstResult>(_Task_GetPokerReserveLst.Result.wLst.Skip(pageNum * pageSize).Take(pageSize));
+                    //    _UcPagerVM.RecordCount = _Task_GetPokerReserveLst.Result.wLst.Count();
                 } else {
 
                     PokerReserveLst_Org = new DataList<GetPokerReserveLstResult>();
-                    PokerReserveLst = new DataList<GetPokerReserveLstResult>();
+                    //PokerReserveLst = new DataList<GetPokerReserveLstResult>();
                     EReturnPokerReserveLst = new DataList<GetPokerReserveLstResult>();
 
                     _UcPagerVM.RecordCount = 0;

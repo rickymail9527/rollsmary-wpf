@@ -47,6 +47,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_ACCOUNTTYPE.ToString(), Title = Lang.txtAccountType });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPDAILY.ToString(), Title = Lang.txtExpDailyRpt });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_DAIROLLRPT.ToString(), Title = Lang.txtRollingDailyRpt });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLING_CASH_RTN.ToString(), Title = Lang.txtRollingCallRtnSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(), Title = Lang.txtOpenSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), Title = Lang.txtOutSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLTRAN_EXPIRED_HOLD.ToString(), Title = Lang.SMS_ROLLTRAN_EXPIRED_HOLD });
@@ -108,7 +109,9 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKIN.ToString(), Title = "SUNERP" + Lang.txtOpenSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKOUT.ToString(), Title = "SUNERP" + Lang.txtOutSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_TRIP.ToString(), Title = "SUNERP" + Lang.txtSMS_TRIP });
-            _lst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = Lang.txtRollWinLoss });
+            _lst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = "SUNERP" + Lang.txtRollWinLoss });
+
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString(), Title = Lang.txtSMSAgentProfileCreditSet });
             _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
             _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
 
@@ -139,6 +142,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_CREDIT.ToString(), Title = Lang.txtUpdMuli });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_SUBAGENT_INFO.ToString(), Title = Lang.txtSubAgentInfo });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_DAIROLLRPT.ToString(), Title = Lang.txtRollingDailyRpt });
+            _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_ROLLING_CASH_RTN.ToString(), Title = Lang.txtRollingCallRtnSMS });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(), Title = Lang.txtOpenSMS });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), Title = Lang.txtOutSMS });
             _telBlst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL.ToString(), Title = Lang.txtMonthEndSettleCanelSMS });

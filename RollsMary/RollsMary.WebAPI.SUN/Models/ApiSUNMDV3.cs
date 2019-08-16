@@ -62,7 +62,7 @@ namespace RollsMary.WebAPI.SUN.Models.V3 {
 
         [JsonProperty("advice")]
         [XmlElement("Advice")]
-        public ComplaintCountResult wAdvice { get; set; }
+        public AdviceRequestCountResult wAdvice { get; set; }
 
         [JsonProperty("request")]
         [XmlElement("Request")]

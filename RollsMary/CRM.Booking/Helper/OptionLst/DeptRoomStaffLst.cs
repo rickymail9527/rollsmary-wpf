@@ -39,8 +39,16 @@ namespace CRM.Booking.Helper.OptionLst {
             return new ObservableCollection<Option>();
         }
 
-        public static string GetUsrDept(long pUsrRid) {
-            return __staffLst.FirstOrDefault(item => item.RowID == pUsrRid)?.wDept;
+        public static string GetUsrDept(long pUsrRID) {
+            return __staffLst.FirstOrDefault(item => item.RowID == pUsrRID)?.wDept;
+        }
+
+        public static string GetUsrName(long pUsrRID) {
+            return __staffLst.FirstOrDefault(item => item.RowID == pUsrRID)?.wCName;
+        }
+
+        public static string GetUsrTel(long pUsrRID) {
+            return __staffLst.FirstOrDefault(item => item.RowID == pUsrRID)?.wPrivateTel;
         }
 
         public static void Clear() {

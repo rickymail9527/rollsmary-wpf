@@ -45,7 +45,10 @@ namespace RollsMary.Data.Infos.Report {
                 decimal AmountTotal = 0;
                 decimal ChipAmtTotal = 0;
                 decimal WinLossAmtTotal = 0;
-
+                decimal CommAmtTotal = 0;
+                decimal CashAmtTotal = 0;
+                decimal EiouAmtTotal = 0;
+                decimal NocommAmtTotal = 0;
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptPokerAgentRollAndWinLoss.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
@@ -85,23 +88,37 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["C" + _startRow].Value = PokerAgentRollAndWinLossItem.AgentCName;
                             _ws.Cells["D" + _startRow].Value = PokerAgentRollAndWinLossItem.StartDT;
                             _ws.Cells["E" + _startRow].Value = PokerAgentRollAndWinLossItem.EndDT;
-                            _ws.Cells["F" + _startRow].Value = ((PokerAgentRollAndWinLossItem.Amount ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+
+                            _ws.Cells["F" + _startRow].Value = ((PokerAgentRollAndWinLossItem.CashAmt) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                            CashAmtTotal += PokerAgentRollAndWinLossItem.CashAmt;
+
+                            _ws.Cells["G" + _startRow].Value = ((PokerAgentRollAndWinLossItem.EiouAmt) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                            EiouAmtTotal += PokerAgentRollAndWinLossItem.EiouAmt;
+
+                            _ws.Cells["H" + _startRow].Value = ((PokerAgentRollAndWinLossItem.NocommAmt) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                            NocommAmtTotal += PokerAgentRollAndWinLossItem.NocommAmt;
+
+                            _ws.Cells["I" + _startRow].Value = ((PokerAgentRollAndWinLossItem.Amount ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                             AmountTotal = AmountTotal + PokerAgentRollAndWinLossItem.Amount ?? 0;
 
-
-                            _ws.Cells["G" + _startRow].Value = ((PokerAgentRollAndWinLossItem.ChipAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                            _ws.Cells["J" + _startRow].Value = ((PokerAgentRollAndWinLossItem.ChipAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                             ChipAmtTotal = ChipAmtTotal + PokerAgentRollAndWinLossItem.ChipAmt ?? 0;
 
                             if (PokerAgentRollAndWinLossItem.WinLossAmt < 0) {
-                                _ws.Cells["H" + _startRow].Style.Font.Color = _WinLossAmtColor;
+                                _ws.Cells["K" + _startRow].Style.Font.Color = _WinLossAmtColor;
 
-                                _ws.Cells["H" + _startRow].Value = ((PokerAgentRollAndWinLossItem.WinLossAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                                _ws.Cells["K" + _startRow].Value = ((PokerAgentRollAndWinLossItem.WinLossAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
 
                             } else {
-                                _ws.Cells["H" + _startRow].Value = ((PokerAgentRollAndWinLossItem.WinLossAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                                _ws.Cells["K" + _startRow].Value = ((PokerAgentRollAndWinLossItem.WinLossAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                             }
                             WinLossAmtTotal = WinLossAmtTotal + PokerAgentRollAndWinLossItem.WinLossAmt ?? 0;
 
+
+
+
+                            _ws.Cells["L" + _startRow].Value = ((PokerAgentRollAndWinLossItem.CommAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                            CommAmtTotal = CommAmtTotal + PokerAgentRollAndWinLossItem.CommAmt ?? 0;
 
                             _startRow++;
                         }
@@ -115,21 +132,20 @@ namespace RollsMary.Data.Infos.Report {
                 _startRow++;
 
                 _ws.Cells["E" + _startRow].Value = companyResult.wCName + Lang.wTotal + ":";
-                _ws.Cells["F" + _startRow].Value = AmountTotal.ToString(ConstantString.STR_AMT_FORMAT_FOUR);
-                _ws.Cells["G" + _startRow].Value = ChipAmtTotal.ToString(ConstantString.STR_AMT_FORMAT_FOUR);
-                _ws.Cells["H" + _startRow].Value = WinLossAmtTotal.ToString(ConstantString.STR_AMT_FORMAT_FOUR);
-                if (WinLossAmtTotal < 0) {
-                    _ws.Cells["H" + _startRow].Value = (WinLossAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
-                    _ws.Cells["H" + _startRow].Style.Font.Color = _WinLossAmtColor;
-                    //  FormatFreeStyle(_ws, "H", _startRow - 1, _backgroundColor, _borderColor, _WinLossAmtColor, 220, HorizontalAlignmentStyle.Left, false, "", false, 7, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
+                _ws.Cells["F" + _startRow].Value = (CashAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["G" + _startRow].Value = (EiouAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["H" + _startRow].Value = (NocommAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["I" + _startRow].Value = (AmountTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                _ws.Cells["J" + _startRow].Value = (ChipAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
 
-                    //    FormatFreeStyle(_ws, , _startRow - 1, _backgroundColor, _borderColor, _WinLossAmtColor, 220);
+                if (WinLossAmtTotal < 0) {
+                    _ws.Cells["K" + _startRow].Value = (WinLossAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                    _ws.Cells["K" + _startRow].Style.Font.Color = _WinLossAmtColor;
                 } else {
-                    _ws.Cells["H" + _startRow].Value = (WinLossAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
+                    _ws.Cells["K" + _startRow].Value = (WinLossAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
                 }
 
-
-
+                _ws.Cells["L" + _startRow].Value = (CommAmtTotal / 10000).ToString(ConstantString.STR_AMT_FORMAT_FOUR);
 
                 return ExportExcelStream(__excel);
 
