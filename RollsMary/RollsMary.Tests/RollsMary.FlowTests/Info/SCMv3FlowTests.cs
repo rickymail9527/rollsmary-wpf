@@ -664,7 +664,7 @@ namespace RollsMary.Data.FlowTests {
                 pRtnList = _rp;
             } else {
                 pTestCase.wRtnErrCode = 999;
-                pTestCase.wRtnMsg = "SetTelebetWalletCashout";
+                pTestCase.wRtnMsg = "SetTelebetWalletCashout:" + _rtnMsg;
                 pRtnMsg = pTestCase.wRtnMsg;
             }
         }
