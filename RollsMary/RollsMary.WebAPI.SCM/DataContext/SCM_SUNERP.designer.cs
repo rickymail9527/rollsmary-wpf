@@ -32,6 +32,12 @@ namespace RollsMary.WebAPI.SCM.DataContext
     partial void OnCreated();
     #endregion
 		
+		public SCM_SUNERPDataContext() : 
+				base(global::RollsMary.WebAPI.SCM.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public SCM_SUNERPDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -459,6 +465,15 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
 			pErrMsg = ((string)(result.GetParameterValue(2)));
 			return ((ISingleResult<SCM_IntCheckTelebetCustomerResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_TelbAgentResetWebPasswordSMS")]
+		public int SCM_TelbAgentResetWebPasswordSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((int)(result.ReturnValue));
 		}
 	}
 	
