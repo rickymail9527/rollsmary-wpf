@@ -1789,6 +1789,9 @@
     <Resource Include="Resources\Images\lock_icon.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Resources\Images\group-10.png" />
+  </ItemGroup>
+  <ItemGroup>
     <Resource Include="Resources\Images\IOU_Wynn.jpg" />
   </ItemGroup>
   <ItemGroup>
