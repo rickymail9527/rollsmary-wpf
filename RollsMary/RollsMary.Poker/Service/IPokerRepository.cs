@@ -63,5 +63,9 @@ namespace RollsMary.Poker.Service {
         Task<GetPokerNewsGroupRp> GetPokerNewsGroupAsync(GetPokerNewsGroupRt pRt);
         GetPokerNewsGroupRp GetPokerNewsGroup(GetPokerNewsGroupRt pRt);
         Task<SetProcessPokerNewsRp> SetProcessPokerNewsAsync(SetProcessPokerNewsRt pRt);
+        GetPokerAgentRp GetPokerAgent(GetPokerAgentRt pRt);
+        Task<GetPokerAgentRp> GetPokerAgentAsync(GetPokerAgentRt pRt);
+        SetPokerAgentRp SetPokerAgent(SetPokerAgentRt pRt);
+        Task<SetPokerAgentRp> SetPokerAgentAsync(SetPokerAgentRt pRt);
     }
 }

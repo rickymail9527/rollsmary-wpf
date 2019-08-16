@@ -2025,6 +2025,7 @@
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerAgentRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerNewsContentByRowIDRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerNewsContentRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerNewsByRowIDRt.cs" />
@@ -2038,6 +2039,7 @@
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSMSPreviewRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSendSMSResultRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerSettleItemSetRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerAgentRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />

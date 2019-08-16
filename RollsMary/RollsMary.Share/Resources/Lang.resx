@@ -32117,4 +32117,31 @@
   <data name="txtPokerBannerImageUpload" xml:space="preserve">
     <value>橫額圖片上載</value>
   </data>
+  <data name="txtPokerAgentPreLang" xml:space="preserve">
+    <value>首選語言</value>
+  </data>
+  <data name="txtPokerAgentJDT" xml:space="preserve">
+    <value>加入日期</value>
+  </data>
+  <data name="txtPokerAgentUDT" xml:space="preserve">
+    <value>更新於</value>
+  </data>
+  <data name="txtPokerAgentLevelInfo" xml:space="preserve">
+    <value>玩家統計</value>
+  </data>
+  <data name="txtPokerShowWinPercent" xml:space="preserve">
+    <value>德州撲克顯示勝率</value>
+  </data>
+  <data name="typePOKERAGENTLST_Core" xml:space="preserve">
+    <value>Poker 玩家管理</value>
+  </data>
+  <data name="typePOKERAGENTDTL_Core" xml:space="preserve">
+    <value>Poker 玩家記錄</value>
+  </data>
+  <data name="txtPokerAgentInfoEdit" xml:space="preserve">
+    <value>編輯玩家資料</value>
+  </data>
+  <data name="txtPokerAgentNewAdd" xml:space="preserve">
+    <value>新增玩家</value>
+  </data>
 </root>

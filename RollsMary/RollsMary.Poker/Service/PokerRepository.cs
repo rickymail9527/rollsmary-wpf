@@ -753,5 +753,55 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public GetPokerAgentRp GetPokerAgent(GetPokerAgentRt pRt) {
+            GetPokerAgentRp _rtn = new GetPokerAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerAgent(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerAgentRp> GetPokerAgentAsync(GetPokerAgentRt pRt) {
+            GetPokerAgentRp _rtn = new GetPokerAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetPokerAgentRp SetPokerAgent(SetPokerAgentRt pRt) {
+            SetPokerAgentRp _rtn = new SetPokerAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.SetPokerAgent(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerAgentRp> SetPokerAgentAsync(SetPokerAgentRt pRt) {
+            SetPokerAgentRp _rtn = new SetPokerAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

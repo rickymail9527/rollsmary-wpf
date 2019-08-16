@@ -890,5 +890,39 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetPokerAgentRp GetPokerAgent(GetPokerAgentRt pRt) {
+            GetPokerAgentRp _rp = new GetPokerAgentRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.GetPokerAgent(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetPokerAgentRp SetPokerAgent(SetPokerAgentRt pRt) {
+            SetPokerAgentRp _rp = new SetPokerAgentRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                PokerInfo _info = new PokerInfo();
+                _info.SetPokerAgent(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
     }
 }

@@ -46782,11 +46782,56 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 編輯玩家資料.
+        /// </summary>
+        public static string txtPokerAgentInfoEdit {
+            get {
+                return ResourceManager.GetString("txtPokerAgentInfoEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 加入日期.
+        /// </summary>
+        public static string txtPokerAgentJDT {
+            get {
+                return ResourceManager.GetString("txtPokerAgentJDT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家統計.
+        /// </summary>
+        public static string txtPokerAgentLevelInfo {
+            get {
+                return ResourceManager.GetString("txtPokerAgentLevelInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口列表.
         /// </summary>
         public static string txtPokerAgentLst {
             get {
                 return ResourceManager.GetString("txtPokerAgentLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增玩家.
+        /// </summary>
+        public static string txtPokerAgentNewAdd {
+            get {
+                return ResourceManager.GetString("txtPokerAgentNewAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 首選語言.
+        /// </summary>
+        public static string txtPokerAgentPreLang {
+            get {
+                return ResourceManager.GetString("txtPokerAgentPreLang", resourceCulture);
             }
         }
         
@@ -46850,6 +46895,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerAgentStage_REJECT {
             get {
                 return ResourceManager.GetString("txtPokerAgentStage_REJECT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 更新於.
+        /// </summary>
+        public static string txtPokerAgentUDT {
+            get {
+                return ResourceManager.GetString("txtPokerAgentUDT", resourceCulture);
             }
         }
         
@@ -47795,6 +47849,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerShift {
             get {
                 return ResourceManager.GetString("txtPokerShift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 德州撲克顯示勝率.
+        /// </summary>
+        public static string txtPokerShowWinPercent {
+            get {
+                return ResourceManager.GetString("txtPokerShowWinPercent", resourceCulture);
             }
         }
         
@@ -72920,6 +72983,24 @@ namespace RollsMary.Share.Resources {
         public static string typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report {
             get {
                 return ResourceManager.GetString("typePOKERAGENTANDUPLVLAGENTCOMMAMT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 玩家記錄.
+        /// </summary>
+        public static string typePOKERAGENTDTL_Core {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker 玩家管理.
+        /// </summary>
+        public static string typePOKERAGENTLST_Core {
+            get {
+                return ResourceManager.GetString("typePOKERAGENTLST_Core", resourceCulture);
             }
         }
         

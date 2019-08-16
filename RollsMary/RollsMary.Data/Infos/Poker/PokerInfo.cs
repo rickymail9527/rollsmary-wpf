@@ -975,7 +975,7 @@ namespace RollsMary.Data.Infos.Poker {
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerAgentRollDtl_ByAgentCodeIn", _ex);
+                AcsUtils.WriteEvtLog("GetPokerLevel", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
@@ -993,7 +993,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerTranCentreRequestByRowID", _ex);
+                AcsUtils.WriteEvtLog("GetPokerNews", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1010,7 +1010,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerTranCentreRequestByRowID", _ex);
+                AcsUtils.WriteEvtLog("GetPokerNewsByRowID", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1027,7 +1027,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerTranCentreRequestByRowID", _ex);
+                AcsUtils.WriteEvtLog("GetPokerNewsContent", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1044,7 +1044,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerTranCentreRequestByRowID", _ex);
+                AcsUtils.WriteEvtLog("GetPokerNewsContentByRowID", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1061,7 +1061,7 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerTranCentreRequestByRowID", _ex);
+                AcsUtils.WriteEvtLog("GetPokerNewsGroup", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1098,10 +1098,48 @@ namespace RollsMary.Data.Infos.Poker {
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetGroupMarkerSet", _ex);
+                AcsUtils.WriteEvtLog("SetProcessPokerNews", _ex);
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetPokerAgentResult> GetPokerAgent(GetPokerAgentRt pRt, ref string pMsg) {
+            List<GetPokerAgentResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPokerAgent(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerAgentGroup", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public string SetPokerAgent(SetPokerAgentRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<PokerAgentItem>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetPokerAgent(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerAgent", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
 
     }
 }
