@@ -88,15 +88,18 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["S2"].Value = Lang.txtPrintLocation + ": " + __compMainName;
                 int _startRow = 5;
                 if (_lst.Count() > 0) {
-                    int _sBase = 10000;
+                    double _sBase = 10000;
                     int _rowNum = _startRow;
                     string _rowNumStr = _rowNum.ToString();
                     string currentRefNo = "";
+                    string currentType = "";
+                    DateTime currentDate = new DateTime();
                     foreach (var item in _lst) {
                         _ws.Cells["S" + _rowNumStr].Value = item.Mc;
                         _ws.Cells["S" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["S" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["T" + _rowNumStr].Value = (item.McAmt == 0) ? 0 : item.McAmt / _sBase * (item.TranType == "CS" ? 1 : -1);
+                        //_ws.Cells["T" + _rowNumStr].Value = ((item.McAmt == 0) ? 0 : item.McAmt / _sBase * (item.TranType == "CS" ? 1 : -1)).ToString().Replace(',', '.');
+                        _ws.Cells["T" + _rowNumStr].Value = (item.McAmt / _sBase).ToString().Replace(',', '.');
                         _ws.Cells["T" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["T" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells["U" + _rowNumStr].Value = item.McType;
@@ -121,7 +124,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["AA" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["AA" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         
-                        if (item.RefNo != currentRefNo) {
+                        if (item.RefNo != currentRefNo || item.TranType != currentType || currentDate != item.CrtTimestamp) {
                             _ws.Cells["A" + _rowNumStr].Value = item.TranType == "CS" ? DbLang.wRemittanceDeposit : DbLang.wRemittanceWithdraw;
                             _ws.Cells["A" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["A" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
@@ -146,7 +149,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["G" + _rowNumStr].Value = item.FromCurrCode;
                             _ws.Cells["G" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["G" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["H" + _rowNumStr].Value = item.TranType != "CS" ? "(" + (item.Amt == 0 ? 0 : (item.Amt / _sBase)) + ")" : ((item.Amt == 0) ? 0 : item.Amt / _sBase).ToString();
+                            _ws.Cells["H" + _rowNumStr].Value = item.TranType != "CS" ? "(" + (item.Amt == 0 ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.') + ")" : ((item.Amt == 0) ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.');
                             _ws.Cells["H" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["H" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                             _ws.Cells["H" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
@@ -159,10 +162,10 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["K" + _rowNumStr].Value = item.ToCurrCode;
                             _ws.Cells["K" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["K" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["L" + _rowNumStr].Value = (item.HandlingAmt == 0) ? 0 : item.HandlingAmt / _sBase;
+                            _ws.Cells["L" + _rowNumStr].Value = ((item.HandlingAmt == 0) ? 0 : (item.HandlingAmt / _sBase)).ToString().Replace(',', '.');
                             _ws.Cells["L" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["L" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["M" + _rowNumStr].Value = item.TranType != "CS" ? "(" + ((item.TransferredAmt == 0) ? 0 : item.TransferredAmt / _sBase) + ")" : ((item.TransferredAmt == 0) ? 0 : item.TransferredAmt / _sBase).ToString();
+                            _ws.Cells["M" + _rowNumStr].Value = (item.TranType != "CS" ? "(" + ((item.TransferredAmt == 0) ? 0 : item.TransferredAmt / _sBase) + ")" : ((item.TransferredAmt == 0) ? 0 : (item.TransferredAmt / _sBase)).ToString()).ToString().Replace(',', '.');
                             _ws.Cells["M" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["M" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                             _ws.Cells["M" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
@@ -170,7 +173,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["N" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["N" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                             _ws.Cells["N" + _rowNumStr].Style.Font.Color = Color.Red;
-                            _ws.Cells["O" + _rowNumStr].Value = item.TranType != "CS" ? "(" + (item.TransferredAmt - item.RefundedAmt == 0 ? "0" : ((item.TransferredAmt - item.RefundedAmt) / _sBase).ToString()) + ")" : (((item.TransferredAmt - item.RefundedAmt) == 0) ? 0 : (item.TransferredAmt - item.RefundedAmt) / _sBase).ToString();
+                            _ws.Cells["O" + _rowNumStr].Value = (item.TranType != "CS" ? "(" + (item.TransferredAmt - item.RefundedAmt == 0 ? "0" : ((item.TransferredAmt - item.RefundedAmt) / _sBase).ToString()) + ")" : (((item.TransferredAmt - item.RefundedAmt) == 0) ? 0 : ((item.TransferredAmt - item.RefundedAmt) / _sBase)).ToString()).ToString().Replace(',', '.');
                             _ws.Cells["O" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["O" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                             _ws.Cells["O" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
@@ -187,6 +190,8 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Rows[_rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, SpreadsheetColor.FromName(ColorName.Black), LineStyle.Thin);
                         }
                         currentRefNo = item.RefNo;
+                        currentType = item.TranType;
+                        currentDate = item.CrtTimestamp;
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }

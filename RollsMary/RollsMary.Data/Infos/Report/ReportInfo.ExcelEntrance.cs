@@ -634,8 +634,11 @@ namespace RollsMary.Data.Infos {
 
                 //匯款報表                  --ok
                 case "RREMITTANCERPT":
+                    _rpt = new ExRptRemittanceReport(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
+                case "RREMITTANCERPTV2":
                     _rpt = new ExRptRemittanceReportV2(__valCollect);
-                    //_rpt = new ExRptRemittanceReport(__valCollect);
                     //_rtnArr = ExportRptRemittance(pIsReturnStream);
                     break;
 

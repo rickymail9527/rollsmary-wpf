@@ -15178,6 +15178,9 @@
   <data name="typeRREMITTANCERPT_Report" xml:space="preserve">
     <value>匯款報表</value>
   </data>
+  <data name="typeRREMITTANCERPTV2_Report" xml:space="preserve">
+    <value>匯款報表V2</value>
+  </data>
   <data name="typeRREMOTEOPERATIONRPT_Report" xml:space="preserve">
     <value>遙距指令報表</value>
   </data>
