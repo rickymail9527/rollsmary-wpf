@@ -533,12 +533,18 @@ namespace RollsMary.Wcf.Interfaces {
         SetRollingCentrePokerRp SetRollingCentrePoker(SetRollingCentrePokerRt pRt);
 
         #region SUNERP
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileAppsSetting")]
-        GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
 
         [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentOverdueMarkerSummaryByAgentCodeIn")]
+        GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileConditionSetByAgentCodeIn")]
+        GetAgentProfileConditionSetByAgentCodeInRp GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt);
+
+		[OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollInfo")]
         GetPokerAgentRollInfoRp GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);

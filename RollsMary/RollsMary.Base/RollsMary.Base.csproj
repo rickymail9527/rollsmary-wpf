@@ -240,6 +240,7 @@
     <Compile Include="Model\Messages\TelbWalletTranToFlowModelMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleSingleDateSelectedMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
+    <Compile Include="Model\Messages\UpdateRemittanceShiftCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateRemittanceTranExchangeCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateReqBookingQtyMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranFundInRequestCountMessage.cs" />
@@ -577,6 +578,9 @@
     <Compile Include="View\Popup\PopupIVRStatusView.xaml.cs">
       <DependentUpon>PopupIVRStatusView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupIVR_TelBView.xaml.cs">
+      <DependentUpon>PopupIVR_TelBView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupIVRViewV2.xaml.cs">
       <DependentUpon>PopupIVRViewV2.xaml</DependentUpon>
     </Compile>
@@ -679,6 +683,10 @@
     <Compile Include="View\UserControls\Chart\UcMDChartTopInfoView.xaml.cs">
       <DependentUpon>UcMDChartTopInfoView.xaml</DependentUpon>
     </Compile>
+    <Page Include="Skins\Agent\CreditSummaryTemplatesTelB.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -698,6 +706,10 @@
     <Page Include="View\Popup\PopupIVRDirectCallView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupIVR_TelBView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopUpMDCustomerTargetView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1065,6 +1077,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcTelInputListView.xaml.cs">
       <DependentUpon>UcTelInputListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcTelViewV2.xaml.cs">
+      <DependentUpon>UcTelViewV2.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcTelView.xaml.cs">
       <DependentUpon>UcTelView.xaml</DependentUpon>
@@ -1788,6 +1803,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcTelViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcTelView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1898,6 +1917,15 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService231.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService232.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService233.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService3.xsd">
@@ -2048,9 +2076,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_MasterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileOthers_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
@@ -2511,6 +2536,10 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Resources\group-10.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

@@ -87,6 +87,14 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isExtRoom, value); }
         }
 
+        // 特別事件類型（優先/節日/一般）
+        private string __eventType;
+        [JsonIgnore]
+        public string EventType {
+            get { return __eventType; }
+            set { this.SetValue(ref __eventType, value); }
+        }
+
         // 酒店
         private long? __hotelRid;
         [Required(ErrorMessage = nameof(Lang.txtHotelNameTitle))]
@@ -332,6 +340,7 @@ namespace CRM.Booking.Model {
 
         // 酒店預訂編號
         private string __hotelRefNo;
+        [JsonIgnore]
         public string HotelRefNo {
             get { return __hotelRefNo.IsNull(string.Empty); }
             set { this.SetValue(ref __hotelRefNo, value); }
@@ -339,6 +348,7 @@ namespace CRM.Booking.Model {
 
         // eBooking.RowID
         private long __hotelBookingRid;
+        [JsonIgnore]
         public long HotelBookingRid {
             get { return __hotelBookingRid; }
             set { this.SetValue(ref __hotelBookingRid, value); }
@@ -394,6 +404,7 @@ namespace CRM.Booking.Model {
 
         // 顯示CS更正Message View
         private bool __showDeptRoomMsg;
+        [JsonIgnore]
         public bool ShowDeptRoomMsg {
             get { return __showDeptRoomMsg; }
             set { this.SetValue(ref __showDeptRoomMsg, value); }
@@ -401,9 +412,18 @@ namespace CRM.Booking.Model {
 
         // 顯示SunTrip Mapping酒店訂單View
         private bool __showSunTripBookingHotelView;
+        [JsonIgnore]
         public bool ShowSunTripBookingHotelView {
             get { return __showSunTripBookingHotelView; }
             set { this.SetValue(ref __showSunTripBookingHotelView, value); }
+        }
+
+        // 入住记录
+        private ObservableCollection<CheckInModel> __checkInLst;
+        [JsonIgnore]
+        public ObservableCollection<CheckInModel> CheckInLst {
+            get { return __checkInLst ?? (__checkInLst = new ObservableCollection<CheckInModel>()); }
+            set { this.SetValue(ref __checkInLst, value); }
         }
 
         #region AutoCompleteTextBox Events（當輸入的數據在集合中找不到時，自動怕得上一次輸入的數據）
@@ -421,5 +441,51 @@ namespace CRM.Booking.Model {
             }
         }
         #endregion
+    }
+
+    public class CheckInModel : MvvmObserver {
+        private DateTime __bookDate;
+        public DateTime BookDate {
+            get { return __bookDate; }
+            set { this.SetValue(ref __bookDate, value); }
+        }
+
+        private string __currCode;
+        public string CurrCode {
+            get { return __currCode; }
+            set { this.SetValue(ref __currCode, value); }
+        }
+
+        private decimal __cost;
+        public decimal Cost {
+            get { return __cost; }
+            set { this.SetValue(ref __cost, value); }
+        }
+
+        private decimal __price;
+        public decimal Price {
+            get { return __price; }
+            set {
+                this.SetValue(ref __price, value);
+                this.NotifyPropertyChanged(nameof(TotalAmount));
+            }
+        }
+
+        private decimal __breakfastPrice;
+        public decimal BreakfastPrice {
+            get { return __breakfastPrice; }
+            set {
+                this.SetValue(ref __breakfastPrice, value);
+                this.NotifyPropertyChanged(nameof(TotalAmount));
+            }
+        }
+
+        private decimal __extraBedPrice;
+        public decimal ExtraBedPrice {
+            get { return __extraBedPrice; }
+            set { this.SetValue(ref __extraBedPrice, value); }
+        }
+
+        public decimal TotalAmount => this.Price + this.BreakfastPrice;
     }
 }

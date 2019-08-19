@@ -14,5 +14,7 @@
         public const string QuickTranRequest = "QuickTranRequest";
         public const string RollingCentre = "RollingCentre";
         public const string PokerTranCentre = "PokerTranCentre";
+        public const string HoldChipTran = "HoldChipTran";
+        public const string RemittanceShift = "RemittanceShift";
     }
 }

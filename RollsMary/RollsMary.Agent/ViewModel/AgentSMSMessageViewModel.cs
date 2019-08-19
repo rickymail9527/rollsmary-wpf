@@ -30,7 +30,7 @@ namespace RollsMary.Agent.ViewModel {
             }
             base.Cleanup();
 
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentDtlViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentSMSMessageViewModel>(TypeKey);
         }
 
         private AgentRepository _repository = new AgentRepository();

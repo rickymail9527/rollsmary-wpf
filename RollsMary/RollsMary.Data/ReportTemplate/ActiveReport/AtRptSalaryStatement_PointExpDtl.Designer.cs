@@ -463,15 +463,15 @@
             this.txtRuleTwo = new DataDynamics.ActiveReports.TextBox();
             this.txtRuleThree = new DataDynamics.ActiveReports.TextBox();
             this.line55 = new DataDynamics.ActiveReports.Line();
-            this.picture2 = new DataDynamics.ActiveReports.Picture();
             this.txtAppMsg = new DataDynamics.ActiveReports.Label();
-            this.picture3 = new DataDynamics.ActiveReports.Picture();
-            this.picture4 = new DataDynamics.ActiveReports.Picture();
             this.picture5 = new DataDynamics.ActiveReports.Picture();
             this.picture6 = new DataDynamics.ActiveReports.Picture();
             this.picture7 = new DataDynamics.ActiveReports.Picture();
             this.picture8 = new DataDynamics.ActiveReports.Picture();
             this.txtIncludeCardExp = new DataDynamics.ActiveReports.TextBox();
+            this.picture2 = new DataDynamics.ActiveReports.Picture();
+            this.picture3 = new DataDynamics.ActiveReports.Picture();
+            this.picture4 = new DataDynamics.ActiveReports.Picture();
             ((System.ComponentModel.ISupportInitialize)(this.textBox38)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCambodia_1)).BeginInit();
@@ -840,15 +840,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtRuleOne)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRuleTwo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRuleThree)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtIncludeCardExp)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -6609,15 +6609,15 @@
             this.txtRuleTwo,
             this.txtRuleThree,
             this.line55,
-            this.picture2,
             this.txtAppMsg,
-            this.picture3,
-            this.picture4,
             this.picture5,
             this.picture6,
             this.picture7,
             this.picture8,
-            this.txtIncludeCardExp});
+            this.txtIncludeCardExp,
+            this.picture2,
+            this.picture3,
+            this.picture4});
             this.reportFooter1.Height = 2.712F;
             this.reportFooter1.KeepTogether = true;
             this.reportFooter1.Name = "reportFooter1";
@@ -6670,17 +6670,6 @@
             this.line55.Y1 = 0.9530001F;
             this.line55.Y2 = 0.943F;
             // 
-            // picture2
-            // 
-            this.picture2.Height = 1.2F;
-            this.picture2.HyperLink = null;
-            this.picture2.ImageData = ((System.IO.Stream)(resources.GetObject("picture2.ImageData")));
-            this.picture2.Left = 0F;
-            this.picture2.Name = "picture2";
-            this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture2.Top = 1.265F;
-            this.picture2.Width = 3.2F;
-            // 
             // txtAppMsg
             // 
             this.txtAppMsg.Height = 1.648F;
@@ -6692,28 +6681,6 @@
             this.txtAppMsg.Text = "下載太陽城APPS\r\n查詢最新帳戶信息";
             this.txtAppMsg.Top = 1.016F;
             this.txtAppMsg.Width = 2.722F;
-            // 
-            // picture3
-            // 
-            this.picture3.Height = 1.2F;
-            this.picture3.HyperLink = null;
-            this.picture3.ImageData = ((System.IO.Stream)(resources.GetObject("picture3.ImageData")));
-            this.picture3.Left = 3.361F;
-            this.picture3.Name = "picture3";
-            this.picture3.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture3.Top = 1.265F;
-            this.picture3.Width = 3.2F;
-            // 
-            // picture4
-            // 
-            this.picture4.Height = 1.2F;
-            this.picture4.HyperLink = null;
-            this.picture4.ImageData = ((System.IO.Stream)(resources.GetObject("picture4.ImageData")));
-            this.picture4.Left = 6.73F;
-            this.picture4.Name = "picture4";
-            this.picture4.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture4.Top = 1.265F;
-            this.picture4.Width = 3.2F;
             // 
             // picture5
             // 
@@ -6768,6 +6735,39 @@
             this.txtIncludeCardExp.Text = "* 包含卡消費";
             this.txtIncludeCardExp.Top = 0F;
             this.txtIncludeCardExp.Width = 1.594F;
+            // 
+            // picture2
+            // 
+            this.picture2.Height = 1.1F;
+            this.picture2.HyperLink = null;
+            this.picture2.ImageData = ((System.IO.Stream)(resources.GetObject("picture2.ImageData")));
+            this.picture2.Left = 0F;
+            this.picture2.Name = "picture2";
+            this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture2.Top = 1.224F;
+            this.picture2.Width = 3F;
+            // 
+            // picture3
+            // 
+            this.picture3.Height = 1.1F;
+            this.picture3.HyperLink = null;
+            this.picture3.ImageData = ((System.IO.Stream)(resources.GetObject("picture3.ImageData")));
+            this.picture3.Left = 3.063F;
+            this.picture3.Name = "picture3";
+            this.picture3.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture3.Top = 1.224F;
+            this.picture3.Width = 3F;
+            // 
+            // picture4
+            // 
+            this.picture4.Height = 1.1F;
+            this.picture4.HyperLink = null;
+            this.picture4.ImageData = ((System.IO.Stream)(resources.GetObject("picture4.ImageData")));
+            this.picture4.Left = 6.113F;
+            this.picture4.Name = "picture4";
+            this.picture4.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture4.Top = 1.224F;
+            this.picture4.Width = 3F;
             // 
             // AtRptSalaryStatement_PointExpDtl
             // 
@@ -7159,15 +7159,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtRuleOne)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRuleTwo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRuleThree)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture7)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtIncludeCardExp)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -7381,10 +7381,7 @@
 		private DataDynamics.ActiveReports.Label label1;
 		private DataDynamics.ActiveReports.TextBox textBox7;
 		private DataDynamics.ActiveReports.Line line26;
-		private DataDynamics.ActiveReports.Picture picture2;
 		private DataDynamics.ActiveReports.Label txtAppMsg;
-		private DataDynamics.ActiveReports.Picture picture3;
-		private DataDynamics.ActiveReports.Picture picture4;
 		private DataDynamics.ActiveReports.Picture picture5;
 		private DataDynamics.ActiveReports.Picture picture6;
 		private DataDynamics.ActiveReports.Picture picture7;
@@ -7618,5 +7615,8 @@
         private DataDynamics.ActiveReports.TextBox txtGrandTotalWynnHKD_M;
         private DataDynamics.ActiveReports.TextBox txtGrandTotalWynnCNY_M;
         private DataDynamics.ActiveReports.Line line5;
+        private DataDynamics.ActiveReports.Picture picture2;
+        private DataDynamics.ActiveReports.Picture picture3;
+        private DataDynamics.ActiveReports.Picture picture4;
     }
 }

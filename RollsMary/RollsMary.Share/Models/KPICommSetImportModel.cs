@@ -45,6 +45,15 @@ namespace RollsMary.Share.Models {
             }
         }
 
+        [Description("組別地區")]
+        public string wTeamLocationStr { get; set; }
+
+        public string wTeamLocation {
+            get {
+                return Global.OptionLst.LocationLst.Options.Where(m => m.Title == wTeamLocationStr).Select(s => s.Key).FirstOrDefault();
+            }
+        }
+
         [Description("數類")]
         public string wTypeStr { get; set; }
 

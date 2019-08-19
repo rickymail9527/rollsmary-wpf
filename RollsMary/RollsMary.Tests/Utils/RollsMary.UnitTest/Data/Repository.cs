@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.IO;
 
 namespace RollsMary.UnitTest.Data {
 
@@ -14,10 +15,18 @@ namespace RollsMary.UnitTest.Data {
         private static string __testFlowtableNameStr = "";
         private static string __testFlowtableNameStr_CRM = "";
         private static string __testDBName = "";
+        //private static string _default_TestEnvironment = "UAT";
+        //private static string _default_ConfigName = "";
 
         static Repository() {
+            /** want to change connection config at runtime, but not work **/
+            //if (_default_TestEnvironment == "LOCAL" || _default_TestEnvironment == "UAT") {
+            //    _default_ConfigName = ((_default_TestEnvironment == "LOCAL") ? "DBConfigForAll.config" : "DBConfigForAllUAT.config");
+            //    LoadConfiguration(_default_ConfigName);
+            //}
+
             __tableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_UNIT_TEST_TABLE_NAME"];
-            __testEnvironment = ConfigurationManager.AppSettings["TEST_ENVIRONMENT"];            
+            __testEnvironment = ConfigurationManager.AppSettings["TEST_ENVIRONMENT"];
             __testFlowtableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_TEST_FLOW_TABLE_NAME"];
             __testFlowtableNameStr_CRM = ConfigurationManager.AppSettings["CRM_TEST_FLOW_TABLE_NAME"];
 
@@ -37,6 +46,37 @@ namespace RollsMary.UnitTest.Data {
                     }
                 }
             }
+        }
+
+        public static void LoadConfiguration(string pConfigFileName) {
+            //string _configFileNameAndPath = "";
+            //_configFileNameAndPath = ((pConfigFileName == "") ? "" : AppDomain.CurrentDomain.BaseDirectory) + pConfigFileName;
+
+            ////Check for target config include file existance and read it to a string.
+            //if (File.Exists(_configFileNameAndPath)) {
+            //    string xml = string.Empty;
+            //    using (FileStream fs = File.OpenRead(_configFileNameAndPath)) {
+            //        fs.Position = 0;
+            //        using (StreamReader sr = new StreamReader(fs)) {
+            //            xml = sr.ReadToEnd();
+            //        }
+            //    }
+
+            //    //Open current app config
+            //    System.Configuration.Configuration config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            //    //Grab custom config section based on current configSource value
+            //    ConnectionStringsSection mcs = config.GetSection("connectionStrings") as ConnectionStringsSection;
+            //    //Change configSource value to new target file
+            //    mcs.SectionInformation.ConfigSource = pConfigFileName;
+            //    //Persist changes (at this point original custom section object will overwrite the target)
+            //    config.Save(ConfigurationSaveMode.Modified);
+            //    //Overwrite duplicated original section on target with xml previously streamed
+            //    mcs.SectionInformation.SetRawXml(xml);
+            //    //Persist changes
+            //    config.Save(ConfigurationSaveMode.Modified);
+            //    //Refresh section
+            //    ConfigurationManager.RefreshSection("connectionStrings");
+            //}
         }
 
         public static string GetTestEnvironment {
@@ -174,7 +214,7 @@ AND wStatus = 'A'";
             string _tableNameStr = __testFlowtableNameStr;
             __testDBName = pDBName;
 
-            if (pDBName == "CRM") 
+            if (pDBName == "CRM")
                 _tableNameStr = __testFlowtableNameStr_CRM;
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {

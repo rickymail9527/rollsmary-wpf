@@ -90,6 +90,13 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn);
 			return ((ISingleResult<GetPitRequestCountResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetHoldChipTranCount")]
+		public ISingleResult<GetHoldChipTranCountResult> GetHoldChipTranCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn);
+			return ((ISingleResult<GetHoldChipTranCountResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetTelebetTranFundInRequestCountResult
@@ -271,6 +278,50 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 				if ((this._RequestCount != value))
 				{
 					this._RequestCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetHoldChipTranCountResult
+	{
+		
+		private System.Nullable<int> _RecCount;
+		
+		private System.Nullable<System.DateTime> _UpdDT;
+		
+		public GetHoldChipTranCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecCount", DbType="Int")]
+		public System.Nullable<int> RecCount
+		{
+			get
+			{
+				return this._RecCount;
+			}
+			set
+			{
+				if ((this._RecCount != value))
+				{
+					this._RecCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
 				}
 			}
 		}

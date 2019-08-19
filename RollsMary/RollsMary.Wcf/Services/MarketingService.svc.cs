@@ -1318,6 +1318,31 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetDocumentByCategoryType_MarketingRp GetDocumentByCategoryType_Marketing(GetDocumentByCategoryType_MarketingRt pRt) {
+            GetDocumentByCategoryType_MarketingRp _rp = new GetDocumentByCategoryType_MarketingRp();
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetDocumentByCategoryType_Marketing(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
+                byte[] byteArray = null;
+                //if (_rp.wLst.Count > 0) {
+                //foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
+                //    Binary bin = wResult.wFileData;
+                //    _rp.wByteFileLst.Add(bin.ToArray());
+                //}
+                //}
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public SetDocument_MarketingRp SetDocument_Marketing(SetDocument_MarketingRt pRt) {
             SetDocument_MarketingRp _rp = new SetDocument_MarketingRp();
             string _msg = String.Empty;
@@ -1800,6 +1825,5 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-
     }
 }

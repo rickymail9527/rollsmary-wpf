@@ -63,7 +63,7 @@ namespace RollsMary.Core.ViewModel {
             __updateClientFolder = App.GetWebConfigValue("UpdateClientFolder");
 
             string _appLang = string.IsNullOrEmpty(App.GetWebConfigValue("AppLang")) ? "zh-TW" : App.GetWebConfigValue("AppLang");
-
+            
             Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
             Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
 
@@ -94,6 +94,14 @@ namespace RollsMary.Core.ViewModel {
                 LoadRegister();
                 GetCompany_UserControl();
                 GetSysTable();
+
+                if (BaseIsTelB) {
+                    _appLang = "zh-SG";
+                    Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
+                    Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+
+                }
+
                 GetAddressList();
                 Task task = new Task(() => { ProcessStartUp(); });
                 task.Start();
@@ -446,8 +454,16 @@ namespace RollsMary.Core.ViewModel {
                     _extOut = -1;
                 }
 
-                if (_extOut > 0)
-                    LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString());
+                if (_extOut > 0) {
+
+                    if (BaseIsTelB) {
+                        LoginInfo.wExt = __telSysPrefixCode.ToString() + value.ToString();
+                    } else {
+                        LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString()).ToString();
+                    }
+                    
+                   
+                }
             }
         }
 
@@ -916,7 +932,7 @@ namespace RollsMary.Core.ViewModel {
                 GetPaymentMethodLst();
                 GetInTouchIdentityLst();
                 LoginInfo.wIsCounter = wIsCounter;
-                if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice)) {
+                if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice) && SysInfo.GetLoginInfoSysParam("ON_TELB", "") != "Y") {//新SCM系統不需要顯示Monitor
                     Process.Start(AppDomain.CurrentDomain.BaseDirectory + "/RollsMary.Monitor.exe");
                     //sendMessage
                     Func.SendMoniterMessage(new DualMonDataModel() { wMsgType = "LoremCommon", wMsgInfo = LoginInfo.wGroupMessage });
@@ -1300,9 +1316,16 @@ namespace RollsMary.Core.ViewModel {
 
             //Reg Ext
             if (string.IsNullOrEmpty(CiscoTelExtOut))
-                _setting.TelExtNo = 0;
-            else
-                _setting.TelExtNo = int.Parse(CiscoTelExtOut);
+                _setting.TelExtNo = "0";
+            else {
+                if (BaseIsTelB) {
+                    _setting.TelExtNo = CiscoTelExtOut;
+                } else {
+                    _setting.TelExtNo = int.Parse(CiscoTelExtOut).ToString();
+                }
+                
+            }
+                
 
             Utils.SetClientSetting(_setting);
 

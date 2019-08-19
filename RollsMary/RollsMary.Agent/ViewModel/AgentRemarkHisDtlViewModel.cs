@@ -90,11 +90,17 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsVisableAutoOp {
             get {
                 if (ParamIn != null) {
-                    _IsVisableAutoOp = ((EditAgentRemarkHisMessage)ParamIn).pActionType == 'I' ? true : false;
+                    if (base.BaseIsTelB) {
+                        _IsVisableAutoOp = false;
+                    } else {
+                        _IsVisableAutoOp = ((EditAgentRemarkHisMessage)ParamIn).pActionType == 'I' ? true : false;
+                    }
                 }
                 return _IsVisableAutoOp;
             }
-            set { Set(() => IsVisableAutoOp, ref _IsVisableAutoOp, value); }
+            set {
+                Set(() => IsVisableAutoOp, ref _IsVisableAutoOp, value);
+            }
         }
 
         private List<mLookupModel> _AutoOpLst;
@@ -302,6 +308,9 @@ namespace RollsMary.Agent.ViewModel {
 
         private async void LoadData() {
             var param = ((EditAgentRemarkHisMessage)ParamIn);
+            if (base.BaseIsTelB) {
+                OnSelectAllCommand("P");
+            }
             if (param.pActionType == 'U' || param.bActionType == ActionType.EDIT) {
                 UcAgentCdVM.wIsEnabled = false;
                 GetAgentRemark_ByRowIDRp _c = await _repository.GetAgentRemark_ByRowId((param == null) ? -1 : param.RowId);
@@ -310,9 +319,9 @@ namespace RollsMary.Agent.ViewModel {
                     //AgentRemarkResult.wLocationStr 修改為 AgentRemarkResult.wLocation
                     /*wLocationStr =
                       SELECT      ',' + lu.wTitle
-			FROM      (SELECT wCode, wTitle FROM mLookUp WHERE wType='DEPT' and wUserLineGrp = arh.wUserLineGrp) AS lu
-			WHERE      ',' + arh.wLocation + ',' LIKE '%,' + lu.wCode + ',%'
-			FOR XML PATH('')), 1, 1, '')
+            FROM      (SELECT wCode, wTitle FROM mLookUp WHERE wType='DEPT' and wUserLineGrp = arh.wUserLineGrp) AS lu
+            WHERE      ',' + arh.wLocation + ',' LIKE '%,' + lu.wCode + ',%'
+            FOR XML PATH('')), 1, 1, '')
                      * */
                     if (string.IsNullOrEmpty(AgentRemarkResult.wLocation)) {
                         OnSelectAllCommand("P");

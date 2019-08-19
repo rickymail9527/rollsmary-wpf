@@ -3501,7 +3501,6 @@
 		private DataDynamics.ActiveReports.Line line28;
 		private DataDynamics.ActiveReports.TextBox tbTranditionalChinese;
 		private DataDynamics.ActiveReports.Line line55;
-		private DataDynamics.ActiveReports.Picture picture2;
 		private DataDynamics.ActiveReports.TextBox tbSimplifiedChinese;
 		private DataDynamics.ActiveReports.TextBox tbEnglish;
 		private DataDynamics.ActiveReports.TextBox tbKorean;
@@ -3575,5 +3574,6 @@
         private DataDynamics.ActiveReports.Line line30;
         private DataDynamics.ActiveReports.SubReport srBFPointSummary;
         private DataDynamics.ActiveReports.SubReport subReport1;
+        private DataDynamics.ActiveReports.Picture picture2;
     }
 }

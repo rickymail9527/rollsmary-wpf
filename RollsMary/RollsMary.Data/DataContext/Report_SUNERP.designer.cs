@@ -9,610 +9,892 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace RollsMary.Data.DataContext.Report_SUNERPDataContext {
-    using System.Data.Linq;
-    using System.Data.Linq.Mapping;
-    using System.Reflection;
-
-
-    [global::System.Data.Linq.Mapping.DatabaseAttribute(Name = "SUNERP")]
-    public partial class Report_SUNERPDataContext : System.Data.Linq.DataContext {
-
-        private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
-
-        #region Extensibility Method Definitions
-        partial void OnCreated();
-        #endregion
-
-        public Report_SUNERPDataContext(string connection) :
-                base(connection, mappingSource) {
-            OnCreated();
-        }
-
-        public Report_SUNERPDataContext(System.Data.IDbConnection connection) :
-                base(connection, mappingSource) {
-            OnCreated();
-        }
-
-        public Report_SUNERPDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) :
-                base(connection, mappingSource) {
-            OnCreated();
-        }
-
-        public Report_SUNERPDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) :
-                base(connection, mappingSource) {
-            OnCreated();
-        }
-
-        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spq.GetPitTranReport")]
-        public ISingleResult<GetPitTranReportResult> GetPitTranReport([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "DateTime2")] System.Nullable<System.DateTime> pStartDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "DateTime2")] System.Nullable<System.DateTime> pEndDT) {
-            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pStartDT, pEndDT);
-            return ((ISingleResult<GetPitTranReportResult>)(result.ReturnValue));
-        }
-
-        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spq.GetPitContactReport")]
-        public ISingleResult<GetPitContactReportResult> GetPitContactReport([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "DateTime2")] System.Nullable<System.DateTime> pStartDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "DateTime2")] System.Nullable<System.DateTime> pEndDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pAgentCodeIn) {
-            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pStartDT, pEndDT, pAgentCodeIn);
-            return ((ISingleResult<GetPitContactReportResult>)(result.ReturnValue));
-        }
-    }
-
-    public partial class GetPitTranReportResult {
-
-        private System.Nullable<long> _PitTranRID;
-
-        private System.Nullable<int> _Step;
-
-        private string _AgentCodeDisplay;
-
-        private string _AgentCName;
-
-        private string _UdByCName;
-
-        private string _OperationType;
-
-        private string _OperationTypeDisplay;
-
-        private string _PitAuthType;
-
-        private string _AgentType;
-
-        private string _TableCName;
-
-        private string _SeatType;
-
-        private System.Nullable<int> _SeatID;
-
-        private string _SeatStatus;
-
-        private string _CapitalRemark;
-
-        private string _LeaveRemark;
-
-        private string _CurrCode;
-
-        private System.Nullable<decimal> _WinLoss;
-
-        private System.Nullable<decimal> _RollingAmt;
-
-        private System.Nullable<decimal> _TableAmt;
-
-        private System.Nullable<decimal> _TmpTableAmt;
-
-        private System.Nullable<decimal> _TableUpAmt;
-
-        private string _CustName;
-
-        private string _AuthName;
-
-        private string _HandOverRemark;
-
-        private string _OperateType;
-
-        private string _TableFollowUsrId;
-
-        private string _TableFollowStaff;
-
-        private System.Nullable<System.DateTime> _UpdDT;
-
-        private System.Nullable<System.DateTime> _StartDT;
-
-        private System.Nullable<System.DateTime> _EndDT;
-
-        public GetPitTranReportResult() {
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_PitTranRID", DbType = "BigInt")]
-        public System.Nullable<long> PitTranRID {
-            get {
-                return this._PitTranRID;
-            }
-            set {
-                if ((this._PitTranRID != value)) {
-                    this._PitTranRID = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_Step", DbType = "Int")]
-        public System.Nullable<int> Step {
-            get {
-                return this._Step;
-            }
-            set {
-                if ((this._Step != value)) {
-                    this._Step = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AgentCodeDisplay", DbType = "NVarChar(30)")]
-        public string AgentCodeDisplay {
-            get {
-                return this._AgentCodeDisplay;
-            }
-            set {
-                if ((this._AgentCodeDisplay != value)) {
-                    this._AgentCodeDisplay = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AgentCName", DbType = "NVarChar(50)")]
-        public string AgentCName {
-            get {
-                return this._AgentCName;
-            }
-            set {
-                if ((this._AgentCName != value)) {
-                    this._AgentCName = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UdByCName", DbType = "NVarChar(30)")]
-        public string UdByCName {
-            get {
-                return this._UdByCName;
-            }
-            set {
-                if ((this._UdByCName != value)) {
-                    this._UdByCName = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_OperationType", DbType = "VarChar(400)")]
-        public string OperationType {
-            get {
-                return this._OperationType;
-            }
-            set {
-                if ((this._OperationType != value)) {
-                    this._OperationType = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_OperationTypeDisplay", DbType = "NVarChar(300)")]
-        public string OperationTypeDisplay {
-            get {
-                return this._OperationTypeDisplay;
-            }
-            set {
-                if ((this._OperationTypeDisplay != value)) {
-                    this._OperationTypeDisplay = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_PitAuthType", DbType = "VarChar(10)")]
-        public string PitAuthType {
-            get {
-                return this._PitAuthType;
-            }
-            set {
-                if ((this._PitAuthType != value)) {
-                    this._PitAuthType = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AgentType", DbType = "VarChar(15)")]
-        public string AgentType {
-            get {
-                return this._AgentType;
-            }
-            set {
-                if ((this._AgentType != value)) {
-                    this._AgentType = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableCName", DbType = "NVarChar(30)")]
-        public string TableCName {
-            get {
-                return this._TableCName;
-            }
-            set {
-                if ((this._TableCName != value)) {
-                    this._TableCName = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_SeatType", DbType = "VarChar(5)")]
-        public string SeatType {
-            get {
-                return this._SeatType;
-            }
-            set {
-                if ((this._SeatType != value)) {
-                    this._SeatType = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_SeatID", DbType = "Int")]
-        public System.Nullable<int> SeatID {
-            get {
-                return this._SeatID;
-            }
-            set {
-                if ((this._SeatID != value)) {
-                    this._SeatID = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_SeatStatus", DbType = "Char(10)")]
-        public string SeatStatus {
-            get {
-                return this._SeatStatus;
-            }
-            set {
-                if ((this._SeatStatus != value)) {
-                    this._SeatStatus = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CapitalRemark", DbType = "NVarChar(1000)")]
-        public string CapitalRemark {
-            get {
-                return this._CapitalRemark;
-            }
-            set {
-                if ((this._CapitalRemark != value)) {
-                    this._CapitalRemark = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_LeaveRemark", DbType = "NVarChar(400)")]
-        public string LeaveRemark {
-            get {
-                return this._LeaveRemark;
-            }
-            set {
-                if ((this._LeaveRemark != value)) {
-                    this._LeaveRemark = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CurrCode", DbType = "VarChar(3)")]
-        public string CurrCode {
-            get {
-                return this._CurrCode;
-            }
-            set {
-                if ((this._CurrCode != value)) {
-                    this._CurrCode = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_WinLoss", DbType = "Decimal(18,0)")]
-        public System.Nullable<decimal> WinLoss {
-            get {
-                return this._WinLoss;
-            }
-            set {
-                if ((this._WinLoss != value)) {
-                    this._WinLoss = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RollingAmt", DbType = "Decimal(18,0)")]
-        public System.Nullable<decimal> RollingAmt {
-            get {
-                return this._RollingAmt;
-            }
-            set {
-                if ((this._RollingAmt != value)) {
-                    this._RollingAmt = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableAmt", DbType = "Decimal(18,0)")]
-        public System.Nullable<decimal> TableAmt {
-            get {
-                return this._TableAmt;
-            }
-            set {
-                if ((this._TableAmt != value)) {
-                    this._TableAmt = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TmpTableAmt", DbType = "Decimal(18,0)")]
-        public System.Nullable<decimal> TmpTableAmt {
-            get {
-                return this._TmpTableAmt;
-            }
-            set {
-                if ((this._TmpTableAmt != value)) {
-                    this._TmpTableAmt = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableUpAmt", DbType = "Decimal(18,0)")]
-        public System.Nullable<decimal> TableUpAmt {
-            get {
-                return this._TableUpAmt;
-            }
-            set {
-                if ((this._TableUpAmt != value)) {
-                    this._TableUpAmt = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CustName", DbType = "NVarChar(50)")]
-        public string CustName {
-            get {
-                return this._CustName;
-            }
-            set {
-                if ((this._CustName != value)) {
-                    this._CustName = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AuthName", DbType = "NVarChar(50)")]
-        public string AuthName {
-            get {
-                return this._AuthName;
-            }
-            set {
-                if ((this._AuthName != value)) {
-                    this._AuthName = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_HandOverRemark", DbType = "NVarChar(100)")]
-        public string HandOverRemark {
-            get {
-                return this._HandOverRemark;
-            }
-            set {
-                if ((this._HandOverRemark != value)) {
-                    this._HandOverRemark = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_OperateType", DbType = "VarChar(5)")]
-        public string OperateType {
-            get {
-                return this._OperateType;
-            }
-            set {
-                if ((this._OperateType != value)) {
-                    this._OperateType = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableFollowUsrId", DbType = "VarChar(15)")]
-        public string TableFollowUsrId {
-            get {
-                return this._TableFollowUsrId;
-            }
-            set {
-                if ((this._TableFollowUsrId != value)) {
-                    this._TableFollowUsrId = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_TableFollowStaff", DbType = "NVarChar(200)")]
-        public string TableFollowStaff {
-            get {
-                return this._TableFollowStaff;
-            }
-            set {
-                if ((this._TableFollowStaff != value)) {
-                    this._TableFollowStaff = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdDT", DbType = "DateTime2")]
-        public System.Nullable<System.DateTime> UpdDT {
-            get {
-                return this._UpdDT;
-            }
-            set {
-                if ((this._UpdDT != value)) {
-                    this._UpdDT = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_StartDT", DbType = "DateTime2")]
-        public System.Nullable<System.DateTime> StartDT {
-            get {
-                return this._StartDT;
-            }
-            set {
-                if ((this._StartDT != value)) {
-                    this._StartDT = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_EndDT", DbType = "DateTime2")]
-        public System.Nullable<System.DateTime> EndDT {
-            get {
-                return this._EndDT;
-            }
-            set {
-                if ((this._EndDT != value)) {
-                    this._EndDT = value;
-                }
-            }
-        }
-    }
-
-    public partial class GetPitContactReportResult {
-
-        private System.Nullable<long> _PitContactRID;
-
-        private System.Nullable<long> _PitTranRID;
-
-        private System.Nullable<int> _Step;
-
-        private System.Nullable<System.DateTime> _CrtTimestamp;
-
-        private string _ContactCode;
-
-        private string _ContactDetail;
-
-        private System.Nullable<long> _CreateBy;
-
-        private System.Nullable<long> _UpdBy;
-
-        private System.Nullable<System.DateTime> _UpdDT;
-
-        public GetPitContactReportResult() {
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_PitContactRID", DbType = "BigInt")]
-        public System.Nullable<long> PitContactRID {
-            get {
-                return this._PitContactRID;
-            }
-            set {
-                if ((this._PitContactRID != value)) {
-                    this._PitContactRID = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_PitTranRID", DbType = "BigInt")]
-        public System.Nullable<long> PitTranRID {
-            get {
-                return this._PitTranRID;
-            }
-            set {
-                if ((this._PitTranRID != value)) {
-                    this._PitTranRID = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_Step", DbType = "Int")]
-        public System.Nullable<int> Step {
-            get {
-                return this._Step;
-            }
-            set {
-                if ((this._Step != value)) {
-                    this._Step = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CrtTimestamp", DbType = "DateTime2")]
-        public System.Nullable<System.DateTime> CrtTimestamp {
-            get {
-                return this._CrtTimestamp;
-            }
-            set {
-                if ((this._CrtTimestamp != value)) {
-                    this._CrtTimestamp = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_ContactCode", DbType = "VarChar(30)")]
-        public string ContactCode {
-            get {
-                return this._ContactCode;
-            }
-            set {
-                if ((this._ContactCode != value)) {
-                    this._ContactCode = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_ContactDetail", DbType = "NVarChar(1000)")]
-        public string ContactDetail {
-            get {
-                return this._ContactDetail;
-            }
-            set {
-                if ((this._ContactDetail != value)) {
-                    this._ContactDetail = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CreateBy", DbType = "BigInt")]
-        public System.Nullable<long> CreateBy {
-            get {
-                return this._CreateBy;
-            }
-            set {
-                if ((this._CreateBy != value)) {
-                    this._CreateBy = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdBy", DbType = "BigInt")]
-        public System.Nullable<long> UpdBy {
-            get {
-                return this._UpdBy;
-            }
-            set {
-                if ((this._UpdBy != value)) {
-                    this._UpdBy = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdDT", DbType = "DateTime2")]
-        public System.Nullable<System.DateTime> UpdDT {
-            get {
-                return this._UpdDT;
-            }
-            set {
-                if ((this._UpdDT != value)) {
-                    this._UpdDT = value;
-                }
-            }
-        }
-    }
+namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
+{
+	using System.Data.Linq;
+	using System.Data.Linq.Mapping;
+	using System.Data;
+	using System.Collections.Generic;
+	using System.Reflection;
+	using System.Linq;
+	using System.Linq.Expressions;
+	using System.ComponentModel;
+	using System;
+	
+	
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
+	public partial class Report_SUNERPDataContext : System.Data.Linq.DataContext
+	{
+		
+		private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
+		
+    #region Extensibility Method Definitions
+    partial void OnCreated();
+    #endregion
+		
+		public Report_SUNERPDataContext(string connection) : 
+				base(connection, mappingSource)
+		{
+			OnCreated();
+		}
+		
+		public Report_SUNERPDataContext(System.Data.IDbConnection connection) : 
+				base(connection, mappingSource)
+		{
+			OnCreated();
+		}
+		
+		public Report_SUNERPDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+				base(connection, mappingSource)
+		{
+			OnCreated();
+		}
+		
+		public Report_SUNERPDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+				base(connection, mappingSource)
+		{
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPitContact")]
+		public ISingleResult<GetRptPitContactResult> GetRptPitContact([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDT)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pStartDT, pEndDT);
+			return ((ISingleResult<GetRptPitContactResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPitFollower")]
+		public ISingleResult<GetRptPitFollowerResult> GetRptPitFollower([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDT)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pStartDT, pEndDT);
+			return ((ISingleResult<GetRptPitFollowerResult>)(result.ReturnValue));
+		}
+	}
+	
+	public partial class GetRptPitContactResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private System.Nullable<long> _PitTranRID;
+		
+		private System.Nullable<System.DateTime> _PitDate;
+		
+		private System.Nullable<System.DateTime> _CheckInDT;
+		
+		private System.Nullable<System.DateTime> _CheckOutDT;
+		
+		private System.Nullable<System.DateTime> _CrtTimestamp;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCodeDisplay;
+		
+		private string _CustName;
+		
+		private string _CapitalDisplay;
+		
+		private string _ContactCodeDisplay;
+		
+		private string _ContactDetail;
+		
+		private string _UpdByCName;
+		
+		private string _AgentType;
+		
+		private string _LabelName;
+		
+		public GetRptPitContactResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitTranRID", DbType="BigInt")]
+		public System.Nullable<long> PitTranRID
+		{
+			get
+			{
+				return this._PitTranRID;
+			}
+			set
+			{
+				if ((this._PitTranRID != value))
+				{
+					this._PitTranRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitDate", DbType="Date")]
+		public System.Nullable<System.DateTime> PitDate
+		{
+			get
+			{
+				return this._PitDate;
+			}
+			set
+			{
+				if ((this._PitDate != value))
+				{
+					this._PitDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckInDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> CheckInDT
+		{
+			get
+			{
+				return this._CheckInDT;
+			}
+			set
+			{
+				if ((this._CheckInDT != value))
+				{
+					this._CheckInDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckOutDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> CheckOutDT
+		{
+			get
+			{
+				return this._CheckOutDT;
+			}
+			set
+			{
+				if ((this._CheckOutDT != value))
+				{
+					this._CheckOutDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeDisplay", DbType="NVarChar(30)")]
+		public string AgentCodeDisplay
+		{
+			get
+			{
+				return this._AgentCodeDisplay;
+			}
+			set
+			{
+				if ((this._AgentCodeDisplay != value))
+				{
+					this._AgentCodeDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustName", DbType="NVarChar(1000)")]
+		public string CustName
+		{
+			get
+			{
+				return this._CustName;
+			}
+			set
+			{
+				if ((this._CustName != value))
+				{
+					this._CustName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalDisplay", DbType="NVarChar(2000)")]
+		public string CapitalDisplay
+		{
+			get
+			{
+				return this._CapitalDisplay;
+			}
+			set
+			{
+				if ((this._CapitalDisplay != value))
+				{
+					this._CapitalDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ContactCodeDisplay", DbType="NVarChar(1000)")]
+		public string ContactCodeDisplay
+		{
+			get
+			{
+				return this._ContactCodeDisplay;
+			}
+			set
+			{
+				if ((this._ContactCodeDisplay != value))
+				{
+					this._ContactCodeDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ContactDetail", DbType="NVarChar(1000)")]
+		public string ContactDetail
+		{
+			get
+			{
+				return this._ContactDetail;
+			}
+			set
+			{
+				if ((this._ContactDetail != value))
+				{
+					this._ContactDetail = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByCName", DbType="NVarChar(50)")]
+		public string UpdByCName
+		{
+			get
+			{
+				return this._UpdByCName;
+			}
+			set
+			{
+				if ((this._UpdByCName != value))
+				{
+					this._UpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentType", DbType="VarChar(15)")]
+		public string AgentType
+		{
+			get
+			{
+				return this._AgentType;
+			}
+			set
+			{
+				if ((this._AgentType != value))
+				{
+					this._AgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LabelName", DbType="NVarChar(1000)")]
+		public string LabelName
+		{
+			get
+			{
+				return this._LabelName;
+			}
+			set
+			{
+				if ((this._LabelName != value))
+				{
+					this._LabelName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptPitFollowerResult
+	{
+		
+		private System.Nullable<long> _PitTranRID;
+		
+		private System.Nullable<int> _Step;
+		
+		private string _AgentCodeDisplay;
+		
+		private string _AgentCName;
+		
+		private string _UdByCName;
+		
+		private string _OperationType;
+		
+		private string _OperationTypeDisplay;
+		
+		private string _PitAuthType;
+		
+		private string _AgentType;
+		
+		private string _TableCName;
+		
+		private string _SeatType;
+		
+		private System.Nullable<int> _SeatID;
+		
+		private string _SeatStatus;
+		
+		private string _CapitalRemark;
+		
+		private string _LeaveRemark;
+		
+		private string _CurrCode;
+		
+		private System.Nullable<decimal> _WinLoss;
+		
+		private System.Nullable<decimal> _RollingAmt;
+		
+		private System.Nullable<decimal> _TableAmt;
+		
+		private System.Nullable<decimal> _TmpTableAmt;
+		
+		private System.Nullable<decimal> _TableUpAmt;
+		
+		private string _CustName;
+		
+		private string _AuthName;
+		
+		private string _HandOverRemark;
+		
+		private string _OperateType;
+		
+		private string _TableFollowUsrId;
+		
+		private string _TableFollowStaff;
+		
+		private System.Nullable<System.DateTime> _UpdDT;
+		
+		private System.Nullable<System.DateTime> _StartDT;
+		
+		private System.Nullable<System.DateTime> _EndDT;
+		
+		public GetRptPitFollowerResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitTranRID", DbType="BigInt")]
+		public System.Nullable<long> PitTranRID
+		{
+			get
+			{
+				return this._PitTranRID;
+			}
+			set
+			{
+				if ((this._PitTranRID != value))
+				{
+					this._PitTranRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Step", DbType="Int")]
+		public System.Nullable<int> Step
+		{
+			get
+			{
+				return this._Step;
+			}
+			set
+			{
+				if ((this._Step != value))
+				{
+					this._Step = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeDisplay", DbType="NVarChar(30)")]
+		public string AgentCodeDisplay
+		{
+			get
+			{
+				return this._AgentCodeDisplay;
+			}
+			set
+			{
+				if ((this._AgentCodeDisplay != value))
+				{
+					this._AgentCodeDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UdByCName", DbType="NVarChar(30)")]
+		public string UdByCName
+		{
+			get
+			{
+				return this._UdByCName;
+			}
+			set
+			{
+				if ((this._UdByCName != value))
+				{
+					this._UdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OperationType", DbType="VarChar(400)")]
+		public string OperationType
+		{
+			get
+			{
+				return this._OperationType;
+			}
+			set
+			{
+				if ((this._OperationType != value))
+				{
+					this._OperationType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OperationTypeDisplay", DbType="NVarChar(300)")]
+		public string OperationTypeDisplay
+		{
+			get
+			{
+				return this._OperationTypeDisplay;
+			}
+			set
+			{
+				if ((this._OperationTypeDisplay != value))
+				{
+					this._OperationTypeDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitAuthType", DbType="VarChar(10)")]
+		public string PitAuthType
+		{
+			get
+			{
+				return this._PitAuthType;
+			}
+			set
+			{
+				if ((this._PitAuthType != value))
+				{
+					this._PitAuthType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentType", DbType="VarChar(15)")]
+		public string AgentType
+		{
+			get
+			{
+				return this._AgentType;
+			}
+			set
+			{
+				if ((this._AgentType != value))
+				{
+					this._AgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableCName", DbType="NVarChar(30)")]
+		public string TableCName
+		{
+			get
+			{
+				return this._TableCName;
+			}
+			set
+			{
+				if ((this._TableCName != value))
+				{
+					this._TableCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatType", DbType="VarChar(5)")]
+		public string SeatType
+		{
+			get
+			{
+				return this._SeatType;
+			}
+			set
+			{
+				if ((this._SeatType != value))
+				{
+					this._SeatType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatID", DbType="Int")]
+		public System.Nullable<int> SeatID
+		{
+			get
+			{
+				return this._SeatID;
+			}
+			set
+			{
+				if ((this._SeatID != value))
+				{
+					this._SeatID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatStatus", DbType="Char(10)")]
+		public string SeatStatus
+		{
+			get
+			{
+				return this._SeatStatus;
+			}
+			set
+			{
+				if ((this._SeatStatus != value))
+				{
+					this._SeatStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalRemark", DbType="NVarChar(1000)")]
+		public string CapitalRemark
+		{
+			get
+			{
+				return this._CapitalRemark;
+			}
+			set
+			{
+				if ((this._CapitalRemark != value))
+				{
+					this._CapitalRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LeaveRemark", DbType="NVarChar(400)")]
+		public string LeaveRemark
+		{
+			get
+			{
+				return this._LeaveRemark;
+			}
+			set
+			{
+				if ((this._LeaveRemark != value))
+				{
+					this._LeaveRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLoss", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> WinLoss
+		{
+			get
+			{
+				return this._WinLoss;
+			}
+			set
+			{
+				if ((this._WinLoss != value))
+				{
+					this._WinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmt
+		{
+			get
+			{
+				return this._RollingAmt;
+			}
+			set
+			{
+				if ((this._RollingAmt != value))
+				{
+					this._RollingAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TableAmt
+		{
+			get
+			{
+				return this._TableAmt;
+			}
+			set
+			{
+				if ((this._TableAmt != value))
+				{
+					this._TableAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TmpTableAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TmpTableAmt
+		{
+			get
+			{
+				return this._TmpTableAmt;
+			}
+			set
+			{
+				if ((this._TmpTableAmt != value))
+				{
+					this._TmpTableAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableUpAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TableUpAmt
+		{
+			get
+			{
+				return this._TableUpAmt;
+			}
+			set
+			{
+				if ((this._TableUpAmt != value))
+				{
+					this._TableUpAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustName", DbType="NVarChar(50)")]
+		public string CustName
+		{
+			get
+			{
+				return this._CustName;
+			}
+			set
+			{
+				if ((this._CustName != value))
+				{
+					this._CustName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthName", DbType="NVarChar(50)")]
+		public string AuthName
+		{
+			get
+			{
+				return this._AuthName;
+			}
+			set
+			{
+				if ((this._AuthName != value))
+				{
+					this._AuthName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HandOverRemark", DbType="NVarChar(100)")]
+		public string HandOverRemark
+		{
+			get
+			{
+				return this._HandOverRemark;
+			}
+			set
+			{
+				if ((this._HandOverRemark != value))
+				{
+					this._HandOverRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OperateType", DbType="VarChar(5)")]
+		public string OperateType
+		{
+			get
+			{
+				return this._OperateType;
+			}
+			set
+			{
+				if ((this._OperateType != value))
+				{
+					this._OperateType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableFollowUsrId", DbType="VarChar(15)")]
+		public string TableFollowUsrId
+		{
+			get
+			{
+				return this._TableFollowUsrId;
+			}
+			set
+			{
+				if ((this._TableFollowUsrId != value))
+				{
+					this._TableFollowUsrId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableFollowStaff", DbType="NVarChar(200)")]
+		public string TableFollowStaff
+		{
+			get
+			{
+				return this._TableFollowStaff;
+			}
+			set
+			{
+				if ((this._TableFollowStaff != value))
+				{
+					this._TableFollowStaff = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> StartDT
+		{
+			get
+			{
+				return this._StartDT;
+			}
+			set
+			{
+				if ((this._StartDT != value))
+				{
+					this._StartDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> EndDT
+		{
+			get
+			{
+				return this._EndDT;
+			}
+			set
+			{
+				if ((this._EndDT != value))
+				{
+					this._EndDT = value;
+				}
+			}
+		}
+	}
 }
 #pragma warning restore 1591

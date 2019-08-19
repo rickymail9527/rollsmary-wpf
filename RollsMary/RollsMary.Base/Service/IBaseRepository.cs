@@ -329,8 +329,6 @@ namespace RollsMary.Base.Service {
 
         GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);
 
-        GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt);
-
         Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeSUNERPAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
 
         GetDocumentByCategoryTypeRp GetDocumentByCategoryTypeSUNERP(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);

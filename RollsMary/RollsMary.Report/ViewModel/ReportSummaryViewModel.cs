@@ -1148,6 +1148,25 @@ namespace RollsMary.Report.ViewModel {
 
                                         break;
                                     case ParamType.LISTBOX:
+                                        //2019-07-19 TELB = TRUE時, 不顯示[所有, 非海外團, 海外團]
+                                        //包括1.轉碼總數表  2.轉碼細數表, 3.轉碼細數列表  4.轉碼日報表
+                                        if (SysInfo.IsTelB) {
+                                            if (_item.wParamName == "pShowTour={0}") {
+                                                if (_item.wFunctionCd == "ROLLING1RPT" || _item.wFunctionCd == "ROLLING2RPT" || _item.wFunctionCd == "RROLLINGLISTDTLRPT" || _item.wFunctionCd == "RROLLINGDAILYRPT") {
+                                                    continue;
+                                                }
+
+                                            }
+
+                                            if (_item.wParamName == "pPenaltyType={0}") {
+                                                continue;
+                                            }
+
+                                            if (_item.wParamName == "pMType={0}") {
+                                                continue;
+                                            }
+                                        }
+
                                         InsertListBoxs.Add(new InsertListBox() {
                                             wDesc = string.IsNullOrWhiteSpace(_item.wDesc) ? String.Empty : string.Format("({0})", _item.wDesc),
                                             wParamName = _item.wParamName,
@@ -1270,7 +1289,7 @@ namespace RollsMary.Report.ViewModel {
                                         break;
                                     case ParamType.UC_AGENT:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName) };
-                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "AGENTSTATUSRPT") {
+                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "RMDWINLOSSRPTV5" || pFunctionCd == "AGENTSTATUSRPT") {
                                             UcAgentCdVM.IncludeTerminate = "Y";
                                         }
                                         IsShowUC_AGENT = true;
@@ -1759,7 +1778,7 @@ namespace RollsMary.Report.ViewModel {
 
                                 if (_UcDateTimePeriodVM.wToDateTime != null) {
                                     DateTime _toTime = (DateTime)_UcDateTimePeriodVM.wToDateTime;
-                                    if (__crtFunCd != "AGENTCREDITPRESET") { //代理臨時批額報表 日期不加1
+                                    if (__crtFunCd != "AGENTCREDITPRESET" && __crtFunCd != "ROPERATERPT") { //營運報表,代理臨時批額報表 日期不加1
                                         _toTime = _toTime.AddDays(1).AddSeconds(-1);
                                     }
                                     _value = string.Format(_item.wParamName, Utils.DateTimeToString(_UcDateTimePeriodVM.wFmDateTime), Utils.DateTimeToString(_toTime));
@@ -1913,8 +1932,11 @@ namespace RollsMary.Report.ViewModel {
                         default:
                             break;
                     }
-                    if (!string.IsNullOrWhiteSpace(_value))
+                    if (!string.IsNullOrWhiteSpace(_value)) {
                         _strExtend += @"&" + _value;
+                        //2019-08-02 19:45 Fix 頁面有些控件沒顯示出來, 取參數時有Bug
+                        _value = string.Empty;
+                    }
                 }
                 //報表-->營運借貸表 這個比較特殊，選擇下線的時候必須填戶口，這個單獨處理
                 if (__crtFunCd == "RSPECIALMARKERRPT" && _strExtend.Contains("pShowSubLevel=Y") && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {

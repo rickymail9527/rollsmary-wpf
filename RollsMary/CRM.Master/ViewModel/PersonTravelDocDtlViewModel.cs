@@ -66,14 +66,14 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<Option> _persons;
-        public ObservableCollection<Option> Persons {
-            get { return this._persons; }
-            set {
-                Set(() => Persons, ref _persons, value);
-                RaisePropertyChanged("Persons");
-            }
-        }
+        //private ObservableCollection<Option> _persons;
+        //public ObservableCollection<Option> Persons {
+        //    get { return this._persons; }
+        //    set {
+        //        Set(() => Persons, ref _persons, value);
+        //        RaisePropertyChanged("Persons");
+        //    }
+        //}
 
         private ObservableCollection<Option> _personTraveldType;
         public ObservableCollection<Option> PersonTraveldType {
@@ -427,7 +427,7 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
 
-                LoadPerson();
+                // LoadPerson();
 
                 PersonTraveldType = Helper.Utils.GetLookupList("ID_TYPE");
                 PersonTraveIssueAt = new ObservableCollection<Option>(Helper.Utils.GetLookupList("ID_ISSUE_PLACE", false).OrderBy(i => i.Title));
@@ -444,28 +444,28 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private async void LoadPerson() {
-            ObservableCollection<Option> personTravePersons = new ObservableCollection<Option>();
-            //string test = "";
-            var temp = new GetPersonRt {
-                pAgentCodeIn = null,
-                pCName = null,
-                pRole = null,
-                pStatus = null,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
+        //private async void LoadPerson() {
+        //    ObservableCollection<Option> personTravePersons = new ObservableCollection<Option>();
+        //    //string test = "";
+        //    var temp = new GetPersonRt {
+        //        pAgentCodeIn = null,
+        //        pCName = null,
+        //        pRole = null,
+        //        pStatus = null,
+        //        bPageNum = 1,
+        //        bPageSize = int.MaxValue,
+        //        bLangCd = LoginInfo.wUsrSysLang,
+        //        bIp = LoginInfo.wCurrentIp
+        //    };
 
-            GetPersonRp personLst = await _repository.GetPersonAsync(temp);
+        //    GetPersonRp personLst = await Task.Run(() => _repository.GetPerson(temp));
 
-            if (personLst.msg.Equals("OK") && personLst.wRecordCount > 0) {
-                foreach (GetPerson_MasterResult result in personLst.wLst)
-                    personTravePersons.Add(new Option { Title = result.wCName, Key = result.RowID.ToString() });
-            }
-            Persons = personTravePersons;
-        }
+        //    if (personLst.msg.Equals("OK") && personLst.wRecordCount > 0) {
+        //        foreach (GetPerson_MasterResult result in personLst.wLst)
+        //            personTravePersons.Add(new Option { Title = result.wCName, Key = result.RowID.ToString() });
+        //    }
+        //    Persons = personTravePersons;
+        //}
 
         #region Image Data binding and Functions
 

@@ -443,6 +443,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByCategoryType_Marketing")]
+        GetDocumentByCategoryType_MarketingRp GetDocumentByCategoryType_Marketing(GetDocumentByCategoryType_MarketingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDocument_Marketing")]
         SetDocument_MarketingRp SetDocument_Marketing(SetDocument_MarketingRt pRt);
 

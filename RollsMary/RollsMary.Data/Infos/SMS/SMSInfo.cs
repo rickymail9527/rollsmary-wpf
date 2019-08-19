@@ -401,15 +401,15 @@ namespace RollsMary.Data.Infos.SMS {
                         string _telStr = "";
                         string _commStr = "";
                         decimal _ttlAmt = decimal.Zero;
-                        string _telb_LuckyStar_AgentCode = "ELS888";
-                        string _telb_Elite_AgentCode = "EO388888";
-                        string _telb_JD_AgentCode = "JD666";
-                        string _magWebSite = "www.mag818.com";
-                        string _JDWebSite = "www.jianda88.com";
-                        string _ELTWebSite = "www.jyvip666.com";
-                        string _SCMWebSite = "www.scm888.com";
-                        string _SCDNWebSite = "www.scdn888.com";
-                        string _SCPPWebSite = "www.scpp888.com";
+                        string _telb_LuckyStar_AgentCode = "";
+                        string _telb_Elite_AgentCode = "";
+                        string _telb_JD_AgentCode = "";
+                        string _magWebSite = "";
+                        string _JDWebSite = "";
+                        string _ELTWebSite = "";
+                        string _SCMWebSite = "www.ue88.com";
+                        string _SCDNWebSite = "";
+                        string _SCPPWebSite = "";
 
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _isEnable_SMS_BecomeShareHolder_V2 = "N";
@@ -470,6 +470,8 @@ namespace RollsMary.Data.Infos.SMS {
 
                         string _SpecialEnquiryTel = "";
 
+                        GetAgentProfileCheckInSMSSetResult _smsSet = new GetAgentProfileCheckInSMSSetResult();
+
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
                             case SMSTemplateType.SMS_TELB_RESENDPW:
@@ -486,7 +488,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _magWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_MAG_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.mag818.com";
                                 _JDWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jianda88.com";
                                 _ELTWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELT_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jyvip666.com";
-                                _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scm888.com";
+                                _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.Univ888.com";
                                 _SCDNWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDN_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scdn888.com";
                                 _SCPPWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPP_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scpp888.com";
                                 break;
@@ -2191,6 +2193,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH.ToString()) {
                                 _SMSRollingCash = _dc.GetSMSRollingCash(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSRollingCashModel>()).FirstOrDefault();
                                 _agent = _dc.GetAgent_ByKey(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
+                                //2019-06-19 個人化設定-接收現金開工信息 
+                                _smsSet = _dc.GetAgentProfileCheckInSMSSet(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _AgentIOUOutStanding = _dc.GetAgentIOUOutstandingHKD(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
                                 _SMSLineBPlayList = _dc.GetSMSLineBPlay(_SMSRollingCash.wAgentcodeIn, _SMSRollingCash.wBPlayRefNo).ToList();
@@ -3814,6 +3819,14 @@ namespace RollsMary.Data.Infos.SMS {
                                                 (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))*/) {
                                                 smsSend = false;
                                             }
+                                        }
+                                    }
+
+
+                                    //2019-06-19 個人化設定,是否接收現金開工信息 
+                                    if (smsSend && pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH) {
+                                        if (_smsSet.wLvlAgentCodeIn == _agent.wAgentCodeIn && _smsSet.wIsReceiveCashCheckInSMS == "N") {
+                                            smsSend = false;
                                         }
                                     }
                                     #endregion check send sms

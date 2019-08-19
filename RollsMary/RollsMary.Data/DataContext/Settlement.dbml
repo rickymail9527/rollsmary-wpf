@@ -4232,6 +4232,7 @@
       <Column Name="wPlayTypeCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wEnableAppsSetting" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wCompCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCodeIn01" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCodeIn02" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />

@@ -430,6 +430,9 @@ namespace RollsMary.Base.ViewModel {
                         case "kor01":
                             tableName = "Marker_korea";
                             break;
+                        case "mac01": //OP#32559
+                            tableName = "Marker_Cage";
+                            break;
                         default:
                             tableName = "Marker";
                             break;
@@ -445,6 +448,46 @@ namespace RollsMary.Base.ViewModel {
                     string[] __MarkerCagePrintList = { "1000000001", "2100000001", "2900000001" };//暫時只有星際、銀河1、銀河2需要
                     if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_PRINT_MARKER_CAGE", "") == "Y" && tableName == "Marker" && __MarkerCagePrintList.Contains(printObject.wCageCodeIn)) {
                         tableName = "Marker_Cage";
+                    }
+
+                    //OP#32559
+                    List<string> __WynnJoliList = new List<string> {
+                        "1800000001"
+                    };
+                    if (__WynnJoliList.Contains(printObject.wCageCodeIn)) {
+                        tableName = "Marker_Wynn";
+                    }
+
+                    //OP#32559
+                    List<string> __OchoGroupCompList = new List<string> {
+                        "4000000001"
+                    };
+                    if (__OchoGroupCompList.Contains(printObject.wCageCodeIn)) {
+                        tableName = "Marker_OCHO";
+                    }
+
+                    List<string> __WynnReturnList = new List<string> {
+                        "6100000001"
+                    };
+
+                    //OP#32727
+                    if (_u3.wResult.wTranType.Contains("R") && printObject.wCompLocationGrp == "mac01") {
+                        tableName = "Marker_Return_Mac";
+                    }
+
+                    //OP#32632
+                    if (__WynnJoliList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_WynnJoli";
+                    }
+
+                    //OP#32632
+                    if (__OchoGroupCompList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_OCHO";
+                    }
+
+                    //OP#32727
+                    if (__WynnReturnList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_Wynn";
                     }
 
                     //tableName = printObject.wAmount == 0 ? "Marker_Return" : tableName;
@@ -496,7 +539,7 @@ namespace RollsMary.Base.ViewModel {
                         tableName = "SpecialMarker";
                     }
 
-                    if ((_u4.wResult.wCompLocationGrp == "aust01" || _u4.wResult.wCompLocationGrp == "aust02") && _u4.wResult.wCompLocationGrp.Equals("R"))
+                    if ((_u4.wResult.wCompLocationGrp == "aust01" || _u4.wResult.wCompLocationGrp == "aust02") && _u4.wResult.wTranType.Contains("R"))
                         tableName = "Return_Aust";
 
                     printObj = new PrintMessageBase() {
@@ -674,7 +717,7 @@ namespace RollsMary.Base.ViewModel {
                     } else {
                         _CashChip += _tempObjData.wCashChip;
                     }
-                    
+
 
                     if (i == rowIdList.Count() - 1) {
                         _printObjData.wGrpTotAmt_Cash = _p.wResult.wGrpTotAmt_Cash;
@@ -693,7 +736,7 @@ namespace RollsMary.Base.ViewModel {
                     _printObjData.wTxtWithdraw = "";
                 }
                 _printObjData.wCashChip = Math.Abs(_CashChip);
-                
+
                 printObj = new PrintMessageBase() {
                     RowID = -1,
                     wCompGroupID = LoginInfo.wCompGroupID,
@@ -793,7 +836,7 @@ namespace RollsMary.Base.ViewModel {
                     var _groupList =
                         (from t in
                         list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1)
-                         group t by new { t.wAgentCodeIn,  t.wCurrCode }
+                         group t by new { t.wAgentCodeIn, t.wCurrCode }
                         into grp
                          select new {
                              grp.Key.wAgentCodeIn,
@@ -838,7 +881,7 @@ namespace RollsMary.Base.ViewModel {
             } finally {
                 if (pClose) {
                     Run_CloseCommand(true);
-                }                
+                }
             }
 
         }
@@ -926,8 +969,7 @@ namespace RollsMary.Base.ViewModel {
             return await _repository.GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
         }
 
-        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return await _repository.GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
         }
 
@@ -935,8 +977,7 @@ namespace RollsMary.Base.ViewModel {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V2(_pRt);
         }
 
-        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V3(_pRt);
         }
 
@@ -944,8 +985,7 @@ namespace RollsMary.Base.ViewModel {
             return _repository.GetAgentSummaryCredit_Dtl_V2(_pRt);
         }
 
-        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return _repository.GetAgentSummaryCredit_Dtl_V3(_pRt);
         }
 

@@ -20,6 +20,10 @@ namespace CRM.Other.Service {
         Task<GetAdviceRp> GetAdviceAsync(GetAdviceRt pRt);
         SetAdviceRp SetAdvice(SetAdviceRt pRt, ActionType pType);
         GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt);
+
+        //SetAdviceFollowRp SetAdviceFollow(SetAdviceFollowRt pRt);
+        //GetAdviceFollowRp GetAdviceFollow(GetAdviceFollowRt pRt);
+        //GetAdviceFollowLstRp GetAdviceFollowLst(GetAdviceFollowLstRt pRt);
         #endregion
         //#region tasksheet
         //Task<GetTaskSheetRp> GetTaskSheetAsync(GetTaskSheetRt pRt);

@@ -1611,7 +1611,7 @@
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.wIsSpecialAccount}" />
                                         </Border>
-                                        <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}" ToolTip="{Binding HighlyValuedRemark}">
                                             <TextBlock Foreground="#FABB28" Text="{x:Static lang:Lang.wIsHighlyValued}" />
                                         </Border>
                                     </StackPanel>
@@ -2456,9 +2456,9 @@
                         <StackPanel Visibility="{Binding IsShowCompAllStatusDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
-                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
                             <b:ListViewEx
                                 x:Name="lvAgentSummaryComp"
@@ -4759,7 +4759,7 @@
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>
-                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -4796,8 +4796,8 @@
                                         </i:Interaction.Triggers>
                                     </TextBlock>
                                 </Border>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
 
                             <dxg:GridControl
