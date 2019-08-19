@@ -56189,6 +56189,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 股東下線設定回M數期.
+        /// </summary>
+        public static string txtSMSAgentProfileConditionSet_MarkerReturnDay {
+            get {
+                return ResourceManager.GetString("txtSMSAgentProfileConditionSet_MarkerReturnDay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 股東下線設定批額.
         /// </summary>
         public static string txtSMSAgentProfileCreditSet {

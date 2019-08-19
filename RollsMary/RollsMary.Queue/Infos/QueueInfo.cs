@@ -2667,6 +2667,19 @@ namespace RollsMary.Queue.Infos {
                                 _smsEbolaKey = "AgentProfile";
                                 _smsDataObj = _agentProfileConditionSetCredit;
                                 break;
+                            #endregion
+                            case SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY:
+                                #region SMS_AGENTPROFILECONDITIONSET_CREDIT
+                                GetSMSAgentProfileConditionSetMarkerReturnDayResult _agentProfileConditionSetMarkerReturnDay = _dc.GetSMSAgentProfileConditionSetMarkerReturnDay(pRt.pRowID, pRt.pFromMarkerReturnDay,pRt.pToMarkerReturnDay,pRt.pYearMth).FirstOrDefault();
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
+                                _smsType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString();
+                                _agent = _dc.GetAgent_ByKey(_agentProfileConditionSetMarkerReturnDay.wShareAgentCodeIn).FirstOrDefault();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "AgentProfile";
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = _agentProfileConditionSetMarkerReturnDay;
+                                break;
                                 #endregion
 
                         }
@@ -2714,6 +2727,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE:
                             case SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY:
                             case SMSTemplateType.SMS_AGENTPROFILECREDITSET:
+                            case SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -4766,6 +4780,30 @@ namespace RollsMary.Queue.Infos {
                 pRt.pRowID = pRowID;
                 pRt.pStatus = pCreditStatus;
                 pRt.pSMSType = SMSTemplateType.SMS_AGENTPROFILECREDITSET;
+                pRt.bMainCompNo = 95;
+                try {
+                    SetTransferSMS(pRt, ref pMsg);
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex);
+                    throw new Exception(_ex.Message);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileConditionSetMarkerReturnDaySMS(long pRowID, int pFromMarkerReturnDay, int pToMarkerReturnDay, string pYearMth) {
+            try {
+                string pMsg = string.Empty;
+
+                // Send SMS	
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pRowID = pRowID;
+                pRt.pFromMarkerReturnDay = pFromMarkerReturnDay;
+                pRt.pToMarkerReturnDay = pToMarkerReturnDay;
+                pRt.pYearMth = pYearMth;
+                pRt.pSMSType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
