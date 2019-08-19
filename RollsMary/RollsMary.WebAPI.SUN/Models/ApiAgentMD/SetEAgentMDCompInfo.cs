@@ -20,7 +20,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         [JsonProperty("workInfo")]
         public string wWorkInfo { get; set; }
 		[XmlAttribute]
-        [JsonProperty("positon")]
+        [JsonProperty("position")]
         public string wPosition { get; set; }
 		[XmlAttribute]
         [JsonProperty("compName")]
