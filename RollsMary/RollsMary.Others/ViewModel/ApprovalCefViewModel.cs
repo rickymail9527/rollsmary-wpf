@@ -16,7 +16,7 @@ namespace RollsMary.Others.ViewModel {
 
     public class ApprovalCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
-        private string __sunerp_ex_url_item_code = "SUNERP_CLIENT_URL";
+        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
 
         public override void Cleanup() {
             base.Cleanup();
@@ -37,7 +37,7 @@ namespace RollsMary.Others.ViewModel {
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_ex_url_item_code && w.wType == "SYS").FirstOrDefault();
+                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     return null;
                 }
@@ -64,7 +64,7 @@ namespace RollsMary.Others.ViewModel {
 
         public override void Preload() {
           
-            var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_ex_url_item_code && w.wType == "SYS").FirstOrDefault();
+            var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
             WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
