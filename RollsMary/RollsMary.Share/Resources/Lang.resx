@@ -32231,7 +32231,7 @@
   <data name="typeSUNERP_REMITTANCE_CUTSHIFT_Core" xml:space="preserve">
     <value>匯款截更</value>
   </data>
-</root>  <data name="txtPart6_Doc" xml:space="preserve">
+  <data name="txtPart6_Doc" xml:space="preserve">
     <value>第六部分: 文件</value>
   </data>
   <data name="txtMDAgentDocument" xml:space="preserve">
