@@ -162,6 +162,7 @@
     <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummay_MDDResult.cs" />
     <Compile Include="Model\Extend\GetAgentSummary_BAmountByCurrCodeResult.cs" />
     <Compile Include="Model\Extend\GetAgentTypeImportDtlResult.cs" />
+    <Compile Include="Model\Extend\GetAgent_ByKeyResult.cs" />
     <Compile Include="Model\Extend\GetDLAgentExpCreditResult.cs" />
     <Compile Include="Model\Extend\GetDocumentByRefRidResult.cs" />
     <Compile Include="Model\Extend\GetAgentContactMethodLstByAgentResult.cs" />

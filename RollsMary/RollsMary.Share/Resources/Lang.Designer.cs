@@ -75930,6 +75930,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款報表V2.
+        /// </summary>
+        public static string typeRREMITTANCERPTV2_Report {
+            get {
+                return ResourceManager.GetString("typeRREMITTANCERPTV2_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 太陽城匯款報表.
         /// </summary>
         public static string typeRREMITTANCETRANLISTREPORT_Report {
