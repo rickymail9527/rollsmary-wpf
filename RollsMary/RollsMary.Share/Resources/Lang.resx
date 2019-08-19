@@ -31955,11 +31955,11 @@
   <data name="txtIOUNotify" xml:space="preserve">
     <value>*此戶口出M需電話通知上線</value>
   </data>
-  <data name="global_txtMapUpdBy" xml:space="preserve">
-    <value>配對經手人</value>
+  <data name="global_txtRemittanceUpdBy" xml:space="preserve">
+    <value>匯款經手人</value>
   </data>
-  <data name="global_txtMapAuthBy" xml:space="preserve">
-    <value>配對授權人</value>
+  <data name="global_txtRemittanceAuthBy" xml:space="preserve">
+    <value>匯款授權人</value>
   </data>
   <data name="txtRemittanceAmt_CS" xml:space="preserve">
     <value>入數總額(萬)</value>
@@ -32188,5 +32188,17 @@
   </data>
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
+  </data>
+  <data name="txtIsPriority" xml:space="preserve">
+    <value>[優先處理]</value>
+  </data>
+  <data name="typeSUNERP_APPROVAL_Core" xml:space="preserve">
+    <value>批額審核</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_MAP_Core" xml:space="preserve">
+    <value>匯款配對</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_CUTSHIFT_Core" xml:space="preserve">
+    <value>匯款截更</value>
   </data>
 </root>

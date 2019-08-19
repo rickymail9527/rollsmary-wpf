@@ -9430,24 +9430,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 配對授權人.
-        /// </summary>
-        public static string global_txtMapAuthBy {
-            get {
-                return ResourceManager.GetString("global_txtMapAuthBy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 配對經手人.
-        /// </summary>
-        public static string global_txtMapUpdBy {
-            get {
-                return ResourceManager.GetString("global_txtMapUpdBy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 會員卡號碼.
         /// </summary>
         public static string global_txtMemberCardNo {
@@ -10074,6 +10056,24 @@ namespace RollsMary.Share.Resources {
         public static string global_txtRemarkForFunc {
             get {
                 return ResourceManager.GetString("global_txtRemarkForFunc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款授權人.
+        /// </summary>
+        public static string global_txtRemittanceAuthBy {
+            get {
+                return ResourceManager.GetString("global_txtRemittanceAuthBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款經手人.
+        /// </summary>
+        public static string global_txtRemittanceUpdBy {
+            get {
+                return ResourceManager.GetString("global_txtRemittanceUpdBy", resourceCulture);
             }
         }
         
@@ -37073,6 +37073,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIsPresentTitle {
             get {
                 return ResourceManager.GetString("txtIsPresentTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [優先處理].
+        /// </summary>
+        public static string txtIsPriority {
+            get {
+                return ResourceManager.GetString("txtIsPriority", resourceCulture);
             }
         }
         
@@ -77505,6 +77514,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額審核.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款管理V2.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_Core {
@@ -77514,11 +77532,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款截更.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_CUTSHIFT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_CUTSHIFT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款交易.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_EXCHNAGE_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHNAGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款配對.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_MAP_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_MAP_Core", resourceCulture);
             }
         }
         

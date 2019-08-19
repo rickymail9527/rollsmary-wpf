@@ -18,12 +18,14 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public DateTime UpdDtExchange { get; set; }
 
-        public long UpdByMap { get; set; }
-        public long AuthByMap { get; set; }
+        public string IsPriority { get; set; }
+        public int RecStatus { get; set; }
 
-        public string UpdByMapCName { get; set; }
-        public string AuthByMapCName { get; set; }
-   
+        public long UpdBy { get; set; }
+        public long AuthBy { get; set; }
+
+        public string UpdByCName { get; set; }
+        public string AuthByCName { get; set; }
 
         public long UpdByExchange { get; set; }
         public long AuthByExchange { get; set; }
@@ -39,6 +41,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public List<GetRemittanceTranExchangeModel> SubList { get; set; }
 
         public bool VisExchangeBtn { get { return RecStatusExchange == "A"; } }
+        public bool VisExchangeDtlBtn { get { return RecStatusExchange == "T"; } }
 
         private void RaisePropertyChanged(string propertyName) {
             PropertyChangedEventHandler propertyChanged = PropertyChanged;
