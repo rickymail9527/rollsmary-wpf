@@ -237,44 +237,50 @@ namespace RollsMary.Data.Infos.Report {
                 }
                 #endregion
 
-                #region 營運&海外
-                string[] pTypes = new string[] { "Y", "F" };
-                foreach (var _pType in pTypes) {
-                    List<GetRptSpecialMarkerLstResult> _lst = _info.GetSpecialMarkerList(pAgentCodeIn, pSelectedCompany, pCages, pRefNo, pShowSubLevel, pLineGrp, pShowOverDueOnly,
-                                                                     pSettleDate, pShowLineGrp, pIncludeOthLineGrp, _pType, pLangCode, pShowByCurrCode, pIncludeNonSettle).Where(x => x.wOutstanding != 0).ToList();
-                    if (!__isMacauTime && _lst.Count() > 0) {
-                        foreach (GetRptSpecialMarkerLstResult _rec in _lst) {
-                            if (_rec.wLoanDateTime != null) {
-                                _rec.wLoanDateTime = ((DateTime)_rec.wLoanDateTime).AddHours(-8).AddHours(__timeZoneDiff);
-                                ((DateTime)_rec.wLoanDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wLoanDateTime)) ? 1 : 0);
-                            }
-                            if (_rec.wCheckOutDateTime != null) {
-                                _rec.wCheckOutDateTime = ((DateTime)_rec.wCheckOutDateTime).AddHours(-8).AddHours(__timeZoneDiff);
-                                ((DateTime)_rec.wCheckOutDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCheckOutDateTime)) ? 1 : 0);
+                //2019-08-19 IsTelB時隱藏營運和海外
+                if (!base.__IsTelB) {
+                    #region 營運&海外
+                    string[] pTypes = new string[] { "Y", "F" };
+                    foreach (var _pType in pTypes) {
+                        List<GetRptSpecialMarkerLstResult> _lst = _info.GetSpecialMarkerList(pAgentCodeIn, pSelectedCompany, pCages, pRefNo, pShowSubLevel, pLineGrp, pShowOverDueOnly,
+                                                                         pSettleDate, pShowLineGrp, pIncludeOthLineGrp, _pType, pLangCode, pShowByCurrCode, pIncludeNonSettle).Where(x => x.wOutstanding != 0).ToList();
+                        if (!__isMacauTime && _lst.Count() > 0) {
+                            foreach (GetRptSpecialMarkerLstResult _rec in _lst) {
+                                if (_rec.wLoanDateTime != null) {
+                                    _rec.wLoanDateTime = ((DateTime)_rec.wLoanDateTime).AddHours(-8).AddHours(__timeZoneDiff);
+                                    ((DateTime)_rec.wLoanDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wLoanDateTime)) ? 1 : 0);
+                                }
+                                if (_rec.wCheckOutDateTime != null) {
+                                    _rec.wCheckOutDateTime = ((DateTime)_rec.wCheckOutDateTime).AddHours(-8).AddHours(__timeZoneDiff);
+                                    ((DateTime)_rec.wCheckOutDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCheckOutDateTime)) ? 1 : 0);
+                                }
                             }
                         }
-                    }
 
-                    List<string> currCodes = (from p in _lst
-                                              select p.wCurrCode).Distinct().ToList();
+                        List<string> currCodes = (from p in _lst
+                                                  select p.wCurrCode).Distinct().ToList();
 
 
-                    //__excel = ExcelFile.Load(_templatePath);
+                        //__excel = ExcelFile.Load(_templatePath);
 
-                    _tempWS = __excel.Worksheets[0];
-                    if (pShowByCurrCode == "Y") {
-                        for (int i = 0; i < currCodes.Count; i++) {
-                            ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_tempWS.Name + "-" + currCodes[i], _tempWS);
-                            SetWorkSheet(_ws, _lst.Where(x => x.wCurrCode.Equals(currCodes[i])).ToList(), currCodes[i], pLocationName, pShowOverDueOnly, _pType);
+                        _tempWS = __excel.Worksheets[0];
+                        if (pShowByCurrCode == "Y") {
+                            for (int i = 0; i < currCodes.Count; i++) {
+                                ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_tempWS.Name + "-" + currCodes[i], _tempWS);
+                                SetWorkSheet(_ws, _lst.Where(x => x.wCurrCode.Equals(currCodes[i])).ToList(), currCodes[i], pLocationName, pShowOverDueOnly, _pType);
+                            }
+                        } else {
+                            ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_tempWS.Name + "-HKD", _tempWS);
+                            SetWorkSheet(_ws, _lst, "HKD", pLocationName, pShowOverDueOnly, _pType);
                         }
-                    } else {
-                        ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_tempWS.Name + "-HKD", _tempWS);
-                        SetWorkSheet(_ws, _lst, "HKD", pLocationName, pShowOverDueOnly, _pType);
+                        __excel.Worksheets[0].Delete();
                     }
+
+                    #endregion
+                } else {
+                    __excel.Worksheets[0].Delete();
                     __excel.Worksheets[0].Delete();
                 }
-
-                #endregion
 
                 return ExportExcelStream(__excel);
             } catch (Exception ex) {
