@@ -1800,6 +1800,5 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-
     }
 }

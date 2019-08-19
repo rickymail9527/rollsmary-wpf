@@ -1460,6 +1460,5 @@ namespace RollsMary.Marketing.Service {
             }
             return _rp;
         }
-
     }
 }

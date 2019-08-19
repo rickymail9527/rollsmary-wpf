@@ -17,7 +17,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgent_MDMonthlyReportRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(object[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Collections.ArrayList))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(byte[][]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.BaseListRt))]
@@ -421,7 +421,7 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private object[] pXMLOperateField;
+        private System.Collections.ArrayList pXMLOperateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
@@ -437,7 +437,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public object[] pXMLOperate {
+        public System.Collections.ArrayList pXMLOperate {
             get {
                 return this.pXMLOperateField;
             }
@@ -21235,6 +21235,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<System.DateTime> wFollowDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFundSourceRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -21589,6 +21592,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wFollowDtField.Equals(value) != true)) {
                     this.wFollowDtField = value;
                     this.RaisePropertyChanged("wFollowDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFundSourceRemark {
+            get {
+                return this.wFundSourceRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFundSourceRemarkField, value) != true)) {
+                    this.wFundSourceRemarkField = value;
+                    this.RaisePropertyChanged("wFundSourceRemark");
                 }
             }
         }
@@ -22518,6 +22534,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string wAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCategoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -22640,6 +22659,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wAgentCodeField, value) != true)) {
                     this.wAgentCodeField = value;
                     this.RaisePropertyChanged("wAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCapitalAmt {
+            get {
+                return this.wCapitalAmtField;
+            }
+            set {
+                if ((this.wCapitalAmtField.Equals(value) != true)) {
+                    this.wCapitalAmtField = value;
+                    this.RaisePropertyChanged("wCapitalAmt");
                 }
             }
         }
@@ -30203,7 +30235,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTeamTarget_MDMonthlyReportRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(object[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Collections.ArrayList))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(byte[][]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.BaseListRt))]
@@ -30607,7 +30639,7 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private object[] pXMLOperateField;
+        private System.Collections.ArrayList pXMLOperateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
@@ -30623,7 +30655,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public object[] pXMLOperate {
+        public System.Collections.ArrayList pXMLOperate {
             get {
                 return this.pXMLOperateField;
             }
@@ -30662,7 +30694,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTeamRolling_MDMonthlyReportRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(object[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Collections.ArrayList))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(byte[][]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.BaseListRt))]
@@ -31066,7 +31098,7 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private object[] pXMLOperateField;
+        private System.Collections.ArrayList pXMLOperateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
@@ -31082,7 +31114,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public object[] pXMLOperate {
+        public System.Collections.ArrayList pXMLOperate {
             get {
                 return this.pXMLOperateField;
             }
@@ -32598,7 +32630,7 @@ namespace RollsMary.Marketing.MarketingService {
         private string pRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Xml.Linq.XElement pRtnTableXMLField;
+        private System.Xml.XmlElement pRtnTableXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pTeamRIDField;
@@ -32659,7 +32691,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Xml.Linq.XElement pRtnTableXML {
+        public System.Xml.XmlElement pRtnTableXML {
             get {
                 return this.pRtnTableXMLField;
             }
