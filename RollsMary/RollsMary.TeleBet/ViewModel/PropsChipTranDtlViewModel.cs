@@ -82,7 +82,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 if ((LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34) && Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
                     //2019-08-20 15:12:55  UE系統2019-08-22 晨麗1(33)  加好運來(好E投), 要處理出柴, 櫃數表  (NEB:好運來碼)
                     if (LoginInfo.wCompNo == 33) {
-                        return   _RollComboLst.Where(w => w.wPlayType == wPlayType && (w.wChipCode == "EC"|| w.wChipCode == "NEB")).ToList();
+                        return   _RollComboLst.Where(w => w.wPlayType == wPlayType && w.wShowType != "" && (w.wChipCode == "EC"|| w.wChipCode == "NEB")).ToList();
                     }
                     return _RollComboLst.Where(w => w.wPlayType == wPlayType && w.wChipCode == "EC").ToList();
                 } else if (LoginInfo.wCompNo == 30) {
