@@ -61,7 +61,8 @@ namespace RollsMary.TeleBet.ViewModel {
             set { Set(() => IsEnableSCMv3, ref __IsEnableSCMv3, value); }
         }
         //好E投場館 也是只有 卡卡灣, 晨2, 柬埔寨西港,OKADA,2019-05-03 好E投加多一個場館:柬埔寨西港(CompNo = 54)
-        private const string __showEBListCompList = "30,34,43,54";
+        //2019-08-20 15:12:55  UE系統2019-08-22 晨麗1(33)  加好運來(好E投), 要處理出柴, 櫃數表  (EB:好運來碼)
+        private const string __showEBListCompList = "30,33,34,43,54";
 
         private List<Option> __CompEPlayTypeLst = (__showEBListCompList.Contains(LoginInfo.wCompNo.ToString())) ? EPlayTypeLst.Options : EPlayTypeLst.Options_TB;
         public List<Option> CompEPlayTypeLst {
@@ -79,6 +80,10 @@ namespace RollsMary.TeleBet.ViewModel {
 
                 //2019-02-23 ,OP#25666 晨麗1 和 晨麗2 只顯示 E城碼
                 if ((LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34) && Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                    //2019-08-20 15:12:55  UE系統2019-08-22 晨麗1(33)  加好運來(好E投), 要處理出柴, 櫃數表  (NEB:好運來碼)
+                    if (LoginInfo.wCompNo == 33) {
+                        return   _RollComboLst.Where(w => w.wPlayType == wPlayType && (w.wChipCode == "EC"|| w.wChipCode == "NEB")).ToList();
+                    }
                     return _RollComboLst.Where(w => w.wPlayType == wPlayType && w.wChipCode == "EC").ToList();
                 } else if (LoginInfo.wCompNo == 30) {
                     //排除重複 wChipCode
@@ -197,10 +202,18 @@ namespace RollsMary.TeleBet.ViewModel {
                     } else {
                         _selectChipCode = "TB";
                     }
+                    //好運來(好E投)s
+                    //2019-08-20 15:12:55  UE系統2019-08-22 晨麗1(33)  加好運來(好E投), 要處理出柴, 櫃數表  (NEB:好運來碼)
+                    if (LoginInfo.wCompNo == 33) {
+                        _selectChipCode = "EC";
+                    }
                 }
-                if (LoginInfo.wCompNo == 33 || LoginInfo.wCompNo == 34 || LoginInfo.wCompNo == 54) {
+
+                if (LoginInfo.wCompNo == 34 || LoginInfo.wCompNo == 54) {
                     _selectChipCode = "EC";
                 }
+
+
 
                 //2019-04-24  看LIVE 的DATA... 除了卡卡灣是CNY 其他都是HKD
                 //所以作出修改, 所有場都是HKD, 除了卡卡灣是CNY 

@@ -47,6 +47,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "B", ""));
 
+     
+
 
             //2018-08-13 OP#20985 好E投櫃數表
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34,43"));
@@ -68,7 +70,8 @@ namespace RollsMary.Share.Global.OptionLst {
                 __lst_org.Add(new Tuple<string, string, string, string>("philip02", "NEB", "EAB", "30,43"));
                 __lst_org.Add(new Tuple<string, string, string, string>("camb01", "EC", "EAB", "54"));
 
-
+                //2019-08-20 15:12:55  UE系統2019-08-22 晨麗1(33)  加好運來(好E投), 要處理出柴, 櫃數表  (NEB:好運來碼)
+                __lst_org.Add(new Tuple<string, string, string, string>("philip02", "NEB", "EAB", "33"));
             }
         }
 
