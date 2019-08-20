@@ -501,6 +501,7 @@
     <Compile Include="Extend\Marker\GetIVRActionVerifyRequestDtlByRidResult.cs" />
     <Compile Include="Extend\Marker\GetTelebetWalletTranByRowIDResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentFollowByIsCommResult.cs" />
+    <Compile Include="Extend\Marketing\GetDocumentByCategoryType_MarketingResult.cs" />
     <Compile Include="Extend\Marketing\GetKPIRoleCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPIReturnMCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPICommSetResult.cs" />
@@ -1959,6 +1960,7 @@
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
     <Compile Include="RequestModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marker\GetBPlayTranDtl_MarkerRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />

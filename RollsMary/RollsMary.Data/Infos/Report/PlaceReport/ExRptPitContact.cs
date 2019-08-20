@@ -33,14 +33,15 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
-            if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptPitContact.xlsx"; //  Server.MapPath("~/ExcelTemplate/AtRptCustWinLossTemp2.xlsx");
             ReportInfo _info = new ReportInfo();
             try {
                 //wcf start
                 var rpt = new ReportInfo();
-                List<GetPitContactReportResult> _allLst = rpt.GetPitContactReport(pCompNo, pCageCodeIn, pFDate, pTDate, pAgentCodeIn);
+
+                List<GetRptPitContactResult> _allLst = rpt.GetRptPitContact(pCompNo, pCageCodeIn, pFDate, pTDate);
                 if (!__isMacauTime) {
                     pFDate = ((DateTime)pFDate).AddHours(-8).AddHours(__timeZoneDiff);
                     ((DateTime)pFDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pFDate)) ? 1 : 0);
@@ -63,7 +64,6 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["B2"].Value = pLocationName;
                 //_tempWS.Cells["F2"].Value = __wcf.GetCurrCode(pLocation);
                 _ws.Cells["E2"].Value = pCompaniesStr;
-                _ws.Cells["B3"].Value = (pAgentCode != "") ? pAgentCode : Lang.global_txtAll;
                 _ws.Cells["K2"].Value = (pFDate == null && pTDate == null) ? Lang.global_txtAll : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE) + " " + Lang.global_txtTo + " " + (pTDate == null ? string.Empty : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
                 _ws.Cells["T2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                 _ws.Cells["T3"].Value = __compMainName;
@@ -80,15 +80,17 @@ namespace RollsMary.Data.Infos.Report {
 
                     foreach (var item in _allLst) {
                         // Settle
-                        _ws.Cells["A" + _startRowNum].Value = item.PitContactRID;
-                        _ws.Cells["B" + _startRowNum].Value = item.PitTranRID;
-                        _ws.Cells["C" + _startRowNum].Value = item.Step;
+                        _ws.Cells["A" + _startRowNum].Value = item.PitDate;
+                        _ws.Cells["B" + _startRowNum].Value = item.CheckInDT;
+                        _ws.Cells["C" + _startRowNum].Value = item.CheckOutDT;
                         _ws.Cells["D" + _startRowNum].Value = item.CrtTimestamp;
-                        _ws.Cells["E" + _startRowNum].Value = item.ContactCode;
-                        _ws.Cells["F" + _startRowNum].Value = item.ContactDetail;
-                        _ws.Cells["G" + _startRowNum].Value = item.CreateBy;
-                        _ws.Cells["H" + _startRowNum].Value = item.UpdBy;
-                        _ws.Cells["I" + _startRowNum].Value = item.UpdDT;
+                        _ws.Cells["E" + _startRowNum].Value = item.AgentCodeDisplay;
+                        _ws.Cells["F" + _startRowNum].Value = item.CustName;
+                        _ws.Cells["G" + _startRowNum].Value = item.LabelName;
+                        _ws.Cells["H" + _startRowNum].Value = item.CapitalDisplay;
+                        _ws.Cells["I" + _startRowNum].Value = item.ContactCodeDisplay;
+                        _ws.Cells["J" + _startRowNum].Value = item.ContactDetail;
+                        _ws.Cells["K" + _startRowNum].Value = item.UpdByCName;
 
                         _startRowNum++;
 

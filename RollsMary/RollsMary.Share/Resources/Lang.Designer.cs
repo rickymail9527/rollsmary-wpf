@@ -1141,6 +1141,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 更新公司IOU額外權限.
+        /// </summary>
+        public static string action_UPDATE_CI_COMM_Core {
+            get {
+                return ResourceManager.GetString("action_UPDATE_CI_COMM_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 更新.
         /// </summary>
         public static string action_UPDATE_type {
@@ -9430,24 +9439,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 配對授權人.
-        /// </summary>
-        public static string global_txtMapAuthBy {
-            get {
-                return ResourceManager.GetString("global_txtMapAuthBy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 配對經手人.
-        /// </summary>
-        public static string global_txtMapUpdBy {
-            get {
-                return ResourceManager.GetString("global_txtMapUpdBy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 會員卡號碼.
         /// </summary>
         public static string global_txtMemberCardNo {
@@ -10074,6 +10065,24 @@ namespace RollsMary.Share.Resources {
         public static string global_txtRemarkForFunc {
             get {
                 return ResourceManager.GetString("global_txtRemarkForFunc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款授權人.
+        /// </summary>
+        public static string global_txtRemittanceAuthBy {
+            get {
+                return ResourceManager.GetString("global_txtRemittanceAuthBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款經手人.
+        /// </summary>
+        public static string global_txtRemittanceUpdBy {
+            get {
+                return ResourceManager.GetString("global_txtRemittanceUpdBy", resourceCulture);
             }
         }
         
@@ -21189,6 +21198,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAverageCapitalHKD {
             get {
                 return ResourceManager.GetString("txtAverageCapitalHKD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 平均開營運金額.
+        /// </summary>
+        public static string txtAverageOperateAmount {
+            get {
+                return ResourceManager.GetString("txtAverageOperateAmount", resourceCulture);
             }
         }
         
@@ -33521,6 +33539,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資金流來源.
+        /// </summary>
+        public static string txtFundFlowSource {
+            get {
+                return ResourceManager.GetString("txtFundFlowSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 資金存入.
         /// </summary>
         public static string txtFundIn {
@@ -34602,6 +34629,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 最高開營運金額.
+        /// </summary>
+        public static string txtHighestOperateAmount {
+            get {
+                return ResourceManager.GetString("txtHighestOperateAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 歷史.
         /// </summary>
         public static string txtHistory {
@@ -34697,6 +34733,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHKDToCNY {
             get {
                 return ResourceManager.GetString("txtHKDToCNY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 港幣|單位(萬).
+        /// </summary>
+        public static string txtHKDUnit10K {
+            get {
+                return ResourceManager.GetString("txtHKDUnit10K", resourceCulture);
             }
         }
         
@@ -37077,6 +37122,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to [優先處理].
+        /// </summary>
+        public static string txtIsPriority {
+            get {
+                return ResourceManager.GetString("txtIsPriority", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Promissory Note.
         /// </summary>
         public static string txtIsPromissoryNote {
@@ -39323,6 +39377,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMDAGENTCOMPINFO {
             get {
                 return ResourceManager.GetString("txtMDAGENTCOMPINFO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 背景資料.
+        /// </summary>
+        public static string txtMDAgentDocument {
+            get {
+                return ResourceManager.GetString("txtMDAgentDocument", resourceCulture);
             }
         }
         
@@ -42230,6 +42293,24 @@ namespace RollsMary.Share.Resources {
         public static string txtMonthRate {
             get {
                 return ResourceManager.GetString("txtMonthRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 月轉碼(萬).
+        /// </summary>
+        public static string txtMonthRollingM {
+            get {
+                return ResourceManager.GetString("txtMonthRollingM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 月轉碼.
+        /// </summary>
+        public static string txtMonthRollingS {
+            get {
+                return ResourceManager.GetString("txtMonthRollingS", resourceCulture);
             }
         }
         
@@ -45278,6 +45359,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 其他組.
+        /// </summary>
+        public static string txtOtherGroup {
+            get {
+                return ResourceManager.GetString("txtOtherGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請註明 :.
         /// </summary>
         public static string txtOtherInflowDesc {
@@ -45837,6 +45927,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 第五部分: 資金流來源.
+        /// </summary>
+        public static string txtPart5_FundFlowSource {
+            get {
+                return ResourceManager.GetString("txtPart5_FundFlowSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 第六部分: 申請貸款所需文件.
         /// </summary>
         public static string txtPart6_CreditDoc {
@@ -45896,6 +45995,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPart6_CreditDoc_Rule3 {
             get {
                 return ResourceManager.GetString("txtPart6_CreditDoc_Rule3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 第六部分: 文件.
+        /// </summary>
+        public static string txtPart6_Doc {
+            get {
+                return ResourceManager.GetString("txtPart6_Doc", resourceCulture);
             }
         }
         
@@ -57031,6 +57139,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSolve {
             get {
                 return ResourceManager.GetString("txtSolve", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股本及借貸額.
+        /// </summary>
+        public static string txtSOMarkerAmount {
+            get {
+                return ResourceManager.GetString("txtSOMarkerAmount", resourceCulture);
             }
         }
         
@@ -71808,6 +71925,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶數據分析Top Bar.
+        /// </summary>
+        public static string typeMARKETING_ACCOUNTDATAANALYSIS_Core {
+            get {
+                return ResourceManager.GetString("typeMARKETING_ACCOUNTDATAANALYSIS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD.
         /// </summary>
         public static string typeMARKETING_Core {
@@ -77505,6 +77631,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額審核.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款管理V2.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_Core {
@@ -77514,11 +77649,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款截更.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_CUTSHIFT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_CUTSHIFT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款交易.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_EXCHNAGE_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHNAGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款配對.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_MAP_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_MAP_Core", resourceCulture);
             }
         }
         

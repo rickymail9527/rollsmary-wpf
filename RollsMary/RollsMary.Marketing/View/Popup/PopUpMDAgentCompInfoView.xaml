@@ -294,6 +294,11 @@
                                     Margin="0"
                                     Style="{StaticResource TitleLabel_Style}"
                                     Text="{x:Static lang:Lang.txtJobType}" />
+                                <TextBlock
+                                    Margin="0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="*" />
                             </StackPanel>
                         </Border>
                     </Border>
