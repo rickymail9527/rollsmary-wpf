@@ -3234,7 +3234,7 @@ namespace CRM.Data.Infos.Booking {
         // Get每日房間配置計算總值
         public List<GetDeptReqRoomHotelDailyLstResult> GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomHotelDailyLst(
-                pRt.pHotemRoomRid,
+                pRt.pRoomRid,
                 pRt.pStartDate,
                 pRt.pEndDate
             ), pRt, ref pMsg);
@@ -3326,6 +3326,25 @@ namespace CRM.Data.Infos.Booking {
 
         public List<GetBookingHotelOfSunTripResult> GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetBookingHotelOfSunTrip(), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<SetDeptRequsetRoomTestModeResult> SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptRequsetRoomTestMode(
+                null,
+                pRt.pUpdBy,
+                pRt.bMainCompNo,
+                0,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
 
             return _lst;
         }

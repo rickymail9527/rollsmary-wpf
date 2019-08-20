@@ -223,10 +223,15 @@
                                 <DataGridTemplateColumn>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
+                                            <!--<Button
+                                                Command="{Binding Path=DataContext.EditMDAgentCommand, Source={StaticResource ProxyElement}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_AppointDinner}" />-->
                                             <Button
                                                 Command="{Binding Path=DataContext.EditMDAgentCommand, Source={StaticResource ProxyElement}}"
                                                 CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_AppointDinner}" />
+                                                Style="{StaticResource ButtonStyle_ListView_AppointDinner}">
+                                            </Button>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
@@ -601,7 +606,7 @@
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTemplateColumn Header="{x:Static lang:Lang.wIsMDCount}">
+                                <!--<DataGridTemplateColumn Header="{x:Static lang:Lang.wIsMDCount}">
                                     <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -672,7 +677,7 @@
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
-                                </DataGridTextColumn>
+                                </DataGridTextColumn>-->
 
 
 

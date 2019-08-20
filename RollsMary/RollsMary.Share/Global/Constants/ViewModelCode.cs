@@ -549,6 +549,7 @@
 
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
+        public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
@@ -1312,6 +1313,7 @@
 
         //--V4---------------------------------------------------------------------------------------------
         public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
+        public const string SUNERP_APPROVAL = "SUNERP_APPROVAL";
         public const string SUNERP_REMITTANCE_EXCHNAGE = "SUNERP_REMITTANCE_EXCHNAGE";
 
 

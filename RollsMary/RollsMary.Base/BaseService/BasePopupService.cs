@@ -570,7 +570,22 @@ namespace RollsMary.Base.ViewModel {
             }
         }
 
-
+        public void CreatePopup_MDAgentInfo(string pAgentCodeIn) {
+            Messenger.Default.Send(new Model.FunctionMessage {
+                pLibraryName = "RollsMary.Marketing.dll",
+                pNamespace = "RollsMary.Marketing.View.MDAgentInfoDtlView",
+                pRtnToken = "",
+                pAuthorized = null,
+                pParentTypeKey = TypeKey,
+                pCallMethod = CallMethod.Popup,
+                IsPopupButton = true,
+                pActionType = ActionType.INSERT,
+                IsPopupAutoLocation = false,
+                pScrollBarVisibility = ScrollBarVisibility.Disabled,
+                IsPopupFullScreen = true,
+                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn }
+            });
+        }
 
         #endregion Special Popup
 

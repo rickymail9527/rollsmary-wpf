@@ -171,6 +171,9 @@
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetXmppLogResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\PhotoEnlargeWindow.xaml">

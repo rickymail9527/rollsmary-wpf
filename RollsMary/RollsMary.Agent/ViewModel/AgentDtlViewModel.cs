@@ -3317,8 +3317,8 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void AgentExtResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse" };
-            //List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wRollSMSUnderAgent", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse" };
+            List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wRollSMSUnderAgent", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse",
+                "wLabelCashSecretPlay", "wLabelCreditSecretPlay", "wLabelIsFreeMargin", "wIsExtGrp", "wSunAppTransferLimit"};
 
             if (_AuthList.Contains(e.PropertyName))
                 __IsAuthNeeded = true;

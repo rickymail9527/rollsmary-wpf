@@ -180,6 +180,7 @@ namespace RollsMary.Enquiry.ViewModel {
                         pCheckBox_Text = Lang.txtLineGrpType
 
                     });
+
                     //2019-04-10 轉碼查詢 加上一個CHECKBOX 叫 "不包括柴戶口轉碼" Y : 不包括柴戶口,  N:包括柴戶口
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.CheckBox11,
@@ -187,6 +188,15 @@ namespace RollsMary.Enquiry.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel,
                         pSeq = 11,
                         pCheckBox_Text = Lang.txt_ExcludePropsChipAcct
+                    });
+
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.CheckBox16,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pSeq = 12,
+                        pCheckBox_Text = Lang.txtGLAcc
+
                     });
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                     __spvm.UcAgentCodeVM.VisCompRelate = Visibility.Visible;
@@ -338,8 +348,8 @@ namespace RollsMary.Enquiry.ViewModel {
                 pIncludeRollingInstant = __spvm.wCheckBox2,
                 pSettleCurrCode = __spvm.UcList3VM.SelectedItem.Key,
                 pIncludeLineGrpType = __spvm.wCheckBox6,
-                pExcludePropsChipAcct = __spvm.wCheckBox11
-
+                pExcludePropsChipAcct = __spvm.wCheckBox11,
+                pIncludeDownAgent = __spvm.wCheckBox16
             };
             TotRollingTxt = Lang.global_txtTotalAmount + " : " + Lang.wRolling_10K;
             TotRollingSettleTxt = Lang.txtSettleCurrCode + " : ";
@@ -417,7 +427,7 @@ namespace RollsMary.Enquiry.ViewModel {
             IsBusy = true;
             try {
                 GetRollEnq_GrpRp _u = await _repository.GetRollEnq_Grp(_rt);
-                if (_u.msg == "OK") {
+                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         RollEnqGrpData = new ObservableCollection<GetRollEnq_GrpResult>(_u.wLst.Where(q => q.wRecType == "H"));
                         DisplayHdrData = new ObservableCollection<object>(RollEnqGrpData);

@@ -1128,6 +1128,30 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
+        public async Task<GetDocumentByCategoryType_MarketingRp> GetDocumentByCategoryType_MarketingAsync(GetDocumentByCategoryType_MarketingRt pGetDocumentByCategoryTypeRt) {
+            GetDocumentByCategoryType_MarketingRp _rtn = new GetDocumentByCategoryType_MarketingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetDocumentByCategoryType_MarketingAsync(pGetDocumentByCategoryTypeRt);
+                    //if (_rtn.wLst != null) {
+                    //    byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                    //    int i = 0;
+                    //    foreach (GetDocumentByCategoryType_MarketingResult wResult in _rtn.wLst) {
+                    //        Binary bin = wResult.wFileData;
+                    //        _wByteFileLst[i] = bin.ToArray();
+                    //        wResult.wFileDataByte = bin.ToArray();
+                    //        i++;
+                    //    }
+                    //    _rtn.wByteFileLst = _wByteFileLst;
+                    //}
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         public async Task<SetDocument_MarketingRp> SetDocumentAsync(SetDocument_MarketingRt pSetDocumentRt) {
             SetDocument_MarketingRp _rtn = new SetDocument_MarketingRp();
             using (var _client = CreateClient()) {
@@ -1460,6 +1484,5 @@ namespace RollsMary.Marketing.Service {
             }
             return _rp;
         }
-
     }
 }
