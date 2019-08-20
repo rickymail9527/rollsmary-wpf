@@ -240,7 +240,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMBarAgentMeetUpViewModel.IsShowTab = false;
             UcCRMRightBarAgentPerformanceViewModel.IsShowTab = false;
             UcCRMBarAgentCreditCommisionViewModel.IsShowTab = false;
-            UcCRMBarAgentScheduleV2ViewModel.IsShowTab = pAuthorized == null ? false : true;
+            UcCRMBarAgentScheduleV2ViewModel.IsShowTab = false;
 
             UcCRMBarAgentLastActivityViewModel.UpdateAuthorized(pAuthorized);
             UcCRMBarAgentCheckinActivitiesViewModel.UpdateAuthorized(pAuthorized);

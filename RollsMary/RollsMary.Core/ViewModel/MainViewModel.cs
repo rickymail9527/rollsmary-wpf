@@ -155,6 +155,7 @@ namespace RollsMary.Core.ViewModel {
             ShowSCMv3Telebet = false;
             ShowBtnTelbV2 = false;
             ShowPokerTranCentre = false;
+            ShowHoldChipTran = false;
             wUserId = LoginInfo.wUserId;
 
             if (SysInfo.IsTouchDevice) {
@@ -184,6 +185,7 @@ namespace RollsMary.Core.ViewModel {
                     ShowBtnTelbV2 = false;
                 }
                 ShowPokerTranCentre = IsPokerComp();
+                ShowHoldChipTran = IsHoldChipTranComp();
 
                 //檢查Monitor裡面的照片,如果名字不存在就刪除
                 if (LoginInfo.wIsCounter) {
@@ -202,6 +204,7 @@ namespace RollsMary.Core.ViewModel {
                 GetDeviceList();
                 GetPokerTranCentreCount();
                 GetCRMReqBookingQty();
+                GetHoldChipTranCount();
 
                 //Attach Global Property
                 Variable.StaticPropertyChanged += Variable_GlobalPropertyChanged;
@@ -373,6 +376,10 @@ namespace RollsMary.Core.ViewModel {
                 return true;
 
             return false;
+        }
+
+        private bool IsHoldChipTranComp() {
+            return false; //先不顯示
         }
 
         private void OnMessageReceived(object sender, XDMessageEventArgs e) {
@@ -1173,8 +1180,7 @@ namespace RollsMary.Core.ViewModel {
 
         private int __exchangeCnt = 0;
 
-        public int ExchangeCnt
-        {
+        public int ExchangeCnt {
             get { return __exchangeCnt; }
             set { Set(() => ExchangeCnt, ref __exchangeCnt, value); }
         }
@@ -1184,6 +1190,13 @@ namespace RollsMary.Core.ViewModel {
         public int PokerTranCentreCnt {
             get { return __PokerTranCentreCnt; }
             set { Set(() => PokerTranCentreCnt, ref __PokerTranCentreCnt, value); }
+        }
+
+        private int __HoldChipTranCnt = 0;
+
+        public int HoldChipTranCnt {
+            get { return __HoldChipTranCnt; }
+            set { Set(() => HoldChipTranCnt, ref __HoldChipTranCnt, value); }
         }
 
         private int __PokerAgentRollLstCnt = 0;
@@ -1251,16 +1264,14 @@ namespace RollsMary.Core.ViewModel {
 
         private SolidColorBrush __exchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
 
-        public SolidColorBrush ExchangeBtnForegroundColor
-        {
+        public SolidColorBrush ExchangeBtnForegroundColor {
             get { return __exchangeBtnForegroundColor; }
             set { Set(() => ExchangeBtnForegroundColor, ref __exchangeBtnForegroundColor, value); }
         }
 
         private SolidColorBrush __exchangeBtnBackgroundColor = new SolidColorBrush(Colors.Black);
 
-        public SolidColorBrush ExchangeBtnBackgroundColor
-        {
+        public SolidColorBrush ExchangeBtnBackgroundColor {
             get { return __exchangeBtnBackgroundColor; }
             set { Set(() => ExchangeBtnBackgroundColor, ref __exchangeBtnBackgroundColor, value); }
         }
@@ -1277,6 +1288,20 @@ namespace RollsMary.Core.ViewModel {
         public SolidColorBrush PokerTranCentreBtnBackgroundColor {
             get { return __PokerTranCentreBtnBackgroundColor; }
             set { Set(() => PokerTranCentreBtnBackgroundColor, ref __PokerTranCentreBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __HoldChipTranBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush HoldChipTranBtnForegroundColor {
+            get { return __HoldChipTranBtnForegroundColor; }
+            set { Set(() => HoldChipTranBtnForegroundColor, ref __HoldChipTranBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __HoldChipTranBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush HoldChipTranBtnBackgroundColor {
+            get { return __HoldChipTranBtnBackgroundColor; }
+            set { Set(() => HoldChipTranBtnBackgroundColor, ref __HoldChipTranBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __PokerAgentRollLstBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -1569,6 +1594,7 @@ namespace RollsMary.Core.ViewModel {
                     ShowSCMv3Telebet = (Visibility)pRtn.bData == Visibility.Visible ? true : false;
                     ShowBtnTelbV2 = (Visibility)pRtn.bData == Visibility.Visible ? true : false;
                     ShowPokerTranCentre = IsPokerComp();
+                    ShowHoldChipTran = IsHoldChipTranComp();
                 }
                 if (LoginInfo.wCompMainNo == LoginInfo.wCompNo && LoginInfo.wCageMainCodeIn == LoginInfo.wCageCodeIn)
                     CompNameStr = LoginInfo.wCageCName;
@@ -1599,6 +1625,7 @@ namespace RollsMary.Core.ViewModel {
                 GetDeptNotificationCount();
                 GetDeviceList();
                 GetPokerTranCentreCount();
+                GetHoldChipTranCount();
             }
         }
 
@@ -2345,8 +2372,9 @@ namespace RollsMary.Core.ViewModel {
                 GetDeptNotificationCount();
             } else if (pMessage.Type == SignalRCode.PokerTranCentre) {
                 GetPokerTranCentreCount();
+            } else if (pMessage.Type == SignalRCode.HoldChipTran) {
+                GetHoldChipTranCount();
             }
-
         }
 
         //private void OnUpdatePitCountMessage(UpdateTelebetV2CountMessage pMessage) {
@@ -3547,6 +3575,23 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private async void GetHoldChipTranCount() {
+            try {
+                GetHoldChipTranCountRt _rt = new GetHoldChipTranCountRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
+                GetHoldChipTranCountRp _u = await __repository.GetHoldChipTranCount(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wLst == null || _u.wRecordCount == 0) {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    } else {
+                        GetHoldChipTranCountResult _data = _u.wLst.FirstOrDefault();
+                        HoldChipTranCnt = _data.RecCount ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         private async void GetTelebetTranFundInRequestCount() {
             try {
                 GetTelebetTranFundInRequestCountRt _rt = new GetTelebetTranFundInRequestCountRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
@@ -4005,6 +4050,19 @@ namespace RollsMary.Core.ViewModel {
                 PokerTranCentreBtnForegroundColor = new SolidColorBrush(Colors.White);
             }
 
+            if (HoldChipTranCnt > 0) {
+                if (Colors.Red.Equals(HoldChipTranBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    HoldChipTranBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    HoldChipTranBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                HoldChipTranBtnBackgroundColor = new SolidColorBrush(color);
+                HoldChipTranBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+
             ReqBookingManagementBtnBackgroundColor = ReqBookingQty <= 0 ? "#545554" : (ReqBookingManagementBtnBackgroundColor == "#545554" ? "#FF0000" : "#545554");
         }
 
@@ -4285,6 +4343,17 @@ namespace RollsMary.Core.ViewModel {
                     _PokerTranCentreCommand = new RelayCommand(OnPokerTranCentreCommand);
                 }
                 return _PokerTranCentreCommand;
+            }
+        }
+
+        private ICommand _HoldChipTranCommand;
+
+        public ICommand HoldChipTranCommand {
+            get {
+                if (_HoldChipTranCommand == null) {
+                    _HoldChipTranCommand = new RelayCommand(OnHoldChipTranCommand);
+                }
+                return _HoldChipTranCommand;
             }
         }
 
@@ -4594,6 +4663,16 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private bool __showHoldChipTran = true;
+        public bool ShowHoldChipTran {
+            get {
+                return __showHoldChipTran;
+            }
+            set {
+                Set(() => ShowHoldChipTran, ref __showHoldChipTran, value);
+            }
+        }
+
         private bool __showPokerAgentRollLst = true;
         public bool ShowPokerAgentRollLst {
             get {
@@ -4656,6 +4735,10 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnPokerTranCentreCommand() {
             CreatePage("RollsMary.Poker.dll", "RollsMary.Poker.View.PokerApproveLstView", ViewModelCode.POKERAPPROVELST, new ModelBase() { });
+        }
+
+        private void OnHoldChipTranCommand() {
+            CreatePage("RollsMary.Store.dll", "RollsMary.Store.View.AgentProfileHoldChipTranLstView", ViewModelCode.AGENTPROFILEHOLDCHIPTRANLST, new ModelBase() { });
         }
 
         private void OnPokerAgentRollLstCommand() {

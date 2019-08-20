@@ -22,6 +22,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "CONTRACT", Title = Lang.txtContract });
             __lst.Add(new Option() { Key = "RECORD", Title = Lang.txtRecord });
             __lst.Add(new Option() { Key = "CC_DOC", Title = Lang.txtDocument });
+            __lst.Add(new Option() { Key = "MD_AGENT_DOC", Title = Lang.txtMDAgentDocument });
         }
 
         public static List<Option> Options { get { return __lst; } }

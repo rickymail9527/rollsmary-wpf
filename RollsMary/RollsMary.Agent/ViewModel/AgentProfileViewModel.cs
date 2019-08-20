@@ -21,6 +21,8 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.AGENTPROFILE;
+            ModuleTitle = Lang.typeAGENTPROFILE_Core;
+            TitleName = Lang.typeAGENTPROFILE_Core;
             //this.PropertyChanged += VMPropertyChanged;
             base.Set_ViewModel();
         }
@@ -32,7 +34,8 @@ namespace RollsMary.Agent.ViewModel {
                     ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
-                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "AgentProfile");
+                //OP#30672 個人化Phase2:  Agentprofilev2/mainpage
+                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "Agentprofilev2/mainpage");
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();
                 return new WindowsFormsHost() { Child = _winFormsBrowser };
@@ -41,6 +44,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private CefSharp.WinForms.ChromiumWebBrowser _winFormsBrowser;
         public override void Preload() {
+            Set_CommandEnable(CommandLst.SaveCommand, false);
             base.Preload();
         }
 
@@ -81,28 +85,28 @@ namespace RollsMary.Agent.ViewModel {
 
 
         public override void Run_SaveCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SAVE','{this.FunctionCd}','{base.UpdateUserRid}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SAVE','{this.FunctionCd}','{base.UpdateUserRid}','{base.UpdateAuthRid}')");
             base.Run_SaveCommand();
         }
         public override void Run_AddCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('INSERT','{this.FunctionCd}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('INSERT','{this.FunctionCd}','{base.UpdateUserRid}','{base.UpdateAuthRid}')");
             base.Run_AddCommand();
         }
 
         public override void Run_PreviewCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('PREVIEW','{this.FunctionCd}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('PREVIEW','{this.FunctionCd}','{base.UpdateUserRid}','{base.UpdateAuthRid}')");
             base.Run_PreviewCommand();
         }
 
         public override void Run_PrintCommand() {
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('PRINT','{this.FunctionCd}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('PRINT','{this.FunctionCd}','{base.UpdateUserRid}','{base.UpdateAuthRid}')");
             base.Run_PrintCommand();
         }
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}')");
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{base.UpdateUserRid}','{base.UpdateAuthRid}')");
 
         }
 

@@ -289,8 +289,8 @@
                                         VerticalAlignment="Center"
                                         Foreground="Red"
                                         Style="{StaticResource TextStyle_Data}"
-                                        Text="{x:Static lang:Lang.txtCallBeforeIOU}"
-                                        Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        Text="{x:Static lang:Lang.txtIOUNotify}"
+                                        Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                             </Border>
                         </Border>

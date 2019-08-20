@@ -29,6 +29,7 @@ namespace RollsMary.Others.ViewModel {
                 SimpleIoc.Default.Register<TargetRollingLstViewModel>();
                 SimpleIoc.Default.Register<TargetRollingDtlViewModel>();
                 SimpleIoc.Default.Register<RemittanceCefViewModel>();
+                SimpleIoc.Default.Register<ApprovalCefViewModel>();
                 SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
 
             } else {
@@ -51,6 +52,7 @@ namespace RollsMary.Others.ViewModel {
                 SimpleIoc.Default.Register<TargetRollingLstViewModel>();
                 SimpleIoc.Default.Register<TargetRollingDtlViewModel>();
                 SimpleIoc.Default.Register<RemittanceCefViewModel>();
+                SimpleIoc.Default.Register<ApprovalCefViewModel>();
                 SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
             }
 
@@ -177,6 +179,14 @@ namespace RollsMary.Others.ViewModel {
             return _vm;
         }
 
+        public static ApprovalCefViewModel ApprovalCef(string pKey) {
+            string _key = Func.Get_RealKey<ApprovalCefViewModel>(pKey);
+            ApprovalCefViewModel _vm = ServiceLocator.Current.GetInstance<ApprovalCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         public static RemittanceTranExchangeViewModel RemittanceTranExchange(string pKey) {
             string _key = Func.Get_RealKey<RemittanceTranExchangeViewModel>(pKey);
             RemittanceTranExchangeViewModel _vm = ServiceLocator.Current.GetInstance<RemittanceTranExchangeViewModel>(_key);
@@ -204,6 +214,7 @@ namespace RollsMary.Others.ViewModel {
             SimpleIoc.Default.Unregister<TargetRollingLstViewModel>();
             SimpleIoc.Default.Unregister<TargetRollingDtlViewModel>();
             SimpleIoc.Default.Unregister<RemittanceCefViewModel>();
+            SimpleIoc.Default.Unregister<ApprovalCefViewModel>();
             SimpleIoc.Default.Unregister<RemittanceTranExchangeViewModel>();
             
 

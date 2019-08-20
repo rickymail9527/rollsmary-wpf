@@ -958,40 +958,6 @@ namespace RollsMary.Wcf.Services {
         }
 
         #region "SUNERP"
-        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            GetAgentProfileOthers_ByAgentCodeInRp _rp = new GetAgentProfileOthers_ByAgentCodeInRp();
-            string _msg = string.Empty;
-            try {
-                StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetAgentProfileOthers_ByAgentCodeIn(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count();
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
-            }
-            return _rp;
-        }
-
-        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
-
-            string _msg = String.Empty;
-
-            try {
-                StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
 
         public SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt) {
             SendOpTeleBetMonitoringSMSRp _rp = new SendOpTeleBetMonitoringSMSRp();
@@ -1005,6 +971,36 @@ namespace RollsMary.Wcf.Services {
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rp = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetAgentProfileHoldChipTranListRp GetAgentProfileHoldChipTranList(GetAgentProfileHoldChipTranListRt pRt) {
+            GetAgentProfileHoldChipTranListRp _rp = new GetAgentProfileHoldChipTranListRp();
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentProfileHoldChipTranList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
             return _rp;
         }

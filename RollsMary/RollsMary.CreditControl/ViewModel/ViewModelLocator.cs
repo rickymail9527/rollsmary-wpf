@@ -35,6 +35,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CCAgentIOUOsViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUReturnViewModel>();
                 SimpleIoc.Default.Register<CCAgentStoreViewModel>();
+                SimpleIoc.Default.Register<AgentProfileCefCCViewModel>();
                 SimpleIoc.Default.Register<CreditControlContactViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
@@ -68,6 +69,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CCAgentIOUOsViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUReturnViewModel>();
                 SimpleIoc.Default.Register<CCAgentStoreViewModel>();
+                SimpleIoc.Default.Register<AgentProfileCefCCViewModel>();
                 SimpleIoc.Default.Register<CreditControlContactViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
@@ -130,6 +132,12 @@ namespace RollsMary.CreditControl.ViewModel {
         public static CCAgentStoreViewModel CCAgentStore(string pKey) {
             string _key = Func.Get_RealKey<CCAgentStoreViewModel>(pKey);
             CCAgentStoreViewModel _vm = ServiceLocator.Current.GetInstance<CCAgentStoreViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static AgentProfileCefCCViewModel AgentProfileCefCC(string pKey) {
+            string _key = Func.Get_RealKey<AgentProfileCefCCViewModel>(pKey);
+            AgentProfileCefCCViewModel _vm = ServiceLocator.Current.GetInstance<AgentProfileCefCCViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -308,6 +316,7 @@ namespace RollsMary.CreditControl.ViewModel {
             SimpleIoc.Default.Unregister<CCAgentIOUOsViewModel>();
             SimpleIoc.Default.Unregister<CCAgentIOUReturnViewModel>();
             SimpleIoc.Default.Unregister<CCAgentStoreViewModel>();
+            SimpleIoc.Default.Unregister<AgentProfileCefCCViewModel>();
             SimpleIoc.Default.Unregister<CreditControlContactViewModel>();
             SimpleIoc.Default.Unregister<CreditControlLstViewModel>();
             SimpleIoc.Default.Unregister<CreditControlLstV2ViewModel>();

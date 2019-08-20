@@ -1,22 +1,11 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetPersonRt : BaseListRt {
+    public class GetPersonRt : BaseRt {
         [DataMember]
-        public string pAgentCodeIn { get; set; }
-
-        [DataMember]
-        public string pAgentCode { get; set; }
-
-        [DataMember]
-        public string pCName { get; set; }
-
-        [DataMember]
-        public string pRole { get; set; }
-
-        [DataMember]
-        public char? pStatus { get; set; }
+        public string pLangCd { get; set; }
     }
 
 }

@@ -90,8 +90,15 @@
                         Margin="110,10,0,0"
                         Foreground="Red"
                         Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.txtApproveRolling}"
-                        Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        Text="{x:Static lang:Lang.txtBeforeMarkerNotify}"
+                        Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <!--OP#30229 R#59372 20190617 帪房出碼電話通知 界面加红色文字提示-->
+                    <TextBlock
+                        Margin="110,10,0,0"
+                        Foreground="Red"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.txtCashInRolling}"
+                        Visibility="{Binding IsCashInRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
                     <StackPanel Visibility="{Binding IsNationVMVisibility}">
                         <uc:UcNationView DataContext="{Binding UcNationVM}" />
                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">

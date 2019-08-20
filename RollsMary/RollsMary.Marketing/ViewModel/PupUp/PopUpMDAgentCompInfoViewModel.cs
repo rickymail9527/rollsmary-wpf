@@ -373,6 +373,11 @@ namespace RollsMary.Marketing.ViewModel.Popup {
             try {
                 IsBusy = true;
                 if (ParamIn != null) {
+                    if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusinessType)) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtJobType);
+                        return;
+                    }
+
                     //  List<GetEAgentMDCompInfoResult> _CompLst = new List<GetEAgentMDCompInfoResult>();
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         GetEAgentMDCompInfoRst.wRefRID = ParamIn.bRowID;
@@ -410,7 +415,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         wCompNationality = !string.IsNullOrEmpty(UcNationCompVM.EnteredCountry.wCountryCode) ? UcNationCompVM.EnteredCountry.wCountryCode : "",
                         wCompScale = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompScale) ? GetEAgentMDCompInfoRst.wCompScale : "",
                         wCompType = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompType) ? GetEAgentMDCompInfoRst.wCompType : "",
-                        wCountyCode = !string.IsNullOrEmpty(UcNationCompVM.EnteredCountry.wCountryCode) ? UcNationCompVM.EnteredCountry.wCountryCode : "",
+                        wCountyCode = !string.IsNullOrEmpty(UcNationCompVM.EnteredCounty.wCountryCode) ? UcNationCompVM.EnteredCounty.wCountryCode : "",
                         wEstablishment = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wEstablishment) ? GetEAgentMDCompInfoRst.wEstablishment : "",
                         wFloor = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wFloor) ? GetEAgentMDCompInfoRst.wFloor : "",
                         wHasAssetCert = GetEAgentMDCompInfoRst.wHasAssetCert,

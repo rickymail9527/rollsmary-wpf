@@ -112,6 +112,13 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			return ((ISingleResult<GetRptTelebetTipsResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentProfileLog")]
+		public ISingleResult<GetRptAgentProfileLogResult> GetRptAgentProfileLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pFDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pTDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLogGroup, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFDate, pTDate, pLogGroup, pAgentCodeIn);
+			return ((ISingleResult<GetRptAgentProfileLogResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPokerAgentRollInfo")]
 		public ISingleResult<GetRptPokerAgentRollInfoResult> GetRptPokerAgentRollInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCounterChipCode)
 		{
@@ -2511,6 +2518,194 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._UpdByCName != value))
 				{
 					this._UpdByCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAgentProfileLogResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _AgentName;
+		
+		private string _LogGroup;
+		
+		private string _LogType;
+		
+		private string _DownAgentName;
+		
+		private System.DateTime _UpdDT;
+		
+		private string _RecOldDesc;
+		
+		private string _RecNewDesc;
+		
+		private string _UpdPlatform;
+		
+		private string _Operator;
+		
+		public GetRptAgentProfileLogResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentName", DbType="NVarChar(50)")]
+		public string AgentName
+		{
+			get
+			{
+				return this._AgentName;
+			}
+			set
+			{
+				if ((this._AgentName != value))
+				{
+					this._AgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogGroup", DbType="NVarChar(500)")]
+		public string LogGroup
+		{
+			get
+			{
+				return this._LogGroup;
+			}
+			set
+			{
+				if ((this._LogGroup != value))
+				{
+					this._LogGroup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogType", DbType="NVarChar(500)")]
+		public string LogType
+		{
+			get
+			{
+				return this._LogType;
+			}
+			set
+			{
+				if ((this._LogType != value))
+				{
+					this._LogType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DownAgentName", DbType="NVarChar(50)")]
+		public string DownAgentName
+		{
+			get
+			{
+				return this._DownAgentName;
+			}
+			set
+			{
+				if ((this._DownAgentName != value))
+				{
+					this._DownAgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecOldDesc", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string RecOldDesc
+		{
+			get
+			{
+				return this._RecOldDesc;
+			}
+			set
+			{
+				if ((this._RecOldDesc != value))
+				{
+					this._RecOldDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecNewDesc", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string RecNewDesc
+		{
+			get
+			{
+				return this._RecNewDesc;
+			}
+			set
+			{
+				if ((this._RecNewDesc != value))
+				{
+					this._RecNewDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdPlatform", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string UpdPlatform
+		{
+			get
+			{
+				return this._UpdPlatform;
+			}
+			set
+			{
+				if ((this._UpdPlatform != value))
+				{
+					this._UpdPlatform = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Operator", DbType="NVarChar(50)")]
+		public string Operator
+		{
+			get
+			{
+				return this._Operator;
+			}
+			set
+			{
+				if ((this._Operator != value))
+				{
+					this._Operator = value;
 				}
 			}
 		}

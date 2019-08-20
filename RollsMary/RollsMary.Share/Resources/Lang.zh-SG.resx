@@ -22160,7 +22160,7 @@
     <value>資深戶口 - 是/否 :</value>
   </data>
   <data name="msgSunAppTransferLimitError" xml:space="preserve">
-    <value>每日轉賬上限為100萬</value>
+    <value>每日轉賬上限為500萬</value>
   </data>
   <data name="txtSMSCRMWarning" xml:space="preserve">
     <value>提示: 本戶已設定不接收此類型SMS.</value>
@@ -31898,11 +31898,11 @@
   <data name="typeCefTableFollowManagement_Core" xml:space="preserve">
     <value>PitPad跟單員工管理</value>
   </data>
-  <data name="global_txtMapUpdBy" xml:space="preserve">
-    <value>配對經手人</value>
+  <data name="global_txtRemittanceUpdBy" xml:space="preserve">
+    <value>匯款經手人</value>
   </data>
-  <data name="global_txtMapAuthBy" xml:space="preserve">
-    <value>配對授權人</value>
+  <data name="global_txtRemittanceAuthBy" xml:space="preserve">
+    <value>匯款授權人</value>
   </data>
   <data name="txtRemittanceAmt_CS" xml:space="preserve">
     <value>入數總額(萬)</value>

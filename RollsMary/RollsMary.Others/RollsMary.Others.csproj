@@ -111,6 +111,7 @@
     </Compile>
     <Compile Include="Service\IOthersRepository.cs" />
     <Compile Include="Service\OthersRepository.cs" />
+    <Compile Include="ViewModel\ApprovalCefViewModel.cs" />
     <Compile Include="ViewModel\MDDashboardViewModel.cs" />
     <Compile Include="ViewModel\GiftTranRedemViewModel.cs" />
     <Compile Include="ViewModel\GiftTranLstViewModel.cs" />
@@ -119,6 +120,9 @@
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\TargetRollingDtlViewModel.cs" />
     <Compile Include="ViewModel\TargetRollingLstViewModel.cs" />
+    <Compile Include="View\ApprovalCefView.xaml.cs">
+      <DependentUpon>ApprovalCefView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\RemittanceCefView.xaml.cs">
       <DependentUpon>RemittanceCefView.xaml</DependentUpon>
     </Compile>
@@ -193,6 +197,10 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\ApprovalCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\RemittanceCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

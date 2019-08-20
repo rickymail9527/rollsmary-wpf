@@ -288,8 +288,6 @@ namespace RollsMary.Marker.ViewModel {
                 RaisePropertyChanged("Vis_MaxIOUHoldAmt");
                 RaisePropertyChanged("Vis_TTLMaxIOUHoldAmt");
 
-                //OP#24155，新增借貸單時，符合設定需要顯示提示,2019-01-04
-                LoadAgentProfileAppsSetting(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
             }
         }
 
@@ -535,8 +533,8 @@ namespace RollsMary.Marker.ViewModel {
                     Create_IOUSplitLst();
                 }
 
-                //OP#24155，新增借貸單時，符合設定需要顯示提示,2019-01-04
-                LoadAgentProfileAppsSetting(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
+                //2019-07-09 R#60046，OP#30229 股東下線設定 附屬功能 --> 出M提示
+                LoadAgentOverdueMarkerSummaryByAgentCodeIn(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
             }
         }
 
@@ -1146,14 +1144,14 @@ namespace RollsMary.Marker.ViewModel {
             set { }
         }
 
-        private bool __IsCallBeforeIOU = false;
+        private bool __IsReturnIOUNotify = false;
 
-        public bool IsCallBeforeIOU {
+        public bool IsReturnIOUNotify {
             get {
-                return __IsCallBeforeIOU;
+                return __IsReturnIOUNotify;
             }
             set {
-                Set(() => IsCallBeforeIOU, ref __IsCallBeforeIOU, value);
+                Set(() => IsReturnIOUNotify, ref __IsReturnIOUNotify, value);
             }
         }
 
@@ -1875,8 +1873,8 @@ namespace RollsMary.Marker.ViewModel {
 
             if (!Validation()) return false;
 
-            if (MarkerActionType == "IOU" && IsCallBeforeIOU) {
-                return MessageBox.Show(Lang.msgCallBeforeIOU, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
+            if (IsReturnIOUNotify) {
+                return MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
             }
 
             return true;
@@ -4563,24 +4561,23 @@ namespace RollsMary.Marker.ViewModel {
 
         //}
 
-        private async void LoadAgentProfileAppsSetting(string agentCodeIn) {
-            IsCallBeforeIOU = false;
-            if (MarkerActionType != "IOU") {
+        private async void LoadAgentOverdueMarkerSummaryByAgentCodeIn(string pAgentCodeIn) {
+            IsReturnIOUNotify = false;
+
+            if (string.IsNullOrWhiteSpace(pAgentCodeIn)) {
                 return;
             }
-            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
-                return;
-            }
-            var _rp = await __repository.GetAgentProfileAppsSetting(new GetAgentProfileAppsSettingRt { pAgentCodeIn = agentCodeIn });
+            var _rp = await __repository.GetAgentOverdueMarkerSummaryByAgentCodeIn(new GetAgentOverdueMarkerSummaryByAgentCodeInRt { pAgentCodeIn = pAgentCodeIn });
             if (_rp.msg == "OK") {
-                if (_rp.wLst.Count() > 0) {
-                    if (_rp.wLst[0].EnableAppsSetting == "Y" && _rp.wLst[0].CallBeforeIOU == "Y") {
-                        IsCallBeforeIOU = true;
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    if (_rp.wLst[0].IsReturnIOUNotify == "Y") {
+                        IsReturnIOUNotify = true;
                     }
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
+
         }
 
     }

@@ -47,6 +47,12 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         }
 
         [Test()]
+        public void GetVersionTest() {
+            //Get version
+        }
+
+        /* removed
+        [Test()]
         public void GetAgentProfileTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentProfile")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentProfile").ToList();
@@ -685,11 +691,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         }
 
         [Test()]
-        public void GetVersionTest() {
-            //Get version
-        }
-
-        [Test()]
         public void SetAgentProfileTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SetAgentProfile")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAgentProfile").ToList();
@@ -1054,6 +1055,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
         [OneTimeTearDown]
         public void AfterAllTest() {

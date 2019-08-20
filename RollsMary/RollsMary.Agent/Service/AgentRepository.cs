@@ -3205,11 +3205,12 @@ namespace RollsMary.Agent.Service {
         }
 
         #region SUNERP
-        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+
+        public async Task<GetAgentSummaryProfileNotifyByAgentCodeInRp> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt) {
+            GetAgentSummaryProfileNotifyByAgentCodeInRp _rtn = new GetAgentSummaryProfileNotifyByAgentCodeInRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                    _rtn = await _client.GetAgentSummaryProfileNotifyByAgentCodeInAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

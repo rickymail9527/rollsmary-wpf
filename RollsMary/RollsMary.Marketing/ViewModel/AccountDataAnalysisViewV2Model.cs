@@ -224,6 +224,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisContact, ref __VisContact, value); }
         }
 
+        private Visibility __VisMenuBar = Visibility.Collapsed;
+        public Visibility VisMenuBar {
+            get { return __VisMenuBar; }
+            set { Set(() => VisMenuBar, ref __VisMenuBar, value); }
+        }
+
         private bool __visExcelPerfContact = false;
         public bool VisExcelPerfContact {
             get { return __visExcelPerfContact; }
@@ -861,7 +867,6 @@ namespace RollsMary.Marketing.ViewModel {
 
         #region "private function"
         private void LoadData() {
-
             ResetUI();
 
             var _taskA = Task.Run(() => LoadTopInfoData());
@@ -1168,10 +1173,6 @@ namespace RollsMary.Marketing.ViewModel {
                 UcMDChartTopInfoVM.DinningBusy = false;
             }
         }
-
-
-
-
 
         private void LoadTopInfoData() {
 

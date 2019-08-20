@@ -358,6 +358,7 @@
         public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
         public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
         public const string CREDITCONTROLV3FOLLOWERMANAGEMENT = "CREDITCONTROLV3FOLLOWERMANAGEMENT";
+        public const string AGENTPROFILE_CREDITCONTROL = "AGENTPROFILE_CREDITCONTROL";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -459,6 +460,8 @@
         public const string CHIPTRAN_B_LST_DICJ = "CHIPTRAN_B_LST_DICJ";
         public const string CHIPTRAN_I_LST_DICJ = "CHIPTRAN_I_LST_DICJ";
 
+        public const string AGENTPROFILEHOLDCHIPTRANLST = "AGENTPROFILEHOLDCHIPTRANLST";
+
         //MARKER
         public const string CREDITLST = "CREDITLST";
 
@@ -546,6 +549,7 @@
 
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
+        public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
@@ -1254,6 +1258,7 @@
         public const string POKERSETTLEITEMSETDTL = "POKERSETTLEITEMSETDTL";
         public const string POKERLSTV2 = "POKERLSTV2";
         public const string POKERAGENTROLLMANAGEMENT = "POKERAGENTROLLMANAGEMENT";
+        public const string POKERLEVEL = "POKERLEVEL";
 
 
         // KPI
@@ -1308,6 +1313,7 @@
 
         //--V4---------------------------------------------------------------------------------------------
         public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
+        public const string SUNERP_APPROVAL = "SUNERP_APPROVAL";
         public const string SUNERP_REMITTANCE_EXCHNAGE = "SUNERP_REMITTANCE_EXCHNAGE";
 
 

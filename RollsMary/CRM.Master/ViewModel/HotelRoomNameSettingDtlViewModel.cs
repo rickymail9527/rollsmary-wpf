@@ -174,6 +174,7 @@ namespace CRM.Master.ViewModel {
                     HotelRoomResult.wIsMinibarLock = _hotelRoomResult.wIsMinibarLock;
                     HotelRoomResult.wIsSmoking = _hotelRoomResult.wIsSmoking;
                     HotelRoomResult.wIsNoSmoking = _hotelRoomResult.wIsNoSmoking;
+                    HotelRoomResult.wIsLongRoom = _hotelRoomResult.wIsLongRoom;
 
                     UcUpdatedbyVM.wUpdByCName = _hotelRoomResult.wUpdByCName;
                     UcUpdatedbyVM.wUpdDt = _hotelRoomResult.wUpdDt;
@@ -285,6 +286,7 @@ namespace CRM.Master.ViewModel {
                         wIsMinibarLock = HotelRoomResult.wIsMinibarLock == 'Y' ? 'Y' : 'N',
                         wIsSmoking = HotelRoomResult.wIsSmoking == 'Y' ? 'Y' : 'N',
                         wIsNoSmoking = HotelRoomResult.wIsNoSmoking == 'Y' ? 'Y' : 'N',
+                        wIsLongRoom = HotelRoomResult.wIsLongRoom == 'Y' ? 'Y' : 'N',
                         wSeqNo = HotelRoomResult.wSeqNo,
                         wStatus = HotelRoomResult.wStatus,
                         wCrtBy = pUpdBy,

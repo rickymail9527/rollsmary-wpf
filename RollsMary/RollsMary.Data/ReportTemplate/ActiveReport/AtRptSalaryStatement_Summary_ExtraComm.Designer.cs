@@ -322,12 +322,12 @@
             this.tbKorean = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.line55 = new DataDynamics.ActiveReports.Line();
-            this.picture2 = new DataDynamics.ActiveReports.Picture();
             this.ptIOSLogo = new DataDynamics.ActiveReports.Picture();
             this.ptAndroid = new DataDynamics.ActiveReports.Picture();
             this.ptQRIOS = new DataDynamics.ActiveReports.Picture();
             this.ptQRAndroid = new DataDynamics.ActiveReports.Picture();
             this.txtAppMsg = new DataDynamics.ActiveReports.Label();
+            this.picture2 = new DataDynamics.ActiveReports.Picture();
             this.picture3 = new DataDynamics.ActiveReports.Picture();
             this.picture4 = new DataDynamics.ActiveReports.Picture();
             ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).BeginInit();
@@ -529,12 +529,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbKorean)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptIOSLogo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptAndroid)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptQRAndroid)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
@@ -4188,12 +4188,12 @@
             // 
             this.reportFooter1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
             this.line55,
-            this.picture2,
             this.ptIOSLogo,
             this.ptAndroid,
             this.ptQRIOS,
             this.ptQRAndroid,
             this.txtAppMsg,
+            this.picture2,
             this.picture3,
             this.picture4});
             this.reportFooter1.Height = 1.64F;
@@ -4214,17 +4214,6 @@
             this.line55.X2 = 17.95F;
             this.line55.Y1 = 0F;
             this.line55.Y2 = 0F;
-            // 
-            // picture2
-            // 
-            this.picture2.Height = 1.1F;
-            this.picture2.HyperLink = null;
-            this.picture2.ImageData = ((System.IO.Stream)(resources.GetObject("picture2.ImageData")));
-            this.picture2.Left = 0F;
-            this.picture2.Name = "picture2";
-            this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture2.Top = 0.27F;
-            this.picture2.Width = 3F;
             // 
             // ptIOSLogo
             // 
@@ -4280,6 +4269,17 @@
             this.txtAppMsg.Top = 0.04F;
             this.txtAppMsg.Width = 2.5F;
             // 
+            // picture2
+            // 
+            this.picture2.Height = 1.1F;
+            this.picture2.HyperLink = null;
+            this.picture2.ImageData = ((System.IO.Stream)(resources.GetObject("picture2.ImageData")));
+            this.picture2.Left = 0F;
+            this.picture2.Name = "picture2";
+            this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture2.Top = 0.302F;
+            this.picture2.Width = 3F;
+            // 
             // picture3
             // 
             this.picture3.Height = 1.1F;
@@ -4288,7 +4288,7 @@
             this.picture3.Left = 3.063F;
             this.picture3.Name = "picture3";
             this.picture3.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture3.Top = 0.27F;
+            this.picture3.Top = 0.302F;
             this.picture3.Width = 3F;
             // 
             // picture4
@@ -4299,7 +4299,7 @@
             this.picture4.Left = 6.113F;
             this.picture4.Name = "picture4";
             this.picture4.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture4.Top = 0.27F;
+            this.picture4.Top = 0.302F;
             this.picture4.Width = 3F;
             // 
             // AtRptSalaryStatement_Summary_ExtraComm
@@ -4521,12 +4521,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbKorean)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptIOSLogo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptAndroid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptQRAndroid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
@@ -4641,7 +4641,6 @@
 		private DataDynamics.ActiveReports.Line line28;
 		private DataDynamics.ActiveReports.TextBox tbTranditionalChinese;
 		private DataDynamics.ActiveReports.Line line55;
-		private DataDynamics.ActiveReports.Picture picture2;
 		private DataDynamics.ActiveReports.TextBox tbSimplifiedChinese;
 		private DataDynamics.ActiveReports.TextBox tbEnglish;
 		private DataDynamics.ActiveReports.TextBox tbKorean;
@@ -4667,8 +4666,6 @@
 		private DataDynamics.ActiveReports.Picture ptQRAndroid;
 		private DataDynamics.ActiveReports.Label txtAppMsg;
 		protected DataDynamics.ActiveReports.TextBox textBox10;
-		private DataDynamics.ActiveReports.Picture picture3;
-		private DataDynamics.ActiveReports.Picture picture4;
         private DataDynamics.ActiveReports.TextBox txtThailand;
         private DataDynamics.ActiveReports.TextBox tbThailand;
         private DataDynamics.ActiveReports.TextBox tbJapanese;
@@ -4789,5 +4786,8 @@
         private DataDynamics.ActiveReports.TextBox tbEXTRACOMM_COMM_TWD;
         private DataDynamics.ActiveReports.TextBox tbEXTRACOMM_COMM_USD;
         private DataDynamics.ActiveReports.Line line32;
+        private DataDynamics.ActiveReports.Picture picture2;
+        private DataDynamics.ActiveReports.Picture picture3;
+        private DataDynamics.ActiveReports.Picture picture4;
     }
 }

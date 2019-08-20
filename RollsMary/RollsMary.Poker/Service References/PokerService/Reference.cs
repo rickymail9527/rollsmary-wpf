@@ -5875,6 +5875,26 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerLevelRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerLevelRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pRowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                this.pRowIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
     [System.SerializableAttribute()]
     public partial class GetPokerTranLstRp : RollsMary.Base.BaseService.BaseListRp {
@@ -14481,6 +14501,423 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerLevelRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerLevelRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Poker.PokerService.GetPokerLevelResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Poker.PokerService.GetPokerLevelResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerLevelResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
+    [System.SerializableAttribute()]
+    public partial class GetPokerLevelResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AGField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Agent_CNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AvgBetUnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> AvgEngagedTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long CrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ExpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int LastRankField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int LevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string LevelChangedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int MedalsNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> PFRField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RankField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalCompetitionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalGameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalLossField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalWinField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime UpdDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> VPIPField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> AG {
+            get {
+                return this.AGField;
+            }
+            set {
+                if ((this.AGField.Equals(value) != true)) {
+                    this.AGField = value;
+                    this.RaisePropertyChanged("AG");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
+                    this.AgentCodeInField = value;
+                    this.RaisePropertyChanged("AgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCode_Display {
+            get {
+                return this.AgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentCode_DisplayField, value) != true)) {
+                    this.AgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("AgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Agent_CName {
+            get {
+                return this.Agent_CNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Agent_CNameField, value) != true)) {
+                    this.Agent_CNameField = value;
+                    this.RaisePropertyChanged("Agent_CName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> AvgBetUnit {
+            get {
+                return this.AvgBetUnitField;
+            }
+            set {
+                if ((this.AvgBetUnitField.Equals(value) != true)) {
+                    this.AvgBetUnitField = value;
+                    this.RaisePropertyChanged("AvgBetUnit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> AvgEngagedTime {
+            get {
+                return this.AvgEngagedTimeField;
+            }
+            set {
+                if ((this.AvgEngagedTimeField.Equals(value) != true)) {
+                    this.AvgEngagedTimeField = value;
+                    this.RaisePropertyChanged("AvgEngagedTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long CrtBy {
+            get {
+                return this.CrtByField;
+            }
+            set {
+                if ((this.CrtByField.Equals(value) != true)) {
+                    this.CrtByField = value;
+                    this.RaisePropertyChanged("CrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                if ((this.CrtTimestampField.Equals(value) != true)) {
+                    this.CrtTimestampField = value;
+                    this.RaisePropertyChanged("CrtTimestamp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Exp {
+            get {
+                return this.ExpField;
+            }
+            set {
+                if ((this.ExpField.Equals(value) != true)) {
+                    this.ExpField = value;
+                    this.RaisePropertyChanged("Exp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int LastRank {
+            get {
+                return this.LastRankField;
+            }
+            set {
+                if ((this.LastRankField.Equals(value) != true)) {
+                    this.LastRankField = value;
+                    this.RaisePropertyChanged("LastRank");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Level {
+            get {
+                return this.LevelField;
+            }
+            set {
+                if ((this.LevelField.Equals(value) != true)) {
+                    this.LevelField = value;
+                    this.RaisePropertyChanged("Level");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string LevelChanged {
+            get {
+                return this.LevelChangedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.LevelChangedField, value) != true)) {
+                    this.LevelChangedField = value;
+                    this.RaisePropertyChanged("LevelChanged");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int MedalsNum {
+            get {
+                return this.MedalsNumField;
+            }
+            set {
+                if ((this.MedalsNumField.Equals(value) != true)) {
+                    this.MedalsNumField = value;
+                    this.RaisePropertyChanged("MedalsNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> PFR {
+            get {
+                return this.PFRField;
+            }
+            set {
+                if ((this.PFRField.Equals(value) != true)) {
+                    this.PFRField = value;
+                    this.RaisePropertyChanged("PFR");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Rank {
+            get {
+                return this.RankField;
+            }
+            set {
+                if ((this.RankField.Equals(value) != true)) {
+                    this.RankField = value;
+                    this.RaisePropertyChanged("Rank");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalCompetition {
+            get {
+                return this.TotalCompetitionField;
+            }
+            set {
+                if ((this.TotalCompetitionField.Equals(value) != true)) {
+                    this.TotalCompetitionField = value;
+                    this.RaisePropertyChanged("TotalCompetition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalGame {
+            get {
+                return this.TotalGameField;
+            }
+            set {
+                if ((this.TotalGameField.Equals(value) != true)) {
+                    this.TotalGameField = value;
+                    this.RaisePropertyChanged("TotalGame");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalLoss {
+            get {
+                return this.TotalLossField;
+            }
+            set {
+                if ((this.TotalLossField.Equals(value) != true)) {
+                    this.TotalLossField = value;
+                    this.RaisePropertyChanged("TotalLoss");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalWin {
+            get {
+                return this.TotalWinField;
+            }
+            set {
+                if ((this.TotalWinField.Equals(value) != true)) {
+                    this.TotalWinField = value;
+                    this.RaisePropertyChanged("TotalWin");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                if ((this.UpdByField.Equals(value) != true)) {
+                    this.UpdByField = value;
+                    this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime UpdDT {
+            get {
+                return this.UpdDTField;
+            }
+            set {
+                if ((this.UpdDTField.Equals(value) != true)) {
+                    this.UpdDTField = value;
+                    this.RaisePropertyChanged("UpdDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> VPIP {
+            get {
+                return this.VPIPField;
+            }
+            set {
+                if ((this.VPIPField.Equals(value) != true)) {
+                    this.VPIPField = value;
+                    this.RaisePropertyChanged("VPIP");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerAgentRollSMSPreviewRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
     public partial class GetPokerAgentRollSMSPreviewRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -15150,6 +15587,12 @@ namespace RollsMary.Poker.PokerService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/GetPokerAgentRollManagementLst", ReplyAction="http://tempuri.org/IPokerService/GetPokerAgentRollManagementLstResponse")]
         System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetPokerAgentRollManagementLstRp> GetPokerAgentRollManagementLstAsync(RollsMary.Poker.PokerService.GetPokerAgentRollManagementLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/GetPokerLevel", ReplyAction="http://tempuri.org/IPokerService/GetPokerLevelResponse")]
+        RollsMary.Poker.PokerService.GetPokerLevelRp GetPokerLevel(RollsMary.Poker.PokerService.GetPokerLevelRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/GetPokerLevel", ReplyAction="http://tempuri.org/IPokerService/GetPokerLevelResponse")]
+        System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetPokerLevelRp> GetPokerLevelAsync(RollsMary.Poker.PokerService.GetPokerLevelRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -15457,6 +15900,14 @@ namespace RollsMary.Poker.PokerService {
         
         public System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetPokerAgentRollManagementLstRp> GetPokerAgentRollManagementLstAsync(RollsMary.Poker.PokerService.GetPokerAgentRollManagementLstRt pRt) {
             return base.Channel.GetPokerAgentRollManagementLstAsync(pRt);
+        }
+        
+        public RollsMary.Poker.PokerService.GetPokerLevelRp GetPokerLevel(RollsMary.Poker.PokerService.GetPokerLevelRt pRt) {
+            return base.Channel.GetPokerLevel(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetPokerLevelRp> GetPokerLevelAsync(RollsMary.Poker.PokerService.GetPokerLevelRt pRt) {
+            return base.Channel.GetPokerLevelAsync(pRt);
         }
     }
 }
