@@ -32237,4 +32237,7 @@
   <data name="txtMDAgentDocument" xml:space="preserve">
     <value>背景資料</value>
   </data>
+  <data name="action_UPDATE_CI_COMM_Core" xml:space="preserve">
+    <value>更新公司IOU額外權限</value>
+  </data>
 </root>
