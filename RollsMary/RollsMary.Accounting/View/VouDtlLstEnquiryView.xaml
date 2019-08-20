@@ -1,0 +1,100 @@
+﻿<local:BaseCore x:Class="RollsMary.Accounting.View.VouDtlLstEnquiryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"  
+             mc:Ignorable="d">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName,Mode=TwoWay}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel DockPanel.Dock="Top"  Orientation="Horizontal">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}"/>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+            <b:ListViewEx ItemsSource="{Binding VouTotal}" SelectionMode="Single" HorizontalAlignment="Left"  
+                          MaxHeight="500" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" 
+                                        DisplayMemberBinding="{Binding wCurrCode,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtVouDebitAmt}"
+                                        DisplayMemberBinding="{Binding wVouAmtD,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtVouCreditAmt}"
+                                        DisplayMemberBinding="{Binding wVouAmtC,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </StackPanel>
+        <uc:UcPagerView  x:Name="pvVouEnquiry" Visibility="Collapsed" DataContext="{Binding UcPagerVM}" DockPanel.Dock="Bottom" HorizontalAlignment="Right"/>
+
+        <AdornerDecorator>
+            <b:ListViewEx ItemsSource="{Binding VouLst}" SelectionMode="Single"
+                        VerticalAlignment="Stretch"
+                        b:GridViewSort.DataSort="True"
+                        b:GridViewSort.DataDetails="VOUENQUIRY_LST|GetVouDtlList"
+                        b:GridViewSort.PagerObj="{Binding ElementName=pvVouEnquiry}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding Path=DataContext.EditGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+    CommandParameter="{Binding}"  ToolTip="{x:Static lang:Lang.txtImageManage}" Margin="2,0,3,0" BorderThickness="0"  MinWidth="30"  VerticalAlignment="Center" HorizontalAlignment="Center" IsEnabled="{Binding ImageIsEnabled}">
+                                        <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoImages.png" Width="25" Height="25"/>
+                                    </Button>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.wVouId}"
+                                        DisplayMemberBinding="{Binding wVouId}" b:GridViewSort.PropertyName="wVouId"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCompName}"
+                                        DisplayMemberBinding="{Binding wCompName}" b:GridViewSort.PropertyName="wCompName"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.wDeptName}"
+                                        DisplayMemberBinding="{Binding wDeptName}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtRefNo}"
+                                        DisplayMemberBinding="{Binding wRefNo}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAccountCode}"
+                                        DisplayMemberBinding="{Binding wAcctName}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}"
+                                        DisplayMemberBinding="{Binding wCurrCode}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.wCurrRate}"
+                                        DisplayMemberBinding="{Binding wCurrRate}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtVouDebitAmt}" b:GridViewSort.PropertyName="wDebitAmt"                                  
+                                        DisplayMemberBinding="{Binding wDebitAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtVouCreditAmt}" b:GridViewSort.PropertyName="wCreditAmt"
+                                        DisplayMemberBinding="{Binding wCreditAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtEventCode}" b:GridViewSort.PropertyName="wEventCode"
+                                        DisplayMemberBinding="{Binding wEventCode}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" b:GridViewSort.PropertyName="wUpdDt"
+                                        DisplayMemberBinding="{Binding wUpdDt,StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
