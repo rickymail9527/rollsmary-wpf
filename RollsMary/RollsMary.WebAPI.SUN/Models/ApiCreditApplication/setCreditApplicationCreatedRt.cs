@@ -17,7 +17,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
         [JsonProperty("effectiveDate")]
         public DateTime EffectiveDate { get; set; }
         [JsonProperty("creditExpiryDate")]
-        public DateTime CreditExpiryDate { get; set; }
+        public DateTime? CreditExpiryDate { get; set; }
         [JsonProperty("appliedAmt")]
         public decimal AppliedAmt { get; set; }
         [JsonProperty("currCode")]

@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.DomainService.OptionList;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
@@ -17,15 +18,19 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
             RuleFor(r => r.AppliedReason).NotEmpty();
             RuleFor(r => r.CreatedBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid createdBy id.");
             RuleFor(r => r.EffectiveDate).NotEmpty();
-            RuleFor(r => r.CreditExpiryDate).NotEmpty();
+            RuleFor(r => r).Must(CheckCreditExpiryDate).WithMessage("Please input the credit expiry date.");
             RuleFor(r => r.CreditType).NotEmpty().Must(CheckCreditTypeValid).WithMessage("The credit type is not supported.");
             RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
             RuleFor(r => r).Must(CheckEffectiveDateNotGreaterThanExpiryDate).WithMessage("Effective Date cannot be greater than Expiry Date.");
         }
 
+        private bool CheckCreditExpiryDate(SetCreditApplicationCreatedRt r)
+        {
+            return !(r.CreditType != CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate == null);
+        }
         private bool CheckEffectiveDateNotGreaterThanExpiryDate(SetCreditApplicationCreatedRt r)
         {
-            return r.EffectiveDate.CompareTo(r.CreditExpiryDate) <= 0;
+            return r.CreditExpiryDate == null || r.EffectiveDate.CompareTo(r.CreditExpiryDate) <= 0;
         }
 
         private bool CheckCreditTypeValid(string pCreditType)
