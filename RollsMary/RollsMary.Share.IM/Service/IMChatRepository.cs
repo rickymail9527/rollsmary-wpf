@@ -3,6 +3,7 @@ using RollsMary.Share.IM.IMChatService;
 using System;
 using System.Collections.Generic;
 using System.ServiceModel;
+using System.Threading.Tasks;
 
 namespace RollsMary.Share.IM.Service {
     public class IMChatRepository : IIMChatRepository {
@@ -200,6 +201,18 @@ namespace RollsMary.Share.IM.Service {
                 }
             }
             return pMsg == "OK";
+        }
+
+        public async Task<bool> SetXmppLog(SetXmppLogRt pRt) {
+            pRt.pToken = TOKEN;
+            using (var _client = CreateClient()) {
+                try {
+                    await _client.SetXmppLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return true;
         }
     }
 }

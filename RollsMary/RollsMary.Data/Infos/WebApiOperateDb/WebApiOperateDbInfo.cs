@@ -999,5 +999,19 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptOperateResult> GetRptOperate(GetRptOperateRt pRt, ref string pMsg) {
+            List<GetRptOperateResult> _rtn = null;
+            try {
+                using (WebApiOperateDbDataContext _db = new WebApiOperateDbDataContext(connectionString)) {
+                    _rtn = _db.GetRptOperate(pRt.pGameSite, pRt.pAgentCodeIn, pRt.pInFDate, pRt.pInTDate, pRt.pOutFDate, pRt.pOutTDate, pRt.pRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptOperate", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

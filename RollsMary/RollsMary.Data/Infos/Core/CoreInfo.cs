@@ -1204,6 +1204,20 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
+        public List<DataContext.SUNERP.CoreContext.GetHoldChipTranCountResult> GetHoldChipTranCount(GetHoldChipTranCountRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.CoreContext.GetHoldChipTranCountResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetHoldChipTranCount(pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetHoldChipTranCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         #region Private Function
 

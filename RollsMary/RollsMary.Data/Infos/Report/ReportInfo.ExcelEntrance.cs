@@ -462,7 +462,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptCalAgentType(__valCollect);
                     break;
 
-                #endregion 
+                #endregion
+
+                #region 操作日誌報表(RAGENT_AGENTPROFILELOG_RPT)
+                // 2019-07-12 OP#31598 Add 報表: 股東下線設定->操作日誌報表  
+                case "RAGENT_AGENTPROFILELOG_RPT":
+                    _rpt = new ExRptAgentProfileLog(__valCollect);
+                    break;
+                #endregion
 
                 #region 賬房銀頭報表(RCOUNTERBALAUDITRPT)
                 //賬房銀頭報表
@@ -1248,6 +1255,11 @@ namespace RollsMary.Data.Infos {
                     } else {
                         _rpt = new ExRptOperateCapitalTranMonthlyReport(__valCollect);
                     }
+                    break;
+
+                // 營運系統-->營運報表
+                case "ROPERATERPT":
+                    _rpt = new ExRptOperateReport(__valCollect);
                     break;
                 #endregion GrpReport_Operate
 

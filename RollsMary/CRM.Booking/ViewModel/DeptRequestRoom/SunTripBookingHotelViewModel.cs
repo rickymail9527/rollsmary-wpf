@@ -4,6 +4,7 @@ using CRM.Booking.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -99,11 +100,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void LoadBookingHotelOfSunTripCallback(GetBookingHotelOfSunTripRp _rp) {
             if (_rp?.msg == "OK") {
-                if (_rp.wLst?.Length > 0) {
-                    var _lst = _rp.wLst.OrderByDescending(item => item.wRefNo).Select(item => new Option { Key = item.wBookingRid.ToString(), KeyID = item.wBookingRid, Title = item.wRefNo }).ToArray();
+                var _lst = new ObservableCollection<Option>();
 
-                    this.BookingHotelLst = new ReadOnlyObservableCollection<Option>(new ObservableCollection<Option>(_lst));
+                if (this.DeptRespRoomResult != null) {
+                    _lst.Add(new Option { Key = this.DeptRespRoomResult.HotelBookingRid.ToString(), KeyID = this.DeptRespRoomResult.HotelBookingRid, Title = this.DeptRespRoomResult.HotelRefNo });
                 }
+
+                if (_rp.wLst?.Length > 0) {
+                    _lst.AddRange(_rp.wLst.OrderByDescending(item => item.wRefNo).Select(item => new Option { Key = item.wBookingRid.ToString(), KeyID = item.wBookingRid, Title = item.wRefNo }));
+                }
+
+                this.BookingHotelLst = new ReadOnlyObservableCollection<Option>(_lst);
+
+                this.SelectedBookingHotel = this.BookingHotelLst.FirstOrDefault();
             } else {
                 if (_rp != null)
                     ShowMessage(DialogType.Error, _rp.msg);

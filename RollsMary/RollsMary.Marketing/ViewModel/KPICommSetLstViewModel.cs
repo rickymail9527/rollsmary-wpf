@@ -67,8 +67,9 @@ namespace RollsMary.Marketing.ViewModel {
                     //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcDepartment, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false });
                     // _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.RoleTargetOptionsAll, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.OptionsAll, pUcList_ItemListName = Lang.txtGroup });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList3, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.LocationLst.OptionsAll, pUcList_ItemListName = Lang.txtLocation });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.Options, pUcList_ItemListName = Lang.txtGroup });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.OptionsAll, pUcList_ItemListName = Lang.txtGroup });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList3, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.LocationLst.OptionsAll, pUcList_ItemListName = Lang.txtLocation });
                     SetInitSearchPanel();
                 }
                 return _spvm;
@@ -197,7 +198,8 @@ namespace RollsMary.Marketing.ViewModel {
                         pDeptRID = 0, //SP will configure the MD department
                         pGroup = string.IsNullOrEmpty(_spvm.UcList2VM.SelectedItem.Key) ? null : _spvm.UcList2VM.SelectedItem.Key,
                         pAddRecord = "N",
-                        pTeamLocation = string.IsNullOrEmpty(_spvm.UcList3VM.SelectedItem.Key) ? null : _spvm.UcList3VM.SelectedItem.Key,
+                        pTeamLocation = null
+                        //pTeamLocation = string.IsNullOrEmpty(_spvm.UcList3VM.SelectedItem.Key) ? null : _spvm.UcList3VM.SelectedItem.Key,
                     };
                 } else {
                     _rt = new GetKPICommSetRt() {

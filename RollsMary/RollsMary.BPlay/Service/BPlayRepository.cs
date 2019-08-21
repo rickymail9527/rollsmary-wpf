@@ -382,18 +382,6 @@ namespace RollsMary.BPlay.Service {
             return _rtn;
         }
 
-        public async Task<GetBPlayAgentProfileExtRp> GetBPlayAgentProfileExtAsync(GetBPlayAgentProfileExtRt pRt) {
-            GetBPlayAgentProfileExtRp _rtn = new GetBPlayAgentProfileExtRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBPlayAgentProfileExtAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
-            return _rtn;
-        }
-
         public CheckCanBPlayMaxRatioRp CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt) {
             CheckCanBPlayMaxRatioRp _rtn = new CheckCanBPlayMaxRatioRp();
             using (var _client = CreateClient()) {

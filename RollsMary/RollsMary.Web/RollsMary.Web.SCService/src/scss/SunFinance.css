@@ -7,10 +7,6 @@
   src: url("../fonts/PingFangHK-Regular.ttf");
 }
 
-@font-face {
-  font-family: "PingFangHK-Light";
-  src: url("../fonts/PingFangHK-Light.ttf");
-}
 
 body {
   background-image: url(../images/SunBG.png);
@@ -60,7 +56,7 @@ table {
 }
 
 .remark {
-  font-family: "PingFangHK-Light";
+  font-family: "PingFangHK-Regular";
   color: rgb(182, 168, 127);
   display: block;
   font-size: 70%;
@@ -291,7 +287,7 @@ input[type="tel"] {
   height: 100%;
 }
 .inputClass::placeholder {
-  font-family: "PingFangHK-Light";
+  font-family: "PingFangHK-Regular";
 
   padding-left: 6px;
   color: rgba(255, 255, 255, 0.5);

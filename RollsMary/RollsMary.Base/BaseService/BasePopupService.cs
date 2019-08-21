@@ -62,7 +62,7 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public bool CreatePopup(Type pViewType, string pRtnToken, ModelBase pParam, bool IsPopupButton = false, ActionType pActionType = ActionType.NONE, bool IsPopupAutoLocation = true, bool IsPassAuthorized = true, bool IsPopupFullScreen = false, ScrollBarVisibility pScrollBarVisibility = ScrollBarVisibility.Auto) {
-            if (pViewType == typeof(RollsMary.Base.View.Popup.PopupIVRView)) {
+            if (pViewType == typeof(RollsMary.Base.View.Popup.PopupIVRView) || pViewType == typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView)) {
                 if ((SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid) && SysInfo.CiscoIn.IsWaitingIVR)
                     || (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid) && SysInfo.CiscoOut.IsWaitingIVR)) {
                     ShowMessage(DialogType.Warning, "IVR in progress");
@@ -570,7 +570,22 @@ namespace RollsMary.Base.ViewModel {
             }
         }
 
-
+        public void CreatePopup_MDAgentInfo(string pAgentCodeIn) {
+            Messenger.Default.Send(new Model.FunctionMessage {
+                pLibraryName = "RollsMary.Marketing.dll",
+                pNamespace = "RollsMary.Marketing.View.MDAgentInfoDtlView",
+                pRtnToken = "",
+                pAuthorized = null,
+                pParentTypeKey = TypeKey,
+                pCallMethod = CallMethod.Popup,
+                IsPopupButton = true,
+                pActionType = ActionType.INSERT,
+                IsPopupAutoLocation = false,
+                pScrollBarVisibility = ScrollBarVisibility.Disabled,
+                IsPopupFullScreen = true,
+                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn }
+            });
+        }
 
         #endregion Special Popup
 

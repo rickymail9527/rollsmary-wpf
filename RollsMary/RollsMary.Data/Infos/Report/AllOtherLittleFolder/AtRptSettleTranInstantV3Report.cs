@@ -144,7 +144,7 @@ namespace RollsMary.Data.Infos.Report {
                     rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = __compGroupName, PromptUser = false });
                     var dateStr = Utils.DateTimeToString(_instantDtlLst.FirstOrDefault().wCurDateTime);
                     rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurDateTime", Value = dateStr.Length >= 16 ? dateStr.Substring(0, 16) : "", PromptUser = false });
-                    _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == pCompMainNo.ToString()).FirstOrDefault().wTitle) ?? "";
+                    _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == _instantLst.FirstOrDefault().wCompNoMain.ToString()).FirstOrDefault().wTitle) ?? "";
 
                     rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = _tmpStr, PromptUser = false });
                     //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = __compMainShortName, PromptUser = false });
@@ -238,7 +238,7 @@ namespace RollsMary.Data.Infos.Report {
                     var dateStr = Utils.DateTimeToString(_instantDtlLst.FirstOrDefault().wCurDateTime);
                     rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCurDateTime", Value = dateStr.Length >= 16 ? dateStr.Substring(0, 16) : "", PromptUser = false });
 
-                    _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == pCompMainNo.ToString()).FirstOrDefault().wTitle) ?? "";
+                    _tmpStr = (__lookuplangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == _instantLst.FirstOrDefault().wCompNo.ToString()).FirstOrDefault().wTitle) ?? "";
                     rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = _tmpStr, PromptUser = false });
                     //rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = __compMainShortName, PromptUser = false });
                     rptSettleTranInstant.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtDateTime", Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE), PromptUser = false });

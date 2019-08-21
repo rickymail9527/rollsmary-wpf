@@ -17,11 +17,22 @@ namespace RollsMary.Report.Helpers.RptOptionLst {
                 //Options.Add(new Option() { Key = DepCondSearchType.FY.ToString(), Title = Lang.txtFMSCard_Y });
                 //Options.Add(new Option() { Key = DepCondSearchType.FF.ToString(), Title = Lang.txtFMSCard_F });
                 Options.Add(new Option() { Key = DepCondSearchType.S.ToString(), Title = Lang.txtHSCard });
-                Options.Add(new Option() { Key = DepCondSearchType.C.ToString(), Title = Lang.txtCHSCard });
+
+
+                if (!Share.Global.SysInfo.IsTelB) {
+                    Options.Add(new Option() { Key = DepCondSearchType.C.ToString(), Title = Lang.txtCHSCard });
+                }
+                
                 Options.Add(new Option() { Key = DepCondSearchType.H.ToString(), Title = Lang.txtFDeSlip });
-                Options.Add(new Option() { Key = DepCondSearchType.O.ToString(), Title = Lang.txtOpCard });
+
+                if (!Share.Global.SysInfo.IsTelB) {
+                    Options.Add(new Option() { Key = DepCondSearchType.O.ToString(), Title = Lang.txtOpCard });
+                }
                 Options.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
-                Options.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });
+
+                if (!Share.Global.SysInfo.IsTelB) {
+                    Options.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });
+                }
             }
         }
     }

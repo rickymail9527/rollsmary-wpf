@@ -69,6 +69,9 @@ namespace RollsMary.Data.RequestModels.Enquiry {
         [DataMember]
         public string pExcludePropsChipAcct { get; set; }
 
+        [DataMember]
+        public string pIncludeDownAgent { get; set; }
+
 
     }
 }

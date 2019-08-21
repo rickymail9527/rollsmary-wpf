@@ -169,9 +169,18 @@ namespace RollsMary.WebAPI.YEALINK.Info.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetAppSIP(JsonConvert.DeserializeObject<SetAppSIPModel>(_t.wInputJson));
                                 if (_rtnList != null) {
-                                    _t.wRtnErrCode = 0;
-                                    _t.wRtnMsg = "OK";
-                                    _rtnMsg = "OK";
+                                    if (_rtnList.code == "0") {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    } else if (_rtnList.msg != null) {
+                                        _t.wRtnMsg = _rtnList.msg;
+                                        _rtnMsg = _rtnList.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "Wrong Parameter";
+                                        _rtnMsg = "Wrong Parameter";
+                                        _rtnList = null;
+                                    }
                                 }
                             }
                         }

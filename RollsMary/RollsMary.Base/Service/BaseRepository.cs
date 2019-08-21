@@ -2506,18 +2506,6 @@ namespace RollsMary.Base.Service {
 
         }
 
-        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            GetAgentProfileOthers_ByAgentCodeInRp _rtn = new GetAgentProfileOthers_ByAgentCodeInRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetAgentProfileOthers_ByAgentCodeIn(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public async Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeSUNERPAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt) {
             GetDocumentByCategoryTypeRp _rtn = new GetDocumentByCategoryTypeRp();
             using (var _client = CreateClient()) {

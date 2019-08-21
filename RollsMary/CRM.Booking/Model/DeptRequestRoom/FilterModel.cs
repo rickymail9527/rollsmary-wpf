@@ -116,6 +116,14 @@ namespace CRM.Booking.Model {
         }
         #endregion
 
+        #region MultiComboBox
+        private ObservableCollection<Option> __selectedItems = new ObservableCollection<Option>();
+        public ObservableCollection<Option> SelectedItems {
+            get { return __selectedItems; }
+            set { this.SetValue(ref __selectedItems, value); }
+        }
+        #endregion
+
         #region AutoCompletedTextBox
         public event Action<FilterModel> LostFocus;
 
@@ -201,6 +209,7 @@ namespace CRM.Booking.Model {
     public enum FilterType : byte {
         TextBox,
         ComboBox,
+        MultiComboBox,
         Date,
         AutoCompleteTextBox,
         StaffAutoCompleteTextBox
