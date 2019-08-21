@@ -19,6 +19,20 @@ namespace RollsMary.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class RollingService : IRollingService {
 
+        public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt) {
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _msg = _info.SetRollingCentreSourceStatus(pRt, ref _msg);
+                
+            } catch (Exception _ex) {
+                _msg = (_ex.Message ?? "") + (_msg ?? "");
+               
+            }
+
+            return _msg;
+        }
         public GetRollingCenterPitLstRp GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt)
         {
             GetRollingCenterPitLstRp _rp = new GetRollingCenterPitLstRp();

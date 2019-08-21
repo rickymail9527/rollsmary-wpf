@@ -11,6 +11,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreSourceStatus")]
+        string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterPitLst")]
         GetRollingCenterPitLstRp GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt);
 

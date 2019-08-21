@@ -1061,6 +1061,13 @@ namespace RollsMary.Data.DataContext.RollingContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBatchGuidXML);
 			return ((ISingleResult<GetRollingCenterDetailsLstResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetRollingCentreSourceStatus")]
+		public int SetRollingCentreSourceStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pJson);
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCounterBalResult

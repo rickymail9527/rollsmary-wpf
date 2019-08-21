@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 namespace RollsMary.Rolling.Service {
     public interface IRollingRepository {
         Task<GetRollTranForUpdateByCageRp> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt);
-
+        Task<string> SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt);
+       
         Task<GetRollTranDtlForUpdateRp> GetRollTranDtlForUpdate(long pRollTranTranNo);
         Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt);
         Task<GetRollTranDtlRatioRp> GetRollTranDtlRatio(long pReferRID);

@@ -12562,6 +12562,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 確定使用資金來源?.
+        /// </summary>
+        public static string msgAskConfirmUseSource {
+            get {
+                return ResourceManager.GetString("msgAskConfirmUseSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認不允許此項轉碼？.
         /// </summary>
         public static string msgAskRejectRoll {
@@ -63002,6 +63011,15 @@ namespace RollsMary.Share.Resources {
         public static string txtUSD {
             get {
                 return ResourceManager.GetString("txtUSD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 使用.
+        /// </summary>
+        public static string txtUse {
+            get {
+                return ResourceManager.GetString("txtUse", resourceCulture);
             }
         }
         

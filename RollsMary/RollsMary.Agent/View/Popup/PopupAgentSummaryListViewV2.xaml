@@ -247,7 +247,7 @@
                                         Width="Auto"
                                         MinWidth="60"
                                         Binding="{Binding wLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}"
-                                        Header="{x:Static lang:Lang.wComp}" />
+                                        Header="{x:Static lang:Lang.txtLocation}" />
 
                                 <DataGridTextColumn
                                         Width="Auto"

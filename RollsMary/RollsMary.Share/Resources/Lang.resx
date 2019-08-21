@@ -32127,9 +32127,6 @@
     <value>Poker輸贏數(萬)</value>
   </data>
   <data name="txtPokerIOUCommRate" xml:space="preserve">
-    <value>IOU佣金率(%)</value>
-  </data>
-  <data name="txtPokerIOUCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
   <data name="wEnableAppsSetting" xml:space="preserve">
@@ -32191,5 +32188,11 @@
   </data>
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
+  </data>
+  <data name="txtUse" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="msgAskConfirmUseSource" xml:space="preserve">
+    <value>確定使用資金來源?</value>
   </data>
 </root>

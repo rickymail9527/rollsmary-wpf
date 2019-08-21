@@ -22,7 +22,7 @@
         <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
         <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
-
+        
 
         <uc:UcBusyCtrl x:Key="UcBusy1" />
         <uc:UcBusyCtrl x:Key="UcBusy2" />
@@ -30,6 +30,14 @@
         <uc:UcBusyCtrl x:Key="UcBusy4" />
         <uc:UcBusyCtrl x:Key="UcBusy5" />
         <uc:UcBusyCtrl x:Key="UcBusy6" />
+
+
+        <Button x:Key="ManualProcessingButton"
+                Command="{Binding SourceProcessCommand}"
+                CommandParameter="{Binding PendingProcessingLst, Mode=OneWay}"
+                Content="{x:Static lang:Lang.txtUse}"
+                Visibility="{Binding EnableManualProcessing, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
+        
 
         <Button x:Key="PrintButton"
                 Command="{Binding PrintRollDtlLstCommand}"
@@ -75,7 +83,7 @@
             </Style.Triggers>
         </Style>
 
-
+    
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource UcBusy1}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
@@ -406,6 +414,7 @@
                         </StackPanel>
 
                         <b:ListViewEx
+                            x:Name="GetRollingCenterLst_CR"
                             Margin="0,0,0,10"
                             VerticalAlignment="Stretch"
                             b:GridViewSort.DataSort="True"
@@ -484,7 +493,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    <GridViewColumn Header="{}">
+                                    <GridViewColumn Header="{DynamicResource ManualProcessingButton}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">

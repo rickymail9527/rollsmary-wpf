@@ -3253,4 +3253,8 @@
       <Column Name="wCardStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetRollingCentreSourceStatus" Method="SetRollingCentreSourceStatus">
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>
