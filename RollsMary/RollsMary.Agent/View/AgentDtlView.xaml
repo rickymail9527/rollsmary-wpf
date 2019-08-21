@@ -520,7 +520,7 @@
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCName}" />
                                 <TextBox
                                     x:Name="tbCName"
-                                    MaxLength="30"
+                                    MaxLength="100"
                                     Style="{StaticResource TextBoxStyle}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="LostFocus">
@@ -538,7 +538,7 @@
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEName}" />
                                 <TextBox
                                     x:Name="tbEName"
-                                    MaxLength="40"
+                                    MaxLength="80"
                                     Style="{StaticResource TextBoxStyle}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="LostFocus">
@@ -556,7 +556,7 @@
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtNickName}" />
                                 <TextBox
                                     x:Name="tbNickName"
-                                    MaxLength="30"
+                                    MaxLength="80"
                                     Style="{StaticResource TextBoxStyle}">
                                     <TextBox.Text>
                                         <Binding
