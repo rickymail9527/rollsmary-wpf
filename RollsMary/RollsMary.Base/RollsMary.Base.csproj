@@ -526,7 +526,7 @@
     <Compile Include="ViewModel\UserControls\UcMthEndFxRateViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPagerViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoEnlargeViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\UcPhotoV2ViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcPhotoSUNERPViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcQuestionnaireViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStaffViewModel.cs" />
@@ -849,8 +849,8 @@
     <Compile Include="View\UserControls\CRM\UcDateRangeView.xaml.cs">
       <DependentUpon>UcDateRangeView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\UcPhotoV2View.xaml.cs">
-      <DependentUpon>UcPhotoV2View.xaml</DependentUpon>
+    <Compile Include="View\UserControls\UcPhotoSUNERPView.xaml.cs">
+      <DependentUpon>UcPhotoSUNERPView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcPrintLayoutView.xaml.cs">
       <DependentUpon>UcPrintLayoutView.xaml</DependentUpon>
@@ -1364,7 +1364,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\UserControls\UcPhotoV2View.xaml">
+    <Page Include="View\UserControls\UcPhotoSUNERPView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

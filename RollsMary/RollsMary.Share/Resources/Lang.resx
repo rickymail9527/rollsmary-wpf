@@ -30951,7 +30951,7 @@
     <value>玩家下限</value>
   </data>
   <data name="txtPlayerNickName" xml:space="preserve">
-    <value>玩家暱稱</value>
+    <value>Poker 玩家暱稱</value>
   </data>
   <data name="txtPokerPendingCapital" xml:space="preserve">
     <value>待送本金(萬)</value>

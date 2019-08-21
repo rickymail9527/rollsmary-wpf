@@ -18,7 +18,7 @@ using System.Windows.Media.Imaging;
 
 namespace RollsMary.Base.ViewModel.UserControls {
 
-    public class UcPhotoV2ViewModel : ViewModelBase {
+    public class UcPhotoSUNERPViewModel : ViewModelBase {
 
         public override void Cleanup() {
             if (wPhoto != null) {
@@ -37,7 +37,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public Service.BaseRepository __repository = new Service.BaseRepository();
         private GetDocumentByCategoryTypeResult __docResult = new GetDocumentByCategoryTypeResult();
         private List<GetDocumentByCategoryTypeResult> __docResultLst = new List<GetDocumentByCategoryTypeResult>();
-        public UcPhotoV2ViewModel(string title, string wCategory, string wRefTable, long? wRefID, string wFileType, bool isReadOnly = false, bool CanPopup = true) {
+        public UcPhotoSUNERPViewModel(string title, string wCategory, string wRefTable, long? wRefID, string wFileType, bool isReadOnly = false, bool CanPopup = true) {
             if (!string.IsNullOrEmpty(title))
                 this.title = title;
             else {

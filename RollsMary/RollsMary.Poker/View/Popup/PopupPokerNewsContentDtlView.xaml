@@ -39,7 +39,7 @@
                                     BorderBrush="LightGray"
                                     BorderThickness="1"
                                     CornerRadius="5">
-                                    <uc:UcPhotoView DataContext="{Binding UcPhotoVM1}" />
+                                    <uc:UcPhotoSUNERPView DataContext="{Binding UcPhotoVM}" />
                                 </Border>
                             </WrapPanel>
 

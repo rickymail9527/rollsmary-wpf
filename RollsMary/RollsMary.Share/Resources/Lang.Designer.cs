@@ -46512,7 +46512,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 玩家暱稱.
+        ///   Looks up a localized string similar to Poker 玩家暱稱.
         /// </summary>
         public static string txtPlayerNickName {
             get {

@@ -3,10 +3,10 @@
     /// <summary>
     /// Interaction logic for UcRole.xaml
     /// </summary>
-    public partial class UcPhotoV2View
+    public partial class UcPhotoSUNERPView
         : BaseCore {
 
-        public UcPhotoV2View() {
+        public UcPhotoSUNERPView() {
             InitializeComponent();
         }
     }

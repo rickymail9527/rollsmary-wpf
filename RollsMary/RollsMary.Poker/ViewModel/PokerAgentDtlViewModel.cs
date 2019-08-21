@@ -44,7 +44,7 @@ namespace RollsMary.Poker.ViewModel {
                         PokerAgentData = ParamIn.bData as GetPokerAgentResult;
                         if (PokerAgentData != null) {
                             UcAgentVM.wAgentCodeIn = PokerAgentData.AgentCodeIn;
-                            wIsActivatePoker = PokerAgentData.IsActivatePoker == Convert.ToChar("Y") ? true : false;
+                            wIsActivatePoker = PokerAgentData.IsActivatePoker == Convert.ToChar("Y") ? "Y" : "N";
                             wIsInsurePoker = PokerAgentData.IsInsurePoker == Convert.ToChar("Y") ? true : false;
                             wIsExcludePokerComm = PokerAgentData.ExcludePokerComm == Convert.ToChar("Y") ? true : false;
                             wIsPokerMNotic = PokerAgentData.IsPokerMNotic == Convert.ToChar("Y") ? true : false;
@@ -101,8 +101,8 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private bool _wIsActivatePoker = false;
-        public bool wIsActivatePoker {
+        private string _wIsActivatePoker = string.Empty;
+        public string wIsActivatePoker {
 
             get { return _wIsActivatePoker; }
             set {
@@ -231,7 +231,7 @@ namespace RollsMary.Poker.ViewModel {
                 Item.Add(new PokerAgentItem {
                     AgentCodeIn = UcAgentVM.wAgentCodeIn,
                     PokerNickName = "",
-                    IsActivatePoker = wIsActivatePoker ? 'Y' : 'N',
+                    IsActivatePoker = wIsActivatePoker == "Y" ? 'Y' : 'N',
                     IsInsurePoker = wIsInsurePoker ? 'Y' : 'N',
                     IsPokerMNotic = wIsPokerMNotic ? 'Y' : 'N',
                     PokerShowWinPercent = wIsPokerShowWinPercent ? 'Y' : 'N',

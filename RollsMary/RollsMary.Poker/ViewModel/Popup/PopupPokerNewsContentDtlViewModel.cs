@@ -13,8 +13,8 @@ using System.Windows;
 namespace RollsMary.Poker.ViewModel.Popup {
     public class PopupPokerNewsContentDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
-            if (UcPhotoVM1 != null) {
-                UcPhotoVM1.ClearPhoto();
+            if (UcPhotoVM != null) {
+                UcPhotoVM.ClearPhoto();
             }
 
             base.Cleanup();
@@ -106,17 +106,17 @@ namespace RollsMary.Poker.ViewModel.Popup {
             set { Set(() => IsEnabledUcPhotoVM1, ref _IsEnabledUcPhotoVM1, value); }
         }
 
-        private UcPhotoV2ViewModel _ucPhotoVM1;
+        private UcPhotoSUNERPViewModel _ucPhotoVM;
 
-        public UcPhotoV2ViewModel UcPhotoVM1 {
+        public UcPhotoSUNERPViewModel UcPhotoVM {
             get {
-                if (_ucPhotoVM1 == null) {
-                    _ucPhotoVM1 = new UcPhotoV2ViewModel(Lang.txtPokerBannerImageUpload, FileCategory.POKERNEWS.ToString(), "Document", null, FileType.ID.ToString(), true);
-                    _ucPhotoVM1.borderThickness = 0;
-                    _ucPhotoVM1.IsUseWaterMark = true;
-                    _ucPhotoVM1.IsAutoSave = true;
+                if (_ucPhotoVM == null) {
+                    _ucPhotoVM = new UcPhotoSUNERPViewModel(Lang.txtPokerBannerImageUpload, FileCategory.POKERNEWS.ToString(), "Document", null, FileType.ID.ToString(), true);
+                    _ucPhotoVM.borderThickness = 0;
+                    _ucPhotoVM.IsUseWaterMark = true;
+                    _ucPhotoVM.IsAutoSave = true;
                 }
-                return _ucPhotoVM1;
+                return _ucPhotoVM;
             }
         }
 
@@ -147,8 +147,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
                             wSubTitle = PokerNewsContentData.Subtitle;
                             wDetails = PokerNewsContentData.Details;
                             wIsDefault = PokerNewsContentData.IsDefault.ToString();
-                            UcPhotoVM1.wRefRID = PokerNewsContentData.RowID;
-                            UcPhotoVM1.isVisReadOnly = Visibility.Visible;
+                            UcPhotoVM.wRefRID = PokerNewsContentData.RowID;
+                            UcPhotoVM.isVisReadOnly = Visibility.Visible;
                         }
 
                         IsNew = true;
@@ -156,8 +156,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     case ActionType.INSERT:
                         //   wTitleName = Lang.txtPokerAgentRollInfo_AddNew;
                         IsNew = false;
-                        UcPhotoVM1.IsAutoSave = false;
-                        UcPhotoVM1.isVisReadOnly = Visibility.Visible;
+                        UcPhotoVM.IsAutoSave = false;
+                        UcPhotoVM.isVisReadOnly = Visibility.Visible;
                         break;
                 }
                 //  Run_Base_Command(CommandLst.SearchCommand);
@@ -265,8 +265,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
                     if (_rp != null) {
                         if (_rp.msg == "OK") {
-                            if (UcPhotoVM1.NewPhoto == true) {
-                                _PhotoSaveResult = UcPhotoVM1.SaveFile(_rp.wResult.RowID.ToString(), base.UpdateUserRid);
+                            if (UcPhotoVM.NewPhoto == true) {
+                                _PhotoSaveResult = UcPhotoVM.SaveFile(_rp.wResult.RowID.ToString(), base.UpdateUserRid);
                             }
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                             Run_CloseCommand(PopupResultType.Success);
