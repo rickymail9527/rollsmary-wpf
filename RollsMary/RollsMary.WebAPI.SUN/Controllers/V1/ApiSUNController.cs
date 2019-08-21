@@ -1354,6 +1354,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         agent_type = _m.wType,
                         agent_code_in = _m.wAgentCodeIn,
                         old_agent_code = _m.wAgentCode_Old,
+                        account_type_code = _m.wAccountType,
                         agent_code = _m.wAgentCode,
                         agent_cn_name = _m.wCName,
                         agent_en_name = _m.wEName,
