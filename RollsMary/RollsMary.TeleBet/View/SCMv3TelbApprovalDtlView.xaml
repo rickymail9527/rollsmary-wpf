@@ -32,7 +32,10 @@
             DockPanel.Dock="Top"
             Style="{StaticResource Header1Style}"
             Text="{x:Static lang:Lang.typeSCMV3TELBAPPROVALDTL_Core}" />
-        <DockPanel Margin="0,10,0,5" DockPanel.Dock="Top" x:Name="dpTelebet" >
+        <DockPanel
+            x:Name="dpTelebet"
+            Margin="0,10,0,5"
+            DockPanel.Dock="Top">
             <TextBlock
                 Margin="0,0,0,0"
                 DockPanel.Dock="Top"
@@ -40,6 +43,7 @@
                 Text="{x:Static lang:Lang.txtApproveData_Telebet}" />
             <AdornerDecorator>
                 <b:ListViewEx
+                    MaxHeight="300"
                     VerticalAlignment="Stretch"
                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
@@ -52,10 +56,14 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtFollowing}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox Content="" VerticalAlignment="Center" Margin="30,0,0,0" 
-                                                        IsChecked="{Binding IsReserved , Converter={StaticResource CheckBoxValConverter}}" 
-                                                        IsEnabled="{Binding IsReserved , Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter= 'N' }" 
-                                                        Command="{Binding Path=DataContext.ReserveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
+                                        <CheckBox
+                                            Margin="30,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding Path=DataContext.ReserveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Content=""
+                                            IsChecked="{Binding IsReserved, Converter={StaticResource CheckBoxValConverter}}"
+                                            IsEnabled="{Binding IsReserved, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -65,10 +73,10 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button
-                                            IsEnabled="{Binding ResponseStatus, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter= 'S' }" 
                                             Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
-                                            Content="{x:Static lang:Lang.btnReject}" />
+                                            Content="{x:Static lang:Lang.btnReject}"
+                                            IsEnabled="{Binding ResponseStatus, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='S'}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -78,19 +86,19 @@
                                     <DataTemplate>
                                         <StackPanel Width="150">
                                             <b:ListBoxEx
-                                                IsEnabled="{Binding IsEnableChipType}"
                                                 DisplayMemberPath="Title"
+                                                IsEnabled="{Binding IsEnableChipType}"
                                                 ItemsSource="{x:Static opt:TelebetBuyChipOptLst.OptionsNormal}"
                                                 SelectedValue="{Binding ChipType}"
-                                                SelectedValuePath="Key" 
-                                                Visibility="{Binding ChipType, Converter={converter:ComparisonConverter CompareType=Equals ,IsInverse=True}, ConverterParameter='EG'}"/>
+                                                SelectedValuePath="Key"
+                                                Visibility="{Binding ChipType, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='EG'}" />
                                             <b:ListBoxEx
-                                                IsEnabled="{Binding IsEnableChipType}"
                                                 DisplayMemberPath="Title"
+                                                IsEnabled="{Binding IsEnableChipType}"
                                                 ItemsSource="{x:Static opt:TelebetBuyChipOptLst.OptionsSpecial}"
                                                 SelectedValue="{Binding ChipType}"
-                                                SelectedValuePath="Key" 
-                                                Visibility="{Binding ChipType, Converter={converter:ComparisonConverter CompareType=Equals ,IsInverse=False}, ConverterParameter='EG'}"/>
+                                                SelectedValuePath="Key"
+                                                Visibility="{Binding ChipType, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=False}, ConverterParameter='EG'}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -126,7 +134,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding RecType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_GroupBy}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wTelebetDateTime}" />
                             <GridViewColumn DisplayMemberBinding="{Binding TelbCustomerID}" Header="{x:Static lang:Lang.wTelbCustomerID}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_SUNERP_Remark}"/>
+                            <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CustCName}" Header="{x:Static lang:Lang.txtTelbCName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
 
@@ -142,7 +150,10 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wTelbCreditAvaliable}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding AvailCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding TelbNotifyAgent,Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NO_NEED'}"/>
+                                        <TextBlock
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{Binding AvailCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                            Visibility="{Binding TelbNotifyAgent, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NO_NEED'}" />
 
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -161,7 +172,10 @@
                 </b:ListViewEx>
             </AdornerDecorator>
         </DockPanel>
-        <DockPanel Margin="0,10,0,5" Visibility="{Binding IsShowEasyBet, Converter={StaticResource BoolToVisibilityConverter}}" x:Name="dpEasyBet" >
+        <DockPanel
+            x:Name="dpEasyBet"
+            Margin="0,10,0,5"
+            Visibility="{Binding IsShowEasyBet, Converter={StaticResource BoolToVisibilityConverter}}">
             <TextBlock
                 Margin="0,0,0,0"
                 DockPanel.Dock="Top"
@@ -181,14 +195,18 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtFollowing}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox Content="" VerticalAlignment="Center" Margin="30,0,0,0" 
-                                                        IsChecked="{Binding IsReserved , Converter={StaticResource CheckBoxValConverter}}" 
-                                                        IsEnabled="{Binding IsReserved , Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter= 'N' }" 
-                                                        Command="{Binding Path=DataContext.ReserveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
+                                        <CheckBox
+                                            Margin="30,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding Path=DataContext.ReserveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Content=""
+                                            IsChecked="{Binding IsReserved, Converter={StaticResource CheckBoxValConverter}}"
+                                            IsEnabled="{Binding IsReserved, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            
+
                             <GridViewColumn Header="">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -232,7 +250,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding RecType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_GroupBy}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wTelebetDateTime}" />
                             <GridViewColumn DisplayMemberBinding="{Binding TelbCustomerID}" Header="{x:Static lang:Lang.wTelbCustomerID}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_SUNERP_Remark}"/>
+                            <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CustCName}" Header="{x:Static lang:Lang.txtTelbCName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding CurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
 
@@ -247,7 +265,10 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wTelbCreditAvaliable}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Style="{StaticResource RightAlignStyle}" Text="{Binding AvailCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding TelbNotifyAgent,Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NO_NEED'}" />
+                                        <TextBlock
+                                            Style="{StaticResource RightAlignStyle}"
+                                            Text="{Binding AvailCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                            Visibility="{Binding TelbNotifyAgent, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NO_NEED'}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -263,12 +284,16 @@
             </AdornerDecorator>
         </DockPanel>
 
-        <DockPanel Margin="0,10,0,5" DockPanel.Dock="top" Height="auto" MaxHeight="380">
+        <DockPanel
+            Height="auto"
+            MaxHeight="380"
+            Margin="0,10,0,5"
+            DockPanel.Dock="top">
             <TextBlock
                 Margin="0,0,0,0"
                 DockPanel.Dock="Top"
                 FontWeight="Bold"
-                 Text="{x:Static lang:Lang.txtApproveData_TelebetPropsChip}" />
+                Text="{x:Static lang:Lang.txtApproveData_TelebetPropsChip}" />
             <AdornerDecorator>
                 <b:ListViewEx
                     VerticalAlignment="Stretch"
@@ -280,27 +305,26 @@
                     ScrollViewer.VerticalScrollBarVisibility="Visible">
                     <b:ListViewEx.View>
                         <GridView>
-                            <!--Column 0-->
-                            <GridViewColumn Header="" Width="100">
+                            <!--  Column 0  -->
+                            <GridViewColumn Width="100" Header="">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button
-                                            IsEnabled="{Binding ResponseStatus, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter= 'S' }" 
                                             Command="{Binding Path=DataContext.Reject_TeletbetPropsChip_Command, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
-                                            Content="{x:Static lang:Lang.btnReject}" 
-                                            Visibility="{Binding IsShowRejectButton, Converter={StaticResource BoolToVisibilityConverter}}"
-                                            />
+                                            Content="{x:Static lang:Lang.btnReject}"
+                                            IsEnabled="{Binding ResponseStatus, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='S'}"
+                                            Visibility="{Binding IsShowRejectButton, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                                   
-                            <!--Column 1-->
-                            <GridViewColumn Header="" Width="100">
-                                <GridViewColumn.CellTemplate >
+
+                            <!--  Column 1  -->
+                            <GridViewColumn Width="100" Header="">
+                                <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button 
+                                        <Button
                                             x:Name="btnApprove"
                                             Command="{Binding Path=DataContext.Approve_TeletbetPropsChip_Command, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
@@ -322,101 +346,101 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!--Column 2--><!--
-                            <GridViewColumn                                         
+                            <!--  Column 2  -->
+                            <!--
+                            <GridViewColumn
                                         Header="{x:Static lang:Lang.wCompNo}"
                                         DisplayMemberBinding="{Binding CageCName}" >
                             </GridViewColumn>-->
 
-                            <!--Column 3-->
-                                    <GridViewColumn
-                                        Header="{x:Static lang:Lang.wCurDateTime}"
-                                        DisplayMemberBinding="{Binding CrtTimestamp,
-                                        Converter={converter:DateTimeConverter ToLocal=True}, 
-                                        StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
-                                        b:GridViewSort.PropertyName="CrtTimestamp"
-                                         />
-
-                            <!--Column 4-->
-                            <GridViewColumn  
-                                        Header="{x:Static lang:Lang.global_txtYearMth}"
-                                        DisplayMemberBinding="{Binding YearMth}"
-                                        b:GridViewSort.PropertyName="YearMth">
-                            </GridViewColumn>
-
-                            <!--Column 5-->
-                            <GridViewColumn 
-                                        Header="{x:Static lang:Lang.wChipCode}" 
-                                        DisplayMemberBinding="{Binding ChipCode, Converter={StaticResource OptionConverter}
-                                        , ConverterParameter={x:Static opt:SCMV3ChipCodeTypeOptLst.Options}}"
-                                        b:GridViewSort.PropertyName="ChipCode"/>
-
-                            <!--Column 6-->
+                            <!--  Column 3  -->
                             <GridViewColumn
-                                        DisplayMemberBinding="{Binding CurrCode, Converter={StaticResource OptionConverter}
-                                        , ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
-                                                Header="{x:Static lang:Lang.wCurrCode}" 
-                                        b:GridViewSort.PropertyName="CurrCode"/>
+                                b:GridViewSort.PropertyName="CrtTimestamp"
+                                DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                                Header="{x:Static lang:Lang.wCurDateTime}" />
+
+                            <!--  Column 4  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="YearMth"
+                                DisplayMemberBinding="{Binding YearMth}"
+                                Header="{x:Static lang:Lang.global_txtYearMth}" />
+
+                            <!--  Column 5  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="ChipCode"
+                                DisplayMemberBinding="{Binding ChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SCMV3ChipCodeTypeOptLst.Options}}"
+                                Header="{x:Static lang:Lang.wChipCode}" />
+
+                            <!--  Column 6  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="CurrCode"
+                                DisplayMemberBinding="{Binding CurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                Header="{x:Static lang:Lang.wCurrCode}" />
 
 
-                            <!--Column 7-->
-                            <GridViewColumn 
-                                        DisplayMemberBinding="{Binding ECityPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:EPlayTypeLst.Options}}"
-                                                Header="{x:Static lang:Lang.txtEPlayType}"
-                                        b:GridViewSort.PropertyName="ECityPlayType"/>
+                            <!--  Column 7  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="ECityPlayType"
+                                DisplayMemberBinding="{Binding ECityPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:EPlayTypeLst.Options}}"
+                                Header="{x:Static lang:Lang.txtEPlayType}" />
 
-                            <!--Column 8-->
-                            <GridViewColumn  
-                                        Header="{x:Static lang:Lang.wCashChipAmt}"
-                                        b:GridViewSort.PropertyName="CashChipAmt"
-                                        DisplayMemberBinding="{Binding CashChipAmt,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
-                            </GridViewColumn>
-
-
-                            <!--Column 9-->
-                            <GridViewColumn  
-                                        Header="{x:Static lang:Lang.wNNChipAmt}"
-                                        b:GridViewSort.PropertyName="NNChipAmt"
-                                        DisplayMemberBinding="{Binding NNChipAmt,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
-                            </GridViewColumn>
+                            <!--  Column 8  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="CashChipAmt"
+                                DisplayMemberBinding="{Binding CashChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                Header="{x:Static lang:Lang.wCashChipAmt}" />
 
 
-                            <!--Column 10--><!--
-                            <GridViewColumn 
-                                        DisplayMemberBinding="{Binding UpdByCName}" 
-                                        Header="{x:Static lang:Lang.wUpdBy}" 
+                            <!--  Column 9  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="NNChipAmt"
+                                DisplayMemberBinding="{Binding NNChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                Header="{x:Static lang:Lang.wNNChipAmt}" />
+
+
+                            <!--  Column 10  -->
+                            <!--
+                            <GridViewColumn
+                                        DisplayMemberBinding="{Binding UpdByCName}"
+                                        Header="{x:Static lang:Lang.wUpdBy}"
                                         b:GridViewSort.PropertyName="UpdByCName"/>
 
 
-                            --><!--Column 11--><!--
+                            -->
+                            <!--  Column 11  -->
+                            <!--
                             <GridViewColumn
                                         b:GridViewSort.PropertyName="UpdDT"
                                         DisplayMemberBinding="{Binding UpdDT, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
-                                        Header="{x:Static lang:Lang.wUpdDt}" 
+                                        Header="{x:Static lang:Lang.wUpdDt}"
                                         />
 
 
-                            --><!--Column 12--><!--
-                            <GridViewColumn 
+                            -->
+                            <!--  Column 12  -->
+                            <!--
+                            <GridViewColumn
                                         DisplayMemberBinding="{Binding SysStatus, Converter={StaticResource OptionConverter}
-                                        , ConverterParameter={x:Static opt:TelebetPropsChipTranSysStatusOptLst.Options}}" 
-                                        Header="{x:Static lang:Lang.global_txtStatus}" 
-                                        
-                                        
+                                        , ConverterParameter={x:Static opt:TelebetPropsChipTranSysStatusOptLst.Options}}"
+                                        Header="{x:Static lang:Lang.global_txtStatus}"
+
+
                                         b:GridViewSort.PropertyName="SysStatus"/>
 
-                            --><!--Column 13--><!--
-                            <GridViewColumn 
+                            -->
+                            <!--  Column 13  -->
+                            <!--
+                            <GridViewColumn
                                         DisplayMemberBinding="{Binding ResponseStatus, Converter={StaticResource OptionConverter}
-                                        , ConverterParameter={x:Static opt:TelebetPropsChipTranResponseStatusOptLst.Options}}" 
-                                        Header="{x:Static lang:Lang.txt_CallOut_status}" 
+                                        , ConverterParameter={x:Static opt:TelebetPropsChipTranResponseStatusOptLst.Options}}"
+                                        Header="{x:Static lang:Lang.txt_CallOut_status}"
                                         b:GridViewSort.PropertyName="ResponseStatus"/>-->
 
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
             </AdornerDecorator>
-        </DockPanel>     
-            
+        </DockPanel>
+
     </DockPanel>
 </local:BaseCore>

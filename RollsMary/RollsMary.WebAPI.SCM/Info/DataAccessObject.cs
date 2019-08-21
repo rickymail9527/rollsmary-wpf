@@ -99,22 +99,12 @@ namespace RollsMary.WebAPI.SCM.Info {
                         _dc.CommandTimeout = 45;
 
                         List<SCM_ActionPropsChipResult> _lst = new List<SCM_ActionPropsChipResult>();
-
                         SCM_ActionPropsChipResult objSCM_ActionPropsChipResult = new SCM_ActionPropsChipResult();
-
                         SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-
                         _symCrpt.Salt = Lang.wSaltAgentWebPassword;
 
-                        _lst = _dc.SCM_ActionPropsChip(pRt.ZoneCd,
-                                                        pRt.YearMth,
-                                                        pRt.ECityPlayType,
-                                                        pRt.CashChipAmt,
-                                                        pRt.NNChipAmt,
-                                                        pRt.RefRid,
-                                                        ref _errCode,
-                                                        ref _errMsg)
-                                                       .ToList();
+                        _lst = _dc.SCM_ActionPropsChip(pRt.ZoneCd, pRt.YearMth, pRt.ECityPlayType, pRt.CashChipAmt,
+                                                       pRt.NNChipAmt, pRt.RefRid, ref _errCode, ref _errMsg).ToList();
 
                         if (_lst.Any() && _errCode == (int)SCMv3ErrorCode.NoError) {
                             objSCM_ActionPropsChipResult = _lst.FirstOrDefault();
