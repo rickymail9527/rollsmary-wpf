@@ -1259,7 +1259,11 @@
         public const string POKERLSTV2 = "POKERLSTV2";
         public const string POKERAGENTROLLMANAGEMENT = "POKERAGENTROLLMANAGEMENT";
         public const string POKERLEVEL = "POKERLEVEL";
-
+        public const string POKERNEWSLST = "POKERNEWSLST";
+        public const string POKERNEWSDTL = "POKERNEWSDTL";
+        public const string POKERNEWSCONTENTDTL = "POKERNEWSCONTENTDTL";
+        public const string POKERAGENTLST = "POKERAGENTLST";
+        public const string POKERAGENTDTL = "POKERAGENTDTL";
 
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";

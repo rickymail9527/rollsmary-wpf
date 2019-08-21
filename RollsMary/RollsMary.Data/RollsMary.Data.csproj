@@ -614,6 +614,9 @@
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentCheckinActivitiesResult.cs" />
     <Compile Include="Extend\Poker\GetPokerLevelResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerNewsContentResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerNewsGroupResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerNewsResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerReserveLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentCapitalLstResult.cs" />
@@ -2058,6 +2061,12 @@
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerAgentRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerNewsContentByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerNewsContentRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerNewsByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerNewsGroupRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerNewsRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerLevelRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollManagementLstRt.cs" />
@@ -2066,8 +2075,10 @@
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSMSPreviewRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSendSMSResultRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerSettleItemSetRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerAgentRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
+    <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />
