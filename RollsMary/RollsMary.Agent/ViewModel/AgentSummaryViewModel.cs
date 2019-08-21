@@ -2522,7 +2522,6 @@ namespace RollsMary.Agent.ViewModel {
                                     auth.wExpAuthDataStr = "‧ " + Lang.txtRemarkTitle + "(" + auth.wAuRemarkValue + ")";
                                 }
                             }
-
                         }
 
                         //Update IVR User

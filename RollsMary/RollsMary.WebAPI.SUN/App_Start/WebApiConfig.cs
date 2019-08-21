@@ -24,7 +24,7 @@ namespace RollsMary.WebAPI.SUN {
               defaults: new { action = RouteParameter.Optional }
           );
 
-            config.Services.Replace(typeof(IHttpControllerSelector), new NamespaceHttpControllerSelector(config));
+           config.Services.Replace(typeof(IHttpControllerSelector), new NamespaceHttpControllerSelector(config));
         }
     }
 }

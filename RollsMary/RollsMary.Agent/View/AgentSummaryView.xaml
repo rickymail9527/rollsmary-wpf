@@ -2112,13 +2112,18 @@
                                                     <StackPanel>
                                                         <!--  賬房授權  -->
                                                         <StackPanel Orientation="Horizontal">
-                                                            <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
+                                                            <StackPanel Margin="0,0,-100,0" Orientation="Horizontal">
                                                                 <TextBlock
                                                                     MaxWidth="400"
                                                                     Text="{Binding wCageAuthDataStr}"
+                                                                    Foreground="Red"
+                                                                    FontWeight="Bold"
                                                                     TextWrapping="Wrap" />
+                                                                
                                                             </StackPanel>
+                                                            <Line Stroke="Black" X1="0" Y1="25" X2="200" Y2="25" />
                                                         </StackPanel>
+                                                        
                                                         <!--  消費授權  -->
                                                         <StackPanel Orientation="Horizontal">
                                                             <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
