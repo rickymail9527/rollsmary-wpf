@@ -31646,6 +31646,36 @@
   <data name="typePOPUPEXPENSESMSPREVIEW_Core" xml:space="preserve">
     <value>消費SMS預覽</value>
   </data>
+  <data name="typeMARKETING_ACCOUNTDATAANALYSIS_Core" xml:space="preserve">
+    <value>客戶數據分析Top Bar</value>
+  </data>
+  <data name="txtOtherGroup" xml:space="preserve">
+    <value>其他組</value>
+  </data>
+  <data name="txtPart5_FundFlowSource" xml:space="preserve">
+    <value>第五部分: 資金流來源</value>
+  </data>
+  <data name="txtSOMarkerAmount" xml:space="preserve">
+    <value>股本及借貸額</value>
+  </data>
+  <data name="txtHKDUnit10K" xml:space="preserve">
+    <value>港幣|單位(萬)</value>
+  </data>
+  <data name="txtFundFlowSource" xml:space="preserve">
+    <value>資金流來源</value>
+  </data>
+  <data name="txtHighestOperateAmount" xml:space="preserve">
+    <value>最高開營運金額</value>
+  </data>
+  <data name="txtAverageOperateAmount" xml:space="preserve">
+    <value>平均開營運金額</value>
+  </data>
+  <data name="txtMonthRollingS" xml:space="preserve">
+    <value>月轉碼</value>
+  </data>
+  <data name="txtMonthRollingM" xml:space="preserve">
+    <value>月轉碼(萬)</value>
+  </data>
   <data name="txtCashInRolling" xml:space="preserve">
     <value>*此戶口現金入場請電話通知上線</value>
   </data>
@@ -31977,11 +32007,11 @@
   <data name="txtIOUNotify" xml:space="preserve">
     <value>*此戶口出M需電話通知上線</value>
   </data>
-  <data name="global_txtMapUpdBy" xml:space="preserve">
-    <value>配對經手人</value>
+  <data name="global_txtRemittanceUpdBy" xml:space="preserve">
+    <value>匯款經手人</value>
   </data>
-  <data name="global_txtMapAuthBy" xml:space="preserve">
-    <value>配對授權人</value>
+  <data name="global_txtRemittanceAuthBy" xml:space="preserve">
+    <value>匯款授權人</value>
   </data>
   <data name="txtRemittanceAmt_CS" xml:space="preserve">
     <value>入數總額(萬)</value>
@@ -32210,5 +32240,26 @@
   </data>
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
+  </data>
+  <data name="txtIsPriority" xml:space="preserve">
+    <value>[優先處理]</value>
+  </data>
+  <data name="typeSUNERP_APPROVAL_Core" xml:space="preserve">
+    <value>批額審核</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_MAP_Core" xml:space="preserve">
+    <value>匯款配對</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_CUTSHIFT_Core" xml:space="preserve">
+    <value>匯款截更</value>
+  </data>
+  <data name="txtPart6_Doc" xml:space="preserve">
+    <value>第六部分: 文件</value>
+  </data>
+  <data name="txtMDAgentDocument" xml:space="preserve">
+    <value>背景資料</value>
+  </data>
+  <data name="action_UPDATE_CI_COMM_Core" xml:space="preserve">
+    <value>更新公司IOU額外權限</value>
   </data>
 </root>

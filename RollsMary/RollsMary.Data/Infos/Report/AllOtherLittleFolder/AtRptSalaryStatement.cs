@@ -34,6 +34,7 @@ namespace RollsMary.Data.Infos.Report {
         private List<GetRptCompNameByLangResult> __compNameByLang;
         private string __langCode;
         private ReportInfo __info;
+        private string __rptPrintTime = "";
 
 
         public AtRptSalaryStatement(NameValueCollection valCollect) {
@@ -49,8 +50,11 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pUseOldFormat"] is string) _useOldFormat = __valCollect["pUseOldFormat"].ToString();
             if (__valCollect["pLocationGrp"] is string) _LocationGrp = __valCollect["pLocationGrp"].ToString();
-
-            return ExportAtRptSalaryStatement();
+            //2019-08-13 OP#32688 UE糧單 
+            if (__IsTelB)
+                return ExportAtRptSalaryStatement_UE();
+            else
+                return ExportAtRptSalaryStatement();
         }
 
         private byte[] ExportAtRptSalaryStatement() {
@@ -1038,6 +1042,286 @@ namespace RollsMary.Data.Infos.Report {
 
         }
 
+        private byte[] ExportAtRptSalaryStatement_UE() {
+            List<GetCountryListResult> _locGrpLst = __info.GetCountryList();
+            string pLocationGrp = "";
+            string pTryRunMode = "";
+            string pIsIncludeSummaryDownDtl = "Y";
+            string pIsIncludeFoodDrinkBF = "Y";
+            string pIsIncludeMarkerRpt = "Y";
+            string pIsIncludeExpenseBF = "Y";
+            string pIsIncludeMthEndExpense = "Y";
+            string pIsIncludeRewards = "Y";
+            string pLocationGrpDtl = "";
+            string pIsExtraComm = "N";
+
+            //  string _txtTitleName, _txtFullName, _txtC_Comm, _txtS_Comm, _txtI_Comm, _txtTotal;
+
+            if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
+            if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
+            if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            if (__valCollect["pAgentCodeIns"] is string) pAgentCodeIns = __valCollect["pAgentCodeIns"].ToString();
+            if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pUpdBy"] is string) pUpdBy = __valCollect["pUpdBy"].ToString();
+            if (__valCollect["pWatermark"] is string) pWatermark = __valCollect["pWatermark"].ToString();
+            if (__valCollect["pKioskType"] is string) pKioskType = __valCollect["pKioskType"].ToString();
+            if (__valCollect["pTryRunMode"] is string) pTryRunMode = __valCollect["pTryRunMode"].ToString();
+            if (__valCollect["pIsIncludeSummaryDownDtl"] is string) pIsIncludeSummaryDownDtl = __valCollect["pIsIncludeSummaryDownDtl"].ToString();
+            if (__valCollect["pIsIncludeFoodDrinkBF"] is string) pIsIncludeFoodDrinkBF = __valCollect["pIsIncludeFoodDrinkBF"].ToString();
+            if (__valCollect["pIsIncludeMarkerRpt"] is string) pIsIncludeMarkerRpt = __valCollect["pIsIncludeMarkerRpt"].ToString();
+            if (__valCollect["pIsIncludeExpenseBF"] is string) pIsIncludeExpenseBF = __valCollect["pIsIncludeExpenseBF"].ToString();
+            if (__valCollect["pIsIncludeMthEndExpense"] is string) pIsIncludeMthEndExpense = __valCollect["pIsIncludeMthEndExpense"].ToString();
+            if (__valCollect["pIsIncludeRewards"] is string) pIsIncludeRewards = __valCollect["pIsIncludeRewards"].ToString();
+            if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
+            if (__valCollect["pLocationGrpDtl"] is string) pLocationGrpDtl = __valCollect["pLocationGrpDtl"].ToString();
+            if (__valCollect["pIsExtraComm"] is string) pIsExtraComm = __valCollect["pIsExtraComm"].ToString();
+
+            Bitmap _watermark = new Bitmap(1000, 800);
+            Graphics _g = Graphics.FromImage(_watermark);
+            StringFormat _strFormat = new StringFormat();
+            _strFormat.Alignment = StringAlignment.Center;
+            _strFormat.LineAlignment = StringAlignment.Center;
+            _g.DrawString(pWatermark, new Font("Tahoma", 120), Brushes.LightGray, new RectangleF(0, 0, 1000, 800), _strFormat);
+            rotateImage(_watermark, 45);
+
+            __watermark = _watermark;
+
+            GetAgentByAgentCodeIn_ReportResult _mAgent = __info.GetAgentByAgentCodeIn_Report(pAgentCodeIns).FirstOrDefault();
+            __rateList = __info.GetMthEndFxRateByYearMth_Report(pYearMth);
+
+
+            __year = pYearMth.Substring(0, 4);
+            __month = pYearMth.Substring(4, 2);
+            __AgentCode_Display = _mAgent.wAgentCode_Display;
+            __AgentCode = _mAgent.wAgentCode;
+            __langCode = pLangCode;
+            __rptPrintTime = DateTime.Now.ToString("yyyy-MM-dd");
+            if (__langCode == "en-GB" || __langCode == "ko-KR" || __langCode == "th-TH") {
+                string _fullMonthName = new DateTime(2016, Int32.Parse(__month), 1).ToString("MMMM", CultureInfo.InvariantCulture);
+                __rptYear = __year;
+                __rptMonth = _fullMonthName;
+                __rptAccountTypeName = "Identity: " + GetAccountTypeLevelName(_mAgent.wAccountType);
+                __rptAgentName = string.IsNullOrEmpty(_mAgent.wEName) ? _mAgent.wCName : _mAgent.wEName;
+            } else if (__langCode == "ja-JP") {
+                __rptYear = __year + " 年";
+                __rptMonth = __month + " 月";
+                __rptAccountTypeName = "身分: " + _mAgent.wAccountTypeCName;
+                __rptAgentName = _mAgent.wCName;
+            } else {        // default for ja-JP and zh-TW
+                __rptYear = __year + " 年";
+                __rptMonth = __month + " 月";
+                __rptAccountTypeName = "身份: " + _mAgent.wAccountTypeCName;
+                __rptAgentName = _mAgent.wCName;
+            }
+
+
+
+            // New Salary statement active report template
+            AtRptSalaryStatement_UE_Summary rptSalaryStatementSummary = new AtRptSalaryStatement_UE_Summary();
+            AtRptSalaryStatement_UE_Summary rptSalaryStatementSummary_ExtraComm = new AtRptSalaryStatement_UE_Summary();
+
+            #region  佣金單 - 業績概況
+            List<GetSettleTranSummary_ReportResult> _settleTranSummary = __info.GetSettleTranSummary_Report(pYearMth, pAgentCodeIns, pTryRunMode);
+            List<GetSettleTranSumLastSixMth_ReportResult> _settleTranSumLastSixMth = __info.GetSettleTranSumLastSixMth_Report(pYearMth, pAgentCodeIns, pTryRunMode);
+            List<GetMthEndAgentRanking_ReportResult> _mthEndAgentRanking = __info.GetMthEndAgentRanking_Report(pYearMth, pAgentCodeIns, pTryRunMode);
+
+            // For Part 1,2,3,4
+            List<GetSettleTranDtl_ReportResult> _settleTranDtl = __info.GetSettleTranDtl_Report(pYearMth, pAgentCodeIns, pTryRunMode);
+
+            // For Part 1 Rolling subReport
+            List<GetSettleTranDtlCount_ReportResult> _etSettleTranDtlCountList = __info.GetSettleTranDtlCount_Report(pYearMth, pAgentCodeIns, pTryRunMode);
+
+            // For Part 1 BFPoint subReport
+            List<GetBFPointSummary_ReportResult> _BFPointSummaryList = __info.GetBFPointSummary_Report(pAgentCodeIns, __year, __month);
+
+            // Get lang list record
+            __langList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
+
+            __lookupLangList = __info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" || q.wType == "TT_LOCATION" || q.wType == "TT_LINEGRP" || q.wType == "TT_EXPENSE_TYPE").ToList();
+
+            __compNameByLang = __info.GetRptCompNameByLang(pLangCode).ToList();
+
+            List<GetRptLangResult> _PointLangList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
+            List<GetRptLangResult> _RollLangList = __info.GetRptLang(__langCode, "AtRptSS_UE_Summary");
+
+
+
+            if (pIsExtraComm == "Y") {
+                rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+                rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+                rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+                rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
+                rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+                rptSalaryStatementSummary_ExtraComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
+
+                rptSalaryStatementSummary_ExtraComm.SetParam(_settleTranSummary, _settleTranDtl, _settleTranSumLastSixMth, _etSettleTranDtlCountList,
+                                                    _BFPointSummaryList, _mthEndAgentRanking, __langList, __langCode, _PointLangList, _RollLangList);
+
+                if (!string.IsNullOrEmpty(pWatermark)) rptSalaryStatementSummary_ExtraComm.Watermark = _watermark;
+                rptSalaryStatementSummary_ExtraComm.Run(false);
+            } else {
+                rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+                rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+                rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+                rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
+                rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+                rptSalaryStatementSummary.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
+
+                rptSalaryStatementSummary.SetParam(_settleTranSummary, _settleTranDtl, _settleTranSumLastSixMth, _etSettleTranDtlCountList,
+                                                    _BFPointSummaryList, _mthEndAgentRanking, __langList, __langCode, _PointLangList, _RollLangList);
+
+                if (!string.IsNullOrEmpty(pWatermark)) rptSalaryStatementSummary.Watermark = _watermark;
+                rptSalaryStatementSummary.Run(false);
+            }
+
+            #endregion
+
+            #region 佣金單 - 下線收益
+            //if (pIsIncludeSummaryDownDtl == "Y") {
+            //2019-08-13 佣金單 - 下線收益
+            AtRptSalaryStatement_UE_DnLine rptSalarySummaryDownDtl_UE = new AtRptSalaryStatement_UE_DnLine();
+
+            // Get lang list record
+            __langList = __info.GetRptLang(__langCode, "AtRptSS_UE_DnLine");
+
+            List<GetMthEndRpt_V2Result> _monthEndDtlLst = __info.GetMthEndRptDetailComplex(0, string.Empty, pYearMth, pAgentCodeIns, pLineGrp, "N", pLocationGrpDtl, pTryRunMode).OrderBy(q => q.wSettleLevel).ThenBy(q => q.wDnAgentCode).ThenBy(q => q.wCompNo).ToList();
+
+            if (_monthEndDtlLst.Count() > 0) {
+                foreach (var item in _monthEndDtlLst) {
+                    //if (__compNameByLang.Where(q => q.wCompNo == item.wCompNo).Any())
+                    //    item.wCompCName = __compNameByLang.Where(q => q.wCompNo == item.wCompNo).FirstOrDefault().wName;
+                    if (__compNameByLang.Where(q => q.wCageCodeIn == item.wCageCodeIn).Any())
+                        item.wCompCName = __compNameByLang.Where(q => q.wCageCodeIn == item.wCageCodeIn).FirstOrDefault().wCageName;
+                    item.wC_Roll = item.wC_Roll == 0 ? null : item.wC_Roll / 10000;
+                    item.wS_Roll = item.wS_Roll == 0 ? null : item.wS_Roll / 10000;
+                    item.wI_Roll = item.wI_Roll == 0 ? null : item.wI_Roll / 10000;
+                    item.wCI_Roll = item.wCI_Roll == 0 ? null : item.wCI_Roll / 10000;
+                    item.wMI_Roll = item.wMI_Roll == 0 ? null : item.wMI_Roll / 10000;
+                    item.wTOTIOU_Roll = item.wTOTIOU_Roll == 0 ? null : item.wTOTIOU_Roll / 10000;
+                    item.wDOWN_Roll = item.wDOWN_Roll == 0 ? null : item.wDOWN_Roll / 10000;
+                    item.wCI_CommToComp = item.wCI_CommToComp == 0 ? null : -1 * item.wCI_CommToComp;
+                }
+            }
+
+            var _downDtlList = (from record in _monthEndDtlLst
+                                group record by new { record.wCurrCode, record.wSettleLevel, record.wDnAgentCode_Display } into temp
+                                select new GetMthEndRpt_V2Result() {
+                                    wCurrCode = temp.FirstOrDefault().wCurrCode,
+                                    wDnAgentCName = temp.FirstOrDefault().wDnAgentCName,
+                                    wDnAgentCodeIn = temp.FirstOrDefault().wDnAgentCodeIn,
+                                    wDnAgentCode = temp.FirstOrDefault().wDnAgentCode,
+                                    wSettleLevel = temp.FirstOrDefault().wSettleLevel,
+                                    wC_Roll = temp.Sum(s => s.wC_Roll),
+                                    wS_Roll = temp.Sum(s => s.wS_Roll),
+                                    wI_Roll = temp.Sum(s => s.wI_Roll),
+                                    wCI_Roll = temp.Sum(s => s.wCI_Roll),
+                                    wMI_Roll = temp.Sum(s => s.wMI_Roll),
+                                    wC_Comm = temp.Sum(s => s.wC_Comm),
+                                    wS_Comm = temp.Sum(s => s.wS_Comm),
+                                    wI_Comm = temp.Sum(s => s.wI_Comm),
+                                    wCI_Comm = temp.Sum(s => s.wCI_Comm),
+                                    wMI_Comm = temp.Sum(s => s.wMI_Comm),
+                                    wAllComm = temp.Sum(s => s.wC_Comm + s.wS_Comm + s.wI_Comm + s.wCI_Comm + s.wMI_Comm), //wC_Comm+wS_Comm+wI_Comm+wCI_Comm+wMI_Comm
+                                    wC_Drink = temp.Sum(s => s.wC_Drink),
+                                    wS_Drink = temp.Sum(s => s.wS_Drink),
+                                    wI_Drink = temp.Sum(s => s.wI_Drink),
+                                    wCI_Drink = temp.Sum(s => s.wCI_Drink),
+                                    wMI_Drink = temp.Sum(s => s.wMI_Drink),
+                                    wTOTIOU_Roll = temp.Sum(s => s.wTOTIOU_Roll),
+                                    wTOTIOU_Comm = temp.Sum(s => s.wTOTIOU_Comm),
+                                    wTOTIOU_Drink = temp.Sum(s => s.wTOTIOU_Drink),
+                                    wCI_CommToComp = temp.Sum(s => s.wCI_CommToComp)
+                                }).OrderBy(o => o.wLocationGrp).ThenBy(o => o.wCurrCode).ThenBy(o => o.wSettleLevel).ToList();
+
+
+            rptSalarySummaryDownDtl_UE.SetParam(__langList, __langCode);
+            rptSalarySummaryDownDtl_UE.DataSource = _downDtlList;
+
+            rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+            rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+            rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+            rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
+            rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+            rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
+
+            if (!string.IsNullOrEmpty(pWatermark)) rptSalarySummaryDownDtl_UE.Watermark = _watermark;
+            rptSalarySummaryDownDtl_UE.Run(false);
+            if (pIsExtraComm == "Y") {
+                rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalarySummaryDownDtl_UE.Document.Pages);
+            } else {
+                rptSalaryStatementSummary.Document.Pages.AddRange(rptSalarySummaryDownDtl_UE.Document.Pages);
+            }
+
+            // }
+            #endregion
+
+            #region 佣金單 - 借款概況
+            // if (pIsIncludeMarkerRpt == "Y") {
+            NameValueCollection _queryStringForMarkerSummaryDtl_UE = new NameValueCollection();
+            _queryStringForMarkerSummaryDtl_UE.Add("pAgentCodeIn", pAgentCodeIns);
+            _queryStringForMarkerSummaryDtl_UE.Add("pCompanies", string.Join(",", __info.GetRptCompanyList(0, pLocationGrp, "A").Select(q => q.wCompNo).ToArray<int>()));
+            _queryStringForMarkerSummaryDtl_UE.Add("pShowAll", "");
+            _queryStringForMarkerSummaryDtl_UE.Add("pShowReturn", "N");
+            _queryStringForMarkerSummaryDtl_UE.Add("pRefNo", "");
+            _queryStringForMarkerSummaryDtl_UE.Add("pSettleDate", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATE));
+            _queryStringForMarkerSummaryDtl_UE.Add("pLineGrp", pLineGrp);
+            _queryStringForMarkerSummaryDtl_UE.Add("pIOUType", "N");
+            _queryStringForMarkerSummaryDtl_UE.Add("pSearchType", "O");
+            _queryStringForMarkerSummaryDtl_UE.Add("pShowSubLevel", "Y");
+            _queryStringForMarkerSummaryDtl_UE.Add("pShift", "3");
+            _queryStringForMarkerSummaryDtl_UE.Add("pShowOverDueOnly", "N");
+            _queryStringForMarkerSummaryDtl_UE.Add("pShowLevel", "0");
+
+            Document _doc_markerSum = ExportAtRptMarkerSummaryDtl_UE_Report(_queryStringForMarkerSummaryDtl_UE, false);
+            if (!_doc_markerSum.Equals(new Document())) {
+                if (pIsExtraComm == "Y") {
+                    rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_doc_markerSum.Pages);
+                } else {
+                    rptSalaryStatementSummary.Document.Pages.AddRange(_doc_markerSum.Pages);
+                }
+            }
+
+            //  }
+            #endregion
+
+            #region  佣金單 - 借款概況(4)
+            //Parameter in marker details
+            NameValueCollection _queryStringForMarkerDetails_UE = new NameValueCollection();
+            _queryStringForMarkerDetails_UE.Add("pAgentCodeIn", pAgentCodeIns);
+            _queryStringForMarkerDetails_UE.Add("pCompanies", string.Join(",", __info.GetRptCompanyList(0, pLocationGrp, "A").Select(q => q.wCompNo).ToArray<int>()));
+            _queryStringForMarkerDetails_UE.Add("pShowAll", "");
+            _queryStringForMarkerDetails_UE.Add("pShowReturn", "N");
+            _queryStringForMarkerDetails_UE.Add("pRefNo", "");
+            _queryStringForMarkerDetails_UE.Add("pSettleDate", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATE));
+            _queryStringForMarkerDetails_UE.Add("pLineGrp", pLineGrp);
+            _queryStringForMarkerDetails_UE.Add("pIOUType", "N");
+            _queryStringForMarkerDetails_UE.Add("pSearchType", "O");
+            _queryStringForMarkerDetails_UE.Add("pShowSubLevel", "Y");
+            _queryStringForMarkerDetails_UE.Add("pShift", "3");
+            _queryStringForMarkerDetails_UE.Add("pShowOverDueOnly", "N");
+            _queryStringForMarkerDetails_UE.Add("pShowLevel", "0");
+
+            Document _doc = ExportAtRptMarker_UE_Report(_queryStringForMarkerDetails_UE, false);
+            if (!_doc.Equals(new Document())) {
+                if (pIsExtraComm == "Y") {
+                    rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(_doc.Pages);
+                } else {
+                    rptSalaryStatementSummary.Document.Pages.AddRange(_doc.Pages);
+                }
+            }
+            #endregion
+
+
+
+
+
+            if (pIsExtraComm == "Y") {
+                return ExportPDF(rptSalaryStatementSummary_ExtraComm.Document);
+            } else {
+                return ExportPDF(rptSalaryStatementSummary.Document);
+            }
+
+        }
         private Document ExportAtRptExpSummaryReport(NameValueCollection _valCollect, Boolean export = true) {
             // MultiLang
             string _langCode = pLangCode;
@@ -1432,6 +1716,245 @@ namespace RollsMary.Data.Infos.Report {
                 Document _rtn = new Document();
                 return _rtn;
             }
+            return new Document();
+        }
+
+        //2019-08-12 佣金單 - 借款概況
+        private Document ExportAtRptMarkerSummaryDtl_UE_Report(NameValueCollection _valCollect, Boolean export = true) {
+            string pAgentCodeIn = "";
+            string pIOUType = "";
+            string pSearchType = "";
+            string pShowSubLevel = "";
+            string pShowOverDueOnly = "";
+            string pAgentSubLevelCName = "";
+            string pShowLevel = "";
+            string pShowLineGrp = "";
+            string pIncludeOthLineGrp = "";
+            string pLocation = "";
+            string pLocationName = "";
+            string pLocationGrp = "";
+            int? pOverDueDays = null;
+
+            if (_valCollect["pAgentCodeIn"] is string) pAgentCodeIn = _valCollect["pAgentCodeIn"].ToString();
+            if (_valCollect["pCompanies"] is string) pCompanies = _valCollect["pCompanies"].ToString();
+            if (_valCollect["pCages"] is string) pCages = _valCollect["pCages"].ToString();
+            if (_valCollect["pShowAll"] is string) pShowAll = _valCollect["pShowAll"].ToString();
+            if (_valCollect["pShowReturn"] is string) pShowReturn = _valCollect["pShowReturn"].ToString();
+            if (_valCollect["pRefNo"] is string) pRefNo = _valCollect["pRefNo"].ToString();
+            if (_valCollect["pSettleDate"] is string) DateTime.TryParse(_valCollect["pSettleDate"].ToString(), out pSettleDate);
+            if (_valCollect["pLineGrp"] is string) pLineGrp = _valCollect["pLineGrp"].ToString();
+            if (_valCollect["pIOUType"] is string) pIOUType = _valCollect["pIOUType"].ToString();
+            if (_valCollect["pSearchType"] is string) pSearchType = _valCollect["pSearchType"].ToString();
+            if (_valCollect["pShowSubLevel"] is string) pShowSubLevel = _valCollect["pShowSubLevel"].ToString();
+            if (_valCollect["pShift"] is string) pShift = _valCollect["pShift"].ToString();
+            if (_valCollect["pShowOverDueOnly"] is string) pShowOverDueOnly = _valCollect["pShowOverDueOnly"].ToString();
+            if (_valCollect["pAgentSubLevelCName"] is string) pAgentSubLevelCName = _valCollect["pAgentSubLevelCName"].ToString();
+            if (_valCollect["pShowLevel"] is string) pShowLevel = _valCollect["pShowLevel"].ToString();
+            if (_valCollect["pShowLineGrp"] is string) pShowLineGrp = _valCollect["pShowLineGrp"].ToString();
+            if (_valCollect["pIncludeOthLineGrp"] is string) pIncludeOthLineGrp = _valCollect["pIncludeOthLineGrp"].ToString();
+            if (_valCollect["pOverDueDays"] is string && _valCollect["pOverDueDays"].ToString() != "") pOverDueDays = Convert.ToInt16(_valCollect["pOverDueDays"].ToString());
+            if (__valCollect["pKioskType"] is string) pKioskType = __valCollect["pKioskType"].ToString();
+            if (__valCollect["pType"] is string) pType = __valCollect["pType"].ToString();
+            if (__valCollect["pLocation"] is string) pLocation = __valCollect["pLocation"].ToString();
+            if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
+            if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
+            if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
+
+            //For display
+            string pAgentID = "";
+            string pAgentCName = "";
+            if (_valCollect["pAgentID"] is string) pAgentID = _valCollect["pAgentID"].ToString();
+            if (_valCollect["pAgentCName"] is string) pAgentCName = _valCollect["pAgentCName"].ToString();
+
+            __showReturn = pShowReturn;
+
+            // MultiLang
+            string _langCode = pLangCode;
+
+            __langList = __info.GetRptLang(_langCode, "AtRptSS_UE_MarkerSumDtl").ToList();
+
+            List<GetRptMarker_ReportResult> _markerDataLst = __info.GetMarker_Report(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
+                                                                                 pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, pLangCode);
+
+            List<GetRptCompNameByLangResult> __compNameByLang = __info.GetRptCompNameByLang(pLangCode);
+
+            foreach (GetRptMarker_ReportResult _r in _markerDataLst) {
+                _r.wAgentCode = System.String.Format("{0} ({1})", _r.wAgentCode_Display, _r.wAgentCName) + _r.wAgentRoll;
+
+                if (_r.wCurDateTime != null) {
+                    _r.wCurDateTime = ((DateTime)_r.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
+                    ((DateTime)_r.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_r.wCurDateTime)) ? 1 : 0);
+                }
+                if (__compNameByLang.Where(q => q.wCageCodeIn == _r.wCageCodeIn).Any()) {
+                    if (!string.IsNullOrEmpty(__compNameByLang.Where(q => q.wCageCodeIn == _r.wCageCodeIn).FirstOrDefault().wLocationName))
+                        _r.wLocationCName = __compNameByLang.Where(q => q.wCageCodeIn == _r.wCageCodeIn).FirstOrDefault().wLocationName;
+                }
+            }
+
+
+
+            //if (_markerDataLst.Count() > 0) {
+            AtRptSalaryStatement_UE_MarkerSumDtl rptMarkerFinal = new AtRptSalaryStatement_UE_MarkerSumDtl();
+            AtRptSalaryStatement_UE_MarkerSumDtl rptMarker = new AtRptSalaryStatement_UE_MarkerSumDtl();
+
+            // Get lang list record
+            __langList = __info.GetRptLang(__langCode, "AtRptSS_UE_MarkerSumDtl");
+
+            List<GetRptLangResult> _MarkerSumSubLangList = __info.GetRptLang(__langCode, "SS_UEMarkerSum");
+
+            try {
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
+
+                rptMarker.SetParam(_markerDataLst, __langList, __langCode, _MarkerSumSubLangList);
+
+                var _sumDataList = _markerDataLst
+                                .GroupBy(g => new { g.wAgentCode, g.wLocationCName, g.wCurrCode })
+                                .Select(cl => new {
+                                    wAgentCode = cl.First().wAgentCode,
+                                    wLocationCName = cl.First().wLocationCName,
+                                    wCurrCode = cl.First().wCurrCode,
+                                    wAmount = cl.Sum(c => c.wAmount) ?? 0,
+                                    wPenalty = cl.Sum(c => c.wPenalty) ?? 0,
+                                    wOutstanding = cl.Sum(c => c.wOutstanding) ?? 0
+                                })
+                                .OrderBy(o => o.wAgentCode).ToList();
+                rptMarker.DataSource = _sumDataList;
+
+            } catch (Exception ex) {
+                AcsUtils.WriteEvtLog(ex.Message, ex);
+            }
+
+            if (!string.IsNullOrEmpty(pWatermark)) rptMarker.Watermark = __watermark;
+            rptMarker.Run(false);
+            rptMarkerFinal.Document.Pages.AddRange(rptMarker.Document.Pages);
+            if (export) {
+                ExportPDF(rptMarkerFinal.Document);
+            } else {
+                return rptMarkerFinal.Document;
+            }
+
+            //} else {
+            //    Document _rtn = new Document();
+            //    return _rtn;
+            //}
+
+            return new Document();
+        }
+        //2019-08-14 佣金單 - 借款概況(4)
+        private Document ExportAtRptMarker_UE_Report(NameValueCollection _valCollect, Boolean export = true) {
+            string pAgentCodeIn = "";
+            string pIOUType = "";
+            string pSearchType = "";
+            string pShowSubLevel = "";
+            string pShowOverDueOnly = "";
+            string pAgentSubLevelCName = "";
+            string pShowLevel = "";
+            string pShowLineGrp = "";
+            string pIncludeOthLineGrp = "";
+            string pLocation = "";
+            string pLocationName = "";
+            string pLocationGrp = "";
+            int? pOverDueDays = null;
+
+            if (_valCollect["pAgentCodeIn"] is string) pAgentCodeIn = _valCollect["pAgentCodeIn"].ToString();
+            if (_valCollect["pCages"] is string) pCages = _valCollect["pCages"].ToString();
+            if (_valCollect["pCompanies"] is string) pCompanies = _valCollect["pCompanies"].ToString();
+            if (_valCollect["pShowAll"] is string) pShowAll = _valCollect["pShowAll"].ToString();
+            if (_valCollect["pShowReturn"] is string) pShowReturn = _valCollect["pShowReturn"].ToString();
+            if (_valCollect["pRefNo"] is string) pRefNo = _valCollect["pRefNo"].ToString();
+            if (_valCollect["pSettleDate"] is string) DateTime.TryParse(_valCollect["pSettleDate"].ToString(), out pSettleDate);
+            if (_valCollect["pLineGrp"] is string) pLineGrp = _valCollect["pLineGrp"].ToString();
+            if (_valCollect["pIOUType"] is string) pIOUType = _valCollect["pIOUType"].ToString();
+            if (_valCollect["pSearchType"] is string) pSearchType = _valCollect["pSearchType"].ToString();
+            if (_valCollect["pShowSubLevel"] is string) pShowSubLevel = _valCollect["pShowSubLevel"].ToString();
+            if (_valCollect["pShift"] is string) pShift = _valCollect["pShift"].ToString();
+            if (_valCollect["pShowOverDueOnly"] is string) pShowOverDueOnly = _valCollect["pShowOverDueOnly"].ToString();
+            if (_valCollect["pAgentSubLevelCName"] is string) pAgentSubLevelCName = _valCollect["pAgentSubLevelCName"].ToString();
+            if (_valCollect["pShowLevel"] is string) pShowLevel = _valCollect["pShowLevel"].ToString();
+            if (_valCollect["pShowLineGrp"] is string) pShowLineGrp = _valCollect["pShowLineGrp"].ToString();
+            if (_valCollect["pIncludeOthLineGrp"] is string) pIncludeOthLineGrp = _valCollect["pIncludeOthLineGrp"].ToString();
+            if (_valCollect["pOverDueDays"] is string && _valCollect["pOverDueDays"].ToString() != "") pOverDueDays = Convert.ToInt16(_valCollect["pOverDueDays"].ToString());
+            if (__valCollect["pKioskType"] is string) pKioskType = __valCollect["pKioskType"].ToString();
+            if (__valCollect["pType"] is string) pType = __valCollect["pType"].ToString();
+            if (__valCollect["pLocation"] is string) pLocation = __valCollect["pLocation"].ToString();
+            if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
+            if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
+            if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
+
+            //For display
+            string pAgentID = "";
+            string pAgentCName = "";
+            if (_valCollect["pAgentID"] is string) pAgentID = _valCollect["pAgentID"].ToString();
+            if (_valCollect["pAgentCName"] is string) pAgentCName = _valCollect["pAgentCName"].ToString();
+
+            __showReturn = pShowReturn;
+
+            // MultiLang
+            string _langCode = pLangCode;
+
+            __langList = __info.GetRptLang(_langCode, "rMarkerReport").ToList();
+
+            List<GetRptMarker_ReportResult> _markerDataLst = __info.GetMarker_Report(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
+                                                                                 pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, pLangCode);
+
+
+            foreach (GetRptMarker_ReportResult _r in _markerDataLst) {
+                _r.wAgentCode = System.String.Format("{0} ({1})", _r.wAgentCode_Display, _r.wAgentCName) + _r.wAgentRoll;
+
+                if (_r.wCurDateTime != null) {
+                    _r.wCurDateTime = ((DateTime)_r.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
+                    ((DateTime)_r.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_r.wCurDateTime)) ? 1 : 0);
+                }
+                //if (__compNameByLang.Where(q => q.wCompNo == _r.wCompNo).Any()) {
+                //    if (!string.IsNullOrEmpty(__compNameByLang.Where(q => q.wCompNo == _r.wCompNo).FirstOrDefault().wName))
+                //        _r.wCompCName = __compNameByLang.Where(q => q.wCompNo == _r.wCompNo).FirstOrDefault().wName;
+                //}
+                if (__compNameByLang.Where(q => q.wCageCodeIn == _r.wCageCodeIn).Any()) {
+                    if (!string.IsNullOrEmpty(__compNameByLang.Where(q => q.wCageCodeIn == _r.wCageCodeIn).FirstOrDefault().wCageName))
+                        _r.wCompCName = __compNameByLang.Where(q => q.wCageCodeIn == _r.wCageCodeIn).FirstOrDefault().wCageName;
+                }
+                if (__lookupLangList.Where(q => q.wType == "TT_LOCATION" && q.wCode == _r.wLocationEName).Any()) {
+                    if (!string.IsNullOrEmpty(__lookupLangList.Where(q => q.wType == "TT_LOCATION" && q.wCode == _r.wLocationEName).FirstOrDefault().wTitle))
+                        _r.wLocationCName = __lookupLangList.Where(q => q.wType == "TT_LOCATION" && q.wCode == _r.wLocationEName).FirstOrDefault().wTitle;
+                }
+            }
+
+
+            AtRptSalaryStatement_UE_MarkerDtl rptMarkerFinal = new AtRptSalaryStatement_UE_MarkerDtl();
+            AtRptSalaryStatement_UE_MarkerDtl rptMarker = new AtRptSalaryStatement_UE_MarkerDtl();
+
+            // Get lang list record
+            __langList = __info.GetRptLang(__langCode, "AtRptSS_UE_MarkerDtl");
+            List<GetRptLangResult> _MarkerDtlSubLangList = __info.GetRptLang(__langCode, "SalaryStatementMarkerDtl_Sub");
+
+            try {
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode_Display, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+                rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
+
+                rptMarker.SetParam(_markerDataLst, __langList, __langCode, _MarkerDtlSubLangList, (__year + __month));
+
+            } catch (Exception ex) {
+                AcsUtils.WriteEvtLog(ex.Message, ex);
+            }
+            rptMarker.DataSource = _markerDataLst;
+
+            rptMarker.Run(false);
+            rptMarkerFinal.Document.Pages.AddRange(rptMarker.Document.Pages);
+            if (export) {
+                ExportPDF(rptMarkerFinal.Document);
+            } else {
+                return rptMarkerFinal.Document;
+            }
+
             return new Document();
         }
 

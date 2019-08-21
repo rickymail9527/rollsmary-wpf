@@ -588,6 +588,7 @@
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentFollowByIsCommRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetDocumentByCategoryType_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentMDCompInfoByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />
     <Compile Include="ResponseModels\Marker\CheckAgentIsCanCancelCreditRp.cs" />

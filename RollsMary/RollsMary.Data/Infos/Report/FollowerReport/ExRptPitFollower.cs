@@ -45,7 +45,7 @@ namespace RollsMary.Data.Infos.Report {
             try {
                 //wcf start
                 var rpt = new ReportInfo();
-                List<GetPitTranReportResult> _allLst = rpt.GetPitTranReport(pCompNo, pCageCodeIn, pFDate, pTDate);
+                List<GetRptPitFollowerResult> _allLst = rpt.GetRptPitFollower(pCompNo, pCageCodeIn, pFDate, pTDate);
                 if (!__isMacauTime) {
                     pFDate = ((DateTime)pFDate).AddHours(-8).AddHours(__timeZoneDiff);
                     ((DateTime)pFDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pFDate)) ? 1 : 0);

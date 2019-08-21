@@ -6470,7 +6470,7 @@
                                 <RowDefinition Height="180" />
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="430" />
+                                <ColumnDefinition Width="800" />
                                 <ColumnDefinition Width="200" />
                                 <ColumnDefinition Width="210" />
                             </Grid.ColumnDefinitions>
@@ -6517,7 +6517,7 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button
-                                                        MinWidth="30"
+                                                        MinWidth="60"
                                                         Margin="2,0,3,0"
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
@@ -6530,7 +6530,7 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:FileTypeLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
-                                        <GridViewColumn Width="200" Header="{x:Static lang:Lang.wRemark}">
+                                        <GridViewColumn Width="400" Header="{x:Static lang:Lang.wRemark}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding wDesc}" TextWrapping="Wrap" />
