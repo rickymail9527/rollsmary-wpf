@@ -465,6 +465,18 @@
     <None Include="Service References\MarketingService\MarketingService94.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService95.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService96.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService97.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService98.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -496,6 +508,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCRMContactTranLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetDocumentByCategoryType_MarketingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetDocumentByRefRidRp.datasource">
@@ -798,10 +813,6 @@
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Master\RollsMary.Master.csproj">
-      <Project>{2B764EB5-EE84-46B5-858C-642D707D7A99}</Project>
-      <Name>RollsMary.Master</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

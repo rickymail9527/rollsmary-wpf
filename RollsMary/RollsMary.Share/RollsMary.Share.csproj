@@ -172,7 +172,13 @@
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
     <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRelatedCategoryOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRoleStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentLevelOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentRecStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
@@ -226,6 +232,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\RecStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />

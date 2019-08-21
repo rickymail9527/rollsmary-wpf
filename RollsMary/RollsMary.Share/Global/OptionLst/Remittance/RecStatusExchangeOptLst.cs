@@ -12,7 +12,8 @@ namespace RollsMary.Share.Global.OptionLst.Remittance {
 
             __lst.Add(new Option() { Key = "", Title = Lang.txtAll });
             __lst.Add(new Option() { Key = "A", Title = Lang.txtBPlayExchangeStatusNone, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000")} );
-            __lst.Add( new Option() { Key = "T", Title = Lang.txtBPlayExchangeStatusSuccess, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#04B431")});            
+            __lst.Add(new Option() { Key = "T", Title = Lang.txtBPlayExchangeStatusSuccess, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#04B431")});
+            __lst.Add(new Option() { Key = "C", Title = Lang.global_btnCancel, Color = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF0000") });
 
         }
 

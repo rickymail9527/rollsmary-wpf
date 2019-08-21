@@ -37,7 +37,7 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void Preload() {
-
+            Set_CommandEnable(CommandLst.SaveCommand, false);
             Run_SearchCommand();
             base.Preload();
         }
@@ -55,18 +55,18 @@ namespace RollsMary.Others.ViewModel {
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
                     //戶口，日期，類型 
 
-                    _spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.Company,
-                            pSeq = 1,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pCompIsShowCurrCode = false,
-                            pCompIsShowLocation = false,
-                            pCompIsShowAllCompany = true,
-                            pCompIsShowBPlayCompany = false,
-                            pCompIsShowComp = false
-                        });
+                    //_spvm.SearchPanelModel.Add(
+                    //    new SearchPanelModel {
+                    //        pControl = SearchControl.Company,
+                    //        pSeq = 1,
+                    //        pVisibility = true,
+                    //        pParentPanel = ParentPanel.NormalPanel,
+                    //        pCompIsShowCurrCode = false,
+                    //        pCompIsShowLocation = false,
+                    //        pCompIsShowAllCompany = true,
+                    //        pCompIsShowBPlayCompany = false,
+                    //        pCompIsShowComp = false
+                    //    });
 
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
@@ -192,7 +192,8 @@ namespace RollsMary.Others.ViewModel {
             IsBusy = true;
             try {
                 GetRemittanceTranExchangeRt _rt = new GetRemittanceTranExchangeRt() { };
-                _rt.pCageCodeIn = (FunctionCd == ViewModelCode.REMITTANCETRANLST ? _spvm.UcCompanyVM.wCageCodeIn : LoginInfo.wCageCodeIn);
+                //_rt.pCageCodeIn = (FunctionCd == ViewModelCode.REMITTANCETRANLST ? _spvm.UcCompanyVM.wCageCodeIn : LoginInfo.wCageCodeIn);
+                _rt.pCageCodeIn = LoginInfo.wCageCodeIn;
                 _rt.pFmDT = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wFmDateTime : null;
                 _rt.pToDT = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wToDateTime : null;
                 _rt.pRecStatus = (_spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? _spvm.UcList1VM.SelectedItem.Key : "A"; ;
@@ -209,15 +210,23 @@ namespace RollsMary.Others.ViewModel {
                     List<GetRemittanceTranExchangeHeaderModel> result = _u.wLst.GroupBy(g => g.BatchUUID)
                         .Select(s => new GetRemittanceTranExchangeHeaderModel {
                             BatchUUID = s.First().BatchUUID,
+                            IsPriority = s.Max(c => c.IsPriority),
+                            RecStatus = s.First().RecStatus,
+                            
                             UUID = s.First().UUID,
-                            UpdByMapCName = s.First().UpdByMapCName,
-                            AuthByMapCName = s.First().AuthByMapCName,
+                            UpdBy = s.First().UpdBy,
+                            AuthBy = s.First().AuthBy,
+                            UpdByExchange = s.First().UpdByExchange ?? 0,
+                            AuthByExchange = s.First().AuthByExchange ?? 0,
+
+                            UpdByCName = s.First().UpdByCName,
+                            AuthByCName = s.First().AuthByCName,
                             UpdByExchangeCName = s.First().UpdByExchangeCName,
                             AuthByExchangeCName = s.First().AuthByExchangeCName,
                             UpdDtExchange = s.First().UpdDtExchange,
                             RecStatusExchange = s.First().RecStatusExchange,
-                            Amt_CR = s.Where(c => c.TranType == "CR").Sum(c => c.Amt),
-                            Amt_CS = s.Where(c => c.TranType == "CS").Sum(c => c.Amt),
+                            //Amt_CR = s.Where(c => c.TranType == "CR").Sum(c => c.RecStatus == 3 ? c.TransferredAmt : c.RefundedAmt),
+                            //Amt_CS = s.Where(c => c.TranType == "CS").Sum(c => c.RecStatus == 3 ? c.TransferredAmt : c.RefundedAmt),
                         }).ToList();
 
                     foreach (var item in result) {

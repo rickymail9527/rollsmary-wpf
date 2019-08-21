@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System;
 
 namespace RollsMary.WebAPI.POKER.Models.RequestModels {
     public class GetPokerReserveLstRt {
@@ -17,5 +18,8 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "event_cd")]
         public string GameType { get; set; }
+
+        [JsonProperty(PropertyName = "poker_date")]
+        public DateTime? PokerDate { get; set; }
     }
 }
