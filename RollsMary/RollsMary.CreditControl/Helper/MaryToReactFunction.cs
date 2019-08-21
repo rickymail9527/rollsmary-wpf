@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
@@ -34,6 +35,10 @@ namespace RollsMary.CreditControl.Helper {
 
         public void showFailMessage(string errmsg) {
             __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, errmsg);
+        }
+
+        public void EditEAgentMD(string agentCodeIn) {
+            __callbackVM.CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = agentCodeIn });
         }
 
         //public void PassObjectToMary(object test) {
