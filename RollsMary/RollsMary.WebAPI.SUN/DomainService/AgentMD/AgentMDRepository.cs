@@ -10,6 +10,7 @@ using System.Xml;
 using System.Xml.Linq;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
 {
@@ -27,29 +28,58 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
             return RetrieveDataFromRollsMary(logic);
         }
 
-        public List<GetEAgentMDCompInfoRp> RetrieveEAgentMDCompInfo(long pRefRID)
+        public GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn, long pUserID)
         {
-            Func<SUNCRMDataContext, List<GetEAgentMDCompInfoRp>> logic = 
-                dc => _autoMapper.Mapper.Map<IEnumerable<GetEAgentMDCompInfoResult>, IEnumerable<GetEAgentMDCompInfoRp>>(dc.GetEAgentMDCompInfo(pRefRID)).ToList();
+            Func<SUNCRMDataContext, GetEAgentMDCompInfoListRp> logic =
+                dc =>
+                {
+                    GetEAgentMDCompInfoListRp rp = new GetEAgentMDCompInfoListRp();
+                    long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn, pUserID);
+                    if (refRID != null)
+                    {
+                        rp.Result = _autoMapper.Mapper.Map<IEnumerable<GetEAgentMDCompInfoResult>, IEnumerable<GetEAgentMDCompInfoRp>>(dc.GetEAgentMDCompInfo(refRID)).ToList();
+                        rp.RecordCount = rp.Result.Count();
+                    }
+                    return rp;
+                };
             return RetrieveDataFromRollsMary(logic);
         }
 
-        public List<GetEAgentMDOtherInfoRp> RetrieveEAgentMDOtherInfo(long pRefRID)
+        public GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn, long pUserID)
         {
-            Func<SUNCRMDataContext, List<GetEAgentMDOtherInfoRp>> logic =
-                dc => _autoMapper.Mapper.Map<IEnumerable<GetEAgentMDOtherInfoResult>, IEnumerable<GetEAgentMDOtherInfoRp>>(dc.GetEAgentMDOtherInfo(pRefRID)).ToList();
+            Func<SUNCRMDataContext, GetEAgentMDOtherInfoListRp> logic =
+                dc =>
+                {
+                    GetEAgentMDOtherInfoListRp rp = new GetEAgentMDOtherInfoListRp();
+                    long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn, pUserID);
+                    if (refRID != null)
+                    {
+                        rp.Result = _autoMapper.Mapper.Map<IEnumerable<GetEAgentMDOtherInfoResult>, IEnumerable<GetEAgentMDOtherInfoRp>>(dc.GetEAgentMDOtherInfo(refRID)).ToList();
+                        rp.RecordCount = rp.Result.Count();
+                    }
+                    return rp;
+                };
             return RetrieveDataFromRollsMary(logic);
         }
 
-        public GetEAgentMDInfoRp RetrieveEAgentMDOtherInfo(long pRefRID, string pAgentCodeIn, string pIDNo, string pIsNew)
+        public GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew, long pUserID)
         {
-            Func<SUNCRMDataContext, GetEAgentMDInfoRp> logic =
-                dc =>dc.GetEAgentMDInfo(pRefRID, pAgentCodeIn, pIDNo, pIsNew)
-                    .Select(r => new GetEAgentMDInfoRp() {RowID = r.RowID, wRefRID = r.wRefRID, wLoyaltyRating = r.wLoyaltyRating, wFundSourceRemark = r.wFundSourceRemark }).FirstOrDefault();
-            return RetrieveDataFromRollsMary(logic);
+            Func<SUNCRMDataContext, GetEAgentMDInfoListRp> logic =
+                dc =>
+                {
+                    GetEAgentMDInfoListRp rp = new GetEAgentMDInfoListRp();
+                    long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn, pUserID);
+                    if (refRID != null)
+                    {
+                        rp.Result = dc.GetEAgentMDInfo(refRID, pAgentCodeIn, pIDNo, pIsNew)
+                            .Select(r => new GetEAgentMDInfoRp() { RowID = r.RowID, wRefRID = r.wRefRID, wLoyaltyRating = r.wLoyaltyRating, wFundSourceRemark = r.wFundSourceRemark }).FirstOrDefault();
+                    }
+                    return rp;
+                };
+            return WriteDataToRollsMary(logic);
         }
 
-        public SetEAgentMDRp SetProcessEAgentMD(XElement pAgentMDXML, XElement pAgentMDInfoXML, XElement pAgentMDCompInfoXML, XElement pAgentMDOtherInfoXML, XElement pAgentMDTelXML, char pActionType, long? pUpdBy, int pMainCompNo, string pNonceToken)
+        public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, XElement pAgentMDInfoXML, XElement pAgentMDCompInfoXML, XElement pAgentMDOtherInfoXML, XElement pAgentMDTelXML, char pActionType, long? pUpdBy, int pMainCompNo, string pNonceToken)
         {
 
             Func<SUNCRMDataContext, SetEAgentMDRp> logic =
@@ -58,7 +88,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
                     int? errCode = null;
                     string errMsg = null;
                     SetEAgentMDRp rp = new SetEAgentMDRp();
-                    var result = dc.SetProcessEAgentMD(pAgentMDXML, pAgentMDInfoXML, pAgentMDCompInfoXML, pAgentMDOtherInfoXML, pAgentMDTelXML, pActionType, pUpdBy, pMainCompNo, pNonceToken, ref errCode, ref errMsg).FirstOrDefault();
+                    var result = dc.SetProcessEAgentMD(null, pAgentMDInfoXML, pAgentMDCompInfoXML, pAgentMDOtherInfoXML, pAgentMDTelXML, pActionType, pUpdBy, pMainCompNo, pNonceToken, pAgentCodeIn, ref errCode, ref errMsg).FirstOrDefault();
                     rp.wCode = errCode.GetValueOrDefault();
                     rp.wSuccess = !(errCode > 0);
                     rp.wMessage = errMsg;
@@ -86,5 +116,27 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
                 };
             return WriteDataToRollsMary(logic);
         }
+
+        private long? GetEAgentMDRowIDBy(SUNCRMDataContext dc, SUNCRMApiResponseBase rp, string pAgentCodeIn, long pUserID)
+        {
+            int? errCode = null;
+            string errMsg = null;
+            long? refRID = dc.GetEAgentMDAndCreateIfNotExist(pAgentCodeIn, ConstantString.MOBILE_MAIN_COMPNO, pUserID, ref errCode, ref errMsg).Select(r => r.RowID).FirstOrDefault();
+            if (errCode.GetValueOrDefault() > 0)
+            {
+                rp.wSuccess = false;
+                rp.wCode = errCode.Value;
+                rp.wMessage = errMsg;
+                return null;
+            }
+            else if (refRID == null || refRID == 0)
+            {
+                rp.wSuccess = false;
+                rp.wCode = 503;
+                rp.wMessage = "Get agentMD by agentCodeIn fail.";
+                return null;
+            }
+            return refRID;
+        } 
     }
 }

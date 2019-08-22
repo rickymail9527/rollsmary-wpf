@@ -22,7 +22,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary_Doc")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class SUNCRMDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
     #endregion
 		
 		public SUNCRMDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryDocConnectionString"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString1"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -392,15 +392,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			return ((ISingleResult<GetEAgentMDInfoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessEAgentMD")]
-		public ISingleResult<SetProcessEAgentMDResult> SetProcessEAgentMD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDInfoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDCompInfoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDOtherInfoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDTelXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentMDXML, pAgentMDInfoXML, pAgentMDCompInfoXML, pAgentMDOtherInfoXML, pAgentMDTelXML, pActionType, pUpdBy, pMainCompNo, pNonceToken, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
-			pErrMsg = ((string)(result.GetParameterValue(10)));
-			return ((ISingleResult<SetProcessEAgentMDResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEAgentMDCompInfo")]
 		public ISingleResult<GetEAgentMDCompInfoResult> GetEAgentMDCompInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID)
 		{
@@ -522,6 +513,15 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRowID, pPageSize, pPageNum);
 			return ((ISingleResult<GetDocumentByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessEAgentMD")]
+		public ISingleResult<SetProcessEAgentMDResult> SetProcessEAgentMD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDInfoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDCompInfoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDOtherInfoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentMDTelXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentMDXML, pAgentMDInfoXML, pAgentMDCompInfoXML, pAgentMDOtherInfoXML, pAgentMDTelXML, pActionType, pUpdBy, pMainCompNo, pNonceToken, pAgentCodeIn, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(10)));
+			pErrMsg = ((string)(result.GetParameterValue(11)));
+			return ((ISingleResult<SetProcessEAgentMDResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -790,7 +790,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -1806,7 +1806,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -9749,32 +9749,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		}
 	}
 	
-	public partial class SetProcessEAgentMDResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetProcessEAgentMDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetEAgentMDCompInfoResult
 	{
 		
@@ -14582,7 +14556,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -14958,7 +14932,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -15162,6 +15136,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wUpdByCName != value))
 				{
 					this._wUpdByCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessEAgentMDResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessEAgentMDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

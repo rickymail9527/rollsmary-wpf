@@ -7,7 +7,8 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
     {
         public GetEAgentMDRelatedInfoRtValidator()
         {
-            RuleFor(r => r.RefRID).GreaterThan(0).WithMessage("Please input a valid refRID.");
+            RuleFor(r => r.AgentCodeIn).NotEmpty();
+            RuleFor(r => r.UserID).GreaterThan(0).WithMessage("Please input a valid userID.");
         }
     }
 }

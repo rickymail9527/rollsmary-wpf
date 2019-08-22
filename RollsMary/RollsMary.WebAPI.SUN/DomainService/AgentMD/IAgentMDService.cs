@@ -13,13 +13,13 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
     {
         GetEAgentMDResult RetrieveEAgentMD(string pAgentCodeIn);
 
-        List<GetEAgentMDCompInfoRp> RetrieveEAgentMDCompInfo(long pRefRID);
+        GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn, long pUserID);
 
-        List<GetEAgentMDOtherInfoRp> RetrieveEAgentMDOtherInfo(long pRefRID);
+        GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn, long pUserID);
 
-        GetEAgentMDInfoRp RetrieveEAgentMDInfo(long pRefRID, string pAgentCodeIn, string pIDNo, string pIsNew);
+        GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew, long pUserID);
 
-        SetEAgentMDRp SetProcessEAgentMD(SetEAgentMDRt pEAgentMD, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, char pActionType);
+        SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, char pActionType, long pUpdBy);
 
         SetEAgentMDRp SetEAgentMDInfoByRefRID(long pRefRID, string pAgentCodeIn, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy);
     }

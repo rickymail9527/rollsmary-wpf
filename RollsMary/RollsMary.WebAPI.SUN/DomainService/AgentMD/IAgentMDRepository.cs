@@ -11,13 +11,13 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
     {
         GetEAgentMDResult RetrieveEAgentMD(string pRefNo, string pAgentCodeIn, string pAgentCName, long pTeamRid, long pUserRid, string pIDNo, string pIsAgent);
 
-        List<GetEAgentMDCompInfoRp> RetrieveEAgentMDCompInfo(long pRefRID);
+        GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn, long pUserID);
 
-        List<GetEAgentMDOtherInfoRp> RetrieveEAgentMDOtherInfo(long pRefRID);
+        GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn, long pUserID);
 
-        GetEAgentMDInfoRp RetrieveEAgentMDOtherInfo(long pRefRID, string pAgentCodeIn, string pIDNo, string pIsNew);
+        GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew, long pUserID);
 
-        SetEAgentMDRp SetProcessEAgentMD(XElement pAgentMDXML, XElement pAgentMDInfoXML, XElement pAgentMDCompInfoXML, XElement pAgentMDOtherInfoXML, XElement pAgentMDTelXML, char pActionType, long? pUpdBy, int pMainCompNo, string pNonceToken);
+        SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, XElement pAgentMDInfoXML, XElement pAgentMDCompInfoXML, XElement pAgentMDOtherInfoXML, XElement pAgentMDTelXML, char pActionType, long? pUpdBy, int pMainCompNo, string pNonceToken);
 
         SetEAgentMDRp SetEAgentMDInfoByRefRID(long pRefRID, string pAgentCodeIn, int pMainCompNo, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy);
     }

@@ -61,15 +61,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            GetEAgentMDCompInfoListRp rp = new GetEAgentMDCompInfoListRp();
             Func<SUNCRMApiResponseBase, GetEAgentMDCompInfoListRp> logic = pRp =>
             {
-                GetEAgentMDCompInfoListRp response = (GetEAgentMDCompInfoListRp)pRp;
-                response.Result = _agentMDService.RetrieveEAgentMDCompInfo(pEAgentMDRelatedInfoRt.RefRID);
-                response.RecordCount = response.Result.Count();
-                return response;
+                return _agentMDService.RetrieveEAgentMDCompInfo(pEAgentMDRelatedInfoRt.AgentCodeIn, pEAgentMDRelatedInfoRt.UserID);
             };
-            return Json(Execute(rp, logic));
+            return Json(Execute(null, logic));
         }
         [HttpPost]
         public IHttpActionResult GetEAgentMDOtherInfoList([FromBody]GetEAgentMDRelatedInfoRt pEAgentMDRelatedInfoRt)
@@ -77,15 +73,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            GetEAgentMDOtherInfoListRp rp = new GetEAgentMDOtherInfoListRp();
             Func<SUNCRMApiResponseBase, GetEAgentMDOtherInfoListRp> logic = pRp =>
             {
-                GetEAgentMDOtherInfoListRp response = (GetEAgentMDOtherInfoListRp)pRp;
-                response.Result = _agentMDService.RetrieveEAgentMDOtherInfo(pEAgentMDRelatedInfoRt.RefRID);
-                response.RecordCount = response.Result.Count();
-                return response;
+                return _agentMDService.RetrieveEAgentMDOtherInfo(pEAgentMDRelatedInfoRt.AgentCodeIn, pEAgentMDRelatedInfoRt.UserID);
             };
-            return Json(Execute(rp, logic));
+            return Json(Execute(null, logic));
         }
         [HttpPost]
         public IHttpActionResult GetEAgentMDInfo(GetEAgentMDInfoRt pEAgentMDInfoRt)
@@ -96,11 +88,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             GetEAgentMDInfoListRp rp = new GetEAgentMDInfoListRp();
             Func<SUNCRMApiResponseBase, GetEAgentMDInfoListRp> logic = pRp =>
             {
-                GetEAgentMDInfoListRp response = (GetEAgentMDInfoListRp)pRp;
-                response.Result = _agentMDService.RetrieveEAgentMDInfo(pEAgentMDInfoRt.RefRID, pEAgentMDInfoRt.AgentCodeIn, pEAgentMDInfoRt.IDNo, pEAgentMDInfoRt.IsNew.ToString());
-                return response;
+                return  _agentMDService.RetrieveEAgentMDInfo(pEAgentMDInfoRt.AgentCodeIn, pEAgentMDInfoRt.IDNo, pEAgentMDInfoRt.IsNew.ToString(), pEAgentMDInfoRt.UserID);
             };
-            return Json(Execute(rp, logic));
+            return Json(Execute(null, logic));
         }
         #endregion
         #region 1.1 SetAgentMDInfo
@@ -112,7 +102,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp =>
             {
-                return _agentMDService.SetProcessEAgentMD(pEAgentMDCompInfoRt.eAgentMD, pEAgentMDCompInfoRt.eAgentMDCompInfoList, null, (char)pEAgentMDCompInfoRt.eAgentMD.wRecordstatus);
+                return _agentMDService.SetProcessEAgentMD(pEAgentMDCompInfoRt.wAgentCodeIn, pEAgentMDCompInfoRt.eAgentMDCompInfoList, null, (char)pEAgentMDCompInfoRt.wRecordstatus, pEAgentMDCompInfoRt.wUpdBy);
             };
             return Json(Execute(null, logic));
         }
@@ -124,7 +114,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp =>
             {
-                return _agentMDService.SetProcessEAgentMD(pEAgentMDOtherInfoRt.eAgentMD, null, pEAgentMDOtherInfoRt.eAgentMDOtherInfoList, (char)pEAgentMDOtherInfoRt.eAgentMD.wRecordstatus);
+                return _agentMDService.SetProcessEAgentMD(pEAgentMDOtherInfoRt.wAgentCodeIn, null, pEAgentMDOtherInfoRt.eAgentMDOtherInfoList, (char)pEAgentMDOtherInfoRt.wRecordstatus, pEAgentMDOtherInfoRt.wUpdBy);
             };
             return Json(Execute(null, logic));
         }

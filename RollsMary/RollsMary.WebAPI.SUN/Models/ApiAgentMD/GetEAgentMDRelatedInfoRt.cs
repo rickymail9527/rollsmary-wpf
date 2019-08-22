@@ -8,7 +8,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
     [Validator(typeof(GetEAgentMDRelatedInfoRtValidator))]
     public class GetEAgentMDRelatedInfoRt
     {
-        [JsonProperty("refRID")]
-        public long RefRID { get; set; }
+        [JsonProperty("agentCodeIn")]
+        public string AgentCodeIn { get; set; }
+        [JsonProperty("userID")]
+        public long UserID { get; set; }
     }
 }

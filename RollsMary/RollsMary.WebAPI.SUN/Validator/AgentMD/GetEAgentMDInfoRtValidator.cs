@@ -8,7 +8,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
     {
         public GetEAgentMDInfoRtValidator()
         {
-            RuleFor(r => r.RefRID).GreaterThan(0).WithMessage("Please input a valid refRID.");
+            RuleFor(r => r.UserID).GreaterThan(0).WithMessage("Please input a valid userID.");
             RuleFor(r => r.AgentCodeIn).NotEmpty();
             RuleFor(r => r.IsNew).Must(CheckIsNewValid).WithMessage("The IsNew can be only \"Y\" or \"N\".");
         }

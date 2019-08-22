@@ -36,22 +36,22 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
             return _agentMDRepository.RetrieveEAgentMD(string.Empty, pAgentCodeIn, null, 0, 0, null, string.Empty);
         }
 
-        public List<GetEAgentMDCompInfoRp> RetrieveEAgentMDCompInfo(long pRefRID)
+        public GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn, long pUserID)
         {
-            return _agentMDRepository.RetrieveEAgentMDCompInfo(pRefRID);
+            return _agentMDRepository.RetrieveEAgentMDCompInfo(pAgentCodeIn, pUserID);
         }
 
-        public List<GetEAgentMDOtherInfoRp> RetrieveEAgentMDOtherInfo(long pRefRID)
+        public GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn, long pUserID)
         {
-            return _agentMDRepository.RetrieveEAgentMDOtherInfo(pRefRID);
+            return _agentMDRepository.RetrieveEAgentMDOtherInfo(pAgentCodeIn, pUserID);
         }
 
-        public GetEAgentMDInfoRp RetrieveEAgentMDInfo(long pRefRID, string pAgentCodeIn, string pIDNo, string pIsNew)
+        public GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew, long pUserID)
         {
-            return _agentMDRepository.RetrieveEAgentMDOtherInfo(pRefRID, pAgentCodeIn, pIDNo, pIsNew);
+            return _agentMDRepository.RetrieveEAgentMDInfo(pAgentCodeIn, pIDNo, pIsNew, pUserID);
         }
 
-        public SetEAgentMDRp SetProcessEAgentMD(SetEAgentMDRt pEAgentMD, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, char pActionType)
+        public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, char pActionType, long pUpdBy)
         {
             XElement agentMDCompInfoListXML = null, agentMDOtherInfoListXML = null;
             if (pEAgentMDCompInfoList != null)
@@ -82,8 +82,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
                 }
                 agentMDOtherInfoListXML = pEAgentMDOtherInfoList != null ? XElement.Parse(Xml.Serializer(pEAgentMDOtherInfoList)) : null;
             }
-            var agentMDXML = pEAgentMD != null ? XElement.Parse($"<DataSet>{Xml.Serializer(pEAgentMD)}</DataSet>") : null;
-            return _agentMDRepository.SetProcessEAgentMD(agentMDXML, null, agentMDCompInfoListXML, agentMDOtherInfoListXML, null, pActionType, null, ConstantString.MOBILE_MAIN_COMPNO, null);
+            return _agentMDRepository.SetProcessEAgentMD(pAgentCodeIn, null, agentMDCompInfoListXML, agentMDOtherInfoListXML, null, pActionType, pUpdBy, ConstantString.MOBILE_MAIN_COMPNO, null);
         }
 
         public SetEAgentMDRp SetEAgentMDInfoByRefRID(long pRefRID, string pAgentCodeIn, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy)
