@@ -32184,6 +32184,9 @@
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
+  <data name="txtSMSAgentProfileConditionSet_MarkerReturnDay" xml:space="preserve">
+    <value>股東下線設定回M數期</value>
+  </data>
   <data name="txtGameType_Poker" xml:space="preserve">
     <value>遊戲類</value>
   </data>

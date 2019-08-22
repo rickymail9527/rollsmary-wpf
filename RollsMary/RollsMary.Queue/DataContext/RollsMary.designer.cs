@@ -1059,6 +1059,13 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SCMv3_GetSMSTelbAgentWebPwResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSAgentProfileConditionSetMarkerReturnDay")]
+		public ISingleResult<GetSMSAgentProfileConditionSetMarkerReturnDayResult> GetSMSAgentProfileConditionSetMarkerReturnDay([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pFromMarkerReturnDay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pToMarkerReturnDay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pFromMarkerReturnDay, pToMarkerReturnDay, pYearMth);
+			return ((ISingleResult<GetSMSAgentProfileConditionSetMarkerReturnDayResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSDtl_QueueResult
@@ -61832,6 +61839,266 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wWrittenLang != value))
 				{
 					this._wWrittenLang = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSAgentProfileConditionSetMarkerReturnDayResult
+	{
+		
+		private long _RowID;
+		
+		private System.Nullable<int> _wFromMarkerReturnDay;
+		
+		private System.Nullable<int> _wToMarkerReturnDay;
+		
+		private string _wProfileTranType;
+		
+		private string _wShareAgentCodeIn;
+		
+		private string _wShareAgentCode_Display;
+		
+		private string _wShareAgentCName;
+		
+		private string _wDownLvlAgentCodeIn;
+		
+		private string _wDownLvlAgentCode_Display;
+		
+		private string _wDownLvlAgentCName;
+		
+		private string _wAgentFollowStr;
+		
+		private string _wYear;
+		
+		private string _wMonth;
+		
+		private System.DateTime _wUpdDt;
+		
+		public GetSMSAgentProfileConditionSetMarkerReturnDayResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromMarkerReturnDay", DbType="Int")]
+		public System.Nullable<int> wFromMarkerReturnDay
+		{
+			get
+			{
+				return this._wFromMarkerReturnDay;
+			}
+			set
+			{
+				if ((this._wFromMarkerReturnDay != value))
+				{
+					this._wFromMarkerReturnDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToMarkerReturnDay", DbType="Int")]
+		public System.Nullable<int> wToMarkerReturnDay
+		{
+			get
+			{
+				return this._wToMarkerReturnDay;
+			}
+			set
+			{
+				if ((this._wToMarkerReturnDay != value))
+				{
+					this._wToMarkerReturnDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProfileTranType", DbType="VarChar(5)")]
+		public string wProfileTranType
+		{
+			get
+			{
+				return this._wProfileTranType;
+			}
+			set
+			{
+				if ((this._wProfileTranType != value))
+				{
+					this._wProfileTranType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareAgentCodeIn", DbType="VarChar(14)")]
+		public string wShareAgentCodeIn
+		{
+			get
+			{
+				return this._wShareAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wShareAgentCodeIn != value))
+				{
+					this._wShareAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareAgentCode_Display", DbType="NVarChar(30)")]
+		public string wShareAgentCode_Display
+		{
+			get
+			{
+				return this._wShareAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wShareAgentCode_Display != value))
+				{
+					this._wShareAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareAgentCName", DbType="NVarChar(50)")]
+		public string wShareAgentCName
+		{
+			get
+			{
+				return this._wShareAgentCName;
+			}
+			set
+			{
+				if ((this._wShareAgentCName != value))
+				{
+					this._wShareAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDownLvlAgentCodeIn", DbType="VarChar(14)")]
+		public string wDownLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wDownLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wDownLvlAgentCodeIn != value))
+				{
+					this._wDownLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDownLvlAgentCode_Display", DbType="NVarChar(30)")]
+		public string wDownLvlAgentCode_Display
+		{
+			get
+			{
+				return this._wDownLvlAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wDownLvlAgentCode_Display != value))
+				{
+					this._wDownLvlAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDownLvlAgentCName", DbType="NVarChar(50)")]
+		public string wDownLvlAgentCName
+		{
+			get
+			{
+				return this._wDownLvlAgentCName;
+			}
+			set
+			{
+				if ((this._wDownLvlAgentCName != value))
+				{
+					this._wDownLvlAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowStr", DbType="NVarChar(200)")]
+		public string wAgentFollowStr
+		{
+			get
+			{
+				return this._wAgentFollowStr;
+			}
+			set
+			{
+				if ((this._wAgentFollowStr != value))
+				{
+					this._wAgentFollowStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYear", DbType="VarChar(4)")]
+		public string wYear
+		{
+			get
+			{
+				return this._wYear;
+			}
+			set
+			{
+				if ((this._wYear != value))
+				{
+					this._wYear = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(2)")]
+		public string wMonth
+		{
+			get
+			{
+				return this._wMonth;
+			}
+			set
+			{
+				if ((this._wMonth != value))
+				{
+					this._wMonth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
 				}
 			}
 		}
