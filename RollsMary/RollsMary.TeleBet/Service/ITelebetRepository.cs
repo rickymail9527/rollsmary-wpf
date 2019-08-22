@@ -151,5 +151,11 @@ namespace RollsMary.TeleBet.Service {
 
         Task<SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(SetTelebetTranDtlExtRt pRt);
 
+        Task<GetTelebetPropsChipTranListRp> GetTelebetPropsChipTranListAsync(GetTelebetPropsChipTranListRt pRt);
+        Task<GetTelebetPropsChipTranListRequestRp> GetTelebetPropsChipTranListRequestAsync(GetTelebetPropsChipTranListRequestRt pRt);
+        Task<GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowIDAsync(GetTelebetPropsChipTranListByRowIDRt pRt);
+        
+        Task<CallPropsChipCompleteRp> CallPropsChipCompleteAsync(CallPropsChipCompleteRt pRt);
+        Task<CallRetryTelebetPropsChipApprovalCallOutCompleteRp> CallRetryTelebetPropsChipApprovalCallOutCompleteAsync(CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt);        
     }
 }

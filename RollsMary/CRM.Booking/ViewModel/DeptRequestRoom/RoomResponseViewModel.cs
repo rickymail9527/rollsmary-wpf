@@ -518,29 +518,29 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.RoomResponseLst.Foreach(item => {
                         switch (item.DeptStatus) {
                             case "CB":  // 客人自訂
-                                if (LoginDept == "CS_ROOM") { // 中央服務部
-                                    if (item.OldResponseStatus == "NEW") { // '中央訂房部'介面內新增的訂單的需求狀態為"新增中"時可以自選"部門狀態"(客人自訂/需求申請)
-                                        if (this.RoomResponseLst.Count(x => x.RowId > 0 && x.OldResponseStatus != "CL") == 1) {
-                                            item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "RA" || x.Key == "CS_MM")); // 客人自訂、需求申請、輸入錯誤
-                                        } else { // 如果有多條記錄, 只可以做“輸入錯誤”，否則多條的情況可以修改，會出現既有“需求申請”，又有“客人自訂”，整個flow就會出現混亂
-                                            item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_MM"));
-                                        }
-                                    } else {
-                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CL3" || x.Key == "CS_AH" || x.Key == "CS_MM")); // 客人取消3、確認派房、輸入錯誤
-
-                                        // 房務部有 場館、市場、貴賓服務部 權限
-                                        // 如果係房務部起的“客人自訂”，冇“排隊”選項
-                                        if (ApplyDeptCd != "CS_ROOM") {
-                                            if (this.WorkflowDept.Contains(ApplyDeptCd) || (!new[] { "CS_ROOM", "SC_ROOM", "DEVELOP", "HOUSEKEEPER" }.Contains(ApplyDeptCd) && this.WorkflowDept.Contains("DEVELOP")))
-                                                item.DeptStatusLst.Where(x => x.IsEnabled == false).Foreach(x => x.IsEnabled = (x.Key == "RQ")); // 排隊
-                                        }
+                                        //if (LoginDept == "CS_ROOM") { // 中央服務部
+                                if (item.OldResponseStatus == "NEW") { // '中央訂房部'介面內新增的訂單的需求狀態為"新增中"時可以自選"部門狀態"(客人自訂/需求申請)
+                                    if (this.RoomResponseLst.Count(x => x.RowId > 0 && x.OldResponseStatus != "CL") == 1) {
+                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "RA" || x.Key == "CS_MM")); // 客人自訂、需求申請、輸入錯誤
+                                    } else { // 如果有多條記錄, 只可以做“輸入錯誤”，否則多條的情況可以修改，會出現既有“需求申請”，又有“客人自訂”，整個flow就會出現混亂
+                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_MM"));
                                     }
-                                } else { // 市場部、VIP部
+                                } else {
+                                    item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CL3" || x.Key == "CS_AH" || x.Key == "CS_MM")); // 客人取消3、確認派房、輸入錯誤
+
+                                    // 房務部有 場館、市場、貴賓服務部 權限
                                     // 如果係房務部起的“客人自訂”，冇“排隊”選項
                                     if (ApplyDeptCd != "CS_ROOM") {
-                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "RQ")); // 排隊
+                                        if (this.WorkflowDept.Contains(ApplyDeptCd) || (!new[] { "CS_ROOM", "SC_ROOM", "DEVELOP", "HOUSEKEEPER" }.Contains(ApplyDeptCd) && this.WorkflowDept.Contains("DEVELOP")))
+                                            item.DeptStatusLst.Where(x => x.IsEnabled == false).Foreach(x => x.IsEnabled = (x.Key == "RQ")); // 排隊
                                     }
                                 }
+                                //} else { // 市場部、VIP部
+                                //    // 如果係房務部起的“客人自訂”，冇“排隊”選項
+                                //    if (ApplyDeptCd != "CS_ROOM") {
+                                //        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "RQ")); // 排隊
+                                //    }
+                                //}
                                 break;
                             case "RQ": // 排隊
                                 item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "CL")); // 排隊
@@ -554,27 +554,27 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                 item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CL3" || x.Key == "CS_AH" || x.Key == "CS_MM")); // 客人取消3、確認派房、輸入錯誤
                                 break;
                             case "RA": // 需求申請
-                                if (LoginDept == "CS_ROOM") { // 中央服務部
-                                    if (item.OldResponseStatus == "NEW") { // '中央訂房部'介面內新增的訂單的需求狀態為"新增中"時可以自選"部門狀態"(客人自訂/需求申請)
-                                        if (this.RoomResponseLst.Count(x => x.RowId > 0 && x.OldResponseStatus != "CL") == 1) {
-                                            item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "RA" || x.Key == "CS_MM")); // 客人自訂、需求申請、輸入錯誤
-                                        } else { // 如果有多條記錄, 只可以做“輸入錯誤”，否則多條的情況可以修改，會出現既有“需求申請”，又有“客人自訂”，整個flow就會出現混亂
-                                            item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_MM"));
-                                        }
-                                    } else {
-                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_RQ" || x.Key == "CS_RA" || x.Key == "CS_RC" || x.Key == "CS_RU" || x.Key == "CS_ST" || x.Key == "CS_UQ" || x.Key == "CS_MM")); // CS排隊、 CS直批、CS拒絕、CS確認、CS更正、CS轉介太旅、不達標、不需要、輸入錯誤
-
-                                        // 房務部有 場館、市場、貴賓服務部 權限
-                                        if (this.WorkflowDept.Contains(ApplyDeptCd) || (!new[] { "CS_ROOM", "SC_ROOM", "DEVELOP", "HOUSEKEEPER" }.Contains(ApplyDeptCd) && this.WorkflowDept.Contains("DEVELOP")))
-                                            item.DeptStatusLst.Where(x => x.IsEnabled == false).Foreach(x => x.IsEnabled = x.Key == "CL"); // 客人取消1（CS確認前）
+                                       // if (LoginDept == "CS_ROOM") { // 中央服務部
+                                if (item.OldResponseStatus == "NEW") { // '中央訂房部'介面內新增的訂單的需求狀態為"新增中"時可以自選"部門狀態"(客人自訂/需求申請)
+                                    if (this.RoomResponseLst.Count(x => x.RowId > 0 && x.OldResponseStatus != "CL") == 1) {
+                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CB" || x.Key == "RA" || x.Key == "CS_MM")); // 客人自訂、需求申請、輸入錯誤
+                                    } else { // 如果有多條記錄, 只可以做“輸入錯誤”，否則多條的情況可以修改，會出現既有“需求申請”，又有“客人自訂”，整個flow就會出現混亂
+                                        item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_MM"));
                                     }
+                                } else {
+                                    item.DeptStatusLst.Foreach(x => x.IsEnabled = (x.Key == "CS_RQ" || x.Key == "CS_RA" || x.Key == "CS_RC" || x.Key == "CS_RU" || x.Key == "CS_ST" || x.Key == "CS_UQ" || x.Key == "CS_MM")); // CS排隊、 CS直批、CS拒絕、CS確認、CS更正、CS轉介太旅、不達標、不需要、輸入錯誤
+
+                                    // 房務部有 場館、市場、貴賓服務部 權限
+                                    if (this.WorkflowDept.Contains(ApplyDeptCd) || (!new[] { "CS_ROOM", "SC_ROOM", "DEVELOP", "HOUSEKEEPER" }.Contains(ApplyDeptCd) && this.WorkflowDept.Contains("DEVELOP")))
+                                        item.DeptStatusLst.Where(x => x.IsEnabled == false).Foreach(x => x.IsEnabled = x.Key == "CL"); // 客人取消1（CS確認前）
                                 }
+                                //}
                                 //else if (LoginDept == "SC_ROOM") { // 場館服務部
                                 //    item.DeptStatusLst.Foreach(x => x.IsEnabled = x.Key == "CS_ST" || x.Key == "CL"); // CS轉介太旅、 客人取消1（CS確認前）
                                 //} 
-                                else { // 市場部、VIP部
-                                    item.DeptStatusLst.Foreach(x => x.IsEnabled = x.Key == "CL"); // 客人取消1（CS確認前）
-                                }
+                                //else { // 市場部、VIP部
+                                //    item.DeptStatusLst.Foreach(x => x.IsEnabled = x.Key == "CL"); // 客人取消1（CS確認前）
+                                //}
                                 break;
                             case "CS_RQ": // 排隊
                                 if (LoginDept == "CS_ROOM") { // 房務部權限

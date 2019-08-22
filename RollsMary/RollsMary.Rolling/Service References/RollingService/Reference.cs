@@ -13631,6 +13631,131 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTelebetPropsChipTranByRowIdRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class SetTelebetPropsChipTranByRowIdRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUuidChipBField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUuidRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pUuidChipBField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pUuidRollingField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUuidChipB {
+            get {
+                return this.pIsUuidChipBField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIsUuidChipBField, value) != true)) {
+                    this.pIsUuidChipBField = value;
+                    this.RaisePropertyChanged("pIsUuidChipB");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUuidRolling {
+            get {
+                return this.pIsUuidRollingField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIsUuidRollingField, value) != true)) {
+                    this.pIsUuidRollingField = value;
+                    this.RaisePropertyChanged("pIsUuidRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                if ((this.pRowIDField.Equals(value) != true)) {
+                    this.pRowIDField = value;
+                    this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pUuidChipB {
+            get {
+                return this.pUuidChipBField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pUuidChipBField, value) != true)) {
+                    this.pUuidChipBField = value;
+                    this.RaisePropertyChanged("pUuidChipB");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pUuidRolling {
+            get {
+                return this.pUuidRollingField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pUuidRollingField, value) != true)) {
+                    this.pUuidRollingField = value;
+                    this.RaisePropertyChanged("pUuidRolling");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetOperationCounterBalAuditResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.RollingContext" +
         "")]
     [System.SerializableAttribute()]
@@ -17981,6 +18106,13 @@ namespace RollsMary.Rolling.RollingService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTelebetPropsChipTranByRowIdRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class SetTelebetPropsChipTranByRowIdRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -48069,6 +48201,12 @@ namespace RollsMary.Rolling.RollingService {
             "se")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeInAsync(RollsMary.Rolling.RollingService.GetAgentProfileConditionSetByAgentCodeInRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetTelebetPropsChipTranByRowId", ReplyAction="http://tempuri.org/IRollingService/SetTelebetPropsChipTranByRowIdResponse")]
+        RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRp SetTelebetPropsChipTranByRowId(RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetTelebetPropsChipTranByRowId", ReplyAction="http://tempuri.org/IRollingService/SetTelebetPropsChipTranByRowIdResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRp> SetTelebetPropsChipTranByRowIdAsync(RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetPokerAgentRollInfo", ReplyAction="http://tempuri.org/IRollingService/GetPokerAgentRollInfoResponse")]
         RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp GetPokerAgentRollInfo(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt pRt);
         
@@ -48925,6 +49063,14 @@ namespace RollsMary.Rolling.RollingService {
         
         public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeInAsync(RollsMary.Rolling.RollingService.GetAgentProfileConditionSetByAgentCodeInRt pRt) {
             return base.Channel.GetAgentProfileConditionSetByAgentCodeInAsync(pRt);
+        }
+        
+        public RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRp SetTelebetPropsChipTranByRowId(RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRt pRt) {
+            return base.Channel.SetTelebetPropsChipTranByRowId(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRp> SetTelebetPropsChipTranByRowIdAsync(RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRt pRt) {
+            return base.Channel.SetTelebetPropsChipTranByRowIdAsync(pRt);
         }
         
         public RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp GetPokerAgentRollInfo(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt pRt) {

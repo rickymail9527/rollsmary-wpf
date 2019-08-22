@@ -1766,6 +1766,23 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        
+        public SetTelebetPropsChipTranByRowIdRp SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt) {
+            SetTelebetPropsChipTranByRowIdRp _rp = new SetTelebetPropsChipTranByRowIdRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _info.SetTelebetPropsChipTranByRowId(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
 
         public GetAgentProfileConditionSetByAgentCodeInRp GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt) {
             GetAgentProfileConditionSetByAgentCodeInRp _rp = new GetAgentProfileConditionSetByAgentCodeInRp();

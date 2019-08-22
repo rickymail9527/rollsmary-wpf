@@ -1177,5 +1177,65 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
+        
+        public async Task<GetTelebetPropsChipTranListRp> GetTelebetPropsChipTranListAsync(GetTelebetPropsChipTranListRt pRt) {
+            GetTelebetPropsChipTranListRp _rtn = new GetTelebetPropsChipTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetPropsChipTranListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        
+        public async Task<CallPropsChipCompleteRp> CallPropsChipCompleteAsync(CallPropsChipCompleteRt pRt) {
+            CallPropsChipCompleteRp _rtn = new CallPropsChipCompleteRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.CallPropsChipCompleteAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<CallRetryTelebetPropsChipApprovalCallOutCompleteRp> CallRetryTelebetPropsChipApprovalCallOutCompleteAsync(CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt) {
+            CallRetryTelebetPropsChipApprovalCallOutCompleteRp _rtn = new CallRetryTelebetPropsChipApprovalCallOutCompleteRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.CallRetryTelebetPropsChipApprovalCallOutCompleteAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }  
+        
+        public async Task<GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowIDAsync(GetTelebetPropsChipTranListByRowIDRt pRt) {
+            GetTelebetPropsChipTranListByRowIDRp _rtn = new GetTelebetPropsChipTranListByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetPropsChipTranListByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        } 
+        
+        public async Task<GetTelebetPropsChipTranListRequestRp> GetTelebetPropsChipTranListRequestAsync(GetTelebetPropsChipTranListRequestRt pRt) {
+            GetTelebetPropsChipTranListRequestRp _rtn = new GetTelebetPropsChipTranListRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetPropsChipTranListRequestAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }                     
     }
 }

@@ -373,8 +373,23 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallPropsChipComplete")]
+        CallPropsChipCompleteRp CallPropsChipComplete(CallPropsChipCompleteRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallRetryTelebetPropsChipApprovalCallOutComplete")]
+        CallRetryTelebetPropsChipApprovalCallOutCompleteRp CallRetryTelebetPropsChipApprovalCallOutComplete(CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranFundInRequestByRowID")]
         GetTelebetTranFundInRequestByRowIDRp GetTelebetTranFundInRequestByRowID(GetTelebetTranFundInRequestByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetPropsChipTranListByRowID")]
+        GetTelebetPropsChipTranListByRowIDRp GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -395,6 +410,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranList")]
         GetTelebetTranListRp GetTelebetTranList(GetTelebetTranListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetPropsChipTranList")]
+        GetTelebetPropsChipTranListRp GetTelebetPropsChipTranList(GetTelebetPropsChipTranListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetPropsChipTranListRequest")]
+        GetTelebetPropsChipTranListRequestRp GetTelebetPropsChipTranListRequest(GetTelebetPropsChipTranListRequestRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

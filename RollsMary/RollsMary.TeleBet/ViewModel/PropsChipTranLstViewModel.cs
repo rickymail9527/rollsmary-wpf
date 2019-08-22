@@ -12,6 +12,7 @@ using RollsMary.TeleBet.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 
 namespace RollsMary.TeleBet.ViewModel {
@@ -35,27 +36,44 @@ namespace RollsMary.TeleBet.ViewModel {
         #endregion
 
         private SearchPanelViewModel _spvm;
-
+        private List<Option> objChipLst;
         public SearchPanelViewModel SearchPanelVM {
             get {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    //上線， 中文姓名，登入戶口，狀態
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 1, pVisibility = true, pCompIsShowAllCompany = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateShift, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    var chipLst = Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options;
-                    //這裏Filter沒所謂， 所以去掉過濾  2019-02-23 ,OP#25666 晨麗1 和 晨麗2 只顯示 E城碼
-                    //if (Share.Global.LoginInfo.wCompNo == 33 || Share.Global.LoginInfo.wCompNo == 34) {
-                    //    chipLst = chipLst.Where(w => w.Key == "EC").ToList();
-                    //}
+
+                    //Header Filter Row1
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList1,
-                        pSeq = 3,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = chipLst,
-                        pUcList_ItemListName = Lang.wChipCode
+                        pControl = SearchControl.Company
+                        , pSeq = 1
+                        , pVisibility = true
+                        , pCompIsShowAllCompany = true
+                        , pParentPanel = ParentPanel.NormalPanel
+                        , pIsShowAllCurrency = true
+                    });
+
+                    //Header Filter Row2
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.DateTimePeriod
+                        , pSeq = 2
+                        , pVisibility = true
+                        , pParentPanel = ParentPanel.NormalPanel
+                    });
+
+                    //Header Filter Row3
+                    //Set Chiplist option
+                    objChipLst = new List<Option>();
+                    objChipLst.AddRange(Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options);
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList1
+                        , pSeq = 3
+                        , pVisibility = true
+                        , pParentPanel = ParentPanel.NormalPanel
+                        , pUcList_ItemList = objChipLst
+                        , pUcList_ItemListName = Lang.wChipCode
+                        , pUcList_IsShowAllOption = true
                     });
 
                     if ((Share.Global.LoginInfo.wCompNo == 33 || Share.Global.LoginInfo.wCompNo == 34) && Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
@@ -69,7 +87,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private void SetInitSearchPanel() {
             //_spvm.UcList1VM.SelectedItem.Key = "";
-            _spvm.UcDateShiftVM.wDate = DateTime.UtcNow.AddHours(8).Date;
+            // _spvm.UcDateShiftVM.wDate = DateTime.UtcNow.AddHours(8).Date;
         }
 
         // private string __titleName = "";
@@ -120,17 +138,11 @@ namespace RollsMary.TeleBet.ViewModel {
         public override void Preload() {
             if (ParamIn != null && ParamIn.bRt != null) {
 
-
-
                 FunctionCd = ViewModelCode.PROPSCHIPTRANLST;
                 TitleName = Lang.typePROPSCHIPTRANLST_Core;
                 this.TitleName = Lang.typePROPSCHIPTRANLST_Core;
 
-
-
-
                 //Run_Base_Command(CommandLst.SearchCommand);
-
             }
             //LoadData();
             base.Preload();
@@ -174,16 +186,19 @@ namespace RollsMary.TeleBet.ViewModel {
                 GetPropsChipTranRt pRt = new GetPropsChipTranRt();
                 pRt.pCompno = _spvm.UcCompanyVM.wCompNo;
                 pRt.pCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn;
-                pRt.pDate = _spvm.UcDateShiftVM.wDate ?? DateTime.Now;
-                pRt.pShift = Convert.ToChar(_spvm.UcDateShiftVM.wShift);
+                pRt.pBeginDt = _spvm.UcDateTimePeriodVM.wFmDateTime;
+                pRt.pEndDt = _spvm.UcDateTimePeriodVM.wToDateTime;
                 pRt.pCurrCode = _spvm.UcCompanyVM.wCurrCode;
                 pRt.pChipCode = _spvm.UcList1VM.Key;
+                pRt.bPageNum = UcPagerVM.PageNum;
+                pRt.bPageSize = UcPagerVM.PageSize;
 
-                GetPropsChipTranRp _rp = new GetPropsChipTranRp();
-                _rp = await _repository.GetPropsChipTran(pRt);
+                GetPropsChipTranRp _rp = await _repository.GetPropsChipTran(pRt);
                 if (_rp.wRecordCount > 0 && _rp.msg == "OK") {
                     PropsChipTranResult = new ObservableCollection<GetPropsChipTranResult>(_rp.wLst);
-                    _UcPagerVM.RecordCount = PropsChipTranResult.Count;
+
+                    UcPagerVM.RecordCount = _rp.wLst.Select(s => s.RecordCount).FirstOrDefault();
+
                     if (_spvm != null) {
                         _spvm.ShowShortSearchPanel();
                     }
@@ -200,8 +215,6 @@ namespace RollsMary.TeleBet.ViewModel {
             } finally {
                 IsBusy = false;
             }
-
-
         }
         #endregion
 
@@ -217,11 +230,9 @@ namespace RollsMary.TeleBet.ViewModel {
                     }
                     break;
             }
-
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-
             CreatePagePropsChipTranDtl(pParam);
         }
 
@@ -229,7 +240,6 @@ namespace RollsMary.TeleBet.ViewModel {
         private void CreatePagePropsChipTranDtl(ModelBase pParam) {
             CreateFlowPopup(typeof(PropsChipTranDtlView).Module.Name, typeof(PropsChipTranDtlView).FullName, ViewModelCode.PROPSCHIPTRANDTL, new FlowModel() { bFlowCd = "PropsChip", pPropsChipRowID = ((GetPropsChipTranResult)pParam.bData).RowID, bActionType = ActionType.EDIT }, pParam, ActionType.EDIT);
             //CreatePage(typeof(PropsChipTranDtlView).Module.Name, typeof(PropsChipTranDtlView).FullName, ViewModelCode.PROPSCHIPTRANDTL, pParam, pParam.bActionType);
-
         }
 
         private void OnEditCommand(GetPropsChipTranResult pData) {
@@ -247,7 +257,6 @@ namespace RollsMary.TeleBet.ViewModel {
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             Run_SearchCommand();
         }
-
 
     }
 }

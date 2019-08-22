@@ -46,6 +46,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetGameHistViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
+                SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranLstViewModel>();
+                SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
                 SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
@@ -83,6 +85,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetGameHistViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
+                SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranLstViewModel>();
+                SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranDtlViewModel>();
             }
 
         }
@@ -332,6 +336,20 @@ namespace RollsMary.TeleBet.ViewModel {
             return _vm;
         }
 
+        public static SCMv3TelebetPropsChipTranLstViewModel SCMv3TelebetPropsChipTranLst(string pKey) {
+            string _key = Func.Get_RealKey<SCMv3TelebetPropsChipTranLstViewModel>(pKey);
+            SCMv3TelebetPropsChipTranLstViewModel _vm = ServiceLocator.Current.GetInstance<SCMv3TelebetPropsChipTranLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+         public static SCMv3TelebetPropsChipTranDtlViewModel SCMv3TelebetPropsChipTranDtl(string pKey) {
+            string _key = Func.Get_RealKey<SCMv3TelebetPropsChipTranDtlViewModel>(pKey);
+            SCMv3TelebetPropsChipTranDtlViewModel _vm = ServiceLocator.Current.GetInstance<SCMv3TelebetPropsChipTranDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Popup.PopupTelebetCustLogDtlViewModel>();
             SimpleIoc.Default.Unregister<CustChipTranDtlViewModel>();
@@ -367,6 +385,8 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupSCMv3TelebetGameHistViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
+            SimpleIoc.Default.Unregister<SCMv3TelebetPropsChipTranLstViewModel>();
+            SimpleIoc.Default.Unregister<SCMv3TelebetPropsChipTranDtlViewModel>();
         }
 
     }
