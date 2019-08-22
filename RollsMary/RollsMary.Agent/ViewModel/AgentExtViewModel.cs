@@ -242,7 +242,8 @@ namespace RollsMary.Agent.ViewModel {
 
         }
         public bool IsVisUpdateAccountTypeBtn {
-            get { return SysInfo.IsTelB; }
+            //2019-08-22 17:23:02 UE不Show 計算會籍的Buttton
+            get { return !SysInfo.IsTelB; }
 
         }
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
