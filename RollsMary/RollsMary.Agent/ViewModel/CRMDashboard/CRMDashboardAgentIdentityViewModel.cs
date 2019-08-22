@@ -1038,7 +1038,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-
+        private ObservableCollection<GetAgentTypeLabelEliteResult> __GetAgentTypeLabelEliteList = new ObservableCollection<GetAgentTypeLabelEliteResult>();
+        public ObservableCollection<GetAgentTypeLabelEliteResult> GetAgentTypeLabelEliteList {
+            get {
+                return __GetAgentTypeLabelEliteList;
+            }
+            private set {
+                Set(() => GetAgentTypeLabelEliteList, ref __GetAgentTypeLabelEliteList, value);
+            }
+        }
 
         private ObservableCollection<GetAgentSummary_AgentAuthResult> __agentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>();
         public ObservableCollection<GetAgentSummary_AgentAuthResult> AgentAuthByCodeInDataList {
@@ -1245,6 +1253,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         //2019-05-23 是否顯示會籍日期 級別日期
         public Visibility VisMemberDate { get { return ToShowMemberDate == "" ? Visibility.Collapsed : Visibility.Visible; } }
         public Visibility VisLevelDate { get { return ToShowLevelDate == "" ? Visibility.Collapsed : Visibility.Visible; } }
+
+        private bool __IsShowAgentLabel;
+        public bool IsShowAgentLabel {
+            get { return __IsShowAgentLabel; }
+            set {
+                Set(() => IsShowAgentLabel, ref __IsShowAgentLabel, value);
+            }
+        }
 
         private string __wUpgradePercentTxt;
 
@@ -1464,7 +1480,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                         Load_AgentLevel();
                         UcPagerVM.PageNum = 1;
-
+                        LoadAgentTypeLabelElite();
 
                         wAgentTypeV2 = AgentSummaryData.wAgentType;
 
@@ -1935,8 +1951,34 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         ToShowLevelDate = "";
                         RaisePropertyChanged("VisLevelDate");
                     }
+
+                    //N01 時才顯示類別 2019-08-19
+                    //var _lastLvlResult = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).FirstOrDefault();
+                    //if (_lastLvlResult != null && _lastLvlResult.wAccountTypeFm == "N01") {
+                    //    IsShowAgentLabel = true;
+                    //}
                 }
 
+            }
+        }
+
+        //2019-07-18,OP#25379, [新會藉]尊華會系統更改Rollsmary: 界面顯示需求
+        public async void LoadAgentTypeLabelElite() {
+            if (AgentSummaryData.wAccountType == "N01") {
+                IsShowAgentLabel = true;
+            }
+
+            GetAgentTypeLabelEliteRp _rp = await __repository.GetAgentTypeLabelElite(new GetAgentTypeLabelEliteRt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+
+            if (_rp.msg == "OK") {
+                if (_rp.wRecordCount > 0) {
+                    GetAgentTypeLabelEliteList = new ObservableCollection<GetAgentTypeLabelEliteResult>(_rp.wLst);
+                } else {
+                    GetAgentTypeLabelEliteList = new ObservableCollection<GetAgentTypeLabelEliteResult>();
+                }
+            } else {
+                GetAgentTypeLabelEliteList = new ObservableCollection<GetAgentTypeLabelEliteResult>();
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
             }
         }
 

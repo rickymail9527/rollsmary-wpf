@@ -32346,6 +32346,9 @@
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
   </data>
+  <data name="txtUpdateAccountType" xml:space="preserve">
+    <value>計算會籍</value>
+  </data>  
   <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
     <value>重置部門狀態</value>
   </data>

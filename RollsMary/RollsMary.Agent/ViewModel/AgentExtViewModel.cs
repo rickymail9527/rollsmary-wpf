@@ -241,7 +241,10 @@ namespace RollsMary.Agent.ViewModel {
             get { return Check_RoleFunction("BASICINFO", ViewModelCode.AGENTEXT); }
 
         }
+        public bool IsVisUpdateAccountTypeBtn {
+            get { return SysInfo.IsTelB; }
 
+        }
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
         private List<GetUsrSMSGroupSetResult> __AppData = new List<GetUsrSMSGroupSetResult>();
 
@@ -292,6 +295,16 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public RelayCommand _updateAccountTypeCommand = null;
+
+        public RelayCommand UpdateAccountTypeCommand {
+            get {
+                if (_updateAccountTypeCommand == null) {
+                    _updateAccountTypeCommand = new RelayCommand(() => this.UpdateAgentAccountType());
+                }
+                return _updateAccountTypeCommand;
+            }
+        }
         #endregion
 
         #region public functions
@@ -764,6 +777,21 @@ namespace RollsMary.Agent.ViewModel {
             return b;
         }
 
+
+        private void UpdateAgentAccountType() {
+            //AgentSummaryData.wAgentCodeIn
+
+            try {
+                var _rp = __repository.DailyAgentAccountTypeUpDownV3(new DailyAgentAccountTypeUpDownV3Rt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn, pDate = null, pIsUpdate = 'Y', pIsKeepLog = 'Y' });
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                } else {
+                    ShowMessage(DialogType.Error, _rp.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            }
+        }
         #endregion
 
     }

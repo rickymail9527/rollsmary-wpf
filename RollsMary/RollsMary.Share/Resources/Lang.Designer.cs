@@ -63004,6 +63004,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 計算會籍.
+        /// </summary>
+        public static string txtUpdateAccountType {
+            get {
+                return ResourceManager.GetString("txtUpdateAccountType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 手動編輯會籍功能.
         /// </summary>
         public static string txtUpdateAgentAccountType {

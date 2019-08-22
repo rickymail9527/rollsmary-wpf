@@ -1902,10 +1902,12 @@
     <Compile Include="RequestModels\Agent\ActionGetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Agent\DailyAgentAccountTypeUpDownV3Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeLabelRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeLabelEliteRt.cs" />
     <Compile Include="RequestModels\Agent\GetNewPokerAgentCodeRt.cs" />
     <Compile Include="RequestModels\Agent\GetPokerCustWinLossTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
