@@ -1364,9 +1364,7 @@ namespace RollsMary.Marketing.ViewModel {
                         Title = item.wTitle
                     });
                 }
-
                 RaisePropertyChanged("MDCompLst");
-
             }
 
             InitControl();
@@ -2089,6 +2087,16 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _EditOtherInfoGrid;
+        public ICommand EditOtherInfoGrid {
+            get {
+                if (_EditOtherInfoGrid == null) {
+                    _EditOtherInfoGrid = new RelayCommand<object>((param) => EditOtherInfoData(param));
+                }
+                return _EditOtherInfoGrid;
+            }
+        }
+
         private void OnAddOtherLstCommand(string pCategory) {
             int MaxSeq = 0;
             switch (pCategory) {
@@ -2163,12 +2171,24 @@ namespace RollsMary.Marketing.ViewModel {
                         wOperateAvgAmt = 0,
                         wOperateTopAmt = 0,
                         wRefRID = 0,
-                        wCategory = pCategory
+                        wCategory = pCategory,
+                        wUpdDt = DateTime.UtcNow.AddHours(8)
                     };
 
-                    GetEAgentMDOtherInfoLst_OtherRolling.Add(SelectedOtherRolling);
 
-                    RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
+                    GetEAgentMDOtherInfoResult _model = SelectedOtherRolling;
+                    ModelBase _param = new ModelBase() {
+                        bData = _model,
+                        bRowID = _model.RowID,
+                        bActionType = ActionType.INSERT,
+                        bFunctionCd = ViewModelCode.POPUPMDAGENTOTHERINFO
+                    };
+
+                    CreatePopup(typeof(PopUpMDAgentOtherInfoView), _param.bFunctionCd, _param, false);
+
+                    //GetEAgentMDOtherInfoLst_OtherRolling.Add(SelectedOtherRolling);
+
+                    //RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
                     break;
 
                 case "OTHERCASINO":
@@ -2587,6 +2607,8 @@ namespace RollsMary.Marketing.ViewModel {
                 _AllAgentMDCompInfoRst.AddRange(DeleteEAgentMDCompInfoLst);
                 _AllAgentMDCompInfoRst.ForEach(s => s.wUpdBy = UpdateUserRid ?? 0);
                 _AllAgentMDCompInfoRst.ForEach(s => s.wUpdDt = DateTime.UtcNow.AddHours(8));
+                GetEAgentMDOtherInfoLst.ForEach(s => s.wUpdBy = UpdateUserRid ?? 0);
+                GetEAgentMDOtherInfoLst.ForEach(s => s.wUpdDt = DateTime.UtcNow.AddHours(8));
                 _MDInfoLst.Add(GetEAgentMDInfoRst);
                 //_CompLst.Add(GetEAgentMDCompInfoRst);
 
@@ -2876,6 +2898,8 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wBusinessCategory = !string.IsNullOrEmpty(_data.wBusinessCategory) ? _data.wBusinessCategory : "";
                             _oldData.wDialCode = !string.IsNullOrEmpty(_data.wDialCode) ? _data.wDialCode : "";
                             _oldData.wTel = !string.IsNullOrEmpty(_data.wTel) ? _data.wTel : "";
+                            _oldData.wRemark = !string.IsNullOrEmpty(_data.wRemark) ? _data.wTel : "";
+                            _oldData.wRegisteredFund = _data.wRegisteredFund;
                             //_oldData.wUpdBy = _data.wUpdBy ?? 0;
                             //_oldData.wUpdDt = _data.wUpdDt ?? DateTime.Now;
                             _oldData.wCountryCode = !string.IsNullOrEmpty(_data.wCountryCode) ? _data.wCountryCode : "";
@@ -2884,9 +2908,53 @@ namespace RollsMary.Marketing.ViewModel {
                     }
                 } else if (pFunctionCd == ViewModelCode.POPUPUPLOADFILE.ToString()) {
                     Load_AgentDoc(__ucAgentVM.wAgentCodeIn);
-                }
-            }
+                } else if (pFunctionCd == ViewModelCode.POPUPMDAGENTOTHERINFO) {
+                    if (pRtn.bData is GetEAgentMDOtherInfoResult) {
+                        GetEAgentMDOtherInfoResult _data = (GetEAgentMDOtherInfoResult)pRtn.bData;
 
+                        if (pRtn.bActionType == ActionType.INSERT) {
+                            GetEAgentMDOtherInfoLst_OtherRolling.Add(_data);
+                        } else {
+                            GetEAgentMDOtherInfoResult _oldData = GetEAgentMDOtherInfoLst_OtherRolling.Where(x => x.RowID == _data.RowID).FirstOrDefault();
+                            _oldData.RowID = _data.RowID;
+                            _oldData.wRefRID = _data.wRefRID;
+                            _oldData.wFromYear = _data.wToYear;
+                            _oldData.wToMonth = _data.wToMonth;
+                            _oldData.wToYear = _data.wFromYear;
+                            _oldData.wFromMonth = _data.wFromMonth;
+                            _oldData.wCategory = _data.wCategory;
+                            _oldData.wSeq = _data.wSeq;
+                            _oldData.wStartDateTime = _data.wStartDateTime;
+                            _oldData.wEndDateTime = _data.wEndDateTime;
+                            _oldData.wOtherComp = _data.wOtherComp;
+                            _oldData.wAgentCode = _data.wAgentCode;
+                            _oldData.wOperateTopAmt = _data.wOperateTopAmt;
+                            _oldData.wOperateAvgAmt = _data.wOperateAvgAmt;
+                            _oldData.wCurrCode = _data.wCurrCode;
+                            _oldData.wRollingYearAmt = _data.wRollingYearAmt;
+                            _oldData.wDetailRemark = _data.wDetailRemark;
+                            _oldData.wDetailValue = _data.wDetailValue;
+                            _oldData.wCreditAmt = _data.wCreditAmt;
+                            _oldData.wOutstandingAmt = _data.wOutstandingAmt;
+                            _oldData.wCreditDay = _data.wCreditDay;
+                            _oldData.wCreditDate = _data.wCreditDate;
+                            _oldData.wCreditItem = _data.wCreditItem;
+                            _oldData.wFollowBy = _data.wFollowBy;
+                            _oldData.wCurrCName = _data.wCurrCName;
+                            _oldData.wFollowByName = _data.wFollowByName;
+                            _oldData.wOtherCasino = _data.wOtherCasino;
+                            _oldData.wCapitalAmt = _data.wCapitalAmt;
+                            _oldData.RecordState = _data.RecordState;
+                            _oldData.wUpdBy = _data.wUpdBy;
+                            _oldData.wRemark = _data.wRemark;
+                            _oldData.wUpdDt = _data.wUpdDt;
+                            _oldData.wUpdCName = _data.wUpdCName;
+                        }
+                        RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
+                    }
+                }
+
+            }
         }
 
         //if (pFunctionCd == ViewModelCode.POPUPUPLOADFILE.ToString() && pRtnType == PopupResultType.Success) {
@@ -2976,6 +3044,19 @@ namespace RollsMary.Marketing.ViewModel {
             };
             CreatePopup(typeof(PopUpMDAgentCompInfoView), ViewModelCode.POPUPMDAGENTCOMPINFO, _param, false);
         }
+
+        private void EditOtherInfoData(object pRecord) {
+
+            GetEAgentMDOtherInfoResult _model = (GetEAgentMDOtherInfoResult)pRecord;
+            ModelBase _param = new ModelBase() {
+                bData = _model,
+                bRowID = _model.RowID,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.POPUPMDAGENTOTHERINFO
+            };
+            CreatePopup(typeof(PopUpMDAgentOtherInfoView), ViewModelCode.POPUPMDAGENTOTHERINFO, _param, false);
+        }
+
 
         #endregion
 

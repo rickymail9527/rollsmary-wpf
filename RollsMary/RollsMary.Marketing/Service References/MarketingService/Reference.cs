@@ -21953,6 +21953,9 @@ namespace RollsMary.Marketing.MarketingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UpdCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBlockField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -22040,7 +22043,13 @@ namespace RollsMary.Marketing.MarketingService {
         private long wRefRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wStatusField;
+        private decimal wRegisteredFundField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStreetCodeField;
@@ -22049,10 +22058,16 @@ namespace RollsMary.Marketing.MarketingService {
         private string wTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wUpdByField;
+        private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wUpdDtField;
+        private long wUpdBy1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDt1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wWorkInfoField;
@@ -22089,6 +22104,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdCName {
+            get {
+                return this.UpdCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdCNameField, value) != true)) {
+                    this.UpdCNameField = value;
+                    this.RaisePropertyChanged("UpdCName");
                 }
             }
         }
@@ -22471,7 +22499,33 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wStatus {
+        public decimal wRegisteredFund {
+            get {
+                return this.wRegisteredFundField;
+            }
+            set {
+                if ((this.wRegisteredFundField.Equals(value) != true)) {
+                    this.wRegisteredFundField = value;
+                    this.RaisePropertyChanged("wRegisteredFund");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
             get {
                 return this.wStatusField;
             }
@@ -22510,7 +22564,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wUpdBy {
+        public long wUpdBy {
             get {
                 return this.wUpdByField;
             }
@@ -22523,7 +22577,20 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wUpdDt {
+        public long wUpdBy1 {
+            get {
+                return this.wUpdBy1Field;
+            }
+            set {
+                if ((this.wUpdBy1Field.Equals(value) != true)) {
+                    this.wUpdBy1Field = value;
+                    this.RaisePropertyChanged("wUpdBy1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
             get {
                 return this.wUpdDtField;
             }
@@ -22531,6 +22598,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt1 {
+            get {
+                return this.wUpdDt1Field;
+            }
+            set {
+                if ((this.wUpdDt1Field.Equals(value) != true)) {
+                    this.wUpdDt1Field = value;
+                    this.RaisePropertyChanged("wUpdDt1");
                 }
             }
         }
@@ -22644,6 +22724,9 @@ namespace RollsMary.Marketing.MarketingService {
         private long wRefRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRollingYearAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -22657,6 +22740,15 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wToYearField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -22994,6 +23086,19 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wRollingYearAmt {
             get {
                 return this.wRollingYearAmtField;
@@ -23054,6 +23159,45 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wToYearField, value) != true)) {
                     this.wToYearField = value;
                     this.RaisePropertyChanged("wToYear");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdCName {
+            get {
+                return this.wUpdCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdCNameField, value) != true)) {
+                    this.wUpdCNameField = value;
+                    this.RaisePropertyChanged("wUpdCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
                 }
             }
         }
@@ -29853,6 +29997,9 @@ namespace RollsMary.Marketing.MarketingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UpdCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBlockField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -29940,7 +30087,13 @@ namespace RollsMary.Marketing.MarketingService {
         private long wRefRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wStatusField;
+        private decimal wRegisteredFundField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStreetCodeField;
@@ -29949,10 +30102,16 @@ namespace RollsMary.Marketing.MarketingService {
         private string wTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wUpdByField;
+        private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wUpdDtField;
+        private long wUpdBy1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDt1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wWorkInfoField;
@@ -29989,6 +30148,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdCName {
+            get {
+                return this.UpdCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdCNameField, value) != true)) {
+                    this.UpdCNameField = value;
+                    this.RaisePropertyChanged("UpdCName");
                 }
             }
         }
@@ -30371,7 +30543,33 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wStatus {
+        public decimal wRegisteredFund {
+            get {
+                return this.wRegisteredFundField;
+            }
+            set {
+                if ((this.wRegisteredFundField.Equals(value) != true)) {
+                    this.wRegisteredFundField = value;
+                    this.RaisePropertyChanged("wRegisteredFund");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
             get {
                 return this.wStatusField;
             }
@@ -30410,7 +30608,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wUpdBy {
+        public long wUpdBy {
             get {
                 return this.wUpdByField;
             }
@@ -30423,7 +30621,20 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wUpdDt {
+        public long wUpdBy1 {
+            get {
+                return this.wUpdBy1Field;
+            }
+            set {
+                if ((this.wUpdBy1Field.Equals(value) != true)) {
+                    this.wUpdBy1Field = value;
+                    this.RaisePropertyChanged("wUpdBy1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
             get {
                 return this.wUpdDtField;
             }
@@ -30431,6 +30642,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt1 {
+            get {
+                return this.wUpdDt1Field;
+            }
+            set {
+                if ((this.wUpdDt1Field.Equals(value) != true)) {
+                    this.wUpdDt1Field = value;
+                    this.RaisePropertyChanged("wUpdDt1");
                 }
             }
         }
@@ -30553,10 +30777,6 @@ namespace RollsMary.Marketing.MarketingService {
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
-        }
-
-        internal byte[] ToArray() {
-            throw new NotImplementedException();
         }
     }
     
