@@ -52186,6 +52186,9 @@ namespace RollsMary.Agent.AgentService {
         private string wExpCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wExpCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExpCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -52268,6 +52271,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProductCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProductDetailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPrtGrpField;
@@ -52712,6 +52721,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wExpCategory {
+            get {
+                return this.wExpCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wExpCategoryField, value) != true)) {
+                    this.wExpCategoryField = value;
+                    this.RaisePropertyChanged("wExpCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wExpCode {
             get {
                 return this.wExpCodeField;
@@ -53071,6 +53093,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wPriceField.Equals(value) != true)) {
                     this.wPriceField = value;
                     this.RaisePropertyChanged("wPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProductCategory {
+            get {
+                return this.wProductCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProductCategoryField, value) != true)) {
+                    this.wProductCategoryField = value;
+                    this.RaisePropertyChanged("wProductCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProductDetail {
+            get {
+                return this.wProductDetailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProductDetailField, value) != true)) {
+                    this.wProductDetailField = value;
+                    this.RaisePropertyChanged("wProductDetail");
                 }
             }
         }
