@@ -52,119 +52,119 @@ BEGIN
 	    'zh-TW',  -- wLang - varchar(10)
 	    5,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'<wtxtMarkerReturnDaySet>:
+	    N'股東下線設定-天期設定:
 <wShareAgentCode_Display> <wShareAgentCName>
-<wtxtDownLvl>:<w2DownLvlAgent>
-<wtxtAgentFollow>:<wAgentFollowStr>
+下線:<w2DownLvlAgent>
+跟進人:<wAgentFollowStr>
 
-<wtxtModifyContent>:
-<wtxtLocation>:<wtxtAllLocaion>
-<wtxtMarkerReturnDay>:<wFromMarkerReturnDay><wtxtDay><wtxtTo><wToMarkerReturnDay><wtxtDay>
-<wtxtYearMth>:<wYear><wtxtYear><wMonth><wtxtMonth>
-<wtxtStatus>:<wtxtCompleted>
-<wtxtDate>:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+修改內容:
+地區:全部地區
+回M數期:<wFromMarkerReturnDay>天改為<wToMarkerReturnDay>天
+變更週期:<wYear>年<wMonth>月
+狀態:已完成
+日期:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    ),
 	(   NULL,   -- wSMSLex1Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'zh-TW',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'<wtxtMarkerReturnDaySet>:
+	    N'股東下線設定-天期設定:
 <wShareAgentCode_Display> <wShareAgentCName>
-<wtxtDownLvl>:<w2DownLvlAgent>
-<wtxtAgentFollow>:<wAgentFollowStr>
+下線:<w2DownLvlAgent>
+跟進人:<wAgentFollowStr>
 
-<wtxtModifyContent>:
-<wtxtLocation>:<wtxtAllLocaion>
-<wtxtMarkerReturnDay>:<wFromMarkerReturnDay><wtxtDay><wtxtTo><wToMarkerReturnDay><wtxtDay>
-<wtxtYearMth>:<wYear><wtxtYear><wMonth><wtxtMonth>
-<wtxtStatus>:<wtxtCompleted>
-<wtxtDate>:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+修改內容:
+地區:全部地區
+回M數期:<wFromMarkerReturnDay>天改為<wToMarkerReturnDay>天
+變更週期:<wYear>年<wMonth>月
+狀態:已完成
+日期:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    ),
 	(   NULL,   -- wSMSLex1Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'zh-CN',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'<wtxtMarkerReturnDaySet>:
+	    N'股东下线设定-天期设定:
 <wShareAgentCode_Display> <wShareAgentCName>
-<wtxtDownLvl>:<w2DownLvlAgent>
-<wtxtAgentFollow>:<wAgentFollowStr>
+下线:<w2DownLvlAgent>
+跟进人:<wAgentFollowStr>
 
-<wtxtModifyContent>:
-<wtxtLocation>:<wtxtAllLocaion>
-<wtxtMarkerReturnDay>:<wFromMarkerReturnDay><wtxtDay><wtxtTo><wToMarkerReturnDay><wtxtDay>
-<wtxtYearMth>:<wYear><wtxtYear><wMonth><wtxtMonth>
-<wtxtStatus>:<wtxtCompleted>
-<wtxtDate>:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+修改内容:
+地区:全部地区
+回M数期:<wFromMarkerReturnDay>天改为<wToMarkerReturnDay>天
+变更周期:<wYear>年<wMonth>月
+状态:已完成
+日期:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    ),
 	(   NULL,   -- wSMSLex1Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'en-US',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'<wtxtMarkerReturnDaySet>:
+	    N'Shareholder sub-agent settings – Repayment period:
 <wShareAgentCode_Display> <wShareAgentCName>
-<wtxtDownLvl>:<w2DownLvlAgent>
-<wtxtAgentFollow>:<wAgentFollowStr>
+Sub-agent:<w2DownLvlAgent>
+Responsible by:<wAgentFollowStr>
 
-<wtxtModifyContent>:
-<wtxtLocation>:<wtxtAllLocaion>
-<wtxtMarkerReturnDay>:<wFromMarkerReturnDay><wtxtDay><wtxtTo><wToMarkerReturnDay><wtxtDay>
-<wtxtYearMth>:<wYear><wtxtYear><wMonth><wtxtMonth>
-<wtxtStatus>:<wtxtCompleted>
-<wtxtDate>:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+Amendment:
+Area:All area
+Number of instalments for marker repayment:<wFromMarkerReturnDay> days changed to <wToMarkerReturnDay> days
+Amendment period:<wYear>-<wMonth>
+Status:Complete
+Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    ),
 	(   NULL,   -- wSMSLex1Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'jp-JP',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'<wtxtMarkerReturnDaySet>:
+	    N'Shareholder sub-agent settings – Repayment period:
 <wShareAgentCode_Display> <wShareAgentCName>
-<wtxtDownLvl>:<w2DownLvlAgent>
-<wtxtAgentFollow>:<wAgentFollowStr>
+Sub-agent:<w2DownLvlAgent>
+Responsible by:<wAgentFollowStr>
 
-<wtxtModifyContent>:
-<wtxtLocation>:<wtxtAllLocaion>
-<wtxtMarkerReturnDay>:<wFromMarkerReturnDay><wtxtDay><wtxtTo><wToMarkerReturnDay><wtxtDay>
-<wtxtYearMth>:<wYear><wtxtYear><wMonth><wtxtMonth>
-<wtxtStatus>:<wtxtCompleted>
-<wtxtDate>:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+Amendment:
+Area:All area
+Number of instalments for marker repayment:<wFromMarkerReturnDay> days changed to <wToMarkerReturnDay> days
+Amendment period:<wYear>-<wMonth>
+Status:Complete
+Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    ),
 	(   NULL,   -- wSMSLex1Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'ko-KO',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'<wtxtMarkerReturnDaySet>:
+	    N'Shareholder sub-agent settings – Repayment period:
 <wShareAgentCode_Display> <wShareAgentCName>
-<wtxtDownLvl>:<w2DownLvlAgent>
-<wtxtAgentFollow>:<wAgentFollowStr>
+Sub-agent:<w2DownLvlAgent>
+Responsible by:<wAgentFollowStr>
 
-<wtxtModifyContent>:
-<wtxtLocation>:<wtxtAllLocaion>
-<wtxtMarkerReturnDay>:<wFromMarkerReturnDay><wtxtDay><wtxtTo><wToMarkerReturnDay><wtxtDay>
-<wtxtYearMth>:<wYear><wtxtYear><wMonth><wtxtMonth>
-<wtxtStatus>:<wtxtCompleted>
-<wtxtDate>:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+Amendment:
+Area:All area
+Number of instalments for marker repayment:<wFromMarkerReturnDay> days changed to <wToMarkerReturnDay> days
+Amendment period:<wYear>-<wMonth>
+Status:Complete
+Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    ),
 	(   NULL,   -- wSMSLex1Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'th-TH',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'<wtxtMarkerReturnDaySet>:
+	    N'Shareholder sub-agent settings – Repayment period:
 <wShareAgentCode_Display> <wShareAgentCName>
-<wtxtDownLvl>:<w2DownLvlAgent>
-<wtxtAgentFollow>:<wAgentFollowStr>
+Sub-agent:<w2DownLvlAgent>
+Responsible by:<wAgentFollowStr>
 
-<wtxtModifyContent>:
-<wtxtLocation>:<wtxtAllLocaion>
-<wtxtMarkerReturnDay>:<wFromMarkerReturnDay><wtxtDay><wtxtTo><wToMarkerReturnDay><wtxtDay>
-<wtxtYearMth>:<wYear><wtxtYear><wMonth><wtxtMonth>
-<wtxtStatus>:<wtxtCompleted>
-<wtxtDate>:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+Amendment:
+Area:All area
+Number of instalments for marker repayment:<wFromMarkerReturnDay> days changed to <wToMarkerReturnDay> days
+Amendment period:<wYear>-<wMonth>
+Status:Complete
+Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    )
 END
 
@@ -1603,137 +1603,9 @@ BEGIN
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'zh-TW',  -- wLang - varchar(10)
 	    5,   -- wRecipientType - int
-	    N'txtMarkerReturnDaySet', -- wTemplateName - nvarchar(40)
-	    N'股東下線設定 - 天期設定 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'股東下線設定 - 天期設定'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
 	    N'跟預設條件之直屬下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtDownLvl', -- wTemplateName - nvarchar(40)
-	    N'下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
-	    N'跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟進人'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtModifyContent', -- wTemplateName - nvarchar(40)
-	    N'修改內容 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'修改內容'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtLocation', -- wTemplateName - nvarchar(40)
-	    N'地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtAllLocaion', -- wTemplateName - nvarchar(40)
-	    N'全部地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'全部地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtMarkerReturnDay', -- wTemplateName - nvarchar(40)
-	    N'回M數期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'回M數期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtDay', -- wTemplateName - nvarchar(40)
-	    N'天 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'天'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtTo', -- wTemplateName - nvarchar(40)
-	    N'改為 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'改為'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtYearMth', -- wTemplateName - nvarchar(40)
-	    N'變更週期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'變更週期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtYear', -- wTemplateName - nvarchar(40)
-	    N'年 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'年'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtMonth', -- wTemplateName - nvarchar(40)
-	    N'月 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'月'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtStatus', -- wTemplateName - nvarchar(40)
-	    N'狀態 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'狀態'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtCompleted', -- wTemplateName - nvarchar(40)
-	    N'已完成 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'已完成'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    5,   -- wRecipientType - int
-	    N'txtDate', -- wTemplateName - nvarchar(40)
-	    N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'日期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDaySet', -- wTemplateName - nvarchar(40)
-	    N'股東下線設定 - 天期設定 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'股東下線設定 - 天期設定'  -- wValue - nvarchar(3000)
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
@@ -1745,251 +1617,11 @@ BEGIN
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDownLvl', -- wTemplateName - nvarchar(40)
-	    N'下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
-	    N'跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟進人'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtModifyContent', -- wTemplateName - nvarchar(40)
-	    N'修改內容 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'修改內容'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtLocation', -- wTemplateName - nvarchar(40)
-	    N'地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAllLocaion', -- wTemplateName - nvarchar(40)
-	    N'全部地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'全部地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDay', -- wTemplateName - nvarchar(40)
-	    N'回M數期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'回M數期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDay', -- wTemplateName - nvarchar(40)
-	    N'天 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'天'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtTo', -- wTemplateName - nvarchar(40)
-	    N'改為 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'改為'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYearMth', -- wTemplateName - nvarchar(40)
-	    N'變更週期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'變更週期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYear', -- wTemplateName - nvarchar(40)
-	    N'年 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'年'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMonth', -- wTemplateName - nvarchar(40)
-	    N'月 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'月'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtStatus', -- wTemplateName - nvarchar(40)
-	    N'狀態 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'狀態'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtCompleted', -- wTemplateName - nvarchar(40)
-	    N'已完成 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'已完成'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-TW',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDate', -- wTemplateName - nvarchar(40)
-	    N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'日期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDaySet', -- wTemplateName - nvarchar(40)
-	    N'股東下線設定 - 天期設定 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'股東下線設定 - 天期設定'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'zh-CN',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟預設條件之直屬下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDownLvl', -- wTemplateName - nvarchar(40)
-	    N'下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
-	    N'跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟進人'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtModifyContent', -- wTemplateName - nvarchar(40)
-	    N'修改內容 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'修改內容'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtLocation', -- wTemplateName - nvarchar(40)
-	    N'地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAllLocaion', -- wTemplateName - nvarchar(40)
-	    N'全部地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'全部地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDay', -- wTemplateName - nvarchar(40)
-	    N'回M數期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'回M數期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDay', -- wTemplateName - nvarchar(40)
-	    N'天 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'天'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtTo', -- wTemplateName - nvarchar(40)
-	    N'改為 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'改為'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYearMth', -- wTemplateName - nvarchar(40)
-	    N'變更週期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'變更週期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYear', -- wTemplateName - nvarchar(40)
-	    N'年 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'年'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMonth', -- wTemplateName - nvarchar(40)
-	    N'月 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'月'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtStatus', -- wTemplateName - nvarchar(40)
-	    N'狀態 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'狀態'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtCompleted', -- wTemplateName - nvarchar(40)
-	    N'已完成 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'已完成'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'zh-CN',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDate', -- wTemplateName - nvarchar(40)
-	    N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'日期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDaySet', -- wTemplateName - nvarchar(40)
-	    N'股東下線設定 - 天期設定 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'股東下線設定 - 天期設定'  -- wValue - nvarchar(3000)
+	    N'跟预设条件之直属下线'  -- wValue - nvarchar(3000)
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
@@ -1997,127 +1629,7 @@ BEGIN
 	    6,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟預設條件之直屬下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDownLvl', -- wTemplateName - nvarchar(40)
-	    N'下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
-	    N'跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟進人'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtModifyContent', -- wTemplateName - nvarchar(40)
-	    N'修改內容 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'修改內容'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtLocation', -- wTemplateName - nvarchar(40)
-	    N'地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAllLocaion', -- wTemplateName - nvarchar(40)
-	    N'全部地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'全部地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDay', -- wTemplateName - nvarchar(40)
-	    N'回M數期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'回M數期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDay', -- wTemplateName - nvarchar(40)
-	    N'天 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'天'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtTo', -- wTemplateName - nvarchar(40)
-	    N'改為 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'改為'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYearMth', -- wTemplateName - nvarchar(40)
-	    N'變更週期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'變更週期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYear', -- wTemplateName - nvarchar(40)
-	    N'年 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'年'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMonth', -- wTemplateName - nvarchar(40)
-	    N'月 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'月'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtStatus', -- wTemplateName - nvarchar(40)
-	    N'狀態 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'狀態'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtCompleted', -- wTemplateName - nvarchar(40)
-	    N'已完成 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'已完成'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'en-US',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDate', -- wTemplateName - nvarchar(40)
-	    N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'日期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDaySet', -- wTemplateName - nvarchar(40)
-	    N'股東下線設定 - 天期設定 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'股東下線設定 - 天期設定'  -- wValue - nvarchar(3000)
+	    N'Direct sub-agent under default conditions'  -- wValue - nvarchar(3000)
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
@@ -2125,127 +1637,7 @@ BEGIN
 	    6,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟預設條件之直屬下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDownLvl', -- wTemplateName - nvarchar(40)
-	    N'下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
-	    N'跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟進人'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtModifyContent', -- wTemplateName - nvarchar(40)
-	    N'修改內容 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'修改內容'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtLocation', -- wTemplateName - nvarchar(40)
-	    N'地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAllLocaion', -- wTemplateName - nvarchar(40)
-	    N'全部地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'全部地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDay', -- wTemplateName - nvarchar(40)
-	    N'回M數期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'回M數期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDay', -- wTemplateName - nvarchar(40)
-	    N'天 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'天'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtTo', -- wTemplateName - nvarchar(40)
-	    N'改為 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'改為'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYearMth', -- wTemplateName - nvarchar(40)
-	    N'變更週期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'變更週期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYear', -- wTemplateName - nvarchar(40)
-	    N'年 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'年'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMonth', -- wTemplateName - nvarchar(40)
-	    N'月 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'月'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtStatus', -- wTemplateName - nvarchar(40)
-	    N'狀態 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'狀態'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtCompleted', -- wTemplateName - nvarchar(40)
-	    N'已完成 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'已完成'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'jp-JP',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDate', -- wTemplateName - nvarchar(40)
-	    N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'日期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDaySet', -- wTemplateName - nvarchar(40)
-	    N'股東下線設定 - 天期設定 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'股東下線設定 - 天期設定'  -- wValue - nvarchar(3000)
+	    N'Direct sub-agent under default conditions'  -- wValue - nvarchar(3000)
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
@@ -2253,127 +1645,7 @@ BEGIN
 	    6,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟預設條件之直屬下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDownLvl', -- wTemplateName - nvarchar(40)
-	    N'下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
-	    N'跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟進人'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtModifyContent', -- wTemplateName - nvarchar(40)
-	    N'修改內容 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'修改內容'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtLocation', -- wTemplateName - nvarchar(40)
-	    N'地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAllLocaion', -- wTemplateName - nvarchar(40)
-	    N'全部地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'全部地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDay', -- wTemplateName - nvarchar(40)
-	    N'回M數期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'回M數期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDay', -- wTemplateName - nvarchar(40)
-	    N'天 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'天'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtTo', -- wTemplateName - nvarchar(40)
-	    N'改為 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'改為'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYearMth', -- wTemplateName - nvarchar(40)
-	    N'變更週期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'變更週期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYear', -- wTemplateName - nvarchar(40)
-	    N'年 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'年'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMonth', -- wTemplateName - nvarchar(40)
-	    N'月 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'月'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtStatus', -- wTemplateName - nvarchar(40)
-	    N'狀態 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'狀態'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtCompleted', -- wTemplateName - nvarchar(40)
-	    N'已完成 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'已完成'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'ko-KO',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDate', -- wTemplateName - nvarchar(40)
-	    N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'日期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDaySet', -- wTemplateName - nvarchar(40)
-	    N'股東下線設定 - 天期設定 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'股東下線設定 - 天期設定'  -- wValue - nvarchar(3000)
+	    N'Direct sub-agent under default conditions'  -- wValue - nvarchar(3000)
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
@@ -2381,118 +1653,6 @@ BEGIN
 	    6,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟預設條件之直屬下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDownLvl', -- wTemplateName - nvarchar(40)
-	    N'下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'下線'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
-	    N'跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'跟進人'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtModifyContent', -- wTemplateName - nvarchar(40)
-	    N'修改內容 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'修改內容'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtLocation', -- wTemplateName - nvarchar(40)
-	    N'地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtAllLocaion', -- wTemplateName - nvarchar(40)
-	    N'全部地區 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'全部地區'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMarkerReturnDay', -- wTemplateName - nvarchar(40)
-	    N'回M數期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'回M數期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDay', -- wTemplateName - nvarchar(40)
-	    N'天 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'天'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtTo', -- wTemplateName - nvarchar(40)
-	    N'改為 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'改為'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYearMth', -- wTemplateName - nvarchar(40)
-	    N'變更週期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'變更週期'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtYear', -- wTemplateName - nvarchar(40)
-	    N'年 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'年'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtMonth', -- wTemplateName - nvarchar(40)
-	    N'月 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'月'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtStatus', -- wTemplateName - nvarchar(40)
-	    N'狀態 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'狀態'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtCompleted', -- wTemplateName - nvarchar(40)
-	    N'已完成 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'已完成'  -- wValue - nvarchar(3000)
-	    ),
-	(   NULL,   -- wSMSLex3Id - int
-	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
-	    'th-TH',  -- wLang - varchar(10)
-	    6,   -- wRecipientType - int
-	    N'txtDate', -- wTemplateName - nvarchar(40)
-	    N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'日期'  -- wValue - nvarchar(3000)
+	    N'Direct sub-agent under default conditions'  -- wValue - nvarchar(3000)
 	    )
 END
