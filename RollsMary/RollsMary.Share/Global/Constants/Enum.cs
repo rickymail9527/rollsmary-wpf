@@ -980,6 +980,11 @@ namespace RollsMary.Share.Global.Constants {
         SALARY_COPY = 1 << 14,
         SALARY_PREVIEW = 1 << 15,
         MD_AGENT_DOC = 1 << 16,
+        MD_CONTRACT = 1 << 17,
+        MD_PROMISSORY = 1 << 18,
+        MD_PROMISSORY_DOC = 1 << 19,
+        MD_CHEQUE = 1 << 20,
+        MD_CHEQUE_DOC = 1 << 21,
     }
 
     public enum StatusType {
