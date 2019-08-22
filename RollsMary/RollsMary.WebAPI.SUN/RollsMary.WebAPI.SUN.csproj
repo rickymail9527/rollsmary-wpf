@@ -34,6 +34,8 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -74,6 +76,9 @@
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="MultipartDataMediaFormatter, Version=2.0.2.0, Culture=neutral, PublicKeyToken=67148dd0761d95a0, processorArchitecture=MSIL">
+      <HintPath>..\packages\MultipartDataMediaFormatter.V2.2.0.2\lib\net45\MultipartDataMediaFormatter.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -301,16 +306,26 @@
     <Compile Include="DomainService\OptionList\IOptionListService.cs" />
     <Compile Include="DomainService\OptionList\OptionListRepository.cs" />
     <Compile Include="DomainService\OptionList\OptionListService.cs" />
+    <Compile Include="DomainService\RollsMaryDoc\DocumentRepository.cs" />
+    <Compile Include="DomainService\RollsMaryDoc\IDocumentRepository.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Global\DBConnections.cs" />
+    <Compile Include="Helper\FileHelper.cs" />
     <Compile Include="Helper\Xml.cs" />
     <Compile Include="IMService\XMPPChatService.cs" />
     <Compile Include="IMService\XMPPHelper.cs" />
     <Compile Include="Info\DataAccessObject.cs" />
-    <Compile Include="Models\ApiAgentMD\GetAgentAchievementSummary.cs" />
+    <Compile Include="Models\ApiAgent\FileInfoRt.cs" />
+    <Compile Include="Models\ApiAgent\GetCageAndAgentMDInfo.cs" />
+    <Compile Include="Models\ApiAgent\GetDocumentByCategoryTypeRp.cs" />
+    <Compile Include="Models\ApiAgent\GetDocumentByRowIDRp.cs" />
+    <Compile Include="Models\ApiAgent\DownloadAgentDocumentRt.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentDocumentListRt.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentDocumentListRp.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDResult.cs" />
+    <Compile Include="Models\ApiAgent\SetAgentDocumentsRp.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDInfoBase.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDCompInfoListRp.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDCompInfoRp.cs" />
@@ -324,6 +339,7 @@
     <Compile Include="Models\ApiAgentMD\SetEAgentMDLoyaltyRatingRt.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDOtherInfoRt.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDOtherInfo.cs" />
+    <Compile Include="Models\ApiAgent\SetDocumentsRt.cs" />
     <Compile Include="Models\ApiAgent\GetAgentAchievementSummary.cs" />
     <Compile Include="Models\ApiAgent\GetAgentAchievementSummaryDBResult.cs" />
     <Compile Include="Models\ApiAgent\GetAgentCreditSummary.cs" />
@@ -376,6 +392,7 @@
     <Compile Include="Models\ApiSUN\GetAgentByAgentCode_UserControlRt.cs" />
     <Compile Include="Models\AutoMapper\AutoMapperBase.cs" />
     <Compile Include="Models\AutoMapper\IAutoMapper.cs" />
+    <Compile Include="Models\FileDownload\FileDownloadResult.cs" />
     <Compile Include="Models\RequestModels\ActionVerifyRt.cs" />
     <Compile Include="Models\ApiSUNVIP\getVIPLiveCompStageList.cs" />
     <Compile Include="Models\ApiSUNVIP\getVIPRealTimeWorkRecordList.cs" />
@@ -514,6 +531,9 @@
     <Compile Include="Validator\AgentMD\SetEAgentMDCompInfoValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDInfoBaseValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDRtValidator.cs" />
+    <Compile Include="Validator\Agent\DownloadAgentDocumentRtValidator.cs" />
+    <Compile Include="Validator\Agent\GetAgentDocumentListRtValidator.cs" />
+    <Compile Include="Validator\Agent\SetDocumentsRtValidator.cs" />
     <Compile Include="Validator\CreditApplication\GetCreditApplicationRtValidator.cs" />
     <Compile Include="Validator\CreditApplication\GetCreditApplicationListByStatusRtValidator.cs" />
     <Compile Include="Validator\CreditApplication\SetCreditApplicationCancelledRtValidator.cs" />
@@ -522,7 +542,7 @@
     <Compile Include="Validator\CreditApplication\SetCreditApplicationCreatedRtValidator.cs" />
     <Compile Include="Validator\General\GetOptionListByAgentCodeInRtValidator.cs" />
     <Compile Include="Validator\General\GetOptionListRtValidator.cs" />
-    <Compile Include="Validator\GetAgentRtValidator.cs" />
+    <Compile Include="Validator\Agent\GetAgentRtValidator.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">

@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext" Class="SUNCRMDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary_Doc" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext" Class="SUNCRMDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryDocConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetUserEnquiryLog" Method="SetUserEnquiryLog">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -1094,6 +1094,94 @@
       <Column Name="wCity" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetEAgentMDAndCreateIfNotExist" Method="GetEAgentMDAndCreateIfNotExist">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="GetEAgentMDAndCreateIfNotExistResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCageByCompNoLst" Method="GetCageByCompNoLst">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetCageByCompNoLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTerminateDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDocumentByCategoryAndTypes" Method="GetDocumentByCategoryAndTypes">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCategory" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pTypes" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetDocumentByCategoryAndTypesResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefTable" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFileDataStreamID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="wDocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDocumentTotalByCategoryAndTypes" Method="GetDocumentTotalByCategoryAndTypes">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCategory" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pTypes" Type="System.String" DbType="VarChar(500)" />
+    <ElementType Name="GetDocumentTotalByCategoryAndTypesResult">
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDocumentByRowID" Method="GetDocumentByRowID">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetDocumentByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefTable" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFileDataStreamID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="wDocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -1,6 +1,6 @@
 ﻿using FluentValidation.Attributes;
 using Newtonsoft.Json;
-using RollsMary.WebAPI.SUN.Validator;
+using RollsMary.WebAPI.SUN.Validator.Agent;
 
 namespace RollsMary.WebAPI.SUN.Models.ApiAgent
 {

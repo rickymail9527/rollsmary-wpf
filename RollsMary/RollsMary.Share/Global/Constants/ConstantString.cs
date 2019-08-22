@@ -250,6 +250,10 @@ namespace RollsMary.Share.Global.Constants {
         public const string PASSENGER_BOOKING_DEFAULT_STATUS = "P";
 
         public const int MOBILE_MAIN_COMPNO = 99;
+        public const int MOBILE_DOC_MAIN_COMPNO = 95;
+
+        public const string AGENT_TABLE_NAME = "mAgent";
+        public const string DOCUMENT_CAT_AGENT = "AGENT";
 
         public const int NATIONALITY_LEVEL = 0;
         public const int PROVINCE_LEVEL = 1;

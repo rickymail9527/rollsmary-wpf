@@ -1,9 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Web;
 using System.Xml.Linq;
+using MultipartDataMediaFormatter.Infrastructure;
+using RollsMary.Data.DataContext.BaseContext;
+using RollsMary.Data.Infos.Base;
+using RollsMary.Data.RequestModels.Base;
 using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.DomainService.OptionList;
+using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
 using RollsMary.WebAPI.SUN.Helper;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
@@ -15,6 +23,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
         private IAgentMDRepository _agentMDRepository;
         private IAutoMapper _autoMapper;
         private ICountryOptionRepository _countryOptionRepository;
+        
+        
         public AgentMDService(IAgentMDRepository pAgentMDRepository, IAutoMapper pAutoMapper, ICountryOptionRepository pCountryOptionRepository)
         {
             _agentMDRepository = pAgentMDRepository;

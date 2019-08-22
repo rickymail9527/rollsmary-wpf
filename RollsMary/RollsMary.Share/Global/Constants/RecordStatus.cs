@@ -8,7 +8,7 @@ namespace RollsMary.Share.Global.Constants
 {
     public enum RecordStatus
     {
-        UNKNOWN,
+        UNKNOWN = '?',
         INSERT = 'I',
         UPDATE = 'U',
         DELETE = 'D'

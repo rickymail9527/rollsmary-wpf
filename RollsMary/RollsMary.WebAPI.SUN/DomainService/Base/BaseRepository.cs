@@ -25,6 +25,14 @@ namespace RollsMary.WebAPI.SUN.DomainService.Base
             }
         }
 
+        protected T RetrieveDataFromRollsMaryDoc<T>(Func<SUNCRMDataContext, T> logic)
+        {
+            using (SUNCRMDataContext dc = new SUNCRMDataContext(DBConnections.ROLLSMARY_DOC_API_READONLY_CONNECTION))
+            {
+                return logic(dc);
+            }
+        }
+
         protected T RetrieveDataFromSUNERP<T>(Func<SUN_SUNERPDataContext, T> logic)
         {
             using (SUN_SUNERPDataContext dc = new SUN_SUNERPDataContext(DBConnections.SUNERP_WRITE_CONNECTION))

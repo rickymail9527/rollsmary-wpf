@@ -116,6 +116,8 @@
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
+    <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\DocumentStatus.cs" />
     <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
       <DependentUpon>Calendar.xaml</DependentUpon>
@@ -171,6 +173,7 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\Constants\DocumentType.cs" />
     <Compile Include="Global\Constants\LookupType.cs" />
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />

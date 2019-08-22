@@ -18,6 +18,8 @@ using System.Linq;
 using System.Web.Http.Validation;
 using FluentValidation.WebApi;
 using RollsMary.WebAPI.SUN.App_Start;
+using MultipartDataMediaFormatter;
+using MultipartDataMediaFormatter.Infrastructure;
 
 namespace RollsMary.WebAPI.SUN {
     public static class WebApiConfig {
@@ -31,6 +33,9 @@ namespace RollsMary.WebAPI.SUN {
             {
                 cfg.ValidatorFactory = new WebApiValidatorFactory(config);
             });
+
+            GlobalConfiguration.Configuration.Formatters.Add
+            (new FormMultipartEncodedMediaTypeFormatter(new MultipartFormatterSettings()));
 
             config.Routes.MapHttpRoute(
                 name: "ApiSUN",

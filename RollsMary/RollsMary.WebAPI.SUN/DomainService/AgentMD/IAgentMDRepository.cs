@@ -18,6 +18,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
         GetEAgentMDInfoRp RetrieveEAgentMDOtherInfo(long pRefRID, string pAgentCodeIn, string pIDNo, string pIsNew);
 
         SetEAgentMDRp SetProcessEAgentMD(XElement pAgentMDXML, XElement pAgentMDInfoXML, XElement pAgentMDCompInfoXML, XElement pAgentMDOtherInfoXML, XElement pAgentMDTelXML, char pActionType, long? pUpdBy, int pMainCompNo, string pNonceToken);
+
         SetEAgentMDRp SetEAgentMDInfoByRefRID(long pRefRID, string pAgentCodeIn, int pMainCompNo, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy);
     }
 }

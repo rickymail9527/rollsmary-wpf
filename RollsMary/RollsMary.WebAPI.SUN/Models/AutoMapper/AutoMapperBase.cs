@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
+using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 
@@ -27,6 +28,7 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper
                 cfg.CreateMap<SUN_GetCreditApplicationTotalByStatusResult, GetCreditApplicationTotalItemRp>().ForMember(dest => dest.RecStatus, 
                     opt => opt.MapFrom(src => src.RecStatus.Value)).ForMember(dest => dest.Total,
                     opt => opt.MapFrom(src => src.Total.Value)).ForMember(dest => dest.Key, src => src.Ignore());
+                cfg.CreateMap<GetDocumentByCategoryAndTypesResult, GetDocumentByCategoryTypeRp>();
             });
 
             _mapper = config.CreateMapper();

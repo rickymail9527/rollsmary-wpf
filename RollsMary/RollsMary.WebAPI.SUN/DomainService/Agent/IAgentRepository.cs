@@ -12,5 +12,6 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
     {
         GetAgentAchievementSummaryDBResult RetrieveAgentAchievementSummary(string pAgentCodeIn, string pShowSubLevel, string pLocation, Func<string, bool> pLimitedAmtTypeRange, Func<string, bool> pCheckTranRecordsDateNotExpireMaxPreviousMonths);
         GetAgentCreditSummary RetrieveAgentCreditSummary(string pAgentCodeIn);
+        string GetCageCodeInBy(int pCageCompNo);
     }
 }

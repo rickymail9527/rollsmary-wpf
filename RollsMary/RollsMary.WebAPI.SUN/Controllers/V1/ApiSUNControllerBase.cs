@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using System.Xml.Linq;
@@ -38,6 +39,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             return pRp;
         }
 
+        protected async Task<SUNCRMApiResponseBase> ExecuteAsync<T>(SUNCRMApiResponseBase pRp, Func<SUNCRMApiResponseBase, Task<T>> logic)
+        {
+            if (pRp != null)
+            {
+                pRp.wCode = 0;
+                pRp.wSuccess = true;
+                pRp.wMessage = string.Empty;
+            }
+            try
+            {
+                return await logic(pRp) as SUNCRMApiResponseBase;
+            }
+            catch (Exception e)
+            {
+                if (pRp == null)
+                    pRp = new SUNCRMApiResponseBase();
+                pRp.wCode = 999;
+                pRp.wSuccess = false;
+                pRp.wMessage = e.Message;
+            }
+            return await Task.Run(() => pRp);
+        }
+
         protected IHttpActionResult CheckRequestValid()
         {
             if (!ModelState.IsValid)
@@ -54,6 +78,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             {
                 return null;
             }
+        }
+
+        protected IHttpActionResult ReplyFileNotExistMsg()
+        {
+            SUNCRMApiResponseBase rp = new SUNCRMApiResponseBase();
+            rp.wCode = 404;
+            rp.wSuccess = false;
+            rp.wMessage = "File does not exist!";
+            return Json(rp);
         }
     }
 }

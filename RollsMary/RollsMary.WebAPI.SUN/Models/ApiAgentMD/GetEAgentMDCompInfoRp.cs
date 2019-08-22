@@ -26,8 +26,6 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         public string wEstablishment { get; set; }
         [JsonProperty("compType")]
         public string wCompType { get; set; }
-        [JsonProperty("business")]
-        public string wBusiness { get; set; }
         [JsonProperty("compAsset")]
         public string wCompAsset { get; set; }
         [JsonProperty("hasAssetCert")]

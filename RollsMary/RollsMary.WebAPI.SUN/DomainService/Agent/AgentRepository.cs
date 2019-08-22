@@ -13,16 +13,12 @@ using RollsMary.WebAPI.SUN.Models.AutoMapper;
 using RollsMary.WebAPI.SUN.DomainService.OptionList;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 
 namespace RollsMary.WebAPI.SUN.DomainService.Agent
 {
     public class AgentRepository : BaseRepository, IAgentRepository
     {
-
-        public AgentRepository()
-        {
-            
-        }
 
         public GetAgentAchievementSummaryDBResult RetrieveAgentAchievementSummary(string pAgentCodeIn, string pShowSubLevel, string pLocation, Func<string, bool> pLimitedAmtTypeRange, Func<string, bool> pCheckTranRecordsDateNotExpireMaxPreviousMonths)
         {
@@ -71,6 +67,14 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
                         return result;
                     }
                 };
+            return RetrieveDataFromRollsMary(logic);
+        }
+
+        public string GetCageCodeInBy(int pCageCompNo)
+        {
+
+            Func<SUNCRMDataContext, string> logic =
+                dc => dc.GetCageByCompNoLst(pCageCompNo).Select(r => r.wCageCodeIn).FirstOrDefault();
             return RetrieveDataFromRollsMary(logic);
         }
     }
