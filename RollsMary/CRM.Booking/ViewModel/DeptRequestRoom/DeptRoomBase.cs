@@ -108,6 +108,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public bool IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand);
         // 允許刪除訂房
         public bool IsDeleteEnabled => this.CheckCommand_Enable(CommandLst.DelCommand);
+        // 允許勾選模擬
+        public bool IsTestModeEnabled => LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "TEST");
+        // 允許切換部門狀態：需求申請/客人自訂
+        public bool IsResetDeptStatusEnabled => LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "RESETDEPTSTATUS");
 
         // 保存訂房
         public ICommand SaveCommand => this.Binding_RelayCommand(CommandLst.SaveCommand);
@@ -122,6 +126,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.NotifyPropertyChanged(nameof(this.IsAddEnabled));
             this.NotifyPropertyChanged(nameof(this.IsSaveEnabled));
             this.NotifyPropertyChanged(nameof(this.IsDeleteEnabled));
+            this.NotifyPropertyChanged(nameof(this.IsTestModeEnabled));
+            this.NotifyPropertyChanged(nameof(this.IsResetDeptStatusEnabled));
         }
 
         public override void Cleanup() {

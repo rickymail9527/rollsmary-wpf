@@ -32297,6 +32297,9 @@
   <data name="txtAgentGeneralLabel" xml:space="preserve">
     <value>一般設定</value>
   </data>
+  <data name="action_TEST_type" xml:space="preserve">
+    <value>模擬</value>
+  </data>
   <data name="txtTestMode" xml:space="preserve">
     <value>模擬</value>
   </data>
@@ -32317,6 +32320,12 @@
   </data>
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
+  </data>
+  <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
+    <value>重置部門狀態</value>
+  </data>
+  <data name="txtRoomQty" xml:space="preserve">
+    <value>房數</value>
   </data>
   <data name="txtIsPriority" xml:space="preserve">
     <value>[優先處理]</value>

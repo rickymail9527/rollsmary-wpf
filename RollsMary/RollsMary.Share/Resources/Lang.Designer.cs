@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -889,6 +889,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 重置部門狀態.
+        /// </summary>
+        public static string action_RESETDEPTSTATUS_type {
+            get {
+                return ResourceManager.GetString("action_RESETDEPTSTATUS_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼概況.
         /// </summary>
         public static string action_ROLLINGAMT_type {
@@ -1065,6 +1074,15 @@ namespace RollsMary.Share.Resources {
         public static string action_TELB_SETTLE_type {
             get {
                 return ResourceManager.GetString("action_TELB_SETTLE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 模擬.
+        /// </summary>
+        public static string action_TEST_type {
+            get {
+                return ResourceManager.GetString("action_TEST_type", resourceCulture);
             }
         }
         
@@ -53881,6 +53899,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRoomNo {
             get {
                 return ResourceManager.GetString("txtRoomNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 房數.
+        /// </summary>
+        public static string txtRoomQty {
+            get {
+                return ResourceManager.GetString("txtRoomQty", resourceCulture);
             }
         }
         

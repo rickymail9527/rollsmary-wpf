@@ -71,7 +71,7 @@
                 <StackPanel>
                     <StackPanel
                         Margin="60,10,0,0"
-                        IsEnabled="{Binding IsActive}"
+                        IsEnabled="{Binding IsAgentEnabled}"
                         Orientation="Vertical">
                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
                     </StackPanel>

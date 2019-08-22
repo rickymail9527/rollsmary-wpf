@@ -848,8 +848,13 @@
                 BorderProxy.CornerRadius="3"
                 Background="{StaticResource Faded_Gray_FF848484}"
                 Style="{StaticResource StandardButtonStyle}"
-                Content="{x:Static lang:Lang.btnTestMode}"
-                Visibility="{Binding IsSaveEnabled, Mode=OneWay, Converter={ValueToVisibility}, ConverterParameter='True'}">
+                Content="{x:Static lang:Lang.btnTestMode}">
+                <Button.Visibility>
+                    <MultiBinding Converter="{MultiBooleanToVisibility}">
+                        <Binding Path="IsSaveEnabled" />
+                        <Binding Path="IsTestModeEnabled" />
+                    </MultiBinding>
+                </Button.Visibility>
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="Click">
                         <ei:CallMethodAction MethodName="TestModeButton_Click" TargetObject="{Binding}" />
@@ -1866,7 +1871,11 @@
                                                                                 BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
                                                                                 Style="{StaticResource PopupLabelStyle}">
                                                                                 <DockPanel>
-                                                                                    <TextBlock DockPanel.Dock="Top" Padding="0,2" TextAlignment="Center" Text="{x:Static lang:Lang.txtDeptRoomCheckInLstPrice}" />
+                                                                                    <TextBlock DockPanel.Dock="Top" Padding="0,2" TextAlignment="Right">
+                                                                                        <TextBlock Width="32" TextAlignment="Center" Text="{x:Static lang:Lang.txtCurrency}" />
+                                                                                        <TextBlock Width="64" TextAlignment="Center" Text="{x:Static lang:Lang.txtDeptRoomCheckInLstPrice}" />
+                                                                                        <TextBlock Width="32" TextAlignment="Center" Text="{x:Static lang:Lang.txtRoomQty}" />
+                                                                                    </TextBlock>
                                                                                     <ListBox ItemsSource="{Binding CheckInLst, Mode=OneWay, IsAsync=True}">
                                                                                         <ListBox.Resources>
                                                                                             <Style TargetType="{x:Type ListBoxItem}">
@@ -1874,9 +1883,14 @@
                                                                                                     <Setter.Value>
                                                                                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                                                                                             <TextBlock Padding="0,2">
-                                                                                                                <TextBlock Padding="8,0,0,0" FontWeight="Bold" Text="{Binding BookDate, Mode=OneTime, StringFormat={}{0:MM-dd}}" />
-                                                                                                                <TextBlock Padding="8,0" Text="{Binding CurrCode, Mode=OneTime}" />
-                                                                                                                <TextBlock Width="64" UseLayoutRounding="True" Text="{Binding TotalAmount, Mode=OneWay, StringFormat='{}{0:#,##0.####}'}">
+                                                                                                                <TextBlock Padding="8,0" FontWeight="Bold" Text="{Binding BookDate, Mode=OneTime, StringFormat={}{0:MM-dd}}" />
+                                                                                                                <TextBlock Text="{Binding CurrCode, Mode=OneTime}" />
+                                                                                                                <TextBlock
+                                                                                                                    x:Name="TotalAmount"
+                                                                                                                    Width="64"
+                                                                                                                    UseLayoutRounding="True"
+                                                                                                                    TextAlignment="Center"
+                                                                                                                    Text="{Binding TotalAmount, Mode=OneWay, StringFormat='{}{0:#,##0.####}'}">
                                                                                                                     <TextBlock.Background>
                                                                                                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                                                                                             <GradientStop Color="Transparent" Offset="0.95" />
@@ -1884,7 +1898,26 @@
                                                                                                                             <GradientStop Color="Black" Offset="1" />
                                                                                                                         </LinearGradientBrush>
                                                                                                                     </TextBlock.Background>
+                                                                                                                    <TextBlock.Style>
+                                                                                                                        <Style TargetType="{x:Type TextBlock}">
+                                                                                                                            <Style.Triggers>
+                                                                                                                                <DataTrigger Binding="{Binding BookDate.DayOfWeek}" Value="5">
+                                                                                                                                    <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                                                                                                </DataTrigger>
+                                                                                                                                <DataTrigger Binding="{Binding BookDate.DayOfWeek}" Value="6">
+                                                                                                                                    <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD0021B}" />
+                                                                                                                                </DataTrigger>
+                                                                                                                            </Style.Triggers>
+                                                                                                                        </Style>
+                                                                                                                    </TextBlock.Style>
                                                                                                                 </TextBlock>
+                                                                                                                <TextBlock
+                                                                                                                    Width="32"
+                                                                                                                    UseLayoutRounding="True"
+                                                                                                                    TextAlignment="Center"
+                                                                                                                    Background="{Binding ElementName=TotalAmount, Path=Background}"
+                                                                                                                    Foreground="{Binding ElementName=TotalAmount, Path=Foreground}"
+                                                                                                                    Text="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.TotalRoomQty, Mode=OneWay}" />
                                                                                                             </TextBlock>
                                                                                                         </ControlTemplate>
                                                                                                     </Setter.Value>
@@ -1932,14 +1965,28 @@
                                                                                         <!--  '中央訂房部'介面內新增的訂單的需求狀態為"新增中"時可以自選"部門狀態"(客人自訂/需求申請)  -->
                                                                                         <!--  細必須要保存過才可以修改部門狀態，要記錄狀態轉換嘅過程到Log  -->
                                                                                         <!--  只有一條“新增中”的細單才可以修改，如果多條的情況下可以修改，會出現既有“需求申請”，又有“客人自訂”  -->
-                                                                                        <MultiDataTrigger>
+                                                                                        <!--<MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
                                                                                                 <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
-                                                                                                <!--<Condition Binding="{Binding Source={StaticResource RespDataContextProxy}, Path=Value.RoomResponseLst.Count, Converter={StaticResource Equal}, ConverterParameter=1}" Value="True" />-->
                                                                                                 <Condition Binding="{Binding Source={StaticResource ReqDataContextProxy}, Path=Value.RequestStatus, Converter={StaticResource Equal}, ConverterParameter='NEW'}" Value="True" />
                                                                                                 <Condition Binding="{Binding Source={StaticResource ReqDataContextProxy}, Path=Value.RequestDeptCd, Converter={StaticResource Equal}, ConverterParameter='ROOM'}" Value="True" />
                                                                                                 <Condition Binding="{Binding Source={StaticResource LoginDeptProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='CS_ROOM'}" Value="True" />
                                                                                                 <Condition Binding="{Binding Source={StaticResource DeptAuthProxy}, Path=Value}" Value="True" />
+                                                                                                <Condition Binding="{Binding OldResponseStatus, Converter={StaticResource Equal}, ConverterParameter='NEW'}" Value="True" />
+                                                                                                <Condition Binding="{Binding OldDeptStatus, Converter={StaticResource InList}, ConverterParameter='CB,RA'}" Value="True" />
+                                                                                            </MultiDataTrigger.Conditions>
+                                                                                            <Setter Property="IsReadOnly" Value="False" />
+                                                                                        </MultiDataTrigger>-->
+                                                                                        <!--  2019-08-21  -->
+                                                                                        <!--  OP#38182，'市場部'介面內新增的訂單"新增中"時可以自選"部門狀態"(客人自訂/需求申請)  -->
+                                                                                        <!--  細必須要保存過才可以修改部門狀態，要記錄狀態轉換嘅過程到Log  -->
+                                                                                        <!--  只有一條“新增中”的細單才可以修改，如果多條的情況下可以修改，會出現既有“需求申請”，又有“客人自訂”  -->
+                                                                                        <MultiDataTrigger>
+                                                                                            <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
+                                                                                                <Condition Binding="{Binding Source={StaticResource ReqDataContextProxy}, Path=Value.RequestStatus, Converter={StaticResource Equal}, ConverterParameter='NEW'}" Value="True" />
+                                                                                                <Condition Binding="{Binding Source={StaticResource DeptAuthProxy}, Path=Value}" Value="True" />
+                                                                                                <Condition Binding="{Binding Source={StaticResource RespDataContextProxy}, Path=Value.IsResetDeptStatusEnabled}" Value="True" />
                                                                                                 <Condition Binding="{Binding OldResponseStatus, Converter={StaticResource Equal}, ConverterParameter='NEW'}" Value="True" />
                                                                                                 <Condition Binding="{Binding OldDeptStatus, Converter={StaticResource InList}, ConverterParameter='CB,RA'}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
@@ -2038,6 +2085,7 @@
                                                                                         <MultiDataTrigger.Conditions>
                                                                                             <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
                                                                                             <Condition Binding="{Binding OldResponseStatus, Converter={StaticResource Equal}, ConverterParameter='NEW'}" Value="True" />
+                                                                                            <Condition Binding="{Binding ResponseStatus, Converter={StaticResource NotEqual}, ConverterParameter='CL'}" Value="True" />
                                                                                             <Condition Binding="{Binding Source={StaticResource LoginDeptProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='CS_ROOM'}" Value="True" />
                                                                                             <Condition Binding="{Binding Source={StaticResource DeptAuthProxy}, Path=Value}" Value="True" />
                                                                                         </MultiDataTrigger.Conditions>
@@ -2058,6 +2106,7 @@
                                                                                         <MultiDataTrigger.Conditions>
                                                                                             <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
                                                                                             <Condition Binding="{Binding OldResponseStatus, Converter={StaticResource Equal}, ConverterParameter='NEW'}" Value="True" />
+                                                                                            <Condition Binding="{Binding ResponseStatus, Converter={StaticResource NotEqual}, ConverterParameter='CL'}" Value="True" />
                                                                                             <Condition Binding="{Binding Source={StaticResource LoginDeptProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='CS_ROOM'}" Value="False" />
                                                                                         </MultiDataTrigger.Conditions>
                                                                                         <Setter Property="IsReadOnly" Value="False" />
@@ -2130,7 +2179,7 @@
                                                                                         </DataTrigger>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
-                                                                                                <Condition Binding="{Binding IsEdit}" Value="False"/>
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                                                 <Condition Binding="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" Value="False" />
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="Content" Value="&#xF705;" />
@@ -2138,7 +2187,7 @@
                                                                                         </MultiDataTrigger>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
-                                                                                                <Condition Binding="{Binding IsEdit}" Value="True"/>
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                                                 <Condition Binding="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" Value="False" />
                                                                                                 <Condition Binding="{Binding DataContext.RequestNo, RelativeSource={RelativeSource AncestorType=ListView}, Converter={StartsWith}, ConverterParameter='T'}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
@@ -2147,7 +2196,7 @@
                                                                                         </MultiDataTrigger>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
-                                                                                                <Condition Binding="{Binding IsEdit}" Value="True"/>
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                                                 <Condition Binding="{Binding HotelRefNo, Converter={StaticResource IsNullOrWhiteSpace}}" Value="False" />
                                                                                                 <Condition Binding="{Binding DataContext.RequestNo, RelativeSource={RelativeSource AncestorType=ListView}, Converter={StartsWith}, ConverterParameter='T'}" Value="False" />
                                                                                             </MultiDataTrigger.Conditions>
@@ -2273,7 +2322,7 @@
                                                                             <Path Style="{StaticResource PenPath}" />
                                                                         </Button>
                                                                         <!--  刪除  -->
-                                                                        <Button
+                                                                        <!--<Button
                                                                             Width="25"
                                                                             Height="25"
                                                                             Margin="2"
@@ -2296,7 +2345,7 @@
                                                                                 </i:EventTrigger>
                                                                             </i:Interaction.Triggers>
                                                                             <Path Style="{StaticResource GCPath}" />
-                                                                        </Button>
+                                                                        </Button>-->
                                                                         <!--  保存  -->
                                                                         <Button
                                                                             x:Name="SaveButton"
@@ -2750,7 +2799,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <!-- 处理需求 -->
+                            <!--  处理需求  -->
                             <GridViewColumn Width="36">
                                 <GridViewColumnHeader>
                                     <TextBlock MaxWidth="32" TextWrapping="Wrap" Text="{x:Static lang:Lang.txtAgentReqRoomQty}" />
@@ -3350,7 +3399,15 @@
                                 <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtTestMode}" Foreground="{StaticResource Faded_Red_FFD0021B}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox Width="20" Height="20" Style="{StaticResource InputCheckBoxStyle}" IsChecked="{Binding IsTestMode, Mode=TwoWay}" />
+                                        <CheckBox Width="20" Height="20" Style="{StaticResource InputCheckBoxStyle}" IsChecked="{Binding IsTestMode, Mode=TwoWay}">
+                                            <CheckBox.IsEnabled>
+                                                <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                    <Binding Path="IsEditabled" />
+                                                    <Binding Path="IsEdit" />
+                                                    <Binding Path="Value.IsTestModeEnabled" Source="{StaticResource DataContextProxy}" />
+                                                </MultiBinding>
+                                            </CheckBox.IsEnabled>
+                                        </CheckBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

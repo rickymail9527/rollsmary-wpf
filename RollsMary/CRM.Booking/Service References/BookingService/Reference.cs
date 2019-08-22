@@ -12685,6 +12685,9 @@ namespace CRM.Booking.BookingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRequestDeptField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUpdByField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -12694,6 +12697,19 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRequestDept {
+            get {
+                return this.pRequestDeptField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRequestDeptField, value) != true)) {
+                    this.pRequestDeptField = value;
+                    this.RaisePropertyChanged("pRequestDept");
+                }
             }
         }
         
