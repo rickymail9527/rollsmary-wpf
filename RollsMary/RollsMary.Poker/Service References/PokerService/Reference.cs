@@ -15693,16 +15693,10 @@ namespace RollsMary.Poker.PokerService {
         private System.DateTime CrtTimestampField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long ExpField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char IsActivatePokerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRankField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int LevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string LevelChangedField;
@@ -15717,7 +15711,13 @@ namespace RollsMary.Poker.PokerService {
         private char PokerShowWinPercentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int RankField;
+        private int RankingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RecExpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RecLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
@@ -15858,19 +15858,6 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long Exp {
-            get {
-                return this.ExpField;
-            }
-            set {
-                if ((this.ExpField.Equals(value) != true)) {
-                    this.ExpField = value;
-                    this.RaisePropertyChanged("Exp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public char IsActivatePoker {
             get {
                 return this.IsActivatePokerField;
@@ -15892,19 +15879,6 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.LastRankField.Equals(value) != true)) {
                     this.LastRankField = value;
                     this.RaisePropertyChanged("LastRank");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Level {
-            get {
-                return this.LevelField;
-            }
-            set {
-                if ((this.LevelField.Equals(value) != true)) {
-                    this.LevelField = value;
-                    this.RaisePropertyChanged("Level");
                 }
             }
         }
@@ -15962,14 +15936,40 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Rank {
+        public int Ranking {
             get {
-                return this.RankField;
+                return this.RankingField;
             }
             set {
-                if ((this.RankField.Equals(value) != true)) {
-                    this.RankField = value;
-                    this.RaisePropertyChanged("Rank");
+                if ((this.RankingField.Equals(value) != true)) {
+                    this.RankingField = value;
+                    this.RaisePropertyChanged("Ranking");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RecExp {
+            get {
+                return this.RecExpField;
+            }
+            set {
+                if ((this.RecExpField.Equals(value) != true)) {
+                    this.RecExpField = value;
+                    this.RaisePropertyChanged("RecExp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RecLevel {
+            get {
+                return this.RecLevelField;
+            }
+            set {
+                if ((this.RecLevelField.Equals(value) != true)) {
+                    this.RecLevelField = value;
+                    this.RaisePropertyChanged("RecLevel");
                 }
             }
         }
