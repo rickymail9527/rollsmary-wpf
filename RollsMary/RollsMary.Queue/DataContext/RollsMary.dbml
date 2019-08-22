@@ -4126,6 +4126,27 @@
       <Column Name="wDetailStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSAgentProfileCreditSet" Method="GetSMSAgentProfileCreditSet">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCreditStatus" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetSMSAgentProfileCreditSetResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFromCreditAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wToCreditAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wFromCreditAmt10kStr" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wToCreditAmt10kStr" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wShareAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShareAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wShareAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDownLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDownLvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDownLvlAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentFollowStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCreditStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
   <Function Name="telb.SCMv3_GetSMSTelbAgentWebPw" Method="SCMv3_GetSMSTelbAgentWebPw">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SCMv3_GetSMSTelbAgentWebPwResult">

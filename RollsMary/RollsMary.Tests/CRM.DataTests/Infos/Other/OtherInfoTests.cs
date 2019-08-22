@@ -987,9 +987,13 @@ namespace CRM.Data.Infos.Other.Tests {
                     }
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
-                            _rtnList = __info.SetPointsTradingHistory(JsonConvert.DeserializeObject<SetPointsTradingHistoryRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
-                            _t.wRtnErrCode = _rtnErrCode;
-                            _t.wRtnMsg = _rtnMsg;
+                            var _transactionOptions = new TransactionOptions();
+                            _transactionOptions.IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted;
+                            using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, _transactionOptions)) {
+                                _rtnList = __info.SetPointsTradingHistory(JsonConvert.DeserializeObject<SetPointsTradingHistoryRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

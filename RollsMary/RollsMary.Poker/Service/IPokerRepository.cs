@@ -55,5 +55,17 @@ namespace RollsMary.Poker.Service {
         Task<OnlyMsgRp> SetPokerSettleItemSet_Special(SetPokerSettleItemSet_SpecialRt pRt);
         GetPokerAgentRollDtl_ByAgentCodeInRp GetPokerAgentRollDtl_ByAgentCodeIn(GetPokerAgentRollDtl_ByAgentCodeInRt pRt);
         Task<GetPokerAgentRollManagementLstRp> GetPokerAgentRollManagementLstAsync(GetPokerAgentRollManagementLstRt pRt);
+        Task<GetPokerLevelRp> GetPokerLevelAsync(GetPokerLevelRt pRt);
+        Task<GetPokerNewsRp> GetPokerNewsAsync(GetPokerNewsRt pRt);
+        Task<GetPokerNewsByRowIDRp> GetPokerNewsByRowIDAsync(GetPokerNewsByRowIDRt pRt);
+        Task<GetPokerNewsContentRp> GetPokerNewsContentAsync(GetPokerNewsContentRt pRt);
+        Task<GetPokerNewsContentByRowIDRp> GetPokerNewsContentByRowIDAsync(GetPokerNewsContentByRowIDRt pRt);
+        Task<GetPokerNewsGroupRp> GetPokerNewsGroupAsync(GetPokerNewsGroupRt pRt);
+        GetPokerNewsGroupRp GetPokerNewsGroup(GetPokerNewsGroupRt pRt);
+        Task<SetProcessPokerNewsRp> SetProcessPokerNewsAsync(SetProcessPokerNewsRt pRt);
+        GetPokerAgentRp GetPokerAgent(GetPokerAgentRt pRt);
+        Task<GetPokerAgentRp> GetPokerAgentAsync(GetPokerAgentRt pRt);
+        SetPokerAgentRp SetPokerAgent(SetPokerAgentRt pRt);
+        Task<SetPokerAgentRp> SetPokerAgentAsync(SetPokerAgentRt pRt);
     }
 }

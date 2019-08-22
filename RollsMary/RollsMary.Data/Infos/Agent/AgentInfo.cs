@@ -2180,12 +2180,15 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
                     XElement pXML = null;
+                    if (pRt.pDocumentModel.FirstOrDefault().wSizeType == '\0') { pRt.pDocumentModel.FirstOrDefault().wSizeType = 'O'; }
                     string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
 
                     string[] _fileExt = { "JPG", "JPEG", "PNG" };
-                    if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                    //if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                    if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O')) {
                         _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 75), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
                         if (_rtnLst2 != null && _rtnLst2.Count > 0)
@@ -4959,17 +4962,18 @@ namespace RollsMary.Data.Infos.Agent {
         }
 
         #region SUNERP
-        public List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.AgentContext.GetAgentProfileAppsSettingResult> _rtnList = null;
+
+        public List<DataContext.SUNERP.AgentContext.GetAgentSummaryProfileNotifyByAgentCodeInResult> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetAgentSummaryProfileNotifyByAgentCodeInResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetAgentSummaryProfileNotifyByAgentCodeIn(pRt.pAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                AcsUtils.WriteEvtLog("GetAgentSummaryProfileNotifyByAgentCodeIn", _ex);
                 throw new Exception(_ex.Message);
             }
         }

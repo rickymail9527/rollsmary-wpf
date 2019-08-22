@@ -383,7 +383,8 @@ namespace RollsMary.Agent.Service {
         Task<GetRemittanceLabelRp> GetRemittanceLabelAsync(GetByAgentCodeIn pRt);
 
         #region SUNERP
-        Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+
+        Task<GetAgentSummaryProfileNotifyByAgentCodeInRp> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt);
         #endregion
 
         Task<GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(GetAgentAppsAuthAccessRt pRt);

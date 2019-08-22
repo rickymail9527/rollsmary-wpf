@@ -1066,7 +1066,7 @@ namespace RollsMary.Queue.Infos {
                         string _SCMv3WebSite = "https://scm888.com";
                         string _SCDNv3WebSite = "https://scdn888.com";
                         string _SCPPv3WebSite = "https://scpp888.com";
-                        
+
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _upLvCustWrittenLang = "";
                         bool _isUpLvCust = false;
@@ -1082,7 +1082,8 @@ namespace RollsMary.Queue.Infos {
 														   SMSTemplateType.SMS_IOURTN_FOREIGN, SMSTemplateType.SMS_IOURTN_OPERATE,
                                                            SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY,
                                                            SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
-                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT
+                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
+                                                           SMSTemplateType.SMS_AGENTPROFILECREDITSET
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN,
                                                           SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
@@ -2653,6 +2654,19 @@ namespace RollsMary.Queue.Infos {
                                 _smsEbolaKey = "scmv3";
                                 _smsDataObj = _SCMv3MoreThanEightMillionDaily;
                                 break;
+                            #endregion
+                            case SMSTemplateType.SMS_AGENTPROFILECREDITSET:
+                                #region SMS_AGENTPROFILECONDITIONSET_CREDIT
+                                GetSMSAgentProfileCreditSetResult _agentProfileConditionSetCredit = _dc.GetSMSAgentProfileCreditSet(pRt.pRowID, pRt.pStatus).FirstOrDefault();
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentProfileConditionSetCredit.wShareAgentCodeIn, "", "Y").ToList();//發給股東的MD和VIP主跟進人
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTPROFILECREDITSET;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTPROFILECREDITSET;
+                                _smsType = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString();
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "AgentProfile";
+                                _smsDataObj = _agentProfileConditionSetCredit;
+                                break;
                                 #endregion
 
                         }
@@ -2699,6 +2713,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY:
                             case SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE:
                             case SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY:
+                            case SMSTemplateType.SMS_AGENTPROFILECREDITSET:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -2846,7 +2861,7 @@ namespace RollsMary.Queue.Infos {
                                 pRt.pSMSType != SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW && _smsTemplateType != SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2 &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY) {
+                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY && pRt.pSMSType != SMSTemplateType.SMS_AGENTPROFILECREDITSET) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_SCMV3_TELB_NEWCUSTOMER)) {
 
@@ -3585,7 +3600,7 @@ namespace RollsMary.Queue.Infos {
             #endregion Special for AA1
 
             if (!pPreviewMode) {
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
                         _telStr += ",";
                     _telStr += _telRecord.wTelNo;
@@ -4729,6 +4744,28 @@ namespace RollsMary.Queue.Infos {
                 pRt.pDate = pDate;
                 pRt.pTranType = pTranType;
                 pRt.pSMSType = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY;
+                pRt.bMainCompNo = 95;
+                try {
+                    SetTransferSMS(pRt, ref pMsg);
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex);
+                    throw new Exception(_ex.Message);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentProfileCreditSetSMS(long pRowID, string pCreditStatus) {
+            try {
+                string pMsg = string.Empty;
+
+                // Send SMS	
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pRowID = pRowID;
+                pRt.pStatus = pCreditStatus;
+                pRt.pSMSType = SMSTemplateType.SMS_AGENTPROFILECREDITSET;
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
@@ -6106,7 +6143,7 @@ namespace RollsMary.Queue.Infos {
             }
             #endregion
             if (!pPreviewMode) {
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
                         _telStr += ",";
                     _telStr += _telRecord.wTelNo;

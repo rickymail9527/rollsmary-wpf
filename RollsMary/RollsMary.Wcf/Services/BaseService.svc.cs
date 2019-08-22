@@ -254,6 +254,17 @@ namespace RollsMary.Wcf.Services {
                             bMainCompNo = pRt.pTransferModel.wCompNo
                         };
                         _info.SetPokerTranCentreResponse(rt, ref _ErrCode, ref _msg);
+                    } else if (pRt.pTransferModelExtend.FlowCd == "AGENTPROFILEHOLDCHIPTRANLST") {
+                        SetProcessAgentProfileHoldChipTranStatusRt _rt = new SetProcessAgentProfileHoldChipTranStatusRt() {
+                            CapitalTranRefNo = pRt.pTransferModelExtend.RefNo,
+                            UUID = pGUID,
+                            bMainCompNo = pRt.pTransferModel.wCompNo
+                            //FreezeType = pRt.pTransferModelExtend.RecType == "DEPOSIT" ? "F" : "U",
+                            //ConfirmBy = pRt.pTransferModel.wUpdBy ?? 0,
+                            //ConfirmCompNo = pRt.pTransferModel.wCompNo
+                        };
+
+                        _info.SetProcessAgentProfileHoldChipTranStatus(_rt, ref _ErrCode, ref _msg);
                     }
                 }
             } catch (Exception _ex) {
@@ -3169,19 +3180,40 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            GetAgentProfileOthers_ByAgentCodeInRp _rp = new GetAgentProfileOthers_ByAgentCodeInRp();
-            string _msg = string.Empty;
+        public GetDocumentByCategoryTypeRp GetDocumentByCategoryTypeSUNERP(GetDocumentByCategoryTypeRt pRt) {
+            GetDocumentByCategoryTypeRp _rp = new GetDocumentByCategoryTypeRp();
+            string _msg = String.Empty;
+
             try {
                 BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAgentProfileOthers_ByAgentCodeIn(pRt, ref _msg);
+                _rp.wLst = _info.GetDocumentByCategoryTypeSUNERP(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
+                byte[] byteArray = null;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
+
+            return _rp;
+        }
+
+        public SetDocumentRp SetDocumentSUNERP(SetDocumentRt pRt) {
+            SetDocumentRp _rp = new SetDocumentRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.SetDocumentSUNERP(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
             return _rp;
         }
         #endregion  "SUNERP"

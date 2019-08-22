@@ -264,6 +264,8 @@ namespace RollsMary.SignalR.Model {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         } else if (__queryName == QueryName.SUNERP_PokerTranCentreRequest) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.RemittanceShift.ToString()) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceShiftCount(__queryName, _model.RecCount, _model.ShiftDate, _model.UpdByName);
                                         } else {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         }

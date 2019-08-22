@@ -544,7 +544,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                         if (_OperateCustAdminStatus.wIsNeedSendAdmin) {
                             _OperateCustAdminStatus.wIsNewOpen = "N";
                             _OperateCustAdminStatus.wIsOpsMan = "Y";//2017-11-15 R#39820,營運管理層訊息發送到OpsMAN（營運幫SunPeople）
-                            if(_OpsManTel.wIsManagement != "Y") { //表示前面不需要髮給管理層,但是需要髮給OPSMAN,所以需要重新Get管理層的訊息
+                            if (_OpsManTel.wIsManagement != "Y") { //表示前面不需要髮給管理層,但是需要髮給OPSMAN,所以需要重新Get管理層的訊息
                                 List<GetSMSOperateManageTelLstResult> _manageResultLst = _dc.GetSMSOperateManageTelLst(pRt.pRowID, pRt.pSectionNo).ToList();
                                 if (_manageResultLst != null && _manageResultLst.Count > 0) {
                                     //暫時隻有下面的几個Field需要賦值
@@ -642,7 +642,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
             }
             #endregion
             if (!pPreviewMode) {
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
                         _telStr += ",";
                     _telStr += _telRecord.wTelNo;

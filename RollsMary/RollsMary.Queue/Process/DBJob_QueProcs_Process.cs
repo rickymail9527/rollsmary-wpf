@@ -1722,6 +1722,15 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessAgentProfileCreditSetSMS(long pRowID, string pCreditStatus) {
+            try {
+                __info.SetAgentProfileCreditSetSMS(pRowID, pCreditStatus);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void ProcessSCMV3CustWinLossSMS(long pRowID, string pLocation, string pIsAddCapital, ref string pMsg) {
             SetTransferSMSRt pRt = new SetTransferSMSRt();
             pRt.pRowID = pRowID;

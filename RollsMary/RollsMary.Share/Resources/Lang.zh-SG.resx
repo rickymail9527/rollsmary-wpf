@@ -31898,11 +31898,11 @@
   <data name="typeCefTableFollowManagement_Core" xml:space="preserve">
     <value>PitPad跟單員工管理</value>
   </data>
-  <data name="global_txtMapUpdBy" xml:space="preserve">
-    <value>配對經手人</value>
+  <data name="global_txtRemittanceUpdBy" xml:space="preserve">
+    <value>匯款經手人</value>
   </data>
-  <data name="global_txtMapAuthBy" xml:space="preserve">
-    <value>配對授權人</value>
+  <data name="global_txtRemittanceAuthBy" xml:space="preserve">
+    <value>匯款授權人</value>
   </data>
   <data name="txtRemittanceAmt_CS" xml:space="preserve">
     <value>入數總額(萬)</value>

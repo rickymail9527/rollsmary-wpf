@@ -576,7 +576,7 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SETTLEITEMDRINKSETDTL };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.POKERSETTLEITEMSETDTL };
             CreatePopup(typeof(PokerSettleItemSetDtlView), "", _param, true, ActionType.INSERT);
 
             base.Run_AddCommand();

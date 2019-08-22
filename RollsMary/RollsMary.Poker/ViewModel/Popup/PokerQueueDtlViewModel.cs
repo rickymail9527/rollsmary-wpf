@@ -224,10 +224,10 @@ namespace RollsMary.Poker.ViewModel {
                 return false;
             }
 
-            //if (PokerReserveDataLst != null && ParamIn.bActionType == ActionType.INSERT && PokerReserveDataLst.Where(x => x.AgentCodeIn == UcAgentCodeVM.wAgentCodeIn && x.GameType == wPokerGameType).Any()) {
-            //    ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
-            //    return false;
-            //}
+            if (PokerReserveDataLst != null && ParamIn.bActionType == ActionType.INSERT && PokerReserveDataLst.Where(x => x.AgentCodeIn == UcAgentCodeVM.wAgentCodeIn && x.PokerTranRID == PokerTranRID).Any()) {
+                ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+                return false;
+            }
             if (PokerTranRID == 0) {
                 ShowMessage(DialogType.Caution, Lang.txtPokerTranRefNoCanNotBeNull);
                 return false;

@@ -1750,7 +1750,7 @@ namespace RollsMary.Poker.ViewModel {
                                 tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.RefNo + "-" + item.TableCName });
                             }
                         } else if (ParamIn.bActionType == ActionType.INSERT) {
-                            foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => ((x.RecStage == "PENDING" || x.RecStage == "OPEN"))).ToList()) {
+                            foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => ((x.RecStage == "OPEN"))).ToList()) {
                                 tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.RefNo + "-" + item.TableCName });
                             }
                         } else {
