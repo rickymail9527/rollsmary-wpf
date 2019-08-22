@@ -76,6 +76,8 @@
                                                     Header="{x:Static lang:Lang.wTelExt_In}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wTelExt_Out}" 
                                                     Header="{x:Static lang:Lang.wTelExt_Out}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wAction_Name}" 
+                                                    Header=""/>
                         <GridViewColumn DisplayMemberBinding="{Binding wDurationStr}" 
                                                     Header="{x:Static lang:Lang.txtDuration}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wAnswerDt,StringFormat={x:Static const:ConstantString.STR_DATE_HOURMIN}}" 
