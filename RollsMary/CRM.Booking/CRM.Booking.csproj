@@ -124,6 +124,7 @@
     <Compile Include="Helper\OptionLst\AgentImportantLevelLst.cs" />
     <Compile Include="Helper\OptionLst\AllotmentRoomLst.cs" />
     <Compile Include="Helper\OptionLst\DeptStatusLst.cs" />
+    <Compile Include="Helper\OptionLst\EventTypeLst.cs" />
     <Compile Include="Helper\OptionLst\HotelLst.cs" />
     <Compile Include="Helper\OptionLst\HotelRoomLst.cs" />
     <Compile Include="Helper\OptionLst\RegionLst.cs" />
@@ -1076,6 +1077,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingHotelLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingHotelOfSunTripRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingLeadingByBookingRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1215,6 +1219,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomCalendarSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomOptionsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomRequestHotelLstRp.datasource">
@@ -1404,6 +1411,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptRequsetRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptRequsetRoomTestModeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptResponseRoomRp.datasource">

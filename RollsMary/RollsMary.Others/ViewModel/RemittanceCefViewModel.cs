@@ -68,7 +68,7 @@ namespace RollsMary.Others.ViewModel {
             WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "remittance");
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
-            //RegisterMessage();
+            RegisterMessage();
             base.Preload();
         }
 
@@ -82,19 +82,19 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
-        //private void RegisterMessage() {
-        //    Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
+        private void RegisterMessage() {
+            Messenger.Default.Unregister<UpdateRemittanceShiftCountMessage>(this, OnUpdateCountMessage);
 
-        //    Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
+            Messenger.Default.Register<UpdateRemittanceShiftCountMessage>(this, OnUpdateCountMessage);
 
-        //    Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
-        //}
+            Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
+        }
 
-        //private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
-        //    if (pMsg.Type == SignalRCode.CounterRolling) {
-        //        ExecuteReactFunction("app2maryBridge.refresh()");
-        //    }
-        //}
+        private void OnUpdateCountMessage(UpdateRemittanceShiftCountMessage pMsg) {
+            if (pMsg.Type == SignalRCode.RemittanceShift) {
+                ExecuteReactFunction("app2maryBridge.refresh()");
+            }
+        }
 
 
         public override void Run_SaveCommand() {

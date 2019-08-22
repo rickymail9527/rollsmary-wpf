@@ -152,37 +152,42 @@ namespace RollsMary.Queue {
             if (!_retryProcsType.Contains(pData.wProcsType)) {
                 switch (pData.wProcsType) {
                     case "OPERATERMSMS":
-                        //OP#27076, 營運SMS
-                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
-                        spParamLst = pData.wSpParam.Split(',');
-                        string sRowID = "";
-                        string sSeqNo = "";
-                        string sAgentCodeIn = "";
-                        string sIntroducer = "";
-                        string sLastSectionNo = "";
-                        string sStatusOperate = "";
-                        string sSetStatusPlace = "";
-                        string sValue = "";
-                        foreach (string spParam in spParamLst) {
-                            sValue = spParam.Substring(spParam.IndexOf("=") + 1, spParam.Length - spParam.IndexOf("=") - 1);
-                            if (spParam.StartsWith("@RowID")) {
-                                sRowID = sValue;
-                            } else if (spParam.StartsWith("@pSeqNo")) {
-                                sSeqNo = sValue;
-                            } else if (spParam.StartsWith("@pAgentCodeIn")) {
-                                sAgentCodeIn = sValue;
-                            } else if (spParam.StartsWith("@pIntroducer")) {
-                                sIntroducer = sValue;
-                            } else if (spParam.StartsWith("@pLastSectionNo")) {
-                                sLastSectionNo = sValue;
-                            } else if (spParam.StartsWith("@pStatusOperate")) {
-                                sStatusOperate = sValue;
-                            } else if (spParam.StartsWith("@pSetStatusPlace")) {
-                                sSetStatusPlace = sValue;
+                        try {
+                            //OP#27076, 營運SMS
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            string sRowID = "";
+                            string sSeqNo = "";
+                            string sAgentCodeIn = "";
+                            string sIntroducer = "";
+                            string sLastSectionNo = "";
+                            string sStatusOperate = "";
+                            string sSetStatusPlace = "";
+                            string sValue = "";
+                            foreach (string spParam in spParamLst) {
+                                sValue = spParam.Substring(spParam.IndexOf("=") + 1, spParam.Length - spParam.IndexOf("=") - 1);
+                                if (spParam.StartsWith("@RowID")) {
+                                    sRowID = sValue;
+                                } else if (spParam.StartsWith("@pSeqNo")) {
+                                    sSeqNo = sValue;
+                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                    sAgentCodeIn = sValue;
+                                } else if (spParam.StartsWith("@pIntroducer")) {
+                                    sIntroducer = sValue;
+                                } else if (spParam.StartsWith("@pLastSectionNo")) {
+                                    sLastSectionNo = sValue;
+                                } else if (spParam.StartsWith("@pStatusOperate")) {
+                                    sStatusOperate = sValue;
+                                } else if (spParam.StartsWith("@pSetStatusPlace")) {
+                                    sSetStatusPlace = sValue;
+                                }
                             }
+                            ProcessOperateRmSMS(pData.wCompNo.Value, Convert.ToInt64(sRowID), sAgentCodeIn, Convert.ToInt32(sSeqNo), sIntroducer, Convert.ToInt32(sLastSectionNo), sStatusOperate, sSetStatusPlace);
+                            ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
-                        ProcessOperateRmSMS(pData.wCompNo.Value, Convert.ToInt64(sRowID), sAgentCodeIn, Convert.ToInt32(sSeqNo), sIntroducer, Convert.ToInt32(sLastSectionNo), sStatusOperate, sSetStatusPlace);
-                        ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
                         break;
                     case "CHIPINTGRP":
                         if (pData.wSpName == "spq.GetChipIntTmpBatchNo")

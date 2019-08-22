@@ -330,160 +330,165 @@ namespace RollsMary.Data.Infos.Report {
                 }
                 #endregion
 
-                #region 營運&海外
-                string[] pTypes = new string[] { "Y", "F" };
-                foreach (var _pType in pTypes) {
-                    List<GetRptSpecialMarkerTranResult> _markerDataLst2 = _info.GetSpecialMarkerTran(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pIOUType, pRefNo, pLineGrp, _pType, pLangCode, pIncludeNonSettle);
-                    if (!__isMacauTime && _markerDataLst2.Count() > 0) {
-                        foreach (GetRptSpecialMarkerTranResult _rec in _markerDataLst2) {
-                            if (_rec.wLoanDateTime != null) {
-                                _rec.wLoanDateTime = ((DateTime)_rec.wLoanDateTime).AddHours(-8).AddHours(__timeZoneDiff);
-                                ((DateTime)_rec.wLoanDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wLoanDateTime)) ? 1 : 0);
-                            }
-                            if (_rec.wCheckOutDateTime != null) {
-                                _rec.wCheckOutDateTime = ((DateTime)_rec.wCheckOutDateTime).AddHours(-8).AddHours(__timeZoneDiff);
-                                ((DateTime)_rec.wCheckOutDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCheckOutDateTime)) ? 1 : 0);
+                //2019-08-19 IsTelB時隱藏營運和海外
+                if (!base.__IsTelB) {
+                    #region 營運&海外
+                    string[] pTypes = new string[] { "Y", "F" };
+                    foreach (var _pType in pTypes) {
+                        List<GetRptSpecialMarkerTranResult> _markerDataLst2 = _info.GetSpecialMarkerTran(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pIOUType, pRefNo, pLineGrp, _pType, pLangCode, pIncludeNonSettle);
+                        if (!__isMacauTime && _markerDataLst2.Count() > 0) {
+                            foreach (GetRptSpecialMarkerTranResult _rec in _markerDataLst2) {
+                                if (_rec.wLoanDateTime != null) {
+                                    _rec.wLoanDateTime = ((DateTime)_rec.wLoanDateTime).AddHours(-8).AddHours(__timeZoneDiff);
+                                    ((DateTime)_rec.wLoanDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wLoanDateTime)) ? 1 : 0);
+                                }
+                                if (_rec.wCheckOutDateTime != null) {
+                                    _rec.wCheckOutDateTime = ((DateTime)_rec.wCheckOutDateTime).AddHours(-8).AddHours(__timeZoneDiff);
+                                    ((DateTime)_rec.wCheckOutDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCheckOutDateTime)) ? 1 : 0);
+                                }
                             }
                         }
-                    }
 
-                    _prevAgentCode = "";
-                    _prevAgentName = "";
-                    foreach (GetRptSpecialMarkerTranResult _r in _markerDataLst2) {
-                        _r.wTranTypeDesc = (_r.wRptType == "B") ? Lang.txtBFAmount + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? Lang.global_txtBalance + ":" : "";
-                        if (_prevAgentCode == _r.wAgentCode)
-                            _r.wAgentCode = "";
-                        else
-                            _prevAgentCode = _r.wAgentCode;
+                        _prevAgentCode = "";
+                        _prevAgentName = "";
+                        foreach (GetRptSpecialMarkerTranResult _r in _markerDataLst2) {
+                            _r.wTranTypeDesc = (_r.wRptType == "B") ? Lang.txtBFAmount + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? Lang.global_txtBalance + ":" : "";
+                            if (_prevAgentCode == _r.wAgentCode)
+                                _r.wAgentCode = "";
+                            else
+                                _prevAgentCode = _r.wAgentCode;
 
-                        if (_prevAgentName == _r.wAgentName)
-                            _r.wAgentName = "";
-                        else
-                            _prevAgentName = _r.wAgentName;
-                    }
-                    string[] _compNoAry = { };
-
-                    if (pCages.IndexOf(',') >= 0) {
-                        _compNoAry = pCages.Split(',');
-                        int _length = _compNoAry.Length;
-                        if (_length == 0) {
-                            pCages = "";
+                            if (_prevAgentName == _r.wAgentName)
+                                _r.wAgentName = "";
+                            else
+                                _prevAgentName = _r.wAgentName;
                         }
-                        pCompaniesStr = _info.GetRptFnCagesStr(pLocation, String.Empty, pCages, StatusType.ALL);
+                        string[] _compNoAry = { };
 
-                    } else {
-                        if (string.IsNullOrEmpty(pCages)) {
-                            pCompaniesStr = string.Empty;
+                        if (pCages.IndexOf(',') >= 0) {
+                            _compNoAry = pCages.Split(',');
+                            int _length = _compNoAry.Length;
+                            if (_length == 0) {
+                                pCages = "";
+                            }
+                            pCompaniesStr = _info.GetRptFnCagesStr(pLocation, String.Empty, pCages, StatusType.ALL);
+
                         } else {
+                            if (string.IsNullOrEmpty(pCages)) {
+                                pCompaniesStr = string.Empty;
+                            } else {
 
-                            pCompaniesStr = _info.GetRptFnCagesStr(pLocation, String.Empty, pCages);
+                                pCompaniesStr = _info.GetRptFnCagesStr(pLocation, String.Empty, pCages);
 
+                            }
                         }
-                    }
-                    //__excel = ExcelFile.Load(_templatePath);
-                    //ExcelWorksheet _ws = __excel.Worksheets[0];
-                    _tempWS = __excel.Worksheets[0];
-                    if (_pType == "C")
-                        _tempWS.Cells["A1"].Value = __compGroupName + Lang.txtRSpecialMarkerTran_C;
+                        //__excel = ExcelFile.Load(_templatePath);
+                        //ExcelWorksheet _ws = __excel.Worksheets[0];
+                        _tempWS = __excel.Worksheets[0];
+                        if (_pType == "C")
+                            _tempWS.Cells["A1"].Value = __compGroupName + Lang.txtRSpecialMarkerTran_C;
 
-                    if (_pType == "Y")
-                        _tempWS.Cells["A1"].Value = __compGroupName + Lang.txtRSpecialMarkerTran_Y;
+                        if (_pType == "Y")
+                            _tempWS.Cells["A1"].Value = __compGroupName + Lang.txtRSpecialMarkerTran_Y;
 
-                    if (_pType == "F")
-                        _tempWS.Cells["A1"].Value = __compGroupName + Lang.txtRSpecialMarkerTran_F;
-                    _tempWS.Cells["B2"].Value = (pAgentID == "") ? Lang.global_txtAll : (pAgentID + "(" + pAgentCName + ")");
-                    _tempWS.Cells["B3"].Value = (pIOUType == "S") ? Lang.global_txtIOUTran_SO : (pIOUType == "I") ? Lang.txtTranGroupI : (pIOUType == "CI") ? Lang.txtComIOU : (pIOUType == "") ? Lang.global_txtAll : "";
-                    _tempWS.Cells["E4"].Value = _info.GetCurrencyCode(pLocation);
-                    _tempWS.Cells["B4"].Value = pLocationName;
-                    _tempWS.Cells["B5"].Value = Lang.txtFr + " " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE)) + " " + Lang.global_txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATE));
-                    _tempWS.Cells["B6"].Value = pCompaniesStr;
-                    _tempWS.Cells["B6"].Style.WrapText = true;
-                    _tempWS.Cells["H3"].Value += DateTime.Now.ToString(ConstantString.STR_DATETIME);
-                    _tempWS.Cells["H4"].Value += __compMainName;
-                    _tempWS.Cells["F2"].Value += ((pIncludeNonSettle == "Y" && _pType == "F") ? Lang.txtIncludeNonSettle : "");
-                    //If there are record ,list each record in Excel
-                    //Else Export an Excel Template with first Cells of record indicate no record
-                    _startRow = 9;
-                    _rowNum = _startRow;
-                    if (_markerDataLst2.Count > 0) {
-                        string _rowNumStr = _rowNum.ToString();
-                        char[] _ALCharsAll = "ABCDEFGHIJ".ToCharArray();
-                        char[] _ALChars = "GHIJ".ToCharArray();
-                        bool _isB = false;
-                        decimal _totalOAmt = 0;
-                        decimal _totalRAmt = 0;
-                        decimal _totalBalAmt = 0;
-                        foreach (var item in _markerDataLst2) {
-                            if (item.wAgentCode != "") {
-                                _tempWS.Cells["A" + _rowNumStr].Value = Lang.typeAGENT_Core + ":" + item.wAgentName + "(" + item.wAgentCode_Display + ")";
+                        if (_pType == "F")
+                            _tempWS.Cells["A1"].Value = __compGroupName + Lang.txtRSpecialMarkerTran_F;
+                        _tempWS.Cells["B2"].Value = (pAgentID == "") ? Lang.global_txtAll : (pAgentID + "(" + pAgentCName + ")");
+                        _tempWS.Cells["B3"].Value = (pIOUType == "S") ? Lang.global_txtIOUTran_SO : (pIOUType == "I") ? Lang.txtTranGroupI : (pIOUType == "CI") ? Lang.txtComIOU : (pIOUType == "") ? Lang.global_txtAll : "";
+                        _tempWS.Cells["E4"].Value = _info.GetCurrencyCode(pLocation);
+                        _tempWS.Cells["B4"].Value = pLocationName;
+                        _tempWS.Cells["B5"].Value = Lang.txtFr + " " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE)) + " " + Lang.global_txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATE));
+                        _tempWS.Cells["B6"].Value = pCompaniesStr;
+                        _tempWS.Cells["B6"].Style.WrapText = true;
+                        _tempWS.Cells["H3"].Value += DateTime.Now.ToString(ConstantString.STR_DATETIME);
+                        _tempWS.Cells["H4"].Value += __compMainName;
+                        _tempWS.Cells["F2"].Value += ((pIncludeNonSettle == "Y" && _pType == "F") ? Lang.txtIncludeNonSettle : "");
+                        //If there are record ,list each record in Excel
+                        //Else Export an Excel Template with first Cells of record indicate no record
+                        _startRow = 9;
+                        _rowNum = _startRow;
+                        if (_markerDataLst2.Count > 0) {
+                            string _rowNumStr = _rowNum.ToString();
+                            char[] _ALCharsAll = "ABCDEFGHIJ".ToCharArray();
+                            char[] _ALChars = "GHIJ".ToCharArray();
+                            bool _isB = false;
+                            decimal _totalOAmt = 0;
+                            decimal _totalRAmt = 0;
+                            decimal _totalBalAmt = 0;
+                            foreach (var item in _markerDataLst2) {
+                                if (item.wAgentCode != "") {
+                                    _tempWS.Cells["A" + _rowNumStr].Value = Lang.typeAGENT_Core + ":" + item.wAgentName + "(" + item.wAgentCode_Display + ")";
+                                    _rowNum++;
+                                    _rowNumStr = _rowNum.ToString();
+                                }
+
+                                if (item.wRptType == "D")
+                                    _tempWS.Cells["A" + _rowNumStr].Value = item.wLoanDateTime.Value.ToString("yy-MM-dd");
+                                _tempWS.Cells["B" + _rowNumStr].Value = item.wCheckOutDateTime.HasValue ? item.wCheckOutDateTime.Value.ToString("yy-MM-dd") : "";
+                                // _ws.Cells["C" + _rowNumStr].Value = item.wCompName;
+                                _tempWS.Cells["C" + _rowNumStr].Value = item.wCageCName;
+                                _tempWS.Cells["D" + _rowNumStr].Value = item.wORefNo;
+                                _tempWS.Cells["E" + _rowNumStr].Value = item.wRRefNo;
+                                _tempWS.Cells["F" + _rowNumStr].Value = item.wSiteCName;
+                                _tempWS.Cells["G" + _rowNumStr].Value = item.wTranTypeDesc;
+                                _tempWS.Cells["H" + _rowNumStr].Value = item.wOAmt;
+                                _tempWS.Cells["I" + _rowNumStr].Value = item.wRAmt;
+                                _tempWS.Cells["J" + _rowNumStr].Value = item.wBalAmt;
+
+                                if (item.wRptType == "S") {
+                                    _totalOAmt += (item.wOAmt == null) ? 0 : (decimal)item.wOAmt;
+                                    _totalRAmt += (item.wRAmt == null) ? 0 : (decimal)item.wRAmt;
+                                    _totalBalAmt += (item.wBalAmt == null) ? 0 : (decimal)item.wBalAmt;
+                                }
+
+                                if (item.wRptType == "S" && _isB) {
+                                    char[] _ALCharsLine = "GHIJ".ToCharArray();
+                                    foreach (char _c in _ALCharsLine) {
+                                        _tempWS.Cells[_c + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                    }
+                                    _isB = false;
+                                }
+
+                                if (item.wRptType == "B")
+                                    _isB = true;
+
+                                foreach (char _c in _ALChars) {
+                                    _tempWS.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                                    _tempWS.Cells[_c + _rowNumStr].Style.NumberFormat = "#,##0;-#,##0";
+                                }
+
                                 _rowNum++;
                                 _rowNumStr = _rowNum.ToString();
                             }
 
-                            if (item.wRptType == "D")
-                                _tempWS.Cells["A" + _rowNumStr].Value = item.wLoanDateTime.Value.ToString("yy-MM-dd");
-                            _tempWS.Cells["B" + _rowNumStr].Value = item.wCheckOutDateTime.HasValue ? item.wCheckOutDateTime.Value.ToString("yy-MM-dd") : "";
-                            // _ws.Cells["C" + _rowNumStr].Value = item.wCompName;
-                            _tempWS.Cells["C" + _rowNumStr].Value = item.wCageCName;
-                            _tempWS.Cells["D" + _rowNumStr].Value = item.wORefNo;
-                            _tempWS.Cells["E" + _rowNumStr].Value = item.wRRefNo;
-                            _tempWS.Cells["F" + _rowNumStr].Value = item.wSiteCName;
-                            _tempWS.Cells["G" + _rowNumStr].Value = item.wTranTypeDesc;
-                            _tempWS.Cells["H" + _rowNumStr].Value = item.wOAmt;
-                            _tempWS.Cells["I" + _rowNumStr].Value = item.wRAmt;
-                            _tempWS.Cells["J" + _rowNumStr].Value = item.wBalAmt;
-
-                            if (item.wRptType == "S") {
-                                _totalOAmt += (item.wOAmt == null) ? 0 : (decimal)item.wOAmt;
-                                _totalRAmt += (item.wRAmt == null) ? 0 : (decimal)item.wRAmt;
-                                _totalBalAmt += (item.wBalAmt == null) ? 0 : (decimal)item.wBalAmt;
-                            }
-
-                            if (item.wRptType == "S" && _isB) {
-                                char[] _ALCharsLine = "GHIJ".ToCharArray();
-                                foreach (char _c in _ALCharsLine) {
-                                    _tempWS.Cells[_c + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            int _endRow = _rowNum;
+                            if (_endRow > 0) {
+                                CellRange crr = _tempWS.Rows[_endRow - 1].Cells;
+                                crr["G"].Value = Lang.txtSum + ":";
+                                crr["H"].Value = _totalOAmt;
+                                crr["I"].Value = (decimal)_totalRAmt;
+                                crr["J"].Value = _totalBalAmt;
+                                foreach (char _c in _ALChars) {
+                                    crr[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 }
-                                _isB = false;
+
+                                foreach (char _c in _ALCharsAll) {
+                                    crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                }
                             }
-
-                            if (item.wRptType == "B")
-                                _isB = true;
-
-                            foreach (char _c in _ALChars) {
-                                _tempWS.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
-                                _tempWS.Cells[_c + _rowNumStr].Style.NumberFormat = "#,##0;-#,##0";
-                            }
-
-                            _rowNum++;
-                            _rowNumStr = _rowNum.ToString();
+                        } else {
+                            _tempWS.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                         }
 
-                        int _endRow = _rowNum;
-                        if (_endRow > 0) {
-                            CellRange crr = _tempWS.Rows[_endRow - 1].Cells;
-                            crr["G"].Value = Lang.txtSum + ":";
-                            crr["H"].Value = _totalOAmt;
-                            crr["I"].Value = (decimal)_totalRAmt;
-                            crr["J"].Value = _totalBalAmt;
-                            foreach (char _c in _ALChars) {
-                                crr[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
-                            }
-
-                            foreach (char _c in _ALCharsAll) {
-                                crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
-                            }
-                        }
-                    } else {
-                        _tempWS.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
+                        var wsNew = __excel.Worksheets.AddCopy(_tempWS.Name + "1", _tempWS);
+                        __excel.Worksheets[0].Delete();
+                        wsNew.Name = wsNew.Name.Substring(0, wsNew.Name.Length - 1);
                     }
-
-                    var wsNew = __excel.Worksheets.AddCopy(_tempWS.Name + "1", _tempWS);
+                    #endregion
+                } else {
                     __excel.Worksheets[0].Delete();
-                    wsNew.Name = wsNew.Name.Substring(0, wsNew.Name.Length - 1);
+                    __excel.Worksheets[0].Delete();
                 }
-                #endregion
-
 
                 if (pKioskType == "Y") {
                     return ExportPDF(__excel);

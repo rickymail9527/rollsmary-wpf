@@ -20,6 +20,109 @@ namespace RollsMary.WebAPI.SCM.Info {
         public string __cs = ConfigurationManager.ConnectionStrings["SUNERPConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString;
         public string __csMary = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
 
+        /// <summary>
+        /// IntCheckTelebetCustomer
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public IntCheckTelebetCustomerRp IntCheckTelebetCustomer(IntCheckTelebetCustomerRt pRt) {
+
+            DateTime _now = DateTime.UtcNow;
+
+            IntCheckTelebetCustomerRp _rp = new IntCheckTelebetCustomerRp();
+
+            int? _errCode = 0;
+
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.LoginID)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+
+                        _dc.CommandTimeout = 45;
+
+                        List<SCM_IntCheckTelebetCustomerResult> _lst = new List<SCM_IntCheckTelebetCustomerResult>();
+
+                        SCM_IntCheckTelebetCustomerResult _SpReturnValue = new SCM_IntCheckTelebetCustomerResult();
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+
+                        _symCrpt.Salt = Lang.wSalt;
+
+                        _lst = _dc.SCM_IntCheckTelebetCustomer(pRt.LoginID
+                                                            , ref _errCode
+                                                            , ref _errMsg)
+                                                          .ToList();
+
+                        if (_lst.Any() && _errCode == (int)SCMv3ErrorCode.NoError) {
+                            _SpReturnValue = _lst.FirstOrDefault();
+
+                            _rp.LoginPw = _symCrpt.Decrypt(_SpReturnValue.telbPw);
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("IntCheckTelebetCustomer", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        /// <summary>
+        /// CheckAgentSiteLogin
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetTelebetPropsChipTranRp SetTelebetPropsChipTran(SetTelebetPropsChipTranRt pRt) {
+
+            int? _errCode = 0;
+
+            string _errMsg = string.Empty;
+
+            DateTime _now = DateTime.UtcNow;
+
+            SetTelebetPropsChipTranRp _rp = new SetTelebetPropsChipTranRp();
+
+            if (string.IsNullOrEmpty(pRt.ZoneCd)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+
+                        _dc.CommandTimeout = 45;
+
+                        List<SCM_ActionPropsChipResult> _lst = new List<SCM_ActionPropsChipResult>();
+                        SCM_ActionPropsChipResult objSCM_ActionPropsChipResult = new SCM_ActionPropsChipResult();
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+
+                        _lst = _dc.SCM_ActionPropsChip(pRt.ZoneCd, pRt.YearMth, pRt.ECityPlayType, pRt.CashChipAmt,
+                                                       pRt.NNChipAmt, pRt.RefRid, ref _errCode, ref _errMsg).ToList();
+
+                        if (_lst.Any() && _errCode == (int)SCMv3ErrorCode.NoError) {
+                            objSCM_ActionPropsChipResult = _lst.FirstOrDefault();
+
+                            _rp.RollexFundIOLongRowId = objSCM_ActionPropsChipResult.RowID;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("setTelebetPropsChipTran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
         #region Gunner Apps Call
         /// <summary>
         /// 核對槍手行動碼
@@ -189,6 +292,60 @@ namespace RollsMary.WebAPI.SCM.Info {
         #endregion
 
         #region Agent Site Call
+        /// <summary>
+        /// CheckAgentSiteLogin
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public CheckAgentSiteLoginRp CheckAgentSiteLogin(CheckAgentSiteLoginRt pRt) {
+
+            DateTime _now = DateTime.UtcNow;
+
+            CheckAgentSiteLoginRp _rp = new CheckAgentSiteLoginRp();
+
+            int? _errCode = 0;
+
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.LoginID)) {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+
+                        _dc.CommandTimeout = 45;
+
+                        List<SCM_CheckAgentSiteLoginResult> _lst = new List<SCM_CheckAgentSiteLoginResult>();
+
+                        SCM_CheckAgentSiteLoginResult _agentLoginData = new SCM_CheckAgentSiteLoginResult();
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+
+                        _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+
+                        _lst = _dc.SCM_CheckAgentSiteLogin(pRt.LoginID
+                                                            , ref _errCode
+                                                            , ref _errMsg)
+                                                          .ToList();
+
+                        if (_lst.Any() && _errCode == (int)SCMv3ErrorCode.NoError) {
+                            _agentLoginData = _lst.FirstOrDefault();
+
+                            _rp.OutputUserTypeCd = _agentLoginData.outUserTypeCd;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = 999;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("checkAgentSiteLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
         /// <summary>
         /// 代理登入
         /// </summary>
@@ -1969,5 +2126,6 @@ namespace RollsMary.WebAPI.SCM.Info {
         }
 
         #endregion
+
     }
 }

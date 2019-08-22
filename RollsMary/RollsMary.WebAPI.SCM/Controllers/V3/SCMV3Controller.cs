@@ -26,6 +26,15 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
             return "V3";
         }
 
+        //internal check telebet customer's password
+        [ActionName("intCheckTelebetCustomer")]
+        [HttpPost]
+        public IHttpActionResult IntCheckTelebetCustomer([FromBody] IntCheckTelebetCustomerRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.IntCheckTelebetCustomer(pRt);
+            return Ok(_rp);
+        }
+        
         #region Gunner Apps Call
         //對槍手行動碼
         [ActionName("getUserInfoByActionCode")]
@@ -78,6 +87,14 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
         public IHttpActionResult AgentLogin([FromBody] AgentLoginRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.AgentLogin(pRt);
+            return Ok(_rp);
+        }
+
+        [ActionName("checkAgentSiteLogin")]
+        [HttpPost]
+        public IHttpActionResult CheckAgentSiteLogin([FromBody] CheckAgentSiteLoginRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.CheckAgentSiteLogin(pRt);
             return Ok(_rp);
         }
 
@@ -368,6 +385,14 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
             }
 
             return Json(_rp);
+        }
+
+        [ActionName("setTelebetPropsChipTran")]
+        [HttpPost]
+        public IHttpActionResult SetTelebetPropsChipTran([FromBody] SetTelebetPropsChipTranRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetTelebetPropsChipTran(pRt);
+            return Ok(_rp);
         }
 
         #region 海外現場路紙機收本金/輸贏數/離枱數

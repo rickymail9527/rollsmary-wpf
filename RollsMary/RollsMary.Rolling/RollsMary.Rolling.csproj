@@ -432,6 +432,12 @@
     <None Include="Service References\RollingService\RollingService111.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\RollingService\RollingService113.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService116.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\RollingService\RollingService112.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -600,7 +606,7 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPitRequestListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp.datasource">
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp3.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRemoteOperationRp.datasource">
@@ -748,6 +754,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreRtnLastMthRollingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetTelebetPropsChipTranByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetTelebetRollingRequestRp.datasource">

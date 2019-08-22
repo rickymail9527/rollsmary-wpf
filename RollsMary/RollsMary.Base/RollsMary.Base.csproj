@@ -240,6 +240,7 @@
     <Compile Include="Model\Messages\TelbWalletTranToFlowModelMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleSingleDateSelectedMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
+    <Compile Include="Model\Messages\UpdateRemittanceShiftCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateRemittanceTranExchangeCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateReqBookingQtyMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranFundInRequestCountMessage.cs" />
@@ -526,6 +527,7 @@
     <Compile Include="ViewModel\UserControls\UcMthEndFxRateViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPagerViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoEnlargeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcPhotoSUNERPViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcQuestionnaireViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStaffViewModel.cs" />
@@ -858,6 +860,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRM\UcDateRangeView.xaml.cs">
       <DependentUpon>UcDateRangeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcPhotoSUNERPView.xaml.cs">
+      <DependentUpon>UcPhotoSUNERPView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcPrintLayoutView.xaml.cs">
       <DependentUpon>UcPrintLayoutView.xaml</DependentUpon>
@@ -1371,6 +1376,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\CRMDashboard\UCMDAgentTripListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcPhotoSUNERPView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1911,6 +1920,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService231.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService232.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService233.xsd">
@@ -2524,6 +2536,10 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Resources\group-10.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

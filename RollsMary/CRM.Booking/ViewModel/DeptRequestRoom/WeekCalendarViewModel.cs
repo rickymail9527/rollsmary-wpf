@@ -109,7 +109,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private void InitialRoomFilter() {
             // 地區
             var _region = new AutoCompleteTextBoxFilterItem("Region", 1) {
-                Inorge = true,
+                Ignore = true,
                 Title = Lang.txtRegionTitle,
                 Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
             };
@@ -170,7 +170,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, this.__defaultRegion) == true);
             };
 
-            var _startDate = new DateFilterItem("StartDate", 3) {
+            var _startDate = new DateFilterItem("StartDate", 2) {
                 AllowNull = false,
                 DisplayMode = CalendarMode.Month,
                 Title = Lang.wStartDate,
@@ -178,8 +178,23 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 StringFormat = "pHotelStartDate=\"{0}\""
             };
 
+            var _longRoom = new ToggleButtonFilterItem("IncludeLongRoom", 3) {
+                AllowNull = false,
+                Title = Lang.txtIncludeLongRoom,
+                TitleWidth = 0,
+                StringFormat = "pIncludeLongRoom=\"{0}\""
+            };
+            _longRoom.PropertyChanged += (sender, e) => {
+                switch (e.PropertyName) {
+                    case nameof(_longRoom.IsChecked):
+                        this.FilterButton_Click("Hotel");
+                        break;
+                }
+            };
+
             this.HotelFilterVM.FilterLst.Add(_region);
             this.HotelFilterVM.FilterLst.Add(_startDate);
+            this.HotelFilterVM.FilterLst.Add(_longRoom);
         }
         #endregion
 

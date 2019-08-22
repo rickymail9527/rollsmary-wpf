@@ -120,11 +120,15 @@
     <Compile Include="CRM\Controls\Filter.xaml.cs">
       <DependentUpon>Filter.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CRM\Controls\MultiComboBox.xaml.cs">
+      <DependentUpon>MultiComboBox.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CRM\Controls\PageNavigator.xaml.cs">
       <DependentUpon>PageNavigator.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\ComparisonExtension.cs" />
+    <Compile Include="CRM\Converter\EndsWithExtension.cs" />
     <Compile Include="CRM\Converter\InListExtension.cs" />
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\DigitalValidatorExtension.cs" />
@@ -134,6 +138,7 @@
     <Compile Include="CRM\Converter\MultiBooleanToVisibilityExtension.cs" />
     <Compile Include="CRM\Converter\NotInListExtension.cs" />
     <Compile Include="CRM\Converter\OptionSuggestionProviderExtension.cs" />
+    <Compile Include="CRM\Converter\StartsWithExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
     <Compile Include="CRM\Converter\ValueSelectorExtension.cs" />
     <Compile Include="CRM\Converter\ValueToVisibilityExtension.cs" />
@@ -167,7 +172,13 @@
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
     <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRelatedCategoryOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRoleStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentLevelOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentRecStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
@@ -221,6 +232,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\RecStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -232,6 +244,8 @@
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
     <Compile Include="Global\OptionLst\TeleBetGameHistBetResultOptLst.cs" />
     <Compile Include="Global\OptionLst\TeleBetGameHistTranTypeCdOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetPropsChipTranResponseStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetPropsChipTranSysStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetTranSysStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
@@ -1151,15 +1165,15 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>DbLang.resx</DependentUpon>
     </Compile>
-    <Compile Include="Resources\Lang.zh-SG.Designer.cs">
-      <DependentUpon>Lang.zh-SG.resx</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-    </Compile>
     <Compile Include="Resources\Lang.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Lang.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Lang.zh-SG.Designer.cs">
+      <DependentUpon>Lang.zh-SG.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Resources\MsgLang.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -1728,6 +1742,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="CRM\Controls\MultiComboBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="CRM\Controls\PageNavigator.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1778,6 +1796,28 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\lock_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\group-10.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Wynn.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_WynnJoli.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_OCHO.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_OCHO.png" />
+    <Resource Include="Resources\Images\IOU_Return_WynnJoli.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_Wynn.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_Mac.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

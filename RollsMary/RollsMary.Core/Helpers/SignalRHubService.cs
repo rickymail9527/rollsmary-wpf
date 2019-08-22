@@ -140,10 +140,12 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCount", OnUpdateCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetCount", OnUpdateTelebetCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranFundInRequestCount", OnUpdateTelebetTranFundInRequestCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetPropsChipTranRequestCount", OnUpdateTelebetPropsChipTranRequestCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranListCount", OnUpdateTelebetTranListCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdatePitRequestCount", OnUpdatePitRequestCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateRemittanceTranExchangeCount", OnUpdateRemittanceTranExchangeCount);
+                __proxy.On<string, int, DateTime, string>("pushUpdateRemittanceShiftCount", OnUpdateRemittanceShiftCount);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
                 __proxy.On<string, string>("pushIVRActionVerifyRequestData", OnPushIVRActionVerifyRequestData);
                 __proxy.On<string, string>("pushDeviceData", OnPushDeviceData);
@@ -332,6 +334,19 @@ namespace RollsMary.Core {
             });
         }
 
+        private static void OnUpdateTelebetPropsChipTranRequestCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateTelebetTranFundInRequestCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateTelebetTranFundInRequestCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+        
         private static void OnUpdateTelebetTranListCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
             Messenger.Default.Send(new UpdateTelebetTranListCountMessage {
                 Type = pType,
@@ -391,6 +406,19 @@ namespace RollsMary.Core {
             });
         }
 
+        private static void OnUpdateRemittanceShiftCount(string pType, int pCount, DateTime pShiftDate, string pUpdByName) {
+            Messenger.Default.Send(new UpdateRemittanceShiftCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateRemittanceShiftCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+        
         private static void OnPushDeviceData(string pValue, string pType) {
             if (pType == "CISCO") {
                 string[] _valueArr = pValue.Split('|');

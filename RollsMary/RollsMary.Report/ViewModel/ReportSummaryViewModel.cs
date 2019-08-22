@@ -89,6 +89,7 @@ namespace RollsMary.Report.ViewModel {
 
         private bool __isShowRbtUC_DATE_S;
         private bool __isShowRbtUC_DATE;
+        private bool __isShowUC_DATE_S;
         private bool __isCheckDATE_P;
         private bool __isCheckDATE_S;
         private bool __isCheckDATE;
@@ -599,6 +600,13 @@ namespace RollsMary.Report.ViewModel {
             get { return __isShowRbtUC_DATE; }
             set {
                 Set(() => IsShowRbtUC_DATE, ref __isShowRbtUC_DATE, value);
+            }
+        }
+
+        public bool IsShowUC_DATE_S {
+            get { return __isShowUC_DATE_S; }
+            set {
+                Set(() => IsShowUC_DATE_S, ref __isShowUC_DATE_S, value);
             }
         }
 
@@ -1281,7 +1289,7 @@ namespace RollsMary.Report.ViewModel {
                                         break;
                                     case ParamType.UC_AGENT:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName) };
-                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "AGENTSTATUSRPT") {
+                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "RMDWINLOSSRPTV5" || pFunctionCd == "AGENTSTATUSRPT") {
                                             UcAgentCdVM.IncludeTerminate = "Y";
                                         }
                                         IsShowUC_AGENT = true;
@@ -1385,6 +1393,12 @@ namespace RollsMary.Report.ViewModel {
                                         IsShowRbtUC_DATE = true;
 
                                         break;
+                                    case ParamType.UC_DATE_SD:
+                                        if (UcRbtDateShiftVM == null) UcRbtDateShiftVM = new UcDateShiftViewModel() { wIsEnabled = true };
+                                        IsShowUC_DATE_S = _tmpType.Equals(ParamType.UC_DATE_SD);
+
+                                        break;
+
                                     case ParamType.UC_DATE_YM:
                                         if (UcDateTimePeriodVM == null)
                                             UcDateTimePeriodVM = new UcDateTimePeriodViewModel() {
@@ -1564,15 +1578,32 @@ namespace RollsMary.Report.ViewModel {
                     foreach (var _item in __paramList) {
                         if (_item.wParamName == "pShowSettle={0}") {
                             InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
-                            pShowSettleValue = _listBox.wSelectOption.Key;
+                            if (_listBox != null) {
+                                pShowSettleValue = _listBox.wSelectOption.Key;
+                            }
+                        
                         }
                         if (_item.wParamName == "pPenaltyType={0}") {
-                            InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
-                            pPenaltyType = _listBox.wSelectOption.Key;
+                            if (SysInfo.IsTelB) {
+                                pPenaltyType = "IOU";//2019-08-15 11:50:34 UE系統去掉pPenaltyType, pPenaltyType改爲IOU,否則報表出來會顯示營運的類型
+                            } else {
+                                InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
+                                if (_listBox != null) {
+                                    pPenaltyType = _listBox.wSelectOption.Key;
+                                }
+                            }
+                           
+                     
                         }
                     }
                     if (pShowSettleValue == "P") {
-                        __crtFunCd = pPenaltyType == "IOU" ? "rIOUPenaltyPreview" : "rSpecialIOUPenaltyPreview";
+                        //2019-08-15 11:50:34 UE系統去掉pPenaltyType, pPenaltyType會爲NULL, 導致出不是rIOUPenaltyPreview
+                        if (SysInfo.IsTelB) {
+                            __crtFunCd = "rIOUPenaltyPreview";
+                        } else {
+                            __crtFunCd = pPenaltyType == "IOU" ? "rIOUPenaltyPreview" : "rSpecialIOUPenaltyPreview";
+                        }
+        
                     } else {
                         __crtFunCd = "RIOUPENALTYSTARPT";
                     }
@@ -1829,6 +1860,16 @@ namespace RollsMary.Report.ViewModel {
                             }
                             _value = string.Format(_item.wParamName, _shiftDateRbt, _shiftRbt, _fDateRbt, _tDateRbt, _yearMthRbt);
                             break;
+                        case ParamType.UC_DATE_SD:
+                            string _shiftDate = String.Empty;
+                            string _shift = String.Empty;
+                            if (UcRbtDateShiftVM != null) {
+                                _shiftDate = Utils.DateTimeToString(UcRbtDateShiftVM.wDate ?? DateTime.UtcNow.Date);
+                                _shift = UcRbtDateShiftVM.wShift;
+                            }
+                            _value = string.Format(_item.wParamName, _shiftDate, _shift);
+                            break;
+
                         case ParamType.UC_DATE_YM:
                             if (IsCheckDATE_P && UcDateTimePeriodVM != null) {
                                 _fDateRbt = Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime);
@@ -1908,6 +1949,15 @@ namespace RollsMary.Report.ViewModel {
                         default:
                             break;
                     }
+                    //2019-08-15 12:11:55 UE系統去掉pPenaltyType, pPenaltyType改爲IOU,否則報表出來會顯示營運的類型
+                    if (SysInfo.IsTelB && string.IsNullOrEmpty(_value)) {
+                        if (_item.wParamName == "pPenaltyType={0}") {
+                            _value = string.Format(_item.wParamName, "IOU");
+                        } else if (_item.wParamName == "pMType={0}") {
+                            _value = string.Format(_item.wParamName, "IOU");
+                        }
+                    }
+
                     if (!string.IsNullOrWhiteSpace(_value)) {
                         _strExtend += @"&" + _value;
                         //2019-08-02 19:45 Fix 頁面有些控件沒顯示出來, 取參數時有Bug

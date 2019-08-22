@@ -1066,7 +1066,7 @@ namespace RollsMary.Queue.Infos {
                         string _SCMv3WebSite = "https://scm888.com";
                         string _SCDNv3WebSite = "https://scdn888.com";
                         string _SCPPv3WebSite = "https://scpp888.com";
-                        
+
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _upLvCustWrittenLang = "";
                         bool _isUpLvCust = false;
@@ -3614,7 +3614,7 @@ namespace RollsMary.Queue.Infos {
             #endregion Special for AA1
 
             if (!pPreviewMode) {
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
                         _telStr += ",";
                     _telStr += _telRecord.wTelNo;
@@ -6181,7 +6181,7 @@ namespace RollsMary.Queue.Infos {
             }
             #endregion
             if (!pPreviewMode) {
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
                         _telStr += ",";
                     _telStr += _telRecord.wTelNo;

@@ -1,6 +1,7 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -16,12 +17,13 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
             string pAgentData_AgentCode = "", pLocation = "", pLocationName = "";
-            int pNumOfMonth = 2;
+            //int pNumOfMonth = 2;
             if (__valCollect["pCompanies"] is string) int.TryParse(__valCollect["pCompanies"].ToString(), out pCompNo);
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
             if (__valCollect["pAgentCode"] is string) pAgentData_AgentCode = __valCollect["pAgentCode"].ToString();
-            if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            if (__valCollect["pFromYearMth"] is string) pFromYearMth = __valCollect["pFromYearMth"].ToString();
+            if (__valCollect["pToYearMth"] is string) pToYearMth = __valCollect["pToYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pIncludeOthLineGrp"] is string) pIncludeOthLineGrp = __valCollect["pIncludeOthLineGrp"].ToString();
             if (__valCollect["pLocation"] is string) pLocation = __valCollect["pLocation"].ToString();
@@ -30,7 +32,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pIsSummary"] is string) pIsSummary = __valCollect["pIsSummary"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
-            if (__valCollect["pNumOfMonth"] is string && !string.IsNullOrEmpty(__valCollect["pNumOfMonth"])) int.TryParse(__valCollect["pNumOfMonth"].ToString(), out pNumOfMonth);
+            //if (__valCollect["pNumOfMonth"] is string && !string.IsNullOrEmpty(__valCollect["pNumOfMonth"])) int.TryParse(__valCollect["pNumOfMonth"].ToString(), out pNumOfMonth);
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptReCalAgentTypeTemp.xlsx"; // Server.MapPath("~/ExcelTemplate/RptReCalAgentTypeTemp.xlsx");
@@ -38,6 +40,8 @@ namespace RollsMary.Data.Infos.Report {
             ReportInfo _info = new ReportInfo();
 
             try {
+                Amount10kConvertor _convertor = new Amount10kConvertor();
+
                 string _langType = "rCalAgentTypeReport";
 
                 //AddLookUpLangDict
@@ -73,13 +77,13 @@ namespace RollsMary.Data.Infos.Report {
                 AddLangDict("txtAgentTimes", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgentTimes", Lang.txtAgentTimes));             // A進場(次數)
                 AddLangDict("txtPlayerTimes", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPlayerTimes", Lang.txtPlayerTimes));             // P進場(次數)
 
-                List<GetRptCalAgentTypeResult> _lstMain = _info.GetRptCalAgentType(pAgentCodeIn, pYearMth.Substring(0, 4), pYearMth.Substring(4, 2), pNumOfMonth, pIncludeInactiveAccount);
+                List<GetRptCalAgentTypeResult> _lstMain = _info.GetRptCalAgentType(pAgentCodeIn, pFromYearMth.Substring(0, 4), pFromYearMth.Substring(4, 2), pToYearMth.Substring(0, 4), pToYearMth.Substring(4, 2), pIncludeInactiveAccount);
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                _ws.Cells["A2"].Value += pYearMth.ToString();
-                _ws.Cells["A3"].Value += pNumOfMonth.ToString();
+                _ws.Cells["A2"].Value += pFromYearMth.ToString();
+                _ws.Cells["A3"].Value += pToYearMth.ToString();
                 _ws.Cells["A4"].Value += __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
 
                 Func<string, string> convertAgentTypeDisplay = (s) => {
@@ -107,8 +111,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["B" + _rowNum].Value = _rec.wCName;
                         _ws.Cells["C" + _rowNum].Value = _rec.wMDBossCName;
                         _ws.Cells["D" + _rowNum].Value = _rec.wCreateDate == null ? null : ((DateTime)_rec.wCreateDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY + " " + ConstantString.STR_DATE_HOURMIN);
-                        _ws.Cells["E" + _rowNum].Value = _rec.wCapitalAmt;
-                        _ws.Cells["F" + _rowNum].Value = _rec.wCreditAmt;
+                        _ws.Cells["E" + _rowNum].Value = _convertor.Convert(_rec.wCapitalAmt, null, null, null);
+                        _ws.Cells["F" + _rowNum].Value = _convertor.Convert(_rec.wCreditAmt, null, null, null);
                         _ws.Cells["G" + _rowNum].Value = _rec.wStopM;
                         _ws.Cells["H" + _rowNum].Value = _rec.wAccountTypeName;
                         _ws.Cells["I" + _rowNum].Value = _rec.wAgentCount > 0 ? "Y" : "N";
@@ -138,9 +142,9 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["Y" + _rowNum].Style.NumberFormat = "0.####%";
                         _ws.Cells["Z" + _rowNum].Value = _rec.wPlace_DownAgentCount;
                         _ws.Cells["AA" + _rowNum].Value = _rec.wPlace_DownGamblersCount;
-                        _ws.Cells["AB" + _rowNum].Value = _rec.wRolling_A;
-                        _ws.Cells["AC" + _rowNum].Value = _rec.wRolling_B;
-                        _ws.Cells["AD" + _rowNum].Value = _rec.wTeleBet;
+                        _ws.Cells["AB" + _rowNum].Value = _convertor.Convert(_rec.wRolling_A, null, null, null);
+                        _ws.Cells["AC" + _rowNum].Value = _convertor.Convert(_rec.wRolling_B, null, null, null);
+                        _ws.Cells["AD" + _rowNum].Value = _convertor.Convert(_rec.wTeleBet, null, null, null);
 
                         _rowNum++;
                     }

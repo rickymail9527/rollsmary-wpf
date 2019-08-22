@@ -458,6 +458,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private System.Nullable<System.DateTime> pFromDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIncludeDownAgentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pIncludeLineGrpTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -616,6 +619,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((this.pFromDateField.Equals(value) != true)) {
                     this.pFromDateField = value;
                     this.RaisePropertyChanged("pFromDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIncludeDownAgent {
+            get {
+                return this.pIncludeDownAgentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIncludeDownAgentField, value) != true)) {
+                    this.pIncludeDownAgentField = value;
+                    this.RaisePropertyChanged("pIncludeDownAgent");
                 }
             }
         }

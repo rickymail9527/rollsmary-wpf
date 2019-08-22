@@ -1414,6 +1414,21 @@ namespace RollsMary.Data.Infos.Marketing {
             return _rtnList;
         }
 
+        public List<GetDocumentByCategoryType_MarketingResult> GetDocumentByCategoryType_Marketing(GetDocumentByCategoryType_MarketingRt pRt, ref string pMsg) {
+            List<GetDocumentByCategoryType_MarketingResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _rtnList = _dc.GetDocumentByCategoryType_Marketing(pRt.pRefRID, pRt.pCategory, pRt.pType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<SetDocumentResult> SetDocument(SetDocument_MarketingRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDocumentResult> _rtnLst = null;
             var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?

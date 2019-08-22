@@ -2025,7 +2025,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                      "pAgentCName={10}&pShowSubLevel={11}&pShowOverDueOnly={12}&pAgentSubLevelCName={13}&pShowLevel={14}&pShowLineGrp={15}&pIncludeOthLineGrp={16}&" +
                                      "pOverDueDays={17}&pType={18}&pLocation={19}&pLocationName={20}&pLocationGrp={21}&pLangCode={22}&pKioskType={23}",
                         "RMARKERRPT", _rp.agent_codein, _rp.marker_type, _rp.return_type,
-                        _rp.company_no, "", _rp.date, "", "",
+                        _rp.company_no, "", (_rp.date ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATE), "", "",
                         "",
                         "",
                         _rp.include_under, _rp.show_overdue_only,

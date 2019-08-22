@@ -172,6 +172,16 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private RelayCommand<string> __Base_PopPageCommand;
+        public RelayCommand<string> Base_PopPageCommand {
+            get {
+                if (__Base_PopPageCommand == null) {
+                    __Base_PopPageCommand = new RelayCommand<string>((param) => CreatePopup_AgentSummary(param));
+                }
+                return __Base_PopPageCommand;
+            }
+        }
+
         private void AddNewPokerPlayer() {
 
 
