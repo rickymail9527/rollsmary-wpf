@@ -22727,7 +22727,7 @@ namespace RollsMary.Marketing.MarketingService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wRollingYearAmtField;
+        private decimal wRollingMonthAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqField;
@@ -23099,14 +23099,14 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wRollingYearAmt {
+        public decimal wRollingMonthAmt {
             get {
-                return this.wRollingYearAmtField;
+                return this.wRollingMonthAmtField;
             }
             set {
-                if ((this.wRollingYearAmtField.Equals(value) != true)) {
-                    this.wRollingYearAmtField = value;
-                    this.RaisePropertyChanged("wRollingYearAmt");
+                if ((this.wRollingMonthAmtField.Equals(value) != true)) {
+                    this.wRollingMonthAmtField = value;
+                    this.RaisePropertyChanged("wRollingMonthAmt");
                 }
             }
         }

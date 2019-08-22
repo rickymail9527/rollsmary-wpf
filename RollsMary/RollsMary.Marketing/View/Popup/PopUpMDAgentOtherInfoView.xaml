@@ -247,7 +247,7 @@
                         <Border Style="{StaticResource BorderStyle_RightBottom}">
 
 
-                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDOtherInfoRst.wRollingYearAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Mode=TwoWay}" />
+                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDOtherInfoRst.wRollingMonthAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Mode=TwoWay}" />
 
                         </Border>
                     </Border>

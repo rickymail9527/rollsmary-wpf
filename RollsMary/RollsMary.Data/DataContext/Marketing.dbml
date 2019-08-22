@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.MarketingContext" ContextNamespace="RollsMary.Data.DataContext.MarketingContext" Class="MarketingDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString4" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString5" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetAgent_MDMonthlyReport" Method="GetAgent_MDMonthlyReport">
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
     <Parameter Name="pXMLOperate" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -2411,7 +2411,7 @@
       <Column Name="wOperateTopAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wOperateAvgAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wRollingYearAmt" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollingMonthAmt" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
       <Column Name="wDetailRemark" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
       <Column Name="wDetailValue" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />

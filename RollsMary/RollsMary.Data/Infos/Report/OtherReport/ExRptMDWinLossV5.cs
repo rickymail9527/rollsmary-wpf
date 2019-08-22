@@ -5662,7 +5662,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     CurrRow++;
                     _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtRollTran;
                     _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtMonthRollingS;
-                    _ws.Cells["R" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingYearAmt) + Lang.txt10K;
+                    _ws.Cells["R" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingMonthAmt) + Lang.txt10K;
                     _ws.Cells["AB" + (CurrRow + 1)].Value = Lang.txtCommissionSetting;
                     _ws.Cells["AM" + (CurrRow + 1)].Value = _rc.wDetailValue;
 
@@ -11198,7 +11198,7 @@ false, "", true, 6, 10);
                     //_ws.Cells["E" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wOtherComp) ? (SysInfo.mLookup.Where(q => q.wType == "MDCOMP" && q.wCode == _rc.wOtherComp).Select(s => s.wTitle).FirstOrDefault()) : "-");
                     _ws.Cells["L" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wOtherCompName) ? _rc.wOtherCompName : "-");
                     _ws.Cells["X" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wAgentCode) ? _rc.wAgentCode : "-");
-                    _ws.Cells["AH" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingYearAmt);
+                    _ws.Cells["AH" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingMonthAmt);
                     _ws.Cells["AV" + (CurrRow + 1)].Value = _rc.wCurrCode;
 
                     FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, Color.White, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 350, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
@@ -12812,7 +12812,7 @@ false, "", true, 6, 10);
                     //_ws.Cells["E" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wOtherComp) ? (SysInfo.mLookup.Where(q => q.wType == "MDCOMP" && q.wCode == _rc.wOtherComp).Select(s => s.wTitle).FirstOrDefault()) : "-");
                     _ws.Cells["E" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wOtherCompName) ? _rc.wOtherCompName : "-");
                     _ws.Cells["H" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wAgentCode) ? _rc.wAgentCode : "-");
-                    _ws.Cells["K" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingYearAmt);
+                    _ws.Cells["K" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingMonthAmt);
                     _ws.Cells["O" + (CurrRow + 1)].Value = _rc.wCurrCode;
 
                     FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, Color.White, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 350, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);

@@ -1591,7 +1591,7 @@ namespace RollsMary.Marketing.ViewModel {
                 case "wOtherCasino":
                 case "wAgentCode":
                 case "wCurrCode":
-                case "wRollingYearAmt":
+                case "wRollingMonthAmt":
                 case "wDetailValue":
                 case "wDetailRemark":
                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
@@ -2120,7 +2120,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wOperateAvgAmt = 0,
                         wSeq = MaxSeq + 1,
                         wAgentCode = "",
-                        wRollingYearAmt = 0,
+                        wRollingMonthAmt = 0,
                         wRefRID = curRefID,
                         wCreditAmt = 0,
                         wCapitalAmt = 0,
@@ -2155,7 +2155,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wOtherComp = "SUNCITY",
                         wCurrCode = "HKD",
                         RecordState = "I",
-                        wRollingYearAmt = 0,
+                        wRollingMonthAmt = 0,
                         wSeq = MaxSeq + 1,
                         RowID = 0,
                         wOutstandingAmt = 0,
@@ -2222,7 +2222,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wCapitalAmt = 0,
                         wFollowBy = 0,
                         wOutstandingAmt = 0,
-                        wRollingYearAmt = 0
+                        wRollingMonthAmt = 0
                     };
 
                     GetEAgentMDOtherInfoLst_OtherCasino.Add(SelectedOtherCasino);
@@ -2260,7 +2260,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wCreditDate = DateTime.Now,
                         wAgentCode = "",
                         wFollowBy = 0,
-                        wRollingYearAmt = 0,
+                        wRollingMonthAmt = 0,
 
                     };
 
@@ -2931,7 +2931,7 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wOperateTopAmt = _data.wOperateTopAmt;
                             _oldData.wOperateAvgAmt = _data.wOperateAvgAmt;
                             _oldData.wCurrCode = _data.wCurrCode;
-                            _oldData.wRollingYearAmt = _data.wRollingYearAmt;
+                            _oldData.wRollingMonthAmt = _data.wRollingMonthAmt;
                             _oldData.wDetailRemark = _data.wDetailRemark;
                             _oldData.wDetailValue = _data.wDetailValue;
                             _oldData.wCreditAmt = _data.wCreditAmt;

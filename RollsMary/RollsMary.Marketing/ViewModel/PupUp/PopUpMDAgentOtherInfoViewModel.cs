@@ -198,7 +198,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         GetEAgentMDOtherInfoRst.wOperateTopAmt = _model.wOperateTopAmt;
                         GetEAgentMDOtherInfoRst.wOperateAvgAmt = _model.wOperateAvgAmt;
                         GetEAgentMDOtherInfoRst.wCurrCode = _model.wCurrCode;
-                        GetEAgentMDOtherInfoRst.wRollingYearAmt = _model.wRollingYearAmt;
+                        GetEAgentMDOtherInfoRst.wRollingMonthAmt = _model.wRollingMonthAmt;
                         GetEAgentMDOtherInfoRst.wDetailRemark = _model.wDetailRemark;
                         GetEAgentMDOtherInfoRst.wDetailValue = _model.wDetailValue;
                         GetEAgentMDOtherInfoRst.wCreditAmt = _model.wCreditAmt;

@@ -1186,7 +1186,7 @@
                                                                 Foreground="Gray"
                                                                 IsReadOnly="True"
                                                                 Style="{StaticResource TextBoxStyle}"
-                                                                Text="{Binding wRollingYearAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                Text="{Binding wRollingMonthAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>

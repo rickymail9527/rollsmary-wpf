@@ -371,7 +371,7 @@ namespace RollsMary.Data.Infos.Report {
                     FormatDtl(_ws, _startRow, 4, 4, "E");
                     _ws.Cells["F" + _startRow].Value = item.wAgentCode;
                     FormatDtl(_ws, _startRow, 5, 5, "F");
-                    _ws.Cells["G" + _startRow].Value = Format10k(item.wRollingYearAmt);
+                    _ws.Cells["G" + _startRow].Value = Format10k(item.wRollingMonthAmt);
                     FormatDtl(_ws, _startRow, 6, 7, "G");
                     _ws.Cells["I" + _startRow].Value = item.wCurrCName;
                     FormatDtl(_ws, _startRow, 8, 8, "I");
@@ -766,4 +766,3 @@ namespace RollsMary.Data.Infos.Report {
 
 
 }
-
