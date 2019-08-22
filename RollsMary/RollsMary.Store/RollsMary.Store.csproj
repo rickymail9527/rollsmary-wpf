@@ -345,6 +345,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetAgentWalletTranByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetPropsChipTranListByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -373,6 +376,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetPropsChipTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetTelebetPropsChipTranByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetTelebetTranDtlRp.datasource">

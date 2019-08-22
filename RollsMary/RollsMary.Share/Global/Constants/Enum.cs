@@ -539,7 +539,8 @@ namespace RollsMary.Share.Global.Constants {
         Reject,
         RejectReserveRolling,
         Reserve,
-        GroupMarker
+        GroupMarker,
+        ATELEBETPROPSCHIP
     }
 
     /// <summary>

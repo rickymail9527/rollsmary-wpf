@@ -630,6 +630,37 @@
       <Column Name="AgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SCM_CheckAgentSiteLogin" Method="SCM_CheckAgentSiteLogin">
+    <Parameter Name="pLoginID" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_CheckAgentSiteLoginResult">
+      <Column Name="outUserTypeCd" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SCM_ActionPropsChip" Method="SCM_ActionPropsChip">
+    <Parameter Name="pZoneCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pECityPlayType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCashChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pNNChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRefId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_ActionPropsChipResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SCM_IntCheckTelebetCustomer" Method="SCM_IntCheckTelebetCustomer">
+    <Parameter Name="pLoginID" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SCM_IntCheckTelebetCustomerResult">
+      <Column Name="telbCustomerId" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="telbCustomerNumId" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="telbPw" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiSet.SCM_TelbAgentResetWebPasswordSMS" Method="SCM_TelbAgentResetWebPasswordSMS">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />

@@ -265,7 +265,16 @@ namespace RollsMary.TeleBet.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wLst.Count() > 0) {
                         TelebetWalletTranList = new ObservableCollection<GetTelebetWalletTranListResult>(_rp.wLst);
-                        TelebetWalletTranList.Where(r => (r.ActionType == "CASH_IN" && !string.IsNullOrEmpty(r.UUIDChipB)) || (r.ActionType == "CASH_OUT" && !string.IsNullOrEmpty(r.UUID))).ToList().ForEach(r => r.IsShowDetail = true);
+
+                        //check show edit button [CR]-withdrawal  [CS]-deposit
+                        TelebetWalletTranList.Where(r => (r.TranType == "CS"))
+                                                    .ToList()
+                                                    .ForEach(r => r.IsShowEdit = true); 
+                        //Check show detail button
+                        TelebetWalletTranList.Where(r => (r.ActionType == "CASH_IN" && !string.IsNullOrEmpty(r.UUIDChipB)) || (r.ActionType == "CASH_OUT" && !string.IsNullOrEmpty(r.UUID)))
+                                                    .ToList()
+                                                    .ForEach(r => r.IsShowDetail = true);
+
                         UcPagerVM.RecordCount = _rp.wLst.Select(s => s.RecordCount).FirstOrDefault() ?? 0;
                     } else {
                         UcPagerVM.RecordCount = 0;
