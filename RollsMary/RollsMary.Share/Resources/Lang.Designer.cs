@@ -93914,11 +93914,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 內線.
+        ///   Looks up a localized string similar to 來電內線.
         /// </summary>
         public static string wTelExt_In {
             get {
                 return ResourceManager.GetString("wTelExt_In", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 撥號內線.
+        /// </summary>
+        public static string wTelExt_Out {
+            get {
+                return ResourceManager.GetString("wTelExt_Out", resourceCulture);
             }
         }
         

@@ -20360,7 +20360,7 @@
     <value>電話</value>
   </data>
   <data name="wTelExt_In" xml:space="preserve">
-    <value>內線</value>
+    <value>來電內線</value>
   </data>
   <data name="wTelHome" xml:space="preserve">
     <value>電話(家)</value>
@@ -32194,5 +32194,8 @@
   </data>
   <data name="msgAskConfirmUseSource" xml:space="preserve">
     <value>確定使用資金來源?</value>
+  </data>
+  <data name="wTelExt_Out" xml:space="preserve">
+    <value>撥號內線</value>
   </data>
 </root>
