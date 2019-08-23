@@ -115,6 +115,9 @@
                                             ValidatesOnExceptions="True" />
                                         </CheckBox.IsChecked>
                                     </CheckBox>
+                                    <Button Margin="20,0,0,0" Command="{Binding UpdateAccountTypeCommand}" 
+                                            Visibility="{Binding IsVisUpdateAccountTypeBtn, Converter={StaticResource BoolToVisibilityConverter}}" 
+                                            Content="{x:Static lang:Lang.txtUpdateAccountType}"></Button>
                                 </StackPanel>
                                 <!--<StackPanel Margin="0,0,0,5" Orientation="Vertical">-->
                                 <Grid Margin="0,0,0,5">

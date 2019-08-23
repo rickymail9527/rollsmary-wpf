@@ -29,8 +29,12 @@ namespace RollsMary.TeleBet.ViewModel {
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TelebetWalletTranDtlViewModel>(TypeKey);
         }
+
         #region private properties
+
         private ITelebetRepository _repository;
+        private bool isOITLineRatio = false;
+
         #endregion private properties
 
         #region Constructor
@@ -466,6 +470,13 @@ namespace RollsMary.TeleBet.ViewModel {
                     break;
                 case "CurrCode":
                 case "TranType":
+                    //check is OTI line and refresh ratio option                    
+
+                    if (isOITLineRatio == true) {
+                        TelebetWalletTranByRowID.SetOrgValue_ForAgentAC("O","OIT");
+                    } else {
+                        TelebetWalletTranByRowID.SetOrgValue();
+                    }
                     TelebetWalletTranByRowID.Ratio = -1;
                     TelebetWalletTranByRowID.RaiseRatioLstChanged();
                     break;
@@ -683,13 +694,21 @@ namespace RollsMary.TeleBet.ViewModel {
                                 bCompNo = LoginInfo.wCompNo,
                                 bCageCodeIn = LoginInfo.wCageCodeIn,
                                 bActionType = ParamIn.bActionType,
-                                pTelebetTranDtlRowID = IsFlow && FlowCd != "SCMv3_EasyBet" ? (TelebetWalletTranByRowID.TelebetTranDtlRID?? 0):0 //判斷是否已經被聯盟E城好E投出碼確認綁定了，如果綁定了左手邊的新增button不可用
+                                pTelebetTranDtlRowID = IsFlow && FlowCd != "SCMv3_EasyBet" ? (TelebetWalletTranByRowID.TelebetTranDtlRID ?? 0) : 0 //判斷是否已經被聯盟E城好E投出碼確認綁定了，如果綁定了左手邊的新增button不可用
                             }
-
                         });
+
+                        ////check is OTI line and refresh ratio option
+                        TelebetWalletTranByRowID.SetOrgValue_ForAgentAC(__ucAgentCdVM.AgentData.wLineGrp, __ucAgentCdVM.AgentData.wShareGrp);
+
+                        TelebetWalletTranByRowID.Ratio = -1;
+                        TelebetWalletTranByRowID.RaiseRatioLstChanged();
+                        if (__ucAgentCdVM.AgentData.wLineGrp == "O" && __ucAgentCdVM.AgentData.wShareGrp == "OIT") {
+                            isOITLineRatio = true;
+                        } else {
+                            isOITLineRatio = false;
+                        }
                     }
-
-
                     break;
             }
         }

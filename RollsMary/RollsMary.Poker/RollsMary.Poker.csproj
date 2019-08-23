@@ -145,6 +145,10 @@
     </Compile>
     <Compile Include="Service\IPokerRepository.cs" />
     <Compile Include="Service\PokerRepository.cs" />
+    <Compile Include="ViewModel\PokerAgentLstViewModel.cs" />
+    <Compile Include="ViewModel\PokerAgentDtlViewModel.cs" />
+    <Compile Include="ViewModel\PokerNewsLstViewModel.cs" />
+    <Compile Include="ViewModel\PokerNewsDtlViewModel.cs" />
     <Compile Include="ViewModel\PokerDtlV2ViewModel.cs" />
     <Compile Include="ViewModel\PokerLevelViewModel.cs" />
     <Compile Include="ViewModel\PokerLstV2ViewModel.cs" />
@@ -154,6 +158,7 @@
     <Compile Include="ViewModel\PokerDtlViewModel.cs" />
     <Compile Include="ViewModel\PokerCommRateSetViewModel.cs" />
     <Compile Include="ViewModel\PokerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerNewsContentDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerSendSMSViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PokerAmtTypeViewModel.cs" />
@@ -171,6 +176,18 @@
     <Compile Include="ViewModel\PokerSettleItemSetDtlViewModel.cs" />
     <Compile Include="ViewModel\PokerSettleItemSetLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\PokerAgentDtlView.xaml.cs">
+      <DependentUpon>PokerAgentDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerAgentLstView.xaml.cs">
+      <DependentUpon>PokerAgentLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerNewsLstView.xaml.cs">
+      <DependentUpon>PokerNewsLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerNewsDtlView.xaml.cs">
+      <DependentUpon>PokerNewsDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\PokerDtlV2View.xaml.cs">
       <DependentUpon>PokerDtlV2View.xaml</DependentUpon>
     </Compile>
@@ -200,6 +217,9 @@
     </Compile>
     <Compile Include="View\PokerLstView.xaml.cs">
       <DependentUpon>PokerLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerNewsContentDtlView.xaml.cs">
+      <DependentUpon>PopupPokerNewsContentDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupPokerSendSMSView.xaml.cs">
       <DependentUpon>PopupPokerSendSMSView.xaml</DependentUpon>
@@ -327,6 +347,9 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollSMSPreviewRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -352,6 +375,21 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerLevelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsContentByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsContentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsGroupRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerReserveLstRp.datasource">
@@ -399,6 +437,9 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerAgentRollRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -427,6 +468,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerAgentRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerNewsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerSettlementRp.datasource">
@@ -469,6 +513,22 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\PokerAgentDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerAgentLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerNewsLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerNewsDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\PokerDtlV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -508,6 +568,10 @@
     <Page Include="View\PokerLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupPokerNewsContentDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupPokerSendSMSView.xaml">
       <Generator>MSBuild:Compile</Generator>

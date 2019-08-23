@@ -3292,11 +3292,34 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentTypeLabelEliteRp> GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt) {
+            GetAgentTypeLabelEliteRp _rtn = new GetAgentTypeLabelEliteRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentTypeLabelEliteAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
         public async Task<SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(SendTelbAgentResetWebPasswordSMSRt pRt) {
             SendTelbAgentResetWebPasswordSMSRp _rtn = new SendTelbAgentResetWebPasswordSMSRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SendTelbAgentResetWebPasswordSMSAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt) {
+            DailyAgentAccountTypeUpDownV3Rp _rtn = new DailyAgentAccountTypeUpDownV3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.DailyAgentAccountTypeUpDownV3(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

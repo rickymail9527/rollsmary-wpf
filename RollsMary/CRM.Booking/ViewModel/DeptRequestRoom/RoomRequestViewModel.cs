@@ -886,6 +886,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode() {
             try {
                 var _rt = new SetDeptRequsetRoomTestModeRt {
+                    pRequestDept = this.__deptCd,
                     pUpdBy = this.UpdateUserRid.GetValueOrDefault(0),
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp,

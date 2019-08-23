@@ -510,8 +510,10 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\DailyAgentAccountTypeUpDownV3Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentTypeLabelEliteRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentUpLvlAccountTypeByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetPokerCustWinLossTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceLabelRp.cs" />
@@ -886,9 +888,17 @@
     <Compile Include="ResponseModels\Others\GetRemittanceTranExchangeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerCompanyLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerAgentRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsGroupRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsContentByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsContentRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerNewsRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerLevelRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerSettleItemSetRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetProcessPokerNewsRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerReserveLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByRowIDRp.cs" />
@@ -1606,6 +1616,7 @@
     <Compile Include="ResponseModels\Rolling\SetRollingBatchRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreChipIRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingV2Rp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetTelebetPropsChipTranByRowIdRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreCheckOutRp.cs" />
@@ -1703,6 +1714,7 @@
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Store\GetTelebetPropsChipTranListByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranInfo_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranLstRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranDtlRp.cs" />
@@ -1732,6 +1744,7 @@
     <Compile Include="ResponseModels\Store\SetChipTranMappingRp.cs" />
     <Compile Include="ResponseModels\Store\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetProcessTelebetAgentWalletTranRp.cs" />
+    <Compile Include="ResponseModels\Store\SetTelebetPropsChipTranByRowIdRp.cs" />
     <Compile Include="ResponseModels\Store\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetChipTranDtlTelebetRp.cs" />
@@ -1743,6 +1756,8 @@
     <Compile Include="ResponseModels\Telebet\CallPreFundInFastStartRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallPreFundInRejectRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallPreFundInRequestRp.cs" />
+    <Compile Include="ResponseModels\Telebet\CallPropsChipCompleteRp.cs" />
+    <Compile Include="ResponseModels\Telebet\CallRetryTelebetPropsChipApprovalCallOutCompleteRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetBPlayCommRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetCheckAllCustomerRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetChkDuplicateCustomerRp.cs" />
@@ -1773,6 +1788,9 @@
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranListRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetGameHistByAdmissionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTeleBetGameRollingHistByAdmissionIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetPropsChipTranListByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetPropsChipTranListRequestRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetPropsChipTranListRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetRequestAccountLstRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranCheckOutByAdmissionIDRp.cs" />
@@ -1800,6 +1818,7 @@
     <Compile Include="ResponseModels\Telebet\RejectReserveRollingRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallFundInCompleteRp.cs" />
     <Compile Include="ResponseModels\Telebet\RetryTeleBetApprovalFundInCompleteRp.cs" />
+    <Compile Include="ResponseModels\Telebet\RetryTelebetPropsChipApprovalCallOutCompleteRp.cs" />
     <Compile Include="ResponseModels\Telebet\SCMv3_ActionExtGrpConfirmRp.cs" />
     <Compile Include="ResponseModels\Telebet\SCMv3_ActionTelebetExchangeRp.cs" />
     <Compile Include="ResponseModels\Telebet\SCMv3_SetTelebetTranDtlRp.cs" />

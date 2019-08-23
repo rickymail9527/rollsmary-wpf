@@ -921,6 +921,24 @@
                                                 Style="{StaticResource TextStyle_CRMAgent_Label}"
                                                 Text="{Binding ToShowLevelDate}"  Visibility="{Binding VisLevelDate}"/>
                                             <!--2019-05-17 添加會籍日期 級別日期 END-->
+                                            <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowAgentLabel,Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <ItemsControl ItemsSource="{Binding GetAgentTypeLabelEliteList}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <StackPanel Orientation="Horizontal"></StackPanel>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,5,0">
+                                                                <TextBlock Foreground="Red" Text="{Binding wSeq}"/>
+                                                                <TextBlock Foreground="Red" Text="."/>
+                                                                <TextBlock Foreground="Red" Text="{Binding wTitle}"/>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
                                         </StackPanel>
                                         <!--<StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
                                             <Grid>

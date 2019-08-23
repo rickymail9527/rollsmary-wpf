@@ -4164,4 +4164,26 @@
       <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSAgentProfileConditionSetMarkerReturnDay" Method="GetSMSAgentProfileConditionSetMarkerReturnDay">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFromMarkerReturnDay" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pToMarkerReturnDay" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetSMSAgentProfileConditionSetMarkerReturnDayResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFromMarkerReturnDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wToMarkerReturnDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wProfileTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wShareAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShareAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wShareAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDownLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDownLvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDownLvlAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentFollowStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
