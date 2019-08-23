@@ -129,14 +129,6 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
             return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENT, $"|{string.Join("|", pTypeList == null ? CreditApplicationDocumentType.TYPE_LIST : pTypeList.Distinct().Select(type => type))}|", pPage, pPageSize);
         }
 
-        public GetDocumentByRowIDRp GetDocumentFileDataBy(long pRowID, long pAgentRowID)
-        {
-            var cageCodeIn = _agentRepository.GetCageCodeInBy(ConstantString.MOBILE_DOC_MAIN_COMPNO);
-            if (string.IsNullOrWhiteSpace(cageCodeIn))
-            {
-                throw new Exception($"There is not cageCodeIn for the compNo: {ConstantString.MOBILE_DOC_MAIN_COMPNO}.");
-            }
-            return _ownDocRepository.GetDocumentFileDataBy(pRowID, pAgentRowID);
-        }
+
     }
 }

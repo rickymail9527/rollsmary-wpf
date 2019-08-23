@@ -12,6 +12,5 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
         GetAgentCreditSummary RetrieveAgentCreditSummary(string pAgentCodeIn);
         Task<List<long>> ManageDocuments(long pAgentRowID, List<FileInfoRt> pFileInfoList, long pUpdBy);
         Tuple<int, List<GetDocumentByCategoryTypeRp>> RetrieveEAgentDocumentList(long pAgentRowID, string[] pTypeList, int pPage, int pPageSize);
-        GetDocumentByRowIDRp GetDocumentFileDataBy(long pRowID, long pAgentRowID);
     }
 }

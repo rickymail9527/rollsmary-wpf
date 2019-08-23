@@ -65,21 +65,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             };
             return Json(Execute(rp, logic));
         }
-        [HttpPost]
-        public IHttpActionResult DownloadAgentDocument(DownloadAgentDocumentRt pDownloadAgentDocumentRt)
-        {
-            var checkResult = CheckRequestValid();
-            if (checkResult != null)
-                return checkResult;
-            var result = _agentService.GetDocumentFileDataBy(pDownloadAgentDocumentRt.RowID, pDownloadAgentDocumentRt.AgentRowID);
-            if (result == null)
-                return ReplyFileNotExistMsg();
-            else
-            {
-                var dataStream = new MemoryStream(result.wFileData.ToArray());
-                return new FileDownloadResult(dataStream, Request, result.wDocName);
-            }
-        }
         #endregion
         #region 1.1 Set
         [HttpPost]

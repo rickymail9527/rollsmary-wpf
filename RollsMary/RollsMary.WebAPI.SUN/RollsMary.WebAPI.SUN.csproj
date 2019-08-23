@@ -304,7 +304,9 @@
     <Compile Include="DomainService\OptionList\OptionListRepository.cs" />
     <Compile Include="DomainService\OptionList\OptionListService.cs" />
     <Compile Include="DomainService\RollsMaryDoc\DocumentRepository.cs" />
+    <Compile Include="DomainService\RollsMaryDoc\DocumentService.cs" />
     <Compile Include="DomainService\RollsMaryDoc\IDocumentRepository.cs" />
+    <Compile Include="DomainService\RollsMaryDoc\IDocumentService.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -318,7 +320,7 @@
     <Compile Include="Models\ApiAgent\GetCageAndAgentMDInfo.cs" />
     <Compile Include="Models\ApiAgent\GetDocumentByCategoryTypeRp.cs" />
     <Compile Include="Models\ApiAgent\GetDocumentByRowIDRp.cs" />
-    <Compile Include="Models\ApiAgent\DownloadAgentDocumentRt.cs" />
+    <Compile Include="Models\ApiGeneral\DownloadDocumentRt.cs" />
     <Compile Include="Models\ApiAgent\GetAgentDocumentListRt.cs" />
     <Compile Include="Models\ApiAgent\GetAgentDocumentListRp.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDResult.cs" />
@@ -528,7 +530,7 @@
     <Compile Include="Validator\AgentMD\SetEAgentMDCompInfoValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDInfoBaseValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDRtValidator.cs" />
-    <Compile Include="Validator\Agent\DownloadAgentDocumentRtValidator.cs" />
+    <Compile Include="Validator\General\DownloadDocumentRtValidator.cs" />
     <Compile Include="Validator\Agent\GetAgentDocumentListRtValidator.cs" />
     <Compile Include="Validator\Agent\SetDocumentsRtValidator.cs" />
     <Compile Include="Validator\CreditApplication\GetCreditApplicationRtValidator.cs" />
