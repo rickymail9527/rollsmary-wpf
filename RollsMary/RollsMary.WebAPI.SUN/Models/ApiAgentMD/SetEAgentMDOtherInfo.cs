@@ -89,6 +89,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         [JsonIgnore]
         public long wFollowBy = 0;
         [XmlAttribute]
+        [JsonProperty("remark")]
+        public string wRemark { get; set; }
+        [XmlAttribute]
         [JsonProperty("recordStatus")]
         public RecordStatus RecordState { get; set; }
     }

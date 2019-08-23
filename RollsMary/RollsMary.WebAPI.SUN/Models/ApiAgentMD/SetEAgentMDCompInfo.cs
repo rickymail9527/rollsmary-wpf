@@ -107,6 +107,12 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         [JsonIgnore]
         public string wStatus = "A";
         [XmlAttribute]
+        [JsonProperty("remark")]
+        public string wRemark { get; set; }
+        [XmlAttribute]
+        [JsonProperty("registeredFund")]
+        public string wRegisteredFund { get; set; }
+        [XmlAttribute]
         [JsonProperty("recordStatus")]
         public RecordStatus RecordState { get; set; }
     }
