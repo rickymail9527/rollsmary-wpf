@@ -6201,26 +6201,26 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
                 //資金流來源
-                CurrRow++;
+                //CurrRow++;
 
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtFundFlowSource;
-                FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 2, 51, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
-                currentRowHeight += _ws.Cells["A" + (CurrRow + 1)].Row.Height;
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
+                //_ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtFundFlowSource;
+                //FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                //FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 2, 51, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                //_ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
+                //currentRowHeight += _ws.Cells["A" + (CurrRow + 1)].Row.Height;
+                //_ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
-                CurrRow++;
+                //CurrRow++;
 
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtContent;
-                _ws.Cells["J" + (CurrRow + 1)].Value = LstMDInfo.Count() > 0 ? LstMDInfo[0].wFundSourceRemark : "";
+                //_ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtContent;
+                //_ws.Cells["J" + (CurrRow + 1)].Value = LstMDInfo.Count() > 0 ? LstMDInfo[0].wFundSourceRemark : "";
 
-                FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "J", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 9, 51, pWrapTextheight: 10);
-                _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
-                _ws.Rows[CurrRow].Style.WrapText = true;
-                _ws.Rows[CurrRow].AutoFit();
+                //FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                //FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                //FormatFreeStyle(_ws, "J", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 9, 51, pWrapTextheight: 10);
+                //_ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
+                //_ws.Rows[CurrRow].Style.WrapText = true;
+                //_ws.Rows[CurrRow].AutoFit();
                 //
                 CurrRow++;
 
