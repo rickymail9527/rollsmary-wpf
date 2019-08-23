@@ -127,7 +127,7 @@ BEGIN
 					0
 				ELSE
 					DATEDIFF(hour, cwlt.wStartTime, cwlt.wEndTime)
-				END AS numeric(10, 2)
+				END AS numeric(6, 2)
 			)) AS wInPlaceTime
 		FROM eCustWinLossTran cwlt WHERE wDate = @pDate
 		GROUP BY cwlt.wDate, cwlt.wCompNo, cwlt.wCageCodeIn, cwlt.wCurrCode

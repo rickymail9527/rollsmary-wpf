@@ -5,6 +5,8 @@ GO
 CREATE PROCEDURE [spq].[GetCommRate_Settlement]
 (
 	/*
+		exec [spq].[GetCommRate_Settlement] 0, '', '201805', '9500029180', '', '', 'N', 'Y'
+		exec [test].[GetCommRate_Settlement] 0, '', '201805', '9500029180', '', '', 'N', 'Y'
 		exec spqGetCommRate 0, '201301', '1000010180', '1000010180', 'mac01', 'N'
 		exec spqGetCommRate 0, '201301', '1000010180', '', 'mac01', 'N'
 		exec spqGetCommRate 0, '201301', '1000010180', '', 'philip02', 'N'
@@ -130,7 +132,8 @@ BEGIN
 		wLvlAgentCodeIn varchar(14) NULL,
 		wCommRate NUMERIC(18,6) default 0,
 		wDrinkRate NUMERIC(18,6) default 0,
-		wIsRewards VARCHAR(1) DEFAULT 'N'
+		wIsRewards VARCHAR(1) DEFAULT 'N',
+		wStatus VARCHAR(1) DEFAULT 'O'
     );
 	/* For edmx
 	DECLARE @sRateList Table
@@ -152,8 +155,29 @@ BEGIN
 	SET @sYear = LEFT(@pYearMth, 4)
 	SET @sMonth = RIGHT(@pYearMth, 2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheSettleItemSet VARCHAR(1),
+			@sUseArcheSettleItemSetLevel VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 
+
+	SET @sTable = 'eSettleItemSet';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleItemSet OUTPUT;
+
+	SET @sTable = 'eSettleItemSetLevel';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleItemSetLevel OUTPUT;
     --------------------------------------------------------------------------------------	
 	IF (@pCompNo = 0 OR @pCageCodeIn = '')
 	BEGIN
@@ -199,18 +223,18 @@ BEGIN
 		BEGIN
 			;With cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 			), cteAllRollTranDtl AS
 			(
-				Select RowID, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 			), cteAllRollTranDtlRatio AS (
 				SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 				UNION ALL
-				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 			)
 			Insert into #sAgentList_Fn
 				Select rd.wCompNo, rd.wCageCodeIn, t.wAgentCodeIn, rr.wRollTypeCode
@@ -227,31 +251,40 @@ BEGIN
 
 			;With cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wTranNo, wShowType, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wTranNo, wShowType, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wTranNo, wShowType, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 			), cteAllRollTranDtl AS
 			(
-				Select RowID, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 			), cteAllRollTranDtlRatio AS (
 				SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 				UNION ALL
-				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 			), cteBPlayList AS (
 			--INSERT INTO #sAgentList_Fn
-				SELECT rd.wCompNo, rd.wCageCodeIn, t.wAgentCodeIn, rr.wRollTypeCode
-				FROM dbo.eBPlayTranSettle ebpts
-				INNER JOIN cteAllRollTran t
-					ON t.wRefNoBPlay = ebpts.wRefNo
-				INNER JOIN cteAllRollTranDtl rd
-					ON t.wTranNo = rd.wTranNo
-				INNER JOIN cteAllRollTranDtlRatio rr
-					ON rr.wReferRID = rd.RowID
-				WHERE ebpts.wType IN ('MTHCOMM', 'MTHCOMMRTN')
-					AND ebpts.wRollTranYearMth = @sYear+@sMonth
-				GROUP BY rd.wCompNo, rd.wCageCodeIn, t.wAgentCodeIn, rr.wRollTypeCode --, b.wRid Having (SUM(rr.wRollRatio)<>0 or b.wRid is not null)
+				SELECT bpd.wCompNo,
+					mc.wCageCodeIn,
+					bps.wBPlayAgentCodeIn AS wAgentCodeIn,
+					(
+						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM') THEN 'C' WHEN isnull(bpd.
+									wCapitalType, '') IN ('M') THEN 'MI' ELSE bpd.wCapitalType END
+						) AS wRollTypeCode
+				From eBPlayTranSettle bps				
+				inner join eRollTranDtlBPlay rbp on rbp.wReferRID = bps.wRollTranDtlRID And rbp.wBPlayTranRefNo = bps.wRefNo
+				inner join eBPlayTranDtl bpd on bpd.RowID = rbp.wBPlayTranDtlRID	
+				INNER JOIN dbo.mCage mc ON mc.wCompNo = bpd.wCompNo
+				Where bps.wType IN ('MTHCOMM', 'MTHCOMMRTN')
+					AND bps.wRollTranYearMth = @sYear+@sMonth					
+				Group by bpd.wCompNo,
+					mc.wCageCodeIn,
+					bps.wBPlayAgentCodeIn,
+					(
+						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM') THEN 'C' WHEN isnull(bpd.
+									wCapitalType, '') IN ('M') THEN 'MI' ELSE bpd.wCapitalType END
+						)
 			)
 			INSERT INTO #sAgentList_Fn
 			SELECT cbpl.wCompNo ,
@@ -273,7 +306,7 @@ BEGIN
 			;With cteAllSettleItemSetLevel AS (
 				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM dbo.eSettleItemSetLevel AS esisl
 				UNION ALL
-				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArcheSettleItemSetLevel = 'Y'
 		     ),
 			TmpSettleItemSetLevel as (
 				Select wAgentCodeIn, wLvlAgentCodeIn from cteAllSettleItemSetLevel s
@@ -282,18 +315,18 @@ BEGIN
 							And (@pDnAgentCodeIn = '' Or wAgentCodeIn = @pDnAgentCodeIn)
 			),cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 			), cteAllRollTranDtl AS
 			(
-				Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 			), cteAllRollTranDtlRatio AS (
 				SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 				UNION ALL
-				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 			)
 			Insert into #sAgentList_Fn
 			Select rd.wCompNo, rd.wCageCodeIn, t.wAgentCodeIn, rr.wRollTypeCode
@@ -312,7 +345,7 @@ BEGIN
 			;With cteAllSettleItemSetLevel AS (
 				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM dbo.eSettleItemSetLevel AS esisl
 				UNION ALL
-				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArcheSettleItemSetLevel = 'Y'
 		     ),
 			TmpSettleItemSetLevel as (
 				Select wAgentCodeIn, wLvlAgentCodeIn from cteAllSettleItemSetLevel s
@@ -321,30 +354,41 @@ BEGIN
 							And (@pDnAgentCodeIn = '' Or wAgentCodeIn = @pDnAgentCodeIn)
 			),cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wRefNoBPlay, wTranNo FROM arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
-				Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
+				Select RowID, wAgentCodeIn, wRefNoBPlay, wTranNo from dbo.eRollTran WITH (nolock)
 			), cteAllRollTranDtl AS
 			(
-				Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wCompNo, wCageCodeIn, wTranNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
-				Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
+				Select RowID, wCompNo, wCageCodeIn, wTranNo from dbo.eRollTranDtl WITH (nolock)
 			), cteAllRollTranDtlRatio AS (
 				SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 				UNION ALL
-				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 			), cteBPlayList AS (
 				--Insert into #sAgentList_Fn
-				Select rd.wCompNo, rd.wCageCodeIn, t.wAgentCodeIn, rr.wRollTypeCode
-				From dbo.eBPlayTranSettle ebpts
-					INNER JOIN TmpSettleItemSetLevel v ON v.wAgentCodeIn = ebpts.wBPlayAgentCodeIn
-					inner Join cteAllRollTranDtl rd on rd.wAgentCodeIn = v.wAgentCodeIn						
-					inner Join cteAllRollTran t on t.wTranNo = rd.wTranNo
-					inner Join cteAllRollTranDtlRatio rr on rr.wReferRID = rd.RowID 
-					--Left Join #sIOUBonus b on b.wRollTranNo = t.wTranNo	
-				Where ebpts.wType IN ('MTHCOMM', 'MTHCOMMRTN')
-					AND ebpts.wRollTranYearMth = @sYear+@sMonth					
-				Group by rd.wCompNo, rd.wCageCodeIn, t.wAgentCodeIn, rr.wRollTypeCode  --, b.wRid Having (SUM(rr.wRollRatio)<>0 or b.wRid is not null)				
+				SELECT bpd.wCompNo,
+					mc.wCageCodeIn,
+					bps.wBPlayAgentCodeIn AS wAgentCodeIn,
+					(
+						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM') THEN 'C' WHEN isnull(bpd.
+									wCapitalType, '') IN ('M') THEN 'MI' ELSE bpd.wCapitalType END
+						) AS wRollTypeCode
+				From eBPlayTranSettle bps				
+				INNER JOIN TmpSettleItemSetLevel v ON v.wAgentCodeIn = bps.wBPlayAgentCodeIn
+				inner join eRollTranDtlBPlay rbp on rbp.wReferRID = bps.wRollTranDtlRID And rbp.wBPlayTranRefNo = bps.wRefNo
+				inner join eBPlayTranDtl bpd on bpd.RowID = rbp.wBPlayTranDtlRID	
+				INNER JOIN dbo.mCage mc ON mc.wCompNo = bpd.wCompNo
+				Where bps.wType IN ('MTHCOMM', 'MTHCOMMRTN')
+					AND bps.wRollTranYearMth = @sYear+@sMonth					
+				Group by bpd.wCompNo,
+					mc.wCageCodeIn,
+					bps.wBPlayAgentCodeIn,
+					(
+						CASE WHEN isnull(bpd.wCapitalType, '') IN ('C', 'CM') THEN 'C' WHEN isnull(bpd.
+									wCapitalType, '') IN ('M') THEN 'MI' ELSE bpd.wCapitalType END
+						)
 			)
 			INSERT INTO #sAgentList_Fn
 			SELECT cbpl.wCompNo ,
@@ -390,7 +434,7 @@ BEGIN
 					wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 					wIntroDrinkRate01, wIntroDrinkRate02,
 					wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn, vsis.wRewardsCodeIn01, vsis.wRewardsCommRate01, vsis.wRewardsDrinkRate01
-			 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 		)
 		Insert into #sSettleItemSet_Fn
 			Select v.RowID, v.wItemSetCodeIn, v.wCompNo, v.wCageCodeIn, v.wPeriodCodeIn, isnull(v.wPlayType,''), v.wChipCode, v.wCurrCode, v.wSettleType, v.wType, v.wAgentCodeIn, v.wCompCodeIn, 
@@ -462,7 +506,7 @@ BEGIN
 					    wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 					    wIntroDrinkRate01, wIntroDrinkRate02,
 					    wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01
-				FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 		     )
 			Insert into #sSettleItemSet_Fn
 				Select v.RowID, v.wItemSetCodeIn, v.wCompNo, v.wCageCodeIn, v.wPeriodCodeIn, isnull(v.wPlayType,''), v.wChipCode, v.wCurrCode, v.wSettleType, v.wType, v.wAgentCodeIn, v.wCompCodeIn, 
@@ -486,7 +530,7 @@ BEGIN
 			;With cteAllSettleItemSetLevel AS (
 				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM dbo.eSettleItemSetLevel AS esisl
 				UNION ALL
-				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArcheSettleItemSetLevel = 'Y'
 		     ),
 		 	TmpAgentList as (
 				Select wAgentCodeIn from cteAllSettleItemSetLevel s
@@ -520,7 +564,7 @@ BEGIN
 					    wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 					    wIntroDrinkRate01, wIntroDrinkRate02,
 					    wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01
-				FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 		     )
 			Insert into #sSettleItemSet_Fn
 				Select v.RowID, v.wItemSetCodeIn, v.wCompNo, v.wCageCodeIn, v.wPeriodCodeIn, isnull(v.wPlayType,''), v.wChipCode, v.wCurrCode, v.wSettleType, v.wType, v.wAgentCodeIn, v.wCompCodeIn, 
@@ -564,60 +608,60 @@ BEGIN
 	------------------------------------------------------------------------------------------------------
 	-- Level 0
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wCompCodeIn, isnull(wCompCommRate,0)/@sBase, isnull(wCompDrinkRate,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wCompCodeIn, isnull(wCompCommRate,0)/@sBase, isnull(wCompDrinkRate,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wCompCodeIn != '' --And (wCompCommRate <> 0  or wCompDrinkRate <>0)
 	-- Level 1
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn01, isnull(wCommRate01,0)/@sBase, isnull(wDrinkRate01,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn01, isnull(wCommRate01,0)/@sBase, isnull(wDrinkRate01,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn01 != '' --And (wCommRate01 <> 0  or wDrinkRate01 <>0)
 	-- Level 2
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn02, isnull(wCommRate02,0)/@sBase, isnull(wDrinkRate02,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn02, isnull(wCommRate02,0)/@sBase, isnull(wDrinkRate02,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn02 != '' --And (wCommRate02 <> 0  or wDrinkRate02 <>0)
 	-- Level 3
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn03, isnull(wCommRate03,0)/@sBase, isnull(wDrinkRate03,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn03, isnull(wCommRate03,0)/@sBase, isnull(wDrinkRate03,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn03 != '' --And (wCommRate03 <> 0  or wDrinkRate03 <>0)
 	-- Level 4
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn04, isnull(wCommRate04,0)/@sBase, isnull(wDrinkRate04,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn04, isnull(wCommRate04,0)/@sBase, isnull(wDrinkRate04,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn04 != '' --And (wCommRate04 <> 0  or wDrinkRate04 <>0)
 	-- Level 5
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn05, isnull(wCommRate05,0)/@sBase, isnull(wDrinkRate05,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn05, isnull(wCommRate05,0)/@sBase, isnull(wDrinkRate05,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn05 != '' --And (wCommRate05 <> 0  or wDrinkRate05 <>0)
 	-- Level 6
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn06, isnull(wCommRate06,0)/@sBase, isnull(wDrinkRate06,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn06, isnull(wCommRate06,0)/@sBase, isnull(wDrinkRate06,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn06 != '' --And (wCommRate06 <> 0  or wDrinkRate06 <>0)
 	-- Level 7
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn07, isnull(wCommRate07,0)/@sBase, isnull(wDrinkRate07,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn07, isnull(wCommRate07,0)/@sBase, isnull(wDrinkRate07,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn07 != '' --And (wCommRate07 <> 0  or wDrinkRate07 <>0)
 	-- Level 8
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn08, isnull(wCommRate08,0)/@sBase, isnull(wDrinkRate08,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn08, isnull(wCommRate08,0)/@sBase, isnull(wDrinkRate08,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn08 != ''
 	-- Level 9
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn09, isnull(wCommRate09,0)/@sBase, isnull(wDrinkRate09,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn09, isnull(wCommRate09,0)/@sBase, isnull(wDrinkRate09,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn09 != ''
 	-- Level 10
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn10, isnull(wCommRate10,0)/@sBase, isnull(wDrinkRate10,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn10, isnull(wCommRate10,0)/@sBase, isnull(wDrinkRate10,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wAgentCodeIn10 != ''
 	-- Introducer 01
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wIntroducerCodeIn01, isnull(wIntroCommRate01,0)/@sBase, isnull(wIntroDrinkRate01,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wIntroducerCodeIn01, isnull(wIntroCommRate01,0)/@sBase, isnull(wIntroDrinkRate01,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wIntroducerCodeIn01 != '' --And (wIntroCommRate01 <> 0  or wIntroDrinkRate01 <>0)
 	-- Introducer 02
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wIntroducerCodeIn02, isnull(wIntroCommRate02,0)/@sBase, isnull(wIntroDrinkRate02,0)/@sBase, 'N'
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wIntroducerCodeIn02, isnull(wIntroCommRate02,0)/@sBase, isnull(wIntroDrinkRate02,0)/@sBase, 'N', wStatus
 			From #sSettleItemSet_Fn Where wIntroducerCodeIn02 != '' --And (wIntroCommRate02 <> 0  or wIntroDrinkRate02 <>0)
 	-- Rewards 01
 	Insert into #sRateList_Fn
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wRewardsCodeIn01, isnull(wRewardsCommRate01,0)/@sBase, isnull(wRewardsDrinkRate01,0)/@sBase, 'Y'
-			From #sSettleItemSet_Fn Where wRewardsCodeIn01 != '' --And (wIntroCommRate02 <> 0  or wIntroDrinkRate02 <>0)
+		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wRewardsCodeIn01, isnull(wRewardsCommRate01,0)/@sBase, isnull(wRewardsDrinkRate01,0)/@sBase, 'Y', wStatus
+			From #sSettleItemSet_Fn Where wRewardsCodeIn01 != '' And (isnull(wRewardsCommRate01,0) <> 0  or isnull(wRewardsDrinkRate01,0) <>0)
 	---
 	------------------------------------------------------------------------------------------------------
 	-- Update #sRateList_Fn set wCommRate = (isnull(wCommRate,0)/@sBase), wDrinkRate = (isnull(wDrinkRate,0)/@sBase)
@@ -648,7 +692,34 @@ BEGIN
 	--DELETE 
 	--FROM #sRateList_Fn WHERE wCompNo IN (SELECT wCompNo FROM  dbo.mCompany
 	--WHERE wLocationGrp = 'mac01') AND wCurrCode = 'CNY'
+		
+	-- OP#20069 未確認的用Default 股東組佣金食津設定表
+	IF(@pShowConfirmed <> 'Y' AND @pAgentCodeIn <> '')
+	BEGIN 
+		DECLARE @sShareGroupAgentCodeIn VARCHAR(14) = ''
+		DECLARE @sShareGroup NVARCHAR(10) = N''
 
+		SELECT @sShareGroup = ma.wShareGrp 
+		FROM dbo.mAgent ma
+		WHERE ma.wAgentCodeIn = @pAgentCodeIn
+
+		SELECT @sShareGroupAgentCodeIn = ma.wAgentCodeIn 
+		FROM dbo.mAgent ma
+		WHERE ma.wIsShareGrp = 'Y'
+			AND ma.wShareGrp = @sShareGroup
+
+		UPDATE srlf
+		SET srlf.wCommRate = esids.wDefaultCommRate / 10000
+		--SELECT srlf.*,esids.* 
+		FROM dbo.eSettleItemDrinkSet esids
+		INNER JOIN #sRateList_Fn srlf
+			ON srlf.wAgentCodeIn = @sShareGroupAgentCodeIn
+				AND srlf.wCompNo = esids.wCompNo
+				AND srlf.wCageCodeIn = esids.wCageCodeIn
+		WHERE srlf.wAgentCodeIn = @pAgentCodeIn
+			AND srlf.wStatus = 'O'
+			AND esids.wStatus = 'O'
+	END 
 
 	Select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wIsRewards
 		from #sRateList_Fn
@@ -662,11 +733,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sRateList_Fn') IS NOT NULL
 		DROP TABLE #sRateList_Fn
 END
-
-
-
-
-
 
 
 GO

@@ -11,3 +11,5 @@ CREATE TABLE [dbo].[mCountryDtl]
 GO
 ALTER TABLE [dbo].[mCountryDtl] ADD CONSTRAINT [PK__mCountry__FFEE74516F594ED3] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
+CREATE NONCLUSTERED INDEX [PI_mCountryDtl_01] ON [dbo].[mCountryDtl] ([wCountryDtlCode]) INCLUDE ([wCName], [wCSuffix]) ON [OLTP_IFG]
+GO

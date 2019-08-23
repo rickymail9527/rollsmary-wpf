@@ -16,7 +16,7 @@ BEGIN
 		wType			VARCHAR(50),
 		wRefNo			VARCHAR(15),
 		wAgentCode		NVARCHAR(20),
-		wAgentCName		NVARCHAR(30),
+		wAgentCName		NVARCHAR(50),
 		wAgentEName		NVARCHAR(40),
 		wLineGrp		NVARCHAR(10),
 		wAgentCode_Old	NVARCHAR(20),
@@ -29,7 +29,7 @@ BEGIN
 	--	wType			VARCHAR(50),
 	--	wRefNo			VARCHAR(15),
 	--	wAgentCode		NVARCHAR(20),
-	--	wAgentCName		NVARCHAR(30),
+	--	wAgentCName		NVARCHAR(50),
 	--	wAgentEName		NVARCHAR(40),
 	--	wLineGrp		NVARCHAR(10),
 	--	wAgentCode_Old	NVARCHAR(20),
@@ -47,7 +47,7 @@ BEGIN
 		#sDataSet
 	SELECT iou.RowID,iou.wIOUType,iou.wRefNo,a.wAgentCode,a.wCName AS wAgentCName,a.wEName AS wAgentEName,a.wLineGrp,a.wAgentCode_Old,a.wAgentCode_Src
 	FROM  cteAllIOUTran AS iou LEFT OUTER JOIN
-			cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO') AND iou.wRefNo = iouCS.wRefNo LEFT OUTER JOIN
+			cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR','PR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO') AND iou.wRefNo = iouCS.wRefNo LEFT OUTER JOIN
 		dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn	
 	WHERE (iou.wRefNo = @pRefNo) AND
 		 	(iou.wTranType LIKE '%O')	AND
@@ -64,7 +64,7 @@ BEGIN
 			#sDataSet
 		SELECT iou.RowID,iou.wIOUType,iou.wRefNo,a.wAgentCode,a.wCName AS wAgentCName,a.wEName AS wAgentEName,a.wLineGrp,a.wAgentCode_Old,a.wAgentCode_Src
 		FROM cteAllIOUTran AS iou LEFT OUTER JOIN
-			cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO') AND iou.wRefNo = iouCS.wRefNo  LEFT OUTER JOIN
+			cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR','PR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO') AND iou.wRefNo = iouCS.wRefNo  LEFT OUTER JOIN
 			dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn	
 		WHERE (iou.wTranType LIKE '%O')	AND
 				(ISNULL(@pUserLineGrp,'') = '' OR @pUserLineGrp IN (a.wLineGrp, a.wViewGrp)) AND
@@ -114,6 +114,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sDataSet') IS NOT NULL
 		DROP TABLE #sDataSet
 END
+
 
 
 

@@ -228,7 +228,7 @@ BEGIN
 		INTO #iou
 		FROM #BPlayList bl
 		INNER JOIN eBPlayTran ebt ON bl.wBPlayTranRID = ebt.RowID
-		INNER JOIN (SELECT wBPlayRefNo,wRefNo FROM  dbo.eIOUTran WHERE wTranType IN ('CIO','IO','SO') AND ISNULL(wBPlayRefNo,'')!='' GROUP BY wBPlayRefNo,wRefNo)
+		INNER JOIN (SELECT wBPlayRefNo,wRefNo FROM  dbo.eIOUTran WHERE wTranType IN ('CIO','IO','SO','PO') AND ISNULL(wBPlayRefNo,'')!='' GROUP BY wBPlayRefNo,wRefNo)
 		iou ON iou.wBPlayRefNo = ebt.wRefNo
 		GROUP BY iou.wBPlayRefNo,iou.wRefNo
 
@@ -483,6 +483,7 @@ BEGIN
 	--IF EXISTS(SELECT 1 FROM #sWinLossList)
 	--	DROP TABLE #sWinLossList
 END
+
 
 
 

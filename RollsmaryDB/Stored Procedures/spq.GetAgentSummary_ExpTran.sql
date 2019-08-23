@@ -22,8 +22,17 @@ BEGIN
 	SET NOCOUNT ON
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheExpTran VARCHAR(1);
+
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
 
 	;WITH cteAllExpTran AS (
 		  SELECT eet.RowID, eet.wCurDateTime, eet.wShopName, eet.wTranNo, eet.wCurCode, eet.wAmount, eet.wExpType, eet.wRemark, eet.wDate, eet.wCustName, eet.wVoucherNo, eet.wRoomNo, eet.wExpTypeCode,
@@ -34,7 +43,7 @@ BEGIN
 		  SELECT vet.RowID, vet.wCurDateTime, vet.wShopName, vet.wTranNo, vet.wCurCode, vet.wAmount, vet.wExpType, vet.wRemark, vet.wDate, vet.wCustName, vet.wVoucherNo, vet.wRoomNo, vet.wExpTypeCode,
 		  vet.wUnit, vet.wPrice, vet.wRoomExpAmt, vet.wRoomBookDt, vet.wRoomCheckInDt, vet.wRoomDeptDt, vet.wRoomCfmCode, vet.wVoucherDt,vet.wCompNo, vet.wCageCodeIn, vet.wAgentCodeIn, vet.wExpGroup,  
 		  vet.wExpSite, vet.wAmountActual_CRM, vet.wInvoiceDateTime_CRM, vet.wExtUpdBy, vet.wExpDesc, vet.wExpCategory, vet.wUpdBy, vet.wPeriodCodeIn, vet.wCardCodeIn, vet.wExpTargetCode,
-		  vet.wExpCode, vet.wExpSubCode1 FROM arch.vwExpTran AS vet WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+		  vet.wExpCode, vet.wExpSubCode1 FROM arch.vwExpTran AS vet WITH ( NOLOCK ) WHERE @sUseArcheExpTran = 'Y'
 	),
 	cteExp AS(
 		SELECT

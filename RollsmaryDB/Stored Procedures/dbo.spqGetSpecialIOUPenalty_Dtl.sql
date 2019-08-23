@@ -318,8 +318,8 @@ BEGIN
 	-- For 信貸要求 (新年 / 十一黃金週)期間 (eg. 2017/01/28 - 02/11, 2017/10/01 - 10/08) 到期Marker唔計罰息
 	-- OP#12930
 	DECLARE @sSpecial_Free_Of_Penalty_StartDate DATETIME, @sSpecial_Free_Of_Penalty_EndDate DATETIME
-	SET @sSpecial_Free_Of_Penalty_StartDate = '2018/02/16'
-	SET @sSpecial_Free_Of_Penalty_EndDate = '2018/03/02'
+	SELECT @sSpecial_Free_Of_Penalty_StartDate = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SPECIAL_FREE_PENALTY_START_DATE'
+	SELECT @sSpecial_Free_Of_Penalty_EndDate = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SPECIAL_FREE_PENALTY_END_DATE'
 
 	----------------------------------------------------------------------------------------------------------------------
     IF (@pCompMainNo = -1 Or @pCompNo = -1) return;
@@ -470,8 +470,10 @@ BEGIN
 					e.wTranType, e.wRefNo, e.wSettleCurrCode as wCurrCode,e.wFxRateHKD as wFxRate,e.wAmount as wAmount,  -- ** wAmount is HKD Amount					
 					-- 信貸要求 (新年 / 十一黃金週)期間, 到期Marker唔計罰息
 					(CASE WHEN (@sProcessCutOffDate between @sSpecial_Free_Of_Penalty_StartDate and @sSpecial_Free_Of_Penalty_EndDate
-								And DateAdd(d, wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) <= @sProcessCutOffDate
-								And DateAdd(d, wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) between @sSpecial_Free_Of_Penalty_StartDate and @sSpecial_Free_Of_Penalty_EndDate) THEN 0 
+								AND DATEADD(d, wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) <= @sProcessCutOffDate
+								AND DATEADD(d, wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) BETWEEN @sSpecial_Free_Of_Penalty_StartDate and @sSpecial_Free_Of_Penalty_EndDate) 
+								AND (@pMType != 'Y' OR (@pMType = 'Y' AND wCreditDay > 1))	-- 營運M(即找數, 即寬限期為1天, 要計罰息, 無得免息) 20180525
+						  THEN 0 
 						  ELSE e.wPenaltyRate END
 					) as wPenaltyRate,		
 					-- e.wPenaltyRate, 
@@ -511,7 +513,7 @@ BEGIN
 						)
 					-- And mi.wRowID is null
 					And e.wType = @pMType 					
-					And e.RowID Not In (Select wIOURid From #sIOUListExclude)			
+					And e.RowID Not In (Select wIOURid From #sIOUListExclude)
 			-----------------------------------------------------------------------------
 			Update #sIOUList set wBFStartDate=(CASE WHEN wPenaltyStartDate > @sProcessStartDate THEN wPenaltyStartDate ELSE @sProcessStartDate END)
 				Where wRecRid = @sRecRid

@@ -19,8 +19,19 @@ BEGIN
 	SET @pCompNo = ISNULL(@pCompNo,0);
 	SET @pActionCode = ISNULL(@pActionCode, '');
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchAgentLock VARCHAR(1);
+
+		SET @sTable = 'eAgentLock';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchAgentLock OUTPUT;	--varchar(1)
 	
 	/*
 	Declare @Result TABLE(
@@ -31,7 +42,7 @@ BEGIN
 		wUpdDt DATETIME2(7),
 		wAgentCodeIn VARCHAR(14),
 		wAgentCode NVARCHAR(20),
-		wCName NVARCHAR(30),
+		wCName NVARCHAR(50),
 		wUpdBy BIGINT,
 		wAuthID BIGINT,
 		wAuthCName NVARCHAR(30),
@@ -54,7 +65,7 @@ BEGIN
 		wUpdDt DATETIME2(7),
 		wAgentCodeIn VARCHAR(14),
 		wAgentCode NVARCHAR(20),
-		wCName NVARCHAR(30),
+		wCName NVARCHAR(50),
 		wUpdBy BIGINT,
 		wAuthID BIGINT,
 		wAuthCName NVARCHAR(30),
@@ -99,7 +110,7 @@ BEGIN
 		  val.wHasIVR
 	   FROM arch.vwAgentLock AS val
 	   WHERE
-			@sUseArch = 'Y' AND
+			@sUseArchAgentLock = 'Y' AND
 			(val.wFinalAuthID IS NOT NULL) AND 
 			(@pCompNo= 0 OR val.wCompNo = @pCompNo) AND
 			(@pFDate IS NULL OR val.wUpdDt >= @pFDate) AND

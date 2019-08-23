@@ -34,15 +34,16 @@ BEGIN
 		IF @sAgentCodeIn IS NOT NULL
 		BEGIN
 			;WITH cteAllCreditTran AS (
-				SELECT RowID, wAgentCodeIn, wCapitalAmt, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+				SELECT RowID, wAgentCodeIn, wCapitalAmt, ect.wForeignCapitalAmt, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
 				--UNION ALL
 				--SELECT RowID, wAgentCodeIn, wCapitalAmt, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
 			)
 			SELECT * INTO #sAllCreditTran
 			FROM cteAllCreditTran WITH (nolock)
-			WHERE wAgentCodeIn = @sAgentCodeIn AND wCapitalAmt > 0 AND wStatus = 'O'
+			WHERE wAgentCodeIn = @sAgentCodeIn AND (wCapitalAmt > 0 OR wForeignCapitalAmt > 0) AND wStatus = 'O'
 			
-			IF @sAccountType IN ('3', '4', '5', '6', '7') OR (SELECT COUNT(1) FROM #sAllCreditTran WHERE wAgentCodeIn = @sAgentCodeIn AND wCapitalAmt > 0 AND wStatus = 'O') > 0
+			IF @sAccountType IN ('3', '4', '5', '6', '7') OR 
+				(SELECT COUNT(1) FROM #sAllCreditTran WHERE wAgentCodeIn = @sAgentCodeIn AND (wCapitalAmt > 0 OR wForeignCapitalAmt > 0) AND wStatus = 'O') > 0
 				SET @sRtn = 1;
 		END
 	END

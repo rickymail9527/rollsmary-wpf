@@ -114,21 +114,23 @@ BEGIN
 				WHEN @pType = 'SUN' THEN 'SUN_API_LICENSE_KEY'
 				WHEN @pType = 'IPAD3BO' THEN 'IPAD3BO_API_LICENSE_KEY'
 				WHEN @pType = 'SUNTRIP' THEN 'SUNTRIP_API_LICENSE_KEY'
+				WHEN @pType = 'PITPAD' THEN 'PITPAD_API_LICENSE_KEY'
+				WHEN @pType = 'BTM' THEN 'BTM_API_LICENSE_KEY'
 				ELSE 'Not Support Type' END 
 
 				SET @sONETimePass_TimeOutKey = 
 				CASE WHEN @pType = 'TG' THEN 'TG_API_ONETIMEPASS_TIMEOUT'
-				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP') THEN 'SUN_API_ONETIMEPASS_TIMEOUT'
+				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM') THEN 'SUN_API_ONETIMEPASS_TIMEOUT'
 				ELSE 'Not Support Type' END
 
 				SET @sONETimePass_RetryKey = 
 				CASE WHEN @pType = 'TG' THEN 'TG_API_ONETIMEPASS_MAX_RETRY'
-				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP') THEN 'SUN_API_ONETIMEPASS_MAX_RETRY'
+				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM') THEN 'SUN_API_ONETIMEPASS_MAX_RETRY'
 				ELSE 'Not Support Type' END
 
 				SET @sIVR_RetryKey = 
 				CASE WHEN @pType = 'TG' THEN 'TG_API_ONETIMEPASS_MAX_RETRY'
-				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP') THEN 'SUN_API_IVR_MAX_RETRY'
+				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM') THEN 'SUN_API_IVR_MAX_RETRY'
 				ELSE 'Not Support Type' END
 
 				SET @sFailCnt_TimesKey = 'SC_API_MAX_PWD_CONTINUE_FAIL'
@@ -267,7 +269,7 @@ BEGIN
 				 eaatd.wStartDateTime >= DATEADD(MINUTE,@sFailLockTime * -1,@sCurDateTime)
 				AND eaatd.wProcessID = 'ACCOUNT_LOCK'
 				AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
-				AND @pType != 'IPAD3BO') > 0
+				AND @pType NOT IN ('IPAD3BO','PITPAD')) > 0
 			BEGIN				
 				SET @pErrCode = '10016012';
 				--SET @pErrMsg = N'Account Suspended Due to over password verification failed times within time period';
@@ -297,7 +299,7 @@ BEGIN
 				)
 				AND eaatd.wStartDateTime >= @sFreeAgentLock
 				AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
-				AND @pType != 'IPAD3BO'
+				AND @pType NOT IN ('IPAD3BO','PITPAD')
 				) > 0
 			BEGIN				
 				SET @pErrCode = '10016004';
@@ -350,7 +352,7 @@ BEGIN
 					ON eaatd.wRefRowID = eaat.RowID
 					WHERE 
 					eaatd.wStartDateTime >= DATEADD(MINUTE,@sFailInTime * -1,@sCurDateTime)	
-					AND eaat.wType != 'IPAD3BO'			
+					AND eaat.wType NOT IN ('IPAD3BO','PITPAD')			
 					AND eaatd.wProcessID IN ('RESPONSE_FAIL', 'RESPONSE_CHECKING_PASS')
 					AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
 					ORDER BY eaatd.wStartDateTime desc
@@ -361,7 +363,7 @@ BEGIN
 				)
 
 				SELECT @sFailCnt_ByAgent = wCnt FROM cteFailCnt WHERE wProcessID = 'RESPONSE_FAIL'
-				IF @sFailCnt_ByAgent >= @sMAXFailCnt AND @pType != 'IPAD3BO'
+				IF @sFailCnt_ByAgent >= @sMAXFailCnt AND @pType NOT IN ('IPAD3BO','PITPAD')
 				BEGIN
 					SET @sProcessID = 'ACCOUNT_LOCK'
 					SET @pErrCode = '10016012';
@@ -375,16 +377,30 @@ BEGIN
 			BEGIN
 				DECLARE @sLastSuccess DATETIME2, @sFailCnt_ByAgent_IVR INT = 0
 
+				--SELECT TOP 1 @sLastSuccess = eaatd.wStartDateTime
+				--	FROM dbo.eApiAuthTranDtl eaatd
+				--	INNER JOIN dbo.eApiAuthTran eaat
+				--	ON eaatd.wRefRowID = eaat.RowID
+				--	WHERE 
+				--	eaat.wType NOT IN ('IPAD3BO','PITPAD')			
+				--	AND (eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' OR eaatd.wProcessID LIKE 'ACCOUNT_LOCK_%')
+				--	AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
+				--	ORDER BY eaatd.wStartDateTime desc
+						
+				SELECT eaatd.wStartDateTime 
+				INTO #sApiAuthTranDtl_LastSuccess
+				FROM dbo.eApiAuthTranDtl eaatd
+				INNER JOIN dbo.eApiAuthTran eaat
+				ON eaatd.wRefRowID = eaat.RowID
+				WHERE 
+				eaat.wType NOT IN ('IPAD3BO','PITPAD')			
+				AND (eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' OR eaatd.wProcessID LIKE 'ACCOUNT_LOCK_%')
+				AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
+
 				SELECT TOP 1 @sLastSuccess = eaatd.wStartDateTime
-					FROM dbo.eApiAuthTranDtl eaatd
-					INNER JOIN dbo.eApiAuthTran eaat
-					ON eaatd.wRefRowID = eaat.RowID
-					WHERE 
-					eaat.wType != 'IPAD3BO'			
-					AND (eaatd.wProcessID = 'RESPONSE_CHECKING_PASS' OR eaatd.wProcessID LIKE 'ACCOUNT_LOCK_%')
-					AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
-					ORDER BY eaatd.wStartDateTime desc
-			
+				FROM #sApiAuthTranDtl_LastSuccess eaatd	
+				ORDER BY eaatd.wStartDateTime DESC
+
 				SET @sLastSuccess = ISNULL(@sLastSuccess,'2010-01-01');
 
 				;WITH cteFailCnt_Source AS (
@@ -394,7 +410,7 @@ BEGIN
 					ON eaatd.wRefRowID = eaat.RowID
 					WHERE 
 					eaatd.wStartDateTime > @sLastSuccess	
-					AND eaat.wType != 'IPAD3BO'			
+					AND eaat.wType NOT IN ('IPAD3BO','PITPAD')			
 					AND eaatd.wProcessID ='RESPONSE_FAIL_IVR'
 					AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
 					ORDER BY eaatd.wStartDateTime desc
@@ -405,7 +421,7 @@ BEGIN
 				)
 
 				SELECT @sFailCnt_ByAgent_IVR = ISNULL(wCnt,0) FROM cteFailCnt WHERE wProcessID = 'RESPONSE_FAIL_IVR'
-				IF (@sFailCnt_ByAgent_IVR IN (3,6,9,12,15) ) AND @pType != 'IPAD3BO'
+				IF (@sFailCnt_ByAgent_IVR IN (3,6,9,12,15) ) AND @pType NOT IN ('IPAD3BO','PITPAD')
 				BEGIN
 					SET @sProcessID = 'ACCOUNT_LOCK_' + CONVERT(VARCHAR(2),@sFailCnt_ByAgent_IVR)
 					SET @pErrCode = '10016004';
@@ -555,6 +571,14 @@ BEGIN
 
 	IF object_id('tempdb..#Api_ReturnRowID') IS NOT NULL
 		DROP TABLE #Api_ReturnRowID
+
+	IF object_id('tempdb..#Api_ReturnRowID') IS NOT NULL
+		DROP TABLE #sApiAuthTranDtl_LastSuccess
 		
 END
+
+
+
+
+
 GO

@@ -312,13 +312,23 @@ BEGIN
 	-------------------------------------------------------------------------------
 	-- Get Return IOU List after the cutoffDate
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pDate, '1900-01-01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSpecialIOUTran VARCHAR(1);
+
+		SET @sTable = 'eSpecialIOUTran';
+		SET @sDateTime = ISNULL(@pDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllSpecialIOUTran AS (
 		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wType FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
 		UNION ALL
-		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wType FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wType FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArchSpecialIOUTran = 'Y'
 	)
     Insert into #sAfterRtnList
 		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD) From cteAllSpecialIOUTran e
@@ -486,7 +496,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wCreditDay, wCheckOutDateTime, wCompNo, wCageCodeIn, wRefNo, wAmountHKD, wTranType, wTotSetAmt,
 			wSite, wAgentCodeInRoll, wUpdBy, wStatus, wLastSettleDate, wType, wAgentCodeIn 
-			FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
@@ -576,7 +586,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wCreditDay, wCheckOutDateTime, wCompNo, wCageCodeIn, wRefNo, wAmountHKD, wTranType, wTotSetAmt,
 			wSite, wAgentCodeInRoll, wUpdBy, wStatus, wLastSettleDate, wType, wAgentCodeIn 
-			FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 

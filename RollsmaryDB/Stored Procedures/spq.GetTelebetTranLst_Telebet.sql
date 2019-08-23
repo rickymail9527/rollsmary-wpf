@@ -50,7 +50,7 @@ BEGIN
 		wLastTelbTranDtlRid	BIGINT	,
 		wType	VARCHAR(20)	,
 		wAgentCode	NVARCHAR(20)	,
-		wAgentCName	NVARCHAR(30)	,
+		wAgentCName	NVARCHAR(50)	,
 		wAgentEName	NVARCHAR(40)	,
 		wCustCName	NVARCHAR(30)	,
 		wCustEName	NVARCHAR(40)	,
@@ -93,21 +93,21 @@ BEGIN
 	SET @pPageNum = ISNULL(@pPageNum, 1);
 	IF @pPageSize <= 0
           SET @pPageSize = 0
-
+		  
 	DECLARE @sChipCodeExchangeList TABLE (
-		wLocationGrp VARCHAR(30),
+		wCompNo int,
 		wChipCode varchar(10),
 		wFinalChipCode VARCHAR(10)
 	)
-	INSERT INTO @sChipCodeExchangeList ( wLocationGrp , wChipCode , wFinalChipCode )
-	VALUES  ( 'philip02', 'HKDCNYA', 'HKDCNYA' ),
-			( 'philip02', 'HKDCNYB', 'HKDCNYB' ),
-			( 'philip02', 'CNYA', 'HKDCNYA' ),
-			( 'philip02', 'CNYB', 'HKDCNYB' ),
-			( 'philip01', 'HKDCNYA', 'CNYA' ),
-			( 'philip01', 'HKDCNYB', 'CNYB' ),
-			( 'philip01', 'CNYA', 'CNYA' ),
-			( 'philip01', 'CNYB', 'CNYB' )
+	INSERT INTO @sChipCodeExchangeList ( wCompNo , wChipCode , wFinalChipCode )
+	VALUES  ( 34, 'HKDCNYA', 'HKDCNYA' ),
+			( 34, 'HKDCNYB', 'HKDCNYB' ),
+			( 34, 'CNYA', 'HKDCNYA' ),
+			( 34, 'CNYB', 'HKDCNYB' ),
+			( 30, 'HKDCNYA', 'CNYA' ),
+			( 30, 'HKDCNYB', 'CNYB' ),
+			( 30, 'CNYA', 'CNYA' ),
+			( 30, 'CNYB', 'CNYB' )
 
 	SELECT mc.RowID
 	INTO #sCustomerLst
@@ -409,7 +409,7 @@ BEGIN
 		INNER JOIN dbo.mCompany mc2 ON mc2.wCompNo = ettd.wCompNo
 		LEFT JOIN @sChipCodeExchangeList sccel
 			ON sccel.wChipCode = ctth.wChipCode
-			AND sccel.wLocationGrp = mc2.wLocationGrp
+				AND sccel.wCompNo = ettd.wCompNo
 		INNER JOIN dbo.mCage mca ON ctth.wCageCodeIn = mca.wCageCodeIn AND mca.wCompNo = mc.wCompNo
 		INNER JOIN dbo.mAgent ma ON ctth.wAgentCodeIn = ma.wAgentCodeIn
 		INNER JOIN dbo.mCustomer c ON c.RowID = ctth.wCustomerRid

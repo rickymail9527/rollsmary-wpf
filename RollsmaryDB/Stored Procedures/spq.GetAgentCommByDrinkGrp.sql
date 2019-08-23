@@ -130,18 +130,28 @@ BEGIN
 		EXEC spq.GetAgentCommDrinkInstant 0, '', @sYearMth, @pAgentCodeIn, @pAgentCodeIn, 'N', 'Y', 'Y', '', @pLocationGrp
 	--------------------------------------------------------------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	--PRINT @sShowRoll;
 		;With cteAllRollTran AS
 		(
-			Select wAgentCodeIn, wTranNo, wCompNo , wCageCodeIn, wSettleInstantTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select wAgentCodeIn, wTranNo, wCompNo , wCageCodeIn, wSettleInstantTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select wAgentCodeIn, wTranNo, wCompNo , wCageCodeIn, wSettleInstantTranNo, wShowType from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn from dbo.eRollTranDtl WITH (nolock)
 		)
@@ -185,7 +195,7 @@ BEGIN
 			WHERE
 				wAgentCodeIn = @pAgentCodeIn
 			AND
-        		wTranType IN ('SO','IO','CIO')
+        		wTranType IN ('SO','IO','CIO','PO')
 			AND
         		wStatus = 'O'
 			GROUP BY
@@ -347,4 +357,6 @@ BEGIN
 		DROP TABLE #sLocCompList
 
 END
+
+
 GO

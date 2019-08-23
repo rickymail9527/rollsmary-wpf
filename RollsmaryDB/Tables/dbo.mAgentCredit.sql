@@ -20,6 +20,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wTTLEXPCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLEXPCreditAmt] DEFAULT ((0)),
 [wCreditAmtYellow] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wCreditAmtYellow] DEFAULT ((0)),
 [wCreditAmtForeign] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wCreditAmtForeign] DEFAULT ((0)),
+[wPokerCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wPokerCreditAmt] DEFAULT ((0)),
 [wFreezeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wFreezeAmt] DEFAULT ((0)),
 [wTTLFreezeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLFreezeAmt] DEFAULT ((0)),
 [wIOUFreezeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wIOUFreezeAmt] DEFAULT ((0)),
@@ -41,6 +42,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wOutstanding_F_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_F_loan] DEFAULT ((0)),
 [wOutstanding_F_Store] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_F_Store] DEFAULT ((0)),
 [wOutstanding_F_NSettle] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_F_NSettle] DEFAULT ((0)),
+[wOutstanding_POKER] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_POKER_1] DEFAULT ((0)),
 [wOutstanding_CAP_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_CAP_N] DEFAULT ((0)),
 [wOutstanding_MTH_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_MTH_N] DEFAULT ((0)),
 [wOutstanding_MASTER_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_MASTER_N] DEFAULT ((0)),
@@ -52,6 +54,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wOutstanding_Y_N_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_Y_N_loan] DEFAULT ((0)),
 [wOutstanding_F_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_F_N] DEFAULT ((0)),
 [wOutstanding_F_N_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_F_N_loan] DEFAULT ((0)),
+[wOutstanding_POKER_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_POKER_N] DEFAULT ((0)),
 [wOutstanding_CAP_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_CAP_OD] DEFAULT ((0)),
 [wOutstanding_MTH_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_MTH_OD] DEFAULT ((0)),
 [wOutstanding_MASTER_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_MASTER_OD] DEFAULT ((0)),
@@ -63,6 +66,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wOutstanding_Y_OD_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_Y_OD_loan] DEFAULT ((0)),
 [wOutstanding_F_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_F_OD] DEFAULT ((0)),
 [wOutstanding_F_OD_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_F_OD_loan] DEFAULT ((0)),
+[wOutstanding_POKER_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wOutstanding_POKER_OD] DEFAULT ((0)),
 [wTTLOutstanding_CAP] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_CAP] DEFAULT ((0)),
 [wTTLOutstanding_MTH] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_MTH] DEFAULT ((0)),
 [wTTLOutstanding_MASTER] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_MASTER] DEFAULT ((0)),
@@ -78,6 +82,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wTTLOutstanding_F_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_F_loan] DEFAULT ((0)),
 [wTTLOutstanding_F_Store] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_F_Store] DEFAULT ((0)),
 [wTTLOutstanding_F_NSettle] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_F_NSettle] DEFAULT ((0)),
+[wTTLOutstanding_POKER] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_POKER] DEFAULT ((0)),
 [wTTLOutstanding_CAP_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_CAP_N] DEFAULT ((0)),
 [wTTLOutstanding_MTH_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_MTH_N] DEFAULT ((0)),
 [wTTLOutstanding_MASTER_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_MASTER_N] DEFAULT ((0)),
@@ -89,6 +94,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wTTLOutstanding_Y_N_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_Y_N_loan] DEFAULT ((0)),
 [wTTLOutstanding_F_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_F_N] DEFAULT ((0)),
 [wTTLOutstanding_F_N_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_F_N_loan] DEFAULT ((0)),
+[wTTLOutstanding_POKER_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_POKER_N] DEFAULT ((0)),
 [wTTLOutstanding_CAP_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_CAP_OD] DEFAULT ((0)),
 [wTTLOutstanding_MTH_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_MTH_OD] DEFAULT ((0)),
 [wTTLOutstanding_MASTER_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_MASTER_OD] DEFAULT ((0)),
@@ -100,6 +106,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wTTLOutstanding_Y_OD_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_Y_OD_loan] DEFAULT ((0)),
 [wTTLOutstanding_F_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_F_OD] DEFAULT ((0)),
 [wTTLOutstanding_F_OD_loan] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_F_OD_loan] DEFAULT ((0)),
+[wTTLOutstanding_POKER_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wTTLOutstanding_POKER_OD] DEFAULT ((0)),
 [wRealOutstanding_CAP] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_CAP] DEFAULT ((0)),
 [wRealOutstanding_MTH] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_MTH] DEFAULT ((0)),
 [wRealOutstanding_MASTER] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_MASTER] DEFAULT ((0)),
@@ -109,6 +116,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wRealOutstanding_CH] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_CH] DEFAULT ((0)),
 [wRealOutstanding_Y] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_Y] DEFAULT ((0)),
 [wRealOutstanding_F] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_F] DEFAULT ((0)),
+[wRealOutstanding_POKER] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_POKER] DEFAULT ((0)),
 [wRealOutstanding_CAP_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_CAP_N] DEFAULT ((0)),
 [wRealOutstanding_MTH_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_MTH_N] DEFAULT ((0)),
 [wRealOutstanding_MASTER_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_MASTER_N] DEFAULT ((0)),
@@ -118,6 +126,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wRealOutstanding_CH_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_CH_N] DEFAULT ((0)),
 [wRealOutstanding_Y_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_Y_N] DEFAULT ((0)),
 [wRealOutstanding_F_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_F_N] DEFAULT ((0)),
+[wRealOutstanding_POKER_N] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_POKER_N] DEFAULT ((0)),
 [wRealOutstanding_CAP_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_CAP_OD] DEFAULT ((0)),
 [wRealOutstanding_MTH_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_MTH_OD] DEFAULT ((0)),
 [wRealOutstanding_MASTER_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_MASTER_OD] DEFAULT ((0)),
@@ -127,6 +136,7 @@ CREATE TABLE [dbo].[mAgentCredit]
 [wRealOutstanding_CH_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_CH_OD] DEFAULT ((0)),
 [wRealOutstanding_Y_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_Y_OD] DEFAULT ((0)),
 [wRealOutstanding_F_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_F_OD] DEFAULT ((0)),
+[wRealOutstanding_POKER_OD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentCredit_wRealOutstanding_POKER_OD] DEFAULT ((0)),
 [wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_mAgentCredit_wUpdBy] DEFAULT ((0)),
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mAgentCredit_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
 ) ON [PRIMARY]
@@ -134,4 +144,6 @@ GO
 ALTER TABLE [dbo].[mAgentCredit] ADD CONSTRAINT [PK_mAgentCredit] PRIMARY KEY CLUSTERED  ([wDate], [wType], [wAgentCodeIn]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_AgentCredit01] ON [dbo].[mAgentCredit] ([wAgentCodeIn], [wType], [wDate]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_AgentCredit02] ON [dbo].[mAgentCredit] ([wType]) ON [PRIMARY]
 GO

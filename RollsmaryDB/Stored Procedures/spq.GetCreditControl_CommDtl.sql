@@ -41,27 +41,42 @@ AS
 		SET @sYearMth = dbo.fnGetNowPeriodYearMonth(@sMainCompNo)
 		SELECT @sLstSixYearMth = CONVERT(varchar(6),DATEADD(month, -6,CONVERT(dateTime, Left(@sYearMth,4)+'/'+Right(@sYearMth,2)+'/01')), 112)
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheSettleTran VARCHAR(1),
+				@sUseArcheSettleTran_TryRun VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01') ;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSettleTran OUTPUT;
+
+		SET @sTable = 'eSettleTran_TryRun';
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
 
 		;WITH cteAllSettleTran AS (
 			SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 		), cteAllSettleTranDtlSum_TryRun AS (
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wTranType, wSettleTranNo FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wTranType, wSettleTranNo FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wTranType, wSettleTranNo FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 		),
 		cteAllSettleTranDtlSum AS (
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wTranType, wSettleTranNo FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wTranType, wSettleTranNo FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wTranType, wSettleTranNo FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArcheSettleTran = 'Y'
 		),
 		cteAllSettleTran_TryRun AS (
 		     SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo FROM dbo.eSettleTran_TryRun AS esttr
 		     UNION ALL
-		     SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		     SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	     ),
 		cteComm AS (
 		SELECT 

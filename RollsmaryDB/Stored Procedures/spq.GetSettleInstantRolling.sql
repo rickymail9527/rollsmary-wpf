@@ -771,13 +771,24 @@ return
 	---------------------------------------------------------------------------------
 	-- All RollTranDtl	
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYear, @sMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wCompNo, wYear, wMonth, wRolling, wRollDateTime, wSettleInstantTranNo, wSetType, wSeqNo
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wCompNo, wYear, wMonth, wRolling, wRollDateTime, wSettleInstantTranNo, wSetType, wSeqNo
 		from dbo.eRollTranDtl WITH (nolock)
@@ -791,7 +802,7 @@ return
 	;WITH cteAllRollTran AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCompNo, wChipCode, wCurrCode, wCardCode, wTableType, wPlayType
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCompNo, wChipCode, wCurrCode, wCardCode, wTableType, wPlayType
 		from dbo.eRollTran WITH (nolock)
@@ -1099,12 +1110,12 @@ return
 	-- B Play / BX 偷食
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wCompNo, wShowType, wPlayType, wTableType, wChipCode, wCardCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCompNo, wShowType, wPlayType, wTableType, wChipCode, wCardCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wShowType, wPlayType, wTableType, wChipCode, wCardCode from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wFxRateChip from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wFxRateChip from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wFxRateChip  from dbo.eRollTranDtl WITH (nolock)
 	), cteBPlayComm as (

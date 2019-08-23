@@ -22,7 +22,7 @@ BEGIN
 		mae.wExpCreditAmt,
 		mae.wStopExp,
 		mae.wExpAutoPay,
-		mae.wMarketLevelType,
+		CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END  AS wMarketLevelType,
 		mae.wAccAppFormData, 
 		mae.wAccAppFormSignRID,		
 		mae.wSmallAmount,
@@ -77,6 +77,7 @@ BEGIN
 		mae.wIsCompRelate,
 		mae.wAgentCodeIn_CompRelate
 	FROM dbo.mAgentExt mae
+	LEFT JOIN mAgentIdentity mi ON mae.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 	INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mae.wAgentCodeIn
 	LEFT JOIN dbo.mAgent ma2 ON ma2.wUpLvlAgentCodeIn = ma.wAgentCodeIn AND ma2.wAuthIdentity = 'MDBOSS' AND ma2.wType = 'AUTH' AND ma2.wStatus = 'A'
 	LEFT JOIN dbo.mCountry mc ON mc.wCountryCode = mae.wPlaceOfIssue

@@ -9,11 +9,14 @@ CREATE PROCEDURE [spq].[GetRptMDWinLossInfoV2]
 (
 	
 	/* Also it be called by SUN API GetAgentMDWinLoss 
-		exec [spq].[GetRptMDWinLossInfoV2] '1000010180', 'N'
+		exec [spq].[GetRptMDWinLossInfoV2] '1000048718', 'N'
 	*/
 	@pAgentCodeIn varchar(14),
 	@pShowSubLevel VARCHAR(1)	
 )
+
+
+
 AS
 BEGIN
 /*
@@ -23,9 +26,11 @@ BEGIN
 		wAgentCode_Old VARCHAR(50),
 		wCName NVARCHAR(50),
 		wNickName NVARCHAR(50),
+		wLang1 NVARCHAR(50),
 		wProvince NVARCHAR(50),
 		wAgentType VARCHAR(50),
 		wAgentIdentity VARCHAR(50),
+		wAgentLevel VARCHAR(10),
 		wTeamFollow VARCHAR(50),
 		wCreateDate DATE,
 		wBirthDate DATE,
@@ -76,7 +81,27 @@ BEGIN
 		wMDBossProvince VARCHAR(50),
 		wUplvlMDBossCName NVARCHAR(30),
 		wUplvlMDBossNickName NVARCHAR(30),
-		wIOUContractNo NVARCHAR(50)
+		wIOUContractNo NVARCHAR(50),
+		wSex CHAR(1),
+		wMDBossSex CHAR(1),
+		wMaxDayPassed		   INT,
+		wMaxDayPassed_F		   INT,
+		wMaxDayPassed_Y		   INT,
+		wMaxDayPassed_AgentOnly INT,
+		wMaxDayPassed_DownOnly  INT,
+		wMaxDayPassed_All	   INT,
+		wIntroducer_Old             NVARCHAR(20),
+        wIntroducer_CName           NVARCHAR(30),
+        wIntroducer_NickName        NVARCHAR(40),
+        wIntroducer_MDBOSSCName     NVARCHAR(30),
+        wIntroducer_MDBOSSNickName  NVARCHAR(40),
+        wIntroducer_Identity        VARCHAR(20),
+        wIntroducer2_Old            NVARCHAR(20),
+        wIntroducer2_CName          NVARCHAR(30),
+        wIntroducer2_NickName       NVARCHAR(40),
+        wIntroducer2_MDBOSSCName    NVARCHAR(30),
+        wIntroducer2_MDBOSSNickName NVARCHAR(40),
+        wIntroducer2_Identity       VARCHAR(20)
 	)
 	Select * from @RESULT;
     RETURN;
@@ -271,6 +296,7 @@ BEGIN
 	DECLARE @wSolution NVARCHAR(1000)
 	DECLARE @wAgentType VARCHAR(15)
 	DECLARE @wAgentIdentity VARCHAR(20)
+	DECLARE @wAgentLevel VARCHAR(20)
 	DECLARE @wTeamFollow NVARCHAR(50)
 	DECLARE @wIOUPenalty DECIMAL(18,4)	
 	DECLARE @wOutstanding_M DECIMAL(18,4)
@@ -293,6 +319,7 @@ BEGIN
 	DECLARE @wTTLOutstanding_Y_OD DECIMAL(18,4)
 	DECLARE @sYearMth VARCHAR(6)
 	DECLARE @sUpLvlAgentCodeIn VARCHAR(14)
+	DECLARE @sNow DATETIME2 = dbo.fnUTC8Now();
 
 	SET @sYearMth = CONVERT(VARCHAR(6), dbo.fnUTC8Now(), 112);
 
@@ -303,7 +330,7 @@ BEGIN
 
 	--Get amount from [spq].[GetAgentSummaryCredit_UpLvl_V3]
 	INSERT INTO #GetAgentSummaryCredit_UpLvl_V3_ResultData
-	EXEC spq.GetAgentSummaryCredit_UpLvl_V3 @pAgentCodeIn,'A'
+	EXEC spq.GetAgentSummaryCredit_UpLvl_V3 @pAgentCodeIn,'A','A','HKD'
 
 	--Get Agent Type
 	--INSERT INTO #tmpAgentType
@@ -315,16 +342,20 @@ BEGIN
 	--OP#14586 加入AGENT Type Detail
 	SELECT
 		@wAgentType = wAgentType,
-		@wAgentIdentity = wAgentIdentity
+		@wAgentIdentity = wAgentIdentity,
+		@wAgentLevel = wAgentLevel
 	FROM
 		dbo.fnGetAgentIdentity(@pAgentCodeIn);
+
+		
+		
 
 		
 	SELECT TOP 1 @wTeamFollow = T.wName +' | '+ U.wCName
 	FROM dbo.mAgentFollow AF
 	INNER JOIN dbo.mAgentFollowDtl AFD
 	ON AF.RowID = AFD.wAgentFollowRid
-	AND AFD.wYearMth = ''
+	AND AFD.wYearMth = '' AND AFD.wStatus = AF.wStatus
 	INNER JOIN dbo.mTeam T
 	ON T.RowID = AF.wTeamRid
 	AND T.wYearMth = ''
@@ -427,16 +458,87 @@ BEGIN
 		mal.wEffectYearMth <= @sYearMth
 		AND (mal.wExpireYearMth = '' OR mal.wExpireYearMth >= @sYearMth);
 
+
+    -- Agent level list
+    SELECT
+	   mal.wAgentCodeIn,
+	   mal.wLvlAgentCodeIn
+    INTO #sLvAgentLst
+    FROM dbo.mAgentLevel mal WITH (NOLOCK)
+    INNER JOIN mAgent ma ON mal.wAgentCodeIn = ma.wAgentCodeIn
+    WHERE mal.wEffectYearMth <= @sYearMth
+		AND (   mal.wExpireYearMth IS NULL
+			   OR mal.wExpireYearMth = ''
+			   OR mal.wExpireYearMth >= @sYearMth
+		    )
+		AND mal.wLvlAgentCodeIn = @pAgentCodeIn;
+
     --SELECT * FROM #GetAgentSummaryCredit_UpLvl_V3_ResultData AS gasculvrd;
 		
-	
-	
+    -- IOU Day Passed
+    WITH cteIOUData AS
+    (
+	   SELECT
+		  tala.wLvlAgentCodeIn,
+		  tala.wAgentCodeIn,
+		  iou.wIOUType,
+		  IIF(iou.wStatus = 'C',
+			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), ISNULL(iou.wLastSettleDate, @sNow)) - ISNULL(iou.wCreditDay, 0) + 1),
+			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) AS wDayPassed
+	   FROM #sLvAgentLst tala
+	   INNER JOIN dbo.eIOUTran AS iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
+											 AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+	   UNION ALL
+	   SELECT
+		  tala.wLvlAgentCodeIn,
+		  tala.wAgentCodeIn,
+		  iou.wIOUType,
+		  IIF(iou.wStatus = 'C',
+			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), ISNULL(iou.wLastSettleDate, @sNow)) - ISNULL(iou.wCreditDay, 0) + 1),
+			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) AS wDayPassed
+	   FROM #sLvAgentLst tala
+	   INNER JOIN arch.vwIOUTran AS iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
+											   AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+	   UNION ALL
+	   SELECT
+		  tala.wLvlAgentCodeIn,
+		  tala.wAgentCodeIn,
+		  iou.wType,
+		  IIF(iou.wStatus = 'C',
+			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), ISNULL(iou.wLastSettleDate, @sNow)) - ISNULL(iou.wCreditDay, 0) + 1),
+			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) AS wDayPassed
+	   FROM #sLvAgentLst tala
+	   INNER JOIN dbo.eSpecialIOUTran AS iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
+												   AND iou.wTranType IN ('SO', 'IO', 'CIO')
+	   UNION ALL
+	   SELECT
+		  tala.wLvlAgentCodeIn,
+		  tala.wAgentCodeIn,
+		  iou.wType,
+		  IIF(iou.wStatus = 'C',
+			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), ISNULL(iou.wLastSettleDate, @sNow)) - ISNULL(iou.wCreditDay, 0) + 1),
+			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) AS wDayPassed
+	   FROM #sLvAgentLst tala
+	   INNER JOIN arch.vwSpecialIOUTran AS iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
+													AND iou.wTranType IN ('SO', 'IO', 'CIO')
+    )
+    SELECT
+	   MAX(IIF(d.wIOUType NOT IN ('Y', 'F'), d.wDayPassed, 0)) AS wMaxDayPassed,
+	   MAX(IIF(d.wIOUType = 'F', d.wDayPassed, 0)) AS wMaxDayPassed_F,
+	   MAX(IIF(d.wIOUType = 'Y', d.wDayPassed, 0)) AS wMaxDayPassed_Y,
+	   MAX(IIF(d.wAgentCodeIn = @pAgentCodeIn, d.wDayPassed, 0)) AS wMaxDayPassed_AgentOnly,
+	   MAX(IIF(d.wAgentCodeIn <> @pAgentCodeIn, d.wDayPassed, 0)) AS wMaxDayPassed_DownOnly,
+	   MAX(d.wDayPassed) AS wMaxDayPassed_All
+    INTO #sIOUDayPassed
+    FROM cteIOUData AS d
+    WHERE d.wDayPassed > 0;
+
 	--Final Result
-	SELECT AG.wAgentCodeIn, AG.wAgentCode_Old, AG.wCName,  AG.wNickName,
+	SELECT AG.wAgentCodeIn, AG.wAgentCode_Old, AG.wCName,  AG.wNickName, ml.wTitle AS wLang1, AG.wSex,
 		--ISNULL(LU.wTitle, '') AS wProvince,
 		ISNULL(cy.wCName, '') + (CASE WHEN (AG.wNationality = 'CHN') THEN ISNULL(province.wCName, '') + ISNULL(province.wCSuffix, '') + ISNULL(city.wCName, '') + ISNULL(city.wCSuffix, '') + ISNULL(county.wCName, '') + ISNULL(county.wCSuffix, '') ELSE '' END) AS wProvince, 
 		ISNULL(cy2.wCName,'') AS wPlaceOfIssue,
-		ISNULL(@wAgentType,'') AS wAgentType, ISNULL(@wAgentIdentity,'') AS wAgentIdentity, isnull(@wTeamFollow , '')AS wTeamFollow, AG.wCreateDate, AG.wBirthDate, convert(int,DATEDIFF(d, AG.wBirthDate, getdate())/365.25) AS wAge,
+		ISNULL(@wAgentType,'') AS wAgentType, ISNULL(@wAgentIdentity,'') AS wAgentIdentity, AG.wAccountType AS wAgentLevel, isnull(@wTeamFollow , '')AS wTeamFollow, AG.wCreateDate, AG.wBirthDate, convert(int,DATEDIFF(d, AG.wBirthDate, getdate())/365.25) AS wAge,
 		@wBAmount AS wBAmount,
 		(AC.wCapitalAmt + AC.wMthInterestAmt + AC.wCreditAmt + AC.wCreditCapitalAmt + AC.wMasterCasinoCreditAmt) AS wCredit_SUM, 
 		AC.wCapitalAmt, AC.wMthInterestAmt, 
@@ -482,8 +584,26 @@ BEGIN
 		ISNULL(mdcy.wCName, '') + (CASE WHEN (ma2.wNationality = 'CHN') THEN ISNULL(mdprovince.wCName + mdprovince.wCSuffix + mdcity.wCName + mdcity.wCSuffix + mdcounty.wCName + mdcounty.wCSuffix, '') ELSE '' END) AS wMDBossProvince, 
 		ma3.wCName AS wUplvlMDBossCName,
 		ma3.wNickName AS wUplvlMDBossNickName,
-		AG.wIOUContractNo
-
+		ma3.wSex AS wMDBossSex,
+		AG.wIOUContractNo,
+		ISNULL(sidp.wMaxDayPassed, 0) AS wMaxDayPassed,
+		ISNULL(sidp.wMaxDayPassed_F, 0) AS wMaxDayPassed_F,
+		ISNULL(sidp.wMaxDayPassed_Y, 0) AS wMaxDayPassed_Y,
+		ISNULL(sidp.wMaxDayPassed_AgentOnly, 0) AS wMaxDayPassed_AgentOnly,
+		ISNULL(sidp.wMaxDayPassed_DownOnly, 0) AS wMaxDayPassed_DownOnly,
+		ISNULL(sidp.wMaxDayPassed_All, 0) AS wMaxDayPassed_All,
+		ISNULL(itd.wAgentCode_Old, '') AS wIntroducer_Old,
+		ISNULL(itd.wCName, '') AS wIntroducer_CName,
+		ISNULL(itd.wNickName, '') AS wIntroducer_NickName,		
+		ISNULL(itd_mdboss.wCName, '') AS wIntroducer_MDBOSSCName,
+		ISNULL(itd_mdboss.wNickName, '') AS wIntroducer_MDBOSSNickName,
+		IIF(ISNULL(ag.wIntroducerCodeIn, '') = '', '', (SELECT idid.wAgentIdentity FROM dbo.fnGetAgentIdentity(ag.wIntroducerCodeIn) AS idid)) AS wIntroducer_Identity,
+		ISNULL(itd2.wAgentCode_Old, '') AS wIntroducer2_Old,
+		ISNULL(itd2.wCName, '') AS wIntroducer2_CName,
+		ISNULL(itd2.wNickName, '') AS wIntroducer2_NickName,		
+		ISNULL(itd2_mdboss.wCName, '') AS wIntroducer2_MDBOSSCName,
+		ISNULL(itd2_mdboss.wNickName, '') AS wIntroducer2_MDBOSSNickName,
+		IIF(ISNULL(ag.wIntroducerCodeIn2, '') = '', '', (SELECT idid2.wAgentIdentity FROM dbo.fnGetAgentIdentity(ag.wIntroducerCodeIn2) AS idid2)) AS wIntroducer2_Identity
 	FROM dbo.mAgent AG
 	LEFT JOIN dbo.mAgent ma2
 		ON ma2.wUpLvlAgentCodeIn = AG.wAgentCodeIn AND ma2.wAuthIdentity = 'MDBOSS' AND ma2.wType = 'AUTH' AND ma2.wStatus = 'A'
@@ -515,7 +635,18 @@ BEGIN
 		ON mdae.wCityCode = mdcity.wCountryDtlCode
 	LEFT JOIN dbo.mCountryDtl mdcounty
 		ON mdae.wCountyCode = mdcounty.wCountryDtlCode
+     LEFT JOIN #sIOUDayPassed AS sidp 	 
+	 ON 1 = 1
+	 LEFT JOIN mLookUp ml 
+	 ON ml.wCode = AG.wLang1 AND ml.wType ='ACCT_SPOKEN'
+	 LEFT JOIN dbo.mAgent AS itd ON itd.wAgentCodeIn = ag.wIntroducerCodeIn
+	 LEFT JOIN dbo.mAgent itd_mdboss
+		ON itd_mdboss.wUpLvlAgentCodeIn = itd.wAgentCodeIn AND itd_mdboss.wAuthIdentity = 'MDBOSS' AND itd_mdboss.wType = 'AUTH' AND itd_mdboss.wStatus = 'A'
+	 LEFT JOIN dbo.mAgent AS itd2 ON itd2.wAgentCodeIn = ag.wIntroducerCodeIn2
+	 LEFT JOIN dbo.mAgent itd2_mdboss
+		ON itd2_mdboss.wUpLvlAgentCodeIn = itd2.wAgentCodeIn AND itd2_mdboss.wAuthIdentity = 'MDBOSS' AND itd2_mdboss.wType = 'AUTH' AND itd2_mdboss.wStatus = 'A'
 	WHERE AG.wAgentCodeIn = @pAgentCodeIn
+	
 	
 	
 
@@ -526,5 +657,10 @@ BEGIN
 			DROP TABLE #GetAgentSummaryCredit_UpLvl_V3_ResultData
 	IF object_id('tempdb..#tmpAgentType') IS NOT NULL
 			DROP TABLE #tmpAgentType
+    IF object_id('tempdb..#sLvAgentLst') IS NOT NULL
+			DROP TABLE #sLvAgentLst
+	   IF object_id('tempdb..#sIOUDayPassed') IS NOT NULL
+			DROP TABLE #sIOUDayPassed
 END
+
 GO

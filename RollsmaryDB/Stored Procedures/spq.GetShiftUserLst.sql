@@ -28,8 +28,18 @@ BEGIN
 	SET @pPageNum = ISNULL(@pPageNum, 1);
 	SET @pType = ISNULL(@pType,'PLACE');
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchShiftUser VARCHAR(1);
+
+		SET @sTable = 'eShiftUser';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchShiftUser OUTPUT;	--varchar(1)
 
 	;WITH cteAllShiftUser AS (
 		SELECT RowID, wCageCodeIn, wCompNo, wDate, wLineGrp, wDutyCompNo, wDutyCageCodeIn, wShift, wUpdBy, wUpdDt, wUserRID,
@@ -38,7 +48,7 @@ BEGIN
 		UNION ALL
 		SELECT RowID, wCageCodeIn, wCompNo, wDate, wLineGrp, wDutyCompNo, wDutyCageCodeIn, wShift, wUpdBy, wUpdDt, wUserRID,
 		wDeptCode, wStartDt, wEndDt, wGuid, wType, wOperateLocationGrp 
-		FROM arch.vwShiftUser AS vsu WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwShiftUser AS vsu WITH (nolock) WHERE @sUseArchShiftUser = 'Y'
 	),tResult AS (
 		SELECT CASE @pSort
 			WHEN 'DEFAULT' THEN

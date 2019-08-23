@@ -27,7 +27,7 @@ BEGIN
 		ON cca.wAgentCodeIn = ag.wAgentCodeIn
 	INNER JOIN 
 		dbo.mAgentExt ext 
-		ON cca.wAgentCodeIn = ag.wAgentCodeIn
+		ON cca.wAgentCodeIn = ext.wAgentCodeIn
 	INNER JOIN
 		dbo.mUsr usr
 		ON cca.wUpdBy = usr.RowID      
@@ -36,5 +36,6 @@ BEGIN
 
     
 END
+
 
 GO

@@ -44,12 +44,28 @@ BEGIN
 
 	SET @pCompNo = ISNULL(@pCompNo,0)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@dFDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@dFDate, '1900-01-01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
 
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = ISNULL(@dFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = ISNULL(@dFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 	),  cteAllCustWinLossTran AS (
@@ -59,7 +75,7 @@ BEGIN
 		UNION ALL
 		SELECT RowID, wWinLoss, wLeaveRemark,wCapitalRemark,wStartTime, wEndTime, wRollTranNo, wCompNo, wTableCodeIn,
 		wCustomerRid, wDate 
-		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	),  tResult AS(
 		SELECT  ROW_NUMBER() OVER(ORDER BY 
 							--ag.wAgentCode,

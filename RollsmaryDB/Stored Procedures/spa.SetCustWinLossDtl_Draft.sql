@@ -122,11 +122,11 @@ BEGIN
 						ISNULL(wStatus, 'O'),
 						wEndTime,
 						ISNULL(wRemark, ''),
-						wCapitalRemark_IPad,
-						wLeaveRemark_IPad,
+						ISNULL(wCapitalRemark_IPad, ''),
+						ISNULL(wLeaveRemark_IPad, ''),
 						wUpdBy,
 						wUpdDt,
-						wTableAmt_IPad
+						ISNULL(wTableAmt_IPad,0)
             FROM #sDataSet_CustWinLossDtl_Draft
 
 
@@ -143,7 +143,7 @@ BEGIN
 					wLeaveRemark_IPad = ISNULL(dcwdd.wLeaveRemark_IPad, ISNULL(cwr.wLeaveRemark_IPad, '')),
 					wUpdBy = dcwdd.wUpdBy,
 					wUpdDt = dcwdd.wUpdDt,
-					wTableAmt_IPad = dcwdd.wTableAmt_IPad
+					wTableAmt_IPad = ISNULL(dcwdd.wTableAmt_IPad,cwr.wTableAmt_IPad)
 				FROM dbo.eCustWinLossDtl_Draft cwr
 				INNER JOIN #sDataSet_CustWinLossDtl_Draft AS dcwdd ON cwr.wCustWinLossTranRID = dcwdd.wCustWinLossTranRID
 			END			
@@ -175,11 +175,11 @@ BEGIN
 							ISNULL(wStatus, 'O'),
 							wEndTime,
 							ISNULL(wRemark, ''),
-							wCapitalRemark_IPad,
-							wLeaveRemark_IPad,
+							ISNULL(wCapitalRemark_IPad, ''),
+							ISNULL(wLeaveRemark_IPad, ''),
 							wUpdBy,
 							wUpdDt,
-							wTableAmt_IPad
+							ISNULL(wTableAmt_IPad,0)
 				FROM #sDataSet_CustWinLossDtl_Draft
 			END
 	    END

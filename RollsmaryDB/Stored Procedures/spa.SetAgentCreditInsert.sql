@@ -44,8 +44,7 @@ BEGIN
 	   wAgentCodeIn   VARCHAR(14),
 	   wIouContractNo NVARCHAR(50)
     );
-
-
+	--SELECT * FROM @sReturnAgent;RETURN;
 
     SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = 'OK';
@@ -116,7 +115,12 @@ BEGIN
 			  wShareDate DATE,
 			  wCreditExpiryDate DATE,
 			  wExtGrpCreditAmt NUMERIC(18, 4),
-			  wExtGrpCreditAmtDiff NUMERIC(18, 4)
+			  wExtGrpCreditAmtDiff NUMERIC(18, 4),
+			  wCentralCreditUpdBy BIGINT, 
+			  wCentralCreditUpdDt datetime2(7),
+			  wCreditPresetAmt	NUMERIC(18,4),
+			  wPokerCreditAmt	NUMERIC(18, 4),
+			  wPokerCreditAmtDiff	NUMERIC(18, 4)
 		   );
 
     --SELECT TOP 1
@@ -223,16 +227,16 @@ BEGIN
 			 INSERT INTO @sReturnAgent VALUES (@cAgentCodeIn, @sIouContractNo);
 		  END;
 
-		  -- update Credit Expiry Date
-		  DECLARE @sCreditExpiryDate DATE;
+		  -- update Credit Expiry Date (2018-06-14, 搬入SetCreditTran做)
+		  --DECLARE @sCreditExpiryDate DATE;
 
-		  SELECT @sCreditExpiryDate = wCreditExpiryDate FROM dbo.eCreditTran WHERE RowID = @rtnRowId;
+		  --SELECT @sCreditExpiryDate = wCreditExpiryDate FROM dbo.eCreditTran WHERE RowID = @rtnRowId;
 
-		  UPDATE dbo.eCreditTran
-		  SET wCreditExpiryDate = @sCreditExpiryDate, wIOUContractNo = @sIouContractNo
-		  WHERE wAgentCodeIn = @cAgentCodeIn
-			   AND RowID != @rtnRowId
-			   AND wStatus = 'O';
+		  --UPDATE dbo.eCreditTran
+		  --SET wCreditExpiryDate = @sCreditExpiryDate, wIOUContractNo = @sIouContractNo
+		  --WHERE wAgentCodeIn = @cAgentCodeIn
+			 --  AND RowID != @rtnRowId
+			 --  AND wStatus = 'O';
 
 		  ----Update mAgent if IOU Contract No Change
 		  --IF @sIouContractNoChanged = 1 BEGIN
@@ -319,4 +323,5 @@ BEGIN
     -- Return RowID affected  
     SELECT wAgentCodeIn, wIouContractNo FROM @sReturnAgent;
 END;
+
 GO

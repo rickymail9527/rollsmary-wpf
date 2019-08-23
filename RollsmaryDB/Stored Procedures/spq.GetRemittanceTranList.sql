@@ -7,6 +7,7 @@ CREATE PROCEDURE [spq].[GetRemittanceTranList]
 	版面: 匯款交易 
 	EXEC [spq].[GetRemittanceTranList] 10,'1000000001',NULL,NULL,NULL,'','','','',1,20
 */
+	@pLocation		AS VARCHAR(50),
 	@pCompNo		AS int,
 	@pCageCodeIn	AS VARCHAR(14),
 	@pAgentCodeIn	AS varchar(14),
@@ -36,8 +37,20 @@ BEGIN
 	IF @pPageSize <= 0
 		SET @pPageSize = 10;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+			DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),			
+				@sUseArchRemittanceTran VARCHAR(1);
+
+
+		SET @sTable = 'eRemittanceTran';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRemittanceTran OUTPUT;	--varchar(1)
+
 	
 	;WITH cteAllRemittanceTran AS (
 	   SELECT ert.RowID,
@@ -98,7 +111,7 @@ BEGIN
 			vrt.wIsVoid,
 			vrt.wExchangeStatus,
 			vrt.wAuthBy,
-			vrt.wGuid FROM arch.vwRemittanceTran AS vrt WHERE @sUseArch = 'Y'
+			vrt.wGuid FROM arch.vwRemittanceTran AS vrt WHERE @sUseArchRemittanceTran = 'Y'
     ),
     cteData AS(
 		SELECT r.RowID,r.wRefNo, r.wCompNo, c.wCName as wCompCName, r.wCageCodeIn, r.wCurDateTime, r.wDate, 
@@ -123,7 +136,10 @@ BEGIN
 	INNER JOIN
 		mCurrency toCurr on r.wToCurrCode = toCurr.wCurrCode	
 
-	WHERE (r.wCompNo = @pCompNo OR @pCompNo = 0) AND (r.wCageCodeIn = @pCageCodeIn OR @pCageCodeIn = '') AND
+	WHERE 
+		(c.wLocation = @pLocation OR @pLocation = '') AND
+		(r.wCompNo = @pCompNo OR @pCompNo = 0) AND 
+		(r.wCageCodeIn = @pCageCodeIn OR @pCageCodeIn = '') AND
 		(r.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '') AND
 		(r.wInputDate >= @pFromDate OR @pFromDate IS NULL) AND (r.wInputDate < = @pToDate OR @pToDate IS NULL) AND
 		(r.wTranType = @pTranType OR @pTranType = '') AND
@@ -145,5 +161,6 @@ BEGIN
 
 		FETCH NEXT @pPageSize ROWS ONLY;
 END
+
 
 GO

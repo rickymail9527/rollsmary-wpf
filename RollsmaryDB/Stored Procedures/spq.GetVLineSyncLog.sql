@@ -139,7 +139,7 @@ BEGIN
 				@sDbName + '_Sync.dbo.eApiLogDoneVLine AS aldvl WHERE [wType] =  ''SYNC'' AND wApiName LIKE ''Smart%'' ' + @sSql2Condtion;
 
 	SET @sUnionSql = 'SELECT TOP ' + CONVERT(NVARCHAR(20), @pPageSize) + ' * ' + 
-					 'FROM (SELECT ROW_NUMBER() OVER(ORDER BY unionTbl.wCurDateTime) AS wRowNum, * FROM (' + @sSql + ' UNION ' + @sSql2 + ') AS unionTbl) AS finalTbl ' + 
+					 'FROM (SELECT ROW_NUMBER() OVER(ORDER BY unionTbl.wCurDateTime DESC) AS wRowNum, * FROM (' + @sSql + ' UNION ' + @sSql2 + ') AS unionTbl) AS finalTbl ' + 
 					 'WHERE finalTbl.wRowNum BETWEEN ' + @dFirstRow + ' AND ' + @dLastRow;
 	
 	--PRINT @sUnionSql;

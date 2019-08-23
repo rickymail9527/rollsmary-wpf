@@ -17,17 +17,17 @@ CREATE PROCEDURE [spa].[SetSMSDailyAccount_All_WinLoss]
       @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) OUTPUT
     )
-AS --DECLARE 
-    --@pDate	  DATE = '2015-10-05',
-    --@pMainCompNo INT = 10,
-    --@pUpdby	  BIGINT = 1000000000,
-    --@pSMSType	  VARCHAR(50) = 'SMS_DAILY_ACCOUNT_ALL_WINLOSS',
-    --@pSMSGrp	  VARCHAR(50) = '',
-    --@pUserType	  VARCHAR(10) = '',
-    --@pNoOp	  CHAR(1)		 = 'N',
-    --@pNonceToken VARCHAR(64),
-    --@pErrCode	  INT		 = 0,
-    --@pErrMsg	  NVARCHAR(200);
+AS --DECLARE @pDate DATE = '2018-09-01' ,
+--    @pMainCompNo INT = 10 ,
+--    @pUpdby BIGINT = 1000000000 ,
+--    @pSMSType VARCHAR(50) = 'SMS_DAILY_ACCOUNT_ALL_WINLOSS' ,
+--    @pSMSGrp VARCHAR(50) = '' ,
+--    @pUserType VARCHAR(10) = '' ,
+--    @pNoOp CHAR(1)		 = 'N' ,
+--    @pNonceToken VARCHAR(64) ,
+--    @pErrCode INT		 = 0 ,
+--    @pErrMsg NVARCHAR(200);
+    
     SET NOCOUNT ON;
     
     DECLARE @sExcludeCompLst TABLE ( wCompNo INT );
@@ -69,7 +69,7 @@ AS --DECLARE
             ( wCompNo
             )
             SELECT  CAST(item AS INT)
-            FROM    dbo.fnSplit('10, 50, 61, 70, 90, 16, 86, 21, 29, 23, 25,26, 28, 80, 85, 27, 31, 51, 53, 35, 42, 52, 30', ',');
+            FROM    dbo.fnSplit('10, 50, 61, 70, 90, 16, 86, 21, 29, 23, 25,26, 28, 80, 85, 27, 31, 51, 53, 35, 42, 52', ',');
 
     
 	-- 取 賭場上下數 -> 上下數
@@ -77,7 +77,7 @@ AS --DECLARE
             ( wCompNo
             )
             SELECT  CAST(item AS INT)
-            FROM    dbo.fnSplit('18, 40, 33, 34, 36, 43', ',');
+            FROM    dbo.fnSplit('18, 40, 33, 34, 36, 43, 30', ',');
 
 
 
@@ -218,6 +218,16 @@ WITH    cteCompWinLossTranRatio
           wFxRate NUMERIC(12, 6) ,
           wFxRateDivide NUMERIC(12, 6)
         );
+	
+    CREATE TABLE #sCompanyLstWithRateOrg
+        (
+          wCompNo INT ,
+          wLocationGrp VARCHAR(30) ,
+          wCurrCode VARCHAR(3) ,
+          wToCurrCode VARCHAR(3) ,
+          wFxRate NUMERIC(12, 6) ,
+          wFxRateDivide NUMERIC(12, 6)
+        );
 
     DECLARE @sCurrRate TABLE
         (
@@ -226,6 +236,8 @@ WITH    cteCompWinLossTranRatio
           wFxRate NUMERIC(12, 6) ,
           wFxRateDivide NUMERIC(12, 6)
         );
+
+   
 
     CREATE TABLE #sSettlePeriod
         (
@@ -406,6 +418,21 @@ WITH    cteCompWinLossTranRatio
                 
             END;
 	
+	 INSERT  INTO #sCompanyLstWithRateOrg
+                ( wCompNo ,
+                  wLocationGrp ,
+                  wCurrCode ,
+                  wToCurrCode ,
+                  wFxRate ,
+                  wFxRateDivide
+                )
+                SELECT  wCompNo ,
+                        wLocationGrp ,
+                        wCurrCode ,
+                        wToCurrCode ,
+                        wFxRate ,
+                        wFxRateDivide
+                FROM    #sCompanyLstWithRate;
 
 
         UPDATE  c
@@ -558,8 +585,8 @@ WITH    cteCompWinLossTranRatio
         SELECT  @sLastYearStartDate = MIN(wStartDate) ,
                 @sLastYearEndDate = MAX(wEndDate)
         FROM    #sSettlePeriodByLastYear;
-
-	-------------------------------------------------------------------------------------------------------------------
+	--------------------------------
+	
   /*  UPDATE  ra
     SET     ra.wFxRate = CASE WHEN ra.wLocationGrp IN ( 'philip01', 'philip02' ) THEN 1
                               ELSE ra.wFxRate
@@ -587,20 +614,67 @@ WITH    cteCompWinLossTranRatio
                                END
     FROM    #sCompanyLstWithRateByLastYear ra;*/
 	-----------------------------------------------------------------------------------------------------------------------
+	CREATE TABLE #tmpPitTranWinLoss(
+		PitTranRowID BIGINT,
+		wDate DATE,
+		wCompNo INT,
+		wCurrCode VARCHAR(3),
+		wWinLoss NUMERIC(18,4),
+		wRollTranNo VARCHAR(14)
+	)
 
+	;WITH cteTmpPitTranRoll AS (
+		SELECT 
+			ROW_NUMBER() OVER(PARTITION BY ptr.PitTranRID, ptr.PitDate ORDER BY ptr.CrtTimestamp DESC) AS RowNum, 
+			ptr.PitTranRID, 
+			pt.CompNo, 
+			pt.CageCodeIn, 
+			ptr.PitDate, 
+			ptr.PitYear, 
+			ptr.PitMonth, 
+			pt.RollTranNo, 
+			pt.CurrCode, 
+			pt.FxRate, 
+			ptr.WinLoss 
+		FROM sunerp.dbo.PitTranRoll ptr
+		INNER JOIN SUNERP.dbo.PitTran pt
+			ON pt.RowID = ptr.PitTranRID
+		WHERE    ptr.PitDate >= @sStartDate
+                                AND ptr.PitDate <= @sEndDate
+	)
+	INSERT INTO #tmpPitTranWinLoss
+	(
+	    PitTranRowID,
+	    wDate,
+	    wCompNo,
+	    wCurrCode,
+	    wWinLoss,
+		wRollTranNo
+	)
+	SELECT cptr.PitTranRID,
+		cptr.PitDate,
+		cptr.CompNo,
+		cptr.CurrCode,
+		cptr.WinLoss,
+		cptr.RollTranNo
+	FROM cteTmpPitTranRoll cptr
+	WHERE cptr.RowNum = 1
+	AND cptr.PitDate >= @sStartDate
+    AND cptr.PitDate <= @sEndDate
 
 	-- 場面數 (A+ B)
-        WITH    cteWinLoss
+        ;WITH    cteWinLoss
                   AS ( SELECT   cwl.wDate ,
                                 cwl.wCompNo ,
                                 cwl.wCurrCode ,
                                 cwl.wWinLoss
-                       FROM     eCustWinLossTran cwl
+                       FROM     #tmpPitTranWinLoss cwl
                                 INNER JOIN #sSettlePeriod s ON s.wCompNo = cwl.wCompNo
                        WHERE    cwl.wDate >= @sStartDate
                                 AND cwl.wDate <= @sEndDate
                         --AND s.wLocationGrp IN ( 'philip01', 'philip02', 'vietnam' )
-                                AND s.wLocationGrp IN ( 'philip01', 'viet01' )
+                            --    AND s.wLocationGrp IN ( 'philip01', 'viet01' )		-- Date: 12/07/2018 Change Logic viet01 to  賭場 --> 公務數
+                                AND s.wLocationGrp IN ( 'philip01' )
                      ),
                 cteLastWinLoss
                   AS ( SELECT   cwl.wCompNo ,
@@ -705,7 +779,8 @@ WITH    cteCompWinLossTranRatio
                 cteLastCompWinLoss
                   AS ( SELECT   cwl.wCompNo ,
                                 CAST(SUM(( CASE WHEN sp.wLocationGrp IN ( 'philip02' ) THEN cwl.wWinLoss
-                                                WHEN sp.wLocationGrp IN ( 'philip01', 'viet01' ) THEN 0
+                                              --  WHEN sp.wLocationGrp IN ( 'philip01', 'viet01' ) THEN 0	-- Change Logic 12/07/2018  R#29985 越南要由場面數改用公務數
+                                                WHEN sp.wLocationGrp IN ( 'philip01' ) THEN 0
                                                 ELSE cwl.wCasinoWinLoss
                                            END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
                                                           ELSE 1 / mc.wFxRateDivide
@@ -721,7 +796,8 @@ WITH    cteCompWinLossTranRatio
                 cteCurrCompWinLoss
                   AS ( SELECT   cwl.wCompNo ,
                                 CAST(SUM(( CASE WHEN sp.wLocationGrp IN ( 'philip02' ) THEN cwl.wWinLoss
-                                                WHEN sp.wLocationGrp IN ( 'philip01', 'viet01' ) THEN 0
+                                              --  WHEN sp.wLocationGrp IN ( 'philip01', 'viet01' ) THEN 0	-- Change Logic 12/07/2018  R#29985 越南要由場面數改用公務數
+                                                WHEN sp.wLocationGrp IN ( 'philip01' ) THEN 0
                                                 ELSE cwl.wCasinoWinLoss
                                            END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
                                                           ELSE 1 / mc.wFxRateDivide
@@ -1092,7 +1168,7 @@ WITH    cteCompWinLossTranRatio
                                 ( CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E' ) THEN cwl.wWinLoss
                                        ELSE 0
                                   END ) AS wWinLossB
-                       FROM     eCustWinLossTran cwl
+                       FROM     #tmpPitTranWinLoss cwl
                                 INNER JOIN #sSettlePeriod s ON s.wCompNo = cwl.wCompNo
                                 INNER JOIN @sCustWinLossCompLst c ON c.wCompNo = s.wCompNo
                                 INNER JOIN dbo.eRollTran rt ON rt.wTranNo = cwl.wRollTranNo
@@ -1132,21 +1208,119 @@ WITH    cteCompWinLossTranRatio
                                                                 AND cwl.wDate <= @pDate
                        GROUP BY cwl.wCompNo
                      ),
+				 -- 外團 數
+                cteLastWinLossExt
+                  AS ( SELECT   cwlt.wCompNo ,
+                                ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+                                                  ELSE 0
+                                             END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                            ELSE 1 / mc.wFxRateDivide
+                                                       END )) / 10000, 0) * -1 AS wWinLossA ,
+                                ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+                                                  ELSE 0
+                                             END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                            ELSE 1 / mc.wFxRateDivide
+                                                       END )) / 10000, 0) AS wWinLossB
+                       FROM     dbo.eCompWinLossTran cwlt
+                                INNER JOIN dbo.eCompWinLossTranDtl cwltd ON cwltd.wCompWLTranRowID = cwlt.RowID
+                                INNER JOIN @sCustWinLossCompLst c ON c.wCompNo = cwlt.wCompNo
+                                INNER JOIN #sCompanyLstWithRate mc ON mc.wCompNo = cwlt.wCompNo
+                                                                      AND mc.wCurrCode = cwltd.wCurrCode
+                                INNER JOIN #sSettlePeriod s ON s.wCompNo = cwlt.wCompNo
+                                                               AND cwlt.wDate >= s.wStartDate
+                                                               AND cwlt.wDate < @pDate
+                       WHERE    cwltd.wCompName != 'SUNCITY'
+                       GROUP BY cwlt.wCompNo
+
+						/*SELECT   cwlt.wCompNo ,
+                                ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'A' THEN cwltd.wWinLossAmt
+                                                  ELSE 0
+                                             END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                            ELSE 1 / mc.wFxRateDivide
+                                                       END )) / 10000, 0) AS wWinLossA ,
+                                ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+                                                  ELSE 0
+                                             END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                            ELSE 1 / mc.wFxRateDivide
+                                                       END )) / 10000, 0) AS wWinLossB
+                       FROM     dbo.eCompWinLossTran cwlt
+                                INNER JOIN dbo.eCompWinLossTranDtl cwltd ON cwltd.wCompWLTranRowID = cwlt.RowID
+                                INNER JOIN @sCustWinLossCompLst c ON c.wCompNo = cwlt.wCompNo
+                                INNER JOIN #sCompanyLstWithRate mc ON mc.wCompNo = cwlt.wCompNo
+                                                                      AND mc.wCurrCode = cwltd.wCurrCode
+                                INNER JOIN #sSettlePeriod s ON s.wCompNo = cwlt.wCompNo
+                                                               AND cwlt.wDate >= s.wStartDate
+                                                               AND cwlt.wDate < @pDate
+                       WHERE    cwltd.wCompName != 'SUNCITY'
+                       GROUP BY cwlt.wCompNo*/
+                     ),
+                cteCurrWinLossExt
+                  AS ( SELECT   cwlt.wCompNo ,
+                                ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+                                                  ELSE 0
+                                             END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                            ELSE 1 / mc.wFxRateDivide
+                                                       END )) / 10000, 0) * -1 AS wWinLossA ,
+                                ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+                                                  ELSE 0
+                                             END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                            ELSE 1 / mc.wFxRateDivide
+                                                       END )) / 10000, 0) AS wWinLossB
+                       FROM     dbo.eCompWinLossTran cwlt
+                                INNER JOIN dbo.eCompWinLossTranDtl cwltd ON cwltd.wCompWLTranRowID = cwlt.RowID
+                                INNER JOIN @sCustWinLossCompLst c ON c.wCompNo = cwlt.wCompNo
+                                INNER JOIN #sCompanyLstWithRate mc ON mc.wCompNo = cwlt.wCompNo
+                                                                      AND mc.wCurrCode = cwltd.wCurrCode
+                                INNER JOIN #sSettlePeriod s ON s.wCompNo = cwlt.wCompNo
+                                                               AND cwlt.wDate >= s.wStartDate
+                                                               AND cwlt.wDate <= @pDate
+                       WHERE    cwltd.wCompName != 'SUNCITY'
+                       GROUP BY cwlt.wCompNo
+				       /*SELECT   cwlt.wCompNo ,
+                                ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'A' THEN cwltd.wWinLossAmt
+                                                  ELSE 0
+                                             END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                            ELSE 1 / mc.wFxRateDivide
+                                                       END )) / 10000, 0) AS wWinLossA ,
+                                ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+                                                  ELSE 0
+                                             END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                            ELSE 1 / mc.wFxRateDivide
+                                                       END )) / 10000, 0) AS wWinLossB
+                       FROM     dbo.eCompWinLossTran cwlt
+                                INNER JOIN dbo.eCompWinLossTranDtl cwltd ON cwltd.wCompWLTranRowID = cwlt.RowID
+                                INNER JOIN @sCustWinLossCompLst c ON c.wCompNo = cwlt.wCompNo
+                                INNER JOIN #sCompanyLstWithRate mc ON mc.wCompNo = cwlt.wCompNo
+                                                                      AND mc.wCurrCode = cwltd.wCurrCode
+                                INNER JOIN #sSettlePeriod s ON s.wCompNo = cwlt.wCompNo
+                                                               AND cwlt.wDate >= s.wStartDate
+                                                               AND cwlt.wDate <= @pDate
+                       WHERE    cwltd.wCompName != 'SUNCITY'
+                       GROUP BY cwlt.wCompNo*/
+                     ),
                 cteMergeLst
                   AS ( SELECT   wCompNo
                        FROM     cteLastWinLoss
                        UNION
                        SELECT   wCompNo
                        FROM     cteCurrWinLoss
+                       UNION
+                       SELECT   wCompNo
+                       FROM     cteLastWinLossExt
+                       UNION
+                       SELECT   wCompNo
+                       FROM     cteCurrWinLossExt
                      ),
                 cteWL
-                  AS ( SELECT   SUM(( ISNULL(ccwl.wWinLossA, 0) - ISNULL(lcwl.wWinLossA, 0) ) * ( CASE WHEN ra.wCode IS NOT NULL THEN ra.wRatio / 100
-                                                                                                       ELSE 1
-                                                                                                  END )) AS wWinlossA_Day ,
-                                SUM(( ISNULL(ccwl.wWinLossB, 0) - ISNULL(lcwl.wWinLossB, 0) )) AS wWinlossB_Day
+                  AS ( SELECT   SUM(( ( ISNULL(ccwl.wWinLossA, 0) + ISNULL(ccwlExt.wWinLossA, 0) ) - ( ISNULL(lcwl.wWinLossA, 0) + ISNULL(lcwlExt.wWinLossA, 0) ) ) * ( CASE WHEN ra.wCode IS NOT NULL THEN ra.wRatio / 100
+                                                                                                                                                                             ELSE 1
+                                                                                                                                                                        END )) AS wWinlossA_Day ,
+                                SUM(( ( ISNULL(ccwl.wWinLossB, 0) + ISNULL(ccwlExt.wWinLossB, 0) ) - ( ISNULL(lcwl.wWinLossB, 0) + ISNULL(lcwlExt.wWinLossB, 0) ) )) AS wWinlossB_Day
                        FROM     cteMergeLst mgcomp
                                 LEFT JOIN cteCurrWinLoss ccwl ON ccwl.wCompNo = mgcomp.wCompNo
                                 LEFT JOIN cteLastWinLoss lcwl ON lcwl.wCompNo = mgcomp.wCompNo
+                                LEFT JOIN cteCurrWinLossExt ccwlExt ON ccwlExt.wCompNo = mgcomp.wCompNo
+                                LEFT JOIN cteLastWinLossExt lcwlExt ON lcwlExt.wCompNo = mgcomp.wCompNo
                                 LEFT JOIN #sRatio ra ON ra.wCode = mgcomp.wCompNo
                                                         AND ra.wType = 'COMP'
                      )
@@ -1167,8 +1341,8 @@ WITH    cteCompWinLossTranRatio
                                                                        END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
                                                                                       ELSE 1 / mc.wFxRateDivide
                                                                                  END )) / 10000, 0)
-        FROM    dbo.eCompWinLossTran cwlt
-                INNER JOIN dbo.eCompWinLossTranDtl cwltd ON cwltd.wCompWLTranRowID = cwlt.RowID
+        FROM    dbo.eCompWinLossTran cwlt WITH ( NOLOCK )
+                INNER JOIN dbo.eCompWinLossTranDtl cwltd WITH ( NOLOCK ) ON cwltd.wCompWLTranRowID = cwlt.RowID
                 INNER JOIN @sCompWinLossCompLst c ON c.wCompNo = cwlt.wCompNo
                 INNER JOIN #sCompanyLstWithRate mc ON mc.wCompNo = cwlt.wCompNo
                                                       AND mc.wCurrCode = cwltd.wCurrCode
@@ -1193,10 +1367,10 @@ WITH    cteCompWinLossTranRatio
                                 ( CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E' ) THEN cwl.wWinLoss
                                        ELSE 0
                                   END ) AS wWinLossB
-                       FROM     eCustWinLossTran cwl
+                       FROM     #tmpPitTranWinLoss cwl WITH ( NOLOCK )
                                 INNER JOIN #sSettlePeriod s ON s.wCompNo = cwl.wCompNo
                                 INNER JOIN @sCustWinLossCompLst c ON c.wCompNo = s.wCompNo
-                                INNER JOIN dbo.eRollTran rt ON rt.wTranNo = cwl.wRollTranNo
+                                INNER JOIN dbo.eRollTran rt WITH ( NOLOCK ) ON rt.wTranNo = cwl.wRollTranNo
                        WHERE    cwl.wDate >= @sStartDate
                                 AND cwl.wDate <= @sEndDate
                                 --AND s.wCompNo IN ( 10, 50, 61, 70, 90, 16, 86, 21, 29, 23, 25, 28, 80, 85, 27, 31, 51, 35, 42 )
@@ -1225,6 +1399,44 @@ WITH    cteCompWinLossTranRatio
         FROM    cteCurrWinLoss;
 	
 
+	--'Monthly-Part Ia' 外團數
+        --SELECT  @sTotAMonthlyWinLoss = ISNULL(@sTotAMonthlyWinLoss, 0) + ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'A' THEN cwltd.wWinLossAmt
+        --                                                                                   ELSE 0
+        --                                                                              END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+        --                                                                                             ELSE 1 / mc.wFxRateDivide
+        --                                                                                        END ) * ( CASE WHEN ra.wCode IS NOT NULL THEN ra.wRatio / 100
+        --                                                                                                       ELSE 1
+        --                                                                                                  END )) / 10000, 0) ,
+        --        @sTotBMonthlyWinLoss = ISNULL(@sTotBMonthlyWinLoss, 0) + ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+        --                                                                                   ELSE 0
+        --                                                                              END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+        --                                                                                             ELSE 1 / mc.wFxRateDivide
+        --                                                                                        END )) / 10000, 0)
+
+        SELECT  @sTotAMonthlyWinLoss = ISNULL(@sTotAMonthlyWinLoss, 0) - ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+                                                                                           ELSE 0
+                                                                                      END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                                                                     ELSE 1 / mc.wFxRateDivide
+                                                                                                END ) * ( CASE WHEN ra.wCode IS NOT NULL THEN ra.wRatio / 100
+                                                                                                               ELSE 1
+                                                                                                          END )) / 10000, 0) ,
+                @sTotBMonthlyWinLoss = ISNULL(@sTotBMonthlyWinLoss, 0) + ISNULL(SUM(( CASE WHEN cwltd.wChipType = 'B' THEN cwltd.wWinLossAmt
+                                                                                           ELSE 0
+                                                                                      END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                                                                     ELSE 1 / mc.wFxRateDivide
+                                                                                                END )) / 10000, 0)
+        FROM    dbo.eCompWinLossTran cwlt WITH ( NOLOCK )
+                INNER JOIN @sCustWinLossCompLst c ON c.wCompNo = cwlt.wCompNo
+                INNER JOIN dbo.eCompWinLossTranDtl cwltd WITH ( NOLOCK ) ON cwltd.wCompWLTranRowID = cwlt.RowID
+                INNER JOIN #sCompanyLstWithRate mc ON mc.wCompNo = cwlt.wCompNo
+                                                      AND mc.wCurrCode = cwltd.wCurrCode
+                INNER JOIN #sSettlePeriod s ON s.wCompNo = cwlt.wCompNo
+                LEFT JOIN #sRatio ra ON ra.wCode = cwlt.wCompNo
+                                        AND ra.wType = 'COMP'
+        WHERE   cwltd.wCompName != 'SUNCITY'
+                AND cwlt.wDate >= s.wStartDate
+                AND cwlt.wDate <= @pDate; 
+
    
 
 	--'Monthly-Part II' 
@@ -1240,9 +1452,9 @@ WITH    cteCompWinLossTranRatio
                                                                            END ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
                                                                                           ELSE 1 / mc.wFxRateDivide
                                                                                      END )) / 10000, 0)
-        FROM    dbo.eCompWinLossTran cwlt
+        FROM    dbo.eCompWinLossTran cwlt WITH ( NOLOCK )
                 INNER JOIN @sCompWinLossCompLst c ON c.wCompNo = cwlt.wCompNo
-                INNER JOIN dbo.eCompWinLossTranDtl cwltd ON cwltd.wCompWLTranRowID = cwlt.RowID
+                INNER JOIN dbo.eCompWinLossTranDtl cwltd WITH ( NOLOCK ) ON cwltd.wCompWLTranRowID = cwlt.RowID
                 INNER JOIN #sCompanyLstWithRate mc ON mc.wCompNo = cwlt.wCompNo
                                                       AND mc.wCurrCode = cwltd.wCurrCode
                 INNER JOIN #sSettlePeriod s ON s.wCompNo = cwlt.wCompNo
@@ -1386,10 +1598,10 @@ WITH    cteCompWinLossTranRatio
     WHERE   r.wYearMth = @pYearMth
             AND r.wDate < @pDate;*/
 
-        SELECT  @sLastDateAPlayRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ( '', 'E' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
+        SELECT  @sLastDateAPlayRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ( '' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
                                                          ELSE 0
                                                     END), 0) ,
-                @sLastDateBPlayRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
+                @sLastDateBPlayRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E', 'BE' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
                                                          ELSE 0
                                                     END), 0)
         FROM    dbo.eRollTranDtl rd WITH ( NOLOCK )
@@ -1403,6 +1615,7 @@ WITH    cteCompWinLossTranRatio
                 AND rd.wDate < @pDate;
  
 
+
 		
 /*
     SELECT  @sTotARealMonthlyRolling = ISNULL(SUM(( r.wRollingAPlayHKD )) / 10000, 0) ,
@@ -1412,10 +1625,10 @@ WITH    cteCompWinLossTranRatio
             AND r.wDate <=  @pYearMth; */
 	
 	
-        SELECT  @sTotARealMonthlyRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ( '', 'E' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
+        SELECT  @sTotARealMonthlyRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ( '' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
                                                            ELSE 0
                                                       END), 0) ,
-                @sTotBRealMonthlyRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
+                @sTotBRealMonthlyRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E', 'BE' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
                                                            ELSE 0
                                                       END), 0)
         FROM    dbo.eRollTranDtl rd WITH ( NOLOCK )
@@ -1427,6 +1640,110 @@ WITH    cteCompWinLossTranRatio
         WHERE   rr.wRollRatio <> 0
            -- AND rd.wYear + rd.wMonth = @pYearMth
                 AND rd.wDate <= @pDate;
+
+
+
+ -- Easy-Bet Rolling ------------------------------------------------------------------------
+        DECLARE @sLastDateAPlayRolling_EasyBet NUMERIC(18, 4);
+        DECLARE @sLastDateBPlayRolling_EasyBet NUMERIC(18, 4);
+        DECLARE @sTotARealMonthlyRolling_EasyBet NUMERIC(18, 4);
+        DECLARE @sTotBRealMonthlyRolling_EasyBet NUMERIC(18, 4);
+
+		-- Daily 
+        SELECT  @sLastDateAPlayRolling_EasyBet = SUM(CASE WHEN ett.wRatio = 0 THEN ettieb.wRolling * ISNULL(sclwro.wFxRate, 0)
+                                                          ELSE 0
+                                                     END) ,
+                @sLastDateBPlayRolling_EasyBet = SUM(CASE WHEN ett.wRatio > 0 THEN ettieb.wRolling * ISNULL(sclwro.wFxRate, 0)
+                                                          ELSE 0
+                                                     END)
+        FROM    dbo.eTelebetTranInfo_EasyBet ettieb WITH ( NOLOCK )
+                INNER JOIN dbo.eTelebetTran ett ON ett.wSessionID = ettieb.wSessionID
+                INNER JOIN #sSettlePeriodRolling sp WITH ( NOLOCK ) ON sp.wCompNo = ettieb.wCompNo
+                                                                       AND sp.wStartDate <= ettieb.wDate
+                                                                       AND ettieb.wDate <= sp.wEndDate
+                INNER JOIN #sCompanyLstWithRateOrg sclwro ON sclwro.wCompNo = ettieb.wCompNo
+                                                             AND sclwro.wCurrCode = ett.wCurrCode
+        WHERE   ettieb.wType = 'DAY_END_SETTLE'
+                AND ettieb.wDate < @pDate
+        GROUP BY ettieb.wCompNo ,
+                ettieb.wDate;
+
+		-- Monthly 
+        SELECT  @sTotARealMonthlyRolling_EasyBet = SUM(CASE WHEN ett.wRatio = 0 THEN ettieb.wRolling * ISNULL(sclwro.wFxRate, 0)
+                                                            ELSE 0
+                                                       END) ,
+                @sTotBRealMonthlyRolling_EasyBet = SUM(CASE WHEN ett.wRatio > 0 THEN ettieb.wRolling * ISNULL(sclwro.wFxRate, 0)
+                                                            ELSE 0
+                                                       END)
+        FROM    dbo.eTelebetTranInfo_EasyBet ettieb WITH ( NOLOCK )
+                INNER JOIN dbo.eTelebetTran ett ON ett.wSessionID = ettieb.wSessionID
+                INNER JOIN #sSettlePeriodRolling sp WITH ( NOLOCK ) ON sp.wCompNo = ettieb.wCompNo
+                                                                       AND sp.wStartDate <= ettieb.wDate
+                                                                       AND ettieb.wDate <= sp.wEndDate
+                INNER JOIN #sCompanyLstWithRateOrg sclwro ON sclwro.wCompNo = ettieb.wCompNo
+                                                             AND sclwro.wCurrCode = ett.wCurrCode
+        WHERE   ettieb.wType = 'DAY_END_SETTLE'
+                AND ettieb.wDate <= @pDate
+        GROUP BY ettieb.wCompNo ,
+                ettieb.wDate;
+
+        SET @sLastDateAPlayRolling = @sLastDateAPlayRolling + ISNULL(@sLastDateAPlayRolling_EasyBet, 0);
+        SET @sLastDateBPlayRolling = @sLastDateBPlayRolling + ISNULL(@sLastDateBPlayRolling_EasyBet, 0);
+        SET @sTotARealMonthlyRolling = @sTotARealMonthlyRolling + ISNULL(@sTotARealMonthlyRolling_EasyBet, 0);
+        SET @sTotBRealMonthlyRolling = @sTotBRealMonthlyRolling + ISNULL(@sTotBRealMonthlyRolling_EasyBet, 0);
+
+---------------------------------------------------------------------------------------------------------
+
+-- SCMv3 Rolling ------------------------------------------------------------------------
+        DECLARE @sLastDateAPlayRolling_SCMv3 NUMERIC(18, 4);
+        DECLARE @sLastDateBPlayRolling_SCMv3 NUMERIC(18, 4);
+        DECLARE @sTotARealMonthlyRolling_SCMv3 NUMERIC(18, 4);
+        DECLARE @sTotBRealMonthlyRolling_SCMv3 NUMERIC(18, 4);
+
+		-- Daily 
+        SELECT  @sLastDateAPlayRolling_SCMv3 = SUM(CASE WHEN tt.Ratio = 0 THEN ttds.Rolling * ISNULL(sclwro.wFxRate, 0)
+                                                          ELSE 0
+                                                     END) ,
+                @sLastDateBPlayRolling_SCMv3 = SUM(CASE WHEN tt.Ratio > 0 THEN ttds.Rolling * ISNULL(sclwro.wFxRate, 0)
+                                                          ELSE 0
+                                                     END)
+        FROM    SUNERP.dbo.TelebetTranDailySnapshot ttds WITH ( NOLOCK )
+                INNER JOIN SUNERP.dbo.TelebetTran tt ON tt.AdmissionID = ttds.AdmissionID
+                INNER JOIN #sSettlePeriodRolling sp WITH ( NOLOCK ) ON sp.wCompNo = ttds.CompNo
+                                                                       AND sp.wStartDate <= ttds.PitDate
+                                                                       AND ttds.PitDate <= sp.wEndDate
+                INNER JOIN #sCompanyLstWithRateOrg sclwro ON sclwro.wCompNo = ttds.CompNo
+                                                             AND sclwro.wCurrCode = tt.CurrCode
+        WHERE   ttds.PitDate < @pDate
+        GROUP BY ttds.CompNo ,
+                ttds.PitDate;
+
+		-- Monthly 
+        SELECT  @sTotARealMonthlyRolling_SCMv3 = SUM(CASE WHEN tt.Ratio = 0 THEN ttds.Rolling * ISNULL(sclwro.wFxRate, 0)
+                                                            ELSE 0
+                                                       END) ,
+                @sTotBRealMonthlyRolling_SCMv3 = SUM(CASE WHEN tt.Ratio > 0 THEN ttds.Rolling * ISNULL(sclwro.wFxRate, 0)
+                                                            ELSE 0
+                                                       END)
+        FROM    SUNERP.dbo.TelebetTranDailySnapshot ttds WITH ( NOLOCK )
+                INNER JOIN SUNERP.dbo.TelebetTran tt ON tt.AdmissionID = ttds.AdmissionID
+                INNER JOIN #sSettlePeriodRolling sp WITH ( NOLOCK ) ON sp.wCompNo = ttds.CompNo
+                                                                       AND sp.wStartDate <= ttds.PitDate
+                                                                       AND ttds.PitDate <= sp.wEndDate
+                INNER JOIN #sCompanyLstWithRateOrg sclwro ON sclwro.wCompNo = ttds.CompNo
+                                                             AND sclwro.wCurrCode = tt.CurrCode
+        WHERE   ttds.PitDate <= @pDate
+        GROUP BY ttds.CompNo ,
+                ttds.PitDate;
+
+        SET @sLastDateAPlayRolling = @sLastDateAPlayRolling + ISNULL(@sLastDateAPlayRolling_SCMv3, 0);
+        SET @sLastDateBPlayRolling = @sLastDateBPlayRolling + ISNULL(@sLastDateBPlayRolling_SCMv3, 0);
+        SET @sTotARealMonthlyRolling = @sTotARealMonthlyRolling + ISNULL(@sTotARealMonthlyRolling_SCMv3, 0);
+        SET @sTotBRealMonthlyRolling = @sTotBRealMonthlyRolling + ISNULL(@sTotBRealMonthlyRolling_SCMv3, 0);
+
+---------------------------------------------------------------------------------------------------------
+
+		      
 
 
 		
@@ -1532,10 +1849,10 @@ WITH    cteCompWinLossTranRatio
     WHERE   r.wYearMth = @pYearMth
             AND r.wDate <= @pDate;*/
 
-        SELECT  @sTotARealMonthlyRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ( '', 'E' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
+        SELECT  @sTotARealMonthlyRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') IN ( '' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
                                                            ELSE 0
                                                       END), 0) ,
-                @sTotBRealMonthlyRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
+                @sTotBRealMonthlyRolling = ISNULL(SUM(CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E', 'BE' ) THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip / 10000
                                                            ELSE 0
                                                       END), 0)
         FROM    dbo.eRollTranDtl rd WITH ( NOLOCK )
@@ -1547,6 +1864,14 @@ WITH    cteCompWinLossTranRatio
         WHERE   rr.wRollRatio <> 0
            -- AND rd.wYear + rd.wMonth = @pYearMth
                 AND rd.wDate <= @pDate;
+
+	-- Easy-Bet
+        SET @sTotARealMonthlyRolling = @sTotARealMonthlyRolling + ISNULL(@sTotARealMonthlyRolling_EasyBet, 0);
+        SET @sTotBRealMonthlyRolling = @sTotBRealMonthlyRolling + ISNULL(@sTotBRealMonthlyRolling_EasyBet, 0);
+
+	-- SCMv3
+        SET @sTotARealMonthlyRolling = @sTotARealMonthlyRolling + ISNULL(@sTotARealMonthlyRolling_SCMv3, 0);
+        SET @sTotBRealMonthlyRolling = @sTotBRealMonthlyRolling + ISNULL(@sTotBRealMonthlyRolling_SCMv3, 0);
 
 
 
@@ -1939,7 +2264,7 @@ WITH    cteCompWinLossTranRatio
 
         SET @sMessage = @sMessage + N'(以上數據均以港幣結算)…會計' + @sUpdbyID;
 
-
+		
 		-----create transaction -------------------------------------------------------------    
         IF @sBeginTranCount = 0
             BEGIN
@@ -1974,7 +2299,7 @@ WITH    cteCompWinLossTranRatio
                 COMMIT;
             END;
 		
-        --SELECT  @sMessage;
+    --SELECT  @sMessage;
 
     END TRY
     BEGIN CATCH
@@ -2025,6 +2350,8 @@ WITH    cteCompWinLossTranRatio
         DROP TABLE #sDtilList_Macau;
     IF OBJECT_ID('tempdb..#sCompanyLstWithRate') IS NOT NULL
         DROP TABLE #sCompanyLstWithRate;
+    IF OBJECT_ID('tempdb..#sCompanyLstWithRateOrg') IS NOT NULL
+        DROP TABLE #sCompanyLstWithRateOrg;
     IF OBJECT_ID('tempdb..#sSettlePeriod') IS NOT NULL
         DROP TABLE #sSettlePeriod;
     IF OBJECT_ID('tempdb..#sSettlePeriodByLastMth') IS NOT NULL

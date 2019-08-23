@@ -41,14 +41,16 @@ BEGIN
 			cast(0 as numeric(22,4)) as wPHP,
 			cast(0 as numeric(22,4)) as wAUD,
 			cast(0 as numeric(22,4)) as wKRW,
+			cast(0 as numeric(22,4)) as wUSD,
 			cast(0 as numeric(22,4)) as wDnHKD,			
 			cast(0 as numeric(22,4)) as wDnCNY,
 			cast(0 as numeric(22,4)) as wDnPHP,
 			cast(0 as numeric(22,4)) as wDnAUD,
-			cast(0 as numeric(22,4)) as wDnKRW
+			cast(0 as numeric(22,4)) as wDnKRW,
+			cast(0 as numeric(22,4)) as wDnUSD
 
 	return
-	*/
+	--*/
 	CREATE TABLE #TmpResultSet
 		(		
 			wSettleTranNo	varchar(14),
@@ -95,11 +97,13 @@ BEGIN
 			wPHP				numeric(22,4) default(0),
 			wAUD				numeric(22,4) default(0),
 			wKRW				numeric(22,4) default(0),
+			wUSD				numeric(22,4) default(0),
 			wDnHKD				numeric(22,4) default(0),			
 			wDnCNY				numeric(22,4) default(0),
 			wDnPHP				numeric(22,4) default(0),
 			wDnAUD				numeric(22,4) default(0),
-			wDnKRW				numeric(22,4) default(0)
+			wDnKRW				numeric(22,4) default(0),
+			wDnUSD				numeric(22,4) default(0)
 		)
 	CREATE TABLE #sSettleTranNoLst
 		(		
@@ -131,8 +135,6 @@ BEGIN
 			(
 			SELECT  e.wAgentCodeIn, m.wLocationGrp,
 					e.wCurrCode AS  wCurrCode, 
-					--sum(wC_Roll+wS_Roll+wI_Roll+wCI_Roll) as wRolling,
-					--sum(wC_Comm+wS_Comm+wI_Comm+wCI_Comm) as wComm,
 					sum(isnull(wC_RollOrg,0)+isnull(wS_RollOrg,0)+isnull(wI_RollOrg,0)+isnull(wCI_RollOrg,0)) as wRolling,
 					sum(isnull(wC_CommOrg,0)+isnull(wS_CommOrg,0)+isnull(wI_CommOrg,0)+isnull(wCI_CommOrg,0)) as wComm,
 					max(wSettleTranNO) as wSettleTranNo
@@ -156,8 +158,6 @@ BEGIN
 		   cteRollDtlDnDtl as (
 			SELECT  e.wAgentCodeIn, m.wLocationGrp,
 					e.wCurrCode AS  wCurrCode, 
-					--sum(wC_Roll+wS_Roll+wI_Roll+wCI_Roll) as wRolling,
-					--sum(wC_Comm+wS_Comm+wI_Comm+wCI_Comm) as wComm,
 					sum(CASE WHEN e.wShowType in ('B', 'BE') THEN 0 ELSE isnull(wC_RollOrg,0)+isnull(wS_RollOrg,0)+isnull(wI_RollOrg,0)+isnull(wCI_RollOrg,0) END) as wRolling,
 					sum(CASE WHEN e.wShowType in ('B', 'BE') THEN 0 ELSE  ISNULL(wC_CommOrg,0)+isnull(wS_CommOrg,0)+isnull(wI_CommOrg,0)+isnull(wCI_CommOrg,0) END) as wComm,
 					max(wSettleTranNO) as wSettleTranNo
@@ -180,8 +180,6 @@ BEGIN
 		  ), cteRollDtlDn as (
 			SELECT  wAgentCodeIn, wLocationGrp,
 					wCurrCode AS  wCurrCode, 
-					--sum(wC_Roll+wS_Roll+wI_Roll+wCI_Roll) as wRolling,
-					--sum(wC_Comm+wS_Comm+wI_Comm+wCI_Comm) as wComm,
 					sum(wRolling) as wRolling,
 					sum(wComm) as wComm,
 					max(wSettleTranNO) as wSettleTranNo
@@ -228,8 +226,6 @@ BEGIN
 			(
 			SELECT  e.wAgentCodeIn, m.wLocationGrp,
 					e.wCurrCode AS  wCurrCode, 
-					--sum(wC_Roll+wS_Roll+wI_Roll+wCI_Roll) as wRolling,
-					--sum(wC_Comm+wS_Comm+wI_Comm+wCI_Comm) as wComm,
 					sum(isnull(wC_RollOrg,0)+isnull(wS_RollOrg,0)+isnull(wI_RollOrg,0)+isnull(wCI_RollOrg,0)) as wRolling,
 					sum(isnull(wC_CommOrg,0)+isnull(wS_CommOrg,0)+isnull(wI_CommOrg,0)+isnull(wCI_CommOrg,0)) as wComm,
 					max(wSettleTranNO) as wSettleTranNo
@@ -253,8 +249,6 @@ BEGIN
 		   cteRollDtlDnDtl as (
 			SELECT  e.wAgentCodeIn, m.wLocationGrp,
 					e.wCurrCode AS  wCurrCode, 
-					--sum(wC_Roll+wS_Roll+wI_Roll+wCI_Roll) as wRolling,
-					--sum(wC_Comm+wS_Comm+wI_Comm+wCI_Comm) as wComm,
 					sum(CASE WHEN e.wShowType in ('B', 'BE') THEN 0 ELSE isnull(wC_RollOrg,0)+isnull(wS_RollOrg,0)+isnull(wI_RollOrg,0)+isnull(wCI_RollOrg,0) END) as wRolling,
 					sum(CASE WHEN e.wShowType in ('B', 'BE') THEN 0 ELSE  ISNULL(wC_CommOrg,0)+isnull(wS_CommOrg,0)+isnull(wI_CommOrg,0)+isnull(wCI_CommOrg,0) END) as wComm,
 					max(wSettleTranNO) as wSettleTranNo
@@ -277,8 +271,6 @@ BEGIN
 		  ), cteRollDtlDn as (
 			SELECT  wAgentCodeIn, wLocationGrp,
 					wCurrCode AS  wCurrCode, 
-					--sum(wC_Roll+wS_Roll+wI_Roll+wCI_Roll) as wRolling,
-					--sum(wC_Comm+wS_Comm+wI_Comm+wCI_Comm) as wComm,
 					sum(wRolling) as wRolling,
 					sum(wComm) as wComm,
 					max(wSettleTranNO) as wSettleTranNo
@@ -364,20 +356,6 @@ BEGIN
 	end
 		
 	Select Top 1 @sSettleTranNo =wSettleTranNo from #sSettleTranNoLst 
-	
-	/*  
-	insert into #TmpResultSet (wSettleTranNo,	
-							wSortID,
-							wType,	
-							wAgentCodeIn, 
-							wLocationGrp, 
-							wCurrCode, 
-							wComm)
-		select  @sSettleTranNo , '50', 'CommPaid' as wType, 
-				@pAgentCodeIn, wLocationGrp , wCurrCode , sum(wComm)
-		from #sTranDtlSum
-		group by wAgentCodeIn, wLocationGrp , wCurrCode
-	*/
 
 	insert into #TmpResultSet (wSettleTranNo,	
 							wSortID,
@@ -817,8 +795,8 @@ BEGIN
 	--Select * from #TmpResultSet order by wSortID 
 		
 	insert into #sRtnList (wAgentCodeIn, wSettleTranNo, wSortID, wType, wLocationGrp, 
-							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW,
-							wDnHKD , wDnCNY, wDnPHP, wDnAUD , wDnKRW)
+							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW, wUSD,
+							wDnHKD , wDnCNY, wDnPHP, wDnAUD, wDnKRW, wDnUSD)
 	select wAgentCodeIn, max(wSettleTranNo), wSortID, wType, wLocationGrp,
 		  sum(case when wType='Roll' and wCurrCode='HKD' then wRolling
 				   when wType='CommDtl' and wCurrCode='HKD' then wComm
@@ -836,6 +814,9 @@ BEGIN
 		  sum(case when wType='Roll' and wCurrCode='KRW' then wRolling
 				   when wType='CommDtl' and wCurrCode='KRW' then wComm 
 				   else 0 end) as wKRW,
+		  SUM(case when wType='Roll' and wCurrCode='USD' then wRolling
+				   when wType='CommDtl' and wCurrCode='USD' then wComm 
+				   else 0 end) as wUSD,
 		  sum(case when wType='Roll' and wCurrCode='HKD' then wRollingDn
 				   when wType='CommDtl' and wCurrCode='HKD' then wCommDn
 				   else 0 end) as wDnHKD,		  
@@ -850,7 +831,10 @@ BEGIN
 				   else 0 end) as wDnAUD,
 		  sum(case when wType='Roll' and wCurrCode='KRW' then wRollingDn
 				   when wType='CommDtl' and wCurrCode='KRW' then wCommDn 
-				   else 0 end) as wDnKRW
+				   else 0 end) as wDnKRW,
+		  sum(case when wType='Roll' and wCurrCode='USD' then wRollingDn
+				   when wType='CommDtl' and wCurrCode='USD' then wCommDn 
+				   else 0 end) as wDnUSD
 	from #TmpResultSet 
 	where wType in ('Roll','CommDtl')
 	group by wAgentCodeIn, wSortID, wType, wLocationGrp 
@@ -862,11 +846,13 @@ BEGIN
 		  sum((case when wCurrCode='PHP' then wComm else 0 end)) as wPHP,
 		  sum((case when wCurrCode='AUD' then wComm else 0 end)) as wAUD,
 		  sum((case when wCurrCode='KRW' then wComm else 0 end)) as wKRW,
+		  sum((case when wCurrCode='USD' then wComm else 0 end)) as wUSD,
 		  sum((case when wCurrCode='HKD' then wCommDn else 0 end)) as wDnHKD,		  
 		  sum((case when wCurrCode='CNY' then wCommDn else 0 end)) as wDnCNY,
 		  sum((case when wCurrCode='PHP' then wCommDn else 0 end)) as wDnPHP,
 		  sum((case when wCurrCode='AUD' then wCommDn else 0 end)) as wDnAUD,
-		  sum((case when wCurrCode='KRW' then wCommDn else 0 end)) as wDnKRW
+		  sum((case when wCurrCode='KRW' then wCommDn else 0 end)) as wDnKRW,
+		  sum((case when wCurrCode='USD' then wCommDn else 0 end)) as wDnUSD
 	from #TmpResultSet 
 	where wType In ('RollTotal', 'CommTotal', 'CommPaid', 'Penalty','PenaltyDeduct')
 	group by wAgentCodeIn, wSortID, wType
@@ -879,116 +865,90 @@ BEGIN
 		  sum((case when wCurrCode='PHP' then wComm else 0 end)) as wPHP,
 		  sum((case when wCurrCode='AUD' then wComm else 0 end)) as wAUD,
 		  sum((case when wCurrCode='KRW' then wComm else 0 end)) as wKRW,
+		  sum((case when wCurrCode='USD' then wComm else 0 end)) as wUSD,
 		  sum((case when wCurrCode='HKD' then wCommDn else 0 end)) as wDnHKD,		  
 		  sum((case when wCurrCode='CNY' then wCommDn else 0 end)) as wDnCNY,
 		  sum((case when wCurrCode='PHP' then wCommDn else 0 end)) as wDnPHP,
 		  sum((case when wCurrCode='AUD' then wCommDn else 0 end)) as wDnAUD,
-		  sum((case when wCurrCode='KRW' then wCommDn else 0 end)) as wDnKRW
+		  sum((case when wCurrCode='KRW' then wCommDn else 0 end)) as wDnKRW,
+		  sum((case when wCurrCode='USD' then wCommDn else 0 end)) as wDnUSD
 	from #TmpResultSet 
 	where wType In ('DrinkToCash')
 	group by wAgentCodeIn, wSortID, wType
 
-	--union all
-	--select wAgentCodeIn, max(wSettleTranNo), wSortID, wType, '' as wLocationGrp,
-	--	  sum((case when wCurrCode='HKD' then wComm else 0 end)) as wHKD,
-	--	  0 as wHKD_NonShare,
-	--	  sum((case when wCurrCode='CNY' then wComm else 0 end)) as wCNY,
-	--	  sum((case when wCurrCode='PHP' then wComm else 0 end)) as wPHP,
-	--	  sum((case when wCurrCode='AUD' then wComm else 0 end)) as wAUD,
-	--	  sum((case when wCurrCode='KRW' then wComm else 0 end)) as wKRW
-	--from #TmpResultSet 
-	--where wType ='CommTotal'
-	--group by wAgentCodeIn, wSortID, wType
 	union all
 	select wAgentCodeIn, max(wSettleTranNo), wSortID, wType, '' as wLocationGrp,
 		  sum((case when wLocationGrp ='mac01' then wSharePoint else 0 end)) as wHKD,
 		  sum((case when wLocationGrp ='mac01' then wNonSharePoint else 0 end)) as wHKD_NonShare,
-		  0 as wCNY,
+		  sum((case when wLocationGrp in ('viet01') then wSharePoint else 0 end)) as wCNY,
 		  sum((case when wLocationGrp in ('philip01', 'philip02') then wSharePoint else 0 end)) as wPHP,
 		  sum((case when wLocationGrp in ('aust01') then wSharePoint else 0 end)) as wAUD,
 		  sum((case when wLocationGrp in ('kor01') then wSharePoint else 0 end)) as wKRW,
-		  0 as wDnHKD, 0 as wDnCNY, 0 as wDnPHP, 0 as wDnAUD, 0 as wDnKRW
-	from #TmpResultSet 
-	--where wType in ('Bonus', 'BFDrink', 'BFExp', 'CurTotDrink', 'CurTotExp', 'CurTotExp_Card', 'ExpRemain', 'HPoint')
+		  sum((case when wLocationGrp in ('camb01') then wSharePoint else 0 end)) as wUSD,
+		  0 as wDnHKD, 0 as wDnCNY, 0 as wDnPHP, 0 as wDnAUD, 0 as wDnKRW, 0 AS wDnUSD
+	from #TmpResultSet 	
 	where wType in ('Bonus', 'BFDrink', 'BFExp', 'CurTotDrink', 'CurTotExp', 'CurTotExp_Card', 'HPoint')
 	group by wAgentCodeIn, wSortID, wType
 	union all
 	select wAgentCodeIn, max(wSettleTranNo), wSortID, wType, '' as wLocationGrp,
 		  sum((case when wLocationGrp ='mac01' then wComm else 0 end)) as wHKD,
 		  0 as wHKD_NonShare,
-		  0 as wCNY,
+		  sum((case when wLocationGrp in ('viet01') then wComm else 0 end)) as wCNY,
 		  sum((case when wLocationGrp in ('philip01', 'philip02') then wComm else 0 end)) as wPHP,
 		  sum((case when wLocationGrp in ('aust01') then wComm else 0 end)) as wAUD,
 		  sum((case when wLocationGrp in ('kor01') then wComm else 0 end)) as wKRW,
-		  0 as wDnHKD, 0 as wDnCNY, 0 as wDnPHP, 0 as wDnAUD, 0 as wDnKRW
+		  sum((case when wLocationGrp in ('camb01') then wComm else 0 end)) as wUSD,
+		  0 as wDnHKD, 0 as wDnCNY, 0 as wDnPHP, 0 as wDnAUD, 0 as wDnKRW, 0 AS wDnUSD
 	from #TmpResultSet 
 	where wType in ('HComm')
 	group by wAgentCodeIn, wSortID, wType
-	--union all
-	--select wAgentCodeIn, max(wSettleTranNo), wSortID, wType, '' as wLocationGrp,
-	--	  sum((case when wCurrCode='HKD' then wComm else 0 end)) as wHKD,
-	--	  0 as wHKD_NonShare,
-	--	  sum((case when wCurrCode='CNY' then wComm else 0 end)) as wCNY,
-	--	  sum((case when wCurrCode='PHP' then wComm else 0 end)) as wPHP,
-	--	  sum((case when wCurrCode='AUD' then wComm else 0 end)) as wAUD,
-	--	  sum((case when wCurrCode='KRW' then wComm else 0 end)) as wKRW
-	--from #TmpResultSet 
-	--where wType ='FxDiff'
-	--group by wAgentCodeIn, wSortID, wType
-	--union all
-	--select wAgentCodeIn, max(wSettleTranNo), wSortID, wType, '' as wLocationGrp,
-	--	  sum((case when wCurrCode='HKD' then wComm else 0 end)) as wHKD,
-	--	  0 as wHKD_NonShare,
-	--	  sum((case when wCurrCode='CNY' then wComm else 0 end)) as wCNY,
-	--	  sum((case when wCurrCode='PHP' then wComm else 0 end)) as wPHP,
-	--	  sum((case when wCurrCode='AUD' then wComm else 0 end)) as wAUD,
-	--	  sum((case when wCurrCode='KRW' then wComm else 0 end)) as wKRW
-	--from #TmpResultSet 
-	--where wType ='CommPaid'
-	--group by wAgentCodeIn, wSortID, wType
+	
 
 	insert into #sRtnList (wAgentCodeIn, wSettleTranNo, wSortID, wType, wLocationGrp, 
-							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW)
+							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW, wUSD)
 	select wAgentCodeIn, max(wSettleTranNo), '38' as wSortID, 'ExpRemain' as wType, '' as wLocationGrp,
 		  sum((case when wLocationGrp ='mac01' then wSharePoint else 0 end)) as wHKD,
 		  sum((case when wLocationGrp ='mac01' then wNonSharePoint else 0 end)) as wHKD_NonShare,
-		  0 as wCNY,
+		  sum((case when wLocationGrp in ('viet01') then wSharePoint else 0 end)) as wCNY,
 		  sum((case when wLocationGrp in ('philip01', 'philip02') then wSharePoint else 0 end)) as wPHP,
 		  sum((case when wLocationGrp in ('aust01') then wSharePoint else 0 end)) as wAUD,
-		  sum((case when wLocationGrp in ('kor01') then wSharePoint else 0 end)) as wKRW
+		  sum((case when wLocationGrp in ('kor01') then wSharePoint else 0 end)) as wKRW,
+		  sum((case when wLocationGrp in ('camb01') then wSharePoint else 0 end)) as wUSD
 	from #TmpResultSet 
 	where wType = 'ExpRemain' Or (wType ='HPoint' And wSharePoint>0) 
 	group by wAgentCodeIn
 
 	insert into #sRtnList (wAgentCodeIn, wSettleTranNo, wSortID, wType, wLocationGrp, 
-							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW)
+							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW, wUSD)
 	select wAgentCodeIn, max(wSettleTranNo), '39' as wSortID, 'DrinkRemain' as wType, '' as wLocationGrp,
 		  sum((case when wLocationGrp ='mac01' then abs(wSharePoint) else 0 end)) as wHKD,
 		  sum((case when wLocationGrp ='mac01' then abs(wNonSharePoint) else 0 end)) as wHKD_NonShare,
-		  0 as wCNY,
+		  sum((case when wLocationGrp in ('viet01') then wSharePoint else 0 end)) as wCNY,
 		  sum((case when wLocationGrp in ('philip01', 'philip02') then abs(wSharePoint) else 0 end)) as wPHP,
 		  sum((case when wLocationGrp in ('aust01') then abs(wSharePoint) else 0 end)) as wAUD,
-		  sum((case when wLocationGrp in ('kor01') then abs(wSharePoint) else 0 end)) as wKRW
+		  sum((case when wLocationGrp in ('kor01') then abs(wSharePoint) else 0 end)) as wKRW,
+		  sum((case when wLocationGrp in ('camb01') then abs(wSharePoint) else 0 end)) as wUSD
 	from #TmpResultSet 
 	where wType = 'DrinkRemain' Or (wType ='HPoint' And wSharePoint<0) Or (wType ='DrinkToCash_Point' And wSharePoint>0)	
-	--where wType = 'DrinkRemain' Or (wType ='DrinkToCash_Point' And wSharePoint>0)	
+	
 	group by wAgentCodeIn
 
 	insert into #sRtnList (wAgentCodeIn, wSettleTranNo, wSortID, wType, wLocationGrp, 
-							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW)
+							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW, wUSD)
 	select wAgentCodeIn, max(wSettleTranNo), '40' as wSortID, 'DrinkToCash_Point' as wType, '' as wLocationGrp,
 		  sum((case when wLocationGrp ='mac01' then wSharePoint else 0 end)) as wHKD,
 		  sum((case when wLocationGrp ='mac01' then wNonSharePoint else 0 end)) as wHKD_NonShare,
-		  0 as wCNY,
+		  sum((case when wLocationGrp in ('viet01') then wSharePoint else 0 end)) as wCNY,
 		  sum((case when wLocationGrp in ('philip01', 'philip02') then wSharePoint else 0 end)) as wPHP,
 		  sum((case when wLocationGrp in ('aust01') then wSharePoint else 0 end)) as wAUD,
-		  sum((case when wLocationGrp in ('kor01') then wSharePoint else 0 end)) as wKRW
+		  sum((case when wLocationGrp in ('kor01') then wSharePoint else 0 end)) as wKRW,
+		  sum((case when wLocationGrp in ('camb01') then wSharePoint else 0 end)) as wUSD
 	from #TmpResultSet 
 	where wType ='DrinkToCash_Point' And wSharePoint>0
 	group by wAgentCodeIn
 	
 	insert into #sRtnList (wAgentCodeIn, wSettleTranNo, wSortID, wType, wLocationGrp, 
-							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW)
+							wHKD , wHKD_NonShare, wCNY, wPHP, wAUD , wKRW, wUSD)
 	select wAgentCodeIn, max(wSettleTranNo), '41' as wSortID, 'DrinkBal' as wType, '' as wLocationGrp,
 		  sum((CASE WHEN wType!='HPoint' Or (wType='HPoint' And wHKD <0) Then wHKD * (CASE WHEN wType='DrinkToCash_Point' THEN -1 ELSE 1 END)
 				ELSE 0 END)) as wHKD,
@@ -1001,7 +961,9 @@ BEGIN
 		  sum((CASE WHEN wType!='HPoint' Or (wType='HPoint' And wAUD <0) Then wAUD * (CASE WHEN wType='DrinkToCash_Point' THEN -1 ELSE 1 END)
 				ELSE 0 END)) as wAUD,
 		  sum((CASE WHEN wType!='HPoint' Or (wType='HPoint' And wKRW <0) Then wKRW * (CASE WHEN wType='DrinkToCash_Point' THEN -1 ELSE 1 END)
-				ELSE 0 END)) as wKRW
+				ELSE 0 END)) as wKRW,
+		  sum((CASE WHEN wType!='HPoint' Or (wType='HPoint' And wUSD <0) Then wUSD * (CASE WHEN wType='DrinkToCash_Point' THEN -1 ELSE 1 END)
+				ELSE 0 END)) as wUSD
 	from #sRtnList  
 	where wType In ('DrinkRemain', 'HPoint', 'DrinkToCash_Point')
 	group by wAgentCodeIn

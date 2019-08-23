@@ -14,18 +14,20 @@ BEGIN
     SET NOCOUNT ON;
 
     /*For DBML*/
-    --DECLARE @sRtn TABLE (
-    --wAgentCodeIn	  VARCHAR(14),
-    --wAgentCode_Display NVARCHAR(30),
-    --wAgentCName		  NVARCHAR(30),
-    --wNickName		  NVARCHAR(40),
-    --wMDBossCName	  NVARCHAR(30),
-    --wCategory		  VARCHAR(50),
-    --wSubCategory	  VARCHAR(50),
-    --wHasContact		  VARCHAR(50),
-    --wAgentType	    VARCHAR(1)
-    --);
-    --SELECT * FROM @sRtn AS sr; RETURN;
+	/*
+    DECLARE @sRtn TABLE (
+    wAgentCodeIn	  VARCHAR(14),
+    wAgentCode_Display NVARCHAR(30),
+    wAgentCName		  NVARCHAR(30),
+    wNickName		  NVARCHAR(40),
+    wMDBossCName	  NVARCHAR(30),
+    wCategory		  VARCHAR(50),
+    wSubCategory	  VARCHAR(50),
+    wHasContact		  VARCHAR(50),
+    wAgentType	    VARCHAR(1)
+    );
+    SELECT * FROM @sRtn AS sr; RETURN;
+	*/
 
     DECLARE
 	   @sUsrRid  BIGINT		 = 0,	   -- bigint    
@@ -129,14 +131,23 @@ BEGIN
 	   @sLast60DaysDateTime	  DATETIME2(7),
 	   @sLast3YearMth		  VARCHAR(6),
 	   @sLast6YearMth		  VARCHAR(6),
-	   @sUseArch			  VARCHAR(1),
+	   --@sUseArch			  VARCHAR(1),
 	   @sCnt				  INT,
 	   @sDefaultMainCompNo	  INT	    = 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
 	   @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001';
 
     SELECT @sYearMth = dbo.GetMDYearMthByDate(@pCurDateTime);
 
-    SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
+    --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentContact VARCHAR(1);
+
+	SET @sTable = 'eAgentContact';
+	SET @sDateTime = CONCAT(@sYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheAgentContact OUTPUT;
 
     --獲取當前月份	
     --本月的開始時間和結束時間
@@ -216,7 +227,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -906,7 +917,7 @@ BEGIN
 			 MAX(IIF(ac.wContactMethod = 'ENTRY' AND ac.wContactDateTime < @sCurMonthStartDateTime, 'Y', 'N')) AS wIsLastContactEntry
 	   FROM     arch.vwAgentContact ac
 			 INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-	   WHERE    @sUseArch = 'Y'
+	   WHERE    @sUseArcheAgentContact = 'Y'
 			 AND ac.wContactMethod IN ('MEETING', 'DINNER', 'ENTERTAIN', 'ENTRY')
 			 AND ac.wStatus = 'A'
 	   GROUP BY ac.wAgentCodeIn

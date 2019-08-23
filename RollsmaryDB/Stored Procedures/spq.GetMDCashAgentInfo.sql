@@ -24,14 +24,14 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
+	--DECLARE @sUseArch VARCHAR(1)
 	------------------------------------------------------------
 	--For dbml
 	/*--
 	DECLARE @sTemp TABLE(
 		wAgentCodeIn VARCHAR(14),
         wAgentCode_Display NVARCHAR(30),
-        wAgentCName NVARCHAR(30),
+        wAgentCName NVARCHAR(50),
 		wAgentGamblersRatio NVARCHAR(30),
         wLastInDateTime DATETIME2(7),
 		wTotRollingCnt int,
@@ -183,16 +183,24 @@ BEGIN
 		AND (ISNULL(wCapitalAmt, 0) + ISNULL(wMthInterestAmt, 0) + ISNULL(wCreditAmt, 0) + ISNULL(wCreditCapitalAmt, 0) + ISNULL(wMasterCasinoCreditAmt, 0)) = 0
 		AND (@pLineGrp = '' OR @pLineGrp IN (ma.wLineGrp,ma.wViewGrp)) --2017-05-17 R#30577 加上wLineGrp處理
 	-------------------------------------------------------------
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
 
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
    ;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wPeriodCodeIn, wInDateTime, wCustWinLoss, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wPeriodCodeIn, wInDateTime, wCustWinLoss, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wPeriodCodeIn, wInDateTime, wCustWinLoss, wCurrCode from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wRolling, wFxRate, wFxRateChip, wYear, wMonth, wSetType from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wRolling, wFxRate, wFxRateChip, wYear, wMonth, wSetType from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wRolling, wFxRate, wFxRateChip, wYear, wMonth, wSetType from dbo.eRollTranDtl WITH (nolock)
 	),

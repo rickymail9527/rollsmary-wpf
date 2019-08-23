@@ -123,10 +123,8 @@ BEGIN
     FULL JOIN cteOperate co ON co.wLvlAgentCodeIn = cr.wAgentCodeIn AND co.wYearMth = cr.wYearMth;
 
     SELECT
-	   ROW_NUMBER() OVER (ORDER BY RST.wRollingHKD DESC) AS wRank,
-	   RST.wYearMth,
-       RST.wAgentCodeIn,
-       RST.wRollingHKD
+	   IIF(RST.wRollingHKD > 0, ROW_NUMBER() OVER (ORDER BY RST.wRollingHKD DESC), 0) AS wRank,
+	   *
     FROM
     (   SELECT
 		  sym.wYearMth,

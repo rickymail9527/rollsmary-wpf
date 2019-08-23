@@ -2,9 +2,20 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmtByComp_Offline]
-@pAgentCodeIn varchar(14), @pYearMth varchar(6), @pCompNo int, @pCageCodeIn varchar(14), @pLocationGrp varchar(15), @pCurrCode char(3)
-WITH EXEC AS CALLER
+CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmtByComp_Offline] (
+	/*
+		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 0, ''
+		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 0, 'mac01'
+		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 10, 'mac01'
+		exec [spq].[GetAgentSummary_RollingAmtByComp] '1000010180', '201410', 0, '','mac01',''
+	*/
+	@pAgentCodeIn varchar(14),
+	@pYearMth VARCHAR(6),
+	@pCompNo INT, 
+	@pCageCodeIn varchar(14),
+	@pLocationGrp varchar(15),
+	@pCurrCode CHAR(3)
+)
 AS
 BEGIN
 	SET NOCOUNT ON
@@ -231,12 +242,21 @@ BEGIN
 	--	ertd.wCompNo,
 	--	m.wCName
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
 
 	;WITH cteAllWriteRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wAgentCodeIn from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType, wAgentCodeIn from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType, wAgentCodeIn from RollsMary_Offline.dbo.eRollTran WITH (nolock)
 	), cteAllReadRollTran AS
@@ -244,7 +264,7 @@ BEGIN
 		Select vrt.RowID, vrt.wTranNo, vrt.wShowType, vrt.wAgentCodeIn from RollsMary.arch.vwRollTran vrt WITH (nolock)
     LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo    
     WHERE wrt.wTranNo IS NULL
-    AND @sUseArch = 'Y'
+    AND @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select ert.RowID, ert.wTranNo, ert.wShowType, ert.wAgentCodeIn from RollsMary.dbo.eRollTran ert WITH (nolock)
     LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = ert.wTranNo    
@@ -256,11 +276,11 @@ BEGIN
 		Select RowID, wTranNo, wShowType, wAgentCodeIn from cteAllReadRollTran
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo from RollsMary.dbo.eRollTranDtl WITH (nolock)
     UNION ALL
-    Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+    Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)
 	), comp (

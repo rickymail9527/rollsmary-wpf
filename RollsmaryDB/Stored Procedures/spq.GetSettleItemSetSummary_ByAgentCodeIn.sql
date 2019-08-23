@@ -18,8 +18,18 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
 
 	CREATE TABLE #sResultList 
 	(	
@@ -68,7 +78,7 @@ BEGIN
 	   wAgentCodeIn01,wAgentCodeIn02,wAgentCodeIn03,wAgentCodeIn04,wAgentCodeIn05,
 	   wAgentCodeIn06,wAgentCodeIn07,wAgentCodeIn08,wAgentCodeIn09,wAgentCodeIn10,
 	   wCommRate01,wCommRate02,wCommRate03,wCommRate04,wCommRate05,wCommRate06,
-	   wCommRate07,wCommRate08,wCommRate09,wCommRate10,
+	   wCommRate07,wCommRate08,wCommRate09,wCommRate10,wStatus,
 	   wDrinkRate01,wDrinkRate02,wDrinkRate03,wDrinkRate04,wDrinkRate05,
 	   wDrinkRate06,wDrinkRate07,wDrinkRate08,wDrinkRate09,wDrinkRate10,
 	   wChipCode, wPlayType, wAgentCodeIn, wLineGrp FROM dbo.eSettleItemSet AS esis
@@ -77,10 +87,10 @@ BEGIN
 	   wAgentCodeIn01,wAgentCodeIn02,wAgentCodeIn03,wAgentCodeIn04,wAgentCodeIn05,
 	   wAgentCodeIn06,wAgentCodeIn07,wAgentCodeIn08,wAgentCodeIn09,wAgentCodeIn10,
 	   wCommRate01,wCommRate02,wCommRate03,wCommRate04,wCommRate05,wCommRate06,
-	   wCommRate07,wCommRate08,wCommRate09,wCommRate10,
+	   wCommRate07,wCommRate08,wCommRate09,wCommRate10,wStatus,
 	   wDrinkRate01,wDrinkRate02,wDrinkRate03,wDrinkRate04,wDrinkRate05,
 	   wDrinkRate06,wDrinkRate07,wDrinkRate08,wDrinkRate09,wDrinkRate10,
-	   wChipCode, wPlayType, wAgentCodeIn, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   wChipCode, wPlayType, wAgentCodeIn, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	)
 	INSERT INTO  #sSettleItemSetList(wYearMth, wCompNo, wCurrCode, wRollTypeCode, wCommRate, wDrinkRate,wChipCode, wPlayType)
 		SELECT  wYearMth = CASE WHEN ISNULL(wEffectYearMth,'') = '' THEN ISNULL(wExpireYearMth,'') ELSE  wEffectYearMth END , 
@@ -114,6 +124,7 @@ BEGIN
 		FROM cteAllSettleItemSet as s	
 		INNER JOIN dbo.mCompany AS c ON s.wCompNo = c.wCompNo	
 		WHERE wAgentCodeIn = @pAgentCodeIn  
+			AND s.wStatus = 'C' --2018-10-22 月結佣金設定查詢 加上 wStatus='C' Filter
 			AND (@pCompNo = 0 OR s.wCompNo = @pCompNo)
 			AND  s.wEffectYearMth <= @pYearMth And (s.wExpireYearMth ='' or s.wExpireYearMth >= @pYearMth)  
 			AND (  @pLineGrp = '' OR  s.wLineGrp = @pLineGrp ) --20170511 R#30577 加上wLineGrp處理

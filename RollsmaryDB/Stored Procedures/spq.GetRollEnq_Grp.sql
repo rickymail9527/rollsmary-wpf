@@ -8,6 +8,13 @@ CREATE PROCEDURE [spq].[GetRollEnq_Grp]
     --  exec spq.GetRollEnq_Grp '1000010180', '10,40,50,90,16,19,21,22,60,70,18,15,23,25', '08/31/2012', '09/29/2012', '201209', 0, 3, '','','N'
 	-- 	exec spq.GetRollEnq_Grp '', '10,40,50,90,16,19,21,22,60,70,18,15,23,25', null, null, '201510', 0, 0, '','','','','','','','',''
 	-- 	exec spq.GetRollEnq_Grp '', '10,40,50,90,16,19,21,22,60,70,18,15,23,25', '01/25/2013', '01/30/2013', '201301', 0, 1, ''
+
+	/*
+	    2019-04-10 E城碼特別Handle BE A數 B數 包不包偷食,  
+			1.A數 BE 包偷食, 判斷:開數 Agent wRatio =0, 有B數單
+			2.B數 BE不包偷食, 判斷: 除了包偷食的
+		2019-04-10 @pExcludePropsChipAcct 轉碼查詢 加上一個CHECKBOX 叫 "不包括柴戶口轉碼" Y : 不包括柴戶口,  N:包括柴戶口
+	*/
       @pAgentCodeIn AS VARCHAR(14) = '' ,
       @pCompNo AS VARCHAR(200) = NULL ,
 	  @pCageCodeIn AS VARCHAR(200) = NULL ,
@@ -24,15 +31,32 @@ CREATE PROCEDURE [spq].[GetRollEnq_Grp]
       @pPlayType AS VARCHAR(10) = '' ,
       @pCustType AS VARCHAR(1) = '' ,
       @pChipType AS VARCHAR(1) = '',
-	  @pAgentCodeIn_CompRelate AS VARCHAR(14),
-	  @pIncludeRollingInstant AS	VARCHAR(1) = 'N'
+	  @pAgentCodeIn_CompRelate AS VARCHAR(14)='',
+	  @pIncludeRollingInstant AS	VARCHAR(1) = 'N',
+	  @pIncludeLineGrpType AS VARCHAR(1) = 'N',
+	  @pSettleCurrCode AS VARCHAR(3) = '', --OP#25229，報表加入"結算貨幣"
+	  @pExcludePropsChipAcct VARCHAR(1) = 'N', -- 2019-04-10 轉碼查詢 加上一個CHECKBOX 叫 "不包括柴戶口轉碼" Y : 不包括柴戶口,  N:包括柴戶口
+	  @pIncludeDownAgent AS VARCHAR(1) = 'N'
     )
 AS
     BEGIN
         SET NOCOUNT ON;
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
 
 	--dbml
     --    DECLARE @sRollList TABLE
@@ -41,10 +65,10 @@ AS
     --                     NOT NULL ,
     --          wAgentCodeIn VARCHAR(14) ,
     --          wAgentCode NVARCHAR(20) ,
-    --          wAgentCName NVARCHAR(30) ,
+    --          wAgentCName NVARCHAR(50) ,
     --          wDnAgentCodeIn VARCHAR(14) ,
     --          wDnAgentCode NVARCHAR(20) ,
-    --          wDnAgentCName NVARCHAR(30) ,
+    --          wDnAgentCName NVARCHAR(50) ,
     --          wLineGrp NVARCHAR(10) ,
     --          wYearMth VARCHAR(6) ,
     --          wDate DATETIME ,
@@ -78,14 +102,14 @@ AS
     --            wCustType ,
     --            wTotRollAmt ,
     --            wCashRollS ,
-    --            wCashRollC ,
+    --           wCashRollC ,
     --            wIOURoll ,
     --            wCIOURoll ,
     --            wMIOURoll ,
     --            wRecType,
 				--wAgentCode_Display
     --    FROM    @sRollList r;
-    --    RETURN;
+    --    RETURN; 
 
         CREATE TABLE #sCompList ( wCompNo INT );
         CREATE CLUSTERED INDEX idx_tmp_sCompList ON #sCompList (wCompNo); 
@@ -97,10 +121,10 @@ AS
             wRowID INT IDENTITY(1, 1) NOT NULL ,
             wAgentCodeIn VARCHAR(14) ,
             wAgentCode NVARCHAR(20) ,
-            wAgentCName NVARCHAR(30) ,
+            wAgentCName NVARCHAR(50) ,
             wDnAgentCodeIn VARCHAR(14) ,
             wDnAgentCode NVARCHAR(20) ,
-            wDnAgentCName NVARCHAR(30) ,
+            wDnAgentCName NVARCHAR(50) ,
             wLineGrp NVARCHAR(10) ,
             wYearMth VARCHAR(6) ,
             wDate DATETIME ,
@@ -116,6 +140,7 @@ AS
             wCIOURoll NUMERIC(22, 4) DEFAULT 0 ,
             wMIOURoll NUMERIC(22, 4) DEFAULT 0 ,
             wRecType VARCHAR(2)
+
         );
         CREATE CLUSTERED INDEX idx_tmp_sRollList ON #sRollList (wAgentCodeIn,wYearMth,wDate,wCurCode); 
 
@@ -174,18 +199,71 @@ AS
         FROM dbo.fnSplit(@pCageCodeIn, ',');
         DELETE FROM #sCageList
         WHERE wCageCodeIn IS NULL;
-    	
+   
+   		--------------------------------------------------------------
+		--2019-04-10 "不包括柴戶口轉碼"  @pExcludePropsChipAcct Y : 不包括柴戶口,  N:包括柴戶口
+		DECLARE @sPropsChipAcct VARCHAR(14), -- 柴戶口 
+				@sPropsChipAcctSCMv3  VARCHAR(14);--柴戶口SCMv3 
+
+		SELECT @sPropsChipAcct = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'PROPS_CHIP_ACCT'
+		SELECT @sPropsChipAcctSCMv3 = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'PROPS_CHIP_ACCT_SCMV3'
+
+		--2019-04-10 E城碼特別Handle BE A數 B數 包不包偷食
+		SELECT tt.AdmissionID
+		INTO #TelebetTranAPlayBEX --取得開數 Agent wRatio =0, 有B數單爲偷食
+		FROM SUNERP.dbo.TelebetTran tt
+		INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = 'BPLAY'
+		INNER JOIN dbo.eBPlayTran ebpt ON ebpt.wRefNo = ttpti.RefNo
+		INNER JOIN dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+		WHERE ebpta.wRatio = 0
+		GROUP BY tt.AdmissionID;
+
+ 	
 	---SHR MODE
+	--IF (ISNULL(@pAgentCodeIn_CompRelate, '') = '') BEGIN
+ --       INSERT INTO #sTmpLevelList
+	--	SELECT 
+	--		0, wAgentCodeIn, wLvlAgentCodeIn, wLevel AS wLevel
+	--	FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'Y', '', @pAgentCodeIn,	@pShowLevel, 'Y');
+	--END
+	--ELSE
+	--BEGIN 
+	--	INSERT INTO #sTmpLevelList ( wCompNo, wAgentCodeIn, wLvlAgentCodeIn, wLevel )
+	--	SELECT ma.wCompNo, mae.wAgentCodeIn, mae.wAgentCodeIn_CompRelate, 0
+	--	FROM dbo.mAgent ma
+	--	INNER JOIN dbo.mAgentExt mae
+	--		ON mae.wAgentCodeIn = ma.wAgentCodeIn
+	--	WHERE
+	--		ma.wAgentCodeIn = @pAgentCodeIn_CompRelate
+	--		OR 
+	--		(mae.wIsCompRelate = 'Y'
+	--		AND mae.wAgentCodeIn_CompRelate = @pAgentCodeIn_CompRelate);
+	--END
+
 	IF (ISNULL(@pAgentCodeIn_CompRelate, '') = '') BEGIN
         INSERT INTO #sTmpLevelList
 		SELECT 
 			0, wAgentCodeIn, wLvlAgentCodeIn, wLevel AS wLevel
 		FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'Y', '', @pAgentCodeIn,	@pShowLevel, 'Y');
 	END
-	ELSE
-	BEGIN 
+	ELSE IF @pIncludeDownAgent ='Y' BEGIN
+		INSERT INTO #sTmpLevelList
+		select ma.wCompNo, mal.wLvlAgentCodeIn,mae.wAgentCodeIn_CompRelate,0
+		FROM dbo.mAgent ma
+		INNER JOIN dbo.mAgentExt mae
+			ON mae.wAgentCodeIn = ma.wAgentCodeIn
+		INNER JOIN dbo.mAgentLevel mal
+			ON mal.wAgentCodeIn = ma.wAgentCodeIn
+		WHERE
+			ma.wAgentCodeIn = @pAgentCodeIn_CompRelate
+			OR 
+			(mae.wIsCompRelate = 'Y'
+			AND mae.wAgentCodeIn_CompRelate = @pAgentCodeIn_CompRelate)
+			AND ((@pAgentCodeIn = '' or mal.wLvlAgentCodeIn = @pAgentCodeIn) AND (@pAgentCodeIn = '' or mal.wAgentCodeIn = @pAgentCodeIn) AND mal.wExpireYearMth = '');
+		END
+	ELSE BEGIN
 		INSERT INTO #sTmpLevelList ( wCompNo, wAgentCodeIn, wLvlAgentCodeIn, wLevel )
-		SELECT ma.wCompNo, mae.wAgentCodeIn, mae.wAgentCodeIn_CompRelate, 0 
+		SELECT ma.wCompNo, mae.wAgentCodeIn, mae.wAgentCodeIn_CompRelate, 0
 		FROM dbo.mAgent ma
 		INNER JOIN dbo.mAgentExt mae
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
@@ -193,32 +271,72 @@ AS
 			ma.wAgentCodeIn = @pAgentCodeIn_CompRelate
 			OR 
 			(mae.wIsCompRelate = 'Y'
-			AND mae.wAgentCodeIn_CompRelate = @pAgentCodeIn_CompRelate)
+			AND mae.wAgentCodeIn_CompRelate = @pAgentCodeIn_CompRelate);
 	END
+
+
+	--IF @pIncludeDownAgent ='Y' BEGIN
+	--	INSERT INTO #sTmpLevelList
+	--	select ma.wCompNo, mal.wLvlAgentCodeIn,mae.wAgentCodeIn_CompRelate,0
+	--	FROM dbo.mAgent ma
+	--	INNER JOIN dbo.mAgentExt mae
+	--		ON mae.wAgentCodeIn = ma.wAgentCodeIn
+	--	INNER JOIN dbo.mAgentLevel mal
+	--		ON mal.wAgentCodeIn = ma.wAgentCodeIn
+	--	WHERE
+	--		ma.wAgentCodeIn = @pAgentCodeIn_CompRelate
+	--		OR 
+	--		(mae.wIsCompRelate = 'Y'
+	--		AND mae.wAgentCodeIn_CompRelate = @pAgentCodeIn_CompRelate)
+	--		AND ((@pAgentCodeIn = '' or mal.wLvlAgentCodeIn = @pAgentCodeIn) AND (@pAgentCodeIn = '' or mal.wAgentCodeIn = @pAgentCodeIn) AND mal.wExpireYearMth = '');
+	--	END
+	--ELSE BEGIN
+	--	INSERT INTO #sTmpLevelList ( wCompNo, wAgentCodeIn, wLvlAgentCodeIn, wLevel )
+	--	SELECT ma.wCompNo, mae.wAgentCodeIn, mae.wAgentCodeIn_CompRelate, 0
+	--	FROM dbo.mAgent ma
+	--	INNER JOIN dbo.mAgentExt mae
+	--		ON mae.wAgentCodeIn = ma.wAgentCodeIn
+	--	WHERE
+	--		ma.wAgentCodeIn = @pAgentCodeIn_CompRelate
+	--		OR 
+	--		(mae.wIsCompRelate = 'Y'
+	--		AND mae.wAgentCodeIn_CompRelate = @pAgentCodeIn_CompRelate);
+	--END
+
+	--select * from #sTmpLevelList;
+	--return;
+
 	-- --------------------------------------------------------------------------------
 	-- Create Detail Record
         IF @pYearMth <> '' BEGIN
 			;WITH cteAllRollTran AS
 			(
-				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode
-				  from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode,wTelbSessionID
+				  from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				  UNION ALL
-				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode
+				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode,wTelbSessionID
 				  from dbo.eRollTran WITH (nolock)
 			),
 			cteAllRollTranDtl AS
 			(
-				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo
-				  from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo, wSettleCurrCode
+				  from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				  UNION ALL
-				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo
+				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo, wSettleCurrCode
 				  from dbo.eRollTranDtl WITH (nolock)
 			),
 			cteAllRollTranDtlRatio AS (
 				SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH ( NOLOCK ) 
 				UNION ALL
-				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH ( NOLOCK ) WHERE @sUseArchRollTran = 'Y'
 		     ),
+			cteAgentInLineGroup AS(
+		        SELECT ma2.wAgentCodeIn
+			    FROM dbo.mAgent AS ma
+                   INNER JOIN dbo.mAgentLevel AS mal ON ma.wAgentCodeIn = mal.wLvlAgentCodeIn AND mal.wExpireYearMth = ''
+                   INNER JOIN dbo.mAgent AS ma2 ON mal.wAgentCodeIn = ma2.wAgentCodeIn
+                WHERE ma.wAgentCode_Old IN (N'ZCD',N'OJ')
+		    ),
 			cteRoll AS ( 
 				SELECT   
 					m1.wAgentCodeIn ,
@@ -232,7 +350,7 @@ AS
 					NULL AS wDate ,
 					( CASE WHEN @pChipCode = '' THEN '' ELSE t.wChipCode END ) AS wChipCode ,
 					( CASE WHEN @pRtnCur = 'HKD' THEN 'HKD' ELSE t.wCurrCode END ) AS wCurrCode ,
-					t.wSettleCurrCode,
+					( CASE WHEN @pRtnCur = 'HKD' THEN 'HKD' ELSE rd.wSettleCurrCode END ) AS wSettleCurrCode,
 					( CASE WHEN @pPlayType = '' THEN '' ELSE ISNULL(t.wPlayType, '') END ) AS wPlayType ,
 					( CASE WHEN @pCustType = '' THEN '' ELSE ISNULL(t.wCustType, 'N') END ) AS wCustType ,
 					SUM(( CASE WHEN @pRtnCur = 'HKD' THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip ELSE rr.wRollRatio END )) AS wTotRollAmt ,
@@ -258,10 +376,12 @@ AS
 				ON m.wAgentCodeIn = v.wAgentCodeIn
 			LEFT JOIN mAgent m1 WITH ( NOLOCK ) 
 				ON m1.wAgentCodeIn = v.wLvlAgentCodeIn
+			LEFT JOIN cteAgentInLineGroup cailg WITH (NOLOCK) 
+			    ON cailg.wAgentCodeIn = v.wAgentCodeIn 
 			INNER JOIN mCompany mc 
 				ON rd.wCompNo = mc.wCompNo		
 			Left Join dbo.mAgentExt ae WITH (NOLOCK) on ae.wAgentCodeIn = m1.wAgentCodeIn
-				               
+			LEFT JOIN #TelebetTranAPlayBEX ttab ON t.wTelbSessionID = ttab.AdmissionID --2019-04-10 E城碼特別Handle BE A數 B數 包不包偷食	               
 			--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
 			--	AND cl.wToCurr = @pRtnCur
 			--	AND cl.wYearMth = rd.wYear + rd.wMonth	
@@ -272,6 +392,7 @@ AS
 							OR m.wLineGrp = @pLineGrp
 							OR m.wViewGrp = @pLineGrp
 						)
+					AND (@pIncludeLineGrpType = 'N' Or (@pIncludeLineGrpType = 'Y' AND (cailg.wAgentCodeIn IS NOT NULL or m.wLineGrp IN (N'F',N'P',N'Q',N'V',N'R',N'外OW'))))
 					AND ( @pChipCode = ''
 							OR ISNULL(t.wChipCode, '') = @pChipCode
 						)
@@ -284,10 +405,16 @@ AS
 					AND ( @pCustType = ''
 							OR ISNULL(t.wCustType, 'N') = @pCustType
 						)
-					AND ( @pChipType = ''
+					--2019-04-10 E城碼特別Handle BE A數 B數 包不包偷食
+				    AND ( @pChipType = '' OR
+						--1.A數 BE 包偷食
+						(@pChipType = 'A' AND (ISNULL(t.wShowType,'') in ('','BX','E') OR (t.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL) )) OR
+						--2.B數 BE不包偷食
+						(@pChipType = 'B' AND (ISNULL(t.wShowType,'') in ('B','BG') OR (t.wShowType = 'BE' AND ttab.AdmissionID IS  NULL) )))
+					/*AND ( @pChipType = ''
 							OR ( @pChipType = 'A' AND ISNULL(t.wShowType, '') IN ('', 'BX', 'E' ))
 							OR ( @pChipType = 'B' AND ISNULL(t.wShowType, '') IN ('B','BG', 'BE' ))
-						)
+						)*/
 					AND (@pIncludeRollingInstant = 'N' 
 								Or (@pIncludeRollingInstant = 'Y' 
 									And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR
@@ -295,6 +422,9 @@ AS
 									))
 					AND (@pAgentCodeIn_CompRelate = '' 
 						OR v.wCompNo = t.wCompNo)
+					AND ( @pSettleCurrCode = '' --OP#25229，報表加入"結算貨幣"
+							OR ISNULL(rd.wSettleCurrCode, '') = @pSettleCurrCode
+						)
 			GROUP BY mc.wLocationGrp ,
 					m1.wAgentCodeIn ,
 					m1.wAgentCode ,
@@ -307,7 +437,7 @@ AS
 					t.wCurrCode ,
 					t.wPlayType ,
 					t.wCustType ,
-					t.wSettleCurrCode
+					rd.wSettleCurrCode
 			)
 			INSERT INTO #sRollList
 			SELECT  
@@ -352,25 +482,32 @@ AS
 		BEGIN
 			;WITH cteAllRollTran AS
 			(
-				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode
-				  from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode, wTelbSessionID
+				  from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				  UNION ALL
-				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode
+				  Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType, wCustType, wTranNo, wShowType, wSettleCurrCode, wTelbSessionID
 				  from dbo.eRollTran WITH (nolock)
 			),
 			cteAllRollTranDtlRatio AS (
 				SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH ( NOLOCK ) 
 				UNION ALL
-				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH ( NOLOCK ) WHERE @sUseArchRollTran = 'Y'
 		     ),
 			cteAllRollTranDtl AS
 			(
-				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo
-				  from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo, wSettleCurrCode
+				  from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				  UNION ALL
-				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo
+				  Select  RowID, wCompNo, wCageCodeIn, wDate, wYear, wMonth, wFxRate, wFxRateChip, wTranNo, wAgentCodeIn, wSettleInstantTranNo, wSettleCurrCode
 				  from dbo.eRollTranDtl WITH (nolock)
 			),
+			cteAgentInLineGroup AS(
+		        SELECT ma2.wAgentCodeIn
+			    FROM dbo.mAgent AS ma
+                   INNER JOIN dbo.mAgentLevel AS mal ON ma.wAgentCodeIn = mal.wLvlAgentCodeIn AND mal.wExpireYearMth = ''
+                   INNER JOIN dbo.mAgent AS ma2 ON mal.wAgentCodeIn = ma2.wAgentCodeIn
+                WHERE ma.wAgentCode_Old IN (N'ZCD',N'OJ')
+		    ),
 			cteRoll AS ( 
 			SELECT   
 				m1.wAgentCodeIn ,
@@ -384,7 +521,7 @@ AS
 				NULL AS wDate,
 				( CASE WHEN @pChipCode = '' THEN '' ELSE t.wChipCode END ) AS wChipCode ,
 				( CASE WHEN @pRtnCur = 'HKD' THEN 'HKD' ELSE t.wCurrCode END ) AS wCurrCode ,
-				t.wSettleCurrCode,
+				( CASE WHEN @pRtnCur = 'HKD' THEN 'HKD' ELSE rd.wSettleCurrCode END ) AS wSettleCurrCode,
 				( CASE WHEN @pPlayType = '' THEN '' ELSE ISNULL(t.wPlayType, '') END ) AS wPlayType ,
 				( CASE WHEN @pCustType = '' THEN '' ELSE ISNULL(t.wCustType, 'N') END ) AS wCustType ,
 				SUM(( CASE WHEN @pRtnCur = 'HKD' THEN rr.wRollRatio * rd.wFxRate * rd.wFxRateChip ELSE rr.wRollRatio END )) AS wTotRollAmt ,
@@ -408,10 +545,12 @@ AS
 				ON m.wAgentCodeIn = t.wAgentCodeIn
 			LEFT JOIN mAgent m1 WITH ( NOLOCK ) 
 				ON m1.wAgentCodeIn = v.wLvlAgentCodeIn
+			LEFT JOIN cteAgentInLineGroup cailg WITH (NOLOCK) 
+			    ON cailg.wAgentCodeIn = v.wAgentCodeIn 
 			INNER JOIN mCompany mc 
 				ON rd.wCompNo = mc.wCompNo
 			Left Join dbo.mAgentExt ae WITH (NOLOCK) on ae.wAgentCodeIn = rd.wAgentCodeIn
-			
+			LEFT JOIN #TelebetTranAPlayBEX ttab ON t.wTelbSessionID = ttab.AdmissionID --2019-04-10 E城碼特別Handle BE A數 B數 包不包偷食
 			--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
 			--	AND cl.wToCurr = @pRtnCur
 			--	AND cl.wYearMth = rd.wYear + rd.wMonth		
@@ -423,6 +562,7 @@ AS
 						OR m.wLineGrp = @pLineGrp
 						OR m.wViewGrp = @pLineGrp
 					)
+				AND (@pIncludeLineGrpType = 'N' Or (@pIncludeLineGrpType = 'Y' AND (cailg.wAgentCodeIn IS NOT NULL or m.wLineGrp IN (N'F',N'P',N'Q',N'V',N'R',N'外OW'))))
 				AND ( @pChipCode = ''
 						OR ISNULL(t.wChipCode, '') = @pChipCode
 					)
@@ -435,10 +575,16 @@ AS
 				AND ( @pCustType = ''
 						OR ISNULL(t.wCustType, 'N') = @pCustType
 					)
-				AND ( @pChipType = ''
+			   --2019-04-10 E城碼特別Handle BE A數 B數 包不包偷食
+				AND ( @pChipType = '' OR
+					--1.A數 BE 包偷食
+					(@pChipType = 'A' AND (ISNULL(t.wShowType,'') in ('','BX','E') OR (t.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL) )) OR
+					--2.B數 BE不包偷食
+					(@pChipType = 'B' AND (ISNULL(t.wShowType,'') in ('B','BG') OR (t.wShowType = 'BE' AND ttab.AdmissionID IS  NULL) )))
+				/*AND ( @pChipType = ''
 						OR ( @pChipType = 'A' AND ISNULL(t.wShowType, '') IN ('', 'BX', 'E'))
 						OR ( @pChipType = 'B' AND ISNULL(t.wShowType, '') IN ('B','BG', 'BE'))
-					)
+					)*/
 				AND (@pIncludeRollingInstant = 'N' 
 							Or (@pIncludeRollingInstant = 'Y' 
 								And ((ISNULL(rd.wSettleInstantTranNo, '') = '' And ISNULL(ae.wAgentCodeIn_CompRelate, '') <> '') OR
@@ -446,6 +592,9 @@ AS
 								))
 				AND (@pAgentCodeIn_CompRelate = '' 
 						OR v.wCompNo = t.wCompNo)
+				AND ( @pSettleCurrCode = '' --OP#25229，報表加入"結算貨幣"
+						OR ISNULL(rd.wSettleCurrCode, '') = @pSettleCurrCode
+					)
 			GROUP BY 
 				mc.wLocationGrp ,
 				m1.wAgentCodeIn ,
@@ -457,7 +606,7 @@ AS
 				m1.wLineGrp ,
 				t.wChipCode ,
 				t.wCurrCode ,
-				t.wSettleCurrCode,
+				rd.wSettleCurrCode,
 				t.wPlayType ,
 				t.wCustType
 			)
@@ -538,6 +687,14 @@ AS
         wCustType;
 
 	---------------------------------------------------------------------
+	--2019-04-10 "不包括柴戶口轉碼"  @pExcludePropsChipAcct Y : 不包括柴戶口,  N:包括柴戶口
+	IF @pExcludePropsChipAcct = 'Y'
+	BEGIN
+		DELETE r
+		FROM #sRollList r
+		WHERE r.wAgentCodeIn IN(@sPropsChipAcct, @sPropsChipAcctSCMv3);
+	END
+
     SELECT  r.*, m.wAgentCode_Display
     FROM    #sRollList r
             LEFT JOIN mAgent m WITH ( NOLOCK ) ON m.wAgentCodeIn = r.wAgentCodeIn
@@ -565,6 +722,8 @@ AS
         DROP TABLE #sRollList;
     IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
         DROP TABLE #sTmpLevelList;
+	IF OBJECT_ID('tempdb..#TelebetTranAPlayBEX') IS NOT NULL
+		DROP TABLE #TelebetTranAPlayBEX;
     END;
 
 

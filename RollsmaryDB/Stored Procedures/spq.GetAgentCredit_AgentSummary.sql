@@ -15,7 +15,7 @@ CREATE PROCEDURE  [spq].[GetAgentCredit_AgentSummary] (
 
 	@pAgentCodeIn varchar(14),
 	@pCurrCode varchar(3),
-	@pType VARCHAR(50) --CREDITCAPITAL = U可簽額 ,CREDIT = 信賃額, CASHLOAN = 個人借貸, CREDITAMTFOREIGN 海外, CREDITAMTYELLOW 營運
+	@pType VARCHAR(50) = 'CREDIT' --CREDITCAPITAL = U可簽額 ,CREDIT = 信賃額, CASHLOAN = 個人借貸, CREDITAMTFOREIGN 海外, CREDITAMTYELLOW 營運
 	)
 AS
 
@@ -38,7 +38,7 @@ BEGIN
 	INSERT INTO @CurrencyList SELECT * FROM dbo.fnGetCurrList_All('', @pCurrCode, '', '')
 
 	;WITH cteAllCreditTran AS (
-		SELECT RowID, wCreditAmt, wCreditCapitalAmt, wMasterCasinoCreditAmt, wCashLoanAmt,wCreditAmtForeign, wCreditAmtYellow,wCurrCode, wAgentCodeIn, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+		SELECT RowID, wCreditAmt, wCreditCapitalAmt, wMasterCasinoCreditAmt, wCashLoanAmt,wCreditAmtForeign, wCreditAmtYellow,ect.wPokerCreditAmt,wCurrCode, wAgentCodeIn, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
 		--UNION ALL
 		--SELECT RowID, wCreditAmt, wCurrCode, wAgentCodeIn, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
 	)
@@ -54,6 +54,7 @@ BEGIN
 			WHEN 'CASHLOAN' THEN ISNULL(ect.wCashLoanAmt, 0) 
 			WHEN 'CREDITAMTFOREIGN' THEN ISNULL(ect.wCreditAmtForeign, 0) 
 			WHEN 'CREDITAMTYELLOW' THEN ISNULL(ect.wCreditAmtYellow, 0) 
+			WHEN 'POKER' THEN ISNULL(ect.wPokerCreditAmt, 0) 
 		END AS wCreditAmt,
 		@pCurrCode AS wToCurrCode,
 		CASE @pType
@@ -63,10 +64,13 @@ BEGIN
 			WHEN 'CASHLOAN' THEN ISNULL(wCashLoanAmt, 0) * ISNULL(mcp.wFxRate, 1)
 			WHEN 'CREDITAMTFOREIGN' THEN ISNULL(wCreditAmtForeign, 0) * ISNULL(mcp.wFxRate, 1)
 			WHEN 'CREDITAMTYELLOW' THEN ISNULL(wCreditAmtYellow, 0) * ISNULL(mcp.wFxRate, 1)
+			WHEN 'POKER' THEN ISNULL(wPokerCreditAmt, 0) * ISNULL(mcp.wFxRate, 1)
 		END AS wCreditAmtRatedTo
 	FROM cteAllCreditTran ect
 	LEFT JOIN @CurrencyList mcp ON ect.wCurrCode = mcp.wCurrCode
 	WHERE ect.wAgentCodeIn = @pAgentCodeIn
 		AND ect.wStatus = 'O'
 END
+
+
 GO

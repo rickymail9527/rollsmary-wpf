@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[mSettleInstantCardSet]
 [wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mSettleInstantCardSet_wLineGrp] DEFAULT (''),
 [wLvlAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mSettleInstantCardSet_wLvlAgentCodeIn] DEFAULT (''),
 [wCustomerRID] [bigint] NOT NULL CONSTRAINT [DF_mSettleInstantCardSet_wCustomerRID] DEFAULT ((0)),
-[wValue] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mSettleInstantCardSet_wValue] DEFAULT (''),
+[wValue] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mSettleInstantCardSet_wValue] DEFAULT (''),
 [wStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mSettleInstantCardSet_wStatus] DEFAULT ('O'),
 [wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_mSettleInstantCardSet_wUpdBy] DEFAULT ((1000000000)),
 [wUpdDt] [datetime2] NOT NULL

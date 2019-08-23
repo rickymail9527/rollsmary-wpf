@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [dbo].[spqGetIOUPenalty_Dtl]
 (	
 	/*
@@ -23,20 +24,20 @@ CREATE PROCEDURE [dbo].[spqGetIOUPenalty_Dtl]
 		exec spqGetIOUPenalty_Dtl 10, 10, '', '', '05/25/2014', '', null, null, '', 'N', 'N', '',  'Y', 0
 		exec spqGetIOUPenalty_Dtl 10, 10, '', '', '01/07/2015', '', null, null, '', 'N', 'N', '',  'N', 0
 	*/
-	@pCompMainNo int,
-	@pCompNo int,
-	@pAgentCodeIn varchar(14),
-	@pRefNo varchar(15),
-	@pGenerateDate datetime,
-	@pYearMth varchar(6),	
-	@pStartDate datetime,
-    @pCutOffDate datetime,    
-    @pLineGrp nvarchar(10),
-    @pShowDisable varchar(1),
-    @pShowRemainPenalty varchar(1),
-    @pShowLineGrp nvarchar(10),		-- 只顯示 one line Group (A-Z)	
-	@pPreview varchar(1),  -- Y/N
-    @pUpdBy bigint
+	@pCompMainNo INT,
+	@pCompNo INT,
+	@pAgentCodeIn VARCHAR(14),
+	@pRefNo VARCHAR(15),
+	@pGenerateDate DATETIME,
+	@pYearMth VARCHAR(6),	
+	@pStartDate DATETIME,
+    @pCutOffDate DATETIME,    
+    @pLineGrp NVARCHAR(10),
+    @pShowDisable VARCHAR(1),
+    @pShowRemainPenalty VARCHAR(1),
+    @pShowLineGrp NVARCHAR(10),		-- 只顯示 one line Group (A-Z)	
+	@pPreview VARCHAR(1),  -- Y/N
+    @pUpdBy BIGINT
 )
 AS
 BEGIN
@@ -298,7 +299,7 @@ BEGIN
  --       wPenaltyRID bigint                
  --   );
 	--SELECT * FROM @sIOUList
-   --*/
+   
 	---------------------------------------------------------------------------------------------
 	--SET @pPreview = 'Y';
     ---------------------------------------------------------------------------------------------
@@ -321,8 +322,8 @@ BEGIN
 	-- For 信貸要求 (新年 / 十一黃金週)期間 (eg. 2017/01/28 - 02/11, 2017/10/01 - 10/08) 到期Marker唔計罰息
 	-- OP#12930
 	DECLARE @sSpecial_Free_Of_Penalty_StartDate DATETIME, @sSpecial_Free_Of_Penalty_EndDate DATETIME
-	SET @sSpecial_Free_Of_Penalty_StartDate = '2018/02/16'
-	SET @sSpecial_Free_Of_Penalty_EndDate = '2018/03/02'
+	SELECT @sSpecial_Free_Of_Penalty_StartDate = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SPECIAL_FREE_PENALTY_START_DATE'
+	SELECT @sSpecial_Free_Of_Penalty_EndDate = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SPECIAL_FREE_PENALTY_END_DATE'
 
 	----------------------------------------------------------------------------------------------------------------------
     IF (@pCompMainNo = -1 Or @pCompNo = -1) return;
@@ -336,7 +337,7 @@ BEGIN
 		SET @sInclude = 0;
 		-- 20160826 Special for Suncity (Q, R Line) OP#2874, 3119 -- [太陽城gen] => Q線 (all company marker start at 16/07/2016), R線 - (除銀3外, all marker)
 		INSERT INTO #sLineGrpLst
-			Select wLineGrp from dbo.fnSettleExcludeLineGrp('', @pYearMth, '') Where (wLineGrp != '' AND wLineGrp NOT IN ('Q','R'));
+			SELECT wLineGrp FROM dbo.fnSettleExcludeLineGrp('', @pYearMth, '') WHERE (wLineGrp != '' AND wLineGrp NOT IN ('Q','R'));
 	END
 	ELSE
 	BEGIN
@@ -362,9 +363,9 @@ BEGIN
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 			And i.wMType=@sMType
 		--
-		SET @sStartDate = (CASE WHEN @sLastGenDate is null THEN @sStartDate
-								WHEN @sLastGenDate is not null And @sLastGenDate = @sPeriodEndDate THEN @sPeriodEndDate
-								ELSE DATEADD(day, 1, @sLastGenDate) END)
+		SET @sStartDate = (CASE WHEN @sLastGenDate IS NULL THEN @sStartDate
+								WHEN @sLastGenDate IS NOT NULL AND @sLastGenDate = @sPeriodEndDate THEN @sPeriodEndDate
+								ELSE DATEADD(DAY, 1, @sLastGenDate) END)
     END
 	/*
     -- if have yearmth
@@ -406,8 +407,8 @@ BEGIN
 		Insert into #sIOURtnCountList
 			Select er.wAgentCodeIn, er.wRefNo, count(*) as wRtnCount
 				From eIOUTran er
-					Left Join eIOUTran e on e.wTranType In ('IO','SO','CIO') And er.wAgentCodeIn=e.wAgentCodeIn And er.wRefNo=e.wRefNo 
-				Where er.wTranType In ('IR','SR','CIR') And convert(date, ISNULL(er.wCheckOutDateTime, er.wCurDateTime)) <= @sCutOffDate						
+					Left Join eIOUTran e on e.wTranType In ('IO','SO','CIO','PO') And er.wAgentCodeIn=e.wAgentCodeIn And er.wRefNo=e.wRefNo 
+				Where er.wTranType In ('IR','SR','CIR','PR') And convert(date, ISNULL(er.wCheckOutDateTime, er.wCurDateTime)) <= @sCutOffDate						
 						And DateAdd(d, e.wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) > @sStartDate
 				Group by er.wAgentCodeIn, er.wRefNo;
 			--Select wAgentCodeIn, wRefNo, count(*) as wRtnCount
@@ -488,7 +489,7 @@ BEGIN
 					Left Join mAgent m on m.wAgentCodeIn = e.wAgentCodeIn
 					Left Join #sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
 					Left Join #sIOURtnCountList rc on rc.wAgentCodeIn = e.wAgentCodeIn And rc.wRefNo = e.wRefNo
-				Where e.wTranType In ('IO','SO','CIO') 
+				Where e.wTranType In ('IO','SO','CIO','PO') 
 					AND (@pAgentCodeIn='' Or 
 							(@pAgentCodeIn!='' AND (CASE WHEN e.wAgentCodeInRoll is null Or e.wAgentCodeInRoll ='' THEN e.wAgentCodeIn ELSE e.wAgentCodeInRoll END)=@pAgentCodeIn)
 						)
@@ -609,16 +610,16 @@ BEGIN
 					-- From @sIOURtnList sr Left Join @sIOURtnList b on b.wIOURid=sr.wIOURid And b.wSortId = (@sRtnCount - 1)
 					-- Where sr.wSortId = @sRtnCount;
 		
-					Update sr Set wBFRemain=isnull(b.wRemainAmt,0), 
-								wPenaltyDay=(CASE WHEN sr.wRtnDate is null And sr.wPenaltyStartDate > @sProcessCutOffDate THEN 0
-												  WHEN sr.wRtnDate is null And sr.wPenaltyStartDate <= @sProcessCutOffDate And b.wRtnDate < sr.wPenaltyStartDate
-														THEN datediff(d, sr.wPenaltyStartDate, @sProcessCutOffDate) +1
-												  WHEN sr.wRtnDate is null And sr.wPenaltyStartDate <= @sProcessCutOffDate And b.wRtnDate >= sr.wPenaltyStartDate
-														THEN datediff(d, b.wRtnDate, @sProcessCutOffDate) +1
+					UPDATE sr SET wBFRemain=ISNULL(b.wRemainAmt,0), 
+								wPenaltyDay=(CASE WHEN sr.wRtnDate IS NULL AND sr.wPenaltyStartDate > @sProcessCutOffDate THEN 0
+												  WHEN sr.wRtnDate IS NULL AND sr.wPenaltyStartDate <= @sProcessCutOffDate AND b.wRtnDate < sr.wPenaltyStartDate
+														THEN DATEDIFF(d, sr.wPenaltyStartDate, @sProcessCutOffDate) +1
+												  WHEN sr.wRtnDate IS NULL AND sr.wPenaltyStartDate <= @sProcessCutOffDate AND b.wRtnDate >= sr.wPenaltyStartDate
+														THEN DATEDIFF(d, b.wRtnDate, @sProcessCutOffDate) +1
 												  WHEN sr.wRtnDate < sr.wPenaltyStartDate THEN 0
-												  WHEN sr.wRtnDate >= sr.wPenaltyStartDate And sr.wPenaltyStartDate >= b.wRtnDate THEN datediff(d, sr.wPenaltyStartDate, sr.wRtnDate)
-												  WHEN sr.wRtnDate >= sr.wPenaltyStartDate And b.wRtnDate > @sProcessStartDate THEN datediff(d, b.wRtnDate, sr.wRtnDate)
-												  WHEN sr.wRtnDate >= sr.wPenaltyStartDate And b.wRtnDate <= @sProcessStartDate THEN datediff(d, @sProcessStartDate, sr.wRtnDate)
+												  WHEN sr.wRtnDate >= sr.wPenaltyStartDate AND sr.wPenaltyStartDate >= b.wRtnDate THEN DATEDIFF(d, sr.wPenaltyStartDate, sr.wRtnDate)
+												  WHEN sr.wRtnDate >= sr.wPenaltyStartDate AND b.wRtnDate > @sProcessStartDate THEN DATEDIFF(d, b.wRtnDate, sr.wRtnDate)
+												  WHEN sr.wRtnDate >= sr.wPenaltyStartDate AND b.wRtnDate <= @sProcessStartDate THEN DATEDIFF(d, @sProcessStartDate, sr.wRtnDate)
 											 ELSE 0 END), 		
 								/* use return amt to calculate penalty
 									wPenaltyDay = (CASE WHEN sr.wRtnDate is null THEN datediff(d, sr.wPenaltyStartDate, @sCutOffDate) +1
@@ -626,9 +627,9 @@ BEGIN
 													ELSE datediff(d, sr.wPenaltyStartDate, sr.wRtnDate)+1 END),
 								*/
 								wPenaltyRate=b.wPenaltyRate, 
-								wRemainAmt=isnull(b.wRemainAmt,0) - sr.wRtnAmt
-						From #sIOURtnList sr Left Join #sIOURtnList b on b.wIOURid=sr.wIOURid And b.wSortId = (@sRtnCount - 1) And b.wRecRid = sr.wRecRid
-						Where sr.wSortId = @sRtnCount And sr.wRecRid = @sRecRid;
+								wRemainAmt=ISNULL(b.wRemainAmt,0) - sr.wRtnAmt
+						FROM #sIOURtnList sr LEFT JOIN #sIOURtnList b ON b.wIOURid=sr.wIOURid AND b.wSortId = (@sRtnCount - 1) AND b.wRecRid = sr.wRecRid
+						WHERE sr.wSortId = @sRtnCount AND sr.wRecRid = @sRecRid;
 				END
 				-- add count
 				SET @sRtnCount = @sRtnCount + 1;		
@@ -734,7 +735,7 @@ BEGIN
 			-----------------------------------------------------------------------------
 			-- ******* Get Next Date ******
 			SET @sProcessStartDate = DATEADD(day, 1, @sProcessStartDate);
-			SET @sProcessCutOffdate = DATEADD(day, 1, @sProcessCutOffdate);
+			SET @sProcessCutOffdate = DATEADD(DAY, 1, @sProcessCutOffdate);
 		END
 --Select * from #sIOURtnList;
 --Select *, wCurPenalty - wMthInterest_PenaltyDeduct from #sIOUList_Fin Where wRecType ='DR';
@@ -1010,7 +1011,7 @@ BEGIN
 				COMMIT;			
 			END TRY
 			BEGIN CATCH
-				if @@TRANCOUNT <> 0 ROLLBACK;
+				IF @@TRANCOUNT <> 0 ROLLBACK;
 			END CATCH		
 		END
 		ELSE BEGIN 
@@ -1029,9 +1030,9 @@ BEGIN
 				   wDisable_Current, wStatus, '', 'Y', wYearMth, wLastGenDate
 				From #sIOUPenaltyLst Where wRecAction = 'A'
 			--- Update PenaltyRID from eIOUPenalty
-			Update d Set wPenaltyRID = i.RowID
-				From #sIOUList_Fin d inner join eIOUPenalty i on i.wIOURid = d.wIOURid And i.wYearMth = @pYearMth
-				Where i.wSystem='Y' And d.wPenaltyRID is null and i.wMType=@sMType
+			UPDATE d SET wPenaltyRID = i.RowID
+				FROM #sIOUList_Fin d INNER JOIN eIOUPenalty i ON i.wIOURid = d.wIOURid AND i.wYearMth = @pYearMth
+				WHERE i.wSystem='Y' AND d.wPenaltyRID IS NULL AND i.wMType=@sMType
 		END
 		---------------------------------------------------------------------------------------------
 -- Select b.* from @sIOUBFRtnList b
@@ -1042,97 +1043,97 @@ BEGIN
 	END
 	/*******************************************************************************************************/
 	-- Return Result 
-	;With TmpIOUPenaltySetList as (
-		Select s.wPenaltyRID, isnull(SUM(s.wAmount),0) as wSettleAmt
-			From mSettlePeriod p
-				inner Join eIOUPenalty i on i.wPeriodCodeIn = p.wPeriodCodeIn
-				inner Join eIOUPenaltySettle s on s.wSettleRID = i.RowID
-			Where p.wYear+p.wMonth =@pYearMth
-				And (@pAgentCodeIn = '' or i.wAgentCodeIn = @pAgentCodeIn)
-				And i.wActionType='ADJ' And i.wDate <= @sCutOffDate
-				And (@pAgentCodeIn = '' or i.wAgentCodeIn = @pAgentCodeIn)
-				And i.wMType=@sMType
-			Group by s.wPenaltyRID
+	;WITH TmpIOUPenaltySetList AS (
+		SELECT s.wPenaltyRID, ISNULL(SUM(s.wAmount),0) AS wSettleAmt
+			FROM mSettlePeriod p
+				INNER JOIN eIOUPenalty i ON i.wPeriodCodeIn = p.wPeriodCodeIn
+				INNER JOIN eIOUPenaltySettle s ON s.wSettleRID = i.RowID
+			WHERE p.wYear+p.wMonth =@pYearMth
+				AND (@pAgentCodeIn = '' OR i.wAgentCodeIn = @pAgentCodeIn)
+				AND i.wActionType='ADJ' AND i.wDate <= @sCutOffDate
+				AND (@pAgentCodeIn = '' OR i.wAgentCodeIn = @pAgentCodeIn)
+				AND i.wMType=@sMType
+			GROUP BY s.wPenaltyRID
 	)
-	,TmpIOUPenaltyList_Dtl as (
-		Select pd.wPenaltyRID, pd.wIOURid, pd.wBFRemain as wBFRemain_Dtl, Sum(isnull(pd.wRtnAmt,0)) as wRtnAmt_Dtl, 		
-			MAX(pd.wRtnDate) as wRtnDate_Dtl, Sum(pd.wPenaltyDays) as wPenaltyDays_Dtl, MAX(pd.wPenaltyRate) as wPenaltyRate_Dtl, 
-			SUM(pd.wCurPenalty) as wCurPenalty_Dtl, MIN(pd.wRemainAmt) as wRemainAmt_Dtl
-		From 
-			(Select d.wPenaltyRID, d.wIOURid, d.wBFRemain, d.wRtnAmt, d.wRtnDate, d.wPenaltyDays, d.wPenaltyRate, d.wCurPenalty, d.wRemainAmt
-				From eIOUPenaltyDtl d inner join eIOUPenalty i on i.RowID = d.wPenaltyRID
-				Where d.wDate between @sPeriodStartDate And @sCutOffDate And d.wStatus = 'A' And d.wType ='D'
-					  And (@pAgentCodeIn = '' or i.wAgentCodeIn = @pAgentCodeIn) and i.wMType=@sMType	 
-			 Union All
-			 Select isnull(wPenaltyRID,0), wIOURid, wBFRemainAmt, wCurTotRtnAmt, wDate, wPenaltyDay, wPenaltyRate, 
-					ROUND(wCurPenalty - wMthInterest_PenaltyDeduct,0) as wCurPenalty, wLastRemain
-				From #sIOUList_Fin
-				Where wRecType = 'DR'
-			 ) as pd
-		Group by pd.wPenaltyRID, pd.wIOURid, pd.wBFRemain
+	,TmpIOUPenaltyList_Dtl AS (
+		SELECT pd.wPenaltyRID, pd.wIOURid, pd.wBFRemain AS wBFRemain_Dtl, SUM(ISNULL(pd.wRtnAmt,0)) AS wRtnAmt_Dtl, 		
+			MAX(pd.wRtnDate) AS wRtnDate_Dtl, SUM(pd.wPenaltyDays) AS wPenaltyDays_Dtl, MAX(pd.wPenaltyRate) AS wPenaltyRate_Dtl, 
+			SUM(pd.wCurPenalty) AS wCurPenalty_Dtl, MIN(pd.wRemainAmt) AS wRemainAmt_Dtl
+		FROM 
+			(SELECT d.wPenaltyRID, d.wIOURid, d.wBFRemain, d.wRtnAmt, d.wRtnDate, d.wPenaltyDays, d.wPenaltyRate, d.wCurPenalty, d.wRemainAmt
+				FROM eIOUPenaltyDtl d INNER JOIN eIOUPenalty i ON i.RowID = d.wPenaltyRID
+				WHERE d.wDate BETWEEN @sPeriodStartDate AND @sCutOffDate AND d.wStatus = 'A' AND d.wType ='D'
+					  AND (@pAgentCodeIn = '' OR i.wAgentCodeIn = @pAgentCodeIn) AND i.wMType=@sMType	 
+			 UNION ALL
+			 SELECT ISNULL(wPenaltyRID,0), wIOURid, wBFRemainAmt, wCurTotRtnAmt, wDate, wPenaltyDay, wPenaltyRate, 
+					ROUND(wCurPenalty - wMthInterest_PenaltyDeduct,0) AS wCurPenalty, wLastRemain
+				FROM #sIOUList_Fin
+				WHERE wRecType = 'DR'
+			 ) AS pd
+		GROUP BY pd.wPenaltyRID, pd.wIOURid, pd.wBFRemain
 	)
-	,TmpIOUPenaltyList_DtlGrp as (
-		Select pd.wPenaltyRID, pd.wIOURid, MAX(pd.wBFRemain_Dtl) as wBFRemain_DtlGrp, Sum(pd.wRtnAmt_Dtl) as wRtnAmt_DtlGrp, 		
-			Sum(pd.wPenaltyDays_Dtl) as wPenaltyDays_DtlGrp, SUM(pd.wCurPenalty_Dtl) as wCurPenalty_DtlGrp, 
-			MIN(pd.wRemainAmt_Dtl) as wRemainAmt_DtlGrp
-		From TmpIOUPenaltyList_Dtl pd
-		Group by pd.wPenaltyRID, pd.wIOURid
+	,TmpIOUPenaltyList_DtlGrp AS (
+		SELECT pd.wPenaltyRID, pd.wIOURid, MAX(pd.wBFRemain_Dtl) AS wBFRemain_DtlGrp, SUM(pd.wRtnAmt_Dtl) AS wRtnAmt_DtlGrp, 		
+			SUM(pd.wPenaltyDays_Dtl) AS wPenaltyDays_DtlGrp, SUM(pd.wCurPenalty_Dtl) AS wCurPenalty_DtlGrp, 
+			MIN(pd.wRemainAmt_Dtl) AS wRemainAmt_DtlGrp
+		FROM TmpIOUPenaltyList_Dtl pd
+		GROUP BY pd.wPenaltyRID, pd.wIOURid
 	)
-	,TmpIOUPenaltyList as (
-		Select i.RowID as wPenaltyRID, i.wIOURid, m.wAgentCode, isnull(wCName,'') as wAgentName, isnull(SUM(s.wSettleAmt),0) as wSettleAmt,
-			   max(i.wYearMth) as wYearMth, max(i.wDisable_Permanent) as wDisable_Permanent, max(i.wDisable_Current) as wDisable_Current,
-			   max(i.wRefNo) as wRefNo, max(i.wCreateDate) as wCreateDate, max(i.wAmount) as wAmount,
-			   max(i.wPenaltyStartDate) as wPenaltyStartDate, max(i.wCreditDays) as wCreditDays,
-			   max(i.wPenaltyRate) as wPenaltyRate, max(i.wLastGenDate) as wLastGenDate, m.wAgentCode_Display
-		From mSettlePeriod p
-			inner Join eIOUPenalty i on i.wPeriodCodeIn = p.wPeriodCodeIn
-			inner Join mAgent m on m.wAgentCodeIn=i.wAgentCodeIn
-			Left Join #sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
-			Left Join TmpIOUPenaltySetList s on s.wPenaltyRID = i.RowID
-		Where p.wYear+p.wMonth =@pYearMth
-			And i.wActionType='' --And s.wRemark like @pYearMth + '利息' +'%'
-			And (i.wAgentCodeIn != '' or i.wAgentCodeIn is not null)
-			And (@pAgentCodeIn = '' or i.wAgentCodeIn = @pAgentCodeIn)
-			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
-			And (@pShowDisable = 'Y' Or (i.wDisable_Current = 0 And i.wDisable_Permanent = 0))
-			And (@pShowRemainPenalty = 'N' Or i.wStatus = 'O')
-			And (@pShowLineGrp='' or m.wLineGrp=@pShowLineGrp)	-- filter Show LineGrp
-			And i.wMType=@sMType
-		Group by i.RowID, i.wIOURid, m.wAgentCode_Display, m.wAgentCode, m.wCName
-		UNION All
-		Select 0 as wPenaltyRID, wIOURid, m.wAgentCode, isnull(wCName,'') as wAgentName, 0 as wSettleAmt, 
-			   @pYearMth as wYearMth, wDisable_Permanent, wDisable_Current, wRefNo, ph.wCreateDate,
+	,TmpIOUPenaltyList AS (
+		SELECT i.RowID AS wPenaltyRID, i.wIOURid, m.wAgentCode, ISNULL(wCName,'') AS wAgentName, ISNULL(SUM(s.wSettleAmt),0) AS wSettleAmt,
+			   MAX(i.wYearMth) AS wYearMth, MAX(i.wDisable_Permanent) AS wDisable_Permanent, MAX(i.wDisable_Current) AS wDisable_Current,
+			   MAX(i.wRefNo) AS wRefNo, MAX(i.wCreateDate) AS wCreateDate, MAX(i.wAmount) AS wAmount,
+			   MAX(i.wPenaltyStartDate) AS wPenaltyStartDate, MAX(i.wCreditDays) AS wCreditDays,
+			   MAX(i.wPenaltyRate) AS wPenaltyRate, MAX(i.wLastGenDate) AS wLastGenDate, m.wAgentCode_Display
+		FROM mSettlePeriod p
+			INNER JOIN eIOUPenalty i ON i.wPeriodCodeIn = p.wPeriodCodeIn
+			INNER JOIN mAgent m ON m.wAgentCodeIn=i.wAgentCodeIn
+			LEFT JOIN #sLineGrpLst g ON g.wLineGrp IN (m.wLineGrp, m.wViewGrp)
+			LEFT JOIN TmpIOUPenaltySetList s ON s.wPenaltyRID = i.RowID
+		WHERE p.wYear+p.wMonth =@pYearMth
+			AND i.wActionType='' --And s.wRemark like @pYearMth + '利息' +'%'
+			AND (i.wAgentCodeIn != '' OR i.wAgentCodeIn IS NOT NULL)
+			AND (@pAgentCodeIn = '' OR i.wAgentCodeIn = @pAgentCodeIn)
+			AND ((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL))
+			AND (@pShowDisable = 'Y' OR (i.wDisable_Current = 0 AND i.wDisable_Permanent = 0))
+			AND (@pShowRemainPenalty = 'N' OR i.wStatus = 'O')
+			AND (@pShowLineGrp='' OR m.wLineGrp=@pShowLineGrp)	-- filter Show LineGrp
+			AND i.wMType=@sMType
+		GROUP BY i.RowID, i.wIOURid, m.wAgentCode_Display, m.wAgentCode, m.wCName
+		UNION ALL
+		SELECT 0 AS wPenaltyRID, wIOURid, m.wAgentCode, ISNULL(wCName,'') AS wAgentName, 0 AS wSettleAmt, 
+			   @pYearMth AS wYearMth, wDisable_Permanent, wDisable_Current, wRefNo, ph.wCreateDate,
 			   wAmount, wPenaltyStartDate, wCreditDays, wPenaltyRate, wLastGenDate, m.wAgentCode_Display
-		From #sIOUPenaltyHdr ph
-			inner Join mAgent m on m.wAgentCodeIn = ph.wAgentCodeIn
-		Where (@pShowLineGrp='' or m.wLineGrp=@pShowLineGrp)	-- filter Show LineGrp
+		FROM #sIOUPenaltyHdr ph
+			INNER JOIN mAgent m ON m.wAgentCodeIn = ph.wAgentCodeIn
+		WHERE (@pShowLineGrp='' OR m.wLineGrp=@pShowLineGrp)	-- filter Show LineGrp
 	)
-	Select 
+	SELECT 
 		-- Header
 		i.wYearMth, i.wPenaltyRID, i.wIOURid, 
-		(CASE WHEN i.wDisable_Permanent = 1 THEN '*' ELSE '' END) as wDisPerm,
-		(CASE WHEN i.wDisable_Current = 1 THEN '*' ELSE '' END) as wDisCur,
-		c.wLocation as wCompLocation,
-		isnull(i.wAgentCode,'') as wAgentCode, isnull(i.wAgentCode_Display,'') as wAgentCode_Display, isnull(i.wAgentName,'') as wAgentName, isnull(mc.wCustCName,'') as wBorrower, 
-		i.wRefNo, i.wCreateDate as wCreateDate, (i.wAmount/@sBase) as wIOUAmount, (isnull(i.wAmount - pdg.wBFRemain_DtlGrp,0)/@sBase) as wIOUSettleAmt, 
-		i.wPenaltyStartDate, i.wCreditDays as wCreditDay, 
-		(pdg.wBFRemain_DtlGrp/@sBase) as wBFRemain, (pdg.wRtnAmt_DtlGrp/@sBase) as wRtnAmt, (pdg.wRemainAmt_DtlGrp/@sBase) as wRemainAmt, 
-		DATEDIFF(day, i.wCreateDate, @sCurDate)+1 as wPassDays,
-		((datediff(day, CONVERT(date, i.wCreateDate), @sCutOffDate)) + 1-i.wCreditDays) as wOverdueDay,
-		pdg.wPenaltyDays_DtlGrp as wPenaltyDays, i.wPenaltyRate as wPenaltyRate, pdg.wCurPenalty_DtlGrp as wTotPenalty, 
-		(pdg.wCurPenalty_DtlGrp - ISNULL(i.wSettleAmt,0)) as wRemainPenalty, i.wLastGenDate, 
+		(CASE WHEN i.wDisable_Permanent = 1 THEN '*' ELSE '' END) AS wDisPerm,
+		(CASE WHEN i.wDisable_Current = 1 THEN '*' ELSE '' END) AS wDisCur,
+		c.wLocation AS wCompLocation,
+		ISNULL(i.wAgentCode,'') AS wAgentCode, ISNULL(i.wAgentCode_Display,'') AS wAgentCode_Display, ISNULL(i.wAgentName,'') AS wAgentName, ISNULL(mc.wCustCName,'') AS wBorrower, 
+		i.wRefNo, i.wCreateDate AS wCreateDate, (i.wAmount/@sBase) AS wIOUAmount, (ISNULL(i.wAmount - pdg.wBFRemain_DtlGrp,0)/@sBase) AS wIOUSettleAmt, 
+		i.wPenaltyStartDate, i.wCreditDays AS wCreditDay, 
+		(pdg.wBFRemain_DtlGrp/@sBase) AS wBFRemain, (pdg.wRtnAmt_DtlGrp/@sBase) AS wRtnAmt, (pdg.wRemainAmt_DtlGrp/@sBase) AS wRemainAmt, 
+		DATEDIFF(DAY, i.wCreateDate, @sCurDate)+1 AS wPassDays,
+		((DATEDIFF(DAY, CONVERT(DATE, i.wCreateDate), @sCutOffDate)) + 1-i.wCreditDays) AS wOverdueDay,
+		pdg.wPenaltyDays_DtlGrp AS wPenaltyDays, i.wPenaltyRate AS wPenaltyRate, pdg.wCurPenalty_DtlGrp AS wTotPenalty, 
+		(pdg.wCurPenalty_DtlGrp - ISNULL(i.wSettleAmt,0)) AS wRemainPenalty, i.wLastGenDate, 
 		-- Detail
-		(pd.wBFRemain_Dtl/@sBase) as wBFRemain_Dtl, (pd.wRtnAmt_Dtl/@sBase) as wRtnAmt_Dtl, 
+		(pd.wBFRemain_Dtl/@sBase) AS wBFRemain_Dtl, (pd.wRtnAmt_Dtl/@sBase) AS wRtnAmt_Dtl, 
 		pd.wRtnDate_Dtl, pd.wPenaltyDays_Dtl, pd.wPenaltyRate_Dtl, pd.wCurPenalty_Dtl, 
-		(pd.wRemainAmt_Dtl/@sBase) as wRemainAmt_Dtl
-	From TmpIOUPenaltyList i
-		inner Join TmpIOUPenaltyList_DtlGrp pdg on pdg.wPenaltyRID = i.wPenaltyRID And pdg.wIOURid = i.wIOURid
-		inner Join TmpIOUPenaltyList_Dtl pd on pd.wPenaltyRID = i.wPenaltyRID And pd.wIOURid = i.wIOURid
-		Left Join eIOUTran e on e.RowID = i.wIOURid
-		LEFT JOIN mCustomer mc on e.wCustomerRid=mc.RowID
-		LEFT JOIN mCompany c on e.wCompNo = c.wCompNo
-	Where (@pRefNo = '' or e.wRefNo = @pRefNo)
-	Order by c.wLocation,i.wAgentCode, i.wRefNo, isnull(pd.wRtnDate_Dtl, GETDATE())
+		(pd.wRemainAmt_Dtl/@sBase) AS wRemainAmt_Dtl
+	FROM TmpIOUPenaltyList i
+		INNER JOIN TmpIOUPenaltyList_DtlGrp pdg ON pdg.wPenaltyRID = i.wPenaltyRID AND pdg.wIOURid = i.wIOURid
+		INNER JOIN TmpIOUPenaltyList_Dtl pd ON pd.wPenaltyRID = i.wPenaltyRID AND pd.wIOURid = i.wIOURid
+		LEFT JOIN eIOUTran e ON e.RowID = i.wIOURid
+		LEFT JOIN mCustomer mc ON e.wCustomerRid=mc.RowID
+		LEFT JOIN mCompany c ON e.wCompNo = c.wCompNo
+	WHERE (@pRefNo = '' OR e.wRefNo = @pRefNo)
+	ORDER BY c.wLocation,i.wAgentCode, i.wRefNo, ISNULL(pd.wRtnDate_Dtl, GETDATE())
 
 	IF OBJECT_ID('tempdb..#sCompList') IS NOT NULL
 		DROP TABLE #sCompList

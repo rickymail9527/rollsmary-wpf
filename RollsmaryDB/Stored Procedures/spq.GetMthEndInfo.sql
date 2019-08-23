@@ -1354,13 +1354,28 @@ BEGIN
 	----------------------------------------------------------------------------------------------
     -- Rolling
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))												   
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleItemSet VARCHAR(1),
+			@sUseArcheSettleItemSetLevel VARCHAR(1);
+
+	SET @sTable = 'eSettleItemSet';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleItemSet OUTPUT;
+
+	SET @sTable = 'eSettleItemSetLevel';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleItemSetLevel OUTPUT;
 
     ;WITH cteAllSettleItemSetLevel AS (
 	   SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM dbo.eSettleItemSetLevel AS esisl
 	   UNION ALL
-	   SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+	   SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArcheSettleItemSet = 'Y'
     )
     Insert into #sRollList
 			Select rd.wCompNo, t.wAgentCodeIn, rr.wRollTypeCode, isnull(t.wTableType,''),
@@ -1406,7 +1421,7 @@ BEGIN
 		cteAllSettleItemSet AS (
 			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSet AS esis
 			 UNION ALL
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	     )
 		Insert into #sAgentSettleAtHKDList
 			Select c.wAgentCodeIn, v.wSettleCurrCode
@@ -1421,7 +1436,7 @@ BEGIN
 		;WITH cteAllSettleItemSet AS (
 			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSet AS esis
 			 UNION ALL
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	     )
 		Insert into #sAgentSettleAtHKDList
 			Select c.wAgentCodeIn, v.wSettleCurrCode
@@ -1452,7 +1467,7 @@ BEGIN
 		;WITH cteAllSettleItemSet AS (
 			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSet AS esis
 			 UNION ALL
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	     )
 		Update e Set wSettleCurrCode = v.wSettleCurrCode,
 					 wExpShare = e.wExpShare,
@@ -1722,7 +1737,7 @@ BEGIN
 	;WITH cteAllSettleItemSet AS (
 	   SELECT wAgentCodeIn, wDrinkPeriod, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkStatus, wLineGrp FROM dbo.eSettleItemSet AS esis
 	   UNION ALL
-	   SELECT wAgentCodeIn, wDrinkPeriod, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkStatus, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   SELECT wAgentCodeIn, wDrinkPeriod, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkStatus, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
      )
 	Insert into #sSettleSet
 		Select s.wCompNo, s.wAgentCodeIn, max(s.wDrinkPeriod), max(s.wDrinkStatus)
@@ -3117,7 +3132,7 @@ Step_DrinkToCash:
 	WITH cteAllSettleItemSet AS (
 	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM dbo.eSettleItemSet AS esis with (nolock)
 	   UNION ALL
-	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM arch.vwSettleItemSet AS vsis with (nolock) WHERE @sUseArch = 'Y'
+	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM arch.vwSettleItemSet AS vsis with (nolock) WHERE @sUseArcheSettleItemSet = 'Y'
 	)
 	Select top 1 @sDrinkToCashRate = isnull(s.wDrinkToCashRate,0)/100 , 
 				 @sDrinkToCashRate_Share = isnull(s.wDrinkToCashRate_Share,0)/100 
@@ -3136,7 +3151,7 @@ Step_DrinkToCash:
 					Where convert(varchar(8), wCurDateTime, 112) <=@sEndDateStr
 				 Group by wAgentCodeIn) as c
 				 on e.wAgentCodeIn=c.wAgentCodeIn And e.wCurDateTime=c.wInputDateTime
-			Where e.wCapitalAmt > 0 And Convert(varchar(8),e.wCurDateTime, 112) <= @sEndDateStr
+			Where (e.wCapitalAmt > 0 OR e.wForeignCapitalAmt > 0) And Convert(varchar(8),e.wCurDateTime, 112) <= @sEndDateStr
 
 	--- Add AgentLevel 1 and (AgentLevel =0 And wagentcode='COMPANY') to Share List
 	Insert into #sShareList 	
@@ -3680,7 +3695,7 @@ goto SPReturn;
 				;WITH cteAllSettleItemSetLevel AS (
 				    SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wAgentLevel FROM dbo.eSettleItemSetLevel AS esisl
 				    UNION ALL
-				    SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+				    SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArcheSettleItemSetLevel = 'Y'
 				)
 				Update s Set wSettleLevel= lv.wAgentLevel
 					FRom eSettleTranDtl s
@@ -4113,7 +4128,7 @@ goto SPReturn;
 				;WITH cteAllSettleItemSetLevel AS (
 				    SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wAgentLevel FROM dbo.eSettleItemSetLevel AS esisl
 				    UNION ALL
-				    SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+				    SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArcheSettleItemSetLevel = 'Y'
 				)
 				Update s Set wSettleLevel= lv.wAgentLevel
 					FRom eSettleTranDtl_TryRun s

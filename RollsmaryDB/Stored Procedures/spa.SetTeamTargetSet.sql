@@ -43,11 +43,14 @@ AS
 			wDeptRid BIGINT,
 			wTeamRid BIGINT,
 			wYearMth VARCHAR(6),
+			wGroupID VARCHAR(10),
 			wType VARCHAR(50),
 			wTarget DECIMAL(18, 4),
 			wPoint INT,
 			wStatus	CHAR(1),
 			wUpdBy BIGINT,
+			--wUpdDt DATETIME2(7),
+			wKPIType VARCHAR(15),
 			RecordState VARCHAR(1)
 			);
 
@@ -84,15 +87,17 @@ AS
 										  tmp.wYearMth = ett.wYearMth
 										  AND tmp.wTeamRid = ett.wTeamRid
 										  AND tmp.wType = ett.wType
+										  AND ett.wGroupID = tmp.wGroupID
+										  AND ett.wKPIType = tmp.wKPIType
                                             WHERE   tmp.wRowNum = @sLoopStart 
-										  AND ett.wStatus = 'A')
+										  AND ett.wStatus = 'A' AND ett.wKPIType <> 'RollComm_MD')
                                     BEGIN
                     ;
                                         THROW 50001, 'This type can only add once in the same year month and same team.', 1;
                                     END;
 
-                            EXEC spa.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spa.GetRowID @pMainCompNo, @sThisTableName,@sRowID OUTPUT;
+							UPDATE #sDataSet_SetTeamTargetSet SET RowID = @sRowID WHERE wRowNum = @sLoopStart;
 
 				--EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT					
                             INSERT  INTO [dbo].[eTeamTarget]
@@ -101,24 +106,28 @@ AS
                                       wDeptRid ,
                                       wTeamRid ,
                                       wYearMth ,
+									  wGroupID,
                                       wType ,
                                       wTarget ,
-							   wPoint,
+									  wPoint,
                                       wStatus ,
                                       wUpdBy ,
-                                      wUpdDt
+                                      wUpdDt,
+									  wKPIType
 					           )
-                                    SELECT  @sRowID ,
+                                    SELECT  RowID ,
                                             dbo.fnUTC8Now() ,
                                             wDeptRid ,
                                             wTeamRid ,
                                             wYearMth ,
+											wGroupID ,
                                             wType ,
                                             wTarget ,
-								    wPoint,
+											wPoint,
                                             wStatus ,
                                             wUpdBy ,
-                                            @sUpdDt
+                                            @sUpdDt,
+											wKPIType
                                     FROM    #sDataSet_SetTeamTargetSet
                                     WHERE   wRowNum = @sLoopStart;
                         END;
@@ -147,7 +156,7 @@ AS
 										  AND tmp.wTeamRid = ett.wTeamRid
 										  AND tmp.wType = ett.wType
                                             WHERE   tmp.wRowNum = @sLoopStart 
-										  AND ett.wStatus = 'A' AND tmp.RowID <> ett.RowID)
+										  AND ett.wStatus = 'A' AND tmp.RowID <> ett.RowID  AND ett.wKPIType <> 'RollComm_MD')
                                     BEGIN
                     ;
                                         THROW 50001, 'This type can only add once in the same year month and same team.', 1;
@@ -232,6 +241,7 @@ AS
 	
         EXEC sys.sp_xml_removedocument @sDocHandle;
     END;
+
 
 
 

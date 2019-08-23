@@ -54,7 +54,11 @@ AS
             @sCurYearMthBeforeSixMth VARCHAR(6) ,
             @sCurYearMthFm DATETIME2 ,
             @sCurYearMthTo DATETIME2 ,
-            @sGroupID NVARCHAR(100); --AGENT / PLAYER
+            @sGroupID NVARCHAR(100), --AGENT / PLAYER
+			@sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentContact VARCHAR(1),
+			@sUseArcheIOUTran VARCHAR(1);
 
 
 	   -- 跟進戶口
@@ -203,6 +207,19 @@ AS
                         SET @sIsCurrent = 'N';
                     END;
             END;
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate,'1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
+
         SET @sCurYearMthBeforeSixMth = FORMAT(DATEADD(MONTH, -6,
                                                       DATEFROMPARTS(LEFT(@sCurYearMth,
                                                               4),
@@ -514,7 +531,7 @@ AS
                                     INNER JOIN dbo.eIOUTran iou WITH ( NOLOCK ) ON tala.wAgentCodeIn = iou.wAgentCodeIn
                                                               AND iou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( iou.wLastSettleDate > @sCurMonthEndDate
                                                               OR iou.wStatus = 'O'
                                                               )
@@ -534,12 +551,11 @@ AS
                                                @sCurMonthEndDate)
                                       - ISNULL(aiou.wCreditDay, 0) + 1 ) AS wDayPassed
                            FROM     #sTmpAgentListAmt tala
-                                    INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate,
-                                                              '1900-01-01')) = 'Y'
+                                    INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON @sUseArcheIOUTran = 'Y'
                                                               AND tala.wAgentCodeIn = aiou.wAgentCodeIn
                                                               AND aiou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( aiou.wLastSettleDate > @sCurMonthEndDate
                                                               OR aiou.wStatus = 'O'
                                                               )
@@ -681,8 +697,8 @@ AS
         BEGIN
 	   --判斷Agent是否接觸過
 
-            DECLARE @sUseArch VARCHAR(1);
-            SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+            --DECLARE @sUseArch VARCHAR(1);
+            --SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
             WITH    cteAgentContactCurrentMonth
                       AS ( SELECT   ac.wAgentCodeIn
                            FROM     dbo.eAgentContact ac
@@ -695,7 +711,7 @@ AS
                            SELECT   ac.wAgentCodeIn
                            FROM     arch.vwAgentContact ac
                                     INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-                           WHERE    @sUseArch = 'Y'
+                           WHERE    @sUseArcheAgentContact = 'Y'
                                     AND ac.wContactDateTime BETWEEN @sCurMonthStartDateTime
                                                             AND
                                                               @sCurMonthEndDateTime
@@ -721,13 +737,12 @@ AS
         INSERT  INTO #sTmpRtnTable
                 EXEC spq.GetMD_AgentDataAnalysis_V2_Top_Achieve @pUsrRid,
                     @pYearMth, @pLineGrp, @pRole, @pTeamRID;
-
+       --EXEC spq.GetMD_AgentDataAnalysis_V2_Top_Achieve 1000000124, '201510', '', 'MEMBER', 99000000010023
     --INSERT INTO #sTmpRtnTable
     --EXEC spq.GetMD_AgentDataAnalysis_V2_Top_Agent @pUsrRid, @pYearMth, @pLineGrp, @pRole, @pTeamRID;
 
         INSERT  INTO #sTmpRtnTable
-                EXEC spq.GetMD_AgentDataAnalysis_V2_Top_Contact @pUsrRid,
-                    @pYearMth, @pLineGrp, @pRole, @pTeamRID;
+                EXEC spq.GetMD_AgentDataAnalysis_V2_Top_Contact @pUsrRid,@pYearMth, @pLineGrp, @pRole, @pTeamRID;
 
         INSERT  INTO #sTmpRtnTable
                 EXEC spq.GetMD_AgentDataAnalysis_V2_Top_Marker @pUsrRid,

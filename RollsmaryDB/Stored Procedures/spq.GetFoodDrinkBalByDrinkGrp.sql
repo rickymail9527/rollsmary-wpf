@@ -126,9 +126,18 @@ BEGIN
 		--ON tmp.wCageCodeIn = cg.wCageCodeIn
 		WHERE (@pLocationGrp = '' or m.wLocationGrp = @pLocationGrp);
 		
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-	
+    --DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheExpTran VARCHAR(1);
+
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = @pYearMth ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
+							
 	;WITH cteAllBFTran AS (
 	   SELECT RowID, wInAmt, wOutAmt, wPeriodCodeIn_Process, wCompNo, wAgentCodeIn, wItemGrp, wActionType, wSettleTranNo,
 	   wExpirePeriod
@@ -146,7 +155,7 @@ BEGIN
 	cteAllExpTran AS (
 		  SELECT eet.wExpGroup, eet.wAmount, eet.wExpType, eet.wPeriodCodeIn, eet.wCompNo, eet.wCardCodeIn, eet.wAgentCodeIn, eet.wDeductType FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT vet.wExpGroup, vet.wAmount, vet.wExpType, vet.wPeriodCodeIn, vet.wCompNo, vet.wCardCodeIn, vet.wAgentCodeIn, vet.wDeductType FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT vet.wExpGroup, vet.wAmount, vet.wExpType, vet.wPeriodCodeIn, vet.wCompNo, vet.wCardCodeIn, vet.wAgentCodeIn, vet.wDeductType FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 	)
 	INSERT INTO
     	#RtnList	

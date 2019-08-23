@@ -10,12 +10,16 @@ CREATE PROCEDURE [spq].[GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatio] (
     @pTeamRID BIGINT
 )
 AS
---DECLARE
---    @pUsrRid  BIGINT	  = 0,
---    @pYearMth VARCHAR(6)	  = '201802',
---    @pLineGrp NVARCHAR(10) = '',
---    @pRole    VARCHAR(30)  = 'LEADER', -- 身份
---    @pTeamRID BIGINT	  = 0;
+/*
+DECLARE
+    @pUsrRid  BIGINT	  = 0,
+    @pYearMth VARCHAR(6)	  = '201802',
+    @pLineGrp NVARCHAR(10) = '',
+    @pRole    VARCHAR(30)  = 'LEADER', -- 身份
+    @pTeamRID BIGINT	  = 0;
+
+	exec [spq].[GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatio] @pUsrRid,@pYearMth,@pLineGrp,@pRole,@pTeamRID
+*/
 BEGIN
     -- SET NOCOUNT ON added to prevent extra result sets from
     -- interfering with SELECT statements.
@@ -93,7 +97,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -245,9 +249,9 @@ BEGIN
     ),
 	    cteAllSIOU AS
     (
-	   SELECT * FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK)
+	   SELECT * FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK) WHERE esit.wType <>'Y'
 	   UNION ALL
-	   SELECT * FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK)
+	   SELECT * FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK) WHERE vsit.wType <> 'Y'
     ),
 	    cteAllMarkerRtn AS
     (
@@ -262,11 +266,11 @@ BEGIN
 			 SUM(eit.wAmount * iou.wFxRate) AS wAmountHKD
 		  FROM cteAllIOU AS eit
 		  INNER JOIN cteAllIOU AS iou ON iou.wRefNo = eit.wRefNo
-								   AND iou.wTranType IN ('IO', 'SO', 'CIO')
+								   AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   --AND eit.wStatus = 'C'
 			   AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
@@ -309,7 +313,7 @@ BEGIN
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
@@ -323,7 +327,7 @@ BEGIN
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
 		  WHERE @sUseArch = 'Y'
-			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
+			   AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
@@ -338,6 +342,7 @@ BEGIN
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
 		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
+			   AND eit.wType <> 'Y'
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
 		  UNION ALL
@@ -352,6 +357,7 @@ BEGIN
 		  WHERE @sUseArch = 'Y'
 			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
+			   AND eit.wType <> 'Y'
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
 	   ) AS iou
@@ -503,6 +509,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sLvIOUAndRTN') IS NOT NULL
 	   DROP TABLE #sLvIOUAndRTN;
 END;
+
 
 
 

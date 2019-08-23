@@ -28,8 +28,17 @@ AS
 BEGIN TRY
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pCurDateFrom, '1990-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pCurDateFrom, '1990-01-01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = ISNULL(@pCurDateFrom, '1990-01-01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
 	SET @pMsg = 'OK';
 	SET @pAllLevelAgentCodeIn = ISNULL(@pAllLevelAgentCodeIn, '');
@@ -59,7 +68,14 @@ BEGIN TRY
 		  wAuthBy, wConditionType, wVoidRid, wIsVoid, wCageTotal, wGroupTotal, wGroupAllTotal, wSettleCompNo, wSPIOURefNo, wToken,
 		  wCheckOutDateTime, wCustomerRid, wPenaltyRtnAmount, wPenaltyRtnRid, wPenaltyRtnAmountHKD, wBadDebt, wIOUContractNo, wIOUContractNoAgentCodeIn,
 		  wCashIOUContractNo, wBPlayRefNo, wFBPlayRefNo, wTelbSessionID, wTelebetRid, wTelebetSessionID, wGuid, wSysRemark 
-		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArcheIOUTran = 'Y'
+	),
+	cte_tempTable_eRollingCentreDtl AS (SELECT 
+											DISTINCT wBatchGuid
+											, wRefNo 
+										FROM dbo.eRollingCentreDtl  
+										WHERE dbo.eRollingCentreDtl.wType = 'EIOU' 
+										AND (dbo.eRollingCentreDtl.wCompNo = @pCompNo OR ISNULL(@pCompNo,0) = 0)						  
 	),
 	cteData
 	AS (
@@ -115,10 +131,10 @@ BEGIN TRY
 			aR.wCName AS wAgentCNameRoll,
 			m.wCName AS wCompCName,
 			mc2.wShortName AS wCompShortName,
-			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmount - iou.wTotSetAmt
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO','PO') THEN (iou.wAmount - iou.wTotSetAmt
 							) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS 
 			wPendingAmount,
-			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmountHKD - iou.wTotSetAmtHKD
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO','PO') THEN (iou.wAmountHKD - iou.wTotSetAmtHKD
 							) ELSE (iouCS.wAmountHKD - iouCS.wTotSetAmtHKD) END AS 
 			wPendingAmountHKD,
 			a.wAgentCode,
@@ -168,28 +184,40 @@ BEGIN TRY
 			iou.wSysRemark,
 			CASE WHEN ISNULL(iou.wBPlayRefNo, '') != '' THEN 'BPLAY' WHEN ISNULL(iou.wTelbSessionID, '') != '' 
 					THEN 'TELEBET' ELSE '' END AS wBindingType,
-			mc2.wCName AS wCageCName
+			mc2.wCName AS wCageCName,				
+			(CASE
+				WHEN SUBSTRING(ISNULL(table_erc.wRefNo,iou.wBPlayRefNo), 1, 1) ='A' THEN ISNULL(table_erc.wRefNo,'')
+				WHEN SUBSTRING(ISNULL(table_erc.wRefNo,iou.wBPlayRefNo), 1, 1) ='B' THEN ISNULL(iou.wBPlayRefNo,'')
+				ELSE null
+			END ) AS wRelatedRefNo,				
+			ISNULL(table_erc.wBatchGuid, '') AS wBatchGuid,
+			ISNULL(SUBSTRING(table_erc.wRefNo, 1, 1)
+					, SUBSTRING(iou.wBPlayRefNo, 1, 1)) AS wPlayType
 		FROM cteAllIOUTran AS iou
-		LEFT OUTER JOIN cteAllIOUTran AS iouCS
-			ON iou.wTranType IN ('SR', 'IR', 'CIR')
-				AND iouCS.wTranType IN ('SO', 'IO', 'CIO')
-				AND iou.wRefNo = iouCS.wRefNo
-		INNER JOIN dbo.mAgent AS a WITH (NOLOCK)
-			ON iou.wAgentCodeIn = a.wAgentCodeIn
-		LEFT OUTER JOIN dbo.mAgent AS ag WITH (NOLOCK)
-			ON iou.wGuarantorCodeIn = ag.wAgentCodeIn
-		LEFT OUTER JOIN dbo.mAgent AS aR WITH (NOLOCK)
-			ON iou.wAgentCodeInRoll = aR.wAgentCodeIn
-		LEFT OUTER JOIN dbo.mUsr AS u WITH (NOLOCK)
-			ON iou.wUpdBy = u.RowID
-		LEFT OUTER JOIN dbo.mUsr AS uu WITH (NOLOCK)
-			ON iou.wAuthBy = uu.RowID
-		LEFT OUTER JOIN dbo.mCompany AS m WITH (NOLOCK)
-			ON m.wCompNo = iou.wCompNo
-		LEFT OUTER JOIN dbo.mCustomer AS mc
-			ON iou.wCustomerRid = mc.RowID
-		LEFT OUTER JOIN dbo.mCage AS mc2 WITH (NOLOCK)
-			ON mc2.wCageCodeIn = iou.wCageCodeIn
+				LEFT OUTER JOIN cteAllIOUTran AS iouCS
+					ON iou.wTranType IN ('SR', 'IR', 'CIR','PR')
+						AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO')
+						AND iou.wRefNo = iouCS.wRefNo
+				INNER JOIN dbo.mAgent AS a WITH (NOLOCK)
+					ON iou.wAgentCodeIn = a.wAgentCodeIn
+				LEFT OUTER JOIN dbo.mAgent AS ag WITH (NOLOCK)
+					ON iou.wGuarantorCodeIn = ag.wAgentCodeIn
+				LEFT OUTER JOIN dbo.mAgent AS aR WITH (NOLOCK)
+					ON iou.wAgentCodeInRoll = aR.wAgentCodeIn
+				LEFT OUTER JOIN dbo.mUsr AS u WITH (NOLOCK)
+					ON iou.wUpdBy = u.RowID
+				LEFT OUTER JOIN dbo.mUsr AS uu WITH (NOLOCK)
+					ON iou.wAuthBy = uu.RowID
+				LEFT OUTER JOIN dbo.mCompany AS m WITH (NOLOCK)
+					ON m.wCompNo = iou.wCompNo
+				LEFT OUTER JOIN dbo.mCustomer AS mc
+					ON iou.wCustomerRid = mc.RowID
+				LEFT OUTER JOIN dbo.mCage AS mc2 WITH (NOLOCK)
+					ON mc2.wCageCodeIn = iou.wCageCodeIn
+				LEFT JOIN cte_tempTable_eRollingCentreDtl as temp_ercd
+						ON iou.wRefNo = temp_ercd.wRefNo 
+				LEFT JOIN  dbo.eRollingCentre  as table_erc
+						ON table_erc.wBatchGuid = temp_ercd.wBatchGuid
 		WHERE (
 				iou.wCurDateTime <= ISNULL(@pCurDateTo, '2099-01-01')
 				)
@@ -279,9 +307,9 @@ BEGIN TRY
 	FROM cteView AS cd,
 		cteCnt AS cc
 	ORDER BY wCurDateTime DESC OFFSET @pPageSize * (@pPageNum - 1) ROWS
-
+	
 	FETCH NEXT @pPageSize ROWS ONLY OPTION (RECOMPILE);
-
+	
 END TRY
 
 BEGIN CATCH
@@ -301,6 +329,7 @@ BEGIN CATCH
 			1
 			);
 END CATCH
+
 
 
 GO

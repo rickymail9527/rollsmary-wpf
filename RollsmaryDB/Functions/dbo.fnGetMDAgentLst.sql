@@ -3,14 +3,9 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE FUNCTION [dbo].[fnGetMDAgentLst]   ()
-RETURNS @sList TABLE
-    (
-      wAgentCodeIn VARCHAR(14),
-      wUpdDt DATETIME2
-    )
-AS
-    BEGIN
-        
+RETURNS TABLE
+WITH SCHEMABINDING AS 
+RETURN (
 		/* 
 			1. Get 哂所以包下線 agent Line ('INCLUDE_LINE')
 			2. 再Get 唔想包gei agent Line ('EXCLUDE_LINE')
@@ -18,10 +13,10 @@ AS
 			4. 再加入想個別獨立 include gei agent ('INCLUDE_AGENT') at list 3 
 			5. 再remove走 想個別獨立 exclude gei agent ('EXCLUDE_AGENT') at list 4 
 		*/        
-		;WITH cteInLine AS (
+		WITH cteInLine AS (
 			SELECT ma.wAgentCodeIn, CASE WHEN md.wUpdDt > ISNULL(ma.wUpdDt,ma.wCreateDate) THEN md.wUpdDt ELSE ISNULL(ma.wUpdDt,ma.wCreateDate) END AS wUpdDt
 			FROM dbo.mAgent ma WITH (NOLOCK)
-			INNER JOIN mAgentMD md WITH (NOLOCK)
+			INNER JOIN dbo.mAgentMD md WITH (NOLOCK)
 			ON ma.wUpLvlAgentCodeIn = md.wAgentCodeIn
 			AND md.wStatus = 'A'
 			WHERE ma.wType = 'AGENT'
@@ -30,7 +25,7 @@ AS
 		), cteExLine AS (
 			SELECT ma.wAgentCodeIn
 			FROM dbo.mAgent ma WITH (NOLOCK)
-			INNER JOIN mAgentMD md WITH (NOLOCK)
+			INNER JOIN dbo.mAgentMD md WITH (NOLOCK)
 			ON ma.wUpLvlAgentCodeIn = md.wAgentCodeIn
 			AND md.wStatus = 'A'
 			WHERE ma.wType = 'AGENT'
@@ -46,7 +41,7 @@ AS
 			UNION ALL
 			SELECT ma.wAgentCodeIn, CASE WHEN md.wUpdDt > ISNULL(ma.wUpdDt,ma.wCreateDate) THEN md.wUpdDt ELSE ISNULL(ma.wUpdDt,ma.wCreateDate) END AS wUpdDt
 			FROM dbo.mAgent ma WITH (NOLOCK)
-			INNER JOIN mAgentMD md WITH (NOLOCK)
+			INNER JOIN dbo.mAgentMD md WITH (NOLOCK)
 			ON ma.wAgentCodeIn = md.wAgentCodeIn
 			AND md.wStatus = 'A'
 			WHERE ma.wType = 'AGENT'
@@ -57,24 +52,16 @@ AS
 		), cteExAgent AS (
 			SELECT ma.wAgentCodeIn
 			FROM dbo.mAgent ma WITH (NOLOCK)
-			INNER JOIN mAgentMD md WITH (NOLOCK)
+			INNER JOIN dbo.mAgentMD md WITH (NOLOCK)
 			ON ma.wAgentCodeIn = md.wAgentCodeIn
 			AND md.wStatus = 'A'
 			WHERE ma.wType = 'AGENT'
 				AND ma.wStatus = 'A'
 				AND md.wType = 'EXCLUDE_AGENT'
-		), cteAgent AS (
+		)
 			SELECT il.wAgentCodeIn, il.wUpdDt FROM cteInAgent_Group il
 			LEFT JOIN cteExAgent el
 			ON il.wAgentCodeIn = el.wAgentCodeIn
 			WHERE el.wAgentCodeIn IS NULL
-		)	
-
-		INSERT  INTO @sList
-		SELECT * FROM cteAgent
-
-        RETURN;
-    END;
-
-
+);
 GO

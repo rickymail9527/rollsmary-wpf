@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROCEDURE [spq].[GetRollTranPlaceAgentPhoto] (
 	/*
 		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
@@ -16,28 +18,28 @@ CREATE PROCEDURE [spq].[GetRollTranPlaceAgentPhoto] (
 	@pShowOffline VARCHAR(1),
 	@pDate DATETIME,
 	@pRowID BIGINT = 0,--ipad中場面左邊列表的未入場客人新增的時候需要
-	@pSizeType varchar(1) = 'S'
+	@pSizeType VARCHAR(1) = 'S'
 	)
 AS
 BEGIN
 	SET NOCOUNT ON;
-	SET @pSizeType = 'O'
+	--SET @pSizeType = 'O'
 	DECLARE @sYearMth VARCHAR(6)
 
 	SELECT @sYearMth = wYear + wMonth
-	FROM dbo.mSettlePeriod WITH (NOLOCK)
+	FROM RollsMary.dbo.mSettlePeriod WITH (NOLOCK)
 	WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn
 		AND (CONVERT(DATE, @pDate) BETWEEN wStartDateTime AND wEndDateTime)
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter,
-		wAgentCodeIn, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn
-		from arch.vwRollTran WITH (nolock)
+		SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter,
+		wAgentCodeIn, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wShowType
+		FROM RollsMary.arch.vwRollTran WITH (NOLOCK)
 		UNION ALL
-		Select RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter,
-		wAgentCodeIn, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn
-		from dbo.eRollTran WITH (nolock)
+		SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter,
+		wAgentCodeIn, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wShowType
+		FROM RollsMary.dbo.eRollTran WITH (NOLOCK)
 	), cteAgentPhoto AS (
 		SELECT ed.wRefRID, MAX(ed.wUpdDt) AS wUpdDt, ed.wCategory, ed.wType
 		FROM RollsMary_Doc.dbo.eDocument ed
@@ -51,7 +53,7 @@ BEGIN
 	), cteRollAgent AS (
 		SELECT rt.wAgentCodeIn, a.RowID AS wAgentRowID
 		FROM cteAllRollTran rt
-		INNER JOIN dbo.mAgent AS a WITH (NOLOCK)
+		INNER JOIN RollsMary.dbo.mAgent AS a WITH (NOLOCK)
 			ON rt.wAgentCodeIn = a.wAgentCodeIn
 				AND a.wStatus = 'A'
 		WHERE rt.wCompNo = @pCompNo
@@ -65,6 +67,7 @@ BEGIN
 				)
 			AND (CHARINDEX(a.wLineGrp, @pPlaceExcludeLineGrp) <= 0)
 			AND (ISNULL(@pRowID, 0) = 0 OR rt.RowID = @pRowID)
+			AND rt.wShowType NOT LIKE '%E%'
 		GROUP BY rt.wAgentCodeIn, a.RowID
 	)
 	SELECT cra.wAgentCodeIn, capf.wFileData, capf.wGuid, capf.wSizeType FROM cteRollAgent cra

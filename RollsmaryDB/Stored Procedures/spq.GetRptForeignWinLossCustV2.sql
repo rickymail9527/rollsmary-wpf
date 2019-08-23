@@ -109,7 +109,7 @@ BEGIN
 		wForeignTourNo							VARCHAR(20),
 		wRefNo									VARCHAR(20),
 		wAgentCode_Display						NVARCHAR(30),
-		wAgentCName								NVARCHAR(30),
+		wAgentCName								NVARCHAR(50),
 		wCustCName								NVARCHAR(30),
 		wAgentCodeIn							VARCHAR(14),
 		wParticipantName						NVARCHAR(40),
@@ -190,13 +190,24 @@ BEGIN
 	/* 	ForeignTran wStatus: 設定中，未開場, 2: 在場, 3: 離場, 	4: 結算	
 		ForeignTranDtl wForeignStatus: 1 設定中, 2 要求開場, 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場, 9 已取消, 10 已離場	 */		
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchForeignTran VARCHAR(1);
+
+
+		SET @sTable = 'eForeignTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchForeignTran OUTPUT;	--varchar(1)
 
 	;With cteAllForeignTran AS (
 	   SELECT eft.RowID, eft.wStatus, eft.wStartDate, eft.wEndDate, eft.wCurDateTime, eft.wRefNo, eft.wForeignTourNo, eft.wAgentCodeIn FROM dbo.eForeignTran AS eft
 	   UNION ALL
-	   SELECT vft.RowID, vft.wStatus, vft.wStartDate, vft.wEndDate, vft.wCurDateTime, vft.wRefNo, vft.wForeignTourNo, vft.wAgentCodeIn FROM arch.vwForeignTran AS vft WHERE @sUseArch = 'Y'
+	   SELECT vft.RowID, vft.wStatus, vft.wStartDate, vft.wEndDate, vft.wCurDateTime, vft.wRefNo, vft.wForeignTourNo, vft.wAgentCodeIn FROM arch.vwForeignTran AS vft WHERE @sUseArchForeignTran = 'Y'
 	),
 	cteAllForeignTranDtl AS (
 		  SELECT eftd.RowID, eftd.wForeignTranRID, eftd.wAgentCodeIn, eftd.wExternalAgentCodeName, eftd.wCapitalCurrCode, eftd.wCapitalFxRate, eftd.wDateFxRate, eftd.wGameSite,
@@ -205,7 +216,7 @@ BEGIN
 		  UNION ALL
 		  SELECT vftd.RowID, vftd.wForeignTranRID, vftd.wAgentCodeIn, vftd.wExternalAgentCodeName, vftd.wCapitalCurrCode, vftd.wCapitalFxRate, vftd.wDateFxRate, vftd.wGameSite,
 		  vftd.wWinLoss, vftd.wDiscountRebateRate, vftd.wDrinkRate, vftd.wQuickRepayCommRebateRate, vftd.wForeignCashRollQuickRepayRebateRate, vftd.wCreditDay,
-		  vftd.wCreditExpireDate, vftd.wQuickRepayDay, vftd.wQuickRepayExpireDate, vftd.wSeqNo FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArch = 'Y'
+		  vftd.wCreditExpireDate, vftd.wQuickRepayDay, vftd.wQuickRepayExpireDate, vftd.wSeqNo FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArchForeignTran = 'Y'
 	),
 	cteAllForeignTranDtlRoll AS (
 		  SELECT eftdr.wForeignTranDtlRID, eftdr.wCapitalType, eftdr.wCapital, eftdr.wCommRate, eftdr.wRolling FROM dbo.eForeignTranDtlRoll AS eftdr

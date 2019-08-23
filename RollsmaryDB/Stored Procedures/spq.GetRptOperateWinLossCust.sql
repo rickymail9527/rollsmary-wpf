@@ -9,14 +9,16 @@ CREATE PROCEDURE [spq].[GetRptOperateWinLossCust]
 		版面:		股東個人交貨月報表,營運客人上下數報表
 		Remark:			@ExportExcelReport @ExportPDFReport function
 
+		exec [spq].[GetRptOperateWinLossCust] '7000015206', '01/01/2013', '12/30/2013', 'Y','S', 0,''
+
 		exec [spq].[GetRptOperateWinLossCust] '7000015206', '01/01/2013', '12/30/2013', 'Y','S', 0, 0,''
 
-		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'N', 'S', 2, 0
-		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'S', 0, 0
-		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'S', 0, 9
-		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'N', 'O', 1, 0
-		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'O', 1, 0			
-		exec dbo.spqGetRptOperateWinLossCust '7000015206', '01/01/2013', '12/30/2013', 'Y','S', 0, 0
+		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'N', 'S', 2, 0,'N'
+		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'S', 0, 0,'N'
+		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'S', 0, 9,'N'
+		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'N', 'O', 1, 0,'N'
+		exec dbo.spqGetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'O', 1, 0,'N'		
+		exec dbo.spqGetRptOperateWinLossCust '7000015206', '01/01/2013', '12/30/2013', 'Y','S', 0, 0,'N'
 	*/
 	@pAgentCodeIn AS VARCHAR(14),	
 	@pFDate			AS		DATETIME,			-- filter settle date
@@ -24,7 +26,8 @@ CREATE PROCEDURE [spq].[GetRptOperateWinLossCust]
 	@pShowCompWinLoss AS	VARCHAR(1),		-- Y/N
 	@pShowType		AS		VARCHAR(1),		-- O - 未結算, S - 已結算
 	@pIntroduceMode AS		INT,				-- 0 - All, 1 - Main Introduce, 2 - Other Introduce (no use now)
-	@pOperateCompRID	AS		BIGINT
+	@pOperateCompRID	AS		BIGINT,
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -86,8 +89,8 @@ BEGIN
 		wPlayType				varchar(10)
     );
 	/* FOR edmx */
-	/*
-	Declare @sAfterRtnList Table
+	
+	/*Declare @sAfterRtnList Table
 		(
 			wRptType				char(1),
 			wSort					smallint,
@@ -125,7 +128,7 @@ BEGIN
 			wPlayType				varchar(10)
 	);
 	SELECT * from @sAfterRtnList; RETURN;
-	*/
+	--*/
 	----
 	--Declare @sMainCompRID bigint
 	--SET @sMainCompRID = isnull((Select RowID from mOperateComp Where wMain =1),-1)
@@ -304,6 +307,7 @@ BEGIN
 				Left JOIN dbo.mAgent a1 ON a1.wAgentCodeIn = t.wAgentCodeIn
 				LEFT JOIN dbo.mCustomer mc on mc.RowID = t.wCustomerRID
 				Left JOIN dbo.mCurrency cu ON cu.wCurrCode = tmp.wCapitalCurrCode
+			WHERE a.wAgentCodeIn IS NOT NULL and (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
 			
 		END 
 		ELSE BEGIN 
@@ -337,6 +341,7 @@ BEGIN
 				LEFT JOIN dbo.mAgent a1 ON a1.wAgentCodeIn = t.wAgentCodeIn
 				LEFT JOIN dbo.mCustomer mc ON mc.RowID = t.wCustomerRID
 				LEFT JOIN dbo.mCurrency cu ON cu.wCurrCode = tmp.wCapitalCurrCode
+			WHERE a.wAgentCodeIn IS NOT NULL and (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
 			
 		END
 			--SELECT
@@ -386,6 +391,7 @@ BEGIN
 			LEFT JOIN dbo.mAgent a1 ON a1.wAgentCodeIn = t.wAgentCodeIn
 			LEFT JOIN dbo.mCustomer mc ON mc.RowID = t.wCustomerRID
 			LEFT JOIN dbo.mCurrency cu ON cu.wCurrCode = tmp.wCapitalCurrCode
+		WHERE a.wAgentCodeIn IS NOT NULL and (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
 			--Left Join vwOperateComp cp on cp.RowID = tsc.wOperateCompRID
 		
 

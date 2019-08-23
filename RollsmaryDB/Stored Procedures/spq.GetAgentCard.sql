@@ -36,8 +36,9 @@ BEGIN
 			a.wAgentCodeIn,
 			a.wAgentCode_Display,
 			a.wCName AS wAgentCName,
+			a.wAccountType,
 			ac.wCardNo,
-			ac.wCardCodeIn,
+			ac.wCardCodeIn,		
 			ac.wCName_Last,
 			ac.wCName_First,
 			ac.wEName_Last,
@@ -84,4 +85,5 @@ BEGIN
 	FETCH NEXT @pPageSize ROWS ONLY
 
 END
+
 GO

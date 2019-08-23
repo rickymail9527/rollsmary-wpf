@@ -38,15 +38,30 @@ BEGIN
 	--WHERE @pDate BETWEEN msp.wStartDate AND msp.wEndDate
 	--	AND msp.wCompNo = 95
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheTelebetTranInfo_EasyBet VARCHAR(1),
+			@sUseArcheTelebetTran VARCHAR(1);
+
+	SET @sTable = 'eTelebetTranInfo_EasyBet';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelebetTranInfo_EasyBet OUTPUT;
+
+	SET @sTable = 'eTelebetTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelebetTran OUTPUT;
 
 	;WITH cteAllTelebetTranInfo_EasyBet AS (
 		SELECT wDate, wYearMth
 		FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
 		UNION ALL
 		SELECT wDate, wYearMth
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArcheTelebetTranInfo_EasyBet = 'Y'
 	)
 	SELECT TOP 1 @sYearMth = ttib.wYearMth
 	FROM cteAllTelebetTranInfo_EasyBet ttib
@@ -57,12 +72,12 @@ BEGIN
 		FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
 		UNION ALL
 		SELECT RowID, wWinLoss, wRolling, wSessionID, wDate, wType, wYearMth, wTableCheckOutAmt
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArcheTelebetTranInfo_EasyBet = 'Y'
 		), 
 	cteAllTelebetTran AS (
 		SELECT RowID, wAgentCodeIn, wCustomerRid, wCurrCode, wSessionID FROM dbo.eTelebetTran AS ett WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCustomerRid, wCurrCode, wSessionID FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wCustomerRid, wCurrCode, wSessionID FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArcheTelebetTran = 'Y'
 	),
 	-- cteAllTelebetTranDtl AS (
 	-- 	SELECT RowID, wTelebetTranRid, wType, wCurDateTime

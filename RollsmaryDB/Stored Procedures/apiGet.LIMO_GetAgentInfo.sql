@@ -23,7 +23,7 @@ BEGIN
 		wAgentCode			NVARCHAR(20)	NOT NULL,	-- AgentCode
 		wAgentCode_Old		NVARCHAR(20)	NOT NULL,	-- AgentCodeOld
 		wAgentCode_Src		NVARCHAR(20)	NOT NULL,	-- AgentCode_Src
-		wAgentCName			NVARCHAR(30)	NOT NULL,	-- Agent中文名稱
+		wAgentCName			NVARCHAR(50)	NOT NULL,	-- Agent中文名稱
 		wAgentEName			NVARCHAR(40)	NOT NULL,	-- Agent English Name
 		wAgentCode_Display	NVARCHAR(30)	NOT NULL,	-- Agent Display
 		wTel				NVARCHAR(150)	NOT NULL,	-- Telephones
@@ -82,10 +82,14 @@ BEGIN
 	FROM 
 		mAgent a with (nolock)
 	inner join 
-		mLookUp l on l.wCode =a.wAccountType 
+		mLookUp l on l.wCode = LEFT(a.wAccountType , 1)
 	where 
 		a.wType='AGENT' 
-		and l.wType ='AGENT_ACCT_TYPE'
+		and l.wType ='AGENT_ACCT_CADE'
 		and a.wAgentCodeIn = @sAgentCodeIn			
 END
+
+
+
+
 GO

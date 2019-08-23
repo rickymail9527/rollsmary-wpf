@@ -335,3 +335,5 @@ END
 GO
 ALTER TABLE [dbo].[eCustomerChipTran] ADD CONSTRAINT [PK__eCustomerChipTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eCustomerChipTran_01] ON [dbo].[eCustomerChipTran] ([wDate]) ON [OLTP_IFG]
+GO

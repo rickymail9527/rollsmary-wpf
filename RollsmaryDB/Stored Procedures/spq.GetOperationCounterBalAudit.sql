@@ -103,13 +103,23 @@ BEGIN
 */        
 	SELECT @sCurrCode = wCurrCode FROM dbo.mCompany WHERE wCompNo  = @pCompNo
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1),
+				@sUseArchCounterBalAudit VARCHAR(1);
+
+		SET @sTable = 'eCounterBalAudit';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCounterBalAudit OUTPUT;	--varchar(1)
 
 	;WITH cteAllCounterBalAudit AS (
 		SELECT ecba.RowID, ecba.wCompNo, ecba.wCageCodeIn, ecba.wDate, ecba.wShift, ecba.wLineGrp, ecba.wType, ecba.wCurrCode FROM dbo.eCounterBalAudit AS ecba WITH (nolock)
 		UNION ALL
-		SELECT vcba.RowID, vcba.wCompNo, vcba.wCageCodeIn, vcba.wDate, vcba.wShift, vcba.wLineGrp, vcba.wType, vcba.wCurrCode  FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT vcba.RowID, vcba.wCompNo, vcba.wCageCodeIn, vcba.wDate, vcba.wShift, vcba.wLineGrp, vcba.wType, vcba.wCurrCode  FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArchCounterBalAudit = 'Y'
 	)
     SELECT @sAuditRowID = MAX(cteAllCounterBalAudit.RowID)
 	FROM cteAllCounterBalAudit
@@ -268,7 +278,7 @@ BEGIN
 		UNION ALL
 		SELECT vcba.RowID, vcba.wCompNo, vcba.wCageCodeIn, vcba.wDate, vcba.wShift, vcba.wLineGrp, vcba.wType, vcba.wCurrCode, vcba.wBalToBeSettledAmt, vcba.wCashAmt, vcba.wCashChipAmt,
 		vcba.wFxRate, vcba.wNNChipAmt, vcba.wNNChipForeignAmt, vcba.wPromissoryNoteAmt, vcba.wUpdBy, vcba.wUpdDt
-		FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArchCounterBalAudit = 'Y'
 	)
     SELECT
          wTotalChipOAmt	=	CAST(ISNULL(@sTotalChipOAmt, 0) AS NUMERIC(18,4)),wTotalIOUAmt	=	ISNULL(@sTotalIOUAmt, 0) ,

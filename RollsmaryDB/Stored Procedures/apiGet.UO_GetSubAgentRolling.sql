@@ -26,7 +26,7 @@ BEGIN
 	--DECLARE @sRtnLst AS TABLE (
 	--	wAgentCodeIn      VARCHAR(14)    NOT NULL,           -- AgentCodeIn
 	--	wAgentCode        NVARCHAR(20)   NOT NULL,           -- 戶口號碼
-	--	wAgentCName       NVARCHAR(30)   NOT NULL,           -- 戶口姓名
+	--	wAgentCName       NVARCHAR(50)   NOT NULL,           -- 戶口姓名
 	--	wCurrCode_TT      VARCHAR(50)    NOT NULL,           -- wCurrCode Translate Type
 	--	wCurrCode         VARCHAR(3)     NOT NULL,           -- 貨幣
 	--	wCompNo_TT        VARCHAR(50)    NOT NULL,           -- wCompNo Translate Type

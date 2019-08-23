@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [apiGet].[SUN_GetSubAgentInfoByType]
 (	
 	/*
@@ -10,9 +9,9 @@ CREATE PROCEDURE [apiGet].[SUN_GetSubAgentInfoByType]
 	8.2   Get Sub Agent Latest (下線管理列表-依類型)
 	*/
 	/*
-		exec apiGet.SUN_GetSubAgentInfoByType '1000031235', 'HKD', 'I', '', ''
-		exec apiGet.SUN_GetSubAgentInfoByType '1000010180', 'HKD', 'I'
-		exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'WL'
+		exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'WL', '', ''
+		exec apiGet.SUN_GetSubAgentInfoByType '1000010180', 'HKD', 'I',
+		exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'WL',@pType = ''
 		
 		-- Date: 2016-04-07 
 		--  IF (I: 借貸,	O: 營運,	 F: 海外, 	R: 轉碼) 
@@ -26,7 +25,9 @@ CREATE PROCEDURE [apiGet].[SUN_GetSubAgentInfoByType]
 	@pCurrCode		VARCHAR(3) = '',	-- 不輸入顯示所有
     @pShowType		VARCHAR(5) = 'I',	-- 顯示類型 I: 借貸, P: 罰息,  PO: 罰息(營運), PF: 罰息(海外), O: 營運, F: 海外, R: 轉碼, WL: 上下數, PS: 共通積分, PN: 永利積分, C:佣金 , IOF = 借貸 + 營運 + 海外
 	@pLocationGrp	VARCHAR(15) = '',
-	@pSearchKey		NVARCHAR(100)=''			
+	@pSearchKey		NVARCHAR(100)='',
+	@pType          VARCHAR(3)=''       --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型	
+						----2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)		
 )
 AS
 BEGIN
@@ -36,43 +37,47 @@ BEGIN
 
     -- FOR DBML
 	
- --   SELECT
-	--	wAgentCode_up	= CAST('' AS NVARCHAR(20)), 
- --       wAgentCodeIn_up	= CAST('' AS VARCHAR(14)), 
- --       wAgentCName_up	= CAST('' AS NVARCHAR(30)),
-	--	wAgentLevel_up	= CAST(0 AS INT),	
+	/*
+    SELECT
+		wAgentCode_up	= CAST('' AS NVARCHAR(20)), 
+        wAgentCodeIn_up	= CAST('' AS VARCHAR(14)), 
+        wAgentCName_up	= CAST('' AS NVARCHAR(50)),
+		wAgentLevel_up	= CAST(0 AS INT),	
 		
-	--	-- 直屬上線
-	--	wUpLvlAgentCode   =CAST('' AS NVARCHAR(20)), 
-	--	wUpLvlAgentCodeIn =CAST('' AS VARCHAR(14)), 
-	--	wUpLvlAgentCName  =CAST('' AS NVARCHAR(30)),
-	--	wUpLvlAgentLevel  =CAST(0 AS INT),
+		-- 直屬上線
+		wUpLvlAgentCode   =CAST('' AS NVARCHAR(20)), 
+		wUpLvlAgentCodeIn =CAST('' AS VARCHAR(14)), 
+		wUpLvlAgentCName  =CAST('' AS NVARCHAR(50)),
+		wUpLvlAgentLevel  =CAST(0 AS INT),
 
-	--	wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
- --   	wAgentCode		= CAST('' AS NVARCHAR(20)),
-	--	wAgentLevel		= CAST(0 AS INT),
- --       wAgentCName		= CAST('' AS NVARCHAR(30)),
-	--	wCurrCode_TT	= CAST('TT_CURRENCY' AS VARCHAR(50)),
-	--	wCurrCode		= CAST('' AS VARCHAR(3)),
-	--	wAmount			= CAST(0 AS NUMERIC(22, 4)),
-	--	wLatest_Tran_DateTime = CAST(GETDATE() AS DATETIME2)
-	--RETURN;
+		wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
+    	wAgentCode		= CAST('' AS NVARCHAR(20)),
+		wAgentLevel		= CAST(0 AS INT),
+        wAgentCName		= CAST('' AS NVARCHAR(50)),
+		wCurrCode_TT	= CAST('TT_CURRENCY' AS VARCHAR(50)),
+		wCurrCode		= CAST('' AS VARCHAR(3)),
+		wAmount			= CAST(0 AS NUMERIC(22, 4)),
+		wLatest_Tran_DateTime = CAST(GETDATE() AS DATETIME2),
+		wType			= CAST('' AS VARCHAR(3))				--20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	RETURN;
+	--*/
 
 	CREATE TABLE #sRtnLst
 	(
 		wAgentCodeIn	VARCHAR(14) NOT NULL, 
     	wAgentCode		NVARCHAR(20), 
-        wAgentCName		NVARCHAR(30),
+        wAgentCName		NVARCHAR(50),
         wCurrCode		VARCHAR(3),
 		wAmount			NUMERIC(22, 4),
-		wCurDateTime	DATETIME2
+		wCurDateTime	DATETIME2,
+		wType			VARCHAR(3)			--20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 	)
 
 	CREATE TABLE #sTmpList
 	(
 		wAgentCodeIn	VARCHAR(14) NOT NULL, 
     	wAgentCode		NVARCHAR(20), 
-        wAgentCName		NVARCHAR(30),
+        wAgentCName		NVARCHAR(50),
         wCurrCode		VARCHAR(3),
 		wAmount			NUMERIC(22, 4),
 		wCurDateTime	DATETIME2
@@ -83,7 +88,7 @@ BEGIN
 			@sAgentCodeIn VARCHAR(14),
 			@sMType		VARCHAR(5),
 			@sAgentLevel INT,				
-			@sAgentCName_up	NVARCHAR(30)
+			@sAgentCName_up	NVARCHAR(50)
 		
 
 	IF @pShowType='P'		-- 罰息(IOU)
@@ -138,11 +143,11 @@ BEGIN
 		INTO #subAgentCodeInRolling
 		FROM 
 			dbo.fnGetDirectCreditAccAgentList(@sAgentCodeIn,'N') v
-		INNER join 
+		INNER JOIN 
 			magent a ON a.wAgentCodeIn=v.wAgentCodeIn
 
 	END
-	ELSE IF (@pShowType In ('I','P','PO','PF','O','F','IOF'))
+	ELSE IF (@pShowType IN ('I','P','PO','PF','O','F','IOF'))
 	BEGIN
 		-- (I: 借貸,	O: 營運,	 F: 海外, P: 罰息)
 		/*
@@ -156,7 +161,7 @@ BEGIN
 		INTO #subAgentCodeIn
 		FROM 
 			mAgentLevel v
-		INNER join 
+		INNER JOIN 
 			magent a ON a.wAgentCodeIn=v.wAgentCodeIn
 		WHERE (v.wEffectYearMth <= @sYearMth AND (v.wExpireYearMth='' OR v.wExpireYearMth>= @sYearMth))
 			AND v.wLvlAgentCodeIn=@sAgentCodeIn
@@ -193,7 +198,7 @@ BEGIN
 			WHERE				
 				iou.wMType IN ('IOU','CH')
 			AND
-				wTranType IN ('SO','IO','CIO')
+				wTranType IN ('SO','IO','CIO','PO')
 			AND
 				(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
 			AND
@@ -202,7 +207,7 @@ BEGIN
             	iou.wAgentCodeIn, iou.wCurrCode
         )
 		INSERT INTO 
-			#sRtnLst
+			#sRtnLst (wAgentCodeIn, wAgentCode, wAgentCName, wCurrCode, wAmount, wCurDateTime)
     	SELECT 
         	r.wAgentCodeIn, '', '',
 			iou.wCurrCode,
@@ -228,7 +233,7 @@ BEGIN
 			FROM
     			eIOUPenalty ioup WITH (NOLOCK)
 			LEFT JOIN 
-					mCompany mc on ioup.wCompNo = mc.wCompNo
+					mCompany mc ON ioup.wCompNo = mc.wCompNo
 			WHERE
     			iouP.wDisable_Current = 0 AND iouP.wDisable_Permanent = 0
 			AND
@@ -247,7 +252,7 @@ BEGIN
 				ioup.wAgentCodeIn, ioup.wCurrCode
 		)
 		INSERT INTO 
-			#sRtnLst
+			#sRtnLst (wAgentCodeIn, wAgentCode, wAgentCName, wCurrCode, wAmount, wCurDateTime)
     	SELECT 
         	r.wAgentCodeIn, '', '',
 			ioup.wCurrCode,
@@ -296,7 +301,7 @@ BEGIN
             	iou.wAgentCodeIn, iou.wCurrCode
         )
 		INSERT INTO 
-			#sRtnLst
+			#sRtnLst (wAgentCodeIn, wAgentCode, wAgentCName, wCurrCode, wAmount, wCurDateTime)
     	SELECT 
         	r.wAgentCodeIn, '', '',
 			iou.wCurrCode,
@@ -311,52 +316,92 @@ BEGIN
 	-- exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'R'
 	-- R: 轉碼
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	IF (@pShowType = 'R')
 	BEGIN
-		;With cteAllRollTran AS
+		;WITH cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran With (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentCodeIn, wTranNo, wShowType FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
-			Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran With (nolock)
+			SELECT RowID, wAgentCodeIn, wTranNo, wShowType FROM dbo.eRollTran WITH (NOLOCK)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wRollDateTime, wYear, wMonth from arch.vwRollTranDtl With (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wRollDateTime, wYear, wMonth FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
-			Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wRollDateTime, wYear, wMonth from dbo.eRollTranDtl With (nolock)
+			SELECT RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wRollDateTime, wYear, wMonth FROM dbo.eRollTranDtl WITH (NOLOCK)
 		), cteSorting AS (
 	        SELECT 
             	rtd.wAgentCodeIn,
-				rtd.wCurrCode,
+				rtd.wCurrCode,				
+				SUM(CASE WHEN ISNULL(rt.wShowType,'') IN ('','E','BX') THEN rtd.wRolling ELSE 0 END) AS wRollingAPlay,		-- 20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type 
+				SUM(CASE WHEN ISNULL(rt.wShowType,'') IN ('B', 'BE','BG') THEN rtd.wRolling ELSE 0 END) AS wRollingBPlay,	-- 20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type 
 				SUM(rtd.wRolling) AS wRolling,
-				MAX(rtd.wRollDateTime) AS wCurDateTime
+				MAX(rtd.wRollDateTime) AS wCurDateTime,
+				wType = CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E') THEN 'A' WHEN ISNULL(rt.wShowType,'') in ('B','BG','BE') THEN 'B' END
             FROM 
             	cteAllRollTranDtl rtd  WITH (NOLOCK)
 			INNER JOIN
 				cteAllRollTran rt  WITH (NOLOCK) ON rt.wTranNo = rtd.wTranNo
             WHERE 
             	wYear = @sYear AND wMonth = @sMonth
-				AND ISNULL(rt.wShowType,'') in ('','BX', 'B','BG','E','BE')
+				AND ISNULL(rt.wShowType,'') IN ('','BX', 'B','BG','E','BE')
 				AND
 					(@pCurrCode = '' OR rtd.wCurrCode = @pCurrCode)
 				AND
 					rt.wAgentCodeIn != @sAgentCodeIn
             GROUP BY
-            	rtd.wAgentCodeIn, rtd.wCurrCode
+            	rtd.wAgentCodeIn, rtd.wCurrCode,CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E') THEN 'A' WHEN ISNULL(rt.wShowType,'') in ('B','BG','BE') THEN 'B' END
         )
+		-- 20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type 
 		INSERT INTO 
-			#sRtnLst
+			#sRtnLst(wAgentCodeIn, wAgentCode, wAgentCName, wCurrCode, wAmount, wCurDateTime,wType)
     	SELECT 
         	r.wAgentCodeIn, '', '',
 			rtd.wCurrCode,
-            wAmount = ISNULL(rtd.wRolling, 0),
-			wCurDateTime
+            wAmount = ISNULL(rtd.wRollingAPlay, 0),
+			wCurDateTime,
+			'A'
         FROM 
         	#subAgentCodeInRolling r
         INNER JOIN
         	cteSorting rtd ON rtd.wAgentCodeIn = r.wAgentCodeIn
+	    WHERE (ISNULL(@pType,'') = 'A' OR (@pType IS NOT NULL AND @pType = '')) AND rtd.wType = 'A' ----2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		UNION ALL
+     	SELECT 
+        	r.wAgentCodeIn, '', '',
+			rtd.wCurrCode,
+            wAmount = ISNULL(rtd.wRollingBPlay, 0),
+			wCurDateTime,
+			'B'
+        FROM 
+        	#subAgentCodeInRolling r
+        INNER JOIN
+        	cteSorting rtd ON rtd.wAgentCodeIn = r.wAgentCodeIn    
+		WHERE (ISNULL(@pType,'') = 'B' OR (@pType IS NOT NULL AND @pType = '')) AND rtd.wType = 'B' ----2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		UNION ALL
+     	SELECT 
+        	r.wAgentCodeIn, '', '',
+			rtd.wCurrCode,
+            wAmount = ISNULL(rtd.wRolling, 0),
+			wCurDateTime,
+			'All'
+        FROM 
+        	#subAgentCodeInRolling r
+        INNER JOIN
+        	cteSorting rtd ON rtd.wAgentCodeIn = r.wAgentCodeIn       
+        WHERE ISNULL(@pType,'') = 'All' OR  ISNULL(@pType,'') = ''
 
 	END
 	---------------------------------------------
@@ -406,19 +451,67 @@ BEGIN
         	cteSorting wl ON wl.wAgentCodeIn = r.wAgentCodeIn
 		*/
 
+		
+		-- 20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type 
+		--INSERT INTO  --2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據 
+		--	#sRtnLst
+  --  	SELECT 
+  --      	r.wAgentCodeIn, '', '',
+		--	abrm.wCurrCode,
+  --          wAmount = SUM(abrm.wWinLossAPlay + abrm.wWinLossBPlay),
+		--	NULL
+  --      FROM dbo.mAgentBalRollingMonth abrm
+		--INNER JOIN #subAgentCodeInRolling r ON r.wAgentCodeIn = abrm.wAgentCodeIn
+		--WHERE abrm.wYearMth = @sYearMth AND
+		--	  abrm.wAgentCodeIn != @sAgentCodeIn AND
+		--	  (@pCurrCode = '' OR abrm.wCurrCode = @pCurrCode)
+		--GROUP BY r.wAgentCodeIn, abrm.wCurrCode 
+
+		--20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type 
 		INSERT INTO  --2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據 
-			#sRtnLst
+			#sRtnLst(wAgentCodeIn, wAgentCode, wAgentCName, wCurrCode, wAmount, wCurDateTime,wType)
     	SELECT 
         	r.wAgentCodeIn, '', '',
 			abrm.wCurrCode,
-            wAmount = SUM(abrm.wWinLossAPlay + abrm.wWinLossBPlay),
-			NULL
+            wAmount = SUM(abrm.wWinLossAPlay),
+			NULL,
+			'A'
         FROM dbo.mAgentBalRollingMonth abrm
 		INNER JOIN #subAgentCodeInRolling r ON r.wAgentCodeIn = abrm.wAgentCodeIn
 		WHERE abrm.wYearMth = @sYearMth AND
 			  abrm.wAgentCodeIn != @sAgentCodeIn AND
 			  (@pCurrCode = '' OR abrm.wCurrCode = @pCurrCode)
+			  AND (ISNULL(@pType,'') = 'A' OR (@pType IS NOT NULL AND @pType = '')) --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		GROUP BY r.wAgentCodeIn, abrm.wCurrCode  HAVING SUM(abrm.wWinLossAPlay) <> 0
+		UNION ALL
+        SELECT 
+        	r.wAgentCodeIn, '', '',
+			abrm.wCurrCode,
+            wAmount = SUM(abrm.wWinLossBPlay),
+			NULL,
+			'B'
+        FROM dbo.mAgentBalRollingMonth abrm
+		INNER JOIN #subAgentCodeInRolling r ON r.wAgentCodeIn = abrm.wAgentCodeIn
+		WHERE abrm.wYearMth = @sYearMth AND
+			  abrm.wAgentCodeIn != @sAgentCodeIn AND
+			  (@pCurrCode = '' OR abrm.wCurrCode = @pCurrCode)
+			  AND (ISNULL(@pType,'') = 'B' OR (@pType IS NOT NULL AND @pType = '')) --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		GROUP BY r.wAgentCodeIn, abrm.wCurrCode   HAVING SUM(abrm.wWinLossBPlay) <> 0
+		UNION ALL
+        SELECT 
+        	r.wAgentCodeIn, '', '',
+			abrm.wCurrCode,
+            wAmount = SUM(abrm.wWinLossAPlay + abrm.wWinLossBPlay),
+			NULL,
+			'All'
+        FROM dbo.mAgentBalRollingMonth abrm
+		INNER JOIN #subAgentCodeInRolling r ON r.wAgentCodeIn = abrm.wAgentCodeIn
+		WHERE abrm.wYearMth = @sYearMth AND
+			  abrm.wAgentCodeIn != @sAgentCodeIn AND
+			  (@pCurrCode = '' OR abrm.wCurrCode = @pCurrCode)
+			  AND (ISNULL(@pType,'') = 'All' OR ISNULL(@pType,'') = '') 
 		GROUP BY r.wAgentCodeIn, abrm.wCurrCode 
+
 
 	END
 	--*/
@@ -453,12 +546,12 @@ BEGIN
 		--
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran With (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran With (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wShowType  from dbo.eRollTran With (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wRollDateTime, wYear, wMonth from arch.vwRollTranDtl With (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wRollDateTime, wYear, wMonth from arch.vwRollTranDtl With (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wRollDateTime, wYear, wMonth from dbo.eRollTranDtl With (nolock)
 		), cteSorting AS (
@@ -557,7 +650,7 @@ BEGIN
 		--TRUNCATE TABLE #sTmpList
 	
 		INSERT INTO 
-			#sRtnLst   
+			#sRtnLst (wAgentCodeIn, wAgentCode, wAgentCName, wCurrCode, wAmount, wCurDateTime)    
 		SELECT
     		r.wAgentCodeIn,
 			r.wAgentCode,
@@ -586,35 +679,36 @@ BEGIN
 	END
 
 	;WITH cteSumRtnLst AS (
-		SELECT wAgentCodeIn,wCurrCode,SUM(wAmount) AS wAmount, MAX(wCurDateTime) AS wCurDateTime
+		SELECT wAgentCodeIn,wCurrCode,SUM(wAmount) AS wAmount, MAX(wCurDateTime) AS wCurDateTime,wType
 		FROM #sRtnLst
-		GROUP BY wAgentCodeIn,wCurrCode
+		GROUP BY wAgentCodeIn,wCurrCode,wType
 	)
 
 	----- return
 	SELECT 	
-		@sAgentCode		as	wAgentCode_up, 
-		@pAgentCodeIn	as	wAgentCodeIn_up, 
-		@sAgentCName_up	as	wAgentCName_up,
-		@sAgentLevel	as	wAgentLevel_up,
-		up.wAgentCode	as	wUpLvlAgentCode, 
-		up.wAgentCodeIn as	wUpLvlAgentCodeIn, 
-		up.wCName		as	wUpLvlAgentCName,
-		up.wAgentLevel	as	wUpLvlAgentLevel,
+		@sAgentCode		AS	wAgentCode_up, 
+		@pAgentCodeIn	AS	wAgentCodeIn_up, 
+		@sAgentCName_up	AS	wAgentCName_up,
+		@sAgentLevel	AS	wAgentLevel_up,
+		up.wAgentCode	AS	wUpLvlAgentCode, 
+		up.wAgentCodeIn AS	wUpLvlAgentCodeIn, 
+		up.wCName		AS	wUpLvlAgentCName,
+		up.wAgentLevel	AS	wUpLvlAgentLevel,
 		a.wAgentLevel, 
 		r.wAgentCodeIn, 
     	a.wAgentCode, 
         a.wCName AS wAgentCName,
-		'TT_CURRENCY' as wCurrCode_TT,
+		'TT_CURRENCY' AS wCurrCode_TT,
 		r.wCurrCode,
         r.wAmount,
-		r.wCurDateTime AS wLatest_Tran_DateTime
+		r.wCurDateTime AS wLatest_Tran_DateTime,
+		r.wType						--20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 	FROM cteSumRtnLst r
 		INNER JOIN mAgent a ON r.wAgentCodeIn = a.wAgentCodeIn
-		INNER JOIN mAgent up on up.wAgentCodeIn= a.wUpLvlAgentCodeIn
+		INNER JOIN mAgent up ON up.wAgentCodeIn= a.wUpLvlAgentCodeIn
 	WHERE r.wAmount<>0
-		and (@pSearchKey = '' Or replace(a.wAgentCode,' ','') = @pSearchKey Or replace(a.wAgentCode_Old,' ','') = @pSearchKey Or replace(a.wAgentCode_Src,' ','') = @pSearchKey Or
-			 replace(a.wCName,' ','') like '%'+@pSearchKey+'%')
+		AND (@pSearchKey = '' OR REPLACE(a.wAgentCode,' ','') = @pSearchKey OR REPLACE(a.wAgentCode_Old,' ','') = @pSearchKey OR REPLACE(a.wAgentCode_Src,' ','') = @pSearchKey OR
+			 REPLACE(a.wCName,' ','') LIKE '%'+@pSearchKey+'%')
 	ORDER BY wAmount DESC, wAgentCode
 
 exitsp:	
@@ -623,12 +717,22 @@ exitsp:
 	IF OBJECT_ID('tempdb..#sTmpList') IS NOT NULL
 		DROP TABLE #sTmpList
 	IF OBJECT_ID('tempdb..#subAgentCodeInRolling') IS NOT NULL
-		DROP table #subAgentCodeInRolling
+		DROP TABLE #subAgentCodeInRolling
 	IF OBJECT_ID('tempdb..#subAgentCodeIn') IS NOT NULL 	
-		DROP table #subAgentCodeIn		
+		DROP TABLE #subAgentCodeIn		
 	IF OBJECT_ID('tempdb..#sLocalCommRtnList') IS NOT NULL 			
 		DROP TABLE #sLocalCommRtnList
 END
+
+
+
+
+
+
+
+
+
+
 
 
 

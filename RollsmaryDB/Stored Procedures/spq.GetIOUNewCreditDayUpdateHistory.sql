@@ -18,7 +18,8 @@ CREATE PROCEDURE [spq].[GetIOUNewCreditDayUpdateHistory]
 	@pFDate		    DateTime2,
 	@pTDate		    DateTime2,
 	@pDirectCreditAcc  VARCHAR(1),  --Y = 只顯示公司授信戶口
-	@pChangedPromoDay  VARCHAR(1)
+	@pChangedPromoDay  VARCHAR(1),
+	@pIncludeInactiveAccount AS			VARCHAR(1)   --N = 只顯示活躍戶口   Y=同時顯示活躍戶口和不活躍戶口
 	
 )
 AS
@@ -29,35 +30,35 @@ BEGIN
 	SET @pChangedPromoDay = ISNULL(@pChangedPromoDay, '');
 
 	--for dbml
-	
-	--select a.wAgentCode_Display, a.wCName AS wAgentCName, ich.wCustomerCName, ich.wCustomerIDType,
-	--ich.wCustomerIDNo,  ich.wCageCodeIn, ich.wOutDateTime, c.wCName AS wCompCName, wIOURefNo, cy.wCName AS wCurrCName,
-	--CASE WHEN ich.wIOURefTable = 'eIOUTran' THEN it.wAmount ELSE sit.wAmount END AS wAmount,
-	--ich.wPendingAmount, ich.wOrgCreditDay, ich.wNewCreditDay, ich.wIsUpdate, ich.wIsCertification,
-	--ecwlt.wWinLoss AS wWinLossAmtHKD,
-	--ecwlt.wWinLoss AS wWinLossAmt,
-	--ebt.wRefNo AS wBPlayRefNo,
-	--ebta.wRatio AS wBPlayRatio
-	--FROM eIOUNewCreditDayUpdateHistory ich
-	--INNER JOIN eRollTran et
-	--ON ich.wRollTranNo = et.wTranNo
-	--LEFT JOIN dbo.eCustWinLossTran ecwlt 
-	--ON ecwlt.wRollTranNo = et.wTranNo
-	--LEFT JOIN dbo.eBPlayTran ebt ON et.wRefNoBPlay = ebt.wRefNo AND ebt.wAgentCodeIn = et.wAgentCodeIn
-	--LEFT JOIN dbo.eBPlayTranAgent ebta ON ebta.wBPlayTranRID = ebt.RowID AND ebta.wAgentCodeIn = et.wAgentCodeIn
-	--INNER JOIN mAgent a
-	--ON a.wAgentCodeIn = et.wAgentCodeIn
-	--INNER JOIN mCompany c
-	--ON c.wCompNo = ich.wCompNo
-	--LEFT JOIN mCurrency cy
-	--ON cy.wCurrCode = et.wCurrCode
-	--LEFT JOIN eIOUTran it
-	--ON it.RowID = ich.wIOURefRid AND ich.wIOURefTable = 'eIOUTran'
-	--LEFT JOIN eSpecialIOUTran sit
-	--ON sit.RowID = ich.wIOURefRid AND ich.wIOURefTable = 'eSpecialIOUTran'
-	--WHERE 1 = 0
-	--return
-	--
+
+/*	select a.wAgentCode_Display, a.wCName AS wAgentCName, ich.wCustomerCName, ich.wCustomerIDType,
+	ich.wCustomerIDNo,  ich.wCageCodeIn, ich.wOutDateTime, c.wCName AS wCompCName, wIOURefNo, cy.wCName AS wCurrCName,
+	CASE WHEN ich.wIOURefTable = 'eIOUTran' THEN it.wAmount ELSE sit.wAmount END AS wAmount,
+	ich.wPendingAmount, ich.wOrgCreditDay, ich.wNewCreditDay, ich.wIsUpdate, ich.wIsCertification,
+	ecwlt.wWinLoss AS wWinLossAmtHKD,
+	ecwlt.wWinLoss AS wWinLossAmt,
+	ebt.wRefNo AS wBPlayRefNo,
+	ebta.wRatio AS wBPlayRatio
+	FROM eIOUNewCreditDayUpdateHistory ich
+	INNER JOIN eRollTran et
+	ON ich.wRollTranNo = et.wTranNo
+	LEFT JOIN dbo.eCustWinLossTran ecwlt 
+	ON ecwlt.wRollTranNo = et.wTranNo
+	LEFT JOIN dbo.eBPlayTran ebt ON et.wRefNoBPlay = ebt.wRefNo AND ebt.wAgentCodeIn = et.wAgentCodeIn
+	LEFT JOIN dbo.eBPlayTranAgent ebta ON ebta.wBPlayTranRID = ebt.RowID AND ebta.wAgentCodeIn = et.wAgentCodeIn
+	INNER JOIN mAgent a
+	ON a.wAgentCodeIn = et.wAgentCodeIn
+	INNER JOIN mCompany c
+	ON c.wCompNo = ich.wCompNo
+	LEFT JOIN mCurrency cy
+	ON cy.wCurrCode = et.wCurrCode
+	LEFT JOIN eIOUTran it
+	ON it.RowID = ich.wIOURefRid AND ich.wIOURefTable = 'eIOUTran'
+	LEFT JOIN eSpecialIOUTran sit
+	ON sit.RowID = ich.wIOURefRid AND ich.wIOURefTable = 'eSpecialIOUTran'
+	WHERE 1 = 0
+	return
+	--*/
 
 	SELECT * INTO #sCurrList FROM dbo.fnGetCurrListByDate('', 'HKD', @pFDate) AS fgclbd;
 	;WITH cteBplayRatio as (
@@ -117,6 +118,7 @@ BEGIN
 	   OR a.wIsDirectCreditAcc = @pDirectCreditAcc )
 	AND ( @pChangedPromoDay = ''
 	   OR ich.wIsUpdate = @pChangedPromoDay )
+	AND (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
 
 	IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
 		DROP TABLE #sCurrList

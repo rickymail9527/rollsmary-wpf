@@ -276,7 +276,7 @@ BEGIN TRY
 	end
 	set @sCTPeriodCodeIn = (select wPeriodCodeIn from mSettlePeriod 
 							where wCompNo = @sDefaltMainCompNo and @sCTDate between wStartDate and wEndDate )
-	set @sCTRemark = @pYear + N'年' + @pMonth + N'月份存款回贈'
+	set @sCTRemark = @pYear + N'年' + @pMonth + N'月份回贈'
 	--set @sIntRatePerShift = @sIntRate / 365 /3;
 			
 	-- have store transaction before begin date

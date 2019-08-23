@@ -2,6 +2,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
+
 CREATE VIEW [mdRpt].[vwAgentProfile_MD] AS 
 
 WITH cteAgentBal AS (
@@ -32,7 +35,8 @@ ISNULL(mc.wCName,'') AS wCountry, --ma.wCountry,
 ISNULL(mcd1.wCName + ISNULL(mcd1.wCSuffix, ''), mae.wProvinceCode) AS wProvince,--ma.wProvince,
 ISNULL(mcd2.wCName + ISNULL(mcd2.wCSuffix, ''), mae.wCityCode) AS wCity,--ma.wCity,
 ISNULL(mcd3.wCName + ISNULL(mcd3.wCSuffix, ''), mae.wCountyCode) AS wCounty,--ma.wCounty,
-ISNULL(mlu.wTitle,ma.wLang1) AS wLang -- ma.wLang1
+ISNULL(mlu.wTitle,ma.wLang1) AS wLang, -- ma.wLang1
+MAX(ed.wUpdDt) AS wPhotoUpdDt
 FROM dbo.mAgent ma 
 INNER JOIN dbo.mAgentExt mae
 	ON mae.wAgentCodeIn = ma.wAgentCodeIn
@@ -49,6 +53,33 @@ LEFT JOIN cteAgentBal ab
 LEFT JOIN dbo.mLookUp mlu
 	ON mlu.wType = 'ACCT_SPOKEN'
 	AND mlu.wCode = ma.wLang1 
-WHERE ma.wType = 'Agent'
+LEFT JOIN RollsMary_Doc.mdRpt.vwDocument ed
+	ON ma.RowID = ed.wRefRID AND ed.wType ='PHOTO' AND ed.wStatus ='A'
+WHERE ma.wType = 'Agent' AND ma.wLineGrp <> 'V'
+GROUP BY 
+ma.wCompNo,
+ma.wAgentCodeIn, 
+ma.wAgentCode,
+ma.wAgentCode_Old,
+ma.wAgentCode_Display,
+ma.wCName ,
+ma.wNickName,
+ma.wAgentLevel,
+ma.wUpLvlAgentCodeIn,
+ma.wAccountType,
+ma.wAgentType,
+CASE WHEN ISNULL(ab.wCapitalAmt,0) > 0 THEN 'Y' ELSE 'N' END ,
+ma.wStatus,
+ma.wBirthDate,
+ma.wSex,
+ma.wCreateDate,
+ma.wLineGrp,
+mc.wCName,
+ISNULL(mcd1.wCName + ISNULL(mcd1.wCSuffix, ''), mae.wProvinceCode),
+ISNULL(mcd2.wCName + ISNULL(mcd2.wCSuffix, ''), mae.wCityCode),
+ISNULL(mcd3.wCName + ISNULL(mcd3.wCSuffix, ''), mae.wCountyCode),
+ISNULL(mlu.wTitle,ma.wLang1)
+
+
 
 GO

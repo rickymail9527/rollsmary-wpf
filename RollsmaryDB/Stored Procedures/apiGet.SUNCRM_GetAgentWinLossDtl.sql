@@ -7,6 +7,8 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentWinLossDtl] (
 		SUN CRM 1.7 GetAgentGamingProducts
 
 		exec apiGet.SUNCRM_GetAgentWinLossDtl '1000010180'
+		exec apiGet.SUNCRM_GetAgentWinLossDtl '1000010226'
+
 	*/
     @pAgentCodeIn AS VARCHAR(14)
 )
@@ -14,6 +16,9 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 	SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
+	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
+
 
     DECLARE @Result TABLE (
 		wLocation VARCHAR(20),
@@ -39,7 +44,7 @@ BEGIN
 	SELECT @sYear = LEFT(CAST(ma.wCreateDate AS VARCHAR(10)), 4),
 		@sMonth = SUBSTRING(CAST(ma.wCreateDate AS VARCHAR(10)), 6, 2)
 	FROM dbo.mAgent AS ma
-	WHERE ma.wAgentCodeIn = @pAgentCodeIn;
+	WHERE ma.wAgentCodeIn = @sAgentCodeIn;
 
 	SET @sStartYearMonth = CONCAT (
 			@sYear,
@@ -99,7 +104,7 @@ BEGIN
 					OR mal.wExpireYearMth >= sym.wYearMonth
 					)
 				)
-	WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn;
+	WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn;
 
 	create nonclustered index sTmpLevelList_idx on #sTmpLevelList ( wAgentCodeIn ASC, wYearMonth ASC)
 
@@ -109,7 +114,7 @@ BEGIN
 			wCurrCode,
 			wToCurrCode,
 			wFxRate
-		FROM mCurrencyPeriod
+		FROM mCurrencyPeriod WITH(NOLOCK)
 		WHERE (
 				wToCurrCode = 'HKD'
 				AND wType = 'MONTH'
@@ -125,8 +130,8 @@ BEGIN
 			wCurrCode,
 			wToCurrCode,
 			wFxRate AS wFxRate_Default
-		FROM mCurrencyPeriod,
-			#sYearMonth AS sym
+		FROM mCurrencyPeriod  WITH(NOLOCK),
+			#sYearMonth AS sym  WITH(NOLOCK)
 		WHERE (
 				wToCurrCode = 'HKD'
 				AND wType = 'DEFAULT'
@@ -138,7 +143,7 @@ BEGIN
 		cmr.wFxRate,
 		cdr.wFxRate_Default
 	INTO #sCurrFxRate
-	FROM cteDefaultRate cdr
+	FROM cteDefaultRate cdr 
 	LEFT JOIN cteMonthRate cmr
 		ON cdr.wCurrCode = cmr.wCurrCode
 			AND cdr.wYearMth = cmr.wYearMth;
@@ -165,8 +170,8 @@ BEGIN
 		rd.wTelAPlayHKD,
 		rd.wTelBPlayHKD
 	INTO #tmpAgentBalRollingDay
-	FROM dbo.mAgentBalRollingDay rd
-	INNER JOIN #sTmpLevelList v
+	FROM dbo.mAgentBalRollingMonth rd WITH (NOLOCK)
+	INNER JOIN #sTmpLevelList v WITH (NOLOCK)
 		ON v.wAgentCodeIn = rd.wAgentCodeIn
 			AND rd.wYearMth = v.wYearMonth;
 
@@ -502,8 +507,9 @@ BEGIN
 			AND wShowType = wType
 			AND st.wCurrCode = [@Result].wCurrCode;
 
-	SELECT *
-	FROM @Result;
+	SELECT * FROM @Result;
+
+	
 
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList;

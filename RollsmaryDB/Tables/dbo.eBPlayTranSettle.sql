@@ -143,7 +143,11 @@ END
 GO
 ALTER TABLE [dbo].[eBPlayTranSettle] ADD CONSTRAINT [PK_eBPlayTranSettle] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PI_eBPlaTranSettle01] ON [dbo].[eBPlayTranSettle] ([wRefNo], [wType]) ON [PRIMARY]
+CREATE NONCLUSTERED INDEX [PI_eBPlayTranSettle_04] ON [dbo].[eBPlayTranSettle] ([wBPlayAgentCodeIn], [wRollTranYearMth], [wType]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eBPlayTranSettle01] ON [dbo].[eBPlayTranSettle] ([wType], [wRollTranYearMth]) INCLUDE ([wBPlayAgentCodeIn], [wCommRate], [wDrinkRate], [wRefNo], [wRollTranDtlRID], [wSettleCommission], [wSettleCurrCode], [wSettleInstantTranNo]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eBPlayTranSettle_02] ON [dbo].[eBPlayTranSettle] ([wBPlayTranRID]) INCLUDE ([wCompNo], [wCurDateTime], [wRollTranYearMth]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eBPlayTranSettle_01] ON [dbo].[eBPlayTranSettle] ([wRefNo], [wType]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eBPlayTranSettle_03] ON [dbo].[eBPlayTranSettle] ([wType], [wRollTranYearMth]) INCLUDE ([wBPlayAgentCodeIn], [wCommRate], [wDrinkRate], [wRefNo], [wRollTranDtlRID], [wSettleCommission], [wSettleCurrCode], [wSettleInstantTranNo]) ON [OLTP_IFG]
 GO

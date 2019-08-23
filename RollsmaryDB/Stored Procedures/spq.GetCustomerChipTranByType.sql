@@ -44,8 +44,17 @@ BEGIN
 	IF @pPageSize <= 0
 		SET @pPageSize = 0;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromCreateDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromCreateDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCustomerChipTran VARCHAR(1);
+
+	SET @sTable = 'eCustomerChipTran';
+	SET @sDateTime = @pFromCreateDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustomerChipTran OUTPUT;
 
 	;WITH cteAllCustomerChipTran AS
 	(
@@ -59,7 +68,7 @@ BEGIN
 		wRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash, wTotSetAmt_NN, wGrpTotAmt_Cash, wPeriodCodeIn, wPrtPage, 
 		wPrtRow, wLinkRefNo,wMonthlyRowID, wGuid, wUpdBy, wUpdDt, wIsInternal,wIsTransfer, wInterestYearMth, wIsInterest, wAuthBy, wIOURefNo,
 		wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wOrgDate, wCounter, wTranType, wAgentCodeIn, wCustomerRid, wCurrCode, wFxRate, wToken
-		FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArch = 'Y'
+		FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArcheCustomerChipTran = 'Y'
 	), cteVwCustomerChipTran
 	AS (
 		SELECT

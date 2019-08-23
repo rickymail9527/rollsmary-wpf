@@ -29,7 +29,7 @@ BEGIN
 	--DECLARE @RtnResult TABLE (
 	--	wAgentCode NVARCHAR(20),
 	--	wAgentCode_Display NVARCHAR(30),
-	--	wCName NVARCHAR(30),
+	--	wCName NVARCHAR(50),
 	--	wCurCode VARCHAR(3),
 	--	wExpAmt NUMERIC(18, 4),
 	--	wNonExpAmt NUMERIC(18, 4),
@@ -142,12 +142,30 @@ BEGIN
 
 	--------------------------------------------------------------------------------------	
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wCageCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wCageCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCageCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllBFTran AS (
@@ -167,7 +185,7 @@ BEGIN
 		  FROM dbo.eExpTran AS eet
 		  UNION ALL
 		  SELECT vet.wVoucherDt, vet.wAmount, vet.wPeriodCodeIn, vet.wAgentCodeIn, vet.wCompNo, vet.wCageCodeIn, vet.wCurDateTime, vet.wExpGroup, vet.wExpType, vet.wCurCode 
-		  FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  FROM arch.vwExpTran AS vet WHERE @sUseArchExpTran = 'Y'
 	),
 	TmpRolling
 	AS (

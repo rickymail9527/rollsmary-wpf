@@ -35,24 +35,27 @@ AS
   --  )
   --  SELECT *  FROM @sRtnTable;
   --  RETURN;
-        DECLARE @sUseArch VARCHAR(1);
+        --DECLARE @sUseArch VARCHAR(1);
 
 
-        DECLARE @sCurYearMth VARCHAR(6) ,
-            @sCurDateTime DATETIME2(7) ,
-            @sCurMonthStartDateTime DATETIME2(7) ,
-            @sCurMonthEndDateTime DATETIME2(7) ,
-            @sCurMonthStartDate DATE ,
-            @sCurMonthEndDate DATE ,
-            @sIsCurrent VARCHAR(1)	  = 'Y' ,
-            @sTotalAgentCnt INT ,
-            @sTotalRollingHKD NUMERIC(18, 4) ,
-            @sDefaultMainCompNo INT		  = 95 , --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
-            @sDefaultMainCageCodeIn VARCHAR(14)	  = '9500000001' ,
-            @sCurYearMthBeforeSixMth VARCHAR(6) ,
-            @sCurYearMthFm DATETIME2 ,
-            @sCurYearMthTo DATETIME2 ,
-            @sGroupID NVARCHAR(100); --AGENT / PLAYER
+	DECLARE @sCurYearMth VARCHAR(6),
+			@sCurDateTime DATETIME2(7),
+			@sCurMonthStartDateTime DATETIME2(7),
+			@sCurMonthEndDateTime DATETIME2(7),
+			@sCurMonthStartDate DATE,
+			@sCurMonthEndDate DATE,
+			@sIsCurrent VARCHAR(1) = 'Y',
+			@sTotalAgentCnt INT,
+			@sTotalRollingHKD NUMERIC(18, 4),
+			@sDefaultMainCompNo INT = 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
+			@sDefaultMainCageCodeIn VARCHAR(14) = '9500000001',
+			@sCurYearMthBeforeSixMth VARCHAR(6),
+			@sCurYearMthFm DATETIME2,
+			@sCurYearMthTo DATETIME2,
+			@sGroupID NVARCHAR(100),      --AGENT / PLAYER
+			@sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentContact VARCHAR(1);
 
 	--跟進戶口連下線
         CREATE TABLE #sTmpAgentFollow
@@ -60,7 +63,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -146,8 +149,12 @@ AS
                               END
                 AND mt.wOrgRID = @pTeamRID;
 
-        SELECT  @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
-
+        --SELECT  @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
 
     --當前所有貨幣換成港幣的匯率
         INSERT  INTO #sTmpCurrRate
@@ -345,7 +352,7 @@ AS
     --Top和接觸才需要判斷是否 聯絡（接觸） 過,wIsContact = 'Y'表示有接觸過，否則沒接觸過
         BEGIN
 	   --判斷Agent是否接觸過
-            SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+            --SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
             
             WITH    cteAgentContactCurrentMonth
                       AS ( SELECT   ac.wAgentCodeIn
@@ -359,7 +366,7 @@ AS
                            SELECT   ac.wAgentCodeIn
                            FROM     arch.vwAgentContact ac
                                     INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-                           WHERE    @sUseArch = 'Y'
+                           WHERE    @sUseArcheAgentContact = 'Y'
                                     AND ac.wContactDateTime BETWEEN @sCurMonthStartDateTime
                                                             AND
                                                               @sCurMonthEndDateTime

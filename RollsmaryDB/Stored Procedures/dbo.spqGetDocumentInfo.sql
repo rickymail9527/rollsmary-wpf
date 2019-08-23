@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [dbo].[spqGetDocumentInfo]
 (
 
@@ -50,7 +51,8 @@ BEGIN
 	DECLARE
 		@pRefRID			BIGINT = ' + CAST(ISNULL(@pRefRID,0) AS VARCHAR(100)) + ', ' + '
 		@pRefTable			VARCHAR(50) = ''' + @pRefTable + ''', ' + '
-		@pType			    VARCHAR(20) = ''' + @pType + '''; ' + '
+		@pType			    VARCHAR(20) = ''' + @pType + ''',
+		@wStatus            varchar(1) = ''A''; ' + '
 
 	Select doc.RowID, doc.wCompNo, doc.wCageCodeIn, doc.wRefTable, doc.wRefRID, 
 						doc.wDocName, doc.wDocExt, doc.wType, 
@@ -67,12 +69,13 @@ BEGIN
     AND
     	doc.wRefRID = @pRefRID
     AND
-    	doc.wStatus = ''A''
+    	doc.wStatus = @wStatus
     ORDER BY
     	doc.wType'
 	
 	EXECUTE(@sSql)
 END
+
 
 
 GO

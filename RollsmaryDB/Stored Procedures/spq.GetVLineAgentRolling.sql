@@ -35,9 +35,9 @@ AS
                 SET @pToDate = DATEADD(mm, DATEDIFF(mm, 0, @dData) + 1, -1);
             END;
 
-        SELECT  rtd.RowID ,
+     ;WITH cteView AS(   SELECT  rtd.RowID ,
                 wSeqNo ,
-                wIOURefNo ,
+                rtdi.wIOURefNo ,
                 ( CASE WHEN wSetType = 'KEY' THEN '1'
                        ELSE '2'
                   END ) AS wIsAdd ,
@@ -61,6 +61,7 @@ AS
                      ELSE 'N'
                 END AS wIsBChip
         FROM    dbo.eRollTranDtl AS rtd
+		        Left JOIN eRollTranDtlIOU rtdi ON rtd.RowID = rtdi.wReferRID
                 INNER JOIN dbo.eRollTran AS rt ON rtd.wTranNo = rt.wTranNo
                 INNER JOIN dbo.mCage AS c ON rtd.wCageCodeIn = c.wCageCodeIn
                 INNER JOIN dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn
@@ -86,9 +87,34 @@ AS
                 AND ( @pCompNo = 0
                       OR rtd.wCompNo = @pCompNo
                     )
-        ORDER BY rtd.wTranNo ,
-                rtd.wSeqNo ,
-                rtd.wRollDateTime;
+        )
+
+    
+SELECT DISTINCT v.RowID ,
+                v.wSeqNo ,
+                wIOURefNo = STUFF((SELECT ',' +  wIOURefNo
+                FROM cteView AS v2 WHERE v2.RowID = v.RowID
+                FOR XML PATH('')), 1, 1, ''),
+                v.wIsAdd ,
+                v.wAgentCodeIn ,
+                v.wAgentCode ,
+                v.wAgentCode_Old ,
+                v.wAgentName ,
+                v.wRolling ,
+                v.wCageCodeIn ,
+                v.wCompNo ,
+                v.wCageName ,
+                v.wRollDateTime ,
+                v.wTranNo ,
+                v.wShift ,
+                v.wRemark ,
+                v.wOperationType ,
+                v.wDate ,
+                v.wIsBChip                                                                                                                        
+	    FROM cteView AS v
+		ORDER BY v.wTranNo ,
+                 v.wSeqNo ,
+                 v.wRollDateTime
 
     END;
 GO

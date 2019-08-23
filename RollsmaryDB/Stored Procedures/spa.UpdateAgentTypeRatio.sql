@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROCEDURE [spa].[UpdateAgentTypeRatio] (
 	@pAgentCodeIn		VARCHAR(14) = '',
 	@pYear				VARCHAR(4) = '',
@@ -13,6 +15,7 @@ CREATE PROCEDURE [spa].[UpdateAgentTypeRatio] (
 	@pMainCageCodeIn	VARCHAR(14),
 	@pErrCode			INT = 0 OUTPUT,
 	@pErrMsg			NVARCHAR(200) OUTPUT
+	--exec [spa].[UpdateAgentTypeRatio] '2800029316','','','2019-05-20','10','1000000001','10','1000000001','',''
 )
 AS
 BEGIN
@@ -36,7 +39,7 @@ BEGIN
 	)
 
 	CREATE TABLE #tmpCustWinLossSammary(
-		wCustWLRowID bigint,
+		PitTranRID bigint,
 		wAgentCodeIn varchar(14),
 		wCustomerRID bigint,
 		wCapitalAmount numeric(18,4),
@@ -51,7 +54,7 @@ BEGIN
 	)
 
 	CREATE TABLE #tmpCustWinLossCapital(
-		wCustWLRowID bigint,
+		PitTranRID bigint,
 		wCapitalAmount numeric(18,4),
 		wAgentType varchar(15),
 		wYear varchar(4),
@@ -60,49 +63,32 @@ BEGIN
 
 	IF ISNULL(@pYear,'') = '' AND ISNULL(@pMonth,'') = '' AND ISNULL(@pCompNo,0) != 0 BEGIN
 		
-		SELECT @pYear = p.wYear, @pMonth = p.wMonth FROM dbo.mSettlePeriod p WHERE p.wCompNo=@pCompNo AND p.wCageCodeIn = @pCageCodeIn AND @pDate BETWEEN p.wStartDate AND p.wEndDate 
+		SELECT @pYear = p.wYear, @pMonth = p.wMonth FROM RollsMary.dbo.mSettlePeriod p WHERE p.wCompNo=@pCompNo AND p.wCageCodeIn = @pCageCodeIn AND @pDate BETWEEN p.wStartDate AND p.wEndDate 
 
 	END
 
 	BEGIN TRY
-		;WITH cteAllRollTran AS (
-			 SELECT ert.wAgentCodeIn, ert.wTranNo FROM dbo.eRollTran AS ert WITH (NOLOCK)
-			 --UNION ALL
-			 --SELECT vrt.wAgentCodeIn, vrt.wTranNo FROM arch.vwRollTran AS vrt WITH (NOLOCK)
-		),
-		cteCustWinLossTran AS (
-			SELECT ecwlt.RowID, (CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0) = 0 THEN ecwlt.RowID ELSE wRelateCustWLTranRID END) AS wRelateCustWLTranRID, ecwlt.wDate, ert.wAgentCodeIn
-			FROM eCustWinLossTran ecwlt WITH (NOLOCK)
-			INNER JOIN cteAllRollTran ert ON ecwlt.wRollTranNo = ert.wTranNo
-			WHERE ert.wAgentCodeIn = @pAgentCodeIn
-		)
-		,tmpCustWinLossTran AS (
-			SELECT Max(cte.wDate) AS wMaxDate, cte.wRelateCustWLTranRID, cte.wAgentCodeIn
-			FROM cteCustWinLossTran cte
-			GROUP BY cte.wRelateCustWLTranRID,cte.wAgentCodeIn
-		)
 		INSERT INTO #tmpCustWinLossSammary
 		(
-		    wCustWLRowID, wAgentCodeIn, wCustomerRID, wCapitalAmount, wCurrCode, wFxRate,wAgentType, wYear, wMonth, wCompNo, wCageCodeIn, wMaxDate
+		    PitTranRID, wAgentCodeIn, wCustomerRID, wCapitalAmount, wCurrCode, wFxRate,wAgentType, wYear, wMonth, wCompNo, wCageCodeIn, wMaxDate
 		)
-		SELECT ecwlt.RowID AS wCustWLRowID, tcwlt.wAgentCodeIn, ecwlt.wCustomerRid, 0 AS wCapitalAmount, ecwlt.wCurrCode, ecwlt.wFxRate, ISNULL(ecwlt.wAgentType,'AGENT'),
-			   p.wYear, p.wMonth, ecwlt.wCompNo, ecwlt.wCageCodeIn, tcwlt.wMaxDate
-		FROM tmpCustWinLossTran tcwlt
-		INNER JOIN dbo.eCustWinLossTran ecwlt WITH (NOLOCK) ON ecwlt.wDate = tcwlt.wMaxDate 
-			AND (tcwlt.wRelateCustWLTranRID = ecwlt.wRelateCustWLTranRID OR tcwlt.wRelateCustWLTranRID = ecwlt.RowID)
-		INNER JOIN dbo.mSettlePeriod p WITH (NOLOCK) on p.wCompNo = ecwlt.wCompNo AND p.wCageCodeIn = ecwlt.wCageCodeIn AND isnull(ecwlt.wDate,tcwlt.wMaxDate) BETWEEN  p.wStartDate AND p.wEndDate 
+		SELECT pt.RowID AS PitTranRID, pt.AgentCodeIn, 0 AS wCustomerRid, 0 AS wCapitalAmount, pt.CurrCode AS wCurrCode, pt.FxRate AS wFxRate, ISNULL(pt.AgentType,'AGENT') AS wAgentType,
+			   pt.PitYear, pt.PitMonth, pt.CompNo AS wCompNo, pt.CageCodeIn AS wCageCodeIn, pt.PitDate
+		FROM SUNERP.dbo.PitTran pt WITH (NOLOCK)
+		INNER JOIN RollsMary.dbo.mSettlePeriod p WITH (NOLOCK) on p.wCompNo = pt.CompNo AND p.wCageCodeIn = pt.CageCodeIn AND pt.PitDate BETWEEN  p.wStartDate AND p.wEndDate 
 		WHERE 
 			(@pYear = p.wYear)
 		AND 
 			(@pMonth = p.wMonth)
 
 		INSERT INTO #tmpCustWinLossCapital 
-		( wCustWLRowID, wCapitalAmount,wAgentType, wYear, wMonth)
-		SELECT ecwlr.wCustWinLossTranRID, SUM(ecwlr.wAmt * stcwls.wFxRate), stcwls.wAgentType, p.wYear, p.wMonth
+		( PitTranRID, wCapitalAmount,wAgentType, wYear, wMonth)
+		SELECT ptc.PitTranRID AS wCustWinLossTranRID, SUM(ptc.Amt * stcwls.wFxRate), stcwls.wAgentType, p.wYear, p.wMonth
 		FROM #tmpCustWinLossSammary stcwls
-		INNER JOIN dbo.eCustWinLossRemark ecwlr WITH (NOLOCK) ON stcwls.wCustWLRowID = ecwlr.wCustWinLossTranRID AND ecwlr.wRemarkType = 'CAPITAL' AND ecwlr.wIsAddCapital = 'Y'
-		INNER JOIN dbo.mSettlePeriod p WITH (NOLOCK) on p.wCompNo = stcwls.wCompNo AND p.wCageCodeIn = stcwls.wCageCodeIn AND isnull(ecwlr.wDate,stcwls.wMaxDate) BETWEEN  p.wStartDate AND p.wEndDate 
-		GROUP BY ecwlr.wCustWinLossTranRID, stcwls.wAgentType, p.wYear, p.wMonth
+		INNER JOIN SUNERP.dbo.PitTranCapital ptc WITH (NOLOCK) ON ptc.PitTranRID=stcwls.PitTranRID AND ptc.RecType = 'CAPITAL' AND ptc.IsAddCapital = 'Y' AND ptc.RecStatus = 'A'
+	--	INNER JOIN RollsMary.dbo.eCustWinLossRemark ecwlr WITH (NOLOCK) ON stcwls.wCustWLRowID = ecwlr.wCustWinLossTranRID AND ecwlr.wRemarkType = 'CAPITAL' AND ecwlr.wIsAddCapital = 'Y'
+		INNER JOIN RollsMary.dbo.mSettlePeriod p WITH (NOLOCK) on p.wCompNo = stcwls.wCompNo AND p.wCageCodeIn = stcwls.wCageCodeIn AND isnull(ptc.PitDate,stcwls.wMaxDate) BETWEEN  p.wStartDate AND p.wEndDate 
+		GROUP BY ptc.PitTranRID, stcwls.wAgentType, p.wYear, p.wMonth
 
 		INSERT INTO #tmpRtn
 		(
@@ -115,7 +101,7 @@ BEGIN
 			ISNULL(SUM(CASE WHEN tcwlc.wAgentType = 'GAMBLERS' THEN tcwlc.wCapitalAmount ELSE 0 END),0) AS wGamblersCapital,
 			tcwls.wYear + tcwls.wMonth AS wYearMonth
 		FROM #tmpCustWinLossSammary tcwls
-		LEFT JOIN #tmpCustWinLossCapital tcwlc ON tcwls.wCustWLRowID = tcwlc.wCustWLRowID
+		LEFT JOIN #tmpCustWinLossCapital tcwlc ON tcwls.PitTranRID = tcwlc.PitTranRID
 		WHERE 
 			@pAgentCodeIn = tcwls.wAgentCodeIn
 		AND 
@@ -128,9 +114,9 @@ BEGIN
 	        BEGIN TRAN
 	    END
 
-			SELECT wAgentCodeIn,wAgentCount,wGamblersCount,wAgentCapital,wGamblersCapital,wYearMonth 
-			FROM #tmpRtn
-			ORDER BY wYearMonth 
+			--SELECT wAgentCodeIn,wAgentCount,wGamblersCount,wAgentCapital,wGamblersCapital,wYearMonth 
+			--FROM #tmpRtn
+			--ORDER BY wYearMonth 
 
 			--RowID BIGINT, wAgentCodeIn VARCHAR(14), wAgentCount INT, wGamblersCount INT, wAgentCapital NUMERIC, wGamblersCapital NUMERIC, 
 			--wYearMonth VARCHAR(6), wType VARCHAR(10), wUpdBy BIGINT, wUpdDt DATETIME2
@@ -140,10 +126,11 @@ BEGIN
 			SELECT @sAgentTypeRatioUpdateXml = (SELECT matr.RowID AS RowID, t.wAgentCodeIn AS wAgentCodeIn, t.wAgentCount AS wAgentCount, t.wGamblersCount AS wGamblersCount, 
 				t.wAgentCapital AS wAgentCapital, t.wGamblersCapital AS wGamblersCapital,t.wYearMonth AS wYearMonth, 'P' AS wType, '0' AS wUpdBy, @sNow AS wUpdDt
 								FROM #tmpRtn t
-								INNER JOIN dbo.mAgentTypeRatio matr ON matr.wAgentCodeIn = t.wAgentCodeIn AND matr.wYearMonth = t.wYearMonth
+								INNER JOIN RollsMary.dbo.mAgentTypeRatio matr ON matr.wAgentCodeIn = t.wAgentCodeIn AND matr.wYearMonth = t.wYearMonth
 								FOR XML RAW('Record'), ROOT('DataSet'));
-
-			EXEC spa.SetAgentTypeRatio @sAgentTypeRatioUpdateXml,'U',@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT
+			IF (CAST(@sAgentTypeRatioUpdateXml AS VARCHAR(max)) <> '') BEGIN
+				EXEC RollsMary.spa.SetAgentTypeRatio @sAgentTypeRatioUpdateXml,'U',@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT
+			END 
 
 			IF @pErrCode > 0 BEGIN
 			RAISERROR ('Update Set Agent Type Ratio ERROR', 16, 1);
@@ -152,11 +139,12 @@ BEGIN
 			SELECT @sAgentTypeRatioInsertXml = (SELECT 0 AS RowID, t.wAgentCodeIn AS wAgentCodeIn, t.wAgentCount AS wAgentCount, t.wGamblersCount AS wGamblersCount, 
 				t.wAgentCapital AS wAgentCapital, t.wGamblersCapital AS wGamblersCapital,t.wYearMonth AS wYearMonth, 'P' AS wType, '0' AS wUpdBy, @sNow AS wUpdDt
 								FROM #tmpRtn t
-								LEFT JOIN dbo.mAgentTypeRatio matr ON matr.wAgentCodeIn = t.wAgentCodeIn AND matr.wYearMonth = t.wYearMonth
+								LEFT JOIN RollsMary.dbo.mAgentTypeRatio matr ON matr.wAgentCodeIn = t.wAgentCodeIn AND matr.wYearMonth = t.wYearMonth
 								WHERE matr.RowID IS NULL
 								FOR XML RAW('Record'), ROOT('DataSet'));
-
-			EXEC spa.SetAgentTypeRatio @sAgentTypeRatioInsertXml,'I',@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT
+			IF(CAST(@sAgentTypeRatioInsertXml AS VARCHAR(max)) <> '') BEGIN
+				EXEC RollsMary.spa.SetAgentTypeRatio @sAgentTypeRatioInsertXml,'I',@pMainCompNo,'',@pErrCode OUTPUT,@pErrMsg OUTPUT
+			END
 
 			IF @pErrCode > 0 BEGIN
 			RAISERROR ('Insert Set Agent Type Ratio ERROR', 16, 1);
@@ -192,7 +180,7 @@ BEGIN
 			END
 
 	    -- Write Log
-		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+		EXEC RollsMary.spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 	END CATCH
 
 	IF OBJECT_ID('tempdb..#tmpRtn') IS NOT NULL
@@ -204,4 +192,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpCustWinLossCapital') IS NOT NULL
 	DROP TABLE #tmpCustWinLossCapital
 END
+
 GO

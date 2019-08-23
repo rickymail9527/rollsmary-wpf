@@ -52,7 +52,10 @@ BEGIN
 	   @sIsCurrent			  VARCHAR(1)	= 'Y',
 	   @sTeamList			  VARCHAR(1000),
 	   @sDefaultMainCompNo	  INT		= 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
-	   @sDefaultMainCageCodeIn VARCHAR(14)	= '9500000001';
+	   @sDefaultMainCageCodeIn VARCHAR(14)	= '9500000001',
+	   @sTable VARCHAR(50),
+	   @sDateTime VARCHAR(20),
+	   @sUseArcheIOUTran VARCHAR(1);
 
     SET @sTeamList = IIF(ISNULL(@pTeamRID, 0) = 0, '', CAST(@pTeamRID AS VARCHAR(1000)));
 
@@ -67,6 +70,12 @@ BEGIN
 	   @sCurMonthEndDateTime = wCurMonthEndDateTime,
 	   @sIsCurrent = wIsCurrent
     FROM [dbo].[fnGetMD_MthPeriod](@pYearMth);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
     --返回的table
     ;
@@ -89,7 +98,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -374,7 +383,7 @@ BEGIN
 		  (DATEDIFF(DAY, iou.wCurDateTime, @sCurMonthEndDate) - ISNULL(iou.wCreditDay, 0) + 1) AS wDayPassed
 	   FROM #sTmpAgentListAmt tala
 	   INNER JOIN dbo.eIOUTran iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-										   AND iou.wTranType IN ('SO', 'IO', 'CIO')
+										   AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 										   AND (	 iou.wLastSettleDate > @sCurMonthEndDate
 												 OR iou.wStatus = 'O'
 											  )
@@ -390,9 +399,9 @@ BEGIN
 		  ) AS wIsOverdue,
 		  (DATEDIFF(DAY, aiou.wCurDateTime, @sCurMonthEndDate) - ISNULL(aiou.wCreditDay, 0) + 1) AS wDayPassed
 	   FROM #sTmpAgentListAmt tala
-	   INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+	   INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON @sUseArcheIOUTran = 'Y'
 											 AND tala.wAgentCodeIn = aiou.wAgentCodeIn
-											 AND aiou.wTranType IN ('SO', 'IO', 'CIO')
+											 AND aiou.wTranType IN ('SO', 'IO', 'CIO','PO')
 											 AND (   aiou.wLastSettleDate > @sCurMonthEndDate
 												    OR aiou.wStatus = 'O'
 												)

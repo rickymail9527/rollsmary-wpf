@@ -16,7 +16,8 @@ CREATE PROCEDURE [spa].[WriteRequestLog]
 	@pTimeSpent		TIME = '00:00:00',
 	@pTraceID		VARCHAR(50) = '',
 	@pIp			VARCHAR(50) = '',
-	@pClientRtDt	DATETIME2 = '0001-01-01'
+	@pClientRtDt	DATETIME2 = '0001-01-01',
+	@pTraceRemark   NVARCHAR(50) = ''
 
 -- Example call:
 -- EXEC [spa].[WriteRequestLog] 'TEST','TEST',1,'REQUEST','TEST','TEST','TEST', 0, 0, '00:00:00', 'TRACEID','IP', '2018-01-01 11:12:13.398764';
@@ -29,7 +30,7 @@ DECLARE
 	@sTbName	AS 		VARCHAR(100),
     @sSql		AS		NVARCHAR(MAX),
 	@sErrMsg	AS		NVARCHAR(MAX)
-    
+	    
 SET @vNow = dbo.fnUTC8Now();
 SET @sDbName = 'WcfLog';
 SET @sTbName = 'eRequestLog' + FORMAT(GETDATE(),'yyyyMMdd');
@@ -51,7 +52,7 @@ Begin TRY
 	END
 
     SET @sSql = 
-    	'INSERT INTO ' + @sDbName + '.dbo.' + @sTbName + ' (wDBName, wDate, wCurDateTime, wIISName, wThreadID, wType, wModuleName, wOperateName, wParams, wDuration, wDataLength, wTimeSpent , wTraceID , wIP, wClientRtDt ) 
+    	'INSERT INTO ' + @sDbName + '.dbo.' + @sTbName + ' (wDBName, wDate, wCurDateTime, wIISName, wThreadID, wType, wModuleName, wOperateName, wParams, wDuration, wDataLength, wTimeSpent , wTraceID , wIP, wClientRtDt) 
     	VALUES (' + -- (wCurDateTime,wIISName,wThreadID,wType,wOperateName,wParams,wTimeSpent) 
 			'''' + REPLACE(@pDBName, '''', '''''') + ''', ' +
 			'GETDATE(), ' +
@@ -67,12 +68,57 @@ Begin TRY
             '''' + CAST (@pTimeSpent AS VARCHAR(100)) + ''', ' +
 			'''' + REPLACE(ISNULL(@pTraceID, ''),'''','''''')  + ''', ' +
 			'''' + REPLACE(ISNULL(@pIP, ''),'''','''''')  + ''', ' +
-			'''' + FORMAT(@pClientRtDt, 'yyyy-MM-dd hh:mm:ss.ffffff')
+			'''' + FORMAT(@pClientRtDt, 'yyyy-MM-dd HH:mm:ss.ffffff')
             + ''')'
 
-
     EXECUTE(@sSql)
-	
+
+	/* QA Trace Log */
+	BEGIN TRY
+		IF (ISNULL(@pTraceID,'') !='' AND ISNULL(@pTraceRemark,'') != '' AND @pOperateName != 'SetQNData') BEGIN
+			DECLARE @sSqlHdr AS NVARCHAR(MAX), @sRecordCount INT
+
+			SET @sSqlHdr = N'SELECT @sRecCount = COUNT(*) FROM ' + @sDbName + '.dbo.eTraceRequest WHERE wTraceID='+ '''' + REPLACE(ISNULL(@pTraceID, ''),'''','''''')  + ''''
+			EXEC sp_executesql @sSqlHdr, N'@sRecCount INT OUTPUT', @sRecordCount OUTPUT
+			IF (@sRecordCount = 0) BEGIN						
+				SET @sSqlHdr = 
+    				'INSERT INTO ' + @sDbName + '.dbo.eTraceRequest (wTraceID , wIISName, wTraceRemark, wCrtDt) 
+    				VALUES (' + 				
+						'''' + REPLACE(ISNULL(@pTraceID, ''),'''','''''')  + ''', ' +
+						'''' + @pIISName + ''', ' +
+						'N''' + REPLACE(ISNULL(@pTraceRemark, ''),'''','''''')  + ''', ' +						
+						'''' + FORMAT(@vNow, 'yyyy-MM-dd HH:mm:ss.ffffff')
+						+ ''')'
+
+				EXECUTE(@sSqlHdr)
+			END
+
+			SET @sSql = 
+    			'INSERT INTO ' + @sDbName + '.dbo.eTraceRequestDtl (wDBName, wDate, wCurDateTime, wIISName, wThreadID, wType, wModuleName, wOperateName, wParams, wDuration, wDataLength, wTimeSpent , wTraceID , wIP, wClientRtDt) 
+    			VALUES (' + 
+					'''' + REPLACE(@pDBName, '''', '''''') + ''', ' +
+					'GETDATE(), ' +
+					'GETDATE(), ' +
+        			'''' + @pIISName + ''', ' +
+					CAST (ISNULL(@pThreadID,0) AS VARCHAR(100)) + ', ' +
+					'''' + @pType + ''', ' +
+					'''' + @pModuleName + ''', ' +	
+					'''' + @pOperateName + ''', ' +			
+					'N'+'''' + REPLACE(ISNULL(@pParams + char(13) + char(10),''),'''','''''') + ''', ' +
+					CAST (ISNULL(@pDuration,0) AS VARCHAR(100)) + ', ' +
+					CAST (ISNULL(@pDataLength,0) AS VARCHAR(100)) + ', ' +
+					'''' + CAST (@pTimeSpent AS VARCHAR(100)) + ''', ' +
+					'''' + REPLACE(ISNULL(@pTraceID, ''),'''','''''')  + ''', ' +
+					'''' + REPLACE(ISNULL(@pIP, ''),'''','''''')  + ''', ' +
+					'''' + FORMAT(@pClientRtDt, 'yyyy-MM-dd HH:mm:ss.ffffff')
+					+ ''')'
+
+			EXECUTE(@sSql)
+			
+		END	
+	END TRY
+	BEGIN CATCH
+	END CATCH
 	
 	RETURN 0
      

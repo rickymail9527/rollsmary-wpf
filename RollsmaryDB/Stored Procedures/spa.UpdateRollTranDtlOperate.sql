@@ -434,7 +434,7 @@ BEGIN
 
 					UPDATE r
 					SET wRefNoBPlay = '',
-					wShowType = CASE WHEN r.wShowType = 'BG' THEN r.wShowType ELSE '' END
+					wShowType = CASE WHEN r.wShowType IN ('BG', 'E', 'BE') THEN r.wShowType ELSE '' END
 					FROM eRollTran r
 					WHERE wTranNo = @pRollTranTranNo
 

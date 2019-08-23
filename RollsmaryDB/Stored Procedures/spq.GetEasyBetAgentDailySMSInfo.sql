@@ -33,19 +33,34 @@ BEGIN
 	DECLARE @sTotFundOutAmt VARCHAR(100)
 	DECLARE @sEasyBetTotAmt VARCHAR(100)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheTelebetTranInfo_EasyBet VARCHAR(1),
+			@sUseArcheTelebetTran VARCHAR(1);
+
+	SET @sTable = 'eTelebetTranInfo_EasyBet';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelebetTranInfo_EasyBet OUTPUT;
+
+	SET @sTable = 'eTelebetTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelebetTran OUTPUT;
 
 	;WITH cteAllTelebetTranInfo_EasyBet AS (
 		SELECT RowID, wSessionID, wType, wDate, wHasFundIn, wHasBet, wCapital, wTableCheckOutAmt, wWithdrawal_Capital, wWithdrawal_Win
 		FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
 		UNION ALL
 		SELECT RowID, wSessionID, wType, wDate, wHasFundIn, wHasBet, wCapital, wTableCheckOutAmt, wWithdrawal_Capital, wWithdrawal_Win
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArcheTelebetTranInfo_EasyBet = 'Y'
 	), cteAllTelebetTran AS (
 		SELECT RowID, wAgentCodeIn, wCurrCode, wSessionID FROM dbo.eTelebetTran AS ett WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCurrCode, wSessionID FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wCurrCode, wSessionID FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArcheTelebetTran = 'Y'
 	), cteEasyBetInfo_Date
 	AS (
 		SELECT ett.wAgentCodeIn,
@@ -83,11 +98,11 @@ BEGIN
 		FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
 		UNION ALL
 		SELECT RowID, wSessionID, wType, wDate, wHasFundIn, wHasBet, wCapital, wTableCheckOutAmt 
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArcheTelebetTranInfo_EasyBet = 'Y'
 	), cteAllTelebetTran AS (
 		SELECT RowID, wAgentCodeIn, wCustomerRid, wSessionID FROM dbo.eTelebetTran AS ett WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCustomerRid, wSessionID FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wCustomerRid, wSessionID FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArcheTelebetTran = 'Y'
 	), cteBetInfo
 	AS (
 		SELECT ett.wAgentCodeIn,

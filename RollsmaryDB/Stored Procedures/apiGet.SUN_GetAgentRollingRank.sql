@@ -27,7 +27,7 @@ BEGIN
 	--	wRank				int,				--排名
 	--	wAgentCodeIn		VARCHAR(14),		--下線 CodeIn
 	--	wAgentCode			NVARCHAR(20),		--下線
-	--	wAgentCName			NVARCHAR(30),		--下線名稱
+	--	wAgentCName			NVARCHAR(50),		--下線名稱
 	--	wRoll				NUMERIC(22,4)		--轉碼數(全部轉成HKD)
 	--);
 	--select * from @sRtnLst

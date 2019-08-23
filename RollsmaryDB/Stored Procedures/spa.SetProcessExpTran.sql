@@ -4,6 +4,10 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetProcessExpTran]
 (
+	   /*
+	    版面：消費-卡消費管理-記錄保存
+	    2019-08-16 OP#29647,wShopName字段長度由NVARCHAR(30)改為NVARCHAR(100)
+	   */
 	    @pXML		    XML,
 	    @pActionType	CHAR(1), -- I/U/D
 	    @pMainCompNo	INT,
@@ -49,7 +53,7 @@ CREATE PROCEDURE [spa].[SetProcessExpTran]
 		WITH (
 			RowID bigint,wCompLocation varchar(50),wCompLocationGrp varchar(15),wCompNo int,wCageCodeIn varchar(14),
 	                    wTranNo varchar(14),wDate date,wCurDateTime datetime2(7),wShift char(1),wAgentCodeIn varchar(14),
-	                    wCardCodeIn varchar(14),wCustName nvarchar(200),wShopName nvarchar(30),wExpTypeCode varchar(30),wCName nvarchar(30),
+	                    wCardCodeIn varchar(14),wCustName nvarchar(200),wShopName nvarchar(100),wExpTypeCode varchar(30),wCName nvarchar(30),
 	                    wExpTargetCode varchar(30),wExpCode varchar(30),wExpSubCode1 varchar(30),wCurCode varchar(3),wRoomNo nvarchar(200),
 	                    wRoomCfmCode nvarchar(20),wRoomBookDt datetime2(7),wForeignTranRefNo varchar(20),wRoomCheckInDt datetime2(7),wRoomDeptDt datetime2(7),
 	                    wNight int,wUnit int,wPrice numeric(18, 4),wRoomExpAmt numeric(18, 4),wAmount numeric(18, 4),
@@ -105,7 +109,7 @@ CREATE PROCEDURE [spa].[SetProcessExpTran]
 							UPDATE d SET
 								wCurDateTime = ISNULL(d.wCurDateTime,@cDateNow),
 								wPeriodCodeIn = ISNULL(msp.wPeriodCodeIn, CONVERT(VARCHAR(10), d.wCompNo) + '_' + d.wYearMth + '_00'),
-								wShopName = '',
+								wShopName = ISNULL(d.wShopName,''),
 								wTotSetAmt = 0,
 								--wRefRid = null,
 								wExpSite = '',
@@ -393,4 +397,6 @@ CREATE PROCEDURE [spa].[SetProcessExpTran]
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
+
+
 GO

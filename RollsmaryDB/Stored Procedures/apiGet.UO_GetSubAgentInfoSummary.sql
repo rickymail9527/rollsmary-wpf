@@ -23,23 +23,25 @@ BEGIN
     
     -- FOR DBML
 	
- --   SELECT
-	--	wAgentCodeIn		= CAST('' AS VARCHAR(14)), 
- --   	wAgentCode			= CAST('' AS NVARCHAR(20)), 
- --       wAgentCName			= CAST('' AS NVARCHAR(30)),
-	--	wCurrCode_TT		= CAST('TT_CURRENCY' AS VARCHAR(50)),
-	--	wCurrCode			= CAST('' AS VARCHAR(3)),
-	--	wIOU_Amount			= CAST(0 AS NUMERIC(18,4)),
-	--	wPenaltyAmt			= CAST(0 AS NUMERIC(18,4)),	
-	--	wPenaltyOperateAmt	= CAST(0 AS NUMERIC(18,4)),	
-	--	wPenaltyForeignAmt	= CAST(0 AS NUMERIC(18,4)),	
-	--	wOperateAmt			= CAST(0 AS NUMERIC(18,4)),
-	--	wForeignAmt			= CAST(0 AS NUMERIC(18,4)),
-	--	wRollingAmt			= CAST(0 AS NUMERIC(18,4)),
-	--	wSharePointAmt		= CAST(0 AS NUMERIC(18,4)),
-	--	wNonSharePointAmt	= CAST(0 AS NUMERIC(18,4)),
-	--	wCommissionAmt		= CAST(0 AS NUMERIC(18,4))
-	--RETURN;
+	/*
+    SELECT
+		wAgentCodeIn		= CAST('' AS VARCHAR(14)), 
+    	wAgentCode			= CAST('' AS NVARCHAR(20)), 
+        wAgentCName			= CAST('' AS NVARCHAR(50)),
+		wCurrCode_TT		= CAST('TT_CURRENCY' AS VARCHAR(50)),
+		wCurrCode			= CAST('' AS VARCHAR(3)),
+		wIOU_Amount			= CAST(0 AS NUMERIC(18,4)),
+		wPenaltyAmt			= CAST(0 AS NUMERIC(18,4)),	
+		wPenaltyOperateAmt	= CAST(0 AS NUMERIC(18,4)),	
+		wPenaltyForeignAmt	= CAST(0 AS NUMERIC(18,4)),	
+		wOperateAmt			= CAST(0 AS NUMERIC(18,4)),
+		wForeignAmt			= CAST(0 AS NUMERIC(18,4)),
+		wRollingAmt			= CAST(0 AS NUMERIC(18,4)),
+		wSharePointAmt		= CAST(0 AS NUMERIC(18,4)),
+		wNonSharePointAmt	= CAST(0 AS NUMERIC(18,4)),
+		wCommissionAmt		= CAST(0 AS NUMERIC(18,4))
+	RETURN;
+	--*/
 	
 	DECLARE @sCurrLst AS TABLE
 	(	wAgentCodeIn varchar(14),
@@ -49,7 +51,7 @@ BEGIN
 	(
 		wAgentCodeIn	VARCHAR(14) NOT NULL, 
     	wAgentCode		NVARCHAR(20) default(''), 
-        wAgentCName		NVARCHAR(30) default(''),
+        wAgentCName		NVARCHAR(50) default(''),
 		wType			VARCHAR(3),
         wCurrCode		VARCHAR(3),
 		wAmount			NUMERIC(22, 4),
@@ -61,10 +63,10 @@ BEGIN
 			wCompCName nvarchar(30),
 			wAgentCode nvarchar(20),
     		wAgentCodeIn varchar(14),
-			wAgentCName nvarchar(30),
+			wAgentCName nvarchar(50),
 			wLvlAgentCode nvarchar(20),
 			wLvlAgentCodeIn varchar(14),
-			wLvlAgentCName nvarchar(30),
+			wLvlAgentCName nvarchar(50),
 			wRolling NUMERIC(22,4) default 0,
 			wComm NUMERIC(18,4) default 0,
 			wDrinkShare NUMERIC(18,4) default 0,
@@ -233,17 +235,27 @@ BEGIN
 		ioup.wCurrCode
 	---------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	)
@@ -404,6 +416,7 @@ RtnHandle:
 	IF OBJECT_ID('tempdb..#subAgentCodeInMarker')  IS NOT NULL 
 		DROP TABLE #subAgentCodeInMarker
 END
+
 
 
 

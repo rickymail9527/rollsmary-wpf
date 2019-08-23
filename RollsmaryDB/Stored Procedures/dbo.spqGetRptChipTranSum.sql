@@ -88,6 +88,17 @@ BEGIN
     --RETURN;
     ----------------------------------------------------------------------------
     
+	CREATE TABLE #sTmpAgentList (
+    	wAgentCodeIn varchar(14)
+    )
+
+	INSERT INTO #sTmpAgentList ( wAgentCodeIn )	
+	SELECT ma.wAgentCodeIn	
+	FROM dbo.mAgent ma
+	WHERE ((@pLineGrp = '' and ma.wAgentCodeIn not in (SELECT rAgentCodeIn FROM #exAgentList))
+			OR ma.wLineGrp = @pLineGrp OR ma.wViewGrp = @pLineGrp)
+
+
 	if @pIBType = 'I' begin
 		----- 存單
 		;with ChipSum as (
@@ -96,10 +107,10 @@ BEGIN
 				sum((CASE WHEN ct.wTranType='CS' THEN isnull(ct.wCashChip,0) + isnull(ct.wNNChip,0) ELSE 0 END))/@sAmtUnit as wTranAmt,
 				CAST(0  as Decimal)  as wRate, getdate() as wSaveDate, cast (0 as smallint) as wDayIssueInterest, '' as wRemark, '' as wRefNo, '' as wIOURefNo,
 				wCurrCode
-			FROM eChipTran ct
+			FROM eChipTran ct WITH (NOLOCK)
+			inner join #sTmpAgentList a on ct.wAgentCodeIn = a.wAgentCodeIn
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
-				AND	ct.wCurDateTime <= @pTDate
-				-- and ct.wTranType = 'CS'
+				AND	ct.wCurDateTime <= @pTDate				
 				AND	ct.wType = @pIBType
 			GROUP BY ct.wCompNo, ct.wAgentCodeIn,wCurrCode
 		)
@@ -108,17 +119,10 @@ BEGIN
 				cs.wRefNo, cs.wIOURefNo,a.wAgentCode as wIOUAgentCode, a.wAgentCode_Display as wIOUAgentCode_Display, a.wCName as wIOUAgentName,cs.wCurrCode
 				, '' as wTelbCustomerID, '' as wCustCName
 			FROM ChipSum cs
-				left join mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
-				inner join mCompany c on c.wCompNo = cs.wCompNo
-			WHERE -- (a.wType in ('Agent','STORE','STOREC')) AND -- remark at 2013/07/24 because some type is empty or other
-				--((@pAgentCodeIn ='' OR cs.wAgentCodeIn = @pAgentCodeIn OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
-				--or (@pShowSubAgent = 'Y' and a.wAgentCodeIn in (SELECT wAgentCodeIn FROM #sAgentCodeIn))) 
-				(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
-
-				--(SELECT wAgentCodein FROM mAgentLevel  where 
-				--wLvlAgentCodeIn = @pAgentCodeIn and  (isNull(wExpireYearMth,'') = '') 
-				--and wAgentCodeIn <> @pAgentCodeIn group by wAgentCodein) ))
-				
+				inner join mAgent a WITH (NOLOCK) on cs.wAgentCodeIn = a.wAgentCodeIn
+				inner join mCompany c WITH (NOLOCK) on c.wCompNo = cs.wCompNo
+			WHERE 
+				(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))				
 				AND	((@pLineGrp = '' and cs.wAgentCodeIn not in (SELECT rAgentCodeIn FROM #exAgentList))
 					 OR 
 					 (a.wLineGrp = @pLineGrp And cs.wCompNo In (Select wCompNo FROM #exLineGrpCompList))
@@ -136,32 +140,30 @@ BEGIN
 			select ct.wCompNo, ct.wAgentCodeIn,
 				SUM((CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE -1 END) * 
 					isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
-					'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
-			FROM eChipTran ct
+					'' as wRemark,'' as wRefNo, '' as wIOURefNo , ct.wCurrCode
+			FROM eChipTran ct WITH (NOLOCK)
+			inner join #sTmpAgentList a on ct.wAgentCodeIn = a.wAgentCodeIn
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 				AND	ct.wCurDateTime <= @pTDate
-				AND	ct.wType = @pIBType
-			GROUP BY ct.wCompNo, ct.wAgentCodeIn,wCurrCode
+				AND	ct.wType = @pIBType				
+			GROUP BY ct.wCompNo, ct.wAgentCodeIn, ct.wCurrCode
 			)
 		SELECT cs.wCompNo, cs.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), cs.wTranAmt) as wTranAmt,
 				a.wAgentCode, a.wAgentCode_Display, a.wCName as wAgentName, c.wCName as wCompName,cs.wRate, cs.wSaveDate,cs.wDayIssueInterest,cs.wRemark,cs.wRefNo, cs.wIOURefNo
 				,a.wAgentCode as wIOUAgentCode, a.wAgentCode_Display as wIOUAgentCode_Display, a.wCName as wIOUAgentName,cs.wCurrCode
 				, '' as wTelbCustomerID, '' as wCustCName
 			FROM ChipSum cs
-				left join mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
-				inner join mCompany c on c.wCompNo = cs.wCompNo
-			WHERE -- (a.wType in ('Agent','STORE','STOREC')) AND  -- remark at 2013/07/24 because some type is empty or other
-				(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))				
-				--(SELECT wAgentCodein FROM mAgentLevel  where 
-				--wLvlAgentCodeIn = @pAgentCodeIn and  (isNull(wExpireYearMth,'') = '') 
-				--and wAgentCodeIn <> @pAgentCodeIn group by wAgentCodein) ))
+				inner join mAgent a WITH (NOLOCK) on cs.wAgentCodeIn = a.wAgentCodeIn
+				inner join mCompany c WITH (NOLOCK) on c.wCompNo = cs.wCompNo
+			WHERE 
+				(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))								
 				AND	((@pLineGrp = '' and cs.wAgentCodeIn not in (SELECT rAgentCodeIn FROM #exAgentList ))
 					 OR 
 					 (a.wLineGrp = @pLineGrp And cs.wCompNo In (Select wCompNo FROM #exLineGrpCompList))
 					 OR 
 					 a.wViewGrp = @pLineGrp
 					)
-				AND round(cs.wTranAmt,6) <> 0
+				AND ROUND(cs.wTranAmt,6) <> 0
 				And (@pHaveInterestAcctOnly = 'N' Or (@pHaveInterestAcctOnly = 'Y' 
 						And (a.wType = 'AGENT' And a.wStoreNoInt = 'N' And isnull(a.wInternalUse,'')= '' And round(cs.wTranAmt,6) > 0)))
 				AND (@pLoacation='' or c.wLocation= @pLoacation)
@@ -205,7 +207,8 @@ BEGIN
 		----- 月息存單
 		;with ChipSettle as (
 			select ct.wCompNo, ct.wAgentCodeIn, ct.wRefNo, '' as wIOURefNo, isnull(sum(ct.wAmount),0) as wSettleTranAmt,wCurrCode
-			FROM eCapitalTran ct
+			FROM eCapitalTran ct WITH (NOLOCK)
+			inner join #sTmpAgentList a on ct.wAgentCodeIn = a.wAgentCodeIn
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)				
 				AND	ct.wCurDateTime <= @pTDate
 				AND ct.wTranType = 'CR'
@@ -256,15 +259,13 @@ BEGIN
 				SUM((CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE -1 END) * 
 					isnull(ct.wAmount, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate, getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 					'' as wRemark,'' as wRefNo, ct.wIOUType, ct.wIOURefNo ,wCurrCode
-			FROM eCapitalTran ct
+			FROM eCapitalTran ct WITH (NOLOCK)
+			inner join #sTmpAgentList a on ct.wAgentCodeIn = a.wAgentCodeIn
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
 			GROUP BY ct.wCompNo, ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,wCurrCode
-			)
-				--SELECT * FROM ChipSum
-	--RETURN;
-	--/*
+			)				
 		SELECT cs.wCompNo, cs.wAgentCodeIn, @pIBType as wType, cs.wTranAmt,
 				a.wAgentCode, a.wAgentCode_Display, a.wCName as wAgentName, c.wCName as wCompName,cs.wRate, cs.wSaveDate,cs.wDayIssueInterest,cs.wRemark,
 				cs.wRefNo, cs.wIOURefNo
@@ -273,7 +274,7 @@ BEGIN
 			FROM ChipSum cs
 				left join mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
 				inner join mCompany c on c.wCompNo = cs.wCompNo
-				Left join eIOUTran as EIOU on EIOU.wRefNo=cs.wIOURefNo and wTranType in ('SO', 'IO', 'CIO')
+				Left join eIOUTran as EIOU on EIOU.wRefNo=cs.wIOURefNo and wTranType in ('SO', 'IO', 'CIO','PO')
 				left join mAgent as ma  on EIOU.wAgentCodeIn=ma.wAgentCodeIn
 			WHERE
 				(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
@@ -299,7 +300,8 @@ BEGIN
 				SUM((CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE -1 END) * 
 					isnull(ct.wAmount, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate, getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 					'' as wRemark,'' as wRefNo, ct.wIOUType, ct.wIOURefNo ,wCurrCode
-			FROM eCapitalTran ct
+			FROM eCapitalTran ct WITH (NOLOCK)
+			inner join #sTmpAgentList a on ct.wAgentCodeIn = a.wAgentCodeIn
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
@@ -339,14 +341,13 @@ BEGIN
 				SUM((CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE -1 END) * 
 					isnull(ct.wAmount, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 					'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
-			FROM eCapitalTran ct
+			FROM eCapitalTran ct WITH (NOLOCK)
+			inner join #sTmpAgentList a on ct.wAgentCodeIn = a.wAgentCodeIn
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
 			GROUP BY ct.wCompNo, ct.wAgentCodeIn,wCurrCode
 			)
-
-
 		SELECT ss.wCompNo, ss.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), ss.wTranAmt) as wTranAmt,
 				a.wAgentCode, a.wAgentCode_Display, a.wCName as wAgentName, c.wCName as wCompName,ss.wRate, ss.wSaveDate,ss.wDayIssueInterest,ss.wRemark,ss.wRefNo, ss.wIOURefNo
 				,a.wAgentCode as wIOUAgentCode, a.wAgentCode_Display as wIOUAgentCode_Display, a.wCName as wIOUAgentName,ss.wCurrCode
@@ -382,7 +383,13 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAgentCodeIn') IS NOT NULL
 		DROP TABLE #sAgentCodeIn
 
+	IF OBJECT_ID('tempdb..#exLineGrpCompList') IS NOT NULL
+		DROP TABLE #exLineGrpCompList
+
+	IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
+		DROP TABLE #sTmpAgentList
 END
+
 
 
 

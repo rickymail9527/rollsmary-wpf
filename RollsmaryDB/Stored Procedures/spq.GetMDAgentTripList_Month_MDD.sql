@@ -22,24 +22,25 @@ BEGIN
 	SET NOCOUNT ON
 
 	--DBML
-	--DECLARE @rtn TABLE (
-	--   RowID bigint, 
-	--   wAgentCodeIn varchar(14), 
-	--   wAgentCode_Display nvarchar(30), 
-	--   wCName nvarchar(30), 
-	--   wNickName nvarchar(30), 
-	--   wTripTitle nvarchar(30), 
-	--   wTripDateStr nvarchar(50), 
-	--   wTripType varchar(10), 
-	--   wReason varchar(5), 
-	--   wReasonStr nvarchar(3000), 
-	--   wTripDateStrForDtl nvarchar(30), 
-	--   wMDAgentCodeIn nvarchar(14), 
-	--   wMDBossCName nvarchar(30), 
-	--   wMDBossNickName nvarchar(40)
-	--)
-	--SELECT * FROM @rtn r RETURN
-	--
+	/*
+	DECLARE @rtn TABLE (
+	   RowID bigint, 
+	   wAgentCodeIn varchar(14), 
+	   wAgentCode_Display nvarchar(30), 
+	   wCName nvarchar(50), 
+	   wNickName nvarchar(30), 
+	   wTripTitle nvarchar(30), 
+	   wTripDateStr nvarchar(50), 
+	   wTripType varchar(10), 
+	   wReason varchar(5), 
+	   wReasonStr nvarchar(3000), 
+	   wTripDateStrForDtl nvarchar(30), 
+	   wMDAgentCodeIn nvarchar(14), 
+	   wMDBossCName nvarchar(50), 
+	   wMDBossNickName nvarchar(40)
+	)
+	SELECT * FROM @rtn r RETURN
+	--*/
 
 	DECLARE @sLocationGrp		VARCHAR(15),
 			@sMDAgentListCount	INT,
@@ -55,7 +56,7 @@ BEGIN
 		RowID				BIGINT,
 		wAgentCodeIn		VARCHAR(14),
 		wAgentCode_Display	NVARCHAR(30),
-		wCName	            NVARCHAR(30),
+		wCName	            NVARCHAR(50),
 		wNickName			NVARCHAR(30),
 		wTripTitle	        NVARCHAR(30),
 		wTripDateStr        NVARCHAR(50),
@@ -64,7 +65,7 @@ BEGIN
 		wReasonStr          NVARCHAR(3000),
 		wTripDateStrForDtl  NVARCHAR(30),
 		wMDAgentCodeIn				NVARCHAR(14),
-		wMDBossCName				NVARCHAR(30),
+		wMDBossCName				NVARCHAR(50),
 		wMDBossNickName				NVARCHAR(40)
 	)
 

@@ -24,7 +24,7 @@ BEGIN
 	(
 		wAgentCodeIn	VARCHAR(14),	-- AgentCodeIn
 		wAgentCode		NVARCHAR(20),	-- AgentCode
-		wAgentCName		NVARCHAR(30),	-- Agent中文名稱
+		wAgentCName		NVARCHAR(50),	-- Agent中文名稱
 		wNickName		NVARCHAR(40),	-- Agent 別名
 		wAuthIdentity		VARCHAR(10),	-- 身份
 		wAuthIdentityName	NVARCHAR(20),	-- AUTH: 授權人, BOSS: 幕後老闆, STAFF: 伙記, ASSISTANT: 業務發展部助理
@@ -39,7 +39,7 @@ BEGIN
 	);
 	select * from @sRtnLst
 	return	
-	*/
+	--*/
 	DECLARE @sSearchKey NVARCHAR(50) = replace(@pAgentCode,' ','')
 	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
 

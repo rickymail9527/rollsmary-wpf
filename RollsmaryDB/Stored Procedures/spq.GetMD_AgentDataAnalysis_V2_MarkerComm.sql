@@ -10,12 +10,16 @@ CREATE PROCEDURE [spq].[GetMD_AgentDataAnalysis_V2_MarkerComm] (
     @pTeamRID BIGINT
 )
 AS
---DECLARE
---    @pUsrRid  BIGINT	  = 0,
---    @pYearMth VARCHAR(6)	  = '201802',
---    @pLineGrp NVARCHAR(10) = '',
---    @pRole    VARCHAR(30)  = 'LEADER', -- 身份
---    @pTeamRID BIGINT	  = 0;
+/*
+DECLARE
+    @pUsrRid  BIGINT	  = 21000000010003,
+    @pYearMth VARCHAR(6)	  = '201805',
+    @pLineGrp NVARCHAR(10) = '',
+    @pRole    VARCHAR(30)  = 'MEMBER', -- 身份
+    @pTeamRID BIGINT	  = 0;
+ exec [spq].[GetMD_AgentDataAnalysis_V2_MarkerComm] @pUsrRid,@pYearMth,@pLineGrp,@pRole,@pTeamRID
+ */
+
 BEGIN
     -- SET NOCOUNT ON added to prevent extra result sets from
     -- interfering with SELECT statements.
@@ -36,25 +40,32 @@ BEGIN
 	   @sStartYearMth		  VARCHAR(14),
 	   @sRole				  VARCHAR(30);
 
-    
-	Declare @sRtnTable TABLE
-            (
-              wGroupType VARCHAR(30) ,
-              wFirstGroupCode VARCHAR(50) ,
-              wFirstGroupName NVARCHAR(50) ,
-              wSecondGroupCode VARCHAR(50) ,
-              wSecondGroupName NVARCHAR(50) ,
-              wSeqNo INT ,--用于排序 
-              wGroupAgentCnt INT ,
-              wGroupOtherCnt INT ,
-              wGroupAmtHKD NUMERIC(18, 4) ,
-              wGroupOtherAmtHKD NUMERIC(18, 4) ,
-              wGroupAgentList VARCHAR(MAX) ,
-              wGroupOtherAgentList VARCHAR(MAX)
-            );
-			--select * from @sRtnTable
-			--return;
-			
+
+    DECLARE @sRtnTable TABLE (
+	   wGroupType		    VARCHAR(30),
+	   wFirstGroupCode	    VARCHAR(50),
+	   wFirstGroupName	    NVARCHAR(50),
+	   wSecondGroupCode	    VARCHAR(50),
+	   wSecondGroupName	    NVARCHAR(50),
+	   wSeqNo			    INT,
+	   wGroupAgentCnt	    INT,
+	   wGroupOtherCnt	    INT,
+	   wGroupThirdCnt	    INT,
+	   wGroupAmtHKD	    NUMERIC(18, 4), --今個月應收的佣金 灰色CHART
+	   wGroupOtherAmtHKD    NUMERIC(18, 4),
+	   wGroupThirdAmtHKD    NUMERIC(18, 4), --當月已回收佣金
+	   wGroupAgentList	    VARCHAR(MAX),
+	   wGroupOtherAgentList VARCHAR(MAX),
+	   wGroupThirdAgentList VARCHAR(MAX),
+	   wTotIOUAmt		    NUMERIC(18, 4), --Total IOU
+	   wTotRTNAmt		    NUMERIC(18, 4), --Return IOU
+	   wReturnCurMthAmt	    NUMERIC(18, 4), --當月已回M數
+	   wReturnNonCurMthAmt  NUMERIC(18, 4), --非當月已回M數
+	   wReturnCurMthComm    NUMERIC(18, 4), --當月出M已回M佣金
+	   wReturnNonCurMthComm NUMERIC(18, 4) --非當月已回M佣金
+    );
+  --  SELECT * FROM @sRtnTable;RETURN;
+
 
     --獲取當前月份	
     --本月的開始時間和結束時間
@@ -82,21 +93,24 @@ BEGIN
 	   wSeqNo			    INT, --用于排序 
 	   wGroupAgentCnt	    INT,
 	   wGroupOtherCnt	    INT,
+	   wGroupThirdCnt	    INT,
 	   wGroupAmtHKD	    NUMERIC(18, 4),
 	   wGroupOtherAmtHKD    NUMERIC(18, 4),
+	   wGroupThirdAmtHKD    NUMERIC(18, 4),
 	   wGroupAgentList	    VARCHAR(MAX),
-	   wGroupOtherAgentList VARCHAR(MAX)
+	   wGroupOtherAgentList VARCHAR(MAX),
+	   wGroupThirdAgentList VARCHAR(MAX)
     );
 
     --跟進戶口連下線
     CREATE TABLE #sTmpAgentFollow (
-	   [wTeamRID]		 BIGINT,
-	   [wGroupID]		 NVARCHAR(100),
-	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
-	   [wLvlAgentCodeIn] VARCHAR(14),
-	   [wAgentCodeIn]	 VARCHAR(14),
-	   [wIsFollow]		 VARCHAR(1)
+	   wTeamRID	    BIGINT,
+	   wGroupID	    NVARCHAR(100),
+	   wUsrRiD	    BIGINT,
+	   wRole		    VARCHAR(30),
+	   wLvlAgentCodeIn VARCHAR(14),
+	   wAgentCodeIn    VARCHAR(14),
+	   wIsFollow	    VARCHAR(1)
     );
 
     -- 跟進戶口
@@ -245,38 +259,46 @@ BEGIN
     ),
 	    cteAllSIOU AS
     (
-	   SELECT * FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK)
+	   SELECT * FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK) WHERE esit.wType <> 'Y'
 	   UNION ALL
-	   SELECT * FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK)
+	   SELECT * FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK) WHERE vsit.wType <> 'Y'
     ),
 	    cteAllMarkerRtn AS
     (
 	   SELECT DISTINCT
 		  rtn.wYearMth,
+		  rtn.wRtnYearMth,
 		  rtn.wAgentCodeIn AS wAgentCodeIn,
 		  SUM(rtn.wAmountHKD) AS wAmountHKD
 	   FROM
 	   (	  SELECT
 			 stgll.wAgentCodeIn,
 			 symism.wYearMth,
+			 symism2.wYearMth AS wRtnYearMth,
 			 SUM(eit.wAmount * iou.wFxRate) AS wAmountHKD
 		  FROM cteAllIOU AS eit
+		  INNER JOIN #sSettlePeriod AS symism2 ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism2.wStartDateTime
+										  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism2.wEndDateTime
 		  INNER JOIN cteAllIOU AS iou ON iou.wRefNo = eit.wRefNo
-								   AND iou.wTranType IN ('IO', 'SO', 'CIO')
+								   AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism.wEndDateTime
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   --AND eit.wStatus = 'C'
 			   AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
-		  GROUP BY symism.wYearMth,
-				 stgll.wAgentCodeIn
+		  GROUP BY stgll.wAgentCodeIn,
+				 symism.wYearMth,
+				 symism2.wYearMth
 		  UNION ALL
 		  SELECT
 			 stgll.wAgentCodeIn,
 			 symism.wYearMth,
+			 symism2.wYearMth AS wRtnYearMth,
 			 SUM(eit.wAmount * iou.wFxRate) AS wAmountHKD
 		  FROM cteAllSIOU AS eit
+		  INNER JOIN #sSettlePeriod AS symism2 ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism2.wStartDateTime
+										  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism2.wEndDateTime
 		  INNER JOIN cteAllSIOU AS iou ON iou.wRefNo = eit.wRefNo
 								    AND iou.wTranType IN ('IO', 'SO', 'CIO')
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
@@ -285,13 +307,81 @@ BEGIN
 		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
 			   --AND eit.wStatus = 'C'
 			   AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
-		  GROUP BY symism.wYearMth,
-				 stgll.wAgentCodeIn
+		  GROUP BY stgll.wAgentCodeIn,
+				 symism.wYearMth,
+				 symism2.wYearMth
 	   ) AS rtn
 	   GROUP BY rtn.wYearMth,
+			  rtn.wRtnYearMth,
 			  rtn.wAgentCodeIn
     )
     SELECT * INTO #sAllMarkerRtn FROM cteAllMarkerRtn;
+
+    -- All Month Return
+    WITH cteData AS
+    (
+	   SELECT
+		  samr.wYearMth,
+		  samr.wRtnYearMth,
+		  samr.wAgentCodeIn,
+		  SUM(samr.wAmountHKD) AS wAmountHKD
+	   FROM #sAllMarkerRtn AS samr
+	   --WHERE samr.wRtnYearMth = @sCurYearMth
+	   GROUP BY samr.wYearMth,
+			  samr.wRtnYearMth,
+			  samr.wAgentCodeIn
+    ),
+	    cteTmpResult AS
+    (
+	   SELECT DISTINCT
+		  staf.wLvlAgentCodeIn,
+		  staf.wAgentCodeIn,
+		  d.wYearMth,
+		  d.wRtnYearMth,
+		  d.wAmountHKD
+	   FROM #sTmpAgentFollow AS staf
+	   INNER JOIN cteData AS d ON d.wAgentCodeIn = staf.wAgentCodeIn
+    )
+    SELECT
+	   r.wLvlAgentCodeIn,
+	   r.wYearMth,
+	   r.wRtnYearMth,
+	   SUM(r.wAmountHKD) AS wAmountHKD
+    INTO #sAllMthReturnIOU
+    FROM cteTmpResult AS r
+    GROUP BY r.wLvlAgentCodeIn,
+		   r.wYearMth,
+		   r.wRtnYearMth;
+
+    WITH cteMthReturn AS
+    (
+	   SELECT
+		  samri.wYearMth,
+		  samri.wRtnYearMth,
+		  SUM(samri.wAmountHKD) AS wAmountHKD,
+		  SUM(samri.wAmountHKD) * MAX(IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0))) / 100 AS wCommAmt
+	   FROM #sAllMthReturnIOU AS samri
+	   LEFT JOIN dbo.eReturnMCommSet AS ermcs ON ermcs.wYearMth = samri.wYearMth
+										AND ermcs.wStatus = 'A'
+										AND ermcs.wRole = @sRole
+	   LEFT JOIN dbo.eReturnMCommSet_Usr AS ermcsu ON ermcsu.wYearMth = samri.wYearMth
+											AND ermcsu.wStatus = 'A'
+											AND ermcsu.wUsrRid = @pUsrRid
+	   GROUP BY samri.wYearMth,
+			  samri.wRtnYearMth
+    )
+    SELECT
+	   samri.wRtnYearMth AS wYearMth,
+	   SUM(IIF(samri.wRtnYearMth = samri.wYearMth, samri.wAmountHKD, 0)) AS wReturnCurMthAmt,
+	   SUM(IIF(samri.wRtnYearMth <> samri.wYearMth, samri.wAmountHKD, 0)) AS wReturnNonCurMthAmt,
+	   SUM(IIF(samri.wRtnYearMth = samri.wYearMth, samri.wCommAmt, 0)) AS wReturnCurMthComm,
+	   SUM(IIF(samri.wRtnYearMth <> samri.wYearMth, samri.wCommAmt, 0)) AS wReturnNonCurMthComm
+    INTO #sMthReturnIOUResult
+    FROM cteMthReturn AS samri
+    GROUP BY samri.wRtnYearMth;
+
+    -- Cur Month Return
+    SELECT * INTO #sCurMthReturnIOU FROM #sAllMthReturnIOU AS scmri WHERE scmri.wRtnYearMth = @sCurYearMth;
 
     -- 出M
     WITH cteAllMarker AS
@@ -309,7 +399,7 @@ BEGIN
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
@@ -323,7 +413,7 @@ BEGIN
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
 		  WHERE @sUseArch = 'Y'
-			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
+			   AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
@@ -338,6 +428,7 @@ BEGIN
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
 		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
+			   AND eit.wType <> 'Y'
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
 		  UNION ALL
@@ -352,6 +443,7 @@ BEGIN
 		  WHERE @sUseArch = 'Y'
 			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
+			   AND eit.wType <> 'Y'
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
 	   ) AS iou
@@ -385,21 +477,43 @@ BEGIN
 	   tr.wRtn
     INTO #sAllIOUAndRTN
     FROM #sTmpAgentFollow AS staf
-    LEFT JOIN cteTempResult AS tr ON tr.wAgentCodeIn = staf.wAgentCodeIn;
+    INNER JOIN cteTempResult AS tr ON tr.wAgentCodeIn = staf.wAgentCodeIn;
 
     --SELECT * FROM #sAllIOUAndRTN AS saiar WHERE saiar.wYearMth = '201801';
 
     --SELECT * INTO #sAllIOUAndRTN FROM cteIOUAndRTN;
 
+    -- Perpare Data to return
     SELECT
-	   saiar.wLvlAgentCodeIn,
-	   saiar.wYearMth,
-	   SUM(ISNULL(saiar.wIOU, 0)) AS wIOU,
-	   SUM(ISNULL(saiar.wRtn, 0)) AS wRtn
+	   d.wLvlAgentCodeIn,
+	   d.wYearMth,
+	   SUM(d.wIOU) AS wIOU,
+	   SUM(d.wRtn) AS wRtn,
+	   SUM(d.wCurMthRn) AS wCurMthRn
     INTO #sLvIOUAndRTN
-    FROM #sAllIOUAndRTN AS saiar
-    GROUP BY saiar.wLvlAgentCodeIn,
-		   saiar.wYearMth;
+    FROM
+    (   SELECT
+		  saiar.wLvlAgentCodeIn,
+		  saiar.wYearMth,
+		  SUM(ISNULL(saiar.wIOU, 0)) AS wIOU,
+		  SUM(ISNULL(saiar.wRtn, 0)) AS wRtn,
+		  0 AS wCurMthRn
+	   FROM #sAllIOUAndRTN AS saiar
+	   GROUP BY saiar.wLvlAgentCodeIn,
+			  saiar.wYearMth
+	   UNION ALL
+	   SELECT
+		  scmri.wLvlAgentCodeIn,
+		  scmri.wYearMth,
+		  0 AS wIOU,
+		  0 AS wRTN,
+		  scmri.wAmountHKD AS wCurMthRtn
+	   FROM #sCurMthReturnIOU AS scmri
+    ) AS d
+    GROUP BY d.wLvlAgentCodeIn,
+		   d.wYearMth;
+
+    --SELECT * FROM #sLvIOUAndRTN AS sliar;
 
     /****************/
     /* Return value */
@@ -413,10 +527,13 @@ BEGIN
 						 wSeqNo,
 						 wGroupAgentCnt,
 						 wGroupOtherCnt,
+						 wGroupThirdCnt,
 						 wGroupAmtHKD,
 						 wGroupOtherAmtHKD,
+						 wGroupThirdAmtHKD,
 						 wGroupAgentList,
-						 wGroupOtherAgentList
+						 wGroupOtherAgentList,
+						 wGroupThirdAgentList
 					  )
     SELECT
 	   'RETURNMCOMM' AS wGroupType,
@@ -427,13 +544,15 @@ BEGIN
 	   stlsyym.RowNum AS wSeqNo,
 	   ISNULL(COUNT(DISTINCT IIF(ISNULL(sliar.wIOU, 0) - ISNULL(sliar.wRtn, 0) <> 0, sliar.wLvlAgentCodeIn, NULL)), 0) AS wGroupAgentCnt,
 	   ISNULL(COUNT(DISTINCT IIF(ISNULL(sliar.wRtn, 0) <> 0, sliar.wLvlAgentCodeIn, NULL)), 0) AS wGroupOtherCnt,
+	   ISNULL(COUNT(DISTINCT IIF(ISNULL(sliar.wCurMthRn, 0) <> 0, sliar.wLvlAgentCodeIn, NULL)), 0) AS wGroupThirdCnt,
 	   ISNULL(SUM(sliar.wIOU), 0) AS wGroupAmtHKD,
 	   ISNULL(SUM(sliar.wRtn), 0) AS wGroupOtherAmtHKD,
+	   ISNULL(SUM(sliar.wCurMthRn), 0) AS wGroupThirdAmtHKD,
 	   ISNULL(STUFF((	SELECT DISTINCT
 					    ',' + ccd.wLvlAgentCodeIn
 					FROM #sLvIOUAndRTN ccd
 					WHERE ccd.wYearMth = stlsyym.wYearMth
-						 AND ISNULL(ccd.wIOU, 0) - ISNULL(ccd.wRTN, 0) <> 0
+						 AND ISNULL(ccd.wIOU, 0) - ISNULL(ccd.wRtn, 0) <> 0
 					FOR XML PATH('')
 				 ), 1, 1, ''
 				), ''
@@ -446,7 +565,16 @@ BEGIN
 					FOR XML PATH('')
 				 ), 1, 1, ''
 				), ''
-		    ) AS wGroupOtherAgentList
+		    ) AS wGroupOtherAgentList,
+	   ISNULL(STUFF((	SELECT DISTINCT
+					    ',' + ccd.wLvlAgentCodeIn
+					FROM #sLvIOUAndRTN ccd
+					WHERE ccd.wYearMth = stlsyym.wYearMth
+						 AND ISNULL(ccd.wCurMthRn, 0) <> 0
+					FOR XML PATH('')
+				 ), 1, 1, ''
+				), ''
+		    ) AS wGroupThirdAgentList
     FROM #sSettlePeriod AS stlsyym
     LEFT JOIN #sLvIOUAndRTN AS sliar ON sliar.wYearMth = stlsyym.wYearMth
     GROUP BY stlsyym.wYearMth,
@@ -462,16 +590,29 @@ BEGIN
 	   r.wSeqNo,
 	   r.wGroupAgentCnt,
 	   r.wGroupOtherCnt,
+	   r.wGroupThirdCnt,
 	   --r.wGroupAmtHKD,
 	   --r.wGroupOtherAmtHKD,
-	   CAST(r.wGroupAmtHKD * ISNULL(ermcs.wCommRate, 0) / 100 AS NUMERIC(18, 4)) AS wGroupAmtHKD,
-	   CAST(r.wGroupOtherAmtHKD * ISNULL(ermcs.wCommRate, 0) / 100 AS NUMERIC(18, 4)) AS wGroupOtherAmtHKD,
+	   CAST(r.wGroupAmtHKD * (IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0))) / 100 AS NUMERIC(18, 4)) AS wGroupAmtHKD,
+	   CAST(r.wGroupOtherAmtHKD * (IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0))) / 100 AS NUMERIC(18, 4)) AS wGroupOtherAmtHKD,
+	   CAST(r.wGroupThirdAmtHKD * (IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0)))  AS NUMERIC(18, 4)) AS wGroupThirdAmtHKD,
 	   r.wGroupAgentList,
-	   r.wGroupOtherAgentList
+	   r.wGroupOtherAgentList,
+	   r.wGroupThirdAgentList,
+	   r.wGroupAmtHKD AS wTotIOUAmt,
+	   r.wGroupOtherAmtHKD AS wTotRTNAmt,
+	   CAST(ISNULL(smrir.wReturnCurMthAmt, 0) AS NUMERIC(18, 4)) AS wReturnCurMthAmt,
+	   CAST(ISNULL(smrir.wReturnNonCurMthAmt, 0) AS NUMERIC(18, 4)) AS wReturnNonCurMthAmt,
+	   CAST(ISNULL(smrir.wReturnCurMthComm, 0) AS NUMERIC(18, 4)) AS wReturnCurMthComm,
+	   CAST(ISNULL(smrir.wReturnNonCurMthComm, 0) AS NUMERIC(18, 4)) AS wReturnNonCurMthComm
     FROM #sRtnTable AS r
+    LEFT JOIN #sMthReturnIOUResult AS smrir ON smrir.wYearMth = (r.wFirstGroupCode + r.wSecondGroupCode)
     LEFT JOIN dbo.eReturnMCommSet AS ermcs ON ermcs.wYearMth = (r.wFirstGroupCode + r.wSecondGroupCode)
 									 AND ermcs.wStatus = 'A'
 									 AND ermcs.wRole = @sRole
+    LEFT JOIN dbo.eReturnMCommSet_Usr AS ermcsu ON ermcsu.wYearMth = (r.wFirstGroupCode + r.wSecondGroupCode)
+										 AND ermcsu.wStatus = 'A'
+										 AND ermcsu.wUsrRid = @pUsrRid
     ORDER BY r.wSeqNo;
 
     IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
@@ -481,7 +622,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sRtnTable') IS NOT NULL
 	   DROP TABLE #sRtnTable;
     IF OBJECT_ID('tempdb..#sTmpCurrRate') IS NOT NULL
-	   DROP TABLE #sTmpCurrRate;
+	   DROP TABLE #sTmpCurrRate;;
     IF OBJECT_ID('tempdb..#sTmpLastSixYrsYearMth') IS NOT NULL
 	   DROP TABLE #sTmpLastSixYrsYearMth;
     IF OBJECT_ID('tempdb..#sTmpGrpLevelList') IS NOT NULL
@@ -502,7 +643,18 @@ BEGIN
 	   DROP TABLE #sAllMarkerRtn;
     IF OBJECT_ID('tempdb..#sLvIOUAndRTN') IS NOT NULL
 	   DROP TABLE #sLvIOUAndRTN;
+    IF OBJECT_ID('tempdb..#sAllTeamLeader') IS NOT NULL
+	   DROP TABLE #sAllTeamLeader;
+    IF OBJECT_ID('tempdb..#sCurMthReturnIOU') IS NOT NULL
+	   DROP TABLE #sCurMthReturnIOU;
+    IF OBJECT_ID('tempdb..#sAllMthReturnIOU') IS NOT NULL
+	   DROP TABLE #sAllMthReturnIOU;
+    IF OBJECT_ID('tempdb..#sMthReturnIOUResult') IS NOT NULL
+	   DROP TABLE #sMthReturnIOUResult;
 END;
+
+
+
 
 
 

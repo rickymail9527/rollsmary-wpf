@@ -12,16 +12,32 @@ CREATE PROCEDURE [spq].[GetAgentCredit_ByFilter]
 )
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDateFrom)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDateFrom)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCreditTran VARCHAR(1),
+				@sUseArchIOUPenaltySet VARCHAR(1);
 
+		SET @sTable = 'eCreditTran';
+		SET @sDateTime = @pDateFrom;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCreditTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eIOUPenaltySet';
+		SET @sDateTime = @pDateFrom;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchIOUPenaltySet OUTPUT;	--varchar(1)
 	;WITH cteAllIOUPenaltySet AS (
 	   SELECT RowID, wAgentCodeIn, wAgentCodeIn_Share, wAgentCodeIn_Group, wCreditDay, wCreditDay_Share, wPenaltyRate, wPenaltyRate_Share,
 	   wCompNo, wType, wStatus 
 	   FROM dbo.eIOUPenaltySet AS eips
 	   UNION ALL
 	   SELECT RowID, wAgentCodeIn, wAgentCodeIn_Share, wAgentCodeIn_Group, wCreditDay, wCreditDay_Share, wPenaltyRate, wPenaltyRate_Share,
-	   wCompNo, wType, wStatus  FROM arch.vwIOUPenaltySet AS vips WHERE @sUseArch = 'Y'
+	   wCompNo, wType, wStatus  FROM arch.vwIOUPenaltySet AS vips WHERE @sUseArchIOUPenaltySet = 'Y'
 	),
 	cteAllCreditTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wType, wCreditAmt, wCashLoanAmt, wCapitalAmt, wCreditCapitalAmt,
@@ -38,7 +54,7 @@ BEGIN
 		wMthInterestAmtDiff, wCreditCapitalAmtDiff, wMasterCasinoCreditAmtDiff, wCashLoanAmtDiff, wCreditAmtYellowDiff, 
 		wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, wIOUContractNo, wAuthBy,
 		wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wCreditDay,
-		wPercent,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff FROM arch.vwCreditTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		wPercent,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff FROM arch.vwCreditTran AS vct WITH (nolock) WHERE @sUseArchCreditTran = 'Y'
 	)
 	SELECT ct.RowID, ct.wCompNo, ct.wCageCodeIn, ct.wCurDateTime, ct.wAgentCodeIn, ct.wType, 
 		wCreditDay = ISNULL(ps.wCreditDay,0), ct.wCreditAmt, wCashLoanAmt = ISNULL(ct.wCashLoanAmt,0),

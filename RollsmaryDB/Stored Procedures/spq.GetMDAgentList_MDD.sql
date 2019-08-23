@@ -2,13 +2,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
---exec [spq].[GetMDAgentList_MDD] 0, '','','DEFAULT','MEMBER',99000000010023,null,1,20
+--exec [spq].[GetMDAgentList_MDD] 0, '','','DEFAULT','MEMBER',99000000010023,'O',1,20
 CREATE PROCEDURE [spq].[GetMDAgentList_MDD] (
 	@pUsrID			VARCHAR(15),	
 	@pConditionXML	AS XML,
 	@pYearMth		AS VARCHAR(6),
 	@pSort			AS varchar(20),	
-     @pRole		AS VARCHAR(10),
+    @pRole		AS VARCHAR(10),
 	@pTeamRID		AS BIGINT,
 	@pSizeType CHAR(1) = 'O',
 	@pPageNum		AS int,
@@ -35,70 +35,72 @@ BEGIN
 
 
 	--DBML
-	--DECLARE @rtn TABLE (
-	--	wContactDate				DATE,
-	--	wReason						VARCHAR(5),
-	--	wReasonStr					NVARCHAR(200),
-	--	wAgentCodeIn				VARCHAR(14),
-	--	wAgentCode_Display			NVARCHAR(30),
-	--	wAgentCode_Old				NVARCHAR(20),
-	--	wUplvlAgentCodeIn			VARCHAR(14),
-	--	wCName						NVARCHAR(30),
-	--	wNickName					NVARCHAR(30),
-	--	wAgentType					VARCHAR(15),
-	--	wPlace						NVARCHAR(500),		
-	--	wLang1						VARCHAR(50),
-	--	wSex						CHAR(1),
-	--	wInOutPeriod				BIGINT,
-	--	wCreateDate					DATETIME2,
-	--	wBirthDate					DATETIME2,
-	--	wAge						INT,
-	--	wCurrTtlRolling				NUMERIC(22, 4),
-	--	wTtlRolling_last			NUMERIC(22, 4),
-	--	wTtlRolling_last2			NUMERIC(22, 4),
-	--	wTtlRolling_last3			NUMERIC(22, 4),
-	--	wCreditRollingRatio			NUMERIC(12, 6),
-	--	wCurrTtlRolling_C			NUMERIC(22, 4),
-	--	wCurrTtlRolling_M			NUMERIC(22, 4),
-	--	wCurrTtlRolling_CNY			NUMERIC(22, 4),
-	--	wRolling_OP					NUMERIC(22, 4),
-	--	wCurrTtlRolling_NonMac		NUMERIC(22, 4),
-	--	wCurrForeign				NUMERIC(22, 4),
-	--	wCurrTtlRollingTel			NUMERIC(22, 4),
-	--	wCurrTtlWinLoss				NUMERIC(22, 4),
-	--	wTtlWinLoss_last			NUMERIC(22, 4),
-	--	wTtlWinLoss_last2			NUMERIC(22, 4),
-	--	wTtlWinLoss_last3			NUMERIC(22, 4),
-	--	wHighRollingKey				NUMERIC(22, 4),
-	--	wCreditAmt					NUMERIC(22, 4),
-	--	wCapitalAmt					NUMERIC(22, 4),
-	--	wForeignCapitalAmt			NUMERIC(22, 4),
-	--	wMthInterestAmt				NUMERIC(22, 4),
-	--	wMasterCasinoCreditAmt		NUMERIC(22, 4),
-	--	wCreditDate					DATETIME2,
-	--	wTTLOutstanding				NUMERIC(22, 4),
-	--	wTTLOutstanding_M			NUMERIC(22, 4),
-	--	wTTLOutstanding_F			NUMERIC(22, 4),
-	--	wTTLOutstanding_Y			NUMERIC(22, 4),
-	--	wStoreCashChip				NUMERIC(22, 4),
-	--	wHoldChipAmt				NUMERIC(22, 4),
-	--	wPaidAmt					NUMERIC(22, 4),
-	--	wTTLOutstanding_OD			NUMERIC(22, 4),
-	--	wTTLOutstanding_M_OD		NUMERIC(22, 4),
-	--	wTTLOutstanding_F_OD		NUMERIC(22, 4),
-	--	wTTLOutstanding_Y_OD		NUMERIC(22, 4),
-	--	wTTLFreezeAmt				NUMERIC(22, 4),
-	--	wIOUPenalty					NUMERIC(22, 4),
-	--	wPhoto						varbinary(MAX),
-	--	wCnt						int,
-	--	wMDAgentCodeIn				NVARCHAR(14),
-	--	wMDBossCName				NVARCHAR(30),
-	--	wMDBossNickName				NVARCHAR(40),
-	--	wPhotoGuid				VARCHAR(30),
-	--	wPhotoSizeType				CHAR(1)
-	--)
-	--SELECT * FROM @rtn r RETURN
-	
+
+	/*
+	DECLARE @rtn TABLE (
+		wContactDate				DATE,
+		wReason						VARCHAR(5),
+		wReasonStr					NVARCHAR(200),
+		wAgentCodeIn				VARCHAR(14),
+		wAgentCode_Display			NVARCHAR(30),
+		wAgentCode_Old				NVARCHAR(20),
+		wUplvlAgentCodeIn			VARCHAR(14),
+		wCName						NVARCHAR(50),
+		wNickName					NVARCHAR(30),
+		wAgentType					VARCHAR(15),
+		wPlace						NVARCHAR(500),		
+		wLang1						VARCHAR(50),
+		wSex						CHAR(1),
+		wInOutPeriod				BIGINT,
+		wCreateDate					DATETIME2,
+		wBirthDate					DATETIME2,
+		wAge						INT,
+		wCurrTtlRolling				NUMERIC(22, 4),
+		wTtlRolling_last			NUMERIC(22, 4),
+		wTtlRolling_last2			NUMERIC(22, 4),
+		wTtlRolling_last3			NUMERIC(22, 4),
+		wCreditRollingRatio			NUMERIC(12, 6),
+		wCurrTtlRolling_C			NUMERIC(22, 4),
+		wCurrTtlRolling_M			NUMERIC(22, 4),
+		wCurrTtlRolling_CNY			NUMERIC(22, 4),
+		wRolling_OP					NUMERIC(22, 4),
+		wCurrTtlRolling_NonMac		NUMERIC(22, 4),
+		wCurrForeign				NUMERIC(22, 4),
+		wCurrTtlRollingTel			NUMERIC(22, 4),
+		wCurrTtlWinLoss				NUMERIC(22, 4),
+		wTtlWinLoss_last			NUMERIC(22, 4),
+		wTtlWinLoss_last2			NUMERIC(22, 4),
+		wTtlWinLoss_last3			NUMERIC(22, 4),
+		wHighRollingKey				NUMERIC(22, 4),
+		wCreditAmt					NUMERIC(22, 4),
+		wCapitalAmt					NUMERIC(22, 4),
+		wForeignCapitalAmt			NUMERIC(22, 4),
+		wMthInterestAmt				NUMERIC(22, 4),
+		wMasterCasinoCreditAmt		NUMERIC(22, 4),
+		wCreditDate					DATETIME2,
+		wTTLOutstanding				NUMERIC(22, 4),
+		wTTLOutstanding_M			NUMERIC(22, 4),
+		wTTLOutstanding_F			NUMERIC(22, 4),
+		wTTLOutstanding_Y			NUMERIC(22, 4),
+		wStoreCashChip				NUMERIC(22, 4),
+		wHoldChipAmt				NUMERIC(22, 4),
+		wPaidAmt					NUMERIC(22, 4),
+		wTTLOutstanding_OD			NUMERIC(22, 4),
+		wTTLOutstanding_M_OD		NUMERIC(22, 4),
+		wTTLOutstanding_F_OD		NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD		NUMERIC(22, 4),
+		wTTLFreezeAmt				NUMERIC(22, 4),
+		wIOUPenalty					NUMERIC(22, 4),
+		wPhoto						varbinary(MAX),
+		wCnt						int,
+		wMDAgentCodeIn				NVARCHAR(14),
+		wMDBossCName				NVARCHAR(50),
+		wMDBossNickName				NVARCHAR(40),
+		wPhotoGuid				VARCHAR(30),
+		wPhotoSizeType				CHAR(1)
+	)
+	SELECT * FROM @rtn r RETURN
+	--*/
 
 	CREATE TABLE #sMDAgentList (
 		wAgentCodeIn			VARCHAR(14)
@@ -109,8 +111,8 @@ BEGIN
 		wAgentCode_Display		NVARCHAR(30),
 		wAgentCode_Old			NVARCHAR(20),
 		wUplvlAgentCodeIn		VARCHAR(14),
-		wCName					NVARCHAR(30),
-		wNickName					NVARCHAR(40),
+		wCName					NVARCHAR(50),
+		wNickName				NVARCHAR(40),
 		wAgentType				VARCHAR(15),
 		wCreateDate				DATETIME2(7),
 		wLang1					VARCHAR(50),
@@ -123,7 +125,7 @@ BEGIN
 		wCountyCode				VARCHAR(14),
 		wStreetCode				VARCHAR(14),
 		wMDAgentCodeIn			VARCHAR(14),
-		wMDBossCName			NVARCHAR(30),
+		wMDBossCName			NVARCHAR(50),
 		wMDBossNickName			NVARCHAR(40)
 	)
 
@@ -370,7 +372,7 @@ BEGIN
 		@cLastContactDate		DATETIME2,
 		@cLastContactDateTo		DATETIME2,
 		@cAgentCodeIn			VARCHAR(14),
-		@cCName					NVARCHAR(30),
+		@cCName					NVARCHAR(50),
 		@cAgentType				VARCHAR(15),
 		@cAgentCreateDate		DATETIME2,
 		@cAgentCreateDateTo		DATETIME2,
@@ -909,7 +911,14 @@ BEGIN
 
 		SELECT @sDbName = db_name();
     
-		SET @sSql = ';WITH cteDocLst AS (
+		SET @sSql = '
+		DECLARE @wSizeType CHAR(1) = ''' + ISNULL(@pSizeType, 'O') + ''',
+				        @RowSort  INT = 1 , 
+						@wCategory VARCHAR(20) =  ''AGENT'',
+						@wType  VARCHAR(20) =  ''PHOTO'',
+						@wStatus CHAR(1) = ''A'',
+						@empty  CHAR(1) = '''';
+		;WITH cteDocLst AS (
 			SELECT 
 				ROW_NUMBER()  OVER (Partition By ed.wRefRID ORDER BY ed.wUpdDt desc) AS RowSort, 
 				ed.RowID, 
@@ -918,10 +927,10 @@ BEGIN
 			inner join #sAgentList sal
 				ON sal.wAgentCodeIn = ed.wRefRID
 			WHERE 
-			ed.wCategory = ''AGENT''
-			AND ed.wType = ''PHOTO''
-			AND ed.wStatus = ''A''
-			AND (''' + ISNULL(@pSizeType, 'O') + ''' = ed.wSizeType OR ISNULL(ed.wGuid,'''') = '''')
+			ed.wCategory = @wCategory
+			AND ed.wType = @wType 
+			AND ed.wStatus = @wStatus
+			AND (@wSizeType = ed.wSizeType OR  ed.wGuid is null OR ed.wGuid = @empty)
 			)
 			SELECT 
 				ed.wRefRID,
@@ -932,7 +941,7 @@ BEGIN
 			INNER JOIN ' + @sDbName + '_Doc.dbo.eDocument ed
 				ON ed.RowID = t.RowID
 			WHERE 
-				t.RowSort = 1';
+				t.RowSort = @RowSort';
 
 		INSERT INTO #sAgentPhotoLst	( wAgentCodeIn, wFileData, wGuid, wSizeType )
 		EXECUTE(@sSql) 

@@ -13,3 +13,5 @@ CREATE TABLE [dbo].[eCustWinLossDtl]
 GO
 ALTER TABLE [dbo].[eCustWinLossDtl] ADD CONSTRAINT [PK_eCustWinLossDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossDtl_01] ON [dbo].[eCustWinLossDtl] ([wCustWinLossTranRID]) INCLUDE ([wCapital], [wRolling], [wSeatID], [wTableCodeIn], [wWinLoss]) ON [OLTP_DFG]
+GO

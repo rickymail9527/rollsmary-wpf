@@ -565,7 +565,7 @@ BEGIN
 	   INNER JOIN mAgent ag ON rtn.wAgentCodeIn = ag.wAgentCodeIn
 	   LEFT JOIN mAgent ag2 ON ag2.wAgentCodeIn = v.wLvlAgentCodeIn
 	   LEFT JOIN #TmpExcludeAgentLst at ON at.rAgentCodeIn = rtn.wAgentCodeIn AND at.rCompNo = rtn.wCompNo
-	   WHERE rtn.wTranType IN ('SR', 'IR', 'CIR') AND rtn.wReturnType = 'C' AND (at.rAgentCodeIn IS NULL OR ag.wLineGrp = '' OR ag.wViewGrp = '')
+	   WHERE rtn.wTranType IN ('SR', 'IR', 'CIR','PR') AND rtn.wReturnType = 'C' AND (at.rAgentCodeIn IS NULL OR ag.wLineGrp = '' OR ag.wViewGrp = '')
 	   GROUP BY (CASE WHEN ISNULL(rtn.wBPlayRefNo, '') = '' THEN 'A' ELSE 'B' END),
 			  mc.wLocation,
 			  v.wYearMonth

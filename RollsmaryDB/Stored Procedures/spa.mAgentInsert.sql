@@ -34,7 +34,7 @@ BEGIN TRY
     DECLARE @keyList TABLE (
 					  wKeyCol BIGINT)
     DECLARE @RowID BIGINT, @wCompNo INT, @wCageCodeIn varchar(14), @wAgentCode NVARCHAR(20), @wSubCode NVARCHAR(2), @wAgentCodeIn varchar(14),
-    @wCName NVARCHAR(30), @wEName NVARCHAR(40), @wNickName NVARCHAR(40), @wSex VARCHAR(1), @wBirthDate DATETIME, @wAddress NVARCHAR(200),
+    @wCName NVARCHAR(50), @wEName NVARCHAR(40), @wNickName NVARCHAR(40), @wSex VARCHAR(1), @wBirthDate DATETIME, @wAddress NVARCHAR(200),
     @wTel NVARCHAR(150), @wTelSMS NVARCHAR(200), @wTelSMS_Roll NVARCHAR(200), @wIDType VARCHAR(50), @wOthersIDType NVARCHAR(50), @wIDNo VARCHAR(50), @wIDExpireDate DATE, @wNationality VARCHAR(50),
     @wProvince VARCHAR(30), @wLang1 VARCHAR(50), @wLang2 VARCHAR(50), @wEmail NVARCHAR(50), @wRemark NVARCHAR(500), @wGroupRemark NVARCHAR(2000),
     @wWebPassword VARCHAR(64), @wAgentLevel int, @wUpLvlAgentCodeIn varchar(14), @wIntroducerCodeIn VARCHAR(14), @wIntroducerCodeIn2 VARCHAR(14),
@@ -219,6 +219,9 @@ BEGIN TRY
 					ELSE 
 						(CASE WHEN wType = 'AGENT' THEN (CASE WHEN isnull(wAgentType, 'GAMBLERS') = 'AGENT' THEN wAgentType ELSE 'GAMBLERS' END) ELSE wAgentType END) 
 					END),
+		-- OP#28895, 當有一個新客人的時候, 他們會第一時間被選定為 "尊華會" 但是那個期間, 他們的身份會暫時是"代理"身份.
+		-- 2019-05-27 跟返舊wo ~
+	   --@wAgentType = 'AGENT',
        @wLevelType = wLevelType,
        @wHoldStoreCashChip = wHoldStoreCashChip,
        @wStoreNegativeAmt = wStoreNegativeAmt,
@@ -253,7 +256,7 @@ BEGIN TRY
 	  FROM OPENXML (@vDocHandle, 'DataSet/Record', 1)
        WITH (
 		  RowID bigint '@RowID', wCompNo int '@wCompNo', wCageCodeIn varchar(14) '@wCageCodeIn', wAgentCode nvarchar(20) '@wAgentCode', wSubCode nvarchar(2) '@wSubCode', 
-		  wAgentCodeIn varchar(14) '@wAgentCodeIn', wCName nvarchar(30) '@wCName', wEName nvarchar(40) '@wEName', wNickName nvarchar(40) '@wNickName', 
+		  wAgentCodeIn varchar(14) '@wAgentCodeIn', wCName nvarchar(50) '@wCName', wEName nvarchar(40) '@wEName', wNickName nvarchar(40) '@wNickName', 
 		  wSex varchar(1) '@wSex', wBirthDate datetime '@wBirthDate', wAddress nvarchar(200) '@wAddress', wTel nvarchar(150) '@wTel', wTelSMS nvarchar(200) '@wTelSMS',
 		  wTelSMS_Roll nvarchar(200) '@wTelSMS_Roll', wIDType varchar(50) '@wIDType', wOthersIDType nvarchar(50) '@wOthersIDType', wIDNo varchar(50) '@wIDNo', wIDExpireDate date '@wIDExpireDate', wNationality varchar(50) '@wNationality',
 		  wProvince nvarchar(30) '@wProvince', wLang1 varchar(50) '@wLang1', wLang2 varchar(50) '@wLang2', wEmail nvarchar(50) '@wEmail', wRemark nvarchar(500) '@wRemark',
@@ -314,10 +317,15 @@ BEGIN TRY
 		deallocate vRecCursor
 	*/
      IF @wImportRid IS NULL BEGIN
-	SET @wCreateDate = @wUpdDt;
+		SET @wCreateDate = @wUpdDt;
      END	
 	
-	    SET @wHasNameCard = CASE WHEN @wHasNameCard = 'True' THEN 1 ELSE 0 END
+	-- temp
+	IF (@RowID = 0 AND @wAccountType = '1') 
+	BEGIN
+		SET @wAccountType = 'N01'
+	END
+	SET @wHasNameCard = CASE WHEN @wHasNameCard = 'True' THEN 1 ELSE 0 END
     SET @wUpdDt = GETDATE()
 
     -- Get Upper Information (Checking LineGrp, Share Group)
@@ -354,13 +362,14 @@ BEGIN TRY
 		  SET @wShareGrp = (CASE WHEN ISNULL(@wAgentCode_Old, '') = '' THEN @wAgentCode ELSE ISNULL(@wAgentCode_Old, '') END);
 	   END
     SET @wShareGrp = ISNULL(@wShareGrp, '');
-
+		
 	----------------------------------------------------------------------------------------------
 	--- Check the upper agent is belong Comp Relate or not 
 	IF (SELECT COUNT(*) FROM mAgentLevel WHERE wExpireYearMth='' AND wAgentCodeIn = @wUpLvlAgentCodeIn
 				AND wLvlAgentCodeIn In (SELECT wAgentCodeIn FROM mAgentCompRelate WHERE wIsWithOutDnLine='Y')) > 0 BEGIN
 		SET @pRtnCode = 1
 		SET @pErrMessage = N'不能在 公司相關戶口 (Comp Relate) 下, 新增戶口'
+		
 		RAISERROR (@pErrMessage, 11, 1)
 	END
 
@@ -377,6 +386,7 @@ BEGIN TRY
 
 				SET @pRtnCode = 1
 				SET @pErrMessage ='This Role Not Allow to Add/Update this Agent Line'
+				
 				RAISERROR (@pErrMessage, 11, 1)
 			END
 		END
@@ -459,6 +469,7 @@ BEGIN TRY
 			 BEGIN
 				SET @pRtnCode = 1
 				SET @pErrMessage = 'Agent Code Already Exists'
+				
 				RAISERROR (@pErrMessage, 11, 1)
 			 END
 		  -- Check wAgentCode_Old
@@ -474,6 +485,7 @@ BEGIN TRY
 				    BEGIN
 					   SET @pRtnCode = 1
 					   SET @pErrMessage = 'AgentCode_Old Already Exists'
+					   
 					   RAISERROR (@pErrMessage, 11, 1)
 				    END
 			 END
@@ -505,6 +517,7 @@ BEGIN TRY
 	   BEGIN
 		  SET @pRtnCode = 2
 		  SET @pErrMessage = 'Current Period Not Found'
+		  
 		  RAISERROR (@pErrMessage, 11, 1)
 	   END
 
@@ -678,7 +691,7 @@ BEGIN TRY
 		IF @wGroupNo NOT LIKE 'V[0-9][0-9][0-9]'
 			BEGIN
 				SET @pRtnCode = 1
-				SET @pErrMessage = N'資料未能符合要求 - 戶口號碼 (V線組)'
+				SET @pErrMessage = N'資料未能符合要求 - 戶口號碼 (V線組)'				
 				RAISERROR (@pErrMessage, 11, 1)
 			END
 
@@ -687,7 +700,7 @@ BEGIN TRY
 			IF @wAgentNo LIKE '%[0-9]%'
 			BEGIN
 				SET @pRtnCode = 1
-				SET @pErrMessage = N'資料未能符合要求 - 戶口號碼 (V線組)'
+				SET @pErrMessage = N'資料未能符合要求 - 戶口號碼 (V線組)'				
 				RAISERROR (@pErrMessage, 11, 1)
 			END            
 		END
@@ -696,7 +709,7 @@ BEGIN TRY
 			IF @wAgentNo not LIKE '[A-Z]%[0-9]%'
 			BEGIN
 				SET @pRtnCode = 1
-				SET @pErrMessage = N'資料未能符合要求 - 戶口號碼 (V線組)'
+				SET @pErrMessage = N'資料未能符合要求 - 戶口號碼 (V線組)'				
 				RAISERROR (@pErrMessage, 11, 1)
 			END  
 		END
@@ -704,7 +717,7 @@ BEGIN TRY
 		IF ISNULL(@wAgentCode_Old, '') = ''
 		BEGIN
 			SET @pRtnCode = 1
-			SET @pErrMessage = N'資料未能符合要求 - 原戶口號碼不正確'
+			SET @pErrMessage = N'資料未能符合要求 - 原戶口號碼不正確'			
 			RAISERROR (@pErrMessage, 11, 1)
         END 
 	END
@@ -720,7 +733,7 @@ BEGIN TRY
 	where 
 		ma.wUpLvlAgentCodeIn = CASE WHEN @wType = 'AGENT' THEN @wAgentCodeIn ELSE @wUpLvlAgentCodeIn END
 		AND ma.wAgentCodeIn != @wAgentCodeIn
-		AND (@wNickName = ma.wCName OR @wNickName = ma.wNickName)
+		AND (@wNickName = ma.wCName)
 		AND ma.wNickName != ''
 			
 	-- Agent
@@ -729,7 +742,7 @@ BEGIN TRY
 	where 
 		ma.wAgentCodeIn = CASE WHEN @wType = 'AGENT' THEN @wAgentCodeIn ELSE @wUpLvlAgentCodeIn END
 		AND ma.wAgentCodeIn != @wAgentCodeIn
-		AND (@wNickName = ma.wCName OR @wNickName = ma.wNickName)
+		AND (@wNickName = ma.wCName)
 		AND ma.wNickName != ''
 
 	-- 對自己
@@ -739,7 +752,7 @@ BEGIN TRY
 	IF (ISNULL(@sAuthCheckCount, 0) + ISNULL(@sAgentCheckCount, 0) + ISNULL(@sXmlCheckCount, 0)) > 0
 	BEGIN
 		SET @pRtnCode = 1;
-		SET @pErrMessage = N'暱稱不能與[戶主]或[授權人] 其中一個名稱相同'
+		SET @pErrMessage = N'暱稱不能與[戶主]或[授權人]或[幕後老闆]或[幕佬 - MD提供] 其中一個名稱相同'
 		RAISERROR (@pErrMessage, 11, 1);
 	END
       
@@ -789,7 +802,7 @@ BEGIN TRY
 		@wPercentPlayer, @wIsDirectCreditAcc, @wNoIVR,  @wImportRid, @wFormNumber, @wExpTerminate, @wExpAutoTransfer, @wEliteMember, @wViewGrp, @wTelebetCurrCode, @wIsSysTelbPw, @wTelbCashType, @wLineGrp_CompCName)
 
 	
-	DECLARE @dExtDataXml XML;
+	DECLARE @dExtDataXml XML, @sSnapshotXML	XML;
 
 	SET @dExtDataXml = ( 
 		SELECT @wAgentCodeIn AS wAgentCodeIn,
@@ -799,13 +812,84 @@ BEGIN TRY
 			   @wUpdDt AS wUpdDt
 			   FOR XML RAW('Record'), ROOT('DataSet'));
 
-	EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @pRowCompNo, '', @pRtnCode, @pErrMessage
+	EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @pRowCompNo, 'N', '', @pRtnCode, @pErrMessage
 
 	IF (@pRtnCode != 0)
-	begin
+	BEGIN	 
 		RAISERROR (@pErrMessage, 11, 1)
 	END
-    
+
+	-- 新開戶加入新會籍Snapshot, 當佢轉 尊盈 / 尊悅 再update同月份既Snapshot
+	SELECT @sSnapshotXML = (
+			SELECT 
+				@wAgentCodeIn AS AgentCodeIn,
+                @vCurrYearMth AS YearMth,
+                'N01' AS AccountType,
+                @wUpdDt AS UpdDT,
+                'I' AS RecordState
+			FOR XML RAW('Record'),
+				ROOT('DataSet')
+			);
+
+	EXEC SUNERP.spa.SetAgentAccTypeSnapshot @pXML = @sSnapshotXML,                 -- xml
+										 @pMainCompNo = @wCompNo,             -- int
+										 @pTestMode = 0,               -- int
+										 @pNonceToken = NULL,            -- varchar(64)
+										 @pErrCode = @pRtnCode OUTPUT, -- int
+										 @pErrMsg = @pErrMessage OUTPUT    -- nvarchar(200)
+
+	IF (@pRtnCode != 0)
+	BEGIN	 
+		RAISERROR (@pErrMessage, 11, 1)
+	END
+
+	--OP#20114
+	DECLARE @sNow DATETIME2 = dbo.fnUTC8Now()
+	IF (@wType = 'AUTH')
+	BEGIN 
+		IF (@wAuComm = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @wAgentCodeIn , 'AU_COMM' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuIOU = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @wAgentCodeIn , 'AU_IOU' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuRoom = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @wAgentCodeIn , 'AU_ROOM' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuStore = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @wAgentCodeIn , 'AU_STORE' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuShopping = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @wAgentCodeIn , 'AU_SHOPPING' , 'Y' , @wUpdBy , @sNow)
+		END
+		
+		IF (@wAuExp = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @wAgentCodeIn , 'AU_PLACE_EXPENSE_CATE_F' , 'Y' , @wUpdBy , @sNow),
+			        ( @wAgentCodeIn , 'AU_SIGNTHE_BILL' , 'Y' , @wUpdBy , @sNow),
+			        ( @wAgentCodeIn , 'AU_CHARGED_CAR' , 'Y' , @wUpdBy , @sNow),
+			        ( @wAgentCodeIn , 'AU_FREE_CAR' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuTicket = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @wAgentCodeIn , 'AU_TICKET' , 'Y' , @wUpdBy , @sNow),
+			        ( @wAgentCodeIn , 'AU_BOAT' , 'Y' , @wUpdBy , @sNow),
+			        ( @wAgentCodeIn , 'AU_FLIGHT' , 'Y' , @wUpdBy , @sNow),
+			        ( @wAgentCodeIn , 'AU_SHOW_TICKET' , 'Y' , @wUpdBy , @sNow)
+		END
+	END 
 
 	-- New Logic: 如果申請人身份係戶主的時候, 會自動新增戶主授權人
 	if (@wAppliedBy = 'HOLDER') 
@@ -1001,10 +1085,53 @@ BEGIN TRY
 				   @wUpdDt AS wUpdDt
 				   FOR XML RAW('Record'), ROOT('DataSet'));
 
-		EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'I', @pRowCompNo, '', @pRtnCode, @pErrMessage
+		EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'I', @pRowCompNo, 'N', '', @pRtnCode, @pErrMessage
+		--OP#20114
+		IF (@wAuComm = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @Auth_AgentCodeIn , 'AU_COMM' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuIOU = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @Auth_AgentCodeIn , 'AU_IOU' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuRoom = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @Auth_AgentCodeIn , 'AU_ROOM' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuStore = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @Auth_AgentCodeIn , 'AU_STORE' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuShopping = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @Auth_AgentCodeIn , 'AU_SHOPPING' , 'Y' , @wUpdBy , @sNow)
+		END
+		
+		IF (@wAuExp = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @Auth_AgentCodeIn , 'AU_PLACE_EXPENSE_CATE_F' , 'Y' , @wUpdBy , @sNow),
+					( @Auth_AgentCodeIn , 'AU_SIGNTHE_BILL' , 'Y' , @wUpdBy , @sNow),
+					( @Auth_AgentCodeIn , 'AU_CHARGED_CAR' , 'Y' , @wUpdBy , @sNow),
+					( @Auth_AgentCodeIn , 'AU_FREE_CAR' , 'Y' , @wUpdBy , @sNow)
+		END
+		IF (@wAuTicket = 'Y')
+		BEGIN
+			INSERT INTO dbo.mAgentAuthAccess ( wAgentCodeIn, wAuTypeCode, wValue, wUpdBy, wUpdDt)
+			VALUES  ( @Auth_AgentCodeIn , 'AU_TICKET' , 'Y' , @wUpdBy , @sNow),
+					( @Auth_AgentCodeIn , 'AU_BOAT' , 'Y' , @wUpdBy , @sNow),
+					( @Auth_AgentCodeIn , 'AU_FLIGHT' , 'Y' , @wUpdBy , @sNow),
+					( @Auth_AgentCodeIn , 'AU_SHOW_TICKET' , 'Y' , @wUpdBy , @sNow)
+		END
 
 		IF (@pRtnCode != 0)
-		begin
+		BEGIN
 			RAISERROR (@pErrMessage, 11, 1)
 		end
 
@@ -1379,6 +1506,12 @@ BEGIN TRY
 		VALUES('WTELOTHER', @wAgentCodeIn, @wTelOther)
 	END
 
+	IF ((@wBindingSunAppTel IS NOT NULL OR @wBindingSunAppTel <> '') AND @wBindingSunAppTel LIKE '%[^a-zA-z]%')
+	BEGIN
+		INSERT INTO #TmpmAgent (wType, wAgentCodeIn, wTel)
+		VALUES('WBINDINGSUNAPP', @wAgentCodeIn, @wBindingSunAppTel)
+	END
+
 	INSERT INTO #sTmpTel (RefRowNum, item)
 	SELECT a.RowNum, REPLACE(REPLACE(a.wTel,'-',''), ' ', '') FROM #TmpmAgent a WHERE a.wTel NOT LIKE '%,%'
 
@@ -1437,6 +1570,8 @@ BEGIN TRY
 	SELECT 'WTELSMSIOU' AS wType , 'SMS_GRP_IOU' AS wSMSGrp
 	UNION
 	SELECT 'WTELSMSEXP' AS wType , 'SMS_GRP_EXPENSE' AS wSMSGrp
+	UNION
+	SELECT 'WTELSMSEXP' AS wType , 'SMS_GRP_BOOKING' AS wSMSGrp
 	-- For IVR (OP#5357)
 	UNION
 	SELECT 'WTEL' AS wType , 'TEL_GRP_TEL' AS wSMSGrp
@@ -1475,15 +1610,18 @@ BEGIN TRY
 		,wSMSGrp
 		,wManageLvlAgentCodeIn
 		,wCountryCode
+		,wSunBinding
 	)
 	SELECT 
-		@SMSTelRowID + ROW_NUMBER() OVER (ORDER BY RowID) - 1,wAgentCodeIn,NULL AS wCustomerRid, @wType AS wType, NULL AS wUserLineGrp,wDailCode,tel.wTel,Map.wSMSGrp,NULL,tel.wCountryCode
+		@SMSTelRowID + ROW_NUMBER() OVER (ORDER BY RowID) - 1,a.wAgentCodeIn,NULL AS wCustomerRid, @wType AS wType, NULL AS wUserLineGrp,wDailCode,tel.wTel,Map.wSMSGrp,NULL,tel.wCountryCode,
+		CASE WHEN ISNULL(sb.wTel,'') <> '' AND Map.wSMSGrp = 'TEL_GRP_TEL' THEN 'Y' ELSE 'N' END
 	FROM 
 		#TmpmAgent a 
 	INNER JOIN
 		#sTmpTel tel ON a.RowNum = tel.RefRowNum 
 	INNER JOIN
 		@sMapping Map ON a.wType = Map.wType
+	LEFT JOIN #TmpmAgent sb ON sb.wTel = a.wTel AND sb.wType = 'WBINDINGSUNAPP'
 	WHERE  wDailCode != 0
 	AND LEN(tel.wTel) < 14
 	ORDER BY
@@ -1981,6 +2119,8 @@ BEGIN TRY
 
 	 EXEC [spa].[ProcessTranLog] 'mAgent', @RowID, 'I', @sAgentLogNewXml, NULL, @pRtnCode OUTPUT, @pErrMessage OUTPUT;
 
+	 -- VIP(OP#20718 生日系統需要拎mary 最新數據，Mary update 資料時要call 下 CRM SP)
+    EXEC [CRM].[spa].[SetVIPPersonForAgent] @wAgentCodeIn 
 
     SET @pRtnCode = 0
     SET @pErrMessage = 'OK'
@@ -2190,7 +2330,8 @@ begin catch
 	END
 
     set @pRtnCode = -1
-	exec spa.WriteErrorLog @pRowCompNo, @wCompNo, @vProc, @vLogInfo, @pRtnCode output, @pErrMessage output
+	exec spa.WriteErrorLog @pRowCompNo, @wCompNo, @vProc, @vLogInfo, @pRtnCode output, @pErrMessage OUTPUT
+	exec spa.WriteErrorLog 10, 10, 'Rolipad', @vLogInfo,0,''
 	EXEC sp_xml_removedocument @vDocHandle
 
     RETURN -1

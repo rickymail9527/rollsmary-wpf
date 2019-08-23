@@ -27,7 +27,7 @@ AS
 	--   wAgentCode_Display nvarchar(30), 
 	--   wAgentType varchar(15), 
 	--   wAgentCode_Old nvarchar(20), 
-	--   wCName nvarchar(30), 
+	--   wCName nvarchar(50), 
 	--   wIsStar varchar(1), 
 	--   wIsShareHolder varchar(1), 
 	--   wTotalRollingHKD decimal, 
@@ -201,7 +201,7 @@ AS
                   AS ( SELECT	 DISTINCT
                                 mab.wAgentCodeIn
                        FROM     dbo.mAgentBal mab
-                       WHERE    mab.wCapitalAmt > 0
+                       WHERE    (mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0)
                      ),
                 cteRtnData
                   AS ( SELECT   ad.wAgentCodeIn ,

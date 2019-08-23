@@ -2,14 +2,15 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
---exec [spq].[GetAgentSummary_AgentAuth] '1000010180',''
-CREATE PROCEDURE [spq].[GetAgentSummary_AgentAuth] (
-	@pAgentCodeIn VARCHAR(14),
-	@pType VARCHAR(10) = ''
-	)
-AS
-BEGIN
-	SET NOCOUNT ON
+--exec [spq].[GetAgentSummary_AgentAuth] '1000010180','' 
+--exec [spq].[GetAgentSummary_AgentAuth] '2500029584','' 
+CREATE PROCEDURE [spq].[GetAgentSummary_AgentAuth] ( 
+	@pAgentCodeIn VARCHAR(14), 
+	@pType VARCHAR(10) = '' 
+	) 
+AS 
+BEGIN 
+	SET NOCOUNT ON 
 	SET @pType = ISNULL(@pType, '');
 
 	IF (@pType NOT IN ('CHIP', 'IOU'))
@@ -20,7 +21,7 @@ BEGIN
 		INNER JOIN [dbo].[mAgentPreference] ap
 		ON ma.RowID = ap.wRefRid AND ap.wStatus = 'A'
 		WHERE ma.wUpLvlAgentCodeIn = @pAgentCodeIn AND ap.wRefTable = 'mAgent'
-	)
+	), cteMa AS (
 	SELECT a.RowID,
 		a.wCompNo,
 		a.wCageCodeIn,
@@ -201,8 +202,40 @@ BEGIN
 				AND wAuIOU = 'Y'
 				)
 			OR @pType = ''
-			);
-END
-
-
+			)
+	), cteAuth AS (
+		SELECT mac2.wAgentCodeIn,wRoomAuTypeCode = 
+		   (
+			SELECT mac.wAuTypeCode +','  
+			FROM  [dbo].[mAgentAuthAccess] mac
+			LEFT JOIN dbo.mLookUp AS mlu ON mac.wAuTypeCode = mlu.wCode AND mlu.wType = 'AG_AUTH_ACCESS' --排序顯示用   
+			WHERE mac.wAgentCodeIn = mac2.wAgentCodeIn AND mac.wValue = 'Y' 
+			      AND mac.wAuTypeCode IN ('AU_COMM','AU_STORE','AU_IOU')
+			ORDER BY mlu.wSeqNo
+			FOR XML PATH('')
+		   ),wExpAuTypeCode =  
+		     (
+			   SELECT mac.wAuTypeCode +','  
+			   FROM  [dbo].[mAgentAuthAccess] mac
+			   LEFT JOIN dbo.mLookUp AS mlu ON mac.wAuTypeCode = mlu.wCode AND mlu.wType = 'AG_AUTH_ACCESS' --排序顯示用
+			   WHERE mac.wAgentCodeIn = mac2.wAgentCodeIn AND mac.wValue = 'Y' 
+					  AND mac.wAuTypeCode NOT IN ('AU_COMM','AU_STORE','AU_IOU')
+			   ORDER BY mlu.wSeqNo
+			   FOR XML PATH('')
+			 )
+		FROM  [dbo].[mAgentAuthAccess] mac2   
+		LEFT JOIN  [dbo].[mAgent] ma2  ON ma2.wAgentCodeIn = mac2.wAgentCodeIn
+		WHERE ma2.wType = 'AUTH' AND ma2.wStatus = 'A' AND mac2.wValue = 'Y' 
+		 AND ma2.wUpLvlAgentCodeIn = @pAgentCodeIn 
+		 AND ((@pType = 'CHIP' AND (ma2.wAuStore = 'Y' OR ma2.wAuStoreBook = 'Y')) 
+			   OR (@pType = 'IOU' AND ma2.wAuIOU = 'Y') OR @pType = '')
+		GROUP BY mac2.wAgentCodeIn
+	)
+	SELECT cteMa.*,mae.wAuRemark,mae.wAuRemarkValue
+	,IIF(cteAuth.wRoomAuTypeCode IS NULL,'',SUBSTRING(cteAuth.wRoomAuTypeCode,1,LEN(cteAuth.wRoomAuTypeCode)-1)) AS wRoomAuTypeCode
+	,IIF(cteAuth.wExpAuTypeCode IS NULL,'',SUBSTRING(cteAuth.wExpAuTypeCode,1,LEN(cteAuth.wExpAuTypeCode)-1)) AS wExpAuTypeCode
+	FROM cteMa	
+	LEFT JOIN  cteAuth on cteMa.wAgentCodeIn = cteAuth.wAgentCodeIn
+	LEFT JOIN  [dbo].[mAgentExt] mae on cteMa.wAgentCodeIn = mae.wAgentCodeIn;
+END 
 GO
