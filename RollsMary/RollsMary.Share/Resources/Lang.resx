@@ -32255,4 +32255,7 @@
   <data name="txtMDAgentUpdtBy" xml:space="preserve">
     <value>操作人員</value>
   </data>
+  <data name="txtMDAgentRegisteredFundV2" xml:space="preserve">
+    <value>註冊資金</value>
+  </data>
 </root>

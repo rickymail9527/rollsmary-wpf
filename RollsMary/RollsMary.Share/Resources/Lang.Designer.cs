@@ -39453,6 +39453,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 註冊資金.
+        /// </summary>
+        public static string txtMDAgentRegisteredFundV2 {
+            get {
+                return ResourceManager.GetString("txtMDAgentRegisteredFundV2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 股本(萬HKD).
         /// </summary>
         public static string txtMDAgentSO {
