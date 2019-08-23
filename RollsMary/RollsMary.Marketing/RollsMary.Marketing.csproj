@@ -799,10 +799,6 @@
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
     </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Master\RollsMary.Master.csproj">
-      <Project>{2B764EB5-EE84-46B5-858C-642D707D7A99}</Project>
-      <Name>RollsMary.Master</Name>
-    </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
