@@ -433,23 +433,50 @@ BEGIN
 	-----------------------------------------------------------------------------------
 	-- Find Agent Rolling (A數)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheSettleItemSet VARCHAR(1),
+			@sUseArcheSettleTran_TryRun VARCHAR(1),
+			@sUseArcheSettleTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
+
+	SET @sTable = 'eSettleItemSet';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleItemSet OUTPUT; 	
+
+	SET @sTable = 'eSettleTran_TryRun';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT; 	
+
+	SET @sTable = 'eSettleTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT; 	
 
 	;With cteAllRollTran AS
 	(
-		Select RowID,wAgentCodeIn, wTranNo, wCompNo, wPlayType, wChipCode, wCurrCode, wCustType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID,wAgentCodeIn, wTranNo, wCompNo, wPlayType, wChipCode, wCurrCode, wCustType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID,wAgentCodeIn, wTranNo, wCompNo, wPlayType, wChipCode, wCurrCode, wCustType, wShowType  from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wFxRateChip, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wFxRateChip, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wFxRateChip, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	), cteAllRollTranDtlRatio AS (
 		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
 		 UNION ALL
-		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 	)
 	INSERT INTO #sAgentRoll
 	SELECT t.wCompNo,
@@ -608,7 +635,7 @@ BEGIN
 	   SELECT wCompNo, wPlayType, wChipCode, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth,
 		wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
 		wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02 
-	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	)
 	INSERT INTO #sDefCommRate
 	SELECT wCompNo,
@@ -703,7 +730,7 @@ BEGIN
 	   SELECT wCompNo, wPlayType, wChipCode, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth, wAgentCodeIn, wStatus,
 		wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
 		wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02 
-	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	)
 	INSERT INTO #sAgentCommRate
 	SELECT r.wCompNo,
@@ -914,7 +941,7 @@ BEGIN
 			wChipCode,
 			wShowType,
 			wCustType  
-			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 		)
 		INSERT INTO #sSettleTranDtl
 		SELECT RowID,
@@ -1172,7 +1199,7 @@ BEGIN
 			wChipCode,
 			wShowType,
 			wCustType 
-			FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArcheSettleTran = 'Y'
 		)
 		INSERT INTO #sSettleTranDtl
 		SELECT RowID,

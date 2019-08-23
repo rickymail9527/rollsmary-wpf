@@ -42,23 +42,44 @@ BEGIN
 	SELECT * FROM @rtn return
 	--*/
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheTelebetTranInfo_EasyBet VARCHAR(1),
+			@sUseArcheTelebetTran VARCHAR(1),
+			@sUseArcheRollTran VARCHAR(1);
 
+	SET @sTable = 'eTelebetTranInfo_EasyBet';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelebetTranInfo_EasyBet OUTPUT;
+
+	SET @sTable = 'eTelebetTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelebetTran OUTPUT;
+
+	SET @sTable = 'eRollTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+													
 	DECLARE @sChipCodeExchangeList TABLE (
-			wLocationGrp VARCHAR(30),
-			wChipCode varchar(10),
-			wFinalChipCode VARCHAR(10)
-		)
-	INSERT INTO @sChipCodeExchangeList ( wLocationGrp , wChipCode , wFinalChipCode )
-	VALUES  ( 'philip02', 'HKDCNYA', 'HKDCNYA' ),
-			( 'philip02', 'HKDCNYB', 'HKDCNYB' ),
-			( 'philip02', 'CNYA', 'HKDCNYA' ),
-			( 'philip02', 'CNYB', 'HKDCNYB' ),
-			( 'philip01', 'HKDCNYA', 'CNYA' ),
-			( 'philip01', 'HKDCNYB', 'CNYB' ),
-			( 'philip01', 'CNYA', 'CNYA' ),
-			( 'philip01', 'CNYB', 'CNYB' )
+		wCompNo int,
+		wChipCode varchar(10),
+		wFinalChipCode VARCHAR(10)
+	)
+	INSERT INTO @sChipCodeExchangeList ( wCompNo , wChipCode , wFinalChipCode )
+	VALUES  ( 34, 'HKDCNYA', 'HKDCNYA' ),
+			( 34, 'HKDCNYB', 'HKDCNYB' ),
+			( 34, 'CNYA', 'HKDCNYA' ),
+			( 34, 'CNYB', 'HKDCNYB' ),
+			( 30, 'HKDCNYA', 'CNYA' ),
+			( 30, 'HKDCNYB', 'CNYB' ),
+			( 30, 'CNYA', 'CNYA' ),
+			( 30, 'CNYB', 'CNYB' )
 
 	CREATE TABLE #tmpCommRate (
 		wCompNo INT,
@@ -112,7 +133,7 @@ BEGIN
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wYearMth, wRolling, wCapital, wCapital_C, wCapital_CI, wCapital_I, wCapital_MI, 
 		wCapital_S, wSessionID, wType 
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArcheTelebetTranInfo_EasyBet = 'Y'
 	),  cteAllTelebetTranDtl AS (
 		SELECT RowID, wTelebetTranRid, wBPlayRefNo, wType FROM dbo.eTelebetTranDtl AS ettd WITH (nolock)
 		UNION ALL
@@ -120,7 +141,7 @@ BEGIN
 	), cteAllTelebetTran AS (
 		SELECT RowID, wSessionID, wAgentCodeIn, wChipCode, wCurrCode, wDate FROM dbo.eTelebetTran AS ett WITH (nolock)
 		UNION ALL
-		SELECT RowID, wSessionID, wAgentCodeIn, wChipCode, wCurrCode, wDate FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wSessionID, wAgentCodeIn, wChipCode, wCurrCode, wDate FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArcheTelebetTran = 'Y'
 	), cteTelebetTranLst AS (
 		SELECT 
 			ettieb.wCompNo, 
@@ -215,9 +236,9 @@ BEGIN
 	FROM cteTelebetTranLst c
 	left JOIN cteFundInLst f
 		ON f.wTelebetTranRid = c.wTelebetTranRid
-	LEFT JOIN @sChipCodeExchangeList sccel
-		ON sccel.wLocationGrp = c.wLocationGrp
-		AND sccel.wChipCode = c.wChipCode
+		LEFT JOIN @sChipCodeExchangeList sccel
+			ON sccel.wChipCode = c.wChipCode
+				AND sccel.wCompNo = c.wCompNo
 	LEFT JOIN cteBPlayLst cbl
 		ON cbl.wRefNo = f.wBPlayRefNo
 	-- 舊Flow 自己收 End
@@ -380,7 +401,7 @@ BEGIN
 	;WITH cteAllTelebetTran AS (
 		SELECT RowID, wSessionID, wAgentCodeIn, wChipCode, wCurrCode, wDate, ett.wRatio FROM dbo.eTelebetTran AS ett WITH (nolock)
 		UNION ALL
-		SELECT RowID, wSessionID, wAgentCodeIn, wChipCode, wCurrCode, wDate, vtt.wRatio FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wSessionID, wAgentCodeIn, wChipCode, wCurrCode, wDate, vtt.wRatio FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArcheTelebetTran = 'Y'
 	), 
 	cteTeb AS (
 		SELECT e.wCompNo, e.wCageCodeIn, e.wSessionID, e.wYearMth, e.wAgentCodeIn, e.wSettleCurrCode, e.wCommRate, e.wSettleCommission, e.wSettleInstantTranNo, ct.RowID AS wTelebetTranRid, ct.wRatio
@@ -415,7 +436,7 @@ BEGIN
 		SELECT ert.wCompNo, ert.wTranNo, ert.wDate, ert.wChipCode, ert.wCurrCode, ert.wTelbSessionID, cb.wRatio
 		FROM arch.vwRollTran ert
 		INNER JOIN cteTeb cb
-			ON @sUseArch = 'Y'
+			ON @sUseArcheRollTran = 'Y'
 			AND cb.wSessionID = ert.wTelbSessionID
 			AND ert.wCompNo = cb.wCompNo
 	),

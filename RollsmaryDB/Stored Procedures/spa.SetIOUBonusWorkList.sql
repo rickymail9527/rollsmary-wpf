@@ -618,6 +618,44 @@ BEGIN TRY
 			rtdr.wRollRatio != 0
 		PRINT 'End Update eRollTranDtlRatio'
 	END
+
+	----------------------------------------------------------------------------------------------------------------------
+
+	--2018-08-29 OP#21412,月結特批Marker佣金顯示，更新 RollTranDtlIOURatio記錄
+	DECLARE @sRollTranDtlIOURatioXML XML
+
+	DECLARE @sTempRollTranNo TABLE(
+		wTranNo VARCHAR(14)
+	)
+
+	--需要有IOU單的轉碼才需要計算
+	INSERT INTO @sTempRollTranNo (wTranNo)
+	SELECT ertdi.wTranNo
+	FROM dbo.eRollTranDtlIOU ertdi WITH(NOLOCK)
+	WHERE ertdi.wTranNo = @pRollTranNo
+	GROUP BY ertdi.wTranNo
+
+	IF EXISTS(SELECT 1 FROM @sTempRollTranNo)
+	BEGIN
+		--插入新的記錄
+		SELECT @sRollTranDtlIOURatioXML = (SELECT wTranNo
+											FROM @sTempRollTranNo
+											FOR XML RAW('Record'), ROOT('DataSet'));
+
+		EXEC spa.SetProcessRollTranDtlIOURatio @pTranNoXML = @sRollTranDtlIOURatioXML, -- xml
+			@pRollTranDtlRIDXML = NULL,
+			@pMainCompNo = @pCompNo, -- int
+			@pErrCode = @pRtnCode OUTPUT, -- int
+			@pErrMsg = @pErrMessage OUTPUT -- nvarchar(200)
+
+		IF @pRtnCode <> 0
+		BEGIN
+			RAISERROR (@pErrMessage, 11, 1)
+		END
+	END
+
+	----------------------------------------------------------------------------------------------------------------------
+
 	------
 	PRINT @pFRollDateTime
 	PRINT @pRtdCompNo
@@ -663,5 +701,7 @@ FINALLY:
        	ROLLBACK TRAN
 	END
 	  SELECT @sIOUBonusRowID AS RowID
+
 END
+
 GO

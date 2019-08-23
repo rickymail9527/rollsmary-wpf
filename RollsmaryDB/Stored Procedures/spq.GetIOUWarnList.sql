@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 /* 借貸到期/過期表 */
-CREATE PROCEDURE [spq].[GetIOUWarnList]
+CREATE  PROCEDURE [spq].[GetIOUWarnList]
 (
 	/*
 
@@ -32,6 +32,8 @@ CREATE PROCEDURE [spq].[GetIOUWarnList]
 		（1）報表和生成提示訊息用同一個sp，生成提示訊息要分多貨幣顯示，報表只顯示港幣的
 		（2）只有利息 部分是參考sp:GetIOUWarnListRollex，然後分多貨幣
 		（3）報表部分中直接授信（包括下線）跟股東（包括下線）一樣，都是顯示wRecType = 'D'部分
+
+		2019-08-15 11:00 OP#32722，UE罰息報表（現況及歸還）， UE 環球客戶SMS
 
 
 		***************************   ***************************  */		
@@ -94,7 +96,7 @@ BEGIN
 		-- Share Info
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20) default '',
-		wAgentName nvarchar(30) default '',
+		wAgentName nvarchar(50) default '',
 		wAgentTelSMS nvarchar(200) default '',
 		wTotIOUAmt NUMERIC(18,4),
 		wTotOutstandAmt NUMERIC(18,4),
@@ -112,7 +114,7 @@ BEGIN
 		-- DownLine Info
 		wDnAgentCodeIn varchar(14),
 		wDnAgentCode nvarchar(20) default '',
-		wDnAgentName nvarchar(30) default '',
+		wDnAgentName nvarchar(50) default '',
 		wDnAgentCodeInOrg varchar(14),				
 		wDnIOUAmt NUMERIC(18,4),
 		wDnOutstandAmt NUMERIC(18,4),	
@@ -235,7 +237,7 @@ BEGIN
 		-- Share Info
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20) default '',
-		wAgentName nvarchar(30) default '',
+		wAgentName nvarchar(50) default '',
 		wAgentTelSMS nvarchar(200) default '',
 		wTotIOUAmt NUMERIC(18,4) default 0,
 		wTotOutstandAmt NUMERIC(18,4) default 0,
@@ -253,7 +255,7 @@ BEGIN
 		-- DownLine Info
 		wDnAgentCodeIn varchar(14),
 		wDnAgentCode nvarchar(20) default '',
-		wDnAgentName nvarchar(30) default '',
+		wDnAgentName nvarchar(50) default '',
 		wDnAgentCodeInOrg varchar(18),				
 		wDnIOUAmt NUMERIC(18,4) default 0,
 		wDnOutstandAmt NUMERIC(18,4) default 0,	
@@ -289,7 +291,8 @@ BEGIN
     Declare @sCurrentDate Datetime, @sCutOffDate Datetime, @sYearMth varchar(6), @sCutOffDateStr varchar(10)
     Declare @sYearMth_CutOff varchar(6), @sYear_CutOff varchar(4), @sMonth_CutOff varchar(2)
     Declare @sDefaultMainCompNo int, @sBase int, @sReportType varchar(20), @sDefaultMainCageCodeIn varchar(14)
-	Declare @sCurDateTime datetime, @sMType varchar(10)
+	Declare @sCurDateTime datetime, @sMType varchar(10), @sIsTelb VARCHAR(1)
+	SELECT @sIsTelb = wValue FROM dbo.mSysTable WHERE wItemCode = 'ON_TELB' --2019-08-15 11:00 OP#32722，UE罰息報表（現況及歸還）， UE 環球客戶SMS
 	SET @sCurDateTime = getdate();
 	Set @sCurrentDate = (CASE WHEN @pDate > CONVERT(date, GETDATE()) THEN CONVERT(date, GETDATE()) ELSE @pDate END)
 	print(@sCurrentDate)
@@ -396,21 +399,30 @@ BEGIN
 	/****************HKD start****************************************/
 	------------正常數據(HKD)-------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = @pDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
 	-- Get Return IOU List after the cutoffDate
    ;WITH cteAllIOUTran AS (
 		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wCurDateTime FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wCurDateTime FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wCurDateTime FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
    )
    Insert into #sAfterRtnList
 		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD) From cteAllIOUTran e
 			inner join #sTmpLevelList v on v.wAgentCodeIn=e.wAgentCodeIn
 		Where 
 			Convert(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) > @pDate
-			And e.wTranType IN ('SR','IR','CIR') 
+			And e.wTranType IN ('SR','IR','CIR','PR') 
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn
 --Select * from #sAfterRtnList order by wRefNo
@@ -579,7 +591,7 @@ BEGIN
 			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate, wStatus FROM dbo.eIOUTran AS eit
 			 UNION ALL
 			 SELECT wCreditDay, wCheckOutDateTime, wCurDateTime, wCompNo, wCageCodeIn, RowID, wRefNo, wAmountHKD, wTotSetAmtHKD, 
-			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate, wStatus FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate, wStatus FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
@@ -615,7 +627,7 @@ BEGIN
 			And (@pShowLineGrp='' or ag2.wLineGrp=@pShowLineGrp)
 			And (iou.wTranType In ('IO','CIO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-			AND iou.wTranType IN ('SO','IO','CIO')
+			AND iou.wTranType IN ('SO','IO','CIO','PO')
 			AND (@pTranType = 'C' or @pShowOverDue = 'I' or  (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pDate))	
 			AND Convert(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
@@ -660,7 +672,7 @@ BEGIN
 		  wTotSetAmtHKD, wTranType, wAgentCodeInRoll, wUpdBy, wLastSettleDate FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wCreditDay, wCheckOutDateTime, wCurDateTime, wCageCodeIn, wAgentCodeIn, wCompNo, RowID, wRefNo, wStatus, wAmountHKD,
-		  wTotSetAmtHKD, wTranType, wAgentCodeInRoll, wUpdBy, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  wTotSetAmtHKD, wTranType, wAgentCodeInRoll, wUpdBy, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
@@ -702,7 +714,7 @@ BEGIN
 			And (@pShowLineGrp='' or ag2.wLineGrp=@pShowLineGrp)
 			And (iou.wTranType In ('IO','CIO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-			AND iou.wTranType IN ('SO','IO','CIO')
+			AND iou.wTranType IN ('SO','IO','CIO','PO')
 			AND (@pTranType = 'C' or @pShowOverDue = 'I' or (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pDate))	
 			AND Convert(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
@@ -796,14 +808,14 @@ BEGIN
     ;WITH cteAllIOUTran AS (
 		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurrCode, wCheckOutDateTime, wCurDateTime FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurrCode, wCheckOutDateTime, wCurDateTime FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurrCode, wCheckOutDateTime, wCurDateTime FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
     )
     Insert into #sAfterRtnList_MC(wTranType,wRefNo,wAgentCodeIn,wAfterSettleAmt,wCurrCode)
 		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmount),e.wCurrCode From cteAllIOUTran e
 			inner join #sTmpLevelList v on v.wAgentCodeIn=e.wAgentCodeIn
 		Where 
 			Convert(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) > @pDate
-			And e.wTranType IN ('SR','IR','CIR') 
+			And e.wTranType IN ('SR','IR','CIR','PR') 
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn,e.wCurrCode
 --Select * from #sAfterRtnList_MC order by wRefNo
@@ -974,7 +986,7 @@ BEGIN
 		  wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wCheckOutDateTime, wCurDateTime, wCreditDay, wCompNo, wCageCodeIn, RowID, wRefNo, wAmount, wTotSetAmt, wCurrCode,
-		  wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
@@ -1012,7 +1024,7 @@ BEGIN
 			And (@pShowLineGrp='' or ag2.wLineGrp=@pShowLineGrp)
 			And (iou.wTranType In ('IO','CIO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-			AND iou.wTranType IN ('SO','IO','CIO')
+			AND iou.wTranType IN ('SO','IO','CIO','PO')
 			AND (@pTranType = 'C' or @pShowOverDue = 'I' or  (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pDate))	
 			AND Convert(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
@@ -1062,7 +1074,7 @@ BEGIN
 			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wAmountHKD FROM dbo.eIOUTran AS eit
 			 UNION ALL
 			 SELECT wCheckOutDateTime, wCurDateTime, wCreditDay, wCompNo, wCageCodeIn, RowID, wRefNo, wAmount, wTotSetAmt, wCurrCode,
-			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wAmountHKD FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wAmountHKD FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
@@ -1106,7 +1118,7 @@ BEGIN
 			And (@pShowLineGrp='' or ag2.wLineGrp=@pShowLineGrp)
 			And (iou.wTranType In ('IO','CIO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-			AND iou.wTranType IN ('SO','IO','CIO')
+			AND iou.wTranType IN ('SO','IO','CIO','PO')
 			AND (@pTranType = 'C' or @pShowOverDue = 'I' or (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pDate))	
 			AND Convert(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
@@ -1256,7 +1268,19 @@ BEGIN
 			SET @sPenaltyDecPls = 1;
 			SET @sAcctPhoneNo_LineA = '+85388911282';
 			SET @sAcctPhoneNo_LineOther = '+85388911282';
-		end
+		END
+        
+		--2019-08-15 11:00 OP#32722，UE罰息報表（現況及歸還）， UE 環球客戶SMS
+		--因為COMPANY_GROUP， COMPANY_GROUP_ID，COMPANY_GROUP_ENG 多個地方用，又和SMS不同，所以這裡先寫死
+		IF @sIsTelb = 'Y'
+		BEGIN
+			SET @sCompanyGrpName = N'環球'
+			SET @sCompanyGrpName_ENG = N'Universal'
+			SET @sDeptmentName = N'貸款部';
+			SET @sDeptmentName_Eng = 'Credit Hotline: ';
+			SET @sAcctPhoneNo_LineA = '+85388911282';
+			SET @sAcctPhoneNo_LineOther = '+85388911282';
+		END
 		---
 		SET @sPrvDate = DATEADD(day, -1, @pDate);
 		-----------------------------------------------------------------------------------------------------------
@@ -1465,15 +1489,23 @@ BEGIN
 								 N'辦公時間: 早上10:00至晚上7:30';
 			Set @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotOverDueAmt> 萬,';
 			SET @sTemplate_MultiCurrAmt_Other=N'<wCurrCodeName> <wTotPenalty> 萬,'
-			--Set @sTemplate_Dtl = N'<wCompName>-單號 <wRefNo>,<DTL_MULTI_CURR_AMT> ,'
-			Set @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
-			--Set @sTemplate_Dtl_MultiCurrAmt = N'<wCurrCodeName> <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬';
+
 			Set @sTemplate_Hdr_Eng = N'This is to inform you that <wAgentCode> have overdue marker(s) <MULTI_CURR_AMT>' + char(13) +  'and charge is <MULTI_CURR_AMT_OTHER> (by <wCutOffDate>):' + char(13) + 
 									N'<SMS_DETAIL>' + N'For enquires, please contact '+ @sCompanyGrpName_ENG + ' ' + @sDeptmentName_Eng + N': <wAcctDeptPhoneNo>' + char(13) +
 									N'Office hour: 10:00-19:30';
 			Set @sTemplate_MultiCurrAmt_Eng = N'(<wCurrCodeName>) <wTotOverDueAmt> million(s) ';
 			SET @sTemplate_MultiCurrAmt_Other_Eng =N'(<wCurrCodeName>) <wTotPenalty> misllion(s) '
-			Set @sTemplate_Dtl_Eng = N'<wCageCName> – marker number <wRefNo>,<wOutStandAmt> million(s),<wOverDueDay> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
+			IF @sIsTelb = 'Y'
+			BEGIN
+				SET @sTemplate_Dtl = N'<wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
+				Set @sTemplate_Dtl_Eng = N'<wRefNo>,<wOutStandAmt> million(s),<wOverDueDay> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
+			END
+			ELSE
+			BEGIN
+				SET @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
+				Set @sTemplate_Dtl_Eng = N'<wCageCName> – marker number <wRefNo>,<wOutStandAmt> million(s),<wOverDueDay> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
+			END
+			
 			-- Generate
 			DECLARE smscursor CURSOR FOR		
 				-- 只顯示本月有罰息之IOU
@@ -1637,27 +1669,66 @@ BEGIN
 		/*********************************************************************************************************/
 		/******* 過期簽賬 (股東) *********/
 		else if (@pShowOverDue = 'Y' And @pShowSubLevel IN ('Y','D')) begin	 --股東（包括下線）和 直接授信（包括下線） 用相同的template
-			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 您的下線' + char(13) + N'<SMS_DETAIL>' + 
-								 N'<wShareGrp> 線本日逾期費用明細如下:' + char(13) + 
-								 N'總簽賬: <MULTI_CURR_OSAMT>' + char(13) + N'長期壞賬: <MULTI_CURR_DEBTAMT>' + char(13) +
-								 N'逾期簽賬: <MULTI_CURR_DUEAMT>' + char(13) + N'凍結數: <MULTI_CURR_FREEZEAMT>' + char(13) +
-								 N'CREDIT: <MULTI_CURR_CREDITAMT>' + char(13) +								 
-								 N'全線本日逾期費用 <MULTI_CURR_DATEPENALTY>' + char(13) +
-								 N'本月應收費用共 <MULTI_CURR_MTHPENALTY>' + char(13) +
-								 N'月息存款: <MULTI_CURR_INTERESTAMT>' + char(13) +
-								 -- N'累積費用合共: <wTotPenalty> 萬, ' + char(13) +
-								 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上10:00至晚上7:30';
-			Set @sTemplate_Dtl = N'<wDnAgentCode> <wDnAgentCName> 連下線簽賬共 <DTL_MULTI_CURR_OSAMT> 逾期 <DTL_MULTI_CURR_DUEAMT>(最長 <wMaxDnOverdueDay> 天), ' +
-								 N'費用<DTL_MULTI_CURR_PENALTY> '
-			
-			Set @sTemplate_Hdr_Eng = N'This is to inform you that your Sub-Agent (by <wCutOffDate>):' + char(13) + N'<SMS_DETAIL>' + 
+			--2019-08-15 11:00 OP#32722，UE罰息報表（現況及歸還）， UE 環球客戶SMS
+			IF @sIsTelb = 'Y'
+			BEGIN
+				IF @pShowSubLevel = 'D'
+				BEGIN
+					Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 您的下線' + char(13) + N'<SMS_DETAIL>' + 
+									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 早上10:00至晚上7:30';
+
+					Set @sTemplate_Hdr_Eng = N'This is to inform you that your Sub-Agent (by <wCutOffDate>):' + char(13) + N'<SMS_DETAIL>' + 
+									 N'For enquires, please contact '+ @sCompanyGrpName_ENG + ' ' + @sDeptmentName_Eng + N': <wAcctDeptPhoneNo>' + char(13) +
+									 N'Office hour: 10:00-19:30';
+				END
+				ELSE
+				BEGIN
+					Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 您的下線' + char(13) + N'<SMS_DETAIL>' + 
+									 N'<wShareGrp> 線本日逾期費用明細如下:' + char(13) + 
+									 N'總簽賬: <MULTI_CURR_OSAMT>' + char(13) +
+									 N'逾期簽賬: <MULTI_CURR_DUEAMT>' + char(13) + 
+									 N'凍結數: <MULTI_CURR_FREEZEAMT>' + char(13) +							 
+									 N'本月應收費用共 <MULTI_CURR_MTHPENALTY>' + char(13) +
+									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 早上10:00至晚上7:30';
+
+					Set @sTemplate_Hdr_Eng = N'This is to inform you that your Sub-Agent (by <wCutOffDate>):' + char(13) + N'<SMS_DETAIL>' + 
+									 N'Outstanding balance: <MULTI_CURR_OSAMT>' + char(13) +
+									 N'Overdue marker(s): <MULTI_CURR_DUEAMT>' + char(13) + 
+									 N'Freeze amount: <MULTI_CURR_FREEZEAMT>' + char(13) + 
+									 N'Total charge for current month: <MULTI_CURR_MTHPENALTY>' + char(13) +
+									 N'For enquires, please contact '+ @sCompanyGrpName_ENG + ' ' + @sDeptmentName_Eng + N': <wAcctDeptPhoneNo>' + char(13) +
+									 N'Office hour: 10:00-19:30';
+				END
+			END
+			ELSE
+			BEGIN
+				Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 您的下線' + char(13) + N'<SMS_DETAIL>' + 
+									 N'<wShareGrp> 線本日逾期費用明細如下:' + char(13) + 
+									 N'總簽賬: <MULTI_CURR_OSAMT>' + char(13) + N'長期壞賬: <MULTI_CURR_DEBTAMT>' + char(13) +
+									 N'逾期簽賬: <MULTI_CURR_DUEAMT>' + char(13) + N'凍結數: <MULTI_CURR_FREEZEAMT>' + char(13) +
+									 N'CREDIT: <MULTI_CURR_CREDITAMT>' + char(13) +								 
+									 N'全線本日逾期費用 <MULTI_CURR_DATEPENALTY>' + char(13) +
+									 N'本月應收費用共 <MULTI_CURR_MTHPENALTY>' + char(13) +
+									 N'月息存款: <MULTI_CURR_INTERESTAMT>' + char(13) +
+									 -- N'累積費用合共: <wTotPenalty> 萬, ' + char(13) +
+									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 早上10:00至晚上7:30';
+
+				Set @sTemplate_Hdr_Eng = N'This is to inform you that your Sub-Agent (by <wCutOffDate>):' + char(13) + N'<SMS_DETAIL>' + 
 									 N'Outstanding balance: <MULTI_CURR_OSAMT>' + char(13) + N'Bad debt: <MULTI_CURR_DEBTAMT>' + char(13) + 
 									 N'Overdue marker(s): <MULTI_CURR_DUEAMT>' + char(13) + N'Freeze amount: <MULTI_CURR_FREEZEAMT>' + char(13) + 
 									 N'Credit: <MULTI_CURR_CREDITAMT>' + char(13) + N'Overdue charge(s): <MULTI_CURR_DATEPENALTY>' + char(13) + 
 									 N'Total charge for current month: <MULTI_CURR_MTHPENALTY>' + char(13) + N'Monthly fix deposit: <MULTI_CURR_INTERESTAMT>' + char(13) +  
 									 N'For enquires, please contact '+ @sCompanyGrpName_ENG + ' ' + @sDeptmentName_Eng + N': <wAcctDeptPhoneNo>' + char(13) +
 									 N'Office hour: 10:00-19:30';
+			END
+
+
+			Set @sTemplate_Dtl = N'<wDnAgentCode> <wDnAgentCName> 連下線簽賬共 <DTL_MULTI_CURR_OSAMT> 逾期 <DTL_MULTI_CURR_DUEAMT>(最長 <wMaxDnOverdueDay> 天), ' +
+								 N'費用<DTL_MULTI_CURR_PENALTY> '
+
 			Set @sTemplate_Dtl_Eng = N'The balance of <wDnAgentCode> <wDnAgentCName> (including sub-agent) is <DTL_MULTI_CURR_OSAMT> overdue amount is <DTL_MULTI_CURR_DUEAMT> ' +
 									 N'(the longest is <wMaxDnOverdueDay> days overdue), charge <DTL_MULTI_CURR_PENALTY> .'
 

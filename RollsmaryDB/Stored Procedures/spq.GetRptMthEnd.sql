@@ -33,7 +33,7 @@ BEGIN
 		wCompCName nvarchar(30),
 		wCageCName nvarchar(30),
 		wAgentCode nvarchar(20),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wDnAgentCode nvarchar(20),
 		wDnAgentCName nvarchar(30),
 		wAgentCode_Display nvarchar(30),
@@ -89,8 +89,25 @@ BEGIN
 	Select * from @sMthEndLst;return;
 --*/
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchSettleTran_TryRun VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
 
     DECLARE @sLineGrpLst TABLE
     (
@@ -104,7 +121,7 @@ BEGIN
     	wAgentCodeIn varchar(14) default '',
     	wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-    	wAgentCName nvarchar(30),
+    	wAgentCName nvarchar(50),
     	wDnAgentCodeIn varchar(14) default '',
     	wDnAgentCode nvarchar(20),
     	wDnAgentCode_Display nvarchar(30),
@@ -227,7 +244,7 @@ BEGIN
 				wMI_Roll, wMI_CommRate, wMI_DrinkRate, wMI_Comm, wMI_Drink, wBFDrink, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct,
 				wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, wDrinkRemain, wDrinkToNextMonth, wDrinkToCash, wExpRemain, wCommission, wCommissionCutoff,
 				wDrinkGrp, wSettleLevel, wTranType, wYearMth, wSettleLineGrp, wLocationGrp
-				FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		)
 		Insert into #sMthEndLst
 			Select e.RowId, e.wSettleCompNo, e.wSettleCageCodeIn, e.wAgentCodeIn, m.wAgentCode, m.wAgentCode_Display, m.wCName, e.wDnAgentCodeIn, m1.wAgentCode, m1.wAgentCode_Display, m1.wCName,
@@ -269,7 +286,7 @@ BEGIN
 				wMI_Roll, wMI_CommRate, wMI_DrinkRate, wMI_Comm, wMI_Drink, wBFDrink, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct,
 				wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, wDrinkRemain, wDrinkToNextMonth, wDrinkToCash, wExpRemain, wCommission, wCommissionCutoff,
 				wDrinkGrp, wSettleLevel, wTranType, wYearMth, wSettleLineGrp, wLocationGrp 
-				FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 	)
 	  Insert into #sMthEndLst
 		Select e.RowId, e.wSettleCompNo, e.wSettleCageCodeIn, e.wAgentCodeIn, m.wAgentCode, m.wAgentCode_Display, m.wCName, e.wDnAgentCodeIn, m1.wAgentCode, m1.wAgentCode_Display, m1.wCName,

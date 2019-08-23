@@ -37,6 +37,8 @@ BEGIN
 		wMonthlyRollAmt_PHP NUMERIC(22, 4) not null,
 		wMonthlyRollAmt_AUD NUMERIC(22, 4) not null,
 		wMonthlyRollAmt_KRW NUMERIC(22, 4) not null,
+		wMonthlyRollAmt_TWD NUMERIC(22, 4) not null,
+		wMonthlyRollAmt_USD NUMERIC(22, 4) not null,
 		wCMonthlyRollAmt NUMERIC(22, 4) not null,
 
 		-- 積分
@@ -93,6 +95,8 @@ BEGIN
 		wMonthlyRollAmt_PHP NUMERIC(22, 4) DEFAULT(0),
 		wMonthlyRollAmt_AUD NUMERIC(22, 4) DEFAULT(0),
 		wMonthlyRollAmt_KRW NUMERIC(22, 4) DEFAULT(0),
+		wMonthlyRollAmt_TWD NUMERIC(22, 4) DEFAULT(0),
+		wMonthlyRollAmt_USD NUMERIC(22, 4) DEFAULT(0),
 		wCMonthlyRollAmt NUMERIC(22, 4) DEFAULT(0)
 		UNIQUE Clustered (wAgentCodeIn)
 	)
@@ -272,6 +276,8 @@ BEGIN
 		wMonthlyRollAmt_PHP,
 		wMonthlyRollAmt_AUD,
 		wMonthlyRollAmt_KRW,
+		wMonthlyRollAmt_TWD,
+		wMonthlyRollAmt_USD,
 		wCMonthlyRollAmt
 	)
 	select 
@@ -282,6 +288,8 @@ BEGIN
 		SUM(case when ISNULL(cr.wCurrCode, ce.wCurrCode) = 'PHP' then ISNULL(cr.wMonthlyRollAmt, 0) else 0 end) as wMonthlyRollAmt_PHP,
 		SUM(case when ISNULL(cr.wCurrCode, ce.wCurrCode) = 'AUD' then ISNULL(cr.wMonthlyRollAmt, 0) else 0 end) as wMonthlyRollAmt_AUD,
 		SUM(case when ISNULL(cr.wCurrCode, ce.wCurrCode) = 'KRW' then ISNULL(cr.wMonthlyRollAmt, 0) else 0 end) as wMonthlyRollAmt_KRW,
+		SUM(case when ISNULL(cr.wCurrCode, ce.wCurrCode) = 'TWD' then ISNULL(cr.wMonthlyRollAmt, 0) else 0 end) as wMonthlyRollAmt_TWD,
+		SUM(case when ISNULL(cr.wCurrCode, ce.wCurrCode) = 'USD' then ISNULL(cr.wMonthlyRollAmt, 0) else 0 end) as wMonthlyRollAmt_USD,
 		SUM(ISNULL(cr.wCMonthlyRollAmt, 0)) as wCMonthlyRollAmt
 	from cteRoll cr
 	FULL OUTER JOIN cteExpense ce
@@ -656,6 +664,8 @@ BEGIN
 		ISNULL(wMonthlyRollAmt_PHP, 0) as wMonthlyRollAmt_PHP,
 		ISNULL(wMonthlyRollAmt_AUD, 0) as wMonthlyRollAmt_AUD,
 		ISNULL(wMonthlyRollAmt_KRW, 0) as wMonthlyRollAmt_KRW,
+		ISNULL(wMonthlyRollAmt_KRW, 0) as wMonthlyRollAmt_TWD,
+		ISNULL(wMonthlyRollAmt_KRW, 0) as wMonthlyRollAmt_USD,
 		ISNULL(CONVERT(NUMERIC(22, 4), wCMonthlyRollAmt), 0) as wCMonthlyRollAmt,		
 
 		-- 積分

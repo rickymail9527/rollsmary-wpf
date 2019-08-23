@@ -20,8 +20,11 @@ AS
         eRMCS.wCommRate ,
         eRMCS.wStatus ,
 		eRMCS.wUpdBy,
+		eRMCS.wGroupID ,
+        eRMCS.wKPIType,
         u.wCName AS wUpdByCName ,
-        eRMCS.wUpdDt
+        eRMCS.wUpdDt,
+		eRMCS.wTeamRid
         FROM    
 		dbo.eReturnMCommSet eRMCS 
 		LEFT JOIN dbo.mUsr u ON eRMCS.wUpdBy = u.RowID
@@ -29,6 +32,10 @@ AS
 		(ISNULL(@pYearMth, '') = '' OR eRMCS.wYearMth = @pYearMth) 
 		AND (ISNULL(@pRole, '') = '' OR eRMCS.wRole = @pRole) 
 		AND eRMCS.wStatus = 'A'
+		AND eRMCS.wKPIType <> 'RollComm_MD'
 		ORDER BY eRMCS.wYearMth desc
     END;
+
+
+	
 GO

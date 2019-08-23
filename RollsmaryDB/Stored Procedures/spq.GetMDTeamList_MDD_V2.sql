@@ -80,8 +80,29 @@ BEGIN
     FROM dbo.fnGetMD_MthPeriod(@pYearMth);
 
     --返回的table
-    DECLARE @sUseArch VARCHAR(1);
-    SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+    --DECLARE @sUseArch VARCHAR(1);
+    --SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1),
+			@sUseArcheCustWinLossTran VARCHAR(1),
+			@sUseArcheSpecialIOUTran VARCHAR(1);			
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = @sCurMonthStartDateTime;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+	SET @sTable = 'eCustWinLossTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
+
+	SET @sTable = 'eSpecialIOUTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSpecialIOUTran OUTPUT;
 
     CREATE TABLE #sRtnTable (
 	   wTeamRID				   BIGINT,
@@ -110,7 +131,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -653,7 +674,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM dbo.eIOUTran AS eit
 		  INNER JOIN #sTmpAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
@@ -664,8 +685,8 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sTmpAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
-			   AND eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE @sUseArcheIOUTran = 'Y'
+			   AND eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
@@ -687,7 +708,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM arch.vwSpecialIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sTmpAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArcheSpecialIOUTran = 'Y'
 			   AND eit.wTranType IN ('IR', 'SR', 'CIR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
@@ -711,7 +732,7 @@ BEGIN
 			 eit.wRollSource
 		  FROM dbo.eIOUTran AS eit
 		  INNER JOIN #sTmpAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
 		  GROUP BY stgll.wAgentCodeIn,
@@ -723,8 +744,8 @@ BEGIN
 			 eit.wRollSource
 		  FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sTmpAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
-			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE @sUseArcheIOUTran = 'Y'
+			   AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
 		  GROUP BY stgll.wAgentCodeIn,
@@ -748,7 +769,7 @@ BEGIN
 			 eit.wRollSource
 		  FROM arch.vwSpecialIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sTmpAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArcheSpecialIOUTran = 'Y'
 			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
@@ -895,51 +916,51 @@ BEGIN
     INNER JOIN cteAgentValidCount cavc ON (cavc.wTeamRID = rt.wTeamRID);
 
     -- 約見/飯局 /不達標 完成度
-    BEGIN
-	   INSERT INTO #sDinnerMeetingCnt
-	   EXEC spq.GetMD_AgentDataAnalysis_V2_Manage_Dinner_Count @pUsrRid = @pUsrRid, -- bigint
-	   @pYearMth = @pYearMth, -- varchar(6)
-	   @pLineGrp = @pLineGrp, -- nvarchar(10)
-	   @pRole = 'LEADER', -- varchar(30)
-	   @pTeamRID = 0, -- bigint
-	   @pGroupby = 'T';
+    --BEGIN
+	   --INSERT INTO #sDinnerMeetingCnt
+	   --EXEC spq.GetMD_AgentDataAnalysis_V2_Manage_Dinner_Count @pUsrRid = @pUsrRid, -- bigint
+	   --@pYearMth = @pYearMth, -- varchar(6)
+	   --@pLineGrp = @pLineGrp, -- nvarchar(10)
+	   --@pRole = 'LEADER', -- varchar(30)
+	   --@pTeamRID = 0, -- bigint
+	   --@pGroupby = 'T';
 
-	   INSERT INTO #sDinnerMeetingCnt
-	   EXEC spq.GetMD_AgentDataAnalysis_V2_Manage_Meeting_Count @pUsrRid = @pUsrRid, -- bigint
-	   @pYearMth = @pYearMth, -- varchar(6)
-	   @pLineGrp = @pLineGrp, -- nvarchar(10)
-	   @pRole = 'LEADER', -- varchar(30)
-	   @pTeamRID = 0, -- bigint
-	   @pGroupby = 'T';
+	   --INSERT INTO #sDinnerMeetingCnt
+	   --EXEC spq.GetMD_AgentDataAnalysis_V2_Manage_Meeting_Count @pUsrRid = @pUsrRid, -- bigint
+	   --@pYearMth = @pYearMth, -- varchar(6)
+	   --@pLineGrp = @pLineGrp, -- nvarchar(10)
+	   --@pRole = 'LEADER', -- varchar(30)
+	   --@pTeamRID = 0, -- bigint
+	   --@pGroupby = 'T';
 
-	   WITH cteDinnerMeetingSum AS
-	   (
-		  SELECT
-			 sdmc.wRefRID,
-			 CAST(SUM(sdmc.wComplete) AS NUMERIC(18, 4)) AS wComplete,
-			 CAST(SUM(sdmc.wInComplete) AS NUMERIC(18, 4)) AS wInComplete
-		  FROM #sDinnerMeetingCnt AS sdmc
-		  GROUP BY sdmc.wRefRID
-	   ),
-		   ctePoint AS
-	   (
-		  SELECT
-			 cr.wTeamRID,
-			 MIN(ISNULL(opt.wPoint, 0)) AS wPoint,
-			 MAX(IIF(dms.wInComplete + dms.wComplete = 0, 0, dms.wInComplete / (dms.wInComplete + dms.wComplete))) * 100.0 AS wRatio
-		  FROM #sRtnTable AS cr
-		  LEFT JOIN cteDinnerMeetingSum AS dms ON dms.wRefRID = cr.wTeamRID
-		  LEFT JOIN #sRoleTarget AS opt ON opt.wGroupID = cr.wGroupID
-									AND opt.wType LIKE '%KPI_DINMEETINCOMP_RATIO_%'
-									AND IIF(dms.wInComplete + dms.wComplete = 0, 0, dms.wInComplete / (dms.wInComplete + dms.wComplete)) * 100 >= opt.wTarget
-		  GROUP BY cr.wTeamRID
-	   )
-	   UPDATE srt
-	   SET srt.wDinnerMeetingInCompleteRatio = p.wRatio --p.wPoint
-	   FROM #sRtnTable AS srt
-	   INNER JOIN ctePoint AS p ON p.wTeamRID = srt.wTeamRID;
+	   --WITH cteDinnerMeetingSum AS
+	   --(
+		  --SELECT
+			 --sdmc.wRefRID,
+			 --CAST(SUM(sdmc.wComplete) AS NUMERIC(18, 4)) AS wComplete,
+			 --CAST(SUM(sdmc.wInComplete) AS NUMERIC(18, 4)) AS wInComplete
+		  --FROM #sDinnerMeetingCnt AS sdmc
+		  --GROUP BY sdmc.wRefRID
+	   --),
+		  -- ctePoint AS
+	   --(
+		  --SELECT
+			 --cr.wTeamRID,
+			 --MIN(ISNULL(opt.wPoint, 0)) AS wPoint,
+			 --MAX(IIF(dms.wInComplete + dms.wComplete = 0, 0, dms.wInComplete / (dms.wInComplete + dms.wComplete))) * 100.0 AS wRatio
+		  --FROM #sRtnTable AS cr
+		  --LEFT JOIN cteDinnerMeetingSum AS dms ON dms.wRefRID = cr.wTeamRID
+		  --LEFT JOIN #sRoleTarget AS opt ON opt.wGroupID = cr.wGroupID
+				--					AND opt.wType LIKE '%KPI_DINMEETINCOMP_RATIO_%'
+				--					AND IIF(dms.wInComplete + dms.wComplete = 0, 0, dms.wInComplete / (dms.wInComplete + dms.wComplete)) * 100 >= opt.wTarget
+		  --GROUP BY cr.wTeamRID
+	   --)
+	   --UPDATE srt
+	   --SET srt.wDinnerMeetingInCompleteRatio = p.wRatio --p.wPoint
+	   --FROM #sRtnTable AS srt
+	   --INNER JOIN ctePoint AS p ON p.wTeamRID = srt.wTeamRID;
 
-    END;
+    --END;
 
     -- 戶口自助訂務比例
     WITH cteData AS
@@ -1130,7 +1151,7 @@ BEGIN
 			 vcwlt.wRollTranNo,
 			 vcwlt.wStartTime
 		  FROM arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK)
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArcheCustWinLossTran = 'Y'
 			   AND vcwlt.wStartTime
 			   BETWEEN DATEADD(DAY, -180, @sCurDateTime) AND @sCurDateTime
 	   ),
@@ -1138,7 +1159,7 @@ BEGIN
 	   (
 		  SELECT rt.wAgentCodeIn, rt.wTranNo FROM dbo.eRollTran rt
 		  UNION ALL
-		  SELECT vrt.wAgentCodeIn, vrt.wTranNo FROM arch.vwRollTran vrt WHERE @sUseArch = 'Y'
+		  SELECT vrt.wAgentCodeIn, vrt.wTranNo FROM arch.vwRollTran vrt WHERE @sUseArcheIOUTran = 'Y'
 	   ),
 		   cteAllCheckIn AS
 	   (
@@ -1201,7 +1222,7 @@ BEGIN
 		  stgll.wAgentCodeIn,
 		  symism.wYearMth,
 		  SUM(CAST((iou.wOutstanding * iou.wFxRate) AS NUMERIC(18, 4))) AS wOutstandingHKD,
-		  ISNULL(ermcs.wCommRate, 0) AS wCommRate
+		  IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0)) AS wCommRate
 	   FROM dbo.mAgentIOU AS iou
 	   INNER JOIN #sTmpAgentList AS stgll ON stgll.wAgentCodeIn = iou.wAgentCodeIn
 	   INNER JOIN #sSettlePeriod AS symism ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism.wStartDateTime
@@ -1209,8 +1230,11 @@ BEGIN
 	   LEFT JOIN dbo.eReturnMCommSet AS ermcs ON ermcs.wYearMth = symism.wYearMth
 										AND ermcs.wStatus = 'A'
 										AND ermcs.wRole = 'LEADER'
-	   WHERE iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
-	   GROUP BY ISNULL(ermcs.wCommRate, 0),
+	   LEFT JOIN dbo.eReturnMCommSet_Usr AS ermcsu ON ermcsu.wYearMth = symism.wYearMth
+										  AND ermcsu.wStatus = 'A'
+										  AND ermcsu.wUsrRid = @pUsrRid
+	   WHERE iou.wRollSource IN ('IOU', 'CIOU', 'CIO') AND iou.wMType <> 'Y'
+	   GROUP BY IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0)),
 			  stgll.wAgentCodeIn,
 			  symism.wYearMth
     ),
@@ -1293,6 +1317,8 @@ BEGIN
     IF OBJECT_ID('tempdb..#sRoleTarget') IS NOT NULL
 	   DROP TABLE #sRoleTarget;
 END;
+
+
 
 
 

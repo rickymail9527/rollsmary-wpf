@@ -23,7 +23,7 @@ BEGIN
 	--------------------------------------------------------------------------
 	-- dtml
 	--DECLARE @sRtnLst AS TABLE (
-	--	wAgentCName  NVARCHAR(30),
+	--	wAgentCName  NVARCHAR(50),
 	--	wAgentCode   NVARCHAR(20)  NOT NULL,
 	--	wAgentCodeIn VARCHAR(14)   NOT NULL,
 	--	wAmount      NUMERIC(18, 4),

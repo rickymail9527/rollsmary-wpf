@@ -16,8 +16,25 @@ BEGIN
 	SET NOCOUNT ON;
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchSettleTran_TryRun VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
 
 	IF (@pIsTryRun = 'N')
 	BEGIN
@@ -40,7 +57,7 @@ BEGIN
 			    wCageCodeIn,
 			    wLocationGrp,
 			    wStatus 
-			FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	     )
 		SELECT est.RowID,
 			est.wSettleTranNo,
@@ -71,7 +88,7 @@ BEGIN
 		  UNION ALL
 		  SELECT
 			 RowID, wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wCageCodeIn, wLocationGrp, wStatus
-		  FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     )
 		SELECT est.RowID,
 			est.wSettleTranNo,

@@ -28,8 +28,16 @@ RETURNS @sAgentList TABLE (
 AS
 BEGIN
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1);
+				
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		SELECT  @sUseArchTeamMembers = dbo.fnGetUseArchTable(@sTable, @sDateTime, @sUseArchTeamMembers);
 
      --所有組員
     ;
@@ -83,7 +91,7 @@ BEGIN
 	   mt.wGroupID
     FROM arch.vwTeamMembers AS vtm WITH (NOLOCK)
 	INNER JOIN dbo.mTeam mt ON vtm.wTeamRID = mt.wOrgRID AND vtm.wYearMth = mt.wYearMth
-    WHERE @sUseArch = 'Y'
+    WHERE @sUseArchTeamMembers = 'Y'
 		AND @pIsCurrent = 'N'
 		AND vtm.wYearMth = @pYearMth
 		AND vtm.wStatus = 'A'
@@ -135,7 +143,7 @@ BEGIN
     FROM arch.vwTeamMembers AS vtm WITH (NOLOCK)
 	INNER JOIN @sTeam t
 	ON vtm.wTeamRID = t.wTeamRID
-    WHERE @sUseArch = 'Y'
+    WHERE @sUseArchTeamMembers = 'Y'
 		AND @pIsCurrent = 'N'
 		AND vtm.wYearMth = @pYearMth
 		AND vtm.wStatus = 'A'

@@ -15,7 +15,7 @@ CREATE PROCEDURE [spq].[GetStaffFollowDtl] (
 	@pPageSize INT = 20,
 	@pPageNum INT = 1
 	/*
-		exec [spq].[GetAgentFollowDtl] 0
+		exec [spq].[GetStaffFollowDtl] 0,0,0
 	*/
 	)
 AS
@@ -37,7 +37,9 @@ BEGIN
 			maf.wDeptRid,
 			maf.wTeamRid,
 			maf.wYearMth,
-			mafd.wIsMainInCharge
+			mafd.wIsMainInCharge,
+			mafd.wIsComm,
+			'N' AS wIsNewComm
 		FROM dbo.mAgentFollowDtl mafd 
 		INNER JOIN dbo.mAgentFollow maf
 			ON mafd.wAgentFollowRid = maf.RowID
@@ -56,6 +58,8 @@ BEGIN
 			(@pTeamRid = 0 OR @pTeamRid = maf.wTeamRid)
 		AND 
 			(ISNULL(@pStatus, '') = '' OR @pStatus = mafd.wStatus)
+		AND
+			(mafd.wStatus = 'A' OR (mafd.wIsComm = 'Y' AND mafd.wStatus = 'T'))
 		)
 		,cteCnt
 	AS (

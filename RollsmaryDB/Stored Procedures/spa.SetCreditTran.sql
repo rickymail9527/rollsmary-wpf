@@ -23,7 +23,9 @@ BEGIN
 	    @sRecCount				INT = 0,
 	    @sRuningIndex			INT = 1,
 	    @sRowID					BIGINT = 0,
-	    @sDocHandle				INT
+	    @sDocHandle				INT,
+		@sBaseJson				NVARCHAR(MAX),
+		@sProcessJson			NVARCHAR(MAX)
 
 	DECLARE @sReturnRowID TABLE (
 	    RowID		BIGINT
@@ -33,6 +35,23 @@ BEGIN
 	(
 		wAgentCodeIn varchar(14)
 	);
+
+	CREATE TABLE #SetCreditTran_AgentProfileConditionSet(
+		RowID BIGINT, 
+		AgentCodeIn VARCHAR(14), 
+		ProfileTranType VARCHAR(5), 
+		IsDefaultSetting VARCHAR(1), 
+		IsBeforeMarkerNotify VARCHAR(1), 
+		IsHoldCredit VARCHAR(1), 
+		MarkerReturnDay INT, 
+		IsMappingAssistantContact VARCHAR(1), 
+		IsChipIOrCashNotify VARCHAR(1), 
+		IsReceiveCashCheckInSMS VARCHAR(1), 
+		IsReceivePromoSMS VARCHAR(1), 
+		RecStatus CHAR(1), 
+		UpdBy BIGINT, 
+		RecordState VARCHAR(1)
+	)
 
 	SET @sBeginTranCount = @@trancount;
 	SELECT @pErrCode = 0, @pErrMsg = 'OK';
@@ -56,7 +75,8 @@ BEGIN
 	                wCashLoanAmtDiff numeric(18, 4),wCreditAmtYellowDiff numeric(18, 4),wCreditAmtForeignDiff numeric(18, 4),wURemarkDiff varchar(20),wCreditYellow_TypeDiff varchar(2),
 	                wCreditForeign_TypeDiff varchar(2),wIOUContractNo nvarchar(50),wAuthBy bigint,wLocationGrp varchar(15),wCurrCode varchar(3),
 	                wExpiryDateTime datetime2(7),wForeignCapitalAmt numeric(18, 4),wForeignCapitalAmtDiff numeric(18, 4),wFxRate numeric(12, 6),wShareDate DATE, wCreditExpiryDate DATE,
-					wPresetRID BIGINT, wPresetEndRID BIGINT, wExtGrpCreditAmt numeric(18, 4),wExtGrpCreditAmtDiff NUMERIC(18, 4)
+					wPresetRID BIGINT, wPresetEndRID BIGINT, wExtGrpCreditAmt numeric(18, 4),wExtGrpCreditAmtDiff NUMERIC(18, 4), wCentralCreditUpdBy BIGINT, wCentralCreditUpdDt datetime2(7), wCreditPresetAmt NUMERIC(18,4),
+					wPokerCreditAmt numeric(18, 4), wPokerCreditAmtDiff numeric(18, 4), wIsSyncAgentProfileConditionSet VARCHAR(1) --wIsSyncAgentProfileConditionSet因為eCreditTran存在多種貨幣的原因，當是不停M的時候會出現來回同步的問題，所以加這個字段
 	)
 
 	-- better don't put everything within try, for example
@@ -66,17 +86,17 @@ BEGIN
 	BEGIN TRY
 		-- Try to make the transaction scope as small as possible to reduce locking
 		DECLARE @cRowNum bigint,@cCapitalAmt numeric(18, 4),@cAgentCodeIn varchar(14),@cCurrCode varchar(3), @lastCapitalAmt decimal  = -1, @pHasCapital bit,
-				@dRowId bigint,@dCapitalAmt numeric(18, 4),@rtnRowId bigint,@sCreditTranXml	XML;
+				@dRowId bigint,@dCapitalAmt numeric(18, 4),@rtnRowId bigint,@sCreditTranXml	XML,@cCreditCapitalAmt NUMERIC(18,4), @cIsSyncAgentProfileConditionSet VARCHAR(1);
 
 	    IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
 	    END
 
 	    DECLARE cur1 CURSOR LOCAL FOR
-		SELECT wRowNum,wAgentCodeIn,wCurrCode,wCapitalAmt
+		SELECT wRowNum,wAgentCodeIn,wCurrCode,wCapitalAmt,wCreditCapitalAmt,wIsSyncAgentProfileConditionSet
 		FROM #sDataSet_SetCreditTran
 		OPEN cur1
-		FETCH NEXT FROM cur1 INTO @cRowNum,@cAgentCodeIn,@cCurrCode,@cCapitalAmt
+		FETCH NEXT FROM cur1 INTO @cRowNum,@cAgentCodeIn,@cCurrCode,@cCapitalAmt,@cCreditCapitalAmt,@cIsSyncAgentProfileConditionSet
 		WHILE @@FETCH_STATUS = 0
 		BEGIN
 
@@ -139,7 +159,8 @@ BEGIN
 						wCreditAmtDiff,wCapitalAmtDiff,wMthInterestAmtDiff,wCreditCapitalAmtDiff,wMasterCasinoCreditAmtDiff,
 						wCashLoanAmtDiff,wCreditAmtYellowDiff,wCreditAmtForeignDiff,wURemarkDiff,wCreditYellow_TypeDiff,
 						wCreditForeign_TypeDiff,wIOUContractNo,wAuthBy,wLocationGrp,wCurrCode,
-						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff)
+						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff, wCentralCreditUpdBy, wCentralCreditUpdDt, wCreditPresetAmt,
+						wPokerCreditAmt, wPokerCreditAmtDiff)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eCreditTran','','N','N','N','') to get below string
 					RowID,wCompNo,wCageCodeIn,wCurDateTime,wAgentCodeIn,
@@ -150,7 +171,8 @@ BEGIN
 						wCreditAmtDiff,wCapitalAmtDiff,wMthInterestAmtDiff,wCreditCapitalAmtDiff,wMasterCasinoCreditAmtDiff,
 						wCashLoanAmtDiff,wCreditAmtYellowDiff,wCreditAmtForeignDiff,wURemarkDiff,wCreditYellow_TypeDiff,
 						wCreditForeign_TypeDiff,wIOUContractNo,wAuthBy,wLocationGrp,wCurrCode,
-						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,ISNULL(wExtGrpCreditAmt, 0), ISNULL(wExtGrpCreditAmtDiff, 0)
+						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,ISNULL(wExtGrpCreditAmt, 0), ISNULL(wExtGrpCreditAmtDiff, 0),
+						wCentralCreditUpdBy, wCentralCreditUpdDt, ISNULL(wCreditPresetAmt, 0),ISNULL(wPokerCreditAmt,0),ISNULL(wPokerCreditAmtDiff,0)
 				FROM
 					#sDataSet_SetCreditTran
 				WHERE wRowNum = @cRowNum;
@@ -158,6 +180,7 @@ BEGIN
 				SET @pHasCapital = CASE WHEN @cCapitalAmt > 0 THEN 1 ELSE 0 END;
 				EXEC spa.UpdateAgentLevelWhenCreditCapitalChange @cAgentCodeIn,@pHasCapital   
 
+				-- 如果係臨時額生效時, 記低相關的RowID
 				UPDATE ctp SET ctp.wCreditTranRefRID = sdssct.RowID
 				FROM dbo.eCreditTranPreset ctp 
 				INNER JOIN #sDataSet_SetCreditTran sdssct
@@ -166,6 +189,7 @@ BEGIN
 					wRowNum = @cRowNum
 					AND sdssct.wPresetRID IS NOT NULL;
 
+				-- 如果係臨時額完結時, 記低相關的RowID
 				UPDATE ctp SET ctp.wCreditPresetEndRID = sdssct.RowID
 				FROM dbo.eCreditTranPreset ctp 
 				INNER JOIN #sDataSet_SetCreditTran sdssct
@@ -173,6 +197,42 @@ BEGIN
 				WHERE 
 					wRowNum = @cRowNum
 					AND sdssct.wPresetEndRID IS NOT NULL;
+				
+
+				-- 如果係臨時額生效時, 有修改停M / 公U的話, 更新wURemark_Org, 等完結果時會跟返修改時的停M / 公U
+				DECLARE @sPresetRowID BIGINT, @sNewPresetURemark VARCHAR(20)
+
+				SELECT 
+					@sPresetRowID = ectp.RowID, 
+					@sNewPresetURemark = sdssct.wURemark 
+				FROM #sDataSet_SetCreditTran sdssct
+				INNER JOIN dbo.eCreditTranPreset ectp
+					ON ectp.wAgentCodeIn = sdssct.wAgentCodeIn
+					AND ectp.wCompNo = sdssct.wCompNo
+					AND ectp.wCurrCode = sdssct.wCurrCode					
+				WHERE 
+					sdssct.wPresetRID IS NULL 
+					AND sdssct.wPresetEndRID IS NULL
+					AND ectp.wStatus = 'A'
+				
+				IF (ISNULL(@sPresetRowID, 0) > 0)
+				BEGIN					
+					UPDATE ectp SET ectp.wURemark_Org = @sNewPresetURemark
+					FROM dbo.eCreditTranPreset ectp
+					WHERE ectp.RowID = @sPresetRowID
+				END
+
+				-- 2018-06-14 Nick, 如果wCreditExpiryDate有更改, 同Agent其他既eCreditTran都會一齊更新
+				UPDATE ect
+				SET ect.wCreditExpiryDate = sdssct.wCreditExpiryDate
+				FROM dbo.eCreditTran ect
+				INNER JOIN #sDataSet_SetCreditTran sdssct
+					ON sdssct.wAgentCodeIn = ect.wAgentCodeIn
+				WHERE 
+					wRowNum = @cRowNum
+					AND ect.RowID <> sdssct.RowID
+					AND ect.wStatus = 'O'
+
 
 				/* Cancel CRM2011 Old API 20160323
 				IF (@lastCapitalAmt = -1 AND @cCapitalAmt > 0) OR (@lastCapitalAmt > 0 AND @lastCapitalAmt <> @cCapitalAmt)
@@ -209,7 +269,8 @@ BEGIN
 						wCreditAmtYellowDiff = tmp.wCreditAmtYellowDiff,wCreditAmtForeignDiff = tmp.wCreditAmtForeignDiff,wURemarkDiff = tmp.wURemarkDiff,wCreditYellow_TypeDiff = tmp.wCreditYellow_TypeDiff,wCreditForeign_TypeDiff = tmp.wCreditForeign_TypeDiff,
 						wIOUContractNo = tmp.wIOUContractNo,wAuthBy = tmp.wAuthBy,wLocationGrp = tmp.wLocationGrp,wCurrCode = tmp.wCurrCode,wExpiryDateTime = tmp.wExpiryDateTime,
 						wForeignCapitalAmt = tmp.wForeignCapitalAmt,wForeignCapitalAmtDiff = tmp.wForeignCapitalAmtDiff,wFxRate = tmp.wFxRate,wShareDate = tmp.wShareDate, wCreditExpiryDate = tmp.wCreditExpiryDate,
-						wExtGrpCreditAmt = ISNULL(tmp.wExtGrpCreditAmt, wExtGrpCreditAmt), wExtGrpCreditAmtDiff = ISNULL(tmp.wExtGrpCreditAmtDiff, wExtGrpCreditAmtDiff)
+						wExtGrpCreditAmt = ISNULL(tmp.wExtGrpCreditAmt, wExtGrpCreditAmt), wExtGrpCreditAmtDiff = ISNULL(tmp.wExtGrpCreditAmtDiff, wExtGrpCreditAmtDiff), ct.wCentralCreditUpdBy = tmp.wCentralCreditUpdBy, ct.wCentralCreditUpdDt = tmp.wCentralCreditUpdDt,
+						ct.wPokerCreditAmt = ISNULL(tmp.wPokerCreditAmt,0), ct.wPokerCreditAmtDiff = ISNULL(tmp.wPokerCreditAmtDiff,0)
 				FROM
 	            	[dbo].[eCreditTran] ct 
 				INNER JOIN
@@ -299,7 +360,7 @@ BEGIN
 					FOR XML RAW('Record'), ROOT('DataSet'));
 
 				INSERT INTO #sAgentSet
-				EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'U', @pMainCompNo, '', @pErrCode OUT, @pErrMsg OUT
+				EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'U', @pMainCompNo, 'Y', '', @pErrCode OUT, @pErrMsg OUT
 
 				IF (@pErrCode != 0)
 				begin
@@ -361,11 +422,114 @@ BEGIN
 				END	 
 			END
 
+			--R#60550,OP#OP#31878,股東下線設定 RollsMary版(信貸) 更新
+			IF(SUNERP.dbo.fnGetAgentIsShare(@cAgentCodeIn,'Y') = 'Y' AND ISNULL(@cIsSyncAgentProfileConditionSet,'N') <> 'Y' AND NOT EXISTS(SELECT 1 FROM SUNERP.dbo.AgentProfileCreditSet apcs WHERE apcs.AgentCodeIn = @cAgentCodeIn AND apcs.CurrCode = @cCurrCode AND apcs.CreditAmt = @cCreditCapitalAmt AND apcs.RecStatus = 'A'))
+			BEGIN
+				DECLARE @sAgentProfileCreditSetRID BIGINT
 
-			FETCH NEXT FROM cur1 INTO @cRowNum,@cAgentCodeIn,@cCurrCode,@cCapitalAmt
+				SELECT @sAgentProfileCreditSetRID = apcs.RowID
+				FROM SUNERP.dbo.AgentProfileCreditSet apcs
+				WHERE apcs.AgentCodeIn = @cAgentCodeIn AND
+					  apcs.CurrCode = @cCurrCode AND
+					  apcs.RecStatus  = 'A'
+
+				SELECT @sBaseJson = (SELECT 0 AS TestMode, '' AS  NonceToken, @sUpdDt AS LastUpdDT, 'MARY_SET_CREDITTRAN' AS UpdDataSource, 'N' AS IsUpdFromAPPS FOR JSON PATH);
+				SELECT @sProcessJson = (SELECT ISNULL(@sAgentProfileCreditSetRID,0) AS RowID,
+												@sUpdDt AS CrtTimestamp,
+												@cAgentCodeIn AS AgentCodeIn,
+												@cCurrCode AS CurrCode,
+												'UPDATE_CREDITAMT' AS CreditAction,
+												@cCreditCapitalAmt AS CreditActionAmt,
+												'A' AS RecStatus,
+												@sUpdBy AS UpdBy,
+												@sUpdDt AS UpdDT,
+												IIF(@sAgentProfileCreditSetRID IS NOT NULL,'U','I') AS RecordState
+										FOR JSON PATH);
+
+				EXEC SUNERP.[spa].[SetProcessAgentProfileCreditSet] @sBaseJson,@sProcessJson, 0 ,'N',@pErrCode OUTPUT,@pErrMsg OUTPUT;
+
+				IF @pErrCode <> 0 BEGIN
+					RAISERROR(@pErrMsg,16,1);
+				END
+			END
+
+			--停M的時候需要同步信息到SUNERP.AgentProfileConditionSet
+			IF(SUNERP.dbo.fnGetAgentIsShare(@cAgentCodeIn,'Y') = 'Y' AND ISNULL(@cIsSyncAgentProfileConditionSet,'N') <> 'Y' AND NOT EXISTS(SELECT 1 FROM SUNERP.dbo.AgentProfileConditionSet ap WHERE ap.AgentCodeIn = @cAgentCodeIn AND ap.RecStatus = 'A' AND ap.ProfileTranType = 'I' AND ap.IsHoldCredit = @sStopM))
+			BEGIN
+				TRUNCATE TABLE #SetCreditTran_AgentProfileConditionSet
+
+				;WITH cteDownSet AS (
+					SELECT ISNULL(ap.RowID,0) AS RowID,ma.wAgentCodeIn AS AgentCodeIn, 
+						IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsReceivePromoSMS,'N'),ISNULL(ap.IsReceivePromoSMS,'N')) AS IsReceivePromoSMS, 
+						ISNULL(ap.IsDefaultSetting,'Y') AS IsDefaultSetting,
+						ISNULL(ap.IsBeforeMarkerNotify,'N') AS IsBeforeMarkerNotify,
+						ISNULL(ap.IsHoldCredit,'N') AS IsHoldCredit, 
+						IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.MarkerReturnDay,0),ISNULL(ap.MarkerReturnDay,0))  AS MarkerReturnDay, 
+						IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsMappingAssistantContact,'N'),ISNULL(ap.IsMappingAssistantContact,'N')) AS IsMappingAssistantContact, 
+						ISNULL(ap.IsChipIOrCashNotify,'N') AS IsChipIOrCashNotify,
+						IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsReceiveCashCheckInSMS,'N'),ISNULL(ap.IsReceiveCashCheckInSMS,'N')) AS IsReceiveCashCheckInSMS
+					FROM RollsMary.dbo.mAgent ma WITH(NOLOCK)
+					LEFT JOIN SUNERP.dbo.AgentProfileConditionSet ap WITH(NOLOCK)
+								ON ap.AgentCodeIn = ma.wAgentCodeIn
+								AND ap.RecStatus = 'A'  
+								AND ap.ProfileTranType = 'I'
+					LEFT JOIN SUNERP.dbo.AgentProfileConditionSet aplvl WITH(NOLOCK)
+								ON aplvl.AgentCodeIn = ma.wUpLvlAgentCodeIn
+								AND aplvl.RecStatus = 'A'
+								AND aplvl.ProfileTranType = 'D'
+					WHERE ma.wAgentCodeIn = @cAgentCodeIn
+				)
+				INSERT INTO #SetCreditTran_AgentProfileConditionSet
+				(
+				    RowID,
+				    AgentCodeIn,
+				    ProfileTranType,
+				    IsDefaultSetting,
+				    IsBeforeMarkerNotify,
+				    IsHoldCredit,
+				    MarkerReturnDay,
+				    IsMappingAssistantContact,
+				    IsChipIOrCashNotify,
+				    IsReceiveCashCheckInSMS,
+				    IsReceivePromoSMS,
+				    RecStatus,
+				    UpdBy,
+				    RecordState
+				)
+				SELECT  ds.RowID, 
+						ds.AgentCodeIn, 
+						'I', 
+						'N', 
+						ds.IsBeforeMarkerNotify,
+						@sStopM,  
+						ds.MarkerReturnDay, 
+						ds.IsMappingAssistantContact, 
+						ds.IsChipIOrCashNotify, 
+						ds.IsReceiveCashCheckInSMS, 
+						ds.IsReceivePromoSMS, 
+						'A', 
+						@sUpdBy,
+						CASE WHEN ds.RowID = 0 THEN 'I' ELSE 'U' END
+				FROM cteDownSet ds
+				WHERE ds.IsHoldCredit <> @sStopM
+
+				IF EXISTS(SELECT 1 FROM #SetCreditTran_AgentProfileConditionSet) BEGIN
+					SELECT @sBaseJson = (SELECT 0 AS TestMode, '' AS  NonceToken, @sUpdDt AS LastUpdDT, 'MARY_SET_CREDITTRAN' AS UpdDataSource FOR JSON PATH);
+					SELECT @sProcessJson = (SELECT * FROM #SetCreditTran_AgentProfileConditionSet FOR JSON PATH);
+
+					EXEC SUNERP.[spa].[SetProcessAgentProfileConditionSet] @sBaseJson,@sProcessJson, 0 ,'N',@pErrCode OUTPUT,@pErrMsg OUTPUT;
+
+					IF @pErrCode <> 0 BEGIN
+						RAISERROR(@pErrMsg,16,1);
+					END
+				END
+			END
+
+			FETCH NEXT FROM cur1 INTO @cRowNum,@cAgentCodeIn,@cCurrCode,@cCapitalAmt,@cCreditCapitalAmt,@cIsSyncAgentProfileConditionSet
 		END
 		CLOSE cur1
 		DEALLOCATE cur1
+
 
 		-- Return RowID affected
 		IF @pRtnTable = 'Y' BEGIN
@@ -417,5 +581,7 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sAgentSet') IS NOT NULL
 		DROP TABLE #sAgentSet 
+	IF OBJECT_ID('tempdb..#SetCreditTran_AgentProfileConditionSet') IS NOT NULL
+		DROP TABLE #SetCreditTran_AgentProfileConditionSet 
 END
 GO

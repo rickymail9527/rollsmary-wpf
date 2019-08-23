@@ -412,13 +412,13 @@ BEGIN
 		--本月轉碼 
 		SET @sMthRollingTot= ISNULL((SELECT SUM(rd.wRolling) FROM #tmpRollSum rd ),0)
 						
-		IF @pType = 'ADD' and @pShowType=''
+		IF (@pType = 'ADD' OR @pLineGrp = N'外OW') and @pShowType=''
 		BEGIN
 			--- IOU
 			SET @sIOU = ISNULL((
-				SELECT ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000
+				SELECT ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000
 					FROM eIOUTran iou WITH (NOLOCK) inner join mAgent ag on iou.wAgentCodeIn = ag.wAgentCodeIn 
-					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
+					WHERE (wTranType in ('SO', 'SR', 'IO','PO', 'IR', 'CIO', 'CIR','PR'))
 					And (wDate<@pDate Or 
 						(wDate=@pDate And wShift<=@pShift))
 					And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp Or ag.wViewGrp=@sLineGrp) 

@@ -20,7 +20,8 @@ GO
 	        @sRecCount				INT = 0,
 	        @sRuningIndex			INT = 1,
 	        @sRowID					BIGINT = 0,
-	        @sDocHandle				INT
+	        @sDocHandle				INT,
+		    @sLoopStart				INT = 1
 	        
 	    DECLARE @sReturnRowID TABLE (
 	    	RowID		BIGINT
@@ -52,7 +53,15 @@ GO
 			wBuilding,
 			wFloor,
 			wBlock,
-			wPostCode
+			wPostCode,
+			wBusinessType,
+			wBusinessCategory,
+			wUpdBy,
+			wUpdDt,
+			wDialCode,
+			wTel,
+			RecordState
+
 		*/
 	        
 	    SET @sBeginTranCount = @@trancount;
@@ -90,7 +99,18 @@ GO
 			wBuilding nvarchar(50),
 			wFloor nvarchar(15),
 			wBlock nvarchar(30),
-			wPostCode varchar(30)
+			wPostCode varchar(30),
+			wBusinessType NVARCHAR(10),
+			wBusinessCategory NVARCHAR(50),
+			wUpdBy BIGINT,
+			wUpdDt datetime2(7),
+			wDialCode VARCHAR(5),
+			wTel VARCHAR(20),
+			wCountryCode VARCHAR(14),
+			wStatus CHAR(1),
+			wRemark NVARCHAR(4000),
+			wRegisteredFund numeric(18, 4),
+			RecordState VARCHAR(1)
 	    )
 
 	    -- better don't put everything within try, for example
@@ -103,8 +123,156 @@ GO
 	        IF @sBeginTranCount = 0 BEGIN
 	        	BEGIN TRAN
 	        END
-	        
-	        IF @pActionType = 'I' BEGIN
+
+			        
+				SET @sLoopStart = 1
+				WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sDataSet_SetEAgentMDCompInfo))
+				BEGIN
+
+			    IF (SELECT RecordState FROM #sDataSet_SetEAgentMDCompInfo WHERE wRowNum = @sLoopStart) = 'I' BEGIN
+
+		        EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT		
+
+			    INSERT INTO 
+					[dbo].[eAgentMDCompInfo](
+						RowID,
+						wRefRID,
+						wWorkInfo,
+						wPosition,
+						wCompName,
+						wIsListed,
+						wListedNo,
+						wCompNationality,
+						wCompScale,
+						wEstablishment,
+						wCompType,
+						wBusiness,
+						wCompAsset,
+						wHasAssetCert,
+						wNationality,
+						wProvinceCode,
+						wCityCode,
+						wCountyCode,
+						wStreetCode,
+						wHouse,
+						wBuilding,
+						wFloor,
+						wBlock,
+						wPostCode,
+						wBusinessType,
+						wBusinessCategory,
+						wUpdBy,
+			            wUpdDt,
+			            wDialCode,
+			            wTel,
+						wCountryCode,
+						wStatus,
+						wRemark,
+		             	wRegisteredFund
+						)
+				SELECT
+	            		@sRowID,
+						wRefRID,
+						wWorkInfo,
+						wPosition,
+						wCompName,
+						wIsListed,
+						wListedNo,
+						wCompNationality,
+						wCompScale,
+						wEstablishment,
+						wCompType,
+						wBusiness,
+						wCompAsset,
+						wHasAssetCert,
+						wNationality,
+						wProvinceCode,
+						wCityCode,
+						wCountyCode,
+						wStreetCode,
+						wHouse,
+						wBuilding,
+						wFloor,
+						wBlock,
+						wPostCode,
+						wBusinessType,
+						wBusinessCategory,
+						wUpdBy,
+			            wUpdDt,
+			            wDialCode,
+			            wTel,
+						wCountryCode,
+						wStatus,
+						wRemark,
+			            wRegisteredFund
+				FROM
+					#sDataSet_SetEAgentMDCompInfo am
+				WHERE 
+					wRowNum = @sLoopStart
+	        END
+
+			ELSE IF (SELECT RecordState FROM #sDataSet_SetEAgentMDCompInfo where wRowNum = @sLoopStart) = 'U' BEGIN
+
+			UPDATE 
+					am
+	            SET
+	            	-- Can use dbo.fnGetAllFieldNameInTable('mCurrency','','N','N','Y','tmp') to get below string
+						wRefRID = tmp.wRefRID,
+						wWorkInfo = tmp.wWorkInfo,
+						wPosition = tmp.wPosition,
+						wCompName = tmp.wCompName,
+						wIsListed = tmp.wIsListed,
+						wListedNo = tmp.wListedNo,
+						wCompNationality = tmp.wCompNationality,
+						wCompScale = tmp.wCompScale,
+						wEstablishment = tmp.wEstablishment,
+						wCompType = tmp.wCompType,
+						wBusiness = tmp.wBusiness,
+						wCompAsset = tmp.wCompAsset,
+						wHasAssetCert = tmp.wHasAssetCert,
+						wNationality = tmp.wNationality,
+						wProvinceCode = tmp.wProvinceCode,
+						wCityCode = tmp.wCityCode,
+						wCountyCode = tmp.wCountyCode,
+						wStreetCode = tmp.wStreetCode,
+						wHouse = tmp.wHouse,
+						wBuilding = tmp.wBuilding,
+						wFloor = tmp.wFloor,
+						wBlock = tmp.wBlock,
+						wPostCode = tmp.wPostCode,
+						wBusinessType = tmp.wBusinessType,
+						wBusinessCategory = tmp.wBusinessCategory,
+						wUpdBy = tmp.wUpdBy,
+			            wUpdDt = tmp.wUpdDt,
+			            wDialCode = tmp.wDialCode,
+			            wTel = tmp.wTel,
+						wCountryCode = tmp.wCountryCode,
+						wRemark = tmp.wRemark,
+			            wRegisteredFund = tmp.wRegisteredFund
+	            FROM
+	            	[dbo].[eAgentMDCompInfo] am
+	            INNER JOIN
+	            	#sDataSet_SetEAgentMDCompInfo tmp ON am.RowID = tmp.RowID AND wRowNum = @sLoopStart
+
+                END
+			    ELSE IF (SELECT RecordState FROM #sDataSet_SetEAgentMDCompInfo where wRowNum = @sLoopStart) = 'D' BEGIN
+
+			    UPDATE 
+					am
+	            SET
+	            	wStatus = 'T'
+	            FROM
+	            	[dbo].[eAgentMDCompInfo] am
+	            INNER JOIN
+	            	#sDataSet_SetEAgentMDCompInfo tmp ON am.RowID = tmp.RowID AND wRowNum = @sLoopStart
+
+				END
+
+				Set @sLoopStart = @sLoopStart + 1
+	
+			END
+
+	        /*IF @pActionType = 'I' BEGIN
 				-- Set RowID by Sequence   		        
 				UPDATE #sDataSet_SetEAgentMDCompInfo SET RowID = 0;
 				SELECT @sRecCount = COUNT(*) FROM #sDataSet_SetEAgentMDCompInfo;
@@ -141,7 +309,10 @@ GO
 						wBuilding,
 						wFloor,
 						wBlock,
-						wPostCode)
+						wPostCode,
+						wBusinessType,
+						wBusinessCategory
+						)
 				SELECT
 	            		RowID,
 						wRefRID,
@@ -166,7 +337,9 @@ GO
 						wBuilding,
 						wFloor,
 						wBlock,
-						wPostCode
+						wPostCode,
+						wBusinessType,
+						wBusinessCategory
 				FROM
 					#sDataSet_SetEAgentMDCompInfo am
 	        END
@@ -199,7 +372,9 @@ GO
 						wBuilding = tmp.wBuilding,
 						wFloor = tmp.wFloor,
 						wBlock = tmp.wBlock,
-						wPostCode = tmp.wPostCode
+						wPostCode = tmp.wPostCode,
+						wBusinessType = tmp.wBusinessType,
+						wBusinessCategory = tmp.wBusinessCategory
 	            FROM
 	            	[dbo].[eAgentMDCompInfo] am
 	            INNER JOIN
@@ -213,7 +388,7 @@ GO
 
 				SET @pErrCode = 0;
 	        END
-	
+	     */
 			-- Return RowID affected
 			--SELECT
 	  --      	RowID = RowID

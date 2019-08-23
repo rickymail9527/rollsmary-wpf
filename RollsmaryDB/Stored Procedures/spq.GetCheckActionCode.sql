@@ -174,6 +174,37 @@ END
 
 Select * from @ResultSet
 
+
+	DECLARE	@SpParam AS NVARCHAR(MAX) = ''
+
+	SET @SpParam = CONCAT(
+			'@pFunctionCd=', @pFunctionCd, ', ',
+			'@pActionCode', @pActionCode, ', ',
+			'@pUserDefActionCode', @pUserDefActionCode, ', ',
+			'@pActionType', @pActionType, ', ',
+			'@pUpd', @pUpd, ', ',
+			'@pShift', @pShift, ', ',
+			'@pLineGrp', @pLineGrp, ', ',
+			'@pCompNo', @pCompNo, ', ',
+			'@pAuth', @pAuth, ', ',
+			CHAR(10), Char(13), '----------------------------------', CHAR(10), Char(13));
+
+	SET @SpParam = @SpParam + (SELECT * FROM @ResultSet FOR XML AUTO);
+
+	INSERT INTO [SUNERP_Log].[dbo].[SpLog]
+			   ([CrtTimestamp]
+			   ,[NounceToken]
+			   ,[SpName]
+			   ,[SpParam]
+			   ,[TestMode])
+		 VALUES
+			   (dbo.fnUTC8Now()
+			   ,''
+			   ,'GetCheckActionCode'
+			   ,@SpParam
+			   ,0)
+
+
 IF OBJECT_ID('tempdb..#tempinputdata') IS NOT NULL
 	DROP TABLE #tempinputdata
 

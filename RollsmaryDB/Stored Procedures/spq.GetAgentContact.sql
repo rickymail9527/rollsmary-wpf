@@ -25,8 +25,18 @@ CREATE PROCEDURE [spq].[GetAgentContact] (
 	)
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchAgentContact VARCHAR(1);
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchAgentContact OUTPUT;	--varchar(1)
 
 	;WITH cteAllAgentContact AS (
 	   SELECT RowID, wAgentCodeIn, wCurDateTime, wDeptRid, wTeamRid, wContactMethod, wContactCategory, wContactPersonRid,
@@ -37,7 +47,7 @@ BEGIN
 	   SELECT RowID, wAgentCodeIn, wCurDateTime, wDeptRid, wTeamRid, wContactMethod, wContactCategory, wContactPersonRid,
 	   wContactNumber, wContactLocation, wContactDateTime, wCurrCode, wContactContent, wExpenseAmt, wTeamShare, wDeptShare,
 	   wRemark, wUpdBy, wUpdDt, wStatus 
-	   FROM arch.vwAgentContact AS vac WHERE @sUseArch = 'Y'
+	   FROM arch.vwAgentContact AS vac WHERE @sUseArchAgentContact = 'Y'
 	), cteAgentContact AS (
 		SELECT eac.RowID,
 		eac.wAgentCodeIn,

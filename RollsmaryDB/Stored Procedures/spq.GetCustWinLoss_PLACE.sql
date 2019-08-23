@@ -127,7 +127,9 @@ BEGIN
 			wCnt INT,
 			wLastRowID bigint,
 			wLastStatus char(1),
-			wLastPotentialSMS CHAR(1)
+			wLastPotentialSMS CHAR(1),
+			wAdmissionID bigint,
+			wZoneCD varchar(10)
 	)
 
 
@@ -223,14 +225,14 @@ BEGIN
 		wCustRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wCurrCode,
 		wOperateType, wPlayType, wStatus, wUpdBy, wUpdDt, wAgentType, wCustomerRid, wRollingAmt, wBatchNo, wRouteSessionID,
 		wRouteUsrID, wRemark, (CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0) = 0 THEN ecwlt.RowID ELSE ecwlt.wRelateCustWLTranRID END) as wRelateCustWLTranRID, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS, wSeatType,
-		wOccupiedTable, wSMSRemark, wShowSMSRemark, wMDAgentType, wOpenSMSStatus
+		wOccupiedTable, wSMSRemark, wShowSMSRemark, wMDAgentType, wOpenSMSStatus, wAdmissionID
 		FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wRollTranNo, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wLikeRemark,
 		wCustRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wCurrCode,
 		wOperateType, wPlayType, wStatus, wUpdBy, wUpdDt, wAgentType, wCustomerRid, wRollingAmt, wBatchNo, wRouteSessionID,
 		wRouteUsrID, wRemark, (CASE WHEN ISNULL(vcwlt.wRelateCustWLTranRID,0) = 0 THEN vcwlt.RowID ELSE vcwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS, wSeatType,
-		wOccupiedTable, wSMSRemark, wShowSMSRemark, wMDAgentType , wOpenSMSStatus
+		wOccupiedTable, wSMSRemark, wShowSMSRemark, wMDAgentType , wOpenSMSStatus, wAdmissionID
 		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock)
 	),
 	cteLastCustWinLossRelateMaxDate AS(
@@ -366,7 +368,9 @@ BEGIN
 			cwt.wOpenSMSStatus,
 			ccwlr.wLastRowID,
 			ccwlr.wLastStatus,
-			ccwlr.wLastPotentialSMS
+			ccwlr.wLastPotentialSMS,
+			cwt.wAdmissionID,
+			tcs.ZoneCD AS wZoneCD
 		FROM cteWinLossTran AS cwt
 		LEFT JOIN cteAllCustWinLossDtl cwld
 			ON cwld.wCustWinLossTranRID = cwt.RowID
@@ -397,6 +401,11 @@ BEGIN
 			ON cwdr.wCustWinLossTranRID = cwt.RowID
 		LEFT JOIN cteCustWinLossRelate ccwlr
 			ON ccwlr.RowID = cwt.RowID
+		LEFT JOIN SUNERP.dbo.TelebetCompSet tcs 
+			ON tcs.CompNo = cwt.wCompNo 
+				--AND tcs.CageCodeIn = cwt.wCageCodeIn --層麗公司只有一個ZoneCD,所以TelebetCompSet只會有一條記錄
+
+
 		WHERE (
 				(
 					@pLineGrp = ''

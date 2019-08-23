@@ -7,8 +7,12 @@ CREATE PROCEDURE [spa].[SetMDContactNotes] (
 		版面:	場面管理->客戶接待確認->MD駐場接觸;MD原跟進接觸
 		Remark:
 		declare  @pErrMsg NVARCHAR(200) 
-		exec  [spa].[SetMDContactNotes] N'<DataSet><Record RowID="10000000010020" wPlaceNotifyTranRid="10000000010202" wRollTranNo="" wRollTranRID="10000000010509" wCName="林柏晟" wEName="LIN PO-CHEN" wAgentCode_Display="(ZU) 208組 888D" wAgentType="AGENT" wFieldIdentity="AGENT" wCompNo="10" wType="P" wAgentCodeIn="1600031718" wInDateTime="2017-01-24 09:33:42.863000" wDescrption="" wAmount="240000.0000" wCurDateTime="2017-01-24 09:33:42.863000" wTravelPeriodFromDt="2017-01-24 09:33:42.863000" wTravelPeriodToDt="2017-02-24 09:33:42.863000" wCreateBy="100000010010" wCreateCName="lego" wUpdDt="2017-01-24 09:33:42.863000" wConfirmBy="0" wContactRemark="" wOnSiteContactBy="100000010010" wFollowBy="100000010010" wUpdBy="100000010010" RecordState ="U"/></DataSet>',10,0,NULL,'N',null,@pErrMsg  output
+		--exec  [spa].[SetMDContactNotes] N'<DataSet><Record RowID="10000000010020" wPlaceNotifyTranRid="10000000010202" wRollTranNo="" wRollTranRID="10000000010509" wCName="林柏晟" wEName="LIN PO-CHEN" wAgentCode_Display="(ZU) 208組 888D" wAgentType="AGENT" wFieldIdentity="AGENT" wCompNo="10" wType="P" wAgentCodeIn="1600031718" wInDateTime="2017-01-24 09:33:42.863000" wDescrption="" wAmount="240000.0000" wCurDateTime="2017-01-24 09:33:42.863000" wTravelPeriodFromDt="2017-01-24 09:33:42.863000" wTravelPeriodToDt="2017-02-24 09:33:42.863000" wCreateBy="100000010010" wCreateCName="lego" wUpdDt="2017-01-24 09:33:42.863000" wConfirmBy="0" wContactRemark="" wOnSiteContactBy="100000010010" wFollowBy="100000010010" wUpdBy="100000010010" RecordState ="U"/></DataSet>',10,0,NULL,'N',null,@pErrMsg  output
+		exec  [spa].[SetMDContactNotes] N'<DataSet><Record wRollTranNo="10000000011038" wAgentType="AGENT" wFieldIdentity="" wAuthIdentity="AGENT" wContactRemark="" wOnSiteRemark="123123" wOnSiteContactBy="1000000124" wFollowBy="0" wUpdBy="1000000124" wUpdDt="2018-07-26T18:32:34.5013320" wIsValid="N" wMDAgentType="AGENT" RecordState="I"/></DataSet>',10,0,NULL,'Y',null,@pErrMsg  output
 		select @pErrMsg
+
+
+
 
 */
     @pXML			  XML,
@@ -41,6 +45,11 @@ BEGIN
 	   @sRowID		BIGINT	  = 0,
 	   @sNow			DATETIME2	  = dbo.fnUTC8Now();
 
+    DECLARE
+	   @sCustName	 NVARCHAR(50) = '',
+	   @sAgentType NVARCHAR(50) = '',
+	   @sSMSType varchar(50) = '';
+
     SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
 
@@ -65,6 +74,10 @@ BEGIN
 			  wOnSiteRemark NVARCHAR(3800),
 			  wAuthIdentity VARCHAR(15),
 			  wIsValid CHAR(1),
+			  wMDAgentType VARCHAR(15),
+			  wFollowInputType VARCHAR(20),
+			  wOnSiteContactInputType VARCHAR(20),
+			  wIsValidGPS CHAR(1),
 			  RecordState VARCHAR(1)
 		   );
 
@@ -107,7 +120,12 @@ BEGIN
 									   wUpdDt,
 									   wOnSiteRemark,
 									   wAuthIdentity,
-									   wIsValid
+									   wIsValid,
+									   wMDAgentType,
+									   wOnSiteContactDt,
+									   wFollowInputType,
+									   wOnSiteContactInputType,
+									   wIsValidGPS 
 								    )
 		  SELECT
 			 RowID,
@@ -121,11 +139,232 @@ BEGIN
 			 wUpdBy,
 			 wUpdDt,
 			 ISNULL(wOnSiteRemark, ''),
-			 wAuthIdentity,
-			 (CASE WHEN (ISNULL(wFollowBy, 0) = 0) THEN 'N' ELSE wIsValid END)
+			 ISNULL(wAuthIdentity,''),
+			 (CASE WHEN (ISNULL(wFollowBy, 0) = 0) THEN 'N' ELSE wIsValid END),
+			 wMDAgentType,
+			 IIF(ISNULL(wOnSiteContactBy, 0) <> 0,  @sNow, NULL),
+			 wFollowInputType,
+			 wOnSiteContactInputType,
+			 ISNULL(wIsValidGPS, '')
+
 		  FROM #sDataSet_SetMDContactNotes
 		  WHERE RecordState = 'I';
 
+		 --For SUNERP SMS, resend hold sms
+		;WITH cteSMSQueProcs AS (
+			SELECT ROW_NUMBER() OVER (ORDER BY qp.CrtDT) AS RowNum, qp.RowID
+		  FROM #sDataSet_SetMDContactNotes sdssmn
+		  INNER JOIN SUNERP.dbo.PitTran AS pt ON sdssmn.wRollTranNo = pt.RollTranNo
+		  INNER JOIN SUNERP.dbo.SMSQueProcs qp ON qp.ReferRID = pt.RowID AND qp.RecStatus IN ('H','O', 'E') AND qp.SMSType IN ('PITTRAN', 'PITTRAN_TRIP')  
+		)
+		UPDATE qp SET
+			RecStatus = 'O', 
+			UpdDT = DATEADD(SECOND, RowNum * 20, dbo.fnUTC8Now()),
+			ActionDT = DATEADD(SECOND, RowNum * 20, dbo.fnUTC8Now())
+		FROM cteSMSQueProcs cqp 
+		INNER JOIN SUNERP.dbo.SMSQueProcs qp ON cqp.RowID = qp.RowID
+
+		/*
+		CREATE TABLE #tmpApiLog ( 
+			wTableRowID    bigint
+		)
+
+		INSERT INTO #tmpApiLog(
+			wTableRowID
+		)
+		  SELECT
+			esl.wTableRowID
+		  FROM #sDataSet_SetMDContactNotes sdssmn
+		  INNER JOIN dbo.eRollTran ert ON sdssmn.wRollTranNo = ert.wTranNo
+		  INNER JOIN dbo.eSMSHoldLog esl ON esl.wTableName = 'eRollTran' AND esl.wTableRowID = ert.RowID AND esl.wStatus = 'O'
+		  WHERE RecordState = 'I'
+		  GROUP BY wTableRowID
+
+
+		  --SELECT * FROM #tmpApiLog;
+
+		  --new send sms logic
+		  DECLARE 
+			@wRowID	bigint
+
+		DECLARE cusorMDCNApiLog CURSOR FORWARD_ONLY
+		  FOR
+		  SELECT wTableRowID
+		  FROM #tmpApiLog tal
+
+		  OPEN cusorMDCNApiLog
+
+		  FETCH NEXT FROM cusorMDCNApiLog INTO 
+			@wRowID
+
+
+		WHILE (@@FETCH_STATUS = 0)
+		BEGIN
+			DECLARE @vXML XML;
+			SELECT @vXML = (SELECT 
+					ISNULL(@pMainCompNo,99) AS wCompNo, 
+					'HOLDSMS' AS wProcsType, 
+					'spa.SetHoldSMSToAPILog' AS wSpName, 
+					@sNow AS wUpdDt,
+					@sNow AS wCrtDt,
+					'@pTableRowID=' + CONVERT(VARCHAR(255),@wRowID)  + ',@pCompNo=' + CONVERT(VARCHAR(255),ISNULL(@pMainCompNo,99)) 
+					+ ',@pIsExpired=''N'''
+					+ ', @pErrCode=@pErrCode OUTPUT, @pErrMsg=@pErrMsg OUTPUT' AS wSpParam,
+					NULL AS wUpdBy
+			FOR XML RAW('Record'), ROOT('DataSet'));
+
+			EXEC [spa].[SetQueProcs] 'HOLDSMS',@vXML,@pErrCode OUTPUT, @pErrMsg OUTPUT
+
+			FETCH NEXT FROM cusorMDCNApiLog INTO 
+			@wRowID
+
+		END
+
+		  CLOSE cusorMDCNApiLog
+		  DEALLOCATE cusorMDCNApiLog
+		  */
+
+--		  DECLARE 
+--			@cSMSHoldLogRowID	bigint,
+--			@cCompNo			int, 
+--			@cApiName 			VARCHAR(50), 
+--			@cQueryStr 			NVARCHAR(500), 
+--			@cPostData 			NVARCHAR(4000), 
+--			@cTranType 			VARCHAR(1), 
+--			@cSrc 				VARCHAR(10), 
+--			@cResponse 			NVARCHAR(500), 
+--			@cFailCnt 			INT, 
+--			@cReferRID 			BIGINT, 
+--			@cStatus 			VARCHAR(1),
+--			@cActionDt			DATETIME2,
+--			@cType				VARCHAR(10)
+
+--		  DECLARE cuApiLog CURSOR FORWARD_ONLY
+--		  FOR
+--		  SELECT wSMSHoldLogRowID,
+--			wCompNo,
+--		  	wApiName,
+--			wQueryStr,
+--			wPostData,
+--			wTranType,
+--			wSrc,
+--			wResponse,
+--			wFailCnt,
+--			wReferRID,
+--			wStatus,
+--			wActionDt,
+--			wType
+--		  FROM #tmpApiLog tal
+		  
+--		  OPEN cuApiLog
+		  
+--		  FETCH NEXT
+--		  FROM cuApiLog
+--		  INTO 
+--			@cSMSHoldLogRowID,
+--			@cCompNo,
+--		  	@cApiName,
+--			@cQueryStr,
+--			@cPostData,
+--			@cTranType,
+--			@cSrc,
+--			@cResponse,
+--			@cFailCnt,
+--			@cReferRID,
+--			@cStatus,
+--			@cActionDt,
+--			@cType
+		  
+--		  WHILE (@@FETCH_STATUS = 0)
+--		  BEGIN
+--			SET @sCustName = ''
+--			SET @sAgentType = ''
+
+--			 SELECT
+--				@sCustName = ecwlt.wCustName,
+--				@sAgentType = IIF(ecwlt.wAgentType = 'AGENT', N'代理', N'玩家'),
+--				@sSMSType = es.wType
+--			 FROM dbo.eSMSDtl AS esd
+--			 INNER JOIN dbo.eSMS AS es ON es.RowID = esd.wRefRowID
+--			 INNER JOIN dbo.eCustWinLossTran AS ecwlt ON ecwlt.RowID = es.wReferRid
+--			 WHERE es.wType IN ('SMS_CUSTWINLOSS_OPEN', 'SMS_CUSTWINLOSS_EXIT', 'SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2')
+--				  AND esd.RowID = @cReferRID;
+
+--			DECLARE @sOrgCustWLAgentType nvarchar(50)
+--			DECLARE @sNewCustWLAgentType nvarchar(50)
+--			DECLARE @sOrgCustWLCustName nvarchar(50)
+--			DECLARE @sNewCustWLCustName nvarchar(50)
+--			DECLARE @sWLAgentTypeStartIndex int, @sWLAgentTypeEndIndex int
+--			DECLARE @sWLCustNameStartIndex int, @sWLCustNameEndIndex int
+
+--			IF @sSMSType IN ('SMS_CUSTWINLOSS_OPEN', 'SMS_CUSTWINLOSS_EXIT') BEGIN
+--				SELECT @sWLAgentTypeStartIndex = CHARINDEX(N'本場身份', @cPostData)
+--				SELECT @sWLAgentTypeEndIndex = CHARINDEX(N'系統身份', @cPostData)
+--				SELECT @sOrgCustWLAgentType = SUBSTRING(@cPostData, @sWLAgentTypeStartIndex, @sWLAgentTypeEndIndex-@sWLAgentTypeStartIndex)
+
+--				SET @sNewCustWLAgentType = N'本場身份：' + @sAgentType + (CASE WHEN @sOrgCustWLAgentType LIKE N'%(股東)%' THEN N'(股東)' ELSE '' END) +'
+--'
+--				SET @cPostData = replace(@cPostData,@sOrgCustWLAgentType,@sNewCustWLAgentType)
+
+--				SELECT @sWLCustNameStartIndex = CHARINDEX(N'客人名稱', @cPostData)
+--				SELECT @sWLCustNameEndIndex = CHARINDEX(N'特徵', @cPostData)
+--				SELECT @sOrgCustWLCustName = SUBSTRING(@cPostData, @sWLCustNameStartIndex, @sWLCustNameEndIndex-@sWLCustNameStartIndex)
+
+--				SET @sNewCustWLCustName = N'客人名稱：' + @sCustName +'
+--'
+--				SET @cPostData = replace(@cPostData,@sOrgCustWLCustName,@sNewCustWLCustName)
+--			END 
+--			ELSE IF @sSMSType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2' BEGIN
+--				SELECT @sWLCustNameStartIndex = CHARINDEX(N'客人名稱', @cPostData)
+--				SELECT @sWLCustNameEndIndex = CHARINDEX(N'需求', @cPostData)
+--				SELECT @sOrgCustWLCustName = SUBSTRING(@cPostData, @sWLCustNameStartIndex, @sWLCustNameEndIndex-@sWLCustNameStartIndex)
+
+--				SET @sNewCustWLCustName = N'客人名稱：' + @sCustName +'
+--'
+--				SET @cPostData = replace(@cPostData,@sOrgCustWLCustName,@sNewCustWLCustName)
+--			END
+
+--		  	EXEC [spa].[WriteApiLog]
+--				@pCompNo = @cCompNo,
+--				@pApiName = @cApiName,
+--				@pQueryStr = @cQueryStr,
+--				@pPostData = @cPostData,
+--				@pTranType = @cTranType,
+--				@pSrc = @cSrc,
+--				@pResponse = @cResponse,
+--				@pFailCnt = @cFailCnt,
+--				@pReferRID = @cReferRID,
+--				@pStatus = @cStatus,
+--				@pActionDt = @cActionDt,
+--				@pType = @cType,
+--				@pRtnCode = @pErrCode OUTPUT,
+--				@pErrMsg = @pErrMsg OUTPUT;
+				
+--			IF @pErrCode = 0 BEGIN
+--				UPDATE esl SET esl.wStatus = 'C', esl.wUpdDt = @sNow
+--				FROM dbo.eSMSHoldLog esl
+--				WHERE esl.RowID = @cSMSHoldLogRowID
+--			END
+		  
+--		  	fetch next from cuApiLog into 
+--					@cSMSHoldLogRowID,
+--					@cCompNo,
+--		  			@cApiName,
+--					@cQueryStr,
+--					@cPostData,
+--					@cTranType,
+--					@cSrc,
+--					@cResponse,
+--					@cFailCnt,
+--					@cReferRID,
+--					@cStatus,
+--					@cActionDt,
+--					@cType
+--		  END
+
+--		  CLOSE cuApiLog
+
+--		  DEALLOCATE cuApiLog
 	   END;
 
 	   IF EXISTS (SELECT 1 FROM #sDataSet_SetMDContactNotes WHERE RecordState = 'U')
@@ -138,12 +377,19 @@ BEGIN
 			 md.wContactRemark = ISNULL(ds.wContactRemark, md.wContactRemark),
 			 md.wOnSiteContactBy = ISNULL(ds.wOnSiteContactBy, md.wOnSiteContactBy),
 			 md.wFollowBy = ISNULL(ds.wFollowBy, md.wFollowBy),
-			 md.wFollowDt = ISNULL(ds.wFollowDt,md.wFollowDt),--IIF(ISNULL(ds.wFollowBy, 0) <> 0 AND md.wFollowDt IS NULL, IIF(ISNULL(ds.wFollowDt, '') = '', @sNow, ds.wFollowDt), NULL),
+			 --md.wFollowDt = ISNULL(ds.wFollowDt, md.wFollowDt),--IIF(ISNULL(ds.wFollowBy, 0) <> 0 AND md.wFollowDt IS NULL, IIF(ISNULL(ds.wFollowDt, '') = '', @sNow, ds.wFollowDt), NULL),
+			 md.wFollowDt = IIF(ISNULL(md.wFollowDt,'') = '', (IIF(ISNULL(ds.wFollowBy, 0) <> 0,@sNow, NULL)),md.wFollowDt),
 			 md.wUpdBy = ds.wUpdBy,
 			 md.wUpdDt = ds.wUpdDt,
 			 md.wOnSiteRemark = ISNULL(ds.wOnSiteRemark, md.wOnSiteRemark),
 			 md.wAuthIdentity = ds.wAuthIdentity,
-			 md.wIsValid = (CASE WHEN (ISNULL(ds.wFollowBy, 0) = 0) THEN 'N' ELSE ds.wIsValid END)
+			 md.wIsValid = IIF(md.wIsValid = 'Y', 'Y', (CASE WHEN (ISNULL(ds.wFollowBy, 0) = 0) THEN 'N' ELSE ds.wIsValid END)),
+			 md.wMDAgentType = ds.wMDAgentType,
+			 md.wOnSiteContactDt = IIF(ISNULL(md.wOnSiteContactBy,'') = '', (IIF(ISNULL(ds.wOnSiteContactBy, 0) <> 0,@sNow, NULL)),md.wOnSiteContactDt),
+			 md.wFollowInputType = ds.wFollowInputType,
+		     md.wOnSiteContactInputType = ds.wOnSiteContactInputType,
+			 md.wIsValidGPS = ISNULL(ds.wIsValidGPS,'')
+
 		  FROM dbo.eMDContactNotes AS md
 		  INNER JOIN #sDataSet_SetMDContactNotes AS ds ON ds.RowID = md.RowID
 		  WHERE ds.RecordState = 'U';
@@ -216,6 +462,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sDataSet_SetMDContactNotes') IS NOT NULL
 	   DROP TABLE #sDataSet_SetMDContactNotes;
 END;
+
 
 
 GO

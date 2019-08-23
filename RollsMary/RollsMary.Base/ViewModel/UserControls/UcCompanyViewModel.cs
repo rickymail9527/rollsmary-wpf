@@ -538,13 +538,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         }
                         //VisCurrCode = Visibility.Visible;
                         if (IsShowDropDownComp) {
-                            if (!IsHideCurrCode) { 
-                            if (!IsShowAllCurrency) {
-                                __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
-                            } else {
-                                __currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll.Where(q => UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
-                            }
-                        } else { __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.ToList(); }
+                            if (!IsHideCurrCode) {
+                                if (!IsShowAllCurrency) {
+                                    __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
+                                } else {
+                                    __currCodeResult = Share.Global.OptionLst.CurrCodeLst.OptionsAll.Where(q => UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.Key)).ToList();
+                                }
+                            } else { __currCodeResult = Share.Global.OptionLst.CurrCodeLst.Options.ToList(); }
                             //wCurrCode = UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCode;
                         } else {
                             __currCodeResult = new List<Option>();

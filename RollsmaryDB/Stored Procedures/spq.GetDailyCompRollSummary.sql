@@ -9,11 +9,22 @@ CREATE PROCEDURE [spq].[GetDailyCompRollSummary]
 	exec [spq].[GetDailyCompRollSummary] '2010-10-05'
 	*/
 AS
+--DECLARE
+--	@pDate DATE = '2019-05-23'
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime, -- varchar(20)
+						@pUseArch = @sUseArcheRollTran OUTPUT;
 
 	DECLARE @sReturn TABLE (
 		wNumOfActiveAcc INT,
@@ -37,12 +48,13 @@ BEGIN
 		@sTopRollingAcc_wAgentCodeIn VARCHAR(14),
 		@sTopRollingAcc_wCName NVARCHAR(30),
 		@sTopRollingAcc_wAgentCode_Display NVARCHAR(30),
-		@sTopRollingAmt DECIMAL(18, 4);
+		@sTopRollingAmt DECIMAL(18, 4),
+		@sTopRollingLocation NVARCHAR(10)
 	
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wDate, wAgentCodeIn, wCompNo, wRolling, wFxRate, wFxRateChip, wSettleInstantTranNo
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wDate, wAgentCodeIn, wCompNo, wRolling, wFxRate, wFxRateChip, wSettleInstantTranNo
 		from dbo.eRollTranDtl WITH (nolock)
@@ -131,6 +143,8 @@ BEGIN
 		@sNumOfActiveMacauAcc = SUM(IsMacau)
 	FROM cteUpdAcc
 
+
+
 	SELECT @sTotalRollingAmt = Sum(wRolling * wFxRate * ert.wFxRateChip),
 		@sTotalRollingMacauAmt = Sum(CASE WHEN mc.wLocation = 'macau' THEN wRolling * wFxRate * ert.wFxRateChip ELSE 0 END)
 	FROM #sAllRollTranDtl ert WITH (nolock)
@@ -138,6 +152,10 @@ BEGIN
 		ON mc.wCompNo = ert.wCompNo
 	WHERE wDate = @pDate		
 		and isnull(ert.wSettleInstantTranNo,'')=''  -- Igore Any Instant Settlement
+
+	;WITH cteExAgentList AS (
+			SELECT wAgentCodeIn FROM dbo.mAgent WHERE wAgentCode_Old IN ('JJ88888', 'JJ88889')
+		)
 
 	SELECT TOP 1 @sTopRollingAmt = SUM(ert.wRolling * ert.wFxRate * ert.wFxRateChip),
 		@sTopRollingAcc_wCName = ma.wCName,
@@ -148,10 +166,27 @@ BEGIN
 		ON ma.wAgentCodeIn = ert.wAgentCodeIn
 	where ert.wDate = @pDate
 		and isnull(ert.wSettleInstantTranNo,'')=''  -- Igore Any Instant Settlement
+		and ma.wAgentCodeIn NOT IN (
+			SELECT wAgentCodeIn FROM cteExAgentList 
+		)
 	GROUP BY ert.wAgentCodeIn,
 		ma.wCName,
 		ma.wAgentCode_Display
 	ORDER BY SUM(ert.wRolling * ert.wFxRate * ert.wFxRateChip) DESC
+
+	SELECT TOP 1 @sTopRollingLocation = lu.wTitle
+	--SELECT lu.wTitle, SUM(ert.wRolling * ert.wFxRate * ert.wFxRateChip)
+	FROM #sAllRollTranDtl ert
+	INNER JOIN dbo.mCompany mc
+	ON ert.wCompNo = mc.wCompNo
+	INNER JOIN mLookUp lu
+	ON lu.wType = 'COUNTRY'
+	AND  mc.wLocation = lu.wCode
+	WHERE ert.wAgentCodeIn = @sTopRollingAcc_wAgentCodeIn
+	GROUP BY ert.wAgentCodeIn,
+	lu.wTitle
+	ORDER BY SUM(ert.wRolling * ert.wFxRate * ert.wFxRateChip) DESC
+
 
 	SELECT ISNULL(@sNumOfActiveAcc,0) AS wNumOfActiveAcc,
 		ISNULL(@sNumOfActiveMacauAcc,0) AS wNumOfActiveMacauAcc,
@@ -160,9 +195,14 @@ BEGIN
 		ISNULL(@sTopRollingAcc_wAgentCodeIn,'') AS wTopRollingAcc_wAgentCodeIn,
 		ISNULL(@sTopRollingAcc_wCName,'') AS wTopRollingAcc_wCName,
 		ISNULL(@sTopRollingAcc_wAgentCode_Display,'') AS wTopRollingAcc_wAgentCode_Display,
-		ISNULL(@sTopRollingAmt,0) AS wTopRollingAmt;
-END
+		ISNULL(@sTopRollingAmt,0) AS wTopRollingAmt,
+		ISNULL(@sTopRollingLocation, '') AS wTopRollingLocation
+			
+	IF object_id('tempdb..#sAllRollTranDtl') IS NOT NULL
+	DROP TABLE #sAllRollTranDtl
 
+
+END
 
 
 

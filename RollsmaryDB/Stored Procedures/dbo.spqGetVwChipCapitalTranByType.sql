@@ -163,9 +163,9 @@ BEGIN
 				ct.wCurrCode, mc.wTelbCustomerID
 			FROM
 				eCustomerChipTran ct WITH (NOLOCK)
-			LEFT JOIN
+			INNER JOIN
 				mCompany m WITH (NOLOCK) ON m.wCompNo = ct.wCompNo
-			LEFT JOIN
+			INNER JOIN
 				mAgent a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn
 			LEFT JOIN
 				mUsr u WITH (NOLOCK) ON ct.wUpdBy = u.RowID
@@ -230,9 +230,9 @@ BEGIN
 				ct.wCurrCode, '' as wTelbCustomerID
 			FROM
 				eChipTran ct WITH (NOLOCK)
-			LEFT JOIN
+			INNER JOIN
 				mCompany m WITH (NOLOCK) ON m.wCompNo = ct.wCompNo
-			LEFT JOIN
+			INNER JOIN
 				mAgent a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn
 			LEFT JOIN
 				mUsr u WITH (NOLOCK) ON ct.wUpdBy = u.RowID
@@ -299,9 +299,9 @@ BEGIN
 					--------------------------------
 				FROM
 					eCapitalTran ct WITH (NOLOCK)
-				LEFT JOIN
+				INNER JOIN
 					mCompany m WITH (NOLOCK) ON m.wCompNo = ct.wCompNo
-				LEFT JOIN
+				INNER JOIN
 					mAgent a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn
 				LEFT JOIN
 					mUsr u WITH (NOLOCK) ON ct.wUpdBy = u.RowID

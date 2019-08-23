@@ -27,7 +27,7 @@ BEGIN
 	--  wRank				INT,			--排名
 	--  wAgentCodeIn		VARCHAR(14),	--下線 CodeIn
 	--	wAgentCode			NVARCHAR(20),	--下線
-	--	wAgentCName			NVARCHAR(30),	--下線名稱
+	--	wAgentCName			NVARCHAR(50),	--下線名稱
 	--  wCheckInCnt			INT				--進場次數
 	--);
 	--select * from @sRtnLst
@@ -44,18 +44,28 @@ BEGIN
 	 END
 	SELECT * INTO #subAgentCodeInRolling FROM dbo.fnGetLevelListWithFilter(NULL, @pYearMth, 'N', 'Y', '', @pAgentCodeIn, 0, 'N')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	------------------------------------------------------------------------------------
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wShowType  from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wSetType, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wSetType, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wSetType, wPeriodCodeIn from dbo.eRollTranDtl WITH (nolock)
 		), cteRoll AS (
@@ -97,4 +107,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#subAgentCodeInRolling') IS NOT NULL
 		DROP TABLE #subAgentCodeInRolling
 END
+
+
 GO

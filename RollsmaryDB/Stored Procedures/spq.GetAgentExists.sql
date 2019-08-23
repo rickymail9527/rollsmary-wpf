@@ -41,6 +41,22 @@ BEGIN TRY
 				  OR (@pType = 'wTelSMS' AND wTelSMS = @pValue)
 				  OR (@pType = 'wIDNo' AND wIDNo = @pValue)
 				  ) AND (wType = 'AGENT') AND (RowID <> @pRowId) AND (wStatus = 'A')
+		UNION
+		SELECT
+			DISTINCT
+			wRowNum = 0, ac.RowID, wCompNo = 10, wCageCodeIn = 1000000001, wGroupNo = 0, wAgentNo = 0,
+			wAgentCode_Display = '', wAgentCode = ac.wValue, wSubCode = '', wAgentCodeIn = '', wCName = N'曾經使用的戶號不能重用',
+			wEName = '', wNickName = '', wSex = 'M', wTel = '', wTelSMS = '', wIDType = '', wIDNo = '', wAgentLevel = 3, wUpLvlAgentCodeIn = '', wStatus = 'T'
+		FROM
+			dbo.mAgentCategory ac
+		WHERE
+			@pType IN ('wAgentCode','wAgentCode_Old')
+		AND
+			ac.wType = 'RESERVED_ACC_NO' 
+		AND 
+			ac.wValue = @pValue 
+		AND 
+			(ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))
 	), tCount AS (
 		SELECT COUNT(*) AS wRecordCount FROM tResult
 	)

@@ -20,14 +20,24 @@ BEGIN
     SET @pFDate = ISNULL(@pFDate, CAST('1900-01-01' AS DATE));
     SET @pTDate = ISNULL(@pTDate, dbo.fnUTC8Now());
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wInDateTime, wOutDateTime, wChipCode, wAgentCodeIn, wCurrCode, wCardCode,
 		wRolling, wRollingKey, wTableCheckOutAmt, wTips, wWinLoss, wStatus, wTableType, wShowType, wPlayType, wPeriodCodeIn
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wInDateTime, wOutDateTime, wChipCode, wAgentCodeIn, wCurrCode, wCardCode,
 		wRolling, wRollingKey, wTableCheckOutAmt, wTips, wWinLoss, wStatus, wTableType, wShowType, wPlayType, wPeriodCodeIn 

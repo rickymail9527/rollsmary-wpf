@@ -37,7 +37,8 @@ BEGIN
 		@sDocHandle INT
 
 	DECLARE
-		@sGuid VARCHAR(30) = dbo.fnGetGuid(@sMainCompNo, 'SUN')
+		@sGuid VARCHAR(30) = dbo.fnGetGuid(@sMainCompNo, 'SUN'),
+		@sAgentUpBy BIGINT = 0;
 
 	SET @sBeginTranCount = @@trancount;
 
@@ -119,6 +120,12 @@ BEGIN
 
 			--------------------------------------------------------------------------------------------------
 			
+			SELECT TOP 1 @sAgentUpBy = etr.wUpdBy
+			FROM dbo.eApiAuthTran eaat
+			INNER JOIN dbo.eTelRequest etr ON eaat.wReferGuid = etr.wKey
+			WHERE eaat.RowID = @pRequestID
+			ORDER BY etr.wUpdDt DESC;
+
 			SELECT ma.*
 			INTO #tmpAgent 
 			FROM dbo.mAgent ma 
@@ -127,7 +134,8 @@ BEGIN
 			AND ISNULL(ds.wIVR_Old,'') = ISNULL(ma.wIVRPwd,'')
 
 			UPDATE ma SET 
-			ma.wIVRPwd = ds.wIVR_New
+			ma.wIVRPwd = ds.wIVR_New,
+			ma.wUpdBy = @sAgentUpBy
 			FROM #tmpAgent ma
 			INNER JOIN #sDataSet_SUN_SetIVR ds
 			ON ma.wAgentCodeIn = ds.wAgentCodeIn

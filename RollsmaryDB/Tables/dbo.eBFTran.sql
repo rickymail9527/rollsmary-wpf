@@ -124,3 +124,9 @@ CREATE NONCLUSTERED INDEX [IdxNC05_eBFTran_wCompNo_2] ON [dbo].[eBFTran] ([wComp
 GO
 CREATE NONCLUSTERED INDEX [IdxNC02_eBFTran_wItemGrp] ON [dbo].[eBFTran] ([wItemGrp]) INCLUDE ([wActionType], [wAgentCodeIn], [wCompNo], [wInAmt], [wOutAmt], [wPeriodCodeIn_Process], [wSettleTranNo]) ON [PRIMARY]
 GO
+EXEC sp_addextendedproperty N'MS_Description', N'通用分 = NORMAL
+永利通用分 = WYNN_POINT
+永利不通用分 = WYNN_NONSHARE_POINT
+月息積分 = MTHINT_POINT
+電投積分 = TELEBET_POINT', 'SCHEMA', N'dbo', 'TABLE', N'eBFTran', 'COLUMN', N'wPointType'
+GO

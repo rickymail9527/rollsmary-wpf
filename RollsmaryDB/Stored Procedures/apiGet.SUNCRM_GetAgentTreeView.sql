@@ -19,7 +19,7 @@ BEGIN
 		--	wAgentLevel int,
 		--	wAgentCodeIn VARCHAR(14),
 		--	wAgentCode_Display NVARCHAR(30),
-		--	wCName NVARCHAR(30),
+		--	wCName NVARCHAR(50),
 		--	wAgentType VARCHAR(30),
 		--	wSubAgentCnt_Agent int,
 		--	wSubAgentCnt_Player int, 

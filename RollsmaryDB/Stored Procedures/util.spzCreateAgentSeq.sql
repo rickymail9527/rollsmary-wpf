@@ -102,11 +102,17 @@ BEGIN
 	END
 	ELSE
 	BEGIN
+		-- Update Agent
 		Update m Set wSort1=s.wSort1, wSort2=s.wSort2, wSort3=s.wSort3
 			From mAgent m Left Join #sAgentLst s on s.wRowID = m.RowID
 			Where isnull(m.wSort1, '') <> s.wSort1 Or 
 				  isnull(m.wSort2, '') <> s.wSort2 Or 
 				  isnull(m.wSort3, '') <> s.wSort3;
+
+		-- Update Auth
+		Update m Set wSort1=s.wSort1, wSort2=s.wSort2, wSort3=s.wSort3
+			From mAgent m Left Join #sAgentLst s on s.wAgentCodeIn = m.wUpLvlAgentCodeIn
+			Where s.wRowID is not null And m.wType != 'AGENT'
 	END
 
 	IF OBJECT_ID('tempdb..#sAgentLst') IS NOT NULL 

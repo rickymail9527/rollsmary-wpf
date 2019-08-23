@@ -8,29 +8,44 @@ CREATE PROCEDURE [spq].[GetCounterBalDetails] (
 	@wCageCodeIn As Varchar(14),
 	@wYearMth AS VARCHAR(6),
 	@wCounterChipCode AS VARCHAR(10),
-	@wShowType AS VARCHAR(3)
+	@wShowType AS VARCHAR(3) -- 	-- 2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE(Save到eCounterBal.wShowType='BE')
 	/*
-	   exec spq.GetCounterBalDetails '', 37, '206106', 'PHPB', 'B'
+	   exec spq.GetCounterBalDetails '', 37, '206106', 'PHPB', 'B',''
 	*/
 	)
 AS
 SET NOCOUNT ON;
 
-DECLARE @sUseArch VARCHAR(1)
-SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@wYearMth, '01'))
+IF @wShowType = 'EAB' OR @wShowType = 'TAB'
+BEGIN
+	SET @wShowType = 'BE'  --只Filter eCounterBal 的wShowType,所以直接在這里轉
+END	
+
+--DECLARE @sUseArch VARCHAR(1)
+--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@wYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCounterBal VARCHAR(1);
+
+	SET @sTable = 'eCounterBal';
+	SET @sDateTime = CONCAT(@wYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCounterBal OUTPUT; 	
 
 ;WITH cteAllCounterBal AS (
 	SELECT RowID, wShift, wTranNo, wChipCode, wPeriodCodeIn, wCompNo, wCageCodeIn, wLineGrp,wCounterChipCode, wShowType, wUpdDt
 	FROM dbo.eCounterBal AS ecb WITH (nolock)
 	UNION ALL
 	SELECT RowID, wShift, wTranNo, wChipCode, wPeriodCodeIn, wCompNo, wCageCodeIn, wLineGrp,wCounterChipCode, wShowType, wUpdDt
-	FROM arch.vwCounterBal AS vcb WITH (nolock) WHERE @sUseArch = 'Y'
+	FROM arch.vwCounterBal AS vcb WITH (nolock) WHERE @sUseArcheCounterBal = 'Y'
 ), cteAllCounterBalDtl AS (
 	SELECT RowID, wAmount, wItemCode, wCompNo, wCageCodeIn, wCurrCode, wTranNo, wCurDateTime, wChipCode, wUpdBy, wUpdDt, wPeriodCodeIn
 	FROM dbo.eCounterBalDtl AS ecbd WITH (nolock)
 	UNION ALL
 	SELECT RowID, wAmount, wItemCode, wCompNo, wCageCodeIn, wCurrCode, wTranNo, wCurDateTime, wChipCode, wUpdBy, wUpdDt, wPeriodCodeIn
-	FROM arch.vwCounterBalDtl AS vcbd WITH (nolock) WHERE @sUseArch = 'Y'
+	FROM arch.vwCounterBalDtl AS vcbd WITH (nolock) WHERE @sUseArcheCounterBal = 'Y'
 )
 SELECT cbt.RowID,
 	cbt.wCompNo,

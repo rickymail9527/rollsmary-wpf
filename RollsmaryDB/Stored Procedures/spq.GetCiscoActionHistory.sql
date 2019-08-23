@@ -32,18 +32,34 @@ AS
     IF @pPageSize <= 0
         SET @pPageSize = 0;
 
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDateFrom)
-    
+    --DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDateFrom)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheTelRequest VARCHAR(1),
+			@sUseArchePushData VARCHAR(1);
+
+	SET @sTable = 'eTelRequest';
+	SET @sDateTime = @pDateFrom ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelRequest OUTPUT; 
+
+	SET @sTable = 'ePushData';
+	SET @sDateTime = @pDateFrom ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArchePushData OUTPUT; 
+						    
     ;WITH    cteAllTelRequest AS (
 				SELECT etr.RowID, etr.wTelExt_In, etr.wTelExt_Out, etr.wKey, etr.wTelNo, etr.wHasIVR, etr.wAgentCodeIn FROM dbo.eTelRequest AS etr WITH (nolock)
 				UNION ALL
-				SELECT vtr.RowID, vtr.wTelExt_In, vtr.wTelExt_Out, vtr.wKey, vtr.wTelNo, vtr.wHasIVR, vtr.wAgentCodeIn FROM arch.vwTelRequest AS vtr WITH (nolock) WHERE @sUseArch = 'Y'
+				SELECT vtr.RowID, vtr.wTelExt_In, vtr.wTelExt_Out, vtr.wKey, vtr.wTelNo, vtr.wHasIVR, vtr.wAgentCodeIn FROM arch.vwTelRequest AS vtr WITH (nolock) WHERE @sUseArcheTelRequest = 'Y'
 				), 		  
 		  cteAllPushData AS (
 			 SELECT epd.wStatusCode, epd.wUpdDt, epd.wValue, epd.wKey FROM dbo.ePushData AS epd
 			 UNION ALL
-			 SELECT vpd.wStatusCode, vpd.wUpdDt, vpd.wValue, vpd.wKey FROM arch.vwPushData AS vpd WHERE @sUseArch = 'Y'
+			 SELECT vpd.wStatusCode, vpd.wUpdDt, vpd.wValue, vpd.wKey FROM arch.vwPushData AS vpd WHERE @sUseArchePushData = 'Y'
 		  ),
 			cteRawData
               AS ( SELECT   a.wAgentCode AS agent_code,

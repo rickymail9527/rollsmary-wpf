@@ -24,6 +24,10 @@ namespace RollsMary.Data.RequestModels.Others {
         public string pRecStatus { get; set; }
 
         [DataMember]
+        [JsonProperty(PropertyName = "remittanceRecStatus")]
+        public int pRemittanceRecStatus { get; set; }
+
+        [DataMember]
         [JsonProperty(PropertyName = "pageSize")]
         public int pageSize { get; set; }
 

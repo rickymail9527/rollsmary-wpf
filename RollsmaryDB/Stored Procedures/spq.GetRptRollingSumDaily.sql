@@ -67,7 +67,8 @@ CREATE PROCEDURE [spq].[GetRptRollingSumDaily]
 			@pPlayType = '', -- varchar(10)
 			@pCustType = '', -- varchar(1)
 			@pIsCompAcc = 'N', -- varchar(1)
-			@pLang = 'en-GB' -- varchar(10)
+			@pLang = 'en-GB', -- varchar(10)
+			@pIncludeInactiveAccount ='N'  -- varchar(1)
 
 		-- AgentLevel >0 
 		EXEC spq.GetRptRollingSumDaily 
@@ -90,7 +91,8 @@ CREATE PROCEDURE [spq].[GetRptRollingSumDaily]
 			@pPlayType = '', -- varchar(10)
 			@pCustType = '', -- varchar(1)
 			@pIsCompAcc = 'N', -- varchar(1)
-			@pLang = 'en-GB' -- varchar(10)
+			@pLang = 'en-GB', -- varchar(10)
+			@pIncludeInactiveAccount ='N'  -- varchar(1)
 	*/
 
 
@@ -117,7 +119,10 @@ CREATE PROCEDURE [spq].[GetRptRollingSumDaily]
 	@pCustType			AS	VARCHAR(1) = '',
 	@pIsCompAcc			AS	VARCHAR(1) = 'N',
 	@pAgentCodeIn_CompRelate AS VARCHAR(14) = '',
-	@pLang				AS	VARCHAR(10)
+	@pLang				AS	VARCHAR(10),
+	@pIsIncludeSecLine	AS  VARCHAR(1) = 'N', --2018-10-19 OP#20931,優化轉碼報表連下線條件， 加CHECKBOX包下線連二線
+	@pIncludeInactiveAccount AS			VARCHAR(1) ='N',
+	@pIsExcludePropsChipAcctRolling AS VARCHAR(1) = 'N' --2019-04-10 R#57369,OP#56821,轉碼報表 5 份,加上一個CHECKBOX 叫 "不包括柴戶口轉碼",意思不顯示JJ88889, JJ88888 的轉碼數
 )
 AS
 BEGIN
@@ -145,6 +150,7 @@ BEGIN
 
 
 	SET @pCustType = Replace(@pCustType,',','')
+	SET @pIsExcludePropsChipAcctRolling = (CASE WHEN ISNULL(@pIsExcludePropsChipAcctRolling,'')='' THEN 'N' ELSE @pIsExcludePropsChipAcctRolling END)
 
 	set @sAgentLevel = @pAgentLevel;
 	set @sAgentCodeIn = @pAgentCodeIn;
@@ -162,6 +168,7 @@ BEGIN
 	set @sCurrCode = @pCurrCode;
 	set @sPlayType = @pPlayType;
 	set @sCustType = @pCustType;
+	
 
 	DECLARE 
     	@sYearMth VARCHAR(6);
@@ -180,7 +187,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wLineGrp nvarchar(10),
 		wSort1 nvarchar(20),
 		wSort2 nvarchar(20),
@@ -221,7 +228,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wLineGrp nvarchar(10),
 		wViewGrp nvarchar(10),
 		wDayCashRollS NUMERIC(22,4) default 0,		-- Daily Rolling Amount
@@ -251,7 +258,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wLineGrp nvarchar(10),
 		wSort1 nvarchar(20),
 		wSort2 nvarchar(20),
@@ -285,7 +292,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wSort1 nvarchar(20),
 		wSort2 nvarchar(20),
 		wSort3 nvarchar(20),
@@ -321,6 +328,31 @@ BEGIN
 	CREATE TABLE #sCompAccLst (
 		wAgentCodeIn VARCHAR(14)
 	)
+
+	CREATE TABLE #sPropsChipAcct
+	(
+		wAgentCodeIn VARCHAR(14)
+	)
+
+	CREATE TABLE #sTelebetTranAPlayBEX
+	(
+		AdmissionID BIGINT
+	)
+
+	INSERT INTO #sPropsChipAcct(wAgentCodeIn)
+	SELECT wValue
+	FROM dbo.mSysTable 
+	WHERE wItemCode IN ('PROPS_CHIP_ACCT','PROPS_CHIP_ACCT_SCMV3') --JJ88888 和 JJ88889
+
+	--2019-04-15 E城碼特別Handle BE 的B數偷食算A數
+	INSERT INTO #sTelebetTranAPlayBEX(AdmissionID)
+	SELECT tt.AdmissionID
+	FROM SUNERP.dbo.TelebetTran tt WITH(NOLOCK)
+	INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti WITH(NOLOCK) ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = 'BPLAY'
+	INNER JOIN dbo.eBPlayTran ebpt WITH(NOLOCK) ON ebpt.wRefNo = ttpti.RefNo
+	INNER JOIN dbo.eBPlayTranAgent ebpta WITH(NOLOCK) ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+	WHERE ebpta.wRatio = 0
+	GROUP BY tt.AdmissionID;
 	-------------------------------------------------------------------------------
 	--Insert into #sCompList (wCompNo) Select item from dbo.fnSplit(@sCompNo, ',') WHERE item != '';
 	-------------------------------------------------------------------------------
@@ -430,24 +462,34 @@ BEGIN
  	-- All RollTran	
     --------------------------------------------------------------------------------------	
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTran AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType
-		, wCompNo, wCardCode, wRefNoForeign
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		, wCompNo, wCardCode, wRefNoForeign, wTelbSessionID
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode, wCageCodeIn, wPlayType, wChipCode, wCustType
-		, wCompNo, wCardCode, wRefNoForeign
+		, wCompNo, wCardCode, wRefNoForeign, wTelbSessionID
 		from dbo.eRollTran WITH (nolock)
 	)
 	,cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, 
 		wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, 
 		wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital
@@ -467,10 +509,11 @@ BEGIN
 		mAgent a ON rt.wAgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN
 		#sExcludeAgentLst fil ON rt.wCompNo = fil.wCompNo AND rt.wAgentCodeIn = fil.wAgentCodeIn
+	LEFT JOIN #sTelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID
 	AND 
     	(@sChipType = '' OR 
-		(@sChipType = 'A' AND ISNULL(rt.wShowType,'') in ('','BX','E')) OR
-		(@sChipType = 'B' AND ISNULL(rt.wShowType,'') in ('B','BG','BE')))
+		(@sChipType = 'A' AND (ISNULL(rt.wShowType,'') in ('','BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL))) OR
+		(@sChipType = 'B' AND (ISNULL(rt.wShowType,'') in ('B','BG') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NULL))))
     AND (@sPlayType = '' or @sPlayType = rt.wPlayType)
     AND (@sChipCode = '' or @sChipCode = rt.wChipCode)
     AND (@sCurrCode = '' or @sCurrCode = rt.wCurrCode)
@@ -481,8 +524,8 @@ BEGIN
 		(@sShowTour ='T' and rt.wRefNoForeign != ''))
 	AND 
     	(@sChipType = '' OR 
-		(@sChipType = 'A' AND ISNULL(rt.wShowType,'') in ('','BX','E')) OR
-		(@sChipType = 'B' AND ISNULL(rt.wShowType,'') in ('B','BG','BE')))
+		(@sChipType = 'A' AND (ISNULL(rt.wShowType,'') in ('','BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL))) OR
+		(@sChipType = 'B' AND (ISNULL(rt.wShowType,'') in ('B','BG') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NULL))))
     AND (@sPlayType = '' or @sPlayType = rt.wPlayType)
     AND (@sChipCode = '' or @sChipCode = rt.wChipCode)
     AND (@sCurrCode = '' or @sCurrCode = rt.wCurrCode)
@@ -498,7 +541,7 @@ BEGIN
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, 
 		wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, 
 		wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital
@@ -560,7 +603,7 @@ BEGIN
 		;WITH cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     ),
 		cteRollTranDtlRatio AS (
 			SELECT 
@@ -646,10 +689,13 @@ BEGIN
 			From RollSum rs 
 				inner Join #sTmpLevelList v on v.wAgentCodeIn = rs.wAgentCodeIn				
 				Left Join #sTmpLevelListOwn m on m.wAgentCodeIn = rs.wAgentCodeIn
-				Left Join mAgent m2 on m2.wAgentCodeIn = v.wLvlAgentCodeIn				
+				Left Join mAgent m2 on m2.wAgentCodeIn = v.wLvlAgentCodeIn	
+				LEFT JOIN #sPropsChipAcct pca ON pca.wAgentCodeIn = rs.wAgentCodeIn	
 			Where (@sShowLineGrp='' or m2.wLineGrp=@sShowLineGrp)
 				AND (@sLineGrp = '' OR m2.wLineGrp = @sLineGrp OR m2.wViewGrp = @sLineGrp)
-				And (v.wShareLevel is null or v.wShareLevel=m.wShareLevel)
+				And (v.wShareLevel is null or v.wShareLevel=m.wShareLevel OR @pIsIncludeSecLine = 'Y') --2018-10-19 OP#20931,優化轉碼報表連下線條件， 加CHECKBOX包下線連二線
+				AND m2.wAgentCodeIn IS NOT NULL and (m2.wStatus='A' OR @pIncludeInactiveAccount='Y')
+				AND (pca.wAgentCodeIn IS NULL OR @pIsExcludePropsChipAcctRolling = 'N')
 	end
 	-- for case of AgentLevel > 0
 	else begin
@@ -658,7 +704,7 @@ BEGIN
 			;with cteAllRollTranDtlRatio AS (
 				SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 				UNION ALL
-				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+				SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 				),
 				RollSum as (
 					Select rd.wCompNo, rd.wCageCodeIn, rt.wAgentCodeIn,
@@ -720,8 +766,11 @@ BEGIN
 					rs.wCurrCode
 				From RollSum rs 
 					Left Join mAgent m on m.wAgentCodeIn = rs.wAgentCodeIn
+					LEFT JOIN #sPropsChipAcct pca ON pca.wAgentCodeIn = rs.wAgentCodeIn	
 				Where (@sShowLineGrp='' or m.wLineGrp=@sShowLineGrp)
 					AND (@sLineGrp = '' OR m.wLineGrp = @sLineGrp OR m.wViewGrp = @sLineGrp)
+				    AND m2.wAgentCodeIn IS NOT NULL and (m2.wStatus='A' OR @pIncludeInactiveAccount='Y')
+					AND (pca.wAgentCodeIn IS NULL OR @pIsExcludePropsChipAcctRolling = 'N')
 		end		
 		-- 包括下線, 不需顯示下線 (ie agent rolling amount included all sub-agent)
 		else if @sShowSubLevel ='G' begin
@@ -729,7 +778,7 @@ BEGIN
 			;with cteAllRollTranDtlRatio AS (
 				  SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 				  UNION ALL
-				  SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+				  SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 			     ),
 				RollSum as (
 					Select rd.wCompNo, rd.wCageCodeIn, l.wLvlAgentCodeIn as wAgentCodeIn,
@@ -791,8 +840,10 @@ BEGIN
 					m.wSort1, m.wSort2, m.wSort3, rs.wCurrCode
 				From RollSum rs
 					Left Join mAgent m on m.wAgentCodeIn = rs.wAgentCodeIn
+					LEFT JOIN #sPropsChipAcct pca ON pca.wAgentCodeIn = rs.wAgentCodeIn	
 				Where (@sShowLineGrp='' or m.wLineGrp=@sShowLineGrp)
 					AND (@sLineGrp = '' OR m.wLineGrp = @sLineGrp OR m.wViewGrp = @sLineGrp)
+					AND (pca.wAgentCodeIn IS NULL OR @pIsExcludePropsChipAcctRolling = 'N')
 		end
 	end -- end of case of AgentLevel > 0
 
@@ -910,6 +961,12 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sRollTranNo') IS NOT NULL
  		DROP TABLE #sRollTranNo
+
+	IF OBJECT_ID('tempdb..#sPropsChipAcct') IS NOT NULL
+		DROP TABLE #sPropsChipAcct
+
+	IF OBJECT_ID('tempdb..#sTelebetTranAPlayBEX') IS NOT NULL
+		DROP TABLE #sTelebetTranAPlayBEX
 
 	EXEC sp_xml_removedocument @sDocHandle
 END

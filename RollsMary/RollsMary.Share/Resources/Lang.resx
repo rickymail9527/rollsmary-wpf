@@ -259,7 +259,7 @@
     <value>退款</value>
   </data>
   <data name="action_REJECT_type" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="action_REPORTGRP_type" xml:space="preserve">
     <value>報表GRP</value>
@@ -544,7 +544,7 @@
     <value>系統登錄</value>
   </data>
   <data name="btnReject" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="btnRemarkCount" xml:space="preserve">
     <value>戶口重要備註</value>
@@ -1009,10 +1009,10 @@
     <value>更新</value>
   </data>
   <data name="global_btnRegister" xml:space="preserve">
-    <value>注冊</value>
+    <value>註冊</value>
   </data>
   <data name="global_btnReject" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="global_btnReprint" xml:space="preserve">
     <value>重印</value>
@@ -1027,7 +1027,7 @@
     <value>重設戶口認証密碼</value>
   </data>
   <data name="global_btnResetRegister" xml:space="preserve">
-    <value>重置注冊</value>
+    <value>重置註冊</value>
   </data>
   <data name="global_btnReturn" xml:space="preserve">
     <value>歸還</value>
@@ -14240,16 +14240,16 @@
     <value>借貸</value>
   </data>
   <data name="typeMarkerDtlV2_CH_Core" xml:space="preserve">
-    <value>綜合借貸-個人</value>
+    <value>綜合借貸-個人借貸</value>
   </data>
   <data name="typeMarkerDtlV2_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
   <data name="typeMarkerDtlV2_F_Core" xml:space="preserve">
-    <value>綜合借貸-海外</value>
+    <value>綜合借貸-海外借貸</value>
   </data>
   <data name="typeMarkerDtlV2_Y_Core" xml:space="preserve">
-    <value>綜合借貸-營運</value>
+    <value>綜合借貸-營運借貸</value>
   </data>
   <data name="typeMARKERDTL_Core" xml:space="preserve">
     <value>貸款記錄</value>
@@ -30002,6 +30002,9 @@
   <data name="typeSCMV3TELBTRANLST_Core" xml:space="preserve">
     <value>電投記錄管理V3</value>
   </data>
+  <data name="typeSCMV3TELEBETPROPSCHIPTRANLST_Core" xml:space="preserve">
+    <value>E城道具碼管理V3</value>
+  </data>
   <data name="txtIDFront" xml:space="preserve">
     <value>正面</value>
   </data>
@@ -30204,10 +30207,10 @@
     <value>全單狀態</value>
   </data>
   <data name="txtOperatRemark" xml:space="preserve">
-    <value>操作備注</value>
+    <value>操作備註</value>
   </data>
   <data name="txtCageRemark" xml:space="preserve">
-    <value>帳房備注</value>
+    <value>帳房備註</value>
   </data>
   <data name="txtTransferAgentCodeIn" xml:space="preserve">
     <value>轉帳戶口號碼</value>
@@ -31949,6 +31952,25 @@
   <data name="typeCefTableFollowManagement_Core" xml:space="preserve">
     <value>PitPad跟單員工管理</value>
   </data>
+  <data name="txtRequest_2" xml:space="preserve">
+    <value>要求</value>
+  </data>
+  <data name="txt_CallOut_fail" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="txt_CallOut_non" xml:space="preserve">
+    <value>未有</value>
+  </data>
+  <data name="txt_CallOut_status" xml:space="preserve">
+    <value>SCM狀態</value>
+  </data>
+  <data name="txt_CallOut_success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="txtApproveData_TelebetPropsChip" xml:space="preserve">
+    <value>批准資料(道具碼)</value>
+  </data>
+  
   <data name="typeStatusRequest_NotProcess" xml:space="preserve">
     <value>待處理</value>
   </data>
@@ -32162,6 +32184,9 @@
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
+  <data name="txtSMSAgentProfileConditionSet_MarkerReturnDay" xml:space="preserve">
+    <value>股東下線設定回M數期</value>
+  </data>
   <data name="txtGameType_Poker" xml:space="preserve">
     <value>遊戲類</value>
   </data>
@@ -32321,6 +32346,9 @@
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
   </data>
+  <data name="txtUpdateAccountType" xml:space="preserve">
+    <value>計算會籍</value>
+  </data>  
   <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
     <value>重置部門狀態</value>
   </data>

@@ -54,7 +54,8 @@ GO
 		--Offline Tran Dtl Row Mapping
 		CREATE TABLE #sDataSet_OfflineRIDMapping (
 			RowID BIGINT ,
-			wTranDtlRID BIGINT ,
+			wHeadTranDtlRID BIGINT ,
+			wTailTranDtlRID BIGINT ,
 			wTableName VARCHAR(50) ,
 			wOfflineRID BIGINT ,
 			wMappingStr VARCHAR(50) ,
@@ -126,7 +127,8 @@ GO
 				--Offline Tran Dtl Row Mapping
 				INSERT INTO #sDataSet_OfflineRIDMapping
 						(	RowID ,
-							wTranDtlRID ,
+							wHeadTranDtlRID ,
+							wTailTranDtlRID ,
 							wTableName ,
 							wOfflineRID ,
 							wMappingStr ,
@@ -135,7 +137,8 @@ GO
 						)
 				SELECT TOP 1
 							0 , -- RowID - bigint
-							0 , -- wTranDtlRID - bigint
+							0 , -- wHeadTranDtlRID - bigint
+							0 , -- wTailTranDtlRID - bigint
 							'eCounterBalDtl' , -- wTableName - varchar(50)
 							RowID , -- wOfflineRID - bigint
 							CAST(RowID AS VARCHAR(50)) , -- wMappingStr - varchar(50)
@@ -179,7 +182,8 @@ GO
 			-- Start Offline Tran Dtl Row Mapping Output 20180424
 			SET @pOfflineRIDMappingXML = (
 				SELECT sdsorm.RowID ,
-						sdsorm.wTranDtlRID ,
+						sdsorm.wHeadTranDtlRID ,
+						sdsorm.wTailTranDtlRID ,
 						sdsorm.wTableName ,
 						sdsorm.wOfflineRID ,
 						sdsorm.wMappingStr ,

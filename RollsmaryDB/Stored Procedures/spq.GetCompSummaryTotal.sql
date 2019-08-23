@@ -6,6 +6,9 @@ CREATE PROCEDURE [spq].[GetCompSummaryTotal]
 (
 	/*
 		版面: 轉碼-->櫃數表-->公司總數, 轉碼-->營運櫃數表-->公司總數
+
+		2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+
 		exec spq.[GetCompSummaryTotal] 10, '', '', 'A'
 		exec spq.[GetCompSummaryTotal] 31, '', '', 'A'
 	*/
@@ -234,7 +237,7 @@ BEGIN
 			i.wCompNo=@pCompNo 
 			AND i.wCageCodeIn = @pCageCodeIn
 			AND i.wStatus ='O' 
-			AND i.wTranType In ('IO','SO','CIO') 
+			AND i.wTranType In ('IO','SO','CIO','PO') 
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 		GROUP BY i.wCompNo, i.wCageCodeIn, i.wCurrCode
 
@@ -299,7 +302,7 @@ BEGIN
 		FROM dbo.mCustomerBal mcb
 		INNER JOIN mCustomer mc
 			ON mcb.wCustomerRID = mc.RowID
-			AND mc.wStatus = 'A'
+			--AND mc.wStatus = 'A'
 		LEFT JOIN mAgent m
 			ON m.wAgentCodeIn = mc.wAgentCodeIn
 		LEFT JOIN @sLineGrpLst g
@@ -338,9 +341,9 @@ BEGIN
 		--- Rolling
 		;With cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wShowType, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wShowType, wChipCode, wCompNo from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
 			UNION ALL
-			Select RowID, wTranNo, wShowType, wChipCode  from dbo.eRollTran WITH (nolock)
+			Select RowID, wTranNo, wShowType, wChipCode, wCompNo from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
@@ -370,7 +373,10 @@ BEGIN
 			And rd.wPeriodCodeIn is not null 
 			AND rd.wAgentCodeIn is not null 
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
-			And (ISNULL(rt.wShowType,'') in ('','BX','E'))
+			-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+			And (ISNULL(CASE WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE  rt.wShowType END,'') in ('','BX','E'))--A數
+
+			--And (ISNULL(rt.wShowType,'') in ('','BX','E'))
 		GROUP BY s.wCompNo, s.wCageCodeIn, rd.wCurrCode
 
 		SELECT 
@@ -495,9 +501,5 @@ BEGIN
 		DROP TABLE #sExcludeAgentCodeIn
 
 END
-
-
-
-
 
 GO

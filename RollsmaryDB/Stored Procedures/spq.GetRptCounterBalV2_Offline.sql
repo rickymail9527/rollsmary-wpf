@@ -16,6 +16,8 @@ CREATE PROCEDURE [spq].[GetRptCounterBalV2_Offline]
 			@pIsViewAll = 'T', -- varchar(1)
 			@pCounterChipCode = 'HKDB', -- varchar(10)
 			@pShowType = 'B' -- varchar(3)
+
+2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE(Save到eCounterBal.wShowType='BE')
 	*/
 	@pCompanies				VARCHAR(200),
 	@pCageCodeIn			VARCHAR(2000),
@@ -24,7 +26,7 @@ CREATE PROCEDURE [spq].[GetRptCounterBalV2_Offline]
 	@pIsAllLine				VARCHAR(1) = 'N',	-- 是否睇曬所有線
 	@pIsViewAll				VARCHAR(1) = 'N',	--T/N 隱藏的..因為CHECK 到是會計才會可以看到所有 包括線/場
 	@pCounterChipCode		VARCHAR(10),		--CurrCode Filter			-- 注意, Rolling Amount is base on wCounterChipCode in mRollCombo
-	@pShowType				VARCHAR(3)=''		-- ''=正常, 'B'=B數
+	@pShowType				VARCHAR(3)=''		-- ''=正常, 'B'=B數 , EAB/TAB=好E投(顯示'E','BE'的數據) 
 )
 AS
 BEGIN	
@@ -117,6 +119,11 @@ BEGIN
     (
 		wCageCodeIn VARCHAR(14) PRIMARY KEY
 	)
+
+	CREATE TABLE #TmpGroupCompSet (
+		wCompNo				INT,
+		wCounterChipCode	VARCHAR(10)
+	)
 	
 	Insert into @sCompList Select distinct item from RollsMary.dbo.fnSplit(@pCompanies, ',');
     Delete from @sCompList Where wCompNo is NULL
@@ -126,9 +133,11 @@ BEGIN
     -------------------------------------------------------------------------------
 
 	DECLARE @sCounterExcludeLineGrp NVARCHAR(20)
-	DECLARE @sCompNo	INT
-	DECLARE @sRowID		BIGINT
-	DECLARE @sYearMth VARCHAR(6);
+	DECLARE @sCompNo					INT
+	DECLARE @sRowID						BIGINT
+	DECLARE @sYearMth					VARCHAR(6)
+	DECLARE @sIsGroupCompSet			VARCHAR(1) = ''
+	DECLARE @sGroupCount				INT;
 	
 
 	WITH cteAllWriteSettlePeriod AS (
@@ -215,6 +224,26 @@ BEGIN
 		,wShowType
 		,wCounterChipCode
 
+	-- OP#17948 華克/仁川/悉尼/墨爾本AB數入同一個櫃數表
+	-- 用Setting Table去Check, 之後加係table就可以, Set CompNo, 如果有指定ChipCode就入埋, 空白就全個Comp都去晒A櫃	
+
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  31, ''				-- 墨爾本皇冠
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  35, ''				-- 韓國華克
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  42, ''				-- 韓國仁川
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  52, 'HKDCNYT'		-- 柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  53, ''				-- 悉尼星城
+
+	SELECT @sGroupCount = COUNT(*) FROM #TmpGroupCompSet tgcs
+	INNER JOIN @sCompList scl
+		ON scl.wCompNo = tgcs.wCompNo
+	WHERE 
+		(tgcs.wCounterChipCode = @pCounterChipCode 
+			OR tgcs.wCounterChipCode = '')
+
+	-- @sIsGroupCompSet 空白就係分開AB數, 'Y' 就只入A數櫃
+	IF (@sGroupCount > 0)
+		SET @sIsGroupCompSet = 'Y'
+
 	----	
 	INSERT INTO @TmpExcludeLineGrp(rCompNo,rLineGrp)
 		SELECT rCompNo,rLineGrp FROM RollsMary.dbo.fnExcludeLineCompGrpByStr(@pCompanies, @sYearMth)
@@ -255,7 +284,7 @@ BEGIN
 					)
 				) 
 		AND (a.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-		AND (isnull((CASE WHEN ((a.wCompNo = 52 AND a.wCounterChipCode = 'HKDCNYT') OR (a.wCompNo = 53)) THEN '' ELSE a.wShowType END),'')=@pShowType)
+		
 
 	INSERT INTO @TmpCoutnerBal(rType,rDate,rCompNo,rCompCapital,rCompCapital_Lend,rNNChip_Cur,rNNChip_Safes,rNNChip_BF,
 			rNNChip_Buy,rCChip_Cur,rCChip_Safes,rCash,rCheque,rRolling_Cur,rIOU,rStoreChip_CC,rStoreChip_NN,rStoreChip_Lend,
@@ -265,8 +294,7 @@ BEGIN
 						AND c.wDate = DATEADD(DAY,-1,a.wDate)
 						AND (a.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
 						AND (c.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-						AND	isnull(c.wShowType,'') =isnull(a.wShowType,'')
-						AND isnull((CASE WHEN ((a.wCompNo = 52 AND a.wCounterChipCode = 'HKDCNYT') OR (a.wCompNo = 53)) THEN '' ELSE a.wShowType END),'')=@pShowType )
+						AND	isnull(c.wShowType,'') =isnull(a.wShowType,''))
 				,
 				(SELECT SUM(wAmount) FROM #sCounterBalDtl b WHERE b.wTranNo=a.wTranNo)
 				,ISNULL(wCChip_Cur,0),ISNULL(wCChip_Safes,0),ISNULL(wCash,0),ISNULL(wCheque,0),ISNULL(wRolling_Cur,0),ISNULL(wIOU,0),ISNULL(wStoreChip_CC,0),ISNULL(wStoreChip_NN,0),
@@ -299,8 +327,7 @@ BEGIN
 				) 
 				AND wCompNo IN (SELECT wCompNo FROM @sCompList)
 				AND wCageCodeIn IN (SELECT wCageCodeIn FROM @sCageList)
-				AND (a.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-				AND isnull((CASE WHEN ((a.wCompNo = 52 AND a.wCounterChipCode = 'HKDCNYT') OR (a.wCompNo = 53)) THEN '' ELSE a.wShowType END),'')=@pShowType
+				AND (a.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')				
 	
 	;WITH cteRollingDtl AS (
 		SELECT dtl.RowID, dtl.wCompNo, dtl.wCageCodeIn, dtl.wTranNo, dtl.wSeqNo, dtl.wDate, dtl.wShift, dtl.wPeriodCodeIn, dtl.wRollDateTime, dtl.wCashType, dtl.wRolling, dtl.wDailyBal,
@@ -381,9 +408,28 @@ BEGIN
                         LEFT OUTER JOIN RollsMary.dbo.mAgent AS a WITH (NOLOCK) ON rt.wAgentCodeIn = a.wAgentCodeIn AND a.wStatus = 'A' 
                         LEFT OUTER JOIN RollsMary.dbo.mUsr AS u WITH (NOLOCK) ON u.RowID = rtd.wUpdBy
 
-		WHERE ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
-			OR (@pShowType<>'' and (ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E'))))					
-				AND		(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
+		WHERE 
+			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
+			--@pShowType ''=正常, 'B'=B數 , EAB/TAB=好E投(顯示'E','BE'的數據) 	
+			AND (
+					((
+						ISNULL(rt.wShowType, '') IN ('', 'E')
+						AND @pShowType = ''
+						AND @sIsGroupCompSet = ''
+						) OR 
+						(@sIsGroupCompSet = 'Y'
+							AND @pShowType = ''))
+				OR (
+						(@pShowType = 'EAB' OR @pShowType = 'TAB')  --好E投
+						AND ISNULL(rt.wShowType, '') in ('BE','E')
+						AND @sIsGroupCompSet = ''
+						)	
+					OR (
+						@pShowType <> ''
+						AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(rt.wShowType, '') in ('BX','BG','BE'))
+						AND @sIsGroupCompSet = ''
+						)					
+					)
 	)
 
 	INSERT INTO @TmpRollTranDtl(rRolling,rDate,rShift,rCageCodeIn,rCompNo,rAgentCodeIn)
@@ -453,8 +499,8 @@ BEGIN
 		SET rCounterBalAmt	= (( rNNChip_Cur + rCChip_Cur + rIOU + rCash) - 
 								(rCompCapital_Lend + rCompCapital + rStoreChip_Lend)),
 		rCounterBalNoIOU	= rCompCapital 	- rCompCapital_Lend - rStoreChip_Lend , 
-		rMthRollingTot		= (SELECT SUM(rRolling) FROM @TmpRollTranDtl) / 10000,
-		rRollingDaily		= (SELECT SUM(rRolling) FROM @TmpRollTranDtl WHERE rDate=@pDate) / 10000,
+		rMthRollingTot		= ISNULL((SELECT SUM(rRolling) FROM @TmpRollTranDtl) / 10000, 0),
+		rRollingDaily		= ISNULL((SELECT SUM(rRolling) FROM @TmpRollTranDtl WHERE rDate=@pDate) / 10000, 0),
 		rMthBuyChipTot		= ISNULL((SELECT SUM(wAmount)
 								FROM [dbo].[eCounterBal] cb WITH (NOLOCK)
 								INNER JOIN [dbo].[eCounterBalDtl] cbt WITH (NOLOCK)
@@ -475,6 +521,8 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sRollCombo') IS NOT NULL 
 		DROP TABLE #sRollCombo
+	IF OBJECT_ID('tempdb..#TmpGroupCompSet') IS NOT NULL 
+		DROP TABLE #TmpGroupCompSet
 	IF OBJECT_ID('tempdb..#sSettlePeriod') IS NOT NULL
 		DROP TABLE #sSettlePeriod
 	IF OBJECT_ID('tempdb..#sAllCounterBal') IS NOT NULL

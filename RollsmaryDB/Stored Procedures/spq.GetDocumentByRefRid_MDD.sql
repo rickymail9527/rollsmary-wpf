@@ -2,6 +2,17 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+/*
+	版面:CRM Dashboard > 戶口文件
+	EXEC [spq].[GetDocumentByRefRid_MDD] 1000010180, 'AGENT','O',1,10,
+	N'<DataSet>
+	   <Record wFieldName = "wType" wCondition="" wValue="DOC" wValue_TO=""  wType = "" />
+	   <Record wFieldName = "wDesc" wCondition="LIKE" wValue="22" wValue_TO=""  wType = "" />
+	   <Record wFieldName = "wUpdByCName" wCondition="LIKE" wValue="Admin" wValue_TO=""  wType = "" />
+	   <Record wFieldName = "wUpdDt" wCondition="" wValue="2016-05-25" wValue_TO="2016-12-20"  wType = "" />
+	</DataSet>'
+*/
+
 CREATE PROCEDURE [spq].[GetDocumentByRefRid_MDD]
 (
 	@pRefRID			BIGINT,
@@ -73,17 +84,31 @@ BEGIN
 
 	SET @sFilter = CASE WHEN (@cType IS NULL) THEN '' ELSE CASE WHEN (@cType = 'OTHER') 
 					THEN ' AND doc.wType NOT IN (''APPLICATION'',''ID'',''PASSPORT'',''PHOTO'',''ID'',''PHOTO'',''WeChat'',''SIGNATURE'',''RECORD'')' 
-					ELSE  (' AND doc.wType = ''' + @cType + '''') END END
-	SET @sFilter += CASE WHEN (@cDesc IS NULL) THEN '' ELSE CASE WHEN (@cDescCon = 'EQUAL') THEN (' AND doc.wDesc = ''' + @cDesc + '''') ELSE  (' AND doc.wDesc LIKE ''' + '%' +@cDesc + '%''') END END
-	SET @sFilter += CASE WHEN (@cUpdDt IS NULL) THEN '' ELSE (' AND doc.wUpdDt > ''' + CAST(@cUpdDt AS VARCHAR(100)) + '''') END
-	SET @sFilter += CASE WHEN (@cUpdDtTo IS NULL) THEN '' ELSE (' AND doc.wUpdDt <= ''' + CAST(@cUpdDtTo AS VARCHAR(100)) + '''') END
-	SET @sFilter += CASE WHEN (@cUpdByCName IS NULL) THEN '' ELSE CASE WHEN (@cUpdByCNameCon = 'EQUAL') THEN (' AND s.wCName = ''' + @cUpdByCName + '''') ELSE  (' AND s.wCName LIKE ''' + '%' +@cUpdByCName + '%''') END END 
+					ELSE  (' AND doc.wType = @cType ') END END
+	SET @sFilter += CASE WHEN (@cDesc IS NULL) THEN '' ELSE CASE WHEN (@cDescCon = 'EQUAL') THEN (' AND doc.wDesc = @cDesc ') ELSE  (' AND doc.wDesc LIKE ''' + '%''' + '+@cDesc +' + '''%''') END END
+	SET @sFilter += CASE WHEN (@cUpdDt IS NULL) THEN '' ELSE (' AND doc.wUpdDt > @cUpdDt ') END
+	SET @sFilter += CASE WHEN (@cUpdDtTo IS NULL) THEN '' ELSE (' AND doc.wUpdDt <= @cUpdDtTo ') END
+	SET @sFilter += CASE WHEN (@cUpdByCName IS NULL) THEN '' ELSE CASE WHEN (@cUpdByCNameCon = 'EQUAL') THEN (' AND s.wCName = @cUpdByCName ') ELSE  (' AND s.wCName LIKE ''' + '%''' + '+@cUpdByCName +' + '''%''') END END 
 
 	SET @sSql = '
 	DECLARE
-		@pRefRID			BIGINT = ' + CAST(ISNULL(@pRefRID,0) AS VARCHAR(100)) + ', ' + '
-		@pCategory			VARCHAR(20) = '''+ CAST(ISNULL(@pCategory,0) AS VARCHAR(100)) + ''', ' + '
-		@pSizeType VARCHAR(1) = '''+ ISNULL(@pSizeType, 'O') + '''; ' + '
+		@pRefRID			BIGINT = ' + CAST(ISNULL(@pRefRID,0) AS VARCHAR(100)) + ',
+		@pCategory			VARCHAR(20) = '''+ CAST(ISNULL(@pCategory,0) AS VARCHAR(100)) + ''', 
+		@pSizeType VARCHAR(1) = '''+ ISNULL(@pSizeType, 'O') + ''',
+		@offsetRow int = '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' * ('+ CAST (ISNULL(@pPageNum,0) AS VARCHAR(100))+' - 1),
+		@pageSize int =  '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+',
+		@wStatus varchar(1) = ''A'',
+		@empty varchar(1) = '''',
+		@wType1 varchar(20) = ''CC_DOC'',
+		@wType2 varchar(20) = ''ASSET'',
+		@wType3 varchar(20) = ''CONTRACT'',
+		@wType4 varchar(20) = ''RECORD'',
+		@cType  varchar(100) = ''' + CAST(ISNULL(@cType,'') AS VARCHAR(100)) + ''',
+		@cDesc	NVARCHAR(100) =''' +CAST(ISNULL(@cDesc,'') AS VARCHAR(200)) + ''',
+		@cUpdDt	DATETIME2 = ''' + CAST(ISNULL(@cUpdDt,'') AS VARCHAR(100)) + ''',
+		@cUpdDtTo DATETIME2 = ''' + CAST(ISNULL(@cUpdDtTo,'') AS VARCHAR(100)) + ''',
+		@cUpdByCName NVARCHAR(30) = ''' +CAST(ISNULL(@cUpdByCName,'') AS VARCHAR(100)) + '''
+		; 
 
 	;WITH cteDoc AS (SELECT doc.RowID,doc.wCompNo,doc.wCageCodeIn,doc.wRefTable,doc.wRefRID,doc.wFileDataStreamID,doc.wFileData,doc.wDocName,
 		doc.wDocExt,doc.wType,doc.wCategory,doc.wDesc,doc.wStatus,doc.wUpdBy,doc.wUpdDt,doc.wSysRemark,doc.wGuid,doc.wSizeType, wUpdByCName = s.wCName 
@@ -94,9 +119,9 @@ BEGIN
     	doc.wRefRID = @pRefRID
     AND 
 		doc.wCategory = @pCategory
-	AND doc.wStatus = ''A''
-	AND doc.wType NOT IN (''CC_DOC'',''ASSET'',''CONTRACT'',''RECORD'')
-	AND (doc.wSizeType = @pSizeType OR ISNULL(doc.wGuid,'''') = '''')'
+	AND doc.wStatus = @wStatus
+	AND doc.wType NOT IN (@wType1,@wType2,@wType3,@wType4)
+	AND (doc.wSizeType = @pSizeType OR doc.wGuid is null OR doc.wGuid = @empty)'
 	+ @sFilter + '
 	),cteCnt
 		AS (
@@ -107,10 +132,10 @@ BEGIN
 	FROM cteDoc doc
 		,cteCnt cc
     ORDER BY
-    	doc.wUpdDt DESC OFFSET ' + CAST(@pPageSize AS VARCHAR(100)) + ' * (' + CAST(@pPageNum AS VARCHAR(100))  + ' - 1) ROWS
-
-		FETCH NEXT ' + CAST(@pPageSize AS VARCHAR(100))  + ' ROWS ONLY'
-
+    	doc.wUpdDt DESC OFFSET @offsetRow ROWS
+		FETCH NEXT @pageSize ROWS ONLY'
+		print ' AND doc.wDesc LIKE ''' + '%''' + '+@cDesc +' + '''%'''
 	EXECUTE(@sSql) 
 END
+
 GO

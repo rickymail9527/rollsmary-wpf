@@ -17,8 +17,18 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
 	
 	;WITH cteAllExpTran AS (
 		  SELECT eet.wVoucherDt, eet.wInvoiceDateTime_CRM, eet.wExpDesc, eet.wAmount, eet.wAmountActual_CRM, eet.wExpGroup, eet.wRemark, eet.wPeriodCodeIn, eet.wCompNo, eet.wCageCodeIn,
@@ -27,7 +37,7 @@ BEGIN
 		  UNION ALL
 		  SELECT vet.wVoucherDt, vet.wInvoiceDateTime_CRM, vet.wExpDesc, vet.wAmount, vet.wAmountActual_CRM, vet.wExpGroup, vet.wRemark, vet.wPeriodCodeIn, vet.wCompNo, vet.wCageCodeIn,
 		  vet.wAgentCodeIn, vet.wExpTypeCode, vet.wIsDeposit, vet.wIsDepositExposed, vet.wIsDepositDone, vet.wBookingRid, vet.wRefRid
-		  FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  FROM arch.vwExpTran AS vet WHERE @sUseArchExpTran = 'Y'
 	), cteAllDeposie AS (
 		SELECT e.wVoucherDt, e.wInvoiceDateTime_CRM, c.wCName AS wCompCName, cg.wCName AS wCageCName,
 			   a.wAgentCode_Display, a.wCName as wAgentCName,em.wCName AS wExpSubCName, e.wExpDesc, e.wAmount, e.wAmountActual_CRM, e.wExpGroup, e.wRemark,

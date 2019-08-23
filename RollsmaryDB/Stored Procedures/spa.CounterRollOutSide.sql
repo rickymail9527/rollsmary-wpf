@@ -257,80 +257,80 @@ BEGIN
 	/*************************************************/
 	/******* Sync to CRM API                         */
 	/************************************************/				
-	declare @dSyncCRMUrl nvarchar(3000)
-	declare @dSync_Url nvarchar(3000)		
-	declare @dSyncRefRowID bigint
-	declare @dErrCode int
-	declare @dErrMsg  nvarchar(200)
-	declare	@dCRMLicKey				AS varchar(40) = '',
-			@dApiName				AS varchar(50) = 'CRM_API_',
-			@dDataXml				AS xml,								
-			@dDataStr				AS nvarchar(max) = '',
-			@dSyncAgentCodeIn		AS varchar(14),
-			@dOldStatus				AS CHAR(1),
-			@dNewStatus				AS CHAR(1),
-			@dShareHolderId			AS varchar(14)
+	--declare @dSyncCRMUrl nvarchar(3000)
+	--declare @dSync_Url nvarchar(3000)		
+	--declare @dSyncRefRowID bigint
+	--declare @dErrCode int
+	--declare @dErrMsg  nvarchar(200)
+	--declare	@dCRMLicKey				AS varchar(40) = '',
+	--		@dApiName				AS varchar(50) = 'CRM_API_',
+	--		@dDataXml				AS xml,								
+	--		@dDataStr				AS nvarchar(max) = '',
+	--		@dSyncAgentCodeIn		AS varchar(14),
+	--		@dOldStatus				AS CHAR(1),
+	--		@dNewStatus				AS CHAR(1),
+	--		@dShareHolderId			AS varchar(14)
 					
-	set @dSyncCRMUrl =null
-	set @dErrCode =0
-	set @dErrMsg =''				
-	set @dCRMLicKey  =null
-	SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
-	SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
+	--set @dSyncCRMUrl =null
+	--set @dErrCode =0
+	--set @dErrMsg =''				
+	--set @dCRMLicKey  =null
+	--SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
+	--SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
 				
-	IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
-	BEGIN					
-		SET @dSync_Url = @dSyncCRMUrl + '/api/updateCheckinCheckout'+'?key='+@dCRMLicKey	
-		SET @dApiName = @dApiName + 'Rolling'
+	--IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
+	--BEGIN					
+	--	SET @dSync_Url = @dSyncCRMUrl + '/api/updateCheckinCheckout'+'?key='+@dCRMLicKey	
+	--	SET @dApiName = @dApiName + 'Rolling'
 
-		-- Get Share Holder ID
-		select  
-			@dShareHolderId=al.wLvlAgentCodeIn
-		from 
-			mAgentLevel al with (nolock)
-		inner join
-			eCreditTran ct with (nolock) on ct.wAgentCodeIn=al.wLvlAgentCodeIn
-		where 
-			(ct.wCapitalAmt > 0 OR ct.wForeignCapitalAmt > 0)
-			and ct.wStatus='O'		
-			and al.wAgentLevel=3
-			and al.wExpireYearMth=''
-			and al.wAgentCodeIn=@pAgentCodeIn
+	--	-- Get Share Holder ID
+	--	select  
+	--		@dShareHolderId=al.wLvlAgentCodeIn
+	--	from 
+	--		mAgentLevel al with (nolock)
+	--	inner join
+	--		eCreditTran ct with (nolock) on ct.wAgentCodeIn=al.wLvlAgentCodeIn
+	--	where 
+	--		(ct.wCapitalAmt > 0 OR ct.wForeignCapitalAmt > 0)
+	--		and ct.wStatus='O'		
+	--		and al.wAgentLevel=3
+	--		and al.wExpireYearMth=''
+	--		and al.wAgentCodeIn=@pAgentCodeIn
 
-		SET @dDataXml = (Select Top 1
-						cast(e.RowID as varchar(14)) as RollexId,
-						'out' as 'Action',												
-						e.wAgentCodeIn as AgentId,
-						@dShareHolderId as ShareholderId,
-						convert(varchar(19), e.wOutDateTime, 120) as ActionDatetime,
-						e.wCompNo as CompNo,												
-						d.wRolling as CheckinAmount,
-						e.wCurrCode as Currency
-					FROM dbo.eRollTran e  
-					inner join dbo.eRollTranDtl d on d.wTranNo=e.wTranNo
-						where d.wSeqNo=1 and e.wTranNo=@pRollTranTranNo
-									FOR XML PATH ('erolltran')
-					)					
-		if (@dDataXml is not null)
-		begin
-			SET @dDataStr= dbo.fn_XmlToJson(@dDataXml)						
-			EXEC [spa].[WriteApiLog] 
-				@pCompNo = @pCompNo,
-				@pApiName = @dApiName,
-				@pQueryStr = @dSync_Url,
-				@pPostData = @dDataStr,
-				@pTranType = 'O',
-				@pSrc = 'MARY',
-				@pResponse = '',
-				@pFailCnt = 0,
-				@pReferRID = @pRollTranTranNo,
-				@pStatus = 'O',
-				@pActionDt = NULL,
-				@pType = 'SYNC',
-				@pRtnCode = @dErrCode OUTPUT,
-				@pErrMsg = @dErrMsg OUTPUT					
-		end
-	END
+	--	SET @dDataXml = (Select Top 1
+	--					cast(e.RowID as varchar(14)) as RollexId,
+	--					'out' as 'Action',												
+	--					e.wAgentCodeIn as AgentId,
+	--					@dShareHolderId as ShareholderId,
+	--					convert(varchar(19), e.wOutDateTime, 120) as ActionDatetime,
+	--					e.wCompNo as CompNo,												
+	--					d.wRolling as CheckinAmount,
+	--					e.wCurrCode as Currency
+	--				FROM dbo.eRollTran e  
+	--				inner join dbo.eRollTranDtl d on d.wTranNo=e.wTranNo
+	--					where d.wSeqNo=1 and e.wTranNo=@pRollTranTranNo
+	--								FOR XML PATH ('erolltran')
+	--				)					
+	--	if (@dDataXml is not null)
+	--	begin
+	--		SET @dDataStr= dbo.fn_XmlToJson(@dDataXml)						
+	--		EXEC [spa].[WriteApiLog] 
+	--			@pCompNo = @pCompNo,
+	--			@pApiName = @dApiName,
+	--			@pQueryStr = @dSync_Url,
+	--			@pPostData = @dDataStr,
+	--			@pTranType = 'O',
+	--			@pSrc = 'MARY',
+	--			@pResponse = '',
+	--			@pFailCnt = 0,
+	--			@pReferRID = @pRollTranTranNo,
+	--			@pStatus = 'O',
+	--			@pActionDt = NULL,
+	--			@pType = 'SYNC',
+	--			@pRtnCode = @dErrCode OUTPUT,
+	--			@pErrMsg = @dErrMsg OUTPUT					
+	--	end
+	--END
 
 	IF object_id('tempdb..#sDataSet_CounterRollOutSide') IS NOT NULL
 	DROP TABLE #sDataSet_CounterRollOutSide	

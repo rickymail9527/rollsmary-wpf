@@ -17,8 +17,17 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pEventDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pEventDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheEvent VARCHAR(1);
+
+	SET @sTable = 'eEvent';
+	SET @sDateTime = @pEventDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheEvent OUTPUT;
 
 	;WITH cteAllEvent AS (
 	   SELECT ee.RowID,
@@ -41,7 +50,7 @@ BEGIN
 			ve.wGiftExpireDt,
 			ve.wStatus,
 			ve.wUpdBy,
-			ve.wUpdDt FROM arch.vwEvent AS ve WHERE @sUseArch = 'Y'
+			ve.wUpdDt FROM arch.vwEvent AS ve WHERE @sUseArcheEvent = 'Y'
 	),
 	tResult AS (
 			SELECT ee.RowID, ee.wName, ee.wCurDateTime, ee.wDeptRid, ee.wStartDate, ee.wEndDate, ee.wGiftExpireDt, ee.wStatus, ee.wUpdBy, ee.wUpdDt , mu.wCName AS wUpdByCName

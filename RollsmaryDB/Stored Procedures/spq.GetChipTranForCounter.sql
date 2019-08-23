@@ -70,9 +70,17 @@ BEGIN TRY
 		INSERT INTO @sLineGrpLst SELECT @pLineGrp
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pDate, '1900-01-01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1);
 
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = ISNULL(@pDate, '1900-01-01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT;
 	;WITH cteAllChipTran 
 	AS (
 		SELECT RowID, wRefNo,wChipCode, wCompNo,wCageCodeIn,wDate,wCurDateTime,wShift,wOrgDate,wCounter,wTranType,wAgentCodeIn
@@ -85,7 +93,7 @@ BEGIN TRY
 		  ,wCashChip,wNNChip,wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wSysRemark,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash
 		  ,wTotSetAmt_NN,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,wGuid,wUpdBy,wUpdDt,wGrpTotAmt_Cash,wIsInternal,wIsInterest
 		  ,wInterestYearMth,wAuthBy,wIOURefNo,wGuidType,wCustomerRid,wSettleInstantTranNo,wCurrCode,wFxRate,wMonthlyRowID,wToken
-		  ,wIsTransfer,wLocGrpTotAmt_Cash FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		  ,wIsTransfer,wLocGrpTotAmt_Cash FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
 	), cteView
 	AS
 	(

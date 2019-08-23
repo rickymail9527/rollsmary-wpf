@@ -26,30 +26,39 @@ CREATE PROCEDURE [spq].[GetForeignTranDtlV2]
 AS
 BEGIN
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pStartDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pStartDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheForeignTran VARCHAR(1);
+
+	SET @sTable = 'eForeignTran';
+	SET @sDateTime = @pStartDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheForeignTran OUTPUT;
 
 	;WITH cteAllForeignTran AS (
 	   SELECT eft.RowID, eft.wForeignTourNo, eft.wRefNo, eft.wGameSiteCode, eft.wCustExtID, eft.wCustExtName, eft.wCustCName, eft.wEndDate, eft.wAgentCodeIn, eft.wCustomerRID, eft.wCurDateTime FROM dbo.eForeignTran AS eft
 	   UNION ALL
-	   SELECT vft.RowID, vft.wForeignTourNo, vft.wRefNo, vft.wGameSiteCode, vft.wCustExtID, vft.wCustExtName, vft.wCustCName, vft.wEndDate, vft.wAgentCodeIn, vft.wCustomerRID, vft.wCurDateTime FROM arch.vwForeignTran AS vft WHERE @sUseArch = 'Y'
+	   SELECT vft.RowID, vft.wForeignTourNo, vft.wRefNo, vft.wGameSiteCode, vft.wCustExtID, vft.wCustExtName, vft.wCustCName, vft.wEndDate, vft.wAgentCodeIn, vft.wCustomerRID, vft.wCurDateTime FROM arch.vwForeignTran AS vft WHERE @sUseArcheForeignTran = 'Y'
 	),
 	cteAllForeignTranDtl AS (
 		  SELECT eftd.RowID, eftd.wForeignTranRID, eftd.wSeqNo, eftd.wWinLoss, eftd.wCurDateTime, eftd.wAgentCodeIn, eftd.wExternalAgentCodeName, eftd.wCapital, eftd.wRolling, eftd.wStatusForeign, eftd.wStatusPlace,
 		  eftd.wCustFxRate, eftd.wCustFxRateDiv, eftd.wCapitalFxRate, eftd.wCapitalFxRateDiv, eftd.wUpdBy, eftd.wCustCurrCode, eftd.wCapitalCurrCode, eftd.wIsTourFinish, eftd.wUpdDt FROM dbo.eForeignTranDtl AS eftd
 		  UNION ALL
 		  SELECT vftd.RowID, vftd.wForeignTranRID, vftd.wSeqNo, vftd.wWinLoss, vftd.wCurDateTime, vftd.wAgentCodeIn, vftd.wExternalAgentCodeName, vftd.wCapital, vftd.wRolling, vftd.wStatusForeign, vftd.wStatusPlace,
-		  vftd.wCustFxRate, vftd.wCustFxRateDiv, vftd.wCapitalFxRate, vftd.wCapitalFxRateDiv, vftd.wUpdBy, vftd.wCustCurrCode, vftd.wCapitalCurrCode, vftd.wIsTourFinish, vftd.wUpdDt FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArch = 'Y'
+		  vftd.wCustFxRate, vftd.wCustFxRateDiv, vftd.wCapitalFxRate, vftd.wCapitalFxRateDiv, vftd.wUpdBy, vftd.wCustCurrCode, vftd.wCapitalCurrCode, vftd.wIsTourFinish, vftd.wUpdDt FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArcheForeignTran = 'Y'
 	),
 	cteAllForeignTranDtlInOut AS (
 		  SELECT eftdio.wAmount, eftdio.wForeignTranDtlRID, eftdio.wInOutType FROM dbo.eForeignTranDtlInOut AS eftdio
 		  UNION ALL
-		  SELECT vftdio.wAmount, vftdio.wForeignTranDtlRID, vftdio.wInOutType FROM arch.vwForeignTranDtlInOut AS vftdio WHERE @sUseArch = 'Y'
+		  SELECT vftdio.wAmount, vftdio.wForeignTranDtlRID, vftdio.wInOutType FROM arch.vwForeignTranDtlInOut AS vftdio WHERE @sUseArcheForeignTran = 'Y'
 	),
 	cteAllForeignTranDtlRoll AS (
 		  SELECT eftdr.wRolling, eftdr.wCapital, eftdr.wCommRate, eftdr.wForeignTranDtlRID FROM dbo.eForeignTranDtlRoll AS eftdr
 		  UNION ALL
-		  SELECT vftdr.wRolling, vftdr.wCapital, vftdr.wCommRate, vftdr.wForeignTranDtlRID FROM arch.vwForeignTranDtlRoll AS vftdr WHERE @sUseArch = 'Y'
+		  SELECT vftdr.wRolling, vftdr.wCapital, vftdr.wCommRate, vftdr.wForeignTranDtlRID FROM arch.vwForeignTranDtlRoll AS vftdr WHERE @sUseArcheForeignTran = 'Y'
 	),
 	cteForeignTranDtlMaxSeq AS (
 	SELECT 
@@ -65,6 +74,15 @@ BEGIN
 	--WHERE 
 	--	(wStatusForeign <> '9')
 	GROUP BY eftd.wForeignTranRID
+	),
+    cteTurnoverTranSum AS (
+		SELECT tt.ForeignTranRid,
+		       wTotalTurnoverBetAmt = SUM(tt.TotalAmt),
+		       wTotalTurnoverWinLossAmt = SUM(tt.WinLossAmt) 
+		FROM SUNERP.dbo.TurnoverTran tt
+		INNER JOIN dbo.eForeignTranDtl ftd ON ftd.RowID = tt.ForeignTranDtlRid AND ftd.wForeignTranRID = tt.ForeignTranRid
+		WHERE tt.[Status] = 'A' AND ftd.wStatusForeign <> '9'
+		GROUP BY tt.ForeignTranRid
 	),
 	cteForeignTranRoll AS (
 		SELECT 
@@ -152,7 +170,13 @@ BEGIN
 		ISNULL(cftd.wRolling, 0) AS wTotalCurRolling, 
 		ISNULL(cftd.wWinLoss, 0) AS wTotalCurWinLoss,
 		ISNULL(cftd.wCommRate, 0) AS wLastSeqCommRate,
-		eftd.wIsTourFinish
+		eftd.wIsTourFinish,
+        -- 208-12-27：雙面轉碼
+		wIsTurnoverTran  = IIF(tt.RowID > 0, 'Y', 'N'), -- 是否雙面轉碼
+		wTurnoverTranBetAmt = ISNULL(tt.TotalAmt, 0), -- 投注額
+		wTurnoverTranWinLossAmt = ISNULL(tt.WinLossAmt, 0), -- 輸贏數
+		wTotalTurnoverBetAmt = ISNULL(ttsum.wTotalTurnoverBetAmt, 0), -- 總投注額
+		wTotalTurnoverWinLossAmt = ISNULL(ttsum.wTotalTurnoverWinLossAmt, 0) -- 總輸贏數
 	FROM cteAllForeignTranDtl eftd
 	INNER JOIN cteAllForeignTran eft
 		ON eftd.wForeignTranRID = eft.RowID
@@ -183,6 +207,8 @@ BEGIN
 		ON cs.item = eftd.wStatusForeign
 	LEFT JOIN cteGameSite cg
 		ON cg.item = eft.wGameSiteCode
+    LEFT JOIN SUNERP.dbo.TurnoverTran tt ON tt.ForeignTranRid = eftd.wForeignTranRID AND tt.ForeignTranDtlRid = eftd.RowID AND tt.[Status] = 'A'
+    LEFT JOIN cteTurnoverTranSum ttsum ON ttsum.ForeignTranRid = eftd.wForeignTranRID
 	WHERE 
 		(
 			eftd.wSeqNo = cftd.wMaxSeqNo

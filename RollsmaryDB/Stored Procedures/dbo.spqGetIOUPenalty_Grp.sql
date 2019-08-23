@@ -32,7 +32,8 @@ BEGIN
 	--	wRefNo nvarchar(15),
 	--	wCurrCode varchar(3),
 	--	wOutstandAmt NUMERIC(18,4),
-	--	wOutstandAmtHKD NUMERIC(18,4)           
+	--	wOutstandAmtHKD NUMERIC(18,4)
+	--  wCageCName NVARCHAR(30)           
  --   );
 	--SELECT * FROM @sIOUList
 	--return;
@@ -90,13 +91,15 @@ BEGIN
 					END, 
 			ip.wCurrCode,
 			wOutstandAmt = sum((isnull(ip.wOutstandAmt,0))),
-			wOutstandAmtHKD = sum(isnull(ip.wOutstandAmtHKD, ip.wOutstandAmt))
+			wOutstandAmtHKD = sum(isnull(ip.wOutstandAmtHKD, ip.wOutstandAmt)),
+			mcg.wCName AS wCageCName
 			--wOutstandAmtHKD = sum((CASE WHEN c.wLocation=@pLocation And ip.wMType = 'IOU' THEN isnull(ip.wOutstandAmt,0) ELSE isnull(ip.wOutstandAmtHKD,0) END))
 		From vwIOUPenalty ip
 			inner join #sTmpLevelList v on v.wAgentCodeIn=ip.wAgentCodeIn
 			Left Join eIOUTran i on i.RowID = ip.wIOURid
 			LEFT JOIN eSpecialIOUTran siou ON siou.RowID = ip.wIOURid
 			Left Join mCompany c on c.wCompNo = ISNULL(i.wCompNo, siou.wCompNo)
+			LEFT JOIN dbo.mCage mcg ON mcg.wCageCodeIn = ISNULL(i.wCageCodeIn,siou.wCageCodeIn)
 		Where ip.wActionType = '' and ip.wDisable_Current != 1 And ip.wDisable_Permanent != 1
 			And (@pOutStandOnly = 'N' Or (@pOutStandOnly = 'Y' And ip.wStatus = 'O'))
 			--And ip.wAgentCodeIn = @pAgentCodeIn
@@ -104,7 +107,7 @@ BEGIN
 			--And (@pLocation =''  or c.wLocation =@pLocation)
 			And (@pLocation In ('', 'macau') or c.wLocation =@pLocation)
 			And ip.wMType = @pMType
-		Group by ip.wAgentCodeIn, ip.wAgentCode, c.wCompNo, c.wCName, c.wSortSeq, isnull(ip.wIOURid,0), isnull(i.wRefNo,''), isnull(siou.wRefNo,''), ip.wMType,ip.wCurrCode
+		Group by ip.wAgentCodeIn, ip.wAgentCode, c.wCompNo, c.wCName, c.wSortSeq, isnull(ip.wIOURid,0), isnull(i.wRefNo,''), isnull(siou.wRefNo,''), ip.wMType,ip.wCurrCode,mcg.wCName
 		Having sum(isnull(ip.wOutstandamt,0)) <> 0
 		Order by ip.wAgentCodeIn, ip.wAgentCode, c.wSortSeq, isnull(i.wRefNo,'')
 

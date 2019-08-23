@@ -50,20 +50,30 @@ BEGIN
 
 	--------------------------------------------------------------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchSMS VARCHAR(1);							
+
+	SET @sTable = 'eSMS';
+	SET @sDateTime = @pFromDate;
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
 
 	;With cteAllSMS AS
 	(
 		Select RowID, wCurDateTime, wType, wCompNo, wMessage, wSendType from eSMS WITH (nolock)
 		UNION ALL
-		Select RowID, wCurDateTime, wType, wCompNo, wMessage, wSendType from arch.vwSMS WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wCurDateTime, wType, wCompNo, wMessage, wSendType from arch.vwSMS WITH (nolock) WHERE @sUseArchSMS = 'Y'
 	),
 	cteAllSMSDtl AS
 	(
 		Select wAgentCodeIn, wRefRowID, wTel, wSendDateTime, wSMSProvider, wSendSMS from eSMSDtl WITH (nolock)
 		UNION ALL
-		Select wAgentCodeIn, wRefRowID, wTel, wSendDateTime, wSMSProvider, wSendSMS from arch.vwSMSDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select wAgentCodeIn, wRefRowID, wTel, wSendDateTime, wSMSProvider, wSendSMS from arch.vwSMSDtl WITH (nolock) WHERE @sUseArchSMS = 'Y'
 	)
 	SELECT TOP(@pPageSize) 
 		--sd.wSendDateTime AS wSendDateTime,
@@ -108,5 +118,6 @@ BEGIN
 	Order by 
 		sd.wSendDateTime desc
 END
+
 
 GO

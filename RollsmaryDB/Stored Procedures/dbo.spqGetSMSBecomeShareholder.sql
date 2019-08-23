@@ -63,7 +63,7 @@ BEGIN
     WHERE
     	ct.wAgentCodeIn = @pAgentCodeIn AND ct.wStatus = 'O'
     AND
-    	ct.wCapitalAmt > 0
+    	(ct.wCapitalAmt > 0 OR ct.wForeignCapitalAmt > 0)
    	
 
 END

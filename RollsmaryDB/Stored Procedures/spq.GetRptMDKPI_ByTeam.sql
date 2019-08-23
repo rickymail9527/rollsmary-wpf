@@ -82,7 +82,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -117,8 +117,38 @@ BEGIN
 	    @sIsCurrent = wIsCurrent
     FROM [dbo].[fnGetMD_MthPeriod](@pYearMth);
 
-    DECLARE @sUseArch VARCHAR(1);
-    SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01'));
+    --DECLARE @sUseArch VARCHAR(1);
+    --SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01'));
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUTran VARCHAR(1),
+				@sUseArchSpecialIOUTran VARCHAR(1),
+				@sUseArchForeignTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchIOUTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSpecialIOUTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eForeignTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchForeignTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
     --------------------------------------------------------------------------------------------------------------------------------------------
 
     --©Ò¦³²Õ­û
@@ -388,7 +418,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM dbo.eIOUTran AS eit
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -399,8 +429,8 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
-			   AND eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE @sUseArchIOUTran = 'Y'
+			   AND eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -422,7 +452,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM arch.vwSpecialIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArchSpecialIOUTran = 'Y'
 			   AND eit.wTranType IN ('IR', 'SR', 'CIR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
@@ -442,7 +472,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM dbo.eIOUTran AS eit
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
 		  GROUP BY stgll.wAgentCodeIn
@@ -452,8 +482,8 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
-			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE @sUseArchIOUTran = 'Y'
+			   AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
 		  GROUP BY stgll.wAgentCodeIn
@@ -473,7 +503,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM arch.vwSpecialIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArchSpecialIOUTran = 'Y'
 			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -519,14 +549,14 @@ BEGIN
 		  vert.wAgentCodeIn
 	   FROM arch.vwRollTran vert WITH (NOLOCK)
 	   INNER JOIN #sTmpAgentList sfa ON vert.wAgentCodeIn = sfa.wAgentCodeIn
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArchRollTran = 'Y'
 		    AND SUBSTRING(vert.wPeriodCodeIn, 4, 6) = @sCurYearMth
     ),
 	    cteAllMDContactNotes AS
     (
 	   SELECT emcn.wRollTranNo, emcn.wIsValid FROM dbo.eMDContactNotes AS emcn
 	   UNION ALL
-	   SELECT vmcn.wRollTranNo, vmcn.wIsValid FROM arch.vwMDContactNotes AS vmcn WHERE @sUseArch = 'Y'
+	   SELECT vmcn.wRollTranNo, vmcn.wIsValid FROM arch.vwMDContactNotes AS vmcn WHERE @sUseArchRollTran = 'Y'
     ),
 	    cteBookingAgent AS
     (
@@ -554,7 +584,7 @@ BEGIN
 		  eit.wRefNo
 	   FROM dbo.eIOUTran AS eit
 	   INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-	   WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+	   WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 		    AND eit.wLastSettleDate >= @sCurMonthStartDate
 		    AND eit.wLastSettleDate < @sCurMonthEndDate
 		    AND eit.wStatus = 'C'
@@ -564,8 +594,8 @@ BEGIN
 		  eit.wRefNo
 	   FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 	   INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-	   WHERE @sUseArch = 'Y'
-		    AND eit.wTranType IN ('IO', 'SO', 'CIO')
+	   WHERE @sUseArchIOUTran = 'Y'
+		    AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 		    AND eit.wLastSettleDate >= @sCurMonthStartDate
 		    AND eit.wLastSettleDate < @sCurMonthEndDate
 		    AND eit.wStatus = 'C'
@@ -588,7 +618,7 @@ BEGIN
 		  eit.wForeignTourNo
 	   FROM arch.vwSpecialIOUTran AS eit WITH (NOLOCK)
 	   INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArchSpecialIOUTran = 'Y'
 		    AND eit.wTranType IN ('IO', 'SO', 'CIO')
 		    AND eit.wLastSettleDate >= @sCurMonthStartDate
 		    AND eit.wLastSettleDate < @sCurMonthEndDate
@@ -600,7 +630,8 @@ BEGIN
 		  ISNULL(SUM(ertd.wRollingHKD), 0) AS wRollingHKD
 	   FROM dbo.eRollTranDtl AS ertd WITH (NOLOCK)
 	   INNER JOIN #sAgentList AS sal ON sal.wAgentCodeIn = ertd.wAgentCodeIn
-	   INNER JOIN cteAllIOU AS cai ON cai.wRefNo = ertd.wIOURefNo
+	   INNER JOIN dbo.eRollTranDtlIOU AS ertdi ON ertd.RowID = ertdi.wReferRID
+	   INNER JOIN cteAllIOU AS cai ON cai.wRefNo = ertdi.wIOURefNo
 	   GROUP BY sal.wAgentCodeIn
 	   UNION ALL
 	   SELECT DISTINCT
@@ -608,31 +639,34 @@ BEGIN
 		  ISNULL(SUM(vrtd.wRollingHKD), 0)
 	   FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK)
 	   INNER JOIN #sAgentList AS sal ON sal.wAgentCodeIn = vrtd.wAgentCodeIn
-	   INNER JOIN cteAllIOU AS cai ON cai.wRefNo = vrtd.wIOURefNo
-	   WHERE @sUseArch = 'Y'
+	   INNER JOIN dbo.eRollTranDtlIOU AS ertdi ON vrtd.RowID = ertdi.wReferRID
+	   INNER JOIN cteAllIOU AS cai ON cai.wRefNo = ertdi.wIOURefNo
+	   WHERE @sUseArchRollTran = 'Y'
 	   GROUP BY vrtd.wAgentCodeIn
     ),
     cteAllForeignTran AS (
 	   SELECT DISTINCT
 		  sal.wAgentCodeIn,
 		  eftd.RowID,
-		  (eftd.wRolling * eftd.wCapitalFxRate / eftd.wCapitalFxRateDiv * stcr.wFxRate) AS wRollingHKD
+		  (eftd.wRolling * ISNULL(mcp.wFxRateDivide, eftd.wCapitalFxRateDiv)) AS wRollingHKD
 	   FROM dbo.eForeignTran AS eft WITH (NOLOCK)
 	   INNER JOIN dbo.eForeignTranDtl AS eftd WITH (NOLOCK) ON eftd.wForeignTranRID = eft.RowID
 	   INNER JOIN #sAgentList AS sal ON sal.wAgentCodeIn = eft.wAgentCodeIn
 	   INNER JOIN cteAllSIOU AS cas ON cas.wForeignTourNo = eft.wForeignTourNo
-	   INNER JOIN #sTmpCurrRate AS stcr ON stcr.wCurrCode = eftd.wCustCurrCode
+	   --INNER JOIN #sTmpCurrRate AS stcr ON stcr.wCurrCode = eftd.wCustCurrCode
+	   LEFT JOIN dbo.mCurrencyPeriod mcp ON mcp.wCurrCode = 'HKD' AND mcp.wToCurrCode = eftd.wCapitalCurrCode AND mcp.wDate = eftd.wDate
 	   UNION ALL
 	   SELECT DISTINCT
 		  sal.wAgentCodeIn,
 		  eftd.RowID,
-		  (eftd.wRolling * eftd.wCapitalFxRate / eftd.wCapitalFxRateDiv * stcr.wFxRate) AS wRollingHKD
+		  (eftd.wRolling * ISNULL(mcp.wFxRateDivide, eftd.wCapitalFxRateDiv)) AS wRollingHKD
 	   FROM arch.vwForeignTran AS eft WITH (NOLOCK)
 	   INNER JOIN dbo.eForeignTranDtl AS eftd WITH (NOLOCK) ON eftd.wForeignTranRID = eft.RowID
 	   INNER JOIN #sAgentList AS sal ON sal.wAgentCodeIn = eft.wAgentCodeIn
 	   INNER JOIN cteAllSIOU AS cas ON cas.wForeignTourNo = eft.wForeignTourNo
-	   INNER JOIN #sTmpCurrRate AS stcr ON stcr.wCurrCode = eftd.wCustCurrCode
-	   WHERE @sUseArch = 'Y'
+	   --INNER JOIN #sTmpCurrRate AS stcr ON stcr.wCurrCode = eftd.wCustCurrCode
+	   LEFT JOIN dbo.mCurrencyPeriod mcp ON mcp.wCurrCode = 'HKD' AND mcp.wToCurrCode = eftd.wCapitalCurrCode AND mcp.wDate = eftd.wDate
+	   WHERE @sUseArchForeignTran = 'Y'
     ),
     cteForeignTran AS (
 	   SELECT
@@ -932,6 +966,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sTmpAgentFollow') IS NOT NULL
 	   DROP TABLE #sTmpAgentFollow;
 END;
+
 
 
 

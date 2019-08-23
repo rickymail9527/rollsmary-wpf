@@ -14,10 +14,31 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @dbml AS TABLE(
-[RowID] bigint, [wCompNo] int, [wCageCodeIn] varchar(14), [wDate] date, [wShift] char(1), [wStartDateTime] datetime2(7), [wEndDateTime] datetime2(7), [wComplete] tinyint, [wUpdBy] bigint, [wUpdDt] datetime2(7), [wPeriodCodeIn] varchar(14), [wYear] varchar(4), [wMonth] varchar(2), [wPeriod] varchar(2), [wCompCName] nvarchar(30), [wCompEName] nvarchar(40), [wCompSeq] int, [wCageCName] nvarchar(30), [wCageEName] nvarchar(40), [wUpdCName] nvarchar(30), [wUpdEName] nvarchar(40), [wCnt] int
-	)
-	SELECT * FROM @dbml; RETURN;
+	/*DECLARE @dbml AS TABLE(
+		[RowID] bigint, 
+		[wCompNo] int, 
+		[wCageCodeIn] varchar(14), 
+		[wDate] date, 
+		[wShift] char(1), 
+		[wStartDateTime] datetime2(7), 
+		[wEndDateTime] datetime2(7), 
+		[wComplete] tinyint, 
+		[wUpdBy] bigint, 
+		[wUpdDt] datetime2(7), 
+		[wPeriodCodeIn] varchar(14), 
+		[wYear] varchar(4), 
+		[wMonth] varchar(2), 
+		[wPeriod] varchar(2), 
+		[wCompCName] nvarchar(30), 
+		[wCompEName] nvarchar(40), 
+		[wCompSeq] int, 
+		[wCageCName] nvarchar(30), 
+		[wCageEName] nvarchar(40), 
+		[wUpdCName] nvarchar(30), 
+		[wUpdEName] nvarchar(40), 
+		[wCnt] int
+	)*/
+	--SELECT * FROM @dbml; RETURN;
 
 	--tmp fix PeriodCodeIn
 	DECLARE @sYear VARCHAR(4), @sMonth VARCHAR(2)
@@ -29,8 +50,17 @@ BEGIN
 	END
 	--SELECT @sYear as sYear,@sMonth as sMonth return
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCompShift VARCHAR(1);
+
+	SET @sTable = 'eCompShift';
+	SET @sDateTime = CONCAT(@sYear, @sMonth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCompShift OUTPUT; 	
 
 	;WITH cteAllCompShift
 	AS (
@@ -38,7 +68,7 @@ BEGIN
 		FROM dbo.eCompShift AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wStartDateTime, wEndDateTime, wComplete, wUpdBy, wUpdDt  
-		FROM arch.vwCompShift AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCompShift AS vct WITH (nolock) WHERE @sUseArcheCompShift = 'Y'
 	), cteData
 	AS (
 		SELECT s.RowID,

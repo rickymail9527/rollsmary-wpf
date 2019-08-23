@@ -45,7 +45,7 @@ BEGIN
 		SET wOnlineRID = ect.RowID, @sChipTranOfflineRID = wOfflineRID
 		FROM dbo.eOfflineTranDtlMapping eotdm
 		INNER JOIN dbo.eChipTran ect ON ect.RowID = @pChipTranRID AND eotdm.wMappingStr = ect.wGuid
-		WHERE eotdm.wTranDtlRID = @pOfflineDtlRID;
+		WHERE eotdm.wHeadTranDtlRID = @pOfflineDtlRID;
 
 		-- Update eChipTranMapping
 		WITH cteData AS (
@@ -57,7 +57,7 @@ BEGIN
 		SET eotdm.wOnlineRID = cd.wOnlineRID
 		FROM dbo.eOfflineTranDtlMapping eotdm
 		INNER JOIN cteData cd ON cd.wMappingStr = eotdm.wMappingStr
-		WHERE eotdm.wTranDtlRID = @pOfflineDtlRID;
+		WHERE eotdm.wHeadTranDtlRID = @pOfflineDtlRID;
 		-- End Update Mapping with Offline RID
 		;
 

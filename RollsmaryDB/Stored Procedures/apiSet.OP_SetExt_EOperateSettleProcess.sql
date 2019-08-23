@@ -137,7 +137,7 @@ BEGIN
 		END
 		ELSE
         BEGIN
-			IF (SELECT COUNT(1) FROM dbo.mAgent ma WHERE ma.wAgentCode_Old IN ('ZZ2992', 'ZZ2994') AND ma.wStatus = 'A' AND ma.wType = 'AGENT' AND ma.wAgentCodeIn = @sAgentCodeIn) = 0
+			IF (SELECT COUNT(1) FROM dbo.mAgent ma WHERE ma.wAgentCode_Old IN ('ZZ2992', 'ZZ2994', 'ZZ21833') AND ma.wStatus = 'A' AND ma.wType = 'AGENT' AND ma.wAgentCodeIn = @sAgentCodeIn) = 0
 			BEGIN 
 
 				EXEC spa.GetRowId 95, 'eSpecialIOUTran', @sRowID OUTPUT

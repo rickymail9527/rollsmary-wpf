@@ -312,8 +312,18 @@ BEGIN
 	
     ---------------------------------------------------------------------------
 	-- MD接觸
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTran
 	AS (
@@ -321,7 +331,7 @@ BEGIN
 			wCompNo,
 			wTranNo,
 			wAgentCodeIn
-		FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	
 		UNION ALL
 	
@@ -1246,5 +1256,6 @@ BEGIN
     IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
         DROP TABLE #sTmpAgentList;
 END
+
 
 GO

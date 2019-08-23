@@ -6,7 +6,7 @@ CREATE PROCEDURE [spa].[SetTransferCentreRollBack] (
 	@pMainCompNo INT,
 	@pMainCageCodeIn VARCHAR(14),
 	@pMainCounter VARCHAR(2),
-	@pType VARCHAR(20), -- SETTLE | CENTRE | BPLAY | MTHINT | INSTANT | REMITTANCE | EMI | GMSETTLE | TELEBET
+	@pType VARCHAR(20), -- SETTLE | CENTRE | BPLAY | MTHINT | INSTANT | REMITTANCE | EMI | GMSETTLE | TELEBET | CRMTRANSFER | ROLLING_EXCHANGE
 	@pRemark NVARCHAR(500),
 	@pRollBackGUID VARCHAR(30),
 	@pTryRun CHAR(1),
@@ -292,9 +292,9 @@ BEGIN
 					(
 						SELECT COUNT(*)
 						FROM #VoidData vd
-						INNER JOIN dbo.eRollTranDtl rtd
-							ON vd.wRefNo = rtd.wIOURefNo
-								AND vd.wTransferType IN ('IOU', 'SPIOU')
+					--	INNER JOIN dbo.eRollTranDtl rtd					
+					--		ON vd.wRefNo = rtd.wIOURefNo							
+						INNER JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wIOURefNo= vd.wRefNo 	AND vd.wTransferType IN ('IOU', 'SPIOU')
 						) > 0
 					)
 			BEGIN
@@ -307,6 +307,22 @@ BEGIN
 						1
 						);
 			END;
+		END;
+
+		-- Check Type
+		IF (@pType NOT IN ('SETTLE','CENTRE','BPLAY','MTHINT','INSTANT','REMITTANCE','EMI','GMSETTLE','TELEBET','CRMTRANSFER','ROLLING_EXCHANGE'))
+		BEGIN
+
+			SET @pErrCode = '666';
+			--SET @pErrMsg = 'Data already RollBack!'
+			SET @pErrMsg = N'類型錯誤';
+
+			RAISERROR (
+					@pErrMsg,
+					16,
+					1
+					);
+
 		END;
 
 		-- Check eSettleTran
@@ -561,6 +577,29 @@ BEGIN
 			END;
 		END;
 
+		-- Check CRMTRANSFER
+		IF (@pType = 'CRMTRANSFER')
+		BEGIN
+			IF (
+					ISNULL((
+							SELECT TOP 1 wStatus
+							FROM CRM.dbo.eCashTransfer
+							WHERE wTransferGUID = @pRollBackGUID
+							), 'T') = 'T'
+					)
+			BEGIN
+				SET @pErrCode = '666';
+				--SET @pErrMsg = 'Data already RollBack!'
+				SET @pErrMsg = N'記錄不能被刪除 或 已經被刪除';
+
+				RAISERROR (
+						@pErrMsg,
+						16,
+						1
+						);
+			END;
+		END;
+
 		-- Run RollBack Data  -----------------------------------------------------------------------------
 		IF (@pIsTransfer = 'Y')
 		BEGIN
@@ -754,7 +793,8 @@ BEGIN
 		--------------------------------------------------------------------------------------------------------       
 		
 		--Update Rolling Centre --------------------------------------------------------------------------------
-		IF (@pTryRun = 'N')
+		--只係ROLLBACK 提卡/出M...etc
+		IF (@pTryRun = 'N' AND @pType NOT IN ('ROLLING_EXCHANGE','BPLAY') )
 		BEGIN
 			IF ((SELECT COUNT(*) FROM dbo.eRollingCentreDtl ercd WHERE ercd.wGuid = @pRollBackGUID) > 0)
 			BEGIN
@@ -763,6 +803,35 @@ BEGIN
 				FROM dbo.eRollingCentreDtl ercd WHERE ercd.wGuid = @pRollBackGUID
 			END
 		END
+
+		--Rollback 交易動作
+		--CHECKOUT 動作 轉為 'O'
+		--其他RECORD 要搵map 返wSettleRid 扣返SetAmt 再UPDATE STATUS
+		IF (@pTryRun = 'N' AND @pType IN ('ROLLING_EXCHANGE','BPLAY'))
+		BEGIN
+			
+			--Update Back Record
+			UPDATE dtl SET wTotSetAmt = CASE WHEN dtl.wType = 'ECHIP_I' THEN dtl.wTotSetAmt ELSE dtl.wTotSetAmt - ercd.wAmount END,
+			wTotSetAmt_Org = CASE WHEN dtl.wType = 'ECHIP_I' THEN dtl.wTotSetAmt_Org ELSE dtl.wTotSetAmt_Org - ercd.wAmount_Org END ,
+			dtl.wStatus = CASE WHEN dtl.wType = 'ECHIP_I' THEN 'O' ELSE 'C' END 
+			FROM eRollingCentreDtl ercd
+			INNER JOIN dbo.eRollingCentreDtl dtl
+			ON ercd.wSettleRid = dtl.RowID
+			WHERE ercd.wGuid = @pRollBackGUID 
+			AND ercd.wType NOT IN ('RTN_EIOU_TMP')
+
+			--Update Status
+			UPDATE ercd SET ercd.wStatus = CASE WHEN wType = 'CHECKOUT' THEN 'O' ELSE 'V' END 
+			FROM eRollingCentreDtl ercd
+			WHERE ercd.wGuid = @pRollBackGUID 
+
+			UPDATE erl SET
+            wGuidVoid = @sGuid
+			FROM dbo.eRollingCentreExchangeLog erl
+			WHERE erl.wGuidGen = @pRollBackGUID
+
+		END
+
 		--------------------------------------------------------------------------------------------------------
 		       
 		--Update Settle Tran  --------------------------------------------------------------------------------------------------------            
@@ -1327,48 +1396,48 @@ BEGIN
 				ert.wGuid = @pRollBackGUID;
 				--PRINT CAST(@sDeptNotXML AS NVARCHAR(max));
 
-			CREATE TABLE #sDeptNotificationRtn (
-				 RowID BIGINT,
-				 wFunctionCd VARCHAR(50),
-				 wCompNo INT,
-				 wToCompNo VARCHAR(100),
-				 wAgentCodeIn VARCHAR(14),
-				 wRefNo VARCHAR(50),
-				 wRefRid BIGINT,
-				 wRefTable VARCHAR(50),
-				 wFmDeptRid BIGINT,
-				 wToDeptRid BIGINT,
-				 wStatus CHAR(1),
-				 wData NVARCHAR(MAX),
-				 wCurDateTime DATETIME2,
-				 wUpdDt DATETIME2,
-				 wUpdBy BIGINT,
-				 wCreateBy BIGINT
-				);
+			--CREATE TABLE #sDeptNotificationRtn (
+			--	 RowID BIGINT,
+			--	 wFunctionCd VARCHAR(50),
+			--	 wCompNo INT,
+			--	 wToCompNo VARCHAR(100),
+			--	 wAgentCodeIn VARCHAR(14),
+			--	 wRefNo VARCHAR(50),
+			--	 wRefRid BIGINT,
+			--	 wRefTable VARCHAR(50),
+			--	 wFmDeptRid BIGINT,
+			--	 wToDeptRid BIGINT,
+			--	 wStatus CHAR(1),
+			--	 wData NVARCHAR(MAX),
+			--	 wCurDateTime DATETIME2,
+			--	 wUpdDt DATETIME2,
+			--	 wUpdBy BIGINT,
+			--	 wCreateBy BIGINT
+			--	);
 
-			INSERT	INTO #sDeptNotificationRtn
-					( RowID,
-					  wFunctionCd,
-					  wCompNo,
-					  wToCompNo,
-					  wAgentCodeIn,
-					  wRefNo,
-					  wRefRid,
-					  wRefTable,
-					  wFmDeptRid,
-					  wToDeptRid,
-					  wStatus,
-					  wData,
-					  wCurDateTime,
-					  wUpdDt,
-					  wUpdBy,
-					  wCreateBy )
-					EXEC spa.SetDeptNotification @sDeptNotXML, -- xml
-						'I', -- char(1)
-						@pMainCompNo, -- int
-						'', -- varchar(64)
-						@pErrCode OUTPUT, -- int
-						@pErrMsg OUTPUT; -- nvarchar(200)
+			--INSERT	INTO #sDeptNotificationRtn
+			--		( RowID,
+			--		  wFunctionCd,
+			--		  wCompNo,
+			--		  wToCompNo,
+			--		  wAgentCodeIn,
+			--		  wRefNo,
+			--		  wRefRid,
+			--		  wRefTable,
+			--		  wFmDeptRid,
+			--		  wToDeptRid,
+			--		  wStatus,
+			--		  wData,
+			--		  wCurDateTime,
+			--		  wUpdDt,
+			--		  wUpdBy,
+			--		  wCreateBy )
+			--		EXEC spa.SetDeptNotification @sDeptNotXML, -- xml
+			--			'I', -- char(1)
+			--			@pMainCompNo, -- int
+			--			'', -- varchar(64)
+			--			@pErrCode OUTPUT, -- int
+			--			@pErrMsg OUTPUT; -- nvarchar(200)
 		END;
 
 		--------------------------------------------------------------------------------------------------------
@@ -1449,6 +1518,7 @@ BEGIN
 						);
 			END;
 		END;
+
 		--Update GMSETTLE Tran  --------------------------------------------------------------------------------------------------------            
 		IF (
 				@pTryRun = 'N'
@@ -1566,6 +1636,25 @@ BEGIN
 					RAISERROR (@pErrMsg, 16, 1); 
 				END;
 		END;
+
+		--Update eCashTransfer Tran  --------------------------------------------------------------------------------------------------------            
+		IF (
+				@pTryRun = 'N'
+				AND @pType = 'CRMTRANSFER'
+				)
+		BEGIN
+
+			--Rollback eCashTransfer------------------------------
+			BEGIN
+				UPDATE ct
+				SET wStatus = 'T'
+				,ct.wUpdDt = dbo.fnUTC8Now()
+				FROM CRM.dbo.eCashTransfer ct
+				WHERE ct.wTransferGUID = @pRollBackGUID;
+			END;
+			----------------------------------------------------------------------------------------------------
+		
+		END;
 		--------------------------------------------------------------------------------------------------------
 
 		--------------------------------------------------------------------------------------------------------
@@ -1656,6 +1745,12 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllRollTranDtl') IS NOT NULL
 		DROP TABLE #sAllRollTranDtl
 END;
+
+
+SELECT @pErrCode, @pErrMsg
+
+
+
 
 
 GO

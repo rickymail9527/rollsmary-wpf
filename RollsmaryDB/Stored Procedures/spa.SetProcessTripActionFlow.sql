@@ -147,8 +147,8 @@ BEGIN
 							@pTableRid BIGINT,
 							@pTableName VARCHAR(30),
 							@pTripRid   BIGINT, --可以傳NULL,  當有值時,要check wStartDateTime &  wEndDateTime
-							@pStartDateTime DATETIME,--開始時間
-							@pEndDateTime  DATETIME, --結束時間
+							@pStartDateTime DATETIME2,--開始時間 -- 2019-04-17：exception (242) The conversion of a datetime2 data type to a datetime data type resulted in an out-of-range value.
+							@pEndDateTime  DATETIME2, --結束時間 -- 2019-04-17：exception (242) The conversion of a datetime2 data type to a datetime data type resulted in an out-of-range value.
 							@pStatus  CHAR(1), --A/T
 							@pExpCategory NVARCHAR(20),
 							@pRecordState VARCHAR(1),--I/U/D
@@ -917,8 +917,8 @@ BEGIN
 							(SELECT ds.wTableName, ds.wTableRid, 'D' AS RecordState FROM #sDs_AgentActivities AS ds WHERE  ds.wRowNum = @sRuningIndex
 							FOR XML RAW('Record'),ROOT('DataSet'));
 
-							
-							EXEC [spa].[SetProcessTripSMSTrace] @sSmsTripXMLStr, @sSmsTripDtlXMLStr,@sFlowGuid,@pTestMode, 'D',@pMainCompNo,'',@sIsFlowLog,@sFlowKey OUTPUT,@pErrCode OUTPUT,@pErrMsg OUTPUT;
+							---2019-02-20 R#56063 停掉SMS這兩個Type, 即SMS_MD_TRIP &  SMS_CUSTWINLOSS_GAMBLERS_TRIP，即停止寫入數據到dbo.eTripSMSTrace
+							--EXEC [spa].[SetProcessTripSMSTrace] @sSmsTripXMLStr, @sSmsTripDtlXMLStr,@sFlowGuid,@pTestMode, 'D',@pMainCompNo,'',@sIsFlowLog,@sFlowKey OUTPUT,@pErrCode OUTPUT,@pErrMsg OUTPUT;
 
 							IF ISNULL(@pErrMsg,'') <> ''
 							BEGIN
@@ -940,7 +940,8 @@ BEGIN
 					FOR XML RAW('Record'),ROOT('DataSet'));
 				
 					SET @sFlowKey = CONCAT(@sFlowKey, '*S4_8*,');
-					EXEC [spa].[SetProcessTripSMSTrace] @sSmsTripXMLStr, @sSmsTripDtlXMLStr,@sFlowGuid,@pTestMode, @sTripDtlRecordState,@pMainCompNo,'',@sIsFlowLog,@sFlowKey OUTPUT,@pErrCode OUTPUT,@pErrMsg OUTPUT;
+					---2019-02-20 R#56063 停掉SMS這兩個Type, 即SMS_MD_TRIP &  SMS_CUSTWINLOSS_GAMBLERS_TRIP，即停止寫入數據到dbo.eTripSMSTrace
+					--EXEC [spa].[SetProcessTripSMSTrace] @sSmsTripXMLStr, @sSmsTripDtlXMLStr,@sFlowGuid,@pTestMode, @sTripDtlRecordState,@pMainCompNo,'',@sIsFlowLog,@sFlowKey OUTPUT,@pErrCode OUTPUT,@pErrMsg OUTPUT;
 
 					IF ISNULL(@pErrMsg,'') <> ''
 					BEGIN

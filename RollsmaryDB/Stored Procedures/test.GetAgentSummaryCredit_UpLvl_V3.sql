@@ -2237,7 +2237,7 @@ BEGIN
 		,SUM(wRealOutstanding_CIO) AS wRealOutstanding_CIO
 		,SUM(wRealOutstanding_CH) AS wRealOutstanding_CH
 		,SUM(wRealOutstanding_Y) AS wRealOutstanding_Y
-		,SUM(wRealOutstanding_F) AS wOutstanding_F
+		,SUM(wRealOutstanding_F) AS wRealOutstanding_F
 
 		,SUM(wRealOutstanding_CAP_N) AS wRealOutstanding_CAP_N
 		,SUM(wRealOutstanding_MTH_N) AS wRealOutstanding_MTH_N
@@ -2247,7 +2247,7 @@ BEGIN
 		,SUM(wRealOutstanding_CIO_N) AS wRealOutstanding_CIO_N
 		,SUM(wRealOutstanding_CH_N) AS wRealOutstanding_CH_N
 		,SUM(wRealOutstanding_Y_N) AS wRealOutstanding_Y_N
-		,SUM(wRealOutstanding_F_N) AS wOutstanding_F_N
+		,SUM(wRealOutstanding_F_N) AS wRealOutstanding_F_N
 
 		,SUM(wRealOutstanding_CAP_OD) AS wRealOutstanding_CAP_OD
 		,SUM(wRealOutstanding_MTH_OD) AS wRealOutstanding_MTH_OD
@@ -2257,7 +2257,7 @@ BEGIN
 		,SUM(wRealOutstanding_CIO_OD) AS wRealOutstanding_CIO_OD
 		,SUM(wRealOutstanding_CH_OD) AS wRealOutstanding_CH_OD
 		,SUM(wRealOutstanding_Y_OD) AS wRealOutstanding_Y_OD
-		,SUM(wRealOutstanding_F_OD) AS wOutstanding_F_OD
+		,SUM(wRealOutstanding_F_OD) AS wRealOutstanding_F_OD
 
 		--罰息
 		,ISNULL(taip.wIOUPenalty,0) AS wIOUPenalty 
@@ -2576,24 +2576,24 @@ BEGIN
 
 			FROM #tmpAgentCredit_Dtl cd 
 			WHERE wAgentLevel = @sLoopCount
-			AND cd.wRealOutstanding_CAP_OD != CASE WHEN cd.wRealOutstanding_CAP >= cd.wRealOutstanding_CAP_OD THEN cd.wRealOutstanding_CAP_OD ELSE cd.wRealOutstanding_CAP END
-			AND cd.wRealOutstanding_MTH_OD != CASE WHEN cd.wRealOutstanding_MTH >= cd.wRealOutstanding_MTH_OD THEN cd.wRealOutstanding_MTH_OD ELSE cd.wRealOutstanding_MTH END
-			AND cd.wRealOutstanding_MASTER_OD != CASE WHEN cd.wRealOutstanding_MASTER >= cd.wRealOutstanding_MASTER_OD THEN cd.wRealOutstanding_MASTER_OD ELSE cd.wRealOutstanding_MASTER END
-			AND cd.wRealOutstanding_CREDIT_OD != CASE WHEN cd.wRealOutstanding_CREDIT >= cd.wRealOutstanding_CREDIT_OD THEN cd.wRealOutstanding_CREDIT_OD ELSE cd.wRealOutstanding_CREDIT END
-			AND cd.wRealOutstanding_IOU_OD != CASE WHEN cd.wRealOutstanding_IOU >= cd.wRealOutstanding_IOU_OD THEN cd.wRealOutstanding_IOU_OD ELSE cd.wRealOutstanding_IOU END
-			AND cd.wRealOutstanding_CIO_OD != CASE WHEN cd.wRealOutstanding_CIO >= cd.wRealOutstanding_CIO_OD THEN cd.wRealOutstanding_CIO_OD ELSE cd.wRealOutstanding_CIO END
-			AND cd.wRealOutstanding_CH_OD != CASE WHEN cd.wRealOutstanding_CH >= cd.wRealOutstanding_CH_OD THEN cd.wRealOutstanding_CH_OD ELSE cd.wRealOutstanding_CH END
-			AND cd.wRealOutstanding_Y_OD != CASE WHEN cd.wRealOutstanding_Y >= cd.wRealOutstanding_Y_OD THEN cd.wRealOutstanding_Y_OD ELSE cd.wRealOutstanding_Y END
-			AND cd.wRealOutstanding_F_OD != CASE WHEN cd.wRealOutstanding_F >= cd.wRealOutstanding_F_OD THEN cd.wRealOutstanding_F_OD ELSE cd.wRealOutstanding_F END
-			AND cd.wRealOutstanding_CAP_N != CASE WHEN cd.wRealOutstanding_CAP - cd.wRealOutstanding_CAP_OD > 0 THEN cd.wRealOutstanding_CAP - cd.wRealOutstanding_CAP_OD ELSE 0 END 
-			AND cd.wRealOutstanding_MTH_N != CASE WHEN cd.wRealOutstanding_MTH - cd.wRealOutstanding_MTH_OD > 0 THEN cd.wRealOutstanding_MTH - cd.wRealOutstanding_MTH_OD ELSE 0 END 
-			AND cd.wRealOutstanding_MASTER_N != CASE WHEN cd.wRealOutstanding_MASTER - cd.wRealOutstanding_MASTER_OD > 0 THEN cd.wRealOutstanding_MASTER - cd.wRealOutstanding_MASTER_OD ELSE 0 END 
-			AND cd.wRealOutstanding_CREDIT_N != CASE WHEN cd.wRealOutstanding_CREDIT - cd.wRealOutstanding_CREDIT_OD > 0 THEN cd.wRealOutstanding_CREDIT - cd.wRealOutstanding_CREDIT_OD ELSE 0 END 
-			AND cd.wRealOutstanding_IOU_N != CASE WHEN cd.wRealOutstanding_IOU - cd.wRealOutstanding_IOU_OD > 0 THEN cd.wRealOutstanding_IOU - cd.wRealOutstanding_IOU_OD ELSE 0 END
-			AND cd.wRealOutstanding_CIO_N != CASE WHEN cd.wRealOutstanding_CIO - cd.wRealOutstanding_CIO_OD > 0 THEN cd.wRealOutstanding_CIO - cd.wRealOutstanding_CIO_OD ELSE 0 END
-			AND cd.wRealOutstanding_CH_N != CASE WHEN cd.wRealOutstanding_CH - cd.wRealOutstanding_CH_OD > 0 THEN cd.wRealOutstanding_CH - cd.wRealOutstanding_CH_OD ELSE 0 END
-			AND cd.wRealOutstanding_Y_N != CASE WHEN cd.wRealOutstanding_Y - cd.wRealOutstanding_Y_OD > 0 THEN cd.wRealOutstanding_Y - cd.wRealOutstanding_Y_OD ELSE 0 END
-			AND cd.wRealOutstanding_F_N != CASE WHEN cd.wRealOutstanding_F - cd.wRealOutstanding_F_OD > 0 THEN cd.wRealOutstanding_F - cd.wRealOutstanding_F_OD ELSE 0 END
+			AND (cd.wRealOutstanding_CAP_OD != CASE WHEN cd.wRealOutstanding_CAP >= cd.wRealOutstanding_CAP_OD THEN cd.wRealOutstanding_CAP_OD ELSE cd.wRealOutstanding_CAP END
+			OR cd.wRealOutstanding_MTH_OD != CASE WHEN cd.wRealOutstanding_MTH >= cd.wRealOutstanding_MTH_OD THEN cd.wRealOutstanding_MTH_OD ELSE cd.wRealOutstanding_MTH END
+			OR cd.wRealOutstanding_MASTER_OD != CASE WHEN cd.wRealOutstanding_MASTER >= cd.wRealOutstanding_MASTER_OD THEN cd.wRealOutstanding_MASTER_OD ELSE cd.wRealOutstanding_MASTER END
+			OR cd.wRealOutstanding_CREDIT_OD != CASE WHEN cd.wRealOutstanding_CREDIT >= cd.wRealOutstanding_CREDIT_OD THEN cd.wRealOutstanding_CREDIT_OD ELSE cd.wRealOutstanding_CREDIT END
+			OR cd.wRealOutstanding_IOU_OD != CASE WHEN cd.wRealOutstanding_IOU >= cd.wRealOutstanding_IOU_OD THEN cd.wRealOutstanding_IOU_OD ELSE cd.wRealOutstanding_IOU END
+			OR cd.wRealOutstanding_CIO_OD != CASE WHEN cd.wRealOutstanding_CIO >= cd.wRealOutstanding_CIO_OD THEN cd.wRealOutstanding_CIO_OD ELSE cd.wRealOutstanding_CIO END
+			OR cd.wRealOutstanding_CH_OD != CASE WHEN cd.wRealOutstanding_CH >= cd.wRealOutstanding_CH_OD THEN cd.wRealOutstanding_CH_OD ELSE cd.wRealOutstanding_CH END
+			OR cd.wRealOutstanding_Y_OD != CASE WHEN cd.wRealOutstanding_Y >= cd.wRealOutstanding_Y_OD THEN cd.wRealOutstanding_Y_OD ELSE cd.wRealOutstanding_Y END
+			OR cd.wRealOutstanding_F_OD != CASE WHEN cd.wRealOutstanding_F >= cd.wRealOutstanding_F_OD THEN cd.wRealOutstanding_F_OD ELSE cd.wRealOutstanding_F END
+			OR cd.wRealOutstanding_CAP_N != CASE WHEN cd.wRealOutstanding_CAP - cd.wRealOutstanding_CAP_OD > 0 THEN cd.wRealOutstanding_CAP - cd.wRealOutstanding_CAP_OD ELSE 0 END 
+			OR cd.wRealOutstanding_MTH_N != CASE WHEN cd.wRealOutstanding_MTH - cd.wRealOutstanding_MTH_OD > 0 THEN cd.wRealOutstanding_MTH - cd.wRealOutstanding_MTH_OD ELSE 0 END 
+			OR cd.wRealOutstanding_MASTER_N != CASE WHEN cd.wRealOutstanding_MASTER - cd.wRealOutstanding_MASTER_OD > 0 THEN cd.wRealOutstanding_MASTER - cd.wRealOutstanding_MASTER_OD ELSE 0 END 
+			OR cd.wRealOutstanding_CREDIT_N != CASE WHEN cd.wRealOutstanding_CREDIT - cd.wRealOutstanding_CREDIT_OD > 0 THEN cd.wRealOutstanding_CREDIT - cd.wRealOutstanding_CREDIT_OD ELSE 0 END 
+			OR cd.wRealOutstanding_IOU_N != CASE WHEN cd.wRealOutstanding_IOU - cd.wRealOutstanding_IOU_OD > 0 THEN cd.wRealOutstanding_IOU - cd.wRealOutstanding_IOU_OD ELSE 0 END
+			OR cd.wRealOutstanding_CIO_N != CASE WHEN cd.wRealOutstanding_CIO - cd.wRealOutstanding_CIO_OD > 0 THEN cd.wRealOutstanding_CIO - cd.wRealOutstanding_CIO_OD ELSE 0 END
+			OR cd.wRealOutstanding_CH_N != CASE WHEN cd.wRealOutstanding_CH - cd.wRealOutstanding_CH_OD > 0 THEN cd.wRealOutstanding_CH - cd.wRealOutstanding_CH_OD ELSE 0 END
+			OR cd.wRealOutstanding_Y_N != CASE WHEN cd.wRealOutstanding_Y - cd.wRealOutstanding_Y_OD > 0 THEN cd.wRealOutstanding_Y - cd.wRealOutstanding_Y_OD ELSE 0 END
+			OR cd.wRealOutstanding_F_N != CASE WHEN cd.wRealOutstanding_F - cd.wRealOutstanding_F_OD > 0 THEN cd.wRealOutstanding_F - cd.wRealOutstanding_F_OD ELSE 0 END)
 
 			------------------------------------------------------------------------------------------------------------------
 			-- JOIN to up lv agent
@@ -3488,6 +3488,8 @@ BEGIN
 	IF object_id('tempdb..#sMaxIOUHold') IS NOT NULL
 		DROP TABLE #sMaxIOUHold
 END
+
+
 
 
 

@@ -24,15 +24,16 @@ BEGIN
 	set @sYearMth =convert(varchar(6), getdate(),112)
 	
     -- FOR DBML
-    /*
+    
+	/*
     SELECT
 	  	wAgentCode		= CAST('' AS NVARCHAR(20)), 
         wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
-        wAgentCName		= CAST('' AS NVARCHAR(30)),     
+        wAgentCName		= CAST('' AS NVARCHAR(50)),     
 		wAgentLevel		= CAST(0 AS INT),		
 		wCreateDate		= CAST(getdate() as DateTime2)
 	RETURN;
-    */
+    --*/
 	select  m.wAgentCode,
 			m.wAgentCodeIn,
 			m.wCName as wAgentCName,

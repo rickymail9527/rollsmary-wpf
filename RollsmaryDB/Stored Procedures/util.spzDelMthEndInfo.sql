@@ -60,7 +60,8 @@ BEGIN
 	--------------------------------------------------------------------------------------------
 	DECLARE @sSettleTranNo varchar(14), @sCompNoMain int
 	SET @sCompNoMain = (CASE WHEN @pCompNo !=0 THEN @pCompNo ELSE 10 END)
-	Set @sSettleTranNo = CAST(@sCompNoMain as nvarchar(2)) + '_' + @pYearMth + '_M' + @pLineGrp; 
+	Set @sSettleTranNo = CAST(@sCompNoMain as nvarchar(2)) + '_' + @pYearMth + '_M' + 
+			(CASE WHEN @pLineGrp = N'外OW' THEN 'OW' ELSE @pLineGrp END); 
 	----------------------------------------------------------------------------------------
 	-- Skip all trigger
 	declare @sContext_info varbinary(128)

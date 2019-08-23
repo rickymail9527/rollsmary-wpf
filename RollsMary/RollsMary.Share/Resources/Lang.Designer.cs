@@ -808,7 +808,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 不批準.
+        ///   Looks up a localized string similar to 不批准.
         /// </summary>
         public static string action_REJECT_type {
             get {
@@ -2032,7 +2032,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 不批準.
+        ///   Looks up a localized string similar to 不批准.
         /// </summary>
         public static string btnReject {
             get {
@@ -3490,7 +3490,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 注冊.
+        ///   Looks up a localized string similar to 註冊.
         /// </summary>
         public static string global_btnRegister {
             get {
@@ -3499,7 +3499,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 不批準.
+        ///   Looks up a localized string similar to 不批准.
         /// </summary>
         public static string global_btnReject {
             get {
@@ -3553,7 +3553,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 重置注冊.
+        ///   Looks up a localized string similar to 重置註冊.
         /// </summary>
         public static string global_btnResetRegister {
             get {
@@ -17071,6 +17071,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 失敗.
+        /// </summary>
+        public static string txt_CallOut_fail {
+            get {
+                return ResourceManager.GetString("txt_CallOut_fail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未有.
+        /// </summary>
+        public static string txt_CallOut_non {
+            get {
+                return ResourceManager.GetString("txt_CallOut_non", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SCM狀態.
+        /// </summary>
+        public static string txt_CallOut_status {
+            get {
+                return ResourceManager.GetString("txt_CallOut_status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 成功.
+        /// </summary>
+        public static string txt_CallOut_success {
+            get {
+                return ResourceManager.GetString("txt_CallOut_success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 股本資料.
         /// </summary>
         public static string txt_CapitalData {
@@ -20671,6 +20707,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批准資料(道具碼).
+        /// </summary>
+        public static string txtApproveData_TelebetPropsChip {
+            get {
+                return ResourceManager.GetString("txtApproveData_TelebetPropsChip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已批預算（萬）.
         /// </summary>
         public static string txtApprovedBudgetAmtOfMonth {
@@ -23149,7 +23194,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 帳房備注.
+        ///   Looks up a localized string similar to 帳房備註.
         /// </summary>
         public static string txtCageRemark {
             get {
@@ -45133,7 +45178,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 操作備注.
+        ///   Looks up a localized string similar to 操作備註.
         /// </summary>
         public static string txtOperatRemark {
             get {
@@ -52220,6 +52265,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 要求.
+        /// </summary>
+        public static string txtRequest_2 {
+            get {
+                return ResourceManager.GetString("txtRequest_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 使用戶口.
         /// </summary>
         public static string txtRequestAccount {
@@ -56707,6 +56761,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSMSAGENTFOLLOWUPD_NEW {
             get {
                 return ResourceManager.GetString("txtSMSAGENTFOLLOWUPD_NEW", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東下線設定回M數期.
+        /// </summary>
+        public static string txtSMSAgentProfileConditionSet_MarkerReturnDay {
+            get {
+                return ResourceManager.GetString("txtSMSAgentProfileConditionSet_MarkerReturnDay", resourceCulture);
             }
         }
         
@@ -62937,6 +63000,15 @@ namespace RollsMary.Share.Resources {
         public static string txtUpdate {
             get {
                 return ResourceManager.GetString("txtUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 計算會籍.
+        /// </summary>
+        public static string txtUpdateAccountType {
+            get {
+                return ResourceManager.GetString("txtUpdateAccountType", resourceCulture);
             }
         }
         
@@ -72105,7 +72177,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 綜合借貸-個人.
+        ///   Looks up a localized string similar to 綜合借貸-個人借貸.
         /// </summary>
         public static string typeMarkerDtlV2_CH_Core {
             get {
@@ -72132,7 +72204,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 綜合借貸-海外.
+        ///   Looks up a localized string similar to 綜合借貸-海外借貸.
         /// </summary>
         public static string typeMarkerDtlV2_F_Core {
             get {
@@ -72141,7 +72213,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 綜合借貸-營運.
+        ///   Looks up a localized string similar to 綜合借貸-營運借貸.
         /// </summary>
         public static string typeMarkerDtlV2_Y_Core {
             get {
@@ -76709,6 +76781,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSCMV3TELEBETADJUSTROLLING_Core {
             get {
                 return ResourceManager.GetString("typeSCMV3TELEBETADJUSTROLLING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E城道具碼管理V3.
+        /// </summary>
+        public static string typeSCMV3TELEBETPROPSCHIPTRANLST_Core {
+            get {
+                return ResourceManager.GetString("typeSCMV3TELEBETPROPSCHIPTRANLST_Core", resourceCulture);
             }
         }
         

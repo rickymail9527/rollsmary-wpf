@@ -14,17 +14,41 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran_TryRun VARCHAR(1),
+				@sUseArchAgentCommDrinkDtl VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eAgentCommDrinkDtl';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchAgentCommDrinkDtl OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wCurrCode, wTranNo from arch.vwRollTran WHERE @sUseArch = 'Y'
+		Select RowID, wCurrCode, wTranNo from arch.vwRollTran WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCurrCode, wTranNo from dbo.eRollTran
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wYear, wMonth from arch.vwRollTranDtl WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wYear, wMonth from arch.vwRollTranDtl WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wYear, wMonth from dbo.eRollTranDtl
 	),
@@ -34,7 +58,7 @@ BEGIN
 		FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wSettleCurrCode, wComm, wSettleTranNo, wGuid, wTranType 
-		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 	),
 	cteAvailableCurrency
 	AS (
@@ -64,7 +88,7 @@ BEGIN
 		  vacdd.wYearMth,
 		  vacdd.wAgentCodeIn
 	   FROM arch.vwAgentCommDrinkDtl AS vacdd
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArchAgentCommDrinkDtl = 'Y'
 	   		AND vacdd.wYearMth = @pYearMth
 			AND vacdd.wAgentCodeIn = @pAgentCodeIn
 	),
@@ -82,7 +106,7 @@ BEGIN
      cteAllSettleTran_TryRun AS (
 	   SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 	   UNION ALL
-	   SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+	   SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	),
 	cteAgentSalaryPaid 
 	AS (

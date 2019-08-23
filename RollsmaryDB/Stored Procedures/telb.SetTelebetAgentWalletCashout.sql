@@ -91,6 +91,9 @@ BEGIN
 		@sRatio NUMERIC(18,4) = 0,
 		@sCalRatio NUMERIC(18,4) = 0,
 
+		@sAgentCode_Display NVARCHAR(30),
+		@sEasyBetStoreCardAgent_Display NVARCHAR(30),
+
 		@sTotalWalletAmt NUMERIC(18, 4)
 
     SELECT @pErrCode = 0, @pErrMsg = '';
@@ -180,6 +183,9 @@ BEGIN
 			SET @sEasyBetStoreCardAgentCodeIn = @sAgentCodeIn_B
 		END
 
+		SELECT @sAgentCode_Display = CASE WHEN (ma.wAgentCode_Old <> '') THEN ma.wAgentCode_Old ELSE ma.wAgentCode END FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn
+		SELECT @sEasyBetStoreCardAgent_Display = CASE WHEN (ma.wAgentCode_Old <> '') THEN ma.wAgentCode_Old ELSE ma.wAgentCode END FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @sEasyBetStoreCardAgentCodeIn
+
 		--Marker
 		SELECT ROW_NUMBER() OVER (
 				ORDER BY iou.wCurDateTime
@@ -221,6 +227,7 @@ BEGIN
 			etawb.wCageCodeIn,
 			etawb.wType,
 			etawb.wCurrCode
+		HAVING FLOOR(SUM(etawb.wAmount * @sCalRatio)) <> 0
 		ORDER BY etawb.wCompNo DESC 
 
 		IF	(SELECT COUNT(*) FROM #sTmpTelebetAgentWalletData md) > 0
@@ -255,7 +262,7 @@ BEGIN
 								  @sEasyBetStoreCardAgentCodeIn , -- wTranAgentCodeIn - varchar(14)
 								  @sCurrCode , -- wCurrCode - varchar(3)
 								  0 , -- wFundOutCapitalAmt - numeric
-								  @sRemainCashoutAmt  -- wFundOutWinAmt - numeric
+								  FLOOR(@sRemainCashoutAmt)  -- wFundOutWinAmt - numeric
 								)
 						SET @sRemainCashoutAmt = 0
 					END
@@ -278,7 +285,7 @@ BEGIN
 								  @sEasyBetStoreCardAgentCodeIn , -- wTranAgentCodeIn - varchar(14)
 								  @sCurrCode , -- wCurrCode - varchar(3)
 								  0 , -- wFundOutCapitalAmt - numeric
-								  @sTotalAmount  -- wFundOutWinAmt - numeric
+								  FLOOR(@sTotalAmount)  -- wFundOutWinAmt - numeric
 								)
 						SET @sRemainCashoutAmt = @sRemainCashoutAmt - @sTotalAmount
 					END
@@ -314,7 +321,7 @@ BEGIN
 									@sAgentCodeIn , -- wAgentCodeIn - varchar(14)
 									@sEasyBetStoreCardAgentCodeIn , -- wTranAgentCodeIn - varchar(14)
 									@sCurrCode , -- wCurrCode - varchar(3)
-									@sRemainCashoutAmt , -- wFundOutCapitalAmt - numeric
+									FLOOR(@sRemainCashoutAmt) , -- wFundOutCapitalAmt - numeric
 									0 -- wFundOutWinAmt - numeric
 								)
 						SET @sRemainCashoutAmt = 0
@@ -337,7 +344,7 @@ BEGIN
 									@sAgentCodeIn , -- wAgentCodeIn - varchar(14)
 									@sEasyBetStoreCardAgentCodeIn , -- wTranAgentCodeIn - varchar(14)
 									@sCurrCode , -- wCurrCode - varchar(3)
-									@sTotalAmount , -- wFundOutCapitalAmt - numeric
+									FLOOR(@sTotalAmount) , -- wFundOutCapitalAmt - numeric
 									0  -- wFundOutWinAmt - numeric
 								)
 						SET @sRemainCashoutAmt = @sRemainCashoutAmt - @sTotalAmount
@@ -349,6 +356,11 @@ BEGIN
 			--SET @sRunIndex = @sRunIndex + 1
 		END
 
+		-- Filter 走 0 蚊
+		DELETE d
+		FROM #sTeleBetTranData d
+		WHERE wFundOutCapitalAmt + wFundOutWinAmt = 0
+
 		--Update Marker Rtn Amount
 		CREATE TABLE #sTeleBetRtnMarkerData (
 			wRunID INT IDENTITY,
@@ -357,7 +369,8 @@ BEGIN
 			wCageCodeIn VARCHAR(14),
 			wCounter VARCHAR(2),
 			wIOURefNo VARCHAR(20),
-			wRtnAmt DECIMAL(18,4)
+			wRtnAmt DECIMAL(18,4),
+			wStoreType VARCHAR(10)
 		)
 
 		IF	(SELECT COUNT(*) FROM #sTeleBetMarkerData md) > 0
@@ -389,9 +402,10 @@ BEGIN
 									        wCageCodeIn ,
 									        wCounter ,
 									        wIOURefNo ,
-									        wRtnAmt
+									        wRtnAmt,
+											wStoreType
 									    )
-								SELECT @sRuniouIndex,wCompNo,wCageCodeIn,wCounter,@sIOURefNo,@sIOUAmt
+								SELECT @sRuniouIndex,wCompNo,wCageCodeIn,wCounter,@sIOURefNo,@sIOUAmt, CASE WHEN (wFundOutCapitalAmt > 0) THEN 'STORE_C' WHEN (wFundOutWinAmt > 0) THEN 'WIN' ELSE '' END
 								FROM #sTeleBetTranData WHERE wRunID = @sRunIndex
 
 								UPDATE md SET md.wRtnAmt = md.wRtnAmt + @sIOUAmt FROM #sTeleBetMarkerData md WHERE wRunID = @sRuniouIndex
@@ -406,9 +420,10 @@ BEGIN
 									        wCageCodeIn ,
 									        wCounter ,
 									        wIOURefNo ,
-									        wRtnAmt
+									        wRtnAmt,
+											wStoreType
 									    )
-								SELECT @sRuniouIndex,wCompNo,wCageCodeIn,wCounter,@sIOURefNo,@sCanRtnAmt
+								SELECT @sRuniouIndex,wCompNo,wCageCodeIn,wCounter,@sIOURefNo,@sCanRtnAmt, CASE WHEN (wFundOutCapitalAmt > 0) THEN 'STORE_C' WHEN (wFundOutWinAmt > 0) THEN 'WIN' ELSE '' END
 								FROM #sTeleBetTranData WHERE wRunID = @sRunIndex
 
 								UPDATE md SET md.wRtnAmt = md.wRtnAmt + @sCanRtnAmt FROM #sTeleBetMarkerData md WHERE wRunID = @sRuniouIndex
@@ -493,8 +508,8 @@ BEGIN
 						,wFxRate = 1
 						,wFxRateToHKD = cl.wFxRate
 						,wRefNo = ''
-						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode
-						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode
+						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
+						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
 						FROM #sTeleBetTranData it 
 						INNER JOIN #sCurrList cl
 						ON it.wCurrCode = cl.wCurr
@@ -507,7 +522,7 @@ BEGIN
 						DtlID = '1'
 						,wStoreType = 'STORE_C'  
 						FROM #sTeleBetTranData it 
-						WHERE it.wRunID = @sRunIndex FOR XML RAW('ChipTranDtl'), TYPE), 
+						WHERE it.wRunID = @sRunIndex AND it.wFundOutCapitalAmt >0 FOR XML RAW('ChipTranDtl'), TYPE), 
 
 						(SELECT 
 						RunData = 'Y'					
@@ -527,8 +542,8 @@ BEGIN
 						,wFxRate = 1
 						,wFxRateToHKD = cl.wFxRate
 						,wRefNo = ''
-						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode
-						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode
+						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
 
 						FROM #sTeleBetTranData it 
 						INNER JOIN #sCurrList cl
@@ -542,7 +557,7 @@ BEGIN
 						DtlID = '2'
 						,wStoreType = 'STORE_C'  
 						FROM #sTeleBetTranData it 
-						WHERE it.wRunID = @sRunIndex FOR XML RAW('ChipTranDtl'), TYPE) ,
+						WHERE it.wRunID = @sRunIndex AND it.wFundOutCapitalAmt > 0 FOR XML RAW('ChipTranDtl'), TYPE) ,
 
 						(SELECT 
 						RunData = 'Y'					
@@ -562,8 +577,8 @@ BEGIN
 						,wFxRate = 1
 						,wFxRateToHKD = cl.wFxRate
 						,wRefNo = ''
-						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode
-						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode
+						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
+						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
 						FROM #sTeleBetTranData it 
 						INNER JOIN #sCurrList cl
 						ON it.wCurrCode = cl.wCurr
@@ -597,8 +612,8 @@ BEGIN
 						,wFxRate = 1
 						,wFxRateToHKD = cl.wFxRate
 						,wRefNo = ''
-						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode
-						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000  AS numeric(18,4)))) + N'萬' + it.wCurrCode
+						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000  AS numeric(18,4)))) + N'萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
 
 						FROM #sTeleBetTranData it 
 						INNER JOIN #sCurrList cl
@@ -689,7 +704,7 @@ BEGIN
 
 						(SELECT 
 						DtlID = ROW_NUMBER() OVER (ORDER BY md.wRunID)
-						,wStoreType = ''
+						,wStoreType = rmd.wStoreType
 						FROM #sTeleBetMarkerData md 
 						INNER JOIN #sTeleBetRtnMarkerData rmd
 						ON md.wRunID = rmd.wRefRunID
@@ -889,8 +904,8 @@ BEGIN
 							,wCounter = 1
 							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode
-							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode
+							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
+							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
 							,wIsInternalTran = 'N'
 							,wAmount = it.wFundOutCapitalAmt 
 							,wAmountHKD = it.wFundOutCapitalAmt  * wFxRate
@@ -978,8 +993,8 @@ BEGIN
 							,wCounter = 1
 							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode
-							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode
+							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(it.wFundOutCapitalAmt / 10000 AS NUMERIC(18,4)))) + N' 萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
 							,wIsInternalTran = 'N'
 							,wAmount = it.wFundOutCapitalAmt 
 							,wAmountHKD = it.wFundOutCapitalAmt  * wFxRate
@@ -1069,8 +1084,8 @@ BEGIN
 							,wCounter = 1
 							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode
-							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode
+							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
+							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode + N' [錢包:' + @sAgentCode_Display + N' - ' + CONVERT(NVARCHAR(20),@sRatio) + N'%]'
 							,wIsInternalTran = 'N'
 							,wAmount = it.wFundOutWinAmt
 							,wAmountHKD = it.wFundOutWinAmt  * wFxRate
@@ -1159,8 +1174,8 @@ BEGIN
 							,wCounter = 1
 							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode
-							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000  AS numeric(18,4)))) + N'萬' + it.wCurrCode
+							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000 AS numeric(18,4)))) + N'萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
+							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wFundOutWinAmt) / 10000  AS numeric(18,4)))) + N'萬' + it.wCurrCode + N' 由 [' + @sEasyBetStoreCardAgent_Display + N'] ' + CASE WHEN (@sRatio > 0) THEN CONVERT(NVARCHAR(20),@sRatio) + N'佔' ELSE N'' END
 							,wIsInternalTran = 'N'
 							,wAmount = it.wFundOutWinAmt 
 							,wAmountHKD = it.wFundOutWinAmt * wFxRate

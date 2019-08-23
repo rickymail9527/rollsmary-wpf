@@ -56,7 +56,17 @@ BEGIN
 			ON eft.RowID = eftdr.wForeignTranDtlRID
 		WHERE 
 			(eft.wStatusForeign <> '9')
-		GROUP BY eft.wForeignTranRID),
+		GROUP BY eft.wForeignTranRID
+	), 
+	cteTurnoverTranSum AS (
+		SELECT tt.ForeignTranRid,
+		       wTotalTurnoverBetAmt = SUM(tt.TotalAmt),
+		       wTotalTurnoverWinLossAmt = SUM(tt.WinLossAmt) 
+		FROM SUNERP.dbo.TurnoverTran tt
+		INNER JOIN dbo.eForeignTranDtl ftd ON ftd.RowID = tt.ForeignTranDtlRid AND ftd.wForeignTranRID = tt.ForeignTranRid
+		WHERE tt.[Status] = 'A' AND ftd.wStatusForeign <> '9'
+		GROUP BY tt.ForeignTranRid
+	),
 	cteForeginTranDtlRollTotal AS (
 		SELECT 
                eftdr.wForeignTranDtlRID,
@@ -133,7 +143,8 @@ BEGIN
 	   otd.wStatusPlace, 
 	   otd.wStatusForeign, 
 	   otd.wStatusSMS, 
-	   ISNULL(cftdr.wCapital, otd.wCapital) AS wCapital, 
+	   --ISNULL(cftdr.wCapital, otd.wCapital) AS wCapital, 
+	   otd.wCapital,
 	   otd.wCapitalTemp, 
 	   otd.wCapitalTempSMS, 
 	   otd.wCapitalCurrCode, 
@@ -231,7 +242,15 @@ BEGIN
 	   otd.wGambleTableDownAmt,
 	   otd.wGambleTableUpAmt,
 	   otd.wCapitalTmpStr,
-	   otd.wIsTourFinish
+	   otd.wIsTourFinish,
+	   wSessionID = ISNULL(tt.RouteSessionID, ''), -- SessionID
+	   wIsTurnoverTran  = IIF(tt.RowID > 0, 'Y', 'N'), -- 是否雙面轉碼
+	   wTurnoverTranDt = ISNULL(tt.CageDate, CAST('0001-01-01' AS DATE)), -- 月結
+	   wTurnoverTranBetAmt = ISNULL(tt.TotalAmt, 0), -- 投注額
+	   wTurnoverTranWinLossAmt = ISNULL(tt.WinLossAmt, 0), -- 輸贏數
+	   wTurnoverTranPoint = ISNULL(otd.wDrinkRate, 0) * ISNULL(tt.TotalAmt, 0), -- 累積當地積分
+	   wTotalTurnoverBetAmt = ISNULL(ttsum.wTotalTurnoverBetAmt, 0), -- 總投注額
+	   wTotalTurnoverWinLossAmt = ISNULL(ttsum.wTotalTurnoverWinLossAmt, 0) -- 總輸贏數
     FROM cteAllForeignTran AS ot 
     INNER JOIN dbo.eForeignTranDtl AS otd 
 	   ON ot.RowID = otd.wForeignTranRID
@@ -270,6 +289,8 @@ BEGIN
         ON pS.RowID = otd.wStartBy
     LEFT OUTER JOIN dbo.mUsr AS pE
         ON pE.RowID = otd.wEndBy
+    LEFT JOIN SUNERP.dbo.TurnoverTran tt ON tt.ForeignTranRid = otd.wForeignTranRID AND tt.ForeignTranDtlRid = otd.RowID AND tt.[Status] = 'A'
+    LEFT JOIN cteTurnoverTranSum ttsum ON ttsum.ForeignTranRid = otd.wForeignTranRID
 	WHERE (
 			otd.RowID = @pRowID
 			OR ISNULL(@pRowID, -1) = -1

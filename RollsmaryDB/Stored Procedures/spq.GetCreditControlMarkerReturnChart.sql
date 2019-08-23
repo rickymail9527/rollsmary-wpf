@@ -18,9 +18,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, '0101'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, '0101'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
 
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime =CONCAT(@pYear, '0101');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 	/*
     DECLARE @sRtnLst TABLE
     (
@@ -52,7 +60,7 @@ BEGIN
 		  UNION ALL
 		  SELECT RowID, wAmount, wRateType, wFxRate, wPenaltyRtnAmount, wCreditDay, wCheckOutDateTime, wCurDateTime,
 		  wCurrCode, wPeriodCodeIn, wRefNo, wTranType, wAgentCodeIn, wReturnType, wIsVoid  
-		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArcheIOUTran = 'Y'
 		)
 		INSERT INTO #sRtnLst
 		SELECT 
@@ -68,7 +76,7 @@ BEGIN
 		INNER JOIN (SELECT wCheckOutDateTime,wCreditDay,wRefNo FROM cteAllIOUTran WHERE RIGHT(wTranType,1)='O' AND wAgentCodeIn = @pAgentCodeIn ) ious ON iou.wRefNo = ious.wRefNo
 	WHERE 
 		RIGHT(wTranType,1)='R' 
-		AND wReturnType = 'C' 
+		AND wReturnType IN ('C','T')
 		AND msp.wYear = @pYear
 		AND ISNULL(wIsVoid,'N')!= 'Y'
 		AND wAgentCodeIn = @pAgentCodeIn
@@ -99,7 +107,7 @@ BEGIN
 		INNER JOIN (SELECT wCheckOutDateTime,wCreditDay,wRefNo FROM cteAllSpecialIOUTran WHERE RIGHT(wTranType,1)='O' AND wAgentCodeIn = @pAgentCodeIn ) ious ON iou.wRefNo = ious.wRefNo
 	WHERE 
 		RIGHT(wTranType,1)='R' 
-		AND wReturnType = 'C'
+		AND wReturnType IN ('C','T')
 		AND wTranType NOT IN ('CWR','TSR')
 		AND msp.wYear = @pYear
 		AND ISNULL(wIsVoid,'N')!= 'Y'
@@ -122,6 +130,7 @@ END
 		DROP TABLE #sRtnLst
 
 END
+
 
 
 

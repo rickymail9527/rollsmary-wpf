@@ -194,14 +194,14 @@ BEGIN
 	   @sLast3YearMth		  VARCHAR(6),
 	   @sLast6YearMth		  VARCHAR(6),
 	   @sLast12YearMth		  VARCHAR(6),
-	   @sUseArch			  VARCHAR(1),
+	   --@sUseArch			  VARCHAR(1),
 	   @sCnt				  INT,
 	   @sDefaultMainCompNo	  INT	    = 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
 	   @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001';
 
     SELECT @sYearMth = dbo.GetMDYearMthByDate(@pCurDateTime);
 
-    SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
+    --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
 
     --獲取當前月份	
     --本月的開始時間和結束時間
@@ -322,7 +322,7 @@ BEGIN
 	   wTeamRID		 BIGINT,
 	   wGroupID		 NVARCHAR(100),
 	   wUsrRiD		 BIGINT,
-	   wRole		 VARCHAR(10),
+	   wRole		 VARCHAR(30),
 	   wLvlAgentCodeIn VARCHAR(14),
 	   wAgentCodeIn	 VARCHAR(14),
 	   wIsFollow		 VARCHAR(1)
@@ -581,9 +581,9 @@ BEGIN
 
     -- 星級
     UPDATE stal
-    SET stal.wMarketLevelType = mae.wMarketLevelType
+    SET stal.wMarketLevelType = CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END
     FROM #sTmpAgentListAmt AS stal
-    LEFT JOIN dbo.mAgentExt AS mae ON mae.wAgentCodeIn = stal.wAgentCodeIn;
+	LEFT JOIN mAgentIdentity mi ON mi.wAgentCodeIn = stal.wAgentCodeIn AND mi.wType = 'STAR';
 
     -- 大額
     WITH cteAgentBal AS
@@ -2069,6 +2069,7 @@ END;
 
 
 --SET STATISTICS IO, TIME OFF;
+
 
 
 

@@ -46,6 +46,7 @@ CREATE PROCEDURE  [spq].[GetCreditControlAgentList] (
 	-- 版面：信貸-->信貸監控左邊(左面Main Panel)
     -- Sample Call
     ----------------------------------------------------------------------------
+	--EXEC spq.GetCreditControlAgentList 'ALL','N','','','','N','N','N',-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,'','','','','','','N','N','N','A','',''
     -- EXEC spq.GetCreditControlAgentList @pType = 'ALL', @pShowSubsidiary = 'N', @pAgentCodeIn = '1000010180', @pLineGrp =N''
 	-- EXEC spq.GetCreditControlAgentList @pType = 'ALL', @pShowSubsidiary = 'N', @pAgentCodeIn = '1000049270', @pLineGrp =N''
 	-- EXEC spq.GetCreditControlAgentList @pType = 'ALL', @pShowSubsidiary = 'N', @pAgentCodeIn = '7000019862', @pLineGrp =N''
@@ -75,7 +76,7 @@ BEGIN
 	-- dbml
 	/*
 	DECLARE  @RtnResult TABLE  (
-		wAgentCName nvarchar(30)
+		wAgentCName nvarchar(50)
 		,wAgentCode_Display nvarchar(60)
 		,wAgentCode nvarchar(20)
 		,wLineGrp nvarchar(10)
@@ -136,7 +137,7 @@ BEGIN
     
 
 	CREATE TABLE #RtnTable (
-		wAgentCName nvarchar(30)
+		wAgentCName nvarchar(50)
 		,wAgentCode_Display nvarchar(60)
 		,wAgentCode nvarchar(20)
 		,wLineGrp nvarchar(10)
@@ -208,6 +209,7 @@ BEGIN
     ----------------------------------------------------------------------------
     -- For Agent Grouping & Agent Scope
     ----------------------------------------------------------------------------
+	
     CREATE TABLE #sAgentGrouping (
     	wAgentCodeIn		VARCHAR(14) NOT NULL,
         wLvlAgentCodeIn		VARCHAR(14)	NOT NULL
@@ -416,7 +418,7 @@ BEGIN
 	END
  --   SELECT * FROM #sAgentGrouping
 	--SELECT COUNT(*) FROM #sAgentGrouping
-
+	
     TRUNCATE TABLE #sAgentFilter
    	INSERT 
     	#sAgentFilter (wAgentCodeIn)
@@ -514,7 +516,6 @@ BEGIN
 
 	GROUP BY iou.wAgentCodeIn
 	ORDER BY iou.wAgentCodeIn
-
 	----------------------------------------------------------------------------
     -- for filter out agent for display, example, agent has no outstanding nor almost ourstanding
     ----------------------------------------------------------------------------
@@ -672,7 +673,7 @@ BEGIN
 		,wRemark  NVARCHAR(2000) --2018-02-06 OP#15282  客戶分類加入 [消費特批] 備注, 所以相關的調用都改
 		)
 
-	INSERT INTO #sLabel
+	INSERT INTO #sLabel(wAgentCodeIn,wLabel,wSeq,wColorA,wColorB,wTitle,wTextColor)
 	EXEC [spq].[GetAgentLabel] ''
 
 	DECLARE @sCreditExpiryDay INT;
@@ -1114,7 +1115,6 @@ BEGIN
 		wAgentCode_Display 
 
 	------------------------------------------- Final Filter ---------------------------------------------------
-
 	SELECT 
 	    rtn.* 
 	FROM 

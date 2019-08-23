@@ -29,7 +29,8 @@ BEGIN
 		wCashRollC NUMERIC(22,4),
 		wIOURoll NUMERIC(22,4),
 		wCIOURoll NUMERIC(22,4),
-		wTotRollAmt NUMERIC(22,4) );
+		wTotRollAmt NUMERIC(22,4),
+		wCageCName NVARCHAR(30) );
 
 	-- SHR_MODE ----------------------------------------------------------------
  	Create table #sTmpLevelList (		
@@ -50,7 +51,7 @@ BEGIN
 
 	----------------------------------------------------------------------------
 	;With RollSum as (
-		Select rd.wCompNo, rd.wdate, rt.wAgentCodeIn,rt.wChipCode,rd.wCurrCode,
+		Select rd.wCompNo, rd.wdate, rt.wAgentCodeIn,rt.wChipCode,rd.wCurrCode,rd.wCageCodeIn,
 			Sum(rr.wRollRatio) as wTotRollAmt,
 			Sum((CASE WHEN rr.wRollTypeCode In ('C') THEN rr.wRollRatio ELSE 0 END)) as wCashRollC,
 			Sum((CASE WHEN rr.wRollTypeCode In ('S') THEN rr.wRollRatio ELSE 0 END)) as wCashRollS,
@@ -63,18 +64,20 @@ BEGIN
 			--rt.wCurrCode != 'CNY'
 			 rd.wYear = @pYear And rd.wMonth = @pMonth
 			AND ISNULL(rt.wShowType,'') in ('','BX','E')
-		Group by rd.wCompNo, rd.wDate, rt.wAgentCodeIn, rt.wCardCode,rt.wChipCode,rd.wCurrCode)
-	Insert into @taResult (wCompNo, wCompName,wChipCode,wCurrCode, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wTotRollAmt)
+		Group by rd.wCompNo, rd.wDate, rt.wAgentCodeIn, rt.wCardCode,rt.wChipCode,rd.wCurrCode,rd.wCageCodeIn)
+	Insert into @taResult (wCompNo, wCompName,wChipCode,wCurrCode, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wTotRollAmt, wCageCName)
 		select comp.wCompNo, comp.wCName + ' (碼:' + rs.wChipCode +')' as wCompName, wChipCode,rs.wCurrCode,
 				isnull(sum(wCashRollS),0) as wCashRollS, 
 				isnull(sum(wCashRollC),0) as wCashRollC, 
 				isnull(sum(wIOURoll),0) as wIOURoll, 
 				isnull(sum(wCIOURoll),0) as wCIOURoll, 
-				isnull(sum(wTotRollAmt),0) as wTotRollAmt
+				isnull(sum(wTotRollAmt),0) as wTotRollAmt,
+				mcg.wCName
 			from mCompany comp 
 				left join RollSum rs on rs.wCompNo = comp.wCompNo 
+				left join dbo.mCage mcg ON mcg.wCageCodeIn = rs.wCageCodeIn
 			where comp.wStatus <> 'T' and rs.wAgentCodeIn In (Select wAgentCodeIn From #sTmpLevelList)
-			Group by comp.wCompNo, comp.wCName,wChipCode,rs.wCurrCode;
+			Group by comp.wCompNo, comp.wCName,wChipCode,rs.wCurrCode,mcg.wCName;
 	----------------------------------------------------------------------------
 	--;With RollSum as (
 	--	Select rd.wCompNo, rt.wAgentCodeIn,wChipCode,rd.wCurrCode,
@@ -104,7 +107,7 @@ BEGIN
 	--		Group by comp.wCompNo, comp.wCName,wChipCode,rs.wCurrCode;	
 	----------------------------------------------------------------------------
 	select 
-    	wAgentCode, wAgentCName, s.wCompNo, wCompName,wChipCode,s.wCurrCode, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wTotRollAmt 
+    	wAgentCode, wAgentCName, s.wCompNo, wCompName,wChipCode,s.wCurrCode, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wTotRollAmt, s.wCageCName 
 	from 
     	@taResult s
     LEFT JOIN

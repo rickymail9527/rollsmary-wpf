@@ -35,7 +35,7 @@ BEGIN
     --wAgentCode		  NVARCHAR(20),
     --wAgentCode_Old	  NVARCHAR(20),
     --wAgentCode_Display NVARCHAR(30),
-    --wAgentCName		  NVARCHAR(72),
+    --wAgentCName		  NVARCHAR(92),
     --wAccountType	  NVARCHAR(50),
     --wIsCapital		  VARCHAR(1),
     --wAgentIdentity	  VARCHAR(20),
@@ -48,8 +48,19 @@ BEGIN
     --RETURN;
 
     DECLARE
-	   @sCurYearMth VARCHAR(6),
-	   @sUseArch	 VARCHAR(1) = 'N';
+	   @sCurYearMth VARCHAR(6);
+	--@sUseArch	 VARCHAR(1) = 'N';
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFromDT;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
 
     CREATE TABLE #sRtn (
 	   RowID			  BIGINT,
@@ -66,7 +77,7 @@ BEGIN
 	   wAgentCode		  NVARCHAR(20),
 	   wAgentCode_Old	  NVARCHAR(20),
 	   wAgentCode_Display NVARCHAR(30),
-	   wAgentCName		  NVARCHAR(72),
+	   wAgentCName		  NVARCHAR(92),
 	   wAccountType	  NVARCHAR(50),
 	   wIsCapital		  VARCHAR(1),
 	   wAgentIdentity	  VARCHAR(20),
@@ -77,7 +88,8 @@ BEGIN
     );
 
     SET @sCurYearMth = dbo.fnGetNowPeriodYearMonth(95);
-    SET @sUseArch = dbo.fnGetUseArch(@pFromDT);
+    --SET @sUseArch = dbo.fnGetUseArch(@pFromDT);
+
 
     WITH cteAllRollTran AS
     (
@@ -112,7 +124,7 @@ BEGIN
 		  vrt.wShowType,
 		  vrt.wRefNoOperate
 	   FROM arch.vwRollTran AS vrt
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArchRollTran = 'Y'
     )
     SELECT
 	   atr.RowID,
@@ -213,7 +225,8 @@ BEGIN
 		  IIF(ym.wYearMth = '', @sCurYearMth, ym.wYearMth) AS wYearMth,
 		  '[' + mt.wName + ']:' AS wTeamName,
 		  '[' + mu.wCName + ']' AS wUsrCName,
-		  '[' + mu.wName + ']' AS wUsrEName
+		  '[' + mu.wName + ']' AS wUsrEName,
+		   mafd.wIsMainInCharge
 	   FROM #sYearMthLst AS ym
 	   INNER JOIN dbo.mTeam AS mt ON mt.wYearMth = ym.wYearMth
 	   INNER JOIN dbo.mAgentFollow AS maf ON maf.wTeamRid = mt.wOrgRID
@@ -234,13 +247,16 @@ BEGIN
     SELECT DISTINCT
 	   d.wAgentCodeIn,
 	   d.wYearMth,
-	   STUFF((   SELECT DISTINCT
-				  ', ' + d2.wTeamName + (   SELECT DISTINCT
+	    STUFF((   SELECT DISTINCT
+				  ', ' + d2.wTeamName + (   SELECT 
 										  '' + st.wUsrCName
 									   FROM #sFollowLst AS st
 									   WHERE st.wAgentCodeIn = d.wAgentCodeIn
 										    AND st.wTeamName = d2.wTeamName
 										    AND st.wYearMth = d2.wYearMth
+									   Group by st.wUsrCName, wIsMainInCharge
+									   ORDER BY wIsMainInCharge desc
+
 									   FOR XML PATH('')
 								    )
 			   FROM #sFollowLst AS d2
@@ -250,13 +266,17 @@ BEGIN
 		    ), 1, 2, ''
 		   ) AS wFollowBy,
 	  STUFF((   SELECT DISTINCT
-				  ', ' + d2.wTeamName + (   SELECT DISTINCT
+				  ', ' + d2.wTeamName + (   SELECT 
 										  '' + st.wUsrEName
 									   FROM #sFollowLst AS st
 									   WHERE st.wAgentCodeIn = d.wAgentCodeIn
 										    AND st.wTeamName = d2.wTeamName
 										    AND st.wYearMth = d2.wYearMth
+									  Group by st.wUsrEName, wIsMainInCharge
+									  ORDER BY wIsMainInCharge desc
 									   FOR XML PATH('')
+									  
+
 								    )
 			   FROM #sFollowLst AS d2
 			   WHERE d2.wAgentCodeIn = d.wAgentCodeIn

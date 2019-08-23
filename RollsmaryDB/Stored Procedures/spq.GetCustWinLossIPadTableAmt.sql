@@ -41,7 +41,7 @@ BEGIN
 			--	wUpdEName NVARCHAR (40),
 			--	wAgentCodeIn VARCHAR(14),
 			--	wAgentCode NVARCHAR(30),
-			--	wCName NVARCHAR(30),
+			--	wCName NVARCHAR(50),
 			--	wNickName NVARCHAR(80),
 			--	wAccountType VARCHAR(10),
 			--	wCreateDate DATETIME2,
@@ -87,7 +87,7 @@ BEGIN
 			CREATE TABLE #sAgentLst (
 				wAgentCodeIn VARCHAR(14),
 				wAgentCode_Display NVARCHAR(30),
-				wCName NVARCHAR(30),
+				wCName NVARCHAR(50),
 				wNickName NVARCHAR(80),
 				wAccountType VARCHAR(10),
 				wAgentType VARCHAR(15),
@@ -149,7 +149,7 @@ BEGIN
 				wUpdEName NVARCHAR (40),
 				wAgentCodeIn VARCHAR (14),
 				wAgentCode NVARCHAR (30),
-				wCName NVARCHAR (30),
+				wCName NVARCHAR (50),
 				 wAccountType VARCHAR (10),
 				-- wAgentType VARCHAR (15),
 				-- wLevelType VARCHAR (50),
@@ -256,7 +256,7 @@ BEGIN
 				sum(ISNULL(ab.wStoreCashChip, 0)) AS wStoreCashChip,
 				sum(ISNULL(ab.wCapitalAmt, 0)) AS wCapitalAmt,
 				sum(ISNULL(ab.wMthInterestAmt, 0)) AS wMthInterestAmt,
-				ISNULL(mae.wMarketLevelType, 'EMPTY') AS wMarketLevelType, --ipad需要用來判斷市場星級
+				CASE WHEN ISNULL(mi.wValue,'N') = 'Y' then 'STAR' else 'EMPTY' end AS wMarketLevelType, --ipad需要用來判斷市場星級
         a.wMemberCardNo
 			FROM #sAgentRollLst sarl
 			INNER join mAgent a WITH (NOLOCK)
@@ -265,6 +265,8 @@ BEGIN
 				ON a.wAgentCodeIn = ab.wAgentCodeIn
 			LEFT JOIN mAgentExt mae WITH (NOLOCK)
 				ON a.wAgentCodeIn = mae.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi 
+				ON a.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 			GROUP BY 
 				a.wAgentCodeIn,
 				a.wAgentCode_Display,
@@ -276,7 +278,7 @@ BEGIN
 				a.wStoreLock,
 				a.wLineGrp,
 				a.wType,
-				mae.wMarketLevelType,
+				CASE WHEN ISNULL(mi.wValue,'N') = 'Y' then 'STAR' else 'EMPTY' end,
 				a.wNickName,
         a.wMemberCardNo
 			

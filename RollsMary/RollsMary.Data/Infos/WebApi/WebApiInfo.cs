@@ -1981,14 +1981,14 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+        public void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
             int? _errCode = 0;
             string _errMessage = "";
             using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
                 _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
             }
         }
-
+         
         public ApiUOResult Process_AgentCard(Process_AgentCardRt pRt) {
 
             ApiUOResult _rtn = new ApiUOResult() { wResponseCode = "1" };

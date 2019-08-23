@@ -27,7 +27,7 @@ BEGIN
 	--	wCageCodeIn VARCHAR(14) NOT NULL,
 	--	wAgentCode NVARCHAR(20) NOT NULL,
 	--	wAgentCodeIn VARCHAR(14) NOT NULL,
-	--	wAgentCName NVARCHAR(30) NOT NULL,
+	--	wAgentCName NVARCHAR(50) NOT NULL,
 	--	wAgentEName NVARCHAR(40) NOT NULL,
 	--	wCustCName NVARCHAR(30) NOT NULL,
 	--	wCustEName NVARCHAR(40) NOT NULL,

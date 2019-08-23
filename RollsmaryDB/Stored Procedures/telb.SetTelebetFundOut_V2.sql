@@ -97,6 +97,12 @@ BEGIN
 		wRemark nvarchar(1500)
 	)
 
+	 --OP#20113 好E投錢包SMS  -> 電投戶口錢包 寫入Queue
+	 DECLARE @sRtnWalletTran AS TABLE (
+		RowID  BIGINT
+	 );
+
+
 	DECLARE @sThisTableName VARCHAR(50) = 'eTelebetTran', -- For RowID
 		@sBeginTranCount INT = 0,
 		@sRunIndex INT = 1,
@@ -266,20 +272,31 @@ BEGIN
 						FROM @sTmpInsertTable s
 						FOR XML RAW('Record'),
 							ROOT('DataSet')
-						)
+						);
 
+		   INSERT INTO @sRtnWalletTran ( RowID )	
 			EXEC [telb].[SetTelebetAgentWalletTran] 
 				@pXML = @sXMLStr, -- xml
 			    @pMainCompNo = 34, -- int
 			    @pTestMode = 0, -- int
 			    @pNonceToken = '', -- varchar(64)
-			    @pRtnTable = 'N', -- char(1)
+			    @pRtnTable = 'Y', -- char(1)
 			    @pErrCode = @pErrCode OUTPUT, -- int
 			    @pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
 
 			IF @pErrCode > 0 BEGIN
 				RAISERROR (@pErrMsg, 16, 1);
 			END
+
+			--2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+			--寫入eQueProcs wProcsType = 'TELEBET_WALLET_CUST_FUND_OUT_SMS'
+			SELECT  @sXMLStr = (
+				  SELECT RowID 
+					FROM @sRtnWalletTran
+				FOR XML RAW('Record'), ROOT('DataSet'));
+
+			EXEC [spa].[SetQueProcs] 'TELEBET_WALLET_CUST_FUND_OUT_SMS', @sXMLStr, 0, '';
+
 			
 			SELECT @sXMLStr = (
 					SELECT @pSessionID AS wSessionID,@sGUID AS wGuid, @pRefRid AS wRefRid, ISNULL(@sWithdrawal_CapitalAmt, 0) AS wWithdrawal_Capital, ISNULL(@sWithdrawal_WinAmt, 0) AS wWithdrawal_Win

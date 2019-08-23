@@ -68,8 +68,18 @@ BEGIN
 	INSERT #tmpAgent 
 	SELECT * FROM #tmpSecondAgent
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	DECLARE @sYear VARCHAR(4)
 	DECLARE @sMonth VARCHAR(2)
@@ -107,12 +117,12 @@ BEGIN
 			cteCreditDate c on ct.wAgentCodeIn = c.wAgentCodeIn and ct.wUpdDt = c.wUpdDt
 	), 
 	cteAllRollTran AS (
-		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), 
 	cteAllRollTranDtl AS (
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wFxRate, wPeriodCodeIn, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wFxRate, wPeriodCodeIn, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wFxRate, wPeriodCodeIn, wDate from dbo.eRollTranDtl WITH (nolock)
 	),

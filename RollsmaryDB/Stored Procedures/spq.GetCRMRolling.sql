@@ -47,22 +47,31 @@ BEGIN
 	AND ISNULL(rt.wShowType,'') in ('','BX','E')
 	ORDER BY rd.wUpdDt 
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sLstYearMth, '01'))
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sLstYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@sLstYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+							
 	DECLARE @sCountMonth INT = DATEDIFF(MONTH, @sCurrDateTime, GETDATE())
 	IF (@sCountMonth > 11 ) BEGIN
 
 		;WITH cteAllRollTranDtl AS
 		(
 			Select RowID, wAgentCodeIn, wTranNo, wYear, wMonth, wFxRate, wRolling
-			from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wYear, wMonth, wFxRate, wRolling
 			from dbo.eRollTranDtl WITH (nolock)
 		), cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 		), cteRoll AS(
@@ -94,13 +103,13 @@ BEGIN
 		;WITH cteAllRollTranDtl AS
 		(
 			Select RowID, wAgentCodeIn, wTranNo, wYear, wMonth, wFxRate, wRolling
-			from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wYear, wMonth, wFxRate, wRolling
 			from dbo.eRollTranDtl WITH (nolock)
 		),  cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 		),  cteRoll AS(

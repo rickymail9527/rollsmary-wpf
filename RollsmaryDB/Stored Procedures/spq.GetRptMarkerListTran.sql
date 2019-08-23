@@ -24,7 +24,8 @@ CREATE PROCEDURE [spq].[GetRptMarkerListTran]
 		@pLineGrp = N'', -- nvarchar(10)
 		@pType = '', -- varchar(5)
 		@pRollSource = '', -- varchar(10)
-		@pLang = 'en-GB' -- varchar(10)
+		@pLang = 'en-GB' -- varchar(10),
+		@pIncludeInactiveAccount = 'N'
 
 		Remark : sunCity doesnt' show the record with wTotSetAMt is zero
 				 outbound line show the record with  wTotSetAMt is zero because staff need the record to calculate the marker penalty interest
@@ -45,7 +46,8 @@ CREATE PROCEDURE [spq].[GetRptMarkerListTran]
 	@pLineGrp			NVARCHAR(10),
 	@pType				VARCHAR(5), -- CH 現金借貸, IOU 借貸 CC 現金碼 '' 全部
 	@pRollSource		VARCHAR(10),
-	@pLang				VARCHAR(10)
+	@pLang				VARCHAR(10),
+    @pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -138,7 +140,7 @@ BEGIN
 		wCageCodeIn VARCHAR(14),
 		wAgentCode nvarchar(14),
 		wAgentCode_Display nvarchar(40),
-		wAgentCName nvarchar(40),
+		wAgentCName nvarchar(50),
 		wBorrower nvarchar(100),
 		wCurDateTime datetime,
 		wRefNo varchar(15),
@@ -170,7 +172,7 @@ BEGIN
 		wCageCName_TT NVARCHAR(100),
 		wAgentCode nvarchar(18),
 		wAgentCode_Display nvarchar(40),
-		wAgentCName nvarchar(40),
+		wAgentCName nvarchar(50),
 		wBorrower nvarchar(100),
 		wCurDateTime datetime,
 		wRefNo varchar(15),
@@ -293,13 +295,30 @@ BEGIN
 	---------------------------------------------------------------------------------------------------
 	-- found those iou made payment within the selected period
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUTran VARCHAR(1),
+				@sUseArchSpecialIOUTran VARCHAR(1);
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchIOUTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSpecialIOUTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllIOUTran AS (
 		  SELECT wAgentCodeIn, wRefNo, wTranType, wCurDateTime, wAmount, wCurrCode, wCompNo, wCageCodeIn, wIOUType, wRollSource FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wAgentCodeIn, wRefNo, wTranType, wCurDateTime, wAmount, wCurrCode, wCompNo, wCageCodeIn, wIOUType, wRollSource FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wRefNo, wTranType, wCurDateTime, wAmount, wCurrCode, wCompNo, wCageCodeIn, wIOUType, wRollSource FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 	)
 	insert into #taRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wCurrCode )
 		select iou.wAgentCodeIn, iou.wRefNo,iou.wTranType,iou.wCurDateTime, iou.wCurDateTime as wLastSettleDate, isnull(iou.wAmount,0), wCurrCode
@@ -307,7 +326,7 @@ BEGIN
 				inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
 				inner join #sCompList c on c.wCompNo = iou.wCompNo
 				INNER JOIN @sCageList scl ON scl.wCageCodeIn = iou.wCageCodeIn
-			where wTranType in ('SR', 'IR', 'CIR')
+			where wTranType in ('SR', 'IR', 'CIR','PR')
 			AND
 				convert(date, iou.wCurDateTime) between @pFDate and @pTDate 
 			AND
@@ -341,7 +360,7 @@ BEGIN
 				inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
 				inner join #sCompList c on c.wCompNo = iou.wCompNo
 				INNER JOIN @sCageList scl ON scl.wCageCodeIn = iou.wCageCodeIn
-			where iou.wTranType in ('SO', 'IO', 'CIO')
+			where iou.wTranType in ('SO', 'IO', 'CIO','PO')
 			and
 		 		--(iou.wStatus = 'O' AND ( convert(date, iou.wLastSettleDate) is null or (convert(date, iou.wLastSettleDate) between @pFDate and  @pTDate))) 
 				   ((iou.wStatus in ('O') AND  (convert(date, iou.wCurDateTime) between @pFDate and  @pTDate) AND convert(date, iou.wLastSettleDate) is null ) OR 
@@ -378,7 +397,7 @@ BEGIN
 					where wCurDateTime = (
 						select max(b.wCurDateTime)
 						from cteAllIOUTran b
-						where b.wTranType in ('SR', 'IR', 'CIR') and convert(date, b.wCurDateTime) <= @pTDate 
+						where b.wTranType in ('SR', 'IR', 'CIR','PR') and convert(date, b.wCurDateTime) <= @pTDate 
 						--where b.wTranType in ('SR', 'IR', 'CIR') and convert(date, b.wCurDateTime) between @pFDate and @pTDate
 						and b.wAgentCodeIn = a.wAgentCodeIn
 						and b.wRefNo = a.wRefNo 
@@ -397,7 +416,7 @@ BEGIN
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wAgentCodeIn, wRefNo, wTranType, wCurDateTime, wCompNo, wCageCodeIn, wType, wRollSource, wAmount, wCurrCode FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wRefNo, wTranType, wCurDateTime, wCompNo, wCageCodeIn, wType, wRollSource, wAmount, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentCodeIn, wRefNo, wTranType, wCurDateTime, wCompNo, wCageCodeIn, wType, wRollSource, wAmount, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		insert into #taSpecialRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wCurrCode )
 			select iou.wAgentCodeIn, iou.wRefNo,iou.wTranType,iou.wCurDateTime, iou.wCurDateTime as wLastSettleDate, ISNULL(iou.wAmount, 0) AS wAmount, iou.wCurrCode as wCurrCode
@@ -422,7 +441,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wType, wTranType, wStatus, wCurDateTime, wLastSettleDate, wRefNo,
 			wRollSource, wCurrCode, wAmount  
-			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		), OsSpecialIOU AS (
 			SELECT iou.* -- iou.wAgentCodeIn, iou.wRefNo
 				FROM cteAllSpecialIOUTran iou
@@ -483,7 +502,7 @@ BEGIN
 	;WITH cteAllIOUTran AS (
 		  SELECT wAgentCodeIn, wCurDateTime, wTranType, wAmount, wRefNo, wLastSettleDate FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wAgentCodeIn, wCurDateTime, wTranType, wAmount, wRefNo, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wCurDateTime, wTranType, wAmount, wRefNo, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 	)
 	insert into #sTmpIOUList (wAgentCodeIn , wCurDateTime , wTranType, wAmount, wPreviousOutAmt, wRefNo, wCurrCode)
 		Select distinct e.wAgentCodeIn, e.wCurDateTime, e.wTranType, e.wAmount,0,r.wRefNo, r.wCurrCode from cteAllIOUTran e
@@ -499,7 +518,7 @@ BEGIN
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wCurrCode, wLastSettleDate, wType, wRefNo FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wCurrCode, wLastSettleDate, wType, wRefNo FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wCurrCode, wLastSettleDate, wType, wRefNo FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		insert into #sTmpSpecialIOUList
 			--Select distinct e.wAgentCodeIn, e.wCurDateTime, e.wTranType, e.wAmount,0,r.wRefNo from eSpecialIOUTran e
@@ -536,7 +555,7 @@ BEGIN
 		  UNION ALL
 		  SELECT wTranType, wAmount, wCurDateTime, wAgentCodeIn, wCurrCode FROM arch.vwIOUTran AS vit
 	)
-    update s set s.wPreviousOutAmt = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * e.wAmount),0) from cteAllIOUTran e
+    update s set s.wPreviousOutAmt = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * e.wAmount),0) from cteAllIOUTran e
 									 where e.wCurDateTime < s.wCurDateTime and e.wAgentCodeIn = s.wAgentCodeIn and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn)
 	from #sTmpIouBfList s;
@@ -548,7 +567,7 @@ BEGIN
 		  UNION ALL
 		  SELECT wAmount, wCurDateTime, wAgentCodeIn, wCurrCode, wTranType FROM arch.vwIOUTran AS vit
 	)
-     UPDATE s set s.wPreviousOutAmt = (select sum((case when e.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * e.wAmount) from cteAllIOUTran e
+     UPDATE s set s.wPreviousOutAmt = (select sum((case when e.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * e.wAmount) from cteAllIOUTran e
 									 where  e.wCurDateTime >= convert(datetime,mi.wCurDateTime_Min) and e.wCurDateTime <= convert(datetime,mx.wCurDateTime_Max) and e.wAgentCodeIn = s.wAgentCodeIn  and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn) + bf.wPreviousOutAmt
    from #sTmpIOUList s 
@@ -631,7 +650,7 @@ BEGIN
 			LEFT JOIN dbo.mCustomer mc on iou.wCustomerRid=mc.RowID
 			LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
 		WHERE
-			iou.wTranType in ('SO', 'IO', 'CIO')
+			iou.wTranType in ('SO', 'IO', 'CIO','PO')
 		--AND
 		--	s.wLastSettleDate is not null and s.wLastSettleDate between @pFDate and @pTDate 
 		AND
@@ -639,7 +658,7 @@ BEGIN
 				(select * from #TmpExcludeAgentLst t 
 					where t.rAgentCodeIn = iou.wAgentCodeIn and t.rCompNo = iou.wCompNo))
 				OR (ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp))
-		And	(iou.wTranType In ('IO','CIO') or  
+		And	(iou.wTranType In ('IO','CIO','PO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 		And 
 			(@pType ='' Or iou.wIOUType = @pType)
@@ -647,10 +666,10 @@ BEGIN
 			((@pLineGrp = '' and isnull(s.wTotSetAmt,0)!=0) or (@pLineGrp != '' ))
 		And iou.wAgentCodeIn+iou.wRefNo in (Select wAgentCodeIn+wRefNo from #taRtnList)
 		and ag.wType ='AGENT' 
-		
-		
 		AND 
-				(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+		   (@pRollSource = '' OR iou.wRollSource = @pRollSource)
+		AND
+		   (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
     --ORDER BY
     --	ag.wSort1, ag.wSort2, ag.wSort3, wLastSettleDate, wRefNo
 
@@ -673,7 +692,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wTranType, wAgentCodeIn, wCurDateTime, wAmount, wType, wCurrCode FROM arch.vwSpecialIOUTran AS vsit
 		)
-	  update s set s.wPreviousOutAmt = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * e.wAmount),0) from cteAllIOUTran e
+	  update s set s.wPreviousOutAmt = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * e.wAmount),0) from cteAllIOUTran e
 									 where e.wCurDateTime < convert(datetime,s.wCurDateTime) and e.wAgentCodeIn = s.wAgentCodeIn  and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn),
 			   s.wPreviousOutAmt_S = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','TSO','CWO') then 1 else -1 end) * e.wAmount),0) from cteAllSpecialIOUTran e
@@ -702,9 +721,9 @@ BEGIN
 	      ), cteAllSpecialIOUTran AS (
 			SELECT RowID, wTranType, wAgentCodeIn, wCurDateTime, wAmount, wType, wCurrCode FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wTranType, wAgentCodeIn, wCurDateTime, wAmount, wType, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			SELECT RowID, wTranType, wAgentCodeIn, wCurDateTime, wAmount, wType, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
-		 update s set s.wPreviousOutAmt = (isnull((select sum((case when e.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * e.wAmount) from cteAllIOUTran e
+		 update s set s.wPreviousOutAmt = (isnull((select sum((case when e.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * e.wAmount) from cteAllIOUTran e
 									 where  e.wCurDateTime >= convert(datetime,mi.wCurDateTime_Min) and e.wCurDateTime <= convert(datetime,mx.wCurDateTime_Max) and e.wAgentCodeIn = s.wAgentCodeIn and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn),0) + 
 									 isnull((select sum((case when e.wTranType in ('SO', 'IO', 'CIO','TSO','CWO') then 1 else -1 end) * e.wAmount) from cteAllSpecialIOUTran e
@@ -805,6 +824,8 @@ BEGIN
 		
 			AND 
 				(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+			AND
+		        (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 		END
 
 
@@ -872,6 +893,7 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
+
 
 
 

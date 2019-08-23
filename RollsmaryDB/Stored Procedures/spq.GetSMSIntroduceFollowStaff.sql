@@ -69,6 +69,10 @@ BEGIN
 	SELECT wAgentCodeIn, wCName AS wAgentCName, wAgentCode, wAgentCode_Old, wSex, 
 		   @sMDFollowStaffRid AS wMDFollowStaffRid, @sMDFollowStaffCName AS wMDFollowStaffCName, @sMDFollowStaffTel AS wMDFollowStaffTel, 
 		   @sVIPFollowStaffRid AS wVIPFollowStaffRid, @sVIPFollowStaffCName AS wVIPFollowStaffCName, @sVIPFollowStaffTel AS wVIPFollowStaffTel
+		   ,CASE WHEN wAccountType = 'G01' OR wAccountType = 'G02' OR wAccountType = 'G03' THEN 'Infinity'   --OP#25439,尊悦/尊盈/尊皇卡 Infinity/Premier/Royal
+		         WHEN wAccountType = 'A01' OR wAccountType = 'A02' OR wAccountType = 'A03' THEN 'Premier' 
+				 WHEN wAccountType = 'S01' OR wAccountType = 'S02' THEN 'Royal'  
+				 ELSE '' END AS wCardTypeName   
 	FROM dbo.mAgent
 	WHERE wAgentCodeIn = @pAgentCodeIn
 END

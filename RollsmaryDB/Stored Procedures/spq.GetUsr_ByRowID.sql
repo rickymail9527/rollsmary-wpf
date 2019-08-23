@@ -46,7 +46,8 @@ AS
             u.wPrivateTel,
             u.wSMSTelCountryCode,
             u.wPrivateTelCountryCode,
-			u.wADAccount
+			u.wADAccount,
+			u.wNickName
 		FROM
 			dbo.mUsr AS u
 			LEFT OUTER JOIN dbo.mCompany AS c
@@ -56,4 +57,6 @@ AS
 		WHERE
 			u.RowID = @pRowID;
 	END;
+
+
 GO

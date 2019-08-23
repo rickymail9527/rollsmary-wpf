@@ -94,9 +94,11 @@ ALTER TABLE [dbo].[mAgentLevel] ADD CONSTRAINT [mAgentLevel_pk] PRIMARY KEY CLUS
 GO
 CREATE NONCLUSTERED INDEX [PK_Agent] ON [dbo].[mAgentLevel] ([wAgentCodeIn], [wLvlAgentCodeIn]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PK_Agent_Level] ON [dbo].[mAgentLevel] ([wEffectYearMth], [wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wLvlAgentCodeIn]) ON [PRIMARY]
+GO
 CREATE NONCLUSTERED INDEX [PI_mAgentLevel01] ON [dbo].[mAgentLevel] ([wEffectYearMth], [wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wAgentLevel], [wLvlAgentCodeIn], [wShareLevel]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PK_Agent_Level] ON [dbo].[mAgentLevel] ([wEffectYearMth], [wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wLvlAgentCodeIn]) ON [PRIMARY]
+CREATE NONCLUSTERED INDEX [PI_mAgentLevel04] ON [dbo].[mAgentLevel] ([wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wAgentLevel], [wLvlAgentCodeIn]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_mAgentLevel02] ON [dbo].[mAgentLevel] ([wIsShareGrp], [wEffectYearMth], [wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wShareLevel]) ON [PRIMARY]
 GO

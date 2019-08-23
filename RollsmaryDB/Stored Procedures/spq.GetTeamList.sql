@@ -11,32 +11,40 @@ CREATE PROCEDURE [spq].[GetTeamList]
 	 @pStatus VARCHAR(1) = 'A'
     )
 AS
+
+/*
+	exec [spq].[GetTeamList] 'Team A',null,'',''
+	select * from mTeam
+*/
     BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	   SET NOCOUNT ON;
-	
-		--dbml
-     --   DECLARE @RtnResult TABLE
-     --       (
-     --         RowId BIGINT NOT NULL ,
-     --         wCName NVARCHAR(30) NOT NULL ,
-     --         wName NVARCHAR(40) NOT NULL ,
-     --         wCountryCode CHAR(3) NOT NULL ,
-     --         wStatus CHAR(1) NOT NULL ,
-     --         wDept BIGINT NOT NULL ,
-     --         wCreateDt DATETIME2(7) NOT NULL ,
-     --         wDeptCName NVARCHAR(30) NOT NULL ,
-     --         wDeptName NVARCHAR(40) NOT NULL ,
-     --         wDeptCode NVARCHAR(20) NOT NULL ,
-     --         wCountryCName NVARCHAR(30) NOT NULL ,
-     --         wCountryEName NVARCHAR(40) NOT NULL,
-			  --wDeptTeamCName NVARCHAR(83) NULL
-     --       );
 
-     --   SELECT  *
-     --   FROM    @RtnResult;
-     --   RETURN;
+		--dbml
+        DECLARE @RtnResult TABLE
+        (
+			[RowID] bigint, 
+			[wName] nvarchar(40), 
+			[wStatus] char(1), 
+			[wDept] bigint, 
+			[wDeptCName] nvarchar(50), 
+			[wDeptName] nvarchar(100), 
+			[wDeptCode] varchar(30), 
+			[wCreateDt] datetime2(7), 
+			[wDeptTeamCName] nvarchar(93), 
+			[wGroupID] nvarchar(50), 
+			[wSunPeopleID] varchar(50), 
+			[wLocation] varchar(50), 
+			[wExcludeMDKPI] char(1), 
+			[wKPIDevelopmentRateType] varchar(10), 
+			[wIncludeCreditRatioTarget] char(1), 
+			[wUpdBy] bigint, 
+			[wUpdDt] datetime2(7)
+        );
+
+        --SELECT * FROM    @RtnResult;
+        --RETURN;
 
 
     -- Insert statements for procedure here
@@ -55,7 +63,12 @@ AS
 		  ( md2.wCName + ' - ' + t.wName ) AS wDeptTeamCName,
           t.wGroupID,
 		  t.wSunPeopleID,
-		  t.wLocation
+		  t.wLocation,
+		  t.wExcludeMDKPI,
+		  t.wKPIDevelopmentRateType,
+		  t.wIncludeCreditRatioTarget,
+		  t.wUpdBy,
+		  t.wUpdDt
 	   FROM
 		  dbo.mTeam t
 		  LEFT JOIN dbo.mDepartment AS md2 

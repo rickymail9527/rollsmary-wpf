@@ -10,15 +10,26 @@ CREATE PROCEDURE [spq].[GetRptHotelRoomReserved]
 )
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
+
 
 	;WITH cteAllExpTran AS (
 			SELECT eet.wAmount, eet.wRoomNo, eet.wVoucherNo, eet.wRoomBookDt, eet.wRoomDeptDt, eet.wRemark, eet.wExpCode, eet.wUpdBy, eet.wAgentCodeIn, eet.wExpTypeCode,
 			eet.wRoomCheckInDt, eet.wCompNo FROM dbo.eExpTran AS eet
 			UNION ALL
 			SELECT vet.wAmount, vet.wRoomNo, vet.wVoucherNo, vet.wRoomBookDt, vet.wRoomDeptDt, vet.wRemark, vet.wExpCode, vet.wUpdBy, vet.wAgentCodeIn, vet.wExpTypeCode,
-			vet.wRoomCheckInDt, vet.wCompNo FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+			vet.wRoomCheckInDt, vet.wCompNo FROM arch.vwExpTran AS vet WHERE @sUseArchExpTran = 'Y'
 	)
 	SELECT
 		et.wAmount, a.wAgentCode, a.wAgentCode_Display, a.wCName AS wAgentCName, et.wRoomNo,

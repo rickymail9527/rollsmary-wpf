@@ -141,7 +141,9 @@ BEGIN
 		wCnt int,
 		wLastRowID bigint,
 		wLastStatus char(1),
-		wLastPotentialSMS CHAR(1)
+		wLastPotentialSMS CHAR(1),
+		wAdmissionID bigint,
+		wZoneCD varchar(10)
 	) 
 
 		
@@ -189,7 +191,7 @@ BEGIN
 					wRelateCustWLTranRID, wGameCName, wGameRid, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS,
 					wSeatType, wOccupiedTable, wSMSRemark, wShowSMSRemark, wIpadRemark, wIpadWinLoss, wIpadStatus, wIpadEndTime,
 					wIpadCapitalRemark, wIpadLeaveRemark, wIpadTableAmount, wFollower,wOpenSMSStatus,  
-					wLastRowID, wLastStatus, wLastPotentialSMS,wCnt)
+					wLastRowID, wLastStatus, wLastPotentialSMS, wAdmissionID, wZoneCD, wCnt)
 		EXEC [spq].[GetCustWinLoss_PLACE] 
 			@pLineGrp = @sLineGrp,
 			@pRowID = @sWinLossRowID,

@@ -75,6 +75,7 @@ BEGIN
 			EXEC spa.SetAgentExt @pXML = @vXMLAgentExt, -- xml
 				@pActionType = 'U', -- char(1)
 				@pMainCompNo = @pMainCompNo, -- int
+				@pRtnTable = 'Y',
 				@pNonceToken = @pNonceToken, -- varchar(64)
 				@pErrCode = @pErrCode OUTPUT, -- int
 				@pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
