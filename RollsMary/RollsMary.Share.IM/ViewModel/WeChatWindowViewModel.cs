@@ -151,11 +151,14 @@ namespace RollsMary.Share.IM.ViewModel {
             //TitleColor = Brushes.Yellow;
 
             //重連功能
+
             bool result = false;
             reconnectCount = 0;
             do {
-                Title = String.Format(Lang.reconnectTimes, __initTitle, reconnectCount + 1);
-                TitleColor = Brushes.Yellow;
+                DispatcherHelper.UIDispatcher.Invoke(new Action(() => {
+                    Title = String.Format(Lang.reconnectTimes, __initTitle, reconnectCount + 1);
+                    TitleColor = Brushes.Yellow;
+                }));
                 System.Threading.Thread.Sleep((3+ reconnectCount) * 1000);
                 result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
                 reconnectCount++;
@@ -165,13 +168,17 @@ namespace RollsMary.Share.IM.ViewModel {
 
             if (result) {
                 ReconnectRoom();
-                //重新load 對話記錄
-                this.MessageLst.Clear();
-                LoadMessageHistory();
+                DispatcherHelper.UIDispatcher.Invoke(new Action(() => {
+                    //重新load 對話記錄
+                    this.MessageLst.Clear();
+                    LoadMessageHistory();
+                }));
             } else {
-                Title = String.Format("{0} ({1})", __initTitle, Lang.txtOffline);
-                ReconnectButtonVisibility = Visibility.Visible;
-                TitleColor = Brushes.Red;
+                DispatcherHelper.UIDispatcher.Invoke(new Action(() => {
+                    Title = String.Format("{0} ({1})", __initTitle, Lang.txtOffline);
+                    ReconnectButtonVisibility = Visibility.Visible;
+                    TitleColor = Brushes.Red;
+                }));
             }
         }
 
@@ -418,9 +425,11 @@ namespace RollsMary.Share.IM.ViewModel {
             var result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
             if (result) {
                 ReconnectRoom();
-                //重新load 對話記錄
-                this.MessageLst.Clear();
-                LoadMessageHistory();
+                DispatcherHelper.UIDispatcher.Invoke(new Action(() => {
+                    //重新load 對話記錄
+                    this.MessageLst.Clear();
+                    LoadMessageHistory();
+                }));
             }
         }
 
