@@ -1,5 +1,4 @@
 ﻿using FluentValidation.Attributes;
-using MultipartDataMediaFormatter.Infrastructure;
 using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.Validator.Agent;
@@ -15,16 +14,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgent
     {
         [JsonProperty("agentRowID")]
         public long AgentRowID { get; set; }
-        [JsonProperty("fileList")]
-        public List<HttpFile> FileList { get; set; }
-        [JsonProperty("rowIDList")]
-        public long[] RowIDList { get; set; }
-        [JsonProperty("typeList")]
-        public string[] TypeList { get; set; }
-        [JsonProperty("descList")]
-        public string[] DescList { get; set; }
-        [JsonProperty("recordStatusList")]
-        public RecordStatus[] RecordStatusList { get; set; }
+        [JsonProperty("fileInfoList")]
+        public List<FileInfoRt> FileInfoList { get; set; }
         [JsonProperty("updBy")]
         public long UpdBy { get; set; }
     }

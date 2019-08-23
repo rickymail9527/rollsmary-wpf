@@ -17,5 +17,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgent
         public string Desc { get; set; }
         [JsonProperty("recordStatus")]
         public RecordStatus RecordStatus { get; set; }
+        [JsonProperty("file")]
+        public string File { get; set; }
+        [JsonProperty("fileName")]
+        public string FileName { get; set; }
     }
 }

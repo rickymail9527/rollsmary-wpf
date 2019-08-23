@@ -13,33 +13,21 @@ namespace RollsMary.WebAPI.SUN.Validator.Agent
         public SetDocumentsRtValidator()
         {
             RuleFor(r => r.AgentRowID).NotEmpty();
-            RuleFor(r => r.FileList).NotEmpty();
-            RuleFor(r => r.RowIDList).NotEmpty();
-            RuleFor(r => r.TypeList).NotEmpty();
-            RuleFor(r => r).Must(CheckTypeList).WithMessage("There are any invalid types.");
-            RuleFor(r => r.DescList).NotEmpty();
-            RuleFor(r => r.RecordStatusList).NotEmpty().Must(CheckRecordStatusList).WithMessage("All record statuses must be INSERT/DELETE.");
-            RuleFor(r => r).Must(CheckAllListLengthConsistent).WithMessage("The length of FileList, RowIDList, TypeList, DescList, RecordStatusList must be same.");
+            RuleFor(r => r.FileInfoList).NotEmpty();
+            RuleFor(r => r.FileInfoList).Must(CheckFileContent).WithMessage("For the inserted records, the file cannot be empty.");
+            RuleFor(r => r.FileInfoList).Must(CheckType).WithMessage("There are any invalid types.");
+            RuleFor(r => r.FileInfoList).Must(CheckRecordStatus).WithMessage("All record statuses must be INSERT/DELETE.");
             RuleFor(r => r.UpdBy).NotEmpty();
         }
 
-        private bool CheckAllListLengthConsistent(SetDocumentsRt r)
+        private bool CheckType(List<FileInfoRt> pRt)
         {
-            int fileListCount = r.FileList == null ? 0 : r.FileList.Count();
-            return r.FileList != null && r.RowIDList != null && r.TypeList != null && r.DescList != null && r.RecordStatusList != null
-                  && (fileListCount == r.RowIDList.Count() && fileListCount == r.TypeList.Count() && fileListCount == r.DescList.Count() && fileListCount  == r.RecordStatusList.Count());
-        }
-
-        private bool CheckTypeList(SetDocumentsRt r)
-        {
-            if (r.TypeList == null)
+            if (pRt == null || pRt.Count() == 0)
                 return true;
-            int count = r.TypeList.Count();
-            int statusCount = r.RecordStatusList.Count();
             bool bInvalidExist = false;
-            for (int i = 0; i < count; i++)
+            foreach(var r in pRt)
             {
-                if(!((i < statusCount && r.RecordStatusList[i] == RecordStatus.DELETE) || CreditApplicationDocumentType.TYPE_LIST.Any(t => t.Equals(r.TypeList[i]))))
+                if (!(r.RecordStatus == RecordStatus.DELETE || CreditApplicationDocumentType.TYPE_LIST.Any(t => t.Equals(r.Type))))
                 {
                     bInvalidExist = true;
                     break;
@@ -48,9 +36,14 @@ namespace RollsMary.WebAPI.SUN.Validator.Agent
             return !bInvalidExist;
         }
 
-        private bool CheckRecordStatusList(RecordStatus[] recordStatusList)
+        private bool CheckRecordStatus(List<FileInfoRt> pRt)
         {
-            return recordStatusList.All(r => r == RecordStatus.INSERT || r == RecordStatus.DELETE);
+            return pRt == null || pRt.Count() == 0 || pRt.All(r => r.RecordStatus == RecordStatus.INSERT || r.RecordStatus == RecordStatus.DELETE);
+        }
+
+        private bool CheckFileContent(List<FileInfoRt> pRt)
+        {
+            return pRt == null || pRt.Count() == 0 || pRt.All(r => r.RecordStatus != RecordStatus.INSERT || (r.RecordStatus == RecordStatus.INSERT && !string.IsNullOrWhiteSpace(r.File)));
         }
     }
 }

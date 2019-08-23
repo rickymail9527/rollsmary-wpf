@@ -66,7 +66,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
             return _agentRepository.RetrieveAgentCreditSummary(pAgentCodeIn);
         }
 
-        public async Task<List<long>> ManageDocuments(long pAgentRowID, List<HttpFile> pFileList, long[] pRowIDList, string[] pTypeList, string[] pDescList, RecordStatus[] pRecordStatusList, long pUpdBy)
+        public async Task<List<long>> ManageDocuments(long pAgentRowID, List<FileInfoRt> pFileInfoList, long pUpdBy)
         {
             var cageCodeIn = _agentRepository.GetCageCodeInBy(ConstantString.MOBILE_DOC_MAIN_COMPNO);
             if (string.IsNullOrWhiteSpace(cageCodeIn))
@@ -75,26 +75,24 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
             }
             var currentTime = DateTime.UtcNow.AddHours(8);
             List<Task<long?>> taskList = new List<Task<long?>>();
-            int i = 0;
-            foreach (var postedFile in pFileList)
+            foreach (var postedFile in pFileInfoList)
             {
-                long rowID = pRowIDList.Length > i ? pRowIDList[i] : 0;
-                string type = pTypeList.Length > i ? pTypeList[i] : string.Empty;
-                string desc = pDescList.Length > i ? pDescList[i] : string.Empty;
-                RecordStatus recordStatus = pRecordStatusList.Length > i ? pRecordStatusList[i] : RecordStatus.UNKNOWN;
-                taskList.Add(Task<long?>.Factory.StartNew(() => SetDocument(pAgentRowID, postedFile, rowID, type, desc, recordStatus, cageCodeIn, currentTime, pUpdBy)));
-                i++;
+                long rowID = postedFile.RowID;
+                string type = postedFile.Type;
+                string desc = postedFile.Desc;
+                RecordStatus recordStatus = postedFile.RecordStatus;
+                taskList.Add(Task<long?>.Factory.StartNew(() => SetDocument(pAgentRowID, string.IsNullOrWhiteSpace(postedFile.File) ? null : Convert.FromBase64String(postedFile.File), postedFile.FileName, rowID, type, desc, recordStatus, cageCodeIn, currentTime, pUpdBy)));
             }
             return await Task.WhenAll(taskList.ToArray()).ContinueWith(rowIDs => rowIDs.Result.Where(r => r.HasValue).Select(r => r.Value).ToList());
         }
 
-        private long? SetDocument(long pAgentRowID, HttpFile pFile, long pRowID, string pType, string pDesc, RecordStatus pRecordStatus, string pCageCodeIn, DateTime pCurrentTime, long pUpdBy)
+        private long? SetDocument(long pAgentRowID, byte[] pFile, string pFileName, long pRowID, string pType, string pDesc, RecordStatus pRecordStatus, string pCageCodeIn, DateTime pCurrentTime, long pUpdBy)
         {
             int? pErrCode = null;
             string pMsg = null;
 
             List<GetDocumentResult> pDocumentModel = new List<GetDocumentResult>();
-            string ext = Path.GetExtension(pFile.FileName);
+            string ext = string.IsNullOrWhiteSpace(pFileName) ? string.Empty : Path.GetExtension(pFileName);
 
             pDocumentModel.Add(new GetDocumentResult()
             {
@@ -108,7 +106,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
                 wCategory = ConstantString.DOCUMENT_CAT_AGENT,
                 wDesc = pDesc ?? string.Empty,
                 wDocExt = ext.Length > 1 ? ext.Substring(1) : ext,
-                wDocName = pFile?.FileName,
+                wDocName = pFileName,
                 wUpdBy = pUpdBy,
                 wSysRemark = ConstantString.MOBILE_DOC_MAIN_COMPNO.ToString()
             });
@@ -116,7 +114,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
             {
                 bActionType = (char)pRecordStatus,
                 pDocumentModel = pDocumentModel,
-                pByteFile = pRecordStatus == RecordStatus.INSERT ? pFile?.Buffer : null,
+                pByteFile = pRecordStatus == RecordStatus.INSERT ? pFile : null,
                 bMainCompNo = ConstantString.MOBILE_DOC_MAIN_COMPNO
             };
             return _documentRepository.SetDocument(rt, ref pErrCode, ref pMsg).Select(r => r.RowID).FirstOrDefault();
