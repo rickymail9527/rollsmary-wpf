@@ -45,9 +45,9 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
             return _agentMDRepository.RetrieveEAgentMDOtherInfo(pAgentCodeIn, pUserID);
         }
 
-        public GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew, long pUserID)
+        public GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIsNew, long pUserID)
         {
-            return _agentMDRepository.RetrieveEAgentMDInfo(pAgentCodeIn, pIDNo, pIsNew, pUserID);
+            return _agentMDRepository.RetrieveEAgentMDInfo(pAgentCodeIn, string.Empty, pIsNew, pUserID);
         }
 
         public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, char pActionType, long pUpdBy)
@@ -84,9 +84,9 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
             return _agentMDRepository.SetProcessEAgentMD(pAgentCodeIn, null, agentMDCompInfoListXML, agentMDOtherInfoListXML, null, pActionType, pUpdBy, ConstantString.MOBILE_MAIN_COMPNO, null);
         }
 
-        public SetEAgentMDRp SetEAgentMDInfoByRefRID(long pRefRID, string pAgentCodeIn, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy)
+        public SetEAgentMDRp SetEAgentMDInfoByRefRID(string pAgentCodeIn, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy)
         {
-            return _agentMDRepository.SetEAgentMDInfoByRefRID(pRefRID, pAgentCodeIn, ConstantString.MOBILE_MAIN_COMPNO, pLoyaltyRating, pFundSourceRemark, pUpdBy);
+            return _agentMDRepository.SetEAgentMDInfoByRefRID(pAgentCodeIn, ConstantString.MOBILE_MAIN_COMPNO, pLoyaltyRating, pFundSourceRemark, pUpdBy);
         }
     }
 }

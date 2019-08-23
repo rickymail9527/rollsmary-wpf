@@ -88,7 +88,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             GetEAgentMDInfoListRp rp = new GetEAgentMDInfoListRp();
             Func<SUNCRMApiResponseBase, GetEAgentMDInfoListRp> logic = pRp =>
             {
-                return  _agentMDService.RetrieveEAgentMDInfo(pEAgentMDInfoRt.AgentCodeIn, pEAgentMDInfoRt.IDNo, pEAgentMDInfoRt.IsNew.ToString(), pEAgentMDInfoRt.UserID);
+                return  _agentMDService.RetrieveEAgentMDInfo(pEAgentMDInfoRt.AgentCodeIn, pEAgentMDInfoRt.IsNew.ToString(), pEAgentMDInfoRt.UserID);
             };
             return Json(Execute(null, logic));
         }
@@ -126,7 +126,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp =>
             {
-                return _agentMDService.SetEAgentMDInfoByRefRID(pEAgentMDLoyaltyRatingRt.wRefRID, pEAgentMDLoyaltyRatingRt.wAgentCodeIn, pEAgentMDLoyaltyRatingRt.wLoyaltyRating, null, pEAgentMDLoyaltyRatingRt.wUpdBy);
+                return _agentMDService.SetEAgentMDInfoByRefRID(pEAgentMDLoyaltyRatingRt.wAgentCodeIn, pEAgentMDLoyaltyRatingRt.wLoyaltyRating, null, pEAgentMDLoyaltyRatingRt.wUpdBy);
             };
             return Json(Execute(null, logic));
         }
@@ -138,7 +138,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp =>
             {
-                return _agentMDService.SetEAgentMDInfoByRefRID(pEAgentMDFundSourceRemarkRt.wRefRID, pEAgentMDFundSourceRemarkRt.wAgentCodeIn, null, pEAgentMDFundSourceRemarkRt.wFundSourceRemark, pEAgentMDFundSourceRemarkRt.wUpdBy);
+                return _agentMDService.SetEAgentMDInfoByRefRID(pEAgentMDFundSourceRemarkRt.wAgentCodeIn, null, pEAgentMDFundSourceRemarkRt.wFundSourceRemark, pEAgentMDFundSourceRemarkRt.wUpdBy);
             };
             return Json(Execute(null, logic));
         }

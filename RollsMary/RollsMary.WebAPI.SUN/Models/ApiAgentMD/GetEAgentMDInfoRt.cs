@@ -13,8 +13,6 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         public long UserID { get; set; }
         [JsonProperty("agentCodeIn")]
         public string AgentCodeIn { get; set; }
-        [JsonProperty("idNo")]
-        public string IDNo { get; set; }
         [JsonProperty("isNew")]
         public IsNew IsNew { get; set; }
     }

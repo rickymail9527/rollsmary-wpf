@@ -6,8 +6,6 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
     {
         [JsonProperty("rowID")]
         public long RowID { get; set; }
-        [JsonProperty("refRID")]
-        public long wRefRID { get; set; }
         [JsonProperty("workInfo")]
         public string wWorkInfo { get; set; }
         [JsonProperty("position")]
@@ -72,5 +70,13 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         public string wTel { get; set; }
         [JsonProperty("status")]
         public System.Nullable<char> wStatus { get; set; }
+        [JsonProperty("remark")]
+        public string wRemark { get; set; }
+        [JsonProperty("registeredFund")]
+        public decimal wRegisteredFund { get; set; }
+        [JsonProperty("updByCName")]
+        public string UpdCName { get; set; }
+        [JsonProperty("updByNickName")]
+        public string UpdNickName { get; set; }
     }
 }

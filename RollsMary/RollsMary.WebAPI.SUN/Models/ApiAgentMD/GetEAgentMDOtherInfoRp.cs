@@ -6,8 +6,6 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
     {
         [JsonProperty("rowID")]
         public long RowID{ get; set; }
-        [JsonProperty("refRID")]
-        public long wRefRID{ get; set; }
         [JsonProperty("category")]
         public string wCategory{ get; set; }
         [JsonProperty("seq")]
@@ -28,8 +26,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         public decimal wOperateAvgAmt{ get; set; }
         [JsonProperty("currCode")]
         public string wCurrCode{ get; set; }
-        [JsonProperty("rollingYearAmt")]
-        public decimal wRollingYearAmt{ get; set; }
+        [JsonProperty("rollingMonthAmt")]
+        public decimal wRollingMonthAmt{ get; set; }
         [JsonProperty("detailRemark")]
         public string wDetailRemark{ get; set; }
         [JsonProperty("detailValue")]
@@ -44,5 +42,15 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         public string wOtherCasino{ get; set; }
         [JsonProperty("capitalAmt")]
         public decimal wCapitalAmt{ get; set; }
+        [JsonProperty("updBy")]
+        public long wUpdBy { get; set; }
+        [JsonProperty("updDt")]
+        public System.DateTime wUpdDt { get; set; }
+        [JsonProperty("remark")]
+        public string wRemark { get; set; }
+        [JsonProperty("updByCName")]
+        public string wUpdCName { get; set; }
+        [JsonProperty("updByNickName")]
+        public string wUpdNickName { get; set; }
     }
 }

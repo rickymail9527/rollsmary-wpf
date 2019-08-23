@@ -56,8 +56,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         [JsonProperty("currCode")]
         public string wCurrCode { get; set; }
         [XmlAttribute]
-        [JsonProperty("rollingYearAmt")]
-        public decimal wRollingYearAmt { get; set; }
+        [JsonProperty("rollingMonthAmt")]
+        public decimal wRollingMonthAmt { get; set; }
         [XmlAttribute]
         [JsonProperty("detailRemark")]
         public string wDetailRemark { get; set; }

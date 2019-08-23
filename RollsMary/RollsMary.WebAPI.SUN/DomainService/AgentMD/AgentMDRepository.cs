@@ -72,7 +72,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
                     if (refRID != null)
                     {
                         rp.Result = dc.GetEAgentMDInfo(refRID, pAgentCodeIn, pIDNo, pIsNew)
-                            .Select(r => new GetEAgentMDInfoRp() { RowID = r.RowID, wRefRID = r.wRefRID, wLoyaltyRating = r.wLoyaltyRating, wFundSourceRemark = r.wFundSourceRemark }).FirstOrDefault();
+                            .Select(r => new GetEAgentMDInfoRp() { RowID = r.RowID, wLoyaltyRating = r.wLoyaltyRating }).FirstOrDefault();
                     }
                     return rp;
                 };
@@ -98,20 +98,24 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
             return WriteDataToRollsMary(logic);
         }
 
-        public SetEAgentMDRp SetEAgentMDInfoByRefRID(long pRefRID, string pAgentCodeIn, int pMainCompNo, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy)
+        public SetEAgentMDRp SetEAgentMDInfoByRefRID(string pAgentCodeIn, int pMainCompNo, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy)
         {
 
             Func<SUNCRMDataContext, SetEAgentMDRp> logic =
                 dc =>
                 {
-                    int? errCode = null;
-                    string errMsg = null;
                     SetEAgentMDRp rp = new SetEAgentMDRp();
-                    var result = dc.SetEAgentMDInfoByRefRID(pRefRID, pAgentCodeIn, pMainCompNo, pLoyaltyRating, pFundSourceRemark, pUpdBy, ref errCode, ref errMsg).FirstOrDefault();
-                    rp.wCode = errCode.GetValueOrDefault();
-                    rp.wSuccess = !(errCode > 0);
-                    rp.wMessage = errMsg;
-                    rp.AgentMDResult = !rp.wSuccess ? null : new ResultDataModel { RowID = result?.RowID ?? 0 };
+                    long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn, pUpdBy);
+                    if (refRID != null)
+                    {
+                        int? errCode = null;
+                        string errMsg = null;
+                        var result = dc.SetEAgentMDInfoByRefRID(refRID, pAgentCodeIn, pMainCompNo, pLoyaltyRating, pFundSourceRemark, pUpdBy, ref errCode, ref errMsg).FirstOrDefault();
+                        rp.wCode = errCode.GetValueOrDefault();
+                        rp.wSuccess = !(errCode > 0);
+                        rp.wMessage = errMsg;
+                        rp.AgentMDResult = !rp.wSuccess ? null : new ResultDataModel { RowID = result?.RowID ?? 0 };
+                    }
                     return rp;
                 };
             return WriteDataToRollsMary(logic);

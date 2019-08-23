@@ -8,8 +8,6 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
     [Validator(typeof(SetEAgentMDInfoBaseValidator))]
     public abstract class SetEAgentMDInfoBase
     {
-        [JsonProperty("refRID")]
-        public long wRefRID { get; set; }
         [JsonProperty("agentCodeIn")]
         public string wAgentCodeIn { get; set; }
         [JsonProperty("updBy")]
