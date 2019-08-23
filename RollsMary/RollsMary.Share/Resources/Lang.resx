@@ -32219,10 +32219,40 @@
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
   </data>
-  <data name="txtPart6_Doc" xml:space="preserve">
-    <value>第六部分: 文件</value>
+  <data name="txtPart5_Doc" xml:space="preserve">
+    <value>第五部分: 文件</value>
   </data>
   <data name="txtMDAgentDocument" xml:space="preserve">
     <value>背景資料</value>
+  </data>
+  <data name="txtMDAgentOtherCageRoom" xml:space="preserve">
+    <value>其他場館</value>
+  </data>
+  <data name="txtMDAgentOperateHighestAmt" xml:space="preserve">
+    <value>最高營運金額(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentOperateAvgAmt" xml:space="preserve">
+    <value>平均營運金額(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentMonthRolling" xml:space="preserve">
+    <value>月轉碼(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentSOMarker" xml:space="preserve">
+    <value>股本及借貸</value>
+  </data>
+  <data name="txtMDAgentSO" xml:space="preserve">
+    <value>股本(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentMarker" xml:space="preserve">
+    <value>貸款額(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentArrears" xml:space="preserve">
+    <value>欠款(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentRegisteredFund" xml:space="preserve">
+    <value>註冊資金(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentUpdtBy" xml:space="preserve">
+    <value>操作人員</value>
   </data>
 </root>

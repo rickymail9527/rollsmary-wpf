@@ -165,7 +165,8 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         //wUpdBy = null,
                         //wUpdDt = null,
                         wCountryCode = "",
-                        wStatus = 'A'
+                        wStatus = 'A',
+                        wUpdDt = DateTime.UtcNow.AddHours(8)
                     };
                 return _GetEAgentMDCompInfoRst;
             }
@@ -312,6 +313,10 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         //GetEAgentMDCompInfoRst.wUpdDt = null;
                         GetEAgentMDCompInfoRst.wCountryCode = _model.wCountryCode;
                         GetEAgentMDCompInfoRst.wStatus = _model.wStatus;
+                        GetEAgentMDCompInfoRst.wRemark = _model.wRemark;
+                        GetEAgentMDCompInfoRst.wRegisteredFund = _model.wRegisteredFund;
+                        GetEAgentMDCompInfoRst.UpdCName = _model.UpdCName;
+                        GetEAgentMDCompInfoRst.wUpdDt = _model.wUpdDt;
 
                         this.CompDialCode = GetEAgentMDCompInfoRst.wCountryCode + "," + GetEAgentMDCompInfoRst.wDialCode;
 
@@ -353,7 +358,8 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                             //wUpdBy = null,
                             //wUpdDt = null,
                             wCountryCode = "",
-                            wStatus = 'A'
+                            wStatus = 'A',
+                            wUpdDt = DateTime.UtcNow.AddHours(8)
                         };
                     }
                 } else {
@@ -432,6 +438,8 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         wBusinessCategory = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusinessCategory) ? GetEAgentMDCompInfoRst.wBusinessCategory : "",
                         wDialCode = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wDialCode) ? GetEAgentMDCompInfoRst.wDialCode : "",
                         wTel = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wTel) ? GetEAgentMDCompInfoRst.wTel : "",
+                        wRemark = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wRemark) ? GetEAgentMDCompInfoRst.wRemark : "",
+                        wRegisteredFund = GetEAgentMDCompInfoRst.wRegisteredFund,
                         //wUpdBy = ParamIn.bUpdBy,
                         //wUpdDt = DateTime.Now,
                         wCountryCode = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCountryCode) ? GetEAgentMDCompInfoRst.wCountryCode : "",

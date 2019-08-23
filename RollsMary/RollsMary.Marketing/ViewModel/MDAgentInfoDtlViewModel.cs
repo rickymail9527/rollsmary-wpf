@@ -98,7 +98,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         public MDAgentInfoDtlViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
-            DeleteAgentDocCommand = new RelayCommand<GetDocumentByRefRidResult>(OnDeleteAgentDocCommand);
+            DeleteAgentDocCommand = new RelayCommand<GetDocumentByCategoryType_MarketingResult>(OnDeleteAgentDocCommand);
             AddNewAgentDocCommand = new RelayCommand(OnAddNewAgentDocCommand);
         }
 
@@ -380,13 +380,13 @@ namespace RollsMary.Marketing.ViewModel {
         public ICommand DownLoadAgentDocCommand {
             get {
                 if (_downLoadAgentDocCommand == null) {
-                    _downLoadAgentDocCommand = new RelayCommand<GetDocumentByRefRidResult>((param) => OnDownLoadAgentDocCommand(param));
+                    _downLoadAgentDocCommand = new RelayCommand<GetDocumentByCategoryType_MarketingResult>((param) => OnDownLoadAgentDocCommand(param));
                 }
                 return _downLoadAgentDocCommand;
             }
         }
 
-        public RelayCommand<GetDocumentByRefRidResult> DeleteAgentDocCommand { get; private set; }
+        public RelayCommand<GetDocumentByCategoryType_MarketingResult> DeleteAgentDocCommand { get; private set; }
 
         public RelayCommand AddNewAgentDocCommand { get; private set; }
         #endregion
@@ -1103,11 +1103,11 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private ObservableCollection<GetDocumentByRefRidResult> __agentDocList = new ObservableCollection<GetDocumentByRefRidResult>();
-        public ObservableCollection<GetDocumentByRefRidResult> AgentDocList {
+        private ObservableCollection<GetDocumentByCategoryType_MarketingResult> __agentDocList = new ObservableCollection<GetDocumentByCategoryType_MarketingResult>();
+        public ObservableCollection<GetDocumentByCategoryType_MarketingResult> AgentDocList {
             get {
-                ObservableCollection<GetDocumentByRefRidResult> _lst;
-                _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentDocList);
+                ObservableCollection<GetDocumentByCategoryType_MarketingResult> _lst;
+                _lst = new ObservableCollection<GetDocumentByCategoryType_MarketingResult>(__agentDocList);
                 return _lst;
             }
             private set {
@@ -1364,9 +1364,7 @@ namespace RollsMary.Marketing.ViewModel {
                         Title = item.wTitle
                     });
                 }
-
                 RaisePropertyChanged("MDCompLst");
-
             }
 
             InitControl();
@@ -1593,7 +1591,7 @@ namespace RollsMary.Marketing.ViewModel {
                 case "wOtherCasino":
                 case "wAgentCode":
                 case "wCurrCode":
-                case "wRollingYearAmt":
+                case "wRollingMonthAmt":
                 case "wDetailValue":
                 case "wDetailRemark":
                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
@@ -2003,18 +2001,26 @@ namespace RollsMary.Marketing.ViewModel {
         private async void Load_AgentDoc(string pAgentCodeIn) {
             try {
                 //IsAgentDocBusy = true;
-                GetDocumentByRefRidRp _docRp = await _repository.GetDocumentByRefRid(new GetDocumentByRefRidRt() {
+                GetDocumentByCategoryType_MarketingRp _docRp = await _repository.GetDocumentByCategoryType_MarketingAsync(new GetDocumentByCategoryType_MarketingRt() {
                     pRefRID = Int32.Parse(pAgentCodeIn),
-                    pCategory = FileCategory.AGENT.ToString()
+                    pCategory = FileCategory.AGENT.ToString(), pType = FileType.MD_AGENT_DOC.ToString(), pSizeType = "O"
                 });
+
+                //GetDocumentByRefRidRp _docRp = await _repository.GetDocumentByRefRid(new GetDocumentByRefRidRt() {
+                //    pRefRID = Int32.Parse(pAgentCodeIn),
+                //    pCategory = FileCategory.AGENT.ToString()
+                //});
                 if (_docRp.msg == "OK") {
-                    AgentDocList = new ObservableCollection<GetDocumentByRefRidResult>();
-                    List<GetDocumentByRefRidResult> _lst = new List<GetDocumentByRefRidResult>(_docRp.wLst.Where(x => x.wType.Contains("MD_AGENT_DOC")).ToList());
-                    AgentDocList = new ObservableCollection<GetDocumentByRefRidResult>(_lst);
+                    AgentDocList = new ObservableCollection<GetDocumentByCategoryType_MarketingResult>();
+                    List<GetDocumentByCategoryType_MarketingResult> _lst = new List<GetDocumentByCategoryType_MarketingResult>(_docRp.wLst.Where(x => x.wType.Contains("MD_AGENT_DOC")).ToList());
+                    AgentDocList = new ObservableCollection<GetDocumentByCategoryType_MarketingResult>(_lst);
                 } else {
-                    AgentDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+                    AgentDocList = new ObservableCollection<GetDocumentByCategoryType_MarketingResult>();
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _docRp.msg);
                 }
+                RaisePropertyChanged("AgentDocList");
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             } finally {
                 //IsAgentDocBusy = false;
             }
@@ -2081,6 +2087,16 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _EditOtherInfoGrid;
+        public ICommand EditOtherInfoGrid {
+            get {
+                if (_EditOtherInfoGrid == null) {
+                    _EditOtherInfoGrid = new RelayCommand<object>((param) => EditOtherInfoData(param));
+                }
+                return _EditOtherInfoGrid;
+            }
+        }
+
         private void OnAddOtherLstCommand(string pCategory) {
             int MaxSeq = 0;
             switch (pCategory) {
@@ -2104,7 +2120,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wOperateAvgAmt = 0,
                         wSeq = MaxSeq + 1,
                         wAgentCode = "",
-                        wRollingYearAmt = 0,
+                        wRollingMonthAmt = 0,
                         wRefRID = curRefID,
                         wCreditAmt = 0,
                         wCapitalAmt = 0,
@@ -2139,7 +2155,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wOtherComp = "SUNCITY",
                         wCurrCode = "HKD",
                         RecordState = "I",
-                        wRollingYearAmt = 0,
+                        wRollingMonthAmt = 0,
                         wSeq = MaxSeq + 1,
                         RowID = 0,
                         wOutstandingAmt = 0,
@@ -2155,12 +2171,24 @@ namespace RollsMary.Marketing.ViewModel {
                         wOperateAvgAmt = 0,
                         wOperateTopAmt = 0,
                         wRefRID = 0,
-                        wCategory = pCategory
+                        wCategory = pCategory,
+                        wUpdDt = DateTime.UtcNow.AddHours(8)
                     };
 
-                    GetEAgentMDOtherInfoLst_OtherRolling.Add(SelectedOtherRolling);
 
-                    RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
+                    GetEAgentMDOtherInfoResult _model = SelectedOtherRolling;
+                    ModelBase _param = new ModelBase() {
+                        bData = _model,
+                        bRowID = _model.RowID,
+                        bActionType = ActionType.INSERT,
+                        bFunctionCd = ViewModelCode.POPUPMDAGENTOTHERINFO
+                    };
+
+                    CreatePopup(typeof(PopUpMDAgentOtherInfoView), _param.bFunctionCd, _param, false);
+
+                    //GetEAgentMDOtherInfoLst_OtherRolling.Add(SelectedOtherRolling);
+
+                    //RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
                     break;
 
                 case "OTHERCASINO":
@@ -2194,7 +2222,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wCapitalAmt = 0,
                         wFollowBy = 0,
                         wOutstandingAmt = 0,
-                        wRollingYearAmt = 0
+                        wRollingMonthAmt = 0
                     };
 
                     GetEAgentMDOtherInfoLst_OtherCasino.Add(SelectedOtherCasino);
@@ -2232,7 +2260,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wCreditDate = DateTime.Now,
                         wAgentCode = "",
                         wFollowBy = 0,
-                        wRollingYearAmt = 0,
+                        wRollingMonthAmt = 0,
 
                     };
 
@@ -2579,6 +2607,8 @@ namespace RollsMary.Marketing.ViewModel {
                 _AllAgentMDCompInfoRst.AddRange(DeleteEAgentMDCompInfoLst);
                 _AllAgentMDCompInfoRst.ForEach(s => s.wUpdBy = UpdateUserRid ?? 0);
                 _AllAgentMDCompInfoRst.ForEach(s => s.wUpdDt = DateTime.UtcNow.AddHours(8));
+                GetEAgentMDOtherInfoLst.ForEach(s => s.wUpdBy = UpdateUserRid ?? 0);
+                GetEAgentMDOtherInfoLst.ForEach(s => s.wUpdDt = DateTime.UtcNow.AddHours(8));
                 _MDInfoLst.Add(GetEAgentMDInfoRst);
                 //_CompLst.Add(GetEAgentMDCompInfoRst);
 
@@ -2725,24 +2755,24 @@ namespace RollsMary.Marketing.ViewModel {
                 SetTaskInProgress(false, "Pdf", _taskKey, pReportName, true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.PRINT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
             }
         }
-        private void OnDownLoadAgentDocCommand(GetDocumentByRefRidResult param) {
+        private void OnDownLoadAgentDocCommand(GetDocumentByCategoryType_MarketingResult param) {
             //DownLoadAgentDoc(param);
             Check_ActionCodeProcess("EXPORT", new ModelBase() { bData = param }, ViewModelCode.POPUPUPLOADFILE);
         }
 
-        private void OnDeleteAgentDocCommand(GetDocumentByRefRidResult doc) {
-            if (doc.wType != "OTHER")
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = doc }, ViewModelCode.UCPHOTOENLARGE);
-            else
+        private void OnDeleteAgentDocCommand(GetDocumentByCategoryType_MarketingResult doc) {
+            //if (doc.wType != "OTHER")
+            //    Check_ActionCodeProcess("DELETE", new ModelBase() { bData = doc }, ViewModelCode.UCPHOTOENLARGE);
+            //else
 
-                Check_ActionCodeProcess("DELETE", new UploadFileModel() {
-                    RowID = doc.RowID,
-                    wRefRID = curRefID.ToString(),
-                    wCategory = FileCategory.AgentMD.ToString(),
-                    wRefTable = "eAgentMD",
-                    bActionType = ActionType.DELETE,
-                    bData = doc
-                }, ViewModelCode.POPUPUPLOADFILE);
+            Check_ActionCodeProcess("DELETE", new UploadFileModel() {
+                RowID = doc.RowID,
+                wRefRID = doc.wRefRID.ToString(),
+                wCategory = FileCategory.AGENT.ToString(),
+                wRefTable = "mAgent",
+                bActionType = ActionType.DELETE,
+                bData = doc
+            }, ViewModelCode.POPUPUPLOADFILE);
         }
 
         //private void OnAddNewAgentDocCommand() {
@@ -2777,22 +2807,22 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private async void DeleteAgentDoc(object bData) {
-            var obj = bData as GetDocumentByRefRidResult;
+            var obj = bData as GetDocumentByCategoryType_MarketingResult;
             var rp = await _repository.SetDocumentAsync(new SetDocument_MarketingRt() {
-                pDocumentModel = new GetDocumentResult[] { new GetDocumentResult() { RowID = obj.RowID, wStatus = obj.wStatus } },
+                pDocumentModel = new GetDocumentResult[] { new GetDocumentResult() { RowID = obj.RowID, wStatus = obj.wStatus, wSizeType = 'O' } },
                 bActionType = 'D',
                 bMainCompNo = LoginInfo.wCompMainNo
             });
             if (rp.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
-                //Load_AgentMDDoc();
+                Load_AgentDoc(__ucAgentVM.wAgentCodeIn);
             } else {
                 ShowMessage(DialogType.Error, rp.msg);
             }
         }
 
         private void DownLoadAgentDoc(object bData) {
-            var obj = bData as GetDocumentByRefRidResult;
+            var obj = bData as GetDocumentByCategoryType_MarketingResult;
             if (obj != null && obj.wFileData != null && obj.wFileData.Bytes.Length > 0) {
                 var dialog = new SaveFileDialog {
                     FileName = obj.wDocName,
@@ -2868,13 +2898,62 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wBusinessCategory = !string.IsNullOrEmpty(_data.wBusinessCategory) ? _data.wBusinessCategory : "";
                             _oldData.wDialCode = !string.IsNullOrEmpty(_data.wDialCode) ? _data.wDialCode : "";
                             _oldData.wTel = !string.IsNullOrEmpty(_data.wTel) ? _data.wTel : "";
+                            _oldData.wRemark = !string.IsNullOrEmpty(_data.wRemark) ? _data.wTel : "";
+                            _oldData.wRegisteredFund = _data.wRegisteredFund;
                             //_oldData.wUpdBy = _data.wUpdBy ?? 0;
                             //_oldData.wUpdDt = _data.wUpdDt ?? DateTime.Now;
                             _oldData.wCountryCode = !string.IsNullOrEmpty(_data.wCountryCode) ? _data.wCountryCode : "";
                         }
                         RaisePropertyChanged("GetEAgentMDCompInfoRst");
                     }
+                } else if (pFunctionCd == ViewModelCode.POPUPUPLOADFILE.ToString()) {
+                    Load_AgentDoc(__ucAgentVM.wAgentCodeIn);
+                } else if (pFunctionCd == ViewModelCode.POPUPMDAGENTOTHERINFO) {
+                    if (pRtn.bData is GetEAgentMDOtherInfoResult) {
+                        GetEAgentMDOtherInfoResult _data = (GetEAgentMDOtherInfoResult)pRtn.bData;
+
+                        if (pRtn.bActionType == ActionType.INSERT) {
+                            GetEAgentMDOtherInfoLst_OtherRolling.Add(_data);
+                        } else {
+                            GetEAgentMDOtherInfoResult _oldData = GetEAgentMDOtherInfoLst_OtherRolling.Where(x => x.RowID == _data.RowID).FirstOrDefault();
+                            _oldData.RowID = _data.RowID;
+                            _oldData.wRefRID = _data.wRefRID;
+                            _oldData.wFromYear = _data.wToYear;
+                            _oldData.wToMonth = _data.wToMonth;
+                            _oldData.wToYear = _data.wFromYear;
+                            _oldData.wFromMonth = _data.wFromMonth;
+                            _oldData.wCategory = _data.wCategory;
+                            _oldData.wSeq = _data.wSeq;
+                            _oldData.wStartDateTime = _data.wStartDateTime;
+                            _oldData.wEndDateTime = _data.wEndDateTime;
+                            _oldData.wOtherComp = _data.wOtherComp;
+                            _oldData.wAgentCode = _data.wAgentCode;
+                            _oldData.wOperateTopAmt = _data.wOperateTopAmt;
+                            _oldData.wOperateAvgAmt = _data.wOperateAvgAmt;
+                            _oldData.wCurrCode = _data.wCurrCode;
+                            _oldData.wRollingMonthAmt = _data.wRollingMonthAmt;
+                            _oldData.wDetailRemark = _data.wDetailRemark;
+                            _oldData.wDetailValue = _data.wDetailValue;
+                            _oldData.wCreditAmt = _data.wCreditAmt;
+                            _oldData.wOutstandingAmt = _data.wOutstandingAmt;
+                            _oldData.wCreditDay = _data.wCreditDay;
+                            _oldData.wCreditDate = _data.wCreditDate;
+                            _oldData.wCreditItem = _data.wCreditItem;
+                            _oldData.wFollowBy = _data.wFollowBy;
+                            _oldData.wCurrCName = _data.wCurrCName;
+                            _oldData.wFollowByName = _data.wFollowByName;
+                            _oldData.wOtherCasino = _data.wOtherCasino;
+                            _oldData.wCapitalAmt = _data.wCapitalAmt;
+                            _oldData.RecordState = _data.RecordState;
+                            _oldData.wUpdBy = _data.wUpdBy;
+                            _oldData.wRemark = _data.wRemark;
+                            _oldData.wUpdDt = _data.wUpdDt;
+                            _oldData.wUpdCName = _data.wUpdCName;
+                        }
+                        RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
+                    }
                 }
+
             }
         }
 
@@ -2965,6 +3044,19 @@ namespace RollsMary.Marketing.ViewModel {
             };
             CreatePopup(typeof(PopUpMDAgentCompInfoView), ViewModelCode.POPUPMDAGENTCOMPINFO, _param, false);
         }
+
+        private void EditOtherInfoData(object pRecord) {
+
+            GetEAgentMDOtherInfoResult _model = (GetEAgentMDOtherInfoResult)pRecord;
+            ModelBase _param = new ModelBase() {
+                bData = _model,
+                bRowID = _model.RowID,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.POPUPMDAGENTOTHERINFO
+            };
+            CreatePopup(typeof(PopUpMDAgentOtherInfoView), ViewModelCode.POPUPMDAGENTOTHERINFO, _param, false);
+        }
+
 
         #endregion
 

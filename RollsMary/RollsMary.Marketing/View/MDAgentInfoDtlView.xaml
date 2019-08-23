@@ -772,7 +772,7 @@
                         <Grid Margin="0,0,0,3">
 
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="625" />
+                                <ColumnDefinition Width="655" />
                                 <ColumnDefinition Width="200" />
                                 <ColumnDefinition Width="375" />
                                 <ColumnDefinition Width="*" />
@@ -914,6 +914,23 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
+                                                <GridViewColumn Width="50" Header="">
+                                                    <GridViewColumn.HeaderContainerStyle>
+                                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                            <Setter Property="IsHitTestVisible" Value="False" />
+                                                        </Style>
+                                                    </GridViewColumn.HeaderContainerStyle>
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button
+                                                                Command="{Binding DataContext.EditOtherInfoGrid, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Edit_V3}" />
+
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
                                                 <!--  賭廳  -->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtCasino}">
                                                     <GridViewColumn.HeaderContainerStyle>
@@ -925,6 +942,8 @@
                                                         <DataTemplate>
                                                             <ComboBox
                                                                 DisplayMemberPath="Title"
+                                                                Foreground="Gray"
+                                                                IsEnabled="False"
                                                                 ItemsSource="{Binding DataContext.MDCompLst, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                                 SelectedValue="{Binding wOtherComp}"
                                                                 SelectedValuePath="Key" />
@@ -943,7 +962,8 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <TextBox
-                                                                IsEnabled="{Binding wIsEnableOtherCasino}"
+                                                                Foreground="Gray"
+                                                                IsEnabled="false"
                                                                 Style="{StaticResource TextBoxStyle}"
                                                                 Text="{Binding wOtherCasino, Mode=TwoWay}" />
                                                         </DataTemplate>
@@ -975,6 +995,8 @@
                                                                 <ComboBox
                                                                     MinWidth="80"
                                                                     DisplayMemberPath="Title"
+                                                                    Foreground="Gray"
+                                                                    IsEnabled="False"
                                                                     ItemsSource="{Binding DataContext.YearLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                                     SelectedValue="{Binding wFromYear}"
                                                                     SelectedValuePath="Key" />
@@ -982,6 +1004,8 @@
                                                                     MinWidth="40"
                                                                     Margin="10,0,0,0"
                                                                     DisplayMemberPath="Title"
+                                                                    Foreground="Gray"
+                                                                    IsEnabled="False"
                                                                     ItemsSource="{Binding DataContext.MonthLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                                     SelectedValue="{Binding wFromMonth}"
                                                                     SelectedValuePath="Key" />
@@ -989,6 +1013,8 @@
                                                                 <ComboBox
                                                                     MinWidth="80"
                                                                     DisplayMemberPath="Title"
+                                                                    Foreground="Gray"
+                                                                    IsEnabled="false"
                                                                     ItemsSource="{Binding DataContext.YearLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                                     SelectedValue="{Binding wToYear}"
                                                                     SelectedValuePath="Key" />
@@ -996,6 +1022,8 @@
                                                                     MinWidth="40"
                                                                     Margin="10,0,0,0"
                                                                     DisplayMemberPath="Title"
+                                                                    Foreground="Gray"
+                                                                    IsEnabled="False"
                                                                     ItemsSource="{Binding DataContext.MonthLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                                     SelectedValue="{Binding wToMonth}"
                                                                     SelectedValuePath="Key" />
@@ -1067,7 +1095,11 @@
                                                     </GridViewColumn.Header>
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOperateTopAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            <TextBox
+                                                                Foreground="Gray"
+                                                                IsReadOnly="True"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wOperateTopAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1090,7 +1122,11 @@
                                                     </GridViewColumn.Header>
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOperateAvgAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            <TextBox
+                                                                Foreground="Gray"
+                                                                IsReadOnly="True"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wOperateAvgAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1146,7 +1182,11 @@
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wRollingYearAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            <TextBox
+                                                                Foreground="Gray"
+                                                                IsReadOnly="True"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wRollingMonthAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1161,7 +1201,11 @@
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailValue}" />
+                                                            <TextBox
+                                                                Foreground="Gray"
+                                                                IsReadOnly="True"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wDetailValue}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1176,7 +1220,11 @@
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailRemark}" />
+                                                            <TextBox
+                                                                Foreground="Gray"
+                                                                IsReadOnly="True"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wDetailRemark}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1232,7 +1280,11 @@
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            <TextBox
+                                                                Foreground="Gray"
+                                                                IsReadOnly="True"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1246,7 +1298,11 @@
                                                     </GridViewColumn.HeaderContainerStyle>
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            <TextBox
+                                                                Foreground="Gray"
+                                                                IsReadOnly="True"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1261,7 +1317,11 @@
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wOutstandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            <TextBox
+                                                                Foreground="Gray"
+                                                                IsReadOnly="True"
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wOutstandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -1334,7 +1394,7 @@
                     </StackPanel>
                 </AdornerDecorator>
 
-                <AdornerDecorator>
+                <!--<AdornerDecorator>
                     <StackPanel Margin="0,0,0,10">
                         <Border Style="{StaticResource BorderStyle_Header}">
                             <StackPanel Orientation="Horizontal">
@@ -1380,7 +1440,9 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <!--<TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailValue}" TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True"  Height="100" VerticalScrollBarVisibility="Visible"/>-->
+                -->
+                <!--<TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wDetailValue}" TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True"  Height="100" VerticalScrollBarVisibility="Visible"/>-->
+                <!--
                                     <TextBox
                                         Height="100"
                                         MinWidth="500"
@@ -1396,8 +1458,8 @@
                             </Border>
                         </Grid>
                     </StackPanel>
-                </AdornerDecorator>
-                
+                </AdornerDecorator>-->
+
                 <AdornerDecorator>
                     <StackPanel Margin="0,0,0,10">
                         <Border Style="{StaticResource BorderStyle_Header}">
@@ -1405,7 +1467,7 @@
                                 <TextBlock
                                     Margin="10,0,0,0"
                                     Style="{StaticResource TextStyle_Header}"
-                                    Text="{x:Static lang:Lang.txtPart6_Doc}" />
+                                    Text="{x:Static lang:Lang.txtPart5_Doc}" />
 
                             </StackPanel>
                         </Border>
@@ -1443,7 +1505,7 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Button
-                                                                Command="{Binding DataContext.DelDocCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                Command="{Binding DataContext.DeleteAgentDocCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                                 CommandParameter="{Binding}"
                                                                 Style="{StaticResource ButtonStyle_ListView_Del}" />
 
@@ -1464,15 +1526,15 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Button
-                                                        MinWidth="30"
-                                                        Margin="2,0,3,0"
-                                                        HorizontalAlignment="Center"
-                                                        VerticalAlignment="Center"
-                                                        BorderThickness="0"
-                                                        Command="{Binding DataContext.DownLoadAgentDocCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                        CommandParameter="{Binding}"
-                                                        IsEnabled="{Binding IsEnabledDownLoad}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Download}" />
+                                                                MinWidth="30"
+                                                                Margin="2,0,3,0"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                BorderThickness="0"
+                                                                Command="{Binding DataContext.DownLoadAgentDocCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                                CommandParameter="{Binding}"
+                                                                IsEnabled="{Binding IsEnabledDownLoad}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Download}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
