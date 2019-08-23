@@ -2898,7 +2898,7 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wBusinessCategory = !string.IsNullOrEmpty(_data.wBusinessCategory) ? _data.wBusinessCategory : "";
                             _oldData.wDialCode = !string.IsNullOrEmpty(_data.wDialCode) ? _data.wDialCode : "";
                             _oldData.wTel = !string.IsNullOrEmpty(_data.wTel) ? _data.wTel : "";
-                            _oldData.wRemark = !string.IsNullOrEmpty(_data.wRemark) ? _data.wTel : "";
+                            _oldData.wRemark = !string.IsNullOrEmpty(_data.wRemark) ? _data.wRemark : "";
                             _oldData.wRegisteredFund = _data.wRegisteredFund;
                             //_oldData.wUpdBy = _data.wUpdBy ?? 0;
                             //_oldData.wUpdDt = _data.wUpdDt ?? DateTime.Now;
