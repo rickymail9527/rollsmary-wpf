@@ -68,12 +68,19 @@ namespace RollsMary.Others.ViewModel {
                     //        pCompIsShowComp = false
                     //    });
 
-
+            
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusOptLst.Options, pUcList_ItemListName = Lang.txtType
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusExchangeOptLst.Options, pUcList_ItemListName = Lang.wTradingStatus });
 
-                    _spvm.UcList1VM.SelectedValue = "A";
+                    _spvm.UcList1VM.SelectedValue = "3";
+                    _spvm.UcList2VM.SelectedValue = "A";
 
 
                 }
@@ -196,7 +203,8 @@ namespace RollsMary.Others.ViewModel {
                 _rt.pCageCodeIn = LoginInfo.wCageCodeIn;
                 _rt.pFmDT = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wFmDateTime : null;
                 _rt.pToDT = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wToDateTime : null;
-                _rt.pRecStatus = (_spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? _spvm.UcList1VM.SelectedItem.Key : "A"; ;
+                _rt.pRemittanceRecStatus = (_spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? int.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0;
+                _rt.pRecStatus = (_spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.Key : "A"; 
                 _rt.pageNum = _UcPagerVM.PageNum;
                 _rt.pageSize = _UcPagerVM.PageSize;
 
