@@ -699,14 +699,16 @@ namespace RollsMary.TeleBet.ViewModel {
                         });
 
                         ////check is OTI line and refresh ratio option
-                        TelebetWalletTranByRowID.SetOrgValue_ForAgentAC(__ucAgentCdVM.AgentData.wLineGrp, __ucAgentCdVM.AgentData.wShareGrp);
+                        if (__ucAgentCdVM.AgentData != null) {
+                            TelebetWalletTranByRowID.SetOrgValue_ForAgentAC(__ucAgentCdVM.AgentData.wLineGrp, __ucAgentCdVM.AgentData.wShareGrp);
 
-                        TelebetWalletTranByRowID.Ratio = -1;
-                        TelebetWalletTranByRowID.RaiseRatioLstChanged();
-                        if (__ucAgentCdVM.AgentData.wLineGrp == "O" && __ucAgentCdVM.AgentData.wShareGrp == "OIT") {
-                            isOITLineRatio = true;
-                        } else {
-                            isOITLineRatio = false;
+                            TelebetWalletTranByRowID.Ratio = -1;
+                            TelebetWalletTranByRowID.RaiseRatioLstChanged();
+                            if (__ucAgentCdVM.AgentData.wLineGrp == "O" && __ucAgentCdVM.AgentData.wShareGrp == "OIT") {
+                                isOITLineRatio = true;
+                            } else {
+                                isOITLineRatio = false;
+                            }
                         }
                     }
                     break;
