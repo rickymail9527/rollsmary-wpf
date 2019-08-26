@@ -2536,5 +2536,18 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetLookUpByTypeByActiveResult> GetLookUpByTypeByActive(string pType, string pCode) {
+            try {
+                List<GetLookUpByTypeByActiveResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetLookUpByTypeByActive(pType, pCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetLookUpByTypeByActive", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

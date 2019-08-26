@@ -21,7 +21,6 @@ using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 
@@ -1095,6 +1094,7 @@ namespace RollsMary.Report.ViewModel {
                         if (_rp.mLst != null && _rp.mLst.Any()) {
                             __paramList = _rp.mLst.ToList();
                             SetDICJ(pFunctionCd, __paramList);
+                            SetTelB(pFunctionCd, __paramList);
                             IsSelected = true;
                             foreach (var _item in __paramList) {
                                 ParamType _tmpType = Utils.ParseEnum<ParamType>(_item.wParamType);
@@ -2109,6 +2109,24 @@ namespace RollsMary.Report.ViewModel {
                     case "ROLLING2RPT":
                         if (pLst != null) {
                             pLst.RemoveAll(q => q.wParamName == "pShowTour={0}");
+                        }
+                        break;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 處理UE時不顯示某些條件
+        /// </summary>
+        /// <param name="pFunctionCd"></param>
+        /// <param name="pLst"></param>
+        private void SetTelB(string pFunctionCd, List<GetParamListResult> pLst) {
+            if (SysInfo.IsTelB) {
+                switch (pFunctionCd) {
+                    case "ROLLING1RPT":
+                    case "ROLLING2RPT":
+                        if (pLst != null) {
+                            pLst.RemoveAll(q => q.wLabelName == "txtShowInterCompanyInfo");
                         }
                         break;
                 }
