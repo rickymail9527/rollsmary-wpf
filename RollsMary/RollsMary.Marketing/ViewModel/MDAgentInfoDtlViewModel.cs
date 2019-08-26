@@ -2132,7 +2132,8 @@ namespace RollsMary.Marketing.ViewModel {
                         wFollowBy = 0,
                         wOutstandingAmt = 0,
                         RowID = 0,
-                        wCategory = pCategory
+                        wCategory = pCategory,
+                        wUpdDt = DateTime.UtcNow.AddHours(8)
                     };
 
                     GetEAgentMDOtherInfoLst_Operate.Add(SelectedOperateRst);
@@ -2173,6 +2174,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wRefRID = 0,
                         wCategory = pCategory,
                         wUpdDt = DateTime.UtcNow.AddHours(8)
+
                     };
 
 
@@ -2901,7 +2903,7 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wRemark = !string.IsNullOrEmpty(_data.wRemark) ? _data.wRemark : "";
                             _oldData.wRegisteredFund = _data.wRegisteredFund;
                             //_oldData.wUpdBy = _data.wUpdBy ?? 0;
-                            //_oldData.wUpdDt = _data.wUpdDt ?? DateTime.Now;
+                            _oldData.wUpdDt = _data.wUpdDt;
                             _oldData.wCountryCode = !string.IsNullOrEmpty(_data.wCountryCode) ? _data.wCountryCode : "";
                         }
                         RaisePropertyChanged("GetEAgentMDCompInfoRst");

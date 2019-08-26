@@ -765,12 +765,10 @@
                         Style="{StaticResource BorderStyle_Left}">
                         <Border Style="{StaticResource BorderStyle_RightBottom}">
 
-                            <TextBox IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
-
-                                <TextBox.Text>
-                                    <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wUpdDt" />
-                                </TextBox.Text>
-                            </TextBox>
+                            <TextBox
+                                IsReadOnly="True"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding UpdDt, Mode=TwoWay}" />
                         </Border>
                     </Border>
                     <!--  行業分類  -->

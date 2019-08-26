@@ -606,7 +606,7 @@
                         Style="{StaticResource BorderStyle_Left}">
                         <Border Style="{StaticResource BorderStyle_RightBottom}">
 
-                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDOtherInfoRst.wUpdDt, Mode=TwoWay}" />
+                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding UpdDt, Mode=TwoWay}" />
                         </Border>
                     </Border>
                     <!--  行業分類  -->

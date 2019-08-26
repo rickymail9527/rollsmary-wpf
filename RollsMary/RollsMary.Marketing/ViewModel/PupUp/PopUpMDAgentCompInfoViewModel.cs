@@ -192,6 +192,15 @@ namespace RollsMary.Marketing.ViewModel.Popup {
             set { Set(() => CompDialCode, ref _CompDialCode, value); }
         }
 
+        private string _UpdDt;
+        public string UpdDt {
+            get {
+
+                return _UpdDt;
+            }
+            set { Set(() => UpdDt, ref _UpdDt, value); }
+        }
+
 
         #endregion
 
@@ -317,6 +326,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         GetEAgentMDCompInfoRst.wRegisteredFund = _model.wRegisteredFund;
                         GetEAgentMDCompInfoRst.UpdCName = _model.UpdCName;
                         GetEAgentMDCompInfoRst.wUpdDt = _model.wUpdDt;
+                        UpdDt = _model.wUpdDt.ToString("yyyy-MM-dd hh:mm:ss");
 
                         this.CompDialCode = GetEAgentMDCompInfoRst.wCountryCode + "," + GetEAgentMDCompInfoRst.wDialCode;
 
@@ -361,6 +371,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                             wStatus = 'A',
                             wUpdDt = DateTime.UtcNow.AddHours(8)
                         };
+                        UpdDt = "";
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError);
@@ -441,7 +452,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         wRemark = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wRemark) ? GetEAgentMDCompInfoRst.wRemark : "",
                         wRegisteredFund = GetEAgentMDCompInfoRst.wRegisteredFund,
                         //wUpdBy = ParamIn.bUpdBy,
-                        //wUpdDt = DateTime.Now,
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
                         wCountryCode = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCountryCode) ? GetEAgentMDCompInfoRst.wCountryCode : "",
                         wStatus = 'A'
                     };

@@ -5723,6 +5723,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     currentRowHeight += _ws.Cells["A" + (CurrRow + 1)].Row.Height;
                     _ws.Cells["A" + (CurrRow + 1)].Row.Height = _Item_RowHeight;
 
+
                     _printGapLine(_ws, CurrRow - 4, CurrRow - 4, 0, 51, Color.SkyBlue);
                     _printGapLine(_ws, CurrRow - 2, CurrRow - 2, 0, 32, Color.SkyBlue);
 
@@ -5734,12 +5735,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                    FormatFreeStyle(_ws, "J", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 9, 51, pWrapTextheight: 10);
+                    FormatFreeStyle(_ws, "I", CurrRow, _ColumnColor, _ColumnColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 8, 51, pWrapTextheight: 10);
                     _ws.Rows[CurrRow].Style.WrapText = true;
                     _ws.Rows[CurrRow].AutoFit();
                     currentRowHeight += _ws.Cells["A" + (CurrRow + 1)].Row.Height;
                     _ws.Cells["A" + (CurrRow + 1)].Row.Height = _Item_RowHeightV2;
 
+                    _printGapLine(_ws, CurrRow - 1, CurrRow - 1, 0, 51, Color.SkyBlue);
 
                     CurrRow++;
 

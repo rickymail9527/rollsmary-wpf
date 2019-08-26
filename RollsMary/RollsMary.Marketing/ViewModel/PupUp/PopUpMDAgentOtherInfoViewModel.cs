@@ -101,6 +101,20 @@ namespace RollsMary.Marketing.ViewModel.Popup {
             }
         }
 
+        private string _UpdDt;
+        public string UpdDt {
+            get {
+
+                return _UpdDt;
+            }
+            set {
+                Set(() => UpdDt, ref _UpdDt, value);
+
+            }
+        }
+
+
+
 
 
 
@@ -216,7 +230,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         GetEAgentMDOtherInfoRst.wRemark = _model.wRemark;
                         GetEAgentMDOtherInfoRst.wUpdDt = _model.wUpdDt;
                         GetEAgentMDOtherInfoRst.wUpdCName = _model.wUpdCName;
-
+                        UpdDt = ParamIn.bActionType == ActionType.INSERT ? "" : _model.wUpdDt.ToString("yyyy-MM-dd hh:mm:ss");
 
 
                     }
@@ -245,20 +259,17 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                     //  List<GetEAgentMDCompInfoResult> _CompLst = new List<GetEAgentMDCompInfoResult>();
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         GetEAgentMDOtherInfoRst.wRefRID = ParamIn.bRowID;
-                        GetEAgentMDOtherInfoRst.wOtherComp = OtherComp;
-                        GetEAgentMDOtherInfoRst.wOtherCasino = OtherCasino;
                         GetEAgentMDOtherInfoRst.RecordState = "I";
                     } else if (ParamIn.bActionType == ActionType.UPDATE) {
                         GetEAgentMDOtherInfoResult _model = (GetEAgentMDOtherInfoResult)ParamIn.bData;
                         if (_model.RecordState == "N") {
                             GetEAgentMDOtherInfoRst.RowID = _model.RowID;
                             GetEAgentMDOtherInfoRst.wRefRID = _model.wRefRID;
-                            GetEAgentMDOtherInfoRst.wOtherComp = OtherComp;
-                            GetEAgentMDOtherInfoRst.wOtherCasino = OtherCasino;
                             GetEAgentMDOtherInfoRst.RecordState = "U";
                         }
                     }
-
+                    GetEAgentMDOtherInfoRst.wOtherComp = OtherComp;
+                    GetEAgentMDOtherInfoRst.wOtherCasino = OtherCasino;
                     if (GetEAgentMDOtherInfoRst != null && ParamIn.bActionType == ActionType.INSERT) {
                         ParamOut = new ModelBase() { bData = GetEAgentMDOtherInfoRst, bActionType = ActionType.INSERT };
                         Run_CloseCommand(PopupResultType.Success);
