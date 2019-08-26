@@ -20360,7 +20360,7 @@
     <value>電話</value>
   </data>
   <data name="wTelExt_In" xml:space="preserve">
-    <value>來電內線</value>
+    <value>內線</value>
   </data>
   <data name="wTelHome" xml:space="preserve">
     <value>電話(家)</value>
@@ -32390,5 +32390,8 @@
   </data>
   <data name="msgConfirmCancel" xml:space="preserve">
     <value>確認取消?</value>
+  </data>
+  <data name="wTelExt_Incoming" xml:space="preserve">
+    <value>來電內線</value>
   </data>
 </root>
