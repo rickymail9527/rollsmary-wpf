@@ -2650,18 +2650,18 @@
                                         MinWidth="100"
                                         VerticalAlignment="Center"
                                         Style="{StaticResource LabelStyle}"
-                                        Visibility="{Binding Path=AgentDtlResult.wIsEnabled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}"
                                         Text="{x:Static lang:Lang.wSunAppTransferLimit}" />
                                     <TextBox
                                         Margin="10,0,0,0"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Visibility="{Binding Path=AgentDtlResult.wIsEnabled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}"
                                         Text="{Binding Path=AgentExtResult.wSunAppTransferLimit, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     <TextBlock
                                         Margin="3,0,0,0"
                                         VerticalAlignment="Center"
-                                        Visibility="{Binding Path=AgentDtlResult.wIsEnabled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}"
                                         Text="{x:Static lang:Lang.global_txtTenk}" />
                                 </StackPanel>
                             </StackPanel>
