@@ -20,6 +20,44 @@ namespace RollsMary.Data.Infos.Rolling {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        
+        public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
+            int _rtn;
+
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.SetRollingCentreSourceStatus(pRt.jsonString);
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreSourceStatus", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn == 0 ? "OK" : "Error";
+        }
+        public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg)
+        {
+            List<GetRollingCenterPitLstResult> _rtnList = new List<GetRollingCenterPitLstResult>();
+
+            try
+            {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString))
+                {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCenterPitLst(pRt.pJson).ToList();
+
+                    pMsg = "OK";
+                }
+            }
+            catch (Exception _ex)
+            {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPitTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
         public List<GetRollTranForUpdateByCageResult> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt, ref string pMsg) {
             List<GetRollTranForUpdateByCageResult> _rtnList = new List<GetRollTranForUpdateByCageResult>();

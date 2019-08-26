@@ -1849,9 +1849,6 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
     <Fakes Include="Fakes\RollsMary.SMS.fakes" />
   </ItemGroup>
   <ItemGroup>
@@ -2502,6 +2499,9 @@
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\BaseService\" />

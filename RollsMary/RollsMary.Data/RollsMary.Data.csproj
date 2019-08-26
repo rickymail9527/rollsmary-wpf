@@ -830,6 +830,7 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptRemittanceTranListReport.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReport.cs" />
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
@@ -918,7 +919,7 @@
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptInterestRate.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptMthInterest.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptOperateExternal.cs" />
-    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReport.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRove.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRoveTran.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptSettleTranInstantLst.cs" />
@@ -1992,6 +1993,7 @@
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
     <Compile Include="RequestModels\Master\SetUsrSMSTel1Rt.cs" />
+    <Compile Include="RequestModels\Others\GetRptRemittanceTranRt.cs" />
     <Compile Include="RequestModels\Others\GetRemittanceTranExchangeRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />
@@ -2118,6 +2120,7 @@
     <Compile Include="RequestModels\Poker\SetProcessPokerTranRt.cs" />
     <Compile Include="RequestModels\Rolling\FundInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetRollingCenterPitLstRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentProfileConditionSetByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingSummaryByTranNoRt.cs" />
@@ -2126,6 +2129,7 @@
     <Compile Include="RequestModels\Rolling\GetPitRequestListRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentrePreCheckOutRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentreSourceStatusRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentrePokerRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreInOutRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentreInOutRt.cs" />

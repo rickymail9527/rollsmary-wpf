@@ -367,7 +367,7 @@
     <None Include="Service References\CoreService\CoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\CoreService\CoreService121.xsd">
+    <None Include="Service References\CoreService\CoreService123.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
@@ -599,9 +599,6 @@
     <Folder Include="Scripts\" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
       <Visible>False</Visible>
       <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
@@ -662,6 +659,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\icoLogo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\CoreService\" />

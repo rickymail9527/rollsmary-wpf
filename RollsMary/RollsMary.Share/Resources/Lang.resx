@@ -15178,6 +15178,9 @@
   <data name="typeRREMITTANCERPT_Report" xml:space="preserve">
     <value>匯款報表</value>
   </data>
+  <data name="typeRREMITTANCERPTV2_Report" xml:space="preserve">
+    <value>匯款報表V2</value>
+  </data>
   <data name="typeRREMOTEOPERATIONRPT_Report" xml:space="preserve">
     <value>遙距指令報表</value>
   </data>
@@ -20357,7 +20360,7 @@
     <value>電話</value>
   </data>
   <data name="wTelExt_In" xml:space="preserve">
-    <value>內線</value>
+    <value>來電內線</value>
   </data>
   <data name="wTelHome" xml:space="preserve">
     <value>電話(家)</value>
@@ -32034,9 +32037,6 @@
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
   </data>
-  <data name="typeROOMALLOTMENTDAILYRECORDLST_Core" xml:space="preserve">
-    <value>每日房間配置</value>
-  </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
     <value>POKER玩家出碼及上下數報表</value>
   </data>
@@ -32132,6 +32132,9 @@
   </data>
   <data name="typeADVICEFOLLOWDTL_Core" xml:space="preserve">
     <value>意見需求跟進</value>
+  </data>
+  <data name="PitDate" xml:space="preserve">
+    <value>入場日期</value>
   </data>
   <data name="txtRollingCallRtnSMS" xml:space="preserve">
     <value>現金退碼</value>
@@ -32375,5 +32378,14 @@
   </data>
   <data name="action_UPDATE_CI_COMM_Core" xml:space="preserve">
     <value>更新公司IOU額外權限</value>
+  </data>
+  <data name="txtUse" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="msgAskConfirmUseSource" xml:space="preserve">
+    <value>確定使用資金來源?</value>
+  </data>
+  <data name="wTelExt_Out" xml:space="preserve">
+    <value>撥號內線</value>
   </data>
 </root>

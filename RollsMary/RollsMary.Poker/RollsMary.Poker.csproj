@@ -323,9 +323,6 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GenPokerCommRateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GenPokerInsuranceRatioLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetAgentByCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -359,19 +356,7 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerCompanyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceRatioRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTranRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerLevelRp.datasource">
@@ -443,13 +428,7 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceRatioRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceTranDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerReserveRp.datasource">

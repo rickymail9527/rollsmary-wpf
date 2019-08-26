@@ -997,7 +997,6 @@ namespace RollsMary.Core.ViewModel {
             GetLookUpRp _u = __repository.GetLookUp();
 
             List<Share.Models.mLookupModel> _convertList = new List<Share.Models.mLookupModel>();
-
             if (_u.msg == "OK") {
                 if (_u.mLst != null)
                     _u.mLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<Share.Models.mLookupModel>()));

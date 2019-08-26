@@ -18724,6 +18724,9 @@ namespace RollsMary.Others.OthersService {
         private string pRecStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pRemittanceRecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pToDTField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18777,6 +18780,19 @@ namespace RollsMary.Others.OthersService {
                 if ((object.ReferenceEquals(this.pRecStatusField, value) != true)) {
                     this.pRecStatusField = value;
                     this.RaisePropertyChanged("pRecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pRemittanceRecStatus {
+            get {
+                return this.pRemittanceRecStatusField;
+            }
+            set {
+                if ((this.pRemittanceRecStatusField.Equals(value) != true)) {
+                    this.pRemittanceRecStatusField = value;
+                    this.RaisePropertyChanged("pRemittanceRecStatus");
                 }
             }
         }

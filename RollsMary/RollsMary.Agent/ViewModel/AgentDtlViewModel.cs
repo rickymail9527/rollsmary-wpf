@@ -199,7 +199,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
         public override bool Before_SaveCommand() {
-
+            
             if (AgentDtlResult == null || OverseasAreaList == null) {
                 return false;
             }
@@ -1071,6 +1071,7 @@ namespace RollsMary.Agent.ViewModel {
                     __UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
                 }
                 return __UcNationVM;
+                
             }
         }
         private UcTelInputViewModel __UcTelInputVM;

@@ -915,6 +915,7 @@
     <Compile Include="ResponseModels\Rolling\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetAgentProfileConditionSetByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestDtlRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollingCenterPitLstRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentrePreCheckOutRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingSummaryByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_PrintRp.cs" />

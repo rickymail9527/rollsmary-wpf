@@ -74,6 +74,8 @@
                                                     Header="{x:Static lang:Lang.txtStatus}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wTelExt_In}" 
                                                     Header="{x:Static lang:Lang.wTelExt_In}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wTelExt_Out}" 
+                                                    Header="{x:Static lang:Lang.wTelExt_Out}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wAction_Name}" 
                                                     Header=""/>
                         <GridViewColumn DisplayMemberBinding="{Binding wDurationStr}" 

@@ -19,6 +19,41 @@ namespace RollsMary.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class RollingService : IRollingService {
 
+        public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt) {
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _msg = _info.SetRollingCentreSourceStatus(pRt, ref _msg);
+                
+            } catch (Exception _ex) {
+                _msg = (_ex.Message ?? "") + (_msg ?? "");
+               
+            }
+
+            return _msg;
+        }
+        public GetRollingCenterPitLstRp GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt)
+        {
+            GetRollingCenterPitLstRp _rp = new GetRollingCenterPitLstRp();
+
+            string _msg = String.Empty;
+
+            try
+            {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetRollingCenterPitLst(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            }
+            catch (Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         public GetRollTranForUpdateByCageRp GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt) {
             GetRollTranForUpdateByCageRp _rp = new GetRollTranForUpdateByCageRp();
 

@@ -356,6 +356,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        
+        
+        public async Task<string> SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt) {
+            string _rtn = String.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetRollingCentreSourceStatusAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public async Task<GetCounterBalDetailsRp> GetCounterBalDetails(GetCounterBalDetailsRt pRt) {
             GetCounterBalDetailsRp _rtn = new GetCounterBalDetailsRp();
             using (var _client = CreateClient()) {
@@ -988,6 +1001,22 @@ namespace RollsMary.Rolling.Service {
                 try {
                     _rtn = await _client.GetRollingCenterLstAsync(pRt);
                 } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt)
+        {
+            GetRollingCenterPitLstRp _rtn = new GetRollingCenterPitLstRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = await _client.GetRollingCenterPitLstAsync(pRt);
+                }
+                catch (Exception ex)
+                {
                     throw ex;
                 }
             }
