@@ -2126,7 +2126,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         #region Command Method
         private void AddPerson() {
             var _param = new ModelBase() {
-                bAgentCodeIn = PassengerInfo.ReqAgentCodeIn.ToString(),
+                bAgentCodeIn = UCAgentVM.AgentData?.wAgentCodeIn,// PassengerInfo.ReqAgentCodeIn.ToString(),
                 bPageActionType = "UcPassengerInfoView",
                 bActionType = ActionType.INSERT,
                 bFunctionCd = ViewModelCode.PERSONDTL

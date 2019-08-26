@@ -92,7 +92,7 @@ namespace RollsMary.WebAPI.SUN.IMService {
             __xmppClient.ConnectServer = jid.Server;
             __xmppClient.AutoResolveConnectServer = false;//true 有overflow error
             __xmppClient.Port = XMPPHelper.Port;
-            
+            __xmppClient.Resource = "sun";//为了区别resouce name，不踢mary的同一账号下线
             __userid = name;
             __xmppClient.Open();
             return loginResult.Task;
@@ -331,7 +331,7 @@ namespace RollsMary.WebAPI.SUN.IMService {
             if (array.Length == 2) {
                 userid = array[0];
                 name = array[1];
-            } else if (array.Length == 3) {
+            } else if (array.Length >= 3) {
                 dept = array[0];
                 userid = array[1];
                 name = array[2];

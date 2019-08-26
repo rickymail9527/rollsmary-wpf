@@ -806,8 +806,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void EditRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             if (roomRequest?.IsEditabled == true) {
-                roomRequest.IsEdit = true;
-
                 var copyRoomRequest = new RoomRequestModel<RoomResponseViewModel>(roomRequest.ApplyDeptCd, roomRequest.RequestDeptCd, roomRequest.FollowedDeptCd, roomRequest.EventRid, this.__eventLst);
 
                 // Copy不Load戶口轉碼
@@ -822,6 +820,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                 // 備份到歷史記錄，方便取消時restore
                 this.__editRoomRequestHistory.Add(copyRoomRequest);
+
+                roomRequest.IsEdit = true;
             }
         }
 
