@@ -9,6 +9,7 @@ using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
 using RollsMary.WebAPI.SUN.Models;
+using RollsMary.WebAPI.SUN.Models.ApiSUN;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,7 @@ using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
+using GetAgentByCodeInResult = RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetAgentByCodeInResult;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNController : ApiController {
@@ -5375,7 +5377,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion
-
         #region ActionVerify
         public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
             ActionVerifyRtn _rtn = new ActionVerifyRtn();
