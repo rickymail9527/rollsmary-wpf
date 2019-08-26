@@ -34,7 +34,6 @@
 
         <Button x:Key="ManualProcessingButton"
                 Command="{Binding SourceProcessCommand}"
-                CommandParameter="{Binding PendingProcessingLst, Mode=OneWay}"
                 Content="{x:Static lang:Lang.txtUse}"
                 Visibility="{Binding EnableManualProcessing, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
         
