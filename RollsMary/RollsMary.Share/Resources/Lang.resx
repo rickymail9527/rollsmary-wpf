@@ -32388,4 +32388,7 @@
   <data name="wTelExt_Out" xml:space="preserve">
     <value>撥號內線</value>
   </data>
+  <data name="msgConfirmCancel" xml:space="preserve">
+    <value>確認取消?</value>
+  </data>
 </root>

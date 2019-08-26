@@ -222,7 +222,7 @@ namespace RollsMary.Data.Infos.Others {
                     string _pXMLStr = Transform.ToXML<Share.Models.SUNERP_EX.GetRemittanceTranExchangeModel>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
 
-                    _resultList = _dc.SetRemittanceExchange(pRt.bMainCompNo, pRt.pCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bCageCodeIn, pXML, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, ref pErrCode, ref pMsg).ToList();
+                    _resultList = _dc.SetRemittanceExchange(pRt.bMainCompNo, pRt.pCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bCageCodeIn, pXML, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, pRt.pIsCancel, ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

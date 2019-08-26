@@ -133,6 +133,16 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+        private RelayCommand<object> __CancelCommand;
+        public RelayCommand<object> CancelCommand {
+            get {
+                if (__CancelCommand == null) {
+                    __CancelCommand = new RelayCommand<object>((param) => OnCancel(param));
+                }
+                return __CancelCommand;
+            }
+        }
+
         private ICommand _PopDetail;
 
         public ICommand PopDetail {
@@ -179,6 +189,30 @@ namespace RollsMary.Others.ViewModel {
                 case "UPDATE":
                     ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
                     CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, false);
+                    break;
+                case "DELETE":
+                    ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
+
+                    SetRemittanceExchangeRp _u = _repository.SetRemittanceExchange(
+                    new SetRemittanceExchangeRt() {
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        pCompNo = LoginInfo.wCompNo,
+                        bCageCodeIn = LoginInfo.wCageCodeIn,
+                        bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
+                        bMainCounter = LoginInfo.wCounterMain,
+                        pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)pParam).bData).SubList.ToArray(),
+                        pUpdBy = UpdateUserRid ?? 0,
+                        pAuthBy = UpdateAuthRid ?? 0,
+                        pTryRun = 'N',
+                        pIsCancel = 'Y'
+                    });
+
+                    if (_u.ErrCode == 0) {
+                        LoadData();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
+                    }
+
                     break;
             }
         }
@@ -267,6 +301,13 @@ namespace RollsMary.Others.ViewModel {
             Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
 
         }
+        private void OnCancel(object pData) {
+            var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
+            if (ShowDialogMessage(Lang.msgConfirmCancel, DialogType.WarningConfirm)) {
+                Check_ActionCodeProcess("DELETE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.DELETE });
+            }
+        }
+
 
         private void OnPopDetail(object pRecord) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pRecord);
