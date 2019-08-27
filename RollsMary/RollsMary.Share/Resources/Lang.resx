@@ -27977,7 +27977,7 @@
     <value>更改日期/時間</value>
   </data>
   <data name="typeAGENT_FOLLOWHISTORY_Core" xml:space="preserve">
-    <value>歷史跟進人</value>
+    <value>(歷史跟進人)</value>
   </data>
   <data name="typeRAGENTFOLLOWHISTORYRPT_REPORT" xml:space="preserve">
     <value>MD戶口歷史跟進人</value>
@@ -31601,6 +31601,9 @@
   <data name="txtChangeDeptStatus" xml:space="preserve">
     <value>確定將部門狀態修改為：{0}?/r/n(注意：請確保要求人填寫正確并保存!)</value>
   </data>
+  <data name="txtCreditFollow" xml:space="preserve">
+    <value>信貸跟進人</value>
+  </data>
   <data name="txtAgentAccTypeN" xml:space="preserve">
     <value>月結按尊華會卡</value>
   </data>
@@ -31973,7 +31976,6 @@
   <data name="txtApproveData_TelebetPropsChip" xml:space="preserve">
     <value>批准資料(道具碼)</value>
   </data>
-  
   <data name="typeStatusRequest_NotProcess" xml:space="preserve">
     <value>待處理</value>
   </data>
