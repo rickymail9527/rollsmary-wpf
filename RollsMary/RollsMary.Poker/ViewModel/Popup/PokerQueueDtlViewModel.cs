@@ -88,9 +88,24 @@ namespace RollsMary.Poker.ViewModel {
                     _UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
                     _UcAgentCodeVM.VisAgentCodeText = Visibility.Collapsed;
                     _UcAgentCodeVM.IsShowAgentRemark = false;
+                    _UcAgentCodeVM.PropertyChanged += _UcAgentCodeVM_PropertyChanged;
 
                 }
                 return _UcAgentCodeVM;
+            }
+        }
+
+
+        private void _UcAgentCodeVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
+            if (e.PropertyName == "wAgentCodeIn" && ParamIn.bActionType == ActionType.INSERT) {
+                UcAgentViewModel avm = sender as UcAgentViewModel;
+                if (!string.IsNullOrEmpty(avm.wAgentCodeIn) && PokerReserveDataLst.Where(q => q.AgentCodeIn == avm.wAgentCodeIn).FirstOrDefault() != null) {
+                    PokerReserveData.PokerNickName = PokerReserveDataLst.Where(q => q.AgentCodeIn == avm.wAgentCodeIn).FirstOrDefault().PokerNickName;
+
+                } else {
+                    PokerReserveData.PokerNickName = "";
+                }
             }
         }
 
@@ -101,6 +116,62 @@ namespace RollsMary.Poker.ViewModel {
             get { return _pPokerReserveRid; }
             set {
                 Set(() => pPokerReserveRid, ref _pPokerReserveRid, value);
+            }
+        }
+
+        private string _PokerDate;
+        public string PokerDate {
+
+
+            get { return _PokerDate; }
+            set {
+                Set(() => PokerDate, ref _PokerDate, value);
+                if (wPokerGameType == "public") {
+                    DataList<Option> tmpPokerRefNoLst = new DataList<Option>();
+                    tmpPokerRefNoLst.Add(new Option { KeyID = 0, Title = "" });
+                    if (!string.IsNullOrEmpty(PokerDate)) {
+                        foreach (GetPokerTranLstResult item in PokerTranLst.Where(x => ((x.CageCodeIn == CageCodeIn)) && x.GameType == wPokerGameType && x.PokerDate == DateTime.Parse(PokerDate)).ToList()) {
+                            tmpPokerRefNoLst.Add(new Option {
+                                KeyID = item.PokerTranRID, Title = item.RefNo
+                            });
+                        }
+                        PokerRefNoLst.Clear();
+                        PokerRefNoLst = tmpPokerRefNoLst;
+                    }
+                }
+            }
+        }
+
+        private string _PokerRefNo;
+        public string PokerRefNo {
+
+
+            get { return _PokerRefNo; }
+            set {
+                Set(() => PokerRefNo, ref _PokerRefNo, value);
+            }
+        }
+
+        private string _CageCodeIn;
+        public string CageCodeIn {
+
+
+            get { return _CageCodeIn; }
+            set {
+                Set(() => CageCodeIn, ref _CageCodeIn, value);
+
+
+                DataList<Option> tmpPokerDateLst = new DataList<Option>();
+                tmpPokerDateLst.Add(new Option { Key = "", Title = "" });
+                foreach (GetPokerTranLstResult item in PokerTranLst.Where(x => ((x.CageCodeIn == CageCodeIn)) && x.GameType == wPokerGameType).ToList()) {
+                    tmpPokerDateLst.Add(new Option {
+                        Key = item.PokerDate.ToShortDateString(), Title = item.PokerDate.ToShortDateString()
+                    });
+                }
+                PokerDateLst.Clear();
+                PokerDateLst = new DataList<Option>(tmpPokerDateLst.Distinct());
+
+
             }
         }
 
@@ -128,6 +199,15 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private DataList<GetPokerTranLstResult> __PokerTranLst = new DataList<GetPokerTranLstResult>();
+        public DataList<GetPokerTranLstResult> PokerTranLst {
+            get { return __PokerTranLst; }
+            set {
+                Set(() => PokerTranLst, ref __PokerTranLst, value);
+
+            }
+        }
+
         private bool _IsEditMode;
         public bool IsEditMode {
 
@@ -143,7 +223,34 @@ namespace RollsMary.Poker.ViewModel {
             get {
                 return __GameLst;
             }
-            set { Set(() => GameLst, ref __GameLst, value); }
+            set {
+                Set(() => GameLst, ref __GameLst, value);
+                DataList<Option> tmpPokerDateLst = new DataList<Option>();
+                tmpPokerDateLst.Add(new Option { Key = "", Title = "" });
+                foreach (GetPokerTranLstResult item in PokerTranLst.Where(x => ((x.CageCodeIn == PokerReserveData.CageCodeIn)) && x.GameType == PokerReserveData.GameType).ToList()) {
+                    tmpPokerDateLst.Add(new Option {
+                        Key = item.PokerDate.ToShortDateString(), Title = item.PokerDate.ToShortDateString()
+                    });
+                }
+                PokerDateLst.Clear();
+                PokerDateLst = new DataList<Option>(tmpPokerDateLst.Distinct());
+            }
+        }
+
+        private DataList<Option> __PokerDateLst = new DataList<Option>();
+        public DataList<Option> PokerDateLst {
+            get {
+                return __PokerDateLst;
+            }
+            set { Set(() => PokerDateLst, ref __PokerDateLst, value); }
+        }
+
+        private DataList<Option> __PokerRefNoLst = new DataList<Option>();
+        public DataList<Option> PokerRefNoLst {
+            get {
+                return __PokerRefNoLst;
+            }
+            set { Set(() => PokerRefNoLst, ref __PokerRefNoLst, value); }
         }
 
         private string __wPokerGameType;
@@ -154,13 +261,20 @@ namespace RollsMary.Poker.ViewModel {
             }
             set {
                 Set(() => wPokerGameType, ref __wPokerGameType, value);
+
                 if (wPokerGameType == "open_area") {
                     LoadPokerTranLst("open_area");
+                    VisPublic = Visibility.Collapsed;
                 } else {
                     LoadPokerTranLst("public");
+                    VisPublic = Visibility.Visible;
                 }
-                RaisePropertyChanged("IsSetToActive");
-                RaisePropertyChanged("PokerTranRID");
+                if (ParamIn.bActionType == ActionType.INSERT) {
+                    PokerDate = "";
+                    PokerTranRID = 0;
+                }
+
+
             }
         }
 
@@ -181,6 +295,16 @@ namespace RollsMary.Poker.ViewModel {
             }
             set {
                 Set(() => IsSetToActive, ref __IsSetToActive, value);
+            }
+        }
+
+        private Visibility _VisPublic;
+        public Visibility VisPublic {
+
+
+            get { return _VisPublic; }
+            set {
+                Set(() => VisPublic, ref _VisPublic, value);
             }
         }
 
@@ -214,6 +338,11 @@ namespace RollsMary.Poker.ViewModel {
 
 
         public override bool Before_SaveCommand() {
+
+            if (wPokerGameType == "open_area") {
+                PokerTranRID = PokerTranLst.Where(q => q.CageCodeIn == CageCodeIn && q.PokerDate == DateTime.Parse(PokerDate) && q.GameType == "open_area").FirstOrDefault().PokerTranRID;
+            }
+
             if (string.IsNullOrEmpty(UcAgentCodeVM.wAgentCodeIn) || string.IsNullOrEmpty(PokerReserveData.RecStage) || string.IsNullOrEmpty(wPokerGameType)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
@@ -228,10 +357,29 @@ namespace RollsMary.Poker.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
                 return false;
             }
-            if (PokerTranRID == 0) {
-                ShowMessage(DialogType.Caution, Lang.txtPokerTranRefNoCanNotBeNull);
+
+            if (wPokerGameType == null) {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+
+            if (PokerDate == "") {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                return false;
+            }
+
+            if ((wPokerGameType == "public" && PokerRefNo == null)) {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                return false;
+            }
+
+
+
+
+            //if (PokerTranRID == 0) {
+            //    ShowMessage(DialogType.Caution, Lang.txtPokerTranRefNoCanNotBeNull);
+            //    return false;
+            //}
 
             return base.Before_SaveCommand();
         }
@@ -248,9 +396,10 @@ namespace RollsMary.Poker.ViewModel {
             try {
                 IsBusy = true;
 
-                SetPokerReserveRt pRt = new SetPokerReserveRt();
-                SetPokerReserveRp _rtn = new SetPokerReserveRp();
+                SetPokerReserveWithPokerNickNameRt pRt = new SetPokerReserveWithPokerNickNameRt();
+                SetPokerReserveWithPokerNickNameRp _rtn = new SetPokerReserveWithPokerNickNameRp();
                 List<PokerReserveItem> Item = new List<PokerReserveItem>();
+
 
                 Item.Add(new PokerReserveItem {
                     PokerReserveRID = PokerReserveData.PokerReserveRID,
@@ -260,18 +409,21 @@ namespace RollsMary.Poker.ViewModel {
                     CompNo = _UcCompanyVM.wCompNo,
                     CageCodeIn = _UcCompanyVM.wCageCodeIn,
                     PokerTranRID = (long)PokerTranRID,
-                    PokerDate = UcDateVM_PokerDate.wDate,
+                    PokerDate = DateTime.Parse(PokerDate),
                     ReservedDT = UcDateVM_ReservedDT.wDateTime,
                     ReservedCount = PokerReserveData.ReservedCount,
                     RecStage = PokerReserveData.RecStage,
                     CrtTimestamp = ParamIn.bActionType == ActionType.EDIT ? PokerReserveData.CrtTimestamp : DateTime.UtcNow.AddHours(8),
                     CrtBy = ParamIn.bActionType == ActionType.EDIT ? PokerReserveData.CrtBy : base.UpdateUserRid,
                     UpdBy = base.UpdateUserRid ?? 0,
-                    RecordState = ParamIn.bActionType == ActionType.EDIT ? "U" : "I"
+                    RecordState = ParamIn.bActionType == ActionType.EDIT ? "U" : "I",
+                    IsInsertInvite = (PokerReserveData.RecStage == "INVITE" && ParamIn.bActionType == ActionType.INSERT) ? "Y" : "N"
                 });
                 pRt.pLst = Item.ToArray();
+                pRt.PokerNickName = PokerReserveData.PokerNickName;
+                pRt.PokerAgentCodeIn = UcAgentCodeVM.wAgentCodeIn;
 
-                _rtn = await _repository.SetPokerReserveAsync(pRt);
+                _rtn = await _repository.SetPokerReserveWithPokerNickNameAsync(pRt);
 
                 if (_rtn.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -323,9 +475,12 @@ namespace RollsMary.Poker.ViewModel {
 
                 if (_rtn.wRecordCount > 0) {
                     PokerReserveData = _rtn.wLst.Where(x => x.PokerReserveRID == pPokerReserveRid).ToList().FirstOrDefault();
-                    PokerTranRID = PokerReserveData.PokerTranRID;
                     wPokerGameType = PokerReserveData.GameType;
+                    CageCodeIn = PokerReserveData.CageCodeIn;
                     UcAgentCodeVM.wAgentCodeIn = PokerReserveData.AgentCodeIn;
+
+                    PokerDate = PokerReserveData.PokerDate.ToShortDateString();
+                    PokerTranRID = PokerReserveData.PokerTranRID;
                     UcDateVM_PokerDate.wDate = PokerReserveData.PokerDate;
                     UcDateVM_ReservedDT.wDate = PokerReserveData.ReservedDT;
                     UcDateVM_ReservedDT.wTime = PokerReserveData.ReservedDT;
@@ -341,7 +496,7 @@ namespace RollsMary.Poker.ViewModel {
 
         }
 
-        private async void LoadPokerTranLst(string GameType) {
+        private void LoadPokerTranLst(string GameType) {
             // List<Option> _opLst = new List<Option>();
             try {
                 GetPokerTranLstRt _rt = new GetPokerTranLstRt() {
@@ -352,16 +507,17 @@ namespace RollsMary.Poker.ViewModel {
                     pRecStage = "",
                     pTableCodeIn = ""
                 };
-                GetPokerTranLstRp _rp = await _repository.GetPokerTranLstAsync(_rt);
+                GetPokerTranLstRp _rp = _repository.GetPokerTranLst(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
+                        PokerTranLst = new DataList<GetPokerTranLstResult>(_rp.wLst.Where(x => ((x.RecStage == "OPEN" || x.RecStage == "PENDING"))));
                         DataList<Option> tmpGameLst = new DataList<Option>();
-                        tmpGameLst.Add(new Option { KeyID = 0, Title = "" });
-                        foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => ((x.RecStage == "PENDING" || x.RecStage == "OPEN") && x.CompNo == _UcCompanyVM.wCompNo) && x.GameType == GameType).ToList()) {
-                            tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = "(" + item.StartDT.ToShortDateString() + ")" + "-" + item.RefNo + "-" + item.TableCName });
+                        tmpGameLst.Add(new Option { Key = "", Title = "" });
+                        foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => ((x.RecStage == "OPEN" || x.RecStage == "PENDING") && x.CompNo == _UcCompanyVM.wCompNo) && x.GameType == GameType).ToList()) {
+                            tmpGameLst.Add(new Option { Key = item.CageCodeIn, Title = item.TableCName });
                         }
                         GameLst.Clear();
-                        GameLst = tmpGameLst;
+                        GameLst = new DataList<Option>(tmpGameLst.Distinct());
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);

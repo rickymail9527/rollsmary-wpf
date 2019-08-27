@@ -906,7 +906,7 @@
     <Compile Include="ResponseModels\Poker\GetPokerTranAgentCapitalLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetTableRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerAgentRollRp.cs" />
-    <Compile Include="ResponseModels\Poker\SetPokerReserveRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerReserveWithPokerNickNameRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerAgentRollRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerTranAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerInsuranceTranDtlRp.cs" />
