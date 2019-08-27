@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.ShareService;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -15,6 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -80,6 +82,18 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => HotelChangeCheckInLst, ref __hotelChangeCheckInLst, value); }
         }
 
+        private ObservableCollection<Option> __hotelLst;
+        public ObservableCollection<Option> HotelLst {
+            get { return __hotelLst; }
+            set { Set(() => HotelLst, ref __hotelLst, value); }
+        }
+
+        private ObservableCollection<Option> __paymentMethodLst;
+        public ObservableCollection<Option> PaymentMethodLst {
+            get { return __paymentMethodLst; }
+            set { Set(() => PaymentMethodLst, ref __paymentMethodLst, value); }
+        }
+
         private ObservableCollection<Option> __actionLst;
         public ObservableCollection<Option> ActionLst {
             get { return __actionLst; }
@@ -124,10 +138,10 @@ namespace CRM.Booking.ViewModel {
             this.OnLoaded();
         }
 
-        private void OnLoaded() {
+        private async void OnLoaded() {
             this.IsBusy = true;
 
-            this.LoadSearchPanelData();
+            await this.LoadSearchPanelData();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -187,10 +201,42 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region Load Data
-        private void LoadSearchPanelData() {
-            this.ActionLst = Helper.Utils.GetLookupList("HOTEL_BOOKING_ACTION", true, false);
+        private async Task LoadSearchPanelData() {
+            try {
+                GetHotel_ShareRp _hotelRp = null;
+                ObservableCollection<Option> _paymentMethodLst = null;
+                ObservableCollection<Option> _actionLst = null;
 
-            this.SearchPanelVM = this.GetSearchPanelVM();
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+                        () => _hotelRp = this.LoadHotelData(),
+                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE_HOTEL", true, true),
+                        () => _actionLst = Helper.Utils.GetLookupList("HOTEL_BOOKING_ACTION", true, false)
+                    );
+                });
+
+                this.HotelLst = this.LoadHotelDataCallback(_hotelRp);
+                this.PaymentMethodLst = _paymentMethodLst;
+                this.ActionLst = _actionLst;
+
+                this.SearchPanelVM = this.GetSearchPanelVM();
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private GetHotel_ShareRp LoadHotelData() {
+            return CRM.Share.Global.OptionLst.HotelLst.Get('A');
+        }
+
+        private ObservableCollection<Option> LoadHotelDataCallback(GetHotel_ShareRp _rp) {
+            var _lst = new ObservableCollection<Option> { new Option { Key = "0", Title = string.Empty } };
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
+                _lst.AddRange(_rp.wLst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString(), wDescr = result.wRegionCode }));
+            }
+
+            return _lst;
         }
 
         private async Task LoadData() {
@@ -213,6 +259,13 @@ namespace CRM.Booking.ViewModel {
 
         private GetHotelChangeCheckInListRp LoadData(int pPageNum, int pPageSize) {
             var _rt = new GetHotelChangeCheckInListRt() {
+                pRefNo = SearchPanelVM.wText1.IsNull(string.Empty),
+                pOrderNo = SearchPanelVM.wText2.IsNull(string.Empty),
+                pDebitAgentCodeIn = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn.IsNull(string.Empty),
+                pStartDate = SearchPanelVM.UcDateTimePeriodVM.wFmDate?.Date,
+                pEndDate = SearchPanelVM.UcDateTimePeriodVM.wToDate?.Date,
+                pHotelRid = SearchPanelVM.SelectedAutoCompleteTB1?.Key.TryParse(default(long)),
+                pPaymentMethod = SearchPanelVM.UcList2VM.Key.IsNull(string.Empty),
                 pAction = SearchPanelVM.UcList1VM.Key.IsNull(string.Empty),
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
@@ -352,11 +405,69 @@ namespace CRM.Booking.ViewModel {
             };
 
             _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.Text1,
+                    pVisibility = true,
+                    pText_Text = Lang.wBookingRefNo,
+                    pSeq = 1,
+                    pParentPanel = ParentPanel.NormalPanel
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.Text2,
+                    pVisibility = true,
+                    pText_Text = Lang.wOrderNo,
+                    pSeq = 2,
+                    pParentPanel = ParentPanel.NormalPanel
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.AgentCode,
+                    pVisibility = true,
+                    pAgentCode_Text = Lang.wDebitAgent,
+                    pSeq = 3
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.DateTimePeriod,
+                    pDatePeriod_txtDatePeriod = Lang.wDate,
+                    pVisibility = true,
+                    pSeq = 4,
+                    pDatePeriod_IsShowDateShift = false,
+                    pDatePeriod_IsShowTime = false
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.AutoCompleteTextBox1,
+                    pAutoComplete_Text = Lang.wHotel,
+                    pVisibility = true,
+                    pSeq = 5,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pAutoCompleteProvider = HotelLst.ToList()
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.UcList2,
+                    pUcList_ItemListName = Lang.wPaymentMethod,
+                    pVisibility = true,
+                    pSeq = 6,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = PaymentMethodLst.ToList(),
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            _spvm.SearchPanelModel.Add(
                new SearchPanelModel {
                    pControl = SearchControl.UcList1,
                    pUcList_ItemListName = Lang.wAction,
                    pVisibility = true,
-                   pSeq = 1,
+                   pSeq = 7,
                    pParentPanel = ParentPanel.NormalPanel,
                    pUcList_ItemList = ActionLst.ToList(),
                    pUcList_SelectionMode = SelectionMode.Single,

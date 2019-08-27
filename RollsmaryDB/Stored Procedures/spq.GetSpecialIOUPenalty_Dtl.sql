@@ -362,8 +362,8 @@ Declare @sIOUList Table
 	-- For 信貸要求 (新年 / 十一黃金週)期間 (eg. 2017/01/28 - 02/11, 2017/10/01 - 10/08) 到期Marker唔計罰息
 	-- OP#12930
 	DECLARE @sSpecial_Free_Of_Penalty_StartDate DATETIME, @sSpecial_Free_Of_Penalty_EndDate DATETIME
-	SET @sSpecial_Free_Of_Penalty_StartDate = '2018/02/16'
-	SET @sSpecial_Free_Of_Penalty_EndDate = '2018/03/02'
+	SELECT @sSpecial_Free_Of_Penalty_StartDate = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SPECIAL_FREE_PENALTY_START_DATE'
+	SELECT @sSpecial_Free_Of_Penalty_EndDate = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SPECIAL_FREE_PENALTY_END_DATE'
 
 	----------------------------------------------------------------------------------------------------------------------
     IF (@pCompMainNo = -1 Or @pCompNo = -1) return;
@@ -389,7 +389,7 @@ Declare @sIOUList Table
     SET @sStartDate = @pStartDate;
     SET @sCutOffDate = @pCutOffDate
 
-	DECLARE @sUseArch VARCHAR(1)
+	--DECLARE @sUseArch VARCHAR(1)
 
     -- if have generate date 
     IF (@pGenerateDate is not null) BEGIN
@@ -399,19 +399,31 @@ Declare @sIOUList Table
 			Where p.wCompNo = @sDefaultMainCompNo  And p.wCageCodeIn = @sDefaultMainCageCodeIn
 			And @sCutOffDate between p.wStartDate And p.wEndDate;
 
-		SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sStartDate, '1900-01-01'))
+		--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sStartDate, '1900-01-01'))
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSpecialIOUTran VARCHAR(1),
+				@sUseArchIOUPenalty VARCHAR(1);
+
+		SET @sTable = 'eIOUPenalty';
+		SET @sDateTime = ISNULL(@sStartDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchIOUPenalty OUTPUT;	--varchar(1)
+
 
 		-- Get Last Generate Date
 		;WITH cteAllIOUPenalty AS 
           (
 		    SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wYearMth, wSystem, wMType FROM dbo.eIOUPenalty AS eip WITH (nolock)
 		    UNION ALL
-		    SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wYearMth, wSystem, wMType FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArch = 'Y'
+		    SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wYearMth, wSystem, wMType FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 	     ),
 		cteAllIOUPenaltyDtl AS (
 			 SELECT RowID, wDate, wPenaltyRID, wStatus, wType FROM dbo.eIOUPenaltyDtl AS eipd WITH (nolock)
 			 UNION ALL
-			 SELECT RowID, wDate, wPenaltyRID, wStatus, wType FROM arch.vwIOUPenaltyDtl AS vipd WITH (nolock) WHERE @sUseArch = 'Y'
+			 SELECT RowID, wDate, wPenaltyRID, wStatus, wType FROM arch.vwIOUPenaltyDtl AS vipd WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 		)
 		Select @sLastGenDate = MAX(d.wDate) 
 			From cteAllIOUPenalty i
@@ -453,19 +465,26 @@ Declare @sIOUList Table
 	--SET @sPeriodCodeIn = CAST(@pCompMainNo as varchar(2)) + '_' + @pYearMth + '_00';
 	SET @sPeriodCodeIn =  (SELECT msp.wPeriodCodeIn FROM dbo.mSettlePeriod msp WHERE msp.wCompNo = @pCompMainNo AND msp.wCageCodeIn = @pMainCageCodeIn AND msp.wYear + msp.wMonth = @pYearMth)
 
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sStartDate, '1900-01-01'))
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sStartDate, '1900-01-01'))
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchIOUPenalty OUTPUT;	--varchar(1)
+
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 
 	-- Check if Penalty Existed
 	;WITH cteAllIOUPenalty AS 
           (
 		    SELECT RowID, wPeriodCodeIn, wAgentCodeIn, wActionType, wSystem, wMType FROM dbo.eIOUPenalty AS eip WITH (nolock)
 		    UNION ALL
-		    SELECT RowID, wPeriodCodeIn, wAgentCodeIn, wActionType, wSystem, wMType FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArch = 'Y'
+		    SELECT RowID, wPeriodCodeIn, wAgentCodeIn, wActionType, wSystem, wMType FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 	     ),
 		cteAllIOUPenaltyDtl AS (
 			 SELECT RowID, wPenaltyRID, wStatus, wType, wDate FROM dbo.eIOUPenaltyDtl AS eipd WITH (nolock)
 			 UNION ALL
-			 SELECT RowID, wPenaltyRID, wStatus, wType, wDate FROM arch.vwIOUPenaltyDtl AS vipd WITH (nolock) WHERE @sUseArch = 'Y'
+			 SELECT RowID, wPenaltyRID, wStatus, wType, wDate FROM arch.vwIOUPenaltyDtl AS vipd WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 		)
 	Select @sPenaltyCount = COUNT(*) From dbo.mSettlePeriod p
 			inner join cteAllIOUPenalty s on s.wPeriodCodeIn = p.wPeriodCodeIn
@@ -488,7 +507,7 @@ Declare @sIOUList Table
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wAgentCodeIn, wRefNo, wTranType, wCheckOutDateTime, wCurDateTime, wType, wCreditDay FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wRefNo, wTranType, wCheckOutDateTime, wCurDateTime, wType, wCreditDay FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentCodeIn, wRefNo, wTranType, wCheckOutDateTime, wCurDateTime, wType, wCreditDay FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #sIOURtnCountList
 			Select er.wAgentCodeIn, er.wRefNo, count(*) as wRtnCount
@@ -564,7 +583,7 @@ Declare @sIOUList Table
 				UNION ALL
 				SELECT RowID, wAgentCodeIn, wAgentCodeInRoll, wCurDateTime, wCompNo, wCageCodeIn, wTranType, wRefNo, wSettleCurrCode,
 				wFxRateHKD, wAmount, wCreditDay, wCheckOutDateTime, wPenaltyRate, wStatus, wLastSettleDate, wType 
-				FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArchSpecialIOUTran = 'Y'
 			)
 			Insert into #sIOUList
 				Select @sRecRid as wRecRid, '' as wDisPerm, '' as wDisCur, e.wAgentCodeIn, 
@@ -574,7 +593,9 @@ Declare @sIOUList Table
 					-- 信貸要求 (新年 / 十一黃金週)期間, 到期Marker唔計罰息
 					(CASE WHEN (@sProcessCutOffDate between @sSpecial_Free_Of_Penalty_StartDate and @sSpecial_Free_Of_Penalty_EndDate
 								And DateAdd(d, e.wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) <= @sProcessCutOffDate
-								And DateAdd(d, e.wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) between @sSpecial_Free_Of_Penalty_StartDate and @sSpecial_Free_Of_Penalty_EndDate) THEN 0 
+								And DateAdd(d, e.wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) between @sSpecial_Free_Of_Penalty_StartDate and @sSpecial_Free_Of_Penalty_EndDate)
+								AND (@pMType != 'Y' OR (@pMType = 'Y' AND wCreditDay > 1))	-- 營運M(即找數, 即寬限期為1天, 要計罰息, 無得免息) 20180525
+						  THEN 0 
 						  ELSE e.wPenaltyRate END
 					) as wPenaltyRate,						
 					-- e.wPenaltyRate, 
@@ -635,7 +656,7 @@ Declare @sIOUList Table
 			;WITH cteAllSpecialIOUTran AS (
 				SELECT RowID, wCheckOutDateTime, wCurDateTime, wTranType, wAgentCodeIn, wType, wRefNo, wAmount, wAmountHKD FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
 				UNION ALL
-				SELECT RowID, wCheckOutDateTime, wCurDateTime, wTranType, wAgentCodeIn, wType, wRefNo, wAmount, wAmountHKD FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArch = 'Y'
+				SELECT RowID, wCheckOutDateTime, wCurDateTime, wTranType, wAgentCodeIn, wType, wRefNo, wAmount, wAmountHKD FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArchSpecialIOUTran = 'Y'
 			)
 			Insert into #sIOURtnList
 				Select @sRecRid as wRecRid, s.wAgentCodeIn, s.wAgentCodeInRoll, s.wIOURid, max(sr.RowID) as wRtnRid, 
@@ -859,7 +880,7 @@ Declare @sIOUList Table
           (
 		    SELECT RowID, wYearMth, wSystem, wMType, wIOURid, wDisable_Permanent, wDisable_Current FROM dbo.eIOUPenalty AS eip WITH (nolock)
 		    UNION ALL
-		    SELECT RowID, wYearMth, wSystem, wMType, wIOURid, wDisable_Permanent, wDisable_Current FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArch = 'Y'
+		    SELECT RowID, wYearMth, wSystem, wMType, wIOURid, wDisable_Permanent, wDisable_Current FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 	     ),
 		TmpPenList as (
 			Select i.wIOURid, Max(i.RowID) as wPenaltyRID, i.wDisable_Permanent, i.wDisable_Current
@@ -994,12 +1015,12 @@ Declare @sIOUList Table
 				;With cteAllIOUPenalty AS (
 				    SELECT RowID, wYearMth, wIOURid, wActionType, wSystem, wMType FROM dbo.eIOUPenalty AS eip WITH (nolock)
 				    UNION ALL
-				    SELECT RowID, wYearMth, wIOURid, wActionType, wSystem, wMType FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArch = 'Y'
+				    SELECT RowID, wYearMth, wIOURid, wActionType, wSystem, wMType FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 				),
 				cteAllIOUPenaltyDtl AS (
 				    SELECT RowID, wPenaltyRID, wBFRemain, wRtnAmt, wPenaltyDays, wCurPenalty, wRemainAmt, wDate, wStatus, wType FROM dbo.eIOUPenaltyDtl AS eipd WITH (nolock)
 				    UNION ALL
-				    SELECT RowID, wPenaltyRID, wBFRemain, wRtnAmt, wPenaltyDays, wCurPenalty, wRemainAmt, wDate, wStatus, wType FROM arch.vwIOUPenaltyDtl AS vipd WITH (nolock) WHERE @sUseArch = 'Y'
+				    SELECT RowID, wPenaltyRID, wBFRemain, wRtnAmt, wPenaltyDays, wCurPenalty, wRemainAmt, wDate, wStatus, wType FROM arch.vwIOUPenaltyDtl AS vipd WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 				),
 				TmpIOUPenaltyList_Dtl as (
 					Select pd.wPenaltyRID, MAX(pd.wBFRemain) as wBFRemain_Dtl, Sum(isnull(pd.wRtnAmt,0)) as wRtnAmt_Dtl, 		
@@ -1091,7 +1112,7 @@ Declare @sIOUList Table
 		    UNION ALL
 		    SELECT RowID, wPeriodCodeIn, wAgentCodeIn, wActionType, wDate, wMType, wIOURid, wYearMth, wDisable_Permanent, wDisable_Current,
 			wRefNo, wCreateDate, wAmount, wPenaltyStartDate, wCreditDays, wPenaltyRate, wLastGenDate, wStatus 
-			FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwIOUPenalty AS vip WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 	),
 	cteAllSpecialIOUTran AS (
 		SELECT RowID, wType, wCustomerRid, wCompNo, wRefNo FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
@@ -1115,7 +1136,7 @@ Declare @sIOUList Table
 			 wStatus, wType, wDate FROM dbo.eIOUPenaltyDtl AS eipd WITH (nolock)
 			 UNION ALL
 			 SELECT wPenaltyRID, wIOURid, wBFRemain, wRtnAmt, wRtnDate, wPenaltyDays, wPenaltyRate, wCurPenalty, wRemainAmt,
-			 wStatus, wType, wDate FROM arch.vwIOUPenaltyDtl AS vipd WITH (nolock) WHERE @sUseArch = 'Y'
+			 wStatus, wType, wDate FROM arch.vwIOUPenaltyDtl AS vipd WITH (nolock) WHERE @sUseArchIOUPenalty = 'Y'
 	)
 	,TmpIOUPenaltyList_Dtl as (
 		Select pd.wPenaltyRID, pd.wIOURid, pd.wBFRemain as wBFRemain_Dtl, Sum(isnull(pd.wRtnAmt,0)) as wRtnAmt_Dtl, 		

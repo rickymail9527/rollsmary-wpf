@@ -51,10 +51,10 @@ BEGIN
 	Insert into @sQ5Ans Select item from dbo.fnSplit(@pQ5Ans, ',');
 
 	DECLARE @sRtn TABLE (
-		wVersion VARCHAR(5),
+		wVersion INT,
 		wAgentCodeIn varchar(14),
 		wAgentCode_Display nvarchar(20),
-		wCName NVARCHAR(30),
+		wCName NVARCHAR(50),
 		wCreateDate datetime,
 		wCompNo int,
 		wCompCName nvarchar(30),

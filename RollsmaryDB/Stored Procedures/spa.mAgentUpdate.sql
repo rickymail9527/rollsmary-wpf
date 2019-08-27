@@ -277,7 +277,7 @@ BEGIN TRY
 		where 
 			ma.wUpLvlAgentCodeIn = CASE WHEN @wType = 'AGENT' THEN @wAgentCodeIn ELSE @wUpLvlAgentCodeIn END
 			AND ma.wAgentCodeIn != @wAgentCodeIn
-			AND (@wNickName = ma.wCName OR @wNickName = ma.wNickName)
+			AND (@wNickName = ma.wCName)
 			AND ma.wNickName != ''
 			
 		-- Agent
@@ -286,7 +286,7 @@ BEGIN TRY
 		where 
 			ma.wAgentCodeIn = CASE WHEN @wType = 'AGENT' THEN @wAgentCodeIn ELSE @wUpLvlAgentCodeIn END
 			AND ma.wAgentCodeIn != @wAgentCodeIn
-			AND (@wNickName = ma.wCName OR @wNickName = ma.wNickName)
+			AND (@wNickName = ma.wCName)
 			AND ma.wNickName != ''
 
 		-- 對自己
@@ -296,7 +296,7 @@ BEGIN TRY
 		IF (ISNULL(@sAuthCheckCount, 0) + ISNULL(@sAgentCheckCount, 0) + ISNULL(@sXmlCheckCount, 0)) > 0
 		BEGIN
 			SET @pRtnCode = 1;
-			RAISERROR (N'暱稱不能與[戶主]或[授權人] 其中一個名稱相同', 16, 1);
+			RAISERROR (N'暱稱不能與[戶主]或[授權人]或[幕後老闆]或[幕佬 - MD提供] 其中一個名稱相同', 16, 1);
 		END
 
 	   -- Get Original Data For TranLog	 
@@ -361,7 +361,7 @@ BEGIN TRY
 				 wExpTerminate = tmp.wExpTerminate, wExpAutoTransfer = tmp.wExpAutoTransfer, wSMS_Remark = tmp.wSMS_Remark, wWhatsapp = tmp.wWhatsapp, wLine = tmp.wLine, wExpireDatetime = tmp.wExpireDatetime, 
 				 wEliteMember = tmp.wEliteMember, wOthersIDType = tmp.wOthersIDType, wTelebetCurrCode = tmp.wTelebetCurrCode, wIsSysTelbPw = tmp.wIsSysTelbPw, wTelbCashType = tmp.wTelbCashType,
 				 @wAgentCodeIn = tmp.wAgentCodeIn, @wTelSMS = tmp.wTelSMS, @wTelSMS_Roll= tmp.wTelSMS_Roll, @wTelSMS_IOU= tmp.wTelSMS_IOU, @wTelSMS_Exp= tmp.wTelSMS_Exp,
-				 wLvl2CreditContractNo =tmp.wLvl2CreditContractNo
+				 wLvl2CreditContractNo = ISNULL(tmp.wLvl2CreditContractNo, a.wLvl2CreditContractNo)
             FROM
             	mAgent a
             INNER JOIN
@@ -606,7 +606,9 @@ BEGIN TRY
 		(SELECT a.* FROM #DataSet_Agent AS a FOR XML RAW('Record'), ROOT('DataSet'));
 
 	EXEC [spa].[ProcessTranLog] 'mAgent', @RowID, @pAction, @sAgentXmlNew, @sAgentXMLOrg, @pRtnCode OUTPUT, @pErrMessage OUTPUT;
-              
+      
+   -- VIP(OP#20718 生日系統需要拎mary 最新數據，Mary update 資料時要call 下 CRM SP)
+	EXEC [CRM].[spa].[SetVIPPersonForAgent] @wAgentCodeIn        
     COMMIT
     
 	/************************************************/

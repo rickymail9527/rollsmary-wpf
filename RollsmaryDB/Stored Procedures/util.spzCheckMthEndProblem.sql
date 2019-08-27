@@ -51,8 +51,25 @@ BEGIN
 
 	--
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchSettleItemSetLevel VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleItemSetLevel';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSetLevel OUTPUT;	--varchar(1)
 
 	--SELECT * FROM dbo.mRollCombo
 	----------------------------------------------------------------------------
@@ -278,7 +295,7 @@ BEGIN
 		  UNION ALL
 		  SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wPlayType, wCageCodeIn,
 		  wChipCode, wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp
-		  FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+		  FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	     )
 		SELECT  
         	[7, 佣金設定轉碼類型不符五種] = '',v.wCompNo,v.wCageCodeIn,v.wChipCode,v.wCurrCode,ISNULL(v.wPlayType,''),v.wAgentCodeIn,COUNT(*) 
@@ -460,7 +477,7 @@ BEGIN
     ;WITH cteAllSettleItemSetLevel AS (
 	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM dbo.eSettleItemSetLevel AS esisl
 	   UNION ALL
-	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArchSettleItemSetLevel = 'Y'
     ), cteAgentLevel AS (
 		SELECT 
         	v.wAgentCodeIn, v.wLvlAgentCodeIn 
@@ -640,7 +657,7 @@ BEGIN
 	   UNION ALL
 	   SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wPlayType, wCageCodeIn,
         wChipCode, wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp
-	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
     )
     SELECT  
 		[17. 佣金設定表 GroupBy count > 1] = '', 

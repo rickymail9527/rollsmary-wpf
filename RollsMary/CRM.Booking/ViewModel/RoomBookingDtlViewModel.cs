@@ -446,7 +446,7 @@ namespace CRM.Booking.ViewModel {
                 if (PaymentMethod == "GC" || PaymentMethod == "RC0") {
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                     IsVisPaymentMethod_GC_RC0 = Visibility.Visible;
-                } else if (PaymentMethod == "DC") {
+                } else if (PaymentMethod == "DA" || PaymentMethod == "DC") {
                     IsVisPaymentMethod_DC = Visibility.Visible;
                     IsVisPaymentMethod_GC_RC0 = Visibility.Collapsed;
                 } else {
@@ -2240,6 +2240,9 @@ namespace CRM.Booking.ViewModel {
                 wHotelRid = item.wHotelRid,
                 wIncludeBreakfast = item.wIncludeBreakfast == 'Y' ? 'Y' : 'N',
                 wPrice = item.wPrice,
+                wExtraBed = item.wExtraBed == 'Y' ? 'Y' : 'N',
+                wBreakfastPrice = item.wBreakfastPrice,
+                wExtraBedPrice = item.wExtraBedPrice,
                 wRoomBookingRid = item.wRoomBookingRid,
                 WRoomName = item.WRoomName,
                 wRoomNo = item.wRoomNo,
@@ -2914,7 +2917,7 @@ namespace CRM.Booking.ViewModel {
         #region Event
         // 加床，重新計算總值、成本
         public void ExtraBed() {
-            if (BookingRoomResult.wBookingStatus.IsNull("P") == "P") {
+            if (__oldBookingStatus.IsNull("P") == "P") {
                 CalculateAmount();
             }
         }
@@ -3190,6 +3193,8 @@ namespace CRM.Booking.ViewModel {
             if (_hotelCheckIn != null) {
                 _result.wPrice = _hotelCheckIn.wPrice;
                 _result.wCost = _hotelCheckIn.wCost;
+                _result.wBreakfastPrice = IsIncludeBreakfast == 'Y' ? _hotelCheckIn.wBreakfastPrice : 0;
+                _result.wExtraBedPrice = BookingRoomResult.wIsExtraBed == 'Y' ? _hotelCheckIn.wExtraBedPrice : 0;
             }
 
             return _result;

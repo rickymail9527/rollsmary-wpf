@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="global_btnReconnect" xml:space="preserve">
+    <value>Reconnect</value>
+  </data>
   <data name="global_btnSend" xml:space="preserve">
     <value>send</value>
   </data>
@@ -132,6 +135,9 @@
   <data name="msgSessionConflict" xml:space="preserve">
     <value>The message could not be sent. the account has been logged in another device. Will you reconnect?</value>
   </data>
+  <data name="reconnectTimes" xml:space="preserve">
+    <value>{0} reconnecting({1})</value>
+  </data>
   <data name="txtCopy" xml:space="preserve">
     <value>Copy</value>
   </data>
@@ -143,6 +149,12 @@
   </data>
   <data name="txtEnlarge" xml:space="preserve">
     <value>Enlarge</value>
+  </data>
+  <data name="txtOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="txtOnline" xml:space="preserve">
+    <value>Online</value>
   </data>
   <data name="txtPhoto_IM" xml:space="preserve">
     <value>[Photo]</value>

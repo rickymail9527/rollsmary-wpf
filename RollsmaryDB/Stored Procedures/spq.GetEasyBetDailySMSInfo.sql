@@ -29,246 +29,461 @@ BEGIN
 	--dbml
 	--SELECT * FROM @rtn RETURN;
 
-	CREATE TABLE #sSessionBPlayRatio
+	CREATE TABLE #sTelebetInfoList
 	(
-		wSessionID BIGINT,
-		wBPlayRatio NUMERIC(18,4)
+		wSessionID			BIGINT,
+		wRatio				NUMERIC(18,4),
+		wDate				DATE,
+		wYearMth			VARCHAR(6),
+		wCapital			NUMERIC(18,4),
+		wTableCheckOutAmt	NUMERIC(18,4),
+		wWithdrawal_Capital	NUMERIC(18,4),
+		wWithdrawal_Win		NUMERIC(18,4),
+		wWinLoss			NUMERIC(18,4),
+		wRolling			NUMERIC(18,4),
+		wHasBet				INT,
+		wHasFundIn			INT,
+		wIsCurrPoint		CHAR(1)
 	)
 
-	-------Get Currency Rate--------------------------------------------------
-	DECLARE @stmpCurrRate TABLE(
-		wCurrCode VARCHAR(3),
-		wCName NVARCHAR(30),
-		wEName VARCHAR(30),
-		wFxRate DECIMAL(18, 6),
-		wFxRateDivide DECIMAL(18, 6),
-		wFxRate_Mth DECIMAL(18, 6),
-		wFxRateDivide_Mth DECIMAL(18, 6),
-		wToCurrCode VARCHAR(3),
-		wCurrCodeAvailable CHAR(1)
-		)
-	
-	INSERT INTO @stmpCurrRate
-	SELECT * FROM [dbo].[fnGetCurrList_All]('', 'HKD', '', '')
+	CREATE TABLE #sPlaceShift
+	(
+		wCompNo				INT,
+		wCageCodeIn			VARCHAR(14),		
+		wEndDateTime		DATETIME2(7)
+	)
+
+	CREATE TABLE #sGameHistShift
+	(
+		wCompNo				INT,
+		wCageCodeIn			VARCHAR(14),
+		wType				CHAR(1),
+		wStartDateTime		DATETIME2(7),
+		wEndDateTime		DATETIME2(7)
+	)
+
+	CREATE TABLE #rtnLst
+	(
+		wType VARCHAR(15),
+		wTotWinLoss_Date NUMERIC(18,0),
+		wTotWinLoss_Month NUMERIC(18,0),
+		wTotRolling_Date NUMERIC(18,0),
+		wTotRolling_Month NUMERIC(18,0),
+		wBetCnt INT,
+		wFundInCnt INT,
+		wTotFundInOutAmt_Date NUMERIC(18,0),
+		wTotFundInOutAmt_Month NUMERIC(18,0),
+		wTotTableCheckOutAmt  NUMERIC(18,0),
+		wSeq INT
+	)
+	--------------------------------------------------------------------------
+	-- CHECK Data
+
+	IF (SELECT COUNT(1) FROM dbo.eTelebetTranInfo_EasyBet ttib WHERE wDate = @pDate	AND ttib.wType = 'DAY_END_SETTLE') = 0
+	BEGIN
+		RAISERROR ('No Records', 16, 1);
+	END 
+
 	--------------------------------------------------------------------------
 	DECLARE @sYearMth VARCHAR(6)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
-
-	;WITH cteAllTelebetTranInfo_EasyBet AS (
-		SELECT wDate, wYearMth
-		FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
-		UNION ALL
-		SELECT wDate, wYearMth
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
-	)
 	SELECT TOP 1 @sYearMth = ttib.wYearMth
-	FROM cteAllTelebetTranInfo_EasyBet ttib
-	where wDate = @pDate
+	FROM dbo.eTelebetTranInfo_EasyBet ttib
+	where 
+		wDate = @pDate
+		AND ttib.wType = 'DAY_END_SETTLE'
+
+	-- Get 截更時間
+	;WITH ctePlaceShift AS (
+		SELECT eps.wCompNo, ISNULL(MIN(eps.wEndDateTime), dbo.fnUTC8Now()) AS wEndDateTime
+		FROM dbo.ePlaceShift eps
+		WHERE 
+			eps.wDate = DATEADD(DAY, 1, @pDate)
+		GROUP BY
+			eps.wCompNo
+	)
+	INSERT INTO #sPlaceShift ( wCompNo, wCageCodeIn, wEndDateTime )		
+	SELECT eps.wCompNo, mc.wCageCodeIn, eps.wEndDateTime FROM ctePlaceShift eps
+	INNER JOIN dbo.mCage mc
+		ON mc.wCompNo = eps.wCompNo
+
+	-- Get GameHist DateTime Range
+	-- Month
+	;WITH cteDateRange AS (
+		SELECT eps.wCompNo, eps.wDate, ISNULL(MIN(eps.wEndDateTime), dbo.fnUTC8Now()) AS wEndDateTime 
+		FROM dbo.ePlaceShift eps
+		WHERE 
+			eps.wDate BETWEEN DATEADD(DAY, -1, DATEADD(month, DATEDIFF(month, 0, @pDate), 0)) AND DATEADD(DAY, 1, @pDate)
+		GROUP BY
+			eps.wCompNo, eps.wDate
+	),
+	cteMinDate AS (
+		SELECT c.wCompNo, MIN(c.wEndDateTime) AS wMinDateTime
+		FROM cteDateRange c
+		GROUP BY c.wCompNo
+	),
+	cteMaxDate AS (
+		SELECT c.wCompNo, MAX(c.wEndDateTime) AS wMaxDateTime
+		FROM cteDateRange c
+		GROUP BY c.wCompNo
+	)
+	INSERT INTO #sGameHistShift
+	(
+	    wCompNo,
+	    wCageCodeIn,
+	    wType,
+	    wStartDateTime,
+	    wEndDateTime
+	)	
+	SELECT 
+		mind.wCompNo,
+		mc.wCageCodeIn,
+		'M',
+		mind.wMinDateTime,
+        maxd.wMaxDateTime 
+	FROM cteMinDate mind
+	INNER JOIN cteMaxDate maxd
+		ON maxd.wCompNo = mind.wCompNo
+	INNER JOIN dbo.mCage mc
+		ON mc.wCompNo = mind.wCompNo
+
+	;WITH cteDateRange AS (
+		SELECT eps.wCompNo, eps.wDate, ISNULL(MIN(eps.wEndDateTime), dbo.fnUTC8Now()) AS wEndDateTime 
+		FROM dbo.ePlaceShift eps
+		WHERE 
+			eps.wDate BETWEEN @pDate AND DATEADD(DAY, 1, @pDate)
+		GROUP BY
+			eps.wCompNo, eps.wDate
+	),
+	cteMinDate AS (
+		SELECT c.wCompNo, MIN(c.wEndDateTime) AS wMinDateTime
+		FROM cteDateRange c
+		GROUP BY c.wCompNo
+	),
+	cteMaxDate AS (
+		SELECT c.wCompNo, MAX(c.wEndDateTime) AS wMaxDateTime
+		FROM cteDateRange c
+		GROUP BY c.wCompNo
+	)
+	INSERT INTO #sGameHistShift
+	(
+	    wCompNo,
+	    wCageCodeIn,
+	    wType,
+	    wStartDateTime,
+	    wEndDateTime
+	)	
+	SELECT 
+		mind.wCompNo,
+		mc.wCageCodeIn,
+		'D',
+		mind.wMinDateTime,
+        maxd.wMaxDateTime 
+	FROM cteMinDate mind
+	INNER JOIN cteMaxDate maxd
+		ON maxd.wCompNo = mind.wCompNo
+	INNER JOIN dbo.mCage mc
+		ON mc.wCompNo = mind.wCompNo
+
 
 	--Get BPlay Ratio for all related session
-	;WITH cteAllBPlayTran AS
+	;WITH cteBPlayRatio AS
 	(
-		SELECT wRefNo, RowID FROM dbo.eBPlayTran AS ebpt
-		UNION ALL
-		SELECT wRefNo, RowID FROM arch.vwBPlayTran AS vbpt
-	),  cteAllBPlayTranAgent AS 
+		SELECT cbp.wRefNo, bpta.wRatio FROM dbo.eBPlayTranAgent bpta
+		INNER JOIN dbo.eBPlayTran cbp
+			ON cbp.RowID = bpta.wBPlayTranRID
+			AND cbp.wAgentCodeIn = bpta.wAgentCodeIn
+		GROUP BY cbp.wRefNo, bpta.wRatio
+	),
+	cteTmpTelebetTranRatio AS 
 	(
-		SELECT wRatio, wBPlayTranRID FROM dbo.eBPlayTranAgent AS ebpta
-		UNION ALL
-		SELECT wRatio, wBPlayTranRID FROM arch.vwBPlayTranAgent AS vbpta
-	),cteAllTelebetTran AS (
-		SELECT RowID, wAgentCodeIn, wSessionID, wRatio FROM dbo.eTelebetTran AS ett WITH (nolock)
-		UNION ALL
-		SELECT RowID, wAgentCodeIn, wSessionID, wRatio  FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
-	), cteBPlayRatio AS
+		SELECT wSessionID, wRatio, MAX(wBPlayRefNo) AS wRefNo FROM dbo.eTelebetTran AS ett WITH (nolock)
+		INNER JOIN dbo.eTelebetTranDtl AS ettd WITH (nolock)
+			ON ettd.wTelebetTranRid = ett.RowID
+		GROUP BY wSessionID, wRatio
+	),
+	cteTelebetRatio AS 
 	(
-		SELECT SUM(bpta.wRatio) AS wRatio, bpta.wBPlayTranRID FROM
-		cteAllBPlayTranAgent bpta
-		GROUP BY bpta.wBPlayTranRID
-	), cteAllTelebetTranDtl AS (
-		SELECT RowID, wTelebetTranRid, wBPlayRefNo, wType
-		FROM dbo.eTelebetTranDtl AS ettd WITH (nolock)
-		UNION ALL
-		SELECT RowID, wTelebetTranRid, wBPlayRefNo, wType
-		FROM arch.vwTelebetTranDtl AS vttd WITH (nolock)
-	), cteAllTelebetTranInfo_EasyBet AS (
-		SELECT RowID, wSessionID, wType, wYearMth, wDate, wCompNo, wCageCodeIn
-		FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
-		UNION ALL
-		SELECT RowID, wSessionID, wType, wYearMth, wDate, wCompNo, wCageCodeIn
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
-	), cteTelebetTranDtlBPlay AS (
-		SELECT wTelebetTranRid, MAX(wBPlayRefNo) AS wBPlayRefNo
-		FROM cteAllTelebetTranDtl ettd
-		WHERE ettd.wType = 'FUND_IN' 
-		Group by wTelebetTranRid
+		SELECT ctt.wSessionID, ISNULL(cbr.wRatio, ctt.wRatio) AS wRatio FROM cteTmpTelebetTranRatio ctt
+		LEFT JOIN cteBPlayRatio cbr
+			ON cbr.wRefNo = ctt.wRefNo
+	), 
+	cteTelebetTranCheckOut AS 
+	(		
+		SELECT 
+			eebgi.wSessionID 
+		FROM telb.eEasyBetGameInfo eebgi
+		INNER JOIN #sPlaceShift sps
+			ON sps.wCompNo = eebgi.wCompNo
+			AND sps.wCageCodeIn = eebgi.wCageCodeIn
+		WHERE
+			eebgi.wCheckOutDateTime < sps.wEndDateTime
+		GROUP BY
+			eebgi.wSessionID
 	)
-	INSERT INTO #sSessionBPlayRatio (wSessionID,wBPlayRatio)
-	SELECT ettieb.wSessionID, ISNULL(bpta.wRatio, ett.wRatio) AS wBplayRaito
-	FROM cteAllTelebetTranInfo_EasyBet ettieb
-	INNER JOIN cteAllTelebetTran ett ON ett.wSessionID = ettieb.wSessionID
-	INNER JOIN cteTelebetTranDtlBPlay ettd ON ettd.wTelebetTranRid = ett.RowID
-	LEFT JOIN cteAllBPlayTran bpt ON bpt.wRefNo = ettd.wBPlayRefNo
-	LEFT JOIN cteBPlayRatio bpta ON bpta.wBPlayTranRID = bpt.RowID
-	WHERE ettieb.wYearMth = @sYearMth
-	AND ettieb.wType = 'DAY_END_SETTLE'
-	Group by ettieb.wSessionID, ISNULL(bpta.wRatio, ett.wRatio)
+	INSERT INTO #sTelebetInfoList
+			( wSessionID, wRatio, wDate, wYearMth, wCapital, wTableCheckOutAmt, wWithdrawal_Capital, wWithdrawal_Win, wWinLoss, wRolling, wHasBet, wHasFundIn, wIsCurrPoint )			
+	SELECT 
+		ettieb.wSessionID, 
+		etr.wRatio, 
+		ettieb.wDate, 
+		ettieb.wYearMth, 
+		SUM(ettieb.wCapital) AS wCapital,
+		SUM(ettieb.wTableCheckOutAmt) AS wTableCheckOutAmt, 
+		SUM(ettieb.wWithdrawal_Capital) AS wWithdrawal_Capital, 
+		SUM(ettieb.wWithdrawal_Win) AS wWithdrawal_Win, 
+		SUM(ettieb.wWinLoss) AS wWinLoss, 
+		SUM(ettieb.wRolling) AS wRolling,
+		MAX(CASE WHEN ettieb.wHasBet = 'Y' THEN 1 ELSE 0 END) AS wHasBet,
+		MAX(CASE WHEN ettieb.wHasFundIn = 'Y' THEN 1 ELSE 0 END) AS wHasFundIn,
+		CASE WHEN cttc.wSessionID IS NULL THEN 'Y' ELSE 'N' END AS wIsCurrPoint
+	FROM dbo.eTelebetTranInfo_EasyBet ettieb
+	INNER JOIN cteTelebetRatio etr 
+		ON etr.wSessionID = ettieb.wSessionID
+	LEFT JOIN cteTelebetTranCheckOut cttc
+		ON cttc.wSessionID = ettieb.wSessionID
+	WHERE 
+		ettieb.wType = 'DAY_END_SETTLE'
+		--AND ettieb.wYearMth = @sYearMth
+		AND (cttc.wSessionID IS NULL OR ettieb.wYearMth = @sYearMth)
+		--AND cttc.wSessionID IS NULL
+	GROUP BY
+		ettieb.wSessionID, 
+		cttc.wSessionID,
+		etr.wRatio, 
+		ettieb.wDate, 
+		ettieb.wYearMth
 
-	;WITH cteAllTelebetTranInfo_EasyBet AS (
-		SELECT RowID, wSessionID, wType, wDate, wHasFundIn, wHasBet, wCapital, wTableCheckOutAmt, wWithdrawal_Capital, wWithdrawal_Win,
-		wWinLoss, wRolling, wYearMth
-		FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
-		UNION ALL
-		SELECT RowID, wSessionID, wType, wDate, wHasFundIn, wHasBet, wCapital, wTableCheckOutAmt, wWithdrawal_Capital, wWithdrawal_Win,
-		wWinLoss, wRolling, wYearMth
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
-	), cteAllTelebetTran AS (
-		SELECT RowID, wAgentCodeIn, wCurrCode, wSessionID, wRatio, wCustomerRid FROM dbo.eTelebetTran AS ett WITH (nolock)
-		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCurrCode, wSessionID, wRatio, wCustomerRid FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
-	), cteDaySum AS
-	(
-		SELECT ettieb.wDate,
-			ettieb.wYearMth,
-			--零佔
-			SUM(CASE WHEN etbr.wBPlayRatio = 0 THEN ((CASE WHEN (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win) > 0 THEN (ettieb.wCapital - (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win)) ELSE ettieb.wCapital - ettieb.wTableCheckOutAmt END)  * curr.wFxRate / 10000) ELSE 0 END) AS wZeroTotFundInOutAmt_Date,
-			SUM(CASE WHEN etbr.wBPlayRatio = 0 THEN (ettieb.wTableCheckOutAmt * curr.wFxRate/ 10000) ELSE 0 END) AS wZeroTotTableCheckOutAmt,
-			SUM(CASE WHEN etbr.wBPlayRatio = 0 THEN (ettieb.wWinLoss * curr.wFxRate/ 10000) ELSE 0 END) AS wZeroTotWinLoss_Date,
-			SUM(CASE WHEN etbr.wBPlayRatio = 0 THEN (ettieb.wRolling * curr.wFxRate/ 10000) ELSE 0 END) AS wZeroTotRolling_Date,
-			COUNT(DISTINCT(CASE WHEN etbr.wBPlayRatio = 0 THEN (CASE WHEN ettieb.wHasBet = 'Y' THEN ett.wCustomerRid END) END)) AS wZeroBetCnt,
-			SUM(CASE WHEN etbr.wBPlayRatio = 0 THEN (CASE WHEN ettieb.wHasFundIn = 'Y' THEN 1 ELSE 0 END) ELSE 0 END) AS wZeroFundInCnt,
-			--半佔
-			SUM(CASE WHEN etbr.wBPlayRatio = 50 THEN ((CASE WHEN (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win) > 0 THEN (ettieb.wCapital - (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win)) ELSE ettieb.wCapital - ettieb.wTableCheckOutAmt END)  * curr.wFxRate / 10000) ELSE 0 END) AS wHalfTotFundInOutAmt_Date,
-			SUM(CASE WHEN etbr.wBPlayRatio = 50 THEN (ettieb.wTableCheckOutAmt * curr.wFxRate/ 10000) ELSE 0 END) AS wHalfTotTableCheckOutAmt,
-			SUM(CASE WHEN etbr.wBPlayRatio = 50 THEN (ettieb.wWinLoss * curr.wFxRate/ 10000) ELSE 0 END) AS wHalfTotWinLoss_Date,
-			SUM(CASE WHEN etbr.wBPlayRatio = 50 THEN (ettieb.wRolling * curr.wFxRate/ 10000) ELSE 0 END) AS wHalfTotRolling_Date,
-			COUNT(DISTINCT(CASE WHEN etbr.wBPlayRatio = 50 THEN (CASE WHEN ettieb.wHasBet = 'Y' THEN ett.wCustomerRid END) END)) AS wHalfBetCnt,
-			SUM(CASE WHEN etbr.wBPlayRatio = 50 THEN (CASE WHEN ettieb.wHasFundIn = 'Y' THEN 1 ELSE 0 END) ELSE 0 END) AS wHalfFundInCnt,
-			--全佔
-			SUM(CASE WHEN etbr.wBPlayRatio IN (88,86) THEN ((CASE WHEN (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win) > 0 THEN (ettieb.wCapital - (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win))ELSE ettieb.wCapital - ettieb.wTableCheckOutAmt END)  * curr.wFxRate / 10000) ELSE 0 END) AS wFullTotFundInOutAmt_Date,
-			SUM(CASE WHEN etbr.wBPlayRatio IN (88,86)  THEN (ettieb.wTableCheckOutAmt * curr.wFxRate/ 10000) ELSE 0 END) AS wFullTotTableCheckOutAmt,
-			SUM(CASE WHEN etbr.wBPlayRatio IN (88,86)  THEN (ettieb.wWinLoss * curr.wFxRate/ 10000) ELSE 0 END) AS wFullTotWinLoss_Date,
-			SUM(CASE WHEN etbr.wBPlayRatio IN (88,86)  THEN (ettieb.wRolling * curr.wFxRate/ 10000) ELSE 0 END) AS wFullTotRolling_Date,
-			COUNT(DISTINCT(CASE WHEN etbr.wBPlayRatio IN (88,86) THEN (CASE WHEN ettieb.wHasBet = 'Y' THEN ett.wCustomerRid END) END)) AS wFullBetCnt,
-			SUM(CASE WHEN etbr.wBPlayRatio IN (88,86) THEN (CASE WHEN ettieb.wHasFundIn = 'Y' THEN 1 ELSE 0 END) ELSE 0 END) AS wFullFundInCnt,
-			--All
-			SUM((CASE WHEN (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win) > 0 THEN (ettieb.wCapital - (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win)) ELSE ettieb.wCapital - ettieb.wTableCheckOutAmt END)  * curr.wFxRate / 10000) AS wAllTotFundInOutAmt_Date,
-			SUM(ettieb.wTableCheckOutAmt * curr.wFxRate/ 10000) AS wAllTotTableCheckOutAmt,
-			SUM(ettieb.wWinLoss * curr.wFxRate/ 10000) AS wAllTotWinLoss_Date,
-			SUM(ettieb.wRolling * curr.wFxRate/ 10000) AS wAllTotRolling_Date,
-			COUNT(distinct (CASE WHEN ettieb.wHasBet = 'Y' THEN ett.wCustomerRid END)) AS wAllBetCnt,
-			SUM(CASE WHEN ettieb.wHasFundIn = 'Y' THEN 1 ELSE 0 END) AS wAllFundInCnt
-		FROM cteAllTelebetTranInfo_EasyBet ettieb
-		INNER JOIN cteAllTelebetTran ett
-			ON ett.wSessionID = ettieb.wSessionID
-		INNER JOIN @stmpCurrRate curr 
-			ON curr.wCurrCode = ett.wCurrCode
-		LEFT JOIN #sSessionBPlayRatio etbr
-			ON etbr.wSessionID = ettieb.wSessionID
-		WHERE ettieb.wDate = @pDate
-			AND ettieb.wType = 'DAY_END_SETTLE'
-		GROUP BY ettieb.wDate, ettieb.wYearMth
-	), cteMonthSum AS
-	(
-		SELECT ettieb.wYearMth,
-			--零佔
-			SUM(CASE WHEN etbr.wBPlayRatio = 0 THEN ((CASE WHEN (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win) > 0 THEN (ettieb.wCapital - (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win)) ELSE ettieb.wCapital - ettieb.wTableCheckOutAmt END)  * curr.wFxRate / 10000) ELSE 0 END) AS wZeroTotFundInOutAmt_Month,
-			SUM(CASE WHEN etbr.wBPlayRatio = 0 THEN (ettieb.wWinLoss * curr.wFxRate/ 10000) ELSE 0 END) AS wZeroTotWinLoss_Month,
-			SUM(CASE WHEN etbr.wBPlayRatio = 0 THEN (ettieb.wRolling * curr.wFxRate/ 10000) ELSE 0 END) AS wZeroTotRolling_Month,
-			--半佔
-			SUM(CASE WHEN etbr.wBPlayRatio = 50 THEN ((CASE WHEN (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win) > 0 THEN (ettieb.wCapital - (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win)) ELSE ettieb.wCapital - ettieb.wTableCheckOutAmt END)  * curr.wFxRate / 10000) ELSE 0 END) AS wHalfTotFundInOutAmt_Month,
-			SUM(CASE WHEN etbr.wBPlayRatio = 50 THEN (ettieb.wWinLoss * curr.wFxRate/ 10000) ELSE 0 END) AS wHalfTotWinLoss_Month,
-			SUM(CASE WHEN etbr.wBPlayRatio = 50 THEN (ettieb.wRolling * curr.wFxRate/ 10000) ELSE 0 END) AS wHalfTotRolling_Month,
-			--全佔
-			SUM(CASE WHEN etbr.wBPlayRatio IN (88,86) THEN ((CASE WHEN (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win) > 0 THEN (ettieb.wCapital - (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win))ELSE ettieb.wCapital - ettieb.wTableCheckOutAmt END)  * curr.wFxRate / 10000) ELSE 0 END) AS wFullTotFundInOutAmt_Month,
-			SUM(CASE WHEN etbr.wBPlayRatio IN (88,86) THEN (ettieb.wWinLoss * curr.wFxRate/ 10000) ELSE 0 END) AS wFullTotWinLoss_Month,
-			SUM(CASE WHEN etbr.wBPlayRatio IN (88,86) THEN (ettieb.wRolling * curr.wFxRate/ 10000) ELSE 0 END) AS wFullTotRolling_Month,
-			--All
-			SUM((CASE WHEN (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win) > 0 THEN (ettieb.wCapital - (ettieb.wWithdrawal_Capital + ettieb.wWithdrawal_Win)) ELSE ettieb.wCapital - ettieb.wTableCheckOutAmt END)  * curr.wFxRate / 10000) AS wAllTotFundInOutAmt_Month,
-			SUM(ettieb.wWinLoss * curr.wFxRate/ 10000) AS wAllTotWinLoss_Month,
-			SUM(ettieb.wRolling * curr.wFxRate/ 10000) AS wAllTotRolling_Month
-		FROM cteAllTelebetTranInfo_EasyBet ettieb
-		INNER JOIN cteAllTelebetTran ett
-			ON ett.wSessionID = ettieb.wSessionID
-		INNER JOIN @stmpCurrRate curr 
-			ON curr.wCurrCode = ett.wCurrCode
-		LEFT JOIN #sSessionBPlayRatio etbr
-			ON etbr.wSessionID = ettieb.wSessionID
-		WHERE ettieb.wYearMth = @sYearMth
-			AND ettieb.wType = 'DAY_END_SETTLE'
-		GROUP BY ettieb.wYearMth
+	;WITH cteDaySum AS (
+		SELECT 
+			stil.wDate,
+			CASE WHEN stil.wRatio > 50 THEN 100 ELSE stil.wRatio END AS wRatio,
+			SUM(stil.wWinLoss / 10000) AS wTotWinLoss_Date,
+			SUM(stil.wRolling / 10000) AS wTotRolling_Date,
+			SUM((CASE WHEN (stil.wWithdrawal_Capital + stil.wWithdrawal_Win) > 0 THEN (stil.wCapital - (stil.wWithdrawal_Capital + stil.wWithdrawal_Win)) ELSE stil.wCapital - stil.wTableCheckOutAmt END) * (1 - stil.wRatio / 100) / 10000) AS wTotFundInOutAmt_Date,
+			SUM(stil.wHasBet) AS wBetCnt,
+			SUM(stil.wHasFundIn) AS wFundInCnt,
+			SUM(stil.wTableCheckOutAmt / 10000) AS wTableCheckOutAmt
+		FROM #sTelebetInfoList stil
+		WHERE 
+			stil.wDate = @pDate
+		GROUP BY
+			stil.wDate, 
+			CASE WHEN stil.wRatio > 50 THEN 100 ELSE stil.wRatio END
+	), cteMthSum AS (
+		SELECT 
+			stil.wYearMth,
+			CASE WHEN stil.wRatio > 50 THEN 100 ELSE stil.wRatio END AS wRatio,
+			SUM(stil.wWinLoss / 10000) AS wTotWinLoss_Month,
+			SUM(stil.wRolling / 10000) AS wTotRolling_Month,
+			SUM((CASE WHEN (stil.wWithdrawal_Capital + stil.wWithdrawal_Win) > 0 THEN (stil.wCapital - (stil.wWithdrawal_Capital + stil.wWithdrawal_Win)) ELSE stil.wCapital - stil.wTableCheckOutAmt END) * (1 - stil.wRatio / 100) / 10000) AS wTotFundInOutAmt_Month,
+			SUM(stil.wTableCheckOutAmt / 10000) AS wTableCheckOutAmt
+		FROM #sTelebetInfoList stil
+		WHERE 
+			stil.wDate <= @pDate
+			AND stil.wYearMth = @sYearMth
+		GROUP BY
+			stil.wYearMth,
+			CASE WHEN stil.wRatio > 50 THEN 100 ELSE stil.wRatio END
+	), cteCurrPoint AS (
+		SELECT 			
+			CASE WHEN stil.wRatio > 50 THEN 100 ELSE stil.wRatio END AS wRatio,
+			(SUM(stil.wCapital) + SUM(stil.wWinLoss) - SUM(CASE WHEN (stil.wWithdrawal_Capital + stil.wWithdrawal_Win) > 0 THEN (stil.wWithdrawal_Capital + stil.wWithdrawal_Win) ELSE stil.wTableCheckOutAmt END)) / 10000 AS wTotTableCheckOutAmt
+		FROM #sTelebetInfoList stil
+		WHERE 
+			stil.wIsCurrPoint = 'Y'
+		GROUP BY
+			CASE WHEN stil.wRatio > 50 THEN 100 ELSE stil.wRatio END
 	)
-	INSERT INTO @rtn
+	INSERT INTO #rtnLst
 	(
-		wType,
-		wTotWinLoss_Date,
-		wTotWinLoss_Month,
-		wTotRolling_Date,
-		wTotRolling_Month,
-		wBetCnt,
-		wFundInCnt,
-		wTotFundInOutAmt_Date,
-		wTotFundInOutAmt_Month,
-		wTotTableCheckOutAmt
-	)
+	    wType,
+	    wTotWinLoss_Date,
+	    wTotWinLoss_Month,
+	    wTotRolling_Date,
+	    wTotRolling_Month,
+	    wBetCnt,
+	    wFundInCnt,
+	    wTotFundInOutAmt_Date,
+	    wTotFundInOutAmt_Month,
+	    wTotTableCheckOutAmt,
+	    wSeq
+	)	
 	SELECT 
-	'ZeroRatio' AS wType,
-	ds.wZeroTotWinLoss_Date,
-	ms.wZeroTotWinLoss_Month,
-	ds.wZeroTotRolling_Date,
-	ms.wZeroTotRolling_Month,
-	ds.wZeroBetCnt,
-	ds.wZeroFundInCnt,
-	ds.wZeroTotFundInOutAmt_Date,
-	ms.wZeroTotFundInOutAmt_Month,
-	ds.wZeroTotTableCheckOutAmt
+		CASE WHEN ds.wRatio = 0 THEN 'ZeroRatio' ELSE 
+			CASE WHEN ds.wRatio = 50 THEN 
+				'HalfRatio' 
+			ELSE 
+				'FullRatio'
+			END 
+		END AS wType,
+		ROUND(ds.wTotWinLoss_Date, 0, 1) * -1 AS wTotWinLoss_Date,
+		ROUND(ms.wTotWinLoss_Month, 0, 1) * -1 AS wTotWinLoss_Month,
+		ROUND(ds.wTotRolling_Date, 0, 1) AS wTotRolling_Date,
+		ROUND(ms.wTotRolling_Month, 0, 1) AS wTotRolling_Month,	
+		ds.wBetCnt,
+		ds.wFundInCnt,
+		ROUND(ds.wTotFundInOutAmt_Date, 0, 1) AS wTotFundInOutAmt_Date,
+		ROUND(ms.wTotFundInOutAmt_Month, 0, 1) AS wTotFundInOutAmt_Month,
+		ROUND(cp.wTotTableCheckOutAmt, 0, 1) AS wTotTableCheckOutAmt,
+		ds.wRatio
 	FROM cteDaySum ds
-	INNER JOIN  cteMonthSum ms ON ms.wYearMth = ds.wYearMth
-	UNION
+	INNER JOIN cteMthSum ms 
+		ON ms.wRatio = ds.wRatio
+	INNER JOIN cteCurrPoint cp
+		ON cp.wRatio = ds.wRatio
+	
+	INSERT INTO #rtnLst
+	(
+	    wType,
+	    wTotWinLoss_Date,
+	    wTotWinLoss_Month,
+	    wTotRolling_Date,
+	    wTotRolling_Month,
+	    wBetCnt,
+	    wFundInCnt,
+	    wTotFundInOutAmt_Date,
+	    wTotFundInOutAmt_Month,
+	    wTotTableCheckOutAmt,
+	    wSeq
+	)	
 	SELECT 
-	'HalfRatio' AS wType,
-	ds.wHalfTotWinLoss_Date,
-	ms.wHalfTotWinLoss_Month,
-	ds.wHalfTotRolling_Date,
-	ms.wHalfTotRolling_Month,
-	ds.wHalfBetCnt,
-	ds.wHalfFundInCnt,
-	ds.wHalfTotFundInOutAmt_Date,
-	ms.wHalfTotFundInOutAmt_Month,
-	ds.wHalfTotTableCheckOutAmt
-	FROM cteDaySum ds
-	INNER JOIN  cteMonthSum ms ON ms.wYearMth = ds.wYearMth
-	UNION
-	SELECT 
-	'FullRatio' AS wType,
-	ds.wFullTotWinLoss_Date,
-	ms.wFullTotWinLoss_Month,
-	ds.wFullTotRolling_Date,
-	ms.wFullTotRolling_Month,
-	ds.wFullBetCnt,
-	ds.wFullFundInCnt,
-	ds.wFullTotFundInOutAmt_Date,
-	ms.wFullTotFundInOutAmt_Month,
-	ds.wFullTotTableCheckOutAmt
-	FROM cteDaySum ds
-	INNER JOIN  cteMonthSum ms ON ms.wYearMth = ds.wYearMth
-	UNION
-	SELECT 
-	'ALL' AS wType,
-	ds.wAllTotWinLoss_Date,
-	ms.wAllTotWinLoss_Month,
-	ds.wAllTotRolling_Date,
-	ms.wAllTotRolling_Month,
-	ds.wAllBetCnt,
-	ds.wAllFundInCnt,
-	ds.wAllTotFundInOutAmt_Date,
-	ms.wAllTotFundInOutAmt_Month,
-	ds.wAllTotTableCheckOutAmt
-	FROM cteDaySum ds
-	INNER JOIN  cteMonthSum ms ON ms.wYearMth = ds.wYearMth
+		'ALL' AS wType,
+		ROUND(SUM(ds.wTotWinLoss_Date), 0, 1) AS wTotWinLoss_Date,
+		ROUND(SUM(ds.wTotWinLoss_Month), 0, 1) AS wTotWinLoss_Month,
+		ROUND(SUM(ds.wTotRolling_Date), 0, 1) AS wTotRolling_Date,
+		ROUND(SUM(ds.wTotRolling_Month), 0, 1) AS wTotRolling_Month,
+		SUM(ds.wBetCnt) AS wBetCnt,
+		SUM(ds.wFundInCnt) AS wFundInCnt,
+		ROUND(SUM(ds.wTotFundInOutAmt_Date), 0, 1) AS wTotFundInOutAmt_Date,
+		ROUND(SUM(ds.wTotFundInOutAmt_Month), 0, 1) AS wTotFundInOutAmt_Month,
+		ROUND(SUM(ds.wTotTableCheckOutAmt), 0, 1) AS wTotTableCheckOutAmt,
+		999
+	FROM #rtnLst ds
 
-	SELECT * FROM @rtn
+
+
+	;WITH cteBetInfo AS (
+		SELECT 
+			eebgh.wSessionID, 
+			eebgh.wCompNo,
+			eebgh.wCageCodeIn,
+			eebgh.wTranDateTime, 
+			eebgh.wBetAmt, 
+			eebgh.wWinlossAmt 
+		FROM telb.eEasyBetGameHist eebgh
+		INNER JOIN #sGameHistShift sghs
+			ON sghs.wCompNo = eebgh.wCompNo
+			AND sghs.wCageCodeIn = eebgh.wCageCodeIn
+			AND sghs.wType = 'M'
+		WHERE 
+			eebgh.wTranType = 'BH'
+			AND eebgh.wHasSeat = 'N'
+			AND eebgh.wTranDateTime BETWEEN sghs.wStartDateTime AND sghs.wEndDateTime
+	),
+	cteDaySum AS (
+		SELECT 
+			'HasSeat' AS wType,
+            ROUND(SUM(bi.wWinlossAmt) / 10000, 0, 1) * -1 AS wTotWinLoss_Date,
+			ROUND(SUM(bi.wBetAmt) / 10000, 0, 1) AS wTotRolling_Date,
+			COUNT(1) AS wBetCnt,
+			COUNT(bi.wSessionID) AS wFundInCnt
+		FROM cteBetInfo bi
+		INNER JOIN #sGameHistShift sghs
+			ON sghs.wCompNo = bi.wCompNo
+			AND sghs.wCageCodeIn = bi.wCageCodeIn
+			AND sghs.wType = 'D'
+		WHERE
+			bi.wTranDateTime BETWEEN sghs.wStartDateTime AND sghs.wEndDateTime
+	),
+	cteMthSum AS (
+		SELECT 
+			'HasSeat' AS wType,
+            ROUND(SUM(bi.wWinlossAmt) / 10000, 0, 1) * -1 AS wTotWinLoss_Month,
+			ROUND(SUM(bi.wBetAmt) / 10000, 0, 1) AS wTotRolling_Month
+		FROM cteBetInfo bi
+	),
+	cteTmpCount AS (
+		SELECT 
+			'HasSeat' AS wType,            
+			ett.wCustomerRid, 
+			ett.wRatio
+		FROM cteBetInfo bi
+		INNER JOIN #sGameHistShift sghs
+			ON sghs.wCompNo = bi.wCompNo
+			AND sghs.wCageCodeIn = bi.wCageCodeIn
+			AND sghs.wType = 'D'
+		INNER JOIN dbo.eTelebetTran ett
+			ON ett.wSessionID = bi.wSessionID
+		WHERE
+			bi.wTranDateTime BETWEEN sghs.wStartDateTime AND sghs.wEndDateTime
+		GROUP BY 
+			ett.wCustomerRid,
+            ett.wRatio
+			
+	),
+	cteCount AS (
+	SELECT 
+			'HasSeat' AS wType,            
+			COUNT(1) AS wFundInCnt
+		FROM cteTmpCount bi		
+	)
+	INSERT INTO #rtnLst
+	(
+	    wType,
+	    wTotWinLoss_Date,
+	    wTotWinLoss_Month,
+	    wTotRolling_Date,
+	    wTotRolling_Month,
+	    wBetCnt,
+	    wFundInCnt,
+	    wTotFundInOutAmt_Date,
+	    wTotFundInOutAmt_Month,
+	    wTotTableCheckOutAmt,
+	    wSeq
+	)	
+	SELECT cd.wType,
+           cd.wTotWinLoss_Date,           
+           cm.wTotWinLoss_Month,
+		   cd.wTotRolling_Date,
+           cm.wTotRolling_Month,
+		   cd.wBetCnt,
+		   cc.wFundInCnt,
+		   0,
+		   0,
+		   0,
+		   101
+	FROM cteDaySum cd
+	INNER JOIN cteMthSum cm
+		ON cm.wType = cd.wType
+	INNER JOIN cteCount cc
+		ON cc.wType = cd.wType
+
+
+	
+	SELECT wType,
+           wTotWinLoss_Date,
+           wTotWinLoss_Month,
+           wTotRolling_Date,
+           wTotRolling_Month,
+           wBetCnt,
+           wFundInCnt,
+           wTotFundInOutAmt_Date,
+           wTotFundInOutAmt_Month,
+           wTotTableCheckOutAmt
+	FROM #rtnLst 
+	ORDER BY wSeq
+
+	IF OBJECT_ID('tempdb..#sTelebetInfoList') IS NOT NULL
+		DROP TABLE #sTelebetInfoList
+
+	IF OBJECT_ID('tempdb..#sPlaceShift') IS NOT NULL
+		DROP TABLE #sPlaceShift
+
+	IF OBJECT_ID('tempdb..#sGameHistShift') IS NOT NULL
+		DROP TABLE #sGameHistShift
+
+	IF OBJECT_ID('tempdb..#rtnLst') IS NOT NULL
+		DROP TABLE #rtnLst
 END
 GO

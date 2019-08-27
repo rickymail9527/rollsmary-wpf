@@ -33,7 +33,7 @@ namespace RollsMary.Marker.ViewModel {
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.CREDITDTL;
-            //ModuleTitle = "Currency Rate";
+            //ModuleTitle = "Currency Rate";IsNotCentralCredit
             SetDtlTitleName(Lang.typeCREDITDTL_Core);
             base.Set_ViewModel();
         }
@@ -323,6 +323,7 @@ namespace RollsMary.Marker.ViewModel {
                 CreditTranData.wIsDirectCreditAcc = obj.wIsDirectCreditAcc;
                 CreditTranData.wExtGrpCreditAmtOrg = CreditTranData.wExtGrpCreditAmt = obj.wExtGrpCreditAmt;
                 CreditTranData.wPokerCreditAmtOrg = CreditTranData.wPokerCreditAmt = obj.wPokerCreditAmt;
+                CreditTranData.wCreditPresetAmt = obj.wCreditPresetAmt;
                 if (!IsNotCentralCredit) {
                     CreditTranData.wUpdBy = obj.wUpdBy;
                     CreditTranData.wUpdDt = obj.wUpdDt;

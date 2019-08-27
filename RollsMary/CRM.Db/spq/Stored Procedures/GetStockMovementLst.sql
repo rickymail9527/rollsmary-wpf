@@ -198,7 +198,7 @@ AS
                     c.wRecordCount
             FROM    cteData d ,
                     cteCount c
-            ORDER BY d.RowID DESC
+            ORDER BY d.wCrtDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );

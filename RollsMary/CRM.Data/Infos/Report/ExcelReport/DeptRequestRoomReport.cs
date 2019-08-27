@@ -269,7 +269,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     // 狀態
                     _ws.Cells[_row, 21].Value = item.wReqStatus;
                     // 完成/批核/需求數量
-                    _ws.Cells[_row, 22].Value = $"{item.wUnCompletedRoomQty}/{item.wCancelledRoomQty}/{item.wCompletedNotReqRoomQty}/{item.wCompletedReqRoomQty}/{item.wCompletedRoomQty}";
+                    _ws.Cells[_row, 22].Value = $"{item.wUnCompletedRoomQty}/{item.wCancelledRoomQty}/{item.wCompletedNotReqRoomQty}/{item.wCompletedReqRoomQty}/{item.wRequestRoomQty}";
                     // 金額
                     _ws.Cells[_row, 23].Value = item.wTotalAmt.ToString("#,##0.##");
                     // 最後修改人

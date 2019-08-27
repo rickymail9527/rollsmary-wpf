@@ -1,4 +1,5 @@
-﻿using RollsMary.Data.Infos.WebApi;
+﻿using Newtonsoft.Json;
+using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share.Helper;
 using RollsMary.Web.Helpers;
@@ -124,11 +125,18 @@ namespace RollsMary.Web.Api_For_UO {
                         string _xmlResponse = SysUtil.XmlResponse(_result); // 2018-04-11 Fix Api_For_UO/AgentCard.aspx有2組XML OUTPUT 的Bug
 
                         _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, _xmlResponse);
+                        //2019-08-21 18:01:52 加API Log
+                        try {
+                            _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl, JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", _xmlResponse, 0, "C");
+                        } finally { }
                     } else {
                         SysUtil.XmlResponse(null, false);
                     }
                 } catch (Exception ex) {
                     _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, "", ex);
+                    try {
+                        _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl, JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", ex.Message + ex.StackTrace, 0, "C");
+                    } finally { }
                 }
             }
         }

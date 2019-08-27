@@ -67,6 +67,7 @@ CREATE PROCEDURE [spq].[GetRptMarker_Report]
 )
 AS
 BEGIN
+
 	SET NOCOUNT ON	
 	DECLARE @sCompList TABLE
     (
@@ -105,7 +106,24 @@ BEGIN
 		wLvlAgentCodeIn varchar(14),
 		wLevel int
 	);
-	/* --For DBML/EDMX
+
+	CREATE TABLE #sRateList
+	(
+		wCompNo INT,
+		wCageCodeIn VARCHAR(14), 
+    	wRollTypeCode VARCHAR(10) ,
+		wPlayType VARCHAR(10) ,
+		wChipCode VARCHAR(10) ,
+		wCurrCode VARCHAR(3) ,
+		wAgentCodeIn VARCHAR(14) ,
+		wLvlAgentCodeIn VARCHAR(14) ,
+		wCommRate NUMERIC(18,6) DEFAULT 0,
+		wDiffRate NUMERIC(18,6) DEFAULT 0,
+		wDrinkRate NUMERIC(18,6) DEFAULT 0,
+		wIsRewards VARCHAR(1)
+	);
+	 --For DBML/EDMX
+	 /*
 	Declare  @MarkerReport table(
 		RowID bigint,
 		wCompNo int,
@@ -125,7 +143,7 @@ BEGIN
 		wIOUType nvarchar(10) , 
 		wAgentCodeIn varchar(14) , 
 		wAgentCode nvarchar(20) , 
-		wAgentCName nvarchar(30) ,
+		wAgentCName nvarchar(50) ,
 		wAgentCode_Display nvarchar(40) ,  
 		wDnAgentCode nvarchar(20) , 		
 		wDnAgentCName nvarchar(30) ,
@@ -148,7 +166,9 @@ BEGIN
 		wUpdateUser  nvarchar(30),
 		wPenalty NUMERIC(18,4),
 		wCurrCodeCName nvarchar(20),
-		wCurrCodeEName nvarchar(20)
+		wCurrCodeEName nvarchar(20),
+		wTotIOURateDiff NUMERIC(18,4),
+		wTotIOURateDiffHKD NUMERIC(18,4)
 		--ag1Sort1 nvarchar(20) ,
 		--ag1Sort2 nvarchar(20) ,
 		--ag1Sort3 nvarchar(20) ,
@@ -158,7 +178,8 @@ BEGIN
 	);
 	  Select * from @MarkerReport;
 	return;
-	--*/
+	*/
+	
 
 	Create   table #Markertmp(
 		RowID bigint identity(1,1) primary key,
@@ -173,7 +194,7 @@ BEGIN
 		wIOUType varchar(10) , 
 		wAgentCodeIn varchar(14) , 
 		wAgentCode nvarchar(20) ,  
-		wAgentCName nvarchar(30) ,
+		wAgentCName nvarchar(50) ,
 		wAgentCode_Display nvarchar(40) , 
 		wDnAgentCode nvarchar(20) , 		
 		wDnAgentCName nvarchar(30) ,
@@ -194,6 +215,8 @@ BEGIN
 		wCreditDay int,
 		wPassDays int,
 		wUpdateUser  nvarchar(30) ,
+		wTotIOURateDiff NUMERIC(18,4),
+		wTotIOURateDiffHKD  NUMERIC(18,4)
 		--ag1Sort1 nvarchar(20) ,
 		--ag1Sort2 nvarchar(20) ,
 		--ag1Sort3 nvarchar(20) ,
@@ -215,7 +238,7 @@ BEGIN
 		wAgentCodeIn varchar(14) , 
 		wAgentCode nvarchar(20) , 
 		wAgentCode_Display nvarchar(40) , 
-		wAgentCName nvarchar(30) , 
+		wAgentCName nvarchar(50) , 
 		wDnAgentCode nvarchar(20) , 		
 		wDnAgentCName nvarchar(30) ,
 		wDnAgentCode_Display nvarchar(40) , 
@@ -317,7 +340,7 @@ BEGIN
 		Where 
 			--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 			Convert(date, e.wCurDateTime) > @pDate
-			And e.wTranType IN ('SR','IR','CIR') 
+			And e.wTranType IN ('SR','IR','CIR','PR') 
 			And (@pType = '' Or e.wIOUType = @pType)
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn
@@ -394,7 +417,7 @@ BEGIN
 				(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
 			AND
 				(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
 			AND 
@@ -505,7 +528,7 @@ BEGIN
 					( wCompNo, wCageCodeIn, wDate, wCurDateTime, wLocationGrp, wCName, wRefNo, wTranType, wIOUType, wAgentCodeIn,
 						wAgentCode, wAgentCName, wAgentCode_Display, wDnAgentCode, wDnAgentCName, wDnAgentCode_Display, wLineGrp,
 						wBorrower, wDueDate, wCurrCode, wAmount, wOutstanding, wOverdueDay, wRemark, wTranGroup, wAgentCodeInRoll,
-						wAgentRoll, wAgentRollCName, wOrgDate, wCreditDay, wPassDays, wUpdateUser )
+						wAgentRoll, wAgentRollCName, wOrgDate, wCreditDay, wPassDays, wUpdateUser, wTotIOURateDiff, wTotIOURateDiffHKD)
 			Select 
 				wCompNo,
 				wCageCodeIn,
@@ -538,7 +561,9 @@ BEGIN
 				wOrgDate ,
 				wCreditDay ,
 				wPassDays ,
-				wUpdateUser
+				wUpdateUser,
+				0 AS wTotIOURateDiff,
+				0 AS wTotIOURateDiffHKD
 			from 
 				#MarkerReport
 			ORDER BY
@@ -587,7 +612,7 @@ BEGIN
 				(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
 			AND
 				(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
 			AND 
@@ -706,7 +731,7 @@ BEGIN
 				( wCompNo, wCageCodeIn, wDate, wCurDateTime, wLocationGrp, wCName, wRefNo, wTranType, wIOUType, wAgentCodeIn,
 					wAgentCode, wAgentCName, wAgentCode_Display, wDnAgentCode, wDnAgentCName, wDnAgentCode_Display, wLineGrp,
 					wBorrower, wDueDate, wCurrCode, wAmount, wOutstanding, wOverdueDay, wRemark, wTranGroup, wAgentCodeInRoll,
-					wAgentRoll, wAgentRollCName, wOrgDate, wCreditDay, wPassDays, wUpdateUser )
+					wAgentRoll, wAgentRollCName, wOrgDate, wCreditDay, wPassDays, wUpdateUser, wTotIOURateDiff, wTotIOURateDiffHKD)
 		Select  wCompNo, 
 				wCageCodeIn,
 				wDate ,
@@ -738,8 +763,9 @@ BEGIN
 				wOrgDate ,
 				wCreditDay ,
 				wPassDays ,
-				wUpdateUser
-
+				wUpdateUser,
+				0 AS wTotIOURateDiff,
+				0 AS wTotIOURateDiffHKD
 		from 
 			#MarkerReport
 		ORDER BY			
@@ -748,6 +774,295 @@ BEGIN
     		(CASE WHEN @pShowSubLevel = 'G' THEN ag2Sort3 ELSE ag1Sort3 END),     		
     		wAgentRoll, dbo.fnIOUTranGroup(wTranType), ag1Sort1,ag1Sort2,ag1Sort3, wCurDateTime
    end
+
+    -- OP#21076  加   特批差額
+
+	 DECLARE @sCurDate DATE,
+			 @sDiffCommShiftStartDateTime DATETIME2(7),--佣差8月31 第1更 開始時間起才算
+			 @sIsDisableCheckDiffCommStartDate VARCHAR(1), --  dbo.mSysTable 'IS_DISABLE_IOURATEDIFF_CHECK_START_DATE' 為了方便UAT, 加上此設置, Y:取消Check日期 N或沒有值: Check
+			 @sBase INT = 10000;
+	 
+	SET @sCutOffDate = @pDate;
+	 -- CONVERT(date, GETDATE());
+	SET @sCurDate = @pDate;
+	  --CONVERT(date, GETDATE());
+
+	SELECT @sIsDisableCheckDiffCommStartDate = wValue FROM dbo.mSysTable WHERE wItemCode = 'IS_DISABLE_IOURATEDIFF_CHECK_START_DATE'; --為了方便UAT, 加上此設置, Y:取消Check日期 N或沒有值: Check
+	SET @sIsDisableCheckDiffCommStartDate = ISNULL(@sIsDisableCheckDiffCommStartDate,'');
+	SELECT @sDiffCommShiftStartDateTime = MIN(cs.wStartDateTime)  FROM dbo.eCompShift AS cs WHERE cs.wDate = '2018-08-31' AND cs.wShift = '1';
+
+
+	--如果eSettleTran有記錄表示已經月結了
+	IF EXISTS(SELECT 1 FROM dbo.eSettleTran WITH(NOLOCK) WHERE wYearMth = @sYearMth)
+	BEGIN
+		;WITH cteSpecialComm AS (
+			SELECT estisc.wIOURefNo, estisc.wAgentCodeIn, estisc.wSpecialComm
+			FROM dbo.eSettleTranIOUSpecialComm estisc
+			WHERE 
+				estisc.wYearMth = convert(VARCHAR(6), DATEADD(MONTH, -1, @sCurDate), 112)
+				AND (estisc.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
+				AND estisc.wRecType IN ('CUR_COMM','BF_COMM')
+		), cteTotal AS (
+			SELECT cs.wIOURefNo,
+				   cs.wAgentCodeIn,
+				   SUM(cs.wSpecialComm) AS wSpecialComm
+			FROM cteSpecialComm cs
+			GROUP BY cs.wIOURefNo,
+					 cs.wAgentCodeIn
+		)
+		UPDATE m SET m.wTotIOURateDiff=rli.wSpecialComm
+		FROM #Markertmp m 
+		INNER JOIN cteTotal rli ON rli.wIOURefNo=m.wRefNo
+    END
+	ELSE
+	BEGIN
+		
+		--2018-10-04 @sEndDateStr用于Check Agent 是否是股東的時間Filter(dbo.eCreditTran wCurDateTime<=@sEndDateStr), 算M特批佣金差額
+		--DECLARE @sEndDateStr VARCHAR(8), @sAgentListXML XML;
+
+		--SELECT @sEndDateStr= Convert(varchar(8), wEndDate, 112) 
+		--	FROM dbo.mSettlePeriod 
+		--		WHERE wCompNo=95 AND wCageCodeIn = '9500000001' And --wYear + wMonth = @pYearMth
+		--		@sCurDate BETWEEN wStartDate AND wEndDate --2018-10-04 原本月結的Logic用的是@pYearMth的, 現時是某張單的用了時間作Check, 參考了下面的cteCurYearMonth Rolling過濾
+
+		DECLARE @sAgentListXML XML;
+		SELECT @sAgentListXML = (SELECT mt.wAgentCodeIn
+									FROM #Markertmp mt
+									GROUP BY mt.wAgentCodeIn
+									FOR XML RAW('Record'), ROOT('DataSet'));
+		INSERT INTO #sRateList (wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDiffRate, wDrinkRate, wIsRewards)
+		EXEC [spq].[GetCommRateV2_ByAgentList] @sYearMth, @sAgentListXML
+
+		;WITH    cteAllIOUTran
+			  AS ( SELECT   wAgentCodeIn ,
+							wCompNo ,
+							wCageCodeIn ,
+							wCurrCode ,
+							wRefNo ,
+							RowID ,
+							wTranType ,
+							wCurDateTime ,
+							wCreditDay ,
+							wAmount ,
+							wTotSetAmt,
+							wRollSource
+				   FROM     dbo.eIOUTran WITH ( NOLOCK )
+				   UNION ALL
+				   SELECT   wAgentCodeIn ,
+							wCompNo ,
+							wCageCodeIn ,
+							wCurrCode ,
+							wRefNo ,
+							RowID ,
+							wTranType ,
+						   wCurDateTime ,
+							wCreditDay ,
+							wAmount ,
+							wTotSetAmt,
+							wRollSource
+				   FROM     arch.vwIOUTran WITH ( NOLOCK )
+				 ),
+			cteCurYearMonth
+			  AS ( SELECT   wPeriodCodeIn ,
+							wStartDateTime ,
+							wEndDateTime ,
+							wCompNo ,
+							wCageCodeIn ,
+							wYear + wMonth AS wYearMth
+				   FROM     dbo.mSettlePeriod
+				   WHERE    @sCurDate BETWEEN wStartDate AND wEndDate
+				 ),
+			cteIOUTran
+			  AS ( SELECT   iou.wAgentCodeIn ,
+							iou.wCompNo ,
+							iou.wCageCodeIn ,
+							iou.wCurrCode ,
+							iou.wRefNo,
+							iou.wCurDateTime,
+							iou.wRollSource,
+						   -- iou.wCurDateTime ,
+							wIsIOUOverdue = CASE WHEN DATEADD(d, iou.wCreditDay - 1, CONVERT(DATE, iou.wCurDateTime)) < @sCutOffDate THEN 'Y'
+											  ELSE 'N'
+										 END 
+						 --   wExpirDate = DATEADD(d, iou.wCreditDay - 1, CONVERT(DATE, iou.wCurDateTime)) ,
+						 --   wOutstandingAmt = ( wAmount - wTotSetAmt )
+				   FROM     cteAllIOUTran iou
+				   INNER JOIN #MarkerReport m ON m.wRefNo = iou.wRefNo
+				   WHERE    --(iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND 
+							iou.wTranType IN ( 'SO', 'IO', 'CIO','PO')
+				 ),
+			cteAllRollTranDtl
+			  AS ( SELECT   RowID ,
+							wTranNo ,
+							wFxRate ,
+							wCurrCode ,
+							wYear + wMonth AS wYearMth ,
+							wPeriodCodeIn ,
+							wCompNo ,
+							wCageCodeIn
+				   FROM     dbo.eRollTranDtl WITH ( NOLOCK )
+				   UNION ALL
+				   SELECT   RowID ,
+							wTranNo ,
+							wFxRate ,
+							wCurrCode ,
+							wYear + wMonth AS wYearMth ,
+							wPeriodCodeIn ,
+							wCompNo ,
+							wCageCodeIn
+				   FROM     arch.vwRollTranDtl WITH ( NOLOCK )
+				 ),
+			cteAllRollTran
+			  AS ( SELECT   RowID ,
+							wTranNo ,
+							wPlayType
+				   FROM     dbo.eRollTran WITH ( NOLOCK )
+				   UNION ALL
+				   SELECT   RowID ,
+							wTranNo ,
+							wPlayType
+				   FROM     arch.vwRollTran WITH ( NOLOCK )
+				 ),
+			cteRollTranDtlIOURatio
+			  AS ( SELECT   rtdi.wRollTypeCode ,
+							rt.wPlayType ,
+							rtdi.wRatio ,
+							rtdi.wAmount ,
+							rtd.wFxRate ,
+							rtdi.wIOURefNo ,
+							iou.wAgentCodeIn ,
+							iou.wCompNo ,
+							iou.wCageCodeIn ,
+							iou.wCurrCode ,
+							rtd.wCurrCode AS wRollCurrCode ,
+							iou.wRollSource,
+							iou.wIsIOUOverdue,
+							iou.wCurDateTime
+						  --  iou.wExpirDate ,
+						  --  iou.wOutstandingAmt ,
+						  --  rtd.wYearMth
+				   FROM     dbo.eRollTranDtlIOURatio rtdi
+							INNER JOIN cteAllRollTranDtl AS rtd ON rtd.RowID = rtdi.wReferRID
+							INNER JOIN cteAllRollTran AS rt ON rtd.wTranNo = rt.wTranNo
+							INNER JOIN cteIOUTran AS iou ON rtdi.wIOURefNo = iou.wRefNo
+							INNER JOIN cteCurYearMonth AS cym ON rtd.wYearMth = cym.wYearMth
+																 AND rtd.wCompNo = cym.wCompNo
+																 AND rtd.wCageCodeIn = cym.wCageCodeIn
+				  -- WHERE    iou.wIsIOUOverdue = 'N'
+				  --         AND iou.wCurDateTime >= @sDiffCommShiftStartDateTime
+					--INNER JOIN  dbo.eRollTranDtl rtd ON rtdi.wReferRID = rtd.RowID
+				 ),
+			cteAllIOURateDiffGroup
+			  AS ( SELECT   srl.wCompNo ,
+							srl.wCageCodeIn ,
+							srl.wAgentCodeIn ,
+							srl.wCurrCode ,
+							srl.wRollTypeCode ,
+							srl.wPlayType ,
+							MAX(srl.wCommRate) AS wBasicRate ,
+							MAX(srl.wDiffRate) AS wIOURateDiff
+				   FROM     #sRateList srl
+				   GROUP BY srl.wCompNo ,
+							srl.wCageCodeIn ,
+							srl.wAgentCodeIn ,
+							srl.wCurrCode ,
+							srl.wRollTypeCode ,
+							srl.wPlayType
+				 ),--D073929-BR
+			cteIOURateDiffList
+			  AS ( SELECT   esis.wCompNo ,
+							esis.wCageCodeIn ,
+							esis.wCurrCode ,
+							esis.wRollTypeCode ,
+							esis.wBasicRate ,
+							esis.wIOURateDiff ,
+							rtdir.wAmount ,
+							rtdir.wIOURefNo ,
+							rtdir.wRatio ,
+							rtdir.wAgentCodeIn ,
+							rtdir.wFxRate ,
+							rtdir.wCurrCode AS wIOUCurrCode ,
+							rtdir.wRollCurrCode,
+							rtdir.wCurDateTime,
+							rtdir.wRollSource,
+							rtdir.wIsIOUOverdue
+						
+							--rtdir.wExpirDate ,
+							--rtdir.wOutstandingAmt ,
+							--rtdir.wYearMth
+				   FROM     cteAllIOURateDiffGroup esis
+							INNER JOIN cteRollTranDtlIOURatio rtdir ON esis.wCompNo = rtdir.wCompNo
+																	   AND esis.wCageCodeIn = rtdir.wCageCodeIn
+																	   AND esis.wCurrCode = rtdir.wCurrCode
+																	   AND esis.wRollTypeCode = rtdir.wRollTypeCode
+																	   AND esis.wAgentCodeIn = rtdir.wAgentCodeIn
+																	   AND esis.wPlayType = rtdir.wPlayType
+				   WHERE  
+					  rtdir.wRollSource IN('CREDIT','CIO','IOU') -- 2018-09-30 1.只看 IOU 單 借貸來源 IN(批額, IOU, 公U) iou.wRollSource IN('CREDIT','CIO','IOU') 2.還有只COMPARE ROLLTYPRCODE IN ('I','CI') wRollTypeCode IN ('I','CI')	 
+					AND 
+						 rtdir.wRollTypeCode IN ('I','CI')
+				--INNER JOIN  dbo.eRollTranDtl rtd ON
+					--ORDER BY esis.wCurrCode
+				 ),
+			cteTotal
+			  AS ( SELECT  -- ird.wCompNo ,
+						   -- ird.wCageCodeIn ,
+						   -- ird.wAgentCodeIn ,
+							ird.wIOURefNo ,
+							ird.wRollTypeCode ,
+						   -- wTotIOURateDiff = SUM(IIF(ird.wIOURateDiff < 0, 0, ird.wIOURateDiff) * ird.wAmount) ,
+						   --2018-09-30 佣差從8月31 第1更 開始時間起才算,除非是設置了@sIsDisableCheckDiffCommStartDate = 'Y'
+							wTotIOURateDiff = SUM(CASE WHEN wIsIOUOverdue = 'N' AND  (@sIsDisableCheckDiffCommStartDate = 'Y' OR ird.wCurDateTime >= @sDiffCommShiftStartDateTime) THEN  IIF(ird.wIOURateDiff < 0, 0,ird.wIOURateDiff) * ird.wAmount ELSE 0 END),
+							ird.wFxRate ,
+							ird.wCurrCode ,
+							--wTotIOURateDiffHKD = SUM(IIF(ird.wIOURateDiff < 0, 0, ird.wIOURateDiff) * ird.wAmount * ird.wFxRate) 
+							wTotIOURateDiffHKD = SUM(CASE WHEN wIsIOUOverdue = 'N' AND (@sIsDisableCheckDiffCommStartDate = 'Y' OR ird.wCurDateTime >= @sDiffCommShiftStartDateTime) THEN  IIF(ird.wIOURateDiff < 0, 0,ird.wIOURateDiff) * ird.wAmount * ird.wFxRate ELSE 0 END)
+						  --  ird.wExpirDate ,
+						--    wOutstandingAmt ,
+						 --   wYearMth
+				   FROM     cteIOURateDiffList ird
+				   GROUP BY --ird.wAgentCodeIn ,
+							--ird.wCompNo ,
+						   -- ird.wCageCodeIn ,
+							ird.wIOURefNo ,
+							ird.wRollTypeCode ,
+							ird.wCurrCode ,
+							ird.wIOUCurrCode ,
+							ird.wFxRate 
+						  --  wExpirDate ,
+						  --  wOutstandingAmt ,
+						   -- wYearMth
+				 ),
+			cteResultList
+			  AS ( SELECT --  t.wCompNo ,
+						  --  t.wCageCodeIn ,
+						   -- t.wAgentCodeIn ,
+							--a.wAgentCode_Display ,
+							--a.wAgentCode_Old ,
+							t.wIOURefNo ,
+							--wExpirDate ,
+							--wOutstandingAmt ,
+							--t.wRollTypeCode ,
+							t.wCurrCode ,
+							t.wFxRate ,
+							--wYearMth ,
+							t.wTotIOURateDiff ,
+							t.wTotIOURateDiffHKD
+				   FROM     cteTotal AS t
+					   --     INNER JOIN dbo.mAgent a ON t.wAgentCodeIn = a.wAgentCodeIn
+				   WHERE    t.wTotIOURateDiff <> 0
+				 )
+		SELECT  *
+		INTO    #ResultList_IOU
+		FROM    cteResultList;
+	
+		UPDATE m SET m.wTotIOURateDiff=rli.wTotIOURateDiff,
+					 m.wTotIOURateDiffHKD=rli.wTotIOURateDiffHKD
+		--SELECT *
+		FROM #Markertmp m 
+		INNER JOIN #ResultList_IOU rli ON rli.wIOURefNo=m.wRefNo
+	END
+
 
 	;WITH cteAllIOUPenalty AS 
      (
@@ -808,7 +1123,9 @@ BEGIN
            m.wCreditDay ,
            m.wPassDays ,
            m.wUpdateUser ,
-           (ISNULL(cip.wPenalty, 0) / 10000) AS wPenalty
+           (ISNULL(cip.wPenalty, 0) / 10000) AS wPenalty,
+		   (m.wTotIOURateDiff / 10000) AS wTotIOURateDiff,
+		   (m.wTotIOURateDiffHKD / 10000) AS wTotIOURateDiffHKD
 	FROM #Markertmp m
 	LEFT JOIN dbo.mCompany mc  with (nolock) ON mc.wCompNo = m.wCompNo 
 	LEFT JOIN dbo.mCage c WITH (NOLOCK) ON c.wCageCodeIn = m.wCageCodeIn
@@ -831,7 +1148,12 @@ BEGIN
 		DROP TABLE #TmpExcludeAgentLst
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
-
+	IF OBJECT_ID('tempdb..#sAfterRtnList') IS NOT NULL
+		DROP TABLE #sAfterRtnList
+	IF OBJECT_ID('tempdb..#ResultList_IOU') IS NOT NULL
+		DROP TABLE #ResultList_IOU 
+	IF OBJECT_ID('tempdb..#sRateList') IS NOT NULL
+		DROP TABLE #sRateList 
 END
 
 

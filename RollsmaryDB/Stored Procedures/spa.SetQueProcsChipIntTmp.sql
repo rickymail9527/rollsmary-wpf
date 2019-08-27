@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetQueProcsChipIntTmp]
 	/*
-		版面: 存款回贈 (加Queue Process gen回贈)
+		版面: 回贈 (加Queue Process gen回贈)
 	*/
 	@pProcsType VARCHAR(50),
 	@pSpParamXML XML, 

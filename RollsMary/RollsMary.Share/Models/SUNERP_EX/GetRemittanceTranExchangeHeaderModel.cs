@@ -1,0 +1,52 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+
+namespace RollsMary.Share.Models.SUNERP_EX {
+    public class GetRemittanceTranExchangeHeaderModel : INotifyPropertyChanged {
+
+
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        public double Amt_CR { get; set; }
+        public double Amt_CS { get; set; }
+
+        public DateTime CrtTimestampSync { get; set; }
+        public string BatchUUID { get; set; }
+        public string UUID { get; set; }
+
+        public DateTime UpdDtExchange { get; set; }
+
+        public string IsPriority { get; set; }
+        public int RecStatus { get; set; }
+
+        public long UpdBy { get; set; }
+        public long AuthBy { get; set; }
+
+        public string UpdByCName { get; set; }
+        public string AuthByCName { get; set; }
+
+        public long UpdByExchange { get; set; }
+        public long AuthByExchange { get; set; }
+
+        public string UpdByExchangeCName { get; set; }
+        public string AuthByExchangeCName { get; set; }
+
+        public string ResponseStatus { get; set; }
+        public string RecStatusExchange { get; set; }
+
+        private bool __wIsSelected = false;
+        public bool wIsSelected { get { return __wIsSelected; } set { __wIsSelected = value; RaisePropertyChanged("wIsSelected"); } }
+        public List<GetRemittanceTranExchangeModel> SubList { get; set; }
+
+        public bool VisExchangeBtn { get { return RecStatusExchange == "A"; } }
+        public bool VisExchangeDtlBtn { get { return RecStatusExchange == "T"; } }
+
+        private void RaisePropertyChanged(string propertyName) {
+            PropertyChangedEventHandler propertyChanged = PropertyChanged;
+            if (propertyChanged != null)
+                propertyChanged(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+}

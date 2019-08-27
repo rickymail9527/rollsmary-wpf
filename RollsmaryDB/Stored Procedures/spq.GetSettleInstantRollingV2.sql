@@ -130,7 +130,8 @@ BEGIN
 		wChipCode					varchar(10)not null,
 		wPlayType					varchar(10) not null,
 		wPlayTypeDesc				nvarchar(20) not null,
-		wIsEnableCommRate			char(1) not null,
+		wRefNo						VARCHAR(15) not null,
+		wIsEnableCommRate			char(1) not null,		
 		wIsEnableDrinkRate			char(1) not null
     )
 	SELECT * FROM @sReturnRowID; RETURN
@@ -212,6 +213,7 @@ BEGIN
 		wChipCode					VARCHAR(10),
 		wPlayType					VARCHAR(10),
 		wPlayTypeDesc				NVARCHAR(20),
+		wRefNo						VARCHAR(15),
 		wSortSeq					INT
 	)
 
@@ -231,6 +233,7 @@ BEGIN
         wAgentCodeIn varchar(14),
         wRollTypeCode nvarchar(10),
 		wTableType nvarchar(10),
+		wRefNo	VARCHAR(15),
 		wChipCode nvarchar(10),
         wCurr varchar(3),
 		wSettleCurrCode VARCHAR(3),
@@ -269,7 +272,8 @@ BEGIN
 		wAgentCodeIn varchar(14) NULL,
 		wLvlAgentCodeIn varchar(14) NULL,
 		wCommRate NUMERIC(18,6) default 0,
-		wDrinkRate NUMERIC(18,6) default 0
+		wDrinkRate NUMERIC(18,6) default 0,
+		wStatus VARCHAR(1)
     );
 
 
@@ -336,7 +340,14 @@ BEGIN
 		wCustType		CHAR(1),
 		wChipCode		VARCHAR(10),
 		wCurrCode		VARCHAR(3),
-		wPlayType		VARCHAR(10)
+		wPlayType		VARCHAR(10),
+		wCapitalType	VARCHAR(15),
+		wIsOverWrite	CHAR(1)
+	)
+
+	CREATE TABLE #sDefAPlayDeductSetting (
+		wLocationGrp		VARCHAR(15),
+		wDeductComm			INT
 	)
 
 	------------------------------------------------------------------------------------------------
@@ -528,7 +539,7 @@ BEGIN
 	-----------------------------------------
 	SET @sYear = left(@pYearMth ,4);
 	SET @sMonth = substring(@pYearMth,5,2);
-	SET @sYearMth =@pYearMth	
+	SET @sYearMth = @pYearMth	
 	--------------------------------------------------------------------------------------
 	
 	-- 拎即出佣金設定 (公司設定)
@@ -544,6 +555,38 @@ BEGIN
 		AND sics.wStatus = 'O'
 		AND sics.wType = 'D'
 		AND sics.wAgentCodeIn = ''
+		AND sics.wLineGrp = ''
+
+	;WITH cteCompLineSet AS (
+		SELECT sics.wCompNo, sics.wCageCodeIn, sics.wAgentCodeIn, sics.wChipCode, sics.wPlayType, sics.wCurrCode, sics.wCommRate_C, sics.wCommRate_S, sics.wCommRate_I, sics.wCommRate_CI, sics.wCommRate_MI,
+				   sics.wDrinkRate_C, sics.wDrinkRate_S, sics.wDrinkRate_I, sics.wDrinkRate_CI, sics.wDrinkRate_MI, sics.wHaveMthInstant, sics.wHavePoint
+		from dbo.eSettleInstantCommSet sics
+		where 
+			sics.wSettleType = 'I'
+			AND sics.wStatus = 'O'
+			AND sics.wType = 'D'
+			AND sics.wAgentCodeIn = ''
+			AND sics.wLineGrp = @sLineGrp
+	)
+	UPDATE sdsics
+	SET
+		sdsics.wCommRate_C = ccls.wCommRate_C,
+		sdsics.wCommRate_S = ccls.wCommRate_S,
+		sdsics.wCommRate_I = ccls.wCommRate_I,
+		sdsics.wCommRate_CI = ccls.wCommRate_CI,
+		sdsics.wCommRate_MI = ccls.wCommRate_MI,
+		sdsics.wDrinkRate_C = ccls.wDrinkRate_C,
+		sdsics.wDrinkRate_S = ccls.wDrinkRate_S,
+		sdsics.wDrinkRate_I = ccls.wDrinkRate_I,
+		sdsics.wDrinkRate_CI = ccls.wDrinkRate_CI,
+		sdsics.wDrinkRate_MI = ccls.wDrinkRate_MI
+	FROM #sDefSettleInstantCommSet sdsics
+	INNER JOIN cteCompLineSet ccls
+		ON ccls.wCompNo = sdsics.wCompNo
+		AND ccls.wCageCodeIn = sdsics.wCageCodeIn
+		AND ccls.wChipCode = sdsics.wChipCode
+		AND ccls.wCurrCode = sdsics.wCurrCode
+		AND ccls.wPlayType = sdsics.wPlayType
 
 	-- 拎連下線即出佣金設定
 	;WITH cteAgentLevel AS (
@@ -591,8 +634,39 @@ BEGIN
 	/* 當使用月結佣金設定, Get 月結佣金率 (eg. BX)  */
 	
 	-- Get 月結佣金率 from eSettleItemSet Table (temp List)
-	INSERT INTO #sTmpRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate )
-	EXEC [spq].[GetCommRate_Instant] 0, '', @pYearMth, @pAgentCodeIn, @pAgentCodeIn, '', 'Y', 'Y', 'Y'
+	INSERT INTO #sTmpRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wStatus )
+	EXEC [spq].[GetCommRate_Instant] 0, '', @pYearMth, @pAgentCodeIn, @pAgentCodeIn, '', 'Y', 'Y'
+	
+	-- 越南用IOU佣, update IOU佣金率update去另外4種
+	-- 2018-09-03 OP#21671, 越南又改 ... 唔用IOU, 用返A數扣20 !!! 
+	--;WITH cteCommRate_IOU AS (
+	--	SELECT srl.*
+	--	FROM #sTmpRateList srl 
+	--	INNER JOIN dbo.mCompany mc
+	--		ON mc.wCompNo = srl.wCompNo
+	--	WHERE 
+	--		mc.wLocationGrp = 'viet01'
+	--		AND srl.wRollTypeCode = 'I'
+	--)	
+	--UPDATE srl 
+	--SET 
+	--	srl.wCommRate = cri.wCommRate,
+	--	srl.wDrinkRate = cri.wDrinkRate,
+	--	srl.wStatus = cri.wStatus
+	--FROM #sTmpRateList srl
+	--INNER JOIN cteCommRate_IOU cri
+	--	ON cri.wCompNo = srl.wCompNo
+	--	AND cri.wCageCodeIn = srl.wCageCodeIn
+	--	AND cri.wPlayType = srl.wPlayType
+	--	AND cri.wChipCode = srl.wChipCode
+	--	AND cri.wCurrCode = srl.wCurrCode
+	--	AND cri.wAgentCodeIn = srl.wAgentCodeIn
+	--	AND cri.wLvlAgentCodeIn = srl.wLvlAgentCodeIn
+	--WHERE 
+	--	srl.wRollTypeCode <> 'I'
+
+	-- Clear Setting when status = 'O', 令可以自動拎返公司Setting
+	DELETE #sTmpRateList WHERE wStatus = 'O'
 
 	-- insert into RateList base on @pLocationGrp (只 insert 相關 CompNo 的月結佣金率) (eg. wCommRate 200, wDrinkRate 5)
 	-- 2017-11-16 OP#14310 馬尼拉地區即出不用給食津部分
@@ -605,6 +679,17 @@ BEGIN
 		AND slcl.wCageCodeIn = strl.wCageCodeIn
 
 	-- 正常A數如果唔比積分, 要比gei wCommRate = 月結 CommRate + 月結 DrinkRate (205 = 200 + 5) [5積分轉為佣金]
+	;WITH cteRollCombo AS (
+		SELECT 
+			DISTINCT
+			mrc.wLocationGrp, 
+			mrc.wChipCode, 
+			mrc.wPlayType, 	
+			mrc.wCurrCode
+		FROM dbo.mRollCombo mrc
+		WHERE 
+			mrc.wShowType IN ('', 'E', 'BX')
+	)
 	INSERT INTO #sDefSettleInstantCommSet
 				( wLevel, wCompNo, wCageCodeIn, wAgentCodeIn, wChipCode, wPlayType, wCurrCode, wCommRate_C, wCommRate_S,
 					wCommRate_I, wCommRate_CI, wCommRate_MI, wDrinkRate_C, wDrinkRate_S, wDrinkRate_I, wDrinkRate_CI,
@@ -625,17 +710,14 @@ BEGIN
 	FROM #sRateList srl
 	INNER JOIN dbo.mCompany mc
 		ON mc.wCompNo = srl.wCompNo
-	INNER JOIN dbo.mRollCombo mrc
-		ON 
-			mrc.wLocationGrp = mc.wLocationGrp
+	INNER JOIN cteRollCombo mrc
+		ON mrc.wLocationGrp = mc.wLocationGrp
 	WHERE 
-		mrc.wShowType IN ('', 'E')
-		AND 
-			((mc.wLocationGrp NOT IN ('kor01', 'aust01') 
-			AND srl.wChipCode = mrc.wChipCode
-			AND srl.wCurrCode = mrc.wCurrCode
-			AND srl.wPlayType = mrc.wPlayType)
-			OR mc.wLocationGrp IN ('kor01', 'aust01'))
+		((mc.wLocationGrp NOT IN ('kor01', 'aust01') 
+		AND srl.wChipCode = mrc.wChipCode
+		AND srl.wCurrCode = mrc.wCurrCode
+		AND srl.wPlayType = mrc.wPlayType)
+		OR mc.wLocationGrp IN ('kor01', 'aust01'))
 	GROUP BY
 		srl.wCompNo, 
 		srl.wCageCodeIn, 
@@ -646,19 +728,32 @@ BEGIN
 
 	-- 因為即出, 所以A數 月結佣金 (上面已將5積分轉為佣金), 必須扣 20 (即 205-20 = 185)
 	-- OP#13556 更改馬尼拉地區即出設定 (之前只有 PHP), 馬尼拉地區即出佣金率跟月結佣金一樣 (包括卡卡灣)
+	-- OP#20118 澳洲更改扣15
+	-- 2018-07-11 因越南用IOU佣, 所以唔洗扣
+	-- 2018-09-03 OP#21671, 越南又改 ... 唔用IOU, 用返A數扣20 !!! 
 	DECLARE @sDeductComm		INT = 20;
+
+	INSERT INTO #sDefAPlayDeductSetting ( wLocationGrp, wDeductComm )	SELECT 'aust01', 15
+	--INSERT INTO #sDefAPlayDeductSetting ( wLocationGrp, wDeductComm )	SELECT 'philip01', 0 -- 已合併到philip02
+	INSERT INTO #sDefAPlayDeductSetting ( wLocationGrp, wDeductComm )	SELECT 'philip02', 0
+	--INSERT INTO #sDefAPlayDeductSetting ( wLocationGrp, wDeductComm )	SELECT 'viet01', 0
+
+
 	UPDATE sdsics SET		
-		sdsics.wCommRate_C = sdsics.wCommRate_C - CASE WHEN mc.wLocationGrp IN ('philip01', 'philip02') OR sdsics.wCommRate_C = 0 THEN 0 ELSE @sDeductComm END, 
-		sdsics.wCommRate_S = sdsics.wCommRate_S - CASE WHEN mc.wLocationGrp IN ('philip01', 'philip02') OR sdsics.wCommRate_S = 0 THEN 0 ELSE @sDeductComm END, 
-		sdsics.wCommRate_I = sdsics.wCommRate_I - CASE WHEN mc.wLocationGrp IN ('philip01', 'philip02') OR sdsics.wCommRate_I = 0 THEN 0 ELSE @sDeductComm END, 
-		sdsics.wCommRate_CI = sdsics.wCommRate_CI - CASE WHEN mc.wLocationGrp IN ('philip01', 'philip02') OR sdsics.wCommRate_CI = 0 THEN 0 ELSE @sDeductComm END,
-		sdsics.wCommRate_MI = sdsics.wCommRate_MI - CASE WHEN mc.wLocationGrp IN ('philip01', 'philip02') OR sdsics.wCommRate_MI = 0 THEN 0 ELSE @sDeductComm END
+		sdsics.wCommRate_C = sdsics.wCommRate_C - CASE WHEN sdsics.wCommRate_C = 0 THEN 0 ELSE ISNULL(sdapds.wDeductComm, @sDeductComm) END, 
+		sdsics.wCommRate_S = sdsics.wCommRate_S - CASE WHEN sdsics.wCommRate_S = 0 THEN 0 ELSE ISNULL(sdapds.wDeductComm, @sDeductComm) END, 
+		sdsics.wCommRate_I = sdsics.wCommRate_I - CASE WHEN sdsics.wCommRate_I = 0 THEN 0 ELSE ISNULL(sdapds.wDeductComm, @sDeductComm) END, 
+		sdsics.wCommRate_CI = sdsics.wCommRate_CI - CASE WHEN sdsics.wCommRate_CI = 0 THEN 0 ELSE ISNULL(sdapds.wDeductComm, @sDeductComm) END,
+		sdsics.wCommRate_MI = sdsics.wCommRate_MI - CASE WHEN sdsics.wCommRate_MI = 0 THEN 0 ELSE ISNULL(sdapds.wDeductComm, @sDeductComm) END
 	FROM #sDefSettleInstantCommSet sdsics
 	INNER JOIN dbo.mCompany mc
 		ON mc.wCompNo = sdsics.wCompNo
+	LEFT JOIN #sDefAPlayDeductSetting sdapds
+		ON sdapds.wLocationGrp = mc.wLocationGrp
 	WHERE sdsics.wLevel = 1
 
-	-- 如果A數設定係扣減後大過公司預設, 就用返公司預設
+
+	-- 如果A數設定係扣減後大過公司預設, 就用返公司預設 (A數設定未確定的話, 會唔拎, 用返公司預設)
 	;WITH cteCompDef AS (
 		SELECT 
 			sdsics.wLevel, sdsics.wCompNo, sdsics.wCageCodeIn, sdsics.wAgentCodeIn, sdsics.wChipCode, sdsics.wPlayType,
@@ -669,12 +764,14 @@ BEGIN
 		WHERE sdsics.wLevel = 0
 	)
 	UPDATE sdsics SET		
-		sdsics.wCommRate_C = CASE WHEN sdsics.wCommRate_C > ccd.wCommRate_C THEN ccd.wCommRate_C ELSE sdsics.wCommRate_C END,
-		sdsics.wCommRate_S = CASE WHEN sdsics.wCommRate_S > ccd.wCommRate_S THEN ccd.wCommRate_S ELSE sdsics.wCommRate_S END, 
-		sdsics.wCommRate_I = CASE WHEN sdsics.wCommRate_I > ccd.wCommRate_I THEN ccd.wCommRate_I ELSE sdsics.wCommRate_I END, 
-		sdsics.wCommRate_CI = CASE WHEN sdsics.wCommRate_CI > ccd.wCommRate_CI THEN ccd.wCommRate_CI ELSE sdsics.wCommRate_CI END,
-		sdsics.wCommRate_MI = CASE WHEN sdsics.wCommRate_MI > ccd.wCommRate_MI THEN ccd.wCommRate_MI ELSE sdsics.wCommRate_MI END
+		sdsics.wCommRate_C = CASE WHEN  (sdsics.wCommRate_C > ccd.wCommRate_C	AND mc.wLocationGrp <> 'philip02') THEN ccd.wCommRate_C ELSE sdsics.wCommRate_C END,
+		sdsics.wCommRate_S = CASE WHEN  (sdsics.wCommRate_S > ccd.wCommRate_S	AND mc.wLocationGrp <> 'philip02') THEN ccd.wCommRate_S ELSE sdsics.wCommRate_S END, 
+		sdsics.wCommRate_I = CASE WHEN  (sdsics.wCommRate_I > ccd.wCommRate_I	AND mc.wLocationGrp <> 'philip02') THEN ccd.wCommRate_I ELSE sdsics.wCommRate_I END, 
+		sdsics.wCommRate_CI = CASE WHEN (sdsics.wCommRate_CI > ccd.wCommRate_CI AND mc.wLocationGrp <> 'philip02') THEN ccd.wCommRate_CI ELSE sdsics.wCommRate_CI END,
+		sdsics.wCommRate_MI = CASE WHEN (sdsics.wCommRate_MI > ccd.wCommRate_MI AND mc.wLocationGrp <> 'philip02') THEN ccd.wCommRate_MI ELSE sdsics.wCommRate_MI END
 	FROM #sDefSettleInstantCommSet sdsics
+	INNER JOIN dbo.mCompany mc
+		ON mc.wCompNo = sdsics.wCompNo
 	INNER JOIN cteCompDef ccd
 		ON ccd.wCompNo = sdsics.wCompNo
 		AND ccd.wCageCodeIn = sdsics.wCageCodeIn
@@ -705,7 +802,7 @@ BEGIN
 			( wLevel, wCompNo, wCageCodeIn, wAgentCodeIn, wChipCode, wPlayType, wCurrCode, wCommRate_C, wCommRate_S,
 				wCommRate_I, wCommRate_CI, wCommRate_MI, wDrinkRate_C, wDrinkRate_S, wDrinkRate_I, wDrinkRate_CI,
 				wDrinkRate_MI, wHaveMthInstant, wHavePoint )
-	SELECT 
+	SELECT DISTINCT
 		sdsics.wLevel, sdsics.wCompNo, sdsics.wCageCodeIn, sdsics.wAgentCodeIn, sdsics.wChipCode, sdsics.wPlayType,
 		sdsics.wCurrCode, sdsics.wCommRate_C, sdsics.wCommRate_S, sdsics.wCommRate_I, sdsics.wCommRate_CI,
 		sdsics.wCommRate_MI, sdsics.wDrinkRate_C, sdsics.wDrinkRate_S, sdsics.wDrinkRate_I, sdsics.wDrinkRate_CI,
@@ -718,7 +815,6 @@ BEGIN
 		AND cml.wCurrCode = sdsics.wCurrCode
 		AND cml.wPlayType = sdsics.wPlayType
 		AND cml.wLevel = sdsics.wLevel
-
 
 	-- Check Agent Comm Rate
 	-- SELECT * FROM #sSettleInstantCommSet
@@ -749,11 +845,11 @@ BEGIN
 		AND (ebpt.wAgentCodeIn = @pAgentCodeIn)
 		And isnull(ebptd.wCapitalType,'') In ('C','CM')	
 
-	INSERT INTO #sRollList 
-		( wCompNo, wAgentCodeIn, wRollTypeCode, wTableType, wChipCode, wCurr, wSettleCurrCode, wCardCode, 
-		wRolling, wDrinkGrp, wCommRate, wComm, wShowType, wPlayType, wFxRateChip )
+	INSERT INTO #sRollList
+			( wCompNo, wAgentCodeIn, wRollTypeCode, wTableType, wRefNo, wChipCode, wCurr, wSettleCurrCode, wCardCode,
+				wRolling, wDrinkGrp, wCommRate, wComm, wShowType, wPlayType, wFxRateChip )		
 	SELECT 
-		ert.wCompNo, ebpts.wBPlayAgentCodeIn, ertr.wRollTypeCode, ert.wTableType, ert.wChipCode, ert.wCurrCode, ertd.wSettleCurrCode, ert.wCardCode, 
+		ert.wCompNo, ebpts.wBPlayAgentCodeIn, ertr.wRollTypeCode, ert.wTableType, '', ert.wChipCode, ert.wCurrCode, ertd.wSettleCurrCode, ert.wCardCode, 
 		SUM(isnull(ertr.wRollRatio,0)), lc.wDrinkGrp, sebbpl.wCommRate,	sebbpl.wSettleCommission, ert.wShowType, ert.wPlayType, MAX(ertd.wFxRateChip)
 	FROM #sEasyBetBPlayLst sebbpl
 	INNER JOIN dbo.eBPlayTranSettle ebpts
@@ -788,11 +884,11 @@ BEGIN
 		AND e.wRollTypeCode IN ('C', 'MI')
 		AND e.wRollingAmt <> 0
 	)
-	INSERT INTO #sRollList 
-		( wCompNo, wAgentCodeIn, wRollTypeCode, wTableType, wChipCode, wCurr, wSettleCurrCode, wCardCode, 
-		wRolling, wDrinkGrp, wCommRate, wComm, wShowType, wPlayType, wFxRateChip )
+	INSERT INTO #sRollList
+			( wCompNo, wAgentCodeIn, wRollTypeCode, wTableType, wRefNo, wChipCode, wCurr, wSettleCurrCode, wCardCode,
+				wRolling, wDrinkGrp, wCommRate, wComm, wShowType, wPlayType, wFxRateChip )		
 	SELECT 
-		ert.wCompNo, ceb.wAgentCodeIn, ertr.wRollTypeCode, ert.wTableType, ert.wChipCode, ert.wCurrCode, ertd.wSettleCurrCode, ert.wCardCode, 
+		ert.wCompNo, ceb.wAgentCodeIn, ertr.wRollTypeCode, ert.wTableType, '', ert.wChipCode, ert.wCurrCode, ertd.wSettleCurrCode, ert.wCardCode, 
 		SUM(isnull(ertr.wRollRatio,0)), lc.wDrinkGrp, ceb.wCommRate *10000, ceb.wSettleCommission, ert.wShowType, ert.wPlayType, MAX(ertd.wFxRateChip)
 	FROM cteEasyBetNewFlowLst ceb
 	INNER JOIN dbo.eRollTran ert
@@ -846,35 +942,114 @@ BEGIN
 		FROM dbo.eSettleTran WITH (NOLOCK)
 		WHERE wAgentCodeIn=@pAgentCodeIn and wYearMth =@sYearMth and wSettleType='M'
 	)
-	Insert into #sRollList (wCompNo, wAgentCodeIn, wRollTypeCode , wTableType , wChipCode, wCurr, wSettleCurrCode, wCardCode, wRolling, wDrinkGrp, wCommRate, wComm, wShowType, wPlayType, wFxRateChip)
-	Select rd.wCompNo, rd.wAgentCodeIn, rd.wRollTypeCode, rd.wTableType, rd.wChipCode, rd.wCurr, rd.wSettleCurrCode,
+	Insert into #sRollList ( wCompNo, wAgentCodeIn, wRollTypeCode, wTableType, wRefNo, wChipCode, wCurr, wSettleCurrCode, wCardCode, wRolling, wDrinkGrp, wCommRate, wComm, wShowType, wPlayType, wFxRateChip )		
+	Select rd.wCompNo, rd.wAgentCodeIn, rd.wRollTypeCode, rd.wTableType, '', rd.wChipCode, rd.wCurr, rd.wSettleCurrCode,
 			rd.wCardCode, rd.wRoll, rd.wDrinkGrp, rd.wCommRate, rd.wComm, rd.wShowType, wPlayType, rd.wFxRateChip
 	From cteRolling rd 
 	Left JOIN cteSettleTran st WITH (NOLOCK) ON st.wAgentCodein = rd.wAgentCodeIn
 	Where st.wAgentCodeIn is NULL -- Test skip Month End Checking
 
+	-- OP#17764
+	/*
+		澳洲 aust01						: 非全佔扣15
+		柬埔寨 camb01					: 非全佔扣20
+		韓國 kor01						: 非全佔扣20
+		澳門 mac01						: 非全佔扣20
+		馬尼拉 philip01, philip02		: 唔扣
+		X越南 viet01						: 直接用IOU佣 ***
+		越南 viet01 (2018-09-03)			: 非全佔扣20 (OP#21671)
+	
+	*/
 
-	INSERT INTO #sBPlaySet
-			( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType )
+	-- 2018-09-03 因OP#21671 ... 唔用了
+	--INSERT INTO #sBPlaySet ( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType, wCapitalType, wIsOverWrite )		
+	--SELECT 
+	--	mbps.wCompNo,
+	--	mbps.wAgentRatio,
+	--	mbps.wCommRate,
+	--	mbps.wCustType,
+	--	mbps.wChipCode,
+	--	mbps.wCurrCode,
+	--	mbps.wPlayType,
+	--	'' AS wCapitalType,
+	--	'Y' AS wIsOverWrite
+	--FROM dbo.mBPlaySet mbps
+	--INNER JOIN dbo.mCompany mc
+	--	ON mc.wCompNo = mbps.wCompNo
+	--WHERE 
+	--	mc.wLocationGrp = 'viet01' -- 越南
+	--	AND mbps.wExpireDate IS NULL
+	--	AND mbps.wCapitalType = 'I'
+
+	INSERT INTO #sBPlaySet ( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType, wCapitalType, wIsOverWrite )		
 	SELECT 
 		mbps.wCompNo,
 		mbps.wAgentRatio,
-		mbps.wCommRate,
+		-0.20 AS wCommRate,
+		mbps.wCustType,
+		CASE WHEN mc.wLocationGrp IN ('mac01', 'kor01') THEN '' ELSE mbps.wChipCode END AS wChipCode,
+		CASE WHEN mc.wLocationGrp IN ('mac01', 'kor01') THEN '' ELSE mbps.wCurrCode END AS wCurrCode,
+		CASE WHEN mc.wLocationGrp IN ('mac01', 'kor01') THEN 'ALL' ELSE mbps.wPlayType END AS wPlayType,
+		mbps.wCapitalType,
+		'N' AS wIsOverWrite
+	FROM dbo.mBPlaySet mbps
+	INNER JOIN dbo.mCompany mc
+		ON mc.wCompNo = mbps.wCompNo
+	WHERE 
+		mc.wLocationGrp IN ('mac01', 'kor01', 'camb01', 'viet01') -- 澳門, 韓國, 柬埔寨
+		AND mbps.wExpireDate IS NULL
+		AND mbps.wCapitalType IN ('C', 'CM')
+		AND mbps.wCommRate > 0
+
+	INSERT INTO #sBPlaySet ( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType, wCapitalType, wIsOverWrite )		
+	SELECT 
+		mbps.wCompNo,
+		mbps.wAgentRatio,
+		-0.15 AS wCommRate,
+		mbps.wCustType,
+		'' AS wChipCode,
+		'' AS wCurrCode,
+		'ALL' AS wPlayType,
+		mbps.wCapitalType,
+		'N' AS wIsOverWrite
+	FROM dbo.mBPlaySet mbps
+	INNER JOIN dbo.mCompany mc
+		ON mc.wCompNo = mbps.wCompNo
+	WHERE 
+		mc.wLocationGrp = 'aust01' -- 澳洲
+		AND mbps.wExpireDate IS NULL
+		AND mbps.wCapitalType IN ('C', 'CM')
+		AND mbps.wCommRate > 0
+
+
+	INSERT INTO #sBPlaySet ( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType, wCapitalType, wIsOverWrite )		
+	SELECT 
+		mbps.wCompNo,
+		mbps.wAgentRatio,
+		0 AS wCommRate,
 		mbps.wCustType,
 		mbps.wChipCode,
 		mbps.wCurrCode,
-		mbps.wPlayType
+		mbps.wPlayType,
+		mbps.wCapitalType,
+		'N' AS wIsOverWrite
 	FROM dbo.mBPlaySet mbps
-	WHERE mbps.wCompNo = 51
-	AND mbps.wExpireDate IS NULL
-	AND mbps.wCapitalType = 'I'
+	INNER JOIN dbo.mCompany mc
+		ON mc.wCompNo = mbps.wCompNo
+	WHERE 
+		mc.wLocationGrp IN ('philip01', 'philip02') -- 澳門, 韓國, 柬埔寨
+		AND mbps.wExpireDate IS NULL
+		AND mbps.wCapitalType IN ('C', 'CM')
+		AND mbps.wCommRate > 0
+	
 
 	-- B Play / BX 偷食
 	;With cteBPlayComm as (
 		Select bpd.wCompNo, bpd.wCageCodeIn, bps.wBPlayAgentCodeIn as wAgentCodeIn, 'C' as wRollTypeCode,
-			isnull(rt.wTableType,'') as wTableType,
-			isnull(rt.wPlayType,'') as wPlayType, rt.wChipCode, bps.wSettleCurrCode as wCurr, ebpt.wSourceCurrCode AS wSettleCurrCode, rd.wFxRateChip,
-			(ISNULL(sbps.wCommRate, bps.wCommRate)/100) as wCommRate, sum(isnull(bps.wSettleCommission,0)) as wComm, lc.wDrinkGrp,
+			isnull(rt.wTableType,'') as wTableType, bps.wRefNo,
+			isnull(rt.wPlayType,'') as wPlayType, rt.wChipCode, bps.wSettleCurrCode as wCurr, ebpt.wSourceCurrCode AS wSettleCurrCode, rd.wFxRateChip,			
+			CASE WHEN sbps.wIsOverWrite = 'Y' THEN ISNULL(sbps.wCommRate, bps.wCommRate) ELSE bps.wCommRate + ISNULL(sbps.wCommRate, 0) END /100 AS wCommRate, 
+			SUM(isnull(bps.wSettleCommission,0)) as wComm, lc.wDrinkGrp,
 			isnull(rt.wShowType, '') as wShowType, bpd.wBPlayTranRID, isnull(rt.wCardCode,'') as wCardCode,
 			rt.wTranNo
 		From dbo.eBPlayTranSettle bps
@@ -888,12 +1063,13 @@ BEGIN
 			Left Join dbo.mAgent m on m.wAgentCodeIn = bps.wBPlayAgentCodeIn
 			LEFT JOIN #sEasyBetBPlayLst sebbpl ON sebbpl.wRefNo = bps.wRefNo
 			LEFT JOIN #sBPlaySet sbps 
-				ON sbps.wChipCode = bpd.wChipCode 
-				AND sbps.wCompNo = bpd.wCompNo 
-				AND sbps.wCurrCode = ebpt.wCurrCode
-				AND sbps.wPlayType = bpd.wPlayType
+				ON sbps.wCompNo = bpd.wCompNo 
+				AND (sbps.wChipCode = bpd.wChipCode OR sbps.wChipCode = '')
+				AND (sbps.wCurrCode = ebpt.wCurrCode OR sbps.wCurrCode = '')
+				AND (sbps.wPlayType = bpd.wPlayType OR sbps.wPlayType = 'ALL')
 				AND sbps.wCustType = bpd.wCustType
 				AND sbps.wAgentRatio = ebpta.wRatio
+				AND (sbps.wCapitalType = bpd.wCapitalType OR sbps.wCapitalType = '')
 		Where bps.wRollTranYearMth = @sYear + @sMonth
 			And isnull(bps.wSettleInstantTranNo,'') =''
 			AND bps.wType='MTHCOMM'
@@ -901,15 +1077,13 @@ BEGIN
 			And ( bps.wBPlayAgentCodeIn = @pAgentCodeIn)
 			And isnull(bpd.wCapitalType,'') In ('C','CM')
 			AND sebbpl.wRefNo IS NULL
-		Group by bpd.wCompNo, bpd.wCageCodeIn, bps.wBPlayAgentCodeIn, ISNULL(rt.wTableType,''),
+		Group by bpd.wCompNo, bpd.wCageCodeIn, bps.wBPlayAgentCodeIn, ISNULL(rt.wTableType,''), bps.wRefNo,
 			rt.wChipCode, isnull(rt.wPlayType,'') , bps.wSettleCurrCode, ebpt.wSourceCurrCode, rd.wFxRateChip, bps.wCommRate, lc.wDrinkGrp,
 			isnull(rt.wShowType, ''), bpd.wBPlayTranRID, isnull(rt.wCardCode,''),
-			rt.wTranNo, sbps.wCommRate
+			rt.wTranNo, sbps.wCommRate, sbps.wIsOverWrite
 	)
-	Insert into #sRollList (wCompNo, wAgentCodeIn, wRollTypeCode , wTableType, wPlayType, wChipCode, wCurr, wSettleCurrCode, wCardCode, wRolling, wDrinkGrp,
-							wCommRate, wComm, wShowType, wFxRateChip)
-
-	Select bpc.wCompNo, bpc.wAgentCodeIn, ertr.wRollTypeCode, bpc.wTableType, wPlayType, wChipCode, bpc.wCurr, bpc.wSettleCurrCode, bpc.wCardCode,
+	Insert into #sRollList (wCompNo, wAgentCodeIn, wRollTypeCode, wTableType, wRefNo, wPlayType, wChipCode, wCurr, wSettleCurrCode, wCardCode, wRolling, wDrinkGrp,	wCommRate, wComm, wShowType, wFxRateChip)
+	Select bpc.wCompNo, bpc.wAgentCodeIn, ertr.wRollTypeCode, bpc.wTableType, bpc.wRefNo, wPlayType, wChipCode, bpc.wCurr, bpc.wSettleCurrCode, bpc.wCardCode,
 		SUM(isnull(ertr.wRollRatio,0)) AS wRollingRollTranDtl,
 		bpc.wDrinkGrp,
 		(case when bpc.wShowType IN ('B') then bpc.wCommRate*10000 else 0 end) as wCommRate,
@@ -926,7 +1100,7 @@ BEGIN
 	where
 		ertr.wRollTypeCode in ('C', 'MI')
 		AND ertr.wRollRatio != 0
-	GROUP BY bpc.wCompNo, bpc.wAgentCodeIn, ertr.wRollTypeCode, bpc.wTableType, wPlayType, wChipCode, bpc.wCurr, bpc.wSettleCurrCode, bpc.wCardCode, bpc.wDrinkGrp,
+	GROUP BY bpc.wCompNo, bpc.wAgentCodeIn, ertr.wRollTypeCode, bpc.wTableType, bpc.wRefNo, wPlayType, wChipCode, bpc.wCurr, bpc.wSettleCurrCode, bpc.wCardCode, bpc.wDrinkGrp,
 				bpc.wCommRate, bpc.wComm, bpc.wShowType
 
 
@@ -961,11 +1135,12 @@ BEGIN
 			wCompNo, wAgentCodeIn, wCurr as wCurrCode, wSettleCurrCode, wChipCode, wPlayType,
 			sum((case when wRollTypeCode='C' then wRolling * wFxRateChip else 0 end)) as wC_Roll,
 			sum((case when wRollTypeCode='MI' then wRolling * wFxRateChip else 0 end)) as wMI_Roll,
-			max(wCommRate) as wCommRate
+			wCommRate,
+			wRefNo
 		from
 			#sRollList
 		group by
-			wCompNo, wAgentCodeIn, wCurr, wSettleCurrCode, wChipCode, wPlayType, wShowType
+			wCompNo, wAgentCodeIn, wCurr, wSettleCurrCode, wChipCode, wPlayType, wShowType, wCommRate, wRefNo
 	),	
 	cteRollCommList as (
 		Select
@@ -980,14 +1155,14 @@ BEGIN
 			wMI_Roll as wMI_Roll,
 			isnull((case when e.wShowType IN ('B', 'BE') then e.wCommRate else ssics.wCommRate_MI end), 0) as wCommRate_MI,
 			0 as wDrinkRate,
-			(case when isnull(e.wShowType,'')='' then 'A' else e.wShowType end) as wShowType_Display
+			(case when isnull(e.wShowType,'')='' then 'A' else e.wShowType end) as wShowType_Display,
+			e.wRefNo
 		FROM cteMthEnd e
 		LEFT JOIN #sSettleInstantCommSet ssics
 			ON ssics.wCompNo = e.wCompNo
 			AND ssics.wChipCode = e.wChipCode
 			AND ssics.wCurrCode = e.wCurrCode
-			AND ssics.wPlayType = e.wPlayType
-		
+			AND ssics.wPlayType = e.wPlayType		
 	),
 	cteRollCommByPlayA_B as (
 		Select
@@ -997,12 +1172,13 @@ BEGIN
 			e.wSettleCurrCode,
 			e.wChipCode,
 			e.wPlayType,
-			sum(wC_Roll) as wC_Roll,
-			max(isnull(wCommRate, 0)) as wCommRate,
-			sum(wMI_Roll) as wMI_Roll,
-			max(isnull(wCommRate_MI, 0)) as wCommRate_MI,
-			max(isnull(wDrinkRate,0)) as wDrinkRate,
-			e.wShowType_Display
+			SUM(e.wC_Roll) as wC_Roll,
+			ISNULL(e.wCommRate, 0) as wCommRate,
+			SUM(e.wMI_Roll) as wMI_Roll,
+			ISNULL(e.wCommRate_MI, 0) as wCommRate_MI,
+			MAX(ISNULL(e.wDrinkRate,0)) as wDrinkRate,
+			e.wShowType_Display,
+			e.wRefNo
 		from
 			cteRollCommList e
 		group by
@@ -1012,7 +1188,10 @@ BEGIN
 			e.wSettleCurrCode,
 			e.wChipCode,
 			e.wPlayType,
-			e.wShowType_Display
+			e.wShowType_Display,
+			e.wCommRate,
+			e.wCommRate_MI,
+			e.wRefNo
 	)
 	insert into #sResult (wConfirm, wCompNoMain, wYearMth, wCompCName, wAgentCode, wAgentCName,
 				wCompNo, wCageCodeIn, wCageCName, wAgentCodeIn, wCurrCode, wSettleCurrCode,
@@ -1030,7 +1209,7 @@ BEGIN
 				wGlobalPointFxRateToLocal,
 				wLocationGrp,
 				wCommRate_MI,
-				wInstantCardCodeInBPlay, wShowType_Display, wChipCode, wPlayType, wPlayTypeDesc, wSortSeq)
+				wInstantCardCodeInBPlay, wShowType_Display, wChipCode, wPlayType, wPlayTypeDesc, wRefNo, wSortSeq)
 	Select
 		0 as wConfirm, @sCompNoMain as wCompNoMain, @pYearMth as wYearMth, c.wCName as wCompCName, m.wAgentCode as wAgentCode, m.wCName as wAgentCName,
 		e.wCompNo, '' AS wCageCodeIn, '' AS wCageCName, e.wAgentCodeIn, e.wCurrCode, e.wSettleCurrCode,
@@ -1053,6 +1232,7 @@ BEGIN
 		e.wChipCode,
 		e.wPlayType,
 		(case when wPlayType ='LIVE' then N'現場' when wPlayType='TEL' then N'電話' else '' end),
+		e.wRefNo,
 		c.wSortSeq
 	from
 		#sLocCompList c
@@ -1125,6 +1305,7 @@ ResultHandle:
 		wChipCode,
 		wPlayType,
 		wPlayTypeDesc,
+		wRefNo,
 		'Y' as wIsEnableCommRate,
 		(case when wLocationGrp ='mac01' and isnull(@sEliteMember,'')<>'' then 'Y' else 'N' end) as wIsEnableDrinkRate
 	From
@@ -1155,7 +1336,8 @@ ResultHandle:
 		DROP TABLE #sSettleInstantCommSet
 	IF OBJECT_ID('tempdb..#sBPlaySet') IS NOT NULL
 		DROP TABLE #sBPlaySet
-
+	IF OBJECT_ID('tempdb..#sDefAPlayDeductSetting') IS NOT NULL
+		DROP TABLE #sDefAPlayDeductSetting
 END
 SET ANSI_NULLS ON
 

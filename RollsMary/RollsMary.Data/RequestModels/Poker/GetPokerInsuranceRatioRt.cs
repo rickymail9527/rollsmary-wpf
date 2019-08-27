@@ -9,6 +9,9 @@ namespace RollsMary.Data.RequestModels.Poker {
         public long pPokerTranRID { get; set; }
 
         [DataMember]
+        public long pPokerInsTranRID { get; set; }
+
+        [DataMember]
         public string pStatus { get; set; }
     }
 }

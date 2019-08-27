@@ -9,8 +9,8 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
 
         static PokerGameTypeOptLst() {
 
-            __lst.Add(new Option() { Key = "DAILY", Title = Lang.txtPokerGameType_Daily });
-            __lst.Add(new Option() { Key = "COMPETITION", Title = Lang.txtPokerGameType_Competition });
+            __lst.Add(new Option() { Key = "open_area", Title = Lang.txtPokerGameType_OpenArea });
+            __lst.Add(new Option() { Key = "public", Title = Lang.txtPokerGameType_Public });
 
 
         }

@@ -54,9 +54,20 @@
     <None Include="DBConfigForAll.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="DBConfigForAllUAT.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>	
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\RollsMary.WebAPI.UO\RollsMary.WebAPI.UO.csproj">
       <Project>{f6fa0690-f82b-4ff0-98e4-c95cd4717915}</Project>
       <Name>RollsMary.WebAPI.UO</Name>

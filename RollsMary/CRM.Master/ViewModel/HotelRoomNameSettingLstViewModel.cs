@@ -408,6 +408,12 @@ namespace CRM.Master.ViewModel {
                             RowID = result.RowID,
                             wUpdBy = _wUpdBy,
                             wStatus = 'T',
+                            wCanExtBedType = result.wCanExtBedType,
+                            wIsSunTrip = result.wIsSunTrip,
+                            wIsMinibarFree = result.wIsMinibarFree,
+                            wIsMinibarLock = result.wIsMinibarLock,
+                            wIsSmoking = result.wIsSmoking,
+                            wIsNoSmoking  = result.wIsNoSmoking
                         }
                     };
 

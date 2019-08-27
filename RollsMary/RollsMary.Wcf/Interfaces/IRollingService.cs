@@ -11,6 +11,16 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreSourceStatus")]
+        string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterPitLst")]
+        GetRollingCenterPitLstRp GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranForUpdateByCage")]
         GetRollTranForUpdateByCageRp GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt);
 
@@ -148,6 +158,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlByTranNo")]
         GetRollingTranDtlByTranNoRp GetRollTranDtlByTranNo(GetRollingTranDtlByTranNoRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlByTranNo")]
+        GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt rt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -521,11 +536,34 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlByTranNo_CheckOut")]
         GetRollTranDtlByTranNo_CheckOutRp GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt);
 
-        #region SUNERP
+
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileAppsSetting")]
-        GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentrePoker")]
+        SetRollingCentrePokerRp SetRollingCentrePoker(SetRollingCentrePokerRt pRt);
+
+        #region SUNERP
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentOverdueMarkerSummaryByAgentCodeIn")]
+        GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentProfileConditionSetByAgentCodeIn")]
+        GetAgentProfileConditionSetByAgentCodeInRp GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetPropsChipTranByRowId")]
+        SetTelebetPropsChipTranByRowIdRp SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollInfo")]
+        GetPokerAgentRollInfoRp GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
+
         #endregion
     }
 }

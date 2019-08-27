@@ -356,6 +356,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        
+        
+        public async Task<string> SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt) {
+            string _rtn = String.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetRollingCentreSourceStatusAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public async Task<GetCounterBalDetailsRp> GetCounterBalDetails(GetCounterBalDetailsRt pRt) {
             GetCounterBalDetailsRp _rtn = new GetCounterBalDetailsRp();
             using (var _client = CreateClient()) {
@@ -400,6 +413,19 @@ namespace RollsMary.Rolling.Service {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.GetRollTranDtlByTranNoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt) {
+            GetRollTranDtlByTranNo_PrintRp _rtn = new GetRollTranDtlByTranNo_PrintRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetRollTranDtlByTranNo_Print(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -980,6 +1006,22 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+        public async Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt)
+        {
+            GetRollingCenterPitLstRp _rtn = new GetRollingCenterPitLstRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = await _client.GetRollingCenterPitLstAsync(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<GetRollingCenterDetailsLstRp> GetRollingCenterDetailsLstAsync(GetRollingCenterDetailsLstRt pRt) {
             GetRollingCenterDetailsLstRp _rtn = new GetRollingCenterDetailsLstRp();
@@ -1396,12 +1438,76 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
-        #region "SUNERP"
-        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+        public async Task<SetRollingCentrePokerRp> SetRollingCentrePokerAsync(SetRollingCentrePokerRt pRt) {
+            SetRollingCentrePokerRp _rtn = new SetRollingCentrePokerRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    pRt.bMainCounter = LoginInfo.wCounterMain;
+                    _rtn = await _client.SetRollingCentrePokerAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        #region "SUNERP"
+
+        public async Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rtn = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentOverdueMarkerSummaryByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt) {
+            GetAgentProfileConditionSetByAgentCodeInRp _rtn = new GetAgentProfileConditionSetByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentProfileConditionSetByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTelebetPropsChipTranByRowIdRp> SetTelebetPropsChipTranByRowIdAsync(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {
+            SetTelebetPropsChipTranByRowIdRp _rtn = new SetTelebetPropsChipTranByRowIdRp();
+
+            SetTelebetPropsChipTranByRowIdRt pRt = new SetTelebetPropsChipTranByRowIdRt();
+
+            pRt.pRowID = telebetPropsChipRowId;
+            pRt.pUuidChipB = "";
+            pRt.pUuidRolling = inputGuid; 
+            pRt.pIsUuidChipB = "N";
+            pRt.pIsUuidRolling = "Y";
+            pRt.pUpdBy = pUpdBy;
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTelebetPropsChipTranByRowIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+		
+        public async Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
+            GetPokerAgentRollInfoRp _rtn = new GetPokerAgentRollInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    _rtn = await _client.GetPokerAgentRollInfoAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

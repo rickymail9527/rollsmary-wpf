@@ -18,9 +18,19 @@ BEGIN
 	SET FMTONLY OFF;
     SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
     
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCounterBalAudit VARCHAR(1);
+
+
+		SET @sTable = 'eCounterBalAudit';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchCounterBalAudit OUTPUT;	--varchar(1)
     DECLARE 
 		@sYearMth varchar(6)
  
@@ -197,8 +207,8 @@ BEGIN
 		SELECT
 			iou.wCompNo, iou.wCageCodeIn,
 			CASE WHEN mc.wLocationGrp = 'mac01' then 'HKD' else iou.wCurrCode END as wCurrCode,
-			grpsTotalIOUAmt = SUM(iou.wAmount * (CASE WHEN iou.wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END)),
-			grpsTotalIOUAmtHKD = SUM(iou.wAmountHKD * (CASE WHEN iou.wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END))
+			grpsTotalIOUAmt = SUM(iou.wAmount * (CASE WHEN iou.wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END)),
+			grpsTotalIOUAmtHKD = SUM(iou.wAmountHKD * (CASE WHEN iou.wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END))
 		FROM 
 			cteAllIOUTran iou
 			inner join dbo.mCompany mc 
@@ -224,7 +234,7 @@ BEGIN
 			UNION ALL
 			SELECT vcba.RowID, vcba.wCashAmt, vcba.wCashChipAmt, vcba.wNNChipAmt, vcba.wNNChipForeignAmt, vcba.wPromissoryNoteAmt, vcba.wBalToBeSettledAmt, vcba.wDate, vcba.wShift, vcba.wLineGrp,
 			vcba.wCompNo, vcba.wCageCodeIn, vcba.wCurrCode, vcba.wType
-			FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArchCounterBalAudit = 'Y'
 	),
     -- 當天帳房銀頭
 	cteCounterBalAudit AS (
@@ -262,11 +272,9 @@ BEGIN
 
 
 	SELECT 
-		mc.wCName, 
-		cg.wCName As wCageCName,
+		cg.wCName,
+		ISNULL(CAST(BA.wCompNo AS INT),0) AS wCompNo,
 		BA.wCurrCode,
-		ISNULL(CAST(BA.wCompNo AS BIGINT),0) AS wCompNo,
-		ISNULL(BA.wCageCodeIn, '') AS wCageCodeIn,
 		ROUND(BA.wCashAmt,0) as wCashAmt,
 		ROUND(BA.wCashChipAmt,0) as wCashChipAmt,
 		ROUND(BA.wNNChipAmt,0) as wNNChipAmt,
@@ -376,7 +384,7 @@ BEGIN
 		UNION ALL
 		SELECT vcba.RowID, vcba.wCashAmt, vcba.wCashChipAmt, vcba.wNNChipAmt, vcba.wNNChipForeignAmt, vcba.wPromissoryNoteAmt, vcba.wBalToBeSettledAmt, vcba.wDate, vcba.wShift, vcba.wLineGrp,
 		vcba.wCompNo, vcba.wCageCodeIn, vcba.wCurrCode, vcba.wType
-		FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArchCounterBalAudit = 'Y'
 	),
     -- 當天帳房銀頭
 	cteCounterBalAudit AS (
@@ -414,9 +422,8 @@ BEGIN
 
 
 	SELECT 
-		mc.wCName, 
+		cg.wCName, 
 		ISNULL(CAST(BA.wCompNo AS INT),0) AS wCompNo,
-		ISNULL(BA.wCageCodeIn,'') AS wCageCodeIn,
 		BA.wCurrCode,
 		ROUND(BA.wCashAmt,0) as wCashAmt,
 		ROUND(BA.wCashChipAmt,0) as wCashChipAmt,
@@ -452,6 +459,7 @@ BEGIN
 		DROP TABLE #sExcludeAgentCodeIn
 
 END
+
 
 
 

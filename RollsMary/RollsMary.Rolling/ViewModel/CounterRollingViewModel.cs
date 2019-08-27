@@ -569,7 +569,13 @@ namespace RollsMary.Rolling.ViewModel {
                 SearchByRollingTranData();
 
                 //OP#24155，轉碼時，符合設定需要顯示提示,2019-01-04
-                LoadAgentProfileAppsSetting(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
+                //LoadAgentProfileAppsSetting(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
+
+                //OP#30229 20190625 帪房轉碼電話通知 界面加红色文字提示
+                LoadAgentProfileConditionSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
+
+                //OP#30229 R#59372 20190617 帪房出碼電話通知 界面加红色文字提示
+                LoadAgentProfileOverdueMarkerSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
             }
 
             if (new string[] { "AgentData", "wAgentCodeIn", "wCardCode", "wRealCardCode" }.Contains(e.PropertyName)) {
@@ -1189,6 +1195,9 @@ namespace RollsMary.Rolling.ViewModel {
 
                         //2019-04-10  道具碼flow, showtype都設置為BE
                         value = "BE";
+                    } else if (((Model.RollingModel)ParamIn).bFlowCd == "SCMv3_PropsChip") {
+                        // 道具碼flow, showtype都設置為BE
+                        value = "BE";
                     }
                 }
 
@@ -1470,8 +1479,7 @@ namespace RollsMary.Rolling.ViewModel {
             base.Run_ResetCommand();
         }
 
-        public override void Run_SearchCommand()
-        {
+        public override void Run_SearchCommand() {
             LoadData();
             LoadRollingCenter();
             base.Run_SearchCommand();
@@ -1708,17 +1716,26 @@ namespace RollsMary.Rolling.ViewModel {
             get { return !IsFlow; }
         }
 
-        private bool __IsApproveRolling = false;
+        private bool __IsBeforeMarkerNotify = false;
 
-        public bool IsApproveRolling {
+        public bool IsBeforeMarkerNotify {
             get {
-                return __IsApproveRolling;
+                return __IsBeforeMarkerNotify;
             }
             set {
-                Set(() => IsApproveRolling, ref __IsApproveRolling, value);
+                Set(() => IsBeforeMarkerNotify, ref __IsBeforeMarkerNotify, value);
             }
         }
 
+        private bool __IsCashInRolling = false;
+        public bool IsCashInRolling {
+            get {
+                return __IsCashInRolling;
+            }
+            set {
+                Set(() => IsCashInRolling, ref __IsCashInRolling, value);
+            }
+        }
         #endregion
 
         #region Function
@@ -1883,6 +1900,23 @@ namespace RollsMary.Rolling.ViewModel {
                         RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == (string.IsNullOrEmpty(wPlayType) ? "" : wPlayType) || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
                         wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
                         wCashAmount = (((Model.RollingModel)ParamIn).wTranType == "CR") ? ((Model.RollingModel)ParamIn).wAmount : ((Model.RollingModel)ParamIn).wAmount * -1;
+                    } else if (((Model.RollingModel)ParamIn).bFlowCd == "SCMv3_PropsChip") {
+                        if (((Model.RollingModel)ParamIn).wCardCode != null) {
+                            UcAgentVM.wCardCode = ((Model.RollingModel)ParamIn).wCardCode;
+                            UcAgentVM.wAgentCodeIn = ((Model.RollingModel)ParamIn).bAgentCodeIn;
+                            UcAgentVM.wIsEnabled = false;
+                        }
+                        //道具碼flow, showtype都設置為BE
+                        _showType = "BE";
+                        wShowType = _showType;
+
+                        wPassShowTypeCheck = 'Y';
+
+                        if (VisPlayType == Visibility.Visible)
+                            wPlayType = "TEL";
+                        RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == (string.IsNullOrEmpty(wPlayType) ? "" : wPlayType) || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
+                        wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
+                        wCashAmount = (((Model.RollingModel)ParamIn).wTranType == "CR") ? ((Model.RollingModel)ParamIn).wAmount : ((Model.RollingModel)ParamIn).wAmount * -1;
                     } else {
                         RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == wPlayType || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
                         wRollCombo = _chipCode + "|" + _currCode;
@@ -2000,6 +2034,8 @@ namespace RollsMary.Rolling.ViewModel {
                 IsDtlBusy = false;
             }
         }
+
+
 
         private async void Set_RollTranListData(ObservableCollection<GetRollTranDtlByTranNoResult> wLst) {
             RollingTranDtlData = wLst;
@@ -2292,9 +2328,20 @@ namespace RollsMary.Rolling.ViewModel {
                 }
             }
 
-            //OP#24155，出碼時，符合設定需要提示,2019-01-04
-            if (IsApproveRolling) {
-                if (MessageBox.Show(Lang.msgApproveRolling, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+            ////OP#24155，出碼時，符合設定需要提示,2019-01-04
+            //if (IsApproveRolling) {
+            //    if (MessageBox.Show(Lang.msgApproveRolling, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+            //        __isSaveRolling = false;
+            //        return false;
+            //    }
+            //}
+
+            //OP#30229 R#59372 20190617 帪房出碼電話通知 保存符合設定彈出確認框（判斷條件還沒確定）
+            if ((IsCashInRolling == true && (wIsMthInterestRoll == 'Y' || wIsLocalCapital == 'Y' || (wCashAmount ?? 0) != decimal.Zero))
+                || (IsBeforeMarkerNotify && ParamIn.bFlowCd == "BPlay")  //2019-06-25 B數流程轉碼時根據個人化設定顯示提示
+                || (IsBeforeMarkerNotify && !IsFlow)          //2019-06-25 賬房轉碼時根據個人化設定顯示提示
+                ) {
+                if (MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                     __isSaveRolling = false;
                     return false;
                 }
@@ -2417,6 +2464,11 @@ namespace RollsMary.Rolling.ViewModel {
 
                 //2019-04-10  道具碼flow, showtype都設置為BE
                 if (ParamIn.bFlowCd == "PropsChip") {
+                    _saveShowType = "BE";
+                    wPassShowTypeCheck = 'Y';
+                }
+
+                if (ParamIn.bFlowCd == "SCMv3_PropsChip") {
                     _saveShowType = "BE";
                     wPassShowTypeCheck = 'Y';
                 }
@@ -2711,6 +2763,14 @@ namespace RollsMary.Rolling.ViewModel {
                                     pChipCode = _RollTranDtl.wChipCode,
                                     pIsEnableSCMv3 = Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "")
                                 });
+                            }
+
+                            if (((Model.RollingModel)ParamIn).bFlowCd == "SCMv3_PropsChip") {
+                                CallSCMTelebetPropsChipFundIn(
+                                     (((Model.RollingModel)ParamIn).wPropsChipRowID ?? 0)
+                                    , __Guid
+                                    ,  base.UpdateUserRid ?? 0
+                                    );
                             }
 
                             if (((Model.RollingModel)ParamIn).bFlowCd == "CustExtRoll" && _RollTranDtl.wSetType == "KEY") {
@@ -3276,6 +3336,22 @@ namespace RollsMary.Rolling.ViewModel {
                                 });
                             }
 
+                            if (((Model.RollingModel)ParamIn).bFlowCd == "SCMv3_PropsChip") {
+                                PropsChipFundInRt _pRt_SCMv3_PropsChip = new PropsChipFundInRt();
+                                _pRt_SCMv3_PropsChip.pCompNo = LoginInfo.wCompNo;
+                                _pRt_SCMv3_PropsChip.pCageCodeIn = LoginInfo.wCageCodeIn;
+                                _pRt_SCMv3_PropsChip.pRollTranRid = _rtn_wRollTranRID ?? 0;
+                                _pRt_SCMv3_PropsChip.pFundInTranRid = ((Model.RollingModel)ParamIn).wPropsChipRowID ?? 0;
+                                _pRt_SCMv3_PropsChip.pTranType = ((Model.RollingModel)ParamIn).wTranType;
+                                _pRt_SCMv3_PropsChip.pEPlayType = ((Model.RollingModel)ParamIn).wEPlayType;//--2019-02-19 OP#25666 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+                                _pRt_SCMv3_PropsChip.pAmount = _RollTranDtl.wRolling;
+                                _pRt_SCMv3_PropsChip.pCurrCode = _RollTranDtl.wCurrCode;
+                                _pRt_SCMv3_PropsChip.pChipCode = _RollTranDtl.wChipCode;
+                                _pRt_SCMv3_PropsChip.pIsEnableSCMv3 = Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "");
+                            
+                                CallSCMPropsChipFundIn(_pRt_SCMv3_PropsChip);
+                            }
+
                             if (((Model.RollingModel)ParamIn).bFlowCd == "CustExtRoll" && _RollTranDtl.wSetType == "KEY") {
                                 SetProcessCustExternalRollRp _rtnCustExtRoll = await __repository.SetProcessCustExternalRoll(
                                                                                        new SetProcessCustExternalRollRt {
@@ -3369,6 +3445,11 @@ namespace RollsMary.Rolling.ViewModel {
 
         private async void CallSCMPropsChipFundIn(PropsChipFundInRt pRt) {
             await __repository.PropsChipFundIn(pRt);
+        }
+
+        private async void CallSCMTelebetPropsChipFundIn(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {
+            //await __repository.PropsChipFundIn(pRt);
+            await __repository.SetTelebetPropsChipTranByRowIdAsync(telebetPropsChipRowId, inputGuid, pUpdBy);
         }
 
         private void SendSMS(long wRollTranDtlRID) {
@@ -3488,14 +3569,28 @@ namespace RollsMary.Rolling.ViewModel {
             richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
             richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
             if (RollTranDtl.wSetType == "KEY") {
-                string _printAmt = "";
-                if (RollTranDtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
-                if (RollTranDtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
-                if (RollTranDtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
-                if (RollTranDtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
-                if (RollTranDtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
-                //PRINT MORE DETAIL HERE
-                richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+
+                GetRollingTranDtlByTranNoRt _rt = new GetRollingTranDtlByTranNoRt() {
+                    pTranNo = RollTranDtl.wTranNo, pRowID = RollTranDtl.RowID
+                };
+                GetRollTranDtlByTranNo_PrintRp _u = __repository.GetRollTranDtlByTranNo_Print(_rt);
+
+                if (_u.wRecordCount > 0 &&  _u.msg == "OK") {
+                                  
+                    GetRollTranDtlByTranNo_PrintResult _printdtl = _u.wLst.FirstOrDefault();
+                    string _printAmt = "";
+                    if (_printdtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+                    if (_printdtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
+                    if (_printdtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
+                    if (_printdtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
+                    if (_printdtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(_printdtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+
+                    //PRINT MORE DETAIL HERE
+                    richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+                } else {
+                    richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+                }
+
             } else {
                 richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             }
@@ -3521,42 +3616,44 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void SetSlipMulti() {
-            DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
-            List<GetRollTranDtlByTranNoResult> RollDtlLst = RollingTranDtlData.ToList();
-            string richTextData = "";
-            richTextData += LoginInfo.wLineGrpCompCName + "\r\n";
-            richTextData += Lang.wAgent + ": " + RollingTranDtlData.FirstOrDefault().wAgentCode + RollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
-            richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
-            richTextData += RollingTranDtlData.FirstOrDefault().wChipCode + "/" + RollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
-            richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
+            if (RollingTranDtlData != null ) {
+                            
+                DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
+                List<GetRollTranDtlByTranNoResult> RollDtlLst = RollingTranDtlData.ToList();
+                string richTextData = "";
+                richTextData += LoginInfo.wLineGrpCompCName + "\r\n";
+                richTextData += Lang.wAgent + ": " + RollingTranDtlData.FirstOrDefault().wAgentCode + RollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+                richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
+                richTextData += RollingTranDtlData.FirstOrDefault().wChipCode + "/" + RollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
+                richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
 
-            foreach (GetRollTranDtlByTranNoResult rollDtlData in RollingTranDtlData) {
-                richTextData += rollDtlData.wSeqNo.ToString("000") + "     " +
-                    ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
-                    ShowNumberInString(rollDtlData.wRolling) +
-                    ShowNumberInString(rollDtlData.wRollTranRolling ?? 0) +
-                    ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
-                if (!string.IsNullOrEmpty(rollDtlData.wRemark)) {
-                    richTextData += Lang.wRemark + ": " + rollDtlData.wRemark + "\r\n";
+                foreach (GetRollTranDtlByTranNoResult rollDtlData in RollingTranDtlData) {
+                    richTextData += rollDtlData.wSeqNo.ToString("000") + "     " +
+                        ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
+                        ShowNumberInString(rollDtlData.wRolling) +
+                        ShowNumberInString(rollDtlData.wRollTranRolling ?? 0) +
+                        ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
+                    if (!string.IsNullOrEmpty(rollDtlData.wRemark)) {
+                        richTextData += Lang.wRemark + ": " + rollDtlData.wRemark + "\r\n";
+                    }
                 }
-            }
-            rtbPrintContenttxt = richTextData;
+                rtbPrintContenttxt = richTextData;
 
 
 
-            //if (PrintQRCode) {
+                //if (PrintQRCode) {
 
-            //    var _str = selectedRollTran.wAgentCode + "|" + selectedRollTran.wCardCode + "|" + selectedRollTran.wCName;
-            //    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-            //    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-            //    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
-            //    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+                //    var _str = selectedRollTran.wAgentCode + "|" + selectedRollTran.wCardCode + "|" + selectedRollTran.wCName;
+                //    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                //    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                //    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                //    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-            //    BasePrintSlipWithQRCode(rtbPrintContenttxt, _qrCode, RollingTranDtlData.FirstOrDefault().wAgentCode + " " + RollingTranDtlData.FirstOrDefault().wCardCode, LoginInfo.wPrinterRolling);
-            //} else {
-            BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
-            //}
-
+                //    BasePrintSlipWithQRCode(rtbPrintContenttxt, _qrCode, RollingTranDtlData.FirstOrDefault().wAgentCode + " " + RollingTranDtlData.FirstOrDefault().wCardCode, LoginInfo.wPrinterRolling);
+                //} else {
+                BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
+                //}
+             }
         }
 
 
@@ -3779,7 +3876,7 @@ namespace RollsMary.Rolling.ViewModel {
             CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
             base.Run_AddCommand();
         }
-        
+
 
         private void OnEditRollingCentre(Object pRecord) {
             if (pRecord == null || !(pRecord is GetCounterRollingRollTranResult || pRecord is GetRollingCenterLstResult))
@@ -3795,8 +3892,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private async void OnBPlayEdit_Data(Object pRecord)
-        {
+        private async void OnBPlayEdit_Data(Object pRecord) {
             try {
                 IsBusy = true;
                 GetCounterRollingRollTranResult rst = (GetCounterRollingRollTranResult)pRecord;
@@ -3836,8 +3932,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
-	    public void LogFatal(string pMsg)
-        {
+        public void LogFatal(string pMsg) {
             string IsRollingNLog = SysInfo.GetLoginInfoSysParam("IS_ROLLING_NLOG", "");
             // Config not auto load when start
             NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
@@ -3956,24 +4051,41 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
         }
-	
-	    private async void LoadAgentProfileAppsSetting(string agentCodeIn)
-        {
-            IsApproveRolling = false;
+
+        private async void LoadAgentProfileOverdueMarkerSet(string agentCodeIn) {
+            IsCashInRolling = false;
             if (string.IsNullOrWhiteSpace(agentCodeIn)) {
                 return;
             }
-            var _rp = await __repository.GetAgentProfileAppsSetting(new GetAgentProfileAppsSettingRt { pAgentCodeIn = agentCodeIn });
-            if (_rp.msg == "OK") {
-                if (_rp.wLst.Count() > 0) {
-                    if (_rp.wLst[0].EnableAppsSetting == "Y" && _rp.wLst[0].ApproveRolling == "Y" && _rp.wLst[0].IsOverCondition == "Y") {
-                        IsApproveRolling = true;
+            if (!IsFlow) {
+                var _rp = await __repository.GetAgentOverdueMarkerSummaryByAgentCodeIn(new GetAgentOverdueMarkerSummaryByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Count() > 0) {
+                        IsCashInRolling = (_rp.wLst[0].IsCashInRolling == "Y");
                     }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
+
+        private async void LoadAgentProfileConditionSet(string agentCodeIn) {
+            IsBeforeMarkerNotify = false;
+            if (string.IsNullOrWhiteSpace(agentCodeIn)) {
+                return;
+            }
+            if (!IsFlow || ParamIn.bFlowCd == "BPlay") {
+                var _rp = await __repository.GetAgentProfileConditionSetByAgentCodeIn(new GetAgentProfileConditionSetByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Count() > 0) {
+                        IsBeforeMarkerNotify = (_rp.wLst[0].IsBeforeMarkerNotify == "Y");
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            }
+        }
+
         #endregion
     }
 }

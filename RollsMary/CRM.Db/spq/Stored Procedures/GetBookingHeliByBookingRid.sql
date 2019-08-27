@@ -1,8 +1,7 @@
-﻿CREATE PROCEDURE [spq].[GetBookingHeliByBookingRid]
-(
+﻿
+CREATE PROCEDURE [spq].[GetBookingHeliByBookingRid]
     @pBookingRid BIGINT = 0 ,
     @pLangCd VARCHAR(10)
-)
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -10,60 +9,50 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
 
-        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'zh-tw'));        
+        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-gb'));
         SET @pBookingRid = ISNULL(@pBookingRid, 0);
         	
-        SELECT  ebh.RowID ,
-                ebh.wBookingRid ,
-                ebh.wTicketId ,
-                eb.wRefNo AS wTicketNo ,
-                ebh.wOrderNo ,
-                eb.wDebitDt ,
-                ebh.wBookingLocation ,
-                ebh.wUseBlackCardFlag ,
-                wPaymentMethod ,
-                wReceiptNo ,
-                ebh.wRouteRid ,
-                r.wRouteFrom + ' to ' + r.wRouteTo wRoute ,
-                eb.wDebitAgentCodeIn wDebitAccount ,
-                daAgent.wAgentCode_Display ,
-                eb.wDebitCustomerRid wDebitClient ,
-                '' AS wDebitClientName ,
-                eb.wDebitCounterRid ,
-                sc.wName AS wDebitServiceCounterName ,
-                wDepartDt ,
-                wUnitAmt ,
-                wQuantity ,
-                wExpAmt ,
-                wTotalAmt ,
-                wCost ,
-                ebh.wHandlingFee ,
-                ebh.wCurrCode ,
-                ebh.wStatus ,
-                ebh.wBookingStatus ,
-                ebh.wUnqualifiedRid ,
-                ebh.wAdditionalExp ,
-                ebh.wRemark ,
-                ebh.wSeqNo ,
-                ebh.wIsCharteredFlight ,
-                ebh.wCrtDt ,
-                ebh.wCrtBy ,
-                ebh.wUpdDt ,
-                ebh.wUpdBy ,
-                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
-                     ELSE usr.wCName
-                END AS wUpdByCName ,
-                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
-                     ELSE crusr.wCName
-                END AS wCreatedByCName ,
-                ebh.wChangeOrderCount
-        FROM    [dbo].eBookingHeli ebh
-                INNER JOIN dbo.eBooking eb ON eb.RowID = ebh.wBookingRid
-                INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
-                INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
-                LEFT JOIN dbo.mRoute r ON r.RowID = ebh.wRouteRid
-                LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ebh.wUpdBy
-                LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ebh.wCrtBy
-        WHERE   @pBookingRid = ebh.wBookingRid;        
-
+        SELECT
+            bh.RowID ,
+            bh.wBookingRid ,
+            eb.wRefNo,
+            bh.wTicketId ,
+            bh.wOrderNo ,
+            eb.wDebitDt ,
+            bh.wBookingLocation ,
+            bh.wUseBlackCardFlag ,
+            bh.wPaymentMethod ,
+            bh.wReceiptNo ,
+            bh.wRouteRid ,
+            eb.wDebitAgentCodeIn ,
+            eb.wDebitCustomerRid ,
+            eb.wDebitCounterRid ,
+            bh.wDepartDt ,
+            wDepartDateTime = FORMAT(bh.wDepartDt, 'yyyy-MM-dd HH:mm:ss'), -- 時間要用字符串，否則有時區偏差問題
+            bh.wUnitAmt ,
+            bh.wQuantity ,
+            bh.wExpAmt ,
+            bh.wTotalAmt ,
+            bh.wCost ,
+            bh.wHandlingFee ,
+            bh.wCurrCode ,
+            bh.wStatus ,
+            bh.wBookingStatus ,
+            bh.wUnqualifiedRid ,
+            bh.wAdditionalExp ,
+            bh.wRemark ,
+            bh.wSeqNo ,
+            bh.wIsCharteredFlight ,
+            bh.wChangeOrderCount,
+            bh.wCrtDt ,
+            bh.wCrtBy ,
+            bh.wUpdDt ,
+            bh.wUpdBy ,
+            wUpdByCName = IIF(@pLangCd = 'en-gb', usr.wName, usr.wCName),
+            wCreatedByCName = IIF(@pLangCd = 'en-gb', crusr.wName, crusr.wCName)
+        FROM dbo.eBookingHeli bh
+        INNER JOIN dbo.eBooking eb ON eb.RowID = bh.wBookingRid
+        LEFT JOIN RollsMary.dbo.mUsr usr ON usr.RowID = bh.wUpdBy
+        LEFT JOIN RollsMary.dbo.mUsr crusr ON crusr.RowID = bh.wCrtBy
+        WHERE   @pBookingRid = bh.wBookingRid
     END;

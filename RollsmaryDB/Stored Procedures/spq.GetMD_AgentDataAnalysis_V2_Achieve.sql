@@ -59,7 +59,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -427,9 +427,18 @@ BEGIN
     --Top和接觸才需要判斷是否 聯絡（接觸） 過,wIsContact = 'Y'表示有接觸過，否則沒接觸過
     BEGIN
 	   --判斷Agent是否接觸過
-	   DECLARE @sUseArch VARCHAR(1);
+	   --DECLARE @sUseArch VARCHAR(1);
 
-	   SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+	   --SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentContact VARCHAR(1);
+
+	SET @sTable = 'eAgentContact';
+	SET @sDateTime = @sCurMonthStartDateTime;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheAgentContact OUTPUT;
 
 	   WITH cteAgentContactCurrentMonth AS
 	   (
@@ -444,7 +453,7 @@ BEGIN
 		  SELECT ac.wAgentCodeIn
 		  FROM arch.vwAgentContact ac
 		  INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArcheAgentContact = 'Y'
 			   AND ac.wContactDateTime
 			   BETWEEN @sCurMonthStartDateTime AND @sCurMonthEndDateTime
 			   AND ac.wStatus = 'A'

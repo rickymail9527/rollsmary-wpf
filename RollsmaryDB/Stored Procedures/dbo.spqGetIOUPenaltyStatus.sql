@@ -28,6 +28,52 @@ CREATE PROCEDURE [dbo].[spqGetIOUPenaltyStatus]
 AS
 BEGIN
 	SET NOCOUNT ON
+	-- use for generate class mode at wcf    
+  --  Declare @sPenalty Table
+  --  (
+		 
+		--wYearMth varchar(6) default '',
+		--wPenaltyRID bigint,
+		--wDisPerm varchar(1) default '',
+		--wDisCur varchar(1) default '',
+		--wCompLocation NVARCHAR(15),
+		--wAgentCode nvarchar(20) default '',
+		--wAgentName nvarchar(50) default '',
+		--wAgentCode_Display nvarchar(30) default '',
+		--wBorrower nvarchar(100) default '',
+		--wSiteCName nvarchar(30),	
+		--wRefNo nvarchar(15),
+		--wCreateDate datetime,
+		--wIOUAmount NUMERIC(18,4),
+		--wIOUSettleAmt NUMERIC(18,4),		
+		--wPenaltyStartDate datetime,
+		--wCreditDay int,		
+		--wBFRemain NUMERIC(18,4),
+		--wRtnAmt NUMERIC(18,4),
+		--wRemainAmt NUMERIC(18,4),
+		--wPassDays int,
+		--wPenaltyDays int,
+		--wPenaltyRate NUMERIC(18,4),
+		--wTotPenalty NUMERIC(18,4),
+		--wRemainPenalty NUMERIC(18,4),
+		--wLastGenDate datetime,
+		 
+		--wBFRemain_Dtl NUMERIC(18,4),
+		--wRtnAmt_Dtl NUMERIC(18,4),
+		--wRtnDate_Dtl datetime,
+		--wPenaltyDays_Dtl int,
+		--wPenaltyRate_Dtl NUMERIC(18,4),
+		--wCurPenalty_Dtl NUMERIC(18,4),
+		--wRemainAmt_Dtl NUMERIC(18,4),
+		 
+		--wSettleRID bigint,
+		--wSettleAmt NUMERIC(18,4),
+		--wSettleDate datetime,
+		--wRemark nvarchar(500),
+		--wCurrCode	VARCHAR(3) NULL DEFAULT ''
+  --  );
+  --  Select * from @sPenalty RETURN;
+
 	CREATE TABLE #sPenalty
     (
 		-- Header		
@@ -36,7 +82,7 @@ BEGIN
 		wCompLocation VARCHAR(50),
 		wAgentCode nvarchar(20) default '',
 		wAgentCode_Display nvarchar(30) default '',
-		wAgentName nvarchar(30) default '',
+		wAgentName nvarchar(50) default '',
 		wBorrower nvarchar(100) default '',
 		wSiteCName nvarchar(30),	
 		wRefNo varchar(15),
@@ -68,57 +114,14 @@ BEGIN
 		wSettleRID bigint,
 		wSettleAmt NUMERIC(18,4),
 		wSettleDate datetime,
-		wRemark nvarchar(150),
+		wRemark nvarchar(500),
 		wCurrCode	VARCHAR(3) NULL DEFAULT ''
     );
 	DECLARE @sLineGrpLst TABLE
     (
         wLineGrp nvarchar(10)
     );
-    -- use for generate class mode at wcf    
-  --  Declare @sPenalty Table
-  --  (
-		 
-		--wYearMth varchar(6) default '',
-		--wPenaltyRID bigint,
-		--wDisPerm varchar(1) default '',
-		--wDisCur varchar(1) default '',
-		--wCompLocation NVARCHAR(15),
-		--wAgentCode nvarchar(20) default '',
-		--wAgentName nvarchar(30) default '',
-		--wAgentCode_Display nvarchar(30) default '',
-		--wBorrower nvarchar(100) default '',
-		--wSiteCName nvarchar(30),	
-		--wRefNo nvarchar(15),
-		--wCreateDate datetime,
-		--wIOUAmount NUMERIC(18,4),
-		--wIOUSettleAmt NUMERIC(18,4),		
-		--wPenaltyStartDate datetime,
-		--wCreditDay int,		
-		--wBFRemain NUMERIC(18,4),
-		--wRtnAmt NUMERIC(18,4),
-		--wRemainAmt NUMERIC(18,4),
-		--wPassDays int,
-		--wPenaltyDays int,
-		--wPenaltyRate NUMERIC(18,4),
-		--wTotPenalty NUMERIC(18,4),
-		--wRemainPenalty NUMERIC(18,4),
-		--wLastGenDate datetime,
-		 
-		--wBFRemain_Dtl NUMERIC(18,4),
-		--wRtnAmt_Dtl NUMERIC(18,4),
-		--wRtnDate_Dtl datetime,
-		--wPenaltyDays_Dtl int,
-		--wPenaltyRate_Dtl NUMERIC(18,4),
-		--wCurPenalty_Dtl NUMERIC(18,4),
-		--wRemainAmt_Dtl NUMERIC(18,4),
-		 
-		--wSettleRID bigint,
-		--wSettleAmt NUMERIC(18,4),
-		--wSettleDate datetime,
-		--wRemark nvarchar(150)			
-  --  );
-  --  Select * from @sPenalty
+    
     
 	--------------------------------------------------------------------------------------
 	-- Get Line Group Info

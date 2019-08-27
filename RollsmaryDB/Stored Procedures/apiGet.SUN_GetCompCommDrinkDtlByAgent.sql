@@ -25,7 +25,7 @@ BEGIN
  --   SELECT
  --   	RowID = CAST(0 AS BIGINT),
  --   	wAgentCodeIn = CAST('' AS varchar(18)),
- --       wAgentCName = CAST('' AS NVARCHAR(30)),
+ --       wAgentCName = CAST('' AS NVARCHAR(50)),
  --       wAgentCode = CAST('' AS NVARCHAR(20)),
 	--	wCompNo_TT = CAST('TT_COMPANY' AS VARCHAR(50)),
  --       wCompNo = CAST(0 AS INT),
@@ -89,17 +89,27 @@ BEGIN
 	--)
 	--INSERT INTO @sCurrLst (wCurrCode) VALUES ('HKD'), ('CNY'), ('PHP'), ('AUD'), ('KRW')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth, wCompNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth, wCompNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth, wCompNo from dbo.eRollTranDtl WITH (nolock)
 	)

@@ -413,7 +413,7 @@ AS
                                 OR (tmp.wBookingStatus = 'RF' AND ISNULL(bs.wBookingStatus, 'P') != 'RF')
                                 OR (tmp.wBookingStatus = 'C' AND bs.wBookingStatus = 'C')
                                 OR (tmp.wBookingStatus = 'RF' AND bs.wBookingStatus = 'RF'))
-                           AND tmp.wPaymentMethod = 'GC' )
+                           AND (tmp.wPaymentMethod = 'GC' OR tmp.wPaymentMethod = 'GC0') )
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
                                                 tmp.wBookingRid AS wRefBookingRid ,
@@ -429,7 +429,8 @@ AS
                                                 b.wReqAgentCodeIn AS wReqAgentCodeIn ,
                                                 wDate = CASE WHEN g.RowID IS NULL THEN GETDATE() ELSE g.wDate END,
                                                 a.wCName AS wRecipient ,
-                                                'HKD' AS wCurrCode ,
+                                                -- 'HKD' AS wCurrCode , --2018-12-14： OP#24284，送禮特批中的金額貨幣現在默認為HKD，應該跟Booking中的貨幣
+                                                tmp.wCurrCode AS wCurrCode ,
                                                 wAmount = CASE WHEN g.RowID IS NULL THEN (CASE tmp.wBookingStatus WHEN 'RF' THEN -1 ELSE 1 END) * tmp.wTotalAmt ELSE g.wAmount END,
                                                 '02' AS wType , --送禮
                                                 '0215' AS wSubType , --門票
@@ -450,7 +451,7 @@ AS
                                                 wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END, -- 經由booking 產生的送禮記錄要預設為 "已接收"
                                                 tmp.wTotalCost AS wCost
                                      FROM #sDataSet_SetShowTicketBooking tmp
-                                     INNER JOIN dbo.eBookingShow bs ON tmp.wBookingRid = bs.wBookingRid AND bs.wStatus = 'A' AND tmp.wPaymentMethod = 'GC'
+                                     INNER JOIN dbo.eBookingShow bs ON tmp.wBookingRid = bs.wBookingRid AND bs.wStatus = 'A' AND (tmp.wPaymentMethod = 'GC' OR tmp.wPaymentMethod = 'GC0')
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
                                      INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
                                      LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRid AND g.wStatus = 'A' AND ((tmp.wBookingStatus = 'C' AND bs.wBookingStatus = 'C') OR (tmp.wBookingStatus = 'RF' AND bs.wBookingStatus = 'RF')) -- 只有Update才能Join到舊數據

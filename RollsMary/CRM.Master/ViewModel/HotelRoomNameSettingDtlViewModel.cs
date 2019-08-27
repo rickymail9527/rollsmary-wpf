@@ -128,10 +128,17 @@ namespace CRM.Master.ViewModel {
             if (ParamIn.bActionType == ActionType.INSERT) {
                 var _lst = ParamIn.bData as ObservableCollection<GetHotelRoom_MasterResult>;
                 HotelRoomResult.wSeqNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                HotelRoomResult.wCanExtBedType = 'N';
+                HotelRoomResult.wBreakfastType = "NOT AVAILABLE";
+                HotelRoomResult.wIsSunTrip = 'N';
+                HotelRoomResult.wIsMinibarLock = 'Y';
 
                 __oldHotelRoomResult.wStatus = HotelRoomResult.wStatus;
                 __oldHotelRoomResult.wSeqNo = HotelRoomResult.wSeqNo;
-
+                __oldHotelRoomResult.wCanExtBedType = 'N';
+                __oldHotelRoomResult.wBreakfastType = "NOT AVAILABLE";
+                __oldHotelRoomResult.wIsSunTrip = 'N';
+                __oldHotelRoomResult.wIsMinibarLock = 'Y';
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 var _hotelRoomResult = __oldHotelRoomResult = ParamIn.bData as GetHotelRoom_MasterResult;
 
@@ -148,19 +155,26 @@ namespace CRM.Master.ViewModel {
                     HotelRoomResult.wRemarks = _hotelRoomResult.wRemarks;
                     HotelRoomResult.wSeqNo = _hotelRoomResult.wSeqNo;
                     HotelRoomResult.wStatus = _hotelRoomResult.wStatus;
-                    HotelRoomResult.wMinPeopleAmt = _hotelRoomResult.wMinPeopleAmt;
-                    HotelRoomResult.wMaxPeopleAmt = _hotelRoomResult.wMaxPeopleAmt;
-                    HotelRoomResult.wCanRefund = _hotelRoomResult.wCanRefund;
+                    HotelRoomResult.wMaxPeopleQty = _hotelRoomResult.wMaxPeopleQty;
                     HotelRoomResult.wCanExtBedType = _hotelRoomResult.wCanExtBedType;
                     HotelRoomResult.wBedType = _hotelRoomResult.wBedType;
                     HotelRoomResult.wBreakfastType = _hotelRoomResult.wBreakfastType;
                     HotelRoomResult.wCRoomIntroduction = _hotelRoomResult.wCRoomIntroduction;
                     HotelRoomResult.wERoomIntroduction = _hotelRoomResult.wERoomIntroduction;
                     HotelRoomResult.wCRoomDescription = _hotelRoomResult.wCRoomDescription;
-                    HotelRoomResult.wERoomDescription = _hotelRoomResult.wCRoomDescription;
+                    HotelRoomResult.wERoomDescription = _hotelRoomResult.wERoomDescription;
                     HotelRoomResult.wCRoomCondition = _hotelRoomResult.wCRoomCondition;
                     HotelRoomResult.wERoomCondition = _hotelRoomResult.wERoomCondition;
                     HotelRoomResult.wIsSunTrip = _hotelRoomResult.wIsSunTrip;
+                    HotelRoomResult.wRoomQtyOfPerID = _hotelRoomResult.wRoomQtyOfPerID;
+                    HotelRoomResult.wRoomArea = _hotelRoomResult.wRoomArea;
+                    HotelRoomResult.wAllOpenDeposit = _hotelRoomResult.wAllOpenDeposit;
+                    HotelRoomResult.wAllLockDeposit = _hotelRoomResult.wAllLockDeposit;
+                    HotelRoomResult.wIsMinibarFree = _hotelRoomResult.wIsMinibarFree;
+                    HotelRoomResult.wIsMinibarLock = _hotelRoomResult.wIsMinibarLock;
+                    HotelRoomResult.wIsSmoking = _hotelRoomResult.wIsSmoking;
+                    HotelRoomResult.wIsNoSmoking = _hotelRoomResult.wIsNoSmoking;
+                    HotelRoomResult.wIsLongRoom = _hotelRoomResult.wIsLongRoom;
 
                     UcUpdatedbyVM.wUpdByCName = _hotelRoomResult.wUpdByCName;
                     UcUpdatedbyVM.wUpdDt = _hotelRoomResult.wUpdDt;
@@ -202,7 +216,7 @@ namespace CRM.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wCode)));
                 return false;
             } else if (string.IsNullOrWhiteSpace(HotelRoomResult.wName)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wName)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wRoomName));
                 return false;
             } else if (HotelRoomResult.wSeqNo <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wSeqNo)));
@@ -210,14 +224,23 @@ namespace CRM.Master.ViewModel {
             } else if (string.IsNullOrWhiteSpace(HotelRoomResult.wBedType)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtBedType));
                 return false;
-            } else if (HotelRoomResult.wMinPeopleAmt <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.txtMinPeopleAmt, 0));
+            } else if (string.IsNullOrWhiteSpace(HotelRoomResult.wBreakfastType)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtBreakfastType));
                 return false;
-            } else if (HotelRoomResult.wMaxPeopleAmt <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.txtMaxPeopleAmt, 0));
+            } else if (HotelRoomResult.wMaxPeopleQty <= 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wMaxPeopleQty, 0));
                 return false;
-            } else if (HotelRoomResult.wMinPeopleAmt > HotelRoomResult.wMaxPeopleAmt) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.txtMaxPeopleAmt, Lang.txtMinPeopleAmt));
+            } else if (HotelRoomResult.wRoomQtyOfPerID <= 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wRoomQtyOfPerID, 0));
+                return false;
+            } else if (HotelRoomResult.wRoomArea < 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wRoomArea, 0));
+                return false;
+            } else if (HotelRoomResult.wAllOpenDeposit < 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wAllOpenDeposit, 0));
+                return false;
+            } else if (HotelRoomResult.wAllLockDeposit < 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wAllLockDeposit, 0));
                 return false;
             }
 
@@ -244,10 +267,8 @@ namespace CRM.Master.ViewModel {
                         wThname = HotelRoomResult.wThname.IsNull(string.Empty),
                         wKname = HotelRoomResult.wKname.IsNull(string.Empty),
                         wRemarks = HotelRoomResult.wRemarks.IsNull(string.Empty),
-                        wMinPeopleAmt = HotelRoomResult.wMinPeopleAmt,
-                        wMaxPeopleAmt = HotelRoomResult.wMaxPeopleAmt,
+                        wMaxPeopleQty = HotelRoomResult.wMaxPeopleQty,
                         wIsSunTrip = HotelRoomResult.wIsSunTrip == 'Y' ? 'Y' : 'N',
-                        wCanRefund = HotelRoomResult.wCanRefund == 'Y' ? 'Y' : 'N',
                         wCanExtBedType = HotelRoomResult.wCanExtBedType == 'Y' ? 'Y' : 'N',
                         wBedType = HotelRoomResult.wBedType.IsNull(string.Empty),
                         wBreakfastType = HotelRoomResult.wBreakfastType.IsNull(string.Empty),
@@ -257,6 +278,15 @@ namespace CRM.Master.ViewModel {
                         wERoomDescription = HotelRoomResult.wERoomDescription.IsNull(string.Empty),
                         wCRoomCondition = HotelRoomResult.wCRoomCondition.IsNull(string.Empty),
                         wERoomCondition = HotelRoomResult.wERoomCondition.IsNull(string.Empty),
+                        wRoomQtyOfPerID = HotelRoomResult.wRoomQtyOfPerID,
+                        wRoomArea = HotelRoomResult.wRoomArea,
+                        wAllOpenDeposit = HotelRoomResult.wAllOpenDeposit,
+                        wAllLockDeposit = HotelRoomResult.wAllLockDeposit,
+                        wIsMinibarFree = HotelRoomResult.wIsMinibarFree == 'Y' ? 'Y' : 'N',
+                        wIsMinibarLock = HotelRoomResult.wIsMinibarLock == 'Y' ? 'Y' : 'N',
+                        wIsSmoking = HotelRoomResult.wIsSmoking == 'Y' ? 'Y' : 'N',
+                        wIsNoSmoking = HotelRoomResult.wIsNoSmoking == 'Y' ? 'Y' : 'N',
+                        wIsLongRoom = HotelRoomResult.wIsLongRoom == 'Y' ? 'Y' : 'N',
                         wSeqNo = HotelRoomResult.wSeqNo,
                         wStatus = HotelRoomResult.wStatus,
                         wCrtBy = pUpdBy,

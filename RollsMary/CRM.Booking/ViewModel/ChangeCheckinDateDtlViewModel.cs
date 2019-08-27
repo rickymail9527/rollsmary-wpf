@@ -1,6 +1,8 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Booking.View.UserControls;
+using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
 using CRM.Share.Model;
 using CRM.Share.View.Popup;
@@ -36,6 +38,11 @@ namespace CRM.Booking.ViewModel {
                 __hotelChangeResult.PropertyChanged -= HotelChangeResult_PropertyChanged;
             }
 
+            if (__ucCashTransferVM != null) {
+                __ucCashTransferVM.Cleanup();
+                __ucCashTransferVM = null;
+            }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ChangeCheckinDateDtlViewModel>(TypeKey);
@@ -66,6 +73,20 @@ namespace CRM.Booking.ViewModel {
         private UcStrCounterAndAccountViewModel __ucStrCounterAndAccountVM;
         public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
             get { return __ucStrCounterAndAccountVM ?? (__ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false)); }
+        }
+
+        private UcCashTransferViewModel __ucCashTransferVM;
+        public UcCashTransferViewModel UcCashTransferVM {
+            get {
+                //Load when using control
+                if (__ucCashTransferVM == null) {
+                    __ucCashTransferVM = new UcCashTransferViewModel();
+                    __ucCashTransferVM.AddCashTransferCmd = new RelayCommand(AddCashTransfer);
+                    __ucCashTransferVM.EditCashTransferCmd = new RelayCommand<object>(EditCashTransfer);
+                }
+
+                return __ucCashTransferVM;
+            }
         }
 
         // 房間預訂更改入住日期類型
@@ -493,6 +514,11 @@ namespace CRM.Booking.ViewModel {
         public ICommand ChangeAmountCommand {
             get { return __changeAmountCommand ?? (__changeAmountCommand = new RelayCommand(() => CalculateAmount())); }
         }
+
+        private ICommand __openRelatedCashTransferCommand;
+        public ICommand OpenRelatedCashTransferCommand {
+            get { return __openRelatedCashTransferCommand ?? (__openRelatedCashTransferCommand = new RelayCommand(OpenRelatedCashTransfer)); }
+        }
         #endregion
 
         #region CONSTRUCTOR
@@ -574,6 +600,9 @@ namespace CRM.Booking.ViewModel {
                 _amountChange = HotelChangeResult.wAmountChange;
                 _totalCost = HotelChangeResult.wTotalCost;
                 wAction = HotelChangeResult.wAction;
+
+                UcCashTransferVM.BookingRid = HotelChangeResult.wBookingRid;
+                await UcCashTransferVM.LoadData();
             }
 
             TotalAmount = HotelChangeResult.wCurrTotalAmount;
@@ -852,6 +881,56 @@ namespace CRM.Booking.ViewModel {
             }
 
             return _roomPriceLst;
+        }
+        #endregion
+
+        #region CashTransfer
+        private async void AddCashTransfer() {
+            if (HotelChangeResult?.wBookingRid > 0 &&
+                HotelChangeResult?.wDebitAgentCodeIn == UcStrCounterAndAccountVM.wDebitAccount &&
+                HotelChangeResult?.wDebitCounterRid == UcStrCounterAndAccountVM.wDebitStrCounter.TryParse<long>()) {
+                var _item = new GetBookingByCashTransferResult() {
+                    RowID = HotelChangeResult.wBookingRid,
+                    wDebitAgentCodeIn = HotelChangeResult.wDebitAgentCodeIn,
+                    wDebitCounterRid = UcStrCounterAndAccountVM.wDebitStrCounter.TryParse<long>()
+                };
+                ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+                CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
+
+                UcCashTransferVM.BookingRid = HotelChangeResult.wBookingRid;
+                await UcCashTransferVM.LoadData();
+
+                if (UcCashTransferVM?.CashTransferLst_UserControlData?.Count() > 0) {
+                    HotelChangeResult.wCashReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                }
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
+            }
+        }
+
+        private async void EditCashTransfer(object pRecord) {
+            var _result = pRecord as GetCashTransferLst_UserControlResult;
+            ModelBase _param = new ModelBase() { bRowID = _result.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+            CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
+
+            UcCashTransferVM.BookingRid = HotelChangeResult.wBookingRid;
+            await UcCashTransferVM.LoadData();
+        }
+
+        private async void OpenRelatedCashTransfer() {
+            if (HotelChangeResult.wBookingRid > 0) {
+                var _item = new GetCashTransferByBookingResult() { wOutAgentCodeIn = HotelChangeResult.wDebitAgentCodeIn, wCrtDt = HotelChangeResult.wDebitDate.Value };
+                ModelBase _param = new ModelBase() { bData = _item, bFunctionCd = FunctionCd, bRowID = HotelChangeResult.wBookingRid, bRefNo = "" };
+                CreatePopup(typeof(UcRelatedCashTransferView), "", _param, true);
+
+                if (HotelChangeResult != null && !string.IsNullOrEmpty(_param.bRefNo) && HotelChangeResult.wCashReceiptNo != _param.bRefNo)
+                    HotelChangeResult.wCashReceiptNo = _param.bRefNo;
+
+                UcCashTransferVM.BookingRid = HotelChangeResult.wBookingRid;
+                await UcCashTransferVM.LoadData();
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
+            }
         }
         #endregion
 
@@ -1590,9 +1669,9 @@ namespace CRM.Booking.ViewModel {
                 wCName = LoginInfo.wUserId,
                 wPrice = roomPrice.wRoomPrice,
                 wCost = roomPrice.wRoomCost,
-                wBreakfastPrice = roomPrice.wBreakfastPrice,
-                wExtraBedPrice = roomPrice.wExtraBedPrice,
-                wExtraBed = HotelChangeResult.wIsExtraBed
+                wBreakfastPrice = HotelChangeResult.wIncludeBreakfast == 'Y' ? roomPrice.wBreakfastPrice : 0,
+                wExtraBedPrice = HotelChangeResult.wIsExtraBed == 'Y' ? roomPrice.wExtraBedPrice : 0,
+                wExtraBed = HotelChangeResult.wIsExtraBed == 'Y' ? 'Y' : 'N'
             });
         }
 
@@ -1613,7 +1692,7 @@ namespace CRM.Booking.ViewModel {
                 wCost = 0,
                 wBreakfastPrice = 0,
                 wExtraBedPrice = 0,
-                wExtraBed = HotelChangeResult.wIsExtraBed,
+                wExtraBed = HotelChangeResult.wIsExtraBed == 'Y' ? 'Y' : 'N',
                 wIncludeBreakfast = HotelChangeResult.wIncludeBreakfast == 'Y' ? 'Y' : 'N',
                 wExtraRoom = 'N',
                 wCrtDt = Utils.Now,

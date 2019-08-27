@@ -34,8 +34,15 @@ BEGIN
 	SET @pRole = ISNULL(@pRole,'');
 
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1);
+				
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		SELECT  @sUseArchTeamMembers = dbo.fnGetUseArchTable(@sTable, @sDateTime, @sUseArchTeamMembers);
 
 	SET @pTeamList = CAST(IIF(ISNULL(@pTeamList, CAST(0 AS VARCHAR(1000))) = CAST(0 AS VARCHAR(1000)), '', @pTeamList) AS VARCHAR(1000));
 
@@ -43,7 +50,7 @@ BEGIN
     ;
     DECLARE @sAllTeamMembers TABLE (
 	   RowID		BIGINT,
-	   wRole		VARCHAR(10),
+	   wRole		VARCHAR(30),
 	   wTeamRID		BIGINT,
 	   wStatus		CHAR(1),
 	   wYearMth		VARCHAR(6),
@@ -100,7 +107,7 @@ BEGIN
 	INNER JOIN dbo.mTeam mt ON vtm.wTeamRID = mt.wOrgRID AND vtm.wYearMth = mt.wYearMth
 	INNER JOIN dbo.mDepartment AS md ON md.RowID = mt.wDeptRID
 	INNER JOIN @sTeamFilter tf ON vtm.wTeamRID = tf.item OR @pTeamList = ''
-    WHERE @sUseArch = 'Y'
+    WHERE @sUseArchTeamMembers = 'Y'
 		AND @pIsCurrent = 'N'
 		AND vtm.wYearMth = @pYearMth
 		AND vtm.wStatus = 'A'
@@ -123,7 +130,7 @@ BEGIN
 						   )
     SELECT
 	   etm.RowID,
-	   etm.wRole,
+	   CAST(etm.wRole AS VARCHAR(10)),
 	   etm.wTeamRID,
 	   etm.wStatus,
 	   etm.wYearMth,
@@ -140,7 +147,7 @@ BEGIN
 		 )
 		)
 		AND etm.wStatus = 'A'
-		AND etm.wRole = 'MEMBER'
+		--AND etm.wRole = 'MEMBER'
 		AND (etm.wUsrRID = @pUsrRid OR @pRole != 'MEMBER')
     UNION ALL
     SELECT
@@ -154,11 +161,11 @@ BEGIN
     FROM arch.vwTeamMembers AS vtm WITH (NOLOCK)
 	INNER JOIN @sTeam t
 	ON vtm.wTeamRID = t.wTeamRID
-    WHERE @sUseArch = 'Y'
+    WHERE @sUseArchTeamMembers = 'Y'
 		AND @pIsCurrent = 'N'
 		AND vtm.wYearMth = @pYearMth
 		AND vtm.wStatus = 'A'
-		AND vtm.wRole = 'MEMBER'
+		--AND vtm.wRole = 'MEMBER'
 		AND (vtm.wUsrRID = @pUsrRid OR @pRole != 'MEMBER')
 	
 	--SELECT * FROM @sAllTeamMembers
@@ -284,6 +291,8 @@ BEGIN
 
     RETURN;
 END;
+
+
 
 
 

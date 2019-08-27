@@ -1,26 +1,30 @@
 ﻿CREATE PROCEDURE [spq].[GetRoomPricingDetailsByRoomIdAllotmentId]
-@pwRoomId BIGINT,
-@pwAllotmentGroupId BIGINT,
-@pwStartDate DATE,
-@pwEndDate DATE
+    @pwRoomId BIGINT ,
+    @pwAllotmentGroupId BIGINT ,
+    @pwStartDate DATE ,
+    @pwEndDate DATE
 AS
-BEGIN
+    BEGIN
 
-SET NOCOUNT ON;
+        SET NOCOUNT ON;
 
-SELECT wRoomRid
-	,wAllotmentGroupRid
-	,wDate
-	,wAllotmentQty
-	,wExtraQty
-	,wBookedQty
-	,wRoomPrice
-	,wBreakfastPrice
-	,wRoomCost
-FROM dbo.eAllotmentHotelDaily (NOLOCK)
-WHERE wRoomRid = @pwRoomId
-	AND wAllotmentGroupRid = @pwAllotmentGroupId
-	AND wDate >= @pwStartDate AND wDate <= @pwEndDate
-	AND wStatus='A'
+        SELECT  wRoomRid ,
+                wAllotmentGroupRid ,
+                wDate ,
+                wAllotmentQty ,
+                wExtraQty ,
+                wOnHoldQty,
+                wBookedQty ,
+                wRoomLeftQty = wAllotmentQty + wExtraQty - wOnHoldQty - wBookedQty,
+                wRoomPrice ,
+                wBreakfastPrice ,
+                wRoomCost,
+                wExtraBedPrice
+        FROM    dbo.eAllotmentHotelDaily (NOLOCK)
+        WHERE   wRoomRid = @pwRoomId
+                AND wAllotmentGroupRid = @pwAllotmentGroupId
+                AND wDate >= @pwStartDate
+                AND wDate <= @pwEndDate
+                AND wStatus = 'A';
 
-END
+    END;

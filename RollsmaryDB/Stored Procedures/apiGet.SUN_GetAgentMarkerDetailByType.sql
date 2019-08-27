@@ -27,36 +27,36 @@ BEGIN
 	SET NOCOUNT ON
 
 	--FOR DBML
-	
-	--declare  @sRtnLst as TABLE
-	--(
-	--	wIOUType_TT				VARCHAR(50),						-- wIOUType Translate Type
- --   	wIOUType				VARCHAR(1),							-- I: 普通借貸, F:海外, O:營運
-	--	wCurDateTime			DATETIME2(7),						-- 借貸日期
-	--	wAgentCodeIn			VARCHAR(14),						-- AgentCodeIn
-	--	wAgentCode				NVARCHAR(20),						-- 戶口號碼
-	--	wAgentCName				NVARCHAR(30),						-- 戶口姓名
-	--	wCurrCode_TT			VARCHAR(50),						-- wCurrCode Translate Type
-	--	wCurrCode				VARCHAR(3),							-- 貨幣
-	--	wAmt					NUMERIC(18,4) default 0,			-- 金額
-	--	wTranType_TT			VARCHAR(50),						-- wTranType Translate Type
-	--	wTranType				VARCHAR(5) not null,				-- S:股本 I:IOU CI:公司 IOU
-	--	wRefNo					VARCHAR(15) not null,
-	--	wCreditDay				INT not null,
-	--	wDayPassed				INT not null,
-	--	wBorrower				NVARCHAR(30) not null,
-	--	wOutstanding			NUMERIC(18,4) not null,
-	--	wCompNo_TT				VARCHAR(50),						--	wCompNo Translate Type
-	--	wCompNo					INT not null,
-	--	wCompCName				NVARCHAR(20) not null,
-	--	wUpdByCName				NVARCHAR(20) not null,
-	--	wIsExpired				CHAR(1) not null,		
-	--	wPenalty				NUMERIC(18,4) not null,						-- 罰息
-	--	wRemark					VARCHAR(500)
-	--);
-	--select * from @sRtnLst
-	--return
-	
+	/*
+	declare  @sRtnLst as TABLE
+	(
+		wIOUType_TT				VARCHAR(50),						-- wIOUType Translate Type
+    	wIOUType				VARCHAR(1),							-- I: 普通借貸, F:海外, O:營運
+		wCurDateTime			DATETIME2(7),						-- 借貸日期
+		wAgentCodeIn			VARCHAR(14),						-- AgentCodeIn
+		wAgentCode				NVARCHAR(20),						-- 戶口號碼
+		wAgentCName				NVARCHAR(50),						-- 戶口姓名
+		wCurrCode_TT			VARCHAR(50),						-- wCurrCode Translate Type
+		wCurrCode				VARCHAR(3),							-- 貨幣
+		wAmt					NUMERIC(18,4) default 0,			-- 金額
+		wTranType_TT			VARCHAR(50),						-- wTranType Translate Type
+		wTranType				VARCHAR(5) not null,				-- S:股本 I:IOU CI:公司 IOU
+		wRefNo					VARCHAR(15) not null,
+		wCreditDay				INT not null,
+		wDayPassed				INT not null,
+		wBorrower				NVARCHAR(30) not null,
+		wOutstanding			NUMERIC(18,4) not null,
+		wCompNo_TT				VARCHAR(50),						--	wCompNo Translate Type
+		wCompNo					INT not null,
+		wCompCName				NVARCHAR(20) not null,
+		wUpdByCName				NVARCHAR(20) not null,
+		wIsExpired				CHAR(1) not null,		
+		wPenalty				NUMERIC(18,4) not null,						-- 罰息
+		wRemark					VARCHAR(500)
+	);
+	select * from @sRtnLst
+	return
+	*/
 
     DECLARE
     	@sAgentCodeIn varchar(14)
@@ -168,7 +168,7 @@ BEGIN
 				(@pshowType IN ('marker_u', 'overdue_u') AND e.wAgentCodeIn <> @sAgentCodeIn)
 			)
         AND
-        	wTranType IN ('SO','IO','CIO')
+        	wTranType IN ('SO','IO','CIO','PO')
         --AND
         --	e.wStatus = 'O'
 		AND

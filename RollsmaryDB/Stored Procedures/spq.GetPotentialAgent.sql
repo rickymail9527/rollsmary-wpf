@@ -89,20 +89,34 @@ BEGIN
 	SET @pLastMonth =RIGHT ('0'+convert(VARCHAR(2), @pLastMonth),2 )
 	SET @pLastYearMth  =@pLastYear+@pLastMonth
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+
+------------------------------------------------------------------------
 
 	IF @pType = 'A' BEGIN
 	--上月轉碼過億今月不過名單
 
 		;WITH cteAllRollTran AS (
 		     Select RowID, wTranNo, wShowType
-		     from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		     from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		     UNION ALL
 		     Select RowID, wTranNo, wShowType
 		     from dbo.eRollTran WITH (nolock)
 	     ), cteAllRollTranDtl AS (
-			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
 	     ), cteAllCreditTran AS (
@@ -273,12 +287,12 @@ BEGIN
 		--批額過一千萬
 		;WITH cteAllRollTran AS (
 		     Select RowID, wTranNo, wShowType
-		     from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		     from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		     UNION ALL
 		     Select RowID, wTranNo, wShowType
 		     from dbo.eRollTran WITH (nolock)
 	     ), cteAllRollTranDtl AS (
-			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
 	     ), cteAllCreditTran AS (
@@ -453,12 +467,12 @@ BEGIN
 
 		;WITH cteAllRollTran AS (
 		     Select RowID, wTranNo, wShowType
-		     from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		     from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		     UNION ALL
 		     Select RowID, wTranNo, wShowType
 		     from dbo.eRollTran WITH (nolock)
 	     ), cteAllRollTranDtl AS (
-			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
 	     ), cteAllCreditTran AS (
@@ -630,12 +644,12 @@ BEGIN
 
 		;WITH cteAllRollTran AS (
 		     Select RowID, wTranNo, wShowType
-		     from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		     from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		     UNION ALL
 		     Select RowID, wTranNo, wShowType
 		     from dbo.eRollTran WITH (nolock)
 	     ), cteAllRollTranDtl AS (
-			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wCompNo, wTranNo, wRolling, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
 	     ), cteAllCreditTran AS (

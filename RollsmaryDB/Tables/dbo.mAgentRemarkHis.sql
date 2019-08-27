@@ -16,12 +16,9 @@ CREATE TABLE [dbo].[mAgentRemarkHis]
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL CONSTRAINT [DF__mAgentRem__wUpdD__25476A76] DEFAULT ([dbo].[fnUTC8Now]()),
 [wCrtDept] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wForFunction] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wForF__691F0884] DEFAULT ('')
+[wForFunction] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wForF__691F0884] DEFAULT (''),
+[wIsIncludeSubLevel] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wIsIn__6F884808] DEFAULT ('N')
 ) ON [PRIMARY]
-WITH
-(
-DATA_COMPRESSION = PAGE
-)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -93,9 +90,8 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
 GO
-ALTER TABLE [dbo].[mAgentRemarkHis] ADD CONSTRAINT [PK_mAgentRemarkHis] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentRemarkHis] ADD CONSTRAINT [PK_mAgentRemarkHis] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_mAgentRemarkHis01] ON [dbo].[mAgentRemarkHis] ([wAgentCodeIn], [wForCompNo], [wExpireDatetime], [wLocation]) ON [PRIMARY]
 GO

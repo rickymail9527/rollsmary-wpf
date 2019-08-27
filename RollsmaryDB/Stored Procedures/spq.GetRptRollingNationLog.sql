@@ -23,7 +23,7 @@ BEGIN
 	(
 		wAgentCodeIn VARCHAR(14), 
 		wAgentCode_Display NVARCHAR(30),
-		wCName NVARCHAR(40), 
+		wCName NVARCHAR(50), 
 		wCompNo INT,
 		wCompCName NVARCHAR(30),
 		wCageCodeIn VARCHAR(14),
@@ -73,8 +73,19 @@ BEGIN
 			wCageCodeIn VARCHAR(14)
 	    );
 
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+ --   DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTranLog VARCHAR(1);
+
+	
+		SET @sTable = 'eTranLog';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTranLog OUTPUT;	--varchar(1)
 
 	;WITH cteTranLog AS (
 		SELECT 
@@ -94,7 +105,7 @@ BEGIN
 		INNER JOIN #sCompList scl
 			ON scl.wCompNo = etl.wCompNo
 		WHERE
-            @sUseArch = 'Y'
+            @sUseArchTranLog = 'Y'
 			AND etl.wDataCode = 'eRollTran'
 			AND etl.wCurDateTime BETWEEN @pFDate AND @pTDate
 			AND (etl.wUpdBy = @pUsrID OR @pUsrID = '')

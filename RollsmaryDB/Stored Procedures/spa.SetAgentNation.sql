@@ -73,6 +73,11 @@ BEGIN
 		@sRollTranDtlRID = wRollTranDtlRID
 	FROM #sDataSet_Nation
 
+	IF (SELECT ma.wNationality FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn) <> 'CHN'
+	BEGIN
+		RETURN;
+	END 
+
 	-- Check Level 2
 	SELECT @sCityCode_Check = mcd.wCountryDtlCode 
 	FROM dbo.mCountryDtl mcd
@@ -186,7 +191,7 @@ BEGIN
 		IF	(ISNULL(@sAgentExtXmlNew,'')!='')
 		BEGIN
 			INSERT INTO #sAgentSet
-			EXEC [spa].[SetAgentExt] @sAgentExtXmlNew, 'U', @pMainCompNo, '', @pErrCode OUT, @pErrMsg OUT
+			EXEC [spa].[SetAgentExt] @sAgentExtXmlNew, 'U', @pMainCompNo, 'Y', '', @pErrCode OUT, @pErrMsg OUT
 
 			IF (@pErrCode != 0)
 			begin

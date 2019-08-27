@@ -47,6 +47,11 @@ namespace CRM.Other.ViewModel {
             }
         }
 
+        private UcUserViewModel __followUserVM;
+        public UcUserViewModel FollowUserVM {
+            get { return __followUserVM ?? (__followUserVM = new UcUserViewModel()); }
+        }
+
         private UcUserViewModel __ucUserVM_ReceivedBy;
         public UcUserViewModel UcUserVM_ReceivedBy {
             get {
@@ -254,6 +259,50 @@ namespace CRM.Other.ViewModel {
             }
         }
 
+        //private ObservableCollection<GetAdviceFollowLstResult> __adviceFollowLst;
+        //public ObservableCollection<GetAdviceFollowLstResult> AdviceFollowLst {
+        //    get { return __adviceFollowLst; }
+        //    set { Set(() => AdviceFollowLst, ref __adviceFollowLst, value); }
+        //}
+
+        #region ICOMMAND
+        //private ICommand __addFollowUserCommand;
+        //public ICommand AddFollowUserCommand {
+        //    get { return __addFollowUserCommand ?? (__addFollowUserCommand = new RelayCommand(AddFollowUser)); }
+        //}
+
+        //private void AddFollowUser() {
+        //    var _param = new ModelBase() {
+        //        bRowID = AdviceResultData.RowID,
+        //        bPageActionType = "AdviceFollowDtl",
+        //        bActionType = ActionType.INSERT,
+        //        bFunctionCd = FunctionCd
+        //    };
+        //    CreatePopup(typeof(AdviceFollowDtlView), string.Empty, _param, true, ActionType.INSERT);
+
+        //    LoadAdviceFollow(AdviceResultData.RowID);
+        //}
+
+        //private ICommand __editFollowUserCommand;
+        //public ICommand EditFollowUserCommand {
+        //    get { return __editFollowUserCommand ?? (__editFollowUserCommand = new RelayCommand<GetAdviceFollowLstResult>(EditFollowUser)); }
+        //}
+
+        //private void EditFollowUser(GetAdviceFollowLstResult result) {
+        //    if (result != null) {
+        //        var _param = new ModelBase() {
+        //            bRowID = result.RowID,
+        //            bPageActionType = "AdviceFollowDtl",
+        //            bActionType = ActionType.UPDATE,
+        //            bFunctionCd = FunctionCd
+        //        };
+        //        CreatePopup(typeof(AdviceFollowDtlView), string.Empty, _param, true, ActionType.INSERT);
+
+        //        LoadAdviceFollow(AdviceResultData.RowID);
+        //    }
+        //}
+        #endregion
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ADVICEDTL;
@@ -280,6 +329,8 @@ namespace CRM.Other.ViewModel {
                     LoadAdvice(ParamIn.bRowID);
                     TaskSheetLstRt.pRelatedRid = ParamIn.bRowID;
                     TaskSheetLstRt.pRelatedType = "eAdvice";
+
+                    //LoadAdviceFollow(ParamIn.bRowID);
                 } else {
                     AdviceResultData.wStatus = 'A';
                 }
@@ -298,6 +349,8 @@ namespace CRM.Other.ViewModel {
                 SelectedAdviceStatus = "OPEN";
                 //UcDateVM.wDate = AdviceResultData.wDate;
                 //UcDateVM.wTime = AdviceResultData.wDate;
+
+                FollowUserVM.SetUsrData(0);
             }
 
             UcAgentVM.IsPopup = false;
@@ -342,6 +395,7 @@ namespace CRM.Other.ViewModel {
                         SelectedType = AdviceResultData.wType;
                         SelectedSubType = AdviceResultData.wSubType;
                         SelectedAdviceStatus = AdviceResultData.wAdviceStatus;
+                        FollowUserVM.SetUsrData(AdviceResultData.wFollowBy);
 
                         IsVisEditMode = Visibility.Visible;
                         UcAgentVM.IsShowAgentRemark = false;
@@ -429,6 +483,7 @@ namespace CRM.Other.ViewModel {
                 AdviceResultData.wType = SelectedType;
                 AdviceResultData.wSubType = SelectedSubType;
                 AdviceResultData.wAdviceStatus = SelectedAdviceStatus;
+                AdviceResultData.wFollowBy = FollowUserVM.UsrData?.RowID ?? 0;
                 AdviceResultData.wUpdBy = (long)LoginInfo.wUserRid;
 
                 SetAdviceRt _rt = new SetAdviceRt();
@@ -459,6 +514,32 @@ namespace CRM.Other.ViewModel {
             return true;
         }
         #endregion
+
+        //private async void LoadAdviceFollow(long pAdviceRID) {
+        //    try {
+        //        if ((pAdviceRID > 0)) {
+        //            var _rt = new GetAdviceFollowLstRt() {
+        //                pAdviceRID = pAdviceRID,
+        //                pLangCd = LoginInfo.wUsrSysLang,
+        //                bIp = LoginInfo.wCurrentIp
+        //            };
+
+        //            var _rp = await Task.Run(() => _repository.GetAdviceFollowLst(_rt));
+        //            if (_rp?.msg == "OK") {
+        //                if (_rp.wLst?.Length > 0) {
+        //                    AdviceFollowLst = new ObservableCollection<GetAdviceFollowLstResult>(_rp.wLst);
+        //                } else {
+        //                    AdviceFollowLst?.Clear();
+        //                }
+        //            } else {
+        //                if (_rp != null)
+        //                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+        //            }
+        //        }
+        //    } catch (Exception e) {
+        //        ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+        //    }
+        //}
 
         private void LoadAdviceStatus() {
             //IsBusy = true;

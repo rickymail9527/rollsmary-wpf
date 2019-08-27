@@ -1289,11 +1289,21 @@
       <Column Name="wApplyUserTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wUpdUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wReqStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRequestRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wUnCompletedRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wCancelledRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wCompletedNotReqRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wCompletedReqRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wCompletedRoomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCompanyLstForReport" Method="GetCompanyLstForReport">
+    <ElementType Name="GetCompanyLstForReportResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wShortName" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetRptDeptRequestRoomRolling" Method="GetRptDeptRequestRoomRolling">
@@ -1305,11 +1315,13 @@
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentLevel" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wCompanyName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wRollingAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
       <Column Name="wBookedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>

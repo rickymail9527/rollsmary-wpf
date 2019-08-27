@@ -27,6 +27,7 @@ BEGIN
            mafd.wUsrRid ,
            mafd.wStatus ,
 		   mafd.wIsMainInCharge,
+		   mafd.wIsComm,
 		   mu.wCName,
            mafd.wUpdBy ,
            mafd.wUpdDt

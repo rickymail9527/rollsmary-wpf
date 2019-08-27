@@ -513,25 +513,85 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wPhotoGuid = __docResult.wGuid;
                     DocImageErrorMsg = "";
                 } else {
-                    __docResult = null;
+                    rp = await __repository.GetDocumentByCategoryTypeAsync(new GetDocumentByCategoryTypeRt() { pRefRID = wRefRID, pCategory = wCategory, pType = wFileType, pSizeType = "O" });
+                    try {
+                        if (rp.wByteFileLst != null && rp.wByteFileLst.Length > 0) {
+                            wBytePhoto = rp.wByteFileLst[0];
+                            //wBytePhotoLst.AddRange(rp.wByteFileLst);
+                            wBytePhotoLst = new List<byte[]>();
+                            foreach (byte[] byteFile in rp.wByteFileLst) {
+                                wBytePhotoLst.Add(byteFile);
+                            }
 
-                    RowID = 0;
-                    wDesc = "";
-                    wStatus = 'A';
-                    wFileName = "";
-                    wFileExt = "";
+                            __docResult = rp.wLst[0];
+                            __docResultLst.Clear();
+                            foreach (GetDocumentByCategoryTypeResult data in rp.wLst) {
+                                __docResultLst.Add(data);
+                            }
+                            //byte[] _bytes = Convert.FromBase64String(wBytePhoto);
+                            var _image = new BitmapImage();
 
-                    if (IsShowDefaultPhoto) {
-                        wUpdDt = DateTime.MinValue;
-                        wPhoto = wDefaultPhoto;
+                            if (IsUseWaterMark) {
+                                BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(wBytePhoto);
+                                bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
+
+
+                                JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                                MemoryStream memoryStream = new MemoryStream();
+
+                                encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                                encoder.Save(memoryStream);
+
+                                memoryStream.Position = 0;
+                                _image.BeginInit();
+                                _image.StreamSource = memoryStream;
+                                _image.EndInit();
+                            } else {
+                                using (var _ms = new MemoryStream(wBytePhoto)) {
+                                    _image.BeginInit();
+                                    _image.CacheOption = BitmapCacheOption.OnLoad; // here
+                                    _image.StreamSource = _ms;
+                                    _image.EndInit();
+                                }
+                            }
+
+                            wUpdDt = __docResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                            wPhoto = _image;
+
+                            RowID = __docResult.RowID;
+                            wDesc = __docResult.wDesc;
+                            wStatus = __docResult.wStatus;
+                            wFileName = __docResult.wDocName;
+                            wFileExt = __docResult.wDocExt;
+                            wPhotoGuid = __docResult.wGuid;
+                            DocImageErrorMsg = "";
+                        } else {
+                            __docResult = null;
+
+                            RowID = 0;
+                            wDesc = "";
+                            wStatus = 'A';
+                            wFileName = "";
+                            wFileExt = "";
+
+                            if (IsShowDefaultPhoto) {
+                                wUpdDt = DateTime.MinValue;
+                                wPhoto = wDefaultPhoto;
+                            }
+                            __docResultLst = new List<GetDocumentByCategoryTypeResult>();
+                        }
+                    } catch (Exception e) {
+                        __docResult = null;
+                        DocImageErrorMsg = Lang.global_msgNoPreview;
+                        //throw e;
                     }
-                    __docResultLst = new List<GetDocumentByCategoryTypeResult>();
                 }
             } catch (Exception e) {
                 __docResult = null;
                 DocImageErrorMsg = Lang.global_msgNoPreview;
                 //throw e;
             }
+
         }
 
         public void ClearPhoto() {

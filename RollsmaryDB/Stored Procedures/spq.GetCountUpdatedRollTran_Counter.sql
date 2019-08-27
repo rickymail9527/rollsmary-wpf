@@ -8,13 +8,23 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @sUseArch VARCHAR(1);
-    SELECT @sUseArch = dbo.fnGetUseArch(@pLatestUpdateTime);
+    --DECLARE @sUseArch VARCHAR(1);
+    --SELECT @sUseArch = dbo.fnGetUseArch(@pLatestUpdateTime);
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pLatestUpdateTime ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
     WITH cteAllRollTran
     AS (SELECT wCompNo,
                wUpdDt
         FROM arch.vwRollTran WITH (NOLOCK)
-        WHERE @sUseArch = 'Y'
+        WHERE @sUseArcheRollTran = 'Y'
         UNION ALL
         SELECT wCompNo,
                wUpdDt

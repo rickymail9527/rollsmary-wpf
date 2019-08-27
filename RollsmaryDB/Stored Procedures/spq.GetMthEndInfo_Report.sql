@@ -77,16 +77,16 @@ BEGIN
 
 	--------------------------------------------------------------------------------------	
 	-- for suncity only
-	if (@pLineGrp = '') begin 
-		--- SunCity Unshow List (Need not MonthEnd of 外團卡)
-		--- Clear ZZ2000 at 2015/04/22 (嘉茵)
-		Insert into @sAgentUnShowList
-			select wAgentCodeIn from mAgent Where 
-				(wAgentCode In ('AA24','XX2222', 'XX4444','XX5555','XX6699','ZZ1912','ZZ2447','ZZ2944')
-				 or wAgentCode_Old In ('AA24','XX2222', 'XX4444','XX5555','XX6699','ZZ1912','ZZ2447','ZZ2944')
-				)
-				And wType='AGENT'
-	END
+	--if (@pLineGrp = '') begin 
+	--	--- SunCity Unshow List (Need not MonthEnd of 外團卡)
+	--	--- Clear ZZ2000 at 2015/04/22 (嘉茵)
+	--	Insert into @sAgentUnShowList
+	--		select wAgentCodeIn from mAgent Where 
+	--			(wAgentCode In ('AA24','XX2222', 'XX4444','XX5555','XX6699','ZZ1912','ZZ2447','ZZ2944')
+	--			 or wAgentCode_Old In ('AA24','XX2222', 'XX4444','XX5555','XX6699','ZZ1912','ZZ2447','ZZ2944')
+	--			)
+	--			And wType='AGENT'
+	--END
 	--------------------------------------------------------------------------------------	
 
 	IF (@pTryRunMode != '0')
@@ -216,6 +216,17 @@ BEGIN
 				AND est.wStatus <> 'X'
 				AND estds.wProcessType = 'PENALTY'
 			GROUP BY est.wAgentCodeIn, estds.wSettleTranNo
+		), cteIOUSpecialCommList AS (
+			SELECT estdtr.wAgentCodeIn,
+				SUM(
+					  estdtr.wI_CommOrgHoldIOUSpecial+estdtr.wI_CommOrgExpireIOUSpecial+estdtr.wI_CommOrgBFIOUSpecial
+					+ estdtr.wCI_CommOrgHoldIOUSpecial+estdtr.wCI_CommOrgExpireIOUSpecial+estdtr.wCI_CommOrgBFIOUSpecial
+					+ estdtr.wS_CommOrgHoldIOUSpecial+estdtr.wS_CommOrgExpireIOUSpecial+estdtr.wS_CommOrgBFIOUSpecial
+					) AS wSpecialComm
+			FROM dbo.eSettleTranDtl_TryRun estdtr
+			WHERE estdtr.wYearMth = @pYearMth
+				AND estdtr.wTranType = 'D'
+			GROUP BY estdtr.wAgentCodeIn
 		)
 
 		SELECT mc.wCName AS wCompCName,
@@ -331,6 +342,8 @@ BEGIN
 		LEFT JOIN ctePenalty cp
 			ON cp.wAgentCodeIn = esttr.wAgentCodeIn
 			AND cp.wSettleTranNo = esttr.wSettleTranNo
+		LEFT JOIN cteIOUSpecialCommList ciscl
+			ON ciscl.wAgentCodeIn = esttr.wAgentCodeIn
 		WHERE esttr.wYearMth = @pYearMth
 			AND mc.wStatus = 'A'
 			AND esttr.wSettleLineGrp = @pLineGrp
@@ -365,6 +378,7 @@ BEGIN
 				OR esttr.wCommissionCutoff <> 0
 				OR ISNULL(stdtc.wDrinkToCashComm, 0) <> 0
 				OR ciep.wAgentCodeIn IS NOT NULL
+				OR ciscl.wSpecialComm <> 0
 				)
 		ORDER BY ma.wSort1,
 			ma.wSort2,
@@ -498,6 +512,17 @@ BEGIN
 			AND est.wStatus <> 'X'
 			AND estds.wProcessType = 'PENALTY'
 			GROUP BY est.wAgentCodeIn, estds.wSettleTranNo
+		), cteIOUSpecialCommList AS (
+			SELECT estdtr.wAgentCodeIn,
+				SUM(
+					  estdtr.wI_CommOrgHoldIOUSpecial+estdtr.wI_CommOrgExpireIOUSpecial+estdtr.wI_CommOrgBFIOUSpecial
+					+ estdtr.wCI_CommOrgHoldIOUSpecial+estdtr.wCI_CommOrgExpireIOUSpecial+estdtr.wCI_CommOrgBFIOUSpecial
+					+ estdtr.wS_CommOrgHoldIOUSpecial+estdtr.wS_CommOrgExpireIOUSpecial+estdtr.wS_CommOrgBFIOUSpecial
+					) AS wSpecialComm
+			FROM dbo.eSettleTranDtl estdtr
+			WHERE estdtr.wYearMth = @pYearMth
+				AND estdtr.wTranType = 'D'
+			GROUP BY estdtr.wAgentCodeIn
 		)
 
 		SELECT mc.wCName AS wCompCName,
@@ -613,6 +638,8 @@ BEGIN
 		LEFT JOIN ctePenalty cp
 			ON cp.wAgentCodeIn = esttr.wAgentCodeIn
 			AND cp.wSettleTranNo = esttr.wSettleTranNo
+		LEFT JOIN cteIOUSpecialCommList ciscl
+			ON ciscl.wAgentCodeIn = esttr.wAgentCodeIn
 		WHERE esttr.wYearMth = @pYearMth
 			AND mc.wStatus = 'A'
 			AND esttr.wSettleLineGrp = @pLineGrp
@@ -647,6 +674,7 @@ BEGIN
 				OR esttr.wCommissionCutoff <> 0
 				OR ISNULL(stdtc.wDrinkToCashComm, 0) <> 0
 				OR ciep.wAgentCodeIn IS NOT NULL
+				OR ciscl.wSpecialComm <> 0
 				)
 		ORDER BY ma.wSort1,
 			ma.wSort2,

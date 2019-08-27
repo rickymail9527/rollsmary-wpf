@@ -83,13 +83,24 @@ BEGIN
 
 	----
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTranDtl AS (
 			  SELECT ertd.wAgentCodeIn, ertd.wCompNo, ertd.wYear, ertd.wMonth FROM dbo.eRollTranDtl AS ertd WITH (NOLOCK)
 			  UNION ALL
-			  SELECT vrtd.wAgentCodeIn, vrtd.wCompNo, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			  SELECT vrtd.wAgentCodeIn, vrtd.wCompNo, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			),
 		   cteAllSettleItemSet AS (
 			  SELECT wAgentCodeIn, wCageCodeIn, wCompNo, wChipCode, wCurrCode, wPlayType, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSet AS esis
@@ -111,12 +122,12 @@ BEGIN
 	;WITH cteAllRollTran AS (
 			  SELECT ert.wAgentCodeIn, ert.wCompNo, ert.wChipCode, ert.wCurrCode, ert.wPlayType, ert.wTranNo, ert.wShowType FROM dbo.eRollTran AS ert WITH (NOLOCK)
 			  UNION ALL
-			  SELECT vrt.wAgentCodeIn, vrt.wCompNo, vrt.wChipCode, vrt.wCurrCode, vrt.wPlayType, vrt.wTranNo, vrt.wShowType FROM arch.vwRollTran AS vrt WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			  SELECT vrt.wAgentCodeIn, vrt.wCompNo, vrt.wChipCode, vrt.wCurrCode, vrt.wPlayType, vrt.wTranNo, vrt.wShowType FROM arch.vwRollTran AS vrt WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			),
 			cteAllRollTranDtl AS (
 			  SELECT ertd.wCageCodeIn, ertd.wTranNo, ertd.wYear, ertd.wMonth FROM dbo.eRollTranDtl AS ertd WITH (NOLOCK)
 			  UNION ALL
-			  SELECT vrtd.wCageCodeIn, vrtd.wTranNo, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			  SELECT vrtd.wCageCodeIn, vrtd.wTranNo, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			)
 	INSERT INTO #sTmpMissingLst	( wAgentCodeIn, wChipCurrCode, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType )
 		SELECT r.wAgentCodeIn,

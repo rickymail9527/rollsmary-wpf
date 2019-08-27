@@ -48,9 +48,9 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="CefSharp, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+    <Reference Include="CefSharp.WinForms, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\CefSharp.Common.67.0.0\CefSharp\x64\CefSharp.dll</HintPath>
+      <HintPath>..\RollsMary.Core\bin\Debug\CefSharp.WinForms.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -160,7 +160,9 @@
     <Compile Include="Model\Extend\GetAgentExpCreditResult.cs" />
     <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummayResult.cs" />
     <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummay_MDDResult.cs" />
+    <Compile Include="Model\Extend\GetAgentSummary_BAmountByCurrCodeResult.cs" />
     <Compile Include="Model\Extend\GetAgentTypeImportDtlResult.cs" />
+    <Compile Include="Model\Extend\GetAgent_ByKeyResult.cs" />
     <Compile Include="Model\Extend\GetDLAgentExpCreditResult.cs" />
     <Compile Include="Model\Extend\GetDocumentByRefRidResult.cs" />
     <Compile Include="Model\Extend\GetAgentContactMethodLstByAgentResult.cs" />
@@ -203,6 +205,7 @@
     <Compile Include="ViewModel\AgentExtMembershipViewModel.cs" />
     <Compile Include="ViewModel\AgentExtViewModel.cs" />
     <Compile Include="ViewModel\AgentProfileViewModel.cs" />
+    <Compile Include="ViewModel\AgentSMSMessageViewModel.cs" />
     <Compile Include="ViewModel\AgentSummaryMainViewModel.cs" />
     <Compile Include="ViewModel\AgentSummary_DICJViewModel.cs" />
     <Compile Include="ViewModel\AgentSysIdentifyDtlViewModel.cs" />
@@ -226,6 +229,7 @@
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentSummaryListV2ViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgent_AgentFollowHistoryViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgent_eCommunicationViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
@@ -273,6 +277,9 @@
     <Compile Include="View\AgentDtlMDBossView.xaml.cs">
       <DependentUpon>AgentDtlMDBossView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\AgentDtlV2View.xaml.cs">
+      <DependentUpon>AgentDtlV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AgentDtlView.xaml.cs">
       <DependentUpon>AgentDtlView.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -289,11 +296,17 @@
     <Compile Include="View\AgentProfileView.xaml.cs">
       <DependentUpon>AgentProfileView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\AgentSMSMessageView.xaml.cs">
+      <DependentUpon>AgentSMSMessageView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AgentSummary_DICJView.xaml.cs">
       <DependentUpon>AgentSummary_DICJView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentAccountTypeDtlView.xaml.cs">
       <DependentUpon>PopupAgentAccountTypeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentSummaryListViewV2.xaml.cs">
+      <DependentUpon>PopupAgentSummaryListViewV2.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml.cs">
       <DependentUpon>PopUpAgent_AgentFollowHistoryView.xaml</DependentUpon>
@@ -481,7 +494,15 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\AgentDtlV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\AgentProfileView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AgentSMSMessageView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -492,6 +513,10 @@
     <Page Include="View\Popup\PopupAgentAccountTypeDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupAgentSummaryListViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -791,6 +816,33 @@
     <None Include="Service References\AgentService\AgentService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AgentService\AgentService111.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1116.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1117.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1118.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1119.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1120.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1121.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1122.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1123.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\AgentService\AgentService12.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -818,12 +870,6 @@
     <None Include="Service References\AgentService\AgentService191.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\AgentService192.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService193.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\AgentService\AgentService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -848,6 +894,9 @@
     <None Include="Service References\AgentService\AgentService9.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.DailyAgentAccountTypeUpDownV3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -858,6 +907,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAdviceLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeLabelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeTranListRp.datasource">
@@ -998,9 +1050,6 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentPreferenceByAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentProfileAppsSettingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentRemarkHisForAgentSummay_MDDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1044,6 +1093,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryCredit_UpLvl_V3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryProfileNotifyByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryRp.datasource">
@@ -1133,10 +1185,16 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentTypeImportListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentTypeLabelEliteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentTypeRatioRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentTypeRatioV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentUpLvlAccountTypeByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentWinLossByYearsRp.datasource">
@@ -1259,12 +1317,6 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetDocumentByRefRid_MDDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetEAgentMDInfoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetEAgentMDLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetEliteCustInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1343,6 +1395,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetNewAgentCodeListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetPokerCustWinLossTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetQuestByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1419,6 +1474,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.ProcessAgentTypeImportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SendTelbAgentResetWebPasswordSMSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SendTelbAgentWebPasswordSMSRp.datasource">

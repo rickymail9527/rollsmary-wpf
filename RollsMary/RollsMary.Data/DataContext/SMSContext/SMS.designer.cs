@@ -765,6 +765,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTelebetTranDtlRID);
 			return ((ISingleResult<SCMv3_GetSMSTelebeAgentBuyPointResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.WriteApiLog")]
+		public int WriteApiLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pApiName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pQueryStr, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pPostData, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pTranType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pSrc, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pResponse, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pFailCnt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pReferRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pActionDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pRtnCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, pFailCnt, pReferRID, pStatus, pActionDt, pType, pRtnCode, pErrMsg);
+			pRtnCode = ((System.Nullable<int>)(result.GetParameterValue(12)));
+			pErrMsg = ((string)(result.GetParameterValue(13)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentProfileCheckInSMSSet")]
+		public ISingleResult<GetAgentProfileCheckInSMSSetResult> GetAgentProfileCheckInSMSSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentProfileCheckInSMSSetResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class CheckGetTelFromCRMResult
@@ -40628,6 +40644,68 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentProfileCheckInSMSSetResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wLvlAgentCodeIn;
+		
+		private string _wIsReceiveCashCheckInSMS;
+		
+		public GetAgentProfileCheckInSMSSetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLvlAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wLvlAgentCodeIn != value))
+				{
+					this._wLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsReceiveCashCheckInSMS", DbType="VarChar(1)")]
+		public string wIsReceiveCashCheckInSMS
+		{
+			get
+			{
+				return this._wIsReceiveCashCheckInSMS;
+			}
+			set
+			{
+				if ((this._wIsReceiveCashCheckInSMS != value))
+				{
+					this._wIsReceiveCashCheckInSMS = value;
 				}
 			}
 		}

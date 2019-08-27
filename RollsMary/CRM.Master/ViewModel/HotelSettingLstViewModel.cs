@@ -430,6 +430,13 @@ namespace CRM.Master.ViewModel {
                             wUpdBy = _wUpdBy,
                             wStatus = 'T',
                             wIsBase = '0',
+                            wHasWIFI = result.wHasWIFI,
+                            wNeedEntrancePaper = result.wNeedEntrancePaper,
+                            wNeedPassengerName = result.wNeedPassengerName,
+                            wNeedPassengerID = result.wNeedPassengerID,
+                            wNeedPassengerBirthday = result.wNeedPassengerBirthday,
+                            wNeedUploadID = result.wNeedUploadID,
+                            wIsSunTrip = result.wIsSunTrip
                         }
                     };
 

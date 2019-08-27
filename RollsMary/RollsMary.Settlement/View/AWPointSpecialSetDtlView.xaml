@@ -69,7 +69,7 @@
                         <Border>
                             <TextBox IsEnabled="False"
                                  Style="{StaticResource TextBoxStyle_Text}"
-                                 Text="{Binding WYNN_NONSHARE_POINT.wPointAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},FallbackValue='0'}"/>
+                                 Text="{Binding WYNN_NONSHAR.wPointAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},FallbackValue='0'}"/>
                         </Border>
                     </Border>
 

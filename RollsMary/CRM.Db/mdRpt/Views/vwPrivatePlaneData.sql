@@ -1,22 +1,23 @@
 ﻿
 
+
 CREATE VIEW [mdRpt].[vwPrivatePlaneData]
 AS
     WITH tDepartment AS (
         SELECT DISTINCT 
             wDeptCode = wCode,
             wDeptName = wCName
-        FROM RollsMary.dbo.mDepartment
+        FROM RollsMary.[mdRpt].[vwDepartment]
         WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
     ),
     tServiceCunter AS (
         SELECT RowID, wName FROM dbo.mServiceCounter
     ),
     tUsr AS (
-        SELECT RowID, wCName FROM RollsMary.dbo.mUsr
+        SELECT RowID, wCName FROM RollsMary.[mdRpt].[vwUsr]
     ),
     tAgent AS (
-        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.dbo.mAgent
+        SELECT wAgentCodeIn, wAgentCode_Display, wCName FROM Rollsmary.[mdRpt].[vwAgent]
     ),
     tAirPort AS (
         SELECT RowID, wCode, wName = wCName, wCity FROM dbo.mAirport
@@ -67,8 +68,8 @@ AS
         ReqUsr = reqUsr.wCName,
         Payment = payment.wTitle,
         AsstBooker = eb.wAsstBooker ,
-        TakeOffDt = CONVERT(varchar(100), dpt.wTakeOffDt, 120),
-        ArrivalDt = CONVERT(varchar(100), dest.wArrivalDt, 120),
+        TakeOffDt = CONVERT(VARCHAR(100), dpt.wTakeOffDt, 120),
+        ArrivalDt = CONVERT(VARCHAR(100), dest.wArrivalDt, 120),
         Client = bm.wValue,
         TotalAmt = pp.wTotalAmt ,
         SupplierByName = CASE pp.wSupplier WHEN 'HO' THEN ho.wName WHEN 'TA' THEN ta.wName ELSE NULL END,
@@ -76,7 +77,7 @@ AS
         FollowedDepartment = followDept.wDeptName,
         FollowedStaff = followUsr.wCName,
         UpdByCName = usr.wCName,
-        UpdDt=CONVERT(varchar(100), pp.wUpdDt, 120),
+        UpdDt=CONVERT(VARCHAR(100), pp.wUpdDt, 120),
         DepositAmt = eb.wDepositAmt ,
         EventCodeByName = mec.wCName
     FROM dbo.eBookingPrivatePlane AS pp 

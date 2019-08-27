@@ -49,6 +49,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool __IsShowText = true;
         public bool IsShowText { get { return __IsShowText; } set { Set(() => IsShowText, ref __IsShowText, value); } }
 
+        public bool __isShowAllOption = false;
+        public bool IsShowAllOption {
+            get { return __isShowAllOption; }
+            set {
+                Set(() => IsShowAllOption, ref __isShowAllOption, value);
+            }
+        }
+
         private string _ItemListName;
         public string ItemListName {
             get { return _ItemListName; }

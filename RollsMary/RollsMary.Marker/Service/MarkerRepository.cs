@@ -1076,6 +1076,18 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
+        public async Task<GetBPlayTranDtl_MarkerRp> GetBPlayTranDtl_MarkerAsync(GetBPlayTranDtl_MarkerRt pRt) {
+            GetBPlayTranDtl_MarkerRp _rtn = new GetBPlayTranDtl_MarkerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtl_MarkerAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
             GetTelebetWalletTranByRowIDRp _rtn = new GetTelebetWalletTranByRowIDRp();
@@ -1099,11 +1111,11 @@ namespace RollsMary.Marker.Service {
             }
         }
 
-        public async Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rtn = new GetAgentProfileAppsSettingRp();
+        public async Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rtn = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAgentProfileAppsSettingAsync(pRt);
+                    _rtn = await _client.GetAgentOverdueMarkerSummaryByAgentCodeInAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

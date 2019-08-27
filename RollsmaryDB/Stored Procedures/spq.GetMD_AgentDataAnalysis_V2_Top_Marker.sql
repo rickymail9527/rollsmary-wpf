@@ -61,7 +61,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -423,7 +423,8 @@ BEGIN
 		  @sNewCreditAgentCount	 INT,
 		  @sOverDueAgentCount	 INT,
 		  @sTtlRealOutStanding	 DECIMAL(18, 4) = 0,
-		  @sTtlRealOutStanding_OD DECIMAL(18, 4) = 0;
+		  @sTtlRealOutStanding_OD DECIMAL(18, 4) = 0,
+		  @sTtlRealOutStanding_N	 DECIMAL(18, 4) = 0;
 
 
 	   WITH cteAgentList AS
@@ -435,18 +436,22 @@ BEGIN
 								AND ma.wIsDirectCreditAcc = 'Y'
 	   )
 	   SELECT
-		  @sTtlCredit = SUM(mac.wCreditAmt + mac.wCapitalAmt + mac.wMthInterestAmt + mac.wCreditCapitalAmt + mac.wCashLoanAmt + mac.wMasterCasinoCreditAmt + mac.wCreditAmtYellow + mac.wCreditAmtForeign),
-		  @sCreditAgentCount = SUM(CASE WHEN (mac.wCreditAmt + mac.wCapitalAmt + mac.wMthInterestAmt + mac.wCreditCapitalAmt + mac.wCashLoanAmt + mac.wMasterCasinoCreditAmt + mac.wCreditAmtYellow + mac.wCreditAmtForeign) > 0 THEN 1 ELSE 0 END),
+		  @sTtlCredit = SUM(mac.wCreditAmt + mac.wCapitalAmt + mac.wMthInterestAmt + mac.wCreditCapitalAmt + mac.wCashLoanAmt + mac.wMasterCasinoCreditAmt + mac.wCreditAmtYellow + mac.wCreditAmtForeign + mac.wPokerCreditAmt),
+		  @sCreditAgentCount = SUM(CASE WHEN (mac.wCreditAmt + mac.wCapitalAmt + mac.wMthInterestAmt + mac.wCreditCapitalAmt + mac.wCashLoanAmt + mac.wMasterCasinoCreditAmt + mac.wCreditAmtYellow + mac.wCreditAmtForeign + mac.wPokerCreditAmt) > 0 THEN 1 ELSE 0 END),
 		  @sTtlRealOutStanding
 			 = SUM(mac.wRealOutstanding_CAP + mac.wRealOutstanding_MTH + mac.wRealOutstanding_MASTER + mac.wRealOutstanding_CREDIT + mac.wRealOutstanding_IOU + mac.wRealOutstanding_CIO + mac.wOutstanding_CH
-				  + mac.wRealOutstanding_Y + mac.wRealOutstanding_F
+				  + mac.wRealOutstanding_Y + mac.wRealOutstanding_F + mac.wRealOutstanding_POKER
 				 ),
 		  @sTtlRealOutStanding_OD
 			 = SUM(mac.wRealOutstanding_CAP_OD + mac.wRealOutstanding_MTH_OD + mac.wRealOutstanding_MASTER_OD + mac.wRealOutstanding_CREDIT_OD + mac.wRealOutstanding_IOU_OD + mac.wRealOutstanding_CIO_OD
-				  + mac.wOutstanding_CH_OD + mac.wRealOutstanding_Y_OD + mac.wRealOutstanding_F_OD
+				  + mac.wOutstanding_CH_OD + mac.wRealOutstanding_Y_OD + mac.wRealOutstanding_F_OD + mac.wRealOutstanding_POKER_OD
+				 ),
+		  @sTtlRealOutStanding_N
+			 = SUM(mac.wRealOutstanding_CAP_N + mac.wRealOutstanding_MTH_N + mac.wRealOutstanding_MASTER_N + mac.wRealOutstanding_CREDIT_N + mac.wRealOutstanding_IOU_N + mac.wRealOutstanding_CIO_N
+				  + mac.wOutstanding_CH_N + mac.wRealOutstanding_Y_N + mac.wRealOutstanding_F_N + mac.wRealOutstanding_POKER_N
 				 ),
 		  @sOverDueAgentCount = SUM(CASE WHEN (mac.wRealOutstanding_CAP_OD + mac.wRealOutstanding_MTH_OD + mac.wRealOutstanding_MASTER_OD + mac.wRealOutstanding_CREDIT_OD + mac.wRealOutstanding_IOU_OD + mac.wRealOutstanding_CIO_OD
-				  + mac.wOutstanding_CH_OD + mac.wRealOutstanding_Y_OD + mac.wRealOutstanding_F_OD
+				  + mac.wOutstanding_CH_OD + mac.wRealOutstanding_Y_OD + mac.wRealOutstanding_F_OD + mac.wRealOutstanding_POKER_OD
 				 ) > 0 THEN 1 ELSE 0 END)
 	   FROM dbo.mAgentCredit mac
 	   INNER JOIN cteAgentList al ON mac.wAgentCodeIn = al.wAgentCodeIn
@@ -548,7 +553,7 @@ BEGIN
                                 AND lcta.wLastCreditAmt = 0
                                 AND ccta.wCurCreditAmt > 0
                      )
-					 SELECT @sNewCredit = SUM(cd.wCurCreditAmt), @sNewCreditAgentCount = COUNT(1) FROM cteData cd
+					 SELECT @sNewCredit = ISNULL(SUM(cd.wCurCreditAmt), 0), @sNewCreditAgentCount = COUNT(1) FROM cteData cd
 
 
 	   --總批額
@@ -651,6 +656,19 @@ BEGIN
 						 )
 	   SELECT 'Top', 'TotalOverdueMarkerAmtHKD', 'TotalOverdueMarkerAmtHKD', N'總過期額', 0, 0, @sTtlRealOutStanding_OD, 0, '';
 
+	   --總未過期額
+	   INSERT INTO #sRtnTable (	wTabType,
+							wGroupType,
+							wGroupCode,
+							wGroupName,
+							wGroupAgentCnt,
+							wGroupOtherCnt,
+							wGroupAmtHKD,
+							wGroupOtherAmtHKD,
+							wGroupAgentList
+						 )
+	   SELECT 'Top', 'TotalNonOverdueMarkerAmtHKD', 'TotalNonOverdueMarkerAmtHKD', N'未過期額', 0, 0, @sTtlRealOutStanding_N, 0, '';
+
 	   --總過期率
 	   INSERT INTO #sRtnTable (	wTabType,
 							wGroupType,
@@ -662,7 +680,7 @@ BEGIN
 							wGroupOtherAmtHKD,
 							wGroupAgentList
 						 )
-	   SELECT 'Top', 'TotalOverdueMarkeRatio', 'TotalOverdueMarkerRatio', N'總過期率', 0, 0, (@sTtlRealOutStanding_OD / @sTtlRealOutStanding) * 100, 0, '';
+	   SELECT 'Top', 'TotalOverdueMarkeRatio', 'TotalOverdueMarkerRatio', N'總過期率', 0, 0, IIF(ISNULL(@sTtlRealOutStanding, 0) = 0, 0, (@sTtlRealOutStanding_OD / @sTtlRealOutStanding) * 100), 0, '';
 
 	   --總過期戶口
 	   INSERT INTO #sRtnTable (	wTabType,
@@ -710,7 +728,7 @@ BEGIN
 				eit.wAmountHKD
 			 FROM dbo.eIOUTran AS eit
 			 INNER JOIN #sTmpGrpLevelList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -720,7 +738,7 @@ BEGIN
 				eit.wAmountHKD
 			 FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 			 INNER JOIN #sTmpGrpLevelList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -765,7 +783,7 @@ BEGIN
 		  N'回M額',
 		  0,
 		  0,
-		  CEILING(SUM(cteAllMarkerRtn.wAmountHKD) / 10000) * 10000,
+		  ISNULL(CEILING(SUM(cteAllMarkerRtn.wAmountHKD) / 10000) * 10000, 0),
 		  0,
 		  ''
 	   FROM cteAllMarkerRtn;
@@ -802,6 +820,9 @@ BEGIN
     IF OBJECT_ID('tempdb..#sTmpAgentFollow') IS NOT NULL
 	   DROP TABLE #sTmpAgentFollow;
 END;
+
+
+
 
 
 

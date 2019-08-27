@@ -27,7 +27,7 @@ BEGIN
 	--  wAgentCodeIn varchar(14),
 	--  wAgentCode nvarchar(20),  
 	--	wAgentCode_Display nvarchar(30),
-	--	wCName nvarchar(30),
+	--	wCName nvarchar(50),
 	--	wCurrCode varchar(3),
 	--	wYearMth varchar(6), 
 	--  wInAmt NUMERIC(18,4),

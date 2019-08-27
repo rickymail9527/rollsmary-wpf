@@ -28,8 +28,25 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = ISNULL(@pFromDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime =ISNULL(@pFromDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
         DECLARE @sOpNewDbFlow VARCHAR(1);
   --      SET @sOpNewDbFlow = [dbo].[fnGetIsOpNewDbFlow]();
@@ -119,7 +136,7 @@ AS
 		--	BEGIN
 				;With cteAllRollTran AS
 				(
-					Select RowID, wAgentCodeIn, wTranNo, wAgentStaffName, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+					Select RowID, wAgentCodeIn, wTranNo, wAgentStaffName, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 					UNION ALL
 					Select RowID, wAgentCodeIn, wTranNo, wAgentStaffName, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 				),
@@ -140,7 +157,7 @@ AS
 					ect.wCustWinLossTranRID, ect.wOperateTranDtlRID FROM dbo.eCustWinLossStaff AS ect WITH (nolock)
 					UNION ALL
 					SELECT vct.RowID, vct.wStatus, vct.wStartDt, vct.wEndDt, vct.wRemark, vct.wAuthBy, vct.wUpdDt, vct.wFollowBy, 
-					vct.wCustWinLossTranRID, vct.wOperateTranDtlRID FROM arch.vwCustWinLossStaff AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+					vct.wCustWinLossTranRID, vct.wOperateTranDtlRID FROM arch.vwCustWinLossStaff AS vct WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 				),
 				cteAllCustWinLossTran AS (
 					SELECT ecwlt.RowID, ecwlt.wCustName, ecwlt.wCapitalRemark, ecwlt.wLeaveRemark, ecwlt.wRealStartTime, ecwlt.wRealEndTime, ecwlt.wWinLoss, ecwlt.wPlayType,
@@ -149,7 +166,7 @@ AS
 					UNION ALL
 					SELECT vcwlt.RowID, vcwlt.wCustName, vcwlt.wCapitalRemark, vcwlt.wLeaveRemark, vcwlt.wRealStartTime, vcwlt.wRealEndTime, vcwlt.wWinLoss, vcwlt.wPlayType,
 					vcwlt.wRollTranNo, vcwlt.wCompNo 
-					FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+					FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 				),
 				cteAllOperateTran AS (
 				    SELECT eot.wIntroducer, eot.wRefNo, eot.RowID, eot.wAgentCodeIn, eot.wCompNo FROM dbo.eOperateTran AS eot

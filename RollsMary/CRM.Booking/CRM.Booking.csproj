@@ -121,8 +121,10 @@
     <Compile Include="BookingReceipt\BookingReceipt.cs" />
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Helper\OptionLst\AgentImportantLevelLst.cs" />
     <Compile Include="Helper\OptionLst\AllotmentRoomLst.cs" />
     <Compile Include="Helper\OptionLst\DeptStatusLst.cs" />
+    <Compile Include="Helper\OptionLst\EventTypeLst.cs" />
     <Compile Include="Helper\OptionLst\HotelLst.cs" />
     <Compile Include="Helper\OptionLst\HotelRoomLst.cs" />
     <Compile Include="Helper\OptionLst\RegionLst.cs" />
@@ -171,6 +173,7 @@
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomResponseViewModel.cs" />
+    <Compile Include="ViewModel\DeptRequestRoom\SunTripBookingHotelViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\WeekCalendarViewModel.cs" />
     <Compile Include="ViewModel\ReqBookingManagementViewModel.cs" />
     <Compile Include="ViewModel\TravelAgencyInvoiceLstViewModel.cs" />
@@ -275,6 +278,9 @@
     </Compile>
     <Compile Include="View\DeptRequestRoom\RoomRequestView.xaml.cs">
       <DependentUpon>RoomRequestView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeptRequestRoom\SunTripBookingHotelView.xaml.cs">
+      <DependentUpon>SunTripBookingHotelView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\DeptRequestRoom\WeekCalendarView.xaml.cs">
       <DependentUpon>WeekCalendarView.xaml</DependentUpon>
@@ -542,6 +548,10 @@
     <Page Include="View\DeptRequestRoom\RoomRequestView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DeptRequestRoom\SunTripBookingHotelView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\DeptRequestRoom\WeekCalendarView.xaml">
       <SubType>Designer</SubType>
@@ -1067,6 +1077,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingHotelLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingHotelOfSunTripRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingLeadingByBookingRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1206,6 +1219,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomCalendarSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomOptionsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomRequestHotelLstRp.datasource">
@@ -1395,6 +1411,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptRequsetRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptRequsetRoomTestModeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptResponseRoomRp.datasource">

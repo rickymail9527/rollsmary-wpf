@@ -69,6 +69,7 @@ BEGIN
 		BEGIN
 			SELECT TOP 1 @sSeqNoStr = item
 			FROM dbo.fnSplit(@sTelbCustomerID, '-')
+			WHERE item NOT IN ('V','C')
 			ORDER BY RowId DESC 
 
 			SET @sSeqNo = CAST(@sSeqNoStr AS INT)
@@ -94,4 +95,5 @@ BEGIN
 		AND wCustomerRid = @pCustomerRid
 		AND wTelbAcctVer = @pTelbAcctVer
 END
+
 GO

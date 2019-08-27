@@ -71,6 +71,12 @@ BEGIN
 	   @sTmpIncompleteCnt				INT		   = 0,
 	   @sTmpCompleteCnt					INT		   = 0;
 
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1),
+			@sUseArcheCustWinLossTran VARCHAR(1),
+			@sUseArcheSpecialIOUTran VARCHAR(1);		
+
     SET @sTeamList = IIF(ISNULL(@pTeamRID, 0) = 0, '', CAST(@pTeamRID AS VARCHAR(1000)));
 
     --獲取當前月份	
@@ -84,6 +90,22 @@ BEGIN
 	   @sCurMonthEndDateTime = wCurMonthEndDateTime,
 	   @sIsCurrent = wIsCurrent
     FROM [dbo].[fnGetMD_MthPeriod](@pYearMth);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = @sCurMonthStartDateTime;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+	SET @sTable = 'eCustWinLossTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
+
+	SET @sTable = 'eSpecialIOUTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSpecialIOUTran OUTPUT;
 
     --返回的table
     ;
@@ -116,7 +138,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -499,7 +521,7 @@ BEGIN
 		  (DATEDIFF(DAY, iou.wCurDateTime, @sCurMonthEndDate) - ISNULL(iou.wCreditDay, 0) + 1) AS wDayPassed
 	   FROM #sTmpAgentListAmt tala
 	   INNER JOIN dbo.eIOUTran iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-										   AND iou.wTranType IN ('SO', 'IO', 'CIO')
+										   AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 										   AND (	 iou.wLastSettleDate > @sCurMonthEndDate
 												 OR iou.wStatus = 'O'
 											  )
@@ -515,9 +537,9 @@ BEGIN
 		  ) AS wIsOverdue,
 		  (DATEDIFF(DAY, aiou.wCurDateTime, @sCurMonthEndDate) - ISNULL(aiou.wCreditDay, 0) + 1) AS wDayPassed
 	   FROM #sTmpAgentListAmt tala
-	   INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+	   INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON @sUseArcheIOUTran = 'Y'
 											 AND tala.wAgentCodeIn = aiou.wAgentCodeIn
-											 AND aiou.wTranType IN ('SO', 'IO', 'CIO')
+											 AND aiou.wTranType IN ('SO', 'IO', 'CIO','PO')
 											 AND (   aiou.wLastSettleDate > @sCurMonthEndDate
 												    OR aiou.wStatus = 'O'
 												)
@@ -1192,7 +1214,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM dbo.eIOUTran AS eit
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -1203,11 +1225,11 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
-			   AND dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+			   AND @sUseArcheIOUTran = 'Y'
 		  GROUP BY stgll.wAgentCodeIn
 		  UNION ALL
 		  SELECT
@@ -1230,7 +1252,7 @@ BEGIN
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
-			   AND dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+			   AND @sUseArcheSpecialIOUTran = 'Y'
 		  GROUP BY stgll.wAgentCodeIn
 	   ) AS rtn
 	   GROUP BY rtn.wAgentCodeIn
@@ -1250,7 +1272,7 @@ BEGIN
 			 eit.wRollSource
 		  FROM dbo.eIOUTran AS eit
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   --AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -1263,11 +1285,11 @@ BEGIN
 			 eit.wRollSource
 		  FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			   --AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
-			   AND dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+			   AND @sUseArcheIOUTran = 'Y'
 		  GROUP BY stgll.wAgentCodeIn,
 				 wRollSource
 		  UNION ALL
@@ -1294,7 +1316,7 @@ BEGIN
 			   --AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
-			   AND dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+			   AND @sUseArcheSpecialIOUTran = 'Y'
 		  GROUP BY stgll.wAgentCodeIn,
 				 wRollSource
 	   ) AS iou
@@ -1598,7 +1620,7 @@ BEGIN
 			 wRollTranNo,
 			 wStartTime
 		  FROM arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK)
-		  WHERE dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+		  WHERE @sUseArcheCustWinLossTran = 'Y'
 			   AND vcwlt.wStartTime
 			   BETWEEN DATEADD(DAY, -180, @sCurDateTime) AND @sCurDateTime
 	   ),
@@ -1610,7 +1632,7 @@ BEGIN
 			 wAgentCodeIn,
 			 wTranNo
 		  FROM arch.vwRollTran vrt
-		  WHERE dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+		  WHERE @sUseArcheIOUTran = 'Y'
 	   ),
 		   cteAllCheckIn AS
 	   (
@@ -1665,18 +1687,13 @@ BEGIN
 	   SELECT
 		  stgll.wAgentCodeIn,
 		  symism.wYearMth,
-		  SUM(CAST((iou.wOutstanding * iou.wFxRate) AS NUMERIC(18, 4))) AS wOutstandingHKD,
-		  ISNULL(ermcs.wCommRate, 0) AS wCommRate
+		  SUM(CAST((iou.wOutstanding * iou.wFxRate) AS NUMERIC(18, 4))) AS wOutstandingHKD		  
 	   FROM dbo.mAgentIOU AS iou
 	   INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = iou.wAgentCodeIn
 	   INNER JOIN #sSettlePeriod AS symism ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism.wStartDateTime
-									  AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism.wEndDateTime
-	   LEFT JOIN dbo.eReturnMCommSet AS ermcs ON ermcs.wYearMth = symism.wYearMth
-										AND ermcs.wStatus = 'A'
-										AND ermcs.wRole = 'MEMBER'
-	   WHERE iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
-	   GROUP BY ISNULL(ermcs.wCommRate, 0),
-			  stgll.wAgentCodeIn,
+									  AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism.wEndDateTime	   
+	   WHERE iou.wRollSource IN ('IOU', 'CIOU', 'CIO') AND iou.wMType <> 'Y'
+	   GROUP BY stgll.wAgentCodeIn,
 			  symism.wYearMth
     ),
 	    cteLvSum AS
@@ -1687,9 +1704,15 @@ BEGIN
 		  staf.wUsrRiD,
 		  d.wYearMth,
 		  d.wOutstandingHKD,
-		  d.wCommRate
+		  IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0)) AS wCommRate
 	   FROM #sTmpAgentFollow AS staf
 	   INNER JOIN cteData AS d ON d.wAgentCodeIn = staf.wAgentCodeIn
+	   LEFT JOIN dbo.eReturnMCommSet AS ermcs ON ermcs.wYearMth = d.wYearMth
+										AND ermcs.wStatus = 'A'
+										AND ermcs.wRole = 'MEMBER'
+	   LEFT JOIN dbo.eReturnMCommSet_Usr AS ermcsu ON ermcsu.wYearMth = d.wYearMth
+										AND ermcsu.wStatus = 'A'
+										AND ermcsu.wUsrRid = staf.wUsrRiD
     ), cteResult AS (
 	   SELECT
 		  ls.wUsrRiD,
@@ -1722,7 +1745,8 @@ BEGIN
 	   wNonFollowBookingRatio,
 	   wActiveAgentInfoCompleteRatio,
 	   wOutstandingComm
-    FROM #sRtnTable;
+    FROM #sRtnTable
+    WHERE wRole = 'MEMBER';
 
     IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
 	   DROP TABLE #sTmpAgentList;
@@ -1750,6 +1774,7 @@ BEGIN
 	   DROP TABLE #sAllMarkerRtn;
 
 END;
+
 
 
 

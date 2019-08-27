@@ -921,6 +921,24 @@
                                                 Style="{StaticResource TextStyle_CRMAgent_Label}"
                                                 Text="{Binding ToShowLevelDate}"  Visibility="{Binding VisLevelDate}"/>
                                             <!--2019-05-17 添加會籍日期 級別日期 END-->
+                                            <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowAgentLabel,Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <ItemsControl ItemsSource="{Binding GetAgentTypeLabelEliteList}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <StackPanel Orientation="Horizontal"></StackPanel>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,5,0">
+                                                                <TextBlock Foreground="Red" Text="{Binding wSeq}"/>
+                                                                <TextBlock Foreground="Red" Text="."/>
+                                                                <TextBlock Foreground="Red" Text="{Binding wTitle}"/>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
                                         </StackPanel>
                                         <!--<StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
                                             <Grid>
@@ -1025,9 +1043,10 @@
                                                         Width="150"
                                                         DisplayMemberBinding="{Binding wRemark}"
                                                         Header="{x:Static lang:Lang.txtUpgradeRemark}"  />
+                                                    <!--2019-05-27 升降級類別的益改爲'', 這個位置Value先預留-->
                                                     <GridViewColumn
-                                                        Width="150"
-                                                        DisplayMemberBinding="{Binding wAccountTypeTo,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_CardType}}"
+                                                        Width="150"    
+                                                       DisplayMemberBinding="{Binding wCategory}"
                                                         Header="{x:Static lang:Lang.txtCategoryZHH}" />
                                                     <!--2019-05-15 添加經手人、升級註釋、類別（尊華會） END-->
                                                 </GridView>

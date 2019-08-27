@@ -25,7 +25,7 @@ BEGIN
  --   SELECT
  --   	RowID = CAST(0 AS BIGINT),
  --   	wAgentCodeIn = CAST('' AS varchar(18)),
- --       wAgentCName = CAST('' AS NVARCHAR(30)),
+ --       wAgentCName = CAST('' AS NVARCHAR(50)),
  --       wAgentCode = CAST('' AS NVARCHAR(20)),
 	--	wCompNo_TT = CAST('TT_COMPANY' AS VARCHAR(50)),
  --       wCompNo = CAST(0 AS INT),
@@ -62,7 +62,7 @@ BEGIN
 		wCompCName nvarchar(30),
 		wAgentCode nvarchar(20),
     	wAgentCodeIn varchar(14),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wLvlAgentCode nvarchar(20),
 		wLvlAgentCodeIn varchar(14),
 		wLvlAgentCName nvarchar(30),
@@ -77,7 +77,7 @@ BEGIN
 	(
 		wAgentCodeIn	VARCHAR(14) NOT NULL, 
     	wAgentCode		NVARCHAR(20), 
-        wAgentCName		NVARCHAR(30),
+        wAgentCName		NVARCHAR(50),
         wCurrCode		VARCHAR(3),
 		wAmount			NUMERIC(22, 4),
 	)
@@ -89,17 +89,27 @@ BEGIN
 	)
 	INSERT INTO @sCurrLst (wCurrCode) VALUES ('HKD'), ('CNY'), ('PHP'), ('AUD'), ('KRW')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	), cteSorting AS (
@@ -209,6 +219,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sLocalCommRtnList') IS NOT NULL
 		DROP TABLE #sLocalCommRtnList
 END
+
 
 
 

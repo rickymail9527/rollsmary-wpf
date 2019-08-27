@@ -524,8 +524,8 @@ namespace RollsMary.Report.ViewModel {
                                         UcDateTimePeriodVM.wToDate = DateTime.Today.AddDays(-1);
                                         UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
                                     } else {
-                                        UcDateTimePeriodVM.wFmDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
-                                        UcDateTimePeriodVM.wToDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
+                                        UcDateTimePeriodVM.wFmDate = DateTime.Today.AddDays(-1);
+                                        UcDateTimePeriodVM.wToDate = DateTime.Today.AddDays(-1);
                                         UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
                                     }
                                 }

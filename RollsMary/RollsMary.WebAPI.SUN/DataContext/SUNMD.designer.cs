@@ -30,7 +30,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 		
     #region Extensibility Method Definitions
     partial void OnCreated();
-    #endregion		
+    #endregion
+		
+		public SUNMDDataContext() : 
+				base(global::RollsMary.WebAPI.SUN.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
 		
 		public SUNMDDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -505,6 +511,15 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUNMD_SetProcessMDContactNotesV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetComplaintRequestListV3")]
+		public ISingleResult<SUNMD_GetComplaintRequestListV3Result> SUNMD_GetComplaintRequestListV3([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pPageSize, pPageNum, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SUNMD_GetComplaintRequestListV3Result>)(result.ReturnValue));
 		}
 	}
 	
@@ -13405,6 +13420,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetComplaintRequestListV3Result
+	{
+		
+		private System.Xml.Linq.XElement _wValue;
+		
+		public SUNMD_GetComplaintRequestListV3Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Xml")]
+		public System.Xml.Linq.XElement wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
 				}
 			}
 		}

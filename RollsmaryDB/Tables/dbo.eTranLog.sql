@@ -14,7 +14,9 @@ CREATE TABLE [dbo].[eTranLog]
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL CONSTRAINT [DF__eTranLog__wUpdDt__23942C2E] DEFAULT ([dbo].[fnUTC8Now]()),
 [wAuthBy] [bigint] NULL
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eTranLog] ADD CONSTRAINT [PK_eTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eTranLog01] ON [dbo].[eTranLog] ([wDataCode], [wAgentCodeIn], [wCurDateTime]) ON [PRIMARY]
 GO

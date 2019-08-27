@@ -2,11 +2,12 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [apiGet].[LIMO_GetCustomerIdentity]
 (	
 	-- exec apiGet.LIMO_GetCustomerIdentity '2017-01-01 00:00:00.000'
 
-	@pLstUpdDt	DATETIME
+	@pLstUpdDt	DATETIME2(7)
 )
 AS
 BEGIN
@@ -16,7 +17,7 @@ BEGIN
 		   CONVERT(DATETIME,mai.wUpdDt) AS wUpdDt, mai.wRemark
 	FROM dbo.mAgentIdentity mai 
 	WHERE mai.wType = 'HIGHLY_VALUED' AND
-		  mai.wUpdDt > @pLstUpdDt
+		  CONVERT(DATETIME,mai.wUpdDt) >  CONVERT(DATETIME,@pLstUpdDt)
 END
 
 GO

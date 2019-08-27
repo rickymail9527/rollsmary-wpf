@@ -20,5 +20,7 @@ namespace RollsMary.Expense.View {
             base.ResetViewModel();
             this.DataContext = ViewModel.ViewModelLocator.ExpTranCardDtl(null);
         }
+
+
     }
 }

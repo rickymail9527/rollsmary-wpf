@@ -12,6 +12,7 @@
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Text.xaml" />
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Agent/CreditSummaryTemplatesTelB.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
@@ -187,14 +188,14 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wPokerCredit}" />
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="0"
@@ -371,7 +372,7 @@
 
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -395,7 +396,7 @@
 
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="1"
@@ -662,7 +663,7 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="2"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -709,7 +710,7 @@
                                     Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="2"
@@ -1020,7 +1021,7 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="3"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -1067,7 +1068,7 @@
                                     Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="3"
@@ -1386,7 +1387,7 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="4"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -1433,7 +1434,7 @@
                                     Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="4"
@@ -1993,7 +1994,7 @@
                             </StackPanel>
                         </Border>
                     </Border>
-                    <!--<Border
+                    <Border
                         Grid.Row="6"
                         Grid.Column="6"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -2002,7 +2003,7 @@
                                 <TextBlock Foreground="{StaticResource Brush_AgentSummary_5_Text}" Text="{Binding Row.wOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </StackPanel>
                         </Border>
-                    </Border>-->
+                    </Border>
                     <Border
                         Grid.Row="7"
                         Grid.Column="6"
@@ -2064,10 +2065,22 @@
                 HorizontalExpand="None"
                 IsExpanded="{Binding Path=IsSelected}"
                 VerticalExpand="FromTopToBottom">
-                <dxg:RowDetailContainerControl
-                    Content="{Binding}"
-                    ContentTemplate="{StaticResource AgentSummaryCredit_DetailTemplate}"
-                    Template="{StaticResource detailContainerTemplate}" />
+                <dxg:RowDetailContainerControl Content="{Binding}" Template="{StaticResource detailContainerTemplate}">
+                    <dxg:RowDetailContainerControl.Style>
+                        <Style TargetType="dxg:RowDetailContainerControl">
+                            <!--<Setter Property="ContentTemplate" Value="{StaticResource AgentSummaryCredit_DetailTemplate}" />-->
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" Value="True">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource AgentSummaryCredit_DetailTemplate_Telb}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" Value="False">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource AgentSummaryCredit_DetailTemplate}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </dxg:RowDetailContainerControl.Style>
+                </dxg:RowDetailContainerControl>
+
             </dx:DXExpander>
         </StackPanel>
     </DataTemplate>

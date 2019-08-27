@@ -60,7 +60,6 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-
         #endregion "getters and setters"
 
         #region "Command"
@@ -118,7 +117,7 @@ namespace RollsMary.Marketing.ViewModel {
         private async void LoadData() {
             try {
                 IsBusy = true;
-                GetMDAgentFollowMovementRt _rt = new GetMDAgentFollowMovementRt() { pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp, pDeptCode = "HOUSEKEEPER" };
+                GetMDAgentFollowMovementRt _rt = new GetMDAgentFollowMovementRt() { pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp, pDeptCode = "HOUSEKEEPER", bPageNum = UcPagerVM.PageNum };
                 GetMDAgentFollowMovementRp _rp = await _repository.GetMDAgentFollowMovementAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {

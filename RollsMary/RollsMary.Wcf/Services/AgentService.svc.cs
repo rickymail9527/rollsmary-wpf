@@ -171,6 +171,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetPokerCustWinLossTranListRp GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt) {
+            GetPokerCustWinLossTranListRp _rp = new GetPokerCustWinLossTranListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetPokerCustWinLossTranList(pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pStartDate, pRt.pEndDate, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetPokerCustWinLossTranListResult>();
+            }
+
+            return _rp;
+        }
+
+
         public GetCustWinLossTranList_MDDRp GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt) {
             GetCustWinLossTranList_MDDRp _rp = new GetCustWinLossTranList_MDDRp();
 
@@ -4043,6 +4061,8 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+
         public SetBaseRp SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt) {
             SetBaseRp _rp = new SetBaseRp();
             string _msg = String.Empty;
@@ -4129,14 +4149,15 @@ namespace RollsMary.Wcf.Services {
         }
 
         #region SUNERP
-        public GetAgentProfileAppsSettingRp GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt) {
-            GetAgentProfileAppsSettingRp _rp = new GetAgentProfileAppsSettingRp();
+
+        public GetAgentSummaryProfileNotifyByAgentCodeInRp GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt) {
+            GetAgentSummaryProfileNotifyByAgentCodeInRp _rp = new GetAgentSummaryProfileNotifyByAgentCodeInRp();
 
             string _msg = String.Empty;
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetAgentProfileAppsSetting(pRt, ref _msg).ToList();
+                _rp.wLst = _info.GetAgentSummaryProfileNotifyByAgentCodeIn(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
 
@@ -4147,7 +4168,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-
         #endregion
 
 
@@ -4176,6 +4196,24 @@ namespace RollsMary.Wcf.Services {
             try {
                 AgentInfo _info = new AgentInfo();
                 _info.SendTelbAgentWebPasswordSMS(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+
+        }
+
+        public SendTelbAgentResetWebPasswordSMSRp SendTelbAgentResetWebPasswordSMS(SendTelbAgentResetWebPasswordSMSRt pRt) {
+            SendTelbAgentResetWebPasswordSMSRp _rp = new SendTelbAgentResetWebPasswordSMSRp();
+
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _info.SendTelbAgentResetWebPasswordSMS(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -4215,6 +4253,80 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.ReturnRowID = 0;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentUpLvlAccountTypeByAgentCodeInRp GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt) {
+            GetAgentUpLvlAccountTypeByAgentCodeInRp _rp = new GetAgentUpLvlAccountTypeByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentUpLvlAccountTypeByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+
+            return _rp;
+        }
+
+        public GetAgentAccountTypeLabelRp GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt) {
+            GetAgentAccountTypeLabelRp _rp = new GetAgentAccountTypeLabelRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentAccountTypeLabel(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+
+            return _rp;
+        }
+
+        public GetAgentTypeLabelEliteRp GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt) {
+            GetAgentTypeLabelEliteRp _rp = new GetAgentTypeLabelEliteRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentTypeLabelElite(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt) {
+            DailyAgentAccountTypeUpDownV3Rp _rp = new DailyAgentAccountTypeUpDownV3Rp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.DailyAgentAccountTypeUpDownV3(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
 
             return _rp;

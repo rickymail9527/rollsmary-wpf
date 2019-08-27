@@ -20,6 +20,7 @@ BEGIN
         WHERE iou.wRefNo = @pIOURefNo 
 		AND iou.wAgentCodeIn = @pAgentCodeIn 
 		--AND (@pCurrCode = '' OR iou.wCurrCode = @pCurrCode OR iou.wCompNo = 35) --Remark by mark OP#4638
-		AND iou.wTranType IN ('SO','IO','CIO') 
+		AND iou.wTranType IN ('SO','IO','CIO','PO') 
 END
+
 GO

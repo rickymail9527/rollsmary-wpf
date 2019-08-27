@@ -116,6 +116,14 @@ BEGIN
 	)
 	  CREATE CLUSTERED INDEX idx_tmp_taRolling ON #Rolling(wAgentCodeIn)
 
+	--CREATE TABLE #Rolling_EasyBet(
+	--	wAgentCodeIn  VARCHAR(14),
+	--	wLocationGrp  NVARCHAR(15),
+	--	wCurrCode  CHAR(3),
+	--	wDailyRollAmt  NUMERIC(22,4),
+	--	wMonthlyRollAmt  NUMERIC(22,4)
+	--)
+	--  CREATE CLUSTERED INDEX idx_tmp_taRolling_EasyBet ON #Rolling_EasyBet(wAgentCodeIn)
 
 	CREATE TABLE #AgentLevel(
 		wAgentCodeIn	VARCHAR(14),
@@ -432,7 +440,7 @@ BEGIN
 	)	
 	-------------------	
 		
-	INSERT INTO #Rolling (wAgentCodeIn,wLocationGrp,wCurrCode,wDailyRollAmt,wMonthlyRollAmt)
+	/*INSERT INTO #Rolling (wAgentCodeIn,wLocationGrp,wCurrCode,wDailyRollAmt,wMonthlyRollAmt)
 		--Gen 當月有 Rolling 數的 Agent
 		SELECT wAgentCodeIn = ml.wLvlAgentCodeIn,
 			mc.wLocationGrp,
@@ -474,9 +482,130 @@ BEGIN
 			AND rtd.wDate <= @sDate
 		GROUP BY ml.wLvlAgentCodeIn,
 			mc.wLocationGrp,
-			ert.wCurrCode
+			ert.wCurrCode;*/
 	
+	INSERT INTO #Rolling (wAgentCodeIn,wLocationGrp,wCurrCode,wDailyRollAmt,wMonthlyRollAmt) --計算方法參考：報表-->轉碼報表-->股東轉碼報表
+		--Gen 當月有 Rolling 數的 Agent
+		SELECT wAgentCodeIn = ml.wLvlAgentCodeIn,
+			mc.wLocationGrp,
+			ert.wCurrCode,
+			-- 轉碼數只包A 數 除了 馬尼拉會包B數 (B數/2)
+			wDailyRollAmt = SUM(
+							CASE WHEN CONVERT(DATE, rtd.wDate) = CONVERT(DATE, @sDate) THEN 
+								CASE WHEN  ISNULL(ert.wShowType,'') in ('','E')  THEN 
+									 rtd.wRolling * rtd.wFxRateChip 
+								ELSE 
+									CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' ) AND ISNULL(ert.wShowType,'')IN ('B','BG','BE','BX') THEN 
+										(rtd.wRolling/2) * rtd.wFxRateChip			
+									ELSE 
+										0
+									END
+								END
+							ELSE 0 END),
+			wMonthlyRollAmt = SUM(
+								CASE WHEN  ISNULL(ert.wShowType,'') in ('','E')  THEN 
+									 rtd.wRolling * rtd.wFxRateChip 
+								ELSE 
+									CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
+										(rtd.wRolling/2) * rtd.wFxRateChip			
+									ELSE 
+										0
+									END
+								END)
+		FROM eRollTran ert WITH (NOLOCK)
+		INNER JOIN eRollTranDtl rtd  WITH (NOLOCK)
+			ON ert.wTranNo = rtd.wTranNo
+		INNER JOIN dbo.mCompany mc  WITH (NOLOCK)
+			ON rtd.wCompNo = mc.wCompNo
+		INNER JOIN (SELECT DISTINCT wAgentCodeIn,wLvlAgentCodeIn FROM #AgentLevel) ml
+			ON ml.wAgentCodeIn = rtd.wAgentCodeIn
+		INNER JOIN #sSMS a
+			ON a.wAgentCodeIn = ml.wLvlAgentCodeIn
+		WHERE rtd.wYear = @sYear
+			AND rtd.wMonth = @sMonth
+			AND rtd.wDate <= @sDate
+		GROUP BY ml.wLvlAgentCodeIn,
+			mc.wLocationGrp,
+			ert.wCurrCode;
 	
+	--2019-05-14最新的SMS不會有eTelebetTranInfo_EasyBet的數據了，所以直接Comment
+	-- EasyBet Rolling ------------		
+      --  INSERT  INTO #Rolling_EasyBet
+      --          ( wAgentCodeIn ,
+      --            wLocationGrp ,
+      --            wCurrCode ,
+      --            wDailyRollAmt ,
+      --            wMonthlyRollAmt
+			   -- )
+      --          SELECT --2018-11-24 連下線跟Report不一致,所以更改
+				  --    --  ett.wAgentCodeIn ,
+					 --   ml.wLvlAgentCodeIn,
+      --                  mc.wLocationGrp ,
+      --                  ett.wCurrCode ,
+      --                  wDailyRollAmt = SUM(CASE WHEN ett.wDate = @sDate
+      --                                                AND ett.wRatio = 0 THEN ettieb.wRolling
+      --                                           WHEN ett.wDate = @sDate
+      --                                                AND ett.wRatio > 0
+      --                                                AND ( mc.wLocationGrp = 'philip02'
+      --                                                      OR mc.wLocationGrp = 'philip01'
+      --                                                    ) THEN ( ettieb.wRolling / 2 )
+      --                                           ELSE 0
+      --                                      END) ,
+      --                  wMonthlyRollAmt = SUM(CASE WHEN ett.wRatio = 0 THEN ettieb.wRolling
+      --                                             WHEN ett.wRatio > 0
+      --                                                  AND ( mc.wLocationGrp = 'philip02'
+      --                                                        OR mc.wLocationGrp = 'philip01'
+      --                                                      ) THEN ( ettieb.wRolling / 2 )
+      --                                             ELSE 0
+      --                                        END)
+      --          FROM    dbo.eTelebetTranInfo_EasyBet ettieb WITH ( NOLOCK )
+      --                  INNER JOIN dbo.eTelebetTran ett WITH ( NOLOCK ) ON ett.wSessionID = ettieb.wSessionID
+      --                  INNER JOIN dbo.mCompany mc WITH ( NOLOCK ) ON mc.wCompNo = ett.wCompNo
+      --                  INNER JOIN ( SELECT DISTINCT
+      --                                      wAgentCodeIn ,
+      --                                      wLvlAgentCodeIn
+      --                               FROM   #AgentLevel
+      --                             ) ml ON ml.wAgentCodeIn = ett.wAgentCodeIn
+      --                  INNER JOIN #sSMS a ON a.wAgentCodeIn = ml.wLvlAgentCodeIn
+      --          WHERE   ettieb.wType = 'DAY_END_SETTLE'
+      --                  AND ettieb.wDate <= @sDate
+      --                  AND ettieb.wYearMth = @sYearMth
+      --          GROUP BY --ett.wAgentCodeIn ,
+						----2018-11-24 連下線跟Report不一致,所以更改
+						--ml.wLvlAgentCodeIn,
+      --                  mc.wLocationGrp ,
+      --                  ett.wCurrCode;
+          
+      --  UPDATE  r
+      --  SET     r.wDailyRollAmt = r.wDailyRollAmt + eb.wDailyRollAmt ,
+      --          r.wMonthlyRollAmt = r.wMonthlyRollAmt + eb.wMonthlyRollAmt
+      --  FROM    #Rolling_EasyBet eb
+      --          INNER JOIN #Rolling r ON r.wAgentCodeIn = eb.wAgentCodeIn
+      --                                   AND r.wLocationGrp = eb.wLocationGrp
+      --                                   AND r.wCurrCode = eb.wCurrCode;
+	
+      --  INSERT  INTO #Rolling
+      --          ( wAgentCodeIn ,
+      --            wLocationGrp ,
+      --            wCurrCode ,
+      --            wDailyRollAmt ,
+      --            wMonthlyRollAmt
+			   -- )
+      --          SELECT  eb.wAgentCodeIn ,
+      --                  eb.wLocationGrp ,
+      --                  eb.wCurrCode ,
+      --                  eb.wDailyRollAmt ,
+      --                  eb.wMonthlyRollAmt
+      --          FROM    #Rolling_EasyBet eb
+      --          WHERE   NOT EXISTS ( SELECT *
+      --                               FROM   #Rolling r
+      --                               WHERE  r.wAgentCodeIn = eb.wAgentCodeIn
+      --                                      AND r.wLocationGrp = eb.wLocationGrp
+      --                                      AND r.wCurrCode = eb.wCurrCode );
+
+	--------------------------------------------------------------------------------
+
+
 	--UPDATE 根據身份 Update Rolling 數------------------------------------------------------------------------------------------------------------------
 	UPDATE tSMS
 	SET 
@@ -1007,6 +1136,8 @@ EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients='jay@alliance.hk',
 		DROP TABLE #ChangeAgentUpLvl
 	IF OBJECT_ID('tempdb..#ChangeAgentLine') IS NOT NULL
 		DROP TABLE #ChangeAgentLine
+    --IF OBJECT_ID('tempdb..#Rolling_EasyBet') IS NOT NULL
+    --    DROP TABLE #Rolling_EasyBet;
 END
 
 

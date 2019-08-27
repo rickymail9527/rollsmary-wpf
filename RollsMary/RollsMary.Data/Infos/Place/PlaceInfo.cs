@@ -2591,7 +2591,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetMDContactNotesByRollTranNoResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetMDContactNotesByRollTranNo(pRt.pRollTranNo).ToList();
                 }

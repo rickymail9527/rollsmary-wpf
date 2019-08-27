@@ -27,13 +27,28 @@ namespace RollsMary.Share.IM.ViewModel {
         private string __assemblyName;
         private XMPPChatService __xmpp;
         public WeChatWindowViewModel() {
+            __xmpp = XMPPChatService.GetSingleton();
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<Tuple<string, string>>(this, "WeChat_Title", false, (req) => {
                 __requestNo = req.Item1;
-                Title = req.Item2;
+                __initTitle = req.Item2;
+                if(__xmpp != null && __xmpp.IsOnline) {
+                    Title = String.Format("{0} ({1})", __initTitle, Lang.txtOnline);
+                    TitleColor = Brushes.White;
+                    ReconnectButtonVisibility = Visibility.Hidden;
+                } else {
+                    Title = String.Format("{0} ({1})", __initTitle, Lang.txtOffline);
+                    TitleColor = Brushes.Red;
+                    ReconnectButtonVisibility = Visibility.Visible;
+                }
+                
             });
 
 
         }
+
+        private string __initTitle;
+        private int reconnectCount = 0;
+        private int reconnectMax = 5;
 
         private string __title = "";
         public string Title {
@@ -53,6 +68,12 @@ namespace RollsMary.Share.IM.ViewModel {
             set { SetValue(ref __photo, value); }
         }
 
+        private Brush __titleColor = System.Windows.Media.Brushes.White;
+        public Brush TitleColor {
+            get { return __titleColor; }
+            set { SetValue(ref __titleColor, value); }
+        }
+
         public string __documentXaml;
         public string DocumentXaml {
             get { return __documentXaml; }
@@ -66,6 +87,14 @@ namespace RollsMary.Share.IM.ViewModel {
             get { return __inputDocument; }
             set {
                 SetValue(ref __inputDocument, value);
+            }
+        }
+
+        public Visibility __reconnectButtonVisibility = Visibility.Collapsed;
+        public Visibility ReconnectButtonVisibility {
+            get { return __reconnectButtonVisibility; }
+            set {
+                SetValue(ref __reconnectButtonVisibility, value);
             }
         }
 
@@ -85,6 +114,10 @@ namespace RollsMary.Share.IM.ViewModel {
             get { return __messageLst ?? (__messageLst = new ObservableCollection<MessageModel>()); }
         }
 
+        public void Window_Closed(object sender, EventArgs e) {
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister(this);
+        }
+
         public void Window_Loaded(object sender, RoutedEventArgs e) {
             var window = sender as Window;
             window.Left = SystemParameters.WorkArea.Width - window.ActualWidth;
@@ -93,16 +126,60 @@ namespace RollsMary.Share.IM.ViewModel {
 
             __assemblyName = this.GetType().Assembly.GetName().Name;
 
-            __xmpp = XMPPChatService.GetSingleton();
+            
 
             __xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
+            __xmpp.UserDisconnected += Xmpp_UserDisconnected;
+            __xmpp.UserConnected += Xmpp_UserConnected;
             //发现没在房间的话，重新进入一次
             if (!__xmpp.IsInRoom(XMPPHelper.GetRoomJid(XMPPHelper.RoomId_Prefix + __requestNo).ToString())) {
                 //IsReconnectVisible = Visibility.Visible;
-                Reconnect();
+                ReconnectRoom();
             }
             LoadMessageHistory();
             //InputDocument = new FlowDocument();
+        }
+
+        private void Xmpp_UserConnected() {
+            Title = String.Format("{0} ({1})", __initTitle, Lang.txtOnline);
+            ReconnectButtonVisibility = Visibility.Collapsed;
+            TitleColor = Brushes.White;
+        }
+
+        private async void Xmpp_UserDisconnected() {
+            //Title = String.Format("{0} ({1})", __initTitle, "重連中");
+            //TitleColor = Brushes.Yellow;
+
+            //重連功能
+
+            bool result = false;
+            reconnectCount = 0;
+            do {
+                DispatcherHelper.UIDispatcher.Invoke(new Action(() => {
+                    Title = String.Format(Lang.reconnectTimes, __initTitle, reconnectCount + 1);
+                    TitleColor = Brushes.Yellow;
+                }));
+                System.Threading.Thread.Sleep((3+ reconnectCount) * 1000);
+                result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
+                reconnectCount++;
+                
+            }
+            while (!result && reconnectCount < reconnectMax);
+
+            if (result) {
+                ReconnectRoom();
+                DispatcherHelper.UIDispatcher.Invoke(new Action(() => {
+                    //重新load 對話記錄
+                    this.MessageLst.Clear();
+                    LoadMessageHistory();
+                }));
+            } else {
+                DispatcherHelper.UIDispatcher.Invoke(new Action(() => {
+                    Title = String.Format("{0} ({1})", __initTitle, Lang.txtOffline);
+                    ReconnectButtonVisibility = Visibility.Visible;
+                    TitleColor = Brushes.Red;
+                }));
+            }
         }
 
         public void Window_Drop(object sender, DragEventArgs e) {
@@ -212,7 +289,7 @@ namespace RollsMary.Share.IM.ViewModel {
             }
         }
 
-        public void Reconnect() {
+        public void ReconnectRoom() {
             __xmpp.EnterRoom(LoginInfo.wNickName, XMPPHelper.RoomId_Prefix + __requestNo);
 
             //IsReconnectVisible = Visibility.Collapsed;
@@ -225,7 +302,7 @@ namespace RollsMary.Share.IM.ViewModel {
                     __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + __requestNo);
                     var result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
                     if (result) {
-                        Reconnect();
+                        ReconnectRoom();
                         __xmpp.ResetSessionConflict();
                     } else {
                         MessageBox.Show(Lang.msgReconnectFailure);
@@ -341,6 +418,18 @@ namespace RollsMary.Share.IM.ViewModel {
                 var _url = new Uri(_fileDialog.FileName, UriKind.Absolute);
                 Photo = new BitmapImage(_url);
 
+            }
+        }
+
+        public async void ReconnectClient() {
+            var result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
+            if (result) {
+                ReconnectRoom();
+                DispatcherHelper.UIDispatcher.Invoke(new Action(() => {
+                    //重新load 對話記錄
+                    this.MessageLst.Clear();
+                    LoadMessageHistory();
+                }));
             }
         }
 

@@ -108,7 +108,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -591,32 +591,34 @@ AS
                         '' ,
                         '';
 
+		SELECT   mac.wAgentCodeIn ,
+                 ISNULL(SUM(wRealOutstanding_CAP_OD
+                            + wRealOutstanding_MTH_OD
+                            + wRealOutstanding_MASTER_OD
+                            + wRealOutstanding_CREDIT_OD
+                            + wRealOutstanding_IOU_OD
+                            + wRealOutstanding_CIO_OD
+                            + wOutstanding_CH_OD
+                            + wRealOutstanding_Y_OD
+                            + wRealOutstanding_F_OD
+							+ wRealOutstanding_POKER), 0) AS wTTLOutstanding_OD　 -- 總過期
+		INTO	 #sAgentSummaryCredit
+		FROM     #sTmpAgentListAmt tala
+        INNER JOIN   dbo.mAgentCredit mac ON mac.wAgentCodeIn = tala.wAgentCodeIn
+        WHERE    ( ( @sIsCurrent = 'Y'
+                     AND mac.wType = 'LIVE'
+                   )
+                   OR ( @sIsCurrent = 'N'
+                        AND mac.wDate = FORMAT(@sCurDateTime,
+                                               'yyyy-MM-dd')
+                      )
+                 )
+        GROUP BY mac.wAgentCodeIn;
+
         WITH    cteBossSpecial
                   AS ( SELECT   mai.wAgentCodeIn
                        FROM     dbo.mAgentIdentity mai
                        WHERE    mai.wType = 'BOSS_SPECIAL'
-                     ),
-                cteAgentSummaryCredit
-                  AS ( SELECT   mac.wAgentCodeIn ,
-                                ISNULL(SUM(wRealOutstanding_CAP_OD
-                                           + wRealOutstanding_MTH_OD
-                                           + wRealOutstanding_MASTER_OD
-                                           + wRealOutstanding_CREDIT_OD
-                                           + wRealOutstanding_IOU_OD
-                                           + wRealOutstanding_CIO_OD
-                                           + wOutstanding_CH_OD
-                                           + wRealOutstanding_Y_OD
-                                           + wRealOutstanding_F_OD), 0) AS wTTLOutstanding_OD　 -- 總過期
-                       FROM     dbo.mAgentCredit mac
-                       WHERE    ( ( @sIsCurrent = 'Y'
-                                    AND mac.wType = 'LIVE'
-                                  )
-                                  OR ( @sIsCurrent = 'N'
-                                       AND mac.wDate = FORMAT(@sCurDateTime,
-                                                              'yyyy-MM-dd')
-                                     )
-                                )
-                       GROUP BY mac.wAgentCodeIn
                      ),
                 cteRtnDetail
                   AS ( SELECT   tala.wAgentCodeIn ,
@@ -658,7 +660,7 @@ AS
                        FROM     #sTmpAgentListAmt tala
                                 INNER JOIN dbo.mAgentExt mae ON ( mae.wAgentCodeIn = tala.wAgentCodeIn )
                                 LEFT JOIN cteBossSpecial cbs ON ( cbs.wAgentCodeIn = tala.wAgentCodeIn )
-                                LEFT JOIN cteAgentSummaryCredit casc ON ( casc.wAgentCodeIn = tala.wAgentCodeIn )
+                                LEFT JOIN #sAgentSummaryCredit casc ON ( casc.wAgentCodeIn = tala.wAgentCodeIn )
                      ),
                 cteRtnResult
                   AS ( SELECT   crd.wGroupCode ,
@@ -731,4 +733,5 @@ AS
         IF OBJECT_ID('tempdb..#sTmpAgentFollow') IS NOT NULL
             DROP TABLE #sTmpAgentFollow;
     END;
+
 GO

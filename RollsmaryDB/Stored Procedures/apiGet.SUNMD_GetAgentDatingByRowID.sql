@@ -28,12 +28,33 @@ OUTER APPLY
       FROM A.StrXml.nodes('/root/v') N(v)
 )B
 ),
+SubTemp AS(
+SELECT 
+       B.StrColumn AS wSubCategoryCd
+FROM
+(
+      SELECT  StrXml = CONVERT(xml,'<root><v>' + REPLACE(StrName, ',', '</v><v>') + '</v></root>')
+      FROM (SELECT et.wSubCategoryCd AS StrName FROM CRM.dbo.eContactTran et WHERE  et.RowID = @pRowID) C
+)A
+OUTER APPLY
+(
+      SELECT StrColumn = N.v.value('.', 'nvarchar(40)')
+      FROM A.StrXml.nodes('/root/v') N(v)
+)B
+),
 TypeNameTemp AS(
 SELECT  STUFF(( SELECT  ',' + wTitle
                 FROM    CRM.dbo.mLookUp cat
                 WHERE cat.wLangCd = 'zh-TW' AND cat.wType = 'CONTACT_CATEGORY' AND cat.wStatus = 'A' AND cat.wCode IN (SELECT * FROM Temp)
               FOR XML PATH('')
               ), 1, 1, '') AS wCategoryName,@pRowID AS eContactTranRowID
+              ),
+SubTypeNameTemp AS(
+SELECT  STUFF(( SELECT  ',' + wTitle
+                FROM    CRM.dbo.mLookUp cat
+                WHERE cat.wLangCd = 'zh-TW' AND cat.wType = 'CONTACT_SUB_CATEGORY' AND cat.wStatus = 'A' AND cat.wCode IN (SELECT * FROM SubTemp)
+              FOR XML PATH('')
+              ), 1, 1, '') AS wSubCategoryName,@pRowID AS eContactTranRowID
               )
 SELECT
 		et.RowID,
@@ -44,6 +65,8 @@ SELECT
 		et.wLocation,
 		et.wCategoryCd,
 		cat.wCategoryName ,
+        et.wSubCategoryCd,
+        sub.wSubCategoryName,
 		et.wDeptCd,
 		CASE WHEN @pLangCd = 'en-GB' THEN md.wEName ELSE md.wCName END AS wDeptName,
 		et.wExpAmount,
@@ -76,6 +99,7 @@ SELECT
         et.wApproverDt --經理交報告日期
 	FROM CRM.dbo.eContactTran et
 	LEFT JOIN TypeNameTemp cat ON cat.eContactTranRowID = et.RowID
+    LEFT JOIN SubTypeNameTemp sub ON sub.eContactTranRowID = et.RowID
 	LEFT JOIN CRM.dbo.mLookUp cs ON cs.wCode = et.wContactStatus AND cs.wLangCd = @pLangCd AND cs.wType = 'CONTACT_TRAN_STATUS' AND cs.wStatus = 'A'
 	LEFT JOIN dbo.mCompany mc ON mc.wCompNo = et.wCompNo
 	LEFT JOIN dbo.mDepartment md ON md.wCode = et.wDeptCd AND md.wUserLineGrp = '' 

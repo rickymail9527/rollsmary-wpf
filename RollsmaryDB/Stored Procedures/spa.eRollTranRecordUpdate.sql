@@ -16,6 +16,7 @@ CREATE PROCEDURE [spa].[eRollTranRecordUpdate]
 	
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
 	*/
 AS 
 SET XACT_ABORT, NOCOUNT ON
@@ -502,6 +503,43 @@ BEGIN TRY
 		end
 		close cuRollTranDtl
 		deallocate cuRollTranDtl
+
+		----------------------------------------------------------------------------------------------------------------------
+
+		--2018-08-29 OP#21412,月結特批Marker佣金顯示，更新 RollTranDtlIOURatio記錄
+		DECLARE @sRollTranDtlIOURatioXML XML
+
+		DECLARE @sTempRollTranNo TABLE(
+			wTranNo VARCHAR(14)
+		)
+
+		--需要有IOU單的轉碼才需要計算
+		INSERT INTO @sTempRollTranNo (wTranNo)
+		SELECT ertdi.wTranNo
+		FROM dbo.eRollTranDtlIOU ertdi WITH(NOLOCK)
+		WHERE ertdi.wTranNo = @wTranNo
+		GROUP BY ertdi.wTranNo
+
+		IF EXISTS(SELECT 1 FROM @sTempRollTranNo)
+		BEGIN
+			--插入新的記錄
+			SELECT @sRollTranDtlIOURatioXML = (SELECT wTranNo
+												FROM @sTempRollTranNo
+												FOR XML RAW('Record'), ROOT('DataSet'));
+
+			EXEC spa.SetProcessRollTranDtlIOURatio @pTranNoXML = @sRollTranDtlIOURatioXML, -- xml
+				@pRollTranDtlRIDXML = NULL,
+				@pMainCompNo = @wCompNo, -- int
+				@pErrCode = @pRtnCode OUTPUT, -- int
+				@pErrMsg = @pErrMessage OUTPUT -- nvarchar(200)
+
+			IF @pRtnCode <> 0
+			BEGIN
+				RAISERROR (@pErrMessage, 11, 1)
+			END
+		END
+
+		----------------------------------------------------------------------------------------------------------------------
 		
 		--IF Manila Company is 晨麗1,晨麗2,COD1,COD2  CompNo 33,34,36,37 會Check 一次佣金設定表有無該 Chip Code,CurrCode,PlayType 的設定,如果沒有會加番落去佣金設定
 		-- ShowType ='BX' and 'B' 都要, 不過會係佣金設定表 hidden, 因為月結要用來join 番果 wLvlAgentCodeIn (20150605 marco)
@@ -594,18 +632,38 @@ BEGIN TRY
 		IF ((ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N' AND @sRollTypeCount != @sCurrSettleItemSetCount) OR
 			(@sRollTypeCount != @sCurrLineGrpSettleItemSetCount OR @sRollTypeCount != @sCurrShareGrpSettleItemSetCount))
 		BEGIN
-			EXEC spa.SetSettleItemSetGenerate 
-				@pCompNo = @wCompNo,
-				@pCageCodeIn = @wCageCodeIn,
-				@pAgentCodeIn = @wAgentCodeIn,
-				@pYearMth = @sYearMth,
-				@pCurrCode = @wCurrCode,
-				@pFxRate = @wFxRate,
-				@pChipCode = @wChipCode,
-				@pPlayType = @wPlayType,
-				@pShowType = @wShowType,
-				@pUpdBy	= @wUpdBy,
-				@pUpdDt = @wUpdDt
+			--EXEC spa.SetSettleItemSetGenerate 
+			--	@pCompNo = @wCompNo,
+			--	@pCageCodeIn = @wCageCodeIn,
+			--	@pAgentCodeIn = @wAgentCodeIn,
+			--	@pYearMth = @sYearMth,
+			--	@pCurrCode = @wCurrCode,
+			--	@pFxRate = @wFxRate,
+			--	@pChipCode = @wChipCode,
+			--	@pPlayType = @wPlayType,
+			--	@pShowType = @wShowType,
+			--	@pUpdBy	= @wUpdBy,
+			--	@pUpdDt = @wUpdDt
+
+			-- #2 Nick 2018-06-04, spa.SetSettleItemSetGenerate 搬入去eQueProcs
+			DECLARE @vXML XML;
+			SELECT @vXML=
+				(SELECT 
+						@wCompNo as pCompNo,
+						@wCageCodeIn AS pCageCodeIn,
+						@wAgentCodeIn AS pAgentCodeIn,
+						@sYearMth AS pYearMth,
+						@wCurrCode AS pCurrCode,
+						@wFxRate AS pFxRate,
+						@wChipCode AS pChipCode,
+						@wPlayType AS pPlayType,
+						@wShowType AS pShowType,
+						@wUpdBy AS pUpdBy,
+						@wUpdDt AS pUpdDt
+				FOR XML RAW('Record'), ROOT('DataSet'))
+
+			EXEC [spa].[SetQueProcs] 'SETSETTLEITEMSET', @vXML,@pRtnCode OUTPUT, @pErrMessage OUTPUT
+			IF @pRtnCode <> 0 RAISERROR (@pErrMessage, 16, 1);
 		END
 
     commit

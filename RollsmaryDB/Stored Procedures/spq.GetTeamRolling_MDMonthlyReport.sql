@@ -11,7 +11,12 @@ BEGIN
     SET NOCOUNT ON;
     SET FMTONLY OFF;
     ------------------------------------------------------------------------
-	DECLARE @sUseArch VARCHAR(1)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1),
+				@sUseArchTeamTarget VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
 
     DECLARE
 	   @sYear		VARCHAR(4),
@@ -64,13 +69,30 @@ BEGIN
 
     INSERT INTO #stmpTeam SELECT * FROM mTeam WHERE wYearMth = @sTableYearMth AND wStatus = 'A' AND wDeptRID = @sDept;
 
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sTableYearMth, '01'))
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sTableYearMth, '01'))
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sTableYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchTeamMembers OUTPUT;	--varchar(1)
+		
+		SET @sTable = 'eTeamTarget';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchTeamTarget OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
     ;WITH cteAllTeamMembers AS
     (
 	    SELECT RowID, wTeamRID, wUsrRID, wCreateDt, wStatus, wYearMth, wOrgRID, wRole FROM dbo.eTeamMembers AS etm WITH (nolock)
 		UNION ALL
-		SELECT RowID, wTeamRID, wUsrRID, wCreateDt, wStatus, wYearMth, wOrgRID, wRole FROM arch.vwTeamMembers AS vtm WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wTeamRID, wUsrRID, wCreateDt, wStatus, wYearMth, wOrgRID, wRole FROM arch.vwTeamMembers AS vtm WITH (nolock) WHERE @sUseArchTeamMembers = 'Y'
     )
     INSERT INTO #stmpTeamMembers
     SELECT tm.*
@@ -127,7 +149,7 @@ BEGIN
 
 
 
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
 
     ;WITH cteTeamHeadCount AS
     (
@@ -144,7 +166,7 @@ BEGIN
     (
 	   SELECT RowID, wYearMth, wType, wTarget, wTeamRid, wDeptRid FROM dbo.eTeamTarget AS ett WITH (NOLOCK)
 	   UNION ALL
-	   SELECT RowID, wYearMth, wType, wTarget, wTeamRid, wDeptRid FROM arch.vwTeamTarget AS vtt WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT RowID, wYearMth, wType, wTarget, wTeamRid, wDeptRid FROM arch.vwTeamTarget AS vtt WITH (NOLOCK) WHERE @sUseArchTeamTarget = 'Y'
     )
     SELECT
 	   st.wOrgRID AS wTeamRid,
@@ -335,7 +357,7 @@ BEGIN
 
     --Get Rolling
 
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
 
     ;WITH cteAllRollTranDtl AS
     (
@@ -348,7 +370,7 @@ BEGIN
 		  wYear,
 		  wMonth,
 		  wSettleInstantTranNo
-	   FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	   UNION ALL
 	   SELECT
 		  RowID,
@@ -364,7 +386,7 @@ BEGIN
     cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
     )
     SELECT
 	   ag.wAgentCodeIn,

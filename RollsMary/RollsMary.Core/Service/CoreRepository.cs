@@ -664,6 +664,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt) {
+            var _rtn = new GetCRMReqBookingQtyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCRMReqBookingQty(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetCustExternalRollDtlRp> GetCustExternalRollDtl(GetCustExternalRollDtlRt pRt) {
             GetCustExternalRollDtlRp _rtn = new GetCustExternalRollDtlRp();
             using (var _client = CreateClient()) {
@@ -877,5 +889,29 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetRemittanceTranExchangeCountRp> GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt) {
+            GetRemittanceTranExchangeCountRp _rtnList = new GetRemittanceTranExchangeCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetRemittanceTranExchangeCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
+        public async Task<GetHoldChipTranCountRp> GetHoldChipTranCount(GetHoldChipTranCountRt pRt) {
+            GetHoldChipTranCountRp _rtn = new GetHoldChipTranCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetHoldChipTranCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

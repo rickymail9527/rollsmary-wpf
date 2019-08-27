@@ -485,33 +485,33 @@ namespace RollsMary.Agent.ViewModel {
         #endregion commands
 
         #region getters and setters
-        private bool __IsCallBeforeIOU = false;
-        public bool IsCallBeforeIOU {
+        private bool __IsReturnIOUNotify = false;
+        public bool IsReturnIOUNotify {
             get {
-                return __IsCallBeforeIOU;
+                return __IsReturnIOUNotify;
             }
             set {
-                Set(() => IsCallBeforeIOU, ref __IsCallBeforeIOU, value);
+                Set(() => IsReturnIOUNotify, ref __IsReturnIOUNotify, value);
             }
         }
 
-        private bool __IsApproveWithdrawa = false;
-        public bool IsApproveWithdrawa {
+        private bool __IsChipBNotify = false;
+        public bool IsChipBNotify {
             get {
-                return __IsApproveWithdrawa;
+                return __IsChipBNotify;
             }
             set {
-                Set(() => IsApproveWithdrawa, ref __IsApproveWithdrawa, value);
+                Set(() => IsChipBNotify, ref __IsChipBNotify, value);
             }
         }
 
-        private bool __IsApproveRolling = false;
-        public bool IsApproveRolling {
+        private bool __IsBeforeMarkerNotify = false;
+        public bool IsBeforeMarkerNotify {
             get {
-                return __IsApproveRolling;
+                return __IsBeforeMarkerNotify;
             }
             set {
-                Set(() => IsApproveRolling, ref __IsApproveRolling, value);
+                Set(() => IsBeforeMarkerNotify, ref __IsBeforeMarkerNotify, value);
             }
         }
 
@@ -966,6 +966,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_UcCreditDescVM == null) {
                     _UcCreditDescVM = new UcCreditDescViewModel();
                     _UcCreditDescVM.PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
+                    _UcCreditDescVM.SearchLabelCommand = new RelayCommand<string[]>((param) => OnSearchLabelCommand(param));  //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
                 }
                 return _UcCreditDescVM;
             }
@@ -1261,6 +1262,12 @@ namespace RollsMary.Agent.ViewModel {
         public bool ShowHighlyValued {
             get { return __showHighlyValued; }
             set { Set(() => ShowHighlyValued, ref __showHighlyValued, value); }
+        }
+
+        private string __highlyValuedRemark;
+        public string HighlyValuedRemark {
+            get { return __highlyValuedRemark; }
+            set { Set(() => HighlyValuedRemark, ref __highlyValuedRemark, value); }
         }
 
         //IsBusy
@@ -2166,29 +2173,21 @@ namespace RollsMary.Agent.ViewModel {
         #endregion public functions
 
         #region private functions
-        private async void LoadAgentProfileAppsSetting(string agentCodeIn) {
-            //OP#24155 2019-01-04 根據個人化設定，顯示提示
-            IsCallBeforeIOU = false;
-            IsApproveWithdrawa = false;
-            IsApproveRolling = false;
+
+        private async void LoadAgentSummaryProfileNotify(string agentCodeIn) {
+            //OP#30229 2019-06-25 根據個人化設定，顯示提示
+            IsReturnIOUNotify = false;
+            IsChipBNotify = false;
+            IsBeforeMarkerNotify = false;
             if (string.IsNullOrWhiteSpace(agentCodeIn)) {
                 return;
             }
-            var _rp = await __repository.GetAgentProfileAppsSetting(new GetAgentProfileAppsSettingRt { pAgentCodeIn = agentCodeIn });
+            var _rp = await __repository.GetAgentSummaryProfileNotifyByAgentCodeIn(new GetAgentSummaryProfileNotifyByAgentCodeInRt { pAgentCodeIn = agentCodeIn });
             if (_rp.msg == "OK") {
                 if (_rp.wLst.Count() > 0) {
-                    if (_rp.wLst[0].EnableAppsSetting == "Y") {
-                        if (_rp.wLst[0].CallBeforeIOU == "Y") {
-                            IsCallBeforeIOU = true;
-                        }
-                        if (_rp.wLst[0].ApproveWithdrawal == "Y" && _rp.wLst[0].IsOverCondition == "Y") {
-                            IsApproveWithdrawa = true;
-                        }
-                        if (_rp.wLst[0].ApproveRolling == "Y" && _rp.wLst[0].IsOverCondition == "Y") {
-                            IsApproveRolling = true;
-                        }
-
-                    }
+                    IsReturnIOUNotify = (_rp.wLst[0].IsReturnIOUNotify == "Y");
+                    IsChipBNotify = (_rp.wLst[0].IsChipBNotify == "Y");
+                    IsBeforeMarkerNotify = (_rp.wLst[0].IsBeforeMarkerNotify == "Y");
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -2465,7 +2464,10 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 //OP#24155, 加載個人化設定 20190106
-                LoadAgentProfileAppsSetting(GetAgentSummaryRt.pAgentCodeIn);
+                //LoadAgentProfileAppsSetting(GetAgentSummaryRt.pAgentCodeIn);
+
+                //OP#30229 2019-06-25 根據個人化設定，顯示提示
+                LoadAgentSummaryProfileNotify(GetAgentSummaryRt.pAgentCodeIn);
             } finally {
                 this.IsBusy = false;
             }
@@ -4339,7 +4341,11 @@ namespace RollsMary.Agent.ViewModel {
                     if (pActionType == "MDEDIT") {
                         CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENTDTL", pParam, pParam.bActionType);
                     } else {
-                        CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                        if (base.BaseIsTelB) {
+                            CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                        } else {
+                            CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                        }
                     }
 
 
@@ -4441,7 +4447,11 @@ namespace RollsMary.Agent.ViewModel {
 
                     break;
                 case "AGENTDTL":
-                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    if (base.BaseIsTelB) {
+                        CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    } else {
+                        CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    }
                     break;
 
                 case ViewModelCode.AGENT_ECOMMUNICATION:
@@ -4673,6 +4683,14 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowCreditStatus_V2 { get { return __IsShowCreditStatus_V2; } set { Set(() => IsShowCreditStatus_V2, ref __IsShowCreditStatus_V2, value); } }
         public bool IsShowCreditStatus_V2Dtl { get { return __IsShowCreditStatus_V2Dtl; } set { Set(() => IsShowCreditStatus_V2Dtl, ref __IsShowCreditStatus_V2Dtl, value); } }
 
+        private bool __IsShowAccLabelN = false;
+        public bool IsShowAccLabelN { get { return __IsShowAccLabelN; } set { Set(() => IsShowAccLabelN, ref __IsShowAccLabelN, value); } }
+        private bool __IsShowAccLabelG = false;
+        public bool IsShowAccLabelG { get { return __IsShowAccLabelG; } set { Set(() => IsShowAccLabelG, ref __IsShowAccLabelG, value); } }
+        private bool __IsShowAccLabelA = false;
+        public bool IsShowAccLabelA { get { return __IsShowAccLabelA; } set { Set(() => IsShowAccLabelA, ref __IsShowAccLabelA, value); } }
+        private bool __IsShowAccLabelS = false;
+        public bool IsShowAccLabelS { get { return __IsShowAccLabelS; } set { Set(() => IsShowAccLabelS, ref __IsShowAccLabelS, value); } }
         #endregion Header Visibilty
 
         #region Button Visibilty
@@ -8829,6 +8847,23 @@ namespace RollsMary.Agent.ViewModel {
             #endregion Dev Call Popup
         }
 
+        /// <summary>
+        /// 2019-05-29 OP#28413,獲取月結按XXX，label
+        /// </summary>
+        /// <param name="pValues"></param>
+        private async void OnSearchLabelCommand(string[] pValues) {
+            var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
+            if (_rp.msg == "OK") {
+                IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
+                IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
+                IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
+                IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
+        }
+
         private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {
             return GetAgentSummaryCredit_UpLvl_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
                 pAgentCodeIn = pAgentCodeIn,
@@ -9336,6 +9371,7 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCelebrity = AgentIdentityLstData.Where(m => m.wType == "CELEBRITY").Any();
                     ShowSpecialAcct = AgentIdentityLstData.Where(m => m.wType == "SPECIAL_ACCT").Any();
                     ShowHighlyValued = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").Any();
+                    HighlyValuedRemark = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").FirstOrDefault()?.wRemark;  //2019-07-16 OP#30769,鼠標移過加上提示
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);

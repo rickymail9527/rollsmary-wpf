@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+-- Stored Procedure
+
 CREATE PROCEDURE [spa].[SetRolling]
 	/*版面:轉碼管理,轉碼管理,即出*/
 
@@ -15,6 +17,7 @@ CREATE PROCEDURE [spa].[SetRolling]
 
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
 	*/
 ----------------------------------------------------------------------
 -- !!! ONLY 1 RECORD IS ALLOWED --------------------------------------
@@ -46,6 +49,7 @@ SET NOCOUNT ON
 		@sNow						DATETIME2 = dbo.fnUTC8Now(),
 		@sPassShowTypeCheck			CHAR(1),
 		@sIsTelebetV2RollingProcess CHAR(1),
+		@sIsTelebetV3RollingProcess CHAR(1),
 		@sSendSMS					CHAR(1)
 
 	SET @sBeginTranCount=@@trancount	
@@ -74,7 +78,8 @@ SET NOCOUNT ON
 		wTelbSessionID BIGINT, wCustType char(1), wPlayType VARCHAR(50), wRollSource VARCHAR(15), wGuid VARCHAR(30),
 		wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wShowType VARCHAR(3), wPassShowTypeCheck CHAR(1), 
 		
-		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3)
+		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3), wSettleInstantRefNo VARCHAR(20), wPlaceUpdBy BIGINT,
+		wIsTelebetV3RollingProcess CHAR(1)
 	)
 
 	INSERT INTO #sDataSet_SetRolling
@@ -101,7 +106,8 @@ SET NOCOUNT ON
 		wTelbSessionID BIGINT, wCustType char(1), wPlayType VARCHAR(50), wRollSource VARCHAR(15), wGuid VARCHAR(30),
 		wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wShowType VARCHAR(3), wPassShowTypeCheck CHAR(1), 
 		
-		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3)
+		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3), wSettleInstantRefNo VARCHAR(20), wPlaceUpdBy BIGINT,
+		wIsTelebetV3RollingProcess CHAR(1)
 	)
 	
 	SELECT RowID, wReferRID, wSourceTypeCode, wRollInput, wRollRatio, wRatio, wUpdBy, wUpdDt INTO #sSetRollTranDtlSourceRatio FROM eRollTranDtlSourceRatio WHERE 1 = 0
@@ -139,6 +145,7 @@ SET NOCOUNT ON
 				@sRefNoBPlay VARCHAR(200),
 				@sTelbSessionID BIGINT,
 				@sSettleInstantTranNo VARCHAR(20),
+				@sSettleInstantRefNo VARCHAR(20),
 				@sInBackDayInsert INT = 0,
 				@sRollTranRolling NUMERIC(22,4) = 0,
 				@sRollingKey NUMERIC(22,4) = 0,
@@ -181,6 +188,8 @@ SET NOCOUNT ON
 			@sTelbSessionID = wTelbSessionID,
 			--即出
 			@sSettleInstantTranNo = wSettleInstantTranNo,
+			@sSettleInstantRefNo = wSettleInstantRefNo,
+
 			--Backday rolling
 			@sInBackDayInsert = CASE WHEN wTranNo = '-1' THEN 1 ELSE 0 END ,
 			@sRollTranRolling = wRolling,
@@ -202,21 +211,25 @@ SET NOCOUNT ON
 
 			@sPassShowTypeCheck = ISNULL(wPassShowTypeCheck,'N'),
 			@sIsTelebetV2RollingProcess = ISNULL(wIsTelebetV2RollingProcess,'N'),
+			@sIsTelebetV3RollingProcess = ISNULL(wIsTelebetV3RollingProcess,'N'),
 			@sSendSMS = ISNULL(wSendSMS, 'Y')
 		FROM #sDataSet_SetRolling
-
+		
+		SELECT 
+			@sIsTelebetV2RollingProcess = ISNULL(@sIsTelebetV2RollingProcess,'N'),
+			@sIsTelebetV3RollingProcess = ISNULL(@sIsTelebetV3RollingProcess,'N')
 
 		--Check Double Insert
-		IF ((ISNULL(@sIsTelebetV2RollingProcess,'N') = 'N') AND (SELECT COUNT(*) FROM dbo.eRollTranDtl ertd WHERE wGuid = @sGuid) > 0 AND ISNULL(@sGuid,'') != '')
+		IF ((@sIsTelebetV2RollingProcess = 'N') AND (@sIsTelebetV3RollingProcess = 'N') AND (SELECT COUNT(*) FROM dbo.eRollTranDtl ertd WHERE wGuid = @sGuid) > 0 AND ISNULL(@sGuid,'') != '')
 		BEGIN
 			set @pErrCode = 100
 			set @pErrMsg = N'記錄已新增,請刷新介面後檢查'
 			raiserror (@pErrMsg, 11, 1)
 		END 
 		
-						
 		-- 修正Client 端 Date, Shift, Period 不正確問題, wTranNo = -1 為 backday insert, 不在此限
-		IF (ISNULL(@sIsTelebetV2RollingProcess,'N') = 'N') AND @sTranNo <> '-1' BEGIN
+		IF ((@sIsTelebetV2RollingProcess = 'N') AND (@sIsTelebetV3RollingProcess = 'N') AND @sTranNo <> '-1' AND ISNULL(@sSettleInstantTranNo, '') = '') 
+		BEGIN
 			UPDATE ds SET  
 				wRollDateTime = DATEADD(millisecond, ISNULL(ds.RowID,0), dbo.fnUTC8Now()),
 				wPeriodCodeIn = sp.wPeriodCodeIn,
@@ -235,7 +248,7 @@ SET NOCOUNT ON
 		END
 
 		--判定SHOWTYPE 即出,團M 除外-----------------------------------------------------------------
-		IF ISNULL(@sIsTelebetV2RollingProcess,'N') = 'N' AND ISNULL(@sPassShowTypeCheck,'N') = 'N' AND (ISNULL(@sSettleInstantTranNo, '') != '' OR @sShowType NOT IN ('BG'))
+		IF @sIsTelebetV2RollingProcess = 'N' AND (@sIsTelebetV3RollingProcess = 'N') AND ISNULL(@sPassShowTypeCheck,'N') = 'N' AND (ISNULL(@sSettleInstantTranNo, '') != '' OR @sShowType NOT IN ('BG'))
 		BEGIN
 			UPDATE ds SET 
 				ds.wShowType = CASE WHEN ISNULL(@sRefNoBPlay,'') != '' THEN 
@@ -279,7 +292,7 @@ SET NOCOUNT ON
 		END
 
 		-- Operate Checking --------------------------------------------------------------------------------------
-		IF ISNULL(@sRefNoOperate, '') != '' AND ISNULL(@sTranNo, '0') != '-1' BEGIN
+		IF @sIsTelebetV2RollingProcess = 'N' AND (@sIsTelebetV3RollingProcess = 'N') AND ISNULL(@sRefNoOperate, '') != '' AND ISNULL(@sTranNo, '0') != '-1' BEGIN
     		DECLARE @sCntInvalidOperateRefNo INT = 0
 			SELECT
         		@sCntInvalidOperateRefNo = COUNT(*)
@@ -350,7 +363,7 @@ SET NOCOUNT ON
 		END
 		
 		-- BPlay Checking ----------------------------------------------------------------------------------------
-		IF ISNULL(@sIsTelebetV2RollingProcess,'N') = 'N' AND ISNULL(@sRefNoBPlay, '') != '' AND ISNULL(@sTranNo, '0') != '-1' BEGIN
+		IF @sIsTelebetV2RollingProcess = 'N' AND (@sIsTelebetV3RollingProcess = 'N') AND ISNULL(@sRefNoBPlay, '') != '' AND ISNULL(@sTranNo, '0') != '-1' AND ISNULL(@sSettleInstantTranNo, '') = '' BEGIN
     		DECLARE @sCntInvalidBPlayRefNo INT = 0
 			SELECT
         		@sCntInvalidBPlayRefNo = COUNT(*)
@@ -396,7 +409,7 @@ SET NOCOUNT ON
 		-- END BPlay and Operate foreign Checking ----------------------------------------------------------------------------------------
 
 		-- Data Checking -----------------------------------------------------------------------------------------
-		IF (ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N')
+		IF (ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N' AND (@sIsTelebetV3RollingProcess = 'N'))
 		BEGIN 
 			SELECT @pErrCode = CASE WHEN ds.wCompNo IS NULL THEN 108
 				WHEN ds.wSetType = 'KEY' AND (ds.wRolling = 0 OR (ds.wCashAmt = 0 AND ds.wCapitalAmt = 0 AND ds.wIOUAmt = 0 AND ds.wCIOUAmt = 0 AND ds.wMIOUAmt = 0)) THEN 109
@@ -414,7 +427,7 @@ SET NOCOUNT ON
 		END
 
 		--Check CardCode
-		IF	((ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N') AND ISNULL(@sSettleInstantTranNo, '') = '' AND (ISNULL(@sRefNoBPlay,'') != '' OR ISNULL(@sTelbSessionID,-1) != -1)) BEGIN
+		IF	((ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N') AND (@sIsTelebetV3RollingProcess = 'N') AND ISNULL(@sSettleInstantTranNo, '') = '' AND (ISNULL(@sRefNoBPlay,'') != '' OR ISNULL(@sTelbSessionID,-1) != -1)) BEGIN
 			SELECT @pErrCode = 111,
 				@pErrMsg = N'此咭號已經使用，請使用新的咭號'
 				FROM #sDataSet_SetRolling ds 
@@ -453,14 +466,14 @@ SET NOCOUNT ON
 			if (isnull(@sSettleInstantTranNo ,'') <> '')
 			BEGIN
 				;WITH cte_update AS (
-					SELECT TOP 1 ds.*,ert.wPeriodCodeIn AS wPeriodCodeIn_New, ert.wSeqNo + 1 AS wSeqNo_New  
+					SELECT TOP 1 ds.*, ert.wSeqNo + 1 AS wSeqNo_New  
 					FROM #sDataSet_SetRolling ds INNER JOIN dbo.eRollTranDtl ert ON ds.wTranNo = ert.wTranNo
 					ORDER BY ert.wSeqNo desc
 				)
-				UPDATE cte_update SET cte_update.wPeriodCodeIn = cte_update.wPeriodCodeIn_New, cte_update.wSeqNo = cte_update.wSeqNo_New
+				UPDATE cte_update SET cte_update.wSeqNo = cte_update.wSeqNo_New
 							
 			END
-			ELSE IF (ISNULL(@sIsTelebetV2RollingProcess,'N') = 'Y')
+			ELSE IF (@sIsTelebetV2RollingProcess = 'Y' OR (@sIsTelebetV3RollingProcess = 'Y'))
 			BEGIN 
 				-- 好E投轉碼交收, 時間由Caller 提供
 				;WITH cte_update AS (
@@ -549,7 +562,7 @@ SET NOCOUNT ON
 		END
 		
 		-- Checking New Tran --------------------------------------------------------------------
-		IF (ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N')
+		IF (ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N' AND (@sIsTelebetV3RollingProcess = 'N'))
 		BEGIN
 			SELECT @pErrCode = CASE WHEN @sIsNewTran = 'Y' AND ds.wSetType <> 'KEY' THEN 112
 				WHEN @sIsNewTran = 'Y' AND round(ds.wCashAmt + ds.wCapitalAmt + ds.wIOUAmt + ds.wCIOUAmt + ds.wMIOUAmt, 6) = 0 THEN 113
@@ -566,7 +579,7 @@ SET NOCOUNT ON
 
 		--SELECT 'Checking EXISTS Tran'
 		-- Checking EXISTS Tran		
-		IF ((ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N') AND @sIsNewTran = 'N' )
+		IF ((ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N') AND (@sIsTelebetV3RollingProcess = 'N') AND @sIsNewTran = 'N' AND @sSettleInstantTranNo = '' )
 		BEGIN
 			SET @sLastKeyDtlRowId = IsNull((select Max(RowId) from eRollTranDtl where wTranNo = @sTranNo and wSetType = 'KEY'),0)
 			IF @sLastKeyDtlRowId = 0 or 
@@ -751,7 +764,7 @@ SET NOCOUNT ON
 		ELSE BEGIN 
 
 			-- use the last Tran Ratio
-			IF (ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N')
+			IF (ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'N' AND (@sIsTelebetV3RollingProcess = 'N'))
 			BEGIN
 				SELECT @sCashRatio = ISNULL(SUM(wRatio * CASE WHEN wRollTypeCode = 'C' THEN 1 ELSE 0 END ),0)		
 					,@sIOURatio = ISNULL(SUM(wRatio * CASE WHEN wRollTypeCode = 'S' THEN 1 ELSE 0 END ),0)
@@ -922,7 +935,7 @@ SET NOCOUNT ON
 					wRolling = @sRollTranRolling,
 					wRollingKey = @sRollingKey,
 					wCustWinLoss = NULL,
-					wStatus = CASE WHEN @sInBackDayInsert = 0 THEN 'O' ELSE 'C' END,
+					wStatus = IIF(@sIsTelebetV3RollingProcess = 'Y', 'C', CASE WHEN @sInBackDayInsert = 0 THEN 'O' ELSE 'C' END),
 					wStatus_Place = CASE WHEN @sInBackDayInsert = 0 THEN (CASE WHEN (@sSendSMS = 'N') THEN 'C' ELSE NULL END) ELSE 'C' END,
 					wStatus_SMS = CASE WHEN @sInBackDayInsert = 0 THEN (CASE WHEN (@sSendSMS = 'N') THEN 'C' ELSE NULL END) ELSE 'C' END,
 					wIsPotentialAgent = 'N',
@@ -1186,6 +1199,7 @@ SET NOCOUNT ON
 				wYear = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'Y', 'N'),
 				wMonth = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'N', 'Y'),
 				wSettleInstantTranNo = @sSettleInstantTranNo,
+				wSettleInstantRefNo,
 				wCurrCode,
 				wFxRate,
 				wIsMthInterestRoll,
@@ -1195,7 +1209,8 @@ SET NOCOUNT ON
 				wTelbSessionID = '',
 				wRollSource,
 				wGuid,
-				wSettleCurrCode
+				wSettleCurrCode,
+				wPlaceUpdBy
 			FROM #sDataSet_SetRolling ds
 
 			FOR XML RAW('Record'), ROOT('DataSet'))		
@@ -1243,27 +1258,33 @@ SET NOCOUNT ON
 					INNER JOIN
                 		eRollTranDtlOperate AS rtdo ON rtdo.wTranNo != @sTranNo AND rtdo.wOperateTranDtlRID = otd.RowID
                     
-					IF @sCntInvalidOperateRefNo > 0 BEGIN
-						set @pErrCode = 6
-						set @pErrMsg = N'Invalid Operate Ref#. 營運編號已綁定過, 不允許重覆綁定'
-						raiserror (@pErrMsg, 11, 1)
-            		END
+					IF ((@sIsTelebetV3RollingProcess = 'N'))
+					BEGIN
+						IF @sCntInvalidOperateRefNo > 0 BEGIN
+							set @pErrCode = 6
+							set @pErrMsg = N'Invalid Operate Ref#. 營運編號已綁定過, 不允許重覆綁定'
+							raiserror (@pErrMsg, 11, 1)
+            			END
+					END
             
-            		DELETE eRollTranDtlOperate WHERE wTranNo = @sTranNo
+					IF (@sCntInvalidOperateRefNo = 0)
+					BEGIN
+            			DELETE eRollTranDtlOperate WHERE wTranNo = @sTranNo
             
-	        		INSERT INTO 
-    	        		dbo.eRollTranDtlOperate (wTranNo, wReferRID, wOperateTranRefNo, wOperateTranDtlRID, wUpdBy, wUpdDt)
-					SELECT 
-            			@sTranNo, @sRollTranDtlRID, ot.wRefNo, otd.RowID, @sUpdBy, @sUpdDt
-            		FROM 
-	            		eOperateTran ot
-    				INNER JOIN
-        	    		(SELECT DISTINCT item FROM dbo.fnSplit_VARCHAR(@sRefNoOperate, ',')) AS refNo ON ot.wRefNo = refNo.item
-            		INNER JOIN
-            			eOperateTranDtl otd ON ot.RowID = otd.wOperateTranRID
-					WHERE
-    	        		otd.wStatusOperate IN ('1','2','3','4','5') OR (otd.wStatusOperate = '6' AND otd.wStatusPlace = '1')
+	        			INSERT INTO 
+    	        			dbo.eRollTranDtlOperate (wTranNo, wReferRID, wOperateTranRefNo, wOperateTranDtlRID, wUpdBy, wUpdDt)
+						SELECT 
+            				@sTranNo, @sRollTranDtlRID, ot.wRefNo, otd.RowID, @sUpdBy, @sUpdDt
+            			FROM 
+	            			eOperateTran ot
+    					INNER JOIN
+        	    			(SELECT DISTINCT item FROM dbo.fnSplit_VARCHAR(@sRefNoOperate, ',')) AS refNo ON ot.wRefNo = refNo.item
+            			INNER JOIN
+            				eOperateTranDtl otd ON ot.RowID = otd.wOperateTranRID
+						WHERE
+    	        			otd.wStatusOperate IN ('1','2','3','4','5') OR (otd.wStatusOperate = '6' AND otd.wStatusPlace = '1')
 
+					END
 					--  更新場面相關的客人上下數的wOperateType = 'OP'
 					/*
 					IF (ISNULL(@wRefNoOperate, '') != '') BEGIN
@@ -1322,7 +1343,7 @@ SET NOCOUNT ON
 			END
 
 			--Insert B數單 to RollTranDtlBPlay & Update wRollTranNo of eBPlayTran
-			If ((ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'Y') OR (ISNULL(@sRefNoBPlay, '') != '' AND @sSeqNo = 1 AND @sInBackDayInsert = 0)) BEGIN
+			If ((ISNULL(@sIsTelebetV2RollingProcess, 'N') = 'Y') OR (@sIsTelebetV3RollingProcess = 'Y') OR (ISNULL(@sRefNoBPlay, '') != '' AND @sSeqNo = 1 AND @sInBackDayInsert = 0)) BEGIN
         		-- Check Any Changes
 				DECLARE @sOriginalBPlayRefNo		AS	NVARCHAR(MAX) = ''
 				Select @sOriginalBPlayRefNo = Left(Main.[wBPlayTranRefNo],Len(Main.[wBPlayTranRefNo])-1)
@@ -1347,32 +1368,38 @@ SET NOCOUNT ON
 					INNER JOIN
                 		eRollTranDtlBPlay AS rtdo ON rtdo.wTranNo != @sTranNo AND rtdo.wBPlayTranDtlRID = otd.RowID
                     
-					IF @sCntInvalidBPlayRefNo > 0 BEGIN
-						set @pErrCode = 6
-						set @pErrMsg = N'Invalid BPlay Ref#. B數編號已綁定過, 不允許重覆綁定'
-						raiserror (@pErrMsg, 11, 1)
-            		END
+					IF ((@sIsTelebetV3RollingProcess = 'N'))
+					BEGIN
+						IF @sCntInvalidBPlayRefNo > 0 BEGIN
+							set @pErrCode = 6
+							set @pErrMsg = N'Invalid BPlay Ref#. B數編號已綁定過, 不允許重覆綁定'
+							raiserror (@pErrMsg, 11, 1)
+            			END
+					END 
 				
-            		DELETE eRollTranDtlBPlay WHERE wTranNo = @sTranNo
+					IF (@sCntInvalidBPlayRefNo = 0)
+					BEGIN
+            			DELETE eRollTranDtlBPlay WHERE wTranNo = @sTranNo
             
-	        		INSERT INTO 
-    	        		dbo.eRollTranDtlBPlay (wTranNo, wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID, wUpdBy, wUpdDt)
-					SELECT 
-            			@sTranNo, @sRollTranDtlRID, ot.wRefNo, otd.RowID, @sUpdBy, @sUpdDt
-            		FROM 
-	            		eBPlayTran ot
-    				INNER JOIN
-        	    		(SELECT DISTINCT item FROM dbo.fnSplit_VARCHAR(@sRefNoBPlay, ',')) AS refNo ON ot.wRefNo = refNo.item
-            		INNER JOIN
-            			eBPlayTranDtl otd ON ot.RowID = otd.wBPlayTranRID
-					WHERE
-    	        		otd.wStatusBPlay IN ('1','2','3','4','5') OR (otd.wStatusBPlay = '6' AND otd.wStatusPlace = '1')
+	        			INSERT INTO 
+    	        			dbo.eRollTranDtlBPlay (wTranNo, wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID, wUpdBy, wUpdDt)
+						SELECT 
+            				@sTranNo, @sRollTranDtlRID, ot.wRefNo, otd.RowID, @sUpdBy, @sUpdDt
+            			FROM 
+	            			eBPlayTran ot
+    					INNER JOIN
+        	    			(SELECT DISTINCT item FROM dbo.fnSplit_VARCHAR(@sRefNoBPlay, ',')) AS refNo ON ot.wRefNo = refNo.item
+            			INNER JOIN
+            				eBPlayTranDtl otd ON ot.RowID = otd.wBPlayTranRID
+						WHERE
+    	        			otd.wStatusBPlay IN ('1','2','3','4','5') OR (otd.wStatusBPlay = '6' AND otd.wStatusPlace = '1')
 
-					-- Update wRollTranNo of eBPlayTran
-					Update bd Set wRollTranNo = rb.wTranNo
-							From eRollTranDtlBPlay rb
-								inner join eBPlayTranDtl bd on bd.RowID = rb.wBPlayTranDtlRID
-							Where rb.wTranNo = @sTranNo
+						-- Update wRollTranNo of eBPlayTran
+						Update bd Set wRollTranNo = rb.wTranNo
+								From eRollTranDtlBPlay rb
+									inner join eBPlayTranDtl bd on bd.RowID = rb.wBPlayTranDtlRID
+								Where rb.wTranNo = @sTranNo
+					END
 				END
 			END
         
@@ -1541,18 +1568,38 @@ SET NOCOUNT ON
 			IF ((ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N' AND @sRollTypeCount != @sCurrSettleItemSetCount) OR
 				(@sRollTypeCount != @sCurrLineGrpSettleItemSetCount OR @sRollTypeCount != @sCurrShareGrpSettleItemSetCount))
 			BEGIN
-				EXEC spa.SetSettleItemSetGenerate 
-					@pCompNo = @sCompNo,
-					@pCageCodeIn = @sCageCodeIn,
-					@pAgentCodeIn = @sAgentCodeIn,
-					@pYearMth = @sYearMth,
-					@pCurrCode = @sCurrCode,
-					@pFxRate = @sFxRate,
-					@pChipCode = @sChipCode,
-					@pPlayType = @sPlayType,
-					@pShowType = @sShowType,
-					@pUpdBy	= @sUpdBy,
-					@pUpdDt = @sUpdDt
+				--EXEC spa.SetSettleItemSetGenerate 
+				--	@pCompNo = @sCompNo,
+				--	@pCageCodeIn = @sCageCodeIn,
+				--	@pAgentCodeIn = @sAgentCodeIn,
+				--	@pYearMth = @sYearMth,
+				--	@pCurrCode = @sCurrCode,
+				--	@pFxRate = @sFxRate,
+				--	@pChipCode = @sChipCode,
+				--	@pPlayType = @sPlayType,
+				--	@pShowType = @sShowType,
+				--	@pUpdBy	= @sUpdBy,
+				--	@pUpdDt = @sUpdDt
+
+				-- #2 Nick 2018-06-04, spa.SetSettleItemSetGenerate 搬入去eQueProcs
+				DECLARE @vXML XML;
+				SELECT @vXML=
+					(SELECT 
+							@sCompNo as pCompNo,
+							@sCageCodeIn AS pCageCodeIn,
+							@sAgentCodeIn AS pAgentCodeIn,
+							@sYearMth AS pYearMth,
+							@sCurrCode AS pCurrCode,
+							@sFxRate AS pFxRate,
+							@sChipCode AS pChipCode,
+							@sPlayType AS pPlayType,
+							@sShowType AS pShowType,
+							@sUpdBy AS pUpdBy,
+							@sUpdDt AS pUpdDt
+					FOR XML RAW('Record'), ROOT('DataSet'))
+
+				EXEC [spa].[SetQueProcs] 'SETSETTLEITEMSET', @vXML,@pErrCode OUTPUT, @pErrMsg OUTPUT
+				IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
 			END
 
 			
@@ -1626,14 +1673,15 @@ SET NOCOUNT ON
 		--    @pCageCodeIn = @sCageCodeIn, -- varchar(14)
 		--    @pPreview = 'N', -- varchar(1)
 		--    @pUpdate = 'Y' -- varchar(1)
-
+		IF (@sAgentCodeIn <>'9500027293')
+		BEGIN
 		  EXEC spa.SetQueProcsRecalRollDay
 			 @pAgentCodeIn = @sAgentCodeIn, -- varchar(14)
 			 @pFmDate = @sDate,			-- date
 			 @pToDate = @sDate,			-- date
 			 @pCompNo = @sCompNo,			-- int
 			 @pCageCodeIn = @sCageCodeIn; -- varchar(14)
-		
+		END
 
 	    IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 	        COMMIT
@@ -1812,6 +1860,9 @@ SET NOCOUNT ON
 	IF object_id('tempdb..#sSetRollTranDtlSourceRatio') IS NOT NULL
 		DROP TABLE #sSetRollTranDtlSourceRatio
 END
+
+
+
 
 
 

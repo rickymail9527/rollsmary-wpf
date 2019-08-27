@@ -7,6 +7,7 @@ GO
 
 
 
+
 CREATE VIEW [dbo].[vwSettleTran_TryRun] 
 AS
 SELECT
@@ -20,16 +21,16 @@ SELECT
 	st.wPaidBy, st.wPaidDt, st.wUpdBy, st.wUpdDt, st.wSettleLineGrp,
     u.wCName AS wPaidByCName,
     c.wCName AS wPaidCompCName,
-    a.wAgentCode, a.wCName AS wAgentCName, a.wEName as wAgentEName,
+    a.wAgentCode, a.wCName AS wAgentCName, a.wEName AS wAgentEName,
     st.wSettleLineGrp AS wLineGrp, a.wViewGrp,
     iou.wIOUAmt, a.wAgentCode_Display,
 	st.wRecBy AS wRecByCName, st.wRemark, st.wRemarkCancel,
 	st.wGlobalPoint_InHKD, st.wGlobalPointUse_InHKD, st.wGlobalPointUse_InForeignCurr,
 	st.wGlobalPointFxRateToLocal, st.wCommissionCutoffHKD, 
 	st.wLocationGrp,ml.wTitle AS wLocationName,
-	st.wCentralUpdBy AS wCentralUpdBy, cent.wCName as wCentralUpdByCName,
+	st.wCentralUpdBy AS wCentralUpdBy, cent.wCName AS wCentralUpdByCName,
 	st.wAuthBy AS wAuthBy, auth.wCName AS wAuthByCName,
-	st.wIVRAuthBy AS wIVRAuthBy, ivr.wCName as wIVRAuthByCName, st.wIVRAuthDt as wIVRAuthDt,
+	st.wIVRAuthBy AS wIVRAuthBy, ivr.wCName AS wIVRAuthByCName, st.wIVRAuthDt AS wIVRAuthDt,
 	bfexp.wBFExpAmt
 FROM
 	eSettleTran_TryRun st
@@ -50,10 +51,10 @@ LEFT JOIN
     --	wAgentCodeIn
 	SELECT
 		wAgentCodeIn ,
-		SUM(wAmountHKD - wTotSetAmtHKD) as wIOUAmt
+		SUM(wAmountHKD - wTotSetAmtHKD) AS wIOUAmt
 	FROM  
 		eIOUTran 
-	WHERE wTranType IN ('IO','SO','CIO') and wStatus ='O'
+	WHERE wTranType IN ('IO','SO','CIO','PO') AND wStatus ='O'
 	GROUP BY
 		wAgentCodeIn
     ) AS iou ON iou.wAgentCodeIn = st.wAgentCodeIn
@@ -62,13 +63,13 @@ LEFT JOIN
 LEFT JOIN 
 	mCompany mc ON st.wCompNo = mc.wCompNo
 LEFT JOIN 
-	mLookup ml ON mc.wLocation = ml.wCode and ml.wType ='COUNTRY'
+	mLookup ml ON mc.wLocation = ml.wCode AND ml.wType ='COUNTRY'
 LEFT JOIN
-	(Select c.* from mCurrencyPeriod c
-		Where c.wCurrCode+c.wToCurrCode+c.wYearMth
-		In (select wCurrCode+wToCurrCode+max(wYearMth) as wYearMth From mCurrencyPeriod where wYearMth!='' And wToCurrCode='HKD' 
-			Group by wCurrCode, wToCurrCode)
-	) as cu on cu.wCurrCode = st.wCurrCode And cu.wToCurrCode ='HKD'
+	(SELECT c.* FROM mCurrencyPeriod c
+		WHERE c.wCurrCode+c.wToCurrCode+c.wYearMth
+		IN (SELECT wCurrCode+wToCurrCode+MAX(wYearMth) AS wYearMth FROM mCurrencyPeriod WHERE wYearMth!='' AND wToCurrCode='HKD' 
+			GROUP BY wCurrCode, wToCurrCode)
+	) AS cu ON cu.wCurrCode = st.wCurrCode AND cu.wToCurrCode ='HKD'
 LEFT JOIN
 	mUsr cent ON st.wCentralUpdBy = cent.RowID
 LEFT JOIN
@@ -81,7 +82,7 @@ LEFT JOIN
 		SUM(wInAmtHKD - wTotSetAmtHKD) AS wBFExpAmt
 	FROM eBFTran 
 	WHERE
-		wItemGrp='BFEXP' and wStatus='O'
+		wItemGrp='BFEXP' AND wStatus='O'
 	GROUP BY
 		wAgentCodeIn
 	) AS bfexp ON bfexp.wAgentCodeIn =st.wAgentCodeIn

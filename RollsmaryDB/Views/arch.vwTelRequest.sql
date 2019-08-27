@@ -11,6 +11,7 @@ GO
 
 
 
+
 CREATE VIEW [arch].[vwTelRequest]
 AS
 SELECT
@@ -25,9 +26,11 @@ SELECT
       tr.wDuration,
       tr.wStatus,
       tr.wCrtDt,
+	  tr.wUpdBy,
       tr.wUpdDt
 FROM [RollsMary].[dbo].[eTelRequest] AS tr
 WHERE 1 = 0;
+
 
 
 

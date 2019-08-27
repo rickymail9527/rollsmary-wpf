@@ -42,5 +42,10 @@ namespace RollsMary.Core {
             dt = dt.ToLocalTime();
             return dt;
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

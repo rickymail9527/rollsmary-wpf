@@ -13,8 +13,8 @@ CREATE PROCEDURE [spq].[GetRollingAgentForMonthlyAdjust]
 -- *** END HISTORY ***
 	/*
 		版面:月結-->轉碼月轉換Lst
-		exec spq.GetRollingAgentForMonthlyAdjust '201802', 51,'5100000001','', '', 1, 100
-		exec spq.GetRollingAgentForMonthlyAdjust '201802', 10,'1000000001','', '', 1, 100
+		exec spq.GetRollingAgentForMonthlyAdjust '201410', 51,'5100000001','', '', 1, 100
+		exec spq.GetRollingAgentForMonthlyAdjust '201510', 10,'1000000001','', '', 1, 100
 	*/
 	@pYearMonth			AS VARCHAR(6),
     @pCompNo			AS INT,
@@ -32,11 +32,11 @@ BEGIN
 	DECLARE 
 		@sNow AS			DATETIME,
 		@sUpdBy AS			BIGINT,
-		@sPeriodCodeIn AS	VARCHAR(14)
+		@sYearMth AS		VARCHAR(6)
 
 	SET @sNow = GETDATE();
 	SET @sUpdBy = 0;	
-	SET @sPeriodCodeIn = (SELECT msp.wPeriodCodeIn FROM dbo.mSettlePeriod msp WHERE msp.wCompNo = @pCompNo AND msp.wYear + msp.wMonth = @pYearMonth AND msp.wCageCodeIn = @pCageCodeIn)
+	SET @sYearMth = (SELECT msp.wYear + msp.wMonth FROM dbo.mSettlePeriod msp WHERE msp.wCompNo = @pCompNo AND msp.wYear + msp.wMonth = @pYearMonth AND msp.wCageCodeIn = @pCageCodeIn)
 	SET @pSort = ISNULL(@pSort, 'DEFAULT');
 	SET @pPageSize = ISNULL(@pPageSize, 0);
 	SET @pPageNum = ISNULL(@pPageNum, 1);
@@ -53,6 +53,7 @@ BEGIN
 			@pYearMonth as wYearMonth,
 			a.wAgentCodeIn, 
 			CAST ('' AS VARCHAR(5)) AS wCurrCode,
+			CAST ('' AS VARCHAR(5)) AS wSettleCurrCode,
 			CAST ('' AS NVARCHAR(10)) AS wChipCode,
 			CAST ('' AS NVARCHAR(50)) AS wPlayType, 
 			a.wCompNo, 
@@ -91,6 +92,21 @@ BEGIN
 	--*/
 	--  End
 
+	CREATE TABLE #sTelebetTranAPlayBEX
+	(
+		AdmissionID BIGINT
+	)
+
+	--2019-04-30 E城碼特別Handle BE 的B數偷食算A數
+	INSERT INTO #sTelebetTranAPlayBEX(AdmissionID)
+	SELECT tt.AdmissionID
+	FROM SUNERP.dbo.TelebetTran tt WITH(NOLOCK)
+	INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti WITH(NOLOCK) ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = 'BPLAY'
+	INNER JOIN dbo.eBPlayTran ebpt WITH(NOLOCK) ON ebpt.wRefNo = ttpti.RefNo
+	INNER JOIN dbo.eBPlayTranAgent ebpta WITH(NOLOCK) ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+	WHERE ebpta.wRatio = 0
+	GROUP BY tt.AdmissionID;
+
 	CREATE TABLE #tAgent
 	(
 		wAgentCodeIn VARCHAR(14)
@@ -127,30 +143,32 @@ BEGIN
 -- All RollTranDtl
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wCompNo, wCardCode, wCageCodeIn, wCurrCode, wChipCode, wPlayType, wShift, wShowType, wTranNo, wUpdBy
+		Select RowID, wAgentCodeIn, wCompNo, wCardCode, wCageCodeIn, wCurrCode, wSettleCurrCode, wChipCode, wPlayType, wShift, wShowType, wTranNo, wUpdBy, wTelbSessionID
 		from arch.vwRollTran WITH (nolock)
 		UNION ALL
-		Select RowID, wAgentCodeIn, wCompNo, wCardCode, wCageCodeIn, wCurrCode, wChipCode, wPlayType, wShift, wShowType, wTranNo, wUpdBy
+		Select RowID, wAgentCodeIn, wCompNo, wCardCode, wCageCodeIn, wCurrCode, wSettleCurrCode, wChipCode, wPlayType, wShift, wShowType, wTranNo, wUpdBy, wTelbSessionID
 		from dbo.eRollTran WITH (nolock)
 	)
 	SELECT rt.* 
 	INTO #sAllRollTran
 	FROM #tAgent aLineGrp WITH (nolock)
 	INNER JOIN  cteAllRollTran rt ON rt.wAgentCodeIn = aLineGrp.wAgentCodeIn
+	LEFT JOIN #sTelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID
 	WHERE rt.wCompNo = @pCompNo
 			AND rt.wCageCodeIn = @pCageCodeIn
-			AND ISNULL(rt.wShowType,'') in ('','BX','E')
+			AND (ISNULL(rt.wShowType,'') in ('','BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL))
 
 	;WITH cteAllRollTranDtl AS
 	(
-		Select  RowID, wTranNo, wShift, wPeriodCodeIn, wUpdBy
+		Select  RowID, wTranNo, wShift, wYear+wMonth AS wYearMth, wUpdBy, wSettleCurrCode
 		from arch.vwRollTranDtl WITH (nolock)
 		UNION ALL
-		Select  RowID, wTranNo, wShift, wPeriodCodeIn, wUpdBy
+		Select  RowID, wTranNo, wShift, wYear+wMonth AS wYearMth, wUpdBy, wSettleCurrCode
 		from dbo.eRollTranDtl WITH (nolock)
 	)
 	SELECT  rt.wAgentCodeIn,
 			rt.wCurrCode,
+			rt.wSettleCurrCode,
 			rt.wCompNo,
 			rt.wCageCodeIn,
 			rt.wChipCode,
@@ -158,11 +176,11 @@ BEGIN
 			ISNULL(rt.wPlayType, '') AS wPlayType,
 			rt.wCardCode AS wCardCode,
 			rt.wUpdBy as wRollTranUpdBy,
-			rtd.* 	
+			rtd.RowID, rtd.wTranNo, rtd.wShift, rtd.wUpdBy
 	INTO #sAllRollTranDtl
 	FROM #sAllRollTran rt WITH (nolock)
 	INNER JOIN cteAllRollTranDtl rtd WITH (nolock) ON rt.wTranNo = rtd.wTranNo
-	Where rtd.wPeriodCodeIn = @sPeriodCodeIn
+	Where rtd.wYearMth = @sYearMth
 
 	;WITH cteAllIOUBonus AS (
 		SELECT wPartialPercentage, wRollTranNo, wStatus FROM dbo.eIOUBonus AS eib
@@ -176,6 +194,7 @@ BEGIN
 			SELECT
 				rtd.wAgentCodeIn,
                 rtd.wCurrCode,
+				rtd.wSettleCurrCode,
 				rtd.wCompNo,
 				rtd.wCageCodeIn,
 				rtd.wChipCode,
@@ -198,7 +217,7 @@ BEGIN
 			AND
     			rtd.wShift < 4
 			GROUP BY
-    			rtd.wAgentCodeIn, rtd.wCurrCode, rtd.wCompNo, rtd.wCageCodeIn, rtd.wChipCode, rtd.wPlayType
+    			rtd.wAgentCodeIn, rtd.wCurrCode, rtd.wCompNo, rtd.wCageCodeIn, rtd.wChipCode, rtd.wPlayType, rtd.wSettleCurrCode
 				),
 
 		 cteRatioCannotAdjust AS
@@ -206,6 +225,7 @@ BEGIN
 			SELECT
 				rt.wAgentCodeIn,
                 rt.wCurrCode,
+				rt.wSettleCurrCode,
 				rt.wCompNo,
 				rt.wCageCodeIn,
 				rt.wChipCode,
@@ -219,7 +239,7 @@ BEGIN
     			cteRatioCannotAdjustDtl rt
 
 			GROUP BY
-    			rt.wAgentCodeIn, rt.wCurrCode, rt.wCompNo, rt.wCageCodeIn, rt.wChipCode, rt.wPlayType
+    			rt.wAgentCodeIn, rt.wCurrCode, rt.wCompNo, rt.wCageCodeIn, rt.wChipCode, rt.wPlayType, rt.wSettleCurrCode
 				),
 
 			cteRatioCanAdjustDtl AS
@@ -227,6 +247,7 @@ BEGIN
 				SELECT 
 				rtd.wAgentCodeIn,
                 rtd.wCurrCode,
+				rtd.wSettleCurrCode,
 				rtd.wCompNo,
 				rtd.wCageCodeIn,
 				rtd.wChipCode,
@@ -245,7 +266,7 @@ BEGIN
 			AND
     			rtd.wShift < 4
 			GROUP BY
-				rtd.wAgentCodeIn, rtd.wCurrCode, rtd.wCompNo, rtd.wCageCodeIn, rtd.wChipCode, rtd.wPlayType
+				rtd.wAgentCodeIn, rtd.wCurrCode, rtd.wCompNo, rtd.wCageCodeIn, rtd.wChipCode, rtd.wPlayType, rtd.wSettleCurrCode
 			),
 
 			cteRatioCanAdjust AS
@@ -253,6 +274,7 @@ BEGIN
 			SELECT 
 				rt.wAgentCodeIn,
                 rt.wCurrCode,
+				rt.wSettleCurrCode,
 				rt.wCompNo,
 				rt.wCageCodeIn,
 				rt.wChipCode,
@@ -266,7 +288,7 @@ BEGIN
 				cteRatioCanAdjustDtl rt
 
 			GROUP BY
-				rt.wAgentCodeIn, rt.wCurrCode, rt.wCompNo, rt.wCageCodeIn, rt.wChipCode, rt.wPlayType
+				rt.wAgentCodeIn, rt.wCurrCode, rt.wCompNo, rt.wCageCodeIn, rt.wChipCode, rt.wPlayType, rt.wSettleCurrCode
 		),
 		--cteRollTranDtlSumDtl AS
 		--(
@@ -314,6 +336,7 @@ BEGIN
 			SELECT
 				rtd.wAgentCodeIn,
                 rtd.wCurrCode,
+				rtd.wSettleCurrCode,
 				rtd.wCompNo,
 				rtd.wCageCodeIn,
 				rtd.wChipCode,
@@ -336,13 +359,14 @@ BEGIN
 			AND
     			rtd.wRollTranUpdBy = 0 AND rtd.wUpdBy != 0 AND rtdr.wUpdBy != 0
 			GROUP BY
-    			rtd.wAgentCodeIn, rtd.wCurrCode, rtd.wCompNo, rtd.wCageCodeIn, rtd.wChipCode, rtd.wPlayType
+    			rtd.wAgentCodeIn, rtd.wCurrCode, rtd.wCompNo, rtd.wCageCodeIn, rtd.wChipCode, rtd.wPlayType, rtd.wSettleCurrCode
 		),
 		cteRatioAdjusted AS
 		(
 			SELECT
 				rt.wAgentCodeIn,
                 rt.wCurrCode,
+				rt.wSettleCurrCode,
 				rt.wCompNo,
 				rt.wCageCodeIn,
 				rt.wChipCode,
@@ -355,12 +379,12 @@ BEGIN
 			FROM 
     		cteRatioAdjustedDtl rt
 			GROUP BY
-    			rt.wAgentCodeIn, rt.wCurrCode, rt.wCompNo, rt.wCageCodeIn, rt.wChipCode, rt.wPlayType
+    			rt.wAgentCodeIn, rt.wCurrCode, rt.wCompNo, rt.wCageCodeIn, rt.wChipCode, rt.wPlayType, rt.wSettleCurrCode
 		),
 		cteData  AS (
 		SELECT 
 			a.RowID,a.wAgentCode, a.wCName AS wAgentCName, a.wAgentCode_Display, @pYearMonth as wYearMonth,
-			rtSum.wAgentCodeIn, rtSum.wCurrCode, rtSum.wCompNo, rtSum.wCageCodeIn,rtSum.wChipCode,rtSum.wPlayType,
+			rtSum.wAgentCodeIn, rtSum.wCurrCode, rtSum.wSettleCurrCode, rtSum.wCompNo, rtSum.wCageCodeIn,rtSum.wChipCode,rtSum.wPlayType,
 			CAST((ISNULL(rtSum.wCapitalCash,0) - ISNULL(rtZCard.wZCapitalCash,0)) AS NUMERIC(18,4)) AS wCapitalCash, 
 			CAST((ISNULL(rtSum.wCapitalShare,0) - ISNULL(rtZCard.wZCapitalShare,0)) AS NUMERIC(18,4)) AS wCapitalShare, 
 			CAST((ISNULL(rtSum.wCapitalIOU,0) - ISNULL(rtZCard.wZCapitalIOU,0)) AS NUMERIC(18,4)) AS wCapitalIOU, 
@@ -415,6 +439,8 @@ BEGIN
 
 		FETCH NEXT @pPageSize ROWS ONLY;
 
+	IF OBJECT_ID('tempdb..#sTelebetTranAPlayBEX') IS NOT NULL
+		DROP TABLE #sTelebetTranAPlayBEX
 	IF OBJECT_ID('tempdb..#tAgent') IS NOT NULL
 		DROP TABLE #tAgent
 	IF OBJECT_ID('tempdb..#sAllRollTran') IS NOT NULL

@@ -55,6 +55,90 @@ BEGIN
 	SELECT * FROM @sTmpTable
 	RETURN;
 	--*/
+
+	SELECT
+		mctl.RowID
+	INTO
+		#tmp
+	FROM 
+		mCustomerTelebetLog mctl
+	INNER JOIN 
+		dbo.mAgent ma ON ma.wAgentCodeIn = mctl.wAgentCodeIn
+	WHERE 
+		mctl.wCompNo = @pCompNo
+	AND 
+		mctl.wRequestStatus = 'I'
+	AND 
+		mctl.wOperateType = @pOperateType
+	AND 
+		mctl.wType IN ('BUYCHIP', 'BUYCHIPONCE')
+	AND 
+		(@pLineGrp = '' OR ma.wLineGrp = @pLineGrp);
+
+    WITH cteAllBplayTran
+    AS (
+	   SELECT RowID, wTelebetSessionID, wCapLimit, wRollSource FROM dbo.eBPlayTran AS ebpt WITH (nolock)
+	   UNION ALL
+	   SELECT RowID, wTelebetSessionID, wCapLimit, wRollSource FROM arch.vwBPlayTran AS vbpt WITH (nolock)
+    ),
+    cteAllBplayTranDtl
+    AS (
+	   SELECT RowID, wCapitalType, wBPlayTranRID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd WITH (nolock) WHERE ebptd.wSeqNo = 1
+	   UNION ALL
+	   SELECT RowID, wCapitalType, wBPlayTranRID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WITH (nolock) WHERE vbptd.wSeqNo = 1
+    )
+
+    SELECT
+	   mctl.RowID,
+	   ma.wAgentCode_Display,
+	   mctl.wAgentCodeIn,
+	   CASE WHEN (mctl.wIsAddCapital = 'Y' AND mctl.wType IN ('BUYCHIP', 'BUYCHIPONCE')) THEN 'ADDCAPITAL' ELSE mctl.wType END AS wType,
+	   --'ADDCAPITAL' AS wType,
+	   mctl.wCurDateTime,
+	   mc.wTelbCustomerID,
+	   mctl.wCustomerID,
+	   mc.wCustCName,
+	   mc.wTelbCurrCode,
+	   mctl.wRolling,
+	   mctl.wTelbCreditAvaliable,
+	   CASE WHEN (mctl.wTelbNotifyAgent = 'EVERY_TIME') THEN '' ELSE mctl.wTelbCreditType END AS wTelbCreditType,
+	   CASE WHEN (mctl.wTelbCreditType = 'CHIPB') THEN N'存卡' WHEN (mctl.wTelbCreditType = 'CREDIT') THEN N'批額' ELSE N'' END AS wTelbCashTypeStr,
+	   CASE WHEN (mctl.wTelbNotifyAgent = 'EVERY_TIME') THEN N'每次通知' ELSE N'不用通知' END AS wTelbNotifyAgentStr,
+	   CASE WHEN (mctl.wTelbBPlayRatio = 100) THEN N'全佔' WHEN (mctl.wTelbBPlayRatio = 50) THEN N'半佔' ELSE N'零佔' END AS wTelbBPlayRatioStr,
+	   mctl.wExtNo,
+	   mctl.wSessionID,
+	   mctl.wRollTranID,
+	   mctl.wInProgress,
+	   mctl.wUpdby,
+	   mc.wStatus,
+	   mctl.wTelSMS,
+	   mctl.wReservationRid,
+	   ebptd.wCapitalType,
+	   ebpt.wCapLimit,
+	   mctl.wRemark,
+	   mctl.wTelbNotifyAgent,
+	   ebpt.wRollSource,
+	   mctl.wReservedBy,
+	   wReservedByCName = ISNULL(mu.wCName, ''),
+	   wIsReserved = IIF(ISNULL(mu.wCName, '') = '', 'N', 'Y'),
+	   wIsBPlay = IIF(ISNULL(ebpt.wTelebetSessionID, 0) = 0, 'N', 'Y'),
+	   wIsExtGrp,
+	   mctl.wIsVoiceCall
+    FROM dbo.mCustomerTelebetLog mctl
+    INNER JOIN #tmp fil ON fil.RowID = mctl.RowID
+	INNER JOIN dbo.mCustomer mc ON mc.RowID = mctl.wCustomerRid
+	INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mctl.wAgentCodeIn
+    INNER JOIN dbo.mAgentExt ae ON ae.wAgentCodeIn = mctl.wAgentCodeIn
+    LEFT JOIN cteAllBplayTran ebpt ON ebpt.wTelebetSessionID = mctl.wSessionID
+    LEFT JOIN cteAllBplayTranDtl ebptd ON ebpt.RowID = ebptd.wBPlayTranRID
+    LEFT JOIN dbo.mUsr mu ON mctl.wReservedBy = mu.RowID
+	ORDER BY 
+		mctl.wCurDateTime DESC;
+	
+	IF OBJECT_ID('tempdb..#tmp') IS NOT NULL
+		DROP TABLE #tmp;
+
+	/* Original Ver
     WITH cteAllBplayTran
     AS (
 	   SELECT RowID, wTelebetSessionID, wCapLimit, wRollSource FROM dbo.eBPlayTran AS ebpt WITH (nolock)
@@ -126,45 +210,7 @@ BEGIN
 		AND (   ma.wLineGrp = @pLineGrp
 			   OR @pLineGrp = ''
 		    );
-    --WITH cteActiveTelbCust AS
-    --(
-    --SELECT mctl.wSessionID
-    --FROM dbo.mCustomerTelebetLog mctl
-    --WHERE mctl.wCompNo = @pCompNo AND mctl.wType = 'CUSTLOG' AND mctl.wRollingStatus NOT IN ('2', '9') AND mctl.wRollTranID > 0
-    --),
-    -- cteTelbRolling AS
-    --(
-    --SELECT
-    --mctl.wAgentCodeIn,
-    --mctl.wCustomerRid,
-    --SUM(mctl.wRolling) AS wRollingAmt
-    --FROM cteActiveTelbCust catc
-    --INNER JOIN dbo.mCustomerTelebetLog mctl ON mctl.wSessionID = catc.wSessionID
-    --WHERE mctl.wType IN ('BUYCHIP', 'BUYCHIPONCE') AND mctl.wRequestStatus = 'S'
-    --GROUP BY mctl.wAgentCodeIn,
-    -- mctl.wCustomerRid
-    --),
-    -- ctePoint AS
-    --(
-    --SELECT
-    --etcb.wAgentCodeIn,
-    --etcb.wCustomerRid,
-    --SUM(wAmount * cl.wFxRate) AS wTotAmount
-    --FROM eTelebetCustBal etcb
-    --LEFT JOIN dbo.mCustomer mc ON mc.RowID = etcb.wCustomerRid
-    --LEFT JOIN (SELECT * FROM dbo.fnGetCurrListByDate('', '', NULL) ) cl ON etcb.wCurrCode = cl.wCurr AND mc.wTelbCurrCode = cl.wToCurr
-    --GROUP BY etcb.wAgentCodeIn,
-    -- etcb.wCustomerRid
-    --),
-    -- cteSessionCnt AS
-    --(
-    --SELECT
-    --mctl.wSessionID,
-    --COUNT(1) AS wCnt
-    --FROM dbo.mCustomerTelebetLog mctl
-    --WHERE mctl.wCompNo = @pCompNo AND mctl.wType IN ('BUYCHIP', 'BUYCHIPONCE') AND mctl.wRequestStatus <> 'F'
-    --GROUP BY mctl.wSessionID
-    --)
+
     SELECT
 	   mctl.RowID,
 	   mctl.wAgentCode_Display,
@@ -204,13 +250,10 @@ BEGIN
 
     FROM #sCustomerTelebetLog mctl
     INNER JOIN dbo.mCustomer mc ON mc.RowID = mctl.wCustomerRid
-    --LEFT JOIN cteSessionCnt csc ON csc.wSessionID = mctl.wSessionID
-    --LEFT JOIN ctePoint cp ON mctl.wAgentCodeIn = cp.wAgentCodeIn AND mctl.wCustomerRid = cp.wCustomerRid
-    --LEFT JOIN cteTelbRolling ctr ON mctl.wAgentCodeIn = ctr.wAgentCodeIn AND mctl.wCustomerRid = ctr.wCustomerRid
     ORDER BY mctl.wCurDateTime DESC;
-
 
     IF OBJECT_ID('tempdb..#sCustomerTelebetLog') IS NOT NULL
 	   DROP TABLE #sCustomerTelebetLog;
+	*/
 END;
 GO

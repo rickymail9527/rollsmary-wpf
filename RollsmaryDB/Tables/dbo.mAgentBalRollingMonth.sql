@@ -86,10 +86,24 @@ CREATE TABLE [dbo].[mAgentBalRollingMonth]
 [wEasyBetAPlay] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__2074CCCF] DEFAULT ((0)),
 [wEasyBetAPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__2168F108] DEFAULT ((0)),
 [wEasyBetBPlay] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__225D1541] DEFAULT ((0)),
-[wEasyBetBPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__2351397A] DEFAULT ((0))
+[wEasyBetBPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__2351397A] DEFAULT ((0)),
+[wEasyBetSettledAPlay] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_mAgentBalRollingMonth_wEasyBetSettledAPlay] DEFAULT ((0)),
+[wEasyBetSettledAPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_mAgentBalRollingMonth_wEasyBetSettledAPlayHKD] DEFAULT ((0)),
+[wEasyBetSettledBPlay] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_mAgentBalRollingMonth_wEasyBetSettledBPlay] DEFAULT ((0)),
+[wEasyBetSettledBPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_mAgentBalRollingMonth_wEasyBetSettledBPlayHKD] DEFAULT ((0)),
+[wTelAPlay_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wTelA__1C06B41B] DEFAULT ((0)),
+[wTelAPlayHKD_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wTelA__1CFAD854] DEFAULT ((0)),
+[wTelBPlay_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wTelB__1DEEFC8D] DEFAULT ((0)),
+[wTelBPlayHKD_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wTelB__1EE320C6] DEFAULT ((0)),
+[wEasyBetSettledAPlay_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__1FD744FF] DEFAULT ((0)),
+[wEasyBetSettledAPlayHKD_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__20CB6938] DEFAULT ((0)),
+[wEasyBetSettledBPlay_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__21BF8D71] DEFAULT ((0)),
+[wEasyBetSettledBPlayHKD_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__22B3B1AA] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
 ALTER TABLE [dbo].[mAgentBalRollingMonth] ADD CONSTRAINT [PK_mAgentBalRollingMonth] PRIMARY KEY CLUSTERED  ([wAgentCodeIn], [wCompNo], [wCageCodeIn], [wCurrCode], [wYearMth]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mAgentBalRollingMonth01] ON [dbo].[mAgentBalRollingMonth] ([wAgentCodeIn], [wYearMth], [wCurrCode], [wCompNo], [wCageCodeIn]) ON [OLTP_DFG]
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'即出的轉碼數, 做即出的戶口為負數, 上線或公司食左該筆轉碼既, 就會係正數', 'SCHEMA', N'dbo', 'TABLE', N'mAgentBalRollingMonth', 'COLUMN', N'wRollingInstantSettledAPlay'
 GO

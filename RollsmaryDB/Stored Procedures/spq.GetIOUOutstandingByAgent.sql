@@ -20,6 +20,8 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
+
 	;WITH cteAllIOUTran AS (
 		  SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCustomerRid, wCurDateTime, wCheckOutDateTime, wRefNo, wIOUType,
 			wConditionType, wCurrCode, wTranType, wAmount, wTotSetAmt, wBPlayRefNo, wCreditDay, wRateType, wFxRate, wIsVoid, wStatus ,
@@ -43,10 +45,10 @@ BEGIN
 	),cteFilterAgent AS (
 		SELECT wAgentCodeIn
 		FROM dbo.mAgentLevel
-		WHERE wLvlAgentCodeIn = @pAgentCodeIn
+		WHERE wLvlAgentCodeIn = @sAgentCodeIn
 			AND wExpireYearMth = ''
-			AND  (wAgentCodeIn != @pAgentCodeIn AND @pShowSubsidiary = 'Y') OR
-            (wAgentCodeIn = @pAgentCodeIn AND @pShowSubsidiary = 'N')
+			AND  (wAgentCodeIn != @sAgentCodeIn AND @pShowSubsidiary = 'Y') OR
+            (wAgentCodeIn = @sAgentCodeIn AND @pShowSubsidiary = 'N')
 		GROUP BY wAgentCodeIn
 	),cteAllIOUPenalty AS 
 			 (
@@ -201,7 +203,7 @@ BEGIN
 		iou.wBPlayRefNo,
 		iou.wCreditDay,
 		iou.wRateType,iou.wFxRate,
-		(DATEDIFF(DAY, iou.wCurDateTime, dbo.fnUTC8Now()) - ISNULL(iou.wCreditDay, 0) + 1) * -1 AS wDaysLeft,
+		(DATEDIFF(DAY, IIF(wMType IN ('F','Y'), iou.wCheckOutDateTime, iou.wCurDateTime), dbo.fnUTC8Now()) - ISNULL(iou.wCreditDay, 0) + 1) * -1 AS wDaysLeft,
 		iou.wSourceCurrCode,iou.wSourceFxRate
     FROM 
     	cteData iou
@@ -217,6 +219,8 @@ BEGIN
     	wIOUType, wCurDateTime DESC
     
 END
+
+
 
 
 

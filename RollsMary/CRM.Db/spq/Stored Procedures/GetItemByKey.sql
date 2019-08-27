@@ -24,10 +24,14 @@ AS
                 i_t.wUpdDt ,
                 is_t.wPurchaseRid ,
                 is_t.wSerialNo ,
-                p.wLotNo
+                wLotNo = RIGHT(p.wLotNo, LEN(p.wLotNo) - 7),
+                p.wBatchNo,
+                wCategoryCName = i_c.wCName,
+                wCategoryEName = i_c.wEName
         FROM    dbo.ePurchase p
                 RIGHT JOIN dbo.mItemSerial is_t ON is_t.wPurchaseRid = p.RowID
                 RIGHT JOIN dbo.mItem i_t ON i_t.RowID = is_t.wItemRid
+                LEFT JOIN dbo.mItemCategory i_c ON i_c.RowID = i_t.wCategoryRid
         WHERE   ( @pBarcode = ''
                   OR ( i_t.wBarcode = @pBarcode
                        AND i_t.wStatus = 'A'

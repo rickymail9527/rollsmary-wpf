@@ -16,9 +16,17 @@ CREATE PROCEDURE [spq].[GetAgentLabel_MD] (
 		EXEC [spq].[GetAgentLabel_MD] '1000010180', 'CRMDASH_AGENTCHECKIN', 'zh-TW'
 
 		EXEC [spq].[GetAgentLabel_MD] '1000010180', 'CRMBAR_AGENTTYPE', 'zh-TW'
+		EXEC [spq].[GetAgentLabel_MD] '1000010180', 'AGENT_TOP_CRM_BAR', 'zh-TW'  查數易頂部CRM BAR
 	*/
 )
 AS
+
+--DECLARE 
+--@pSP VARCHAR(100) = 'GetAgentLabel_MD',
+--@pAgentCodeIn varchar(14) = '1000010601',
+--@pFunctionCd varchar(20) = 'AGENT_SUMMARY',
+--@pLang varchar(10) = 'zh-TW'
+
 BEGIN
 	SET NOCOUNT ON;
 	/*
@@ -102,6 +110,7 @@ BEGIN
 		,wTTLEXPCreditAmt NUMERIC(18,4)
 		,wCreditAmtYellow NUMERIC(18,4)
 		,wCreditAmtForeign NUMERIC(18,4)
+		,wPokerCreditAmt NUMERIC(18,4)
 
 		,wFreezeAmt NUMERIC(18,4)
 		,wTTLFreezeAmt NUMERIC(18,4)
@@ -130,6 +139,7 @@ BEGIN
 		,wOutstanding_F_loan NUMERIC(18,4)
 		,wOutstanding_F_Store NUMERIC(18,4)
 		,wOutstanding_F_NSettle NUMERIC(18,4)
+		,wOutstanding_POKER NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 未過期
 		,wOutstanding_CAP_N NUMERIC(18,4)
@@ -143,6 +153,7 @@ BEGIN
 		,wOutstanding_Y_N_loan NUMERIC(18,4)
 		,wOutstanding_F_N NUMERIC(18,4)
 		,wOutstanding_F_N_loan NUMERIC(18,4)
+		,wOutstanding_POKER_N NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 已過期
 		,wOutstanding_CAP_OD NUMERIC(18,4)
@@ -156,6 +167,7 @@ BEGIN
 		,wOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wOutstanding_F_OD NUMERIC(18,4)
 		,wOutstanding_F_OD_loan NUMERIC(18,4)
+		,wOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -175,7 +187,8 @@ BEGIN
 		,wTTLOutstanding_F_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_Store NUMERIC(18,4)
 		,wTTLOutstanding_F_NSettle NUMERIC(18,4)
-	
+	    ,wTTLOutstanding_POKER NUMERIC(18,4)
+
 		--連下線 總 借貸 -- 未過期
 		,wTTLOutstanding_CAP_N NUMERIC(18,4)
 		,wTTLOutstanding_MTH_N NUMERIC(18,4)
@@ -188,6 +201,7 @@ BEGIN
 		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_N NUMERIC(18,4)
 		,wTTLOutstanding_F_N_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 總 借貸 -- 已過期
 		,wTTLOutstanding_CAP_OD NUMERIC(18,4)
@@ -201,6 +215,7 @@ BEGIN
 		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_OD NUMERIC(18,4)
 		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -214,7 +229,8 @@ BEGIN
 		,wRealOutstanding_CH NUMERIC(18,4)
 		,wRealOutstanding_Y NUMERIC(18,4)
 		,wRealOutstanding_F NUMERIC(18,4)
-	
+		,wRealOutstanding_POKER NUMERIC(18,4)
+
 		--連下線 已扣凍M 借貸 -- 未過期
 		,wRealOutstanding_CAP_N NUMERIC(18,4)
 		,wRealOutstanding_MTH_N NUMERIC(18,4)
@@ -225,6 +241,7 @@ BEGIN
 		,wRealOutstanding_CH_N NUMERIC(18,4)
 		,wRealOutstanding_Y_N NUMERIC(18,4)
 		,wRealOutstanding_F_N NUMERIC(18,4)
+		,wRealOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 已扣凍M 借貸 -- 已過期
 		,wRealOutstanding_CAP_OD NUMERIC(18,4)
@@ -236,6 +253,7 @@ BEGIN
 		,wRealOutstanding_CH_OD NUMERIC(18,4)
 		,wRealOutstanding_Y_OD NUMERIC(18,4)
 		,wRealOutstanding_F_OD NUMERIC(18,4)
+		,wRealOutstanding_POKER_OD NUMERIC(18,4)
 
 		----------------------------------------------------------------------
 
@@ -275,24 +293,28 @@ BEGIN
 	SELECT RowID, wAgentCodeIn, wInDateTime, wOutDateTime, wStatus INTO #sAllRollTran
 	FROM dbo.eRollTran rt
 	WHERE rt.wAgentCodeIn = @pAgentCodeIn
+	AND @pFunctionCd = 'CRMDASH_AGENTCHECKIN'
 	UNION ALL
 	SELECT RowID, wAgentCodeIn, wInDateTime, wOutDateTime, wStatus
 	FROM arch.vwRollTran art
 	WHERE art.wAgentCodeIn = @pAgentCodeIn
+	AND @pFunctionCd = 'CRMDASH_AGENTCHECKIN'
 
 	SELECT RowID, wAgentCodeIn, wYear, wMonth INTO #sAllRollTranDtl
 	FROM dbo.eRollTranDtl rtd
 	WHERE rtd.wAgentCodeIn = @pAgentCodeIn
+	AND @pFunctionCd = 'CRMDASH_AGENTCHECKIN'
 	UNION ALL
 	SELECT RowID, wAgentCodeIn, wYear, wMonth
 	FROM arch.vwRollTranDtl artd
 	WHERE artd.wAgentCodeIn = @pAgentCodeIn
+	AND @pFunctionCd = 'CRMDASH_AGENTCHECKIN'
 
-	SELECT RowID, wAgentCodeIn INTO #sAllChipTran
+	SELECT TOP 1 RowID, wAgentCodeIn INTO #sAllChipTran
 	FROM dbo.eChipTran ect WITH (nolock)
 	Where ect.wAgentCodeIn = @pAgentCodeIn
 	UNION ALL
-	SELECT RowID, wAgentCodeIn
+	SELECT TOP 1 RowID, wAgentCodeIn
 	FROM arch.vwChipTran vct WITH (nolock)
 	Where vct.wAgentCodeIn = @pAgentCodeIn
 
@@ -335,6 +357,7 @@ BEGIN
 		SELECT 'FREEMARGIN' FROM dbo.mAgentExt mae WHERE mae.wLabelIsFreeMargin = 'Y' AND mae.wAgentCodeIn = @pAgentCodeIn
 
 	END
+
 	IF (@pFunctionCd = 'CRMDASH_AGENTINFO') -- 1.身份
 	BEGIN
 		-- MD 自定義的身份
@@ -343,8 +366,11 @@ BEGIN
 		FROM dbo.mAgentIdentity mai
 		WHERE mai.wAgentCodeIn = @pAgentCodeIn
 			AND mai.wValue = 'Y'
-			AND mai.wType IN ('STAR', 'CELEBRITY', 'HEAD', 'RELATED_USE', 'SPECIAL_ACCT', 'CHG_LINE_SUSPEND')
-
+			AND mai.wType IN ('STAR', 'CELEBRITY', 'RELATED_USE', 'SPECIAL_ACCT', 'CHG_LINE_SUSPEND')
+		
+	   INSERT INTO #resultTable ( wLabel )
+	   SELECT 'HEAD' FROM dbo.mAgentExt mae WHERE mae.wIsPatron = 'Y'and mae.wAgentCodeIn = @pAgentCodeIn
+		
 		-- 大額
 		;WITH cteAgentBal
 		AS (
@@ -380,15 +406,7 @@ BEGIN
 		
 		-- Agent 身份
 		INSERT INTO #resultTable ( wLabel )
-		SELECT (
-				CASE WHEN ma.wAccountType = 1 THEN 'ACCTYPE1' 
-					 WHEN ma.wAccountType = 2 THEN 'ACCTYPE2' 
-					 WHEN ma.wAccountType = 3 THEN 'ACCTYPE3' 
-					 WHEN ma.wAccountType = 4 THEN 'ACCTYPE4' 
-					 WHEN ma.wAccountType = 5 THEN 'ACCTYPE5' 
-					 WHEN ma.wAccountType = 6 THEN 'ACCTYPE6' 
-					 WHEN ma.wAccountType = 7 THEN 'ACCTYPE7' END
-				)
+		SELECT 'ACCTYPE' + CAST(ma.wAccountType AS VARCHAR(10))
 		FROM mAgent ma
 		WHERE ma.wAgentCodeIn = @pAgentCodeIn
 
@@ -442,7 +460,7 @@ BEGIN
 		-- 轉賬交易用途
 		IF EXISTS(SELECT TOP 1 ect.RowID FROM #sAllChipTran ect WHERE ect.wAgentCodeIn = @pAgentCodeIn)
 		BEGIN 
-			IF NOT EXISTS(SELECT TOP 1 ect.RowID FROM #sAllRollTran ect WHERE ect.wAgentCodeIn = @pAgentCodeIn)
+			IF NOT EXISTS(SELECT TOP 1 ect.RowID FROM eRollTran ect WHERE ect.wAgentCodeIn = @pAgentCodeIn)
 			BEGIN
 				INSERT INTO #resultTable (wLabel)
 				VALUES ('TRANSFER_USE')
@@ -1009,15 +1027,31 @@ BEGIN
 
 		-- 額度屆滿
 		INSERT INTO #AgentSummaryCreditData
-		EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn, 'N'
+		EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn,'N','A','HKD'
 
-		IF (SELECT (wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt) -
-				   (wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y )
-			FROM #AgentSummaryCreditData) < 0
-		BEGIN 
-				INSERT INTO #resultTable (wLabel)
-				VALUES ('CREDITOVER')
-		END
+
+		;WITH cteCreditOver2 AS (
+			SELECT wAgentCodeIn,
+			CASE WHEN (0.9 * wPokerCreditAmt - wRealOutstanding_POKER) < 0 THEN (0.9 * wPokerCreditAmt - wRealOutstanding_POKER) ELSE 0 END AS POKERShareIOU, --POKER拎左幾多普通額
+			CASE WHEN (0.9 * wCreditAmtForeign - wRealOutstanding_F) < 0 THEN(0.9 * wCreditAmtForeign - wRealOutstanding_F) ELSE 0 END AS FShareIOU,
+			CASE WHEN (0.9 * wCreditAmtYellow - wRealOutstanding_Y) < 0 THEN (0.9 * wCreditAmtYellow - wRealOutstanding_Y) ELSE 0 END AS YShareIOU
+			 FROM #AgentSummaryCreditData
+			)
+
+			INSERT INTO #resultTable (wLabel)
+			SELECT 'CREDITOVER'
+			FROM  #AgentSummaryCreditData ascd 
+			INNER JOIN cteCreditOver2 cco2 ON cco2.wAgentCodeIn = ascd.wAgentCodeIn
+			where 0.9 * (ascd.wCapitalAmt + ascd.wMthInterestAmt + ascd.wCreditAmt +ascd.wCreditCapitalAmt + ascd.wMasterCasinoCreditAmt + cco2.POKERShareIOU + cco2.FShareIOU + cco2.YShareIOU) - (ascd.wRealOutstanding_CAP + ascd.wRealOutstanding_IOU + ascd.wRealOutstanding_CIO + ascd.wOutstanding_CH) < 0
+			--0.9 * 總信貸 - 已簽 < 0 -->overCredit
+
+		--IF (SELECT (wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wPokerCreditAmt) -
+		--		   (wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y + wRealOutstanding_POKER)
+		--	FROM #AgentSummaryCreditData) < 0
+		--BEGIN 
+		--		INSERT INTO #resultTable (wLabel)
+		--		VALUES ('CREDITOVER')
+		--END
 	END
 	ELSE IF (@pFunctionCd = 'CRMDASH_AGENTMEETUP') -- 8.客戶接觸/禮遇
 	BEGIN
@@ -1029,22 +1063,30 @@ BEGIN
 			AND mai.wValue = 'Y'
 			AND mai.wType IN ('DONT_CONTACT', 'CONTACT_FAIL', 'CHG_LINE_SUSPEND')
 	END
-	ELSE IF (@pFunctionCd = 'CRMBAR_AGENTTYPE') -- CRM BAR - 類型
+	ELSE IF (@pFunctionCd in ('CRMBAR_AGENTTYPE','AGENT_TOP_CRM_BAR')) -- CRM BAR - 類型
     BEGIN
+	   --AGENT_SUMMARY_CRMBAR_AGENTTYPE
 	   -- MD 自定義的身份
-	   INSERT INTO #resultTable (wLabel)
-	   SELECT mai.wType
-	   FROM dbo.mAgentIdentity mai
-	   WHERE mai.wAgentCodeIn = @pAgentCodeIn
-		    AND mai.wValue = 'Y'
-		    AND mai.wType IN ('BLACK_LIST', 'BOSS_SPECIAL', 'CELEBRITY',
-								'CHG_LINE_SUSPEND','CONTACT_FAIL', 'DONT_CONTACT',
-								'HEAD', 'HIGHLY_VALUED', 'NORMAL',
-								'RELATED_USE', 'SMALL_CREDIT', 'SPECIAL_ACCT',
-								'STAR','EXP_BOSS_SPECIAL'); -- 增加[消費特批]的lable 20171225
+	   IF(@pFunctionCd ='CRMBAR_AGENTTYPE')
+	   BEGIN
+		   INSERT INTO #resultTable (wLabel)
+		   SELECT mai.wType
+		   FROM dbo.mAgentIdentity mai
+		   WHERE mai.wAgentCodeIn = @pAgentCodeIn
+				AND mai.wValue = 'Y'
+				AND mai.wType IN ('BLACK_LIST', 'BOSS_SPECIAL', 'CELEBRITY',
+									'CHG_LINE_SUSPEND','CONTACT_FAIL', 'DONT_CONTACT',
+									'HIGHLY_VALUED', 'NORMAL',
+									'RELATED_USE', 'SMALL_CREDIT', 'SPECIAL_ACCT',
+									'STAR','EXP_BOSS_SPECIAL'									
+									); -- 增加[消費特批]的lable 20171225
 
+		   INSERT INTO #resultTable ( wLabel )
+		   SELECT 'HEAD' FROM dbo.mAgentExt mae WHERE mae.wIsPatron = 'Y'and mae.wAgentCodeIn = @pAgentCodeIn;
+		END
 	   -- 大額 & 月息
-	   WITH cteAgentBal AS
+
+	   ;WITH cteAgentBal AS
 	   (
 		  SELECT
 			 ab.wAgentCodeIn,
@@ -1120,8 +1162,21 @@ BEGIN
 		    AND ccc.wStatus = 'A'
 		    AND cccd.wLabel = 'DISCONNECT'
 	   HAVING COUNT(1) > 0;
-    END;
-
+    END
+	ELSE IF (@pFunctionCd = 'AGENT_SUMMARY') -- 1.身份
+	BEGIN
+	-- MD 自定義的身份
+		INSERT INTO #resultTable(wLabel)
+		SELECT mai.wType
+		FROM dbo.mAgentIdentity mai
+		WHERE mai.wAgentCodeIn = @pAgentCodeIn
+			  AND mai.wValue = 'Y'
+			  AND mai.wType IN ( 'BLACK_LIST', 'BOSS_SPECIAL', 'CELEBRITY', 'CHG_LINE_SUSPEND', 'CONTACT_FAIL', 'DONT_CONTACT',
+								 'EXP_BOSS_SPECIAL', 'HIGHLY_VALUED', 'RELATED_USE', 'SMALL_CREDIT', 'STAR',
+								 'ONLINE_GAMING_PLAYER', 'ONLINE_BUSINESS_BACKGROUND', 'SUSPIOUS_WITH_ROLLING',
+								 'SUSPIOUS_WITHOUT_ROLLING'
+							   );
+	END;
 	-----------------------------------------------------------------------------------------------------------
 	/*
 	IF @pFunctionCd = 'CRMDASH_AGENTINFO'
@@ -2016,6 +2071,19 @@ BEGIN
 	FROM #resultTable rt
 	INNER JOIN @LabelList ll
 		ON ll.wLabel = rt.wLabel
+		ORDER BY case when rt.wLabel = 'HIGHLY_VALUED' then 1
+              when rt.wLabel = 'BOSS_SPECIAL' then 2
+              when rt.wLabel = 'STAR' then 3
+              when rt.wLabel = 'EXP_BOSS_SPECIAL' then 4
+			  when rt.wLabel = 'CELEBRITY' then 5
+			  WHEN rt.wLabel = 'BLACK_LIST' then 6            
+			  WHEN rt.wLabel = 'SMALL_CREDIT' then 7
+			  WHEN rt.wLabel = 'RELATED_USE' then 8
+			  WHEN rt.wLabel = 'CHG_LINE_SUSPEND' then 9
+			  WHEN rt.wLabel = 'DONT_CONTACT' then 10
+			  WHEN rt.wLabel = 'CONTACT_FAIL' then 11
+              else 12
+         end asc
 
 	IF OBJECT_ID('tempdb..#resultTable') IS NOT NULL
 		DROP TABLE #resultTable
@@ -2044,6 +2112,10 @@ BEGIN
      IF OBJECT_ID('tempdb..#sRollTranCntLst') IS NOT NULL
 		DROP TABLE #sRollTranCntLst
 END
+
+
+
+
 
 
 

@@ -40,7 +40,8 @@ CREATE TABLE [dbo].[mUsr]
 [wTelExt] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wTelExt] DEFAULT (''),
 [wIDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wSex] DEFAULT (''),
-[wADAccount] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wADAccount] DEFAULT ('')
+[wADAccount] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wADAccount] DEFAULT (''),
+[wNickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 ) ON [PRIMARY]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -119,6 +120,8 @@ GO
 ALTER TABLE [dbo].[mUsr] ADD CONSTRAINT [mUsr_uq] UNIQUE NONCLUSTERED  ([wActionCode]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_mUsr_02] ON [dbo].[mUsr] ([wLineGrp]) INCLUDE ([wActionCode], [wStaffCardActionCode]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_mUsr_03] ON [dbo].[mUsr] ([wRoleCd], [wLineGrp]) INCLUDE ([RowID], [wACExpiryDate], [wActionCode], [wDomain], [wStaffCardActionCode], [wStatus], [wUsrId]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_mUsr01] ON [dbo].[mUsr] ([wUsrId]) ON [OLTP_IFG]
 GO

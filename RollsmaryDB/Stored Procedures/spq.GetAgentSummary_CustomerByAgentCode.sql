@@ -49,8 +49,17 @@ SET NOCOUNT ON
 
 	Select @sStartYearMth=format(DATEADD(month, -2, Max(wDate)),'yyyyMM') FROM eCompShift WHERE wComplete=0
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sStartYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sStartYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCustWinLossTran VARCHAR(1);
+
+	SET @sTable = 'eCustWinLossTran';
+	SET @sDateTime = CONCAT(@sStartYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
 
 	IF (@pAgentCode != '' AND @pAgentCodeIn = '')
 	BEGIN
@@ -65,7 +74,7 @@ SET NOCOUNT ON
 		;WITH cteAllCustWinLossTran AS (
 			SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 			UNION ALL
-			SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCustWinLossTran = 'Y'
 		),
 			cteCustAgentTypeDtl as (
 			SELECT a.wAgentCodeIn, @sEndYearMth as wYearMth,
@@ -127,7 +136,7 @@ SET NOCOUNT ON
 		;WITH cteAllCustWinLossTran AS (
 			SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 			UNION ALL
-			SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCustWinLossTran = 'Y'
 		),
 		cteCustAgentTypeDtl as (
 			SELECT Top 20  a.wAgentCodeIn, (p.wYear+p.wMonth) as wYearMth,

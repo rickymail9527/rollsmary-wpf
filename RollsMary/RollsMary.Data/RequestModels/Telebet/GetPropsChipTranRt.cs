@@ -15,6 +15,9 @@ namespace RollsMary.Data.RequestModels.Telebet {
         public string pChipCode { get; set; }
         [DataMember]
         public string pCurrCode { get; set; }
-
+        [DataMember]
+        public DateTime? pBeginDt { get; set; }
+        [DataMember]
+        public DateTime? pEndDt { get; set; }
     }
 }

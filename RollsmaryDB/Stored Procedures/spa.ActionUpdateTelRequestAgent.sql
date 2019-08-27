@@ -6,6 +6,7 @@ GO
 CREATE PROCEDURE [spa].[ActionUpdateTelRequestAgent] (
 	@pGuid VARCHAR(200),
 	@pAgentCodeIn VARCHAR(14),
+	@pUpdBy BIGINT,
 	@pMainCompNo INT,
 	@pNonceToken VARCHAR(64),
 	@pErrCode INT = 0 OUTPUT,
@@ -24,6 +25,8 @@ BEGIN
 
 	SELECT @pErrCode = 0,
 		@pErrMsg = '';
+
+	SET @pUpdBy = ISNULL(@pUpdBy, 0);
 	
 	BEGIN TRY		
 		IF @sBeginTranCount = 0
@@ -31,7 +34,7 @@ BEGIN
 			BEGIN TRAN
 		END
 
-		UPDATE tr SET wAgentCodeIn = @pAgentCodeIn, wUpdDt = @sUpdDt FROM dbo.eTelRequest tr WHERE tr.wKey = @pGuid AND ISNULL(tr.wKey, '') <> ''
+		UPDATE tr SET wAgentCodeIn = @pAgentCodeIn, wUpdBy = @pUpdBy, wUpdDt = @sUpdDt FROM dbo.eTelRequest tr WHERE tr.wKey = @pGuid AND ISNULL(tr.wKey, '') <> ''
 
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0

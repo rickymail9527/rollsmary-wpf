@@ -221,9 +221,6 @@
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetAgentByCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayAgentProfileExtRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayCommRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

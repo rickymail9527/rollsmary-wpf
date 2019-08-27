@@ -318,13 +318,37 @@ BEGIN
 	Select @sEndDateStr= Convert(varchar(8), wEndDate, 112) From mSettlePeriod 
 			Where wCompNo=@sDefaultMainCompNo And wYear + wMonth = @sYearMth And wCageCodeIn = @sDefaultMainCageCodeIn;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchSettleTran_TryRun VARCHAR(1),
+				@sUseArchSettleTran VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllSettleItemSet AS (
 	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkToCashRate, wLineGrp, wDrinkToCashRate_Share FROM dbo.eSettleItemSet AS esis
 	   UNION ALL
-	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkToCashRate, wLineGrp, wDrinkToCashRate_Share FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkToCashRate, wLineGrp, wDrinkToCashRate_Share FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
      )
 	Select top 1 @sDrinkToCashRate = isnull(wDrinkToCashRate,0)/10 , 
 				 @sDrinkToCashRate_Share = isnull(wDrinkToCashRate_Share,0)/10
@@ -406,11 +430,11 @@ BEGIN
 				wCommission, wCommissionCutoff, wDrinkGrp, wSettleLevel, wGlobalPoint_InHKD, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr,
 				wCommissionCutoffHKD, wCurTotExp_Org, wCurTotExpFxRate, wSettleTranNo , wMI_Roll, wMI_CommRate, wMI_DrinkRate, wMI_Comm, wMI_Drink,
 				wMI_RollOrg, vstd.wIsRewards
-				FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 			), cteAllSettleTran_TryRun AS (
 				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 				UNION ALL
-				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 			), cteRollComm as (
 				Select e.wSettleCompNo,  e.wSettleCageCodeIn,
 					----
@@ -520,7 +544,7 @@ BEGIN
 				wCommission, wCommissionCutoff, wDrinkGrp, wSettleLevel, wGlobalPoint_InHKD, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr,
 				wCommissionCutoffHKD, wCurTotExp_Org, wCurTotExpFxRate, wSettleTranNo , wMI_Roll, wMI_CommRate, wMI_DrinkRate, wMI_Comm, wMI_Drink,
 				wMI_RollOrg, vstd.wIsRewards
-				FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 			), cteRollComm as (
 					Select e.wSettleCompNo, e.wSettleCageCodeIn,
 						----
@@ -580,7 +604,7 @@ BEGIN
 				cteAllSettleTran AS (
 				   SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM dbo.eSettleTran AS est
 				   UNION ALL
-				   SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+				   SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 			     )
 				Insert into #sMthEndLst
 					Select e.RowId, e.wSettleCompNo, e.wSettleCageCodeIn,(CASE WHEN isnull(m.wGroupNo, '') ='' THEN m.wShareGrp ELSE m.wGroupNo END) as wShareGrp, e.wAgentCodeIn,
@@ -637,7 +661,7 @@ BEGIN
 				wCommission, wCommissionCutoff, wDrinkGrp, wSettleLevel, wGlobalPoint_InHKD, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr,
 				wCommissionCutoffHKD, wCurTotExp_Org, wCurTotExpFxRate, wSettleTranNo , wMI_Roll, wMI_CommRate, wMI_DrinkRate, wMI_Comm, wMI_Drink,
 				wMI_RollOrg, wCurrCodeLocal, vstd.wIsRewards
-				FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 			), cteCICommToComp as (
 				Select min(wSettleCompNo) as wSettleCompNo,min(wSettleCageCodeIn) as wSettleCageCodeIn, min(wCurrCode) as wCurrCode, wDnAgentCodeIn, SUM(wCI_Comm) as wCI_CommToComp
 				from  cteAllSettleTranDtl_TryRun 
@@ -646,7 +670,7 @@ BEGIN
 			), cteAllSettleTran_TryRun AS (
 				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 				UNION ALL
-				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 			)
 			Insert into #sMthEndLst
 				Select e.RowId, e.wSettleCompNo, e.wSettleCageCodeIn,(CASE WHEN isnull(m.wGroupNo, '') ='' THEN m.wShareGrp ELSE m.wGroupNo END) as wShareGrp, e.wAgentCodeIn,
@@ -704,7 +728,7 @@ BEGIN
 				wCommissionCutoffHKD, wCurTotExp_Org, wCurTotExpFxRate, wSettleTranNo , wMI_Roll, wMI_CommRate, wMI_DrinkRate, wMI_Comm, wMI_Drink,
 				wMI_RollOrg, wCurrCodeLocal, vstd.wIsRewards
 				FROM arch.vwSettleTranDtl AS vstd WITH (nolock)
-				WHERE @sUseArch = 'Y'
+				WHERE @sUseArchSettleTran = 'Y'
 			), cteCICommToComp as (
 				Select min(wSettleCompNo) as wSettleCompNo, min(wSettleCageCodeIn) as wSettleCageCodeIn,  min(wCurrCode) as wCurrCode, wDnAgentCodeIn, SUM(wCI_Comm) as wCI_CommToComp
 				From cteAllSettleTranDtl 
@@ -714,7 +738,7 @@ BEGIN
 			cteAllSettleTran AS (
 				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM dbo.eSettleTran AS est 
 				UNION ALL
-				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+				SELECT wGlobalPointFxRateToLocal, wAgentCodeIn, wSettleTranNo, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 			)
 			Insert into #sMthEndLst
 				Select e.RowId, e.wSettleCompNo, e.wSettleCageCodeIn, (CASE WHEN isnull(m.wGroupNo, '') ='' THEN m.wShareGrp ELSE m.wGroupNo END) as wShareGrp, e.wAgentCodeIn,

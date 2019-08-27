@@ -22,8 +22,33 @@ BEGIN
 	SELECT @sYear = LEFT(@pYearMth ,4)
 	SELECT @sMonth = RIGHT(@pYearMth, 2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchBFTran VARCHAR(1),
+				@sUseArchExpTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eBFTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchBFTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	declare @sMthEnd_ReadyPeriod varchar(6)
 	set @pLineGrp=isnull(@pLineGrp,'')
@@ -91,7 +116,7 @@ BEGIN
 
 	;with cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurrCode, wFxRateChip, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurrCode, wFxRateChip, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurrCode, wFxRateChip, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	), cteAllBFTran AS (
@@ -99,15 +124,15 @@ BEGIN
 	   FROM dbo.eBFTran AS ebt with (nolock)
 	   UNION ALL 
 	   SELECT vbt.wAgentCodeIn, vbt.wCompNo, vbt.wCageCodeIn, vbt.wCurrCode, vbt.wInAmt, vbt.wTotSetAmt, vbt.wExpirePeriod, vbt.wPeriodCodeIn, vbt.wOutAmt, vbt.wStatus, vbt.wItemGrp, vbt.wSettleTranNo, vbt.wExpGroup 
-	   FROM arch.vwBFTran AS vbt with (nolock) WHERE @sUseArch = 'Y'
+	   FROM arch.vwBFTran AS vbt with (nolock) WHERE @sUseArchBFTran = 'Y'
 	), cteAllExpTran AS (
 		  SELECT eet.wAgentCodeIn, eet.wCompNo, eet.wCageCodeIn, eet.wCurCode, eet.wAmount, eet.wExpGroup, eet.wExpType, eet.wPeriodCodeIn FROM dbo.eExpTran AS eet with (nolock)
 		  UNION ALL
-		  SELECT vet.wAgentCodeIn, vet.wCompNo, vet.wCageCodeIn, vet.wCurCode, vet.wAmount, vet.wExpGroup, vet.wExpType, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet with (nolock) WHERE @sUseArch = 'Y'
+		  SELECT vet.wAgentCodeIn, vet.wCompNo, vet.wCageCodeIn, vet.wCurCode, vet.wAmount, vet.wExpGroup, vet.wExpType, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet with (nolock) WHERE @sUseArchExpTran = 'Y'
 	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	), cteTran as (
 		SELECT 
 			e.wAgentCodeIn 

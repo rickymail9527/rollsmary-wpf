@@ -17,7 +17,7 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-        DECLARE @sUseArch VARCHAR(1);
+        --DECLARE @sUseArch VARCHAR(1);
 
 		----返回table
 		--DECLARE  @sRtnTable AS TABLE (
@@ -36,14 +36,19 @@ AS
 		--SELECT *  FROM @sRtnTable;
 		--RETURN;
 
-        DECLARE @sCurYearMth VARCHAR(6) ,
-            @sCurDateTime DATETIME2(7) ,
-            @sCurMonthStartDateTime DATETIME2(7) ,
-            @sCurMonthEndDateTime DATETIME2(7) ,
-            @sIsCurrent VARCHAR(1) = 'Y' ,
-		  @sTeamList VARCHAR(1000) ,
-            @sDefaultMainCompNo INT = 95 , --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
-            @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001';
+		DECLARE @sCurYearMth VARCHAR(6),
+				@sCurDateTime DATETIME2(7),
+				@sCurMonthStartDateTime DATETIME2(7),
+				@sCurMonthEndDateTime DATETIME2(7),
+				@sIsCurrent VARCHAR(1) = 'Y',
+				@sTeamList VARCHAR(1000),
+				@sDefaultMainCompNo INT = 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
+				@sDefaultMainCageCodeIn VARCHAR(14) = '9500000001',
+				@sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheAgentContact VARCHAR(1),
+				@sUseArcheTeamMembers VARCHAR(1),
+				@sUseArcheCustWinLossTran VARCHAR(1);
 
 	   SET @sTeamList = IIF(ISNULL(@pTeamRID, 0) = 0, '', CAST(@pTeamRID AS VARCHAR(1000)));
 
@@ -56,6 +61,25 @@ AS
                 @sCurMonthEndDateTime = wCurMonthEndDateTime ,
                 @sIsCurrent = wIsCurrent
         FROM    [dbo].[fnGetMD_MthPeriod](@pYearMth)
+
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
+
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheTeamMembers OUTPUT;
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = DATEADD(DAY, -90, @sCurDateTime);
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
 
 	    --返回的table
 	    ;       	           
@@ -80,7 +104,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -206,7 +230,7 @@ AS
                 FROM    #sTmpAgentList sa
                 GROUP BY sa.wAgentCodeIn;
 
-        SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+        --SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
         WITH    cteAgentContactCurrentMonth
                   AS ( SELECT   ac.wAgentCodeIn
                        FROM     dbo.eAgentContact ac
@@ -219,7 +243,7 @@ AS
                        SELECT   ac.wAgentCodeIn
                        FROM     arch.vwAgentContact ac
                                 INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheAgentContact = 'Y'
                                 AND ac.wContactDateTime BETWEEN @sCurMonthStartDateTime
                                                         AND   @sCurMonthEndDateTime
                                 AND ac.wStatus = 'A'
@@ -262,7 +286,7 @@ AS
                 WHERE   tala.wIsContact = 'N';
 
 		--Top-->調離戶口數       （新移除的戶口數量(7天; 詳情請參考Layer 2)）
-        SELECT  @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
+        --SELECT  @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
             WITH    cteAllTeamMember
                       AS ( SELECT   RowID ,
                                     wRole ,
@@ -289,7 +313,7 @@ AS
                                     wYearMth ,
                                     wUsrRID
                            FROM     arch.vwTeamMembers AS vtm WITH ( NOLOCK )
-                           WHERE    @sUseArch = 'Y'
+                           WHERE    @sUseArcheTeamMembers = 'Y'
                                     AND @sIsCurrent = 'N'
                                     AND vtm.wYearMth = @sCurYearMth
                                     AND vtm.wStatus = 'A'
@@ -384,7 +408,7 @@ AS
 
 	   --Top-->流失戶口數
         
-        SELECT  @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime));
+        --SELECT  @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime));
         WITH    cteAllCustWinLossTran
                   AS ( SELECT   RowID ,
                                 wRollTranNo ,
@@ -398,7 +422,7 @@ AS
                                 wRollTranNo ,
                                 wStartTime
                        FROM     arch.vwCustWinLossTran AS vcwlt WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheCustWinLossTran = 'Y'
                                 AND vcwlt.wStartTime BETWEEN DATEADD(DAY, -90,
                                                               @sCurDateTime)
                                                      AND     @sCurDateTime

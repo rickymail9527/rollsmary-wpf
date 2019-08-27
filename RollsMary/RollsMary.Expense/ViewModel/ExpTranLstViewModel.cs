@@ -877,8 +877,10 @@ namespace RollsMary.Expense.ViewModel {
 
 
             }
-            string _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranDtlResult }, IsNew ? 'I' : 'U');
-            if (_rtn == "OK") {
+
+
+            SetExpTranCardRp _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranDtlResult }, IsNew ? 'I' : 'U');
+            if (_rtn.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 LoadData();
                 if (IsNew) {
@@ -887,17 +889,17 @@ namespace RollsMary.Expense.ViewModel {
                     LoadEditData(new GetExpTranCardResult() { RowID = ExpTranDtlResult.RowID });
                 }
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn);
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
             }
         }
         private async void DeleteData() {
-            string _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranDtlResult }, 'D');
-            if (_rtn == "OK") {
+            SetExpTranCardRp _rtn = await _repository.SetExpTranCard(new List<GetExpTranCard_ByRowIDResult>() { ExpTranDtlResult }, 'D');
+            if (_rtn.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 LoadData();
                 LoadNewData();
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn);
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
             }
         }
 

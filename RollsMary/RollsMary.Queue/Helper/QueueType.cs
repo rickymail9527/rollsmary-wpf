@@ -153,5 +153,12 @@
         public const string SUN_POKER = "SUN_POKER";
 
         public static string SUNERP_API = "SUNERP_API";
+
+        public static string SMS_SC = "SMS_SC";
+
+        /// <summary>
+        /// SUNFACE
+        /// </summary>
+        public static string SUNFACE = "SUNFACE";
     }
 }

@@ -439,6 +439,42 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SCM_ActionUpLvlCustLoginResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_CheckAgentSiteLogin")]
+		public ISingleResult<SCM_CheckAgentSiteLoginResult> SCM_CheckAgentSiteLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<SCM_CheckAgentSiteLoginResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_ActionPropsChip")]
+		public ISingleResult<SCM_ActionPropsChipResult> SCM_ActionPropsChip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pZoneCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pECityPlayType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCashChipAmt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pNNChipAmt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pZoneCd, pYearMth, pECityPlayType, pCashChipAmt, pNNChipAmt, pRefId, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SCM_ActionPropsChipResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_IntCheckTelebetCustomer")]
+		public ISingleResult<SCM_IntCheckTelebetCustomerResult> SCM_IntCheckTelebetCustomer([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pLoginID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoginID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<SCM_IntCheckTelebetCustomerResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SCM_TelbAgentResetWebPasswordSMS")]
+		public int SCM_TelbAgentResetWebPasswordSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetTelebetGameHistResult
@@ -4642,6 +4678,120 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._AgentName != value))
 				{
 					this._AgentName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_CheckAgentSiteLoginResult
+	{
+		
+		private string _outUserTypeCd;
+		
+		public SCM_CheckAgentSiteLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_outUserTypeCd", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string outUserTypeCd
+		{
+			get
+			{
+				return this._outUserTypeCd;
+			}
+			set
+			{
+				if ((this._outUserTypeCd != value))
+				{
+					this._outUserTypeCd = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_ActionPropsChipResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SCM_ActionPropsChipResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_IntCheckTelebetCustomerResult
+	{
+		
+		private string _telbCustomerId;
+		
+		private string _telbCustomerNumId;
+		
+		private string _telbPw;
+		
+		public SCM_IntCheckTelebetCustomerResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_telbCustomerId", DbType="VarChar(30)")]
+		public string telbCustomerId
+		{
+			get
+			{
+				return this._telbCustomerId;
+			}
+			set
+			{
+				if ((this._telbCustomerId != value))
+				{
+					this._telbCustomerId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_telbCustomerNumId", DbType="VarChar(30)")]
+		public string telbCustomerNumId
+		{
+			get
+			{
+				return this._telbCustomerNumId;
+			}
+			set
+			{
+				if ((this._telbCustomerNumId != value))
+				{
+					this._telbCustomerNumId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_telbPw", DbType="VarChar(64)")]
+		public string telbPw
+		{
+			get
+			{
+				return this._telbPw;
+			}
+			set
+			{
+				if ((this._telbPw != value))
+				{
+					this._telbPw = value;
 				}
 			}
 		}

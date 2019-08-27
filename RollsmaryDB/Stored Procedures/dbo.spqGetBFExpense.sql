@@ -44,7 +44,8 @@ BEGIN
 		a.wAgentCode as wAgentCode, a.wCName as wAgentCName, a.wEName as wAgentEName, a.wLineGrp,
 		(sp.wYear + sp.wMonth) as wYearMth, spg.wEndDate,
         a.wAgentCode_Display,
-		cast(null as nvarchar(500)) as wRemark_Instant
+		cast(null as nvarchar(500)) as wRemark_Instant,
+		mcg.wCName AS wCageCName
 	From eBFTran e
 	Left Join mCompany c on c.wCompNo = e.wCompNo
 	Left Join mSettlePeriod sp on sp.wPeriodCodeIn = e.wPeriodCodeIn
@@ -61,6 +62,8 @@ BEGIN
 		  Where (s.wYear < '2013' Or (s.wYear = '2013' And s.wMonth <='02'))
 				And t.wAgentCodeIn In ('1000010180')
 		  Group by ts.wBFRID) as s on s.wBFRID = e.RowID
+	LEFT JOIN
+			   dbo.mCage mcg ON mcg.wCageCodeIn = mcg.wCageCodeIn
 	Where e.wItemGrp = '' And e.wActionType=''
 		And (sp1.wYear < '2013' Or (sp1.wYear = '2013' And sp1.wMonth <='02'))
 		And e.wAgentCodeIn In ('1000010180') 		
@@ -184,7 +187,8 @@ BEGIN
 		a.wAgentCode as wAgentCode, a.wCName as wAgentCName, a.wEName as wAgentEName, a.wLineGrp,
 		(sp.wYear + sp.wMonth) as wYearMth, spg.wEndDate,
         a.wAgentCode_Display,
-		ip.wDesc as wRemark_Instant
+		ip.wDesc as wRemark_Instant,
+		mcg.wCName AS wCageCName
 	From eBFTran e
 	Left Join mCompany c on c.wCompNo = e.wCompNo
 	Left Join mSettlePeriod sp on sp.wPeriodCodeIn = e.wPeriodCodeIn
@@ -201,7 +205,8 @@ BEGIN
 		  Where (s.wYear < @sYear Or (s.wYear = @sYear And s.wMonth <=@sMonth))
 				And t.wAgentCodeIn In (Select wAgentCodeIn From #sTmpLevelList)
 		  Group by ts.wBFRID) as s on s.wBFRID = e.RowID
-	Left Join #sTranInstantLst ip  on ip.wBFRID =e.RowID 
+	Left Join #sTranInstantLst ip  on ip.wBFRID =e.RowID
+	LEFT JOIN dbo.mCage mcg ON mcg.wCageCodeIn = e.wCageCodeIn 
 	Where e.wItemGrp = @pItemGrp And e.wActionType=''
 		And (sp1.wYear < @sYear Or (sp1.wYear = @sYear And sp1.wMonth <=@sMonth))
 		And e.wAgentCodeIn In (Select wAgentCodeIn From #sTmpLevelList) 

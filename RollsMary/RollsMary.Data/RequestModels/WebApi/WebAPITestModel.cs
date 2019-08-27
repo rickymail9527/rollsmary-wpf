@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Xml.Linq;
 
-namespace RollsMary.Data.RequestModels.WebApi
-{
-    public class WebAPITestModel
-    {
+namespace RollsMary.Data.RequestModels.WebApi {
+    public class WebAPITestModel {
 
         public int pCompNo { get; set; }
         public string pYearMonth { get; set; }
@@ -364,7 +361,7 @@ namespace RollsMary.Data.RequestModels.WebApi
         public DateTime? pCurDateTo { get; set; }
         public string pCompLocation { get; set; }
         public string pBorrower { get; set; }
-        public string pChangedPromoDay  { get; set; }
+        public string pChangedPromoDay { get; set; }
         public long? pUsrRid { get; set; }
 
         public string pRole { get; set; }
@@ -420,5 +417,10 @@ namespace RollsMary.Data.RequestModels.WebApi
         public string pIsAllowWildcardSearch { get; set; }
         public string pSearchKeyword { get; set; }
         public int? pTop { get; set; }
+        public string pRollTranNo { get; set; }
+        public string pDateOption { get; set; }
+        public string pPageName { get; set; }
+        public string pActionType { get; set; }
+        public string pActionDesc { get; set; }
     }
 }

@@ -61,6 +61,7 @@ GO
 				wSeq INT,
 				wManageLvlAgentCodeIn VARCHAR(14), 
 				wCountryCode CHAR(3),
+				wSunBinding CHAR(1),
 				RecordState VARCHAR(1)
 			)
 					    
@@ -89,9 +90,10 @@ GO
 							INNER JOIN dbo.mCountry mc ON mc.RowID = ct.RowID
 						)
 						INSERT INTO 
-							[dbo].[eUsrSMSTel](RowID,wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wSeq, wManageLvlAgentCodeIn, wCountryCode)
+							[dbo].[eUsrSMSTel](RowID,wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wSeq, wManageLvlAgentCodeIn, wCountryCode, wSunBinding)
 						SELECT
-								@sRowID,dss.wAgentCodeIn, dss.wCustomerRid, dss.wType, dss.wUserLineGrp, dss.wDialCode, dss.wTel, dss.wSMSGrp, ISNULL(dss.wSeq, 0), dss.wManageLvlAgentCodeIn, IIF(ISNULL(dss.wCountryCode,'') = '', c.wCountryCode, dss.wCountryCode)
+								@sRowID,dss.wAgentCodeIn, dss.wCustomerRid, dss.wType, dss.wUserLineGrp, dss.wDialCode, dss.wTel, dss.wSMSGrp, ISNULL(dss.wSeq, 0), dss.wManageLvlAgentCodeIn, 
+								IIF(ISNULL(dss.wCountryCode,'') = '', c.wCountryCode, dss.wCountryCode), dss.wSunBinding
 						FROM
 							#sDataSet_SetUsrSMSTel dss
 						LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = dss.wAgentCodeIn
@@ -118,7 +120,8 @@ GO
 						SET
 							wAgentCodeIn = tmp.wAgentCodeIn, wCustomerRid = tmp.wCustomerRid, wType = tmp.wType, wUserLineGrp = tmp.wUserLineGrp, 
 							wDialCode = tmp.wDialCode, wTel = tmp.wTel, wSMSGrp = tmp.wSMSGrp	, ct.wSeq = ISNULL(tmp.wSeq, ct.wSeq), ct.wManageLvlAgentCodeIn = tmp.wManageLvlAgentCodeIn,
-							wCountryCode = IIF(ISNULL(tmp.wCountryCode,'') = '', c.wCountryCode, tmp.wCountryCode) 
+							wCountryCode = IIF(ISNULL(tmp.wCountryCode,'') = '', c.wCountryCode, tmp.wCountryCode),
+							wSunBinding =  ISNULL(tmp.wSunBinding, ct.wSunBinding)
 						FROM
 	            			[dbo].[eUsrSMSTel] ct 
 						INNER JOIN
@@ -130,6 +133,10 @@ GO
 					ELSE IF (SELECT RecordState FROM #sDataSet_SetUsrSMSTel where wRowNum = @sLoopStart) = 'D' BEGIN
 
 						--Delete mean update wExpireDate to now
+						--SELECT * FROM 							
+	     --       			[dbo].[eUsrSMSTel] ct 
+						--INNER JOIN
+	     --       			#sDataSet_SetUsrSMSTel tmp ON tmp.wRowNum = @sLoopStart AND ct.RowID = tmp.RowID
 
 						DELETE ct
 						FROM 							

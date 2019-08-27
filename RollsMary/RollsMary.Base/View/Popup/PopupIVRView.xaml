@@ -128,8 +128,8 @@
                             Command="{Binding AppAuthCommand}"
                             Content="{Binding AppAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsAppAuthEnable}" />-->
-                        <!--<Button
+                            Visibility="{Binding IsAppAuthEnable}" />
+                        <Button
                             Margin="5,0,0,0"
                             Command="{Binding Ipad3BOAuthCommand}"
                             Content="{Binding Ipad3BOAuthBtnStr}"
@@ -147,12 +147,12 @@
                             Content="{x:Static lang:Lang.btnAPPVIP3BOAuth}"
                             IsEnabled="{Binding AllowAppIVRAction}"
                             Visibility="{Binding IsAppiPadAuthEnable}" />
-                        <!--<Button
+                        <Button
                             Margin="5,0,0,0"
                             Command="{Binding VIP3BOAuthCommand}"
                             Content="{x:Static lang:Lang.btnVIP3BOAuth}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsVIP3BOAuthEnable}" />-->
+                            Visibility="{Binding IsVIP3BOAuthEnable}" />
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding ShowAppIVRProcessHistoryCommand}"
@@ -293,8 +293,8 @@
                             Command="{Binding AppAuthCommand}"
                             Content="{Binding AppAuthBtnStr}"
                             IsEnabled="{Binding AllowAppIVRAction}"
-                            Visibility="{Binding IsAppAuthEnable}" />-->
-                        <!--<Button
+                            Visibility="{Binding IsAppAuthEnable}" />
+                        <Button
                             Margin="5,0,0,0"
                             Command="{Binding Ipad3BOAuthCommand}"
                             Content="{Binding Ipad3BOAuthBtnStr}"
@@ -451,9 +451,6 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wAppSIPStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AppSIPStatusOptLst.Options}}" Header="{x:Static lang:Lang.txtAPPSStatus}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCallPeriod}" Header="{x:Static lang:Lang.txtCallPeriod}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wWeekDayListTitle}" Header="{x:Static lang:Lang.txtDuplicate}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

@@ -708,18 +708,19 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override bool Before_SaveCommand() {
             //OP#24155, [UI] 新增客戶關閉下線暫存提示 及 提取贏錢提示
-            if (TransferResult != null && TransferResult.Count > 0) {
-                string[] _tranTypeLst = { "CR", "FCR", "FFCR", "FYCR", "SCR", "CCR", "YCR", "OCR", "GCR" };
-                if (TransferResult.Where(s => _tranTypeLst.Contains(s.wTranType) && s.wStoreType == "WIN").Any()) {
-                    string _agentCodeIn = TransferResult.Where(s => _tranTypeLst.Contains(s.wTranType) && s.wStoreType == "WIN").Select(w => w.wTranAgentCodeIn).FirstOrDefault();
-                    if (!string.IsNullOrEmpty(_agentCodeIn)) {
-                        bool _isAgentAllowWithdrawWin = CheckAgentIsAllowWithdrawWin(_agentCodeIn);
-                        if (_isAgentAllowWithdrawWin == false) {
-                            return false;
-                        }
-                    }
-                }
-            }
+            //2019-07-07 舊版個人化設定停用
+            //if (TransferResult != null && TransferResult.Count > 0) {
+            //    string[] _tranTypeLst = { "CR", "FCR", "FFCR", "FYCR", "SCR", "CCR", "YCR", "OCR", "GCR" };
+            //    if (TransferResult.Where(s => _tranTypeLst.Contains(s.wTranType) && s.wStoreType == "WIN").Any()) {
+            //        string _agentCodeIn = TransferResult.Where(s => _tranTypeLst.Contains(s.wTranType) && s.wStoreType == "WIN").Select(w => w.wTranAgentCodeIn).FirstOrDefault();
+            //        if (!string.IsNullOrEmpty(_agentCodeIn)) {
+            //            bool _isAgentAllowWithdrawWin = CheckAgentIsAllowWithdrawWin(_agentCodeIn);
+            //            if (_isAgentAllowWithdrawWin == false) {
+            //                return false;
+            //            }
+            //        }
+            //    }
+            //}
 
             Set_FunctionEvent("CRM_SKIP_IVR", ((TransferCentreModel)ParamIn).pTM.wCRMSkipIVR, typeof(string));
             Set_FunctionEvent("Request_Skip_IVR", ((TransferCentreModel)ParamIn).pTM.wRequestSkipIVR, typeof(string));
@@ -820,36 +821,6 @@ namespace RollsMary.Base.ViewModel.Popup {
             } finally {
                 IsBusy1 = false;
             }
-        }
-
-        /// <summary>
-        /// OP#24155, [UI] 新增客戶關閉下線暫存提示 及 提取贏錢提示
-        /// </summary>
-        /// <param name="pAgentCodeIn"></param>
-        private bool CheckAgentIsAllowWithdrawWin(string pAgentCodeIn) {
-            bool _isAllowWithdrawWin = true;
-            try {
-                GetAgentProfileOthers_ByAgentCodeInRt _rt = new GetAgentProfileOthers_ByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn };
-                GetAgentProfileOthers_ByAgentCodeInRp _u = __repository.GetAgentProfileOthers_ByAgentCodeIn(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetAgentProfileOthers_ByAgentCodeInResult _agentProfileOthersResult = _u.wLst.FirstOrDefault();
-                        if (_agentProfileOthersResult.AllowWithdrawWin == "N") {
-                            if (MessageBox.Show(Lang.global_msgInfoAskUpLvlNotAllowWithdrawWin, Lang.msgAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
-                            } else {
-                                _isAllowWithdrawWin = false;
-                            }
-                        }
-                    }
-                } else {
-                    _isAllowWithdrawWin = false;
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-            } catch (Exception ex) {
-                _isAllowWithdrawWin = false;
-                ShowMessage(DialogType.Error, ex.Message);
-            }
-            return _isAllowWithdrawWin;
         }
 
         //public override void Run_ListViewExportCommand(object pListView) {

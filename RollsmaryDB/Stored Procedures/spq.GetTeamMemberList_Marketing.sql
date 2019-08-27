@@ -74,8 +74,19 @@ AS
         --RETURN;
 
     -- Insert statements for procedure here
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+ --   DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1);
+
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchTeamMembers OUTPUT;	--varchar(1)
 
 		;WITH    cteAllTeamMembers
                   AS ( SELECT   RowID ,
@@ -92,7 +103,7 @@ AS
                                 wStatus ,
                                 wYearMth ,
                                 wRole
-                       FROM     arch.vwTeamMembers AS vtm WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+                       FROM     arch.vwTeamMembers AS vtm WITH ( NOLOCK ) WHERE @sUseArchTeamMembers = 'Y'
                      )
             SELECT  t.RowID ,
                     t.wUsrRID ,

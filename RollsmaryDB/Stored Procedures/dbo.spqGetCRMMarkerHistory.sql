@@ -37,7 +37,7 @@ BEGIN
 		And
 			wAgentCodeIn = @pAgentCodeIn
 		And
-			wTranType IN ('CIR','IR','SR')
+			wTranType IN ('CIR','IR','SR','PR')
 		And
 			ISNULL(wIsVoid,'')!='Y'
 		And 

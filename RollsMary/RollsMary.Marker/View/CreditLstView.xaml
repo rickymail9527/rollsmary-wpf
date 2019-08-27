@@ -4,21 +4,21 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-    xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:vm="clr-namespace:RollsMary.Marker.ViewModel"
     d:DesignHeight="500"
     d:DesignWidth="800"
     mc:Ignorable="d">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
     </local:BaseCore.Resources>
     <DockPanel>
         <TextBlock
@@ -35,34 +35,34 @@
             DataContext="{Binding UcPagerVM}"
             DockPanel.Dock="Bottom" />
         <AdornerDecorator>
-            <b:ListViewEx
-                x:Name="dgCredit"
-                VerticalAlignment="Stretch"
-                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                ItemsSource="{Binding AgentCreditList}">
-                <b:ListViewEx.View>
-                    <GridView>
-                        <GridViewColumn>
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel
-                                        Margin="3"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        Orientation="Horizontal">
-                                        <Button
-                                            x:Name="btnEdit"
-                                            Command="{Binding DataContext.EditGrid, RelativeSource={RelativeSource AncestorType=ListView}}"
-                                            CommandParameter="{Binding}"
-                                            Content="{x:Static lang:Lang.global_btnEdit}"
-                                            Style="{StaticResource ButtonStyle_ListView_Edit}"
-                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnEdit}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
+            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <StackPanel Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <b:ListViewEx
+                        x:Name="dgCredit"
+                        VerticalAlignment="Stretch"
+                        ItemsSource="{Binding AgentCreditList}">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel
+                                                Margin="3"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal">
+                                                <Button
+                                                    x:Name="btnEdit"
+                                                    Command="{Binding DataContext.EditGrid, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                    CommandParameter="{Binding}"
+                                                    Content="{x:Static lang:Lang.global_btnEdit}"
+                                                    Style="{StaticResource ButtonStyle_ListView_Edit}"
+                                                    ToolTipService.ToolTip="{x:Static lang:Lang.global_btnEdit}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="3" VerticalAlignment="Center">
@@ -71,31 +71,88 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
-                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
+                                <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
 
-                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranStatusLst.Options}}" Header="{x:Static lang:Lang.wStatus}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wURemark, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}, Converter={StaticResource OptionConverter}}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditCapitalAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCapitalAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wMthInterestAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wForeignCapitalAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wMasterCasinoCreditAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount10k}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCashLoanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCashLoanAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCreditAmtYellow, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtShowYellowCredit}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCreditAmtForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtShowForeignCredit}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wPokerCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPokerCreditAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wIOUContractNo}" Header="{x:Static lang:Lang.txtIOUContractNo}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranStatusLst.Options}}" Header="{x:Static lang:Lang.wStatus}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wURemark, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}, Converter={StaticResource OptionConverter}}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditCapitalAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCapitalAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wMthInterestAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wForeignCapitalAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wMasterCasinoCreditAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount10k}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCashLoanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCashLoanAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCreditAmtYellow, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtShowYellowCredit}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCreditAmtForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtShowForeignCredit}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wPokerCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPokerCreditAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wIOUContractNo}" Header="{x:Static lang:Lang.txtIOUContractNo}" />
 
-                        <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUserCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wUserCName}" Header="{x:Static lang:Lang.wUpdBy}" />
 
-                    </GridView>
-                </b:ListViewEx.View>
-            </b:ListViewEx>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding BaseIsTelB, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <b:ListViewEx
+                        x:Name="dgCredit_TelB"
+                        VerticalAlignment="Stretch"
+                        ItemsSource="{Binding AgentCreditList}">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel
+                                                Margin="3"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal">
+                                                <Button
+                                                    x:Name="btnEdit"
+                                                    Command="{Binding DataContext.EditGrid, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                    CommandParameter="{Binding}"
+                                                    Content="{x:Static lang:Lang.global_btnEdit}"
+                                                    Style="{StaticResource ButtonStyle_ListView_Edit}"
+                                                    ToolTipService.ToolTip="{x:Static lang:Lang.global_btnEdit}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="3" VerticalAlignment="Center">
+                                            <Button x:Name="btnAgentInfoLite" Content="{Binding wAgentCode_Display}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>-->
+                                <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
+
+                                <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranStatusLst.Options}}" Header="{x:Static lang:Lang.wStatus}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wURemark, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}, Converter={StaticResource OptionConverter}}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditCapitalAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCapitalAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wMthInterestAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount10k}" />
+
+                                <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wUserCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+            </StackPanel>
         </AdornerDecorator>
     </DockPanel>
 

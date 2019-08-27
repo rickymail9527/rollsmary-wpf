@@ -84,6 +84,7 @@ BEGIN
 		,wTTLEXPCreditAmt NUMERIC(18,4)
 		,wCreditAmtYellow NUMERIC(18,4)
 		,wCreditAmtForeign NUMERIC(18,4)
+		,wPokerCreditAmt NUMERIC(18,4)
 
 		,wFreezeAmt NUMERIC(18,4)
 		,wTTLFreezeAmt NUMERIC(18,4)
@@ -112,6 +113,7 @@ BEGIN
 		,wOutstanding_F_loan NUMERIC(18,4)
 		,wOutstanding_F_Store NUMERIC(18,4)
 		,wOutstanding_F_NSettle NUMERIC(18,4)
+		,wOutstanding_POKER NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 未過期
 		,wOutstanding_CAP_N NUMERIC(18,4)
@@ -125,6 +127,7 @@ BEGIN
 		,wOutstanding_Y_N_loan NUMERIC(18,4)
 		,wOutstanding_F_N NUMERIC(18,4)
 		,wOutstanding_F_N_loan NUMERIC(18,4)
+		,wOutstanding_POKER_N NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 已過期
 		,wOutstanding_CAP_OD NUMERIC(18,4)
@@ -138,7 +141,7 @@ BEGIN
 		,wOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wOutstanding_F_OD NUMERIC(18,4)
 		,wOutstanding_F_OD_loan NUMERIC(18,4)
-
+		,wOutstanding_POKER_OD NUMERIC(18,4)
 	----------------------------------------------------------------------
 
 		--連下線 總 借貸
@@ -157,6 +160,7 @@ BEGIN
 		,wTTLOutstanding_F_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_Store NUMERIC(18,4)
 		,wTTLOutstanding_F_NSettle NUMERIC(18,4)
+		,wTTLOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 總 借貸 -- 未過期
 		,wTTLOutstanding_CAP_N NUMERIC(18,4)
@@ -170,6 +174,7 @@ BEGIN
 		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_N NUMERIC(18,4)
 		,wTTLOutstanding_F_N_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 總 借貸 -- 已過期
 		,wTTLOutstanding_CAP_OD NUMERIC(18,4)
@@ -183,6 +188,7 @@ BEGIN
 		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_OD NUMERIC(18,4)
 		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -196,6 +202,7 @@ BEGIN
 		,wRealOutstanding_CH NUMERIC(18,4)
 		,wRealOutstanding_Y NUMERIC(18,4)
 		,wRealOutstanding_F NUMERIC(18,4)
+		,wRealOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 已扣凍M 借貸 -- 未過期
 		,wRealOutstanding_CAP_N NUMERIC(18,4)
@@ -207,6 +214,7 @@ BEGIN
 		,wRealOutstanding_CH_N NUMERIC(18,4)
 		,wRealOutstanding_Y_N NUMERIC(18,4)
 		,wRealOutstanding_F_N NUMERIC(18,4)
+		,wRealOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 已扣凍M 借貸 -- 已過期
 		,wRealOutstanding_CAP_OD NUMERIC(18,4)
@@ -218,6 +226,7 @@ BEGIN
 		,wRealOutstanding_CH_OD NUMERIC(18,4)
 		,wRealOutstanding_Y_OD NUMERIC(18,4)
 		,wRealOutstanding_F_OD NUMERIC(18,4)
+		,wRealOutstanding_POKER_OD NUMERIC(18,4)
 
 		----------------------------------------------------------------------
 
@@ -252,15 +261,19 @@ BEGIN
 	DECLARE @wOutstanding_M DECIMAL(18,4)
 	DECLARE @wOutstanding_F DECIMAL(18,4)
 	DECLARE @wOutstanding_Y DECIMAL(18,4)
+	DECLARE @wOutstanding_POKER DECIMAL(18,4)
 	DECLARE @wOutstanding_M_N DECIMAL(18,4)
 	DECLARE @wOutstanding_F_N DECIMAL(18,4)
 	DECLARE @wOutstanding_Y_N DECIMAL(18,4)
+	DECLARE @wOutstanding_POKER_N DECIMAL(18,4)
 	DECLARE @wTTLOutstanding_M DECIMAL(18,4)
 	DECLARE @wTTLOutstanding_F DECIMAL(18,4)
 	DECLARE @wTTLOutstanding_Y DECIMAL(18,4)
+	DECLARE @wTTLOutstanding_POKER DECIMAL(18,4)
 	DECLARE @wTTLOutstanding_M_N DECIMAL(18,4)
 	DECLARE @wTTLOutstanding_F_N DECIMAL(18,4)
 	DECLARE @wTTLOutstanding_Y_N DECIMAL(18,4)
+	DECLARE @wTTLOutstanding_POKER_N DECIMAL(18,4)
 
 	--Get Current Rate
 	SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType 
@@ -269,7 +282,7 @@ BEGIN
 
 	--Get amount from [spq].[GetAgentSummaryCredit_UpLvl_V3]
 	INSERT INTO #GetAgentSummaryCredit_UpLvl_V3_ResultData
-	EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn,'A'
+	EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn,'A','A','HKD'
 
 	--Get Agent Type
 	INSERT INTO #tmpAgentType
@@ -304,16 +317,20 @@ BEGIN
 			   @wOutstanding_M = wOutstanding_CAP + wOutstanding_MTH + wOutstanding_MASTER + wOutstanding_CREDIT + wOutstanding_IOU + wOutstanding_CIO,
 			   @wOutstanding_F = wOutstanding_F,
 			   @wOutstanding_Y = wOutstanding_Y,
+			   @wOutstanding_POKER = wOutstanding_POKER,
 	    	   @wOutstanding_M_N =  wOutstanding_CAP_N + wOutstanding_MTH_N + wOutstanding_MASTER_N + wOutstanding_CREDIT_N + wOutstanding_IOU_N + wOutstanding_CIO_N,
 			   @wOutstanding_F_N = wOutstanding_F_N,
 			   @wOutstanding_Y_N = wOutstanding_Y_N,
+			   @wOutstanding_POKER_N = wOutstanding_POKER_N,
 			   --連下線
 			   @wTTLOutstanding_M = wTTLOutstanding_CAP + wTTLOutstanding_MTH + wTTLOutstanding_MASTER + wTTLOutstanding_CREDIT + wTTLOutstanding_IOU + wTTLOutstanding_CIO,
 			   @wTTLOutstanding_F = wTTLOutstanding_F,
 			   @wTTLOutstanding_Y = wTTLOutstanding_Y,
+			   @wTTLOutstanding_POKER = wTTLOutstanding_POKER,
 			   @wTTLOutstanding_M_N = wTTLOutstanding_CAP_N + wTTLOutstanding_MTH_N + wTTLOutstanding_MASTER_N + wTTLOutstanding_CREDIT_N + wTTLOutstanding_IOU_N + wTTLOutstanding_CIO_N,
 			   @wTTLOutstanding_F_N = wTTLOutstanding_F_N,
-			   @wTTLOutstanding_Y_N = wTTLOutstanding_Y_N
+			   @wTTLOutstanding_Y_N = wTTLOutstanding_Y_N,
+			   @wTTLOutstanding_POKER_N = wTTLOutstanding_POKER_N
 		FROM #GetAgentSummaryCredit_UpLvl_V3_ResultData
 	--END Else BEGIN
 		--SELECT @wOutstanding_M = wTTLOutstanding_CAP + wTTLOutstanding_MTH + wTTLOutstanding_MASTER + wTTLOutstanding_CREDIT + wTTLOutstanding_IOU + wTTLOutstanding_CIO,
@@ -409,6 +426,7 @@ BEGIN
 	IF object_id('tempdb..#tmpAgentType') IS NOT NULL
 			DROP TABLE #tmpAgentType
 END
+
 
 
 

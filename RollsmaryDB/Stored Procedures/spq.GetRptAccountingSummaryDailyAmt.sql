@@ -24,11 +24,29 @@ AS
 		SET @LastDateOfMonth = DATEADD(d, -1, DATEADD(m, DATEDIFF(m, 0, @pDate) + 1, 0))
 		SELECT @SPCompNo = wValue FROM mSysTable WHERE wItemCode = 'ACCSUM_SPECIALDATE_COMP'
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@FirstDate)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@FirstDate)
 
-		DECLARE @sUseArch2 VARCHAR(1)
-		SELECT @sUseArch2 = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+		--DECLARE @sUseArch2 VARCHAR(1)
+		--SELECT @sUseArch2 = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCompWinLossTran VARCHAR(1),
+				@sUseArchMthEndFxRate VARCHAR(1);
+
+		SET @sTable = 'eCompWinLossTran';
+		SET @sDateTime = @FirstDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCompWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eMthEndFxRate';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchMthEndFxRate OUTPUT;	--varchar(1)
 
 		;WITH cteAllCompWinLossTran
 		AS (
@@ -36,18 +54,18 @@ AS
 			FROM dbo.eCompWinLossTran AS ecwlt WITH (nolock)
 			UNION ALL
 			SELECT RowID, wCompNo, wDate
-			FROM arch.vwCompWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCompWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCompWinLossTran = 'Y'
 		), cteAllCompWinLossTranDtl
 		AS (
 			SELECT RowID, wWinLossAmt, wBuyChipAmt, wCompWLTranRowID, wCurrCode
 			FROM dbo.eCompWinLossTranDtl AS ecwltd WITH (nolock)
 			UNION ALL
 			SELECT RowID, wWinLossAmt, wBuyChipAmt, wCompWLTranRowID, wCurrCode
-			FROM arch.vwCompWinLossTranDtl AS vcwltd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCompWinLossTranDtl AS vcwltd WITH (nolock) WHERE @sUseArchCompWinLossTran = 'Y'
 		), cteAllMthEndFxRate AS (
 			 SELECT wFxRate, wCurrCode, wToCurrCode, wYearMth FROM dbo.eMthEndFxRate AS emefr
 			 UNION ALL
-			 SELECT wFxRate, wCurrCode, wToCurrCode, wYearMth FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch2 = 'Y'
+			 SELECT wFxRate, wCurrCode, wToCurrCode, wYearMth FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArchMthEndFxRate = 'Y'
 		)
 		SELECT WLT.wCompNo, WLT.wDate, 
 			CASE WHEN CP.wLocation = 'macau' THEN 'N' ELSE 'Y' END AS wIsForeign,

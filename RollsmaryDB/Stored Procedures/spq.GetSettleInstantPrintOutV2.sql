@@ -43,7 +43,7 @@ BEGIN
 		cast('201302' as varchar(6)) as wYearMth,		
 		cast('HELLO TEST' as nvarchar(30)) as wCompCName, 
 		cast('AGENTCODE' as nvarchar(18)) as wAgentCode, 
-	    cast('AGENTNAME' as nvarchar(30)) as wAgentCName,		
+	    cast('AGENTNAME' as nvarchar(50)) as wAgentCName,		
 		cast(10 as int)					 as wCompNo, 
 		CAST('1000000001' AS VARCHAR(14)) AS wCageCodeIn,
 		CAST(N'星際' AS NVARCHAR(30)) AS wCageCName,
@@ -160,7 +160,7 @@ BEGIN
 
 	DECLARE @sLineGrpLst TABLE
 		(
-			wLineGrp nvarchar(2)
+			wLineGrp nvarchar(10)
 		);
 
 
@@ -171,7 +171,7 @@ BEGIN
 		wYearMth					NVARCHAR(6),
 		wCompCName					NVARCHAR(30), 
 		wAgentCode					NVARCHAR(18), 
-	    wAgentCName					NVARCHAR(30),	
+	    wAgentCName					NVARCHAR(50),	
 		wCompNo						INT, 
 		wCageCodeIn					VARCHAR(14),
 		wCageCName					NVARCHAR(30),

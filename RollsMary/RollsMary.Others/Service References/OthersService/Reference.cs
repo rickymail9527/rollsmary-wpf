@@ -4080,7 +4080,10 @@ namespace RollsMary.Others.OthersService {
         private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pRowIDField;
+        private RollsMary.Share.Models.SUNERP_EX.GetRemittanceTranExchangeModel[] pDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsCancelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pTryRunField;
@@ -4125,14 +4128,27 @@ namespace RollsMary.Others.OthersService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pRowID {
+        public RollsMary.Share.Models.SUNERP_EX.GetRemittanceTranExchangeModel[] pData {
             get {
-                return this.pRowIDField;
+                return this.pDataField;
             }
             set {
-                if ((this.pRowIDField.Equals(value) != true)) {
-                    this.pRowIDField = value;
-                    this.RaisePropertyChanged("pRowID");
+                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
+                    this.pDataField = value;
+                    this.RaisePropertyChanged("pData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsCancel {
+            get {
+                return this.pIsCancelField;
+            }
+            set {
+                if ((this.pIsCancelField.Equals(value) != true)) {
+                    this.pIsCancelField = value;
+                    this.RaisePropertyChanged("pIsCancel");
                 }
             }
         }
@@ -18014,6 +18030,26 @@ namespace RollsMary.Others.OthersService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRemittanceTranExchangeRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Others")]
+    [System.SerializableAttribute()]
+    public partial class GetRemittanceTranExchangeRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.SUNERP_EX.GetRemittanceTranExchangeModel[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.SUNERP_EX.GetRemittanceTranExchangeModel[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCompanyRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Master")]
     [System.SerializableAttribute()]
     public partial class GetCompanyRp : RollsMary.Base.BaseService.BaseListRp {
@@ -18685,6 +18721,147 @@ namespace RollsMary.Others.OthersService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRemittanceTranExchangeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Others")]
+    [System.SerializableAttribute()]
+    public partial class GetRemittanceTranExchangeRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFmDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pRemittanceRecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pageSizeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageCodeIn {
+            get {
+                return this.pCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFmDT {
+            get {
+                return this.pFmDTField;
+            }
+            set {
+                if ((this.pFmDTField.Equals(value) != true)) {
+                    this.pFmDTField = value;
+                    this.RaisePropertyChanged("pFmDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRecStatus {
+            get {
+                return this.pRecStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRecStatusField, value) != true)) {
+                    this.pRecStatusField = value;
+                    this.RaisePropertyChanged("pRecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pRemittanceRecStatus {
+            get {
+                return this.pRemittanceRecStatusField;
+            }
+            set {
+                if ((this.pRemittanceRecStatusField.Equals(value) != true)) {
+                    this.pRemittanceRecStatusField = value;
+                    this.RaisePropertyChanged("pRemittanceRecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDT {
+            get {
+                return this.pToDTField;
+            }
+            set {
+                if ((this.pToDTField.Equals(value) != true)) {
+                    this.pToDTField = value;
+                    this.RaisePropertyChanged("pToDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pageNum {
+            get {
+                return this.pageNumField;
+            }
+            set {
+                if ((this.pageNumField.Equals(value) != true)) {
+                    this.pageNumField = value;
+                    this.RaisePropertyChanged("pageNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pageSize {
+            get {
+                return this.pageSizeField;
+            }
+            set {
+                if ((this.pageSizeField.Equals(value) != true)) {
+                    this.pageSizeField = value;
+                    this.RaisePropertyChanged("pageSize");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="OthersService.IOthersService")]
     public interface IOthersService {
@@ -19000,6 +19177,12 @@ namespace RollsMary.Others.OthersService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOthersService/SetShiftUserLst", ReplyAction="http://tempuri.org/IOthersService/SetShiftUserLstResponse")]
         System.Threading.Tasks.Task<RollsMary.Others.OthersService.SetShiftUserLstRp> SetShiftUserLstAsync(RollsMary.Others.OthersService.SetShiftUserLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOthersService/GetRemittanceTranExchange", ReplyAction="http://tempuri.org/IOthersService/GetRemittanceTranExchangeResponse")]
+        RollsMary.Others.OthersService.GetRemittanceTranExchangeRp GetRemittanceTranExchange(RollsMary.Others.OthersService.GetRemittanceTranExchangeRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOthersService/GetRemittanceTranExchange", ReplyAction="http://tempuri.org/IOthersService/GetRemittanceTranExchangeResponse")]
+        System.Threading.Tasks.Task<RollsMary.Others.OthersService.GetRemittanceTranExchangeRp> GetRemittanceTranExchangeAsync(RollsMary.Others.OthersService.GetRemittanceTranExchangeRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -19443,6 +19626,14 @@ namespace RollsMary.Others.OthersService {
         
         public System.Threading.Tasks.Task<RollsMary.Others.OthersService.SetShiftUserLstRp> SetShiftUserLstAsync(RollsMary.Others.OthersService.SetShiftUserLstRt pRt) {
             return base.Channel.SetShiftUserLstAsync(pRt);
+        }
+        
+        public RollsMary.Others.OthersService.GetRemittanceTranExchangeRp GetRemittanceTranExchange(RollsMary.Others.OthersService.GetRemittanceTranExchangeRt pRt) {
+            return base.Channel.GetRemittanceTranExchange(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Others.OthersService.GetRemittanceTranExchangeRp> GetRemittanceTranExchangeAsync(RollsMary.Others.OthersService.GetRemittanceTranExchangeRt pRt) {
+            return base.Channel.GetRemittanceTranExchangeAsync(pRt);
         }
     }
 }

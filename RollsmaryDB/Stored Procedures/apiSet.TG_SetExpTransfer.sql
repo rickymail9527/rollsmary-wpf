@@ -73,6 +73,7 @@ BEGIN
 		*
 	INTO #sDataSet_TG_SetExpTransfer
 	FROM OPENXML(@sDocHandle, 'DataSet/Record', 1) WITH (
+			referenceNo VARCHAR(50),
 			wAgentCodeIn VARCHAR(14),
 			wAmount INT,
 			wCurrCode CHAR(3),
@@ -150,10 +151,70 @@ BEGIN
 				RAISERROR (@pErrMsg, 16, 1);     
 			END
 			
+			------------------------------------------------------------------------------
+
+			IF	(SELECT COUNT(1) FROM #sDataSet_TG_SetExpTransfer ds WHERE ISNULL(ds.referenceNo,'') != '') > 0
+			BEGIN
+
+				SET @sXMLStr = ''
+				SET @sXMLStr = (
+					SELECT
+					RowID = 0,
+					wCurDateTime = dbo.fnUTC8Now(), 
+					wApiName = 'V1/SetExpTransfer', 
+					wCheckKey = ds.referenceNo, 
+					wGuid = @sGuid
+					FROM
+					#sDataSet_TG_SetExpTransfer AS ds
+				FOR
+					XML RAW('Record'),
+						ROOT('DataSet')
+				);
+
+				INSERT INTO #Api_ReturnRowID
+				EXEC [spa].[SetApiReceiveTran] @sXMLStr, 'I', '', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+			
+				IF (@pErrCode != 0)
+				BEGIN
+					RAISERROR (@pErrMsg, 16, 1);     
+				END
+			
+			END
+
 			SET @sXMLStr = ''
 
 			SELECT @sUpdBy = wValue, @sAuthBy = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SYSTEM_USER_RID'
+
+			--------------------------------------------------------
+			--OP#25757
+			--入數為消1 卡
+			--V線澳門為 V881V86
+			--RR線為 RR127
+			--F 線為 FF444
+			------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 			SELECT @sTG_AgentCodeIn = wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'TG_AGENTCODEIN'
+
+			DECLARE @sLineGrp NVARCHAR(20)
+
+			SELECT @sLineGrp = wLineGrp FROM dbo.mAgent WHERE wAgentCodeIn = @sTranAgentCodeIn
+
+			IF	@sLineGrp = 'R'
+			BEGIN
+				SELECT @sTG_AgentCodeIn = ag.wAgentCodeIn FROM dbo.mAgent ag WHERE ag.wAgentCode = 'RR127' AND ag.wType = 'AGENT'
+			END
+
+			IF	@sLineGrp = 'F'
+			BEGIN
+				SELECT @sTG_AgentCodeIn = ag.wAgentCodeIn FROM dbo.mAgent ag WHERE ag.wAgentCode = 'FF444' AND ag.wType = 'AGENT'
+			END
+
+			--OP#28592 改回消1
+			--IF	@sLineGrp = 'V'
+			--BEGIN
+			--	SELECT @sTG_AgentCodeIn = ag.wAgentCodeIn FROM dbo.mAgent ag WHERE ag.wAgentCode = 'V881V86' AND ag.wType = 'AGENT'
+			--END
+
+			------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			SET @sXMLStr = (
 			SELECT
@@ -330,51 +391,52 @@ BEGIN
 			/******* Sync Success Status to TG API (One Time Password)     */
 			/***************************************************************/			
 
-			set @dXmlRowId=null
-			set @dSyncTGUrl =null
-			set @pErrCode =0
-			set @pErrMsg =''			
-			set @dSyncTGUrl =null
-			set @dTG_Prefix =null
-			set @dTG_Token  =null			
+			--LIVE PATH 指左去DEV...先封
+			--set @dXmlRowId=null
+			--set @dSyncTGUrl =null
+			--set @pErrCode =0
+			--set @pErrMsg =''			
+			--set @dSyncTGUrl =null
+			--set @dTG_Prefix =null
+			--set @dTG_Token  =null			
 
-			SELECT TOP 1 @dSyncTGUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_TG_URL';
-			SELECT TOP 1 @dTG_Prefix = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_TG_PREFIX';
-			SELECT TOP 1 @dTG_Token = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_TG_TOKEN';
+			--SELECT TOP 1 @dSyncTGUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_TG_URL';
+			--SELECT TOP 1 @dTG_Prefix = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_TG_PREFIX';
+			--SELECT TOP 1 @dTG_Token = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_TG_TOKEN';
 			
-			IF @dTG_Prefix IS NOT NULL	and @dTG_Token  is not null
-			BEGIN									
-				--SET @dSyncUrl = @dSyncTGUrl + '/wallet/setStorageCardRecharge.htm'
-				SET @dSyncUrl = @dSyncTGUrl + '/setStorageCardRecharge.htm'
-				SET @dApiName = @dApiName + 'SetExpTransfer'
+			--IF @dTG_Prefix IS NOT NULL	and @dTG_Token  is not null
+			--BEGIN									
+			--	--SET @dSyncUrl = @dSyncTGUrl + '/wallet/setStorageCardRecharge.htm'
+			--	SET @dSyncUrl = @dSyncTGUrl + '/setStorageCardRecharge.htm'
+			--	SET @dApiName = @dApiName + 'SetExpTransfer'
 				
-				Select @dReferGUID=wReferGuid from dbo.eApiAuthTran with (nolock) where RowID=@pRequestID
+			--	Select @dReferGUID=wReferGuid from dbo.eApiAuthTran with (nolock) where RowID=@pRequestID
 				
-				-- encrypt Signature by this format
-				set @dSignature = @dTG_Prefix +'-' +'success' + '-' + @dReferGUID +'-' + @dTG_Token
+			--	-- encrypt Signature by this format
+			--	set @dSignature = @dTG_Prefix +'-' +'success' + '-' + @dReferGUID +'-' + @dTG_Token
 				
-				set @dSignature=SUBSTRING(master.dbo.fn_varbintohexstr(HashBytes('SHA1', @dSignature)), 3, 128)
+			--	set @dSignature=SUBSTRING(master.dbo.fn_varbintohexstr(HashBytes('SHA1', @dSignature)), 3, 128)
 
-				SET @dDataStr = 'sta=success&guid='+@dReferGUID+'&signature=' +@dSignature
+			--	SET @dDataStr = 'sta=success&guid='+@dReferGUID+'&signature=' +@dSignature
 
 
 
-				EXEC [spa].[WriteApiLog] 
-					@pCompNo = 99,
-					@pApiName = @dApiName,
-					@pQueryStr = @dSyncUrl,
-					@pPostData = @dDataStr,
-					@pTranType = 'O',
-					@pSrc = 'MARY',
-					@pResponse = '',
-					@pFailCnt = 0,
-					@pReferRID = @pRequestID,
-					@pStatus = 'O',
-					@pActionDt = NULL,
-					@pType = '',					
-					@pRtnCode = @pErrCode OUTPUT,
-					@pErrMsg = @pErrMsg OUTPUT
-			END
+			--	EXEC [spa].[WriteApiLog] 
+			--		@pCompNo = 99,
+			--		@pApiName = @dApiName,
+			--		@pQueryStr = @dSyncUrl,
+			--		@pPostData = @dDataStr,
+			--		@pTranType = 'O',
+			--		@pSrc = 'MARY',
+			--		@pResponse = '',
+			--		@pFailCnt = 0,
+			--		@pReferRID = @pRequestID,
+			--		@pStatus = 'O',
+			--		@pActionDt = NULL,
+			--		@pType = '',					
+			--		@pRtnCode = @pErrCode OUTPUT,
+			--		@pErrMsg = @pErrMsg OUTPUT
+			--END
 		
 
 
@@ -541,6 +603,10 @@ BEGIN
 		DROP TABLE #Api_ReturnRowID
 
 END
+
+
+
+
 
 
 

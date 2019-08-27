@@ -89,6 +89,7 @@ namespace RollsMary.Report.ViewModel {
 
         private bool __isShowRbtUC_DATE_S;
         private bool __isShowRbtUC_DATE;
+        private bool __isShowUC_DATE_S;
         private bool __isCheckDATE_P;
         private bool __isCheckDATE_S;
         private bool __isCheckDATE;
@@ -602,6 +603,13 @@ namespace RollsMary.Report.ViewModel {
             }
         }
 
+        public bool IsShowUC_DATE_S {
+            get { return __isShowUC_DATE_S; }
+            set {
+                Set(() => IsShowUC_DATE_S, ref __isShowUC_DATE_S, value);
+            }
+        }
+
         public bool IsShowRbtUC_DATE_S {
             get { return __isShowRbtUC_DATE_S; }
             set {
@@ -1086,6 +1094,7 @@ namespace RollsMary.Report.ViewModel {
                         if (_rp.mLst != null && _rp.mLst.Any()) {
                             __paramList = _rp.mLst.ToList();
                             SetDICJ(pFunctionCd, __paramList);
+                            SetTelB(pFunctionCd, __paramList);
                             IsSelected = true;
                             foreach (var _item in __paramList) {
                                 ParamType _tmpType = Utils.ParseEnum<ParamType>(_item.wParamType);
@@ -1125,8 +1134,40 @@ namespace RollsMary.Report.ViewModel {
                                             }
                                         }
 
+
+
+                                        if (pFunctionCd == "POKERMTHWINLOSSRPT" || pFunctionCd == "POKERAGENTROLLANDWINLOSSRPT" || pFunctionCd == "POKERAGENTTOTALROLLING") {
+                                            if (_item.wParamName == "pCurrCode={0}") {
+                                                var _currCodeLst = InsertComboBoxs.FirstOrDefault(x => x.wParamName == "pCurrCode={0}");
+                                                _currCodeLst.wSelectIndex = _currCodeLst.wComboBoxOption.FindIndex(x => x.Key == "HKD");
+                                            }
+                                        }
+
+
+
+
+
                                         break;
                                     case ParamType.LISTBOX:
+                                        //2019-07-19 TELB = TRUE時, 不顯示[所有, 非海外團, 海外團]
+                                        //包括1.轉碼總數表  2.轉碼細數表, 3.轉碼細數列表  4.轉碼日報表
+                                        if (SysInfo.IsTelB) {
+                                            if (_item.wParamName == "pShowTour={0}") {
+                                                if (_item.wFunctionCd == "ROLLING1RPT" || _item.wFunctionCd == "ROLLING2RPT" || _item.wFunctionCd == "RROLLINGLISTDTLRPT" || _item.wFunctionCd == "RROLLINGDAILYRPT") {
+                                                    continue;
+                                                }
+
+                                            }
+
+                                            if (_item.wParamName == "pPenaltyType={0}") {
+                                                continue;
+                                            }
+
+                                            if (_item.wParamName == "pMType={0}") {
+                                                continue;
+                                            }
+                                        }
+
                                         InsertListBoxs.Add(new InsertListBox() {
                                             wDesc = string.IsNullOrWhiteSpace(_item.wDesc) ? String.Empty : string.Format("({0})", _item.wDesc),
                                             wParamName = _item.wParamName,
@@ -1249,7 +1290,7 @@ namespace RollsMary.Report.ViewModel {
                                         break;
                                     case ParamType.UC_AGENT:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName) };
-                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "AGENTSTATUSRPT") {
+                                        if (pFunctionCd == "RMDWINLOSSRPTV2" || pFunctionCd == "RMDWINLOSSRPTV3" || pFunctionCd == "RMDWINLOSSRPTV4" || pFunctionCd == "RMDWINLOSSRPTV5" || pFunctionCd == "AGENTSTATUSRPT") {
                                             UcAgentCdVM.IncludeTerminate = "Y";
                                         }
                                         IsShowUC_AGENT = true;
@@ -1351,7 +1392,14 @@ namespace RollsMary.Report.ViewModel {
                                             IsCheckDATE = true;
 
                                         IsShowRbtUC_DATE = true;
+
                                         break;
+                                    case ParamType.UC_DATE_SD:
+                                        if (UcRbtDateShiftVM == null) UcRbtDateShiftVM = new UcDateShiftViewModel() { wIsEnabled = true };
+                                        IsShowUC_DATE_S = _tmpType.Equals(ParamType.UC_DATE_SD);
+
+                                        break;
+
                                     case ParamType.UC_DATE_YM:
                                         if (UcDateTimePeriodVM == null)
                                             UcDateTimePeriodVM = new UcDateTimePeriodViewModel() {
@@ -1531,15 +1579,32 @@ namespace RollsMary.Report.ViewModel {
                     foreach (var _item in __paramList) {
                         if (_item.wParamName == "pShowSettle={0}") {
                             InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
-                            pShowSettleValue = _listBox.wSelectOption.Key;
+                            if (_listBox != null) {
+                                pShowSettleValue = _listBox.wSelectOption.Key;
+                            }
+                        
                         }
                         if (_item.wParamName == "pPenaltyType={0}") {
-                            InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
-                            pPenaltyType = _listBox.wSelectOption.Key;
+                            if (SysInfo.IsTelB) {
+                                pPenaltyType = "IOU";//2019-08-15 11:50:34 UE系統去掉pPenaltyType, pPenaltyType改爲IOU,否則報表出來會顯示營運的類型
+                            } else {
+                                InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
+                                if (_listBox != null) {
+                                    pPenaltyType = _listBox.wSelectOption.Key;
+                                }
+                            }
+                           
+                     
                         }
                     }
                     if (pShowSettleValue == "P") {
-                        __crtFunCd = pPenaltyType == "IOU" ? "rIOUPenaltyPreview" : "rSpecialIOUPenaltyPreview";
+                        //2019-08-15 11:50:34 UE系統去掉pPenaltyType, pPenaltyType會爲NULL, 導致出不是rIOUPenaltyPreview
+                        if (SysInfo.IsTelB) {
+                            __crtFunCd = "rIOUPenaltyPreview";
+                        } else {
+                            __crtFunCd = pPenaltyType == "IOU" ? "rIOUPenaltyPreview" : "rSpecialIOUPenaltyPreview";
+                        }
+        
                     } else {
                         __crtFunCd = "RIOUPENALTYSTARPT";
                     }
@@ -1599,7 +1664,6 @@ namespace RollsMary.Report.ViewModel {
                             if (_comboBox != null && _comboBox.wSelectOption != null) _value = string.Format(_item.wParamName, _comboBox.wSelectOption.Key);
 
                             // int _compNo = SysInfo.UcCompany.Where(x => x.wCageCodeIn == _comboBox.wSelectOption.Key).Select(s => s.wCompNo).FirstOrDefault();
-
                             break;
                         case ParamType.LISTBOX:
                             InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
@@ -1731,7 +1795,7 @@ namespace RollsMary.Report.ViewModel {
 
                                 if (_UcDateTimePeriodVM.wToDateTime != null) {
                                     DateTime _toTime = (DateTime)_UcDateTimePeriodVM.wToDateTime;
-                                    if (__crtFunCd != "AGENTCREDITPRESET") { //代理臨時批額報表 日期不加1
+                                    if (__crtFunCd != "AGENTCREDITPRESET" && __crtFunCd != "ROPERATERPT") { //營運報表,代理臨時批額報表 日期不加1
                                         _toTime = _toTime.AddDays(1).AddSeconds(-1);
                                     }
                                     _value = string.Format(_item.wParamName, Utils.DateTimeToString(_UcDateTimePeriodVM.wFmDateTime), Utils.DateTimeToString(_toTime));
@@ -1769,7 +1833,6 @@ namespace RollsMary.Report.ViewModel {
                                 _toTime = _toTime.AddHours(23).AddMinutes(59).AddSeconds(59);
 
                                 _value = string.Format(_item.wParamName, Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime, ConstantString.STR_DATE), Utils.DateTimeToString(_toTime));
-
                             }
                             break;
                         case ParamType.UC_DATE:
@@ -1796,6 +1859,16 @@ namespace RollsMary.Report.ViewModel {
                             }
                             _value = string.Format(_item.wParamName, _shiftDateRbt, _shiftRbt, _fDateRbt, _tDateRbt, _yearMthRbt);
                             break;
+                        case ParamType.UC_DATE_SD:
+                            string _shiftDate = String.Empty;
+                            string _shift = String.Empty;
+                            if (UcRbtDateShiftVM != null) {
+                                _shiftDate = Utils.DateTimeToString(UcRbtDateShiftVM.wDate ?? DateTime.UtcNow.Date);
+                                _shift = UcRbtDateShiftVM.wShift;
+                            }
+                            _value = string.Format(_item.wParamName, _shiftDate, _shift);
+                            break;
+
                         case ParamType.UC_DATE_YM:
                             if (IsCheckDATE_P && UcDateTimePeriodVM != null) {
                                 _fDateRbt = Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime);
@@ -1875,8 +1948,20 @@ namespace RollsMary.Report.ViewModel {
                         default:
                             break;
                     }
-                    if (!string.IsNullOrWhiteSpace(_value))
+                    //2019-08-15 12:11:55 UE系統去掉pPenaltyType, pPenaltyType改爲IOU,否則報表出來會顯示營運的類型
+                    if (SysInfo.IsTelB && string.IsNullOrEmpty(_value)) {
+                        if (_item.wParamName == "pPenaltyType={0}") {
+                            _value = string.Format(_item.wParamName, "IOU");
+                        } else if (_item.wParamName == "pMType={0}") {
+                            _value = string.Format(_item.wParamName, "IOU");
+                        }
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(_value)) {
                         _strExtend += @"&" + _value;
+                        //2019-08-02 19:45 Fix 頁面有些控件沒顯示出來, 取參數時有Bug
+                        _value = string.Empty;
+                    }
                 }
                 //報表-->營運借貸表 這個比較特殊，選擇下線的時候必須填戶口，這個單獨處理
                 if (__crtFunCd == "RSPECIALMARKERRPT" && _strExtend.Contains("pShowSubLevel=Y") && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
@@ -1910,7 +1995,6 @@ namespace RollsMary.Report.ViewModel {
                     UcMthEndFxRateVM.SaveMthEndFxRate();
                 ReportRepository _repository = new ReportRepository();
                 GetExcelExportRp _grp = new GetExcelExportRp();
-
                 string _taskKey = Variable.Get_IncrementTaskKey("Report");
                 bool _isNoData = false;
                 try {
@@ -1919,8 +2003,9 @@ namespace RollsMary.Report.ViewModel {
                     if (_rp.msg == ConstantString.STR_OK) {
                         this.IsBusy = true;
                         SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
-
+                        
                         _grp = await _repository.GetExcelExport(_rp.bToken);
+
                         if (_grp.msg == "OK") {
                             if (_grp.pData == null || _grp.pData.Length == 0) {
                                 _isNoData = true;
@@ -2029,6 +2114,24 @@ namespace RollsMary.Report.ViewModel {
                 }
             }
         }
+
+        /// <summary>
+        /// 處理UE時不顯示某些條件
+        /// </summary>
+        /// <param name="pFunctionCd"></param>
+        /// <param name="pLst"></param>
+        private void SetTelB(string pFunctionCd, List<GetParamListResult> pLst) {
+            if (SysInfo.IsTelB) {
+                switch (pFunctionCd) {
+                    case "ROLLING1RPT":
+                    case "ROLLING2RPT":
+                        if (pLst != null) {
+                            pLst.RemoveAll(q => q.wLabelName == "txtShowInterCompanyInfo");
+                        }
+                        break;
+                }
+            }
+        }
         #endregion private functions
 
         #region "publi override function"
@@ -2046,7 +2149,6 @@ namespace RollsMary.Report.ViewModel {
                 string pFunctionCd = ParamIn.bFunctionCd;
                 LoadParamData(pFunctionCd);
             }
-
             base.Preload();
         }
 

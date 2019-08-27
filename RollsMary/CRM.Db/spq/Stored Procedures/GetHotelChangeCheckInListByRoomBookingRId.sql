@@ -39,7 +39,8 @@ AS
                 CASE WHEN @pLangCd = 'en-GB' THEN mUpdUsr.wName
                      ELSE mUpdUsr.wCName
                 END AS wUpdBy ,
-                LUPDEPT.wTitle AS wRequestedDepartment
+                LUPDEPT.wTitle AS wRequestedDepartment ,
+                agnt.wAgentCodeIn
         FROM    ( SELECT    *
                   FROM      dbo.eHotelChange
                   WHERE     wRoomBookingRid = @pRoombookingRid				  

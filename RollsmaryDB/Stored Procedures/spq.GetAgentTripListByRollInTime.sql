@@ -24,8 +24,17 @@ BEGIN
 	FROM dbo.mCompany
 	WHERE wCompNo = @pCompNo AND wStatus = 'A'
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pRollInTime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pRollInTime)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheTrip VARCHAR(1);
+
+	SET @sTable = 'eTrip';
+	SET @sDateTime = @pRollInTime;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTrip OUTPUT; 
 
 	;WITH cteTrip AS
 	(
@@ -35,7 +44,7 @@ BEGIN
 	    UNION ALL
 	    SELECT vt.RowID,vt.wAgentCodeIn,vt.wTripTitle,vt.wLocationGrp,vt.wStartDateTime,vt.wEndDateTime,vt.wType,vt.wTripType,vt.wRemark,vt.wStatus 
 		FROM arch.vwTrip AS vt WITH (NOLOCK)
-		WHERE @sUseArch = 'Y' AND vt.wAgentCodeIn = @pAgentCodeIn
+		WHERE @sUseArcheTrip = 'Y' AND vt.wAgentCodeIn = @pAgentCodeIn
 	),cteCustWinLoss AS 
 	(
 		SELECT RowID, (CASE WHEN ISNULL(cwlt.wRelateCustWLTranRID,0)=0 THEN RowID ELSE wRelateCustWLTranRID END) AS wRelateCustWLTranRID FROM dbo.eCustWinLossTran cwlt WITH (NOLOCK)
@@ -54,8 +63,8 @@ BEGIN
 		UNION ALL
 		SELECT arch.wTripRid
 		FROM arch.vwTripDtl arch
-		INNER JOIN cteCustWinLoss ccwl ON @sUseArch = 'Y' AND ccwl.wRelateCustWLTranRID = arch.wTableRid
-		WHERE @sUseArch = 'Y' AND arch.wTableName = 'eCustWinLossTran'-- AND arch.wTableRid = @pCustWinLossTranRowID
+		INNER JOIN cteCustWinLoss ccwl ON @sUseArcheTrip = 'Y' AND ccwl.wRelateCustWLTranRID = arch.wTableRid
+		WHERE @sUseArcheTrip = 'Y' AND arch.wTableName = 'eCustWinLossTran'-- AND arch.wTableRid = @pCustWinLossTranRowID
 		GROUP BY arch.wTripRid
 	) 
 	SELECT t.RowID,t.wTripTitle, DATEDIFF(DAY,t.wStartDateTime,t.wEndDateTime) + 1 AS wDay, 

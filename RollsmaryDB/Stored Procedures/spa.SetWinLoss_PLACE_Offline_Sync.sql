@@ -18,9 +18,9 @@ BEGIN
 	SET NOCOUNT ON;
 
 	--result set
-	DECLARE @sReturnRowID TABLE (
-	RowID  BIGINT
-	)     
+	--DECLARE @sReturnRowID TABLE (
+	--RowID  BIGINT
+	--)     
 	--SELECT * FROM @sReturnRowID; RETURN
 	--end result 
 
@@ -112,7 +112,7 @@ BEGIN
 				SET eotdm.wOnlineRID = cd.wOnlineRID
 				FROM dbo.eOfflineTranDtlMapping eotdm
 				INNER JOIN  cteData cd ON cd.wTableName = eotdm.wTableName AND cd.wMappingStr = eotdm.wMappingStr
-				WHERE eotdm.wTranDtlRID = @pOfflineDtlRID;
+				WHERE eotdm.wHeadTranDtlRID = @pOfflineDtlRID;
 			-- End Update Mapping with Offline RID
 			;
 

@@ -23,8 +23,19 @@ BEGIN
 	SET @pType = ISNULL(@pType, '');
 	SET @pCompNo = ISNULL(@pCompNo, 0);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+	
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)	
 
 	;With cteAllRemoteOperation AS (
 	   SELECT ero.RowID,
@@ -55,7 +66,7 @@ BEGIN
 	),
 	cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wStatus, wRolling from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wStatus, wRolling from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wStatus, wRolling from dbo.eRollTran WITH (nolock)
 	)

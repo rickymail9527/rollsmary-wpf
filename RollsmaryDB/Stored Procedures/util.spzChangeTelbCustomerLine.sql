@@ -204,14 +204,19 @@ BEGIN
 
 	----------------------------------------------------------------------------------------------
 	--- New Setting	
-	Select t.wAgentCodeIn, t.wAgentLevel, t.wAgentCode_Old, t.wAgentCode_New, t.wChangeDesc, t.wCustomerTelebetlogCount, t.wTelebetTranCount, t.wTelbCustomerID_No_DuplicateList 
-	from #sChgTelb_UpdateCheckList t
-	Where t.wChangeDesc != '' AND t.wAgentCode_Old != t.wAgentCode_New
-	Order by t.wAgentLevel, wSort1, wSort2, wSort3
+	IF (@pPreview = 'BPREVIEW') BEGIN
+		PRINT @pAgentCodeIn
+	END
+	ELSE BEGIN
+		Select t.wAgentCodeIn, t.wAgentLevel, t.wAgentCode_Old, t.wAgentCode_New, t.wChangeDesc, t.wCustomerTelebetlogCount, t.wTelebetTranCount, t.wTelbCustomerID_No_DuplicateList 
+		from #sChgTelb_UpdateCheckList t
+		Where t.wChangeDesc != '' AND t.wAgentCode_Old != t.wAgentCode_New
+		Order by t.wAgentLevel, wSort1, wSort2, wSort3
 
-	Select wRid, wAgentCodeIn, wOldTelbCustomerID, wOldTelbCustomerNumID, wNewTelbCustomerID, wNewTelbCustomerNumID, wIsCustomerTelebetLogUpdate, wStatus
-	from #sCustomerList
-	Order by wAgentLevel, wSort1, wSort2, wSort3, wRid
+		Select wRid, wAgentCodeIn, wOldTelbCustomerID, wOldTelbCustomerNumID, wNewTelbCustomerID, wNewTelbCustomerNumID, wIsCustomerTelebetLogUpdate, wStatus
+		from #sCustomerList
+		Order by wAgentLevel, wSort1, wSort2, wSort3, wRid
+	END
 	
 	IF (@pPreview = 'Y') BEGIN
 		SET @pRtn = 0;

@@ -398,19 +398,19 @@ CREATE NONCLUSTERED INDEX [PI_eRollTran02] ON [dbo].[eRollTran] ([wAgentCodeIn],
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTran04] ON [dbo].[eRollTran] ([wCageCodeIn], [wStatus_SMS]) INCLUDE ([RowID], [wAgentCodeIn], [wAgentStaffName], [wCardCode], [wChipCode], [wCompNo], [wCounter], [wCurrCode], [wCustWinLoss], [wDate], [wInDateTime], [wIsCageFirst], [wIsGrpFirst], [wIsOperateTran], [wOutDateTime], [wPeriodCodeIn], [wRollCount], [wRolling], [wRollingKey], [wShift], [wStatus], [wStatus_Place], [wTranNo], [wUpdBy], [wUpdDt]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTran05] ON [dbo].[eRollTran] ([wCompNo]) INCLUDE ([wAgentCodeIn], [wTranNo]) ON [PRIMARY]
-GO
 CREATE NONCLUSTERED INDEX [PI_eRollTran06] ON [dbo].[eRollTran] ([wCompNo]) INCLUDE ([wAgentCodeIn], [wChipCode], [wCurrCode], [wCustType], [wPlayType], [wShowType], [wTranNo]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eRollTran05] ON [dbo].[eRollTran] ([wCompNo]) INCLUDE ([wAgentCodeIn], [wTranNo]) ON [PRIMARY]
+GO
 CREATE NONCLUSTERED INDEX [PI_eRollTran03] ON [dbo].[eRollTran] ([wCompNo], [wStatus]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eRollTran09] ON [dbo].[eRollTran] ([wTelbSessionID]) ON [OLTP_IFG]
 GO
 CREATE CLUSTERED INDEX [PI_eRollTran01] ON [dbo].[eRollTran] ([wTranNo]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTran08] ON [dbo].[eRollTran] ([wTranNo], [wAgentCodeIn], [wCurrCode], [wShowType]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTran07] ON [dbo].[eRollTran] ([wUpdDt]) ON [PRIMARY]
-GO
-CREATE NONCLUSTERED INDEX [PI_eRollTran09] ON [dbo].[eRollTran] ([wUpdDt]) INCLUDE ([RowID]) ON [OLTP_IFG]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'雙重身份,
 如果係Y 海外廳唔比佣金', 'SCHEMA', N'dbo', 'TABLE', N'eRollTran', 'COLUMN', N'wCustType'

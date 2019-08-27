@@ -348,6 +348,13 @@ namespace CRM.Data.DataContext.ReportDataContext
 			return ((ISingleResult<GetRptDeptRequestRoomResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCompanyLstForReport")]
+		public ISingleResult<GetCompanyLstForReportResult> GetCompanyLstForReport()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetCompanyLstForReportResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptDeptRequestRoomRolling")]
 		public ISingleResult<GetRptDeptRequestRoomRollingResult> GetRptDeptRequestRoomRolling([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -16663,6 +16670,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private string _wReqStatus;
 		
+		private System.Nullable<int> _wRequestRoomQty;
+		
 		private System.Nullable<int> _wUnCompletedRoomQty;
 		
 		private System.Nullable<int> _wCancelledRoomQty;
@@ -17205,6 +17214,22 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestRoomQty", DbType="Int")]
+		public System.Nullable<int> wRequestRoomQty
+		{
+			get
+			{
+				return this._wRequestRoomQty;
+			}
+			set
+			{
+				if ((this._wRequestRoomQty != value))
+				{
+					this._wRequestRoomQty = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnCompletedRoomQty", DbType="Int")]
 		public System.Nullable<int> wUnCompletedRoomQty
 		{
@@ -17286,6 +17311,104 @@ namespace CRM.Data.DataContext.ReportDataContext
 		}
 	}
 	
+	public partial class GetCompanyLstForReportResult
+	{
+		
+		private long _RowID;
+		
+		private int _wCompNo;
+		
+		private string _wCName;
+		
+		private string _wEName;
+		
+		private string _wShortName;
+		
+		public GetCompanyLstForReportResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wEName
+		{
+			get
+			{
+				return this._wEName;
+			}
+			set
+			{
+				if ((this._wEName != value))
+				{
+					this._wEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShortName", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string wShortName
+		{
+			get
+			{
+				return this._wShortName;
+			}
+			set
+			{
+				if ((this._wShortName != value))
+				{
+					this._wShortName = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetRptDeptRequestRoomRollingResult
 	{
 		
@@ -17295,15 +17418,19 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private string _wAgentCodeName;
 		
+		private string _wAgentType;
+		
+		private string _wAgentLevel;
+		
 		private string _wHotelName;
 		
 		private string _wCompanyName;
 		
 		private string _wCurrCode;
 		
-		private decimal _wRollingAmt;
+		private System.Nullable<decimal> _wRollingAmt;
 		
-		private decimal _wWinLossAmt;
+		private System.Nullable<decimal> _wWinLossAmt;
 		
 		private System.DateTime _wDate;
 		
@@ -17361,6 +17488,38 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wAgentType
+		{
+			get
+			{
+				return this._wAgentType;
+			}
+			set
+			{
+				if ((this._wAgentType != value))
+				{
+					this._wAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHotelName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
 		public string wHotelName
 		{
@@ -17393,7 +17552,7 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(30)")]
 		public string wCurrCode
 		{
 			get
@@ -17409,8 +17568,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wRollingAmt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRollingAmt
 		{
 			get
 			{
@@ -17425,8 +17584,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wWinLossAmt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wWinLossAmt
 		{
 			get
 			{

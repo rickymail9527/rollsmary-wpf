@@ -16,6 +16,7 @@ import {
 } from "../../actions/CaptchaServices";
 import { rtnFail } from "../../utils/apiUtils"
 import { PostLog } from "../../actions/LogServices";
+import convertSCToken from "../../utils/convertSCToken";
 
 class IVR_CaptchaContainers extends Component {
   constructor(props) {
@@ -28,8 +29,9 @@ class IVR_CaptchaContainers extends Component {
 
     const decrypt = new JSEncrypt();
     decrypt.setPrivateKey(getPrivateKey("SCSERVICE"));
-    var uncrypted = decrypt.decrypt(params.sctoken);
-    if (uncrypted) {
+    var uncrypted_s = decrypt.decrypt(params.sctoken);    
+    if (uncrypted_s) {
+      var uncrypted = convertSCToken(uncrypted_s)
       this.setState({ sctoken: JSON.parse(uncrypted) });
 
       // console.log(JSON.parse(uncrypted));
@@ -51,7 +53,7 @@ class IVR_CaptchaContainers extends Component {
     } else {
       this.props.pageLock();
     }
-    switch (JSON.parse(uncrypted).sys_source) {
+    switch (JSON.parse(uncrypted).sys_source_theme) {
       case "SUN":
         import("../../components/SunFinance/IVR_Captcha").then(module =>
           this.setState({ TheComponent: module.default })
@@ -81,9 +83,9 @@ class IVR_CaptchaContainers extends Component {
 
     if (
       this.props.PostVerifyStore.processState === 2 &&
-      this.props.PostVerifyStore.response.wSuccess &&
-      this.props.showAlertFlag === false &&
-      prevProps.showAlertFlag === true
+      this.props.PostVerifyStore.response.wSuccess //&&
+      // this.props.showAlertFlag === false &&
+      // prevProps.showAlertFlag === true
     ) {
       window.location = successURL;
     }
@@ -225,7 +227,7 @@ class IVR_CaptchaContainers extends Component {
 
     let { TheComponent } = this.state;
 
-    if (sys_source === "SUN" || sys_source === "SUNTRIP") {
+    if (sys_source === "SUN" || sys_source === "SUNTRIP" || sys_source === "BTM") {
       if (TheComponent) {
         contentComponent = (
           <TheComponent

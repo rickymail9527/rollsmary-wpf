@@ -37,12 +37,16 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string acsid { get; set; }
         public string agent_type { get; set; }
         public string agent_code_in { get; set; }
+        public string account_type_code { get; set; }
         public string old_agent_code { get; set; }
         public string agent_code { get; set; }
         public string agent_cn_name { get; set; }
         public string agent_en_name { get; set; }
         public string sex { get; set; }
         public string account_type_name { get; set; }
+        public string account_subtype_name { get; set; }
+        public char highly_valued { get; set; }
+        public string card_no { get; set; }
         public string nationality { get; set; }
         public DateTime? birth_date { get; set; }
         public string id_card_no { get; set; }

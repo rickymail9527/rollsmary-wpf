@@ -331,8 +331,8 @@ BEGIN
 	--
 	SET @sYearMth = @pYear + @pMonth;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
 	
 	--- In ('V','P','Q','F')		
 	--Select @sLineGrp = (CASE WHEN wLineGrp In ('V','P','Q','F') THEN wLineGrp ELSE '' END)  
@@ -378,16 +378,44 @@ BEGIN
 	-- (if Previous Month End haven't Run, don't show BF Drink of Next Month, Prevent confuse of using Remain BF Drink at Day 1-6)
 	SET @sPrvYearMth = Convert(NVARCHAR(6), DATEADD(month, - 1, CONVERT(DATETIME, Left(@sYearMth, 4) + '/' + Right(@sYearMth, 2) + '/01')), 112)
 
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran_TryRun VARCHAR(1),
+			@sUseArcheSettleTran VARCHAR(1),
+			@sUseArcheBPlayTran VARCHAR(1),
+			@sUseArcheExpTran VARCHAR(1);
+
+	SET @sTable = 'eSettleTran_TryRun';
+	SET @sDateTime = CONCAT(@sPrvYearMth, '01')
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
+
+	SET @sTable = 'eSettleTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT;
+
+	SET @sTable = 'eBPlayTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBPlayTran OUTPUT;
+
+	SET @sTable = 'eExpTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
+
 	IF (@sYearMth <= '201206')
 		SET @sPrvMthEndExist = 'Y'
 	ELSE
 	BEGIN
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
 
 		;WITH cteAllSettleTran AS (
 			SELECT wYearMth, wSettleLineGrp FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 	     )
 		SELECT @sPrvMthEndExist = (CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END)
 		FROM cteAllSettleTran
@@ -419,7 +447,7 @@ BEGIN
 			FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
 			UNION ALL
 			SELECT RowID, wAgentCodeIn, wYearMth, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wMI_RollOrg  
-			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 		)
 		SELECT tOP 1 @sRollCnt= count(*)
 			FROM  
@@ -446,7 +474,7 @@ BEGIN
 				;WITH cteAllSettleTranDtl_TryRun AS (
 					SELECT RowID, wSettleCompNo, wAgentCodeIn, wYearMth, wTranType FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
 					UNION ALL
-					SELECT RowID, wSettleCompNo, wAgentCodeIn, wYearMth, wTranType FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+					SELECT RowID, wSettleCompNo, wAgentCodeIn, wYearMth, wTranType FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 				)
 				Select @sCnt=count(*) 
 						from  
@@ -477,7 +505,7 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wSettleCompNo, wAgentCodeIn, wCurrCode, wCurrCodeLocal, wC_Comm, wS_Comm, wI_Comm, wCI_Comm,
 				wC_DrinkOrg, wS_DrinkOrg, wI_DrinkOrg, wCI_DrinkOrg, wYearMth, wTranType, wDnAgentCodeIn 
-				FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 			)
 			INSERT INTO #CommList (
 				wCompNo,
@@ -596,19 +624,19 @@ BEGIN
 		;WITH cteAllBplayTran AS (
 		  SELECT RowID, wLastSeqNo FROM dbo.eBPlayTran AS ebpt
 		  UNION ALL
-		  SELECT RowID, wLastSeqNo FROM arch.vwBPlayTran AS vbpt WHERE @sUseArch = 'Y'
+		  SELECT RowID, wLastSeqNo FROM arch.vwBPlayTran AS vbpt WHERE @sUseArcheBPlayTran = 'Y'
 		),
 		cteAllBplayTranDtl AS (
 		  SELECT RowID, wGameSite, wBPlayTranRID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd
 		  UNION ALL
-		  SELECT RowID, wGameSite, wBPlayTranRID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArch = 'Y'
+		  SELECT RowID, wGameSite, wBPlayTranRID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArcheBPlayTran = 'Y'
 		),
 		cteAllBPlayTranSettle AS (
 		  SELECT RowID, wBPlayAgentCodeIn, wCapitalCurrCode, wCapitalDrink, wBPlayTranRID, wType, wSettleInstantTranNo, wRollTranYearMth 
 		  FROM dbo.eBPlayTranSettle AS ebpts
 		  UNION ALL
 		  SELECT RowID, wBPlayAgentCodeIn, wCapitalCurrCode, wCapitalDrink, wBPlayTranRID, wType, wSettleInstantTranNo, wRollTranYearMth  
-		  FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArch = 'Y'
+		  FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArcheBPlayTran = 'Y'
 		)
 		INSERT INTO #BPlayDrinkList
 		(
@@ -640,19 +668,19 @@ BEGIN
 		;WITH cteAllBplayTran AS (
 		  SELECT RowID, wLastSeqNo FROM dbo.eBPlayTran AS ebpt
 		  UNION ALL
-		  SELECT RowID, wLastSeqNo FROM arch.vwBPlayTran AS vbpt WHERE @sUseArch = 'Y'
+		  SELECT RowID, wLastSeqNo FROM arch.vwBPlayTran AS vbpt WHERE @sUseArcheBPlayTran = 'Y'
 		),
 		cteAllBplayTranDtl AS (
 		  SELECT RowID, wGameSite, wBPlayTranRID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd
 		  UNION ALL
-		  SELECT RowID, wGameSite, wBPlayTranRID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArch = 'Y'
+		  SELECT RowID, wGameSite, wBPlayTranRID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArcheBPlayTran = 'Y'
 		),
 		cteAllBPlayTranSettle AS (
 		  SELECT RowID, wBPlayAgentCodeIn, wSettleCurrCode, wSettleCommission, wBPlayTranRID, wType, wSettleInstantTranNo, wRollTranYearMth 
 		  FROM dbo.eBPlayTranSettle AS ebpts
 		  UNION ALL
 		  SELECT RowID, wBPlayAgentCodeIn, wSettleCurrCode, wSettleCommission, wBPlayTranRID, wType, wSettleInstantTranNo, wRollTranYearMth  
-		  FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArch = 'Y'
+		  FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArcheBPlayTran = 'Y'
 		)
 		INSERT INTO #BPlayCommList
 		(
@@ -707,7 +735,7 @@ BEGIN
 			sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount,
 			sum((CASE WHEN DateAdd(d, e.wCreditDay - 1, Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0) ELSE 0 END)) AS wIOUExpireAmount
 		FROM cteAllIOUTran e
-		WHERE e.wTranType IN ('SO', 'IO', 'CIO')
+		WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
 			AND @sShowIOU = 'Y'
 			AND e.wStatus = 'O'
 			AND e.wAgentCodeIn IN (
@@ -796,7 +824,7 @@ BEGIN
 	cteAllExpTran AS (
 		  SELECT wCompNo, wCurCode, wExpGroup, wAmount, wPeriodCodeIn, wAgentCodeIn FROM dbo.eExpTran AS eet WITH (NOLOCK)
 		  UNION ALL
-		  SELECT wCompNo, wCurCode, wExpGroup, wAmount, wPeriodCodeIn, wAgentCodeIn FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  SELECT wCompNo, wCurCode, wExpGroup, wAmount, wPeriodCodeIn, wAgentCodeIn FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArcheExpTran = 'Y'
 	)
 	INSERT INTO #RtnList
 	SELECT ROW_NUMBER() OVER (

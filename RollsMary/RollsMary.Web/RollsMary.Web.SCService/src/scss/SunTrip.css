@@ -7,11 +7,6 @@
   src: url("../fonts/PingFangHK-Regular.ttf");
 }
 
-@font-face {
-  font-family: "PingFangHK-Light";
-  src: url("../fonts/PingFangHK-Light.ttf");
-}
-
 body {
   background-image: url(../images/sunTripBgSuncity_mediun.png);
   background-color: white;
@@ -59,7 +54,7 @@ body {
 }
 
 .remark {
-  font-family: "PingFangHK-Light";
+  font-family: "PingFangHK-Regular";
   color: rgb(177, 43, 43);
   display: block;
   font-size: 70%;
@@ -378,7 +373,7 @@ img.tick-grey {
   height: 100%;
 }
 .inputClass::placeholder {
-  font-family: "PingFangHK-Light";
+  font-family: "PingFangHK-Regular";
 
   padding-left: 6px;
   color: rgb(182, 168, 127);

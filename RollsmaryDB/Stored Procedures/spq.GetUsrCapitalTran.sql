@@ -35,8 +35,18 @@ AS
 	BEGIN
 		SET NOCOUNT ON;
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCapitalTran VARCHAR(1);
+
+		SET @sTable = 'eCapitalTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCapitalTran OUTPUT;	--varchar(1)
 
 		SET @pSort = ISNULL(@pSort, 'DEFAULT');
 		SET @pPageSize = ISNULL(@pPageSize, 0);
@@ -168,7 +178,7 @@ AS
 							wBPlayRefNo,
 							wFBPlayRefNo,
 							wCounter
-						FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+						FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 					),
 					cteAllIOUTran AS (
 					   SELECT RowID, wRefNo, wIOUType FROM dbo.eIOUTran AS eit WITH (nolock)

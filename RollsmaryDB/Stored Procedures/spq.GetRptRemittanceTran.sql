@@ -5,14 +5,15 @@ GO
 CREATE PROCEDURE [spq].[GetRptRemittanceTran]
 /*
 	版面:		匯款報表
-	Remark:		exec  [spq].[GetRptRemittanceTran] 0, '2014-05-05','2017-05-05','','',''
+	Remark:		exec  [spq].[GetRptRemittanceTran] 0, '2014-05-05','2017-05-05','','','','N'
 */
 	@pCompNo INT = 0,
 	@pFDate DATE,
 	@pTDate DATE,
 	@pType VARCHAR(2) = '',
 	@pAgentCodeIn VARCHAR(14) = '',
-	@pLineGrp	NVARCHAR(20)=''		--20170505  R#30577 加上wLineGrp處理
+	@pLineGrp	NVARCHAR(20)='',		--20170505  R#30577 加上wLineGrp處理
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
 AS
 BEGIN
 	SET NOCOUNT ON;
@@ -27,8 +28,18 @@ BEGIN
 	--	vrt.wTranType,vrt.wTrasferredAmt,vrt.wUpdBy,vrt.wUpdByCName,vrt.wUpdDt,vrt.wStore,vrt.wLocation,vrt.wRemark
 	--FROM dbo.vwRemittanceTran AS vrt
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRemittanceTran VARCHAR(1);
+
+		SET @sTable = 'eRemittanceTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRemittanceTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRemittanceTran AS (
 	   SELECT ert.RowID,
@@ -59,7 +70,9 @@ BEGIN
 			ert.wIsVoid,
 			ert.wExchangeStatus,
 			ert.wAuthBy,
-			ert.wGuid FROM dbo.eRemittanceTran AS ert
+			ert.wGuid,
+			ert.wMoneyChanger --OP#26121 匯款諮詢部報表上新增MC代號
+			FROM dbo.eRemittanceTran AS ert
 	   UNION ALL
 	   SELECT vrt.RowID,
 			vrt.wRefNo,
@@ -89,17 +102,19 @@ BEGIN
 			vrt.wIsVoid,
 			vrt.wExchangeStatus,
 			vrt.wAuthBy,
-			vrt.wGuid FROM arch.vwRemittanceTran AS vrt WHERE @sUseArch = 'Y'
+			vrt.wGuid,
+			vrt.wMoneyChanger --OP#26121 匯款諮詢部報表上新增MC代號
+			FROM arch.vwRemittanceTran AS vrt WHERE @sUseArchRemittanceTran = 'Y'
     ), 
     cteRemit AS (
 		SELECT   remit.RowID, remit.wCompNo, c.wCName AS wCompCName, remit.wCageCodeIn, remit.wCurDateTime, remit.wDate, 
                 remit.wShift, remit.wAgentCodeIn, a.wAgentCode, a.wCName AS wAgentCName, a.wEName AS wAgentEName, 
-                a.wAgentCode_Display,a.wLineGrp,a.wViewGrp,remit.wTranType, remit.wFromCurrCode, 
+                a.wAgentCode_Display,a.wLineGrp,a.wViewGrp,a.wStatus,remit.wTranType, remit.wFromCurrCode, 
                 fmCurr.wCName AS wFromCurrCName, fmCurr.wEName AS wFromCurrEName, remit.wAmount, remit.wFromFxRate, 
                 remit.wFromFxRateDiv, remit.wToCurrCode, toCurr.wCName AS wToCurrCName, toCurr.wEName AS wToCurrEName, 
                 remit.wHandlingRate, remit.wHandlingAmt, remit.wTrasferredAmt, remit.wSysRemark, remit.wPeriodCodeIn, 
                 remit.wUpdBy, remit.wUpdDt, remit.wInputDate, u.wCName AS wUpdByCName, ISNULL(store.wTitle, '') AS wStore, 
-                ISNULL(loc.wTitle, '') AS wLocation, remit.wRemark
+                ISNULL(loc.wTitle, '') AS wLocation, remit.wRemark,remit.wMoneyChanger
 		FROM  cteAllRemittanceTran AS remit INNER JOIN
 						dbo.mAgent AS a ON remit.wAgentCodeIn = a.wAgentCodeIn INNER JOIN
 						dbo.mCompany AS c ON remit.wCompNo = c.wCompNo LEFT OUTER JOIN
@@ -114,14 +129,15 @@ BEGIN
 		vrt.wAmount,vrt.wCageCodeIn,vrt.wCompCName,vrt.wCompNo,vrt.wCurDateTime,vrt.wDate,vrt.wFromCurrCName,
 		vrt.wFromCurrCode,vrt.wFromCurrEName,vrt.wFromFxRate,vrt.wFromFxRateDiv,vrt.wHandlingAmt,vrt.wHandlingRate,
 		vrt.wInputDate,vrt.wPeriodCodeIn,vrt.wSysRemark,vrt.wShift,vrt.wToCurrCName,vrt.wToCurrCode,vrt.wToCurrEName,
-		vrt.wTranType,vrt.wTrasferredAmt,vrt.wUpdBy,vrt.wUpdByCName,vrt.wUpdDt,vrt.wStore,vrt.wLocation,vrt.wRemark
+		vrt.wTranType,vrt.wTrasferredAmt,vrt.wUpdBy,vrt.wUpdByCName,vrt.wUpdDt,vrt.wStore,vrt.wLocation,vrt.wRemark,vrt.wMoneyChanger
 	 FROM cteRemit AS vrt
 	 WHERE	(@pCompNo = 0 OR vrt.wCompNo = @pCompNo) AND
 				(@pFDate IS NULL OR vrt.wInputDate >= @pFDate ) AND 
 				(@pTDate IS NULL OR vrt.wInputDate <= @pTDate) AND
 				(@pType = '' OR vrt.wTranType = @pType) AND
 				(@pAgentCodeIn = '' OR vrt.wAgentCodeIn = @pAgentCodeIn)AND 
-				(@pLineGrp = '' OR vrt.wLineGrp = @pLineGrp OR vrt.wViewGrp = @pLineGrp)	--20170505  R#30577 加上wLineGrp處理
+				(@pLineGrp = '' OR vrt.wLineGrp = @pLineGrp OR vrt.wViewGrp = @pLineGrp)AND	--20170505  R#30577 加上wLineGrp處理
+				(vrt.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	  ORDER BY
     		vrt.wCurDateTime
 END

@@ -42,7 +42,7 @@ BEGIN
 			wAssignedCompNo				INT,
 			wAssignedCompCName			NVARCHAR(30) ,
 			wAgentCode					NVARCHAR(20) ,
-			wAgentCName					NVARCHAR(30) ,
+			wAgentCName					NVARCHAR(50) ,
 			wAgentCode_Display			NVARCHAR(40) ,
 			wTelSMS						VARCHAR(200),
 
@@ -177,9 +177,23 @@ BEGIN
 	--	SET @pAgentCodeIn = ''; SET @pAgentCName = ''; SET @pResponse = ''; SET @pRemark = '';
 	--END 
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheBFTran VARCHAR(1),
+			@sUseArcheExpTran VARCHAR(1);
 
+	SET @sTable = 'eBFTran';
+	SET @sDateTime = CONCAT(@sYear, @sMonth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBFTran OUTPUT; 	
+
+	SET @sTable = 'eExpTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT; 	
 	---------------------------------------------------------------------
 	-- import BFDrink
 
@@ -220,7 +234,7 @@ BEGIN
 	;WITH cteAllBFTran AS (
 				    SELECT ebt.wAgentCodeIn, ebt.wCompNo, ebt.wCageCodeIn, ebt.wItemGrp, ebt.wExpirePeriod FROM dbo.eBFTran AS ebt
 				    UNION ALL
-				    SELECT vbt.wAgentCodeIn, vbt.wCompNo, vbt.wCageCodeIn, vbt.wItemGrp, vbt.wExpirePeriod FROM arch.vwBFTran AS vbt WHERE @sUseArch = 'Y'
+				    SELECT vbt.wAgentCodeIn, vbt.wCompNo, vbt.wCageCodeIn, vbt.wItemGrp, vbt.wExpirePeriod FROM arch.vwBFTran AS vbt WHERE @sUseArcheBFTran = 'Y'
 				)
 	INSERT INTO dbo.eBFControl (wAgentCodeIn, wCompNo, wCageCodeIn, wItemGrp, wCrtBy, wCurDateTime)
 		SELECT bf.wAgentCodeIn, MAX(bf.wCompNo) as wCompNo, MAX(bf.wCageCodeIn) as wCageCodIn, @pItemGrp as wItemGrp, 1000000001 as wCrtBy, GETDATE() as wCurDateTime 
@@ -275,7 +289,7 @@ BEGIN
 		;WITH cteAllExpTran AS (
 		  SELECT eet.wAgentCodeIn, eet.wExpGroup, eet.wAmount, eet.wExpType, eet.wPeriodCodeIn, eet.wCompNo, eet.wCardCodeIn, eet.wDeductType FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT vet.wAgentCodeIn, vet.wExpGroup, vet.wAmount, vet.wExpType, vet.wPeriodCodeIn, vet.wCompNo, vet.wCardCodeIn, vet.wDeductType FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT vet.wAgentCodeIn, vet.wExpGroup, vet.wAmount, vet.wExpType, vet.wPeriodCodeIn, vet.wCompNo, vet.wCardCodeIn, vet.wDeductType FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 		),
 		cteBonusPoints AS (
 			SELECT wAgentCodeIn

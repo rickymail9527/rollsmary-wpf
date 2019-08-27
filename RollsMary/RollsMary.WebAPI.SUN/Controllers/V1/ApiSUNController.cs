@@ -9,6 +9,7 @@ using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
 using RollsMary.WebAPI.SUN.Models;
+using RollsMary.WebAPI.SUN.Models.ApiSUN;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,7 @@ using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
+using GetAgentByCodeInResult = RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetAgentByCodeInResult;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNController : ApiController {
@@ -372,7 +374,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         // 1.7  Get Agent Current Month Detail Summary (本月積分明細)
         [HttpPost]
-        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData) {
+        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData, bool pIsUnitTestMode = false) {
             AgentPointDtlByMthLst _rtn = new AgentPointDtlByMthLst();
             List<AgentPointDtlByMth> _list = new List<AgentPointDtlByMth>();
             bool _isValid = true;
@@ -418,7 +420,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                         }
 
-                        MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        if (pIsUnitTestMode == false) {
+                            MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        }
                         if (pMsg == "OK") {
 
                             pMsg = "";
@@ -1352,11 +1356,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         agent_type = _m.wType,
                         agent_code_in = _m.wAgentCodeIn,
                         old_agent_code = _m.wAgentCode_Old,
+                        account_type_code = _m.wAccountType,
                         agent_code = _m.wAgentCode,
                         agent_cn_name = _m.wCName,
                         agent_en_name = _m.wEName,
                         sex = _m.wSex.ToString(),
                         account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                        account_subtype_name = _m.wAccountSubTypeName,
+                        highly_valued = _m.wHighlyValued ?? 'N',
+                        card_no = _m.wCardNo,
                         nationality = _m.wNationality,
                         birth_date = _m.wBirthDate,
                         id_card_no = _m.wIDNo,
@@ -2020,7 +2028,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                      "pAgentCName={10}&pShowSubLevel={11}&pShowOverDueOnly={12}&pAgentSubLevelCName={13}&pShowLevel={14}&pShowLineGrp={15}&pIncludeOthLineGrp={16}&" +
                                      "pOverDueDays={17}&pType={18}&pLocation={19}&pLocationName={20}&pLocationGrp={21}&pLangCode={22}&pKioskType={23}",
                         "RMARKERRPT", _rp.agent_codein, _rp.marker_type, _rp.return_type,
-                        _rp.company_no, "", _rp.date, "", "",
+                        _rp.company_no, "", (_rp.date ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATE), "", "",
                         "",
                         "",
                         _rp.include_under, _rp.show_overdue_only,
@@ -3989,7 +3997,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
                         createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
                         _rp.agent_codein + "|" + string.Empty + "|" +
-                        _rp.device_id;
+                        _rp.device_id + "|" + string.Empty + "|" +
+                        _rp.sys_source;
+
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -4044,7 +4054,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
                         createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
                         _rp.agent_codein + "|" + string.Empty + "|" +
-                        _rp.device_id;
+                        _rp.device_id + "|" + string.Empty + "|" +
+                        _rp.sys_source;
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -5366,7 +5377,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion
-
         #region ActionVerify
         public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
             ActionVerifyRtn _rtn = new ActionVerifyRtn();

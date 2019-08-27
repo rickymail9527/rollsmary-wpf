@@ -92,13 +92,25 @@ INSERT	INTO #stmpTeam
 			AND wStatus = 'A'
 			AND wDeptRID = @sDept;
 
-DECLARE @sUseArch VARCHAR(1)
-SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sTableYearMth, '01'))
+--DECLARE @sUseArch VARCHAR(1)
+--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sTableYearMth, '01'))
+
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1);
+
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sTableYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchTeamMembers OUTPUT;	--varchar(1)
+
 
 ;WITH cteAllTeamMembers AS (
 	SELECT RowID, wTeamRID, wUsrRID, wCreateDt, wStatus, wYearMth, wOrgRID, wRole FROM dbo.eTeamMembers AS etm WITH (nolock)
 	UNION ALL
-	SELECT RowID, wTeamRID, wUsrRID, wCreateDt, wStatus, wYearMth, wOrgRID, wRole FROM arch.vwTeamMembers AS vtm WITH (nolock) WHERE @sUseArch = 'Y'
+	SELECT RowID, wTeamRID, wUsrRID, wCreateDt, wStatus, wYearMth, wOrgRID, wRole FROM arch.vwTeamMembers AS vtm WITH (nolock) WHERE @sUseArchTeamMembers = 'Y'
 )
 INSERT	INTO #stmpTeamMembers
 		SELECT

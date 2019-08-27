@@ -14,6 +14,8 @@ namespace RollsMary.SignalR.Model {
         /// </summary>
         public int wCompNo { get; set; }
 
+        public string wCageCodeIn { get; set; }
+
         /// <summary>
         /// Line Group return from Analyse Query
         /// </summary>

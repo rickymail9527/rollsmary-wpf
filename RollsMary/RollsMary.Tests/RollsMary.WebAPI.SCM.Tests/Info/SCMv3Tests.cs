@@ -1,17 +1,13 @@
-﻿using NUnit.Framework;
-using Newtonsoft.Json;
-using RollsMary.WebAPI.SCM.Info;
-using RollsMary.WebAPI.SCM.DataContext;
-using RollsMary.WebAPI.SCM.Models.RequestModels.V3;
-using RollsMary.WebAPI.SCM.Models.ResponseModels.V3;
+﻿using Newtonsoft.Json;
+using NUnit.Framework;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
+using RollsMary.WebAPI.SCM.Models.RequestModels.V3;
+using RollsMary.WebAPI.SCM.Models.ResponseModels.V3;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Linq;
 using System.Transactions;
 
 namespace RollsMary.WebAPI.SCM.Info.Tests {
@@ -63,13 +59,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     GetAgentDetailsRp _result = null;
                     List<GetAgentDetailsRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentDetails(JsonConvert.DeserializeObject<GetAgentDetailsRt>(_t.wInputJson));
-                        _rtnList = new List<GetAgentDetailsRp>();
-                        if (_result == null) {
-                            _result = new GetAgentDetailsRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetAgentDetailsRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetAgentDetailsRp();
+                                _rtnList = new List<GetAgentDetailsRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentDetailsRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -112,13 +112,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     GetCageDetailsRp _result = null;
                     List<GetCageDetailsRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCageDetails(JsonConvert.DeserializeObject<GetCageDetailsRt>(_t.wInputJson));
-                        _rtnList = new List<GetCageDetailsRp>();
-                        if (_result == null) {
-                            _result = new GetCageDetailsRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetCageDetailsRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetCageDetailsRp();
+                                _rtnList = new List<GetCageDetailsRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCageDetailsRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -161,13 +165,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     GetCustSummaryByAgentRp _result = null;
                     List<GetCustSummaryByAgentRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustSummaryByAgent(JsonConvert.DeserializeObject<GetCustSummaryByAgentRt>(_t.wInputJson));
-                        _rtnList = new List<GetCustSummaryByAgentRp>();
-                        if (_result == null) {
-                            _result = new GetCustSummaryByAgentRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetCustSummaryByAgentRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetCustSummaryByAgentRp();
+                                _rtnList = new List<GetCustSummaryByAgentRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCustSummaryByAgentRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -210,13 +218,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     GetCustSummaryByCageRp _result = null;
                     List<GetCustSummaryByCageRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustSummaryByCage(JsonConvert.DeserializeObject<GetCustSummaryByCageRt>(_t.wInputJson));
-                        _rtnList = new List<GetCustSummaryByCageRp>();
-                        if (_result == null) {
-                            _result = new GetCustSummaryByCageRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetCustSummaryByCageRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetCustSummaryByCageRp();
+                                _rtnList = new List<GetCustSummaryByCageRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCustSummaryByCageRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -259,13 +271,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     GetCustSummaryByUpLvlCustRp _result = null;
                     List<GetCustSummaryByUpLvlCustRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustSummaryByUpLvlCust(JsonConvert.DeserializeObject<GetCustSummaryByUpLvlCustRt>(_t.wInputJson));
-                        _rtnList = new List<GetCustSummaryByUpLvlCustRp>();
-                        if (_result == null) {
-                            _result = new GetCustSummaryByUpLvlCustRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetCustSummaryByUpLvlCustRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetCustSummaryByUpLvlCustRp();
+                                _rtnList = new List<GetCustSummaryByUpLvlCustRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCustSummaryByUpLvlCustRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -310,11 +326,14 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetTelebetCreditTran(JsonConvert.DeserializeObject<GetTelebetCreditTranRt>(_t.wInputJson));
-                        _rtnList = new List<GetTelebetCreditTranRp>();
-                        if (_result == null) {
+                        if (_result != null) {
+                            _rtnList = new List<GetTelebetCreditTranRp>();
+                            _rtnList.Add(_result);
+                        } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
                             _result = new GetTelebetCreditTranRp();
+                            _rtnList = new List<GetTelebetCreditTranRp>();
+                            _rtnList.Add(_result);
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTelebetCreditTranRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -357,13 +376,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     GetTelebetWalletBalRp _result = null;
                     List<GetTelebetWalletBalRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetTelebetWalletBal(JsonConvert.DeserializeObject<GetTelebetWalletBalRt>(_t.wInputJson));
-                        _rtnList = new List<GetTelebetWalletBalRp>();
-                        if (_result == null) {
-                            _result = new GetTelebetWalletBalRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetTelebetWalletBalRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetTelebetWalletBalRp();
+                                _rtnList = new List<GetTelebetWalletBalRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTelebetWalletBalRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -406,13 +429,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     GetTelebetWalletTranRp _result = null;
                     List<GetTelebetWalletTranRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetTelebetWalletTran(JsonConvert.DeserializeObject<GetTelebetWalletTranRt>(_t.wInputJson));
-                        _rtnList = new List<GetTelebetWalletTranRp>();
-                        if (_result == null) {
-                            _result = new GetTelebetWalletTranRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetTelebetWalletTranRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetTelebetWalletTranRp();
+                                _rtnList = new List<GetTelebetWalletTranRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTelebetWalletTranRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -455,13 +482,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     GetUserInfoByActionCodeRp _result = null;
                     List<GetUserInfoByActionCodeRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetUserInfoByActionCode(JsonConvert.DeserializeObject<GetUserInfoByActionCodeRt>(_t.wInputJson));
-                        _rtnList = new List<GetUserInfoByActionCodeRp>();
-                        if (_result == null) {
-                            _result = new GetUserInfoByActionCodeRp();
+                            if (_result != null) {
+                                _rtnList = new List<GetUserInfoByActionCodeRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new GetUserInfoByActionCodeRp();
+                                _rtnList = new List<GetUserInfoByActionCodeRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetUserInfoByActionCodeRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -504,14 +535,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     AgentLoginRp _result = null;
                     List<AgentLoginRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             _result = __info.AgentLogin(JsonConvert.DeserializeObject<AgentLoginRt>(_t.wInputJson));
-
-                        _rtnList = new List<AgentLoginRp>();
-                        if (_result == null) {
-                            _result = new AgentLoginRp();
+                            if (_result != null) {
+                                _rtnList = new List<AgentLoginRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new AgentLoginRp();
+                                _rtnList = new List<AgentLoginRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentLoginRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -553,14 +587,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     CageLoginRp _result = null;
                     List<CageLoginRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             _result = __info.CageLogin(JsonConvert.DeserializeObject<CageLoginRt>(_t.wInputJson));
-
-                        _rtnList = new List<CageLoginRp>();
-                        if (_result == null) {
-                            _result = new CageLoginRp();
+                            if (_result != null) {
+                                _rtnList = new List<CageLoginRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new CageLoginRp();
+                                _rtnList = new List<CageLoginRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CageLoginRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -602,14 +639,17 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     UpLvlCustLoginRp _result = null;
                     List<UpLvlCustLoginRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             _result = __info.UpLvlCustLogin(JsonConvert.DeserializeObject<UpLvlCustLoginRt>(_t.wInputJson));
-
-                        _rtnList = new List<UpLvlCustLoginRp>();
-                        if (_result == null) {
-                            _result = new UpLvlCustLoginRp();
+                            if (_result != null) {
+                                _rtnList = new List<UpLvlCustLoginRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new UpLvlCustLoginRp();
+                                _rtnList = new List<UpLvlCustLoginRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(UpLvlCustLoginRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1649,13 +1689,18 @@ namespace RollsMary.WebAPI.SCM.Info.Tests {
                     TelebetCustLoginRp _result = null;
                     List<TelebetCustLoginRp> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _result = __info.TelebetCustLogin(JsonConvert.DeserializeObject<TelebetCustLoginRt>(_t.wInputJson));
-                        _rtnList = new List<TelebetCustLoginRp>();
-                        if (_result == null) {
-                            _result = new TelebetCustLoginRp();
+                            _rtnList = new List<TelebetCustLoginRp>();
+                            if (_result != null) {
+                                _rtnList = new List<TelebetCustLoginRp>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new TelebetCustLoginRp();
+                                _rtnList = new List<TelebetCustLoginRp>();
+                                _rtnList.Add(_result);
+                            }
                         }
-                        _rtnList.Add(_result);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(TelebetCustLoginRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

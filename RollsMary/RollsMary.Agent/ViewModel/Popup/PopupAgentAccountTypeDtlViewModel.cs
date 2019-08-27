@@ -1,4 +1,5 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -10,6 +11,10 @@ using System.Linq;
 namespace RollsMary.Agent.ViewModel.Popup {
     public class PopupAgentAccountTypeDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
+            if (_UcAgentCodeVM != null) {
+                _UcAgentCodeVM.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupAgentAccountTypeDtlViewModel>(TypeKey);
@@ -50,6 +55,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
+        private string __wAccountType_UpLvl;
+        public string wAccountType_UpLvl {
+            get { return __wAccountType_UpLvl; }
+            set {
+                Set(() => wAccountType_UpLvl, ref __wAccountType_UpLvl, value);
+            }
+        }
         private string __EditRemark;
         public string EditRemark {
             get { return __EditRemark; }
@@ -59,7 +71,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
         public List<Option> AgentAccountTypeLst {
             get {
-                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+                return Share.Global.OptionLst.AgentAccountTypeLst.Options_AccountTypeAll.ToList();
             }
         }
 
@@ -81,28 +93,50 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         public override void Run_SaveCommand() {
-            SaveData();
+            //2019-05-30  save 的時候, 需要行動碼. 有時會顯示出要求行動碼, 但是會有時閃走左.,
+            //2019-5-29 Poup時Click有填經手人, 再Save時就不會再操作,所以加上,不管外面有沒填過, 都再填一次
+            //if (RollsMary.Share.Global.LoginInfo.RoleFunctionList.Where(s => s.wFunctionCd == this.FunctionCd && s.wActionType == "VIEW" && s.wChkStaffCard == 'Y').Count() > 0) {
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), null, FunctionCd, null, false);
+            //} else {
+            //    //外面沒填經手人, 本身會彈經手人, 避免彈兩次
+            //    SaveData();
+            //}
+
             base.Run_SaveCommand();
+        }
+        //2019-05-28 加上經手人check
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == ActionType.UPDATE.ToString()) {
+                SaveData();
+            }
         }
 
         private async void LoadAgent() {
             try {
                 IsBusy = true;
                 GetAgent_ByKeyRp _rp = await __repository.GetAgent_ByKey(null, ParamIn.bAgentCodeIn);
+                if (_rp != null && _rp.msg == "OK" && _rp.wResult != null) {
+                    AgentDtlResult = _rp.wResult;
+                    UcAgentCodeVM.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                    __wAccountType_Org = _rp.wResult.wAccountType;
 
-                if (_rp != null) {
-                    if (_rp.msg == "OK" && _rp.wResult != null) {
-                        AgentDtlResult = _rp.wResult;
-                        UcAgentCodeVM.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
-                        __wAccountType_Org = _rp.wResult.wAccountType;
-
-                        if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
-                            ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                    if (AgentDtlResult.wAgentLevel > 3) {
+                        //2019-05-27  取上線級別，用於保存判斷
+                        var _rp2 = await __repository.GetAgentUpLvlAccountTypeByAgentCodeIn(new GetByAgentCodeIn { pAgentCodeIn = UcAgentCodeVM.wAgentCodeIn });
+                        if (_rp2 != null && _rp2.msg == "OK") {
+                            wAccountType_UpLvl = _rp2.wLst.FirstOrDefault()?.wAccountType;
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + _rp.msg);
                         }
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + _rp.msg);
                     }
+
+                    if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
+                        ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + _rp.msg);
                 }
+
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + _ex.Message);
             } finally {
@@ -137,6 +171,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             string sNew = AgentDtlResult.wAccountType.Substring(0, 1);
             string sOld = string.IsNullOrWhiteSpace(wAccountType_Org) ? "" : wAccountType_Org.Substring(0, 1);
+            string sUpLvl = string.IsNullOrWhiteSpace(wAccountType_UpLvl) ? "" : wAccountType_UpLvl.Substring(0, 1);
 
             if (AgentDtlResult.wAgentLevel <= 3) {
                 if (sOld == "A" && sNew == "N") {
@@ -147,7 +182,11 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     return false;
                 }
             } else {
-                if ((sNew != sOld && sNew != "N") || (sOld == "S" && sNew == "S")) {
+                if (!(sNew == "N"
+                    || (sOld == "A" && sNew == "A")
+                    || (sOld == "G" && sNew == "G")
+                    || (sOld == "N" && sNew == "A" && (sUpLvl == "A" || sUpLvl == "S"))
+                    || (sOld == "N" && AgentDtlResult.wAccountType == "G01" && sUpLvl == "G"))) {
                     ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr);
                     return false;
                 }
@@ -157,20 +196,28 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private async void SaveData() {
+            IsBusy = true;
+            try {
+                var _rtn = await __repository.SetProcessAgentAccountType(new SetProcessAgentAccountTypeRt {
+                    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                    pAccountType = AgentDtlResult.wAccountType,
+                    pRemark = EditRemark,
+                    pUpdBy = (base.UpdateUserRid ?? 0),
+                    bMainCompNo = RollsMary.Share.Global.LoginInfo.wCompMainNo
+                });
 
-            var _rtn = await __repository.SetProcessAgentAccountType(new SetProcessAgentAccountTypeRt {
-                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                pAccountType = AgentDtlResult.wAccountType,
-                pRemark = EditRemark,
-                pUpdBy = (base.UpdateUserRid ?? 0),
-                bMainCompNo = RollsMary.Share.Global.LoginInfo.wCompMainNo
-            });
-
-            if (_rtn.msg == "OK") {
-                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                Run_CloseCommand(true);
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                if (_rtn.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    //refresh查數易AccountType
+                    Messenger.Default.Send<MessengerAction>(MessengerAction.RETURN_REFRESH);
+                    Run_CloseCommand(true);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
+            } finally {
+                IsBusy = false;
             }
         }
 

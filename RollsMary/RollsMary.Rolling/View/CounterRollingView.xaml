@@ -90,8 +90,15 @@
                         Margin="110,10,0,0"
                         Foreground="Red"
                         Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.txtApproveRolling}"
-                        Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        Text="{x:Static lang:Lang.txtBeforeMarkerNotify}"
+                        Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <!--OP#30229 R#59372 20190617 帪房出碼電話通知 界面加红色文字提示-->
+                    <TextBlock
+                        Margin="110,10,0,0"
+                        Foreground="Red"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.txtCashInRolling}"
+                        Visibility="{Binding IsCashInRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
                     <StackPanel Visibility="{Binding IsNationVMVisibility}">
                         <uc:UcNationView DataContext="{Binding UcNationVM}" />
                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -147,7 +154,10 @@
                     </StackPanel>
 
                     <StackPanel IsEnabled="{Binding isEnableRef}">
-                        <StackPanel x:Name="spOperateRefNo" Margin="0,5,0,0">
+                        <StackPanel
+                            x:Name="spOperateRefNo"
+                            Margin="0,5,0,0"
+                            Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOperateRefNo}" />
                                 <TextBox
@@ -159,7 +169,10 @@
                             </StackPanel>
                             <TextBlock Margin="100,3,0,0" Text="{x:Static lang:Lang.txtOperateRefNoSample}" />
                         </StackPanel>
-                        <StackPanel x:Name="spForeignRefNo" Margin="0,3,0,0">
+                        <StackPanel
+                            x:Name="spForeignRefNo"
+                            Margin="0,3,0,0"
+                            Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtForeignRefNo2}" />
                                 <TextBox
@@ -584,7 +597,7 @@
                 </TabItem>
 
                 <!--  未處理來源  -->
-                <TabItem Name="tabItem2">
+                <TabItem Name="tabItem2" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                     <TabItem.Header>
                         <StackPanel Background="Transparent" Orientation="Horizontal">
                             <StackPanel.Resources>
@@ -668,7 +681,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.txtSettleCurrCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUsrId}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}}" Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat=\{0:yyyy-MM-dd HH:mm:ss\}, Converter={converter:DateTimeConverter ToLocal=True}}" Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
                                     </GridView>
                                 </sc:ListViewEx.View>
                             </sc:ListViewEx>

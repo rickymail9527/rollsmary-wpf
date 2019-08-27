@@ -5,7 +5,6 @@ using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.StoreContext;
 using RollsMary.Data.RequestModels.Store;
 using RollsMary.Share;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -1212,42 +1211,62 @@ namespace RollsMary.Data.Infos.Store {
             }
         }
 
-        // "SUNERP db"
-        #region "SUNERP db"
-        public List<DataContext.SUNERP.StoreContext.GetAgentProfileOthers_ByAgentCodeInResult> GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.StoreContext.GetAgentProfileOthers_ByAgentCodeInResult> _rtnList = null;
+        public List<GetBPlayTranDtl_StoreResult> GetBPlayTranDtl_Store(GetBPlayTranDtl_StoreRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtl_StoreResult> _rtnList = null;
             try {
-                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAgentProfileOthers_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                    pMsg = "OK";
-                }
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
 
-                return _rtnList;
-
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileOthers_ByAgentCodeIn", _ex);
-                throw new Exception(_ex.Message);
-            }
-
-        }
-
-        public List<DataContext.SUNERP.StoreContext.GetAgentProfileAppsSettingResult> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.StoreContext.GetAgentProfileAppsSettingResult> _rtnList = null;
-            try {
-                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetAgentProfileAppsSetting(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetBPlayTranDtl_Store(
+                        pRt.pRowID,
+                        pRt.pAgentCodeIn,
+                        pRt.pBPlayTranRefNo,
+                        pRt.pStartDate,
+                        pRt.pEndDate,
+                        pRt.pSettleDate,
+                        pRt.pStatusBPlay,
+                        pRt.pGameSite,
+                        pRt.pRollTranYearMth,
+                        pRt.pLineGrp,
+                        pRt.pCageCodeIn,
+                        pRt.bPageSize,
+                        pRt.bPageNum
+                        ).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentProfileAppsSetting", _ex);
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
-
         }
+
+        public List<DataContext.SUNERP.StoreContext.GetAgentProfileHoldChipTranListResult> GetAgentProfileHoldChipTranList(GetAgentProfileHoldChipTranListRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetAgentProfileHoldChipTranListResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileHoldChipTranList(
+                            pRt.bMainCompNo,
+                            pRt.pAgentCodeIn,
+                            pRt.pRefNo,
+                            pRt.pStartDate,
+                            pRt.pEndDate,
+                            pRt.pHoldStatus,
+                            pRt.bPageSize,
+                            pRt.bPageNum
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        // "SUNERP db"
+        #region "SUNERP db"
 
         public void SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
@@ -1260,7 +1279,7 @@ namespace RollsMary.Data.Infos.Store {
                         _rt.admissionId = pRt.pAdmissionID;
                         OperationMonitorTableRp _rtn = null;
                         try {
-                            _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt);
+                            _rtn = Utils.CallApi<OperationMonitorTableRp>(_SCMEndPoint, "/api/v3/common/operationMonitorTable", _rt, 5000, Utils.CallApiMethod.GET);
                             if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
                                 pErrCode = _rtn.code;
                                 pMsg = "Call Api operationMonitorTable Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
@@ -1284,6 +1303,73 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
 
+        }
+        
+        public void SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _apiMsg = string.Empty;
+            bool _apiSuccess = false;
+            string _SCMEndPoint = string.Empty;
+            decimal _availCredit = 0;
+
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dcSUNERP = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //改為直接call sp
+
+                    _dcSUNERP.SetTelebetPropChipByRowId(
+                        pRt.pRowID
+                        , pRt.pUuidChipB
+                        , pRt.pUuidRolling
+                        , pRt.pIsUuidChipB
+                        , pRt.pIsUuidRolling
+                        , pRt.pUpdBy
+                        , 0
+                        , ref pErrCode
+                        , ref pMsg);
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    if (_apiSuccess) {
+                        pMsg = "OK";
+                    } else {
+                        pMsg = _apiMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetPropsChipTranByRowId_Store", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.StoreContext.GetTelebetPropsChipTranListByRowIDResult> GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetTelebetPropsChipTranListByRowIDResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetTelebetPropsChipTranListByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+		        
+		public List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentOverdueMarkerSummaryByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
         #endregion  "SUNERP db"
 

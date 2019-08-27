@@ -45,7 +45,7 @@ namespace RollsMary.Data.Infos.Report {
             try {
                 //wcf start
                 var rpt = new ReportInfo();
-                List<GetPitTranReportResult> _allLst = rpt.GetPitTranReport(pCompNo, pCageCodeIn, pFDate, pTDate);
+                List<GetRptPitFollowerResult> _allLst = rpt.GetRptPitFollower(pCompNo, pCageCodeIn, pFDate, pTDate);
                 if (!__isMacauTime) {
                     pFDate = ((DateTime)pFDate).AddHours(-8).AddHours(__timeZoneDiff);
                     ((DateTime)pFDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pFDate)) ? 1 : 0);
@@ -83,9 +83,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (_allLst.Count > 0) {
                     //string _tmpOperateRefNo = "";
                     //long _tmpOperateRowID = 0;
-                    string _tmpRollTranRowID = "";
-                    DateTime _tmpRealStartDateTime = DateTime.MinValue;
-                    int _seqNo = 0;
+
 
                     foreach (var item in _allLst) {
                         // Settle
@@ -122,6 +120,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                     }
+
 
                 } else {
                     _ws.Cells["A" + _startRowNum.ToString()].Value = Lang.txtMsgNoRecord;

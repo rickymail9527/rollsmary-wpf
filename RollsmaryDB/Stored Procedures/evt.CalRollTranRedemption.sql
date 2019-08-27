@@ -95,8 +95,8 @@ BEGIN
 			ma.wLineGrp NOT IN ('V','Q','F','N','S','U','P')
 		AND 
 			ISNULL(ert.wShowType,'') IN ('','BX', 'E')
-		AND 
-			ISNULL(ert.wRefNoOperate,'') = ''
+		--AND 
+		--	ISNULL(ert.wRefNoOperate,'') = ''
 		AND 
 			(ert.wOutDateTime BETWEEN @sFmDateTime AND @sToDateTime
 			OR 
@@ -346,7 +346,7 @@ BEGIN
 				SELECT trtr.wAgentCodeIn, ma.RowID, ma.wCName, ma.wAgentCode_Display
 				FROM #tmpRollTranRedemption trtr
 				INNER JOIN dbo.mAgent ma WITH (NOLOCK) ON trtr.wAgentCodeIn = ma.wAgentCodeIn
-				WHERE trtr.wIsOverdue = 'N' AND trtr.wIsPenalty = 'N'
+				WHERE trtr.wIsOverdue = 'N' AND trtr.wIsPenalty = 'N' AND trtr.wRollingKey > 0
 				GROUP BY trtr.wAgentCodeIn, ma.RowID, ma.wCName, ma.wAgentCode_Display
 
 				OPEN cuRollAgent

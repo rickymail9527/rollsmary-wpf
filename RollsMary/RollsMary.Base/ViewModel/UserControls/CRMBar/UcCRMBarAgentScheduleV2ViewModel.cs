@@ -525,9 +525,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             switch (DetailTitle) {
                 // 
                 case "SHOWTAB":
-                    AuthorizedModel _Authorized = __Authorized;
-                    string _crmBarFunctionCd = "CRMBAR_SCHEDULE";
-                    Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, _Authorized);
+                    if (!IsShowTab) {
+                        AuthorizedModel _Authorized = __Authorized;
+                        string _crmBarFunctionCd = "CRMBAR_SCHEDULE";
+                        Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, _Authorized);
+                    } else {
+                        Show_Detail(DetailTitle);
+                    }                    
                     break;
                 default:
                     Show_Detail(DetailTitle);

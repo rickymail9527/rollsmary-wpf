@@ -59,7 +59,8 @@ BEGIN
         wUpdBy BIGINT, wUpdDt DATETIME2, wPrtPage INT, wPrtRow INT, wRollTranBal NUMERIC(22, 6), 
         wIOURefNo VARCHAR(50), wSettleInstantTranNo VARCHAR(20), wYear VARCHAR(4), wMonth VARCHAR(2), wAgentCodeIn VARCHAR(14), 
         wCageDailyBal NUMERIC(22, 6), wCageMthBal NUMERIC(22, 6), wCurrCode VARCHAR(3), wFxRate NUMERIC(12, 6), wIsMthInterestRoll CHAR(1), 
-        wIsLocalCapital CHAR(1), wAuthBy BIGINT, wFxRateChip NUMERIC(12, 6), wRollingHKD NUMERIC(22, 6), wTelbSessionID VARCHAR(35), wRollSource VARCHAR(15), wGuid VARCHAR(30), wSettleCurrCode VARCHAR(3)
+        wIsLocalCapital CHAR(1), wAuthBy BIGINT, wFxRateChip NUMERIC(12, 6), wRollingHKD NUMERIC(22, 6), wTelbSessionID VARCHAR(35), wRollSource VARCHAR(15), 
+		wGuid VARCHAR(30), wSettleCurrCode VARCHAR(3), wSettleInstantRefNo VARCHAR(20)
 	)
 
 	-- better don't put everything within try, for example
@@ -92,7 +93,8 @@ BEGIN
 	                wUpdBy,wUpdDt,wPrtPage,wPrtRow,wRollTranBal,
 	                wIOURefNo,wSettleInstantTranNo,wYear,wMonth,wAgentCodeIn,
 	                wCageDailyBal,wCageMthBal,wCurrCode,wFxRate,wIsMthInterestRoll,
-	                wIsLocalCapital, wTelbSessionID, wFxRateChip, wRollingHKD, wRollSource, wGuid, wSettleCurrCode)
+	                wIsLocalCapital, wTelbSessionID, wFxRateChip, wRollingHKD, wRollSource, 
+					wGuid, wSettleCurrCode, wSettleInstantRefNo)
 			SELECT
 	            -- Can use dbo.fnGetAllFieldNameInTable('eRollTranDtl','','N','N','N','') to get below string
 				RowID,wCompNo,wCageCodeIn,wTranNo,wSeqNo,
@@ -101,7 +103,8 @@ BEGIN
 	                wUpdBy,wUpdDt,wPrtPage,wPrtRow,wRollTranBal,
 	                wIOURefNo,wSettleInstantTranNo,wYear,wMonth,wAgentCodeIn,
 	                wCageDailyBal,wCageMthBal,wCurrCode,wFxRate,wIsMthInterestRoll,
-	                wIsLocalCapital, wTelbSessionID, wFxRateChip, wRollingHKD, ISNULL(wRollSource, ''), ISNULL(wGuid,''), ISNULL(wSettleCurrCode,wCurrCode)
+	                wIsLocalCapital, wTelbSessionID, wFxRateChip, wRollingHKD, ISNULL(wRollSource, ''), 
+					ISNULL(wGuid,''), ISNULL(wSettleCurrCode,wCurrCode), ISNULL(wSettleInstantRefNo, '')
 			FROM
 				#sDataSet
 	    END
@@ -123,7 +126,9 @@ BEGIN
                 wCageMthBal = tmp.wCageMthBal, wCurrCode = tmp.wCurrCode, wFxRate = tmp.wFxRate, 
                 wIsMthInterestRoll = tmp.wIsMthInterestRoll, wIsLocalCapital = tmp.wIsLocalCapital, 
                 wAuthBy = tmp.wAuthBy, wFxRateChip = tmp.wFxRateChip, wRollingHKD = tmp.wRollingHKD, 
-                wTelbSessionID = tmp.wTelbSessionID, wRollSource = ISNULL(tmp.wRollSource, '') , wGuid = ISNULL(tmp.wGuid,'') , wSettleCurrCode = ISNULL(tmp.wSettleCurrCode, ct.wSettleCurrCode)
+                wTelbSessionID = tmp.wTelbSessionID, wRollSource = ISNULL(tmp.wRollSource, '') , 
+				wGuid = ISNULL(tmp.wGuid,'') , wSettleCurrCode = ISNULL(tmp.wSettleCurrCode, ct.wSettleCurrCode),
+				wSettleInstantRefNo = ISNULL(tmp.wSettleInstantRefNo, ct.wSettleInstantRefNo)
         	FROM
 	            [dbo].[eRollTranDtl] ct WITH (ROWLOCK)
 	        INNER JOIN

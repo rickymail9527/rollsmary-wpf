@@ -96,3 +96,23 @@ SET ert.wOutDateTime = tt.CheckOutDT
 FROM SUNERP.dbo.TelebetTran tt
 INNER JOIN Rollsmary.dbo.eRollTran ert ON ert.wTelbSessionID = tt.AdmissionID
 WHERE tt.SysStatus = 'C' AND tt.CheckOutDT IS NOT NULL AND ert.wOutDateTime IS NULL
+
+
+(7)用於E城截更流程按CompNo分mQueProcsGroup, 一個公司一個ProcsType,因爲現時運行速度慢
+1.[RollsMary][spa].[SetQueProcs]
+
+(8)OP#29936,集團每日客上大於800萬日結訊息
+1.[RollsMary].[telb].[SCMv3_GetSMSMoreThanEightMillionDaily]
+2.update mSMSLexL1
+
+UPDATE RollsMary.dbo.mSMSLexL1
+SET wTemplateValue = N'客上大於800萬日結
+<wDate>
+
+<wDetailStr>'
+WHERE wTemplateType = 'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY'
+
+(9)E城電投生成轉碼卡的時候，如果有B數單，需要insert data到eRollTranDtlBPlay
+1.[SUNERP].[spa].[SetProcessTelebetCustWinLossTran]
+2.[SUNERP].[spa].[SetTelebetChangeZone]
+3.[SUNERP].[util].[RecalSCMv3TelebetPitTran]

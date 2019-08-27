@@ -323,20 +323,29 @@ BEGIN
 	-------------------------------------------------------------------------------
 	-- Get Return IOU List after the cutoffDate
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = @pDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
     ;WITH cteAllIOUTran AS (
 		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wCurDateTime FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wCurDateTime FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wCurDateTime FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
     )
     Insert into #sAfterRtnList
     Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD) From cteAllIOUTran e
     	inner join #sTmpLevelList v on v.wAgentCodeIn=e.wAgentCodeIn
     Where 
     	Convert(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) > @pDate
-    	And e.wTranType IN ('SR','IR','CIR') 
+    	And e.wTranType IN ('SR','IR','CIR','PR') 
     	And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
     Group by e.wTranType, e.wRefNo, e.wAgentCodeIn
 --Select * from #sAfterRtnList order by wRefNo
@@ -518,7 +527,7 @@ BEGIN
 			 wAgentCodeIn, wUpdBy, wTranType, wStatus, wLastSettleDate, wAgentCodeInRoll FROM dbo.eIOUTran AS eit
 			 UNION ALL
 			 SELECT wCheckOutDateTime, wCurDateTime, wCreditDay, wCompNo, wCageCodeIn, RowId, wRefNo, wAmountHKD, wTotSetAmtHKD,
-			 wAgentCodeIn, wUpdBy, wTranType, wStatus, wLastSettleDate, wAgentCodeInRoll FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+			 wAgentCodeIn, wUpdBy, wTranType, wStatus, wLastSettleDate, wAgentCodeInRoll FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
@@ -555,7 +564,7 @@ BEGIN
 			And (@pShowLineGrp='' or ag2.wLineGrp=@pShowLineGrp)
 			And (iou.wTranType In ('IO','CIO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-			AND iou.wTranType IN ('SO','IO','CIO')
+			AND iou.wTranType IN ('SO','IO','CIO','PO')
 			AND (@pTranType = 'C' or  (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pDate))	
 			AND Convert(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
@@ -599,7 +608,7 @@ BEGIN
 			 wAmountHKD, wTotSetAmtHKD, wStatus, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate FROM dbo.eIOUTran AS eit
 			 UNION ALL
 			 SELECT wCreditDay, wCheckOutDateTime, wCurDateTime, wAgentCodeIn, wCageCodeIn, wCompNo, RowId, wRefNo, 
-			 wAmountHKD, wTotSetAmtHKD, wStatus, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+			 wAmountHKD, wTotSetAmtHKD, wStatus, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
@@ -642,7 +651,7 @@ BEGIN
 			And (@pShowLineGrp='' or ag2.wLineGrp=@pShowLineGrp)
 			And (iou.wTranType In ('IO','CIO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-			AND iou.wTranType IN ('SO','IO','CIO')
+			AND iou.wTranType IN ('SO','IO','CIO','PO')
 			AND (@pTranType = 'C' or @pShowOverDue = 'I' or (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pDate))	
 			AND Convert(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
@@ -1184,7 +1193,7 @@ BEGIN
 	SET @sUpdDt = GETDATE()
 	--
 	--exec spa.WriteTableLog @sDefaultMainCompNo, @sCageCodeIn, @sAgentCodeIn, 0, N'spqGetIOUWarnList', null, @sContentNew, 'i', @pUpdBy, @sUpdDt, 
-	exec spa.WriteTableLog sDefaultMainCageCodeIn, @sCageCodeIn, @sAgentCodeIn, 0, N'spqGetIOUWarnList', null, @sContentNew, 'i', @pUpdBy, @sUpdDt, 
+	exec spa.WriteTableLog @sDefaultMainCompNo, @sCageCodeIn, @sAgentCodeIn, 0, N'spqGetIOUWarnList', null, @sContentNew, 'i', @pUpdBy, @sUpdDt, 
 								   @sLogRtnCode output, @sLogErrMsg output
 	--
 	IF OBJECT_ID('tempdb..#sAfterRtnList') IS NOT NULL

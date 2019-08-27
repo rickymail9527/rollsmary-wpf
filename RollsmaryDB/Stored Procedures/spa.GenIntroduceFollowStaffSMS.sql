@@ -41,7 +41,10 @@ BEGIN
 			@sAgentLevel INT, --層次
 			@sAgentIdentity VARCHAR(20), --戶口身份
 			@sIsExistMDFollow CHAR(1) = 'N', --是否有MD主跟進人，wDept = 'DEVELOP'
-			@sIsExistVIPFollow CHAR(1) = 'N' --是否有VIP主跟進人，wDept = 'HOUSEKEEPER'
+			@sIsExistVIPFollow CHAR(1) = 'N', --是否有VIP主跟進人，wDept = 'HOUSEKEEPER'
+			@sUpLvl3AgentCodeIn VARCHAR(14) = '', --上線第3層
+			@sUpLvl3AgentIdentity VARCHAR(20), --上線第3層戶口身份
+			@sCurPeriod	VARCHAR(6) = FORMAT(dbo.fnUTC8Now(), 'yyyyMM');
 
 	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
 
@@ -86,6 +89,9 @@ BEGIN
 		BEGIN
 			SET @sTemplateType = ''
 			SET @sIsNeedSend = 'N'
+			SET @sAgentIdentity = ''
+			SET @sUpLvl3AgentCodeIn = ''
+			SET @sUpLvl3AgentIdentity = ''
 
 			SELECT @sAgentCodeIn = wAgentCodeIn, @sAgentLevel = wAgentLevel, @sIsExistMDFollow = wIsExistMDFollow, @sIsExistVIPFollow = wIsExistVIPFollow
 			FROM @sAgentFollowTemp
@@ -111,7 +117,16 @@ BEGIN
 				END
 				ELSE IF @sAgentLevel BETWEEN 4 AND 9 --新開戶代理及股東下線（4-9層）只是VIP跟進
 				BEGIN
-					IF(@sIsExistVIPFollow = 'Y')
+					SELECT @sUpLvl3AgentCodeIn = mal.wLvlAgentCodeIn
+					FROM dbo.mAgentLevel mal
+					WHERE mal.wAgentCodeIn = @sAgentCodeIn AND
+						 (mal.wEffectYearMth <= @sCurPeriod AND (mal.wExpireYearMth = '' OR mal.wExpireYearMth >= @sCurPeriod)) AND
+						 mal.wAgentLevel = 3
+
+					SELECT @sUpLvl3AgentIdentity = wAgentIdentity
+					FROM dbo.fnGetAgentIdentity(@sUpLvl3AgentCodeIn)
+
+					IF(@sIsExistVIPFollow = 'Y' AND @sUpLvl3AgentIdentity <> 'GAMBLERS')
 					BEGIN
 						SET @sTemplateType = 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9'
 						SET @sIsNeedSend = 'Y' 	 

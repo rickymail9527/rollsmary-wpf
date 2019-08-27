@@ -125,7 +125,8 @@ BEGIN
 		wForeignType char(1),
 		wAgentPaySettle char(1),
 		wPlayType VARCHAR(10),
-		wChipCode VARCHAR(10)
+		wChipCode VARCHAR(10), 
+		wRewardCommRate NUMERIC(18,4)
 	);
 	Create table #sSpecialIOUUpdate
     (
@@ -183,6 +184,21 @@ BEGIN
 		wRefNo VARCHAR(15), 
 		wAmount NUMERIC(18,4)
 	);
+
+	CREATE TABLE #tmpCommRateReWards (
+		wCompNo INT,
+		wCageCodeIn VARCHAR(14),
+		wRollTypeCode VARCHAR(10),
+		wPlayType VARCHAR(5),
+		wChipCode VARCHAR(10),
+		wCurrCode VARCHAR(3),
+		wAgentCodeIn VARCHAR(14),
+		wLvlAgentCodeIn VARCHAR(14),
+		wCommRate NUMERIC(18, 6),
+		wDrinkRate NUMERIC(18, 6),
+		wIsRewards VARCHAR(1),
+		wIsDefault VARCHAR(1)
+	); -- 禮遇金, Alfred 20180718
 	----------------------------------------------------------------------------------------
 	IF @pIsSettle = 'N' BEGIN   -- 暫時無用		
 		set @pRtnCode = 0
@@ -198,6 +214,8 @@ BEGIN
 	Declare @sSettleDate datetime, @sSettleShift varchar(1), @sUpdBy bigint,	@sSettleDateTime datetime2
 	Declare @sProc nvarchar(50) = 'SetBPlaySettle'
 	DECLARE @sIsEasyBetRefNo CHAR(1) = 'N'
+	DECLARE @sSettlePeriod varchar(6);
+	DECLARE @sSCMCount INT = 0, @sSCMStart INT = 1, @sSCMRefNo VARCHAR(20) , @sSCMComp INT 
 
 	--Special for hold capital tran	
 	DECLARE @sPeriodCodeIn varchar(14), @sShiftDate DATETIME2, @sShift NVARCHAR(2), @sVoidRid NVARCHAR(20), @sSettleRealWinLoss NUMERIC(18,4)
@@ -213,7 +231,12 @@ BEGIN
 	
 	SELECT @sBPlayTranRID = RowID From eBPlayTran where wRefNo = @pRefNo
 
-	IF (SELECT COUNT(1) FROM dbo.eTelebetTranDtl ettd WHERE ettd.wBPlayRefNo = @pRefNo) > 0
+	IF 
+	(
+	(SELECT COUNT(1) FROM dbo.eTelebetTranDtl ettd WHERE ettd.wBPlayRefNo = @pRefNo) > 0
+	OR
+	(SELECT COUNT(1) FROM SUNERP.dbo.TelebetTranPlayTypeInfo ttpti WHERE ttpti.RefNo = @pRefNo) > 0
+	)
 	BEGIN
 		SET @sIsEasyBetRefNo = 'Y'
 	END 
@@ -226,16 +249,21 @@ BEGIN
 		SET @sSettleShift = '3';
 	END
 	-----------------------------------------------------------------------------------------------------------
-	DECLARE
-		@sNow			DATETIME2 = GETDATE(),
-		@sContentNew	NVARCHAR(MAX)
+	DECLARE @sNow DATETIME2 = GETDATE(),
+		@sContentNew NVARCHAR(MAX),
+		@sBPlayRefNo VARCHAR(20),
+		@sSettleYearMth VARCHAR(6),
+		@sBPlayDate DATE        
+
+
     BEGIN TRY	
+		
 		--- Delete Settlement
 		IF (@pIsDelete = 'Y' OR @pIsReGen = 'Y') BEGIN
 			BEGIN TRANSACTION
   
 				--Checking --------------------------------------------------------------------------------------------------------
-  				DECLARE @sBPlayRefNo VARCHAR(20), @sSettleYearMth VARCHAR(6)
+  				
 				SELECT @sSettleYearMth = wRollTranYearMth FROM dbo.eBPlayTranSettle bts WHERE wRefNo = @pRefNo AND ISNULL(wRollTranYearMth,'') != '' AND wType != 'MTHCOMM_EB'
 					
 				-- In case null value
@@ -285,6 +313,39 @@ BEGIN
 					LEFT JOIN eBPlayTranDtl epd on ep.RowID = epd.wBPlayTranRID
 				WHERE ep.wRefNo = @pRefNo
 
+				--DEL SCM SETTLE
+
+				SELECT wRowNum = ROW_NUMBER() OVER(ORDER BY RowID), * 
+				INTO #sSCMBPlay_DEL
+				FROM dbo.eSCMv3_BPlayTran 					
+				WHERE wRefBPlayNo = @pRefNo									
+										
+				SELECT @sSCMCount = COUNT(*) FROM #sSCMBPlay_DEL
+
+				WHILE (@sSCMStart <= @sSCMCount)		
+				BEGIN
+
+					SELECT @sSCMRefNo = wRefNo, @sSCMComp = wCompNo FROM #sSCMBPlay_DEL WHERE wRowNum = @sSCMStart
+
+					EXEC spa.SetSCMv3_BPlaySettle @pCompNo = @sSCMComp,                         -- int
+												@pRefNo = @sSCMRefNo,                         -- varchar(20)
+												@pSettleDate = @pSettleDate, -- datetime
+												@pIsSettle = @pIsSettle,                      -- varchar(1)
+												@pIsReGen = @pIsReGen,                       -- varchar(1)
+												@pIsDelete = @pIsDelete,                      -- varchar(1)
+												@pUpdBy = @pUpdBy,                          -- bigint
+												@pIsByPassComm = @pIsByPassComm,                  -- char(1)
+												@pRtnCode = @pRtnCode OUTPUT,         -- int
+												@pErrMessage = @pErrMessage OUTPUT    -- nvarchar(2000)
+					IF	(@pRtnCode > 0 )
+					BEGIN
+						RAISERROR (@pErrMessage, 11, 1)
+					END  
+						
+					SET @sSCMStart = @sSCMStart + 1  
+				END
+
+
 				-----
 				SET @sContentNew = 'pRefNo:' + fns.ToString(@pRefNo) + ',' + 
 								   'pIsSettle:' + fns.ToString(@pIsSettle)  + ','  + 
@@ -323,27 +384,32 @@ BEGIN
 			,@sSettleCompNo INT = @pCompNo
 			,@sSettleCageCodeIn VARCHAR(14) = ''
 
+			--轉場佣金問題
+
 			SELECT @sAgentCodeIn = bt.wAgentCodeIn
 			, @sIsSecretPlay = ISNULL(wIsSecretPlay,'N')
 			, @sPlayType = btd.wPlayType
 			, @sCurrCode = btd.wCustCurrCode			
 			, @sSettleCompNo = bt.wCompNo
+			, @sSettleYearMth = FORMAT(@sSettleDate,'yyyyMM') 
+			, @sBPlayDate = CAST(bt.wCurDateTime AS DATE) 
 			FROM eBPlayTran bt INNER JOIN eBPlayTranDtl btd ON bt.RowID = btd.wBPlayTranRID AND bt.wLastSeqNo = btd.wSeqNo WHERE bt.wRefNo = @pRefNo
 
 			SELECT @sSettleCageCodeIn = wCageCodeIn FROM dbo.mCage mc WHERE mc.wCompNo = @sSettleCompNo AND mc.wCageCode = '001'
-
+			SELECT @sPlayType = CASE WHEN mc.wLocationGrp IN ('mac01','kor01','aust01') THEN '' ELSE @sPlayType END , @sLocationGrp = mc.wLocationGrp FROM dbo.mCompany mc WHERE mc.wCompNo = @sSettleCompNo  
+			--轉場佣金問題
+			SELECT @sChipCode_A = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @sPlayType AND mrc.wCurrCode = @sCurrCode AND mrc.wShowType = '' AND (mrc.wCompNoAvailable = '' OR mrc.wCompNoAvailable LIKE '%' + CONVERT(varchar(10),@sSettleCompNo) + '%')
 
 			--************************************************************************
-			--************家軒話結算個陣唔要郁到個佣金--永久封閉*************************
+			--***************************偷食用回A 佣**********************************
+			--*************B數偷食佣金率logic修改 如發現人手修改以人手修改為準************
 			--************************************************************************
-			IF (@sIsSecretPlay = 'Y' AND @pIsByPassComm = 'N') AND 'Func off' = 'ON'  
+			IF (@sIsSecretPlay = 'Y' AND @pIsByPassComm = 'N') AND NOT EXISTS(SELECT 1 FROM dbo.eBPlayTranCommRateHistory ebptcrh WHERE ebptcrh.wRefNo = @pRefNo)
 			BEGIN
-
-				SELECT @sPlayType = CASE WHEN mc.wLocationGrp IN ('mac01','kor01','aust01') THEN '' ELSE @sPlayType END , @sLocationGrp = mc.wLocationGrp FROM dbo.mCompany mc WHERE mc.wCompNo = @sSettleCompNo  
-				SELECT @sChipCode_A = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @sPlayType AND mrc.wCurrCode = @sCurrCode AND mrc.wShowType = ''
 
 				CREATE TABLE #tmpCommRate (
 					wCompNo INT,
+					wCageCodeIn VARCHAR(14),
 					wRollTypeCode VARCHAR(10),
 					wPlayType VARCHAR(5),
 					wChipCode VARCHAR(10),
@@ -351,11 +417,14 @@ BEGIN
 					wAgentCodeIn VARCHAR(14),
 					wLvlAgentCodeIn VARCHAR(14),
 					wCommRate NUMERIC(18, 6),
-					wDrinkRate NUMERIC(18, 6)
+					wDrinkRate NUMERIC(18, 6),
+					wIsRewards VARCHAR(1),
+					wIsDefault VARCHAR(1)
 				)
 
 				CREATE TABLE #tmpCommRateReal (
 					wCompNo INT,
+					wCageCodeIn VARCHAR(14),
 					wRollTypeCode VARCHAR(10),
 					wPlayType VARCHAR(5),
 					wChipCode VARCHAR(10),
@@ -363,22 +432,24 @@ BEGIN
 					wAgentCodeIn VARCHAR(14),
 					wLvlAgentCodeIn VARCHAR(14),
 					wCommRate NUMERIC(18, 6),
-					wDrinkRate NUMERIC(18, 6)
+					wDrinkRate NUMERIC(18, 6),
+					wIsRewards VARCHAR(1),
+					wIsDefault VARCHAR(1)
 				)
-
-				DECLARE @sSettlePeriod varchar(6)
+				
 				SELECT @sSettlePeriod = wYear + wMonth FROM dbo.mSettlePeriod msp WHERE @sSettleDate BETWEEN msp.wStartDate AND msp.wEndDate AND msp.wCompNo = @sSettleCompNo AND msp.wCageCodeIn = @sSettleCageCodeIn
 				
 				INSERT INTO #tmpCommRate
-				EXEC spq.GetCommRate @sSettleCompNo, @sSettlePeriod, @sAgentCodeIn, @sAgentCodeIn, '', 'Y';
+				EXEC spq.GetCommRate_BPlay @sSettleCompNo, @sSettleCageCodeIn, @sSettlePeriod, @sAgentCodeIn, @sAgentCodeIn, '', 'Y';
 
+				-- Get Confirmed Rate
 				;WITH cteRollingTypeCode AS (
-					SELECT ertdr.wRollTypeCode
+					SELECT TOP 1 ertdr.wRollTypeCode
 					FROM dbo.eRollTranDtlRatio ertdr
 					INNER JOIN eRollTranDtlBPlay ertdbp
 						ON ertdbp.wReferRID = ertdr.wReferRID
 					WHERE ertdbp.wBPlayTranRefNo = @pRefNo
-						AND ertdr.wRollInput > 0
+						AND (ertdr.wRollInput > 0 OR ertdr.wRollRatio > 0)
 					GROUP BY ertdr.wRollTypeCode
 				), cteCommRate AS (
 					SELECT TOP 1 tcr.* FROM #tmpCommRate tcr
@@ -388,13 +459,17 @@ BEGIN
 					AND tcr.wCompNo = @sSettleCompNo		
 					AND tcr.wPlayType = @sPlayType			
 					AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')
+					AND tcr.wIsRewards <> 'Y'
+					AND (tcr.wCommRate > 0
+					OR tcr.wDrinkRate > 0)
 					ORDER BY tcr.wCommRate + wDrinkRate
 				)
 
 				INSERT INTO #tmpCommRateReal
 				SELECT * FROM cteCommRate
 				
-				UPDATE bt SET bt.wCompCommRate = tcr.wCommRate * 100 + bt.wForeignCommRate
+				--偷食...食津變佣金
+				UPDATE bt SET bt.wCompCommRate = tcr.wCommRate * 100 
 				, bt.wCompDrinkRate = tcr.wDrinkRate * 100
 				FROM eBPlayTran bt 
 				INNER JOIN eBPlayTranDtl btd 
@@ -407,7 +482,7 @@ BEGIN
 				AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
 				WHERE bt.wRefNo = @pRefNo
 
-				UPDATE btd SET btd.wCommRate = tcr.wCommRate * 100 + bt.wForeignCommRate
+				UPDATE btd SET btd.wCommRate = tcr.wCommRate * 100 
 				, btd.wDrinkRate = tcr.wDrinkRate * 100
 				FROM eBPlayTran bt 
 				INNER JOIN eBPlayTranDtl btd 
@@ -422,6 +497,7 @@ BEGIN
 
 
 			END
+
 			-------------------------------------------------------------------------------------------------------
 
 			----------------------------------------------Start----------------------------------------------------
@@ -436,7 +512,7 @@ BEGIN
 									   wStatusPlace, wStatusBPlay, 
 									   wRatio, 
 									   wCapitalType, wGameSite, wCurDateTime,wCustType,wForeignCommRate,wForeignType,wAgentPaySettle,
-									   wPlayType,wChipCode)
+									   wPlayType,wChipCode,wRewardCommRate)
 			Select fd.wBPlayTranRID, f.wRefNo, fd.wDate, fd.wAgentCodeIn, f.wCustomerRID, f.wCustExtID, isnull(fd.wGameSiteTax,0) as wGameSiteTax,
 				   isnull(fd.wCommRate, 0) as wCustCommRate, isnull(fd.wDrinkRate, 0) as wCustDrinkRate, isnull(fd.wDiscountRebateRate, 0) as wCustDiscountRebateRate, isnull(fd.wAirTicketRebate, 0) as wCustAirTicketRebate, 
 				   isnull(f.wCompCommRate, 0) as wCompCommRate, isnull(f.wCompDrinkRate, 0) as wCompDrinkRate, isnull(f.wCompDiscountRebateRate, 0) as wCompDiscountRebateRate, 
@@ -445,7 +521,7 @@ BEGIN
 				   fd.wStatusPlace, fd.wStatusBPlay,
 				   (Select isnull(sum(fa.wRatio + fa.wShareRatio),0) From eBPlayTranAgent fa Where fa.wBPlayTranRID = fd.wBPlayTranRID) as wRatio, 
 				   wCapitalType, fd.wGameSite, f.wCurDateTime,fd.wCustType, isnull(f.wForeignCommRate,0),isnull(f.wForeignType,'N'),isnull(fd.wAgentPaySettle,'N'),
-				   fd.wPlayType,fd.wChipCode
+				   fd.wPlayType,fd.wChipCode, f.wRewardCommRate
 				From eBPlayTranDtl fd 
 				inner Join
 				eBPlayTran f on f.RowID = fd.wBPlayTranRID
@@ -462,34 +538,117 @@ BEGIN
 			END
 
 			-- OP#6089 股東偷食佣金特別設定
+			-- OP#19022 B數不全佔的佣金交收問題 2018-06-11
+			-- 只要股東有佔就要計佣金...股東佣金為..股東+代理
 			DECLARE @sCommRtnRate NUMERIC(12,6) = 0
-			IF @sIsSecretPlay = 'Y'
-			BEGIN
-				;WITH cteBPlayDtlAgent
-				AS (
-					SELECT ebpta.*
+			DECLARE @sIsParticipantRtn CHAR(1) = 'N'
+			DECLARE @sLvlAgentCodeIn VARCHAR(14) = ''
+			
+			SELECT @sLvlAgentCodeIn = ISNULL(ebpta.wAgentCodeIn,'') 
 					FROM #sBPlayTranDtl dtl
 					INNER JOIN dbo.eBPlayTranAgent ebpta
 						ON dtl.wBPlayTranRID = ebpta.wBPlayTranRID
+				WHERE ebpta.wAgentCodeIn <> dtl.wAgentCodeIn
+				AND ebpta.wParticipantName = ''
+				AND ebpta.wRatio + ebpta.wShareRatio > 0
+			
+			SET @sIsParticipantRtn = CASE WHEN ISNULL(@sLvlAgentCodeIn,'') != '' THEN 'Y' ELSE 'N' END 
+
+			IF (@sIsParticipantRtn = 'Y')
+			BEGIN
+				;WITH cteBPlayDtlAgent
+				AS (
+					SELECT SUM(ebpta.wRatio + ebpta.wShareRatio) AS wRatio
+					FROM #sBPlayTranDtl dtl
+					INNER JOIN dbo.eBPlayTranAgent ebpta
+						ON dtl.wBPlayTranRID = ebpta.wBPlayTranRID
+					WHERE ebpta.wParticipantName = ''
 					)
-				SELECT TOP 1 @sCommRtnRate = ISNULL(bs.wCommRate, 0)
+				SELECT TOP 1 @sCommRtnRate = ISNULL(bs.wCommRate, 0) - ISNULL(bs.wForeignCommRate,0)
 				FROM #sBPlayTranDtl dtl
 				INNER JOIN mBPlaySet bs
 					ON dtl.wGameSite = bs.wCompNo
 						AND dtl.wTranDate BETWEEN bs.wEffectDate AND ISNULL(bs.wExpireDate, @sNow)
 						AND (
 							dtl.wPlayType = bs.wPlayType
-							OR bs.wPlayType = 'ALL'
+							OR ISNULL(bs.wPlayType,'ALL') = 'ALL'
 							)
 						AND dtl.wCapitalType = bs.wCapitalType
 						AND dtl.wCustType = bs.wCustType
-						AND dtl.wCapitalCurrCode = bs.wCurrCode
+						AND (dtl.wCapitalCurrCode = bs.wCurrCode
+								OR ISNULL(bs.wCurrCode,'') = '')
+						AND	dtl.wChipCode = bs.wChipCode
 				INNER JOIN cteBPlayDtlAgent ebpta
-					ON ebpta.wParticipantName = ''
-						AND bs.wAgentRatio = ebpta.wRatio
-				WHERE ebpta.wAgentCodeIn != dtl.wAgentCodeIn
+					ON  bs.wAgentRatio = ebpta.wRatio
 			END
 
+			--如果偷食要CHECK AGENT 同股東中間有冇人有佣金
+			DECLARE @sSubComm TABLE  ( [wCompNo] int, [wCageCodeIn] varchar(14), [wAgentCodeIn] varchar(14), [wLvlAgentCodeIn] varchar(14), [wCommRate] decimal(18,6), [wDrinkRate] decimal(18,6), [wLevel] int )
+
+			IF @sIsSecretPlay = 'Y' AND ISNULL(@sLvlAgentCodeIn,'') != ''
+			BEGIN
+				DECLARE @sRollTypeCode VARCHAR(5)
+				;WITH cteRollTypeCode AS (
+					SELECT TOP 1 ertdr.wRollTypeCode
+					FROM dbo.eRollTranDtlRatio ertdr
+					INNER JOIN eRollTranDtlBPlay ertdbp
+						ON ertdbp.wReferRID = ertdr.wReferRID
+					WHERE ertdbp.wBPlayTranRefNo = @pRefNo
+						AND (ertdr.wRollInput > 0 OR ertdr.wRollRatio > 0)
+					GROUP BY ertdr.wRollTypeCode
+				)
+
+				SELECT @sRollTypeCode = wRollTypeCode FROM cteRollTypeCode
+
+				INSERT INTO @sSubComm
+				EXEC spq.GetCommRateWithUpLvlAgent 
+				   @pAgentCodeIn = @sAgentCodeIn, -- varchar(14)
+				   @pLvlAgentCodeIn = @sLvlAgentCodeIn, -- varchar(14)
+				   @pCompNo = @sSettleCompNo, -- int
+				   @pCageCodeIn = @sSettleCageCodeIn, -- varchar(14)
+				   @pYearMth = @sSettleYearMth, -- varchar(6)
+				   @pRollTypeCode = @sRollTypeCode, -- varchar(10)
+				   @pChipCode = @sChipCode_A, -- varchar(10)
+				   @pCurrCode = @sCurrCode, -- varchar(3)
+				   @pPlayType = @sPlayType, -- varchar(10)
+				   @pGetCompDefault = 'Y' -- varchar(1)
+
+				UPDATE @sSubComm SET wCommRate = wCommRate * 100, wDrinkRate = wDrinkRate * 100
+			END
+
+			--************************************************************************
+			--************禮遇金, Alfred 20180718**************************************
+			--************************************************************************
+			IF (@sIsSecretPlay = 'Y' AND @sSettleCompNo = 51) AND NOT EXISTS(SELECT 1 FROM dbo.eBPlayTranCommRateHistory ebptcrh WHERE ebptcrh.wRefNo = @pRefNo)
+			BEGIN			
+
+				SELECT @sSettlePeriod = wYear + wMonth FROM dbo.mSettlePeriod msp WHERE @sSettleDate BETWEEN msp.wStartDate AND msp.wEndDate AND msp.wCompNo = @sSettleCompNo AND msp.wCageCodeIn = @sSettleCageCodeIn;
+
+				INSERT INTO #tmpCommRateReWards
+				EXEC spq.GetCommRate_BPlay @sSettleCompNo, @sSettleCageCodeIn, @sSettlePeriod, @sAgentCodeIn, @sAgentCodeIn, '', 'Y', 'Y';
+
+				DELETE FROM #tmpCommRateReWards WHERE wIsRewards != 'Y' OR wCurrCode != @sCurrCode OR wRollTypeCode != @sRollTypeCode OR wChipCode != @sChipCode_A OR wPlayType != @sPlayType;
+
+				UPDATE #tmpCommRateReWards SET wCommrate = wCommRate * 100, wDrinkRate = wDrinkRate * 100;
+
+				UPDATE bt SET bt.wRewardCommRate = wCommRate
+				FROM eBPlayTran bt 
+				INNER JOIN #tmpCommRateReWards tcr
+				ON (tcr.wCurrCode = @sCurrCode OR tcr.wCurrCode = '')
+				AND tcr.wCompNo = @sSettleCompNo		
+				AND tcr.wPlayType = @sPlayType			
+				AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
+				WHERE bt.wRefNo = @pRefNo
+
+				UPDATE bt SET bt.wRewardCommRate = wCommRate
+				FROM #sBPlayTranDtl bt
+				INNER JOIN #tmpCommRateReWards tcr
+				ON (tcr.wCurrCode = @sCurrCode OR tcr.wCurrCode = '')
+				AND tcr.wCompNo = @sSettleCompNo		
+				AND tcr.wPlayType = @sPlayType			
+				AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
+				WHERE bt.wRefNo = @pRefNo
+			END;
 
 			-- Get Chip I to Cal WinLoss
 			INSERT INTO #TmpChipI_Lst
@@ -509,10 +668,9 @@ BEGIN
 			;With TmpBPlay as (
 				Select '' as wLinkType, t.wGameSiteTax, fd.wBPlayTranRID, t.wRefNo, t.wTranDate, t.wAgentCodeIn, t.wCustomerRID, t.wCustExtID, 
 						sum(isnull(fd.wRolling,0)) as wRolling, sum(isnull(fd.wWinLoss,0)) + SUM(ISNULL(tcil.wAmount, 0)) as wWinLoss, 0 as wExpense,
-						--(Select isnull(sum(fe.wAmount),0) * -1 From eBPlayTranDtlInOut fe
-						--		inner join eBPlayTranDtl fd1 on fd1.RowID=fe.wBPlayTranDtlRID 
-						--	Where fe.wInOutType = 'CASH' And fd1.wBPlayTranRID = fd.wBPlayTranRID) 							
-						0 as wCashOut,
+						(Select isnull(sum(fe.wAmount),0) From eBPlayTranDtlInOut fe
+								inner join eBPlayTranDtl fd1 on fd1.RowID=fe.wBPlayTranDtlRID 
+							Where fe.wInOutType = 'CASH' And fd1.wBPlayTranRID = fd.wBPlayTranRID) as wCashOut,
 						(Select isnull(sum(fe.wAmount),0) From eBPlayTranDtlInOut fe
 								inner join eBPlayTranDtl fd1 on fd1.RowID=fe.wBPlayTranDtlRID 
 							Where fe.wInOutType = 'TIPS' And fd1.wBPlayTranRID = fd.wBPlayTranRID) as wTips,
@@ -581,8 +739,8 @@ BEGIN
 					From eBPlayTranDtlInOut fe
 						inner join eBPlayTranDtl fd on fd.RowID=fe.wBPlayTranDtlRID 
 						inner join #sBPlayTranDtl t on t.wBPlayTranRID = fd. wBPlayTranRID
-					Where (fe.wInOutType in ('EXP' , 'TIPS') Or 
-								(fe.wInOutType not in ('EXP','TIPS') And fe.wCustFxRate <> isnull(fe.wCustToBPlaySiteFxRate, fe.wCustFxRate) Or
+					Where (fe.wInOutType in ('EXP', 'TIPS', 'CASH') Or 
+								(fe.wInOutType not in ('EXP','TIPS','CASH') And fe.wCustFxRate <> isnull(fe.wCustToBPlaySiteFxRate, fe.wCustFxRate) Or
 								 fe.wCustFxRateDiv <> isnull(fe.wCustToBPlaySiteFxRateDiv, fe.wCustFxRateDiv)))
 					Group by t.wGameSiteTax, fd.wBPlayTranRID, t.wRefNo, t.wTranDate, t.wAgentCodeIn, t.wCustomerRID, t.wCustExtID, fe.wInOutType, 
 						fd.wCapitalCurrCode, fd.wCustCurrCode, fd.wSettleCurrCode,
@@ -597,11 +755,11 @@ BEGIN
 						wCustCommRate as wCommRate, wCompDrinkRate as wDrinkRate, wCustDiscountRebateRate as wDiscountRebateRate, wCustAirTicketRebate as wAirTicketRebate,
 						wRatio,100 as wCommRatio, 1 as wSign
 					From #sBPlayTranDtl
-				--Union All
-				--Select 2 as wSeqNo, wBPlayTranRID, wLinkType, 'CUST_CASH' as wType, wAgentCodeIn, '' as wBPlayAgentCodeIn, '' as wParticipantName,
-				--		null as wCommRate, null as wDrinkRate, null as wDiscountRebateRate, null as wAirTicketRebate,
-				--		100 as wRatio, 1 as wSign
-				--	From TmpBPlay Where wLinkType In ('CASH')
+				Union All
+				Select 2 as wSeqNo, wBPlayTranRID, wLinkType, 'CUST_CASH' as wType, wAgentCodeIn, '' as wBPlayAgentCodeIn, '' as wParticipantName,
+						null as wCommRate, null as wDrinkRate, null as wDiscountRebateRate, null as wAirTicketRebate,
+						100 as wRatio,100 as wCommRatio, 1 as wSign
+					From TmpBPlay Where wLinkType In ('CASH')
 				Union ALL
 				Select 2 as wSeqNo, wBPlayTranRID, wLinkType, 'CUST_TIPS' as wType, wAgentCodeIn, '' as wForeignAgentCodeIn, '' as wParticipantName,
 						null as wCommRate, null as wDrinkRate, null as wDiscountRebateRate, null as wAirTicketRebate,
@@ -635,16 +793,20 @@ BEGIN
 						--偷食-月結
 						CASE WHEN fd.wAgentCodeIn = fa.wAgentCodeIn AND fa.wRatio + fa.wShareRatio = 0 THEN 0 ELSE 
 						--馬尼拉 佣金月結  + 越南 + 澳洲 + 柬埔寨
-						CASE WHEN fd.wAgentCodeIn = fa.wAgentCodeIn and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53') THEN 0 ELSE 
+						CASE WHEN fd.wAgentCodeIn = fa.wAgentCodeIn and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54') THEN 0 ELSE 
 						-- 馬尼拉公司 + 越南 + 澳洲 + 柬埔寨
-						CASE WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio = 0 and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53') THEN fd.wCompCommRate ELSE 
+						CASE WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio = 0 and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54') THEN fd.wCompCommRate ELSE 
 						-- 偷食 公司要回返比上線
 						CASE WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio > 0 and wCompDiffCompRatio = 0 then @sCommRtnRate ELSE
 						--Special for 雙重身份 另加如果營運/公司佔 
 						CASE WHEN fd.wAgentCodeIn != fa.wAgentCodeIn AND fa.wRatio + fa.wShareRatio = 0 THEN 0 ELSE 
 						CASE WHEN fd.wCustType = 'N' AND fd.wForeignType = 'Y'  THEN fd.wCompCommRate - fd.wForeignCommRate ELSE 
-						fd.wCompCommRate
+						fd.wCompCommRate 
 						END END	END END END END
+						--偷食時股東同AEGENT 中間有其他佣金
+						+ CASE WHEN fd.wAgentCodeIn != fa.wAgentCodeIn AND fa.wParticipantName NOT IN (N'公司',N'營運') THEN ISNULL((SELECT SUM(ssc.wCommRate + ssc.wDrinkRate) FROM @sSubComm ssc),0) ELSE 0 END 
+						--偷食時 禮遇金
+						+ CASE WHEN fd.wAgentCodeIn != fa.wAgentCodeIn AND fa.wParticipantName NOT IN (N'公司',N'營運') THEN fd.wRewardCommRate ELSE 0 END 
 						--偷食食津 - 要加比上線 
 						--OP#1324 改為B分卡 2016-0202
 						--+ CASE WHEN fd.wAgentCodeIn != fa.wAgentCodeIn AND fa.wParticipantName NOT IN (N'公司',N'營運') THEN fd.wCompDrinkRate ELSE 0 END 
@@ -664,7 +826,7 @@ BEGIN
 							when fd.wAgentCodeIn = fa.wAgentCodeIn then 100 
 
 							-- 馬尼拉公司 + 越南 + 澳洲 + 柬埔寨
-							WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio = 0 and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53') then 100
+							WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio = 0 and fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54') then 100
 
 							-- 偷食 公司要回返比上線
 							WHEN fa.wParticipantName = N'公司' and wAgnetTtlRatio > 0 and wCompDiffCompRatio = 0 then 100
@@ -695,11 +857,13 @@ BEGIN
 					Sum(Case when fa.wParticipantName in (N'公司',N'營運') then fa.wShareRatio else 0 End) as wAgentDiffCompRatio,
 					Sum(Case when fa.wParticipantName = '' then fa.wShareRatio else 0 End) as wCompDiffCompRatio,
 					Sum(Case when fa.wParticipantName in (N'公司',N'營運') then fa.wRatio + fa.wShareRatio else 0 End) as wCompTtlRatio,		--special 如果冇AGENT 食而公司又有免佣
-					Sum(Case when fa.wParticipantName = '' then fa.wRatio + fa.wShareRatio else 0 End) as wAgnetTtlRatio		--special 如果公司冇食而AGENT又有免佣
+					Sum(Case when fa.wParticipantName = '' then fa.wRatio + fa.wShareRatio else 0 End) as wAgnetTtlRatio,		--special 如果公司冇食而AGENT又有免佣
+					Sum(Case when fa.wParticipantName in (N'營運') then fa.wRatio + fa.wShareRatio else 0 End) as wOperateTtlRatio		--營運佔成
 					from #sBPlayTranDtl fd 
 					Left Join eBPlayTranAgent fa on fa.wBPlayTranRID = fd.wBPlayTranRID and fd.wAgentCodeIn != fa.wAgentCodeIn
 					group by fd.wBPlayTranRID
 					) as cr on cr.wBPlayTranRID = fd.wBPlayTranRID
+					WHERE wParticipantName != N'公司' OR (wParticipantName = N'公司' AND wOperateTtlRatio = 0)
 
 				-----Special for SunCity Member 
 				Union All
@@ -748,10 +912,12 @@ BEGIN
 				) as cr on cr.wBPlayTranRID = fd.wBPlayTranRID
 				WHERE fd.wAgentCodeIn = fa.wAgentCodeIn and fa.wParticipantName = '' AND fd.wCompCommRate > 0 and 
 				--馬尼拉 / 偷食 + 越南 + 澳洲 + 柬埔寨
-				(fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53') OR (fa.wRatio + fa.wShareRatio = 0))
+				(fd.wGameSite in ('30','33','34','36','37','39','41','51','31','43','52','53','54') OR (fa.wRatio + fa.wShareRatio = 0))
 				
-				--Special for 月結 - 馬尼拉偷食佔50% ---------------------------------------------------------------------
-				--馬尼拉 佣金月結存回  				
+				--Special for 月結 ----------------------------------------------------------------------
+				-- OP#6089 股東偷食佣金特別設定
+				-- OP#19022 B數不全佔的佣金交收問題 2018-06-11
+				-- 只要股東有佔就要計佣金...股東佣金為..股東+代理		
 				UNION All
 				Select 7 as wSeqNo, fd.wBPlayTranRID, '' as wLinkType, 'MTHCOMMRTN', '' as wAgentCodeIn, fa.wAgentCodeIn as wFBPlayAgentCodeIn, N'公司' as wParticipantName,
 						@sCommRtnRate as wCommRate, 
@@ -765,12 +931,26 @@ BEGIN
 				From #sBPlayTranDtl fd
 				Left Join eBPlayTranAgent fa on fa.wBPlayTranRID = fd.wBPlayTranRID
 				Left Join mAgent a on a.RowID = fa.wAgentCodeIn
-				WHERE fd.wAgentCodeIn != fa.wAgentCodeIn and fa.wParticipantName = '' AND fd.wCompCommRate > 0 
-				AND @sIsSecretPlay = 'Y' AND @sCommRtnRate > 0
+				WHERE fd.wAgentCodeIn != fa.wAgentCodeIn and fa.wParticipantName = '' 
+				AND @sIsParticipantRtn = 'Y' AND @sCommRtnRate > 0
+
+				--Special for 月結 ----------------------------------------------------------------------
+				--股東同AGENT 中間個層 偷食佣金
+				UNION All
+				Select 8 as wSeqNo, fd.wBPlayTranRID, '' as wLinkType, 'LVLMTHCOMM', '' as wAgentCodeIn, ssc.wLvlAgentCodeIn as wFBPlayAgentCodeIn, N'公司' as wParticipantName,
+						ssc.wCommRate as wCommRate, 
+						ssc.wDrinkRate AS wDrinkRate, 
+						0 as wDiscountRebateRate, 0 as wAirTicketRebate, 
+						0 as wRatio,
+						100	as wCommRatio,
+						1 as wSign
+				From #sBPlayTranDtl fd
+				INNER JOIN @sSubComm ssc  ON fd.wAgentCodeIn = ssc.wAgentCodeIn
+				WHERE ssc.wCommRate > 0 OR ssc.wDrinkRate > 0
 
 				--Special for 月結 - PK MARK 要求B分拆RECORD ---------------------------------------------------------------------
 				UNION All
-				Select 8 as wSeqNo, fd.wBPlayTranRID, '' as wLinkType, 'POINTPAY', '' as wAgentCodeIn, fa.wAgentCodeIn as wFBPlayAgentCodeIn, N'公司' as wParticipantName,
+				Select 9 as wSeqNo, fd.wBPlayTranRID, '' as wLinkType, 'POINTPAY', '' as wAgentCodeIn, fa.wAgentCodeIn as wFBPlayAgentCodeIn, N'公司' as wParticipantName,
 						0 as wCommRate, 
 						CASE WHEN fd.wAgentCodeIn != fa.wAgentCodeIn AND fa.wParticipantName NOT IN (N'公司',N'營運') THEN fd.wCompDrinkRate ELSE 0 END  
 						as wDrinkRate, 
@@ -784,6 +964,21 @@ BEGIN
 				WHERE fd.wAgentCodeIn != fa.wAgentCodeIn and fa.wParticipantName = '' 
 				AND @sIsSecretPlay = 'Y' 
 				AND CASE WHEN fd.wAgentCodeIn != fa.wAgentCodeIn AND fa.wParticipantName NOT IN (N'公司',N'營運') THEN fd.wCompDrinkRate ELSE 0 END  > 0
+
+				--Special for 禮遇金 ----------------------------------------------------------------------
+				--禮遇金, Alfred 20180718
+				UNION All
+				Select 10 as wSeqNo, fd.wBPlayTranRID, '' as wLinkType, 'REWARDS', '' as wAgentCodeIn, fa.wAgentCodeIn as wFBPlayAgentCodeIn, N'公司' as wParticipantName,
+						fd.wRewardCommRate as wCommRate, 
+						0 AS wDrinkRate, 
+						0 as wDiscountRebateRate, 0 as wAirTicketRebate, 
+						0 as wRatio,
+						100	as wCommRatio,
+						1 as wSign
+				From #sBPlayTranDtl fd
+				LEFT JOIN eBPlayTranAgent fa on fa.wBPlayTranRID = fd.wBPlayTranRID
+				WHERE fd.wAgentCodeIn = fa.wAgentCodeIn and fa.wParticipantName = '' and fd.wRewardCommRate > 0
+				AND @sSettleCompNo = 51
 
 			)
 
@@ -815,7 +1010,7 @@ BEGIN
 						  WHEN oc.wType='OVERSEA' THEN 
 								(CASE WHEN wHaveCapitalToCompExchangeDiff = 'N' Or (t.wCapitalFxRate = t.wCapitalToCompFxRate) THEN t.wCapitalToCompFxRate
 								ELSE (t.wCapitalFxRate - t.wCapitalToCompFxRate) END) 
-						  WHEN oc.wType IN ('COMP','MTHCOMM','MTHCOMMRTN') THEN
+						  WHEN oc.wType IN ('COMP','MTHCOMM','MTHCOMMRTN','LVLMTHCOMM','REWARDS') THEN
 								t.wCapitalToCompFxRate 
 						  END) as wCapitalFxRate,			
 					---
@@ -824,7 +1019,7 @@ BEGIN
 						  WHEN oc.wType='OVERSEA' THEN
 								(CASE WHEN wHaveCapitalToCompExchangeDiff = 'N' Or (t.wCapitalFxRateDiv = t.wCapitalToCompFxRateDiv) THEN 1
 								ELSE 1 - Round(t.wCapitalToCompFxRateDiv/t.wCapitalFxRateDiv,5) END)
-						  WHEN oc.wType IN ('COMP','MTHCOMM','MTHCOMMRTN','POINTPAY') THEN
+						  WHEN oc.wType IN ('COMP','MTHCOMM','MTHCOMMRTN','POINTPAY','LVLMTHCOMM','REWARDS') THEN
 								Round(t.wCapitalToCompFxRateDiv/t.wCapitalFxRateDiv,5) 
 						  END) as wCapitalFxRateDivRatio,		   
 					---
@@ -833,10 +1028,10 @@ BEGIN
 					isnull(t.wExpense,0) as wCapitalCurr_Exp,
 
 					-- All Company
-					(CASE WHEN oc.wType In ('CUST','CUST_CASH','COMP_ALL','MTHCOMM','MTHCOMMRTN','POINTPAY') AND (oc.wParticipantName != N'海外廳')  THEN 
+					(CASE WHEN oc.wType In ('CUST','CUST_CASH','COMP_ALL','COMP','MTHCOMM','MTHCOMMRTN','POINTPAY','LVLMTHCOMM','REWARDS') AND (oc.wParticipantName != N'海外廳')  THEN 
 								isnull(t.wCashOut,0)
 								ELSE 0 END) as wCapitalCurr_CashOut,
-					(CASE WHEN oc.wType In ('CUST','CUST_TIPS','COMP_ALL','COMP','MTHCOMM','MTHCOMMRTN','POINTPAY') AND (oc.wParticipantName != N'海外廳')  THEN 
+					(CASE WHEN oc.wType In ('CUST','CUST_TIPS','COMP_ALL','COMP','MTHCOMM','MTHCOMMRTN','POINTPAY','LVLMTHCOMM','REWARDS') AND (oc.wParticipantName != N'海外廳')  THEN 
 								isnull(t.wTips,0)
 								ELSE 0 END) as wCapitalCurr_Tips,
 					------------------------------------------------------------------------------
@@ -857,7 +1052,7 @@ BEGIN
 						  WHEN oc.wType='OVERSEA' THEN 
 								(CASE WHEN wHaveCustToCompExchangeDiff = 'N' Or (t.wCustFxRate = t.wCustToCompFxRate) THEN t.wCustToCompFxRate
 								ELSE (t.wCustFxRate - t.wCustToCompFxRate) END) 
-						  WHEN oc.wType IN ('COMP','MTHCOMM','MTHCOMMRTN','POINTPAY') THEN
+						  WHEN oc.wType IN ('COMP','MTHCOMM','MTHCOMMRTN','POINTPAY','LVLMTHCOMM','REWARDS') THEN
 								t.wCustToCompFxRate 
 						  WHEN oc.wType in ('CUST_CASH','CUST_TIPS') THEN
 								(CASE WHEN wHaveCustToBPlaySiteExchangeDiff = 'N' Or (t.wCustFxRate = t.wCustToBPlaySiteFxRate) THEN t.wCustToBPlaySiteFxRate
@@ -869,7 +1064,7 @@ BEGIN
 						  WHEN oc.wType='OVERSEA' THEN
 								(CASE WHEN wHaveCustToCompExchangeDiff = 'N' Or (t.wCustFxRateDiv = t.wCustToCompFxRateDiv) THEN 1
 								ELSE 1 - Round(t.wCustToCompFxRateDiv/t.wCustFxRateDiv,5) END)
-						  WHEN oc.wType IN ('COMP','MTHCOMM','MTHCOMMRTN','POINTPAY') THEN
+						  WHEN oc.wType IN ('COMP','MTHCOMM','MTHCOMMRTN','POINTPAY','LVLMTHCOMM','REWARDS') THEN
 								Round(t.wCapitalToCompFxRateDiv/t.wCapitalFxRateDiv,5) 
 						  WHEN oc.wType in ('CUST_CASH','CUST_TIPS') THEN
 								(CASE WHEN wHaveCustToBPlaySiteExchangeDiff = 'N' Or (t.wCustFxRateDiv = t.wCustToBPlaySiteFxRateDiv) THEN 1
@@ -907,17 +1102,17 @@ BEGIN
 			Update #sBPlayCapitalCurrTran	
 					Set wCapitalCurr_RealWinLoss = Round((
 													--(((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100)) + isnull(wCapitalCurr_Tips,0)) + (isnull(wRolling,0) * (isnull(wCommRate,0)/100))) * (wRatio/100)) 
-													((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100)) + isnull(wCapitalCurr_Tips,0)) * (wRatio/100) 
+													((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100)) + isnull(wCapitalCurr_Tips,0) + isnull(wCapitalCurr_CashOut,0)) * (wRatio/100) 
 													+ ROUND((isnull(wRolling,0) * (isnull(wCommRate,0)/100)) * (wCommRatio/100),0)) 
-													+ isnull(wCapitalCurr_CashOut,0) + isnull(wCapitalCurr_Exp,0)) * wSign, 0)
+													 + isnull(wCapitalCurr_Exp,0)) * wSign, 0)
 					Where wType Not In ('CUST_EXP', 'COMP_EXP', 'CUST','COMP_ALL')
 
 			Update #sBPlayCapitalCurrTran	
 					Set wCapitalCurr_RealWinLoss = Round((
 													--(((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100)) + isnull(wCapitalCurr_Tips,0)) + (isnull(wRolling,0) * (isnull(wCommRate,0)/100))) * (wRatio/100)) 
 													--(((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100)) + isnull(wCapitalCurr_Tips,0)) * (wRatio/100) + (isnull(wRolling,0) * (isnull(wCommRate,0)/100)) * (wCommRatio/100))) 
-													((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100)) + isnull(wCapitalCurr_Tips,0)) * (wRatio/100) )
-													+ isnull(wCapitalCurr_CashOut,0) + isnull(wCapitalCurr_Exp,0)) * wSign, 0)
+													((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100)) + isnull(wCapitalCurr_Tips,0) + isnull(wCapitalCurr_CashOut,0)) * (wRatio/100) )
+													+ isnull(wCapitalCurr_Exp,0)) * wSign, 0)
 					Where wType In ( 'CUST','COMP_ALL')
 
 
@@ -925,9 +1120,9 @@ BEGIN
 			Update  scomp	
 					Set wCapitalCurr_RealWinLoss = Round((
 													--(((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100)) + isnull(wCapitalCurr_Tips,0)) + (isnull(wRolling,0) * (isnull(wCommRate,0)/100))) * (wRatio/100)) 
-													((scomp.wWinLoss * (1- (isnull(scomp.wDiscountRebateRate,0)/100)) + isnull(scomp.wCapitalCurr_Tips,0)) * (scomp.wRatio/100) 
+													((scomp.wWinLoss * (1- (isnull(scomp.wDiscountRebateRate,0)/100)) + isnull(scomp.wCapitalCurr_Tips,0) + isnull(scomp.wCapitalCurr_CashOut,0)) * (scomp.wRatio/100) 
 													- ROUND((isnull(scomp.wRolling,0) * (isnull(scomp.wCommRate,0)/100)) * (scomp.wCommRatio/100),0)) 
-													+ isnull(scomp.wCapitalCurr_CashOut,0) + isnull(scomp.wCapitalCurr_Exp,0)) * scomp.wSign, 0)
+													+ isnull(scomp.wCapitalCurr_Exp,0)) * scomp.wSign, 0)
 					from #sBPlayCapitalCurrTran scomp
 					Left Join  #sBPlayCapitalCurrTran scust on scomp.wBPlayAgentCodeIn = scust.wAgentCodeIn and scust.wType = 'CUST'
 					Where scomp.wType In ('Comp') and scomp.wBPlayAgentCodeIn = scust.wAgentCodeIn
@@ -941,14 +1136,77 @@ BEGIN
 													--(((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100))) + (isnull(wRolling,0) * (isnull(wCommRate,0)/100))) * (wRatio/100)) 
 													(((wWinLoss * (1- (isnull(wDiscountRebateRate,0)/100))) * (wRatio/100) 
 													+ ROUND((isnull(wRolling,0) * (isnull(wCommRate,0)/100)) * (wCommRatio/100),0)))
-													+ isnull(wCapitalCurr_Drink,0) + isnull(wCapitalCurr_CashOut,0) + isnull(wCapitalCurr_Exp,0)) * wSign, 0)
+													+ isnull(wCapitalCurr_Drink,0) + isnull(wCapitalCurr_Exp,0)) * wSign, 0)
 					Where wType In ('CUST_EXP', 'COMP_EXP')
 			---
 			Update #sBPlayCapitalCurrTran	
 					Set wCapitalCurr_RealWinLoss = (CASE WHEN wCapitalCurr_RealWinLoss > 0 THEN 0 ELSE wCapitalCurr_RealWinLoss END)
-					Where wType In ('CUST_EXP', 'COMP_EXP')
+					Where wType In ('CUST_EXP', 'COMP_EXP');
 
---Select * from #sBPlayCapitalCurrTran Order by wSeqNo, wBPlayTranRID, wAgentCodeIn, wBPlayAgentCodeIn
+			------------------------------------------------------------------
+			--B數(OP#21108,B數偷食結算$1差公式優化)
+			WITH cteDetail AS (
+				SELECT SUM(scomp.wCapitalCurr_Comm) AS wCapitalCurr_Comm_Comp, 0 AS wCapitalCurr_Comm_CUST
+                FROM #sBPlayCapitalCurrTran scomp
+				Left Join  #sBPlayCapitalCurrTran scust on scomp.wBPlayAgentCodeIn = scust.wAgentCodeIn and scust.wType = 'CUST'
+				WHERE scomp.wType = 'Comp' AND scust.wBPlayAgentCodeIn IS NULL AND scomp.wParticipantName = ''
+				UNION ALL
+                SELECT 0 AS wCapitalCurr_Comm_Comp, SUM(scomp.wCapitalCurr_Comm) AS wCapitalCurr_Comm_CUST
+                FROM #sBPlayCapitalCurrTran scomp
+				WHERE scomp.wType = 'CUST'
+			), cteData AS (
+				SELECT SUM(wCapitalCurr_Comm_Comp) AS wCapitalCurr_Comm_Comp, SUM(wCapitalCurr_Comm_CUST) AS wCapitalCurr_Comm_CUST
+				FROM cteDetail
+			), cteBPlayCapitalCurrTran AS (
+				SELECT wSeqNo,
+                       wBPlayTranRID,
+                       wRefNo,
+                       wTranDate,
+                       wType,
+                       wAgentCodeIn,
+                       wBPlayAgentCodeIn,
+                       wParticipantName,
+                       wGameSiteTax,
+                       wCommRate,
+                       wDrinkRate,
+                       wDiscountRebateRate,
+                       wAirTicketRebate,
+                       wRatio,
+                       wCommRatio,
+                       wSign,
+                       wRolling,
+                       wWinLoss,
+                       wCapitalCurrCode,
+                       wCapitalFxRate,
+                       wCapitalFxRateDiv,
+                       wCapitalFxRateDivRatio,
+                       wCapitalCurr_Comm,
+                       wCapitalCurr_Drink,
+                       wCapitalCurr_Exp,
+                       wCapitalCurr_CashOut,
+                       wCapitalCurr_WinLossDiscountRebate,
+                       wCapitalCurr_WinLossAfterDiscount,
+                       wCapitalCurr_RealWinLoss,
+                       wCapitalCurr_AirTicketRebate,
+                       wCapitalCurr_Tips,
+                       wCustCurrCode,
+                       wCustFxRate,
+                       wCustFxRateDiv,
+                       wCustFxRateDivRatio,
+                       wSettleCurrCode,
+                       wFxRate,
+					   SUM(wCapitalCurr_Comm) OVER () AS wCapitalCurr_Comm_Summary,
+					   SUM(wCapitalCurr_Comm) OVER (ORDER BY wSeqNo, wBPlayAgentCodeIn) AS wCapitalCurr_Comm_Accumulated
+				FROM #sBPlayCapitalCurrTran
+				WHERE wType = 'LVLMTHCOMM'
+			)
+			UPDATE bcct
+			SET bcct.wCapitalCurr_Comm = CASE WHEN (cd.wCapitalCurr_Comm_Comp - cd.wCapitalCurr_Comm_CUST) > cte.wCapitalCurr_Comm_Accumulated THEN bcct.wCapitalCurr_Comm ELSE (cd.wCapitalCurr_Comm_Comp - cd.wCapitalCurr_Comm_CUST) - (cte.wCapitalCurr_Comm_Accumulated - cte.wCapitalCurr_Comm) END,
+			bcct.wCapitalCurr_RealWinLoss = CASE WHEN (cd.wCapitalCurr_Comm_Comp - cd.wCapitalCurr_Comm_CUST) > cte.wCapitalCurr_Comm_Accumulated THEN bcct.wCapitalCurr_Comm ELSE (cd.wCapitalCurr_Comm_Comp - cd.wCapitalCurr_Comm_CUST) - (cte.wCapitalCurr_Comm_Accumulated - cte.wCapitalCurr_Comm) END
+			FROM #sBPlayCapitalCurrTran bcct
+			INNER JOIN cteBPlayCapitalCurrTran cte ON bcct.wBPlayAgentCodeIn = cte.wBPlayAgentCodeIn
+			LEFT JOIN cteData cd ON 1 = 1
+			WHERE cte.wCapitalCurr_Comm_Summary != (cd.wCapitalCurr_Comm_Comp - cd.wCapitalCurr_Comm_CUST);
 
 			-------------------------------------------------------------------------------------------------------------------------
 			-- Calculate WinLoss of CustCurr, SettleCurr
@@ -1184,6 +1442,52 @@ BEGIN
 					Where wBPlayTranRID In (Select wBPlayTranRID From #sSettleTran Where wBPlayTranRID is not null) And wStatusBPlay = '10'					
 
 
+
+
+
+				IF	(@sIsEasyBetRefNo = 'Y')
+				BEGIN
+					EXEC telb.SCMv3_ActionCloneBPlayInfo @pBPlayRefNo = @pRefNo,   -- varchar(30)
+										 @pErrCode = @pRtnCode OUTPUT, -- int
+										 @pErrMsg = @pErrMessage OUTPUT    -- nvarchar(200)
+
+					IF	(@pRtnCode > 0 )
+					BEGIN
+						RAISERROR (@pErrMessage, 11, 1)
+					END    
+
+					-----------------------------------------------------------------------------------
+					SELECT wRowNum = ROW_NUMBER() OVER(ORDER BY RowID), * 
+					INTO #sSCMBPlay
+					FROM dbo.eSCMv3_BPlayTran 					
+					WHERE wRefBPlayNo = @pRefNo									
+										
+					SELECT @sSCMCount = COUNT(*) FROM #sSCMBPlay
+
+					WHILE (@sSCMStart <= @sSCMCount)		
+					BEGIN
+
+						SELECT @sSCMRefNo = wRefNo, @sSCMComp = wCompNo FROM #sSCMBPlay WHERE wRowNum = @sSCMStart
+
+						EXEC spa.SetSCMv3_BPlaySettle @pCompNo = @sSCMComp,                         -- int
+												  @pRefNo = @sSCMRefNo,                         -- varchar(20)
+												  @pSettleDate = @pSettleDate, -- datetime
+												  @pIsSettle = @pIsSettle,                      -- varchar(1)
+												  @pIsReGen = @pIsReGen,                       -- varchar(1)
+												  @pIsDelete = @pIsDelete,                      -- varchar(1)
+												  @pUpdBy = @pUpdBy,                          -- bigint
+												  @pIsByPassComm = @pIsByPassComm,                  -- char(1)
+												  @pRtnCode = @pRtnCode OUTPUT,         -- int
+												  @pErrMessage = @pErrMessage OUTPUT    -- nvarchar(2000)
+						IF	(@pRtnCode > 0 )
+						BEGIN
+							RAISERROR (@pErrMessage, 11, 1)
+						END  
+						
+						SET @sSCMStart = @sSCMStart + 1  
+					END
+				END
+
 --select * from #sSpecialIOUUpdate; return;
 
 							
@@ -1206,6 +1510,13 @@ BEGIN
 								   --'sHoldAjustAmt:' + fns.ToString(@sHoldAjustAmt) 
 				EXEC spa.writeTableLog 10, N'1000000001', N'', @sBPlayTranRID, @sProc, NULL, @sContentNew, 'i', 0, @sNow			
 			COMMIT
+
+			EXEC spa.SetQueProcsRecalRollDay
+			 @pAgentCodeIn = @sAgentCodeIn, -- varchar(14)
+			 @pFmDate = @sBPlayDate,			-- date
+			 @pToDate = @sBPlayDate,			-- date
+			 @pCompNo = @sSettleCompNo,			-- int
+			 @pCageCodeIn = @sSettleCageCodeIn; -- varchar(14)
 		END
 		/************************************************/
 		/* RESULT */
@@ -1233,7 +1544,9 @@ BEGIN
 		DROP TABLE #sSettleTran
 		if object_id('tempdb..#TmpChipI_Lst') is not null
 		DROP TABLE #TmpChipI_Lst
-
+		IF OBJECT_ID('tempdb..#tmpCommRateReWards') IS NOT NULL
+		DROP TABLE #tmpCommRateReWards
+		
 		RETURN 0      		
 	END TRY
 
@@ -1262,6 +1575,11 @@ BEGIN
 
 
 END
+
+
+
+
+
 
 
 

@@ -48,7 +48,8 @@ AS
                 CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                      ELSE usr.wCName
                 END AS wUpdByCName ,
-                ct.wUpdDt
+                ct.wUpdDt,
+                wExchangeFxRate
         FROM    [dbo].[eCashTransfer] ct
                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ct.wUpdBy
                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ct.wCrtBy

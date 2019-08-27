@@ -1590,6 +1590,15 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessSCMv3TelbAgentResetWebPasswordSMS(string pAgentCodeIn) {
+            try {
+                __info.SetSCMv3TelbAgentResetWebPasswordSMS(pAgentCodeIn);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void ProcessSCMv3TelbExitSMS(long pAdmissionID) {
             try {
                 __info.SetSCMv3TelbExitSMS(pAdmissionID);
@@ -1680,9 +1689,51 @@ namespace RollsMary.Queue {
             }
         }
 
-        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate) {
+        public void ProcessProcessPokerShiftCut(DateTime PokerShiftDate, int CompNo, string CageCodeIn, ref int? pErrCode, ref string pMsg) {
+            pMsg = String.Empty;
+            List<SetProcessPokerShiftResult> wLst = new List<SetProcessPokerShiftResult>();
             try {
-                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate);
+
+                // string pMsg;
+                wLst = __info.SetProcessPokerShiftInfo(PokerShiftDate, CompNo, CageCodeIn, ref pErrCode, ref pMsg);
+                foreach (SetProcessPokerShiftResult item in wLst) {
+                    if (!((item.RowID ?? 0) == 0)) {
+                        GetPokerTran_ByRowIDResult result = __info.GetPokerTran_ByRowIDInfo(item.RowID ?? 0);
+                        __info.SetProcessSyncPokerGame(result);
+                    }
+                }
+
+                if (pMsg == "")
+                    pMsg = "OK";
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                pMsg = (_ex.Message ?? "") + (pMsg ?? "");
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate, string pTranType) {
+            try {
+                __info.SetSCMv3MoreThanEightMillionDailySMS(pDate, pTranType);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessAgentProfileCreditSetSMS(long pRowID, string pCreditStatus) {
+            try {
+                __info.SetAgentProfileCreditSetSMS(pRowID, pCreditStatus);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessAgentProfileConditionSetMarkerReturnDaySMS(long pRowID, int pFromMarkerReturnDay, int pToMarkerReturnDay, string pYearMth) {
+            try {
+                __info.SetAgentProfileConditionSetMarkerReturnDaySMS(pRowID, pFromMarkerReturnDay, pToMarkerReturnDay, pYearMth);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);
@@ -1741,13 +1792,14 @@ namespace RollsMary.Queue {
                 if (_smsDataSet != null) {
                     pRt.pAgentCodeIn = _smsDataSet.wAgentCodeIn;
                     pRt.pData = _smsDataSet;
-                    var _telNumber = _smsDataSet.wStaffTel;
-                    var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
-                    if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
-                        pRt.pExtNo = _telNumber;
-                    } else {
-                        pRt.pExtNo = string.Empty;
-                    }
+                    pRt.pExtNo = _smsDataSet.wStaffADAccount;
+                    //var _telNumber = _smsDataSet.wStaffTel;
+                    //var _isTel = _smsDataSet.wStaffTel?.Replace("+", "").Replace("-", "").Replace(",", "");
+                    //if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
+                    //    pRt.pExtNo = _telNumber;
+                    //} else {
+                    //    pRt.pExtNo = string.Empty;
+                    //}
                     __info.SetTransferSMS(pRt, ref pMsg);
                 }
 
@@ -1845,6 +1897,7 @@ namespace RollsMary.Queue {
                             } else {
                                 _SMSType = SMSTemplateType.SMS_CUSTSTORE;
                             }
+
                         }
 
                         _smsModel.RowID = _RowIDForSetSMS;

@@ -12,8 +12,11 @@ CREATE TABLE [dbo].[mChip]
 [wUpdDt] [datetime2] NULL CONSTRAINT [DF__mChip__wUpdDt__3E131840] DEFAULT ([dbo].[fnUTC8Now]()),
 [wCurrCodeRelate] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSecretPlayGrpChip] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wChipType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+[wChipType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wRollingRounding] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mChip_wRollingRounding] DEFAULT ('0')
 ) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[mChip] ADD CONSTRAINT [PK__mChip__37A5467C] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'Rolling Rounding , 不同場不同貨幣轉碼限制', 'SCHEMA', N'dbo', 'TABLE', N'mChip', 'COLUMN', N'wRollingRounding'
 GO

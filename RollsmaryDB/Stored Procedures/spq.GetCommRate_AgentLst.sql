@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetCommRate_AgentLst]
 (
 	/*
-		exec spqGetCommRate 0, '201301', '1000010180', '1000010180', 'mac01', 'N'
+		exec spqGetCommRate 0, '201301', '1000010180', '1000010180', 'mac01', 'N','HKD'
 		exec spqGetCommRate 0, '201301', '1000010180', '', 'mac01', 'N'
 		exec spqGetCommRate 0, '201301', '1000010180', '', 'philip02', 'N'
 		exec spqGetCommRate 0, '201301', '1000010180', '', '', 'N'
@@ -161,8 +161,30 @@ BEGIN
 	SET @sYear = LEFT(@pYearMth, 4)
 	SET @sMonth = RIGHT(@pYearMth, 2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheSettleItemSet VARCHAR(1),
+			@sUseArcheSettleItemSetLevel VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 
+
+	SET @sTable = 'eSettleItemSet';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleItemSet OUTPUT;
+
+	SET @sTable = 'eSettleItemSetLevel';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleItemSetLevel OUTPUT;
 
     --------------------------------------------------------------------------------------	
 	IF (@pCompNo = 0 OR @pCageCodeIn = '')
@@ -208,7 +230,7 @@ BEGIN
 		;With cteAllSettleItemSetLevel AS (
 			 SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM dbo.eSettleItemSetLevel AS esisl
 			 UNION ALL
-			 SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+			 SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArcheSettleItemSetLevel = 'Y'
 		),TmpSettleItemSetLevel as (
 			Select s.wAgentCodeIn, wLvlAgentCodeIn from cteAllSettleItemSetLevel s
 			INNER JOIN #sAgentLst a
@@ -217,18 +239,18 @@ BEGIN
 				And (@pIsDnAgentCodeIn = 'N' OR (@pIsDnAgentCodeIn = 'Y' AND s.wAgentCodeIn = s.wLvlAgentCodeIn))
 		),cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION
 			Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteAllRollTranDtlRatio AS (
 			SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 			UNION ALL
-			SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+			SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 		)
 		Insert into #sAgentList_Fn
 		Select rd.wCompNo, rd.wCageCodeIn, t.wAgentCodeIn, rr.wRollTypeCode
@@ -272,7 +294,7 @@ BEGIN
 					wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 					wIntroDrinkRate01, wIntroDrinkRate02,
 					wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01
-			 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 		)
 		Insert into #sSettleItemSet_Fn
 			Select v.RowID, v.wItemSetCodeIn, v.wCompNo, v.wCageCodeIn, v.wPeriodCodeIn, isnull(v.wPlayType,''), v.wChipCode, v.wCurrCode, v.wSettleType, v.wType, v.wAgentCodeIn, v.wCompCodeIn, 
@@ -320,7 +342,7 @@ BEGIN
 					    wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 					    wIntroDrinkRate01, wIntroDrinkRate02,
 					    wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01
-				FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 		     )
 			Insert into #sSettleItemSet_Fn
 				Select v.RowID, v.wItemSetCodeIn, v.wCompNo, v.wCageCodeIn, v.wPeriodCodeIn, isnull(v.wPlayType,''), v.wChipCode, v.wCurrCode, v.wSettleType, v.wType, v.wAgentCodeIn, v.wCompCodeIn, 
@@ -344,7 +366,7 @@ BEGIN
 			;With cteAllSettleItemSetLevel AS (
 				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM dbo.eSettleItemSetLevel AS esisl
 				UNION ALL
-				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+				SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArcheSettleItemSetLevel = 'Y'
 		    ),
 		    TmpAgentList as (
 				Select s.wAgentCodeIn from cteAllSettleItemSetLevel s
@@ -379,7 +401,7 @@ BEGIN
 					    wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 					    wIntroDrinkRate01, wIntroDrinkRate02,
 					    wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01
-				FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 		     )
 			Insert into #sSettleItemSet_Fn
 				Select v.RowID, v.wItemSetCodeIn, v.wCompNo, v.wCageCodeIn, v.wPeriodCodeIn, isnull(v.wPlayType,''), v.wChipCode, v.wCurrCode, v.wSettleType, v.wType, v.wAgentCodeIn, v.wCompCodeIn, 

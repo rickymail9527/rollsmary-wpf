@@ -1611,7 +1611,7 @@
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.wIsSpecialAccount}" />
                                         </Border>
-                                        <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}" ToolTip="{Binding HighlyValuedRemark}">
                                             <TextBlock Foreground="#FABB28" Text="{x:Static lang:Lang.wIsHighlyValued}" />
                                         </Border>
                                     </StackPanel>
@@ -2456,9 +2456,9 @@
                         <StackPanel Visibility="{Binding IsShowCompAllStatusDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
-                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
                             <b:ListViewEx
                                 x:Name="lvAgentSummaryComp"
@@ -2849,6 +2849,60 @@
                                         </MultiBinding>
                                     </Button.CommandParameter>
                                 </Button>
+
+                                <!--  月結按尊華會卡  -->
+                                <!--  2019-06-05 只需要顯示尊悅尊盈，不需要顯示尊華會  -->
+                                <!--<Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelN, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeN}" />
+                                </Border>-->
+                                <!--  月結按尊悅卡  -->
+                                <Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelG, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeG}" />
+                                </Border>
+                                <!--  月結按尊盈卡  -->
+                                <Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelA, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeA}" />
+                                </Border>
+                                <!--  月結按尊皇卡  -->
+                                <!--<Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelS, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeS}" />
+                                </Border>-->
                             </StackPanel>
                             <StackPanel>
                                 <uc:UcCreditDescView DataContext="{Binding UcCreditDescVM}" />
@@ -4705,7 +4759,7 @@
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>
-                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsCallBeforeIOU, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -4742,8 +4796,8 @@
                                         </i:Interaction.Triggers>
                                     </TextBlock>
                                 </Border>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsApproveWithdrawa, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
-                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsApproveRolling, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
 
                             <dxg:GridControl

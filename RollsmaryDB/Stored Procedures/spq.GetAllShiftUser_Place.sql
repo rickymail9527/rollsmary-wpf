@@ -14,13 +14,22 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pSetDatetime)
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pSetDatetime)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheShiftUser VARCHAR(1);
+
+	SET @sTable = 'eShiftUser';
+	SET @sDateTime = @pSetDatetime;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheShiftUser OUTPUT; 	
+							
 	;WITH cteAllShiftUser AS (
 		SELECT RowID, wDutyCompNo, wDate, wShift, wUserRID, wDeptCode, wStartDt, wEndDt FROM dbo.eShiftUser AS esu WITH (nolock)
 		UNION ALL
-		SELECT RowID, wDutyCompNo, wDate, wShift, wUserRID, wDeptCode, wStartDt, wEndDt FROM arch.vwShiftUser AS vsu WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wDutyCompNo, wDate, wShift, wUserRID, wDeptCode, wStartDt, wEndDt FROM arch.vwShiftUser AS vsu WITH (nolock) WHERE @sUseArcheShiftUser = 'Y'
 	)
 	SELECT esu.wDutyCompNo,esu.wDate,esu.wShift,esu.wUserRID,mu.wCName, mu.wUsrId, mu.wName, ISNULL(ecwls.wStatus,'') AS wStatus
 	FROM cteAllShiftUser esu

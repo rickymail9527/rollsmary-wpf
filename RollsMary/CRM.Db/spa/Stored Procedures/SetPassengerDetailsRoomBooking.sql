@@ -293,8 +293,8 @@ AS
             INTO #tmpStaging
             FROM ePassengerDetails pdOut
             CROSS JOIN (SELECT wLangCd = 'en-GB' UNION SELECT 'zh-TW') AS l
-            INNER JOIN #sDataSet_SetPassengerDetails tmp ON pdOut.RowID = tmp.RowID
             INNER JOIN eBookingRoom er ON pdOut.wRoomBookingRid >0 AND pdOut.wRoomBookingRid = er.RowID
+            WHERE pdOut.wRoomBookingRid = @pRoomBookingRid
             GROUP BY er.wBookingRid, l.wLangCd;
             
             DELETE bm

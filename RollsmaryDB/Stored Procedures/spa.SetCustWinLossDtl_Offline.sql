@@ -32,7 +32,8 @@ BEGIN
     CREATE TABLE #sDataSet_OfflineRIDMapping
     (
         RowID BIGINT,
-        wTranDtlRID BIGINT,
+		wHeadTranDtlRID BIGINT ,
+		wTailTranDtlRID BIGINT ,
         wTableName VARCHAR(50),
         wOfflineRID BIGINT,
         wMappingStr VARCHAR(50),
@@ -160,7 +161,8 @@ BEGIN
             INSERT INTO #sDataSet_OfflineRIDMapping
             (
                 RowID,
-                wTranDtlRID,
+			    wHeadTranDtlRID ,
+				wTailTranDtlRID ,
                 wTableName,
                 wOfflineRID,
                 wMappingStr,
@@ -169,6 +171,7 @@ BEGIN
             )
             SELECT 0,
                    0,
+				   0,
                    'eCustWinLossDtl',
                    cwl.RowID,
                    cwl.wTableCodeIn + '_' + CAST(cwl.wSeatID AS VARCHAR(50)), -- Append eCustWinLossTran Guid Outside
@@ -185,7 +188,8 @@ BEGIN
             SET @pOfflineRIDMappingXML =
             (
                 SELECT sdsorm.RowID,
-                       sdsorm.wTranDtlRID,
+                       sdsorm.wHeadTranDtlRID,
+					   sdsorm.wTailTranDtlRID,
                        sdsorm.wTableName,
                        sdsorm.wOfflineRID,
                        sdsorm.wMappingStr,

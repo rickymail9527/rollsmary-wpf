@@ -137,8 +137,19 @@ BEGIN
 		WHERE item = '3'
 		) t
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	DECLARE @sYear VARCHAR(4)
 	DECLARE @sMonth VARCHAR(2)
@@ -153,18 +164,18 @@ BEGIN
 
 		WITH cteAllRollTran AS
 		(
-			Select RowID, wCompNo, wAgentCodeIn, wTranNo, wCardCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wCompNo, wAgentCodeIn, wTranNo, wCardCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wCompNo, wAgentCodeIn, wTranNo, wCardCode from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wPeriodCodeIn, wCageCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wPeriodCodeIn, wCageCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wPeriodCodeIn, wCageCodeIn from dbo.eRollTranDtl WITH (nolock)
 		), cteAllRollTranDtlRatio AS (
 		     SELECT ertdr.wRollTypeCode, ertdr.wReferRID, ertdr.wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		     UNION ALL
-		     SELECT vrtdr.wRollTypeCode, vrtdr.wReferRID, vrtdr.wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		     SELECT vrtdr.wRollTypeCode, vrtdr.wReferRID, vrtdr.wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     ), TmpRollRatioRec
 		AS (
 			SELECT t.wCompNo
@@ -287,7 +298,7 @@ BEGIN
 
 		WITH cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wRollDateTime, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wRollDateTime, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wRollDateTime, wRolling, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteAllIOUBonus AS (
@@ -376,12 +387,12 @@ BEGIN
 
 		WITH cteAllRollTran AS
 		(
-			Select RowID, wCompNo, wAgentCodeIn, wTranNo, wCardCode, wCurrCode, wStatus from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wCompNo, wAgentCodeIn, wTranNo, wCardCode, wCurrCode, wStatus from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wCompNo, wAgentCodeIn, wTranNo, wCardCode, wCurrCode, wStatus from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wPeriodCodeIn, wCageCodeIn, wRollDateTime, wYear, wMonth  from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wPeriodCodeIn, wCageCodeIn, wRollDateTime, wYear, wMonth  from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wPeriodCodeIn, wCageCodeIn, wRollDateTime, wYear, wMonth  from dbo.eRollTranDtl WITH (nolock)
 		), cteAllIOUBonus AS (
@@ -391,7 +402,7 @@ BEGIN
 	     ), cteAllRollTranDtlRatio AS (
 		     SELECT ertdr.wRollTypeCode, ertdr.wReferRID, ertdr.wRollRatio, ertdr.wRollInput FROM dbo.eRollTranDtlRatio AS ertdr
 		     UNION ALL
-		     SELECT vrtdr.wRollTypeCode, vrtdr.wReferRID, vrtdr.wRollRatio, vrtdr.wRollInput FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		     SELECT vrtdr.wRollTypeCode, vrtdr.wReferRID, vrtdr.wRollRatio, vrtdr.wRollInput FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     ), TmpIOUBonus
 		AS (
 			SELECT b.wRollTranNo

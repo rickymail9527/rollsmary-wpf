@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 namespace RollsMary.Rolling.Service {
     public interface IRollingRepository {
         Task<GetRollTranForUpdateByCageRp> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt);
-
+        Task<string> SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt);
+       
         Task<GetRollTranDtlForUpdateRp> GetRollTranDtlForUpdate(long pRollTranTranNo);
-
+        Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt);
         Task<GetRollTranDtlRatioRp> GetRollTranDtlRatio(long pReferRID);
 
         Task<GetIOUTranForRollingRefRp> GetIOUTranForRollingRef(GetIOUTranForRollingRefRt pRt);
@@ -64,6 +65,7 @@ namespace RollsMary.Rolling.Service {
         Task<GetRollingTranRp> GetRollingTran(GetRollingTranRt pRt);
 
         Task<GetRollingTranDtlByTranNoRp> GetRollingTranDtlByTranNo(GetRollingTranDtlByTranNoRt pRt);
+        GetRollTranDtlByTranNo_PrintRp GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt);
 
         Task<GetRollTranDtlByTranNo_CheckOutRp> GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt);
 
@@ -182,7 +184,7 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetPitRequestDtlRp> GetPitRequestDtl(GetPitRequestDtlRt pRt);
 
-        Task<GetAgentProfileAppsSettingRp> GetAgentProfileAppsSetting(GetAgentProfileAppsSettingRt pRt);
+        Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt);
         Task<GetRollingCentreSpecialRatioCheckRp> GetRollingCentreSpecialRatioCheckAsync(GetRollingCentreSpecialRatioCheckRt pRt);
 
         Task<GetRollingCentreRatioRp> GetRollingCentreRatioAsync(GetRollingCentreInfoRt pRt);
@@ -200,5 +202,11 @@ namespace RollsMary.Rolling.Service {
         GetRollingSummaryByTranNoRp GetRollingSummaryByTranNo(GetRollingSummaryByTranNoRt pRt);
 
         SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt);
+
+        Task<SetRollingCentrePokerRp> SetRollingCentrePokerAsync(SetRollingCentrePokerRt pRt);
+		
+        Task<GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt);
+		
+		Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
     }
 }

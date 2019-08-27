@@ -249,6 +249,12 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        private bool __isAgentEnabled;
+        public bool IsAgentEnabled {
+            get { return __isAgentEnabled; }
+            set { Set(() => IsAgentEnabled, ref __isAgentEnabled, value); }
+        }
+
         public PersonDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
@@ -309,6 +315,7 @@ namespace CRM.Master.ViewModel {
             IsClientSettingInfo = true;
             PersonResultData = new GetPersonAuth_MasterResult();
             IsActive = true;
+            this.IsAgentEnabled = true;
             LoadData();
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //GetPersonAuth_MasterResult _personResult = (GetPersonAuth_MasterResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData as GetPersonAuth_MasterResult);
@@ -319,6 +326,7 @@ namespace CRM.Master.ViewModel {
                 if (_personResult != null) {
                     if (_personResult.wStatus.Equals((char)Status.Terminate)) {
                         IsActive = false;
+                        this.IsAgentEnabled = false;
                         Set_CommandEnable(CommandLst.ResetCommand, false);
                     }
 
@@ -375,16 +383,18 @@ namespace CRM.Master.ViewModel {
                 LoadPersonRelationshipInfoSetting(PersonResultData.RowID);
                 KeepOldValues();
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                GetPerson_MasterResult _personResult = new GetPerson_MasterResult();
-                RollsMary.Share.Utils.CopyClassProperties(ParamIn.bData, ref _personResult);
                 PersonTravelDocLstData = new ObservableCollection<GetPersonTravelDoc_MasterResult>();
                 CasinoCardLstData = new ObservableCollection<GetPersonMemberCardResult>();
                 PersonPersonPreferenceLstData = new ObservableCollection<GetPersonPreferenceResult>();
                 PersonRelationshipLstData = new ObservableCollection<GetPersonRelationshipResult>();
                 UcUpdatedbyVM.IsShow = false;
                 wtxtTelBusiness = wtxtTelHome = wtxtTelOther = Nationality = string.Empty;
-                if (_personResult != null && !string.IsNullOrWhiteSpace(_personResult.wAgentCodeIn))
-                    PersonResultData.wAgentCodeIn = _personResult.wAgentCodeIn;
+
+                if (ParamIn?.bPageActionType?.ToString() == "UcPassengerInfoView") {
+                    PersonResultData.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                    this.IsAgentEnabled = false;
+                }
+
                 if (!string.IsNullOrEmpty(PersonResultData.wAgentCodeIn)) {
                     GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = 'A', bIp = LoginInfo.wCurrentIp });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {

@@ -52,6 +52,8 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+
         public async Task<GetAgentByAgentCodeUCRp> GetAgentByAgentCodeUCAsync(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt) {
             GetAgentByAgentCodeUCRp _rtn = new GetAgentByAgentCodeUCRp();
             using (var _client = CreateClient()) {
@@ -244,6 +246,8 @@ namespace RollsMary.Base.Service {
 
             return _rtn;
         }
+
+
 
         public async Task<GetAgentByAgentCodeRp> GetAgentByAgentCode(GetAgentByAgentCodeUCRt pRt) {
             GetAgentByAgentCodeRp _rtn = new GetAgentByAgentCodeRp();
@@ -1615,6 +1619,17 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+        public GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(long RowID) {
+            GetExpTranCard_ByRowIDRp _rtn = new GetExpTranCard_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetExpTranCard_ByRowId(new GetByRowIdRt_Base() { RowID = RowID, bUsrId = LoginInfo.wUserId, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<GetAgentGamingProductsRp> GetAgentGamingProductsAsync(GetAgentCRMBarByKeyRt pRt) {
             GetAgentGamingProductsRp _rtn = new GetAgentGamingProductsRp();
@@ -2362,6 +2377,61 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public GetSMSTemplateByTemplatePrefixRp GetSMSTemplateByTemplatePrefix(GetSMSTemplateByTemplatePrefixRt pRt) {
+            GetSMSTemplateByTemplatePrefixRp _rtn = new GetSMSTemplateByTemplatePrefixRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSTemplateByTemplatePrefix(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+        public GetAgentAuthTelByAgentCodeInRp GetAgentAuthTelByAgentCodeIn(GetAgentAuthTelByAgentCodeInRt pRt) {
+            GetAgentAuthTelByAgentCodeInRp _rtn = new GetAgentAuthTelByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentAuthTelByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+        public GetSMSLang_ByAgentCodeInRp GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt) {
+            GetSMSLang_ByAgentCodeInRp _rtn = new GetSMSLang_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSLang_ByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+
+
+        public GetSMSHistoryBySMSTypeRp GetSMSHistoryBySMSType(GetSMSHistoryBySMSTypeRt pRt) {
+            GetSMSHistoryBySMSTypeRp _rtn = new GetSMSHistoryBySMSTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSHistoryBySMSType(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt) {
             SetApiGoogleTranslateRp _rtn = new SetApiGoogleTranslateRp();
             using (var _client = CreateClient()) {
@@ -2436,15 +2506,87 @@ namespace RollsMary.Base.Service {
 
         }
 
-        public GetAgentProfileOthers_ByAgentCodeInRp GetAgentProfileOthers_ByAgentCodeIn(GetAgentProfileOthers_ByAgentCodeInRt pRt) {
-            GetAgentProfileOthers_ByAgentCodeInRp _rtn = new GetAgentProfileOthers_ByAgentCodeInRp();
+        public async Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeSUNERPAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt) {
+            GetDocumentByCategoryTypeRp _rtn = new GetDocumentByCategoryTypeRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetAgentProfileOthers_ByAgentCodeIn(pRt);
+                    _rtn = await _client.GetDocumentByCategoryTypeSUNERPAsync(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
             }
+
+            return _rtn;
+        }
+
+        public GetDocumentByCategoryTypeRp GetDocumentByCategoryTypeSUNERP(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt) {
+            GetDocumentByCategoryTypeRp _rtn = new GetDocumentByCategoryTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetDocumentByCategoryTypeSUNERP(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
+                } catch (Exception) {
+                    throw;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetDocumentRp> SetDocumentSUNERPAsync(SetDocumentRt pSetDocumentRt) {
+            SetDocumentRp _rtn = new SetDocumentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pSetDocumentRt.bActionType == 'I')
+                            pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile);
+                    }
+                    _rtn = await _client.SetDocumentSUNERPAsync(pSetDocumentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public SetDocumentRp SetDocumentSUNERP(SetDocumentRt pSetDocumentRt) {
+            SetDocumentRp _rtn = new SetDocumentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                            pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile);
+                    }
+                    _rtn = _client.SetDocumentSUNERP(pSetDocumentRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+
             return _rtn;
         }
         #endregion

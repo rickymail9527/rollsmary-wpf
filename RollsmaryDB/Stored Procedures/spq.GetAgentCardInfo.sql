@@ -50,13 +50,23 @@ AS
         IF @pPageSize <= 0
             SET @pPageSize = 0;
 
-        DECLARE @sUseArch VARCHAR(1)
-	    SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+     --   DECLARE @sUseArch VARCHAR(1)
+	    --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1);							
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
     
         ;WITH    cteAllExpTran AS (
 		  SELECT wCardCodeIn, wAmount, wExpType, wPeriodCodeIn, wCurCode, wExpGroup, wAgentCodeIn FROM dbo.eExpTran AS eet WITH ( NOLOCK )
 		  UNION ALL
-		  SELECT wCardCodeIn, wAmount, wExpType, wPeriodCodeIn, wCurCode, wExpGroup, wAgentCodeIn FROM arch.vwExpTran AS vet WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+		  SELECT wCardCodeIn, wAmount, wExpType, wPeriodCodeIn, wCurCode, wExpGroup, wAgentCodeIn FROM arch.vwExpTran AS vet WITH ( NOLOCK ) WHERE @sUseArchExpTran = 'Y'
 		),
 		cteThisMonthExp
                   AS ( SELECT   wCardCodeIn ,

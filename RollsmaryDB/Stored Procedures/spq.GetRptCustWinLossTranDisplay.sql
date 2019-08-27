@@ -14,8 +14,32 @@ AS
 BEGIN
     SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+
+			DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchBPlayTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eBPlayTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchBPlayTran OUTPUT;	--varchar(1)
+									
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
     ;WITH cteAllRollTran AS
     (
@@ -30,7 +54,7 @@ BEGIN
 		  wCurrCode,
 		  wCardCode,
 		  wAgentStaffName
-	   FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	   UNION ALL
 	   SELECT
 		  RowID,
@@ -61,19 +85,19 @@ BEGIN
     (
 	   SELECT wCapLimitAmt, wRefNo, RowID, wAgentCodeIn FROM dbo.eBPlayTran AS ebpt
 	   UNION ALL
-	   SELECT wCapLimitAmt, wRefNo, RowID, wAgentCodeIn FROM arch.vwBPlayTran AS vbpt WHERE @sUseArch = 'Y'
+	   SELECT wCapLimitAmt, wRefNo, RowID, wAgentCodeIn FROM arch.vwBPlayTran AS vbpt WHERE @sUseArchBPlayTran = 'Y'
     ),
 	    cteAllBPlayTranDtl AS
     (
 	   SELECT wSeqNo, RowID FROM dbo.eBPlayTranDtl AS ebptd
 	   UNION ALL
-	   SELECT wSeqNo, RowID FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArch = 'Y'
+	   SELECT wSeqNo, RowID FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArchBPlayTran = 'Y'
     ),
 	    cteAllBPlayTranAgent AS
     (
 	   SELECT wBPlayTranRID, wAgentCodeIn, wRatio FROM dbo.eBPlayTranAgent AS ebpta
 	   UNION ALL
-	   SELECT wBPlayTranRID, wAgentCodeIn, wRatio FROM arch.vwBPlayTranAgent AS vbpta WHERE @sUseArch = 'Y'
+	   SELECT wBPlayTranRID, wAgentCodeIn, wRatio FROM arch.vwBPlayTranAgent AS vbpta WHERE @sUseArchBPlayTran = 'Y'
     ),
 		cteAllCreditTran AS 
 	(
@@ -93,12 +117,12 @@ BEGIN
 		wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealStartTime, wCurrCode, wOperateType,
 		wPlayType, wRealEndTime, wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRouteSessionID, wRouteUsrID, wRollingAmt,
 		wBatchNo, wAgentType 
-		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	),
 	cteAllRollTranDtlBPlay AS (
 		SELECT wTranNo, wBPlayTranDtlRID FROM dbo.eRollTranDtlBPlay AS ertdbp
 		UNION ALL
-		SELECT wTranNo, wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArch = 'Y'
+		SELECT wTranNo, wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArchRollTran = 'Y'
      ),
 	    cteView AS
     (

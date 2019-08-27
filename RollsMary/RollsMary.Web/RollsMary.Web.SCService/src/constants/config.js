@@ -1,24 +1,12 @@
 //Local
-export const apisc_root = "http://localhost/RollsMary.WebAPI.SC";
-// export const apitg_root = "http://localhost/RollsMary.WebAPI.TG";
-
-// NIck
-// export const apisc_root = "http://192.168.0.244/RollsMary.WebAPI.SC";
-// export const apitg_root = "http://192.168.0.244/RollsMary.WebAPI.TG";
-
-// export const apisc_root = "http://192.168.0.146/RollsMary.WebAPI.SC";
-// export const apitg_root = "http://192.168.0.146/RollsMary.WebAPI.TG";
+// export const apisc_root = "http://localhost/RollsMary.WebAPI.SC";
 
 // UAT
 // export const apisc_root = "http://10.201.80.11:8902";
-// export const apitg_root = "http://10.201.80.11:8908";
-
-// export const apisc_root = "http://rlx-gw-test.scgdomain.com:8902";
-// export const apitg_root = "http://10.201.80.11:8908";
+export const apisc_root = "http://rlx-gw-test.scgdomain.com:8902";
 
 //Live
-// export const apisc_root = "http://rlx-gw01.scgdomain.com:8902";
-// export const apitg_root = "http://localhost/RollsMary.WebAPI.TG";
+// export const apisc_root = "https://rlx-gw01.scgdomain.com:38902";
 
 export function getLicenseKey(sys_source) {
   let wLicenseKey;

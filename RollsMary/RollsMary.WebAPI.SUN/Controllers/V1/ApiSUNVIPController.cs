@@ -4,6 +4,7 @@ using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext;
+using RollsMary.WebAPI.SUN.Helper;
 using RollsMary.WebAPI.SUN.IMService;
 using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
@@ -1757,7 +1758,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
-        public List<SUNMD_GetVIPLiveStaffMonitorListResult> SUNMD_GetVIPLiveStaffMonitorList(long pUsrRId) {
+        public List<SUNMD_GetVIPLiveStaffMonitorListResult> SUNMD_GetVIPLiveStaffMonitorList(long? pUsrRId) {
             List<SUNMD_GetVIPLiveStaffMonitorListResult> result = null;
 
             using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs)) {
@@ -2057,7 +2058,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         private async void SendMessage(string requestNo, string deptCd, string userId, string userCName, string message) {
             var xmpp = XMPPChatService.GetSingleton();
-            var nickname = deptCd + "_" + userId + "_" + userCName;
+            var nickname = deptCd + "_" + userId + "_" + userCName + "_sun";//加上_sun区别resource name，能够mary，sun同时在线
             var isSuccess = await xmpp.Login(userId, XMPPHelper.LoginKey);
             if (!isSuccess) {
                 await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);
@@ -2113,6 +2114,146 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
+        #region 訂務需求
+        // 6.1 新增訂務需求
+        [HttpPost]
+        public JsonResult<SetRequestOrderRp> SetRequestOrder([FromBody]SetRequestOrderRt pRt) {
+            var _rp = new SetRequestOrderRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            if (pRt != null) {
+                try {
+                    var _errMsg = string.Empty;
+                    var _errCode = default(int?);
+                    SUNVIP_ActionReqBookingResult[] _lst = null;
+
+                    using (var _dc = new SUNVIPDataContext(__cs)) {
+                        _lst = _dc.SUNVIP_ActionReqBooking(XElement.Parse(Xml.Serializer(new[] { pRt })), 'I', 'Y', 0, ref _errCode, ref _errMsg).ToArray();
+                    }
+
+                    _rp.wCode = _errCode.GetValueOrDefault();
+                    _rp.wSuccess = !(_errCode > 0);
+                    _rp.wMessage = _errMsg;
+                    _rp.wReqBookingRid = !_rp.wSuccess ? 0 : (_lst?.FirstOrDefault()?.RowID ?? 0);
+                } catch (Exception e) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = e.Message;
+                }
+            }
+
+            return Json(_rp);
+        }
+
+        // 6.2 取消訂單
+        [HttpPost]
+        public JsonResult<VoidRequestOrderRp> VoidRequestOrder([FromBody]VoidRequestOrderRt pRt) {
+            var _rp = new VoidRequestOrderRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            if (pRt != null) {
+                try {
+                    var _errMsg = string.Empty;
+                    var _errCode = default(int?);
+                    SUNVIP_ActionReqBookingResult[] _lst = null;
+
+                    using (var _dc = new SUNVIPDataContext(__cs)) {
+                        _lst = _dc.SUNVIP_ActionReqBooking(XElement.Parse(Xml.Serializer(new[] { pRt })), 'D', 'Y', 0, ref _errCode, ref _errMsg).ToArray();
+                    }
+
+                    _rp.wCode = _errCode.GetValueOrDefault();
+                    _rp.wSuccess = !(_errCode > 0);
+                    _rp.wMessage = _errMsg;
+                } catch (Exception e) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = e.Message;
+                }
+            }
+
+            return Json(_rp);
+        }
+
+        // 6.3 訂務列表
+        [HttpPost]
+        public JsonResult<GetRequestOrderListRp> GetRequestOrderList([FromBody]GetRequestOrderListRt pRt) {
+            var _rp = new GetRequestOrderListRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNVIP_GetReqBookingLstResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNVIP_GetReqBookingLst(XElement.Parse(Xml.Serializer(pRt ?? new GetRequestOrderListRt { }))).ToArray();
+                }
+
+                if (_lst?.Length > 0) {
+                    var _dataSetXML = XElement.Parse("<DataSet />");
+                    var _hotelXML = XElement.Parse("<HotelLst />");
+                    foreach (var hotel in _lst.Where(item => item.wBookingType == "HOTEL")) {
+                        _hotelXML.Add(hotel.wValue);
+                    }
+
+                    _dataSetXML.Add(_hotelXML);
+
+                    var _serializer = new XmlSerializer(typeof(GetRequestOrderListRp));
+                    var _result = ((GetRequestOrderListRp)_serializer.Deserialize(new StringReader(_dataSetXML.ToString())));
+
+                    _rp.HotelLst = _result.HotelLst;
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 6.4 訂務需求類型、狀態、酒店、MD,VIP,CS員工
+        [HttpGet]
+        [HttpPost]
+        public JsonResult<GetRequestOrderOptionListRp> GetRequestOrderOptionList([FromBody]GetRequestOrderOptionListRt pRt) {
+            var _rp = new GetRequestOrderOptionListRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNVIP_GetReqBookingOptionLstResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNVIP_GetReqBookingOptionLst(pRt?.pLangCd).ToArray();
+                }
+
+                if (_lst?.Length > 0) {
+                    var _serializer = new XmlSerializer(typeof(GetRequestOrderOptionListRp));
+                    var _result = ((GetRequestOrderOptionListRp)_serializer.Deserialize(new StringReader(_lst[0].wValue.ToString())));
+
+                    _rp.wBookingTypeLst = _result.wBookingTypeLst;
+                    _rp.wBookingStatusLst = _result.wBookingStatusLst;
+                    _rp.wHotelLst = _result.wHotelLst;
+                    _rp.wUserLst = _result.wUserLst;
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+        #endregion
 
         public char? ConvertTipsTranStatusToChar(string pStatus) {
             switch (pStatus) {

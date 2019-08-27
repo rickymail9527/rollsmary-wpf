@@ -1,5 +1,5 @@
 ﻿
-CREATE PROCEDURE spq.GetEvent
+CREATE PROCEDURE [spq].[GetEvent]
 (
     @pRowID BIGINT ,
     @pLangCd VARCHAR(30)
@@ -22,6 +22,8 @@ AS
             me.wStatus ,
             me.wBookingStartDate,
             me.wBookingEndDate,
+            me.wSunCRMStartDate,
+            me.wSunCRMEndDate,
             me.wCrtDt,
             me.wCrtBy,
             me.wUpdDt,

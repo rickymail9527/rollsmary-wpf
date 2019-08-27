@@ -28522,4 +28522,10 @@
   <data name="typeRREMITTANCETRANLISTREPORT_Report" xml:space="preserve">
     <value>Remittance Tran List Report</value>
   </data>
+  <data name="typeREQBOOKINGMANAGEMENT_Core" xml:space="preserve">
+    <value>Request Booking Management</value>
+  </data>
+  <data name="typeREQBOOKING_Core" xml:space="preserve">
+    <value>Request Booking Management</value>
+  </data>
 </root>

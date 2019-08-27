@@ -2,9 +2,19 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmt_Offline]
-@pAgentCodeIn varchar(14), @pYearMth varchar(6), @pCompNo int, @pLocationGrp varchar(15), @pPlayMethod varchar(15)
-WITH EXEC AS CALLER
+CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmt_Offline] (
+	/*
+		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 0, ''
+		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 0, 'mac01'
+		exec spqGetAgentSummary_RollingAmt '1000010180', '201410', 10, 'mac01'
+	*/
+	@pAgentCodeIn VARCHAR(14),
+	@pYearMth VARCHAR(6),
+	@pCompNo INT,
+	@pLocationGrp VARCHAR(15),
+	@pPlayMethod VARCHAR(15),
+	@pShowSubLevel	VARCHAR(1)	= 'N'	-- 單一:N,  B包下線: Y	-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
+	)
 AS
 BEGIN
 	SET NOCOUNT ON
@@ -22,22 +32,65 @@ BEGIN
 		wRollingCurrAmt NUMERIC(18, 4),
 		wRollingHKD NUMERIC(18, 4)
 		)
-	--SELECT * FROM @rtn r
-	--RETURN;
+
+	/*for demo
+	SELECT * FROM @rtn RETURN;
+	*/
+
+	--OP#17347 [查數易]轉碼概況加入包下線選項20180322 
+	CREATE TABLE #sAgentCodeIn (
+		wAgentCodeIn	VARCHAR(14),
+		wEffectYearMth	VARCHAR(6),
+		wExpireYearMth	VARCHAR(6)
+	)
+
 	DECLARE @sYear VARCHAR(4)
 	DECLARE @sMonth VARCHAR(2)
 
 	SET @sYear = LEFT(@pYearMth,4)
 	SET @sMonth = RIGHT(@pYearMth,2)
+	SET @pShowSubLevel = ISNULL(@pShowSubLevel,'N')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
+	-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
+	IF	ISNULL(@pShowSubLevel,'N') = 'Y' BEGIN
+		
+		INSERT INTO #sAgentCodeIn
+		        ( wAgentCodeIn,wEffectYearMth,wExpireYearMth)
+		SELECT wAgentCodeIn ,mal.wEffectYearMth,mal.wExpireYearMth
+		FROM RollsMary.dbo.mAgentLevel mal
+		WHERE  
+			mal.wLvlAgentCodeIn = @pAgentCodeIn
+		GROUP BY mal.wAgentCodeIn,mal.wEffectYearMth,mal.wExpireYearMth
+
+	END
+	ELSE BEGIN
+		INSERT INTO #sAgentCodeIn
+		        ( wAgentCodeIn,wEffectYearMth,wExpireYearMth )
+		SELECT wAgentCodeIn ,mal.wEffectYearMth,mal.wExpireYearMth
+		FROM RollsMary.dbo.mAgentLevel AS mal
+		WHERE  mal.wAgentCodeIn = @pAgentCodeIn
+		GROUP BY mal.wAgentCodeIn,mal.wEffectYearMth,mal.wExpireYearMth
+	END
+
 
 	/* Group by chip code */
 	;
 	;With cteAllWriteRollTran AS
 	(
-		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from RollsMary_Offline.dbo.eRollTran WITH (nolock)
 	), cteAllReadRollTran AS
@@ -45,7 +98,7 @@ BEGIN
 		Select vrt.RowID, vrt.wShowType, vrt.wCurrCode, vrt.wChipCode, vrt.wTranNo, vrt.wAgentCodeIn, vrt.wTelbSessionID from RollsMary.arch.vwRollTran vrt WITH (nolock) 
     LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo    
     WHERE wrt.wTranNo IS NULL
-    AND @sUseArch = 'Y'
+    AND @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select ert.RowID, ert.wShowType, ert.wCurrCode, ert.wChipCode, ert.wTranNo, ert.wAgentCodeIn, ert.wTelbSessionID from RollsMary.dbo.eRollTran ert WITH (nolock)
     LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = ert.wTranNo    
@@ -57,11 +110,11 @@ BEGIN
 		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from cteAllReadRollTran
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from RollsMary.dbo.eRollTranDtl WITH (nolock)
     UNION ALL
-    Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+    Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)
 	),
@@ -88,8 +141,12 @@ BEGIN
 				AND mc.wStatus = 'A'
 		LEFT JOIN RollsMary.dbo.mCurrency mcc
 			ON mcc.wCurrCode = ertd.wCurrCode
-		WHERE ert.wAgentCodeIn = @pAgentCodeIn
-			AND ertd.wYear = @sYear
+		INNER JOIN #sAgentCodeIn mal		--OP#17347 [查數易]轉碼概況加入包下線選項20180322 	
+			ON mal.wAgentCodeIn = ert.wAgentCodeIn     
+				AND (mal.wEffectYearMth <= (ertd.wYear+ertd.wMonth) AND 
+					(((ertd.wYear+ertd.wMonth) <= mal.wExpireYearMth)  OR mal.wExpireYearMth = ''))
+		WHERE -- ert.wAgentCodeIn = @pAgentCodeIn  AND	--OP#17347 [查數易]轉碼概況加入包下線選項20180322 	
+			 ertd.wYear = @sYear
 			AND ertd.wMonth = @sMonth
 			AND (
 				mcom.wLocationGrp = @pLocationGrp
