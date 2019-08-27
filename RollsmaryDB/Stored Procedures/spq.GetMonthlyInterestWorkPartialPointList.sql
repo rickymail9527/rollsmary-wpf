@@ -33,6 +33,20 @@ CREATE PROCEDURE [spq].[GetMonthlyInterestWorkPartialPointList]
 	@pPageNum			INT = 1
 )
 AS
+
+--DECLARE
+--	@pCompNo			INT = 0,
+--	@pCageCodeIn		VARCHAR(14) = '',
+--	@pLocationGrp		VARCHAR(15) = '',
+--	@pYearMth			VARCHAR(6) = '201904',
+--	--@pShowInterestDay	NVARCHAR(1),--A= Show All Day 
+--	@pStatus			VARCHAR(1) = 'A', --A = 尚未派息   S = 已派息	T = 只顯示取消派息 I =只顯示尚未派息及已派息
+--	@pAction			VARCHAR(1) = 'Y', -- Y = ReGen Use 當時 Recode   N = Use MonthlyInterest Record
+--	@pLineGrp			NVARCHAR(10) = '',
+--	@pAgentCodeIn		VARCHAR(14),
+--	@pPageSize			INT = 2000,
+--	@pPageNum			INT = 1
+
 BEGIN
 	SET NOCOUNT ON;
 	 --DECLARE @MonthlyInterestWorkList TABLE (
@@ -94,58 +108,58 @@ BEGIN
 	-----------------------------------------------------------------------------------------------------	
 
 	-----------------------------------------------------------------------------------------------------	
-CREATE TABLE #MonthlyInterestWorkList (
-	 RowID BIGINT,
-	 wCapitalTranRID BIGINT,
-	 wAgentCodeIn VARCHAR(14),
-	 wAgentCode NVARCHAR(20),
-	 wAgentCName NVARCHAR(30),
-	 wAgentCode_Display NVARCHAR(40),
-	 wCustomerRid BIGINT,
-	 wCurrCode VARCHAR(3),
-	 wFxRate NUMERIC(12, 6),
-	 wCustCName NVARCHAR(30),
-	 wCompNo INT,
-	 wCompName NVARCHAR(30),
-	 wCageCodeIn VARCHAR(14),
-	 wCageName NVARCHAR(30),
-	 wCounter VARCHAR(2),
+	CREATE TABLE #MonthlyInterestWorkList (
+		RowID BIGINT,
+		wCapitalTranRID BIGINT,
+		wAgentCodeIn VARCHAR(14),
+		wAgentCode NVARCHAR(20),
+		wAgentCName NVARCHAR(30),
+		wAgentCode_Display NVARCHAR(40),
+		wCustomerRid BIGINT,
+		wCurrCode VARCHAR(3),
+		wFxRate NUMERIC(12, 6),
+		wCustCName NVARCHAR(30),
+		wCompNo INT,
+		wCompName NVARCHAR(30),
+		wCageCodeIn VARCHAR(14),
+		wCageName NVARCHAR(30),
+		wCounter VARCHAR(2),
 		--wMonthlyInterestDay		NVARCHAR(1),	--是否派息日
-	 wRefNo VARCHAR(15),
-	 wOrgDate DATETIME2, --存入日期
-	 wInterestDate DATETIME2, --派息日期
-	 wYearMth VARCHAR(6),
-	 wCapitalAmount NUMERIC(18, 4), --本金
-	 wTtlCapitalAmount NUMERIC(18, 4), --總本金
-	 wTtlRolling NUMERIC(22, 4), --總轉碼
-	 wRate NUMERIC(7, 4), --息率
-	 wInterestAmount NUMERIC(18, 4), --派息
-	 wPoint NUMERIC(18, 4), --派積分
-	 wOrgPoint NUMERIC(18, 4), --派積分(原本貨幣)
-	 wOrgInterestAmount NUMERIC(18, 4), --原有息
-	 wTtlPenalty NUMERIC(18, 4), --罸息
-	 wChargePenalty NUMERIC(18, 4), --扣減罸息
-	 wOrgChargePenalty NUMERIC(18, 4), --扣減罸息(原本貨幣)
-	 wBFExpAmount			NUMERIC(18, 4),  --前累欠費
-	 wChargeBFExpAmount		NUMERIC(18, 4),  --扣減前累欠費
-	 wBFExpCardAmount		NUMERIC(18, 4),  --前累卡欠費
-	 wChargeBFExpCardAmount	NUMERIC(18, 4),  --扣減前累卡欠費
-	 wRealPenalty NUMERIC(18, 4), --尚餘罸息
-	 wRealInterestAmount NUMERIC(18, 4), --實出利息
-	 wRealBFExpAmount		NUMERIC(18, 4), -- 尚餘前累欠費
-	 wRealBFExpCardAmount	NUMERIC(18, 4), -- 尚餘前累卡欠費
-	 wConfrimInterestAmount NUMERIC(18, 4), --確認派息
-	 wConfrimPenalty NUMERIC(18, 4), --確認罸息
-	 wConfrimPoint NUMERIC(18, 4),
-	 wConfirmBFExpAmount		NUMERIC(18, 4),  --確認前累欠費
-	 wConfirmBFExpCardAmount	NUMERIC(18, 4),  --確認前累卡欠費
-	 wPenaltyID BIGINT,
-	 wRemark NVARCHAR(1000),
-	 wGuid VARCHAR(30),
-	 wIsPaidInterestOnly VARCHAR(1),  -- 全利息(not 9+1)
-	 wStatus VARCHAR(1),
-	 wUpdByCName NVARCHAR(30),
-	 wUpdDt DATETIME2
+		wRefNo VARCHAR(15),
+		wOrgDate DATETIME2, --存入日期
+		wInterestDate DATETIME2, --派息日期
+		wYearMth VARCHAR(6),
+		wCapitalAmount NUMERIC(18, 4), --本金
+		wTtlCapitalAmount NUMERIC(18, 4), --總本金
+		wTtlRolling NUMERIC(22, 4), --總轉碼
+		wRate NUMERIC(7, 4), --息率
+		wInterestAmount NUMERIC(18, 4), --派息
+		wPoint NUMERIC(18, 4), --派積分
+		wOrgPoint NUMERIC(18, 4), --派積分(原本貨幣)
+		wOrgInterestAmount NUMERIC(18, 4), --原有息
+		wTtlPenalty NUMERIC(18, 4), --罸息
+		wChargePenalty NUMERIC(18, 4), --扣減罸息
+		wOrgChargePenalty NUMERIC(18, 4), --扣減罸息(原本貨幣)
+		wBFExpAmount			NUMERIC(18, 4),  --前累欠費
+		wChargeBFExpAmount		NUMERIC(18, 4),  --扣減前累欠費
+		wBFExpCardAmount		NUMERIC(18, 4),  --前累卡欠費
+		wChargeBFExpCardAmount	NUMERIC(18, 4),  --扣減前累卡欠費
+		wRealPenalty NUMERIC(18, 4), --尚餘罸息
+		wRealInterestAmount NUMERIC(18, 4), --實出利息
+		wRealBFExpAmount		NUMERIC(18, 4), -- 尚餘前累欠費
+		wRealBFExpCardAmount	NUMERIC(18, 4), -- 尚餘前累卡欠費
+		wConfrimInterestAmount NUMERIC(18, 4), --確認派息
+		wConfrimPenalty NUMERIC(18, 4), --確認罸息
+		wConfrimPoint NUMERIC(18, 4),
+		wConfirmBFExpAmount		NUMERIC(18, 4),  --確認前累欠費
+		wConfirmBFExpCardAmount	NUMERIC(18, 4),  --確認前累卡欠費
+		wPenaltyID BIGINT,
+		wRemark NVARCHAR(1000),
+		wGuid VARCHAR(30),
+		wIsPaidInterestOnly VARCHAR(1),  -- 全利息(not 9+1)
+		wStatus VARCHAR(1),
+		wUpdByCName NVARCHAR(30),
+		wUpdDt DATETIME2
 	);
 
 	CREATE table #sTmpIOUPenaltyList (
@@ -163,21 +177,52 @@ CREATE TABLE #MonthlyInterestWorkList (
 	CREATE table #sTmpAgentList_PaidInterestOnly (
 		wAgentCodeIn varchar(14)
     );
+
+	CREATE TABLE #sTmpAgentLvlList (
+		wLvlAgentCodeIn varchar(14),
+		wAgentCodeIn varchar(14),
+		wAgentLevel  int
+	)
+
+	CREATE TABLE #sTmpAgentLvlList_lv (
+		wUpLvlAgentCodeIn varchar(14),
+		wAgentCodeIn varchar(14),
+		wAgentLevel  INT,
+		wShareLevel INT 
+	)
+
+	CREATE TABLE #sAgentLvlList (
+		wAgentCodeIn varchar(14),
+		wLvlAgentCodeIn varchar(14)
+	)
 	
+	--唔理二線股東 OP#30328
+	SELECT wAgentCodeIn 
+	INTO #sSpecialAgent
+	FROM dbo.mAgent WHERE wAgentCode = 'RR1' AND wType = 'agent'
+
 	--------------------------------------------------------------
-	-- 全利息Agent
+	-- 全利息Agent　LUIS 話ZOE 叫OFF 左先　2019-02-03
+	-- ZOE 叫ON, 一次性　2019-02-04
 	Insert into #sTmpAgentList_PaidInterestOnly (wAgentCodeIn)
-		Select wAgentCodeIn 
-			From dbo.mAgent Where wType IN ('AGENT','STORE') And 
-					(wAgentCode_Old In (N'GG68B', N'ZZ12830', N'AA414', N'RR1', N'力1', N'文協1',N'AA2928',N'AA9899',N'回3',N'AK966',N'AW68',N'MM8',N'ZB911',N'AA67',N'AAAAN2858',N'JV2454') 
-					  OR wAgentCode In (N'GG68B', N'ZZ12830', N'AA414', N'RR1', N'力1', N'文協1',N'AA2928',N'AA9899',N'回3',N'AK966',N'AW68',N'MM8',N'ZB911',N'AA67',N'AAAAN2858',N'JV2454'))
+	SELECT wAgentCodeIn
+	FROM dbo.mAgent
+	WHERE wType IN ('AGENT', 'STORE')
+		AND (
+			wAgentCode_Old IN (
+				N'GG68B', N'AF1', N'力1', N'MM8', N'MA33', N'MB7', N'AAAAN2858', N'AA2928'
+				)
+			OR wAgentCode IN (
+				N'GG68B', N'AF1', N'力1', N'MM8', N'MA33', N'MB7', N'AAAAN2858', N'AA2928'
+				)
+			)
 
 	--------------------------------------------------------------
 	DECLARE @sDefaultMainCompNo INT
 	DECLARE @sEmployeeAgentCodeIn  varchar(14) 
 	select @sEmployeeAgentCodeIn = wAgentCodeIn from dbo.mAgent where wLineGrp='Z' And wShareGrp='ZZS' And wAgentCode_Old='ZZS1' And wType ='AGENT' AND wStatus = 'A'
 
-	DECLARE @sMoneyRate AS NUMERIC(18,4)= 0.9
+	DECLARE @sMoneyRate AS NUMERIC(18,4)= 0.5
 	DECLARE @sShareRate AS NUMERIC(18,4)= 0.1
 	
 	IF	(@pStatus IN ('I','A'))
@@ -214,8 +259,17 @@ CREATE TABLE #MonthlyInterestWorkList (
 	SELECT @sNow = ecs.wDate FROM dbo.eCompShift ecs WHERE ecs.wCompNo = 95 AND ecs.wComplete = 0
 	SELECT @sCurrentYearMonth = CONCAT(LEFT(CAST(@sNow AS VARCHAR(10)), 4), SUBSTRING(CAST(@sNow AS VARCHAR(10)), 6, 2));
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCapitalTran VARCHAR(1);
+
+	SET @sTable = 'eCapitalTran';
+	SET @sDateTime = @sDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCapitalTran OUTPUT;
 
 	SELECT @sIsDeductBFExp = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_MONTHLYINTEREST_DEDUCTBFEXP'
 
@@ -250,7 +304,7 @@ CREATE TABLE #MonthlyInterestWorkList (
 	);
 
 	INSERT INTO #tmpMthCurrRate        
-	EXEC [spq].[GetMthEndCurrList] @sCurrentYearMonth
+	EXEC [spq].[GetMthEndCurrList] @pYearMth
 
 	;With cteCurr as (
 		Select wCurrCode, wCurrCode AS wToCurrCode from #tmpMthCurrRate Group by wCurrCode
@@ -343,51 +397,283 @@ CREATE TABLE #MonthlyInterestWorkList (
 			HAVING 
 				(isnull(SUM(bf.wInAmt),0)- isnull(SUM(bf.wTotSetAmt),0))<>0
 		END
-
+		
 		------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+		-- 有月息的Agent 戶口
 		;WITH cteAllCapitalTran AS (
 			SELECT RowID, wType, wTranType, wStatus, wLastSettleDate, wOrgDate, wRefNo, wCurDateTime, wLinkRefNo, wCurrCode,
 			wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, wCounter, wAgentCodeIn
 			FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID, wType, wTranType, wStatus, wLastSettleDate, wOrgDate, wRefNo, wCurDateTime, wLinkRefNo, wCurrCode,
-			wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, wCounter, wAgentCodeIn FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
-		),
-		cteCapital AS (
-			SELECT RowID, wType, wTranType, wStatus, wLastSettleDate, wOrgDate, wRefNo, wCurDateTime, wLinkRefNo, wCurrCode,
-			wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, wCounter, wAgentCodeIn 
-			FROM cteAllCapitalTran ect
-				WHERE ect.wType = 'M'
-					AND ect.wTranType = 'CS'
-					AND (
-						ect.wStatus = 'O'
-						OR Convert(DATE, ect.wLastSettleDate) >= @sDate		-- if 31/08/2016 提走, 都有息
-						)
-					AND (
-						Convert(DATE, ect.wOrgDate) <= DATEADD(DAY,-1,@sDate)		-- get 單 up to 30/08/2016
-						)
-					AND ect.wRefNo NOT IN (SELECT ect2.wRefNo 
-											FROM cteAllCapitalTran ect2 WHERE 
-												ect2.wType = 'M'
-											AND 
-												ect2.wTranType = 'CS'
-											AND 
-											 (
-												ect.wStatus = 'O'
-												OR Convert(DATE, ect.wLastSettleDate) >= @sDate
-											)
-											AND
-												Convert(DATE, ect2.wCurDateTime) >= @sDate
-											AND 
-												ISNULL(ect2.wLinkRefNo ,'')!=''
-											)
-					AND (ect.wCurrCode = 'HKD' OR ect.wCurrCode = 'CNY' ) -- only hkd, have cny later but rollex have not handle now 20150928
-
-					AND (@pCompNo = 0 OR ect.wCompNo = @pCompNo)
-					AND (@pCageCodeIn = '' OR ect.wCageCodeIn = @pCageCodeIn)
-		
+			wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, wCounter, wAgentCodeIn FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArcheCapitalTran = 'Y'
 		)
+		SELECT 
+			RowID, wType, wTranType, wStatus, wLastSettleDate, 
+			wOrgDate, wRefNo, wCurDateTime, wLinkRefNo, wCurrCode,
+			wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, 
+			wCounter, wAgentCodeIn 
+		INTO #sTmpCapitalList
+		FROM cteAllCapitalTran ect
+		WHERE ect.wType = 'M'
+			AND ect.wTranType = 'CS'
+			AND (
+				ect.wStatus = 'O'
+				OR Convert(DATE, ect.wLastSettleDate) >= @sDate		-- if 31/08/2016 提走, 都有息
+				)
+			AND (
+				Convert(DATE, ect.wOrgDate) <= DATEADD(DAY,-1,@sDate)		-- get 單 up to 30/08/2016
+				)
+			AND ect.wRefNo NOT IN (SELECT ect2.wRefNo 
+									FROM cteAllCapitalTran ect2 WHERE 
+										ect2.wType = 'M'
+									AND 
+										ect2.wTranType = 'CS'
+									AND 
+										(
+										ect.wStatus = 'O'
+										OR Convert(DATE, ect.wLastSettleDate) >= @sDate
+									)
+									AND
+										Convert(DATE, ect2.wCurDateTime) >= @sDate
+									AND 
+										ISNULL(ect2.wLinkRefNo ,'')!=''
+									)
+			AND (ect.wCurrCode = 'HKD' OR ect.wCurrCode = 'CNY' ) -- only hkd, have cny later but rollex have not handle now 20150928
+
+			AND (@pCompNo = 0 OR ect.wCompNo = @pCompNo)
+			AND (@pCageCodeIn = '' OR ect.wCageCodeIn = @pCageCodeIn)
+	
+		--------------------------------------------------------------
+		;WITH cteCapital AS (
+			SELECT stcl.wAgentCodeIn FROM #sTmpCapitalList stcl GROUP BY stcl.wAgentCodeIn
+		)
+		INSERT INTO #sTmpAgentLvlList_lv
+		(
+			wUpLvlAgentCodeIn,
+			wAgentCodeIn,
+			wAgentLevel,
+			wShareLevel
+		)
+		SELECT
+			DISTINCT -- 如果上下線都有月息..會出現重覆記錄
+			ma.wUpLvlAgentCodeIn, 
+			mal.wAgentCodeIn,
+			ma.wAgentLevel,
+			CASE WHEN cc.wagentCodeIn IN (SELECT cc.wAgentCodeIn FROM #sSpecialAgent) THEN 1 ELSE mal2.wShareLevel END AS wShareLevel
+			--mal2.wShareLevel
+		FROM dbo.mAgentLevel mal
+		INNER JOIN dbo.mAgent ma
+			ON mal.wAgentCodeIn = ma.wAgentCodeIn
+		INNER JOIN cteCapital cc
+			ON mal.wLvlAgentCodeIn = cc.wAgentCodeIn 
+		INNER JOIN dbo.mAgentLevel mal2
+			ON mal.wAgentCodeIn = mal2.wAgentCodeIn
+			AND mal.wAgentCodeIn = mal2.wLvlAgentCodeIn
+			AND (
+				mal2.wEffectYearMth <= @pYearMth
+				AND (
+					mal2.wExpireYearMth = ''
+					OR mal2.wExpireYearMth >= @pYearMth
+					)
+				)
+		WHERE (
+				mal.wEffectYearMth <= @pYearMth
+				AND (
+					mal.wExpireYearMth = ''
+					OR mal.wExpireYearMth >= @pYearMth
+					)
+				)
+		-------------------------------------------------------------------------------------------
+		;WITH cteCapital AS (
+			SELECT stcl.wAgentCodeIn FROM #sTmpCapitalList stcl GROUP BY stcl.wAgentCodeIn
+		)
+		INSERT INTO #sTmpAgentLvlList
+		(
+			wLvlAgentCodeIn,
+			wAgentCodeIn,
+			wAgentLevel
+		)
+		SELECT
+			mal.wLvlAgentCodeIn, 
+			mal.wAgentCodeIn,
+			mal.wAgentLevel
+		FROM dbo.mAgentLevel mal
+		INNER JOIN cteCapital cc
+			ON mal.wLvlAgentCodeIn = cc.wAgentCodeIn 
+		WHERE (
+				mal.wEffectYearMth <= @pYearMth
+				AND (
+					mal.wExpireYearMth = ''
+					OR mal.wExpireYearMth >= @pYearMth
+					)
+				)
+
+		;WITH cteMaxLevelAgent AS (
+			SELECT 
+				stall.wAgentCodeIn,
+				MAX(stall.wAgentLevel) AS wMaxAgentLevel
+			FROM #sTmpAgentLvlList stall
+			GROUP BY stall.wAgentCodeIn
+		)
+		INSERT INTO #sAgentLvlList
+		(
+			wAgentCodeIn,
+			wLvlAgentCodeIn
+		)
+		SELECT stall.wAgentCodeIn,
+			stall.wLvlAgentCodeIn 
+		FROM #sTmpAgentLvlList stall
+		LEFT JOIN cteMaxLevelAgent cmla
+			ON cmla.wAgentCodeIn = stall.wAgentCodeIn
+		WHERE stall.wAgentLevel = ISNULL(cmla.wMaxAgentLevel, stall.wAgentLevel)
+
+		----個人化 - Get 月息戶口連結
+		--INSERT INTO #sAgentLvlList
+		--(
+		--	wAgentCodeIn,
+		--	wLvlAgentCodeIn
+		--)
+		--SELECT aprr.RelatedAgentCodeIn, 
+		--	AgentCodeIn
+		--FROM SUNERP.dbo.AgentProfileRollingRelated aprr
+		--WHERE aprr.RecStatus = 'A'
+		--	AND aprr.RollTypeCode = 'MI'
+		
+		------------------------------------------------------------------------------------------------------------------------------------------------------------------
+		-- OP#24509 Get Rolling Sum 月息計算業績方法:(澳門+韓國+澳洲+越南+柬埔寨+菲律賓)A數+(菲律賓)B數/2,全部以HKD結算
+		-- OP#26186 月息及股東倍數新計法(19年4月起用)
+		/*
+			1. 如下線月息轉碼不達標, 月息只收0.5%的話, 該下線之轉碼歸上線;
+			2. 如下線月息轉碼剛好1:1達標, 月息收1%的話, 該下線之轉碼不歸上線;
+			3. 如下線月息轉碼大於1:1超標, 月息收1%的話, 該下線超出1:1 之轉碼歸上線.
+		*/
+
+		--SELECT stcl.wAgentCodeIn, SUM(wAmount) AS wMthIntAmt FROM #sTmpCapitalList stcl　 GROUP BY stcl.wAgentCodeIn
+
+		;WITH cteCapital AS (
+			SELECT stcl.wAgentCodeIn, SUM(wAmount * cr.wFxRate) AS wMthIntAmt 
+			FROM #sTmpCapitalList stcl
+			LEFT JOIN dbo.fnGetCurrList('','HKD',@sCurrentYearMonth,'','') cr 
+			ON stcl.wCurrCode = cr.wCurr
+			GROUP BY stcl.wAgentCodeIn
+		), cteRolling AS (
+			SELECT 
+			sall.wShareLevel
+			,sall.wUpLvlAgentCodeIn
+			,sall.wAgentCodeIn
+			,sall.wAgentLevel
+			,ISNULL(cc.wMthIntAmt,0) AS wMthIntAmt
+			,SUM(ISNULL(mabrm.wRollingAPlayHKD + CASE WHEN (mc.wLocationGrp = 'philip02' OR mabrm.wCompNo = 54) THEN mabrm.wRollingBPlayHKD / 2 ELSE 0 END,0)) AS wRolling
+			,cast(0 as decimal(22,4)) AS wUpLvRolling
+			,cast(0 as decimal(22,4)) AS wDnLvRolling
+			,cast(0 as decimal(22,4)) AS wRealRolling
+			,cast(0 as decimal(22,4)) AS wDnLvGoalRolling
+			FROM #sTmpAgentLvlList_lv sall				
+			LEFT JOIN dbo.mAgentBalRollingMonth mabrm
+				ON mabrm.wAgentCodeIn = sall.wAgentCodeIn
+				AND mabrm.wYearMth = @pYearMth
+			LEFT JOIN dbo.mCompany mc
+				ON mc.wCompNo = mabrm.wCompNo
+			LEFT JOIN cteCapital cc
+				ON sall.wAgentCodeIn = cc.wAgentCodeIn
+			GROUP BY sall.wShareLevel
+			,sall.wUpLvlAgentCodeIn
+			,sall.wAgentCodeIn
+			,sall.wAgentLevel		
+			,ISNULL(cc.wMthIntAmt,0)	
+			
+		)
+
+		SELECT cr.wShareLevel,
+			   cr.wUpLvlAgentCodeIn,
+               cr.wAgentCodeIn,
+               cr.wAgentLevel,
+               cr.wMthIntAmt,
+               cr.wRolling,
+               cr.wUpLvRolling,
+			   cr.wDnLvRolling,
+               cr.wRealRolling,
+			   cr.wDnLvGoalRolling	
+		INTO #sAgentRolling
+		FROM cteRolling cr
+		ORDER BY cr.wAgentLevel DESC
+				
+		DECLARE @sLoopEND INT = 1, @sLoopStart INT = 10
+		WHILE (@sLoopStart >= @sLoopEND)
+		BEGIN
+			IF (SELECT COUNT(1) FROM #sAgentRolling WHERE wAgentLevel = @sLoopStart) > 0
+			BEGIN
+				UPDATE ar SET
+				ar.wUpLvRolling = CASE WHEN wRolling + wDnLvRolling >= wMthIntAmt  THEN wRolling + wDnLvRolling - wMthIntAmt ELSE wRolling + wDnLvRolling END
+				,ar.wRealRolling = CASE WHEN wRolling + wDnLvRolling >= wMthIntAmt  THEN wMthIntAmt ELSE 0 END
+				FROM #sAgentRolling ar 
+				WHERE wAgentLevel = @sLoopStart
+
+				IF (SELECT COUNT(1) FROM #sAgentRolling ar WHERE ar.wAgentLevel = @sLoopStart - 1) > 0
+				BEGIN
+					
+					;WITH cteUp AS (
+						SELECT * FROM #sAgentRolling ar WHERE ar.wAgentLevel = @sLoopStart - 1	
+					), cteDown AS (
+						SELECT * FROM #sAgentRolling ar WHERE ar.wAgentLevel = @sLoopStart AND ar.wUpLvRolling > 0
+					), cteDownGroup AS (
+						SELECT up.wAgentCodeIn
+						, SUM(dn.wUpLvRolling) AS wUpLvRolling
+						, SUM(dn.wRealRolling + dn.wDnLvGoalRolling) AS wUpLvGoalRolling
+						FROM cteUp up
+						INNER JOIN cteDown dn
+						ON up.wAgentCodeIn = dn.wUpLvlAgentCodeIn
+						AND dn.wShareLevel = up.wShareLevel
+						GROUP BY up.wAgentCodeIn
+					)
+
+					UPDATE up 
+					SET up.wDnLvRolling = dn.wUpLvRolling 
+					, up.wDnLvGoalRolling = dn.wUpLvGoalRolling
+					FROM #sAgentRolling up
+					INNER JOIN cteDownGroup dn
+					ON up.wAgentCodeIn = dn.wAgentCodeIn
+
+				END
+			END
+			SET @sLoopStart = @sLoopStart - 1
+		END
+
+
+		--SELECT *
+		--FROM #sAgentRolling 
+		--WHERE wRealRolling > 0
+		--ORDER BY wAgentCodeIn
+
+		SELECT wAgentCodeIn AS wAgentCodeIn
+		,wRolling + wDnLvRolling AS wRolling
+		INTO #sTmpRollSum
+		FROM #sAgentRolling 
+		WHERE wRolling + wDnLvRolling > 0 
+
+
+		--;WITH cteCapital AS (
+		--	SELECT stcl.wAgentCodeIn FROM #sTmpCapitalList stcl GROUP BY stcl.wAgentCodeIn
+		--)
+		--SELECT 
+		--	cc.wAgentCodeIn,
+		--	SUM(mabrm.wRollingAPlayHKD + CASE WHEN (mc.wLocationGrp = 'philip02') THEN mabrm.wRollingBPlayHKD / 2 ELSE 0 END) AS wRolling
+		--INTO #sTmpRollSum
+		--FROM cteCapital cc
+		--INNER JOIN #sAgentLvlList sall
+		--	ON sall.wLvlAgentCodeIn = cc.wAgentCodeIn
+		--INNER JOIN dbo.mAgentBalRollingMonth mabrm
+		--	ON mabrm.wAgentCodeIn = sall.wAgentCodeIn
+		--INNER JOIN dbo.mCompany mc
+		--	ON mc.wCompNo = mabrm.wCompNo
+		--WHERE mabrm.wYearMth = @pYearMth
+		--GROUP BY cc.wAgentCodeIn
+
+		--SELECT * FROM #sTmpAgentLvlList_lv 
+		--SELECT * FROM #sAgentRolling
+		--SELECT * FROM #sTmpRollSum 
+		------------------------------------------------------------------------------------------------------------------------------------------------------------------
 		--GET 尚未派月息記錄
 		INSERT INTO #MonthlyInterestWorkList
 		(
@@ -474,7 +760,7 @@ CREATE TABLE #MonthlyInterestWorkList (
 			wYearMth = @pYearMth,
 			wCapitalAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN Convert(NUMERIC(18, 4), ect.wAmount) ELSE emi.wCapitalAmount END,
 			wTtlCapitalAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN   ttlect.wTtlCapital ELSE emi.wTtlCapitalAmount END ,
-			wTtlRolling = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN  ISNULL(eRollSum.wRolling,0) ELSE emi.wTtlRolling END,
+			wTtlRolling = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN  ISNULL(strs.wRolling,0) ELSE emi.wTtlRolling END,
 			ect.wRate,
 			--Convert(NUMERIC(18,4),isnull(ect.wAmount,0) * (isnull(ect.wRate,0)/100)) as wInterestAmount,
 			
@@ -562,7 +848,7 @@ CREATE TABLE #MonthlyInterestWorkList (
 			CASE WHEN emi.RowID IS null OR @pAction = 'Y' THEN 'N' ELSE emi.wStatus END AS wStatus,
 			CASE WHEN emi.RowID IS null OR @pAction = 'Y' THEN NULL ELSE uu.wCName END AS wUpdByCName,
 			CASE WHEN emi.RowID IS null OR @pAction = 'Y' THEN NULL ELSE emi.wUpdDt END AS wUpdDt
-		FROM cteCapital ect
+		FROM #sTmpCapitalList ect
 		LEFT JOIN dbo.mCustomer mc
 			ON ect.wCustomerRid = mc.RowID
 		LEFT JOIN dbo.mCompany mcp
@@ -576,33 +862,14 @@ CREATE TABLE #MonthlyInterestWorkList (
 		LEFT JOIN (
 			SELECT ect.wAgentCodeIn,
 				SUM(ect.wAmount * cr.wFxRate_Mth) AS wTtlCapital
-			FROM cteCapital ect
+			FROM #sTmpCapitalList ect
 			INNER JOIN #tmpCurrRate cr
 				ON ect.wCurrCode = cr.wCurrCode AND cr.wToCurrCode = 'HKD'
 			GROUP BY ect.wAgentCodeIn
 			) ttlect
 			ON ect.wAgentCodeIn = ttlect.wAgentCodeIn
-		LEFT JOIN (
-				SELECT wAgentCodeIn = mal.wLvlAgentCodeIn ,
-				SUM(mabrm.wRollingAPlayHKD) AS wRolling
-			FROM 
-			(
-				SELECT ect.wAgentCodeIn
-				FROM cteCapital ect
-				GROUP BY ect.wAgentCodeIn
-
-				) haveCapital
-
-				INNER JOIN ( SELECT wAgentCodeIn,wLvlAgentCodeIn FROM dbo.mAgentLevel WHERE (wEffectYearMth <= @pYearMth And (wExpireYearMth ='' Or wExpireYearMth >= @pYearMth)) )mal
-
-				ON mal.wLvlAgentCodeIn = haveCapital.wAgentCodeIn
-				INNER JOIN dbo.mAgentBalRollingMonth mabrm
-				ON mal.wAgentCodeIn = mabrm.wAgentCodeIn
-			
-				WHERE mabrm.wYearMth = @pYearMth
-				GROUP BY mal.wLvlAgentCodeIn
-			) eRollSum
-			ON  ect.wAgentCodeIn = eRollSum.wAgentCodeIn
+		LEFT JOIN #sTmpRollSum strs
+			ON  ect.wAgentCodeIn = strs.wAgentCodeIn
 		INNER JOIN dbo.mCompanyLineGrp AS mclg
 			ON mclg.wCompNo = ect.wCompNo
 				AND mclg.wCageCodeIn = ect.wCageCodeIn
@@ -683,51 +950,62 @@ CREATE TABLE #MonthlyInterestWorkList (
 			UPDATE tmi
 		SET
 		    tmi.wInterestDate = @sDate,
+			tmi.wRate = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 									
+									CASE WHEN (tmi.wTtlCapitalAmount > ISNULL(tmi.wTtlRolling,0) And tmi.wIsPaidInterestOnly='N') THEN 
+										@sMoneyRate
+									ELSE 
+										tmi.wRate
+									END
+								ELSE 									
+									tmi.wRate
+								END,
 			tmi.wInterestAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
 							
-									CASE WHEN CONVERT(DATE, tmi.wOrgDate) <= '2015-01-31' THEN
-										tmi.wOrgInterestAmount
-									ELSE
+									--CASE WHEN CONVERT(DATE, tmi.wOrgDate) <= '2015-01-31' THEN
+									--	tmi.wOrgInterestAmount
+									--ELSE
 											CASE WHEN (tmi.wTtlCapitalAmount > ISNULL(tmi.wTtlRolling,0) And tmi.wIsPaidInterestOnly='N') THEN 
 												tmi.wOrgInterestAmount * @sMoneyRate
 											ELSE 
 												tmi.wOrgInterestAmount
 											END
-									END
+									--END
 								ELSE 
 									
 									emi.wInterestAmount
 								END,
-			tmi.wOrgPoint = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
+			tmi.wOrgPoint = 0,
+							--CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
 							
-									CASE WHEN CONVERT(DATE, tmi.wOrgDate) <= '2015-01-31' THEN
-										0
-									ELSE
-											CASE WHEN (tmi.wTtlCapitalAmount > ISNULL(tmi.wTtlRolling,0) And tmi.wIsPaidInterestOnly='N') THEN
-												tmi.wOrgInterestAmount * @sShareRate
-											ELSE 
-												0
-											END
-									END
-								ELSE 
+							--		CASE WHEN CONVERT(DATE, tmi.wOrgDate) <= '2015-01-31' THEN
+							--			0
+							--		ELSE
+							--				CASE WHEN (tmi.wTtlCapitalAmount > ISNULL(tmi.wTtlRolling,0) And tmi.wIsPaidInterestOnly='N') THEN
+							--					tmi.wOrgInterestAmount * @sShareRate
+							--				ELSE 
+							--					0
+							--				END
+							--		END
+							--	ELSE 
 									
-									emi.wOrgPoint
-								END,
-			tmi.wPoint = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
+							--		emi.wOrgPoint
+							--	END,
+			tmi.wPoint = 0
+							--CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
 							
-									CASE WHEN CONVERT(DATE, tmi.wOrgDate) <= '2015-01-31' THEN
-										0
-									ELSE
-											CASE WHEN (tmi.wTtlCapitalAmount > ISNULL(tmi.wTtlRolling,0) And tmi.wIsPaidInterestOnly='N') THEN
-												tmi.wOrgInterestAmount * @sShareRate-- * tmi.wFxRate --Remark by mark OP#14297
-											ELSE 
-												0
-											END
-									END
-								ELSE 
+							--		CASE WHEN CONVERT(DATE, tmi.wOrgDate) <= '2015-01-31' THEN
+							--			0
+							--		ELSE
+							--				CASE WHEN (tmi.wTtlCapitalAmount > ISNULL(tmi.wTtlRolling,0) And tmi.wIsPaidInterestOnly='N') THEN
+							--					tmi.wOrgInterestAmount * @sShareRate-- * tmi.wFxRate --Remark by mark OP#14297
+							--				ELSE 
+							--					0
+							--				END
+							--		END
+							--	ELSE 
 									
-									emi.wPoint
-								END
+							--		emi.wPoint
+							--	END
 
 		FROM #MonthlyInterestWorkList tmi
 		LEFT JOIN dbo.eMonthlyInterest AS emi
@@ -788,7 +1066,11 @@ CREATE TABLE #MonthlyInterestWorkList (
 			WHERE wAgentCodeIn = @sAgentCodeIn
 			
 			-- 前累消費，卡消費
-			SELECT @stmpBFExp = ISNULL(wBFExpAmount,0), @stmpBFExpCard = ISNULL(wBFExpCardAmount,0), @sRealBFExp = ISNULL(wBFExpAmount,0), @sRealBFExpCard = ISNULL(wBFExpCardAmount,0)
+			SELECT 
+				@stmpBFExp = ISNULL(wBFExpAmount,0), 
+				@stmpBFExpCard = ISNULL(wBFExpCardAmount,0), 
+				@sRealBFExp = ISNULL(wBFExpAmount,0), 
+				@sRealBFExpCard = ISNULL(wBFExpCardAmount,0)
 			FROM #sTmpBFExpList
 			WHERE wAgentCodeIn = @sAgentCodeIn
 
@@ -812,14 +1094,14 @@ CREATE TABLE #MonthlyInterestWorkList (
 				BEGIN
 					SET @sRealPoint = @sRealPoint - @stmpBFExp
 					IF @sRealPoint <= 0
-					BEGIN						
-						SET @sChargeBFExp = (@sRealPoint + @stmpBFExp)
+					BEGIN
+						SET @sChargeBFExp = (ISNULL(@sRealPoint, 0) + ISNULL(@stmpBFExp, 0))
 						SET @sRealBFExp = @sRealPoint * -1
 						SET @sRealPoint = 0
 					END
 					ELSE
 					BEGIN
-						SET @sChargeBFExp = @stmpBFExp
+						SET @sChargeBFExp = ISNULL(@stmpBFExp, 0)
 						SET @sRealBFExp = 0
 						SET @sRealPoint = @sRealPoint / @sFxRate
 					END
@@ -860,13 +1142,15 @@ CREATE TABLE #MonthlyInterestWorkList (
 
 				IF @sRealInterestAmount <= 0
 				BEGIN
-					SET @sChargeBFExp = ISNULL(@sChargeBFExp,0) + @sRealInterestAmount + @sRealBFExp
+					--SET @sChargeBFExp = ISNULL(@sChargeBFExp,0) + @sRealInterestAmount + @sRealBFExp
+					SET @sChargeBFExp = @sRealInterestAmount + @sRealBFExp
 					SET @sRealBFExp = @sRealInterestAmount * - 1
 					SET @sRealInterestAmount = 0
 				END
 				ELSE
 				BEGIN
-					SET @sChargeBFExp = ISNULL(@sChargeBFExp,0) + @sRealBFExp
+					--SET @sChargeBFExp = ISNULL(@sChargeBFExp,0) + @sRealBFExp
+					SET @sChargeBFExp = @sRealBFExp
 					SET @sRealBFExp = 0
 					SET @sRealInterestAmount = @sRealInterestAmount /@sFxRate
 				END
@@ -1131,6 +1415,51 @@ CREATE TABLE #MonthlyInterestWorkList (
 		AND emi.wStatus = 'P'
 	END
 
+	--Checking
+	--SELECT 
+	--ar.wUpLvlAgentCodeIn 
+	--, uma.wAgentCode AS wUpLvAgentCode
+	--, uma.wCName AS wUpLvCName
+	--, uma.wAgentCode_Display AS wUpLvAgentCode_Display
+	--, ar.wAgentCodeIn AS wAgentCodeIn
+	--, ma.wAgentCode
+	--, ma.wCName
+	--, ma.wAgentCode_Display
+	--, ar.wRolling + ar.wDnLvRolling AS wTtlRolling
+	--, ar.wRolling
+	--, ar.wDnLvRolling
+	--, ar.wDnLvGoalRolling
+	--, ar.wMthIntAmt
+	--, CASE WHEN ar.wRolling + ar.wDnLvRolling > ar.wMthIntAmt THEN 'Y' ELSE 'N' END AS wGoal
+	--, ar.wShareLevel
+	--, ar.wAgentLevel
+	--FROM #sAgentRolling ar
+	--INNER JOIN dbo.mAgent uma
+	--ON uma.wAgentCodeIn = ar.wUpLvlAgentCodeIn
+	--INNER JOIN dbo.mAgent ma
+	--ON ar.wAgentCodeIn = ma.wAgentCodeIn
+	--WHERE ar.wMthIntAmt > 0
+	--ORDER BY uma.wAgentCode, ar.wAgentLevel, ma.wAgentCode
+
+
+	--SELECT 
+ --          miwl.wAgentCodeIn,
+ --          miwl.wAgentCode,
+ --          miwl.wAgentCode_Display,
+ --          miwl.wAgentCName,
+ --          miwl.wCustCName,
+ --          miwl.wCageName,
+ --          miwl.wRefNo,
+ --          miwl.wOrgDate,
+ --          miwl.wYearMth,
+ --          miwl.wCapitalAmount,
+ --          miwl.wTtlCapitalAmount,
+ --          miwl.wTtlRolling,
+ --          miwl.wRate,
+ --          miwl.wInterestAmount
+	--FROM #MonthlyInterestWorkList miwl
+	---------------------------------------------------------------------------------------------------
+
 	;WITH tResult AS (
 		SELECT tct.RowID,
 			tct.wCapitalTranRID,
@@ -1207,6 +1536,31 @@ CREATE TABLE #MonthlyInterestWorkList (
 			DROP TABLE #sTmpBFExpList
 		IF OBJECT_ID('tempdb..#tmpMthCurrRate') IS NOT NULL
 			DROP TABLE #tmpMthCurrRate
+		IF OBJECT_ID('tempdb..#sTmpAgentLvlList') IS NOT NULL
+			DROP TABLE #sTmpAgentLvlList
+		IF OBJECT_ID('tempdb..#sAgentLvlList') IS NOT NULL
+			DROP TABLE #sAgentLvlList
+		IF OBJECT_ID('tempdb..#sTmpCapitalList') IS NOT NULL
+			DROP TABLE #sTmpCapitalList
+		IF OBJECT_ID('tempdb..#sTmpRollSum') IS NOT NULL
+			DROP TABLE #sTmpRollSum
+		IF OBJECT_ID('tempdb..#sAgentRolling') IS NOT NULL
+			DROP TABLE #sAgentRolling
+		IF OBJECT_ID('tempdb..#sTmpAgentLvlList_lv') IS NOT NULL
+			DROP TABLE #sTmpAgentLvlList_lv
+		IF OBJECT_ID('tempdb..#sSpecialAgent') IS NOT NULL
+			DROP TABLE #sSpecialAgent
 END
+
+
+
+
+
+
+
+
+
+
+
 
 GO

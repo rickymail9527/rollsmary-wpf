@@ -2058,7 +2058,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         private async void SendMessage(string requestNo, string deptCd, string userId, string userCName, string message) {
             var xmpp = XMPPChatService.GetSingleton();
-            var nickname = deptCd + "_" + userId + "_" + userCName;
+            var nickname = deptCd + "_" + userId + "_" + userCName + "_sun";//加上_sun区别resource name，能够mary，sun同时在线
             var isSuccess = await xmpp.Login(userId, XMPPHelper.LoginKey);
             if (!isSuccess) {
                 await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);

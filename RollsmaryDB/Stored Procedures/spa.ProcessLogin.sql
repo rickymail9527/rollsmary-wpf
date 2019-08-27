@@ -38,6 +38,7 @@ GO
 			wStaffSMS varchar(15),
 			wSuccess char(1)
 	    )
+		
 		/*
 		CREATE table #sReturnTable (
 			wUsrRid bigint,
@@ -51,11 +52,13 @@ GO
 			wDept varchar(15),
 			wSysLang varchar(20),
 			wStaffSMS varchar(15),
-			wSuccess char(1)
+			wSuccess char(1),
+			wIsReadOnly char(1)
 	    )
 
 		SELECT * FROM @sReturnTable
-		--*/
+		*/
+		
 		DECLARE @sPwd varchar(64)
 		DECLARE @sSuccess char(1)
 		DECLARE @sDomain varchar(50)

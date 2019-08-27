@@ -18,7 +18,10 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
+	--DECLARE @sUseArch VARCHAR(1)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran VARCHAR(1);
 
 	-- Jay: Clone for VS get DataStructure ------
 	/*
@@ -136,12 +139,17 @@ BEGIN
 		SET @sPrvMthEndExist = 'Y'
 	ELSE
 	BEGIN
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@sPrvYearMth, '01') ;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSettleTran OUTPUT;
 
 		;WITH cteAllSettleTran AS (
 			 SELECT wYearMth, wSettleLineGrp FROM dbo.eSettleTran AS est
 			 UNION ALL
-			 SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			 SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 	     )
 		SELECT @sPrvMthEndExist = (CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END)
 		FROM cteAllSettleTran

@@ -57,7 +57,7 @@ BEGIN
 		SELECT ect.RowID, ect.wStatus, ect.wCapitalAmt, ect.wAgentCodeIn 
 		FROM #sAgentList ta
 		INNER JOIN dbo.eCreditTran AS ect WITH (nolock) ON ta.wAgentCodeIn = ect.wAgentCodeIn
-		WHERE ect.wStatus ='O' AND ect.wCapitalAmt > 0
+		WHERE ect.wStatus ='O' AND (ect.wCapitalAmt > 0 OR ect.wForeignCapitalAmt > 0)
         
 		-- UNION ALL
 

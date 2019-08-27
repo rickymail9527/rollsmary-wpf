@@ -114,6 +114,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
+    <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
+    <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\DocumentStatus.cs" />
+    <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
       <DependentUpon>Calendar.xaml</DependentUpon>
     </Compile>
@@ -168,6 +173,10 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\Constants\DocumentType.cs" />
+    <Compile Include="Global\Constants\LookupType.cs" />
+    <Compile Include="Global\Constants\IsNew.cs" />
+    <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
     <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
@@ -244,6 +253,8 @@
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
     <Compile Include="Global\OptionLst\TeleBetGameHistBetResultOptLst.cs" />
     <Compile Include="Global\OptionLst\TeleBetGameHistTranTypeCdOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetPropsChipTranResponseStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetPropsChipTranSysStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetTranSysStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
@@ -369,6 +380,7 @@
     <Compile Include="Helper\APIMsg.cs" />
     <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\CallApiRpMsg.cs" />
+    <Compile Include="Helper\Converters\AmountWordConvertorDec.cs" />
     <Compile Include="Helper\Converters\CRM\CRMOptionProvider.cs" />
     <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
@@ -1099,6 +1111,7 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeHeaderModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
@@ -1778,6 +1791,7 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Constants\" />
     <Folder Include="Models\GoogleTranslate\" />
   </ItemGroup>
   <ItemGroup>

@@ -147,3 +147,5 @@ CREATE NONCLUSTERED INDEX [PI_eIOUPenalty01] ON [dbo].[eIOUPenalty] ([wMType], [
 GO
 CREATE NONCLUSTERED INDEX [PI_eIOUPenalty05] ON [dbo].[eIOUPenalty] ([wPeriodCodeIn]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eIOUPenalty_Status] ON [dbo].[eIOUPenalty] ([wStatus], [wDisable_Permanent], [wDisable_Current]) INCLUDE ([wActionType], [wAgentCodeIn], [wCurrCode], [wInAmt], [wMType], [wTotSettleAmt]) ON [OLTP_IFG]
+GO

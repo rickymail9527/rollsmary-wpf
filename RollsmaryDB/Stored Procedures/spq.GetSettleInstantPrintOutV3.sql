@@ -38,105 +38,108 @@ BEGIN
 	set @sIsOversea = dbo.fnIsOverseaLocation(null, @pLocationGrp);	-- if oversea, Rolling and expense need not filter the yearMth
 
 	--for edmx
-	
-	--Select 		
-	--	cast('201302' as varchar(6)) as wYearMth,		
-	--	cast('HELLO TEST' as nvarchar(30)) as wCompCName, 
-	--	cast('AGENTCODE' as nvarchar(18)) as wAgentCode, 
-	--    cast('AGENTNAME' as nvarchar(30)) as wAgentCName,		
-	--	cast(10 as int)					 as wCompNo, 
-	--	CAST('1000000001' AS VARCHAR(14)) AS wCageCodeIn,
-	--	CAST(N'星際' AS NVARCHAR(30)) AS wCageCName,
-	--	cast('00010101' as VARCHAR(18))  as	wAgentCodeIn, 		
-	--	cast('HKD' as nvarchar(10))		 as	wCurrCode, 
-	--	cast(10000  as NUMERIC(18,4))	 as w_TotalRoll, 
-	--	cast(1  as NUMERIC(18,4))		 as wC_Roll, 
-	--	cast(0.1 as NUMERIC(18,4))		 as wC_Comm, 
-	--	cast(2  as NUMERIC(18,4))		 as wC_Drink,
-	--	cast(3  as NUMERIC(18,4))		 as wS_Roll, 
-	--	cast(4  as NUMERIC(18,4))		 as wS_Comm, 
-	--	cast(5  as NUMERIC(18,4))		 as wS_Drink, 
-	--	cast(6  as NUMERIC(18,4))		 as wI_Roll, 
-	--	cast(7  as NUMERIC(18,4))		 as wI_Comm, 
-	--	cast(8  as NUMERIC(18,4))		 as wI_Drink, 
-	--	cast(9  as NUMERIC(18,4))		 as wCI_Roll, 
-	--	cast(10  as NUMERIC(18,4))		 as	wCI_Comm,
-	--	cast(11  as NUMERIC(18,4))		 as	wCI_Drink, 
-	--	cast(9  as NUMERIC(18,4))		 as wMI_Roll, 
-	--	cast(10  as NUMERIC(18,4))		 as	wMI_Comm,
-	--	cast(11  as NUMERIC(18,4))		 as	wMI_Drink,
-	--	cast(12  as NUMERIC(18,4))		 as	wBFDrink, 
-	--	cast(13  as NUMERIC(18,4))		 as	wBFExp, 
-	--	cast(14  as NUMERIC(18,4))		 as	wBFExpDeduct, 
-	--	cast(15  as NUMERIC(18,4))		 as	wPenaltyDeduct,	
-	--	cast(16  as NUMERIC(18,4))		 as	wPenalty, 
-	--	cast(17  as NUMERIC(18,4))		 as	wBFPenalty,
-	--	cast(18  as NUMERIC(18,4))		 as	wCurTotComm, 
-	--	cast(19  as NUMERIC(18,4))		 as	wCurTotDrink, 
-	--	cast(20  as NUMERIC(18,4))		 as	wCurTotExp, 
-	--	cast(21  as NUMERIC(18,4))		 as	wCurTotExp_Card, 
-	--	cast(22  as NUMERIC(18,4))		 as	wCurTotDrinkRemain_Share,
-	--	cast(23  as NUMERIC(18,4))		 as	wCurTotDrinkRemain_NonShare, 
-	--	cast(24  as NUMERIC(18,4))		 as	wDrinkRemain, 
-	--	cast(25  as NUMERIC(18,4))		 as	wDrinkToNextMonth, 
-	--	cast(26  as NUMERIC(18,4))		 as	wDrinkToCash, 
-	--	cast(27  as NUMERIC(18,4))		 as	wDrinkPeriod, 
-	--	cast(28  as NUMERIC(18,4))		 as	wExpRemain, 
-	--	cast(29  as NUMERIC(18,4))		 as	wCommission, 
-	--	cast(30  as NUMERIC(18,4))		 as	wCommissionCutoff, 
-	--	cast('' as nvarchar(3))  as	wTranType,
-	--	cast(90 as NUMERIC(18,6)) as wCommRate,
-	--	cast(0 as NUMERIC(18,6)) as wDrinkRate,		
-	--	cast(''as nvarchar(100)) as wRtnStatus,
-	--	cast(''as nvarchar(100)) as wRtnSettleTran,
-	--	cast(0 as int) as	wDrinkGrp, 
-	--	cast(0 as int) as	wSettleLevel,
-	--	cast(null as datetime) as wCurDateTime,
-	--	cast(null as int) as wDeductExpOpt,		
-	--	cast('' as nvarchar(6)) as wLastCompShiftYearMth,
-	--	cast('' as NVARCHAR(10)) as wTableType,		
-	--	cast('' as NVARCHAR(5))  as wCurrCodeLocal,	
-	--	cast(29  as NUMERIC(18,4)) as wCommissionHKD, 
-	--	cast(30  as NUMERIC(18,4)) as wCommissionCutoffHKD,
-	--	cast(0   as NUMERIC(12,6)) as wFxRateCurrToHKD,
-	--	cast(0   as NUMERIC(12,6)) as wFxRateDivideCurrToHKD, 		
-	--	cast(0 as NUMERIC(18,4)) as wGlobalPoint_InHKD,
-	--	cast(0 as NUMERIC(18,4)) as wGlobalPoint_InForeignCurr,
-	--	cast('' as nvarchar(15)) as wLocationGrp,
-	--	cast('' as nvarchar(30)) as wCustomerCName,		
-	--	cast('' as NVARCHAR(1000)) as wRollDtl_Display,
-	--	cast('' as NVARCHAR(1000)) as wCommDtl_Display,
-	--	cast('' as varchar(20)) as wRpt_ItemCode,		
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Macau_Share_HKD,	
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Macau_Share_CNY, 
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Macau_NonShare_HKD,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Macau_NonShare_CNY,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Philip_HKD,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Philip_CNY,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Philip_PHP,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Philip_TWD,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Aust_AUD,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Aust_HKD,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Aust_CNY,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Korea_KRW,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Korea_CNY,
-	--	cast('' as NVARCHAR(1000)) as wCurrRateLst_Display,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Viet_HKD,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Viet_CNY,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Camb_HKD,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Camb_CNY,
-	--	cast(0  as NUMERIC(18,4)) as wRpt_Camb_USD,
-	--	cast('' as VARCHAR(15))		AS wPt_LocationGrp, 
-	--	cast('HKD' as varchar(3))	AS wPt_CurrCode, 
-	--	cast(0  as NUMERIC(18,4)) AS wPt_ShareAmount, 
-	--	cast(0  as NUMERIC(18,4)) AS wPt_NonShareAmount, 
-	--	cast('' as VARCHAR(15))		AS wPt_SettleLocationGrp,
-	--	cast(0  as NUMERIC(12, 6)) AS wPt_FxRateDaily, 
-	--	cast(0  as NUMERIC(12, 6)) AS wPt_DeductRatio, 
-	--	cast('HKD' as varchar(3))	AS wPt_SettleCurrCode, 
-	--	cast(0  as NUMERIC(18, 4)) AS wPt_ShareSettleAmount, 
-	--	cast(0  as NUMERIC(18, 4)) AS wPt_NonShareSettleAmount
-	--RETURN 
+/*	
+	Select 		
+		cast('201302' as varchar(6)) as wYearMth,		
+		cast('HELLO TEST' as nvarchar(30)) as wCompCName, 
+		cast('AGENTCODE' as nvarchar(18)) as wAgentCode, 
+	    cast('AGENTNAME' as nvarchar(50)) as wAgentCName,		
+		cast(10 as int)					 as wCompNo, 
+		CAST('1000000001' AS VARCHAR(14)) AS wCageCodeIn,
+		CAST(N'星際' AS NVARCHAR(30)) AS wCageCName,
+		cast('00010101' as VARCHAR(18))  as	wAgentCodeIn, 		
+		cast('HKD' as nvarchar(10))		 as	wCurrCode, 
+		cast(10000  as NUMERIC(18,4))	 as w_TotalRoll, 
+		cast(1  as NUMERIC(18,4))		 as wC_Roll, 
+		cast(0.1 as NUMERIC(18,4))		 as wC_Comm, 
+		cast(2  as NUMERIC(18,4))		 as wC_Drink,
+		cast(3  as NUMERIC(18,4))		 as wS_Roll, 
+		cast(4  as NUMERIC(18,4))		 as wS_Comm, 
+		cast(5  as NUMERIC(18,4))		 as wS_Drink, 
+		cast(6  as NUMERIC(18,4))		 as wI_Roll, 
+		cast(7  as NUMERIC(18,4))		 as wI_Comm, 
+		cast(8  as NUMERIC(18,4))		 as wI_Drink, 
+		cast(9  as NUMERIC(18,4))		 as wCI_Roll, 
+		cast(10  as NUMERIC(18,4))		 as	wCI_Comm,
+		cast(11  as NUMERIC(18,4))		 as	wCI_Drink, 
+		cast(9  as NUMERIC(18,4))		 as wMI_Roll, 
+		cast(10  as NUMERIC(18,4))		 as	wMI_Comm,
+		cast(11  as NUMERIC(18,4))		 as	wMI_Drink,
+		cast(12  as NUMERIC(18,4))		 as	wBFDrink, 
+		cast(13  as NUMERIC(18,4))		 as	wBFExp, 
+		cast(14  as NUMERIC(18,4))		 as	wBFExpDeduct, 
+		cast(15  as NUMERIC(18,4))		 as	wPenaltyDeduct,	
+		cast(16  as NUMERIC(18,4))		 as	wPenalty, 
+		cast(17  as NUMERIC(18,4))		 as	wBFPenalty,
+		cast(18  as NUMERIC(18,4))		 as	wCurTotComm, 
+		cast(19  as NUMERIC(18,4))		 as	wCurTotDrink, 
+		cast(20  as NUMERIC(18,4))		 as	wCurTotExp, 
+		cast(21  as NUMERIC(18,4))		 as	wCurTotExp_Card, 
+		cast(22  as NUMERIC(18,4))		 as	wCurTotDrinkRemain_Share,
+		cast(23  as NUMERIC(18,4))		 as	wCurTotDrinkRemain_NonShare, 
+		cast(24  as NUMERIC(18,4))		 as	wDrinkRemain, 
+		cast(25  as NUMERIC(18,4))		 as	wDrinkToNextMonth, 
+		cast(26  as NUMERIC(18,4))		 as	wDrinkToCash, 
+		cast(27  as NUMERIC(18,4))		 as	wDrinkPeriod, 
+		cast(28  as NUMERIC(18,4))		 as	wExpRemain, 
+		cast(29  as NUMERIC(18,4))		 as	wCommission, 
+		cast(30  as NUMERIC(18,4))		 as	wCommissionCutoff, 
+		cast('' as nvarchar(3))  as	wTranType,
+		cast(90 as NUMERIC(18,6)) as wCommRate,
+		cast(0 as NUMERIC(18,6)) as wDrinkRate,		
+		cast(''as nvarchar(100)) as wRtnStatus,
+		cast(''as nvarchar(100)) as wRtnSettleTran,
+		cast(0 as int) as	wDrinkGrp, 
+		cast(0 as int) as	wSettleLevel,
+		cast(null as datetime) as wCurDateTime,
+		cast(null as int) as wDeductExpOpt,		
+		cast('' as nvarchar(6)) as wLastCompShiftYearMth,
+		cast('' as NVARCHAR(10)) as wTableType,		
+		cast('' as NVARCHAR(5))  as wCurrCodeLocal,	
+		cast(29  as NUMERIC(18,4)) as wCommissionHKD, 
+		cast(30  as NUMERIC(18,4)) as wCommissionCutoffHKD,
+		cast(0   as NUMERIC(12,6)) as wFxRateCurrToHKD,
+		cast(0   as NUMERIC(12,6)) as wFxRateDivideCurrToHKD, 		
+		cast(0 as NUMERIC(18,4)) as wGlobalPoint_InHKD,
+		cast(0 as NUMERIC(18,4)) as wGlobalPoint_InForeignCurr,
+		cast('' as nvarchar(15)) as wLocationGrp,
+		cast('' as nvarchar(30)) as wCustomerCName,		
+		cast('' as NVARCHAR(1000)) as wRollDtl_Display,
+		cast('' as NVARCHAR(1000)) as wCommDtl_Display,
+		cast('' as varchar(20)) as wRpt_ItemCode,		
+		cast(0  as NUMERIC(18,4)) as wRpt_Macau_Share_HKD,	
+		cast(0  as NUMERIC(18,4)) as wRpt_Macau_Share_CNY, 
+		cast(0  as NUMERIC(18,4)) as wRpt_Macau_WynnShare_HKD,	
+		cast(0  as NUMERIC(18,4)) as wRpt_Macau_WynnShare_CNY, 
+		cast(0  as NUMERIC(18,4)) as wRpt_Macau_NonShare_HKD,
+		cast(0  as NUMERIC(18,4)) as wRpt_Macau_NonShare_CNY,
+		cast(0  as NUMERIC(18,4)) as wRpt_Philip_HKD,
+		cast(0  as NUMERIC(18,4)) as wRpt_Philip_CNY,
+		cast(0  as NUMERIC(18,4)) as wRpt_Philip_PHP,
+		cast(0  as NUMERIC(18,4)) as wRpt_Philip_TWD,
+		cast(0  as NUMERIC(18,4)) as wRpt_Aust_AUD,
+		cast(0  as NUMERIC(18,4)) as wRpt_Aust_HKD,
+		cast(0  as NUMERIC(18,4)) as wRpt_Aust_CNY,
+		cast(0  as NUMERIC(18,4)) as wRpt_Korea_KRW,
+		cast(0  as NUMERIC(18,4)) as wRpt_Korea_CNY,
+		cast('' as NVARCHAR(1000)) as wCurrRateLst_Display,
+		cast(0  as NUMERIC(18,4)) as wRpt_Viet_HKD,
+		cast(0  as NUMERIC(18,4)) as wRpt_Viet_CNY,
+		cast(0  as NUMERIC(18,4)) as wRpt_Camb_HKD,
+		cast(0  as NUMERIC(18,4)) as wRpt_Camb_CNY,
+		cast(0  as NUMERIC(18,4)) as wRpt_Camb_USD,
+		cast('' as VARCHAR(15))		AS wPt_LocationGrp, 
+		cast('HKD' as varchar(3))	AS wPt_CurrCode, 
+		cast(0  as NUMERIC(18,4)) AS wPt_ShareAmount, 		
+		cast(0  as NUMERIC(18,4)) AS wPt_NonShareAmount, 
+		cast('' as VARCHAR(15))		AS wPt_SettleLocationGrp,
+		cast(0  as NUMERIC(12, 6)) AS wPt_FxRateDaily, 
+		cast(0  as NUMERIC(12, 6)) AS wPt_DeductRatio, 
+		cast('HKD' as varchar(3))	AS wPt_SettleCurrCode, 
+		cast(0  as NUMERIC(18, 4)) AS wPt_ShareSettleAmount, 
+		cast(0  as NUMERIC(18, 4)) AS wPt_NonShareSettleAmount,
+		cast('N'  as CHAR(1)) AS wPt_IsWynnShare
+	RETURN 
 
 --*/
 
@@ -170,7 +173,7 @@ BEGIN
 
 	DECLARE @sLineGrpLst TABLE
 		(
-			wLineGrp nvarchar(2)
+			wLineGrp nvarchar(10)
 		);
 
 
@@ -181,7 +184,7 @@ BEGIN
 		wYearMth					NVARCHAR(6),
 		wCompCName					NVARCHAR(30), 
 		wAgentCode					NVARCHAR(18), 
-	    wAgentCName					NVARCHAR(30),	
+	    wAgentCName					NVARCHAR(50),	
 		wCompNo						INT, 
 		wCageCodeIn					VARCHAR(14),
 		wCageCName					NVARCHAR(30),
@@ -249,6 +252,8 @@ BEGIN
 		wRpt_ItemCode				varchar(20),		
 		wRpt_Macau_Share_HKD		NUMERIC(18,4) default 0,	
 		wRpt_Macau_Share_CNY		NUMERIC(18,4) default 0,
+		wRpt_Macau_WynnShare_HKD	NUMERIC(18,4) default 0,	
+		wRpt_Macau_WynnShare_CNY	NUMERIC(18,4) default 0,
 		wRpt_Macau_NonShare_HKD		NUMERIC(18,4) default 0,
 		wRpt_Macau_NonShare_CNY		NUMERIC(18,4) default 0,
 		wRpt_Philip_HKD				NUMERIC(18,4) default 0,
@@ -275,7 +280,8 @@ BEGIN
 		wPt_DeductRatio				NUMERIC(12, 6) DEFAULT 0, 
 		wPt_SettleCurrCode			VARCHAR(3) DEFAULT '', 
 		wPt_ShareSettleAmount		NUMERIC(18, 4) DEFAULT 0, 
-		wPt_NonShareSettleAmount	NUMERIC(18, 4) DEFAULT 0
+		wPt_NonShareSettleAmount	NUMERIC(18, 4) DEFAULT 0,
+		wPt_IsWynnShare				CHAR(1) DEFAULT 'N'
 	)
 
 	------------------------------------------------------------------------------------------------
@@ -518,18 +524,18 @@ BEGIN
 	set @sCommByCurrLst=''
 		
 		;with cteAllSettleTranInstantDtlSum AS (
-			SELECT RowID, wCurrCode, wComm, wTranType, wSettleTranNo FROM dbo.eSettleTranInstantDtlSum AS ertdr WITH (nolock)
+			SELECT RowID, wCurrCode, wComm, wTranType, wSettleTranNo, wPt_SettleCurrCode, wPt_FxRateDaily FROM dbo.eSettleTranInstantDtlSum AS ertdr WITH (nolock)
 			UNION ALL
-			SELECT RowID, wCurrCode, wComm, wTranType, wSettleTranNo FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock)
+			SELECT RowID, wCurrCode, wComm, wTranType, wSettleTranNo, wPt_SettleCurrCode, wPt_FxRateDaily FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock)
 		), cteCurrLstByCurrCode as (
 			Select 
-				wCurrCode,
+				wPt_SettleCurrCode AS wCurrCode,
 				sum(wComm) as wComm
 			from  cteAllSettleTranInstantDtlSum with (nolock)
 			where wTranType='HD' 
 				  and wSettleTranNo =@pSettleTranNo
 			group by 
-				wCurrCode
+				wPt_SettleCurrCode
 		)
 		,cteCurrLst as (
 			Select (wCurrCode+': '+  dbo.FormatNumber(wComm,0,0)) as wItems
@@ -634,11 +640,11 @@ BEGIN
 			set @sIsDeductExpByComm=1
 
 		;WITH cteAllSettleTranInstantDtlSum AS (
-			SELECT RowID, wAgentCodeIn, wSettleCompNo, wSettleCageCodeIn, wCurrCode, wRolling, wFxRateChip, wComm, wExpDeduct,
+			SELECT RowID, wAgentCodeIn, wSettleCompNo, wSettleCageCodeIn, wCurrCode, wRolling, wFxRateChip, wComm, wCommOrg, wExpDeduct,
 			wBFExpDeduct, wCommDiff, wRollType, wSettleTranNo, wTranType , wDrink, wDrinkCutOff, wDrinkDiff
 			FROM dbo.eSettleTranInstantDtlSum AS ertdr WITH (nolock)
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wSettleCompNo, wSettleCageCodeIn, wCurrCode, wRolling, wFxRateChip, wComm, wExpDeduct,
+			SELECT RowID, wAgentCodeIn, wSettleCompNo, wSettleCageCodeIn, wCurrCode, wRolling, wFxRateChip, wComm, wCommOrg, wExpDeduct,
 			wBFExpDeduct, wCommDiff, wRollType, wSettleTranNo, wTranType , wDrink, wDrinkCutOff, wDrinkDiff 
 			FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock)
 		)
@@ -650,22 +656,22 @@ BEGIN
 							max(lc.wCName) as wCompCName, 
 							c.wCurrCode, 
 							round(sum(wRolling * wFxRateChip),0,1) as w_TotalRoll,
-							round(sum(wComm+wExpDeduct+c.wBFExpDeduct+wCommDiff),0, @sIsDeductExpByComm) as wCommission,
+							round(sum(wCommOrg+wExpDeduct+c.wBFExpDeduct+wCommDiff),0, @sIsDeductExpByComm) as wCommission,
 							round(sum(c.wDrink),0,1) as wCurTotDrink,
 							round(sum(case when c.wRollType='C' then wRolling * wFxRateChip else 0 end ),0, @sIsDeductExpByComm) as wC_Roll,
-							round(sum(case when c.wRollType='C' then c.wComm+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wC_Comm,
+							round(sum(case when c.wRollType='C' then c.wCommOrg+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wC_Comm,
 							round(sum(case when c.wRollType='C' then wDrink else 0 end ),0, 1) as wC_Drink,
 							round(sum(case when c.wRollType='S' then wRolling * wFxRateChip else 0 end ),0, @sIsDeductExpByComm) as wS_Roll,
-							round(sum(case when c.wRollType='S' then c.wComm+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wS_Comm,
+							round(sum(case when c.wRollType='S' then c.wCommOrg+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wS_Comm,
 							round(sum(case when c.wRollType='S' then wDrink else 0 end ),0, 1) as wS_Drink,
 							round(sum(case when c.wRollType='I' then wRolling * wFxRateChip else 0 end ),0, @sIsDeductExpByComm) as wI_Roll,
-							round(sum(case when c.wRollType='I' then c.wComm+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wI_Comm,
+							round(sum(case when c.wRollType='I' then c.wCommOrg+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wI_Comm,
 							round(sum(case when c.wRollType='I' then wDrink else 0 end ),0, 1) as wI_Drink,
 							round(sum(case when c.wRollType='CI' then wRolling * wFxRateChip else 0 end ),0, @sIsDeductExpByComm) as wCI_Roll,
-							round(sum(case when c.wRollType='CI' then c.wComm+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wCI_Comm,
+							round(sum(case when c.wRollType='CI' then c.wCommOrg+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wCI_Comm,
 							round(sum(case when c.wRollType='CI' then wDrink else 0 end ),0, 1) as wCI_Drink,
 							round(sum(case when c.wRollType='MI' then wRolling * wFxRateChip else 0 end ),0, @sIsDeductExpByComm) as wMI_Roll,
-							round(sum(case when c.wRollType='MI' then c.wComm+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wMI_Comm,
+							round(sum(case when c.wRollType='MI' then c.wCommOrg+wExpDeduct +c.wBFExpDeduct +wCommDiff else 0 end ),0, @sIsDeductExpByComm) as wMI_Comm,
 							round(sum(case when c.wRollType='MI' then wDrink else 0 end ),0, 1) as wCI_Drink,
 							max(lc.wSortSeq)
 			from 
@@ -678,34 +684,56 @@ BEGIN
 				c.wSettleCompNo, c.wSettleCageCodeIn, c.wCurrCode
 
 		;WITH cteAllSettleTranInstantDtlSum AS (
-			SELECT RowID, wAgentCodeIn, wTranType, wItemCode, wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_NonShare_HKD,	wRpt_Macau_NonShare_CNY,
-			wRpt_Philip_HKD, wRpt_Philip_CNY,	wRpt_Philip_PHP, wRpt_Aust_AUD,	  wRpt_Aust_HKD, wRpt_Aust_CNY, wRpt_Korea_KRW, wRpt_Korea_CNY, 
-			wRpt_Viet_HKD, wRpt_Viet_CNY, wSettleTranNo, wRpt_Philip_TWD, wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
-			wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount,wPt_NonShareSettleAmount  FROM dbo.eSettleTranInstantDtlSum AS ertdr WITH (nolock)
+			SELECT 
+				RowID, wAgentCodeIn, wTranType, wItemCode, wSettleTranNo, 
+				wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_WynnShare_HKD, wRpt_Macau_WynnShare_CNY, wRpt_Macau_NonShare_HKD, wRpt_Macau_NonShare_CNY,
+				wRpt_Philip_HKD, wRpt_Philip_CNY, wRpt_Philip_PHP, wRpt_Philip_TWD, 
+				wRpt_Aust_AUD, wRpt_Aust_HKD, wRpt_Aust_CNY, 
+				wRpt_Korea_KRW, wRpt_Korea_CNY, 
+				wRpt_Viet_HKD, wRpt_Viet_CNY, 				
+				wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, 
+				wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
+				wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount,wPt_NonShareSettleAmount, wPt_IsWynnShare
+			FROM dbo.eSettleTranInstantDtlSum AS ertdr WITH (nolock)
+
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wTranType, wItemCode, wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_NonShare_HKD,	wRpt_Macau_NonShare_CNY,
-			wRpt_Philip_HKD, wRpt_Philip_CNY,	wRpt_Philip_PHP, wRpt_Aust_AUD,	  wRpt_Aust_HKD, wRpt_Aust_CNY, wRpt_Korea_KRW, wRpt_Korea_CNY, 
-			wRpt_Viet_HKD, wRpt_Viet_CNY, wSettleTranNo, wRpt_Philip_TWD, wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
-			wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount,wPt_NonShareSettleAmount FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock)
+
+			SELECT 
+				RowID, wAgentCodeIn, wTranType, wItemCode, wSettleTranNo,
+				wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_WynnShare_HKD, wRpt_Macau_WynnShare_CNY, wRpt_Macau_NonShare_HKD, wRpt_Macau_NonShare_CNY,
+				wRpt_Philip_HKD, wRpt_Philip_CNY, wRpt_Philip_PHP, wRpt_Philip_TWD,
+				wRpt_Aust_AUD, wRpt_Aust_HKD, wRpt_Aust_CNY, 
+				wRpt_Korea_KRW, wRpt_Korea_CNY, 
+				wRpt_Viet_HKD, wRpt_Viet_CNY, 
+				wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, 
+				wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
+				wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount,wPt_NonShareSettleAmount, wPt_IsWynnShare
+			FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock)
 		)
-		insert into #sResult (wAgentCodeIn, wTranType, wRpt_ItemCode,										 
-							wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_NonShare_HKD,	wRpt_Macau_NonShare_CNY,
-							wRpt_Philip_HKD, wRpt_Philip_CNY,	wRpt_Philip_PHP, wRpt_Philip_TWD,
-							wRpt_Aust_AUD,	  wRpt_Aust_HKD,	wRpt_Aust_CNY,
-							wRpt_Korea_KRW, wRpt_Korea_CNY, wRpt_Viet_HKD, wRpt_Viet_CNY, 
-							wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
-							wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount,wPt_NonShareSettleAmount)	
-			Select  wAgentCodeIn, wTranType, wItemCode,										 
-					wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_NonShare_HKD,	wRpt_Macau_NonShare_CNY,
-					wRpt_Philip_HKD, wRpt_Philip_CNY,	wRpt_Philip_PHP, wRpt_Philip_TWD,		
-					wRpt_Aust_AUD,	  wRpt_Aust_HKD,	wRpt_Aust_CNY,
-					wRpt_Korea_KRW, wRpt_Korea_CNY, wRpt_Viet_HKD, wRpt_Viet_CNY, 
-					wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
-					wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount,wPt_NonShareSettleAmount
-			from 
-				cteAllSettleTranInstantDtlSum c with (nolock)
-			where
-				c.wSettleTranNo=@pSettleTranNo and (c.wTranType ='RPT' OR (c.wTranType = 'PT' AND c.wItemCode in ('ExpRemainDedByComm','PointTransfer')))
+		insert into #sResult 
+			(wAgentCodeIn, wTranType, wRpt_ItemCode,										 
+			wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_WynnShare_HKD, wRpt_Macau_WynnShare_CNY, wRpt_Macau_NonShare_HKD, wRpt_Macau_NonShare_CNY,
+			wRpt_Philip_HKD, wRpt_Philip_CNY, wRpt_Philip_PHP, wRpt_Philip_TWD,
+			wRpt_Aust_AUD, wRpt_Aust_HKD, wRpt_Aust_CNY,
+			wRpt_Korea_KRW, wRpt_Korea_CNY, 
+			wRpt_Viet_HKD, wRpt_Viet_CNY, 
+			wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, 
+			wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
+			wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount, wPt_NonShareSettleAmount, wPt_IsWynnShare)	
+		Select  
+			wAgentCodeIn, wTranType, wItemCode,										 
+			wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_WynnShare_HKD, wRpt_Macau_WynnShare_CNY,wRpt_Macau_NonShare_HKD,	wRpt_Macau_NonShare_CNY,
+			wRpt_Philip_HKD, wRpt_Philip_CNY, wRpt_Philip_PHP, wRpt_Philip_TWD,		
+			wRpt_Aust_AUD, wRpt_Aust_HKD, wRpt_Aust_CNY,
+			wRpt_Korea_KRW, wRpt_Korea_CNY, 
+			wRpt_Viet_HKD, wRpt_Viet_CNY, 
+			wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, 
+			wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
+			wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount, wPt_NonShareSettleAmount, c.wPt_IsWynnShare
+		from 
+			cteAllSettleTranInstantDtlSum c with (nolock)
+		where
+			c.wSettleTranNo=@pSettleTranNo and (c.wTranType ='RPT' OR (c.wTranType = 'PT' AND c.wItemCode in ('ExpRemainDedByComm','PointTransfer')))
 		
 		update s set 
 			s.wAgentCode=h.wAgentCode,
@@ -746,12 +774,14 @@ BEGIN
 				wFxRateCurrToHKD, wFxRateDivideCurrToHKD,  
 				wRollDtl_Display, wCommDtl_Display,
 				wRpt_ItemCode,
-				wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_NonShare_HKD, wRpt_Macau_NonShare_CNY,
-				wRpt_Philip_HKD, wRpt_Philip_CNY, wRpt_Philip_PHP,  wRpt_Philip_TWD,
+				wRpt_Macau_Share_HKD, wRpt_Macau_Share_CNY, wRpt_Macau_WynnShare_HKD, wRpt_Macau_WynnShare_CNY, wRpt_Macau_NonShare_HKD, wRpt_Macau_NonShare_CNY,
+				wRpt_Philip_HKD, wRpt_Philip_CNY, wRpt_Philip_PHP, wRpt_Philip_TWD,
 				wRpt_Aust_AUD, wRpt_Aust_HKD, wRpt_Aust_CNY,
-				wRpt_Korea_KRW, wRpt_Korea_CNY, wCurrRateLst_Display, wRpt_Viet_HKD, wRpt_Viet_CNY, 
-				wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
-				wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount,wPt_NonShareSettleAmount
+				wRpt_Korea_KRW, wRpt_Korea_CNY, wCurrRateLst_Display, 
+				wRpt_Viet_HKD, wRpt_Viet_CNY, 
+				wRpt_Camb_HKD, wRpt_Camb_CNY, wRpt_Camb_USD, 
+				wPt_LocationGrp, wPt_CurrCode, wPt_ShareAmount, wPt_NonShareAmount,
+				wPt_SettleLocationGrp, wPt_FxRateDaily, wPt_DeductRatio, wPt_SettleCurrCode, wPt_ShareSettleAmount, wPt_NonShareSettleAmount, wPt_IsWynnShare
 	From #sResult 
 	Order by wTranType, wAgentCode, wDrinkGrp, wSortSeq
 	

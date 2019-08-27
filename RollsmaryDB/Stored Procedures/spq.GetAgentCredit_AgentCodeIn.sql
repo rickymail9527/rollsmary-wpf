@@ -8,7 +8,8 @@ CREATE PROCEDURE  [spq].[GetAgentCredit_AgentCodeIn]
 	/*  Be called SUN API GetAgentMDWinLoss */
 	@pAgentCodeIn	VARCHAR(14),
 	@pLineGrp		NVARCHAR(10),
-	@Type			NVARCHAR(10)
+	@Type			NVARCHAR(10),
+	@pIsShowDiff	VARCHAR(1) = 'N'
 AS
 BEGIN
 	SET NOCOUNT ON;
@@ -18,23 +19,56 @@ BEGIN
 	Set @FromDate = DATEADD(mm, DATEDIFF(mm, 0, DATEADD(MONTH, -3, GETDATE())), 0);
 	Set @ToDate = GETDATE();
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@FromDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@FromDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCreditTran VARCHAR(1),
+				@sUseArchCreditTranPreset VARCHAR(1);
+
+		SET @sTable = 'eCreditTran';
+		SET @sDateTime = @FromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCreditTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eCreditTranPreset';
+		SET @sDateTime = @FromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchCreditTranPreset OUTPUT;	--varchar(1)
+
 
 	;WITH cteAllCreditTran AS (
 		SELECT RowID, wCageCodeIn, wAgentCodeIn, wCreditAmt, wCashLoanAmt, wCapitalAmt, wCreditCapitalAmt, wMthInterestAmt,
 		wUpdDt, wMasterCasinoCreditAmt, wRemark, wCreditAmtForeign, wIOUContractNo, wForeignCapitalAmt, wCurrCode, wStatus,
-		wCreateDate, wUpdBy, wURemark, wCurDateTime 
+		wCreateDate, wUpdBy, wURemark, wCurDateTime, wCapitalAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff
 		FROM dbo.eCreditTran AS ect WITH (nolock)
+		WHERE (ect.wCentralCreditUpdBy IS NULL OR ect.wCentralCreditUpdBy = '') AND (@pAgentCodeIn = '' OR ect.wAgentCodeIn = @pAgentCodeIn)
 		UNION ALL
 		SELECT RowID, wCageCodeIn, wAgentCodeIn, wCreditAmt, wCashLoanAmt, wCapitalAmt, wCreditCapitalAmt, wMthInterestAmt,
 		wUpdDt, wMasterCasinoCreditAmt, wRemark, wCreditAmtForeign, wIOUContractNo, wForeignCapitalAmt, wCurrCode, wStatus,
-		wCreateDate, wUpdBy, wURemark, wCurDateTime  
-		FROM arch.vwCreditTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		wCreateDate, wUpdBy, wURemark, wCurDateTime, wCapitalAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff
+		FROM arch.vwCreditTran AS vct WITH (nolock) WHERE @sUseArchCreditTran = 'Y'
+		AND (vct.wCentralCreditUpdBy IS NULL OR vct.wCentralCreditUpdBy = '') AND (@pAgentCodeIn = '' OR vct.wAgentCodeIn = @pAgentCodeIn)
 	), cteAllCreditTranPreset AS (
 		SELECT RowID, wCreditTranRefRID, wRemark FROM dbo.eCreditTranPreset AS ectp WITH (nolock)
 		UNION ALL
-		SELECT RowID, wCreditTranRefRID, wRemark FROM arch.vwCreditTranPreset AS vctp WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wCreditTranRefRID, wRemark FROM arch.vwCreditTranPreset AS vctp WITH (nolock) WHERE @sUseArchCreditTranPreset = 'Y'
+	), cteAllCentralCreditUpdate AS (
+		SELECT ect.wAgentCodeIn, ect.wStatus, ect.wUpdBy, ect.wUpdDt
+		FROM dbo.eCreditTran ect
+		WHERE (ect.wCentralCreditUpdBy IS NOT NULL OR ect.wCentralCreditUpdBy != '') 
+		AND ect.wStatus = 'O'
+		GROUP BY ect.wAgentCodeIn, ect.wStatus, ect.wUpdBy, ect.wUpdDt
+		UNION ALL
+		SELECT vct.wAgentCodeIn, vct.wStatus, vct.wUpdBy, vct.wUpdDt
+		FROM arch.vwCreditTran vct
+		WHERE @sUseArchCreditTran = 'Y' AND 
+		(vct.wCentralCreditUpdBy IS NOT NULL OR vct.wCentralCreditUpdBy != '')
+		AND vct.wStatus = 'O'
+		GROUP BY vct.wAgentCodeIn, vct.wStatus, vct.wUpdBy, vct.wUpdDt
 	)
 	SELECT ct.RowID,ct.wCageCodeIn,ct.wAgentCodeIn,
 			/*wCreditDay = ISNULL(ps.wCreditDay,0),*/ ct.wCreditAmt, wCashLoanAmt = ISNULL(ct.wCashLoanAmt,0),
@@ -46,7 +80,7 @@ BEGIN
 			CASE WHEN ectp.RowID IS NULL THEN ISNULL(ct.wRemark, '') ELSE ISNULL(ectp.wRemark, '') END as wRemark,  
 			ISNULL(ct.wURemark, '') as wURemark, ISNULL(ct.wCreditAmtForeign,0) AS wCreditAmtForeign, 
 			a.wAgentCode, a.wCName,	ct.wIOUContractNo, ISNULL(ct.wForeignCapitalAmt,0) AS wForeignCapitalAmt
-			,ct.wCurrCode, ct.wStatus, ct.wCreateDate AS wSetAmtDate
+			,ct.wCurrCode, CASE WHEN upd.wAgentCodeIn IS NOT NULL THEN upd.wStatus ELSE ct.wStatus END AS wStatus, ct.wCreateDate AS wSetAmtDate
 	FROM
 		cteAllCreditTran ct
 	INNER JOIN
@@ -55,6 +89,8 @@ BEGIN
 		dbo.mUsr u WITH (NOLOCK) ON ct.wUpdBy = u.RowID
 	LEFT JOIN  
 		cteAllCreditTranPreset ectp ON ectp.wCreditTranRefRID = ct.RowID
+	LEFT JOIN 
+		cteAllCentralCreditUpdate upd ON ct.wAgentCodeIn = upd.wAgentCodeIn AND ct.wUpdBy = upd.wUpdBy AND ct.wUpdDt = upd.wUpdDt
 	--INNER JOIN
 	--	(SELECT DISTINCT v.wAgentCodeIn, 
 	--		(CASE WHEN i.wAgentCodeIn IS NOT NULL THEN i.wCreditDay 
@@ -105,7 +141,14 @@ BEGIN
 				  )
 			  )
 		  ))
+		  AND (@pIsShowDiff = 'N' OR 
+			(@pIsShowDiff = 'Y' AND 
+				(ct.wCapitalAmtDiff <> 0 OR 
+				ct.wCreditAmtDiff <> 0 OR 
+				ct.wCreditCapitalAmtDiff <> 0 OR 
+				CASE WHEN upd.wAgentCodeIn IS NOT NULL THEN upd.wStatus ELSE ct.wStatus END = 'O')))
 	ORDER BY ct.wStatus DESC, ct.wCurDateTime DESC
 END
+
 
 GO

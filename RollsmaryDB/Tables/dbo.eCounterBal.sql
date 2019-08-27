@@ -124,3 +124,5 @@ ALTER TABLE [dbo].[eCounterBal] ADD CONSTRAINT [UQ__eCounter__BAE2054D7057CB5D] 
 GO
 CREATE NONCLUSTERED INDEX [idx_eCounterBal_Grp4] ON [dbo].[eCounterBal] ([wCompNo], [wCageCodeIn], [wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eCounterBal_01] ON [dbo].[eCounterBal] ([wTranNo]) ON [OLTP_IFG]
+GO

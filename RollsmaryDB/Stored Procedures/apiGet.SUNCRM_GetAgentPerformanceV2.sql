@@ -33,7 +33,13 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentPerformanceV2] (
 )
 AS
 BEGIN
+
+	SET NOCOUNT ON;
+	SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+	
 	DECLARE @sAgentType VARCHAR(15)
+	DECLARE @sAgentCodeIn VARCHAR(14)
+	SET @sAgentCodeIn = @pAgentCodeIn
 
 	DECLARE @sCurrentYearMonth	VARCHAR(6),--當前月
 		    @sLastYearMonth     VARCHAR(6),--上個月
@@ -185,7 +191,7 @@ BEGIN
 
 	SELECT @sAgentType = IIF(ma.wAgentType IN ('AGENT','GAMBLERS'), ma.wAgentType, 'GAMBLERS')
 	FROM dbo.mAgent ma
-	WHERE ma.wAgentCodeIn = @pAgentCodeIn 
+	WHERE ma.wAgentCodeIn = @sAgentCodeIn 
 
 	--SELECT @sNow = wDate FROM dbo.eCompShift ecs WHERE ecs.wCompNo = 95 AND ecs.wComplete = 0
 
@@ -219,7 +225,7 @@ BEGIN
     /**********Start Update20180125 **************/
 	  --修改 用于處理匯率,  因為有開戶的數據,  需要取得Agent從開戶到現在的匯率
 	DECLARE @AllStartDate DATE
-	SELECT @AllStartDate = wCreateDate FROM dbo.mAgent WHERE wAgentCodeIn = @pAgentCodeIn
+	SELECT @AllStartDate = wCreateDate FROM dbo.mAgent WHERE wAgentCodeIn = @sAgentCodeIn
 	DECLARE @LastDate  DATE = DATEADD(yy, DATEDIFF(yy,0,GETDATE()) + 1, -1);
 
 	CREATE TABLE #tmpShowYear(
@@ -313,7 +319,7 @@ BEGIN
 	--		INSERT 
 	--			#sTmpGrpLevelList (wAgentCodeIn, wLvlAgentCodeIn, wYearMth)
 	--		VALUES
-	--			(@pAgentCodeIn, @pAgentCodeIn, @sCurYearMth)
+	--			(@sAgentCodeIn, @sAgentCodeIn, @sCurYearMth)
 	--	END
 	--	ELSE BEGIN
 	--		---------------------------------------------------
@@ -331,7 +337,7 @@ BEGIN
 	--			OR mal.wExpireYearMth >= @sCurYearMth
 	--			)
 	--		AND 
-	--			mal.wLvlAgentCodeIn = @pAgentCodeIn
+	--			mal.wLvlAgentCodeIn = @sAgentCodeIn
 	--		AND 
 	--			(@sAgentType = 'AGENT' OR mal.wAgentCodeIn = mal.wLvlAgentCodeIn)
 	--		GROUP BY
@@ -354,7 +360,7 @@ BEGIN
 		  OR mal.wExpireYearMth >= ym.wYearMonth
 		  )
 		 AND 
-		  mal.wLvlAgentCodeIn = @pAgentCodeIn
+		  mal.wLvlAgentCodeIn = @sAgentCodeIn
 		 AND 
 		  (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = mal.wLvlAgentCodeIn))
 		 GROUP BY
@@ -401,7 +407,7 @@ BEGIN
 									    OR mal.wExpireYearMth >= sym.wYearMonth
 							   )
 							  )
-    WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn;
+    WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn;
 
 
 
@@ -421,7 +427,7 @@ BEGIN
 		
 	WHERE rd.wStatusPlace = '2'
 		AND rd.wStatusOperate = '11'
-		AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND v.wAgentCodeIn = @pAgentCodeIn))
+		AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND v.wAgentCodeIn = @sAgentCodeIn))
 	GROUP BY v.wYearMth;
 
 
@@ -434,7 +440,7 @@ BEGIN
 		FROM dbo.mAgentBalRollingMonth AS mabrm 
 		INNER JOIN #sTmpGrpLevelList v  ON v.wAgentCodeIn = mabrm.wAgentCodeIn
 									AND mabrm.wYearMth = v.wYearMth
-		WHERE (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND v.wAgentCodeIn = @pAgentCodeIn))
+		WHERE (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND v.wAgentCodeIn = @sAgentCodeIn))
 		GROUP BY mabrm.wYearMth
 		UNION
 		SELECT co.wYearMonth,
@@ -490,8 +496,8 @@ BEGIN
 		LEFT JOIN #tmpCurrRate curr ON rd.wCustCurrCode = curr.wCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth)       --Update20180125 加上匯率
 		WHERE rd.wStatusPlace = '2'
 			AND rd.wStatusOperate = '11'
-			AND mal.wLvlAgentCodeIn = @pAgentCodeIn
-			AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn))
+			AND mal.wLvlAgentCodeIn = @sAgentCodeIn
+			AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @sAgentCodeIn))
 	),cteAllRollingAndWinLoss AS(
 		SELECT
 			SUM(ISNULL(mabrm.wRollingAPlayHKD + mabrm.wRollingBPlayHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1) + mabrm.wForeignTranHKD, 0)) AS wRollingHKD,  --20180125 Rolling 加上RollingInstant部分 (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1)
@@ -499,8 +505,8 @@ BEGIN
 		FROM dbo.mAgentBalRollingMonth AS mabrm 
 		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = mabrm.wAgentCodeIn AND 
 										  (mal.wEffectYearMth <= mabrm.wYearMth AND ((mabrm.wYearMth <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
-		WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn AND
-			 (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn))
+		WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn AND
+			 (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @sAgentCodeIn))
 		UNION
 		SELECT
 			od.wRollingHKD,
@@ -551,8 +557,8 @@ BEGIN
 										  (mal.wEffectYearMth <= (msp.wYear + msp.wMonth) AND (((msp.wYear + msp.wMonth) <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
 		LEFT JOIN dbo.mCompany mc ON mc.wCompNo = ertd.wCompNo
 		WHERE ertd.wSetType = 'KEY' AND
-			  mal.wLvlAgentCodeIn = @pAgentCodeIn AND
-			  (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn)) AND
+			  mal.wLvlAgentCodeIn = @sAgentCodeIn AND
+			  (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @sAgentCodeIn)) AND
 			  (msp.wYear + msp.wMonth) >= @sPastSixYearMonth
 		GROUP BY msp.wYear, msp.wMonth, IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation)),ertd.wTranNo
 	),cteAllRollTranYearMonth AS(
@@ -585,8 +591,8 @@ BEGIN
 		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = ft.wAgentCodeIn AND 
 										  (mal.wEffectYearMth <= (msp.wYear + msp.wMonth) AND (((msp.wYear + msp.wMonth) <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
 		LEFT JOIN #tmpCurrRate curr ON curr.wCurrCode = ftd.wCustCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth) --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
-		WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn AND
-			  (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn)) AND
+		WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn AND
+			  (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @sAgentCodeIn)) AND
 			  (msp.wYear + msp.wMonth) >= @sPastSixYearMonth AND
 			  ftd.wStatusForeign NOT IN ('4', '9')
 		GROUP BY msp.wYear, msp.wMonth, ft.wForeignTourNo
@@ -613,8 +619,8 @@ BEGIN
 		LEFT JOIN #tmpCurrRate curr ON rd.wCustCurrCode = curr.wCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth)       --Update20180125 加上匯率
 		WHERE rd.wStatusPlace = '2'
 			AND rd.wStatusOperate = '11'
-			AND mal.wLvlAgentCodeIn = @pAgentCodeIn
-			AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn))
+			AND mal.wLvlAgentCodeIn = @sAgentCodeIn
+			AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @sAgentCodeIn))
 			AND (msp.wYear + msp.wMonth) >= @sPastSixYearMonth
 		GROUP BY msp.wYear, msp.wMonth, mc.wLocation
 	),cteAllRollingAndWinLoss AS(
@@ -630,8 +636,8 @@ BEGIN
 		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = mabrm.wAgentCodeIn AND 
 										  (mal.wEffectYearMth <= mabrm.wYearMth AND ((mabrm.wYearMth <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
 		INNER JOIN dbo.mCompany mc ON mc.wCompNo = mabrm.wCompNo
-		WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn AND
-			 (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn)) AND
+		WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn AND
+			 (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @sAgentCodeIn)) AND
 			 mabrm.wYearMth >= @sPastSixYearMonth
 		GROUP BY LEFT(mabrm.wYearMth,4),RIGHT(mabrm.wYearMth,2),mc.wLocation
 		UNION
@@ -825,13 +831,13 @@ BEGIN
 	   LEFT JOIN dbo.mAgentBal mab ON ma.wAgentCodeIn = mab.wAgentCodeIn
 	   INNER JOIN #sCurrLst cu ON mab.wCurrCode = cu.wCurrCode
 							AND cu.wToCurrCode = 'HKD'
-	   WHERE ma.wAgentCodeIn = @pAgentCodeIn
+	   WHERE ma.wAgentCodeIn = @sAgentCodeIn
 	   GROUP BY ma.wAgentCodeIn
     ),cteIsSpecialAcct AS(
 	   SELECT COUNT(1) AS wCnt
 	   FROM dbo.mAgentIdentity AS mai
 	   LEFT JOIN dbo.mDepartment AS md ON md.RowID = mai.wDeptRid
-	   WHERE mai.wAgentCodeIn = @pAgentCodeIn
+	   WHERE mai.wAgentCodeIn = @sAgentCodeIn
 		    AND mai.wType = 'SPECIAL_ACCT'
 		    AND mai.wValue = 'Y'
 		    AND md.wCode = 'DEVELOP'
@@ -844,7 +850,7 @@ BEGIN
     --INNER JOIN dbo.mAgentExt AS mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
     LEFT JOIN cteIsSpecialAcct AS sa ON 1 = 1
     LEFT JOIN cteAgentDeposit AS ad ON ma.wAgentCodeIn = ad.wAgentCodeIn
-    WHERE ma.wAgentCodeIn = @pAgentCodeIn;
+    WHERE ma.wAgentCodeIn = @sAgentCodeIn;
 
 	;WITH cteAgentInOutPeriod AS
     (
@@ -853,7 +859,7 @@ BEGIN
 		  ISNULL(SUM(maiop.wOutDateCount), 0) AS wOutDays,
 		  ISNULL(SUM(maiop.wOutCount), 0) AS wOutCount
 	   FROM dbo.mAgentInOutPeriod AS maiop
-	   WHERE maiop.wAgentCodeIn = @pAgentCodeIn AND maiop.wType = 'A'
+	   WHERE maiop.wAgentCodeIn = @sAgentCodeIn AND maiop.wType = 'A'
 	   GROUP BY maiop.wAgentCodeIn
     )
     SELECT @sActivePeriodInDays = CASE WHEN iop.wOutCount <> 0 THEN iop.wOutDays / iop.wOutCount ELSE 0 END
@@ -861,7 +867,7 @@ BEGIN
 
 	--取得批額  FUNCTION fnGetMonthEndCreditAmountHKD
 	;WITH cteYearMonthCredit AS(
-	   SELECT ym.wYearMonth,wMonthEndCreditAmount =  dbo.fnGetMonthEndCreditAmountHKD(@pAgentCodeIn,ym.wYearMonth,ym.wEndDateTime)
+	   SELECT ym.wYearMonth,wMonthEndCreditAmount =  dbo.fnGetMonthEndCreditAmountHKD(@sAgentCodeIn,ym.wYearMonth,ym.wEndDateTime)
 	
 	   FROM #sYearMonth AS ym 
 	   WHERE ym.wYearMonth >= @sPastSixYearMonth
@@ -871,7 +877,7 @@ BEGIN
 
 
 	--直接信貸才有批額和過期額？
-	IF EXISTS(SELECT 1 FROM dbo.mAgent WHERE wAgentCodeIn = @pAgentCodeIn AND wIsDirectCreditAcc = 'Y')
+	IF EXISTS(SELECT 1 FROM dbo.mAgent WHERE wAgentCodeIn = @sAgentCodeIn AND wIsDirectCreditAcc = 'Y')
 	BEGIN
 		SELECT  @sHasCredit = IIF(SUM(wCreditAmt + wCapitalAmt --批額
                                               + wMthInterestAmt
@@ -879,7 +885,8 @@ BEGIN
                                               + wCashLoanAmt
                                               + wMasterCasinoCreditAmt
                                               + wCreditAmtYellow
-                                              + wCreditAmtForeign)>0,'Y','N') ,
+                                              + wCreditAmtForeign
+											  + wPokerCreditAmt)>0,'Y','N') ,
                 @sHasCreditExpired = IIF(SUM(wRealOutstanding_CAP_OD --過期額
                                                 + wRealOutstanding_MTH_OD
                                                 + wRealOutstanding_MASTER_OD
@@ -888,9 +895,10 @@ BEGIN
                                                 + wRealOutstanding_CIO_OD
                                                 + wOutstanding_CH_OD
                                                 + wRealOutstanding_Y_OD
-                                                + wRealOutstanding_F_OD)>0,'Y','N')
+                                                + wRealOutstanding_F_OD
+												+ mac.wRealOutstanding_POKER_OD)>0,'Y','N')
         FROM dbo.mAgentCredit mac
-        WHERE mac.wAgentCodeIn = @pAgentCodeIn AND 
+        WHERE mac.wAgentCodeIn = @sAgentCodeIn AND 
 				mac.wType = 'LIVE'
 
 		
@@ -927,11 +935,12 @@ BEGIN
 										  (mal.wEffectYearMth <=(msp.wYear + msp.wMonth) AND (((msp.wYear + msp.wMonth) <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
 		INNER JOIN dbo.mCompany mc ON mc.wCompNo = rd.wCompNo
 		LEFT JOIN #tmpCurrRate curr ON rd.wCustCurrCode = curr.wCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth)       --Update20180125 加上匯率
-		WHERE rd.wStatusPlace = '2'
-			AND rd.wStatusOperate = '11'
-			AND mal.wLvlAgentCodeIn = @pAgentCodeIn
+		WHERE /*rd.wStatusPlace = '2'
+		        			AND */
+			rd.wStatusOperate NOT IN ( '4', '9' )
+			AND mal.wLvlAgentCodeIn = @sAgentCodeIn
 			AND rd.wRolling > 0
-			AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn))
+			AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @sAgentCodeIn))
 		GROUP BY mc.wLocationGrp,rd.wSettleCurrCode
 	),cteAllRollingAndWinLoss AS(
 		SELECT
@@ -943,9 +952,9 @@ BEGIN
 		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = mabrm.wAgentCodeIn AND 
 										  (mal.wEffectYearMth <= mabrm.wYearMth AND ((mabrm.wYearMth <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
 		INNER JOIN dbo.mCompany mc ON mc.wCompNo = mabrm.wCompNo
-		WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn AND
+		WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn AND
 			  --(mabrm.wRollingAPlayHKD>0 OR mabrm.wRollingBPlayHKD>0 OR mabrm.wForeignTranHKD>0 OR mabrm.wRollingInstantSettledAPlayHKD > 0 OR mabrm.wRollingInstantSettledBPlayHKD > 0) AND
-			 (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn))
+			 (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @sAgentCodeIn))
 		GROUP BY mc.wLocationGrp,mabrm.wCurrCode
 		UNION
 		SELECT
@@ -1254,4 +1263,8 @@ BEGIN
 	   DROP TABLE #sTmpPastSixGrpLevelList
 
 END
+
+
+
+
 GO

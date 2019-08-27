@@ -118,20 +118,16 @@ AS
 		BEGIN TRY		   
 
 			--Checking
-			IF (
-				 SELECT
-					COUNT(*)
-				 FROM
-					dbo.eGroupMarkerSettle AS egms
-				 WHERE
-					RowID = @pRowID
-					AND egms.wStatus IN ( 'T', 'C' )
-			   ) > 0
-				BEGIN
-					SET @pErrCode = '550';
-					SET @pErrMsg = N'交易已完成/取消,請檢查數據!';
+            IF ( SELECT COUNT(*)
+                 FROM   dbo.eGroupMarkerSettle AS egms
+                 WHERE  RowID = @pRowID
+                        AND egms.wStatus IN ( 'T', 'C' )
+               ) > 0
+                BEGIN
+                    SET @pErrCode = '550';
+                    SET @pErrMsg = N'交易已完成/取消,請檢查數據!';
 				--RAISERROR (@pErrMsg, 16, 1); 
-				END;
+                END;
 
 			----------------------------------------------------------------------------------------------
 				
@@ -169,11 +165,13 @@ AS
 
 					SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTmpGroupMarkerSettle
 
-					--LOOP and Call TransferCentre
 
+					--LOOP and Call TransferCentre
+						IF ( @pTryRun = 'N' )
+						BEGIN
 					WHILE @sRunIndex <= @sRunCnt
 					BEGIN 
-
+						
 						SET @sXMLStr = '';
 
 						/*************************************
@@ -464,8 +462,8 @@ AS
 						);
 								
 						--SELECT 	@sXMLStr			
-						PRINT @sXMLStr;
-						--PRINT @sGuid;
+							PRINT @sXMLStr;
+							--PRINT @sGuid;
 
 						INSERT	INTO @Result
 								( TranID,
@@ -512,12 +510,269 @@ AS
 							PRINT @pErrMsg;
 							RAISERROR (@pErrMsg, 16, 1); 
 						END;
-
 						SET @sRunIndex = @sRunIndex + 1
 					END
+					END
+				ELSE
+                BEGIN
+					BEGIN 
 
+				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTmpGroupMarkerSettle
+			
+				WHILE @sRunIndex <= @sRunCnt 
+				BEGIN
 
-
+					INSERT INTO @Result
+					( TranID ,
+						DtlID ,
+						wTranSeq ,
+						wTranSubSeq ,
+						wTransferTranType ,
+						wTranType ,
+						wTransferType ,
+						wType ,
+						wStoreType ,
+						wRefNo ,
+						RowID ,
+						wTranAgentCodeIn ,
+						wTranAgentCode ,
+						wTranAgentCode_Display ,
+						wRelateAgentCodeIn ,
+						wRelateAgentCode ,
+						wCompNo ,
+						wCompCName ,
+						wLocationGrp ,
+						wCageCodeIn ,
+						wCageCName ,
+						wCounter ,
+						wCurrCode ,
+						wCurDateTime ,
+						wRemark ,
+						wSysRemark ,
+						wIsInternalTran ,
+						wAmount ,
+						wAmountHKD ,
+						wFxRate ,
+						wFxRateToHKD ,
+						wPenalty ,
+						wPenaltyHKD ,
+						wAction ,
+						wCustomerRID ,
+						wCustomer ,
+						wPrtPage
+					)
+					SELECT 
+					TranID = 1
+					,DtlID = @sRunIndex
+					,wTranSeq = 1
+					,wTranSubSeq = 1
+					,wTransferTranType = 'FROM'
+					,wTranType = 'GCR'					
+					,wTransferType = CASE WHEN gms.wWinLoss >= 0 THEN 'CAPITAL' ELSE 'CHIP' END 
+					,wType = CASE WHEN gms.wWinLoss >= 0 THEN 'G' ELSE 'B' END
+					,wStoreType = NULL
+					,wRefNo = ''
+					,RowID = 0
+					,wTranAgentCodeIn = ma.wAgentCodeIn
+					,wTranAgentCode = ma.wAgentCode
+					,wTranAgentCode_Display = ma.wAgentCode_Display
+					,wRelateAgentCodeIn = ''
+					,wRelateAgentCode = ''
+					,wCompNo = CASE WHEN gms.wWinLoss >= 0 THEN gms.wCompNo ELSE 0 END 
+					,wCompCName = mc.wCName
+					,wLocationGrp = mc.wLocationGrp
+					,wCageCodeIn = gms.wCageCodeIn
+					,wCageCName = mca.wCName
+					,wCounter = 1
+					,wCurrCode = gms.wCurrCode
+					,wCurDateTime = dbo.fnUTC8Now()
+					,wRemark = ''
+					,wSysRemark = CONCAT(N'外團結算 ', ma.wAgentCode_Display, ' ', gms.wCurrCode, ' ',
+													FORMAT(ABS(gms.wWinLoss) / 10000, '#,##0.######'), N'萬',
+													CASE WHEN gms.wWinLoss >= 0 THEN N' 提取團M 存入 存卡' ELSE N' 提取存卡 存入 團M' END )
+					,wIsInternalTran = 'N'
+					,wAmount = ABS(gms.wWinLoss)
+					,wAmountHKD = ABS(gms.wWinLoss * curr.wFxRate)
+					,wFxRate = 1
+					,wFxRateToHKD = curr.wFxRate
+					,wPenalty = 0
+					,wPenaltyHKD = 0
+					,wAction = 'Y'
+					,wCustomerRID = -1
+					,wCustomer = ''
+					,wPrtPage = ''
+					FROM #sTmpGroupMarkerSettle gms
+					INNER JOIN dbo.mAgent ma 
+					ON gms.wAgentCodeIn = ma.wAgentCodeIn
+					INNER JOIN mCompany mc
+					ON gms.wCompNo = mc.wCompNo
+					INNER JOIN mCage mca
+					ON gms.wCageCodeIn = mca.wCageCodeIn
+					INNER JOIN #sCurrList curr 
+					ON gms.wCurrCode = curr.wCurr
+					WHERE gms.RunID = @sRunIndex
+					UNION
+					SELECT 
+					TranID = 1
+					,DtlID = (@sRunIndex + 1) * 100
+					,wTranSeq = 1
+					,wTranSubSeq = 1
+					,wTransferTranType = 'TO'
+					,wTranType = 'CS'					
+					,wTransferType = CASE WHEN gms.wWinLoss >= 0 THEN 'CHIP' ELSE 'CAPITAL' END 
+					,wType = CASE WHEN gms.wWinLoss >= 0 THEN 'B' ELSE 'G' END
+					,wStoreType = CASE WHEN gms.wWinLoss >= 0 THEN 'WIN' END
+					,wRefNo = ''
+					,RowID = 0
+					,wTranAgentCodeIn = ma.wAgentCodeIn
+					,wTranAgentCode = ma.wAgentCode
+					,wTranAgentCode_Display = ma.wAgentCode_Display
+					,wRelateAgentCodeIn = ''
+					,wRelateAgentCode = ''
+					,wCompNo = gms.wCompNo
+					,wCompCName = mc.wCName
+					,wLocationGrp = mc.wLocationGrp
+					,wCageCodeIn = gms.wCageCodeIn
+					,wCageCName = mca.wCName
+					,wCounter = 1
+					,wCurrCode = gms.wCurrCode
+					,wCurDateTime = dbo.fnUTC8Now()
+					,wRemark = ''
+					,wSysRemark = CONCAT(N'外團結算 ', ma.wAgentCode_Display, ' ', gms.wCurrCode, ' ',
+													FORMAT(ABS(gms.wWinLoss) / 10000, '#,##0.######'), N'萬',
+													CASE WHEN gms.wWinLoss >= 0 THEN N' 提取團M 存入 存卡' ELSE N' 提取存卡 存入 團M' END )
+					,wIsInternalTran = 'N'
+					,wAmount = ABS(gms.wWinLoss)
+					,wAmountHKD = ABS(gms.wWinLoss * curr.wFxRate)
+					,wFxRate = 1
+					,wFxRateToHKD = curr.wFxRate
+					,wPenalty = 0
+					,wPenaltyHKD = 0
+					,wAction = 'Y'
+					,wCustomerRID = -1
+					,wCustomer = ''
+					,wPrtPage = ''
+					FROM #sTmpGroupMarkerSettle gms
+					INNER JOIN dbo.mAgent ma 
+					ON gms.wAgentCodeIn = ma.wAgentCodeIn
+					INNER JOIN mCompany mc
+					ON gms.wCompNo = mc.wCompNo
+					INNER JOIN mCage mca
+					ON gms.wCageCodeIn = mca.wCageCodeIn
+					INNER JOIN #sCurrList curr 
+					ON gms.wCurrCode = curr.wCurr
+					WHERE gms.RunID = @sRunIndex
+					UNION
+					SELECT 
+					TranID = CASE WHEN gms.wWinLoss < 0 THEN '1' ELSE '2' END
+					,DtlID = (@sRunIndex + 2) * 100
+					,wTranSeq = 1
+					,wTranSubSeq = 1
+					,wTransferTranType = 'FROM'
+					,wTranType = 'GCR'					
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wStoreType = NULL
+					,wRefNo = ''
+					,RowID = 0
+					,wTranAgentCodeIn = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma.wAgentCodeIn ELSE ma2.wAgentCodeIn END
+					,wTranAgentCode = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma.wAgentCode ELSE ma2.wAgentCode END
+					,wTranAgentCode_Display = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END
+					,wRelateAgentCodeIn = ''
+					,wRelateAgentCode = ''
+					,wCompNo = gms.wCompNo
+					,wCompCName = mc.wCName
+					,wLocationGrp = mc.wLocationGrp
+					,wCageCodeIn = gms.wCageCodeIn
+					,wCageCName = mca.wCName
+					,wCounter = 1
+					,wCurrCode = gms.wCurrCode
+					,wCurDateTime = dbo.fnUTC8Now()
+					,wRemark = ''
+					,wSysRemark = CONCAT(N'外團結算 ', N' 提取 ', CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END , ' ', gms.wCurrCode, ' ',
+													FORMAT(ABS(gms.wGrpSettleAmt) / 10000, '#,##0.######'),N'萬', N' 存入 ',
+													CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END , ' ')
+					,wIsInternalTran = 'N'
+					,wAmount = ABS(gms.wGrpSettleAmt)
+					,wAmountHKD = ABS(gms.wGrpSettleAmt * curr.wFxRate)
+					,wFxRate = 1
+					,wFxRateToHKD = curr.wFxRate
+					,wPenalty = 0
+					,wPenaltyHKD = 0
+					,wAction = 'Y'
+					,wCustomerRID = -1
+					,wCustomer = ''
+					,wPrtPage = ''
+					FROM #sTmpGroupMarkerSettle gms
+					INNER JOIN dbo.mAgent ma 
+					ON gms.wAgentCodeIn = ma.wAgentCodeIn
+					INNER JOIN mCompany mc
+					on gms.wCompNo = mc.wCompNo
+					INNER JOIN mCage mca
+					on gms.wCageCodeIn = mca.wCageCodeIn
+					INNER JOIN #sCurrList curr 
+					ON gms.wCurrCode = curr.wCurr
+					INNER JOIN dbo.mAgent AS ma2 
+					ON ma2.wAgentCodeIn = @sGroupMCard
+					WHERE gms.RunID = @sRunIndex AND ABS(gms.wGrpSettleAmt) > 0
+					UNION
+					SELECT 
+					TranID = CASE WHEN gms.wWinLoss < 0 THEN '1' ELSE '2' END
+					,DtlID = (@sRunIndex + 3) * 100
+					,wTranSeq = 1
+					,wTranSubSeq = 1
+					,wTransferTranType = 'TO'
+					,wTranType = 'CS'					
+					,wTransferType = 'CHIP'  
+					,wType = 'B'
+					,wStoreType = CASE WHEN gms.wWinLoss >= 0 THEN 'WIN' END
+					,wRefNo = ''
+					,RowID = 0
+					,wTranAgentCodeIn = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCodeIn ELSE ma.wAgentCodeIn END
+					,wTranAgentCode = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCode ELSE ma.wAgentCode END
+					,wTranAgentCode_Display = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END
+					,wRelateAgentCodeIn = ''
+					,wRelateAgentCode = ''
+					,wCompNo = gms.wCompNo
+					,wCompCName = mc.wCName
+					,wLocationGrp = mc.wLocationGrp
+					,wCageCodeIn = gms.wCageCodeIn
+					,wCageCName = mca.wCName
+					,wCounter = 1
+					,wCurrCode = gms.wCurrCode
+					,wCurDateTime = dbo.fnUTC8Now()
+					,wRemark = ''
+					,wSysRemark = CONCAT(N'外團結算 ', N' 提取 ', CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END , ' ', gms.wCurrCode, ' ',
+													FORMAT(ABS(gms.wGrpSettleAmt) / 10000, '#,##0.######'),N'萬', N' 存入 ',
+													CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END , ' ')
+					,wIsInternalTran = 'N'
+					,wAmount = ABS(gms.wGrpSettleAmt)
+					,wAmountHKD = ABS(gms.wGrpSettleAmt * curr.wFxRate)
+					,wFxRate = 1
+					,wFxRateToHKD = curr.wFxRate
+					,wPenalty = 0
+					,wPenaltyHKD = 0
+					,wAction = 'Y'
+					,wCustomerRID = -1
+					,wCustomer = ''
+					,wPrtPage = ''
+					FROM #sTmpGroupMarkerSettle gms
+					INNER JOIN dbo.mAgent ma 
+					ON gms.wAgentCodeIn = ma.wAgentCodeIn
+					INNER JOIN mCompany mc
+					on gms.wCompNo = mc.wCompNo
+					INNER JOIN mCage mca
+					on gms.wCageCodeIn = mca.wCageCodeIn
+					INNER JOIN #sCurrList curr 
+					ON gms.wCurrCode = curr.wCurr
+					INNER JOIN dbo.mAgent AS ma2 
+					ON ma2.wAgentCodeIn = @sGroupMCard
+					WHERE gms.RunID = @sRunIndex AND ABS(gms.wGrpSettleAmt) > 0
+					SET @sRunIndex = @sRunIndex + 1
+					END
+				END
+			END
+                
 					IF ( @pTryRun = 'N' )
 						BEGIN
 							--SET @sXMLStr = (
@@ -574,9 +829,8 @@ AS
 								dbo.eGroupMarkerSettle AS egms
 							WHERE
 								egms.RowID = @pRowID;
+						END;			
 						END;
-					
-				END;
 
 			SELECT * FROM @Result;
 
@@ -585,8 +839,6 @@ AS
 				BEGIN
 					COMMIT;
 				END;
-
-
 			RETURN;
 			
 		END TRY
@@ -625,10 +877,9 @@ AS
 
 		IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
 			DROP TABLE #sCurrList;
+		IF OBJECT_ID('tempdb..#sTmpGroupMarkerSettle') IS NOT NULL
+			DROP TABLE #sTmpGroupMarkerSettle;
 	
 	END;
-
-
-
 
 GO

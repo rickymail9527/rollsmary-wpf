@@ -66,8 +66,17 @@ BEGIN TRY
 		INSERT INTO @sLineGrpLst SELECT @pLineGrp
 	END	
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCapitalTran VARCHAR(1);
+
+	SET @sTable = 'eCapitalTran';
+	SET @sDateTime = CONCAT(@sYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCapitalTran OUTPUT; 	
 
 	;WITH cteAllCapitalTran AS (
 		SELECT RowID,
@@ -174,7 +183,7 @@ BEGIN TRY
 			wCustomerRid,
 			wFBPlayRefNo,
 			wTelbSessionID 
-		FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArcheCapitalTran = 'Y'
 	),
 	cteView AS
 	(

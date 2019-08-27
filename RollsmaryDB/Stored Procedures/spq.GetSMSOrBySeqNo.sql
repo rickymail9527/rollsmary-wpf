@@ -63,8 +63,19 @@ BEGIN
 		SET @sSMSPrefix = '';
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(IIF(@pYear='' OR @pMonth='', '1900-01-01', CONCAT(@pYear, @pMonth, '01')))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(IIF(@pYear='' OR @pMonth='', '1900-01-01', CONCAT(@pYear, @pMonth, '01')))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSMS VARCHAR(1);
+
+		SET @sTable = 'eSMS';
+		SET @sDateTime = IIF(@pYear='' OR @pMonth='', '1900-01-01', CONCAT(@pYear, @pMonth, '01'));
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
 	
 	IF @pTel != '' OR @pSeqNo != 0
 	BEGIN	
@@ -79,7 +90,7 @@ BEGIN
 			(
 				Select wRefRowID, wSeqNo from eSMSDtl WITH (nolock)
 				UNION ALL
-				Select wRefRowID, wSeqNo from arch.vwSMSDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				Select wRefRowID, wSeqNo from arch.vwSMSDtl WITH (nolock) WHERE @sUseArchSMS = 'Y'
 			)
 			INSERT @tempSMSDtl
 			SELECT TOP 1 wRefRowID  FROM cteAllSMSDtl AS el WITH (nolock)
@@ -91,7 +102,7 @@ BEGIN
 			(
 				Select wRefRowID, wSeqNo , wTel from eSMSDtl WITH (nolock)
 				UNION ALL
-				Select wRefRowID, wSeqNo , wTel from arch.vwSMSDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				Select wRefRowID, wSeqNo , wTel from arch.vwSMSDtl WITH (nolock) WHERE @sUseArchSMS = 'Y'
 			)
 			INSERT @tempSMSDtl
 			SELECT TOP 1 wRefRowID  FROM cteAllSMSDtl AS el WITH (nolock)

@@ -3,6 +3,8 @@ GO
 SET ANSI_NULLS ON
 GO
 
+
+
 CREATE PROCEDURE [spq].[GetMDAgentFollowMovementDtl_Import] (
 /*
 	版面:新代理跟進管理Dtl
@@ -26,7 +28,7 @@ BEGIN
 		wFromTable  VARCHAR(30),--eAgentFollowMovementDtl/mAgentFollowDtl/mAgent
 		RowID  BIGINT,--eAgentFollowMovementDtl.RowID,默認為0
 		wAgentCode_Display  NVARCHAR(30), --戶口編號 *Join Later*
-		wAgentCName  NVARCHAR(30),--戶口名稱   *Join Later*
+		wAgentCName  NVARCHAR(50),--戶口名稱   *Join Later*
 		wTeamName_org NVARCHAR(40),-- 跟進組別(現) *Join Later*
 		wUsrCName_org NVARCHAR(30),--跟進員工(現), *Join Later*
 		wIsMainInCharge_org CHAR(1),-- 主/副跟進(現)  
@@ -44,10 +46,12 @@ BEGIN
 		wCheckingStatus VARCHAR(1), -- Y/N
 		wCheckingRemark NVARCHAR(50), -- 找不到AGENT
 		wUpdDt  DATETIME2(7),
-		wUpdBy  BIGINT
+		wUpdBy  BIGINT,
+		wIsCommOrg CHAR(1),
+		wIsCommNew CHAR(1)
 	);
 	SELECT * FROM @sRtnFollowMovementDtl
-	*/
+	--*/
 
 	--戶口編號,  戶口名稱,  跟進組別(現), 跟進員工(現),  主/副跟進(現)  改/新/刪,  跟進組別(新), 跟進員工(新),  主/副跟進(新) 
 	CREATE TABLE #TmpMDAgentFollowMovementDtl (
@@ -55,7 +59,7 @@ BEGIN
 		wFromTable  VARCHAR(30),--eAgentFollowMovementDtl/mAgentFollowDtl/mAgent
 		RowID  BIGINT,--eAgentFollowMovementDtl.RowID,默認為0
 		wAgentCode_Display  NVARCHAR(30), --戶口編號 *Join Later*
-		wAgentCName  NVARCHAR(30),--戶口名稱   *Join Later*
+		wAgentCName  NVARCHAR(50),--戶口名稱   *Join Later*
 		wTeamName_org NVARCHAR(40),-- 跟進組別(現) *Join Later*
 		wUsrCName_org NVARCHAR(30),--跟進員工(現), *Join Later*
 		wIsMainInCharge_org CHAR(1),-- 主/副跟進(現)  
@@ -73,7 +77,9 @@ BEGIN
 		wCheckingStatus VARCHAR(1), -- Y/N
 		wCheckingRemark NVARCHAR(200), -- 找不到AGENT
 		wUpdDt  DATETIME2(7),
-		wUpdBy  BIGINT
+		wUpdBy  BIGINT,
+		wIsCommOrg CHAR(1),
+		wIsCommNew CHAR(1)
 	);
 			
 	SELECT @pErrCode = 0, @pErrMsg = '';
@@ -87,7 +93,8 @@ BEGIN
 	    #sTmpImportMDAGentMovement
 	FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-		wAgentCodeIn NVARCHAR(20), wAgentCode NVARCHAR(20), wAgentName NVARCHAR(30), wTeamName_Org NVARCHAR(40), wUsrId_Org VARCHAR(15), wUsrCName_Org NVARCHAR(30), wTeamName_New NVARCHAR(40), wUsrId_New VARCHAR(15), wUsrCName_New NVARCHAR(30), wIsMainInCharge_New CHAR(1)
+		wAgentCodeIn NVARCHAR(20), wAgentCode NVARCHAR(20), wAgentName NVARCHAR(30), wTeamName_Org NVARCHAR(40), wUsrId_Org VARCHAR(15), wUsrCName_Org NVARCHAR(30), wTeamName_New NVARCHAR(40), wUsrId_New VARCHAR(15), wUsrCName_New NVARCHAR(30), wIsMainInCharge_New CHAR(1),
+		wIsCommOrg CHAR(1), wIsCommNew CHAR(1)
 	)
 
 	/* for testing
@@ -118,7 +125,7 @@ BEGIN
 		,CAST(NULL AS BIGINT) AS wAgentFollowDtlRid_Org			
 		,t1.RowID AS wTeamRid_Org, am.wTeamName_Org, u1.RowID AS wUsrRid_Org, u1.wCName AS wUsrCName_Org, am.wUsrId_Org, CAST(' ' AS CHAR(1)) AS wIsMainInCharge_Org
 		,t2.RowID AS wTeamRid_New, am.wTeamName_New, u2.RowID AS wUsrRid_New, u2.wCName AS wUsrCName_New, am.wUsrId_New, ISNULL(am.wIsMainInCharge_New, 'Y') AS wIsMainInCharge_New
-		,CAST('Y' AS VARCHAR(1)) AS wCheckingStatus, CAST('' AS NVARCHAR(200)) AS wCheckingRemark
+		,CAST('Y' AS VARCHAR(1)) AS wCheckingStatus, CAST('' AS NVARCHAR(200)) AS wCheckingRemark, ISNULL(am.wIsCommOrg, 'Y') AS wIsCommOrg, ISNULL(am.wIsCommNew, 'N') AS wIsCommNew
 	INTO 
 		#sTmpImportMDAGentMovement_CHECK
 	FROM #sTmpImportMDAGentMovement am
@@ -208,7 +215,7 @@ BEGIN
 	DECLARE @sNow DATETIME2 = GETDATE();
 	INSERT INTO #TmpMDAgentFollowMovementDtl
 			(wFromTable, RowID, wAgentCode_Display, wAgentCName, wTeamName_org, wUsrCName_org, wIsMainInCharge_org, wAction, wTeamName, wUsrCName, wIsMainInCharge,
-			 wAgentFollowMovementRid, wAgentFollowDtlRid, wAgentCodeIn, wTeamRid_org, wUsrRid_org, wTeamRid, wUsrRid, wCheckingStatus, wCheckingRemark, wUpdDt, wUpdBy)
+			 wAgentFollowMovementRid, wAgentFollowDtlRid, wAgentCodeIn, wTeamRid_org, wUsrRid_org, wTeamRid, wUsrRid, wCheckingStatus, wCheckingRemark, wUpdDt, wUpdBy, wIsCommOrg, wIsCommNew)
 		SELECT
 			'eAgentFollowMovementDtl' AS wFromTable, 0 AS RowID, mac.wAgentCode_Display, mac.wAgentCName, mac.wTeamName_Org, mac.wUsrCName_Org, mac.wIsMainInCharge_Org
 			,(CASE WHEN ISNULL(mac.wTeamName_New,'') ='' THEN 'D'
@@ -216,7 +223,8 @@ BEGIN
 					ELSE 'I' END) AS wAction
 			,mac.wTeamName_New, mac.wUsrCName_New, (CASE WHEN ISNULL(mac.wIsMainInCharge_New,'')='' THEN 'Y' ELSE mac.wIsMainInCharge_New END) AS wIsMainInCharge
 			,0 AS wAgentFollowMovementRid, mac.wAgentFollowDtlRid_Org, mac.wAgentCodeIn
-			,mac.wTeamRid_Org, mac.wUsrRid_Org, mac.wTeamRid_New, mac.wUsrRid_New, mac.wCheckingStatus, mac.wCheckingRemark, @sNow AS wUpdDt, @pUsrRid AS wUpdBy					
+			,mac.wTeamRid_Org, mac.wUsrRid_Org, mac.wTeamRid_New, mac.wUsrRid_New, mac.wCheckingStatus, mac.wCheckingRemark, @sNow AS wUpdDt, @pUsrRid AS wUpdBy,
+			wIsCommOrg, wIsCommNew					
 		FROM #sTmpImportMDAGentMovement_CHECK mac
 
 	---------------------------------------------

@@ -109,11 +109,11 @@ BEGIN
         	e.wCustomerRid, convert(NUMERIC(18,4), e.wAmount) as wAmount, 
 			convert(NUMERIC(18,4), (e.wAmount - e.wTotSetAmt)) as wPendingAmount,
 			e.wRemark, e.wCreditDay, e.wOrgDate, e.wTranType as wCheckTranType, e.wTranType, e.wUpdBy, va.wLvlAgentCodeIn,
-			(datediff(day, CONVERT(date, ISNULL(e.wCheckOutDateTime,e.wCurDateTime)), @sCutOffDate)+1-e.wCreditDay) as wExpireDay, wIOUType
+			(datediff(day, CONVERT(date, ISNULL(e.wCheckOutDateTime,e.wCurDateTime)), @sCutOffDate)+1-e.wCreditDay) as wExpireDay, wIOUType, e.wCageCodeIn
 			From eIOUTran e
         	inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn			
 		WHERE
-			e.wTranType In ('IO','CIO','SO')  
+			e.wTranType In ('IO','CIO','SO','PO')  
 			And e.wStatus = 'O'
 			And (@pCompNo = 0 Or e.wCompNo = @pCompNo)
 			
@@ -130,7 +130,7 @@ BEGIN
 		e.wCustomerRid, e.wAmountHKD as wAmount, (e.wAmountHKD - e.wTotSetAmt) as wPendingAmount,
 				e.wRemark, e.wCreditDay, e.wOrgDate, (CASE WHEN e.wTranType In ('SO','TSO') THEN 'SO' ELSE e.wTranType END) as wCheckTranType,
 				e.wTranType, e.wUpdBy, va.wLvlAgentCodeIn,
-				(datediff(day, CONVERT(date, e.wCurDateTime), @sCutOffDate)+1-e.wCreditDay) as wExpireDay, wIOUType
+				(datediff(day, CONVERT(date, e.wCurDateTime), @sCutOffDate)+1-e.wCreditDay) as wExpireDay, wIOUType, e.wCageCodeIn
 			From eSpecialIOUTran e
         	inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn
 		WHERE
@@ -167,7 +167,7 @@ BEGIN
 	ROW_NUMBER() OVER (ORDER BY ag.wAgentCode, e.wCurDateTime) AS RowID,
 			c.wShortName as wCompShortName, ISNULL(iouBH.wHasIOUBonusHold,'') AS wHasIOUBonusHold,
 			ag.wAgentCode, ag.wCName AS wAgentCName, e.wCurDateTime, isnull(mc.wCustCName,'') as  wBorrower, e.wRefNo, e.wAmount, e.wPendingAmount,e.wCurrCode,
-			e.wRemark, e.wCreditDay, (datediff(day, Convert(date, e.wCurDateTime),getdate())+1) as wDaysPassed, e.wTranType, u.wCName AS wUserName
+			e.wRemark, e.wCreditDay, (datediff(day, Convert(date, e.wCurDateTime),getdate())+1) as wDaysPassed, e.wTranType, u.wCName AS wUserName, mcg.wCName AS wCageCName
         FROM
 			TmpAllIOUTran e
 			inner join mAgent ag WITH (NOLOCK) on ag.wAgentCodeIn =e.wAgentCodeIn
@@ -176,6 +176,7 @@ BEGIN
 			Left Join cteIOUBonusHold iouBH ON e.wType='I' And iouBH.wIOURefNo = e.wRefNo
 			Left Join mCustomer mc WITH (NOLOCK)  on mc.RowID = e.wCustomerRid
 			Left Join mUsr AS u WITH (NOLOCK) ON u.RowID = e.wUpdBy
+			LEFT JOIN dbo.mCage AS mcg WITH(NOLOCK) ON mcg.wCageCodeIn = e.wCageCodeIn
 		WHERE
 			(@pIsExpire = '' Or (@pIsExpire ='Y' And wExpireDay >0) Or (@pIsExpire ='N' And wExpireDay <=0))	
 			And (@pTranType = '' Or e.wCheckTranType = @pTranType)

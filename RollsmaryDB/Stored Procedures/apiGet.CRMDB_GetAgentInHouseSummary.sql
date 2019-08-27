@@ -34,7 +34,7 @@ BEGIN
 		wCageCName      NVARCHAR(30),
 		wAgentCodeIn    VARCHAR(14),                       -- AgentCodeIn
 		wAgentCode      NVARCHAR(20),                      -- 戶口號碼
-		wAgentCName     NVARCHAR(30),                      -- 戶口姓名
+		wAgentCName     NVARCHAR(50),                      -- 戶口姓名
 		wCustCName      NVARCHAR(30),                      -- 客人姓名
 		wDate           DATE,                              -- 轉碼日期
 		wCurrCode_TT    VARCHAR(50),                       -- wCurrCode Translate Type
@@ -74,7 +74,7 @@ BEGIN
 		wCageCName				NVARCHAR(30),
 		wAgentCodeIn			VARCHAR(14),						-- AgentCodeIn
 		wAgentCode				NVARCHAR(20),						-- 戶口號碼
-		wAgentCName				NVARCHAR(30),						-- 戶口姓名
+		wAgentCName				NVARCHAR(50),						-- 戶口姓名
 		wCustCName				NVARCHAR(30),						-- 客人姓名
 		wDate					DATE,								-- 轉碼日期
 		wCurrCode				VARCHAR(3),							-- 貨幣碼

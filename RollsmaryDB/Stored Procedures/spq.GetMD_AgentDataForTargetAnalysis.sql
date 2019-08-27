@@ -22,7 +22,7 @@ AS
 	-- interfering with SELECT statements.
         SET NOCOUNT ON;
 
-        DECLARE @sUseArch VARCHAR(1)
+        --DECLARE @sUseArch VARCHAR(1)
 
 	/*--返回的table
 	DECLARE  @sRtnTable AS TABLE (
@@ -54,7 +54,11 @@ AS
             @sCurYearMthBeforeSixMth VARCHAR(6) ,
             @sCurYearMthFm DATETIME2 ,
             @sCurYearMthTo DATETIME2 ,
-            @sGroupID NVARCHAR(100);	--AGENT / PLAYER
+            @sGroupID NVARCHAR(100),	--AGENT / PLAYER
+			@sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentContact VARCHAR(1),
+			@sUseArcheTeamMembers VARCHAR(1);
 
         CREATE TABLE #sTmpAgentList
             (
@@ -223,7 +227,18 @@ AS
                         AND sp.wCageCodeIn = @sDefaultMainCageCodeIn
                         AND sp.wYear = LEFT(@sCurYearMth, 4);
 
-       SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+       --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheTeamMembers OUTPUT;
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
 
      --獲取所有組員
         INSERT  INTO #sAllTeamMembers
@@ -259,7 +274,7 @@ AS
                         wYearMth ,
                         wUsrRID
                 FROM    arch.vwTeamMembers AS vtm WITH ( NOLOCK )
-                WHERE   @sUseArch = 'Y'
+                WHERE   @sUseArcheTeamMembers = 'Y'
                         AND @sIsCurrent = 'N'
                         AND vtm.wYearMth = @sCurYearMth
                         AND vtm.wStatus = 'A'
@@ -579,7 +594,7 @@ AS
 	--Top和接觸才需要判斷是否 聯絡（接觸） 過,wIsContact = 'Y'表示有接觸過，否則沒接觸過
 		--判斷Agent是否接觸過
 	
-	SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime)
 
         ;WITH    cteAgentContactCurrentMonth
                   AS ( SELECT   ac.wAgentCodeIn
@@ -595,7 +610,7 @@ AS
                        SELECT   ac.wAgentCodeIn
                        FROM     arch.vwAgentContact ac
                                 INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheAgentContact = 'Y'
                                 AND ac.wContactDateTime BETWEEN @sCurMonthStartDateTime AND @sCurMonthEndDateTime
                                 AND ac.wStatus = 'A'
                        GROUP BY ac.wAgentCodeIn

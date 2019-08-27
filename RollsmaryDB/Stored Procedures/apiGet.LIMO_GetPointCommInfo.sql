@@ -70,9 +70,19 @@ BEGIN
 	LEFT JOIN mSettlePeriod p
 		ON p.wCompNo = e.wCompNo
 			AND e.wDate BETWEEN p.wStartDate AND p.wEndDate
-	
-	DECLARE @sUseArch VARCHAR(1) = 'N'
-	SELECT @sUseArch =  dbo.fnGetUseArch(@sYear+@sMonth+'01')
+
+	--DECLARE @sUseArch VARCHAR(1) = 'N'
+	--SELECT @sUseArch =  dbo.fnGetUseArch(@sYear+@sMonth+'01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sYear+@sMonth+'01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	--------------------------------------------------------------
 	-- Get point remain
@@ -183,12 +193,12 @@ BEGIN
 	-- Get current commission
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCurrCode from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	),
@@ -266,4 +276,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sPointRemainTable') IS NOT NULL
 		DROP TABLE #sPointRemainTable
 END
+
 GO

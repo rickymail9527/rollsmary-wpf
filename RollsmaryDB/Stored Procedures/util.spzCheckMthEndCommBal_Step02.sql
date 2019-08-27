@@ -266,8 +266,39 @@ BEGIN
 	SET @sYear = LEFT(@pYearMth, 4);
 	SET @sMonth = RIGHT(@pYearMth, 2);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchSettleTran_TryRun VARCHAR(1),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	---- IF 卡卡灣, exclude all PHP Rolling
 	IF (@pLocationGrp = 'philip02')
@@ -442,22 +473,26 @@ BEGIN
 			 vrt.wShowType,
 			 vrt.wCustType
 		  FROM arch.vwRollTran AS vrt
-		   WHERE @sUseArch = 'Y'
+		   WHERE @sUseArchRollTran = 'Y'
 			  AND (	@pCompNo = 0
 				  OR vrt.wCompNo = @pCompNo
 			   ) AND ISNULL(vrt.wShowType, '') = ''
 		),
 		cteAllRollTranDtl AS (
-		  SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid
-		  FROM dbo.eRollTranDtl AS ertd WHERE ertd.wYear = @sYear AND ertd.wMonth = @sMonth
+		  SELECT ertd.RowID, wCompNo, wCageCodeIn, ertd.wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal
+		  , wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, ertd.wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid
+		  FROM dbo.eRollTranDtl AS ertd 
+		--  LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID WHERE ertd.wYear = @sYear AND ertd.wMonth = @sMonth		  
 		  UNION
-		  SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid
-		  FROM arch.vwRollTranDtl AS vrtd  WHERE @sUseArch = 'Y' AND vrtd.wYear = @sYear AND vrtd.wMonth = @sMonth
+		  SELECT vrtd.RowID, wCompNo, wCageCodeIn,vrtd.wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, vrtd.wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid
+		  FROM arch.vwRollTranDtl AS vrtd  
+		--  LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=vrtd.RowID
+		  WHERE @sUseArchRollTran = 'Y' AND vrtd.wYear = @sYear AND vrtd.wMonth = @sMonth
 	),
 	cteAllRollTranDtlRatio AS (
 	   SELECT wRollTypeCode, wRollRatio, wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
 	   UNION ALL
-	   SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+	   SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	)
 	INSERT INTO #sAgentRoll 
 	(
@@ -614,7 +649,7 @@ BEGIN
 		 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
 		 wCompNo, wType, wRollTypeCode, wCompCommRate, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, 
 		 wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02
-		 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+		 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	)
 	INSERT INTO #sDefCommRate 
 	(
@@ -735,7 +770,7 @@ BEGIN
 		 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
 		 wCompNo, wType, wRollTypeCode, wCompCommRate, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, 
 		 wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02, wAgentCodeIn, wStatus
-		 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+		 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	)
 	INSERT INTO #sAgentCommRate
 	(
@@ -819,7 +854,7 @@ BEGIN
 			 wCurTotExp_Card, wDrinkGrp, wSettleLevel, wSettleLineGrp, wBonusType, wCondition, wCurTotDrinkRemain, wDrinkToCashRate, wLocationGrp, wCurTotExp_Org,
 			 wCurTotExp_CardOrg, wCurTotExpFxRate, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr, wGlobalPointFxRateToLocal, wFxRateCurrToHKD,
 			 wFxRateDivideCurrToHKD, wCommissionCutoffHKD, wPlayType, wChipCode, wShowType, wCustType
-		  FROM arch.vwSettleTranDtl_TryRun AS vstdtr WHERE @sUseArch = 'Y'
+		  FROM arch.vwSettleTranDtl_TryRun AS vstdtr WHERE @sUseArchSettleTran_TryRun = 'Y'
 		)
 		INSERT INTO #sSettleTranDtl
 		SELECT RowID,
@@ -931,7 +966,7 @@ BEGIN
 			 wCurTotExp_Card, wDrinkGrp, wSettleLevel, wSettleLineGrp, wBonusType, wCondition, wCurTotDrinkRemain, wDrinkToCashRate, wLocationGrp, wCurTotExp_Org,
 			 wCurTotExp_CardOrg, wCurTotExpFxRate, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr, wGlobalPointFxRateToLocal, wFxRateCurrToHKD,
 			 wFxRateDivideCurrToHKD, wCommissionCutoffHKD, wPlayType, wChipCode, wShowType, wCustType
-		  FROM arch.vwSettleTranDtl AS vstdtr WHERE @sUseArch = 'Y'
+		  FROM arch.vwSettleTranDtl AS vstdtr WHERE @sUseArchSettleTran = 'Y'
 		)
 		INSERT INTO #sSettleTranDtl
 		SELECT RowID,

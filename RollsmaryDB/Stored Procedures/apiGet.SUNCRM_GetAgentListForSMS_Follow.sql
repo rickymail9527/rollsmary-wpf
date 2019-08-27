@@ -13,12 +13,25 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentListForSMS_Follow]
 	@pIsAllowWildcardSearch  VARCHAR(1) = 'Y'   --OP#15851 GetAgentListForSMS isAllowWildcardSearch : "Y" /"N"  這個值是用來判斷這次search 時, 是否允使用 "*" 作為 widecard 符號來做search.
 )
 AS
+--DECLARE
+--@pSearchKeyword AS		NVARCHAR(20) = 'JJ7634',
+--	@pUsrId AS VARCHAR(15) = '',
+--	@pIsAllowWildcardSearch  VARCHAR(1) = 'Y'
 BEGIN
 
-	DECLARE @sAgentLst TABLE ( [wAgentCodeIn] varchar(14), [wAgentCode_Display] nvarchar(30), [wCName] nvarchar(30), [wMDBOSS_CName] nvarchar(30), [wIsResponsibleAgent] CHAR(1) )
+	DECLARE @sAgentLst TABLE ( [wAgentCodeIn] varchar(14), [wAgentCode_Display] nvarchar(30), [wCName] nvarchar(50), [wMDBOSS_CName] nvarchar(30), [wIsResponsibleAgent] CHAR(1) )
 
 	INSERT INTO @sAgentLst
 	EXEC apiGet.SUNCRM_GetAgentCodeIn @pSearchParam = @pSearchKeyword,@pUsrId = @pUsrId, @pIsAllowWildcardSearch = @pIsAllowWildcardSearch -- nvarchar(20)
+
+	--SELECT * FROM @sAgentLst
+	-- Exclude V line Agent by Luis 2018-07-05
+	DELETE sal
+	--SELECT * 
+	FROM @sAgentLst sal
+	INNER JOIN dbo.mAgent ma
+		ON ma.wAgentCodeIn = sal.wAgentCodeIn
+	WHERE ma.wLineGrp = 'V'
 
 	SELECT al.wAgentCodeIn,
 	md.RowID AS wDeptRID,
@@ -29,7 +42,7 @@ BEGIN
 	ISNULL(mu.wCName,'') AS wUsrCName,
 	mu.wPrivateTelCountryCode + '-' + mu.wPrivateTel AS wTel
 	FROM @sAgentLst al
-	LEFT JOIN dbo.mAgentFollow maf WITH (NOLOCK)
+	INNER JOIN dbo.mAgentFollow maf WITH (NOLOCK)
 	ON maf.wYearMth = ''
 	AND maf.wStatus = 'A'
 	AND maf.wAgentCodeIn = al.wAgentCodeIn	
@@ -39,7 +52,7 @@ BEGIN
 	AND mt.wOrgRID = maf.wTeamRid
 	LEFT JOIN dbo.mDepartment md WITH (NOLOCK)
 	ON md.RowID = maf.wDeptRid
-	LEFT JOIN dbo.mAgentFollowDtl mafd
+	INNER JOIN dbo.mAgentFollowDtl mafd
 	ON mafd.wYearMth = ''
 	AND mafd.wStatus = 'A'
 	AND mafd.wAgentFollowRid = maf.wOrgRID

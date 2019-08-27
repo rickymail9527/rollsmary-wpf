@@ -10,7 +10,8 @@ CREATE PROCEDURE [spq].[GetLookUpByTypeByActive]
 AS
 BEGIN
 	SELECT RowID, wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode 
-		FROM mLookUp WHERE wType IN (SELECT item FROM dbo.fnSplit(@pType,'|') WHERE item <> '') AND wCode = @pCode;
+		FROM mLookUp WHERE wType IN (SELECT item FROM dbo.fnSplit(@pType,'|') WHERE item <> '') AND (ISNULL(@pCode,'') = '' OR wCode = @pCode) AND wActive = 'Y'
+	ORDER BY wSeqNo
 END
 
 GO

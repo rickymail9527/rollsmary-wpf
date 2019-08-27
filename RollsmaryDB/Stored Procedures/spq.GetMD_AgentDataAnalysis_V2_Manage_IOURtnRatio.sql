@@ -57,8 +57,23 @@ BEGIN
 	   @sTeamList			   VARCHAR(1000),
 	   @sGroupID			   NVARCHAR(100); --AGENT / PLAYER
 
-    DECLARE @sUseArch VARCHAR(1) = dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01'));
+    --DECLARE @sUseArch VARCHAR(1) = dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01'));
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1),
+			@sUseArcheSpecialIOUTran VARCHAR(1);
 
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+	SET @sTable = 'eSpecialIOUTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSpecialIOUTran OUTPUT;
+						
     SET @sTeamList = IIF(ISNULL(@pTeamRID, 0) = 0, '', CAST(@pTeamRID AS VARCHAR(1000)));
 
     --跟進戶口連下線
@@ -66,7 +81,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -188,12 +203,12 @@ BEGIN
 		  SELECT DISTINCT
 			 symism.wYearMth,
 			 sulal.wAgentCodeIn,
-			 wTtlCredit = (wCreditAmt + wCapitalAmt + wMthInterestAmt + wCreditCapitalAmt + wCashLoanAmt + wMasterCasinoCreditAmt + wCreditAmtYellow + wCreditAmtForeign),
+			 wTtlCredit = (wCreditAmt + wCapitalAmt + wMthInterestAmt + wCreditCapitalAmt + wCashLoanAmt + wMasterCasinoCreditAmt + wCreditAmtYellow + wCreditAmtForeign + wPokerCreditAmt),
 			 wTtlRealOutStanding = (wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH
-							    + wRealOutstanding_Y + wRealOutstanding_F
+							    + wRealOutstanding_Y + wRealOutstanding_F + wRealOutstanding_POKER
 							   ),
 			 wTtlRealOutStanding_OD = (wRealOutstanding_CAP_OD + wRealOutstanding_MTH_OD + wRealOutstanding_MASTER_OD + wRealOutstanding_CREDIT_OD + wRealOutstanding_IOU_OD
-								  + wRealOutstanding_CIO_OD + wOutstanding_CH_OD + wRealOutstanding_Y_OD + wRealOutstanding_F_OD
+								  + wRealOutstanding_CIO_OD + wOutstanding_CH_OD + wRealOutstanding_Y_OD + wRealOutstanding_F_OD + wRealOutstanding_POKER_OD
 								 )
 		  FROM dbo.mAgentCredit mac
 		  INNER JOIN #sUniLevelAgentLst AS sulal ON sulal.wAgentCodeIn = mac.wAgentCodeIn
@@ -274,7 +289,7 @@ BEGIN
 			 INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 				  --AND eit.wStatus = 'C'
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
@@ -287,9 +302,9 @@ BEGIN
 			 INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-			 WHERE @sUseArch = 'Y'
+			 WHERE @sUseArcheIOUTran = 'Y'
 				  --AND eit.wStatus = 'C'
-				  AND eit.wTranType IN ('IR', 'SR', 'CIR')
+				  AND eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
 			 UNION ALL
@@ -314,7 +329,7 @@ BEGIN
 			 INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-			 WHERE @sUseArch = 'Y'
+			 WHERE @sUseArcheSpecialIOUTran = 'Y'
 				  --AND eit.wStatus = 'C'
 				  AND eit.wTranType IN ('IR', 'SR', 'CIR')
 			 GROUP BY symism.wYearMth,
@@ -340,7 +355,7 @@ BEGIN
 			 INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
 			 UNION ALL
@@ -352,8 +367,8 @@ BEGIN
 			 INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-			 WHERE @sUseArch = 'Y'
-				  AND eit.wTranType IN ('IO', 'SO', 'CIO')
+			 WHERE @sUseArcheIOUTran = 'Y'
+				  AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
 			 UNION ALL
@@ -377,7 +392,7 @@ BEGIN
 			 INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-			 WHERE @sUseArch = 'Y'
+			 WHERE @sUseArcheSpecialIOUTran = 'Y'
 				  AND eit.wTranType IN ('IO', 'SO', 'CIO')
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
@@ -512,6 +527,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sTeamTarget') IS NOT NULL
 	   DROP TABLE #sTeamTarget;
 END;
+
 
 
 

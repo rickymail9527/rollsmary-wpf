@@ -111,7 +111,10 @@ INSERT INTO #sRollingRowId
 	FROM 
 		eRollTran rt WITH (NOLOCK) 
 	INNER JOIN
-		eROllTranDtl rtd WITH (NOLOCK)  ON rt.wTranNo = rtd.wTranNo
+		eROllTranDtl rtd WITH (NOLOCK)  ON rtd.wTranNo = rt.wTranNo
+	LEFT JOIN 
+		dbo.eRollTranDtlIOU ertdi WITH (NOLOCK)  ON ertdi.wReferRID = rtd.RowID	
+
 	INNER JOIN
 		mAgent a ON a.wAgentCodeIn = rt.wAgentCodeIn
 	WHERE 
@@ -119,7 +122,7 @@ INSERT INTO #sRollingRowId
 	AND
 		rt.wDate < @sTodayAccountDate
 	AND
-		rtd.wIOURefNo != ''
+		ertdi.wIOURefNo != ''
 	AND
 		(
     		rt.wCardCode LIKE '%Z%' 
@@ -249,7 +252,7 @@ LEFT JOIN
 WHERE
 --	(rt.wCardCode LIKE '%Z%' OR (DATEADD(DAY, 3, rt.wOutDateTime) <= @sTodayAccountDate))
 --AND
-	iou.wTranType IN ('SO','IO','CIO')
+	iou.wTranType IN ('SO','IO','CIO','PO')
 AND
 	rtd.wSetType = 'KEY'
 --AND 
@@ -380,6 +383,9 @@ GROUP BY
 	IF OBJECT_ID('tempdb..#sSettleRate') IS NOT NULL
 		DROP TABLE #sSettleRate
 END
+
+
+
 
 
 

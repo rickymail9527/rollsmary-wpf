@@ -35,8 +35,18 @@ BEGIN
 
 	SET @sFrYearMth = convert(varchar(6), DATEADD(MONTH,  (@pMthInterval-1) * -1, convert(datetime, @pYearMth+'01')), 112)
 	
-	DECLARE @sUseArch VARCHAR(1) = 'N'
-	SELECT @sUseArch =  dbo.fnGetUseArch(@sFrYearMth+'01')
+	--DECLARE @sUseArch VARCHAR(1) = 'N'
+	--SELECT @sUseArch =  dbo.fnGetUseArch(@sFrYearMth+'01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sFrYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+								@pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	create table #sRollTran (
 		wYearMth varchar(6),
@@ -45,7 +55,7 @@ BEGIN
 
 	;with cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wRollingHKD, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wRollingHKD, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wRollingHKD, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	),cteTran as (
@@ -88,4 +98,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sRollTran') IS NOT NULL 
 		DROP TABLE #sRollTran
 END
+
 GO

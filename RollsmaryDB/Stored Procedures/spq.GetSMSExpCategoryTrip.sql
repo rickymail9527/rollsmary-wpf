@@ -245,13 +245,13 @@ BEGIN
 	   ec.wDate,
 	   STUFF((SELECT DISTINCT ' ' + '(' + ec2.wExpCategory + ')' FROM cteExpCat AS ec2 WHERE ec2.wDate = ec.wDate FOR XML PATH('')), 1, 1, '') AS wExpCats
     FROM cteExpCat AS ec
-    GROUP BY ec.wDate;
+    GROUP BY ec.wDate
+	ORDER BY ec.wDate;
 
     IF OBJECT_ID('tempdb..#sExpCategoryMapping') IS NOT NULL
 	   DROP TABLE #sExpCategoryMapping;
 
 END;
-
 
 
 

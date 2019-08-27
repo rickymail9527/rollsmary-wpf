@@ -34,7 +34,7 @@ GO
 			@sXMLStr							NVARCHAR(MAX),	-- For Update Record	
 			@sMainCageCodeIn					VARCHAR(14),
 			@sMainCounter						VARCHAR(2)
-
+			
 		--Get Default Main Cage
 		SELECT @sMainCageCodeIn = wCageCodeIn, @sMainCounter = 1 FROM dbo.mCage mc WHERE mc.wCompNo = @pMainCompNo AND mc.wCageCode = '001'
 			
@@ -79,7 +79,7 @@ GO
 			,wCapLimit CHAR(1),wGuarantor NVARCHAR(100),wExchangeStatus CHAR(1),wCapLimitAmt NUMERIC(18,4),wForeignType CHAR(1),wForeignCommRate NUMERIC(18,4),wIsSecretPlay CHAR(1)
 			,wIsMaxIOU CHAR(1),wStoreLocal NUMERIC(18,4),wLocalFxRate NUMERIC(12,6),wMaxIOUHoldAmt NUMERIC(18,4),wIsStoreLocal CHAR(1),wLastBPlayTranDtlRID BIGINT, wAuthBy BIGINT
 			,wTelbSessionID VARCHAR(50), wTelebetRid BIGINT, wTelebetSessionID BIGINT,wAgentPaySettle CHAR(1),wSPIOURefNo NVARCHAR(15), wRollAmount NUMERIC(18,4), wMaxIOUHoldAmtTemp NUMERIC(18,4) 
-			,wExchangeCurrCode VARCHAR(3), wIOURtnDigit INT, wRollSource VARCHAR(15), wIsDiffRate CHAR(1), wRateType CHAR(1), wSourceCurrCode VARCHAR(3)
+			,wExchangeCurrCode VARCHAR(3), wIOURtnDigit INT, wRollSource VARCHAR(15), wIsDiffRate CHAR(1), wRateType CHAR(1), wSourceCurrCode VARCHAR(3), wRewardCommRate NUMERIC(18,4)
 		)
         
 		SELECT
@@ -479,6 +479,8 @@ GO
 					,wIsDiffRate = f.wIsDiffRate
 					,wRateType = f.wRateType
 					,wSourceCurrCode = f.wSourceCurrCode
+					,wRewardCommRate = f.wRewardCommRate
+					,@sGUID AS wGuid
 
 				FROM #sBPlayTranDtl f 
 				FOR XML RAW('Record'), ROOT('DataSet'))
@@ -648,6 +650,8 @@ GO
 					,wIsDiffRate = otd.wIsDiffRate
 					,wRateType = otd.wRateType
 					,wSourceCurrCode = otd.wSourceCurrCode
+					,wRewardCommRate = otd.wRewardCommRate
+					,wGuid = ot.wGuid
 				FROM
             		eBPlayTran ot
 				INNER JOIN
@@ -680,7 +684,8 @@ GO
 					ISNULL(ot.wRollSource,'') != otd.wRollSource OR
 					ISNULL(ot.wIsDiffRate, 'N') != otd.wIsDiffRate OR
 					ISNULL(ot.wRateType, 'D') != otd.wRateType OR
-					ISNULL(ot.wSourceCurrCode, 'HKD') != otd.wSourceCurrCode
+					ISNULL(ot.wSourceCurrCode, 'HKD') != otd.wSourceCurrCode OR
+					ot.wRewardCommRate != otd.wRewardCommRate
 				FOR XML RAW('Record'), ROOT('DataSet'))
 
 				IF	ISNULL(@sXMLStr,'') != ''
@@ -905,8 +910,9 @@ GO
 				dbo.eRollTranDtl rtd
 			INNER JOIN
 				#sBPlayTranDtl tmp ON rtd.wTranNo = tmp.wRollTranNo
+		    INNER JOIN dbo.eRollTranDtlIOU rtdi ON rtd.RowID = rtdi.wReferRID
 			INNER JOIN
-				eIOUTran iou WITH (NOLOCK) ON rtd.wIOURefNo = iou.wRefNo
+				eIOUTran iou WITH (NOLOCK) ON rtdi.wIOURefNo = iou.wRefNo
 			WHERE 
 				rtd.wSetType = 'KEY'
 			AND 
@@ -1008,6 +1014,8 @@ GO
 				,ot.wIsDiffRate
 				,ot.wRateType
 				,ot.wSourceCurrCode
+				,ot.wRewardCommRate
+				,ot.wGuid
 			FROM
 				eBPlayTran ot
 			LEFT JOIN
@@ -1389,5 +1397,7 @@ GO
 
 
 	END
+
+
 
 GO

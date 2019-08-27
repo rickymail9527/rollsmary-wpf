@@ -4295,5 +4295,41 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetAgentTypeLabelEliteRp GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt) {
+            GetAgentTypeLabelEliteRp _rp = new GetAgentTypeLabelEliteRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentTypeLabelElite(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt) {
+            DailyAgentAccountTypeUpDownV3Rp _rp = new DailyAgentAccountTypeUpDownV3Rp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.DailyAgentAccountTypeUpDownV3(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

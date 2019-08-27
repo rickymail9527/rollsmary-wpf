@@ -173,7 +173,7 @@ BEGIN
 			WHERE
 				wAgentCodeIn = @pAgentCodeIn
 			AND
-        		wTranType IN ('SO','IO','CIO')
+        		wTranType IN ('SO','IO','CIO','PO')
 			AND
         		wStatus = 'O'
 			GROUP BY

@@ -28,8 +28,10 @@ BEGIN
 			wIsInterest, wAuthBy, wIOURefNo, wCompCName, wTotalAmount, wAgentCode, wAgentCode_Old, wAgentCode_Src, 
 			wAgentCName, wAgentEName, wUpLvlAgentCodeIn, wAllLevelAgentCodeIn, wLineGrp, wTel, wUserName, 
 			wCashPendingAmount, wNNPendingAmount, wAgentCode_Display, wTotalPendingAmount, wTotalSetAmt, 
-			wTotalCashChip, wNewRefNo, wAuthCName, wCustomerRowID
-		FROM vwChipTran c;return;
+			wTotalCashChip, wNewRefNo, wAuthCName, wCustomerRowID, mcg.wCName AS wCageCName
+		FROM vwChipTran c
+		LEFT JOIN dbo.mCage mcg ON mcg.wCageCodeIn = c.wCageCodeIn
+		RETURN;
 	*/
 
 	-- SHR_MODE ----------------------------------------------------------------	
@@ -82,8 +84,8 @@ BEGIN
 			CAST(NULL AS VARCHAR(10)) AS wNewRefNo,
 			uu.wCName AS wAuthCName,
 			ct.wCustomerRid AS wCustomerRowID,
-            wCurrencyCName = c.wCName,ct.wCurrCode,m.wLocation AS wCompLocation
-
+            wCurrencyCName = c.wCName,ct.wCurrCode,m.wLocation AS wCompLocation,
+			mcg.wCName AS wCageCName
 		FROM eChipTran ct WITH (NOLOCK, INDEX(PI_eChipTran02))
 			INNER join #sTmpLevelList v on v.wAgentCodeIn = ct.wAgentCodeIn
 			Left Join mCompany m WITH (NOLOCK) ON m.wCompNo = ct.wCompNo
@@ -94,6 +96,8 @@ BEGIN
 			LEFT JOIN mCustomer mc WITH (NOLOCK) on ct.wCustomerRid=mc.RowID
         	LEFT JOIN
             	mCurrency c ON ct.wCurrCode = c.wCurrCode
+			LEFT JOIN
+            	dbo.mCage mcg WITH (NOLOCK) ON mcg.wCageCodeIn = ct.wCageCodeIn
 		WHERE 
 			(@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 			And 

@@ -22,8 +22,19 @@ AS
 	SET NOCOUNT ON;
 	SET FMTONLY OFF;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSpecialSMS VARCHAR(1);
+
+		SET @sTable = 'eSpecialSMS';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialSMS OUTPUT;	--varchar(1)
 
 	DECLARE	@sSetRowIDList TABLE (
 		 RowID BIGINT PRIMARY KEY
@@ -168,7 +179,7 @@ AS
 				UNION ALL
 				SELECT RowID, wDate, wSMSType, wSMSGrp, wUserType, wAgentCodeIn, wMessage, wSendDateTime, wStatus, wUpdBy,
 				wUpdDt, wCurrDateTime 
-				FROM arch.vwSpecialSMS AS vss WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSpecialSMS AS vss WITH (nolock) WHERE @sUseArchSpecialSMS = 'Y'
 				),
 			cteSpecialSMSLst
 			  AS (

@@ -36,7 +36,7 @@ BEGIN
 			cast(null as varchar(15)) as wUsrId,
 			cast(null as nvarchar(30)) as wUsrCName,
 			cast(null as nvarchar(20)) as wAgentLine,
-			cast(null as nvarchar(30)) as wCName,
+			cast(null as nvarchar(50)) as wCName,
 			cast(null as nvarchar(40)) as wEName,
 			cast(null as nvarchar(20)) as wAgentCode_Display,
 			cast(0 as numeric(22,4)) as wRollingCashAmt,

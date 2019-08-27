@@ -29,21 +29,23 @@ BEGIN
 
 	--FOR DBML
 	
-	--declare  @sRtnLst as TABLE
-	--(
- --   	wAgentCodeIn		VARCHAR(14),						-- 戶口CodeIn
-	--	wAgentCode			NVARCHAR(20),						-- 戶口
-	--	wAgentCName			NVARCHAR(30),						-- 戶口 中文名
-	--	wCurrCode			VARCHAR(3),							-- 貨幣
-	--	wCurrCName			NVARCHAR(50),						-- 貨幣 中文名
-	--	wCurrCode_TT		VARCHAR(50),						-- CurrCode Translate Type
-	--	wDate				DATE,								-- 日期
-	--	wTranNo				VARCHAR(14),						-- 轉碼單編號
- --       wAmt				NUMERIC(18,4) default 0				-- 金額
-	--);
-	--select * from @sRtnLst
-	--return
-	
+	/*
+	declare  @sRtnLst as TABLE
+	(
+    	wAgentCodeIn		VARCHAR(14),						-- 戶口CodeIn
+		wAgentCode			NVARCHAR(20),						-- 戶口
+		wAgentCName			NVARCHAR(50),						-- 戶口 中文名
+		wCurrCode			VARCHAR(3),							-- 貨幣
+		wCurrCName			NVARCHAR(50),						-- 貨幣 中文名
+		wCurrCode_TT		VARCHAR(50),						-- CurrCode Translate Type
+		wDate				DATE,								-- 日期
+		wTranNo				VARCHAR(14),						-- 轉碼單編號
+        wAmt				NUMERIC(18,4) default 0				-- 金額
+	);
+	select * from @sRtnLst
+	return
+	--*/
+
     DECLARE
     	@sAgentCodeIn varchar(14)
 
@@ -101,20 +103,30 @@ BEGIN
     --------------------------------------------------------------------------------------------------------------------------------
 	CREATE NONCLUSTERED INDEX IDX_SUBAGENTCODELIST ON  #subAgentCodeInRolling (wAgentCodeIn)
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	-- Return Rolling
 	IF (@pShowType = 'ROLL')
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wDate, wShowType from arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wDate, wShowType from arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wDate, wShowType from dbo.eRollTran WITH (NOLOCK) 
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCurrCode, wRolling, wPeriodCodeIn from arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCurrCode, wRolling, wPeriodCodeIn from arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCurrCode, wRolling, wPeriodCodeIn  from dbo.eRollTranDtl WITH (NOLOCK) 
 		), cteRoll AS (
@@ -165,7 +177,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wDate, wShowType, wPeriodCodeIn, wCurrCode from arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wDate, wShowType, wPeriodCodeIn, wCurrCode from arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wDate, wShowType, wPeriodCodeIn, wCurrCode from dbo.eRollTran WITH (NOLOCK)
 		), cteWinLoss as (
@@ -223,4 +235,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#subAgentCodeInRolling') IS NOT NULL
 		DROP TABLE #subAgentCodeInRolling
 END
+
 GO

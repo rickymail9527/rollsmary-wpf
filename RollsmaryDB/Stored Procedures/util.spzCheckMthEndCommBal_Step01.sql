@@ -273,8 +273,25 @@ BEGIN
 	SET @sYear = LEFT(@pYearMth, 4);
 	SET @sMonth = RIGHT(@pYearMth, 2);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	---- IF 卡卡灣, exclude all PHP Rolling
 	IF (@pLocationGrp = 'philip02')
@@ -291,7 +308,7 @@ BEGIN
 			 UNION ALL
 			 SELECT RowID, wLineGrp, wEffectYearMth, wExpireYearMth, wChipCode, wCurrCode, wPlayType, wCommRate01, wCommRate02,
 			 wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
-			 wCompNo, wType, wRollTypeCode FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 wCompNo, wType, wRollTypeCode FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		),
 		vwTemp
 			AS(
@@ -452,7 +469,7 @@ BEGIN
 			 vrt.wShowType,
 			 vrt.wCustType
 		  FROM arch.vwRollTran AS vrt
-		   WHERE @sUseArch = 'Y'
+		   WHERE @sUseArchRollTran = 'Y'
 		   AND(	@pCompNo = 0
 				  OR vrt.wCompNo = @pCompNo
 			   ) AND ISNULL(vrt.wShowType, '') = ''
@@ -465,7 +482,7 @@ BEGIN
 		  UNION
 		  SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid
 		  FROM arch.vwRollTranDtl AS vrtd
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArchRollTran = 'Y'
 			AND vrtd.wYear = @sYear
 			AND vrtd.wMonth = @sMonth
 	)

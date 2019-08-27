@@ -29,13 +29,104 @@ CREATE PROCEDURE [spq].[GetChipTran_Offline]
 	@pIsShowBPlay_B VARCHAR(1) = 'N', -- 'A'/'Y'/'N'
     @pSort VARCHAR(200) ,
     @pPageNum INT ,
-    @pPageSize INT
+    @pPageSize INT,
+	@pIsSysTran VARCHAR(5) = 'N' ----'Y'/'N', Y指只顯示系統操作， N指顯示全部操作
 AS
     BEGIN
+	/*
+	-- For dbml
+	DECLARE @result TABLE
+    (	
+		wRecordCount		INT,
+		RowID	bigint	not NULL,
+		wCompLocation	varchar(50)	NULL,
+		wCompLocationGrp	varchar(15)	NULL,
+		wCompNo	int	not NULL,
+		wCageCodeIn	varchar(14)	not NULL,
+		wDate	date	not NULL,
+		wCurDateTime	datetime2	not NULL,
+		wShift	char(1)	not NULL,
+		wOrgDate	datetime2	not NULL,
+		wCounter	varchar(2)	not NULL,
+		wTranType	varchar(2)	not NULL,
+		wAgentCodeIn	varchar(14)	not NULL,
+		wDepositor	NVARCHAR(30)	NULL,
+		wRefNo	varchar(15)	NULL,
+		wChipCode	varchar(10)	not NULL,
+		wCashChip	numeric	not NULL,
+		wNNChip	numeric	not NULL,
+		wCashChip_ToNew	numeric	NULL,
+		wNNChip_ToNew	numeric	NULL,
+		wStoreType	varchar(10)	NULL,
+		wType	char(1)	NULL,
+		wRemark	nvarchar(1500)	NULL,
+		wStatus	char(1)	NULL,
+		wLastSettleDate	date	NULL,
+		wTotSetAmt_Cash	numeric	NULL,
+		wTotSetAmt_NN	numeric	NULL,
+		wGrpTotAmt_Cash	numeric	NULL,
+		wLocGrpTotAmt_Cash	numeric	NULL,
+		wPeriodCodeIn	varchar(14)	NULL,
+		wPrtPage	int	NULL,
+		wPrtRow	int	NULL,
+		wLinkRefNo	varchar(15)	NULL,
+		wMonthlyRowID	bigint	NULL,
+		wGuid	varchar(30)	NULL,
+		wUpdBy	bigint	NULL,
+		wUpdDt	datetime2	NULL,
+		wIsInternal	char(1)	not NULL,
+		wIsTransfer	char(1)	not NULL,
+		wInterestYearMth	varchar(6)	NULL,
+		wIsInterest	char(1)	not NULL,
+		wAuthBy	bigint	NULL,
+		wCompCName	nvarchar(30)	not NULL,
+		wCurrCode	varchar(3)	NULL,
+		wCurrCName	nvarchar(20)	not NULL,
+		wFxRate	numeric	NULL,
+		wToken	varchar(40)	NULL,
+		wIOURefNo	varchar(15)	NULL,
+		wTotalAmount	NUMERIC		NULL,
+		wSysRemark	nvarchar(1500)	NULL,
+		wAgentCode	nvarchar(20)	not NULL,
+		wAgentCode_Old	nvarchar(20)	NULL,
+		wAgentCode_Src	nvarchar(20)	NULL,
+		wAgentCName	nvarchar(30)	NULL,
+		wAgentEName	nvarchar(40)	NULL,
+		wUpLvlAgentCodeIn	varchar(14)	NULL,
+		wAllLevelAgentCodeIn	varchar(200)	NULL,
+		wLineGrp	nvarchar(10)	NULL,
+		wViewGrp	nvarchar(10)	NULL,
+		wTel	nvarchar(150)	NULL,
+		wUpdByCName	nvarchar(30)	NULL,
+		wCashPendingAmount	NUMERIC		NULL,
+		wNNPendingAmount	NUMERIC		NULL,
+		wAgentCode_Display	nvarchar(30)	NULL,
+		wTotalPendingAmount	NUMERIC		NULL,
+		wTotalSetAmt	NUMERIC		NULL,
+		wNewRefNo	VARCHAR(10)		NULL,
+		wAuthCName	nvarchar(30)	NULL,
+		wCustomerRowID	bigint	NULL,
+		wIsForeignGrp	VARCHAR(5)		NULL,
+		wCageCName	nvarchar(30)	not NULL,
+		wIsSysTran	VARCHAR(5)		NULL
+    )
+
+	SELECT * FROM @result					
+	return;
+	--*/
         SET NOCOUNT ON;
 
-        DECLARE @sUseArch VARCHAR(1)
-	    SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(ISNULL(@pFmDate, '1900-01-01'))
+        --DECLARE @sUseArch VARCHAR(1)
+	    --SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(ISNULL(@pFmDate, '1900-01-01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheChipTran VARCHAR(1);
+
+		SET @sTable = 'eChipTran';
+		SET @sDateTime = ISNULL(@pFmDate, '1900-01-01') ;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheChipTran OUTPUT; 	
 	    
         DECLARE @dFirstRow AS INT ,
             @dLastRow AS INT;
@@ -53,6 +144,7 @@ AS
 		SET @pIsInternal = ISNULL(@pIsInternal, 'Y')
 		SET @pIsIncForeignGrp = ISNULL(@pIsIncForeignGrp, 'Y')
 		SET @pIsShowBPlay_B = ISNULL(@pIsShowBPlay_B, 'N')
+		SET @pIsSysTran = ISNULL(@pIsSysTran, 'N')
 
 		--default sorting
         IF ISNULL(@pSort, '') = ''
@@ -170,7 +262,7 @@ AS
 					wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
 					wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wIOURefNo, wSysRemark,
 					wLineGrp 
-					FROM RollsMary_Offline.arch.vwChipTran AS vct WITH (NOLOCK) WHERE @sUseArch = 'Y'
+					FROM RollsMary_Offline.arch.vwChipTran AS vct WITH (NOLOCK) WHERE @sUseArcheChipTran = 'Y'
 				),
 				cteAllReadChipTran AS (
 					SELECT ect.RowID, ect.wCompNo, ect.wAgentCodeIn, ect.wAuthBy, ect.wCustomerRid, ect.wCurrCode, ect.wCageCodeIn, ect.wDate, ect.wCurDateTime, 
@@ -192,7 +284,7 @@ AS
 					FROM RollsMary.arch.vwChipTran AS vct WITH (NOLOCK)
 					LEFT JOIN cteAllWriteChipTran wct ON wct.RowID = vct.RowID
 					WHERE wct.RowID IS NULL
-					AND @sUseArch = 'Y'
+					AND @sUseArcheChipTran = 'Y'
 				),
 				cteAllChipTran AS (
 					SELECT RowID,wCompNo,wAgentCodeIn,wAuthBy,wCustomerRid,wCurrCode,wCageCodeIn,wDate,wCurDateTime,
@@ -200,7 +292,7 @@ AS
 					wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash,
 					wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
 					wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wIOURefNo, wSysRemark,
-					wLineGrp
+					wLineGrp, wIsSysTran = CASE WHEN (CHARINDEX('STC', wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', wGuid) > 0) THEN 'N' ELSE 'Y' END
 					FROM cteAllWriteChipTran
 					UNION ALL
 					SELECT RowID,wCompNo,wAgentCodeIn,wAuthBy,wCustomerRid,wCurrCode,wCageCodeIn,wDate,wCurDateTime,
@@ -208,7 +300,7 @@ AS
 					wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash,
 					wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
 					wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wIOURefNo, wSysRemark,
-					wLineGrp 
+					wLineGrp, wIsSysTran = CASE WHEN (CHARINDEX('STC', wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', wGuid) > 0) THEN 'N' ELSE 'Y' END
 					FROM cteAllReadChipTran
 				),
                 cteChipTran
@@ -260,7 +352,8 @@ AS
                                 c.wLocation AS wCompLocation ,
                                 c.wLocationGrp AS wCompLocationGrp ,
                                 c.wCName AS wCompCName ,
-								c.wCageCName
+								c.wCageCName,
+								ct.wIsSysTran
                        FROM     cteAllChipTran ct ( NOLOCK )
                                 INNER JOIN cteComp c ON ct.wCompNo = c.wCompNo AND c.wCageCodeIn = ct.wCageCodeIn
 								LEFT JOIN cteChipTranMapping ectm ON ectm.wChipTranRid = ct.RowID
@@ -366,7 +459,8 @@ AS
                                 uu.wCName AS wAuthCName ,
                                 ct.wCustomerRid AS wCustomerRowID ,
 								(CASE WHEN (f.wLineGrp IS NULL) THEN 'N' ELSE 'Y' END) AS wIsForeignGrp,
-								ct.wCageCName
+								ct.wCageCName,
+								ct.wIsSysTran
                        FROM     cteChipTran ct
                                 INNER JOIN cteAgent a ( NOLOCK ) ON ct.wAgentCodeIn = a.wAgentCodeIn
 								LEFT OUTER JOIN cteForeignGrp AS f ON ct.wCompNo = f.wCompNo AND f.wCageCodeIn = ct.wCageCodeIn AND a.wLineGrp = f.wLineGrp
@@ -377,7 +471,8 @@ AS
                        WHERE    (@pDepositor = '' OR mc.wCustCName LIKE '%' + @pDepositor + '%')
 								AND ((@pLineGrp <> '' AND f.wLineGrp = @pLineGrp AND f.wCompNo IS NOT NULL)  OR  -- 2017-4-24 R#30577 加上LineGrp處理 ->加上@pLineGrp <>  '' ，因為登入的@pLineGrp為外線時，如果不加上這一句，會查不到記錄.
 										(@pLineGrp = '' AND (@pIsIncForeignGrp = 'Y' OR (@pIsIncForeignGrp = 'N' AND f.wLineGrp IS NULL)))
-									)					
+									)			
+								AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)		
                      ),
                 cteCnt
                   AS ( SELECT   COUNT(cd.RowID) AS wRecordCount
@@ -385,7 +480,7 @@ AS
                      )
             SELECT  *
             FROM    cteData cd ,
-                    cteCnt cc
+                    cteCnt cc			
             ORDER BY   -- Sort More than one, First Sort = 1, Next Sort > 1
                     CASE WHEN CHARINDEX('|wCurDateTime_DESC|', @pSort) = 1
                          THEN cd.wCurDateTime

@@ -21,6 +21,8 @@ BEGIN
 		mu.wCName,
 		mafd.wStatus,
 		mafd.wIsMainInCharge,
+		mafd.wIsComm,
+		'N' AS wIsNewComm,
 		mu.wADAccount,
 		mafd.wUpdBy,
 		mu2.wCName AS wUpdByCName,

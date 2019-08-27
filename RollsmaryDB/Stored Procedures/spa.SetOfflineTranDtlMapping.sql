@@ -45,7 +45,8 @@ BEGIN
         WITH
         (
             RowID BIGINT,
-            wTranDtlRID BIGINT,
+            wHeadTranDtlRID BIGINT,
+			wTailTranDtlRID BIGINT,
             wTableName VARCHAR(50),
             wOfflineRID BIGINT,
             wMappingStr VARCHAR(50),
@@ -109,7 +110,8 @@ BEGIN
             INSERT INTO [dbo].[eOfflineTranDtlMapping]
             (
                 RowID,
-                wTranDtlRID,
+                wHeadTranDtlRID,
+				wTailTranDtlRID,
                 wTableName,
                 wOfflineRID,
                 wMappingStr,
@@ -117,7 +119,8 @@ BEGIN
                 wIsDeleted
             )
             SELECT RowID,
-                   wTranDtlRID,
+                   wHeadTranDtlRID,
+				   wTailTranDtlRID,
                    wTableName,
                    wOfflineRID,
                    wMappingStr,
@@ -135,7 +138,8 @@ BEGIN
         )
         BEGIN
             UPDATE otdm_t
-            SET wTranDtlRID = tmp.wTranDtlRID,
+            SET wHeadTranDtlRID = tmp.wHeadTranDtlRID,
+				wTailTranDtlRID = tmp.wTailTranDtlRID,
                 wTableName = tmp.wTableName,
                 wOfflineRID = tmp.wOfflineRID,
                 wMappingStr = tmp.wMappingStr,

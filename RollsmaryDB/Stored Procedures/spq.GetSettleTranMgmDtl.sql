@@ -26,7 +26,7 @@ BEGIN
 		  wLocation			NVARCHAR(15),
 		  wAgentCode		nvarchar(20),
 		  wAgentCodeIn		varchar(14),
-		  wAgentCName		nvarchar(20),
+		  wAgentCName		nvarchar(50),
 		  wCurrCode			VARCHAR(3),
 		  wAmount			NUMERIC(18,4),
 		  wRewards			NUMERIC(18,4)
@@ -58,12 +58,12 @@ BEGIN
 		SELECT RowID, wAgentCodeIn, wSettleCurrCode, wComm, wGuid, wTranType, wSettleTranNo FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock)
 	), cteAllSettleTran AS (
 		 SELECT RowID, wGUIDSettle, wCommissionCutoffHKD, wGuid, wAgentCodeIn, wSettleTranNo, 
-		 case when est.wCommissionCutoffHKD > 0 then 95 ELSE CASE WHEN est.wCompNo = 33 THEN 97 ELSE est.wCompNo END END as wCompNo, 
+		 case when est.wCommissionCutoffHKD > 0 then 95 ELSE CASE WHEN est.wCompNo = 30 THEN 97 ELSE est.wCompNo END END as wCompNo, 
 		 wStatus, wYearMth 
 		 FROM dbo.eSettleTran AS est
 		 UNION ALL
 		 SELECT RowID, wGUIDSettle, wCommissionCutoffHKD, wGuid, wAgentCodeIn, wSettleTranNo, 
-		 case when vst.wCommissionCutoffHKD > 0 then 95 ELSE CASE WHEN vst.wCompNo = 33 THEN 97 ELSE vst.wCompNo END END as wCompNo, 
+		 case when vst.wCommissionCutoffHKD > 0 then 95 ELSE CASE WHEN vst.wCompNo = 30 THEN 97 ELSE vst.wCompNo END END as wCompNo, 
 		 wStatus, wYearMth 
 		 FROM arch.vwSettleTran AS vst
 	), cteComp AS (

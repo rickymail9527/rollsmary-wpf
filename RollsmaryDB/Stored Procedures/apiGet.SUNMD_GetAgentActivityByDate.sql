@@ -4,9 +4,10 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[SUNMD_GetAgentActivityByDate] (
     /*
-		EXEC [apiGet].[SUNMD_GetAgentActivityByDate] '<DataSet>
-  <Record wAgentCodeIn="4000029818" />
-</DataSet>', '2018-02-07', '2018-02-07'
+		EXEC [apiGet].[SUNMD_GetAgentActivityByDate] '<DataSet><Record wAgentCodeIn="1000010592" /></DataSet>', '2018-08-01', '2018-08-30'
+
+		EXEC [apiGet].[SUNMD_GetAgentActivityByDate] '<DataSet><Record wAgentCodeIn="1000010180" /></DataSet>', '2018-9-1', '2018-10-1'
+
 	*/
 	@pAgentListXML		XML,
 	@pFmDate			DATETIME2(7),
@@ -55,7 +56,7 @@ BEGIN
         wDate						Date,
         wStartDateTime				DATETIME2(2),
         wEndDateTime				DATETIME2(2),
-        wCategoryName				NVARCHAR(20),
+        wCategoryName				NVARCHAR(100),
         wLocationName				NVARCHAR(200),
         wShortRemark				NVARCHAR(4000),
         wRemark						NVARCHAR(4000),
@@ -129,7 +130,8 @@ BEGIN
 				OR (
 					ecwlt.wStatus = 'O'
 					AND ISNULL(ecwlt.wRealEndTime, dbo.fnUTC8Now()) >= @pFmDate
-					AND ISNULL(ecwlt.wRealEndTime, dbo.fnUTC8Now()) <= @pToDate
+					--AND ISNULL(ecwlt.wRealEndTime, dbo.fnUTC8Now()) <= @pToDate
+					AND ISNULL(ecwlt.wRealEndTime, @pToDate) <= @pToDate --2018-11-01 Fix 跟[apiGet].[SUNMD_GetAgentActivityByDate]不一致
 					)
 				OR (
 					ecwlt.wRealEndTime >= @pFmDate
@@ -163,7 +165,8 @@ BEGIN
 				OR (
 					ecwlt.wStatus = 'O'
 					AND ISNULL(ecwlt.wRealEndTime, dbo.fnUTC8Now()) >= @pFmDate
-					AND ISNULL(ecwlt.wRealEndTime, dbo.fnUTC8Now()) <= @pToDate
+					--AND ISNULL(ecwlt.wRealEndTime, dbo.fnUTC8Now()) <= @pToDate
+					AND ISNULL(ecwlt.wRealEndTime, @pToDate) <= @pToDate --2018-11-01 Fix 跟[apiGet].[SUNMD_GetAgentActivityByDate]不一致
 					)
 				OR (
 					ecwlt.wRealEndTime >= @pFmDate
@@ -347,19 +350,22 @@ BEGIN
 		END,
 		mc.wCName,
 		 --改Format 200.0000-> 200.00HKD  2018-01-30 --CONCAT(N'[rollsmary_capital] : ', CAST(ISNULL(ccc.wCapital, 0) AS NVARCHAR(20)), CHAR(10),
-		CONCAT(N'[rollsmary_capital] : ', CAST(CAST(ISNULL(ccc.wCapital, 0) as decimal(18,2)) AS NVARCHAR(20)),ecwlt.wCurrCode, CHAR(10),
-			   CASE WHEN (ccwl.wWinLoss > 0) THEN  N' [rollsmary_win]：'
-				    WHEN (ccwl.wWinLoss < 0) THEN  N' [rollsmary_loss]：'
-				    WHEN (ccwl.wWinLoss = 0) THEN  N' [rollsmary_noWinLoss]：'
-			   END, CAST(CAST(ISNULL(ccwl.wWinLoss / 10000, 0) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10),
-			   N'[rollsmary_rolling] : ', CAST(CAST((CASE WHEN ISNULL(ccwl.wRollingAmt / 10000, 0) <> 0 THEN ISNULL(ccwl.wRollingAmt / 10000, 0) ELSE (ISNULL(ert.wRolling,0) / 10000) * ISNULL(ccp.wFxRate,1) END) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10)
+		CONCAT(N'[rollsmary_capital]：', CAST(CAST(ISNULL(ccc.wCapital, 0) as decimal(18,2)) AS NVARCHAR(20)),ecwlt.wCurrCode, CHAR(10),
+			   --CASE WHEN ISNULL(ccwl.wWinLoss,0) < 0 THEN N'客人贏錢：' WHEN ISNULL(ccwl.wWinLoss,0) > 0 THEN N'客人輸錢：' ELSE N'' END, CHAR(10),    
+			   CASE WHEN (ccwl.wWinLoss < 0) THEN  N'[rollsmary_win]：'
+				    WHEN (ccwl.wWinLoss > 0) THEN  N'[rollsmary_loss]：'
+				    WHEN (ccwl.wWinLoss = 0) THEN  N'[rollsmary_noWinLoss]：'
+			   END,CASE WHEN ISNULL(ccwl.wWinLoss,0) < 0 THEN N'客上' WHEN ISNULL(ccwl.wWinLoss,0) > 0 THEN N'客下'  ELSE N'' END,  CAST(CAST(ABS(ISNULL(ccwl.wWinLoss / 10000, 0)) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10),  --2018-09-14 OP#21894,  上下數部份顯示修正
+			   N'[rollsmary_rolling]：', CAST(CAST((CASE WHEN ISNULL(ccwl.wRollingAmt / 10000, 0) <> 0 THEN ISNULL(ccwl.wRollingAmt / 10000, 0) ELSE (ISNULL(ert.wRolling,0) / 10000) * ISNULL(ccp.wFxRate,1) END) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10)
 			  ),
 		CONCAT(N'客人：', ecwlt.wCustName, CHAR(10),
 			   N'本場身份：', CASE WHEN (ecwlt.wAgentType = 'AGENT') THEN N'代理' WHEN (ecwlt.wAgentType = 'GAMBLERS') THEN N'玩家' ELSE N'' END, CHAR(10),
-			   N'本金 : ', ISNULL(ccwlcrs.wCapitalStr, ''), CHAR(10),
-			   N'離檯 : ', ISNULL(ccwllrs.wLeaveStr, ''), CHAR(10),
-			   N'上下數：', CAST(CAST(ISNULL(ccwl.wWinLoss / 10000, 0) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10),
-			   N'轉碼 : ', CAST(CAST((CASE WHEN ISNULL(ccwl.wRollingAmt / 10000, 0) <> 0 THEN ISNULL(ccwl.wRollingAmt / 10000, 0) ELSE (ISNULL(ert.wRolling,0) / 10000) * ISNULL(ccp.wFxRate,1) END) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10)
+			   N'本金：', ISNULL(ccwlcrs.wCapitalStr, ''), CHAR(10),
+			   N'離檯：', ISNULL(ccwllrs.wLeaveStr, ''), CHAR(10),
+			   --N'上下數：', CAST(CAST(ISNULL(ccwl.wWinLoss / 10000, 0) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10),
+			   --CASE WHEN ISNULL(ccwl.wWinLoss,0) < 0 THEN N'客人贏錢：' WHEN ISNULL(ccwl.wWinLoss,0) > 0 THEN N'客人輸錢：' ELSE N'' END, CHAR(10),
+			   N'上下數：',CASE WHEN ISNULL(ccwl.wWinLoss,0) < 0 THEN N'客上' WHEN ISNULL(ccwl.wWinLoss,0) > 0 THEN N'客下'  ELSE N'' END,CAST(CAST(ABS(ISNULL(ccwl.wWinLoss / 10000.0, 0)) as DECIMAL(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode,CHAR(10), --2018-09-14 OP#21894,  上下數部份顯示修正
+			   N'轉碼：', CAST(CAST((CASE WHEN ISNULL(ccwl.wRollingAmt / 10000, 0) <> 0 THEN ISNULL(ccwl.wRollingAmt / 10000, 0) ELSE (ISNULL(ert.wRolling,0) / 10000) * ISNULL(ccp.wFxRate,1) END) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10)
 			  ),
 		CASE WHEN (ecwlt.wRealEndTime IS NULL) THEN N'在場' ELSE N'離場' END,
 		CASE WHEN (mc.wLocationGrp = 'mac01') THEN N'MFM' 
@@ -1488,7 +1494,11 @@ BEGIN
                -- wTableRid = ct.RowID,
               --  wTableName = 'eContactTran',
                 wAgentCodeIn = ctp.wAgentCodeIn,
-                wCategoryType = lu.wTitle,
+                --wCategoryType = lu.wTitle,
+				wCategoryType = (SELECT (SELECT t.wCategoryType + ','  FROM (SELECT lu.wTitle AS wCategoryType
+									FROM dbo.fnSplit(ct.wCategoryCd,',') AS CgCdLst 
+									LEFT JOIN CRM.dbo.mLookUp AS lu ON CgCdLst.item  = lu.wCode AND lu.wType = 'CONTACT_CATEGORY' AND lu.wLangCd = 'zh-TW'
+									WHERE ISNULL(CgCdLst.item,'') <> '')  AS t FOR XML PATH ('')) AS wCategoryType),
                 wDeptName = dep.wDeptName,
                 wContactTitle = ct.wContactTypeName,
                 wLocation = ct.wLocation,
@@ -1511,7 +1521,7 @@ BEGIN
             INNER JOIN (SELECT number FROM master.dbo.spt_values WHERE type = 'P' AND number >= 0) AS b 
 				ON CAST(DATEADD(DAY, b.number, ct.wDateFrom) AS DATE) <= ct.wDateTo
             LEFT JOIN tDepartment AS dep ON dep.wDeptCode = ct.wDeptCd
-            LEFT JOIN CRM.dbo.mLookUp AS lu ON lu.wCode = ct.wCategoryCd AND lu.wType = 'CONTACT_CATEGORY' AND lu.wLangCd = 'zh-TW'
+            --LEFT JOIN CRM.dbo.mLookUp AS lu ON lu.wCode = ct.wCategoryCd AND lu.wType = 'CONTACT_CATEGORY' AND lu.wLangCd = 'zh-TW'
             WHERE ct.wContactStatus IN ('FINISHED', 'INPROGRESS', 'PENDING')
                 AND DATEADD(DAY, b.number, ct.wDateFrom) BETWEEN @pFmDate AND @pToDate
                 AND a.wAgentCodeIn IS NOT NULL
@@ -1637,6 +1647,76 @@ BEGIN
             wRegionCdLst = 'MFM'
         FROM tAdviceResult
     END;
+
+	-- 門票
+    BEGIN
+        WITH tShowResult AS (
+			SELECT
+				wTableRid = eb.RowID,
+                wTableName = 'eBooking',
+                show.wBookingRid,
+				wDateTime = CAST(show.wShowDt AS DATETIME2(0)),
+				wRegion = s.wVenue,
+				wBookingStatus = show.wBookingStatus,
+				wPerformanceArea = s.wPerformanceArea,
+               -- wRegionCd = show.wRegion,
+			    wAgentCodeIn = eb.wReqAgentCodeIn,
+			    wShowName = s.wName,
+				wQuantity = SUM(ebst.wQuantity)
+			FROM #sTmpAgentList AS a
+			INNER JOIN CRM.dbo.eBooking AS eb ON eb.wReqAgentCodeIn = a.wAgentCodeIn
+			INNER JOIN CRM.dbo.eBookingShow AS show ON eb.RowID = show.wBookingRid AND show.wStatus = 'A' --AND show.wStartDt != '0001-01-01' 
+			INNER JOIN CRM.dbo.eBookingShowTicket AS ebst ON show.RowID = ebst.wBookingShowRid
+			INNER JOIN CRM.dbo.mShow AS s ON show.wShowRid = s.RowId
+			WHERE show.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND show.wShowDt BETWEEN @pFmDate AND @pToDate
+			GROUP BY CAST(show.wShowDt AS DATETIME2(0)),
+                     eb.RowID,
+                     show.wBookingRid,
+                     s.wVenue,
+                     show.wBookingStatus,
+                     s.wPerformanceArea,
+                     eb.wReqAgentCodeIn,
+                     s.wName
+        )
+        INSERT INTO #sRtnTable
+        (
+            wTableRid,
+            wTableName, 
+            wAgentCodeIn,
+            wIsFullControlBySunpeople,
+            wWholeDay,
+            wCategoryType,
+            wCategoryDetailType,
+            wDate,
+            wStartDateTime,
+            wEndDateTime,
+            wCategoryName,
+            wLocationName,
+            wShortRemark,
+            wRemark,
+            wStatus,
+            wRegionCdLstStr
+        )
+        SELECT
+            wTableRid = wTableRid,
+            wTableName = wTableName,
+            wAgentCodeIn = wAgentCodeIn,
+            wIsFullControlBySunpeople = 'N',
+            wWholeDay = 'N',
+            wCategoryType = 'BOOKING',
+            wCategoryDetailType = 'SHOWTICKET',
+            wData = wDateTime,
+            wStartDateTime = wDateTime,
+            wEndDateTime = NULL,
+            wCategoryName = N'門票',
+            wLocationName = wPerformanceArea,
+            wShortRemark = CONCAT(N'表演：',wShowName,CHAR(10),N'數量: ',wQuantity,N'張'),
+            wRemark = CONCAT(N'表演：',wShowName,CHAR(10),N'數量: ',wQuantity,N'張'),
+            wStatus = CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END,
+            wRegionCdLst = wRegion
+        FROM tShowResult
+    END;
+
 	
 	--------------------------------------------------------------------------
 spExit:

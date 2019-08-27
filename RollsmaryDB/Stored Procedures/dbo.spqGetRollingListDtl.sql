@@ -71,7 +71,7 @@ BEGIN
 
     ---------------------------------------------------------------------
     --Declare @sAgentCount int, @sEndDateTime as datetime
-    IF (@pIncludeOthLineGrp = 'N') begin
+    IF (@pIncludeOthLineGrp = 'N' AND @pLineGrp = '') begin
 		INSERT INTO #TmpExcludeAgentLst(rAgentCodeIn,rCompNo)
 			SELECT rAgentCodeIn,rCompNo FROM dbo.fnCounterExcludeLineGrpByStr(@pCompNo)
 	END
@@ -196,9 +196,7 @@ BEGIN
 				inner Join eRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 				INNER JOIN eRollTran rt ON rd.wTranNo = rt.wTranNo
 				inner join mCompany mc on rd.wCompNo = mc.wCompNo
-				--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
-				--	AND cl.wToCurr = @pRtnCur
-				--	AND cl.wYearMth = rd.wYear + rd.wMonth	
+				INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn	
 			WHERE 	(@pChipType = '' OR 
 					(@pChipType = 'A' AND ISNULL(rt.wShowType,'') in ('','BX', 'E')) OR
 				(@pChipType = 'B' AND ISNULL(rt.wShowType,'') in ('B', 'BG', 'BE')))
@@ -206,6 +204,7 @@ BEGIN
 				AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 				AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 				AND (@pCustType = '' or @pCustType = rt.wCustType)
+				AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 			group by wReferRID , rt.wCurrCode, rt.wCustType, rt.wPlayType, rt.wChipCode
 			)
 		select 
@@ -270,9 +269,7 @@ BEGIN
 				inner Join eRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 				INNER JOIN eRollTran rt ON rd.wTranNo = rt.wTranNo
 				inner join mCompany mc on rd.wCompNo = mc.wCompNo
-				--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
-				--	AND cl.wToCurr = @pRtnCur
-				--	AND cl.wYearMth = rd.wYear + rd.wMonth	
+				INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 			WHERE 	(@pChipType = '' OR 
 					(@pChipType = 'A' AND ISNULL(rt.wShowType,'') in ('','BX', 'E')) OR
 					(@pChipType = 'B' AND ISNULL(rt.wShowType,'') in ('B', 'BG', 'BE')))
@@ -280,6 +277,7 @@ BEGIN
 					AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 					AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 					AND (@pCustType = '' or @pCustType = rt.wCustType)
+					AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 			group by wReferRID, rt.wCurrCode, rt.wCustType, rt.wPlayType, rt.wChipCode)
 		select 
 			c.wCName as wCompName, 

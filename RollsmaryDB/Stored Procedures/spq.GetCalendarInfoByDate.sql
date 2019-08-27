@@ -19,15 +19,24 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCalendarInfo VARCHAR(1);
+
+	SET @sTable = 'eCalendarInfo';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCalendarInfo OUTPUT; 	
 
 	;WITH cteAllCalendarInfo AS (
 	   SELECT RowID, wReferRid, wAgentCodeIn, wTitle, wType, wLocation, wDate, wStartTime, wEndTime, wRemark 
 	   FROM dbo.eCalendarInfo AS eci WITH (nolock)
 	   UNION ALL
 	   SELECT RowID, wReferRid, wAgentCodeIn, wTitle, wType, wLocation, wDate, wStartTime, wEndTime, wRemark  
-	   FROM arch.vwCalendarInfo AS vci WITH (nolock) WHERE @sUseArch = 'Y'
+	   FROM arch.vwCalendarInfo AS vci WITH (nolock) WHERE @sUseArcheCalendarInfo = 'Y'
     )
 	SELECT 	c.RowID
       ,c.wReferRid

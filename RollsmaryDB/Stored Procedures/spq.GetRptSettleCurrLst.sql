@@ -15,8 +15,18 @@ AS
 BEGIN
 	 SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pSettlePeriod, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pSettlePeriod, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pSettlePeriod, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	Create table #sCurrList 
     (	
@@ -60,7 +70,7 @@ BEGIN
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wCurrCode, wCompNo, wPeriodCodeIn, wTableType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wCurrCode, wCompNo, wPeriodCodeIn, wTableType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wCurrCode, wCompNo, wPeriodCodeIn, wTableType, wShowType from dbo.eRollTran WITH (nolock)
 	)

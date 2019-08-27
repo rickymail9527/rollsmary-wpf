@@ -22,7 +22,7 @@ BEGIN
 
     --SET FMTONLY OFF
 
-	--For DBML
+		--For DBML
 	--DECLARE @ResultData TABLE
 	--(
 	--	wAgentCodeIn VARCHAR(14)
@@ -99,22 +99,35 @@ BEGIN
 
 	---------------------------------------------------------------------------------------------------------------------
 	--Get Agent 
-	CREATE TABLE #tmpAgentLvl(
-		wAgentCodeIn VARCHAR(14)
-		,wAgentLevel INT
-		,wUpLvlAgentCodeIn VARCHAR(14)
-	)
-	CREATE INDEX tmpAgentLvl_idx ON #tmpAgentLvl (wAgentCodeIn ASC,wAgentLevel ASC)
+	--CREATE TABLE #tmpAgentLvl(
+	--	wAgentCodeIn VARCHAR(14)
+	--	,wAgentLevel INT
+	--	,wUpLvlAgentCodeIn VARCHAR(14)
+	--)
+	--CREATE INDEX tmpAgentLvl_idx ON #tmpAgentLvl (wAgentCodeIn ASC,wAgentLevel ASC)
 
-	INSERT INTO #tmpAgentLvl
-	SELECT lv.wAgentCodeIn, ag.wAgentLevel, ag.wUpLvlAgentCodeIn
-	FROM dbo.mAgentLevel lv
-	INNER JOIN dbo.mAgent ag
-	ON lv.wAgentCodeIn = ag.wAgentCodeIn
-	WHERE lv.wLvlAgentCodeIn = @pAgentCodeIn 
-	AND (@pIsUpAgent = 'Y' OR lv.wAgentCodeIn = @pAgentCodeIn)
-	AND lv.wExpireYearMth = ''
-	
+	--INSERT INTO #tmpAgentLvl
+	--SELECT lv.wAgentCodeIn, ag.wAgentLevel, ag.wUpLvlAgentCodeIn
+	--FROM dbo.mAgentLevel lv
+	--INNER JOIN dbo.mAgent ag
+	--ON lv.wAgentCodeIn = ag.wAgentCodeIn
+	--WHERE lv.wLvlAgentCodeIn = @pAgentCodeIn 
+	--AND (@pIsUpAgent = 'Y' OR lv.wAgentCodeIn = @pAgentCodeIn)
+	--AND lv.wExpireYearMth = ''
+	---------------------------------------------------------------------------------------------------------------------
+	--直接授信Agent的下線,排除其他直接授信或其下線...
+
+	CREATE TABLE #tmpAgentLvl
+        (
+            wUpLvlAgentCodeIn VARCHAR(14) ,
+            wAgentCodeIn VARCHAR(14),
+	    wAgentLevel int,
+	    PRIMARY KEY(wUpLvlAgentCodeIn, wAgentCodeIn)
+    );	
+
+	INSERT INTO #tmpAgentLvl(wUpLvlAgentCodeIn, wAgentCodeIn, wAgentLevel)
+	select wLvlAgentCodeIn, wAgentCodeIn, wAgentLevel From dbo.fnGetDirectCreditAccAgentList(@pAgentCodeIn, 'N') 
+
 	---------------------------------------------------------------------------------------------------------------------
 
 	--Get AgentIOU with Convert to HKD
@@ -305,6 +318,7 @@ BEGIN
 			WHEN iou.wTranType = 'SO' THEN 'CAPITAL'
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
+			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
 		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M') THEN 'CAPITAL' 
 		 ELSE iou.wRollSource END AS wRollSource
@@ -369,6 +383,7 @@ BEGIN
 			WHEN iou.wTranType = 'SO' THEN 'CAPITAL'
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
+			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
 		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M') THEN 'CAPITAL' 
 		 ELSE iou.wRollSource END AS wRollSource
@@ -419,6 +434,7 @@ BEGIN
 			WHEN iou.wTranType = 'SO' THEN 'CAPITAL'
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
+			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
 		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M') THEN 'CAPITAL' 
 		 ELSE iou.wRollSource END AS wRollSource
@@ -650,14 +666,18 @@ BEGIN
 		ON agiou.wRefNo = eicduh.wIOURefNo
 	WHERE
 		( @pType = 'ALL'
-		  OR ( @pType NOT IN ( 'SO', 'IOU' )
+		  OR ( @pType NOT IN ( 'SO', 'IOU', 'PO' )
 			   AND @pType = agiou.wMType )
 		  OR ( @pType = 'SO'
 			   AND agiou.wMType = 'IOU'
 			   AND agiou.wRollSource = 'CAPITAL' )
+		  OR ( @pType = 'PO'
+			   AND agiou.wMType = 'IOU'
+			   AND agiou.wRollSource = 'POKER' )
 		  OR ( @pType = 'IOU'
 			   AND agiou.wMType = 'IOU'
-			   AND agiou.wRollSource <> 'CAPITAL' ) )
+			   AND agiou.wRollSource NOT IN ('CAPITAL','POKER') )
+ )
 		AND CASE WHEN @pMode = 'ALL' THEN agiou.wOutstanding
 				 WHEN @pMode = 'OD' THEN agiou.wOutstanding_OD
 				 WHEN @pMode = 'N' THEN agiou.wOutstanding_N
@@ -684,5 +704,10 @@ BEGIN
 
 	IF object_id('tempdb..#tmpMaxIOUHold') IS NOT NULL
 		DROP TABLE #tmpMaxIOUHold
+
 END
+
+
+
+
 GO

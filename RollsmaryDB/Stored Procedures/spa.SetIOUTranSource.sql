@@ -103,7 +103,7 @@ GO
 				IF EXISTS (
 						SELECT 1
 						FROM #sDataSet_SetIOUTranSource
-						WHERE wTranType IN ('CIR', 'IR', 'SR')
+						WHERE wTranType IN ('CIR', 'IR', 'SR', 'PR')
 						)
 				BEGIN
 					;WITH cteIOUO AS (
@@ -127,7 +127,7 @@ GO
 							ON  iou_o.wRefNo = iou.wRefNo
 							AND iou_o.wIOUSource = iou.wIOUSource
 							AND iou_o.wCreditAgentCodeIn = iou.wCreditAgentCodeIn
-							AND iou.wTranType IN ('CIR', 'IR', 'SR')
+							AND iou.wTranType IN ('CIR', 'IR', 'SR', 'PR')
 						GROUP BY iou_o.RowID
 						)
 
@@ -139,7 +139,7 @@ GO
 					FROM eIOUTranSource IOU
 					INNER JOIN cteIOUR r
 						ON IOU.RowID = r.RowID		
-					WHERE IOU.wTranType IN ('CIO', 'IO', 'SO');
+					WHERE IOU.wTranType IN ('CIO', 'IO', 'SO', 'PO');
 				END
 				----------------------------------------------------------------------------------------------------------------------------------------
 	        END
@@ -172,7 +172,7 @@ GO
 				IF (
 						SELECT COUNT(*)
 						FROM #sDataSet_SetIOUTranSource ds
-						WHERE ds.wTranType IN ('CIO', 'IO', 'SO')
+						WHERE ds.wTranType IN ('CIO', 'IO', 'SO', 'PO')
 						) > 0
 				BEGIN
 					IF ((SELECT COUNT(1)
@@ -250,7 +250,7 @@ GO
 
 				*/
 				
-				IF (SELECT COUNT(*) FROM #sDataSet_SetIOUTranSource ds WHERE ds.wTranType IN ('CIR', 'IR', 'SR')) > 0
+				IF (SELECT COUNT(*) FROM #sDataSet_SetIOUTranSource ds WHERE ds.wTranType IN ('CIR', 'IR', 'SR', 'PR')) > 0
 				BEGIN
 					-- 還單
 					INSERT INTO eIOUTranSource
@@ -354,7 +354,7 @@ GO
 						ON tmp.wRefNo = iou_o.wRefNo
 						AND iou_o.wIOUSource = tmp.wIOUSource
 						AND iou_o.wCreditAgentCodeIn = tmp.wCreditAgentCodeIn
-						AND iou_o.wTranType IN ('CIO', 'IO', 'SO')
+						AND iou_o.wTranType IN ('CIO', 'IO', 'SO', 'PO')
 				),cteIOUR AS (
 					SELECT iou_o.RowID,
 						wLastSettleDate = MAX(CASE WHEN iou.wIsVoid = 'Y' THEN NULL ELSE iou.wCurDateTime END),
@@ -365,7 +365,7 @@ GO
 						ON  iou_o.wRefNo = iou.wRefNo
 						AND iou_o.wIOUSource = iou.wIOUSource
 						AND iou_o.wCreditAgentCodeIn = iou.wCreditAgentCodeIn
-						AND iou.wTranType IN ('CIR', 'IR', 'SR')
+						AND iou.wTranType IN ('CIR', 'IR', 'SR', 'PR')
 					GROUP BY iou_o.RowID
 					)
 					
@@ -377,7 +377,7 @@ GO
 				FROM eIOUTranSource IOU
 				INNER JOIN cteIOUR r
 					ON IOU.RowID = r.RowID		
-				WHERE IOU.wTranType IN ('CIO', 'IO', 'SO');
+				WHERE IOU.wTranType IN ('CIO', 'IO', 'SO', 'PO');
 				----------------------------------------------------------------------------------------------------------------------------------------
 	        END
 	
@@ -425,4 +425,5 @@ GO
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
+
 GO

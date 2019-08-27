@@ -72,7 +72,10 @@ BEGIN
 	   wShareDate				DATE,
 	   wCreditExpiryDate		DATE,
 	   wPresetRID				BIGINT,
-	   wPresetEndRID			BIGINT
+	   wPresetEndRID			BIGINT,
+	   wCreditPresetAmt			NUMERIC(18,4),
+	   wPokerCreditAmt NUMERIC(18,4),
+	   wPokerCreditAmtDiff NUMERIC(18,4)
     );
 
 
@@ -243,7 +246,10 @@ BEGIN
 						 ect.wShareDate,
 						 ect.wCreditExpiryDate,
 						 NULL AS wPresetRID,
-						 sctul.RowID AS wPresetEndRID
+						 sctul.RowID AS wPresetEndRID,
+						 0 AS wCreditPresetAmt,
+						 ect.wPokerCreditAmt,
+						 0 AS wPokerCreditAmtDiff
 					  FROM dbo.eCreditTran ect
 					  INNER JOIN @sCreditPresetDelList sctul ON sctul.wAgentCodeIn = ect.wAgentCodeIn
 													    AND sctul.wCurrCode = ect.wCurrCode
@@ -326,7 +332,10 @@ BEGIN
 							    wShareDate,
 							    wCreditExpiryDate,
 							    wPresetRID,
-							    wPresetEndRID
+							    wPresetEndRID,
+								wCreditPresetAmt,
+								wPokerCreditAmt,
+								wPokerCreditAmtDiff
 							)
 	   SELECT
 		  0 AS RowID,
@@ -376,7 +385,10 @@ BEGIN
 		  NULL wShareDate,
 		  CASE WHEN ma.wIsDirectCreditAcc = 'Y' THEN DATEADD(DAY, @sDirectCreditExpiryDay, GETDATE())ELSE NULL END AS wCreditExpiryDate,
 		  sctul.RowID AS wPresetRID,
-		  NULL AS wPresetEndRID
+		  NULL AS wPresetEndRID,
+		  sctul.wCreditCapitalAmt AS wCreditPresetAmt,
+		  0 AS wPokerCreditAmt,
+		  0 AS wPokerCreditAmtDiff
 	   FROM @sCreditPresetUpdateList sctul
 	   INNER JOIN dbo.mAgent ma ON sctul.wAgentCodeIn = ma.wAgentCodeIn
 	   INNER JOIN dbo.mCompany mc ON mc.wCompNo = sctul.wCompNo
@@ -432,7 +444,10 @@ BEGIN
 							    wShareDate,
 							    wCreditExpiryDate,
 							    wPresetRID,
-							    wPresetEndRID
+							    wPresetEndRID,
+								wCreditPresetAmt,
+								wPokerCreditAmt,
+								wPokerCreditAmtDiff
 							)
 	   SELECT
 		  ect.RowID,
@@ -482,7 +497,10 @@ BEGIN
 		  ect.wShareDate,
 		  ect.wCreditExpiryDate,
 		  sctul.RowID AS wPresetRID,
-		  NULL AS wPresetEndRID
+		  NULL AS wPresetEndRID,
+		  sctul.wCreditCapitalAmt AS wCreditPresetAmt,
+		  ect.wPokerCreditAmt,
+		  0 AS wPokerCreditAmtDiff
 	   FROM dbo.eCreditTran ect
 	   INNER JOIN @sCreditPresetUpdateList sctul ON sctul.wAgentCodeIn = ect.wAgentCodeIn
 										   AND sctul.wCurrCode = ect.wCurrCode
@@ -539,4 +557,5 @@ BEGIN
     END CATCH;
 
 END;
+
 GO

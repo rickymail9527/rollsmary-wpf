@@ -69,7 +69,7 @@ AS
 					AND ( ISNULL(@pSMSGrp, '') = ''
 						  OR msss.wSMSGrp = @pSMSGrp )
 					AND ( ISNULL(@pDesc, '') = ''
-						  OR msss.wDesc = @pDesc )
+						  OR msss.wDesc LIKE '%' + @pDesc+ '%' )
 					AND ( ISNULL(@pTel, '') = ''
 						  OR ctl.wTelLst LIKE '%' + @pTel + '%' )
 				 ),
@@ -90,4 +90,5 @@ AS
 			OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 
 		FETCH NEXT @pPageSize ROWS ONLY;
+
 GO

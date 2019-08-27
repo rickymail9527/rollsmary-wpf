@@ -221,7 +221,7 @@ BEGIN
 		wTelebetSessionID
 	FROM cteAllIOUTran
 	WHERE wRefNo = @pRefNo
-		AND wTranType IN ('SO', 'IO', 'CIO');
+		AND wTranType IN ('SO', 'IO', 'CIO','PO');
 END
 
 GO

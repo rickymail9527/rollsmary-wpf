@@ -7,34 +7,35 @@ CREATE PROCEDURE [spq].[GetRptAgentNegativeStore](
     /*
 		版面:	可負數戶口報表
 		Remark: 
-		exec [spq].[GetRptAgentNegativeStore] '2014-03-01 00:00:00','2016-03-01 23:59:59','','1000010180','N'	
+		exec [spq].[GetRptAgentNegativeStore] '2014-03-01 00:00:00','2016-03-01 23:59:59','','1000010180','N','N'	
 	*/
 	@pFCreateDate AS			DATETIME2,
 	@pTCreateDate AS			DATETIME2,
 	@pLineGrp     AS            NVARCHAR(10),
 	@pAgentCodeIn AS            VARCHAR(14),
-	@pIncludeAll  AS			VARCHAR(1)			-- 'N' - status='A' only
+	@pIncludeAll  AS			VARCHAR(1),			-- 'N' - status='A' only
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
 	SET NOCOUNT ON
 
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
-	/*
-	DECLARE  @rtn TABLE(
+	
+/*	DECLARE  @rtn TABLE(
 		wCreateDate datetime2,
 		wAgentCode_Display  nvarchar(30),
-		wCName nvarchar(30),
+		wCName nvarchar(50),
 		wStoreNegative char(1),
 		wStoreNegativeAmt  decimal(18, 4)
 	)
 	select * from @rtn return
-	*/ 
+	--*/ 
 	CREATE TABLE #sTmpShareLevelList (		
 		wAgentCodeIn VARCHAR(14),
 		wLvlAgentCodeIn VARCHAR(14),
 		wAgentCode_Display NVARCHAR(50),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wSort1 NVARCHAR(20),
 		wSort2 NVARCHAR(20),
 		wSort3 NVARCHAR(20),
@@ -104,7 +105,7 @@ BEGIN
 	--	    AND luMarketLevelType.wType ='MarketLevelType'
 	--		AND luMarketLevelType.wActive = 'Y'
 	WHERE 
-	     (m.wStatus ='A' or @pIncludeAll = 'Y') and m.wStatus != 'H' and m.wType='AGENT' And m.wAgentLevel >1   And m.wIsShareGrp!='Y' 
+	     (m.wStatus ='A' or @pIncludeAll = 'Y' OR @pIncludeInactiveAccount='Y') and m.wStatus != 'H' and m.wType='AGENT' And m.wAgentLevel >1   And m.wIsShareGrp!='Y' 
 		 And m.wCreateDate >= @pFCreateDate and m.wCreateDate <= @pTCreateDate 
 		 And (s.wLvlAgentCodeIn = @pAgentCodeIn or @pAgentCodeIn = '')
 		 And m.wStoreNegative = 'Y'

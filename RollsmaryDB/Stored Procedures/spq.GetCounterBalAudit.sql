@@ -110,13 +110,29 @@ AS
 
 	SET @sFxRate = isnull((Select top 1 wFxRate FROM dbo.fnGetCurrList(@sCurrCode, 'HKD', @sYearMth, '', '')), 0)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCounterBalAudit VARCHAR(1),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eCounterBalAudit';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCounterBalAudit OUTPUT; 	
+
+	SET @sTable = 'eRollTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
 
 	;WITH cteAllCounterBalAudit AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType FROM dbo.eCounterBalAudit AS ecba WITH (nolock)
 		UNION ALL
-		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType  FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType  FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArcheCounterBalAudit = 'Y'
 	)
     SELECT @sAuditRowID = MAX(RowID) FROM cteAllCounterBalAudit WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn AND wDate = @pDate AND wShift = ISNULL(@pShift,3) AND wLineGrp = @pLineGrp AND ISNULL(wType,'A') = 'A'
     
@@ -234,9 +250,9 @@ AS
 		  SELECT RowID, wAmount, wTranType, wDate, wShift, wAgentCodeIn, wCompNo, wCageCodeIn FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 	)
 	SELECT
-		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END)),
-        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO') THEN wAmount ELSE 0 END),
-        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR') THEN wAmount ELSE 0 END)
+		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END)),
+        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO','PO') THEN wAmount ELSE 0 END),
+        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR','PR') THEN wAmount ELSE 0 END)
 	FROM 
 		cteAllIOUTran iou
 	WHERE
@@ -270,12 +286,12 @@ AS
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift from dbo.eRollTranDtl WITH (nolock)
 	)
@@ -297,7 +313,7 @@ AS
 	;WITH cteAllCounterBalAudit AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType  FROM dbo.eCounterBalAudit AS ecba WITH (nolock)
 		UNION ALL
-		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType  FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType  FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArcheCounterBalAudit = 'Y'
 	)   
     SELECT
         wTotalChipBAmt	=	CAST(ISNULL(@sTotalChipBAmt, 0) + 

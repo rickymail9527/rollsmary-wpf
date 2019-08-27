@@ -29,7 +29,7 @@ BEGIN
 	/*
 	SELECT RowID FROM @sReturnRowID
 	RETURN;
-	--*/
+	*/
 	SET @sBeginTranCount = @@trancount;
 
 	SELECT @pErrCode = 0,
@@ -142,7 +142,7 @@ BEGIN
 		END
 		ELSE IF @pActionType = 'U'
 		BEGIN
-			DECLARE @sXMLStr xml
+			DECLARE @sGuid VARCHAR(30), @sSessionID BIGINT
 
 			;WITH cteTelebetLastFundIn AS (
 				SELECT  ettd.wTelebetTranRid, max(ettd.wCurDateTime) AS wCurDateTime FROM dbo.eTelebetTranDtl ettd
@@ -150,30 +150,24 @@ BEGIN
 				WHERE ettd.wType = 'FUND_IN'
 				GROUP BY wTelebetTranRid
 			)
-			SELECT @sXMLStr = (
-			SELECT ect.RowID,ect.wCompNo,ect.wCageCodeIn,ect.wDate,ect.wCurDateTime,
-	                    ect.wShift,ect.wOrgDate,ect.wCounter,ect.wTranType,ect.wAgentCodeIn,
-	                    ect.wDepositor,ect.wRefNo,ect.wChipCode,ect.wCashChip,ect.wNNChip,
-	                    ect.wCashChip_ToNew,ect.wNNChip_ToNew,ect.wStoreType,ect.wType,
-						(ect.wRemark + N'[入場編號:' + cast(ISNULL(tmp.wSessionID, tt.wSessionID) AS nvarchar(20)) +']') AS wRemark,
-	                    ect.wStatus,ect.wLastSettleDate,ect.wTotSetAmt_NN,ect.wPeriodCodeIn,
-	                    ect.wPrtPage,ect.wPrtRow,ect.wLinkRefNo,ect.wGuid,ect.wUpdBy,
-	                    ect.wUpdDt,ect.wGrpTotAmt_Cash,ect.wIsInternal,ect.wIsInterest,ect.wInterestYearMth,
-	                    ect.wAuthBy,ect.wIOURefNo,ect.wGuidType,ect.wCustomerRid,ect.wSettleInstantTranNo,
-	                    ect.wCurrCode,ect.wFxRate,ect.wMonthlyRowID,ect.wToken,ect.wIsTransfer, 
-						(ect.wSysRemark + N'[入場編號:' + cast(ISNULL(tmp.wSessionID, tt.wSessionID) AS nvarchar(20)) +']') AS wSysRemark
+			SELECT TOP 1
+				@sGuid = ettd.wGuid,
+				@sSessionID = ISNULL(tmp.wSessionID, tt.wSessionID)
 			FROM  dbo.eTelebetTran tt
-			INNER JOIN #sDataSet_TelebetTran tmp
-				ON tt.RowID = tmp.RowID
+			INNER JOIN #sDataSet_TelebetTran tmp ON tt.RowID = tmp.RowID
 			INNER JOIN cteTelebetLastFundIn cte ON cte.wTelebetTranRid = tmp.RowID
 			INNER JOIN dbo.eTelebetTranDtl ettd ON cte.wCurDateTime = ettd.wCurDateTime AND cte.wTelebetTranRid = ettd.wTelebetTranRid AND ettd.wType = 'FUND_IN'
-			INNER JOIN dbo.eChipTran ect ON ect.wGuid = ettd.wGuid
 			WHERE tmp.wSysStage = '203' AND tt.wSysStage <> tmp.wSysStage
-			FOR XML RAW('Record'),ROOT('DataSet'))
 
-			DECLARE @sChipTranRowID bigint
-
-			EXEC [spa].[SetChipTran] @sXMLStr, 'U', @pMainCompNo, @pNonceToken,'N',@sChipTranRowID OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT
+			IF (@sGuid <> '')
+			BEGIN
+				UPDATE ect
+				SET 
+					ect.wRemark = (ect.wRemark + N'[入場編號:' + cast(@sSessionID AS nvarchar(20)) +']'),
+					ect.wSysRemark = (ect.wSysRemark + N'[入場編號:' + cast(@sSessionID AS nvarchar(20)) +']')
+				FROM dbo.eChipTran ect
+				WHERE ect.wGuid = @sGuid
+			END
 
 			UPDATE tt
 			SET RowID = ISNULL(tmp.RowID, tt.RowID),
@@ -268,5 +262,4 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
-
 GO

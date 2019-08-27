@@ -11,7 +11,7 @@ CREATE PROCEDURE [spq].[GetTeamList_Marketing]
 */	
 
 	 @pTeamName NVARCHAR(30),
-	 @pDeptRID BIGINT,
+	 @pDeptRID BIGINT = 0,
 	 @pDeptCode VARCHAR(20),
 	 @pLineGrp NVARCHAR(10),
 	 @pStatus VARCHAR(1) = 'A'
@@ -43,7 +43,9 @@ AS
      --   SELECT  *
      --   FROM    @RtnResult;
      --   RETURN;
-
+	 IF ISNULL(@pDeptRID,0) = 0 AND ISNULL(@pDeptCode,'') <> '' BEGIN
+		SELECT TOP 1 @pDeptRID FROM dbo.mDepartment AS md WHERE md.wCode = @pDeptCode
+	 END
 
     -- Insert statements for procedure here
 	;WITH cteAllTeamMembers AS (

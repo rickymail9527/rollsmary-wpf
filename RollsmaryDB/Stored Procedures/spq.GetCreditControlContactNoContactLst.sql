@@ -50,8 +50,11 @@ BEGIN
 	DECLARE @sLoopStart INT  = 1,@sLoopCount INT,@sCurrDateTime AS DATETIME2,@sResponseCurrDateTime AS DATETIME2,@sResponseDate AS DATE
 	SELECT @sLoopCount  = COUNT(*) FROM #Rtn
 
-		DECLARE @sUseArch VARCHAR(1)
-	
+		--DECLARE @sUseArch VARCHAR(1)
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheCreditControlContact VARCHAR(1);
+							
 		WHILE @sLoopStart <= @sLoopCount 
 		BEGIN		
 			IF (SELECT COUNT(*) FROM #Rtn WHERE wRowId = @sLoopStart )	  > 0 BEGIN
@@ -59,12 +62,17 @@ BEGIN
 				SET @sResponseDate = NULL
 				SET @sResponseCurrDateTime = null
 
-				SELECT @sUseArch = dbo.fnGetUseArch(@sCurrDateTime)
+				--SELECT @sUseArch = dbo.fnGetUseArch(@sCurrDateTime)
+				SET @sTable = 'eCreditControlContact';
+				SET @sDateTime = @sCurrDateTime ;
+				EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+									@pDateTime = @sDateTime,  -- varchar(20)
+									@pUseArch =  @sUseArcheCreditControlContact OUTPUT;
 
 				;WITH cteAllCreditControlContact AS (
 					SELECT RowID, wDate, wCurDateTime, wResponseStatus, wAgentCodeIn FROM dbo.eCreditControlContact AS eccc WITH (nolock)
 					UNION ALL
-					SELECT RowID, wDate, wCurDateTime, wResponseStatus, wAgentCodeIn FROM arch.vwCreditControlContact AS vccc WITH (nolock) WHERE @sUseArch = 'Y'
+					SELECT RowID, wDate, wCurDateTime, wResponseStatus, wAgentCodeIn FROM arch.vwCreditControlContact AS vccc WITH (nolock) WHERE @sUseArcheCreditControlContact = 'Y'
 				)
 				SELECT TOP 1 @sResponseDate = wDate,@sResponseCurrDateTime = wCurDateTime FROM cteAllCreditControlContact WHERE wAgentCodeIn = @pAgentCodeIn
 				AND 

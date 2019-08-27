@@ -5,6 +5,7 @@ GO
 CREATE PROCEDURE [telb].[SetTelebetAgentAssignPoint]
 /*
 	版面: API
+	修改History: 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包, 寫入Queue()
 */
 (
     @pSessionID							BIGINT,
@@ -14,6 +15,7 @@ CREATE PROCEDURE [telb].[SetTelebetAgentAssignPoint]
 	@pRatio								NUMERIC(18,4),
 	@pAmount							NUMERIC(18,4),
 	@pFundInRid							BIGINT,
+	@pCustCurTableBal					NUMERIC(18,4),
 	@pAgentTotCustCurTableBal_HKD		NUMERIC(18,4),
 	@pAgentTotCustCurTableBal_CNY		NUMERIC(18,4),
 	@pAgentTotCustCurTableBal_PHP		NUMERIC(18,4),
@@ -39,6 +41,14 @@ BEGIN
 
 	SELECT * FROM @sRtn sr
 	--*/
+
+	IF (SELECT patindex('%.%',reverse(replace(rtrim(replace(convert(varchar(100),@pAmount),'0',' ')),' ','0')))-1) > 0
+	BEGIN
+		SET @pErrCode = 999
+		SET @pErrMsg = 'System Error'
+		RETURN;
+	END
+
 
 	IF (SELECT COUNT(ettd.RowID) FROM dbo.eTelebetTranDtl ettd WHERE ettd.wRefRid = @pFundInRid) > 0
 	BEGIN
@@ -69,6 +79,7 @@ BEGIN
 		wCurrCode				VARCHAR(3),
 		wRatio					NUMERIC(12,4),
 		wAmountBal				NUMERIC(18,4),
+		wAmountFundInBal		NUMERIC(18,4),
 		wAmount_C				NUMERIC(18,4),
 		wAmount_S				NUMERIC(18,4),
 		wAmount_I				NUMERIC(18,4),
@@ -94,10 +105,15 @@ BEGIN
 		@sDefaultCompNo			INT = 34,
 		@sDefaultCageCodeIn		VARCHAR(14) = '3400000001',
 		@sDefaultZoneCD			VARCHAR(5),
-		@sDefaultChipCode		VARCHAR(10) = 'HKDCNY',
+		@sDefaultChipCode		VARCHAR(10) = 'EB',
 		@sTelebetTranRid		BIGINT,
 		@sTelebetTranDtlRid		BIGINT,		
-		@sBeginTranCount		INT = 0
+		@sBeginTranCount		INT = 0;
+
+     --OP#20113 好E投錢包SMS  -> 電投戶口錢包 寫入Queue
+	 DECLARE @sRtnWalletTran AS TABLE (
+		RowID  BIGINT
+	 );
 
 
 	SET @pErrCode = 0001;
@@ -141,17 +157,19 @@ BEGIN
 
 	-- Check Bal
 	INSERT INTO #sAgentWalletBal
-			( wAgentCodeIn, wCurrCode, wRatio, wAmountBal, wAmount_C, wAmount_S, wAmount_I, wAmount_CI, wAmount_MI )
+			( wAgentCodeIn, wCurrCode, wRatio, wAmountBal, wAmountFundInBal, wAmount_C, wAmount_S, wAmount_I, wAmount_CI, wAmount_MI )
 	SELECT 
 		etawb.wAgentCodeIn,
 		etawb.wCurrCode,
 		etawb.wRatio,
 		SUM(etawb.wAmount) AS wAmountBal,
-		SUM(CASE WHEN etawb.wActionType = 'CASH_IN' AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_C ELSE 0 END) AS wAmount_C,
-		SUM(CASE WHEN etawb.wActionType = 'CASH_IN' AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_S ELSE 0 END) AS wAmount_S,
-		SUM(CASE WHEN etawb.wActionType = 'CASH_IN' AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_I ELSE 0 END) AS wAmount_I,
-		SUM(CASE WHEN etawb.wActionType = 'CASH_IN' AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_CI ELSE 0 END) AS wAmount_CI,
-		SUM(CASE WHEN etawb.wActionType = 'CASH_IN' AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_MI ELSE 0 END) AS wAmount_MI
+		--OP#22095 好E投錢包轉碼比例， 即是清空錢包的時候需要重新計算轉碼比例，做法是加一pair wActionType IN ('RESET_CASH_IN','RESET_WALLET')數據來平 wActionType = 'CASH_IN' AND wType = 'CAPITAL'
+		SUM(CASE WHEN etawb.wActionType IN ('CASH_IN','RESET_CASH_IN') AND etawb.wType = 'CAPITAL' THEN etawb.wAmount ELSE 0 END) AS wAmountFundInBal, 
+		SUM(CASE WHEN etawb.wActionType IN ('CASH_IN','RESET_CASH_IN') AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_C ELSE 0 END) AS wAmount_C,
+		SUM(CASE WHEN etawb.wActionType IN ('CASH_IN','RESET_CASH_IN') AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_S ELSE 0 END) AS wAmount_S,
+		SUM(CASE WHEN etawb.wActionType IN ('CASH_IN','RESET_CASH_IN') AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_I ELSE 0 END) AS wAmount_I,
+		SUM(CASE WHEN etawb.wActionType IN ('CASH_IN','RESET_CASH_IN') AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_CI ELSE 0 END) AS wAmount_CI,
+		SUM(CASE WHEN etawb.wActionType IN ('CASH_IN','RESET_CASH_IN') AND etawb.wType = 'CAPITAL' THEN etawb.wAmount_MI ELSE 0 END) AS wAmount_MI
 	FROM telb.eTelebetAgentWalletBal etawb
 	WHERE 
 		etawb.wAgentCodeIn = @pAgentCodeIn
@@ -162,9 +180,43 @@ BEGIN
 		etawb.wCurrCode,
 		etawb.wRatio
 
+	DECLARE @sIsCheckSum VARCHAR(1) = 'N'
+	SELECT @sIsCheckSum = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_SCM_CHECKSUM_ON'
+
+	IF @sIsCheckSum = 'Y' BEGIN
+		IF (@pSessionID > 0) BEGIN
+			DECLARE 
+				@sWinLoss				NUMERIC(18,4),
+				@sBalAmount				NUMERIC(18,4)
+
+			SELECT 			
+				@sBalAmount = SUM(ettd.wAmount * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE -1 END)
+			FROM dbo.eTelebetTranDtl ettd
+			INNER JOIN dbo.eTelebetTran ett
+				ON ett.RowID = ettd.wTelebetTranRid
+			WHERE 
+				ett.wSessionID = @pSessionID
+				AND ettd.wType IN ('FUND_IN', 'FUND_OUT')	
+			
+			SELECT @sWinLoss = SUM(eebgh.wWinlossAmt) FROM telb.eEasyBetGameHist eebgh
+			WHERE eebgh.wSessionID = @pSessionID
+			AND eebgh.wTranType = 'BH'
+
+			IF ((ISNULL(@sBalAmount, 0) + ISNULL(@sWinLoss, 0)) <> @pCustCurTableBal) BEGIN
+				SET @pErrCode = 7081
+				SET @pErrMsg = 'Check sum not match, (' + CAST(@pSessionID AS VARCHAR(10)) + ' : ' + CAST(ISNULL(@sBalAmount, 0) + ISNULL(@sWinLoss, 0) AS VARCHAR(20)) + ')'
+			
+				RETURN;
+			END
+		END 
+	END
+
+	
+
+
 	IF (SELECT sawb.wAmountBal FROM #sAgentWalletBal sawb) < @pAmount OR (SELECT COUNT(*) FROM #sAgentWalletBal sawb) = 0
 	BEGIN
-		SET @pErrCode = 4004
+		SET @pErrCode = 4013
 		SET @pErrMsg = 'Credit not enough'
 		RETURN;
 	END
@@ -179,18 +231,24 @@ BEGIN
 
 
 	SELECT
-		@sAmount_C = @pAmount * sawb.wAmount_C / sawb.wAmountBal,
-		@sAmount_S = @pAmount * sawb.wAmount_S / sawb.wAmountBal,
-		@sAmount_I = @pAmount * sawb.wAmount_I / sawb.wAmountBal,
-		@sAmount_CI = @pAmount * sawb.wAmount_CI / sawb.wAmountBal,
-		@sAmount_MI = @pAmount * sawb.wAmount_MI / sawb.wAmountBal
+		@sAmount_C = @pAmount * sawb.wAmount_C / sawb.wAmountFundInBal,
+		@sAmount_S = @pAmount * sawb.wAmount_S / sawb.wAmountFundInBal,
+		@sAmount_I = @pAmount * sawb.wAmount_I / sawb.wAmountFundInBal,
+		@sAmount_CI = @pAmount * sawb.wAmount_CI / sawb.wAmountFundInBal,
+		@sAmount_MI = @pAmount * sawb.wAmount_MI / sawb.wAmountFundInBal
 	FROM #sAgentWalletBal sawb
 
-	SET @sAmount_C = @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))
-	SET @sAmount_S = @pAmount - (FLOOR(@sAmount_C) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))
-	SET @sAmount_I = @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_C) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))
-	SET @sAmount_CI = @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_C) + FLOOR(@sAmount_MI))
-	SET @sAmount_MI = @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_C))
+	SET @sAmount_C = @pAmount * @sAmount_C / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI)
+	SET @sAmount_S = @pAmount * @sAmount_S / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI) 
+	SET @sAmount_I = @pAmount * @sAmount_I / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI) 
+	SET @sAmount_CI = @pAmount * @sAmount_CI / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI) 
+	SET @sAmount_MI = @pAmount * @sAmount_MI / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI)
+
+	SET @sAmount_C = CASE WHEN @sAmount_C <= 0 THEN 0 ELSE @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))	END
+	SET @sAmount_S = CASE WHEN @sAmount_S <= 0 THEN	0 ELSE @pAmount - (FLOOR(@sAmount_C) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))	END
+	SET @sAmount_I = CASE WHEN @sAmount_I <= 0 THEN	0 ELSE @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_C) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))	END
+	SET @sAmount_CI = CASE WHEN @sAmount_CI <= 0 THEN 0	ELSE @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_C) + FLOOR(@sAmount_MI)) END 
+	SET @sAmount_MI = CASE WHEN @sAmount_MI <= 0 THEN 0	ELSE @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_C)) END 
 
 	
 	UPDATE sawb
@@ -202,6 +260,13 @@ BEGIN
 		sawb.wAmount_MI = @sAmount_MI		
 	FROM #sAgentWalletBal sawb
 
+
+	IF (@sAmount_C < 0 OR @sAmount_S < 0 OR @sAmount_I < 0 OR @sAmount_CI < 0 OR @sAmount_MI < 0)
+	BEGIN
+		SET @pErrCode = 999
+		SET @pErrMsg = 'System Error'
+		RETURN;
+	END
 
 	BEGIN TRY
 		IF @sBeginTranCount = 0 BEGIN
@@ -240,17 +305,27 @@ BEGIN
 				FROM #sAgentWalletBal sawb
 			FOR XML RAW('Record'), ROOT('DataSet'))
 
-			EXEC [telb].[SetTelebetAgentWalletTran] @pXML = @sXMLStr, -- xml
-				@pMainCompNo = 34, -- int
-				@pTestMode = 0, -- int
-				@pNonceToken = '', -- varchar(64)
-				@pRtnTable = 'N', -- char(1)
-				@pErrCode = @pErrCode OUTPUT, -- int
-				@pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
+			INSERT INTO @sRtnWalletTran ( RowID )		
+				EXEC [telb].[SetTelebetAgentWalletTran] @pXML = @sXMLStr, -- xml
+					@pMainCompNo = 34, -- int
+					@pTestMode = 0, -- int
+					@pNonceToken = '', -- varchar(64)
+					@pRtnTable = 'Y', -- char(1)
+					@pErrCode = @pErrCode OUTPUT, -- int
+					@pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
 
 			IF @pErrCode != 0 BEGIN
 				RAISERROR (@pErrMsg, 11, 1)
 			END
+
+			--2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+			--寫入eQueProcs wProcsType = 'TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS'
+			SELECT  @sXMLStr = (
+				  SELECT RowID 
+					FROM @sRtnWalletTran
+				FOR XML RAW('Record'), ROOT('DataSet'));
+
+			EXEC [spa].[SetQueProcs] 'TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS', @sXMLStr, 0, '';
 
 			SELECT @sXMLStr = (
 				SELECT 
@@ -269,7 +344,7 @@ BEGIN
 					sawb.wAmount_CI,
 					sawb.wAmount_MI,
 					sawb.wCurrCode,
-					@sDefaultChipCode + CASE WHEN @pRatio > 0 THEN 'B' ELSE 'A' END AS wChipCode,
+					@sDefaultChipCode AS wChipCode,
 					0 AS wWinLossAmt,
 					203 AS wSysStage,
 					2 AS wTelbTranVer,
@@ -311,6 +386,8 @@ BEGIN
 				RAISERROR (@pErrMsg, 11, 1)
 			END
 
+
+
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 	        COMMIT
 	    END
@@ -348,7 +425,7 @@ BEGIN
 
 	SELECT
 		@sDefaultZoneCD AS wZoneCD,
-		@sDefaultChipCode + CASE WHEN @pRatio > 0 THEN 'B' ELSE 'A' END AS wChipCode,
+		@sDefaultChipCode AS wChipCode,
 		@sTelebetTranDtlRid AS wTelebetTranDtlRowID,
 		sawb.wAmount_C,
 		sawb.wAmount_S,

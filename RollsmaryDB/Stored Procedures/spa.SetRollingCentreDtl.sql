@@ -57,7 +57,7 @@ GO
 				wGuid varchar(30),
 				wRefRid bigint,
 				wRefNo varchar(50),
-				wType varchar(10),
+				wType varchar(20),
 				wTranType varchar(5),
 				wCurrCode varchar(3),
 				wAmount numeric(18,4),
@@ -70,6 +70,11 @@ GO
 				wCompNo_Org int,
 				wCageCodeIn_Org varchar(14),
 				wAgentCodeIn_Org varchar(14),
+				wAmount_Org numeric(18,4),
+				wSettleRid bigint,
+				wTotSetAmt_Org numeric(18,4),
+				wRollingXML NVARCHAR(4000),
+				wTransferXML NVARCHAR(4000),
 				RecordStage VARCHAR(1)
 			)
 					    
@@ -108,7 +113,13 @@ GO
 							wFxRate,
 							wCompNo_Org,
 							wCageCodeIn_Org,
-							wAgentCodeIn_Org)
+							wAgentCodeIn_Org,
+							wAmount_Org,
+							wSettleRid,
+							wTotSetAmt_Org,
+							wRollingXML,
+							wTransferXML
+							)
 						SELECT
 							@sRowID,
 							wCompNo,
@@ -130,7 +141,12 @@ GO
 							wFxRate,
 							wCompNo_Org,
 							wCageCodeIn_Org,
-							wAgentCodeIn_Org
+							wAgentCodeIn_Org,
+							wAmount_Org,
+							wSettleRid,
+							wTotSetAmt_Org,
+							wRollingXML,
+							wTransferXML
 						FROM
 							#sDataSet_SetRollingCentreDtl dss
 						WHERE 
@@ -162,7 +178,12 @@ GO
 							wFxRate = tmp.wFxRate,
 							wCompNo_Org = tmp.wCompNo_Org,
 							wCageCodeIn_Org = tmp.wCageCodeIn_Org,
-							wAgentCodeIn_Org = tmp.wAgentCodeIn_Org
+							wAgentCodeIn_Org = tmp.wAgentCodeIn_Org,
+							wAmount_Org = tmp.wAmount_Org,
+							wSettleRid = tmp.wSettleRid,
+							wTotSetAmt_Org = tmp.wTotSetAmt_Org,
+							wRollingXML = tmp.wRollingXML,
+							wTransferXML = tmp.wTransferXML
 						FROM
 	            			[dbo].[eRollingCentreDtl] ercd 
 						INNER JOIN
@@ -238,6 +259,8 @@ GO
 		IF OBJECT_ID('tempdb..#sDataSet_SetRollingCentreDtl') IS NOT NULL 
 			DROP TABLE #sDataSet_SetRollingCentreDtl
 	END
+
+
 
 
 GO

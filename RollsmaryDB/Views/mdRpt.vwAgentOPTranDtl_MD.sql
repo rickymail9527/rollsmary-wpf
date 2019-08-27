@@ -3,6 +3,9 @@ GO
 SET ANSI_NULLS ON
 GO
 
+
+
+
 CREATE VIEW [mdRpt].[vwAgentOPTranDtl_MD]
 AS
 WITH cteFxRateMth
@@ -29,6 +32,11 @@ SELECT
     ISNULL(curr.wFxRate_Mth, (eotd.wCustFxRate / eotd.wCustFxRateDiv)) * eotd.wWinLoss AS wWinLossYTAHKD,
     wIntroducer
 FROM opt.eOPTranDtlSection eotd
+INNER JOIN dbo.mAgent ma
+ON ma.wAgentCodeIn = eotd.wIntroducer  --2018-08-22,OP#21253,改為使用wIntroducer 去Join因為計算營運轉碼是使用wIntroDucer 不是 wAgentCodeIn
+AND ma.wLineGrp <> 'V'
 LEFT JOIN cteFxRateMth curr
 	ON eotd.wCustCurrCode = curr.wCurrCode;
+
+
 GO

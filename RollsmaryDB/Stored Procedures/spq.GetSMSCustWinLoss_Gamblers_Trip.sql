@@ -701,11 +701,21 @@ BEGIN
 	
 
 	--行程簡報
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sStartDateTime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sStartDateTime)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTran AS (
-		SELECT RowID,wTranNo,wAgentCodeIn FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT RowID,wTranNo,wAgentCodeIn FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		SELECT RowID,wTranNo,wAgentCodeIn FROM dbo.eRollTran WITH (NOLOCK)
 	)

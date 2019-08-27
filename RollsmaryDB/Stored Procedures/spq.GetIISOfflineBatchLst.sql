@@ -3,6 +3,9 @@ GO
 SET ANSI_NULLS ON
 GO
 
+/*
+For HQ only
+*/
 CREATE PROCEDURE [spq].[GetIISOfflineBatchLst]
 AS
 BEGIN
@@ -17,7 +20,7 @@ BEGIN
               wOfflineDateTime,
               wStartSyncDateTime,
               wLastSyncDateTime
-       FROM dbo.eOfflineTranBatch
+       FROM RollsMary.dbo.eOfflineTranBatch
        WHERE wStatus = 'O'
        ORDER BY wOfflineDateTime DESC),
           cteOfflineTran
@@ -27,7 +30,7 @@ BEGIN
 			   MAX(ctb.wOfflineDateTime) AS wOfflineDateTime,
                MAX(ctb.wStartSyncDateTime) AS wStartSyncDateTime,
                MAX(ctb.wLastSyncDateTime) AS wLastSyncDateTime
-        FROM dbo.eOfflineTran eot
+        FROM RollsMary.dbo.eOfflineTran eot
             INNER JOIN cteTranBatch ctb
                 ON eot.wBatchID = ctb.RowID
         WHERE wStatus = 'O'
@@ -44,8 +47,8 @@ BEGIN
            cteTB.wOfflineWorkCount,
            cteTB.wStartSyncDateTime,
            cteTB.wLastSyncDateTime
-    FROM dbo.mIIS mi
-        INNER JOIN dbo.mIISComp mic
+    FROM RollsMary.dbo.mIIS mi
+        INNER JOIN RollsMary.dbo.mIISComp mic
             ON (
                    mic.wRefRID = mi.RowID
                    AND mic.wStatus = 'A'

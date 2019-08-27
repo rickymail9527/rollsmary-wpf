@@ -569,8 +569,26 @@ SELECT * from @sAfterRtnList;
             --SELECT (case WHEN wSort=1 THEN '股東' ELSE '' END), w.wIntroducerCode, w.wIntroducerCode_Old,
             --	wIntroducerCode_Display, wIntroducerCName, wShare/10/10000, wShare/10000, wRollingRate/10000, wRealWinLossHKD /10000,
             --	wRollingRate_Daily/10000, wRealWinLossHKD_Daily /10000
+			;WITH cteAuthAccess AS (
+				SELECT maaa.wAgentCodeIn,
+					ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+					ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU,
+					ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_ROOM') THEN maaa.wValue END), 'N') AS wAuRoom,
+					ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+					ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_SHOPPING') THEN maaa.wValue END), 'N') AS wAuShopping
+				FROM dbo.mLookUp mlu
+				LEFT JOIN dbo.mAgentAuthAccess maaa
+					ON maaa.wAuTypeCode = mlu.wCode
+				WHERE mlu.wType = 'AG_AUTH_ACCESS'
+					AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_ROOM', 'AU_STORE', 'AU_SHOPPING')
+					AND (
+						wAgentCodeIn = ISNULL(@pAgentCodeIn, wAgentCodeIn)
+						OR @pAgentCodeIn = ''
+						)
+				GROUP BY maaa.wAgentCodeIn
+			)
             SELECT
-                   w.wAgentType,
+                w.wAgentType,
 			    w.wSort,
 			    w.wIsOperateShare,
 			    w.wRptType,
@@ -636,10 +654,10 @@ SELECT * from @sAfterRtnList;
 			    m.wIntroducerRemark,
 			    m.wAllLevelAgentCodeIn,
 			    m.wMemberCardNo,
-			    m.wAuComm,
-			    m.wAuStore,
-			    m.wAuIOU,
-			    m.wAuRoom,
+			    ISNULL(caa.wAuComm, 'N') AS wAuComm,
+			    ISNULL(caa.wAuStore, 'N') as wAuStore,
+			    ISNULL(caa.wAuIOU, 'N') as wAuIOU,
+			    ISNULL(caa.wAuRoom, 'N') as wAuRoom,
 			    m.wAuTicket,
 			    m.wAuExp,
 			    m.wAuStoreBook,
@@ -735,7 +753,7 @@ SELECT * from @sAfterRtnList;
 			    m.wOtherCage,
 			    m.wOtherCageType,
 			    m.wPost,
-			    m.wAuShopping,
+			    ISNULL(caa.wAuShopping, 'N') AS wAuShopping,
 			    m.wTelSMS_Foreign,
 			    m.wCounty,
 			    m.wIOUContractNo,
@@ -766,10 +784,11 @@ SELECT * from @sAfterRtnList;
 			    m.wIsSysTelbPw,
 			    m.wTelbCashType,
 			    m.wLvl2CreditContractNo
-            FROM
-                   #sWinLossList w
-                   INNER JOIN dbo.mAgent m
-                   ON m.wAgentCodeIn = w.wIntroducerCodeIn
+			FROM #sWinLossList w
+			INNER JOIN dbo.mAgent m
+				ON m.wAgentCodeIn = w.wIntroducerCodeIn
+			LEFT JOIN cteAuthAccess caa
+				ON caa.wAgentCodeIn = m.wAgentCodeIn
             WHERE w.wRptType = 'S'
             ORDER BY
                      w.wSort, m.wSort1, m.wSort2, m.wSort3, w.wRptType, w.wEndDate, w.wRefNo

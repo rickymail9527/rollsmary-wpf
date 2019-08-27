@@ -16,18 +16,28 @@ BEGIN
     SET @sMainCompNo = [dbo].[fnGetMainCompNo](-1, 'mac01');
     SET @sYearMth = [dbo].[fnGetNowPeriodYearMonth](@sMainCompNo);
 
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+ --   DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 	
 	;WITH cteAllRollTran AS
     (
-	   SELECT wTranNo, wShowType FROM arch.vwRollTran WHERE @sUseArch = 'Y'
+	   SELECT wTranNo, wShowType FROM arch.vwRollTran WHERE @sUseArchRollTran = 'Y'
 	   UNION ALL
 	   SELECT wTranNo, wShowType FROM dbo.eRollTran
     ),
 	    cteAllRollTranDtl AS
     (
-	   SELECT wAgentCodeIn, wRolling, wFxRate, wTranNo, wYear, wMonth, wSettleInstantTranNo FROM arch.vwRollTranDtl WHERE @sUseArch = 'Y'
+	   SELECT wAgentCodeIn, wRolling, wFxRate, wTranNo, wYear, wMonth, wSettleInstantTranNo FROM arch.vwRollTranDtl WHERE @sUseArchRollTran = 'Y'
 	   UNION ALL
 	   SELECT wAgentCodeIn, wRolling, wFxRate, wTranNo, wYear, wMonth, wSettleInstantTranNo FROM dbo.eRollTranDtl
     ),
@@ -69,6 +79,7 @@ BEGIN
     SELECT * FROM cteAgentLineRolling;
 
 END;
+
 
 
 

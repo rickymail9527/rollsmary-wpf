@@ -14,6 +14,14 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentLastActivity]
 AS
 BEGIN
     
+	DECLARE @sAgentCodeIn AS VARCHAR(14) = @pAgentCodeIn
+
+	--公司卡唔LOAD
+	IF (SELECT wType FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn) <> 'AGENT'
+	BEGIN
+		RETURN
+	END
+	
 
 	--declare @Result TABLE  (
 	--   wAgentCodeIn		    VARCHAR(14),
@@ -102,7 +110,7 @@ BEGIN
     WITH cteEasyBetSessionID
     AS (SELECT ett.wSessionID
         FROM dbo.eTelebetTran ett WITH (NOLOCK)
-        WHERE ett.wAgentCodeIn = @pAgentCodeIn)
+        WHERE ett.wAgentCodeIn = @sAgentCodeIn)
     SELECT RowID,
            wAgentCodeIn,
            wInDateTime,
@@ -116,7 +124,7 @@ BEGIN
     FROM dbo.eRollTran rt WITH (NOLOCK)
         LEFT JOIN cteEasyBetSessionID cebs
             ON cebs.wSessionID = rt.wTelbSessionID
-    WHERE rt.wAgentCodeIn = @pAgentCodeIn
+    WHERE rt.wAgentCodeIn = @sAgentCodeIn
           AND cebs.wSessionID IS NULL
     UNION ALL
     SELECT RowID,
@@ -131,7 +139,7 @@ BEGIN
     FROM arch.vwRollTran art WITH (NOLOCK)
         LEFT JOIN cteEasyBetSessionID cebs
             ON cebs.wSessionID = art.wTelbSessionID
-    WHERE art.wAgentCodeIn = @pAgentCodeIn
+    WHERE art.wAgentCodeIn = @sAgentCodeIn
           AND cebs.wSessionID IS NULL;
 
     CREATE TABLE #sLastTran
@@ -156,14 +164,14 @@ BEGIN
      FROM #sAllRollTran AS ert WITH (NOLOCK)
          INNER JOIN eCustWinLossTran cwt
              ON cwt.wRollTranNo = ert.wTranNo
-     WHERE ert.wAgentCodeIn = @pAgentCodeIn
+     WHERE ert.wAgentCodeIn = @sAgentCodeIn
      UNION
      SELECT MAX(ect.wCurDateTime) AS wDate,
             N'存/取款' AS wTitle,
             '#FFFFFF' AS wText,
             '#e5b855' AS wBG
      FROM dbo.eChipTran AS ect WITH (NOLOCK)
-     WHERE ect.wAgentCodeIn = @pAgentCodeIn
+     WHERE ect.wAgentCodeIn = @sAgentCodeIn
            AND ect.wIsInternal = 'N'
      UNION
      SELECT MAX(eet.wCurDateTime) AS wDate,
@@ -172,7 +180,7 @@ BEGIN
             '#e565a3' AS wBG
      FROM dbo.eExpTran AS eet WITH (NOLOCK)
      WHERE eet.wExpGroup IN ( 'CRM', 'RCRM' )
-           AND eet.wAgentCodeIn = @pAgentCodeIn
+           AND eet.wAgentCodeIn = @sAgentCodeIn
      UNION
      SELECT MAX(eit.wCurDateTime) AS wDate,
             N'出M' AS wTitle,
@@ -180,7 +188,7 @@ BEGIN
             '#50c1c9' AS wBG
      FROM dbo.eIOUTran AS eit WITH (NOLOCK)
      WHERE eit.wTranType IN ( 'IO', 'CIO', 'SO' )
-           AND eit.wAgentCodeIn = @pAgentCodeIn
+           AND eit.wAgentCodeIn = @sAgentCodeIn
      UNION
      SELECT MAX(esit.wCurDateTime) AS wDate,
             N'出M' AS wTitle,
@@ -188,7 +196,7 @@ BEGIN
             '#50c1c9' AS wBG
      FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK)
      WHERE esit.wTranType IN ( 'SO', 'IO', 'CIO', 'TSO', 'CWO' )
-           AND esit.wAgentCodeIn = @pAgentCodeIn);
+           AND esit.wAgentCodeIn = @sAgentCodeIn);
 
     SELECT @sLastTranDt = slt.wLastTranDt,
            @sLastTranAction_Title = slt.wLastTranAction_Title,
@@ -228,7 +236,7 @@ BEGIN
         INNER JOIN dbo.mSettlePeriod AS msp
             ON msp.wPeriodCodeIn = ect.wPeriodCodeIn
     WHERE ect.wIsInternal = 'N'
-          AND ect.wAgentCodeIn = @pAgentCodeIn
+          AND ect.wAgentCodeIn = @sAgentCodeIn
           AND ect.wDate >= @sLastYear;
 
     SELECT @sCheckinTimesLastYear = SUM(   CASE
@@ -242,7 +250,7 @@ BEGIN
     FROM #sAllRollTran AS ert WITH (NOLOCK)
         INNER JOIN dbo.mSettlePeriod AS msp
             ON msp.wPeriodCodeIn = ert.wPeriodCodeIn
-    WHERE ert.wAgentCodeIn = @pAgentCodeIn;
+    WHERE ert.wAgentCodeIn = @sAgentCodeIn;
 
     SELECT @sRollingHKDLastYear = SUM(   CASE
                                              WHEN sym.wYearMonth IS NULL THEN
@@ -257,7 +265,7 @@ BEGIN
             ON mal.wAgentCodeIn = mabrd.wAgentCodeIn
         LEFT JOIN #sYearMonth sym
             ON sym.wYearMonth = mabrd.wYearMth
-    WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn
+    WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn
           AND mabrd.wYearMth >= mal.wEffectYearMth
           AND
           (
@@ -278,7 +286,7 @@ BEGIN
     FROM dbo.mAgentBalRollingDay AS mabrd WITH (NOLOCK)
         LEFT JOIN #sYearMonth sym
             ON sym.wYearMonth = mabrd.wYearMth
-    WHERE mabrd.wAgentCodeIn = @pAgentCodeIn;
+    WHERE mabrd.wAgentCodeIn = @sAgentCodeIn;
 
 
     SET @sWinLossHKDLastYear
@@ -287,7 +295,7 @@ BEGIN
             (
                 SELECT SUM((rd.wCustFxRate / rd.wCustFxRateDiv) * rd.wWinLoss * (rd.wMutiplyPercentage / 100)) AS wWinLossHKD
                 FROM opt.eOPTranDtlSection rd
-                WHERE rd.wAgentCodeIn = @pAgentCodeIn
+                WHERE rd.wAgentCodeIn = @sAgentCodeIn
                       AND rd.wDate >= @sLastYear
             ),
             0
@@ -299,7 +307,7 @@ BEGIN
             (
                 SELECT SUM((rd.wCustFxRate / rd.wCustFxRateDiv) * rd.wWinLoss * (rd.wMutiplyPercentage / 100)) AS wWinLossHKD
                 FROM opt.eOPTranDtlSection rd
-                WHERE rd.wAgentCodeIn = @pAgentCodeIn
+                WHERE rd.wAgentCodeIn = @sAgentCodeIn
             ),
             0
                   );
@@ -339,7 +347,7 @@ BEGIN
     FROM CRM.dbo.eGift g
         INNER JOIN #sCurrCodeLst ccl
             ON ccl.wCurrCode = g.wCurrCode
-    WHERE g.wReqAgentCodeIn = @pAgentCodeIn
+    WHERE g.wReqAgentCodeIn = @sAgentCodeIn
           --AND wDate > '2017-01-01' -- 180126 17:53 Terry 要開戶至今
           AND g.wIsReceived = 'Y'
           AND g.wStatus = 'A';
@@ -366,7 +374,7 @@ BEGIN
         wWinLossHKDLastYear,
         wWinLossHKDAll
     )
-    SELECT @pAgentCodeIn AS wAgentCodeIn,
+    SELECT @sAgentCodeIn AS wAgentCodeIn,
            @sLastTranDt AS wLastTranDt,
            @sLastTranAction_Title AS wLastTranAction_Title,
            @sLastTranAction_TextColor AS wLastTranAction_TextColor,
@@ -405,6 +413,8 @@ BEGIN
         DROP TABLE #sYearMonth;
 
 END;
+
+
 
 
 

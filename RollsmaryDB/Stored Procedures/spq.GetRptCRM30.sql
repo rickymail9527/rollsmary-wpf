@@ -73,8 +73,33 @@ BEGIN
 	SET NOCOUNT ON
 	DECLARE @sPageSize INT = 500
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCapitalTran VARCHAR(1),
+				@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eCapitalTran';
+		SET @sDateTime = ISNULL(@pFromDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCapitalTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = ISNULL(@pFromDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = ISNULL(@pFromDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	DECLARE @sRtnLst TABLE (
 		wRecType VARCHAR(1)
@@ -82,7 +107,7 @@ BEGIN
 		--agent info
 		wAgentCodeIn VARCHAR(14)
 		,wAgentCode NVARCHAR(20)
-		,wAgentCName NVARCHAR(30)
+		,wAgentCName NVARCHAR(50)
 		,wAgentCode_Display NVARCHAR(40)
 		,wTel NVARCHAR(150)
 		,wProvince NVARCHAR(30)
@@ -217,7 +242,7 @@ BEGIN
 		--agent info
 		wAgentCodeIn varchar(14)
 		,wAgentCode NVARCHAR(20)
-		,wAgentCName NVARCHAR(30)
+		,wAgentCName NVARCHAR(50)
 		,wAgentCode_Display NVARCHAR(40)
 		,wTel NVARCHAR(150)
 		,wProvince NVARCHAR(30)
@@ -395,7 +420,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteExcludeAgent AS
@@ -471,14 +496,14 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wInDateTime, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wInDateTime, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wInDateTime, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		),
 		cteAllCapitalTran AS (
 			SELECT RowID, wAgentCodeIn, wType, wStatus, wOrgDate FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wType, wStatus, wOrgDate FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentCodeIn, wType, wStatus, wOrgDate FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 		),
 		cteAllCreditTran AS (
 			SELECT RowID, wAgentCodeIn, wCreateDate, wCreditAmt FROM dbo.eCreditTran AS ect WITH (nolock)
@@ -594,7 +619,7 @@ BEGIN
 
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteMatchList AS
@@ -675,7 +700,7 @@ BEGIN
 		--INSERT INTO #sAgentLst VALUES ('1000010239', 'AAV616', '2Flat', N'aav組616', '123123123', '1', 'HKG', '', 'NORMAL', 'AGENT', 'Lvl', 'everyday', 'no comment', '1000010180', 'AA1', '1', '2', '3', 0 , 0)
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteAgentList AS
@@ -738,13 +763,13 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteAllCustWinLossTran AS (
 			SELECT RowID, wWinLoss, wRollTranNo, wDate, wCompNo, wCageCodeIn FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 			UNION ALL
-			SELECT RowID, wWinLoss, wRollTranNo, wDate, wCompNo, wCageCodeIn FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wWinLoss, wRollTranNo, wDate, wCompNo, wCageCodeIn FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 		) ,cteAgentList AS
 		(
 			SELECT r.wAgentCodeIn
@@ -811,7 +836,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wInDateTime, wRolling, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wInDateTime, wRolling, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wInDateTime, wRolling, wRefNoBPlay  from dbo.eRollTran WITH (nolock)
 		), cteAllCreditTran AS (
@@ -910,7 +935,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wRefNoBPlay, wPeriodCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wRefNoBPlay, wPeriodCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wRefNoBPlay, wPeriodCodeIn from dbo.eRollTran WITH (nolock)
 		), cteAllCreditTran AS (
@@ -1014,7 +1039,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteAllCreditTran AS (
@@ -1098,7 +1123,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteAllCreditTran AS (
@@ -1196,7 +1221,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wPeriodCodeIn, wRolling, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		)
@@ -1618,7 +1643,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteCurrMth AS
@@ -1783,7 +1808,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteAgentList AS
@@ -2137,7 +2162,7 @@ BEGIN
 
 		WITH cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wPeriodCodeIn, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 		), cteRollingAmt
@@ -2306,7 +2331,7 @@ BEGIN
 	BEGIN
 		;WITH cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wRollDateTime from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wRollDateTime from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wRollDateTime from dbo.eRollTranDtl WITH (nolock)
 		), cteAgentList AS
@@ -2383,7 +2408,7 @@ BEGIN
 	BEGIN
 		;WITH cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteAllCreditTran AS (
@@ -2479,7 +2504,7 @@ BEGIN
 	BEGIN
 		;WITH cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wYear, wMonth, wSetType from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wYear, wMonth, wSetType from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wYear, wMonth, wSetType from dbo.eRollTranDtl WITH (nolock)
 		), cteAllCreditTran AS (
@@ -2565,7 +2590,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteAllCreditTran AS (
@@ -2586,7 +2611,7 @@ BEGIN
 		), cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput FROM dbo.eRollTranDtlRatio AS ertdr with (nolock)
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput FROM arch.vwRollTranDtlRatio AS vrtdr with (nolock) WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput FROM arch.vwRollTranDtlRatio AS vrtdr with (nolock) WHERE @sUseArchRollTran = 'Y'
 	     ), cteAgentList AS
 		(
 			SELECT TOP 20 d.wAgentCodeIn,
@@ -2666,7 +2691,7 @@ BEGIN
 	BEGIN
 	;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		),cteAllCreditTran AS (
@@ -2749,7 +2774,7 @@ BEGIN
 	BEGIN
 		;WITH cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		),cteAllCreditTran AS (
@@ -3112,7 +3137,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteAllCreditTran AS (
@@ -3186,14 +3211,14 @@ BEGIN
 	BEGIN
 		;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		),
 		cteAllCapitalTran AS (
 			SELECT RowID, wAgentCodeIn, wType, wStatus, wOrgDate FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wType, wStatus, wOrgDate FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wAgentCodeIn, wType, wStatus, wOrgDate FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 		), 
 		cteAllCreditTran AS (
 			SELECT RowID, wStatus, wAgentCodeIn FROM dbo.eCreditTran AS ect WITH (nolock)
@@ -3278,7 +3303,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wDate, wSetType from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wDate, wSetType from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wDate, wSetType  from dbo.eRollTranDtl WITH (nolock)
 		), cteAllCreditTran AS (
@@ -3355,7 +3380,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth  from dbo.eRollTranDtl WITH (nolock)
 		), cteAllCreditTran AS (
@@ -3430,7 +3455,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth  from dbo.eRollTranDtl WITH (nolock)
 		), cteAllCreditTran AS (
@@ -3730,13 +3755,13 @@ BEGIN
 	BEGIN
 	;WITH  cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCustWinLoss, wInDateTime, wOutDateTime, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCustWinLoss, wInDateTime, wOutDateTime, wRefNoBPlay from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran= 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCustWinLoss, wInDateTime, wOutDateTime, wRefNoBPlay from dbo.eRollTran WITH (nolock)
 	), cteAllCustWinLossTran AS (
 		SELECT RowID, wOperateType, wRollTranNo FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
-		SELECT RowID, wOperateType, wRollTranNo FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wOperateType, wRollTranNo FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	),cteCustWinLossSummary AS (
     	SELECT
         	rt.wTranNo,
@@ -3794,7 +3819,7 @@ BEGIN
 	BEGIN
 		;WITH cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRolling, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteL AS
@@ -3949,14 +3974,14 @@ BEGIN
 	WITH cteAllRollTran AS
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wInDateTime, wOutDateTime, wDate, wRolling, wCustWinLoss, wCompNo, wCageCodeIn, wRefNoBPlay 
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wInDateTime, wOutDateTime, wDate, wRolling, wCustWinLoss, wCompNo, wCageCodeIn, wRefNoBPlay  
 		from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wRolling, wYear, wMonth, wSetType, wSeqNo, wAgentCodeIn, wCompNo, wCageCodeIn, wRollDateTime
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wRolling, wYear, wMonth, wSetType, wSeqNo, wAgentCodeIn, wCompNo, wCageCodeIn, wRollDateTime
 		from dbo.eRollTranDtl WITH (nolock)

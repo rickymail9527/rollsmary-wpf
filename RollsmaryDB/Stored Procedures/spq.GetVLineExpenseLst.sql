@@ -49,13 +49,23 @@ BEGIN
 		SET @dTDate = NULL;
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@dFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@dFDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = @dFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllExpTran AS (
 		  SELECT eet.wAgentCodeIn, eet.RowID, eet.wCompNo, eet.wExpType,eet.wAmount, eet.wCustName, eet.wDate, eet.wCurDateTime FROM dbo.eExpTran AS eet WITH (NOLOCK)
 		  UNION ALL
-		  SELECT vet.wAgentCodeIn, vet.RowID, vet.wCompNo, vet.wExpType,vet.wAmount, vet.wCustName, vet.wDate, vet.wCurDateTime FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  SELECT vet.wAgentCodeIn, vet.RowID, vet.wCompNo, vet.wExpType,vet.wAmount, vet.wCustName, vet.wDate, vet.wCurDateTime FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArchExpTran = 'Y'
 	),
 	tResult AS(
 		SELECT  ROW_NUMBER() OVER(ORDER BY 

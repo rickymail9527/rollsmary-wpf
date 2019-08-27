@@ -10,8 +10,9 @@ namespace RollsMary.Share.Global.OptionLst.Remittance {
         private static List<Option> __lst = new List<Option>();
         static RecStatusOptLst() {
 
+            __lst.Add(new Option() { Key = "0", Title = Lang.txtAll });
             __lst.Add(new Option() { Key = "3", Title = Lang.txtRemittanceTran });
-            __lst.Add(new Option() { Key = "8", Title = Lang.Action_Refund } );
+            __lst.Add(new Option() { Key = "7", Title = Lang.Action_Refund } );
 
         }
 

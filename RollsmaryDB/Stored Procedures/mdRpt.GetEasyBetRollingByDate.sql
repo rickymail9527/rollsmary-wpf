@@ -15,14 +15,14 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sTempDateHeader TABLE (
+	CREATE TABLE #sTempDateHeader (
 		wDate DATETIME2 ,
 		wAgentCodeIn VARCHAR(14),
 		wLocation VARCHAR(50),
 		wCurrCode VARCHAR(3)
 	)
 
-	DECLARE @sTempRollingTable TABLE (
+	CREATE TABLE #sTempRollingTable (
 		wDate DATETIME2,
 		wAgentCodeIn VARCHAR(14),
 		wLocation VARCHAR(50),
@@ -51,7 +51,7 @@ BEGIN
 		wCurrCode VARCHAR(3)
 	)
 
-	DECLARE @sTempRollingInstantTable TABLE (
+	CREATE TABLE #sTempRollingInstantTable (
 		wDate DATETIME2,
 		wAgentCodeIn VARCHAR(14),
 		wLocation VARCHAR(50),
@@ -68,23 +68,54 @@ BEGIN
 		FROM cteDateRange
 		WHERE DATEADD(day,1,wDate) <=  @pTDate
 	), cteTelebet AS (
-		SELECT ett.wAgentCodeIn, ett.wCurrCode, (CASE WHEN c.wLocation = 'philippines' THEN 'manila' ELSE c.wLocation END) AS wLocation
+		SELECT ett.wAgentCodeIn, ett.wCurrCode, c.wLocation
 		FROM dbo.eTelebetTran ett
 		LEFT JOIN mCompany c ON ett.wCompNo = c.wCompNo
 	)
-	INSERT INTO @sTempDateHeader (wDate, wAgentCodeIn, wCurrCode, wLocation)
+	INSERT INTO #sTempDateHeader (wDate, wAgentCodeIn, wCurrCode, wLocation)
 	SELECT dr.wDate, ett.wAgentCodeIn, ett.wCurrCode, ett.wLocation
 	FROM cteDateRange dr
 	CROSS JOIN cteTelebet ett
 	OPTION (MAXRECURSION 0)
 
-	--SELECT * FROM @sTempDateHeader
+	--SELECT * FROM #sTempDateHeader
 	----
 	SET @pFDate = convert(date, @pFDate);
 	SET @pTDate = DATEADD(MS, -1, DATEADD(D, 1, CONVERT(DATETIME2, @pTDate)))
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTelebetTran VARCHAR(1),
+				@sUseArchTelebetTranInfo_EasyBet VARCHAR(1),
+				@sUseArchSettleTranInstant VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eTelebetTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTelebetTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eTelebetTranInfo_EasyBet';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTelebetTranInfo_EasyBet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTranInstant';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTranInstant OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	--------------------------------------------------------------------------------------------------------
 	;WITH cteAllTelebetTran AS
@@ -93,14 +124,14 @@ BEGIN
 		FROM dbo.eTelebetTran
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wAgentCodeIn, wCustomerRid, wTelbTranVer, wSessionID, wRollTranRid, wCurrCode, wChipCode, wTotRollingAmt, wTotWinLoss, wStatus, wSysStage, wUpdBy, wUpdDt, wRatio
-		FROM arch.vwTelebetTran WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTran WHERE @sUseArchTelebetTran = 'Y'
 	), cteAllTeleberTranInfo_EasyBet AS
 	(
-		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wDate, wYearMth, wSessionID, wSeqNo, wCapital, wCapital_C, wCapital_S, wCapital_I, wCapital_CI, wCapital_MI, wRolling, wTableCheckOutAmt, wWinLoss, wHasBet, wHasFundIn, wTips, wPropsChipRollTranRid, wWithdrawal_Capital, wWithdrawal_Win
-		from dbo.eTelebetTranInfo_EasyBet
+		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wDate, wYearMth, wSessionID, wSeqNo, wCapital = wCapital_C + wCapital_S + wCapital_I + wCapital_CI + wCapital_MI, wCapital_C, wCapital_S, wCapital_I, wCapital_CI, wCapital_MI, wRolling, wTableCheckOutAmt, wWinLoss, wHasBet, wHasFundIn, wTips, wPropsChipRollTranRid, wWithdrawal_Capital, wWithdrawal_Win
+		from dbo.eTelebetTranInfo_EasyBet WHERE wType = 'DAY_END_SETTLE'
 		UNION ALL
-		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wDate, wYearMth, wSessionID, wSeqNo, wCapital, wCapital_C, wCapital_S, wCapital_I, wCapital_CI, wCapital_MI, wRolling, wTableCheckOutAmt, wWinLoss, wHasBet, wHasFundIn, wTips, wPropsChipRollTranRid, wWithdrawal_Capital, wWithdrawal_Win
-		FROM arch.vwTelebetTranInfo_EasyBet WHERE @sUseArch = 'Y'
+		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wDate, wYearMth, wSessionID, wSeqNo, wCapital = wCapital_C + wCapital_S + wCapital_I + wCapital_CI + wCapital_MI, wCapital_C, wCapital_S, wCapital_I, wCapital_CI, wCapital_MI, wRolling, wTableCheckOutAmt, wWinLoss, wHasBet, wHasFundIn, wTips, wPropsChipRollTranRid, wWithdrawal_Capital, wWithdrawal_Win
+		FROM arch.vwTelebetTranInfo_EasyBet WHERE @sUseArchTelebetTranInfo_EasyBet = 'Y' AND wType = 'DAY_END_SETTLE'
 	), cteShowType AS
 	(
 		SELECT ettibe.wSessionID, 
@@ -142,9 +173,9 @@ BEGIN
 			CASE WHEN st.wNShowType = 'B' OR wOShowType = 'B' THEN ettieb.wWinLoss ELSE 0 END AS wBWinLoss
 		FROM cteAllTeleberTranInfo_EasyBet ettieb
 		INNER JOIN cteShowType st ON st.wSessionID = ettieb.wSessionID
-		WHERE ettieb.wDate BETWEEN @pFDate AND @pTDate AND ettieb.wType = 'DAY_END_SETTLE'
+		WHERE ettieb.wDate BETWEEN @pFDate AND @pTDate
 	)
-	INSERT INTO @sTempRollingTable
+	INSERT INTO #sTempRollingTable
 	(
 		wDate,
 		wAgentCodeIn,
@@ -187,27 +218,31 @@ BEGIN
 
 	;WITH cteAllRollTranDtl AS
 	(
-		SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid, wArchive
-		FROM dbo.eRollTranDtl
+		SELECT erd.RowID, wCompNo, wCageCodeIn, erd.wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid, wArchive
+		FROM dbo.eRollTranDtl erd
+	--	LEFT JOIN dbo.eRollTranDtlIOU ertdi ON  ertdi.wReferRID=erd.RowID
 		UNION ALL
-		SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid, wArchive
-		FROM arch.vwRollTranDtl WHERE @sUseArch = 'Y'
+		SELECT erd.RowID, wCompNo, wCageCodeIn, erd.wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid, wArchive
+		FROM arch.vwRollTranDtl erd 
+	--	LEFT JOIN dbo.eRollTranDtlIOU ertdi ON  ertdi.wReferRID=erd.RowID
+		WHERE @sUseArchRollTran = 'Y'
+
 	), cteAllRollTran AS
 	(
 		SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wRollCount, wChipCode, wAgentCodeIn, wCurrCode, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wUpdBy, wUpdDt, wAgentStaffName, wSettleInstantTranNo, wIsOperateTran, wIsGrpFirst, wIsCageFirst, wFxRate, wIsPotentialAgent, wPotentialFollowUpBy, wPotentialFollowUpDt, wTableType, wRefNoOperate, wRefNoForeign, wRefNoBPlay, wShowType, wTelbSessionID, wCustType, wPlayType, wIsSCGunner, wPointSettleType, wTableCheckOutAmt, wTips, wWinLoss, wGuid, wArchive, wIsSkipNation
 		FROM dbo.eRollTran
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wRollCount, wChipCode, wAgentCodeIn, wCurrCode, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wUpdBy, wUpdDt, wAgentStaffName, wSettleInstantTranNo, wIsOperateTran, wIsGrpFirst, wIsCageFirst, wFxRate, wIsPotentialAgent, wPotentialFollowUpBy, wPotentialFollowUpDt, wTableType, wRefNoOperate, wRefNoForeign, wRefNoBPlay, wShowType, wTelbSessionID, wCustType, wPlayType, wIsSCGunner, wPointSettleType, wTableCheckOutAmt, wTips, wWinLoss, wGuid, wArchive, wIsSkipNation
-		FROM arch.vwRollTran WHERE @sUseArch = 'Y'
+		FROM arch.vwRollTran WHERE @sUseArchRollTran = 'Y'
 	), cteAllSettleTranInstant AS
 	(
 		SELECT RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wAgentCodeIn, wCurrCode, wC_Roll, wC_Comm, wC_Drink, wS_Roll, wS_Comm, wS_Drink, wI_Roll, wI_Comm, wI_Drink, wCI_Roll, wCI_Comm, wCI_Drink, wBFDrink, wBFDrinkDeduct, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, wDrinkToNextMonth, wDrinkToCash, wDrinkRemain, wExpRemain, wCommission, wCommissionCutoff, wSettleCurrCode, wSettleFxRate, wSettleCommissionCutoff, wStatus, wPaidCompNo, wPaidDate, wPaidShift, wPaidBy, wPaidDt, wUpdBy, wUpdDt, wSettleLineGrp, wCurTotDrinkRemain, wToAgentCodeIn, wRemark, wRefSettleTranNo, wToExpCardCodeIn, wType, wVoidCompNo, wVoidDate, wVoidDateTime, wVoidUpdBy, wVoidUpdDt, wVoidShift, wReferRID, wDeductExpOpt, wToExpCard1CodeIn, wToExpCard2CodeIn, wToBFExpCardCodeIn, wToDiffCardCodeIn, wRefChipMoveTranNo, wFxRate, wPaidAtMacau, wLocationGrp, wGlobalPointFxRateToLocal, wGlobalPoint_InHKD, wGlobalPoint_InForeignCurr, wCommissionHKD, wCommissionCutoffHKD, wCustomerRid, wRemarkCancel, wEliteMember, wToBPlayAgentCodeIn, wBPlayChipTranRid, wBPlaySettleRidLst, wC_Roll_A_Play, wC_Comm_A_Play, wC_Roll_B_Play, wC_Comm_B_Play, wC_Roll_BX_Play, wC_Comm_BX_Play, wC_Roll_B_BX_Play, wC_Comm_B_BX_Play, wMI_Roll, wMI_Drink, wMI_Comm, wMI_Roll_A_Play, wMI_Comm_A_Play, wMI_Roll_B_Play, wMI_Comm_B_Play, wMI_Roll_BX_Play, wMI_Comm_BX_Play, wMI_Roll_B_BX_Play, wMI_Comm_B_BX_Play, wAuthBy, wVoidAuthBy, wUpLvlAgentCodeIn, wToEasyBetAgentCodeIn
 		FROM dbo.eSettleTranInstant
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wAgentCodeIn, wCurrCode, wC_Roll, wC_Comm, wC_Drink, wS_Roll, wS_Comm, wS_Drink, wI_Roll, wI_Comm, wI_Drink, wCI_Roll, wCI_Comm, wCI_Drink, wBFDrink, wBFDrinkDeduct, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, wDrinkToNextMonth, wDrinkToCash, wDrinkRemain, wExpRemain, wCommission, wCommissionCutoff, wSettleCurrCode, wSettleFxRate, wSettleCommissionCutoff, wStatus, wPaidCompNo, wPaidDate, wPaidShift, wPaidBy, wPaidDt, wUpdBy, wUpdDt, wSettleLineGrp, wCurTotDrinkRemain, wToAgentCodeIn, wRemark, wRefSettleTranNo, wToExpCardCodeIn, wType, wVoidCompNo, wVoidDate, wVoidDateTime, wVoidUpdBy, wVoidUpdDt, wVoidShift, wReferRID, wDeductExpOpt, wToExpCard1CodeIn, wToExpCard2CodeIn, wToBFExpCardCodeIn, wToDiffCardCodeIn, wRefChipMoveTranNo, wFxRate, wPaidAtMacau, wLocationGrp, wGlobalPointFxRateToLocal, wGlobalPoint_InHKD, wGlobalPoint_InForeignCurr, wCommissionHKD, wCommissionCutoffHKD, wCustomerRid, wRemarkCancel, wEliteMember, wToBPlayAgentCodeIn, wBPlayChipTranRid, wBPlaySettleRidLst, wC_Roll_A_Play, wC_Comm_A_Play, wC_Roll_B_Play, wC_Comm_B_Play, wC_Roll_BX_Play, wC_Comm_BX_Play, wC_Roll_B_BX_Play, wC_Comm_B_BX_Play, wMI_Roll, wMI_Drink, wMI_Comm, wMI_Roll_A_Play, wMI_Comm_A_Play, wMI_Roll_B_Play, wMI_Comm_B_Play, wMI_Roll_BX_Play, wMI_Comm_BX_Play, wMI_Roll_B_BX_Play, wMI_Comm_B_BX_Play, wAuthBy, wVoidAuthBy, wUpLvlAgentCodeIn, wToEasyBetAgentCodeIn
-		FROM arch.vwSettleTranInstant WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranInstant WHERE @sUseArchSettleTranInstant = 'Y'
 	)
-	INSERT INTO @sTempRollingInstantTable
+	INSERT INTO #sTempRollingInstantTable
 	(
 		wDate,
 		wAgentCodeIn,
@@ -227,12 +262,12 @@ BEGIN
 	INNER JOIN cteAllRollTran rt ON rt.wTranNo = rtd.wTranNo
 	INNER JOIN cteAllSettleTranInstant sti ON sti.wSettleTranNo = rtd.wSettleInstantTranNo
 	LEFT JOIN mCompany c ON c.wCompNo = rtd.wCompNo
-	WHERE ISNULL(rtd.wTelbSessionID,0) > 0 AND
+	WHERE ISNULL(rtd.wTelbSessionID, '') != '' AND
 	sti.wDate BETWEEN @pFDate AND @pTDate
 	Group by sti.wDate, rtd.wAgentCodeIn, c.wLocation, rtd.wCurrCode
 
-	--SELECT * FROM @sTempRollingTable
-	--SELECT * FROM @sTempRollingInstantTable
+	--SELECT * FROM #sTempRollingTable
+	--SELECT * FROM #sTempRollingInstantTable
 
 	--Result
 	SELECT 
@@ -255,10 +290,17 @@ BEGIN
 		ISNULL(rit.wBInstantSettled, 0) AS wBInstantSettled,
 		ISNULL(rt.wBWinLoss, 0) AS wBWL,
 		rt.wCurrCode
-	FROM @sTempDateHeader dh
-	LEFT JOIN @sTempRollingTable rt ON rt.wAgentCodeIn = dh.wAgentCodeIn AND rt.wLocation = dh.wLocation AND rt.wDate = dh.wDate AND rt.wCurrCode = dh.wCurrCode
-	LEFT JOIN @sTempRollingInstantTable rit ON rit.wAgentCodeIn = dh.wAgentCodeIn AND rit.wLocation = dh.wLocation AND rit.wDate = dh.wDate AND rit.wCurrCode = dh.wCurrCode
+	FROM #sTempDateHeader dh
+	LEFT JOIN #sTempRollingTable rt ON rt.wAgentCodeIn = dh.wAgentCodeIn AND rt.wLocation = dh.wLocation AND rt.wDate = dh.wDate AND rt.wCurrCode = dh.wCurrCode
+	LEFT JOIN #sTempRollingInstantTable rit ON rit.wAgentCodeIn = dh.wAgentCodeIn AND rit.wLocation = dh.wLocation AND rit.wDate = dh.wDate AND rit.wCurrCode = dh.wCurrCode
 	LEFT JOIN mAgent ma ON ma.wAgentCodeIn = dh.wAgentCodeIn
 	WHERE rt.wAgentCodeIn IS NOT NULL OR rit.wAgentCodeIn IS NOT NULL
+
+	DROP TABLE #sTempDateHeader;
+	DROP TABLE #sTempRollingTable;
+	DROP TABLE #sTempRollingInstantTable;
 END
+
+
+
 GO

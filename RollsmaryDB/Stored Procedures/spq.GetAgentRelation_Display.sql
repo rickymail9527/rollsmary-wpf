@@ -17,6 +17,7 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
+	--exec [spq].[GetAgentRelation_Display] '1000010180', 'A'
 
 	WITH cteAllAgentRelation AS (
 	   SELECT wRelation, wRelateAgentCodeIn, wAgentCodeIn, wStatus FROM dbo.eAgentRelation AS ear
@@ -62,7 +63,10 @@ BEGIN
 		AND
 			arag.wStatus != 'T'
 		AND
-			((@pOtherAgent = 'N' AND ar.wRelation = 'AGENT')
+			(
+			@pOtherAgent = 'A'
+			OR
+			(@pOtherAgent = 'N' AND ar.wRelation = 'AGENT')
 			OR
 			(@pOtherAgent = 'Y' AND ar.wRelation != 'AGENT'))   
 		UNION ALL

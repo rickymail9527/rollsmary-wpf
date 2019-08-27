@@ -2,7 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
--- Batch submitted through debugger: SQLQuery42.sql|7|0|C:\Users\tinsley.lau\AppData\Local\Temp\~vs92B.sql
+-- Stored Procedure
+
 CREATE PROCEDURE [spa].[SetWinLoss_PLACE] (
 	/*
 		版面: 場面app
@@ -100,7 +101,8 @@ BEGIN
 	DECLARE @sMDAgentType NVARCHAR(15),
 			@sOpenSMSStatus CHAR(1)
 
-	DECLARE @wGuid VARCHAR(30)
+	DECLARE @sAdmissionID BIGINT
+
 
 	Create table #sAgentSet
 	(
@@ -207,7 +209,7 @@ BEGIN
 				wGunterPassword VARCHAR(30),
 				wSMSRemark nvarchar(200),
 				wShowSMSRemark char(1),
-				
+
 				--20171010 客人詳細 新修改
 				wIpadWinLoss NUMERIC(18,4),
 				wIpadStatus CHAR(1),
@@ -218,10 +220,8 @@ BEGIN
 
 				wMDAgentType NVARCHAR(15),
 				wOpenSMSStatus CHAR(1),
-
-				--2018-04-17 Solution of OP#18208 [場面IPAD] 重複顯示記錄問題
-				wGuid VARCHAR(30)
-			)
+				wAdmissionID BIGINT
+				)
 
 		SELECT TOP 1 @sCustomerRowID = ds.wCustomerRid,
 			@sAgentCodeIn = ds.wAgentCodeIn,
@@ -295,20 +295,22 @@ BEGIN
 			@sIpadCapitalRemark = ds.wIpadCapitalRemark,
 			@sIpadLeaveRemark = ds.wIpadLeaveRemark,
 			@sMDAgentType = ds.wMDAgentType,
-			@sOpenSMSStatus =ds.wOpenSMSStatus,
+			@sOpenSMSStatus = ds.wOpenSMSStatus,
 
-			--2018-04-17 Solution of OP#18208 [場面IPAD] 重複顯示記錄問題
-			@wGuid = ds.wGuid
+			--R#56132, OP#25532，[UI]如果SCMv3 flag on了，要改成手動輸入入場編號，不自動生成
+			@sAdmissionID = ds.wAdmissionID
 		FROM #sSetWinLossDataSet ds
 
-		DECLARE @pRtnCode int , @pErrMessage VARCHAR(200);
-		--Check double Insert
-		IF ((SELECT COUNT(*) FROM dbo.eCustWinLossTran cwlt WHERE cwlt.wGuid = @wGuid) > 0 AND ISNULL(@wGuid,'') != '')
-		BEGIN
-			set @pRtnCode = 9999
-			set @pErrMessage = N'記錄已新增,請刷新介面後檢查'
-			RAISERROR (@pErrMessage, 11, 1)
-		END 
+		DECLARE @sLogTraceTime NVARCHAR(MAX), @sLogTracePrevTime DATETIME2, @sLogTraceCurTime DATETIME2, @sLogTraceBeginTranTime DATETIME2, @sLogTraceDuration numeric(12,3), @sLogStartTime datetime
+		DECLARE @sLogRtnCode int, @sLogErrMsg nvarchar(2000)
+		--DECLARE @sProcessGuid uniqueidentifier
+		--SET @sProcessGuid=newid()
+
+		/* Trace Time */
+		set @sLogStartTime =getdate()
+		SET @sLogTraceCurTime = @sLogStartTime
+		SET @sLogTraceTime = ' Begin of SP (' + @sAgentCodeIn + ',' + CAST(@sCustWinLossRowID AS varchar(20)) + ') : ' 
+							+ CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + char(13) + char(10) -- trace time
 
 		CREATE TABLE #sMDAgentLst
 		(
@@ -350,15 +352,41 @@ BEGIN
 			SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
 			RAISERROR (@pErrMsg, 11, 1);	
 		END
+		/*2018-08-08 OP#20990  
+		   1. 入場時間< 離場時間 < 現在時間
+		   2. 截更時間< 離場時間 < 現在時間
+		   1 同 2 都要CHECK
+        */
+		IF (ISNULL(@sEndTime, '') <> '' AND @sEndTime < @sStartTime)
+		BEGIN
+			SET @pErrCode = 1
+			SET @pErrMsg = N'離場時間不能早於開場時間';
+			RAISERROR (@pErrMsg, 11, 1)
+		END
+
+		IF (ISNULL(@sEndTime, '') <> '' AND @sEndTime < (SELECT TOP 1 wEndDateTime FROM ePlaceShift where wCompNo = @sCompNo AND wCageCodeIn = @sCageCodeIn AND wDate = @sDate))
+		BEGIN
+			SET @pErrCode = 1
+			SET @pErrMsg = N'離場時間不可少於上一次截更時間';
+			RAISERROR (@pErrMsg, 11, 1)
+		END
+
+	   --IF (ISNULL(@sEndTime, '') <> '' AND dbo.fnUTC8Now() <  @sEndTime)
+	   --BEGIN
+	   --   SET @pErrCode = 1
+		  --SET @pErrMsg = N'離場時間不能大於現在的時間';
+		  --RAISERROR (@pErrMsg, 11, 1)
+	   --END
+		
 
 		IF (@sUpdDt IS NULL)
 		BEGIN
 			SET @sUpdDt = dbo.fnUTC8Now();
-			
+
 			UPDATE sswlds SET sswlds.wUpdDt = @sUpdDt
 			FROM #sSetWinLossDataSet sswlds
 		END
-		
+
 
 		--IF @sStatus = 'C' 
 		--BEGIN
@@ -413,7 +441,7 @@ BEGIN
 				IF ISNULL(@sCustomerRowID,0) <> @sTempRID BEGIN
 					SET @sCustomerRowID = @sTempRID
 				END
-			
+
 				IF @sTempRID <> - 1
 				BEGIN
 					UPDATE mCustomer WITH (ROWLOCK)
@@ -438,6 +466,11 @@ BEGIN
 						OR wFeatureRemark <> @sFeatureRemark
 						OR wLikeRemark <> @sLikeRemark
 						)
+
+					/* Trace Time */
+					SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+					SET @sLogTraceTime = @sLogTraceTime +' Update mCustomer Line448 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 				END
 				ELSE
 				BEGIN
@@ -496,6 +529,11 @@ BEGIN
 						@sCustomerRowID OUTPUT,
 						@pErrCode OUTPUT,
 						@pErrMsg OUTPUT
+
+					/* Trace Time */
+					SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+					SET @sLogTraceTime = @sLogTraceTime +' Insert mCustomer Line551 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 				END
 			END
 
@@ -550,6 +588,11 @@ BEGIN
 					begin
 						RAISERROR (@pErrMsg, 11, 1)
 					END
+
+					/* Trace Time */
+					SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+					SET @sLogTraceTime = @sLogTraceTime +' Update Agent NickName Line570 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 				END	 
 
 
@@ -702,6 +745,11 @@ BEGIN
 						)
 						--InsertERollTranSync(_rt, false);
 						SET @sRollTranNo = CAST(@sRollTranRowID AS VARCHAR(MAX))
+
+						/* Trace Time */
+						SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+						SET @sLogTraceTime = @sLogTraceTime +' Insert eRollTran Line727 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 				END			
 			END
 			ELSE
@@ -721,9 +769,17 @@ BEGIN
 						UPDATE eRollTran
 						SET wAgentStaffName = @sAgentStaffName
 						WHERE wTranNo = @sRollTranNo
+
+					
+
 							--SET @sAgentStaffName = @sAgentStaffName_ORI
 							--_roll.wAgentStaffName = row.wAgentStaffName;
 							--UpdateERollTranSync(_roll, false);
+
+						/* Trace Time */
+						SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+						SET @sLogTraceTime = @sLogTraceTime +' Update eRollTran wAgentStaffName Line754 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 					END
 				END
 			END
@@ -796,11 +852,65 @@ BEGIN
 							@sIpadLeaveRemark AS wIpadLeaveRemark,
 							@sMDAgentType AS wMDAgentType,
 							@sOpenSMSStatus AS wOpenSMSStatus,
-							@wGuid AS wGuid
+							wAgentCodeIn = @sAgentCodeIn,
+							@sAdmissionID AS wAdmissionID --R#56132, OP#25532，[UI]如果SCMv3 flag on了，要改成手動輸入入場編號，不自動生成
 						) AS tempXML
 					FOR XML RAW('Record'),
 						ROOT('DataSet')
-					)
+					);
+
+			 -- check if a existing trip should extend to cover this custwinlosstran (Trip enddate + 24hrs)
+			 IF NOT EXISTS (   SELECT 1
+						    FROM dbo.eTrip AS et
+						    WHERE et.wAgentCodeIn = @sAgentCodeIn
+								AND ISNULL(@sRealStartTime, @sStartTime)
+								BETWEEN et.wStartDateTime AND et.wEndDateTime
+						)
+			 BEGIN
+				DECLARE @sTripXML NVARCHAR(MAX),
+					   @pFlowGuid UNIQUEIDENTIFIER = NEWID();
+
+				SET @sTripXML = (   SELECT TOP 1
+								    et.RowID,
+								    et.wAgentCodeIn,
+								    et.wTripTitle,
+								    et.wLocationGrp,
+								    et.wStartDateTime,
+								    DATEADD(HOUR, 24, et.wEndDateTime) AS wEndDateTime,
+								    et.wType,
+								    et.wTripType,
+								    et.wRemark,
+								    et.wStatus,
+								    et.wCreateDateTime,
+								    et.wCreateBy,
+								    @sUpdBy AS wUpdBy,
+								    @sUpdDt AS wUpdDt,
+								    'U' AS RecordState
+								FROM dbo.eTrip AS et
+								WHERE et.wAgentCodeIn = @sAgentCodeIn
+									 AND ISNULL(@sRealStartTime, @sStartTime)
+									 BETWEEN et.wEndDateTime AND DATEADD(HOUR, 24, et.wEndDateTime)
+									 AND et.wStatus <> 'T'
+								FOR XML RAW('Record'), ROOT('DataSet')
+							 );
+
+				EXEC spa.SetTrip
+				    @pXML = @sTripXML,		   -- xml
+				    @pMainCompNo = @pMainCompNo,  -- int
+				    @pFlowGuid = @pFlowGuid,		   -- uniqueidentifier
+				    @pTestMode = 0,			   -- int
+				    @pNonceToken = '',		   -- varchar(64)
+				    @pReturnResultSet = 'N',	   -- char(1)
+				    @pErrCode = @pErrCode OUTPUT, -- int
+				    @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)
+
+				/* Trace Time */
+				SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+				SET @sLogTraceTime = @sLogTraceTime +' SetTrip Line868 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
+
+			 END;
+			 ----------------------------------------------------------------------------------------------------------------------
 
 			EXEC [spa].[SetCustWinLossTran] @sXMLStr,
 				'I',
@@ -811,6 +921,10 @@ BEGIN
 				--mAgent _agent = ObjectContext.mAgent.Where(q => q.wAgentCodeIn == row.wAgentCodeIn).FirstOrDefault();
 				--SyncRecToOtherLineGrp(row, row.RowID, "I", (_agent != null) ? _agent.wLineGrp : string.Empty);
 				-------------
+				/* Trace Time */
+				SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+				SET @sLogTraceTime = @sLogTraceTime +' SetCustWinLossTran Line896 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 		END
 
 		IF @pActionType = 'U'
@@ -873,7 +987,9 @@ BEGIN
 							@sIpadCapitalRemark AS wIpadCapitalRemark,
 							@sIpadLeaveRemark AS wIpadLeaveRemark,
 							@sMDAgentType AS wMDAgentType,
-							@sOpenSMSStatus AS wOpenSMSStatus 
+							@sOpenSMSStatus AS wOpenSMSStatus,
+							wAgentCodeIn = @sAgentCodeIn,
+							@sAdmissionID AS wAdmissionID
 						) AS tempXML
 					FOR XML RAW('Record'),
 						ROOT('DataSet')
@@ -886,6 +1002,10 @@ BEGIN
 				@pErrCode OUTPUT,
 				@pErrMsg OUTPUT
 
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime +' SetCustWinLossTran Line975 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 			IF @sStatus = 'C' 
 			BEGIN
 				--客人離場
@@ -893,6 +1013,10 @@ BEGIN
 				SET wStatus = 'C', ecwls.wEndDt = @sUpdDt
 				FROM dbo.eCustWinLossStaff ecwls
 				WHERE ecwls.wStatus = 'O' AND ecwls.wCustWinLossTranRID = @sCustWinLossRowID
+
+				/* Trace Time */
+				SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+				SET @sLogTraceTime = @sLogTraceTime +' Update eCustWinLossStaff Line987 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
 				--電投客人現場遊戲記錄 OP#6540
 				IF (
@@ -967,6 +1091,10 @@ BEGIN
 							ISNULL(@sRollingAmt, 0)
 						)
 
+						/* Trace Time */
+						SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+						SET @sLogTraceTime = @sLogTraceTime +' Insert eTelebetFundTran Line1064 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 						IF (@sCustBalCnt = 0)
 						BEGIN
 							INSERT INTO dbo.eTelebetCustBal
@@ -987,6 +1115,11 @@ BEGIN
 								@sWinLoss, -- wAmount - numeric
 								dbo.fnUTC8Now() -- wUpdDt - datetime2
 							)
+
+							/* Trace Time */
+							SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+							SET @sLogTraceTime = @sLogTraceTime +' Insert eTelebetCustBal Line1089 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 						END 
 						ELSE IF (@sCustBalCnt = 1)
 						BEGIN
@@ -998,14 +1131,36 @@ BEGIN
 							WHERE etcb.wType = 'LIVE_WIN_LOSS'
 								AND etcb.wCustomerRid = @sCustomerRowID
 								AND etcb.wCurrCode = @sCurrCode
+
+							/* Trace Time */
+							SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+							SET @sLogTraceTime = @sLogTraceTime +' Update eTelebetCustBal Line1105 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 						END
 					END
 				END
 			END
 
+
+			DECLARE @rTWinLoss numeric(22, 4)
+
+			SELECT @rTWinLoss=SUM(wWinLoss)
+			FROM [RollsMary].[dbo].[eCustWinLossTran]
+		    WHERE wRollTranNo=@sRollTranNo
+				
+			UPDATE eRollTran
+			SET wCustWinLoss = @rTWinLoss
+			WHERE wTranNo = @sRollTranNo AND wStatus_Place = 'C'
+			
+
 			UPDATE dbo.eRollTran
 			SET wAgentStaffName = @sAgentStaffName -- nvarchar
-			WHERE wTranNo = @sRollTranNo
+			WHERE wTranNo = @sRollTranNo AND ISNULL(wAgentStaffName,'') <> ISNULL(@sAgentStaffName,'')
+
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime +' Update eRollTran wAgentStaffName Line1118 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 				--mAgent _agent = ObjectContext.mAgent.Where(q => q.wAgentCodeIn == row.wAgentCodeIn).FirstOrDefault();
 				--    SyncRecToOtherLineGrp(row, row.RowID, "U", (_agent != null) ? _agent.wLineGrp : string.Empty);
 				--UPDATE  #sSetWinLossDataSet SET wUpdDt = DATEADD(hour, 8, GETUTCDATE())
@@ -1014,7 +1169,7 @@ BEGIN
 		IF @pActionType = 'D'
 		BEGIN
 			IF ISNULL(@sCustWinLossRowID, - 1) > 0
-			BEGIN
+			BEGIN			
 				SET @sXMLStr = (
 					SELECT *
 					FROM (
@@ -1084,6 +1239,11 @@ BEGIN
 					@pErrCode OUTPUT,
 					@pErrMsg OUTPUT
 
+				/* Trace Time */
+				SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+				SET @sLogTraceTime = @sLogTraceTime +' SetCustWinLossTran Line1200 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
+
 				--放到[spa].[SetCustWinLossTran]裡面作刪除操作 20170819
 				--DELETE
 				--FROM dbo.eCustWinLossTran
@@ -1146,6 +1306,11 @@ BEGIN
 						FOR XML RAW('Record'),ROOT('DataSet'))
 
 		EXEC [spa].[SetProcessTripActionFlow] @sTripXMLStr,0,0,'','N','','','',@pErrCode OUTPUT,@pErrMsg OUTPUT
+
+		/* Trace Time */
+		SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+		SET @sLogTraceTime = @sLogTraceTime +' SetProcessTripActionFlow Line1268 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 		IF ISNULL(@pErrMsg,'') <> ''
 		BEGIN
 			RAISERROR(@pErrMsg, 11, 1);
@@ -1213,8 +1378,24 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAgentSet') IS NOT NULL
 		DROP TABLE #sAgentSet;
 	IF OBJECT_ID('tempdb..#sMDAgentLst') IS NOT NULL
-	   DROP TABLE #sMDAgentLst; 
+	   DROP TABLE #sMDAgentLst;
+
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogStartTime;
+	SET @sLogTraceCurTime = getdate();
+	SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = 'Total Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15))
+							+ (CASE WHEN @sLogTraceBeginTranTime IS NOT NULL THEN ' , Update Duration (s):' + CAST((DATEDIFF(ms, @sLogTraceBeginTranTime, @sLogTraceCurTime) * 0.001) AS VARCHAR(15)) ELSE '' END) + char(13) + char(10)
+							+ @sLogTraceTime +' resultHandle : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) -- trace time
+	--BEGIN TRY
+	--	exec spa.RmTempDb_WriteLog 0, 0,N'spa.SetWinLoss_PLACE', @sLogTraceTime, @sLogRtnCode output, @sLogErrMsg output
+	--END TRY
+	--BEGIN CATCH
+	--END CATCH
 END
+
+
+
 
 
 

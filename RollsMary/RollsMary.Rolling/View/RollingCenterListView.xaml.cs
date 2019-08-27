@@ -20,5 +20,7 @@ namespace RollsMary.Rolling.View {
             base.ResetViewModel();
             this.DataContext = ViewModel.ViewModelLocator.RollingCenterList(null);
         }
+
+        
     }
 }

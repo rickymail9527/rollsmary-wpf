@@ -22,9 +22,9 @@ AS
         SET NOCOUNT ON;
 
 		 --result set
-		 DECLARE @sReturnRowID TABLE (
-		   RowID  BIGINT
-		 )     
+		 --DECLARE @sReturnRowID TABLE (
+		 --  RowID  BIGINT
+		 --)     
 		 --SELECT * FROM @sReturnRowID; RETURN
 		 --end result 
 	
@@ -214,7 +214,7 @@ AS
 					FROM dbo.eOfflineTranDtlMapping AS eotdm
 					INNER JOIN cteData AS cd ON cd.wTableName = eotdm.wTableName
 					AND cd.wMappingStr = eotdm.wMappingStr
-					WHERE eotdm.wTranDtlRID = @pOfflineDtlRID;
+					WHERE eotdm.wHeadTranDtlRID = @pOfflineDtlRID;
 
 					-- End Update Mapping with Offline RID
 					;

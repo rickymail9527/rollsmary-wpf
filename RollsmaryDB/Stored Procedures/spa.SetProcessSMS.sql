@@ -228,7 +228,7 @@ BEGIN
                 	SET @pRoomId = 31;
                 END
 				ELSE IF @pType = 'SMS_ONETIME_PW' BEGIN
-					SET @pRoomId = 80;
+					SET @pRoomId = 85;
 				END
                 --
             END
@@ -561,6 +561,8 @@ BEGIN
 
 										DECLARE @sUsrSMS_UOStatus varchar(1) = 'A'
 										DECLARE @sUsrAPP_UOStatus varchar(1) = 'A'
+										DECLARE @sUsrSMS_SCStatus VARCHAR(1) = 'T'
+
 										DECLARE @sIntAPP_SCStatus varchar(1) = 'A'
 										DECLARE @sSunPeople_Status varchar(1) = 'A'
 										DECLARE @sUsrSMS_SAStatus varchar(1) = 'A'
@@ -593,6 +595,21 @@ BEGIN
 												AND euss.wOutputType = 'APP_UO'
 												AND mus.wSMSType = @pType
 											GROUP BY euss.wStatus
+
+											SELECT
+												@sUsrSMS_SCStatus  = (CASE WHEN count(*) > 0 THEN euss.wStatus ELSE 'T' END)
+											FROM 
+												dbo.eUsrSMSGroupSet euss INNER JOIN dbo.mUsrSMSGroup mus ON mus.wSMSGrp = euss.wSMSGrp
+											WHERE 
+												mus.wType = 'AGENT'
+												AND euss.wAgentCodeIn = @sdAgentCodeIn
+												AND euss.wOutputType = 'SMS_SC'
+												AND mus.wSMSType = @pType
+											GROUP BY euss.wStatus
+
+											IF @sUsrSMS_SCStatus = 'A' AND @cSMSDtlItem like '%+86%' BEGIN
+												SET @sUsrSMS_UOStatus = 'T'
+											END 
 																					
 											--- Send SMS	
 											IF @sUsrSMS_UOStatus != 'A' And @sUsrAPP_UOStatus != 'A' AND @pSendType = 'AGENT'
@@ -623,11 +640,47 @@ BEGIN
 											SET @sdOutputFlag = (CASE WHEN @sUsrSMS_UOStatus = 'A' And @sUsrAPP_UOStatus = 'A' THEN '2'	-- SNS + Push App
 																	  WHEN @sUsrSMS_UOStatus = 'A' THEN '0'		-- SMS
 																	  WHEN @sUsrAPP_UOStatus = 'A' THEN '1'		-- Push App																	  
-																 ELSE '2' END)
+																 ELSE '3' END)
 
 											------------------------
+												DECLARE @sSMSUOSend varchar(1)
+												SET @sSMSUOSend = CASE WHEN @pType = 'SMS_ONETIME_PW' AND @cSMSDtlItem like '%+86%' THEN 'N' ELSE @sdSendSMS END
+												SET @sSMSUOSend = @sdSendSMS
+
+												IF (@sdOutputFlag = '3') BEGIN
+													SET @sSMSUOSend = 'N';
+												END
+
 												EXEC [spa].[SetSMSDtl]
 								--(
+												@pRefRowID        = @sdRefRowId,
+												@pAgentCodeIn     = @sdAgentCodeIn,
+												@pTel             = @cSMSDtlItem,
+												@pSendDateTime    = @sdSendDateTime,
+												@pStatus          = @sdStatus,
+												@pTranID          = NULL,
+												@pReportDateTime  = NULL,
+												@pDoneDateTime    = NULL,
+												@pLang            = @sSMSDtlLang,
+												@pSeqNo           = NULL,
+												@pAppsID          = @sdAppsID,
+												@pAppsStatus      = @sdAppsStatus,
+												@pAppReadStatus   = @sdAppReadStatus,
+												@pSendSMS         = @sSMSUOSend,
+												@pOutputFlag	  = @sdOutputFlag,
+												@pSMSProvider     = @sdSMSProvider,
+	
+												@pMainCompNo	  = @pMainCompNo,
+												@pResend		  = 'N',
+												@pErrCode		  = @pErrCode OUTPUT,
+												@pErrMsg		  = @pErrMsg OUTPUT;
+														--);
+
+											--OP#5763 20161207
+											IF @sUsrAPP_UOStatus = 'A' AND @pSendType <> 'CUST' AND @pSendType <> 'MANUAL' AND (@pType NOT LIKE 'SMS_CRM_%') BEGIN
+												SET @sdSMSProvider = 'SUNSMS'
+												SET @sdSendSMS = 'Y';
+												EXEC [spa].[SetSMSDtl]
 												@pRefRowID        = @sdRefRowId,
 												@pAgentCodeIn     = @sdAgentCodeIn,
 												@pTel             = @cSMSDtlItem,
@@ -649,11 +702,10 @@ BEGIN
 												@pResend		  = 'N',
 												@pErrCode		  = @pErrCode OUTPUT,
 												@pErrMsg		  = @pErrMsg OUTPUT;
-														--);
+											END
 
-											--OP#5763 20161207
-											IF @sUsrAPP_UOStatus = 'A' AND @pSendType <> 'CUST' AND @pSendType <> 'MANUAL' AND (@pType NOT LIKE 'SMS_CRM_%') BEGIN
-												SET @sdSMSProvider = 'SUNSMS'
+											IF @sUsrSMS_SCStatus = 'A' AND @cSMSDtlItem like '%+86%' BEGIN
+												SET @sdSMSProvider = 'SMS_SC'
 												SET @sdSendSMS = 'Y';
 												EXEC [spa].[SetSMSDtl]
 												@pRefRowID        = @sdRefRowId,

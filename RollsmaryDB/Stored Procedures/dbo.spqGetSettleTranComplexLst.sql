@@ -528,6 +528,7 @@ BEGIN
 						ON mc.wCurrCode = estds.wSettleCurrCode
 					WHERE sstl.wAgentCodeIn = estl.wAgentCodeIn
 						AND sstl.wYearMth = estl.wYearMth
+						AND sstl.wSettleLineGrp = estl.wSettleLineGrp
 						AND sstl.wStatus <> 'X'
 					GROUP BY estds.wAgentCodeIn,
 						estds.wSettleCurrCode,
@@ -557,7 +558,7 @@ BEGIN
 			SELECT wAgentCodeIn,
 				SUM(wAmountHKD - wTotSetAmtHKD) AS wIOUAmt
 			FROM eIOUTran
-			WHERE wTranType IN ('IO', 'SO', 'CIO')
+			WHERE wTranType IN ('IO', 'SO', 'CIO','PO')
 				AND wStatus = 'O'
 			GROUP BY wAgentCodeIn
 			) AS iou
@@ -631,6 +632,7 @@ BEGIN
 						ON mc.wCurrCode = estds.wSettleCurrCode
 					WHERE sstl.wAgentCodeIn = estl.wAgentCodeIn
 						AND sstl.wYearMth = estl.wYearMth
+						AND sstl.wSettleLineGrp = estl.wSettleLineGrp
 						AND sstl.wStatus <> 'X'
 					GROUP BY estds.wAgentCodeIn,
 						estds.wSettleCurrCode,
@@ -660,7 +662,7 @@ BEGIN
 			SELECT wAgentCodeIn,
 				SUM(wAmountHKD - wTotSetAmtHKD) AS wIOUAmt
 			FROM eIOUTran
-			WHERE wTranType IN ('IO', 'SO', 'CIO')
+			WHERE wTranType IN ('IO', 'SO', 'CIO','PO')
 				AND wStatus = 'O'
 			GROUP BY wAgentCodeIn
 			) AS iou

@@ -3,6 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
+
 CREATE VIEW [dbo].[vwAgentRemarkHis]
 AS
 
@@ -25,8 +26,8 @@ SELECT
 	arh.wExpireDatetime, arh.wCrtBy, arh.wUserLineGrp, arh.wType, arh.wUpdBy, arh.wUpdDt, arh.wCrtDept, arh.wForFunction,
     c.wCName AS wForCompCName, a.wAgentCode, 
 	a.wCName AS wAgentCName, uc.wCName AS wCrtByCName, uu.wCName AS wUpdByCName, uc.wUsrId
-	,(CASE WHEN isnull(arh.wLocation,'') = '' THEN N'集團'  ELSE loc.wLocationStr END) as wTitle
-	,a.wLineGrp,
+	,(CASE WHEN ISNULL(arh.wLocation,'') = '' THEN N'集團'  ELSE loc.wLocationStr END) AS wTitle
+	,a.wLineGrp, a.wViewGrp,
     loc.wLocationStr, a.wAgentCode_Display
 FROM         
 	dbo.mAgentRemarkHis AS arh 

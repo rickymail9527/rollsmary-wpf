@@ -38,7 +38,9 @@ CREATE TABLE [dbo].[eRollTranDtl]
 [wRollSource] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTranDtl_wRollSource] DEFAULT (''),
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wGuid__616A6ED1] DEFAULT (''),
 [wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__345AFE94] DEFAULT ('N'),
-[wSettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTranDtl_wSettleCurrCode] DEFAULT ('')
+[wSettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTranDtl_wSettleCurrCode] DEFAULT (''),
+[wSettleInstantRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTranDtl_wSettleInstantRefNo] DEFAULT (''),
+[wPlaceUpdBy] [bigint] NOT NULL CONSTRAINT [DF_eRollTranDtl_wPlaceUpdBy] DEFAULT ((0))
 ) ON [PRIMARY]
 WITH
 (
@@ -454,8 +456,6 @@ END
 GO
 ALTER TABLE [dbo].[eRollTranDtl] ADD CONSTRAINT [PK_eRollTranDtl_1] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTranDtl12] ON [dbo].[eRollTranDtl] ([wAgentCodeIn]) INCLUDE ([wCompNo], [wDate], [wMonth], [wRolling], [wYear]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
-GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl15] ON [dbo].[eRollTranDtl] ([wAgentCodeIn]) INCLUDE ([RowID], [wCageCodeIn], [wCompNo], [wCurrCode], [wFxRateChip], [wMonth], [wRolling], [wSettleInstantTranNo], [wTranNo], [wYear]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl11] ON [dbo].[eRollTranDtl] ([wAgentCodeIn], [wSettleInstantTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
@@ -469,6 +469,8 @@ GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl06] ON [dbo].[eRollTranDtl] ([wDate]) INCLUDE ([RowID], [wCompNo], [wFxRate], [wFxRateChip], [wTranNo]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl13] ON [dbo].[eRollTranDtl] ([wGuid]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eRollTranDtl07] ON [dbo].[eRollTranDtl] ([wIOURefNo]) INCLUDE ([wRolling]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl04] ON [dbo].[eRollTranDtl] ([wPeriodCodeIn]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
 GO

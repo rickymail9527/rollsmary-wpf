@@ -55,8 +55,32 @@ BEGIN
 	SELECT @sYear = LEFT(@pYearMth ,4)
 	SELECT @sMonth = RIGHT(@pYearMth, 2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = @sSettleStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = @sSettleStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	IF (@pCheckDnLv = 'Y')
 	BEGIN
@@ -90,7 +114,7 @@ BEGIN
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, 'IOU' as wType, i.wCurrCode, isnull(sum(i.wAmount - i.wTotSetAmt),0)/@sBase, 'Y' as wCanMove
 			from cteAllIOUTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
-			Where i.wTranType In ('IO','SO','CIO') And i.wStatus='O'
+			Where i.wTranType In ('IO','SO','CIO','PO') And i.wStatus='O'
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 營運U
@@ -208,12 +232,12 @@ BEGIN
 	;WITH cteAllRollTran AS (
 		  SELECT ert.wAgentCodeIn, ert.wTranNo, ert.wCurrCode FROM dbo.eRollTran AS ert
 		  UNION ALL
-		  SELECT vrt.wAgentCodeIn, vrt.wTranNo, vrt.wCurrCode FROM arch.vwRollTran AS vrt WHERE @sUseArch = 'Y'
+		  SELECT vrt.wAgentCodeIn, vrt.wTranNo, vrt.wCurrCode FROM arch.vwRollTran AS vrt WHERE @sUseArchRollTran = 'Y'
 		),
 		cteAllRollTranDtl AS (
 		  SELECT ertd.wTranNo, ertd.wRolling, ertd.wYear, ertd.wMonth FROM dbo.eRollTranDtl AS ertd WHERE ertd.wYear + ertd.wMonth = @pYearMth
 		  UNION ALL
-		  SELECT vrtd.wTranNo, vrtd.wRolling, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArch = 'Y' AND vrtd.wYear = @sYear AND vrtd.wMonth = @sMonth
+		  SELECT vrtd.wTranNo, vrtd.wRolling, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArchRollTran = 'Y' AND vrtd.wYear = @sYear AND vrtd.wMonth = @sMonth
 	)
 	Insert into #sAgentRec	
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'轉碼' as wType, rt.wCurrCode, isnull(sum(rd.wRolling),0)/@sBase, 'Y' as wCanMove
@@ -224,13 +248,13 @@ BEGIN
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, rt.wCurrCode
 		HAVING isnull(sum(rd.wRolling),0) <> 0 
 	
-	SELECT @sUseArch = dbo.fnGetUseArch(@sSettleStartDateTime)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sSettleStartDateTime)
 
 	-- 消費
 	;WITH cteAllExpTran AS (
 	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM dbo.eExpTran AS eet
 	   UNION ALL
-	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM arch.vwExpTran WHERE @sUseArch = 'Y'
+	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM arch.vwExpTran WHERE @sUseArchExpTran = 'Y'
 	)
 	Insert into #sAgentRec	
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'消費' as wType, i.wCurCode, isnull(sum(i.wAmount),0)/@sBase, 'Y' as wCanMove
@@ -245,7 +269,7 @@ BEGIN
 	;WITH cteAllExpTran AS (
 	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM dbo.eExpTran AS eet
 	   UNION ALL
-	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM arch.vwExpTran WHERE @sUseArch = 'Y'
+	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM arch.vwExpTran WHERE @sUseArchExpTran = 'Y'
 	)
 	Insert into #sAgentRec	
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'卡消費' as wType, i.wCurCode, isnull(sum(i.wAmount),0)/@sBase, 'N' as wCanMove
@@ -314,12 +338,13 @@ BEGIN
 	-- 月結單
 	DECLARE @sFilterYearMth varchar(6) = FORMAT(DATEADD(MONTH,-6,GETDATE()),'yyyyMM')
 
-	SELECT @sFilterYearMth = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--SELECT @sFilterYearMth = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	set @sFilterYearMth = CONCAT(@pYearMth, '01')
 
 	;WITH cteAllSettleTran AS (
 		  SELECT wCurrCode, wCommissionCutoff, wAgentCodeIn, wYearMth, wStatus FROM dbo.eSettleTran AS est
 		  UNION ALL
-		  SELECT wCurrCode, wCommissionCutoff, wAgentCodeIn, wYearMth, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+		  SELECT wCurrCode, wCommissionCutoff, wAgentCodeIn, wYearMth, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	)
 	Insert into #sAgentRec
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'月結單' as wType, i.wCurrCode, isnull(sum(i.wCommissionCutoff),0)/@sBase, 'N' as wCanMove
@@ -340,5 +365,6 @@ BEGIN
 	DROP TABLE #sTmpLevelList
 
 END
+
 
 GO

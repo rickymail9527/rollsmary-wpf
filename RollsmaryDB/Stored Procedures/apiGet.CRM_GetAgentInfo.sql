@@ -20,11 +20,12 @@ BEGIN
 		wAgentCode			NVARCHAR(20) NOT NULL,	-- AgentCode
 		wAgentCode_Old		NVARCHAR(20) NOT NULL,	-- AgentCodeOld
 		wAgentCode_Src		NVARCHAR(20) NOT NULL,	-- AgentCode_Src
-		wAgentCName			NVARCHAR(30) NOT NULL,	-- Agent中文名稱
+		wAgentCName			NVARCHAR(50) NOT NULL,	-- Agent中文名稱
 		wLvlAgentCodeIn		VARCHAR(14) NOT NULL,	-- 上線
 		wAgentType			VARCHAR(15),	-- AGENT / GAMBLER
 		wLevelType			VARCHAR(50),	-- DEVELOPING / ROLLING / COMPOSITEDEV
 		wAccountType		VARCHAR(10) NOT NULL,	-- 級別, 1 - 7 see below
+		wAgentTiers			VARCHAR(10)	NOT NULL,   -- 尊華會級別
 		wType				VARCHAR(50),	-- AGENT, STRORE .....
 		--wAccountTypeName	NVARCHAR(5),	-- 1:太陽客戶, 2:金太陽, 3:卓越, 4:非凡, 5:奇蹟, 6:傳奇, 7:至尊
 		wIsShare			CHAR(1),		-- 股東 Y/N
@@ -115,24 +116,36 @@ BEGIN
 
 	--SELECT @sAgentCodeIn
 	-- For Agent customer type ratio -----------------------------------------------------------------------------------------------
+	CREATE TABLE #sTableRatio (
+	    wAgentCodeIn		VARCHAR(14),
+		wAgentCount			INT,
+		wGamblersCount		INT,
+		wAgentCapital		NUMERIC(18, 4),
+		wGamblersCapital	NUMERIC(18, 4),	 
+		wYearMonth			VARCHAR(6)
+	)
+	
+	INSERT INTO #sTableRatio (wAgentCodeIn, wAgentCount, wGamblersCount, wAgentCapital, wGamblersCapital, wYearMonth)
+	EXEC [spq].[GetAgentTypeRatio] @sAgentCodeIn
+
     DECLARE
     	@sRatioGambler	NUMERIC(18, 4)
 
-	DECLARE
-        @sTableRatio TABLE (
-        	wRowID		INT,
-            wYearMth	VARCHAR(6),
-            wCntGambler	INT,
-            wCntAgent	INT
-        )
+	--DECLARE
+ --       @sTableRatio TABLE (
+ --       	wRowID		INT,
+ --           wYearMth	VARCHAR(6),
+ --           wCntGambler	INT,
+ --           wCntAgent	INT
+ --       )
 	
-    INSERT INTO @sTableRatio exec spq.GetAgentSummaryCustRatio '', '', @sAgentCodeIn, 0, '', '', @sYearMth
+ --   INSERT INTO @sTableRatio exec spq.GetAgentSummaryCustRatio '', '', @sAgentCodeIn, 0, '', '', @sYearMth
     SELECT
-    	@sRatioGambler = SUM(wCntGambler) / SUM(wCntGambler + wCntAgent)
+    	@sRatioGambler = SUM(wGamblersCount) / SUM(wGamblersCount + wAgentCount)
     FROM
-    	@sTableRatio
+    	#sTableRatio
     WHERE
-    	wCntGambler + wCntAgent > 0
+    	wGamblersCount + wAgentCount > 0
 	
     SET @sRatioGambler = ISNULL(@sRatioGambler * 100, 0)
 	--SELECT @sRatioGambler
@@ -180,7 +193,8 @@ BEGIN
 		,wLvlAgentCodeIn = a.wUpLvlAgentCodeIn
 		,a.wAgentType
 		,a.wLevelType
-		,a.wAccountType
+		,'1' AS wAccountType
+		,a.wAccountType AS wAgentTiers
 		,a.wType
 		--,wAccountTypeName = luAccountType.wTitle
 		-- 股東:股本>0

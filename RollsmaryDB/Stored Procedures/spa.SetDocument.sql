@@ -88,6 +88,8 @@ GO
 					wUpdBy bigint,
 					wUpdDt datetime2(7),
 					wSysRemark nvarchar(200),
+					wGuid VARCHAR(30),
+					wSizeType CHAR(1),
 					wUpdByCName nvarchar(30)
 				)
 

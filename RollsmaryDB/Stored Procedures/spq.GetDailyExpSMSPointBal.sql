@@ -44,8 +44,25 @@ BEGIN
 	SET @sDefaultMainCompNo = dbo.fnGetMainCompNo(NULL, @pLocationGrp)
 	Select  @sDefaultMainCageCodeIn = wCageCodeIn From mCage Where wCompNo = @sDefaultMainCompNo and wCageCode ='001'
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONVERT(DATE, @pDate))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONVERT(DATE, @pDate))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheRollTran VARCHAR(1),
+				@sUseArcheExpTran VARCHAR(1),
+				@sUseArcheSettleTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONVERT(DATE, @pDate);
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime, -- varchar(20)
+							@pUseArch = @sUseArcheRollTran OUTPUT;
+
+
+		SET @sTable = 'eExpTran'
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime, -- varchar(20)
+							@pUseArch = @sUseArcheExpTran OUTPUT;
 
 	if (ISNULL(@pAgentCodeIn, '') = '') begin
 		-- Get Agent List without 外線
@@ -65,7 +82,7 @@ BEGIN
 		-- Get Today agent List
 		;WITH cteAllRollTranDtl AS
 		(
-			Select wAgentCodeIn, wCompNo, wCageCodeIn, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select wAgentCodeIn, wCompNo, wCageCodeIn, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select wAgentCodeIn, wCompNo, wCageCodeIn, wDate from dbo.eRollTranDtl WITH (nolock)
 		)
@@ -90,7 +107,7 @@ BEGIN
 		(
 			 SELECT wAgentCodeIn, wCompNo, wCageCodeIn, wDate FROM dbo.eExpTran AS eet
 			 UNION ALL
-			 SELECT wAgentCodeIn, wCompNo, wCageCodeIn, wDate FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+			 SELECT wAgentCodeIn, wCompNo, wCageCodeIn, wDate FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 		)
 		Insert into #sAgentSMSLst ( wAgentCodeIn )
 		SELECT DISTINCT
@@ -145,13 +162,19 @@ BEGIN
 	--SET @sNewCutOffYearMth = CASE when CONVERT(int,@sMonth) +1 > 12 then CAST(CONVERT(int,@sYear) + 1 AS VARCHAR(4)) else @sYear end +
 	--						 CASE when CONVERT(int,@sMonth) +1 > 12 then '1' else RIGHT('00'+CAST(CONVERT(int,@sMonth) +1 AS VARCHAR(2)),2)  END
     
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sSettleYearMth, '01'))
-	
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sSettleYearMth, '01'))
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@sSettleYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime, -- varchar(20)
+							@pUseArch = @sUseArcheSettleTran OUTPUT;
+								
 	--- Check if month end exist
 	;WITH cteAllSettleTran AS (
 	   SELECT wYearMth, wSettleLineGrp FROM dbo.eSettleTran AS est
 	   UNION ALL
-	   SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+	   SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
      )
 	Select @sMthEndCount=COUNT(*)
 			From cteAllSettleTran s 

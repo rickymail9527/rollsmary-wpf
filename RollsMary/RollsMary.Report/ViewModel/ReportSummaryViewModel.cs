@@ -1094,6 +1094,7 @@ namespace RollsMary.Report.ViewModel {
                         if (_rp.mLst != null && _rp.mLst.Any()) {
                             __paramList = _rp.mLst.ToList();
                             SetDICJ(pFunctionCd, __paramList);
+                            SetTelB(pFunctionCd, __paramList);
                             IsSelected = true;
                             foreach (var _item in __paramList) {
                                 ParamType _tmpType = Utils.ParseEnum<ParamType>(_item.wParamType);
@@ -1663,7 +1664,6 @@ namespace RollsMary.Report.ViewModel {
                             if (_comboBox != null && _comboBox.wSelectOption != null) _value = string.Format(_item.wParamName, _comboBox.wSelectOption.Key);
 
                             // int _compNo = SysInfo.UcCompany.Where(x => x.wCageCodeIn == _comboBox.wSelectOption.Key).Select(s => s.wCompNo).FirstOrDefault();
-
                             break;
                         case ParamType.LISTBOX:
                             InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
@@ -1833,7 +1833,6 @@ namespace RollsMary.Report.ViewModel {
                                 _toTime = _toTime.AddHours(23).AddMinutes(59).AddSeconds(59);
 
                                 _value = string.Format(_item.wParamName, Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime, ConstantString.STR_DATE), Utils.DateTimeToString(_toTime));
-
                             }
                             break;
                         case ParamType.UC_DATE:
@@ -1996,7 +1995,6 @@ namespace RollsMary.Report.ViewModel {
                     UcMthEndFxRateVM.SaveMthEndFxRate();
                 ReportRepository _repository = new ReportRepository();
                 GetExcelExportRp _grp = new GetExcelExportRp();
-
                 string _taskKey = Variable.Get_IncrementTaskKey("Report");
                 bool _isNoData = false;
                 try {
@@ -2005,8 +2003,9 @@ namespace RollsMary.Report.ViewModel {
                     if (_rp.msg == ConstantString.STR_OK) {
                         this.IsBusy = true;
                         SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
-
+                        
                         _grp = await _repository.GetExcelExport(_rp.bToken);
+
                         if (_grp.msg == "OK") {
                             if (_grp.pData == null || _grp.pData.Length == 0) {
                                 _isNoData = true;
@@ -2115,6 +2114,24 @@ namespace RollsMary.Report.ViewModel {
                 }
             }
         }
+
+        /// <summary>
+        /// 處理UE時不顯示某些條件
+        /// </summary>
+        /// <param name="pFunctionCd"></param>
+        /// <param name="pLst"></param>
+        private void SetTelB(string pFunctionCd, List<GetParamListResult> pLst) {
+            if (SysInfo.IsTelB) {
+                switch (pFunctionCd) {
+                    case "ROLLING1RPT":
+                    case "ROLLING2RPT":
+                        if (pLst != null) {
+                            pLst.RemoveAll(q => q.wLabelName == "txtShowInterCompanyInfo");
+                        }
+                        break;
+                }
+            }
+        }
         #endregion private functions
 
         #region "publi override function"
@@ -2132,7 +2149,6 @@ namespace RollsMary.Report.ViewModel {
                 string pFunctionCd = ParamIn.bFunctionCd;
                 LoadParamData(pFunctionCd);
             }
-
             base.Preload();
         }
 

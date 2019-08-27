@@ -44,7 +44,13 @@ SELECT
 	arc.wRollSource ,
 	arc.wGuid ,
 	arc.wArchive,
-	arc.wSettleCurrCode
+	arc.wSettleCurrCode,
+	arc.wPlaceUpdBy
 FROM [RollsMary].[dbo].eRollTranDtl AS arc
 WHERE 1 = 0;
+
+
+
+
+
 GO

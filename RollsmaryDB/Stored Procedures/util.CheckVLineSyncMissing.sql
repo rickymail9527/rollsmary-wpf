@@ -13,8 +13,18 @@ BEGIN
 	DECLARE @sCheckDT DATETIME2
 	SET @sCheckDT = DATEADD(HOUR, -25, RollsMary.dbo.fnUTC8Now());
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sCheckDT)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sCheckDT)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sCheckDT;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	CREATE TABLE #sTran (
 		RowID BIGINT,
@@ -45,7 +55,7 @@ BEGIN
 	;WITH cteAllRollTranDtl AS (
 			SELECT ertd.RowID, ertd.wUpdDt, ertd.wAgentCodeIn FROM dbo.eRollTranDtl AS ertd WHERE ertd.wRollDateTime >= @sCheckDT
 			UNION
-			SELECT vrtd.RowID, vrtd.wUpdDt, vrtd.wAgentCodeIn FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArch = 'Y' AND vrtd.wRollDateTime >= @sCheckDT
+			SELECT vrtd.RowID, vrtd.wUpdDt, vrtd.wAgentCodeIn FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArchRollTran = 'Y' AND vrtd.wRollDateTime >= @sCheckDT
 		)
 	INSERT INTO #sTran (RowID, wUpdDt, wType)
 	SELECT RowID, wUpdDt, wType = 'RollTranDtl' FROM cteAllRollTranDtl ct INNER JOIN #sAgent a ON ct.wAgentCodeIn = a.wAgentCodeIn
