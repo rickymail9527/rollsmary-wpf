@@ -13,12 +13,19 @@ CREATE PROCEDURE [spa].[SetProcessRollingCentre]
 	@pSystage				int,
 	@pStatus				char(1),
 	@pAgentCodeIn			varchar(14),
-	@pChipCode				varchar(14),
-	@pCurrCode				varchar(14),
-	@pRateType				varchar(14),
-	@pIsSkipNation			varchar(14),
+	@pChipCode				varchar(10),
+	@pCurrCode				varchar(3),
+	@pRateType				char(1),
+	@pIsSkipNation			char(1),
+	@pSettleCurrCode		varchar(3),
+	@pCompNo				INT,
     @pMainCompNo			INT,
+	@pUpdBy					BIGINT,
+	@pUpdDt					DATETIME2(7),
     @pNonceToken			VARCHAR(64), 
+	@pRefNo					VARCHAR(30),
+	@pPlayType				VARCHAR(15),
+	@pFxRate				NUMERIC(12,6),
     @pErrCode				INT = 0 OUTPUT,
     @pErrMsg				NVARCHAR(200) OUTPUT
 
@@ -41,11 +48,14 @@ BEGIN
 		@sRefRID				bigint,
 		@sAgentCodeIn			varchar(14),
 		@sNow					DATETIME2 = dbo.fnUTC8Now(),
-		@sBatchGuid				varchar(30)
+		@sBatchGuid				varchar(30),
+		@sRefNo					VARCHAR(30) = @pRefNo
 
 	 DECLARE @sReturnRowID TABLE (
 	    	RowID		BIGINT
 	    )
+
+	SET @sBeginTranCount = @@trancount;
 
 		--SELECT RowID from @sReturnRowID
 		--RETURN 
@@ -69,7 +79,7 @@ BEGIN
 		wGuid varchar(30),
 		wRefRid bigint,
 		wRefNo varchar(50),
-		wType varchar(10),
+		wType varchar(20),
 		wTranType varchar(5),
 		wCurrCode varchar(3),
 		wAmount numeric(18,4),
@@ -82,6 +92,11 @@ BEGIN
 		wCompNo_Org int,
 		wCageCodeIn_Org varchar(14),
 		wAgentCodeIn_Org varchar(14),
+		wAmount_Org numeric(18,4),
+		wSettleRid bigint,
+		wTotSetAmt_Org numeric(18,4),
+		wRollingXML NVARCHAR(4000),
+		wTransferXML NVARCHAR(4000),
 		RecordStage VARCHAR(1)
 	)
 
@@ -97,6 +112,7 @@ BEGIN
 		wRollTypeCode varchar(5),
 		wRollKey numeric(18,4),
 		wRatio numeric(18,4),
+		wRollKeyReal NUMERIC(18,4),
 		RecordStage VARCHAR(1)
 	)
 
@@ -124,7 +140,13 @@ BEGIN
 			SELECT @sXMLHdrStr = (
 				SELECT erc.RowID AS RowID, erc.wBatchGuid AS wBatchGuid, ISNULL(@pSystage,erc.wSystage) AS wSystage, ISNULL(@pStatus,erc.wStatus) AS wStatus, erc.wAgentCodeIn AS wAgentCodeIn,
 					ISNULL(@pChipCode,erc.wChipCode) AS wChipCode, ISNULL(@pCurrCode,erc.wCurrCode) AS wCurrCode,ISNULL( @pRateType,erc.wRateType) AS wRateType, 
-					ISNULL(@pIsSkipNation,erc.wIsSkipNation) AS wIsSkipNation
+					ISNULL(@pIsSkipNation,erc.wIsSkipNation) AS wIsSkipNation, ISNULL(@pSettleCurrCode,erc.wSettleCurrCode) AS wSettleCurrCode, '' AS wRefNo, 
+					
+					--Special Handle
+					--如果POKER 轉左做A 數唔可以轉返轉頭
+					CASE WHEN erc.wPlayType = 'A' THEN erc.wPlayType ELSE ISNULL(@pPlayType,erc.wPlayType) END  AS wPlayType, 
+					ISNULL(@pCompNo, 0) AS wCompNo,
+					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,erc.wFxRate) AS wFxRate
 				FROM dbo.eRollingCentre erc WHERE @pBatchGuid = erc.wBatchGuid
 				FOR XML RAW('Record'),
 				ROOT('DataSet')
@@ -132,18 +154,27 @@ BEGIN
 
 			EXEC [spa].[SetRollingCentre] @sXMLHdrStr, 'U', @pMainCompNo,@pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT, @sRefRID OUTPUT
 			
+			IF @pErrCode > 0 BEGIN
+				SET @pErrCode = 1;
+				RAISERROR (@pErrMsg, 16, 1);
+			END	
 		END
 		ELSE BEGIN
 			SELECT @sXMLHdrStr = (
 				SELECT 0 AS RowID, @pBatchGuid AS wBatchGuid, ISNULL(@pSystage,0) AS wSystage, 'O' AS wStatus, @pAgentCodeIn AS wAgentCodeIn,
 					ISNULL(@pChipCode,'') AS wChipCode, ISNULL(@pCurrCode,'') AS wCurrCode,ISNULL( @pRateType,'') AS wRateType, 
-					ISNULL(@pIsSkipNation,'') AS wIsSkipNation
+					ISNULL(@pIsSkipNation,'') AS wIsSkipNation, ISNULL(@pSettleCurrCode,'') AS wSettleCurrCode, @sRefNo AS wRefNo, ISNULL(@pPlayType,'') AS wPlayType, ISNULL(@pCompNo, 0) AS wCompNo, 
+					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,1) AS wFxRate
 				FOR XML RAW('Record'),
 				ROOT('DataSet')
 			)
 
 			EXEC [spa].[SetRollingCentre] @sXMLHdrStr, 'I', @pMainCompNo,@pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT, @sRefRID OUTPUT
 
+			IF @pErrCode > 0 BEGIN
+				SET @pErrCode = 1;
+				RAISERROR (@pErrMsg, 16, 1);
+			END	
 			--SELECT @pErrMsg
 		END
 
@@ -171,6 +202,11 @@ BEGIN
 				wCompNo_Org AS wCompNo_Org,
 				wCageCodeIn_Org AS wCageCodeIn_Org,
 				wAgentCodeIn_Org AS wAgentCodeIn_Org,
+				wAmount_Org AS wAmount_Org,
+				wSettleRid AS wSettleRid,
+				wTotSetAmt_Org AS wTotSetAmt_Org,
+				wRollingXML AS wRollingXML,
+				wTransferXML AS wTransferXML,
 				RecordStage AS RecordStage
 			FROM #sDataSetRollingCentreDtl s
 			FOR XML RAW('Record'),
@@ -179,6 +215,11 @@ BEGIN
 				
 		EXEC [spa].[SetRollingCentreDtl] @sXMLDtlStr, @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT,'N'
 
+		IF @pErrCode > 0 BEGIN
+			SET @pErrCode = 1;
+			RAISERROR (@pErrMsg, 16, 1);
+		END	
+
 		--=====================Rolling Centre Ratio=============================================================
 		SELECT @sXMLRatioStr = (
 			SELECT RowID AS RowID,
@@ -186,13 +227,19 @@ BEGIN
 				wRollTypeCode AS wRollTypeCode,
 				wRollKey AS wRollKey,
 				wRatio AS wRatio,
+				wRollKeyReal AS wRollKeyReal,
 				RecordStage AS RecordStage
 			FROM #sDataSetRollingCentreRatio s
 			FOR XML RAW('Record'),
 				ROOT('DataSet')
 			)
-				
+		
 		EXEC [spa].[SetRollingCentreRatio] @sXMLRatioStr, @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT,'N'
+
+		IF @pErrCode > 0 BEGIN
+			SET @pErrCode = 1;
+			RAISERROR (@pErrMsg, 16, 1);
+		END	
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
     		COMMIT
@@ -231,4 +278,12 @@ BEGIN
 	EXEC sp_xml_removedocument @sDtlDocHandle
 	EXEC sp_xml_removedocument @sRatioDocHandle
 END
+
+
+
+
+
+
+
+
 GO

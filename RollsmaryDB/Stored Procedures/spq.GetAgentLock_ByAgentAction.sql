@@ -18,8 +18,18 @@ BEGIN
 	DECLARE @sUTC8Now DATETIME2(7)
 	SET @sUTC8Now = DATEADD(SECOND, @sLockTime * -1, dbo.fnUTC8Now())
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sUTC8Now)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sUTC8Now)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchAgentLock VARCHAR(1);
+
+		SET @sTable = 'eAgentLock';
+		SET @sDateTime = @sUTC8Now;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchAgentLock OUTPUT;	--varchar(1)
 
     ;WITH cteAllAgentLock AS
     (
@@ -69,7 +79,7 @@ BEGIN
 		  val.wAuthID,
 		  val.wRemark,
 		  val.wMachineName
-	   FROM arch.vwAgentLock AS val WHERE @sUseArch = 'Y'
+	   FROM arch.vwAgentLock AS val WHERE @sUseArchAgentLock = 'Y'
     )
     SELECT
 	   eal.RowID,

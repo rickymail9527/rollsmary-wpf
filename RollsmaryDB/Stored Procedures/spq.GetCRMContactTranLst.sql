@@ -21,6 +21,7 @@ AS
 	SET @pContactStatus = ISNULL(@pContactStatus,'');
     SET @pFromDateTime = ISNULL(@pFromDateTime, CAST('1900-01-01' AS DATETIME2));
     SET @pToDateTime = ISNULL(@pToDateTime, CAST('2099-12-31' AS DATETIME2));    	
+	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn,'');
 				
     IF @@trancount = 0
       SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
@@ -43,7 +44,9 @@ AS
                  LEFT JOIN dbo.mUsr u ON u.RowID = ct.wUpdBy
                  WHERE  ( @pDeptCd = '' OR ct.wDeptCd = @pDeptCd )
                         AND ( @pContactStatus = '' OR ct.wContactStatus = @pContactStatus )
-                        AND (@pCategoryCd = '' OR ct.wCategoryCd = @pCategoryCd)
+						-- R#48223 CRM.dbo.eContactTran 的 wCategoryCd 字段是多值 相關的sp要改為Like 20180510
+                        --AND (@pCategoryCd = '' OR ct.wCategoryCd = @pCategoryCd)
+						AND (@pCategoryCd = '' OR ct.wCategoryCd LIKE '%' + @pCategoryCd +'%' )  
                         AND ( ct.wDateTo >= @pFromDateTime )
                         AND ( ct.wDateFrom < DATEADD(DAY, 1, @pToDateTime) )
 						AND (@pAgentCodeIn = '' OR ctp.wAgentCodeIn = @pAgentCodeIn )),
@@ -62,6 +65,7 @@ AS
     OPTION  ( RECOMPILE );
 
   END;
+
 
 
 GO

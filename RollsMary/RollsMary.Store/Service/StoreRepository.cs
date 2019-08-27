@@ -518,6 +518,18 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
+        public async Task<GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt) {
+            GetTelebetPropsChipTranListByRowIDRp _rtn = new GetTelebetPropsChipTranListByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetPropsChipTranListByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }      
+
         public async Task<SetTelebetTranDtlRp> SetTelebetTranDtl(GetTelebetTranDtlResult pData, string pFunctionCD, string pIsEasyBetFlow, char pActionType) {
             SetTelebetTranDtlRp _rtn = new SetTelebetTranDtlRp();
             using (var _client = CreateClient()) {
@@ -673,6 +685,28 @@ namespace RollsMary.Store.Service {
                     _rtn = await _client.GetAgentProfileHoldChipTranListAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTelebetPropsChipTranByRowIdRp> SetTelebetPropsChipTranByRowIdAsync(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {
+            SetTelebetPropsChipTranByRowIdRp _rtn = new SetTelebetPropsChipTranByRowIdRp();
+
+            SetTelebetPropsChipTranByRowIdRt pRt = new SetTelebetPropsChipTranByRowIdRt();
+
+            pRt.pRowID = telebetPropsChipRowId;
+            pRt.pUuidChipB = inputGuid;
+            pRt.pUuidRolling = "";            
+            pRt.pIsUuidChipB="Y";
+            pRt.pIsUuidRolling = "N";
+            pRt.pUpdBy = pUpdBy;
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTelebetPropsChipTranByRowIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
                 }
             }
             return _rtn;

@@ -11,7 +11,10 @@ CREATE TABLE [dbo].[mTeam]
 [wOrgRID] [bigint] NOT NULL CONSTRAINT [DF_mTeam_wOrgRID] DEFAULT ((0)),
 [wGroupID] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wGroupID] DEFAULT (''),
 [wSunPeopleID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wSunPeopleID] DEFAULT (''),
-[wLocation] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTeam__wLocation__7DC9E3B9] DEFAULT ('')
+[wLocation] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTeam__wLocation__7DC9E3B9] DEFAULT (''),
+[wExcludeMDKPI] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wIsIncludeMDKPI] DEFAULT ('N'),
+[wKPIDevelopmentRateType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wKPIDevelopmentRateType] DEFAULT (''),
+[wIncludeCreditRatioTarget] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wIncludeCreditRatioTarget] DEFAULT ('N')
 ) ON [PRIMARY]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -94,6 +97,10 @@ GO
 ALTER TABLE [dbo].[mTeam] ADD CONSTRAINT [PK_mTeam] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_mTeam01] ON [dbo].[mTeam] ([wYearMth], [wStatus], [wOrgRID]) ON [PRIMARY]
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'Y/N', 'SCHEMA', N'dbo', 'TABLE', N'mTeam', 'COLUMN', N'wExcludeMDKPI'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'DEVELOP開發率, RETENTION回頭率', 'SCHEMA', N'dbo', 'TABLE', N'mTeam', 'COLUMN', N'wKPIDevelopmentRateType'
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'', 'SCHEMA', N'dbo', 'TABLE', N'mTeam', 'COLUMN', N'wSunPeopleID'
 GO

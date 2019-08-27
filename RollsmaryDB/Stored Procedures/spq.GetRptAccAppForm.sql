@@ -27,7 +27,7 @@ BEGIN
 		wCompNo int,
 		wCompCName nvarchar(30),
 		wIntroducerStaff nvarchar(50),
-		wExpAutoTransfer char(1),
+		wFollowStaff nvarchar(50),
 		wAcctType varchar(30),
 		wAcctTypeCName nvarchar(50),
 		wAppliedBy nvarchar(30),
@@ -46,7 +46,9 @@ BEGIN
 		wTelSMS_IOU varchar(200),
 		wTelSMS_Exp varchar(200),
 		wHandledByName NVARCHAR(200),
+		wHandledByID VARCHAR(15),
 		wApprovedByName NVARCHAR(200),
+		wApprovedByID VARCHAR(15),
 		wSignRID bigint,
 
 		
@@ -201,7 +203,7 @@ BEGIN
 		ma.wCompNo,
 		mc.wCName as wCompCName, -- 開戶場館
 		ma.wIntroducerStaff, -- 介紹員工及員工號碼
-		'N' AS wExpAutoTransfer, -- 已接受消費自動轉賬
+		ISNULL(mu.wCName, mae.wFollowByUsrID) AS wFollowStaff, -- 已接受消費自動轉賬
 		ma.wAcctType, -- 申請類型
 		cat.wTitle as wAcctTypeCName, -- 申請類型
 		ma.wAppliedBy, -- 申請人身份
@@ -219,8 +221,10 @@ BEGIN
 		ma.wTelSMS, -- 短信號碼
 		ma.wTelSMS_IOU, -- 貨款號碼
 		ma.wTelSMS_Exp, -- 消費號碼
-		hu.wCName + ' ' + CAST(hu.wUsrId AS VARCHAR(14)) AS wHandledByName,
-		au.wCName + ' ' + CAST(au.wUsrId AS VARCHAR(14)) AS wApprovedByName,
+		hu.wCName AS wHandledByName,
+		hu.wUsrId AS wHandledByID,
+		au.wCName AS wApprovedByName,
+		au.wUsrId AS wApprovedByID,
 
 		@sAccAppFormSignRID as wSignRID,
 		
@@ -250,6 +254,8 @@ BEGIN
 		ISNULL(ctea.wAuShopping, '') as wAuShopping, -- 購物
 		ISNULL(ctea.wAuOther, '') as wAuOther -- 其他
 	from #sDataSet ma
+	INNER JOIN dbo.mAgentExt mae
+		ON mae.wAgentCodeIn = ma.wAgentCodeIn
 	left join mAgent ua
 		on ua.wAgentCodeIn = ma.wUpLvlAgentCodeIn
 	inner join mCompany mc
@@ -272,12 +278,17 @@ BEGIN
 		ON hu.RowID = ma.wUpdBy
 	LEFT JOIN dbo.mUsr au
 		ON au.RowID = ma.wApprovedby
+	LEFT JOIN dbo.mUsr mu
+		ON mu.wUsrId = mae.wFollowByUsrID
 	where 
 		ma.wAgentCodeIn = @pAgentCodeIn
 	order by 
 		ctea.wSort
 
 	EXEC sp_xml_removedocument @sDocHandle
+	
+	IF OBJECT_ID('tempdb..#sDataSet') IS NOT NULL
+		DROP TABLE #sDataSet
 END
 
 

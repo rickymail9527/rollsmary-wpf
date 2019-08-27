@@ -24,8 +24,9 @@ AS
 BEGIN
 
 	SET NOCOUNT ON;
-	IF @@trancount = 0
-		SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
+	-- 2019-04-17：fixed exception Snapshot isolation transaction failed accessing database 'RollsMary_Sync' because snapshot isolation is not allowed in this database
+	--IF @@trancount = 0
+	--	SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
 	DECLARE @sXMLStr	NVARCHAR(MAX),
 			@sFlowGuid  UNIQUEIDENTIFIER = NEWID(),
 			@sAgentCodeIn  VARCHAR(14),

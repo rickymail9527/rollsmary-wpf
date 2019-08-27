@@ -95,6 +95,8 @@ END
 GO
 ALTER TABLE [dbo].[mCurrencyPeriod] ADD CONSTRAINT [PK__mCurrencyPeriod__4D94879B] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod04] ON [dbo].[mCurrencyPeriod] ([wCurrCode], [wToCurrCode], [wYearMth]) INCLUDE ([wFxRate]) ON [PRIMARY]
+GO
 CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod02] ON [dbo].[mCurrencyPeriod] ([wType], [wDate]) INCLUDE ([wCurrCode], [wToCurrCode]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod01] ON [dbo].[mCurrencyPeriod] ([wType], [wToCurrCode], [wDate]) INCLUDE ([wCurrCode], [wFxRate], [wFxRateDivide]) ON [PRIMARY]

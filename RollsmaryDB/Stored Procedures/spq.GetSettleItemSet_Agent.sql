@@ -13,8 +13,18 @@ BEGIN
 
 	SELECT TOP 1 @sAgentCodeIn = wAgentCodeIn FROM dbo.mAgent WHERE (wAgentCode = @pAgentCode OR wAgentCode_Old = @pAgentCode) AND wType = 'AGENT' AND wStatus IN ('A','I');
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
 
 	;WITH cteAllSettleItemSet AS (
 	   SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04
@@ -35,7 +45,7 @@ BEGIN
 		,wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, wDrinkToCashRate_Share
 		,wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, wCurrCode
 		,wFxRate, wSettleCurrCode, wRemark, wPlayType
-	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	)
      SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04
 		,wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate

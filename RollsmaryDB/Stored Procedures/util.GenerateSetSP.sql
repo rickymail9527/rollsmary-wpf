@@ -207,7 +207,7 @@ AS
 
             IF @sBeginTranCount = 0
                 BEGIN
-                    IF @xstate != 0
+                    IF @xstate <> 0
                         ROLLBACK;
 
                     -- Write Log

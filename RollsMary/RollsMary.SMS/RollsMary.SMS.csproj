@@ -197,6 +197,12 @@
     <None Include="Service References\SMSService\SMSService91.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\SMSService\SMSService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMSService\SMSService93.xsd">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">

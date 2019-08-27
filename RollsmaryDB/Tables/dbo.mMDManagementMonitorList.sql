@@ -18,3 +18,5 @@ CREATE TABLE [dbo].[mMDManagementMonitorList]
 [wMDContactCategoryName] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 ) ON [OLTP_DFG]
 GO
+ALTER TABLE [dbo].[mMDManagementMonitorList] ADD CONSTRAINT [PK_mMDManagementMonitorList] PRIMARY KEY CLUSTERED  ([wDate], [wAgentCodeIn], [wCategory], [wSubCategory]) ON [OLTP_DFG]
+GO

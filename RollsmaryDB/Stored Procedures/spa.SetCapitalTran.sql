@@ -85,7 +85,7 @@ GO
 	                    wFreezeType varchar(10),wOperateRefNo varchar(20),wForeignRefNo varchar(20),wForeignTourNo varchar(20),wCurrCode char(3),
 	                    wFxRate numeric(12, 6),wAmountHKD numeric(18, 6),wAmount_ToNewHKD numeric(18, 6),wTotSetAmtHKD numeric(18, 6),wGrpTotAmtHKD numeric(18, 6),
 	                    wToken varchar(40),wMType varchar(10),wBPlayRefNo varchar(20),wFBPlayRefNo varchar(20),wTelbSessionID varchar(50), 
-						wTelebetRid BIGINT, wTelebetSessionID BIGINT, wCustExternalRollDtlRowID bigint
+						wTelebetRid BIGINT, wTelebetSessionID BIGINT, wCustExternalRollDtlRowID BIGINT
 	    )
 
 	    -- better don't put everything within try, for example
@@ -471,7 +471,8 @@ GO
 									,0 AS wCreditYellow_TypeDiff,0 AS wCreditForeign_TypeDiff,ct.wIOUContractNo,ct.wAuthBy,ct.wLocationGrp,ct.wCurrCode,ct.wExpiryDateTime, 
 									wForeignCapitalAmt = ISNULL(ct.wForeignCapitalAmt,0) + CASE WHEN ds.wType = 'C' THEN ISNULL(ds.wAmount,0) * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END ELSE 0 END
 									,wForeignCapitalAmtDiff = (CASE WHEN ds.wType = 'C' THEN ISNULL(ds.wAmount,0) * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END ELSE 0 END)
-									,ct.wFxRate,wShareDate = @sShareDate,wCreditExpiryDate = ct.wCreditExpiryDate, wExtGrpCreditAmt = ct.wExtGrpCreditAmt, wExtGrpCreditAmtDiff = ct.wExtGrpCreditAmtDiff
+									,ct.wFxRate,wShareDate = @sShareDate,wCreditExpiryDate = ct.wCreditExpiryDate, wExtGrpCreditAmt = ct.wExtGrpCreditAmt, wExtGrpCreditAmtDiff = ct.wExtGrpCreditAmtDiff,
+									ct.wCreditPresetAmt, ct.wPokerCreditAmt, ct.wPokerCreditAmtDiff
 								FROM eCreditTran ct 
 								LEFT JOIN #sDataSet_SetCapitalTran ds 
 								ON ct.wAgentCodeIn = ds.wAgentCodeIn
@@ -594,6 +595,9 @@ GO
 								,wForeignCapitalAmtDiff = CASE WHEN ds.wType = 'C' THEN ISNULL(ds.wAmount,0) * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END ELSE 0 END
 								,wFxRate = ds.wFxRate
 								,wShareDate = @sShareDate
+								,wCreditPresetAmt = 0
+								,wPokerCreditAmt = 0
+								,wPokerCreditAmtDiff = 0
 								FROM #sDataSet_SetCapitalTran ds 
 								WHERE wRowNum = @sRuningIndex 
 								FOR XML RAW('Record'), ROOT('DataSet')
@@ -1010,5 +1014,6 @@ GO
 			DROP TABLE #sAgentSet
 			
 	END
+
 
 GO

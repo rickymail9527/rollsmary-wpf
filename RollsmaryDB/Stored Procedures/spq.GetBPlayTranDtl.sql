@@ -28,8 +28,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pStartDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pStartDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheBPlayTran VARCHAR(1);
+
+	SET @sTable = 'eBPlayTran';
+	SET @sDateTime = @pStartDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBPlayTran OUTPUT; 		
 
 	/*
 	DECLARE @result TABLE  (
@@ -147,6 +156,7 @@ BEGIN
 	wLastBPlayTranDtlRID BIGINT NOT NULL ,
 	wAuthBy BIGINT NULL ,
 	wTips NUMERIC(18, 4) NULL,
+	wBPlayCashAmt NUMERIC(18,4) NULL,
 	wRollAmount NUMERIC NOT NULL ,
 	wTelbSessionID VARCHAR(35) NULL ,
 	wRollTranYearMth VARCHAR(35) NULL ,
@@ -159,14 +169,16 @@ BEGIN
 	wTelebetTranDtlRowID BIGINT NULL,
 	wRateType CHAR(1) NOT NULL ,
 	wSourceCurrCode VARCHAR(3) NOT NULL,
-	wCnt INT NULL
-
+	wCnt INT NULL,
+	wRewardCommRate NUMERIC(18, 4) NOT NULL,
+	wIsTelebetTranV3  VARCHAR(1) NOT NULL
     );
 
 	SELECT * FROM @result;
 	RETURN;
-	
+
 	--*/
+	
 	CREATE TABLE #sBPlayTran (
 		RowID BIGINT NOT NULL ,
 		wBPlayTranRID BIGINT NOT NULL ,
@@ -271,7 +283,8 @@ BEGIN
 		wIsDiffRate CHAR(1) NOT NULL,
 		wCustCName NVARCHAR(50),
 		wRateType CHAR(1) NOT NULL ,
-		wSourceCurrCode vARCHAR(3) NOT NULL 
+		wSourceCurrCode vARCHAR(3) NOT NULL,
+		wRewardCommRate NUMERIC(18, 4) NOT NULL 
     );
 
 	---------------------------------------
@@ -297,7 +310,7 @@ BEGIN
 				ISNULL(ot.wIsSecretPlay, 'N') AS wIsSecretPlay, ISNULL(ot.wIsMaxIOU, 'N') AS wIsMaxIOU, ISNULL(ot.wStoreLocal, 0) AS wStoreLocal,
 				ISNULL(ot.wLocalFxRate, 0) AS wLocalFxRate, ISNULL(ot.wMaxIOUHoldAmt, 0) AS wMaxIOUHoldAmt, ISNULL(ot.wIsStoreLocal, 'N') AS wIsStoreLocal,
 				otd.wAuthBy, otd.wRollAmount, ot.wTelbSessionID, ot.wTelebetRid, ot.wTelebetSessionID, ot.wExchangeCurrCode, ot.wIOURtnDigit, ot.wRollSource,
-				ot.wIsDiffRate, ot.wCustCName, ot.wRateType, ot.wSourceCurrCode
+				ot.wIsDiffRate, ot.wCustCName, ot.wRateType, ot.wSourceCurrCode, ot.wRewardCommRate
 			FROM eBPlayTran AS ot WITH (NOLOCK)
 				INNER JOIN eBPlayTranDtl AS otd WITH (NOLOCK) ON ot.RowID = otd.wBPlayTranRID
 				LEFT OUTER JOIN dbo.mAgent AS ma WITH (NOLOCK) ON otd.wAgentCodeIn = ma.wAgentCodeIn
@@ -345,9 +358,9 @@ BEGIN
 				ISNULL(ot.wIsSecretPlay, 'N') AS wIsSecretPlay, ISNULL(ot.wIsMaxIOU, 'N') AS wIsMaxIOU, ISNULL(ot.wStoreLocal, 0) AS wStoreLocal,
 				ISNULL(ot.wLocalFxRate, 0) AS wLocalFxRate, ISNULL(ot.wMaxIOUHoldAmt, 0) AS wMaxIOUHoldAmt, ISNULL(ot.wIsStoreLocal, 'N') AS wIsStoreLocal,
 				otd.wAuthBy, otd.wRollAmount, ot.wTelbSessionID, ot.wTelebetRid, ot.wTelebetSessionID, ot.wExchangeCurrCode, ot.wIOURtnDigit, ot.wRollSource,
-				ot.wIsDiffRate, ot.wCustCName, ot.wRateType, ot.wSourceCurrCode
+				ot.wIsDiffRate, ot.wCustCName, ot.wRateType, ot.wSourceCurrCode, ot.wRewardCommRate
 			FROM arch.vwBPlayTran AS ot WITH (NOLOCK)
-				INNER JOIN arch.vwBPlayTranDtl AS otd WITH (NOLOCK) ON @sUseArch = 'Y' AND ot.RowID = otd.wBPlayTranRID
+				INNER JOIN arch.vwBPlayTranDtl AS otd WITH (NOLOCK) ON @sUseArcheBPlayTran = 'Y' AND ot.RowID = otd.wBPlayTranRID
 				LEFT OUTER JOIN dbo.mAgent AS ma WITH (NOLOCK) ON otd.wAgentCodeIn = ma.wAgentCodeIn
 			WHERE  ( otd.RowID = @pRowID
 					OR ISNULL(@pRowID, '-1') = '-1'
@@ -387,7 +400,7 @@ BEGIN
            wCompCommRate, wCompDrinkRate, wCompDiscountRebateRate, wEndDate, wIsAdminMode, wDrinkRate, wDiscountRebateRate, wAddCustType, wCapitalType, wExpense,
            wCashOut, wCreditDay, wAirTicketRebate, wTableCheckOutAmt, wCustType, wCapLimit, wGuarantor, wExchangeStatus, wCapLimitAmt, wForeignType,
            wForeignCommRate, wIsSecretPlay, wIsMaxIOU, wStoreLocal, wLocalFxRate, wMaxIOUHoldAmt, wIsStoreLocal, wAuthBy, wRollAmount, wTelbSessionID, wTelebetRid,
-           wTelebetSessionID, wExchangeCurrCode, wIOURtnDigit, wRollSource, wIsDiffRate, wCustCName, wRateType, wSourceCurrCode
+           wTelebetSessionID, wExchangeCurrCode, wIOURtnDigit, wRollSource, wIsDiffRate, wCustCName, wRateType, wSourceCurrCode, wRewardCommRate
 		   )			
     SELECT * FROM cteBPlayTran
 
@@ -443,12 +456,21 @@ BEGIN
 		SELECT DISTINCT eft.wBPlayTranRID
 		FROM cteAllBPlayTranAgent AS eft
 		)
-	,cteBPlayInOut 
+	,cteBPlayTipsInOut 
 	AS (
 		SELECT 
 			bio.wBPlayTranDtlRID, SUM(bio.wAmount) AS wTips 
 		FROM dbo.eBPlayTranDtlInOut bio
 		INNER JOIN cteBPlayDtlRID bdr ON bio.wBPlayTranDtlRID = bdr.wBPlayTranDtlRID
+		WHERE bio.wInOutType = 'TIPS'
+		GROUP BY bio.wBPlayTranDtlRID
+		)
+	,cteBPlayCashInOut AS ( -- 2018-12-28：OP#4997，加多一種類型“取現”
+		SELECT 
+			bio.wBPlayTranDtlRID, SUM(bio.wAmount) AS wTotalAmt 
+		FROM dbo.eBPlayTranDtlInOut bio
+		INNER JOIN cteBPlayDtlRID bdr ON bio.wBPlayTranDtlRID = bdr.wBPlayTranDtlRID
+		WHERE bio.wInOutType = 'CASH'
 		GROUP BY bio.wBPlayTranDtlRID
 		)
 	,cteTelebetTranDtl
@@ -592,7 +614,8 @@ BEGIN
 			,ISNULL(otd.wIsStoreLocal, 'N') AS wIsStoreLocal
 			,ISNULL(otdLast.RowID,0) AS wLastBPlayTranDtlRID
 			,otd.wAuthBy
-			,ISNULL(cteIO.wTips,0) AS wTips
+			,ISNULL(cteTips.wTips,0) AS wTips
+			,ISNULL(cteCash.wTotalAmt, 0) AS wBPlayCashAmt
 			,otd.wRollAmount
 			,otd.wTelbSessionID
 			,ts.wRollTranYearMth
@@ -605,7 +628,10 @@ BEGIN
 			,ettd.RowID AS wTelebetTranDtlRowID
 			,otd.wRateType
 			,otd.wSourceCurrCode
-
+			,otd.wRewardCommRate,
+			--重要***************** Update Live時要Sync  SUNERP.dbo.TelebetTranPlayTypeInfo  table ***************************
+			--2019-02-20 加上check 是否是電投新版，用於Check B數管理--> B數交易Button 能否Click
+			wIsTelebetTranV3 = (CASE WHEN EXISTS(SELECT 1 FROM SUNERP.dbo.TelebetTranPlayTypeInfo ttpti WHERE ttpti.RefNo = otd.wRefNo)  THEN 'Y' ELSE 'N' END)
 		FROM #sBPlayTran AS otd
 		--FROM cteAllBplayTran AS ot
 		--INNER JOIN cteAllBplayTranDtl AS otd
@@ -640,8 +666,10 @@ BEGIN
 				AND comp.wHaveStaff = 1
 		LEFT OUTER JOIN cteMainCompInvolve AS cteInvolve
 			ON cteInvolve.wBPlayTranRID = otd.wBPlayTranRID
-		LEFT JOIN cteBPlayInOut AS cteIO
-			ON otd.RowID = cteIO.wBPlayTranDtlRID
+		LEFT JOIN cteBPlayTipsInOut AS cteTips
+			ON otd.RowID = cteTips.wBPlayTranDtlRID
+		LEFT JOIN cteBPlayCashInOut AS cteCash
+			ON otd.RowID = cteCash.wBPlayTranDtlRID
 		LEFT JOIN cteTelebetTranDtl_BPlay ettd
 			ON otd.wRefNo = ettd.wBPlayRefNo
 	
@@ -664,6 +692,9 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sBPlayTran') IS NOT NULL
 		DROP TABLE #sBPlayTran
 END
+
+
+
 
 
 

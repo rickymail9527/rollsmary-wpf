@@ -22,8 +22,8 @@ DECLARE @sRefNo VARCHAR(15),
 
 SELECT @sRefNo = wRefNo FROM eIOUTran WHERE RowID = @pRowID
 SELECT @sCurDateTime = wCurDateTime FROM eIOUTran WHERE RowID = @pRowID
-SELECT @sTotSetAmt = ISNULL(SUM(wAmount), 0) FROM eIOUTran WHERE wRefNo = @sRefNo AND wCurDateTime <= @sCurDateTime AND wTranType NOT IN ('IO','SO','CIO')
-SELECT @sAmount = ISNULL(MIN(wAmount), 0) FROM eIOUTran WHERE wRefNo = @sRefNo AND wTranType IN ('IO','SO','CIO')
+SELECT @sTotSetAmt = ISNULL(SUM(wAmount), 0) FROM eIOUTran WHERE wRefNo = @sRefNo AND wCurDateTime <= @sCurDateTime AND wTranType NOT IN ('IO','SO','CIO','PO')
+SELECT @sAmount = ISNULL(MIN(wAmount), 0) FROM eIOUTran WHERE wRefNo = @sRefNo AND wTranType IN ('IO','SO','CIO','PO')
 
 SELECT        IOU.RowID,
 			  IOU.wRefNo,

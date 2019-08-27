@@ -59,7 +59,7 @@ BEGIN
 		,wUpdEName = CAST('' AS	NVARCHAR(40))
 		,wAgentCodeIn = CAST('' AS	VARCHAR(14))
 		,wAgentCode = CAST('' AS	NVARCHAR(20))
-		,wCName = CAST('' AS	NVARCHAR(30))
+		,wCName = CAST('' AS	NVARCHAR(50))
 		,wAccountType = CAST('' AS	VARCHAR(10))
 		,wAgentType = CAST('' AS	VARCHAR(15))
 		,wLevelType = CAST('' AS	VARCHAR(50))
@@ -83,7 +83,7 @@ BEGIN
 		,wIsStoreLock = CAST('' AS VARCHAR(1))
 		,wBPlayRefNo = CAST('' AS VARCHAR(15))
 	RETURN
-*/
+--*/
 	create table #sTmp
 	(
 		wCompNo	INT
@@ -126,7 +126,7 @@ BEGIN
 		,wUpdEName	NVARCHAR(40)
 		,wAgentCodeIn	VARCHAR(14)
 		,wAgentCode	NVARCHAR(20)
-		,wCName	NVARCHAR(30)
+		,wCName	NVARCHAR(50)
 		,wAccountType	VARCHAR(10)
 		,wAgentType	VARCHAR(15)
 		,wLevelType	VARCHAR(50)

@@ -7,7 +7,24 @@ CREATE PROCEDURE [spq].[GetAgentByAgentCodeIn_Report] (@pAgentCodeIn VARCHAR(14)
 AS
 BEGIN
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
-
+	;WITH cteAuthAccess AS (
+		SELECT maaa.wAgentCodeIn,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_ROOM') THEN maaa.wValue END), 'N') AS wAuRoom,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_SHOPPING') THEN maaa.wValue END), 'N') AS wAuShopping
+		FROM dbo.mLookUp mlu
+		LEFT JOIN dbo.mAgentAuthAccess maaa
+			ON maaa.wAuTypeCode = mlu.wCode
+		WHERE mlu.wType = 'AG_AUTH_ACCESS'
+			AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_ROOM', 'AU_STORE', 'AU_SHOPPING')
+			AND (
+				wAgentCodeIn = ISNULL(@pAgentCodeIn, wAgentCodeIn)
+				OR @pAgentCodeIn = ''
+				)
+		GROUP BY maaa.wAgentCodeIn
+	)
 	SELECT 
 		ma.RowID,
 		ma.wCompNo,
@@ -41,10 +58,10 @@ BEGIN
 		ma.wIntroducerRemark,
 		ma.wAllLevelAgentCodeIn,
 		ma.wMemberCardNo,
-		ma.wAuComm,
-		ma.wAuStore,
-		ma.wAuIOU,
-		ma.wAuRoom,
+		ISNULL(caa.wAuComm, 'N') AS wAuComm,
+		ISNULL(caa.wAuStore, 'N') AS wAuStore,
+		ISNULL(caa.wAuIOU, 'N') AS wAuIOU,
+		ISNULL(caa.wAuRoom, 'N') AS wAuRoom,
 		ma.wAuTicket,
 		ma.wAuExp,
 		ma.wAuStoreBook,
@@ -141,7 +158,7 @@ BEGIN
 		ma.wOtherCage,
 		ma.wOtherCageType,
 		ma.wPost,
-		ma.wAuShopping,
+		ISNULL(caa.wAuShopping, 'N') AS wAuShopping,
 		ma.wTelSMS_Foreign,
 		ma.wCounty,
 		ma.wIOUContractNo,
@@ -168,12 +185,14 @@ BEGIN
 		ma.wExpireDatetime,
 		ma.wEliteMember
 	FROM dbo.mAgent ma
+	LEFT JOIN cteAuthAccess caa
+		ON caa.wAgentCodeIn = ma.wAgentCodeIn
 	LEFT JOIN dbo.mLookUp mlu
 		ON mlu.wType = 'AGENT_ACCT_TYPE'
 			AND ma.wAccountType = mlu.wCode
 	WHERE (
 			@pAgentCodeIn = ''
-			OR @pAgentCodeIn = wAgentCodeIn
+			OR @pAgentCodeIn = ma.wAgentCodeIn
 			)
 END
 GO

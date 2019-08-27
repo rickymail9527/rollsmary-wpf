@@ -251,7 +251,7 @@ BEGIN
 			i.wCompNo=@pCompNo 
 			AND i.wCageCodeIn = @pCageCodeIn
 			AND i.wStatus ='O' 
-			AND i.wTranType In ('IO','SO','CIO') 
+			AND i.wTranType In ('IO','SO','CIO','PO') 
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 		GROUP BY i.wCompNo, i.wCageCodeIn, i.wCurrCode
 
@@ -365,13 +365,22 @@ BEGIN
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 		GROUP BY ab.wCompNo, ab.wCageCodeIn, ab.wCurrCode
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYear, @sMonth, '01') ;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheRollTran OUTPUT; 
 
 		--- Rolling
 		;With cteAllWriteRollTran AS
 		(
-			Select RowID, wTranNo, wShowType, wChipCode from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wShowType, wChipCode from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wShowType, wChipCode  from RollsMary_Offline.dbo.eRollTran WITH (nolock)
 		), cteAllReadRollTran AS
@@ -379,7 +388,7 @@ BEGIN
 			Select vrt.RowID, vrt.wTranNo, vrt.wShowType, vrt.wChipCode from RollsMary.arch.vwRollTran vrt WITH (nolock) 
 			LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
 			WHERE wrt.wTranNo IS NULL
-			AND @sUseArch = 'Y'
+			AND @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select ert.RowID, ert.wTranNo, ert.wShowType, ert.wChipCode  from RollsMary.dbo.eRollTran ert WITH (nolock)
 			LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = ert.wTranNo
@@ -391,11 +400,11 @@ BEGIN
 			Select RowID, wTranNo, wShowType, wChipCode  from cteAllReadRollTran
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from RollsMary.dbo.eRollTranDtl WITH (nolock)
 			UNION ALL
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)
 		)
@@ -438,29 +447,34 @@ BEGIN
 		FROM RollsMary.dbo.mCompany mc
 		INNER JOIN RollsMary.dbo.mCage mca
 			ON mc.wCompNo = mca.wCompNo
-		INNER JOIN @sCurrList scl
-			ON scl.wCompNo = mc.wCompNo
+		INNER JOIN RollsMary.dbo.mCurrency scl
+			ON scl.wCompNo = 10
 		LEFT JOIN @sCompIOUAmt scia
 			ON scia.wCurrCode = scl.wCurrCode
-			AND scia.wCompNo = scl.wCompNo
+			AND scia.wCompNo = @sCompNo
 		LEFT JOIN @sCompSpecialIOUAmt scsia
 			ON scsia.wCurrCode = scl.wCurrCode
-			AND scsia.wCompNo = scl.wCompNo
+			AND scsia.wCompNo = @sCompNo
 		LEFT JOIN @sCashDepositeAmt scda
 			ON scda.wCurrCode = scl.wCurrCode
-			AND scda.wCompNo = scl.wCompNo
+			AND scda.wCompNo = @sCompNo
 		LEFT JOIN @sCustCashDepositeAmt sccda
 			ON sccda.wCurrCode = scl.wCurrCode
-			AND sccda.wCompNo = scl.wCompNo
+			AND sccda.wCompNo = @sCompNo
 		LEFT JOIN @sAgentBal sab
 			ON sab.wCurrCode = scl.wCurrCode
-			AND sab.wCompNo = scl.wCompNo
+			AND sab.wCompNo = @sCompNo
 		LEFT JOIN @sCompRollingAmt scra
 			ON scra.wCurrCode = scl.wCurrCode
-			AND scra.wCompNo = scl.wCompNo
+			AND scra.wCompNo = @sCompNo
 		WHERE 
 			mc.wCompNo = @sCompNo
 			AND mca.wCageCodeIn = @sCageCodeIn
+			AND mca.wCageCodeIn = @sCageCodeIn
+			AND (ISNULL(scia.wTotalIOU, 0) + ISNULL(scsia.wTotalCashIOU, 0) > 0
+			OR ISNULL(scda.wTotalCashDep, 0) + ISNULL(sab.wTotalMthlyInterest, 0) > 0
+			OR ISNULL(sab.wTotalCardDep, 0) + ISNULL(sccda.wTotalCustCashDep, 0) + ISNULL(sab.wTotalCapitalG, 0) > 0
+			OR ISNULL(scra.wTotalRolling, 0) > 0)
 
 	END
 	ELSE BEGIN

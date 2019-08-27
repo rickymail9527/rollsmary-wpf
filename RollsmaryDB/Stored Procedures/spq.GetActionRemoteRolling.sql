@@ -71,7 +71,7 @@ BEGIN TRY
 	DECLARE @tResult TABLE(
 		wAgentCodeIn	VARCHAR(14),
 		wLineGrp		NVARCHAR(10),
-		wCName			NVARCHAR(30),
+		wCName			NVARCHAR(50),
 		wCageCodeIn		VARCHAR(14),
 		wCageCName		NVARCHAR(30),
 		wCompNo			INT,

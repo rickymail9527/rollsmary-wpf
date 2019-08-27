@@ -133,7 +133,17 @@ namespace RollsMary.Data.Properties {
             }
         }
         
-         
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-sql2017;Initial Catalog=CRM;Persist Security Info=True;User ID=crm" +
+            "RollsmaryUser")]
+        public string CRMConnectionString1 {
+            get {
+                return ((string)(this["CRMConnectionString1"]));
+            }
+        }
+        
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
@@ -156,6 +166,6 @@ namespace RollsMary.Data.Properties {
             }
         }
         
-  
+        
     }
 }

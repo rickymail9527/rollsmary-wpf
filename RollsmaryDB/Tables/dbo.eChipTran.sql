@@ -204,9 +204,9 @@ BEGIN
 		SET @wTotAmt_Store = ROUND(@wTotAmt_Store + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'STORE_C' THEN 1 
 																														 WHEN @wStoreType = 'STORE_CC'THEN 1 
 																														 WHEN @wStoreType = 'STORE_CH' THEN 1 
+																														 WHEN @wStoreType = 'WIN_R' THEN 1
 																														 ELSE 0 END,4)
-		SET @wTotAmt_Win = ROUND(@wTotAmt_Win + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN' THEN 1 
-																													 WHEN @wStoreType = 'WIN_R' THEN 1
+		SET @wTotAmt_Win = ROUND(@wTotAmt_Win + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN' THEN 1 																													 
 																													 WHEN @wStoreType = 'WIN_C'THEN 1 
 																													 ELSE 0 END,4)
 		
@@ -214,9 +214,9 @@ BEGIN
 		SET @wGrpTotAmt_Store = ROUND(@wGrpTotAmt_Store + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'STORE_C' THEN 1 
 																															   WHEN @wStoreType = 'STORE_CC' THEN 1
 																															   WHEN @wStoreType = 'STORE_CH' THEN 1 
+																															   WHEN @wStoreType = 'WIN_R' THEN 1 
 																															   ELSE 0 END,4)
-		SET @wGrpTotAmt_Win = ROUND(@wGrpTotAmt_Win + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN' THEN 1 
-																														   WHEN @wStoreType = 'WIN_R' THEN 1 
+		SET @wGrpTotAmt_Win = ROUND(@wGrpTotAmt_Win + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN' THEN 1 																														   
 																														   WHEN @wStoreType = 'WIN_C' THEN 1 
 																														   ELSE 0 END,4)
 
@@ -224,9 +224,9 @@ BEGIN
 		SET @wLocTotAmt_Store = ROUND(@wLocTotAmt_Store + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'STORE_C' THEN 1 
 																															   WHEN @wStoreType = 'STORE_CC' THEN 1 
 																															   WHEN @wStoreType = 'STORE_CH' THEN 1 
+																															   WHEN @wStoreType = 'WIN_R' THEN 1
 																															   ELSE 0 END,4)
-		SET @wLocTotAmt_Win = ROUND(@wLocTotAmt_Win + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN' THEN 1 
-																														   WHEN @wStoreType = 'WIN_R' THEN 1  
+		SET @wLocTotAmt_Win = ROUND(@wLocTotAmt_Win + (case when @wTranType = 'CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN' THEN 1 																														     
 																														   WHEN @wStoreType = 'WIN_C'THEN 1 
 																														   ELSE 0 END,4)
 		
@@ -261,8 +261,8 @@ BEGIN
 				SET @sCashChipTranAmt_Win_W = (case when @wTranType='CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN' THEN 1 ELSE 0 END
 				SET @sCashChipTranAmt_Win_R = (case when @wTranType='CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN_R' THEN 1 ELSE 0 END
 				SET @sCashChipTranAmt_Win_C = (case when @wTranType='CS' then 1 else -1 end) * @wCashChip * CASE WHEN @wStoreType = 'WIN_C' THEN 1 ELSE 0 END
-				SET @sCashChipTranAmt_Store = @sCashChipTranAmt_Store_C + @sCashChipTranAmt_Store_CC + @sCashChipTranAmt_Store_CH;
-				SET @sCashChipTranAmt_Win = @sCashChipTranAmt_Win_W + @sCashChipTranAmt_Win_R + @sCashChipTranAmt_Win_C;
+				SET @sCashChipTranAmt_Store = @sCashChipTranAmt_Store_C + @sCashChipTranAmt_Store_CC + @sCashChipTranAmt_Store_CH + @sCashChipTranAmt_Win_R ;
+				SET @sCashChipTranAmt_Win = @sCashChipTranAmt_Win_W + @sCashChipTranAmt_Win_C;
 
 				if not exists (select wAgentCodeIn from mAgentBal where wAgentCodeIn = @wAgentCodeIn and wCompNo=@wCompNo AND wCageCodeIn=@wCageCodeIn AND wCounter=@wCounter and wCurrCode=@wCurrCode ) begin
 					Insert into mAgentBal (wAgentCodeIn, wCompNo, wCageCodeIn, wCounter, wStoreCashChip, wCurrCode, wChip_Store, wChip_Win, wChip_S_Cash, wChip_S_CashChip, wChip_S_Cheque, wChip_W_Remittance, wChip_W_Comm, wChip_W_Win) 
@@ -394,7 +394,7 @@ END
 GO
 ALTER TABLE [dbo].[eChipTran] ADD CONSTRAINT [PK__eChipTra__FFEE7450815EAF5F] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PI_eChipTran02] ON [dbo].[eChipTran] ([wAgentCodeIn]) ON [PRIMARY]
+CREATE NONCLUSTERED INDEX [PI_eChipTran02] ON [dbo].[eChipTran] ([wAgentCodeIn]) INCLUDE ([RowID]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eChipTran05] ON [dbo].[eChipTran] ([wAgentCodeIn], [wSettleInstantTranNo]) INCLUDE ([wCashChip], [wCompNo]) ON [PRIMARY]
 GO

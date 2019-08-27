@@ -24,10 +24,14 @@ AS
     DECLARE @sLastDate DATETIME;
     DECLARE @sLastDateOfMonth DATETIME;
     DECLARE @sSpecialCompNo NVARCHAR(100);
-    SET @sFirstDate = DATEADD(DAY, -1, DATEADD(MONTH, DATEDIFF(MONTH, 0, @pDate), 0));
+    DECLARE @sTourLst VARCHAR(MAX)='';
+	SET @sFirstDate = DATEADD(DAY, -1, DATEADD(MONTH, DATEDIFF(MONTH, 0, @pDate), 0));
     SET @sLastDate = DATEADD(DAY, 1, @pDate);
     SET @sLastDateOfMonth = DATEADD(d, -1, DATEADD(m, DATEDIFF(m, 0, @pDate) + 1, 0));
     SELECT @sSpecialCompNo = wValue FROM mSysTable WHERE wItemCode = 'ACCSUM_SPECIALDATE_COMP';
+	
+	
+	   
 
     DECLARE
 	   @sDay	 INT,
@@ -77,6 +81,31 @@ AS
     INTO #sCurrRate
     FROM dbo.fnGetCurrListByDate('', 'HKD', dbo.fnUTC8Now());
 
+	-- Get 團名 List By Date ------------------------------
+    WITH    cteTourList
+              AS ( SELECT DISTINCT
+                            l.wCode ,
+                            l.wSeqNo
+                   FROM     dbo.eCompWinLossTran wl WITH ( NOLOCK )
+                            INNER JOIN dbo.eCompWinLossTranDtl wld WITH ( NOLOCK ) ON wld.wCompWLTranRowID = wl.RowID
+                            INNER JOIN dbo.mLookUp l WITH ( NOLOCK ) ON l.wCode = wld.wCompName
+                                                                        AND l.wType = 'ACCT_WL_COMP'
+                                                                        AND l.wActive = 'Y'
+                   WHERE    wDate = @pDate
+                            AND wCompNo IN ( 25, 56 )
+                 )
+        SELECT  @sTourLst = STUFF(( SELECT  ',' + l.wCode
+                                    FROM    cteTourList l
+                                    ORDER BY ( CASE WHEN l.wSeqNo IS NULL THEN 99999
+                                                    ELSE l.wSeqNo
+                                               END )
+                                  FOR
+                                    XML PATH('')
+                                  ), 1, 1, ''); 		 
+
+    SET @sTourLst = ISNULL(@sTourLst, 'SUNCITY');
+	-----------------------------------------------------------------------------------------------
+
     /*
 	老闆:4月17日 凱旋門上下數如下:
 	(太陽城)A日上353月上5,398月轉193,500;B日下373月上4,116月轉187,800;
@@ -93,6 +122,8 @@ AS
 	   BEGIN
 		  BEGIN TRAN;
 	   END;
+
+	
 
 	   SELECT
 		  fgcwdfss.wCompCode,
@@ -118,7 +149,7 @@ AS
 		  fgcwdfss.wMonthlyCasinoWL,
 		  fgcwdfss.wSort
 	   INTO #sCompWLData
-	   FROM dbo.fnGetCompWLDataForSpecialSMS('25,26', 'SUNCITY,L Arc,CHAO,SAN LI,ZUNSHANG', @pDate, 'COMPWLCOMP', 'HKD', '', 'N', 10000) AS fgcwdfss;
+	   FROM dbo.fnGetCompWLDataForSpecialSMS('25,26', @sTourLst, @pDate, 'COMPWLCOMP', 'HKD', '', 'N', 10000) AS fgcwdfss;
 
 	   SELECT @sUpdbyID = mu.wUsrId FROM dbo.mUsr mu WHERE mu.RowID = @pUpdby;
 	   SET @sUpdbyID = ISNULL(@sUpdbyID, '');

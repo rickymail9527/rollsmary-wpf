@@ -18,7 +18,7 @@ CREATE PROCEDURE [spa].[SynRecToOtherParties]
 	*/
 
 	@pCompMainNo	INT,
-	@pActionName	VARCHAR(100),	-- AGENT, AGENT_CRM2015_ACCTUPDOWN, EXPENSE_INSTANT, USER
+	@pActionName	VARCHAR(100),	-- AGENT, AGENT_CRM2015_ACCTUPDOWN, EXPENSE_INSTANT, USER 
 	@pSyncRefRowID	BIGINT,  ---  data RowID
 	@pSyncData		XML,  ---  sync using parameter data
 	@pActionType	VARCHAR(10), -- I/U/D
@@ -51,7 +51,8 @@ BEGIN
 		 wAccountTypeName NVARCHAR(50) NULL ,
 		 wLineGrp NVARCHAR(10) NULL ,
 		 wViewGrp NVARCHAR(10) NULL ,
-		 wBossTel NVARCHAR(MAX) NULL
+		 wBossTel NVARCHAR(MAX) NULL,
+		 wIsActivatePoker CHAR(1) NULL		 
 		);
 
 	CREATE TABLE #sTmpSyncAgentList_AUTH (
@@ -100,20 +101,23 @@ BEGIN
 		SET @sSyncRefRowID = @pSyncRefRowID;
 		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pSyncData
 
-		IF @pActionName IN ('AGENT') BEGIN
+		IF @pActionName IN ('AGENT','AGENT_IMMEDIATE') BEGIN
 			DECLARE @sAgent_AgentCodeIn  VARCHAR(14), @sAgent_AgentCode NVARCHAR(20), @sAgent_UpLvlAgentCodeIn VARCHAR(14), @sAgent_AccountType NVARCHAR(15), @sAgent_CompNo INT
 			DECLARE @sAgent_Type VARCHAR(50), @sAgent_AuthIdentity VARCHAR(10), @sAgent_Status CHAR(1), @sAgent_WrttenLang VARCHAR(50)
 			DECLARE @sIsExist_TmpAgentList VARCHAR(1) = 'N'
-					
+			DECLARE @sCompNo INT, @sCompCName NVARCHAR(30), @sLocation VARCHAR(50)
 			-- Get Agent Info			
-			SELECT * 
+			SELECT m.*, ISNULL(pa.IsActivatePoker,'N') AS wIsActivatePoker,ISNULL(pa.ExcludePokerComm,'N') AS wExcludePokerComm,ISNULL(pa.IsPokerMNotic,'N') AS wIsPokerMNotic
 				INTO #sSyncAgentList
-				FROM dbo.mAgent 
+				FROM dbo.mAgent m
+				LEFT JOIN SUNERP.dbo.PokerAgent AS pa ON m.wAgentCodeIn = pa.AgentCodeIn
 				WHERE RowID = @sSyncRefRowID
 
-			SELECT @sAgent_AgentCodeIn = ISNULL(wAgentCodeIn,''), @sAgent_AgentCode = ISNULL(wAgentCode,''), @sAgent_UpLvlAgentCodeIn = ISNULL(wUpLvlAgentCodeIn,''), @sAgent_AccountType = ISNULL(wAccountType,''), @sAgent_CompNo = wCompNo,
-					@sAgent_Type = ISNULL(wType,''), @sAgent_AuthIdentity = ISNULL(wAuthIdentity,''), @sAgent_Status = ISNULL(wStatus,''), @sAgent_WrttenLang = ISNULL(wWrittenLang, '')
-				FROM #sSyncAgentList
+			SELECT @sAgent_AgentCodeIn = ISNULL(wAgentCodeIn,''), @sAgent_AgentCode = ISNULL(wAgentCode,''), @sAgent_UpLvlAgentCodeIn = ISNULL(wUpLvlAgentCodeIn,''), @sAgent_AccountType = ISNULL(wAccountType,''), @sAgent_CompNo = sal.wCompNo,
+					@sAgent_Type = ISNULL(wType,''), @sAgent_AuthIdentity = ISNULL(wAuthIdentity,''), @sAgent_Status = ISNULL(sal.wStatus,''), @sAgent_WrttenLang = ISNULL(wWrittenLang, ''),
+					@sCompNo = ISNULL(mc.wCompNo,0), @sCompCName = ISNULL(mc.wCName,''), @sLocation = ISNULL(mc.wLocation,'')
+				FROM #sSyncAgentList sal
+				LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = sal.wCompNo
 
 			IF @sAgent_AgentCodeIn = '' BEGIN
 				GOTO spExit;
@@ -125,7 +129,7 @@ BEGIN
 
 		-----------------------------
 		/* For Agent Insert, Update */
-		IF @pActionName ='AGENT'
+		IF @pActionName IN ('AGENT','AGENT_IMMEDIATE')
 		BEGIN
 			
 			/* Cancel Sync to UOApp at 2017/11/30
@@ -280,18 +284,20 @@ BEGIN
 			-- 一熊戶口同步（R#23405,OP#4682）
 			SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SUNAPP_URL'), ''));
 			IF (@sAgent_Type IN ('AGENT', 'AUTH') AND @sAgent_AuthIdentity != 'MDBOSS') AND @sSyncUrl != '' BEGIN
-				DECLARE @sTmpTelDialCode VARCHAR(500), @sTmpTel VARCHAR(500), @sTmpBindingSunAppTel NVARCHAR(300)
+				DECLARE @sTmpTelDialCode VARCHAR(max), @sTmpTel VARCHAR(max), @sTmpSunBinding VARCHAR(max), @sTmpBindingSunAppTel NVARCHAR(300)
 				DECLARE @cuTmpSunAppTel_RID INT, @cuTmpSunAppTel_Tel VARCHAR(500)
-				SET @sApiName = 'SUNAppAgent';
+				SET @sApiName = CASE WHEN @pActionName = 'AGENT_IMMEDIATE' THEN 'SUNAppAgent_IMMEDIATE' ELSE 'SUNAppAgent' END ;
 				SET @sSyncUrl = @sSyncUrl;
 				SET @pErrCode = 0
 				SET @pErrMsg = ''
 				SET @sTmpTelDialCode = ''
 				SET @sTmpTel = ''
+				SET @sTmpSunBinding = ''
 				
 
-				IF (@sAgent_Type = 'AGENT') BEGIN
-					-- Get mAgentExt-wBindingSunAppTel
+				IF (@sAgent_Type IN ('AGENT', 'AUTH')) BEGIN
+					-- Get mAgentExt-wBindingSunAppTe
+					/*
 					SET @sTmpBindingSunAppTel = ISNULL((SELECT wBindingSunAppTel FROM mAgentExt WHERE wBindingSunAppTel != '' AND wAgentCodeIn = @sAgent_AgentCodeIn AND wBindingSunAppTel LIKE '%[^a-zA-z]%'), '')
 					IF @sTmpBindingSunAppTel != '' BEGIN
 						--
@@ -371,6 +377,20 @@ BEGIN
 												(SELECT e.wTel FROM cteTel e) AS t FOR XML PATH('') 
 										)
 					END
+					*/
+					SELECT
+					 @sTmpTelDialCode = (SELECT  CAST(t.wDialCode as varchar(10)) + ',' 
+					FROM 
+						(SELECT e.wDialCode FROM dbo.eUsrSMSTel AS e WHERE e.wSMSGrp = 'TEL_GRP_TEL' AND e.wAgentCodeIn = @sAgent_AgentCodeIn) AS t FOR XML PATH('') 
+					),
+					@sTmpTel = (SELECT  t.wTel  + ',' 
+					FROM 
+					(SELECT e.wTel FROM dbo.eUsrSMSTel AS e WHERE e.wSMSGrp = 'TEL_GRP_TEL' AND e.wAgentCodeIn = @sAgent_AgentCodeIn) AS t FOR XML PATH('')
+					),
+					@sTmpSunBinding = (SELECT  t.wSunBinding  + ',' 
+					FROM 
+					(SELECT e.wSunBinding FROM dbo.eUsrSMSTel AS e WHERE e.wSMSGrp = 'TEL_GRP_TEL' AND e.wAgentCodeIn = @sAgent_AgentCodeIn) AS t FOR XML PATH('')
+					)
 
 					/* 2018-03-14 Nick OP#17288 如果綁定APP號碼沒有入時,不射去一熊做綁定
 					-- 取得tel
@@ -410,7 +430,9 @@ BEGIN
 											m.wCName as agent_cn_name,
 											m.wEName AS agent_en_name,
 											convert(varchar(1), m.wSex) AS sex,
-											ISNULL(mlu.wTitle,'') AS account_type_name,
+											CASE WHEN  charindex('-',mlu.wTitle) = 0 THEN ISNULL(mlu.wTitle,'') ELSE left(mlu.wTitle,charindex('-',mlu.wTitle)-1) END as wAccountTypeName,
+											CASE WHEN  charindex('-',mlu.wTitle) = 0 THEN '' ELSE right(mlu.wTitle, len(mlu.wTitle)-charindex('-',mlu.wTitle)) END as wAccountSubTypeName,
+											ISNULL(i.wValue, 'N') AS wHighlyValued,
 											m.wNationality AS nationality,
 											(CASE WHEN m.wBirthDate IS NULL THEN '' else convert(varchar(19), m.wBirthDate,120) END) AS birth_date,
 											m.wIDNo AS id_card_no,
@@ -418,10 +440,17 @@ BEGIN
 											'I' AS action_type,
 											@sTmpTelDialCode AS tel_code,
 											@sTmpTel AS tel,
+											@sTmpSunBinding AS bindingSunApp,
 											[dbo].[fnCountryCodeToLangCode](m.wWrittenLang) AS SMS_Language,
-											m.wStatus AS status
+											m.wStatus AS [status],
+											@sCompNo AS company_no,
+											@sCompCName AS company_name,
+											@sLocation AS [location],
+											m.wAccountType AS agent_tiers,
+											m.wIsActivatePoker AS is_activate_poker
 										FROM #sSyncAgentList m
-										INNER JOIN dbo.mLookUp mlu ON mlu.wType = 'AGENT_ACCT_TYPE' AND mlu.wCode = m.wAccountType
+										LEFT JOIN mlookup mlu on mlu.wType = 'AGENT_ACCT_TYPE' And mlu.wCode = m.wAccountType
+										LEFT JOIN mAgentIdentity AS i ON i.wAgentCodeIn = m.wAgentCodeIn AND i.wType = 'HIGHLY_VALUED'
 										FOR XML PATH ('agent')
 									)
 				END
@@ -446,7 +475,9 @@ BEGIN
 											m.wCName as agent_cn_name,
 											m.wEName AS agent_en_name,
 											convert(varchar(1), m.wSex) AS sex,
-											ISNULL(mlu.wTitle,'') AS account_type_name,
+											CASE WHEN  charindex('-',mlu.wTitle) = 0 THEN ISNULL(mlu.wTitle,'') ELSE left(mlu.wTitle,charindex('-',mlu.wTitle)-1) END as wAccountTypeName,
+											CASE WHEN  charindex('-',mlu.wTitle) = 0 THEN '' ELSE right(mlu.wTitle, len(mlu.wTitle)-charindex('-',mlu.wTitle)) END as wAccountSubTypeName,
+											ISNULL(i.wValue, 'N') AS wHighlyValued,
 											m.wNationality AS nationality,
 											(CASE WHEN m.wBirthDate IS NULL THEN '' else convert(varchar(19), m.wBirthDate,120) END) AS birth_date,
 											m.wIDNo AS id_card_no,
@@ -454,10 +485,17 @@ BEGIN
 											'U' AS action_type,
 											@sTmpTelDialCode AS tel_code,
 											@sTmpTel AS tel,
+											@sTmpSunBinding AS bindingSunApp,
 											[dbo].[fnCountryCodeToLangCode](@sAgent_WrttenLang) AS SMS_Language,
-											m.wStatus AS status
+											m.wStatus AS [status],
+											@sCompNo AS company_no,
+											@sCompCName AS company_name,
+											@sLocation AS [location],
+											m.wAccountType AS agent_tiers,
+											m.wIsActivatePoker AS is_activate_poker
 										FROM #sTmpSyncAgentList m
-										INNER JOIN dbo.mLookUp mlu ON mlu.wType = 'AGENT_ACCT_TYPE' AND mlu.wCode = m.wAccountType
+										LEFT JOIN mlookup mlu on mlu.wType = 'AGENT_ACCT_TYPE' And mlu.wCode = m.wAccountType
+										LEFT JOIN mAgentIdentity AS i ON i.wAgentCodeIn = m.wAgentCodeIn AND i.wType = 'HIGHLY_VALUED'
 										FOR XML PATH ('agent')
 									)
 				END
@@ -482,6 +520,205 @@ BEGIN
 									@pErrMsg = @pErrMsg OUTPUT
 				END
 			END
+
+
+
+					
+			/*******************/
+			-- Sync To Poker 一熊  OP#25936	
+			SET @sSyncUrl= ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_POKER_AGENTPROFILE_SUNAPP_URL' ), '');	
+				IF (@sAgent_Type IN ('AGENT') AND @sAgent_AuthIdentity != 'MDBOSS') AND @sSyncUrl != '' AND (SELECT wIsActivatePoker FROM #sSyncAgentList)='Y' BEGIN	
+				SET @sApiName = 'SUNAPP_POKER';
+				SET @sSyncUrl = @sSyncUrl;
+				SET @pErrCode = 0
+				SET @pErrMsg = ''				
+				SET @sDataXml = NULL
+				SET @sDataStr = NULL
+				
+
+				IF (@pActionType = 'I' OR @pActionType = 'U') BEGIN
+			
+							--DECLARE @TelList AS VARCHAR(max);
+							--SET @TelList= (SELECT  t.wTellist  + ','
+							--FROM (SELECT '{"dial_code"="'+wDialCode+'","tel"="'+wTel+'"}'AS wtellist FROM dbo.eUsrSMSTel WHERE wSMSGrp='TEL_GRP_TEL' AND wAgentCodeIn=@sAgent_AgentCodeIn) AS t FOR XML PATH(''));
+							/*
+							SET @sDataStr = (SELECT '{"agent_code_in":"'+( CASE WHEN m.wType='AUTH' THEN M.wUpLvlAgentCodeIn ELSE m.wAgentCodeIn  END)
+										+ '","team_agent_code_in":"' + mal.wAgentCodeIn
+										+ '","agentType":"' + m.wType
+										+ '","agent_type":"' + m.wAgentType
+										+ '","agentCode":"' + m.wAgentCode
+										+ '","agent_code_display":"' +m.wAgentCode_Display
+										+ '","agent_code":"' +m.wAgentCode
+										+ '","agent_code_old":"' + m.wAgentCode_Old
+										+ '","agent_level":' + m.wAgentLevel
+										+ ',"agentNickName":"' + m.wNickName
+										+ '","account_type_name":"' + m.wAccountType
+										+ '","agent_cname":"' + m.wCName
+										+ '","agent_ename":"' + m.wEName
+										+ '","poker_nick_name":"' + mae.wPokerNickName
+										+ '","sex":"' + convert(varchar(1), m.wSex)
+										+ '","id_type":"' +  m.wIDType 
+										+ '","id_no":"' + m.wIDNo 
+										+ '","birth_date":"' + (CASE WHEN m.wBirthDate IS NULL THEN '' else convert(varchar(19), m.wBirthDate,120) END)
+										+ '","agent_create_datetime":"' + m.wCreateDate
+										+ '","agent_update_datetime":"' + m.wUpdDt
+										+ '","tel_list":[' + CASE WHEN DATALENGTH(@TelList) > 0  THEN LEFT(@TelList,len(@TelList)-1)  ELSE '' END   
+										+ '],"location":"' + @sLocation
+										+ '","language":"' + m.wLang1
+										+ '","is_activate_poker":"' + mae.wIsActivatePoker
+										+'"}'  
+										FROM #sSyncAgentList m
+										INNER JOIN dbo.mLookUp mlu ON mlu.wType = 'AGENT_ACCT_TYPE' AND mlu.wCode = m.wAccountType
+										LEFT JOIN dbo.mAgentLevel mal ON m.wAgentCodeIn=mal.wAgentCodeIn AND MAL.wAgentLevel = 3
+										LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn=m.wAgentCodeIn)
+							*/
+							SET @sDataStr = (SELECT '{"scope":"'+ (CASE WHEN m.wAgentLevel = 3 THEN 'team' ELSE 'agent' END)
+											+ '","action":"' + (CASE WHEN m.wStatus = 'A' THEN 'upsert' ELSE 'stop' END) 
+											+ '","key":"' + m.wAgentCodeIn
+											+ '","is_poker_m_notic":"' + m.wIsPokerMNotic
+											+ '","exclude_poker_comm":"' + m.wExcludePokerComm
+											+ '"}'  
+											FROM #sSyncAgentList m
+											)
+																					
+
+					END	
+												
+											
+				IF @sDataStr <> ''
+				BEGIN
+					EXEC [spa].[WriteApiLog] 
+									@pCompNo = 10,
+									@pApiName = 'SUNAPP_POKER',
+									@pQueryStr = @sSyncUrl,
+									@pPostData = @sDataStr,
+									@pTranType = 'O',
+									@pSrc = 'SUNAPP_POKER',
+									@pResponse = '',
+									@pFailCnt = 0,
+									@pReferRID = @sSyncRefRowID,
+									@pStatus = 'O',
+									@pActionDt = NULL,
+									@pType = 'SYNC',
+									@pRtnCode = @pErrCode OUTPUT,
+									@pErrMsg = @pErrMsg OUTPUT
+				END
+			END
+
+			
+
+
+			/*******************/
+			-- Sync To SUNPBX  OP#23671					
+			
+			SET @sSyncUrl= ISNULL((SELECT wValue+'auth/sync' FROM dbo.mSysTable WHERE wItemCode = 'SYNC_AGENTFOLLOW_SUNPBX_URL' ), '');	
+		
+			IF (@sAgent_Type IN ('AGENT', 'AUTH') AND @sAgent_AuthIdentity != 'MDBOSS') AND @sSyncUrl != '' BEGIN	
+				SET @sApiName = 'SUNPBX';
+				SET @sSyncUrl = @sSyncUrl;
+				SET @pErrCode = 0
+				SET @pErrMsg = ''
+				SET @sTmpTelDialCode = ''
+				SET @sTmpTel = ''
+				SET @sTmpSunBinding = ''
+				SET @sDataXml = NULL
+				SET @sDataStr = NULL
+				
+
+				IF (@sAgent_Type IN ('AGENT', 'AUTH')) BEGIN				
+					SELECT
+					 @sTmpTelDialCode = (SELECT  CAST(t.wDialCode as varchar(10)) +','
+					FROM 
+						(SELECT e.wDialCode FROM dbo.eUsrSMSTel AS e WHERE e.wSMSGrp = 'TEL_GRP_TEL' AND e.wAgentCodeIn = @sAgent_AgentCodeIn) AS t FOR XML PATH('') 
+					),
+					@sTmpTel = (SELECT  t.wTel  + ',' 
+					FROM 
+					(SELECT e.wTel FROM dbo.eUsrSMSTel AS e WHERE e.wSMSGrp = 'TEL_GRP_TEL' AND e.wAgentCodeIn = @sAgent_AgentCodeIn) AS t FOR XML PATH('')
+					),
+					@sTmpSunBinding = (SELECT  t.wSunBinding  + ',' 
+					FROM 
+					(SELECT e.wSunBinding FROM dbo.eUsrSMSTel AS e WHERE e.wSMSGrp = 'TEL_GRP_TEL' AND e.wAgentCodeIn = @sAgent_AgentCodeIn) AS t FOR XML PATH('')
+					)					
+				END
+				IF (@pActionType = 'I' OR @pActionType = 'U') BEGIN
+			
+
+					/*SET @sDataXml = (SELECT 
+											m.wAgentCodeIn AS  agentCodeIn_Agent,
+											m.wAgentCodeIn as agentCodeIn,
+											m.wType as agentType,
+											m.wAgentCode_Display AS agentCode_Display,
+											m.wAgentCode_Old as agentCode_Old,
+											m.wAgentCode as agentCode,
+											m.wCName as agentCName,
+											m.wEName AS agentEName,
+											m.wNickName AS agentNickName,						
+											m.wAgentCodeIn as acsid,
+											convert(varchar(1), m.wSex) AS sex,
+											ISNULL(mlu.wTitle,'') AS accountTypeName,
+											m.wNationality AS nationality,
+											(CASE WHEN m.wBirthDate IS NULL THEN '' else convert(varchar(19), m.wBirthDate,120) END) AS birthDate,
+											left(@sTmpTelDialCode,len(@sTmpTelDialCode)-1)  AS telCode,									
+											LEFT(@sTmpTel,LEN(@sTmpTel)-1)  AS telNum,
+											left(@sTmpSunBinding,len(@sTmpSunBinding)-1) AS bindSunApp,
+											@sLocation AS location
+										FROM #sSyncAgentList m
+										INNER JOIN dbo.mLookUp mlu ON mlu.wType = 'AGENT_ACCT_TYPE' AND mlu.wCode = m.wAccountType
+										FOR XML PATH ('agent')
+									)
+									*/
+
+							SET @sDataStr = (SELECT '{"agentCodeIn_Agent":"'+( CASE WHEN m.wType='AUTH' THEN M.wUpLvlAgentCodeIn ELSE m.wAgentCodeIn  END)
+										+ '","agentCodeIn":"' + m.wAgentCodeIn
+										+ '","agentType":"' + m.wType
+										+ '","agentCode_Display":"' + m.wAgentCode_Display
+										+ '","agentCode_Old":"' +m.wAgentCode
+										+ '","agentCode":"' + m.wAgentCode
+										+ '","agentCName":"' + m.wCName
+										+ '","agentEName":"' + m.wEName
+										+ '","agentNickName":"' + m.wNickName
+										+ '","acsid":"' + m.wAgentCodeIn
+										+ '","sex":"' + convert(varchar(1), m.wSex)
+										+ '","accountTypeName":"' + (CASE WHEN  charindex('-',mlu.wTitle) = 0 THEN ISNULL(mlu.wTitle,'') ELSE left(mlu.wTitle,charindex('-',mlu.wTitle)-1) END)
+										+ '","accountSubTypeName":"' + (CASE WHEN  charindex('-',mlu.wTitle) = 0 THEN '' ELSE right(mlu.wTitle, len(mlu.wTitle)-charindex('-',mlu.wTitle)) END)
+										+ '","accountTypeName":"' + ISNULL(i.wValue, 'N')
+										+ '","nationality":"' + m.wNationality
+										+ '","birthDate":"' + (CASE WHEN m.wBirthDate IS NULL THEN '' else convert(varchar(19), m.wBirthDate,120) END)
+										+ '","agentDialCode":"' +  CASE WHEN DATALENGTH(@sTmpTelDialCode) > 0  THEN LEFT(@sTmpTelDialCode,len(@sTmpTelDialCode)-1)  ELSE '' END 
+										+ '","agentDialNum":"' + CASE WHEN DATALENGTH(@sTmpTel) > 0  THEN LEFT(@sTmpTel,len(@sTmpTel)-1)  ELSE '' END    
+										+ '","bindSunApp":"' +  CASE WHEN DATALENGTH(@sTmpSunBinding) > 0  THEN LEFT(@sTmpSunBinding,len(@sTmpSunBinding)-1)  ELSE '' END   
+										+ '","location":"' + @sLocation
+										+'"}'  
+										FROM #sSyncAgentList m
+										LEFT JOIN mlookup mlu on mlu.wType = 'AGENT_ACCT_TYPE' And mlu.wCode = m.wAccountType
+										LEFT JOIN mAgentIdentity AS i ON i.wAgentCodeIn = m.wAgentCodeIn AND i.wType = 'HIGHLY_VALUED')
+					END	
+										
+
+			--	SET @sDataStr = dbo.fn_XmlToJson(@sDataXml)
+
+					
+											
+				IF @sDataStr <> ''
+				BEGIN
+					EXEC [spa].[WriteApiLog] 
+									@pCompNo = 10,
+									@pApiName = 'SUNPBX',
+									@pQueryStr = @sSyncUrl,
+									@pPostData = @sDataStr,
+									@pTranType = 'O',
+									@pSrc = 'SUNPBX',
+									@pResponse = '',
+									@pFailCnt = 0,
+									@pReferRID = @sSyncRefRowID,
+									@pStatus = 'O',
+									@pActionDt = NULL,
+									@pType = 'SYNC',
+									@pRtnCode = @pErrCode OUTPUT,
+									@pErrMsg = @pErrMsg OUTPUT
+				END
+			END
+
 
 			/******************/
 			-- Sync To BTM (URL_BTM_AGENT_ACCOUNT_TYPE)
@@ -520,41 +757,42 @@ BEGIN
 				END
 			END
 
+
 			/******************/
 			-- Sync to CRM API (SYNC_CRM_URL)
-			SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL'), ''))
-			IF (@sAgent_Type IN ('AGENT', 'AUTH') AND @sAgent_AuthIdentity != 'MDBOSS') AND @sSyncUrl != '' BEGIN
-				DECLARE @sCRMLicKey AS varchar(40)
-				DECLARE @sCRMAgentCodeIn AS varchar(14)
-				SET @sApiName = 'CRM_API_' + 'AGENT';
-				SET @sSyncUrl = @sSyncUrl
-				SET @sCRMLicKey = ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY'), '')
-				SET @pErrCode = 0
-				SET @pErrMsg = ''
+			--SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL'), ''))
+			--IF (@sAgent_Type IN ('AGENT', 'AUTH') AND @sAgent_AuthIdentity != 'MDBOSS') AND @sSyncUrl != '' BEGIN
+			--	DECLARE @sCRMLicKey AS varchar(40)
+			--	DECLARE @sCRMAgentCodeIn AS varchar(14)
+			--	SET @sApiName = 'CRM_API_' + 'AGENT';
+			--	SET @sSyncUrl = @sSyncUrl
+			--	SET @sCRMLicKey = ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY'), '')
+			--	SET @pErrCode = 0
+			--	SET @pErrMsg = ''
 
-				IF @sSyncUrl !='' AND @sCRMLicKey !=''
-				BEGIN			
-					SET @sCRMAgentCodeIn =(CASE WHEN @sAgent_Type = 'AUTH' THEN @sAgent_UpLvlAgentCodeIn ELSE @sAgent_AgentCodeIn END);
-					SET @sSyncUrl = @sSyncUrl + '/api/updateAgent'+'?key='+@sCRMLicKey
-					SET @sDataStr = '{"AgentId":"'+ @sCRMAgentCodeIn +'"}'
+			--	IF @sSyncUrl !='' AND @sCRMLicKey !=''
+			--	BEGIN			
+			--		SET @sCRMAgentCodeIn =(CASE WHEN @sAgent_Type = 'AUTH' THEN @sAgent_UpLvlAgentCodeIn ELSE @sAgent_AgentCodeIn END);
+			--		SET @sSyncUrl = @sSyncUrl + '/api/updateAgent'+'?key='+@sCRMLicKey
+			--		SET @sDataStr = '{"AgentId":"'+ @sCRMAgentCodeIn +'"}'
 
-					EXEC [spa].[WriteApiLog] 
-						@pCompNo = @pCompMainNo,
-						@pApiName = @sApiName,
-						@pQueryStr = @sSyncUrl,
-						@pPostData = @sDataStr,
-						@pTranType = 'O',
-						@pSrc = 'MARY',
-						@pResponse = '',
-						@pFailCnt = 0,
-						@pReferRID = @sCRMAgentCodeIn,
-						@pStatus = 'O',
-						@pActionDt = NULL,
-						@pType = 'SYNC',
-						@pRtnCode = @pErrCode OUTPUT,
-						@pErrMsg = @pErrMsg OUTPUT
-				END
-			END
+			--		EXEC [spa].[WriteApiLog] 
+			--			@pCompNo = @pCompMainNo,
+			--			@pApiName = @sApiName,
+			--			@pQueryStr = @sSyncUrl,
+			--			@pPostData = @sDataStr,
+			--			@pTranType = 'O',
+			--			@pSrc = 'MARY',
+			--			@pResponse = '',
+			--			@pFailCnt = 0,
+			--			@pReferRID = @sCRMAgentCodeIn,
+			--			@pStatus = 'O',
+			--			@pActionDt = NULL,
+			--			@pType = 'SYNC',
+			--			@pRtnCode = @pErrCode OUTPUT,
+			--			@pErrMsg = @pErrMsg OUTPUT
+			--	END
+			--END
 			
 			/******************/
 			-- Sync To Smartsoft OtherLineGrp
@@ -582,136 +820,136 @@ BEGIN
 
 		-----------------------------
 		/* For CRM 2015 Agent Account UpDown */
-		ELSE IF @pActionName ='AGENT_CRM2015_ACCTUPDOWN'
-		BEGIN
+		--ELSE IF @pActionName ='AGENT_CRM2015_ACCTUPDOWN'
+		--BEGIN
 
-			/******************/
-			-- FOR CRM 2015
-			SET @sApiName = 'CRM_API_' + 'AgentIDChange';
-			SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL'), ''))
-			SET @sCRMLicKey = ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY'), '')
-			SET @pErrCode = 0
-			SET @pErrMsg = ''
+		--	/******************/
+		--	-- FOR CRM 2015
+		--	SET @sApiName = 'CRM_API_' + 'AgentIDChange';
+		--	SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL'), ''))
+		--	SET @sCRMLicKey = ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY'), '')
+		--	SET @pErrCode = 0
+		--	SET @pErrMsg = ''
 
-			IF @sSyncUrl !='' AND @sCRMLicKey !=''
-			BEGIN			
-				SET @SSyncUrl = @SSyncUrl + '/api/AgentIDChange' + '?key=' + @sCRMLicKey;
-				--SET @sSyncRefRowID = ISNULL((SELECT wTranRID FROM OPENXML (@sDocHandle, '/AgentAcctUpDownRec',2) WITH (wTranRID BIGINT)), 0)
+		--	IF @sSyncUrl !='' AND @sCRMLicKey !=''
+		--	BEGIN			
+		--		SET @SSyncUrl = @SSyncUrl + '/api/AgentIDChange' + '?key=' + @sCRMLicKey;
+		--		--SET @sSyncRefRowID = ISNULL((SELECT wTranRID FROM OPENXML (@sDocHandle, '/AgentAcctUpDownRec',2) WITH (wTranRID BIGINT)), 0)
 
-				SET @sDataXml = (SELECT 
-										wAgentCodeIn AS RollexId, 
-										wOldAccountType AS oldIdentity, 
-										'0' AS oldIsShareHolder,
-										wNewAccountType AS newIdentity,
-										'0' AS newIsShareHolder,
-										CONVERT(VARCHAR(19), wUpdDt, 120) AS changeDate
-									FROM OPENXML (@sDocHandle, '/AgentAcctUpDownRec',2)
-									WITH (wAgentCodeIn VARCHAR(14), wOldAccountType NVARCHAR(30), wNewAccountType NVARCHAR(30), wUpdDt DATETIME2)
-									FOR 
-									XML	PATH('magentacctupdown')
-								);
+		--		SET @sDataXml = (SELECT 
+		--								wAgentCodeIn AS RollexId, 
+		--								wOldAccountType AS oldIdentity, 
+		--								'0' AS oldIsShareHolder,
+		--								wNewAccountType AS newIdentity,
+		--								'0' AS newIsShareHolder,
+		--								CONVERT(VARCHAR(19), wUpdDt, 120) AS changeDate
+		--							FROM OPENXML (@sDocHandle, '/AgentAcctUpDownRec',2)
+		--							WITH (wAgentCodeIn VARCHAR(14), wOldAccountType NVARCHAR(30), wNewAccountType NVARCHAR(30), wUpdDt DATETIME2)
+		--							FOR 
+		--							XML	PATH('magentacctupdown')
+		--						);
 				
-				SET @sDataStr = dbo.fn_XmlToJson(@sDataXml)
-				IF @sDataStr <> ''
-				BEGIN
-					EXEC [spa].[WriteApiLog] 
-									@pCompNo = @pCompMainNo,
-									@pApiName = @sApiName,
-									@pQueryStr = @sSyncUrl,
-									@pPostData = @sDataStr,
-									@pTranType = 'O',
-									@pSrc = 'MARY',
-									@pResponse = '',
-									@pFailCnt = 0,
-									@pReferRID = @sSyncRefRowID,
-									@pStatus = 'O',
-									@pActionDt = NULL,
-									@pType = 'SYNC',
-									@pRtnCode = @pErrCode OUTPUT,
-									@pErrMsg = @pErrMsg OUTPUT
-				END
-			END
-		END 
+		--		SET @sDataStr = dbo.fn_XmlToJson(@sDataXml)
+		--		IF @sDataStr <> ''
+		--		BEGIN
+		--			EXEC [spa].[WriteApiLog] 
+		--							@pCompNo = @pCompMainNo,
+		--							@pApiName = @sApiName,
+		--							@pQueryStr = @sSyncUrl,
+		--							@pPostData = @sDataStr,
+		--							@pTranType = 'O',
+		--							@pSrc = 'MARY',
+		--							@pResponse = '',
+		--							@pFailCnt = 0,
+		--							@pReferRID = @sSyncRefRowID,
+		--							@pStatus = 'O',
+		--							@pActionDt = NULL,
+		--							@pType = 'SYNC',
+		--							@pRtnCode = @pErrCode OUTPUT,
+		--							@pErrMsg = @pErrMsg OUTPUT
+		--		END
+		--	END
+		--END 
 
 		-----------------------------
 		/* For Settle Instant Sync Expense */
-		ELSE IF @pActionName ='EXPENSE_INSTANT'
-		BEGIN
+		--ELSE IF @pActionName ='EXPENSE_INSTANT'
+		--BEGIN
 
-			/******************/
-			-- FOR CRM 2015		
-			SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL'), ''))
-			SET @sCRMLicKey = ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY'), '')
-			SET @pErrCode = 0
-			SET @pErrMsg = ''
+		--	/******************/
+		--	-- FOR CRM 2015		
+		--	SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL'), ''))
+		--	SET @sCRMLicKey = ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY'), '')
+		--	SET @pErrCode = 0
+		--	SET @pErrMsg = ''
 
-			IF @sSyncUrl !='' AND @sCRMLicKey !=''
-			BEGIN			
-				SET @sApiName = 'CRM_API_' + 'Expense';
-				SET @SSyncUrl = @SSyncUrl + '/api/updateExpense'+'?key=' + @sCRMLicKey;
+		--	IF @sSyncUrl !='' AND @sCRMLicKey !=''
+		--	BEGIN			
+		--		SET @sApiName = 'CRM_API_' + 'Expense';
+		--		SET @SSyncUrl = @SSyncUrl + '/api/updateExpense'+'?key=' + @sCRMLicKey;
 
-				SET @sDataXml = (Select
-										CAST(e.RowID AS VARCHAR(14)) as RollexId,
-										e.wCompNo AS CompNo,
-										e.wAgentCodeIn AS AgentId,
-										convert(VARCHAR(19), e.wCurDateTime,120) AS ExpenseDate,
-										e.wCurCode AS Currency,
-										e.wAmount AS Amount,
-										ISNULL(e.wRemark,'') AS Description,
-										ISNULL(e.wVoucherNo,'') AS ReferenceNo
-									FROM eExpTran e
-									WHERE
-										e.RowID=@sSyncRefRowID  
-									FOR XML PATH ('expense')
-								)
+		--		SET @sDataXml = (Select
+		--								CAST(e.RowID AS VARCHAR(14)) as RollexId,
+		--								e.wCompNo AS CompNo,
+		--								e.wAgentCodeIn AS AgentId,
+		--								convert(VARCHAR(19), e.wCurDateTime,120) AS ExpenseDate,
+		--								e.wCurCode AS Currency,
+		--								e.wAmount AS Amount,
+		--								ISNULL(e.wRemark,'') AS Description,
+		--								ISNULL(e.wVoucherNo,'') AS ReferenceNo
+		--							FROM eExpTran e
+		--							WHERE
+		--								e.RowID=@sSyncRefRowID  
+		--							FOR XML PATH ('expense')
+		--						)
 				
-				SET @sDataStr = dbo.fn_XmlToJson(@sDataXml)
-				IF @sDataStr <> ''
-				BEGIN
-					EXEC [spa].[WriteApiLog] 
-									@pCompNo = @pCompMainNo,
-									@pApiName = @sApiName,
-									@pQueryStr = @sSyncUrl,
-									@pPostData = @sDataStr,
-									@pTranType = 'O',
-									@pSrc = 'MARY',
-									@pResponse = '',
-									@pFailCnt = 0,
-									@pReferRID = @sSyncRefRowID,
-									@pStatus = 'O',
-									@pActionDt = NULL,
-									@pType = 'SYNC',
-									@pRtnCode = @pErrCode OUTPUT,
-									@pErrMsg = @pErrMsg OUTPUT
-				END
-			END	
-			/* Cancel CRM2011 Old API at 20160323
-				ELSE 
-				/******************/
-				-- FOR CRM 2011 
-				BEGIN
-					SET @sApiName = 'updateExpense';
-					SET @sSyncUrl = '';
-					SET @sDataStr = '';
+		--		SET @sDataStr = dbo.fn_XmlToJson(@sDataXml)
+		--		IF @sDataStr <> ''
+		--		BEGIN
+		--			EXEC [spa].[WriteApiLog] 
+		--							@pCompNo = @pCompMainNo,
+		--							@pApiName = @sApiName,
+		--							@pQueryStr = @sSyncUrl,
+		--							@pPostData = @sDataStr,
+		--							@pTranType = 'O',
+		--							@pSrc = 'MARY',
+		--							@pResponse = '',
+		--							@pFailCnt = 0,
+		--							@pReferRID = @sSyncRefRowID,
+		--							@pStatus = 'O',
+		--							@pActionDt = NULL,
+		--							@pType = 'SYNC',
+		--							@pRtnCode = @pErrCode OUTPUT,
+		--							@pErrMsg = @pErrMsg OUTPUT
+		--		END
+		--	END	
+		--	/* Cancel CRM2011 Old API at 20160323
+		--		ELSE 
+		--		/******************/
+		--		-- FOR CRM 2011 
+		--		BEGIN
+		--			SET @sApiName = 'updateExpense';
+		--			SET @sSyncUrl = '';
+		--			SET @sDataStr = '';
 
-					EXEC [spa].[WriteApiLog] 
-									@pCompNo = @pCompMainNo,
-									@pApiName = @sApiName,
-									@pQueryStr = @sSyncUrl,
-									@pPostData = @sDataStr,
-									@pTranType = 'O',
-									@pSrc = 'Rollex',
-									@pResponse = '',
-									@pFailCnt = 0,
-									@pReferRID = @sSyncRefRowID,
-									@pStatus = 'O',
-									@pActionDt = NULL,
-									@pType = '',
-									@pRtnCode = @pErrCode OUTPUT,
-									@pErrMsg = @pErrMsg OUTPUT				
-				END
-			*/
-		END
+		--			EXEC [spa].[WriteApiLog] 
+		--							@pCompNo = @pCompMainNo,
+		--							@pApiName = @sApiName,
+		--							@pQueryStr = @sSyncUrl,
+		--							@pPostData = @sDataStr,
+		--							@pTranType = 'O',
+		--							@pSrc = 'Rollex',
+		--							@pResponse = '',
+		--							@pFailCnt = 0,
+		--							@pReferRID = @sSyncRefRowID,
+		--							@pStatus = 'O',
+		--							@pActionDt = NULL,
+		--							@pType = '',
+		--							@pRtnCode = @pErrCode OUTPUT,
+		--							@pErrMsg = @pErrMsg OUTPUT				
+		--		END
+		--	*/
+		--END
 
 		-----------------------------
 		/* For User Insert, Update, Delete */
@@ -862,4 +1100,20 @@ END
 			AND wCrtDt > '2017/11/01 14:56'
 	ORDER BY wCrtDt Desc
 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 GO

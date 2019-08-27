@@ -17,7 +17,7 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-        DECLARE @sUseArch VARCHAR(1);
+        --DECLARE @sUseArch VARCHAR(1);
 	----返回table
 	--DECLARE  @sRtnTable AS TABLE (
 	--	wTabType VARCHAR(30),
@@ -57,6 +57,23 @@ AS
 		--返回的table
 		;
 
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheAgentContact VARCHAR(1),
+				@sUseArcheCustWinLossTran VARCHAR(1);
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = DATEADD(DAY, -90, @sCurDateTime);
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
+
         CREATE TABLE #sRtnTable
             (
               wTabType VARCHAR(30) ,
@@ -78,7 +95,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -203,7 +220,7 @@ AS
                 FROM    #sTmpAgentList sa
                 GROUP BY sa.wAgentCodeIn;
 
-        SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+        --SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
 
         WITH    cteAgentContactCurrentMonth
                   AS ( SELECT   ac.wAgentCodeIn
@@ -217,7 +234,7 @@ AS
                        SELECT   ac.wAgentCodeIn
                        FROM     arch.vwAgentContact ac
                                 INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheAgentContact = 'Y'
                                 AND ac.wContactDateTime BETWEEN @sCurMonthStartDateTime
                                                         AND   @sCurMonthEndDateTime
                                 AND ac.wStatus = 'A'
@@ -281,7 +298,7 @@ AS
 	--AgentChangeV2-->新增戶口        （新轉到登入同事跟進但同事未進行接觸）
 	--UNION ALL
 	--AgentChangeV2-->流失戶口
-        SELECT  @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime));
+        --SELECT  @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime));
 
         WITH    cteAllCustWinLossTran
                   AS ( SELECT   RowID ,
@@ -296,7 +313,7 @@ AS
                                 wRollTranNo ,
                                 wStartTime
                        FROM     arch.vwCustWinLossTran AS vcwlt WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheCustWinLossTran = 'Y'
                                 AND vcwlt.wStartTime BETWEEN DATEADD(DAY, -90,
                                                               @sCurDateTime)
                                                      AND     @sCurDateTime

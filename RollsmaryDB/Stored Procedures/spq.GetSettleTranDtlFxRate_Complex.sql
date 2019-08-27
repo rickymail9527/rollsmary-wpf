@@ -13,9 +13,26 @@ CREATE PROCEDURE [spq].[GetSettleTranDtlFxRate_Complex]
 )
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
 
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran_TryRun VARCHAR(1),
+				@sUseArchSettleTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
 	Create table #sSettleTranFxRateComplex
     (	
 		wSeqNo int,
@@ -80,7 +97,7 @@ BEGIN
 		WITH cteAllSettleTran_TryRun AS (
 			 SELECT wSettleTranNo, wAgentCodeIn, wCompNo, wYearMth FROM dbo.eSettleTran_TryRun AS esttr with (nolock)
 			 UNION ALL
-			 SELECT wSettleTranNo, wAgentCodeIn, wCompNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr with (nolock) WHERE @sUseArch = 'Y'
+			 SELECT wSettleTranNo, wAgentCodeIn, wCompNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr with (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		)
 		insert into #sSettleTranNoLst (wLocationGrp, wSettleTranNo)
 		  Select m.wLocationGrp, wSettleTranNo 
@@ -94,7 +111,7 @@ BEGIN
 		WITH cteAllSettleTran AS (
 			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo FROM dbo.eSettleTran AS est with (nolock)
 			UNION ALL
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo FROM arch.vwSettleTran AS vst with (nolock) WHERE @sUseArch = 'Y'
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo FROM arch.vwSettleTran AS vst with (nolock) WHERE @sUseArchSettleTran = 'Y'
 		)
 		insert into #sSettleTranNoLst (wLocationGrp, wSettleTranNo)
 		  Select m.wLocationGrp, wSettleTranNo 

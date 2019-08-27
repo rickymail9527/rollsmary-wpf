@@ -12,7 +12,7 @@ CREATE PROCEDURE [dbo].[spqGetIOUOutstandingByAgent]
 	@pAgentCodeIn			varchar(14),
     @pCompNo				INT = 0, -- 0 for ALL
 	@pLocationGrp			VARCHAR(15),
-    @pLineGrp				VARCHAR(10) = '',
+    @pLineGrp				NVARCHAR(10) = '',
     @pCurrCode				VARCHAR(3) = ''
 )
 AS
@@ -90,9 +90,9 @@ BEGIN
 		AND
         	(@pCompNo = 0 OR iou.wCompNo = @pCompNo)
 		AND
-        	(@pLineGrp = '' OR a.wLineGrp = @pLineGrp)
+        	(@pLineGrp = '' OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
         AND
-        	(ce.wCompNo IS NULL OR a.wLineGrp = @pLineGrp)
+        	(ce.wCompNo IS NULL OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
         AND
         	(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
 		AND
@@ -123,7 +123,7 @@ BEGIN
  		AND 
 			iou.wAgentCodeIn = @pAgentCodeIn
 		AND
-        	(@pLineGrp = '' OR a.wLineGrp = @pLineGrp)
+        	(@pLineGrp = '' OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
         AND
 			iou.wTranType IN ('SO','IO','CIO')
         AND
@@ -131,7 +131,7 @@ BEGIN
 		AND
         	(@pCompNo = 0 OR iou.wCompNo = @pCompNo)
         AND
-        	(ce.wCompNo IS NULL OR a.wLineGrp = @pLineGrp)
+        	(ce.wCompNo IS NULL OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
         --AND --澳門之外的地方不能有海外, 營運單, 唔知點張個amount轉番去本地貨幣
         --	@pLocationGrp = 'mac01'
         --AND --不確定其他存款是否可以 外幣 歸還營運, 海外單

@@ -43,7 +43,8 @@ BEGIN
     CREATE TABLE #sDataSet_OfflineRIDMapping
     (
         RowID BIGINT,
-        wTranDtlRID BIGINT,
+        wHeadTranDtlRID BIGINT,
+		wTailTranDtlRID BIGINT,
         wTableName VARCHAR(50),
         wOfflineRID BIGINT,
         wMappingStr VARCHAR(50),
@@ -189,7 +190,8 @@ BEGIN
 					INSERT INTO #sDataSet_OfflineRIDMapping
 					(
 						RowID,
-						wTranDtlRID,
+						wHeadTranDtlRID,
+						wTailTranDtlRID,
 						wTableName,
 						wOfflineRID,
 						wMappingStr,
@@ -197,7 +199,8 @@ BEGIN
 						wIsDeleted
 					)
 					SELECT RowID,
-						   wTranDtlRID,
+						   wHeadTranDtlRID,
+						   wTailTranDtlRID,
 						   wTableName,
 						   wOfflineRID,
 						   wMappingStr,
@@ -208,7 +211,8 @@ BEGIN
 						WITH
 						(
 							RowID BIGINT,
-							wTranDtlRID BIGINT,
+							wHeadTranDtlRID BIGINT,
+							wTailTranDtlRID BIGINT,
 							wTableName VARCHAR(50),
 							wOfflineRID BIGINT,
 							wMappingStr VARCHAR(50),
@@ -220,10 +224,11 @@ BEGIN
 					SET @sMapXML = 
 					(
 						SELECT	IIF(eotdm.RowID IS NOT NULL, eotdm.RowID, ds.RowID) AS RowID,
-								IIF(eotdm.RowID IS NOT NULL, eotdm.wTranDtlRID, @sTranDtlRID) AS wTranDtlRID,
+								IIF(eotdm.RowID IS NOT NULL, eotdm.wHeadTranDtlRID, @sTranDtlRID) AS wHeadTranDtlRID,
+								@sTranDtlRID AS wTailTranDtlRID,
 								ds.wTableName AS wTableName,
 								ds.wOfflineRID AS wOfflineRID,
-								IIF(eotdm.RowID IS NOT NULL, eotdm.wMappingStr, ds.wMappingStr) AS wMappingStr,
+								ISNULL(IIF(eotdm.RowID IS NOT NULL, eotdm.wMappingStr, ds.wMappingStr), '') AS wMappingStr,
 								IIF(eotdm.RowID IS NOT NULL, eotdm.wOnlineRID, ds.wOnlineRID) AS wOnlineRID,
 								IIF(eotdm.RowID IS NOT NULL, 'N', ds.wIsDeleted) AS wIsDeleted,
 								IIF(eotdm.RowID IS NOT NULL, 'U', 'I') AS RecordState

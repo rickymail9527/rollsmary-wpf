@@ -429,6 +429,18 @@
     <None Include="Service References\MarketingService\MarketingService12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService131.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService132.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService133.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -451,18 +463,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService93.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService94.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService95.xsd">
@@ -775,9 +775,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetDocument_MarketingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEAgentMDCompInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEReturnMCommSetRp.datasource">

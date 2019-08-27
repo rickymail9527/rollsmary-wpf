@@ -398,7 +398,7 @@ BEGIN
 					ISNULL(wRealInterestAmount, 0),
 					ISNULL(wRealPenalty, 0),
 					wRefNo,
-					wRemark = wRemark + CHAR(13) + CHAR(10)+'['+ SUBSTRING(CONVERT(VARCHAR(30),wInterestDate,112),1,4) + @lYear + SUBSTRING(CONVERT(VARCHAR(30),wInterestDate,112),5,2) + @lMonth + ', ' + wAgentCode_Display + ' ' + wAgentCName + ' ' + @lCapitalM + wRefNo + @lPayment + @lCreditTypeMonRate + CONVERT(VARCHAR, CAST((wInterestAmount / 10000.0) AS money), 1) + @lTenk + '(' + @lInterestRate + CONVERT(VARCHAR, CAST(wRate AS money), 1) + '%), ' + '[wPenalty]' + ' ,' + @lReal + CONVERT(VARCHAR, CAST((wConfrimInterestAmount / 10000.0) AS money), 1) + @lTenk + (CASE WHEN @pIsMonthlySendInterest = 0 THEN  ', ' + @lPoint + CONVERT(VARCHAR, CAST((wConfrimPoint/ISNULL((SELECT TOP 1 wFxRate FROM vwCurrencyRate WHERE wCurrCode = t.wCurrCode AND wToCurrCode = 'HKD'),0) ) AS money), 1) ELSE '' END) + ']',
+					wRemark = wRemark + CHAR(13) + CHAR(10)+'['+ SUBSTRING(CONVERT(VARCHAR(30),wInterestDate,112),1,4) + @lYear + SUBSTRING(CONVERT(VARCHAR(30),wInterestDate,112),5,2) + @lMonth + ', ' + wAgentCode_Display + ' ' + wAgentCName + ' ' + @lCapitalM + wRefNo + @lPayment + @lCreditTypeMonRate + CONVERT(VARCHAR, CAST((wInterestAmount / 10000.0) AS money), 1) + @lTenk + '(' + @lInterestRate + CONVERT(VARCHAR, CAST(wRate AS money), 1) + '%), ' + '[wPenalty]' + ' ,' + @lReal + CONVERT(VARCHAR, CAST((wConfrimInterestAmount / 10000.0) AS money), 1) + @lTenk + ']',
 					wShift,
 					wStatus,
 					ISNULL(wTtlPenalty, 0),
@@ -721,7 +721,7 @@ BEGIN
 												( wAgentCodeIn, wYearMth, wCompNo, wCageCodeIn, wTranType, wCurrCode, wInterest, wPoint, wDeductAmt,
 													wSettleCurrCode, wFxRate, wRemark, wCurDateTime, wRefNo, wBFSettleRid, wDrinkGrp, wProcessType, wRelateKey, wRelateBFRid )
 									SELECT 
-										sesl.wAgentCodeIn, @cYearMth, sesl.wCompNo, sesl.wCageCodeIn, 'H_PointDeExp', sesl.wCurrCode, 0, 0, @sDrinkNormalDeduct * @sSettleFxRate,
+										sesl.wAgentCodeIn, @cYearMth, sesl.wCompNo, sesl.wCageCodeIn, 'H_PointDeExp', sesl.wCurrCode, 0, 0, @sDrinkNormalDeduct,
 										@sSettleCurrCode, @sSettleFxRate, @cYearMth + N'月息', @sCurDateTime, @sGExpRefNo, 0, @sGExpDrinkGrp, 'BF_EXP_CARD', 
 										@sGExpRefNo + '_' + @cYearMth + '_P' + CAST(@sPointCount AS VARCHAR(3)), sesl.wRecordRID
 									FROM #sExpSummaryList sesl
@@ -814,7 +814,7 @@ BEGIN
 												( wAgentCodeIn, wYearMth, wCompNo, wCageCodeIn, wTranType, wCurrCode, wInterest, wPoint, wDeductAmt,
 													wSettleCurrCode, wFxRate, wRemark, wCurDateTime, wRefNo, wBFSettleRid, wDrinkGrp, wProcessType, wRelateKey, wRelateBFRid )
 									SELECT 
-										sesl.wAgentCodeIn, @cYearMth, sesl.wCompNo, sesl.wCageCodeIn, 'H_InterestDeExp', sesl.wCurrCode, 0, 0, @sDrinkNormalDeduct * @sSettleFxRate,
+										sesl.wAgentCodeIn, @cYearMth, sesl.wCompNo, sesl.wCageCodeIn, 'H_InterestDeExp', sesl.wCurrCode, 0, 0, @sDrinkNormalDeduct,
 										@sSettleCurrCode, @sSettleFxRate, @cYearMth + N'月息', @sCurDateTime, @sGExpRefNo, 0, @sGExpDrinkGrp, 'BF_EXP_CARD', 
 										@sGExpRefNo + '_' + @cYearMth + '_I' + CAST(@sInterestCount AS VARCHAR(3)), sesl.wRecordRID
 									FROM #sExpSummaryList sesl
@@ -907,7 +907,7 @@ BEGIN
 												( wAgentCodeIn, wYearMth, wCompNo, wCageCodeIn, wTranType, wCurrCode, wInterest, wPoint, wDeductAmt,
 													wSettleCurrCode, wFxRate, wRemark, wCurDateTime, wRefNo, wBFSettleRid, wDrinkGrp, wProcessType, wRelateKey, wRelateBFRid )
 									SELECT 
-										sesl.wAgentCodeIn, @cYearMth, sesl.wCompNo, sesl.wCageCodeIn, 'H_PointDeExp', sesl.wCurrCode, 0, 0, @sDrinkNormalDeduct * @sSettleFxRate,
+										sesl.wAgentCodeIn, @cYearMth, sesl.wCompNo, sesl.wCageCodeIn, 'H_PointDeExp', sesl.wCurrCode, 0, 0, @sDrinkNormalDeduct,
 										@sSettleCurrCode, @sSettleFxRate, @cYearMth + N'月息', @sCurDateTime, @sGExpRefNo, 0, @sGExpDrinkGrp, 
 										'BF_EXP', @sGExpRefNo + '_' + @cYearMth + '_P' + CAST(@sPointCount AS VARCHAR(3)), sesl.wRecordRID
 									FROM #sExpSummaryList sesl
@@ -1001,7 +1001,7 @@ BEGIN
 												( wAgentCodeIn, wYearMth, wCompNo, wCageCodeIn, wTranType, wCurrCode, wInterest, wPoint, wDeductAmt,
 													wSettleCurrCode, wFxRate, wRemark, wCurDateTime, wRefNo, wBFSettleRid, wDrinkGrp, wProcessType, wRelateKey, wRelateBFRid )
 									SELECT 
-										sesl.wAgentCodeIn, @cYearMth, sesl.wCompNo, sesl.wCageCodeIn, 'H_InterestDeExp', sesl.wCurrCode, 0, 0, @sDrinkNormalDeduct * @sSettleFxRate,
+										sesl.wAgentCodeIn, @cYearMth, sesl.wCompNo, sesl.wCageCodeIn, 'H_InterestDeExp', sesl.wCurrCode, 0, 0, @sDrinkNormalDeduct,
 										@sSettleCurrCode, @sSettleFxRate, @cYearMth + N'月息', @sCurDateTime, @sGExpRefNo, 0, @sGExpDrinkGrp, 'BF_EXP', 
 										@sGExpRefNo + '_' + @cYearMth + '_I' + CAST(@sInterestCount AS VARCHAR(3)), sesl.wRecordRID
 									FROM #sExpSummaryList sesl
@@ -1397,7 +1397,7 @@ BEGIN
 					
 				END
 				
-				IF (SELECT SUM(stmids.wPoint) FROM #sTmpMonthlyIntDtlSum stmids) <> 0
+				IF (SELECT COUNT(*) FROM #sTmpMonthlyIntDtlSum stmids) > 0 
 				BEGIN
 					-- OP#14550 月息戶口派息時自動扣除累欠消費
 					IF (@sIsDeductBFExp = 'Y') BEGIN

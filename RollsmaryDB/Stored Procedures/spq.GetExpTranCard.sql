@@ -78,8 +78,6 @@ BEGIN
 	INNER JOIN dbo.mAgent AS a WITH (NOLOCK) 
 		ON a.wAgentCodeIn = e.wAgentCodeIn 
 		AND a.wType = 'AGENT' 
-	INNER JOIN dbo.mSettlePeriod AS sp WITH (NOLOCK) 
-		ON sp.wPeriodCodeIn = e.wPeriodCodeIn 
 	LEFT JOIN dbo.mExpense AS em1 WITH (NOLOCK) 
 		ON em1.wCompNo = e.wCompNo  
 		AND em1.wCageCodeIn = e.wCageCodeIn
@@ -100,7 +98,7 @@ BEGIN
 		AND (ISNULL(@pLineGrp,'') = '' OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
 		AND (ISNULL(@pLocationGrp,'') = '' OR c.wLocationGrp = @pLocationGrp)
 		AND (ISNULL(@pCurrCode,'') = '' OR e.wCurCode = @pCurrCode)
-		AND (ISNULL(@pYearMth, '') = '' OR sp.wYear + sp.wMonth = @pYearMth)
+		AND (ISNULL(@pYearMth, '') = '' OR SUBSTRING(e.wPeriodCodeIn, CHARINDEX('_', e.wPeriodCodeIn)+1, 6) = @pYearMth)
 
 	;WITH cteAllExpTran AS (
 		  SELECT eet.RowID, eet.wCurDateTime, eet.wCurCode, eet.wAmount, eet.wDate, eet.wExpType, eet.wVoucherNo, eet.wRoomNo, eet.wExpTypeCode, eet.wExpCategory,
@@ -115,7 +113,7 @@ BEGIN
 	),
 	tResult AS(
 	    SELECT   
-			e.RowID,sp.wYear + sp.wMonth AS wYearMth, e.wCurDateTime,ac.wCardNo AS wMemberCardNo,a.wAgentCode,a.wCName AS wAgentCName,e.wShopName,e.wTranNo, e.wCurCode,e.wAmount,
+			e.RowID, SUBSTRING(e.wPeriodCodeIn, CHARINDEX('_', e.wPeriodCodeIn)+1, 6) AS wYearMth, e.wCurDateTime,ac.wCardNo AS wMemberCardNo,a.wAgentCode,a.wCName AS wAgentCName,e.wShopName,e.wTranNo, e.wCurCode,e.wAmount,
 		    e.wExpType,e.wRemark,p.wCName AS wUpdCName,e.wDate,c.wCName AS wCompCName, cg.wCName AS wCageCName, e.wCustName, e.wVoucherNo,e.wRoomNo, e.wExpTypeCode, e.wExpCategory, ISNULL(em1.wCName, N'') 
             + (CASE WHEN isnull(em1.wCName, '') <> '' AND isnull(em2.wCName, '') <> '' THEN ' - ' ELSE '' END) + (CASE WHEN em2.wCName IS NOT NULL 
             THEN em2.wCName ELSE '' END) + (CASE WHEN isnull(em2.wCName, '') <> '' AND isnull(em3.wCName, '') <> '' THEN ' - ' ELSE '' END) 
@@ -130,8 +128,6 @@ BEGIN
 		INNER JOIN dbo.mAgent AS a WITH (NOLOCK) 
 			ON a.wAgentCodeIn = e.wAgentCodeIn 
 			AND a.wType = 'AGENT'
-		INNER JOIN dbo.mSettlePeriod AS sp WITH (NOLOCK) 
-			ON sp.wPeriodCodeIn = e.wPeriodCodeIn 
 		LEFT JOIN dbo.mUsr AS p WITH (NOLOCK) 
 			ON p.RowID = e.wUpdBy 
 		LEFT JOIN dbo.mAgentCard AS ac WITH (NOLOCK) 
@@ -168,11 +164,12 @@ BEGIN
 			AND (ISNULL(@pLineGrp,'') = '' OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
 			AND (ISNULL(@pLocationGrp,'') = '' OR c.wLocationGrp = @pLocationGrp)
 			AND (ISNULL(@pCurrCode,'') = '' OR e.wCurCode = @pCurrCode)
-			AND (ISNULL(@pYearMth, '') = '' OR sp.wYear + sp.wMonth = @pYearMth)	
+			AND (ISNULL(@pYearMth, '') = '' OR SUBSTRING(e.wPeriodCodeIn, CHARINDEX('_', e.wPeriodCodeIn)+1, 6) = @pYearMth)	
 	)
 	SELECT t.*, @sCount AS wRecordCount, @sTotalAmount AS wTotalAmount
 		FROM tResult AS t 
 	ORDER BY t.wDate DESC OFFSET @pPageSize * (@pPageNum - 1) ROWS
 	FETCH NEXT @pPageSize ROWS ONLY;
 END
+
 GO

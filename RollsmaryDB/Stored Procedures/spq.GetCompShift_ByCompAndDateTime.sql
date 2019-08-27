@@ -11,8 +11,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDateTime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDateTime)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCompShift VARCHAR(1);
+
+	SET @sTable = 'eCompShift';
+	SET @sDateTime = @pDateTime;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCompShift OUTPUT; 
 
 	;WITH cteAllCompShift
 	AS (
@@ -20,7 +29,7 @@ BEGIN
 		FROM dbo.eCompShift AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wStartDateTime, wEndDateTime, wComplete, wUpdBy, wUpdDt, wLineGrp 
-		FROM arch.vwCompShift AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCompShift AS vct WITH (nolock) WHERE @sUseArcheCompShift = 'Y'
 	)
 	SELECT TOP 1 RowID, wCompNo, wCageCodeIn, wDate, wShift, wStartDateTime, wEndDateTime, wComplete, wUpdBy, wUpdDt, wLineGrp 
 		FROM cteAllCompShift

@@ -40,8 +40,19 @@ BEGIN
 	SET @pLocationGrp = ISNULL(@pLocationGrp,'');
 	SET @pYearMth = ISNULL(@pYearMth,'');
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),			
+			@sUseArcheSettleItemSet VARCHAR(1);
+			
+
+	SET @sTable = 'eSettleItemSet';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleItemSet OUTPUT;
+
 
 	;WITH cteAllSettleItemSet AS (
 	   SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
@@ -70,7 +81,7 @@ BEGIN
 				wIntroDrinkRate01, wIntroDrinkRate02,
 				wRewardsCommRate01,
 				wLineGrp, wEffectYearMth, wExpireYearMth, wCageCodeIn
-	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
      ),
 	vwTemp
 		AS(

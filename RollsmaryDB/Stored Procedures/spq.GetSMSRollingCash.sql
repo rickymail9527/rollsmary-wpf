@@ -6,9 +6,9 @@ GO
 ----------------------------------------------------------------------------------------
 CREATE PROCEDURE [spq].[GetSMSRollingCash] (
 	/*
-		exec [dbo].[spqGetSMSRollingCash] 1000318674
-		exec [dbo].[spqGetSMSRollingCash] 1003142678
-		exec [dbo].[spqGetSMSRollingCash] 1003631537
+		exec [spq].[GetSMSRollingCash] 1000318674
+		exec [spq].[GetSMSRollingCash] 1003142678
+		exec [spq].[GetSMSRollingCash] 1003631537
 	*/
 	@pRollID AS BIGINT
 	)
@@ -16,8 +16,9 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	/*
+	
 	-- edmx
+	/*
 	SELECT	cast(0 as bigint) as RowID,
 			cast(null as int) as wCompNo,
 			cast('' as varchar(10)) as wCageCodeIn,

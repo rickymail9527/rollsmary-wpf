@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-Create PROCEDURE [apiGet].[SC_GetAgentIVR] (
+CREATE PROCEDURE [apiGet].[SC_GetAgentIVR] (
 	@pAgentCodeIn VARCHAR(14)
 	)
 AS
@@ -14,7 +14,7 @@ BEGIN
 	*/
 	SET NOCOUNT ON;
 
-	SELECT ma.wIVRPwd
+	SELECT ma.wAgentCode, ma.wCName, ma.wIVRPwd
 	FROM dbo.mAgent ma		
 	WHERE ma.wAgentCodeIn = @pAgentCodeIn
 		

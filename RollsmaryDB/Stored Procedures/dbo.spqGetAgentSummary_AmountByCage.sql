@@ -116,6 +116,7 @@ BEGIN
     (	
 		wRID bigint,
 		wCompNo int,
+		wCageCodeIn VARCHAR(14),
     	wAgentCodeIn varchar(14),
     	wDnAgentCodeIn varchar(14),
     	wRollTypeCode varchar(10),
@@ -168,6 +169,7 @@ BEGIN
 
 	CREATE TABLE #BPlayDrinkList (
 		wCompNo INT,
+		wCageCodeIn VARCHAR(14),
 		wAgentCode NVARCHAR(20),
 		wAgentCodeIn varchar(14),
 		wCurrCode varchar(3),
@@ -176,6 +178,7 @@ BEGIN
 
 	CREATE TABLE #BPlayCommList (
 		wCompNo INT,
+		wCageCodeIn VARCHAR(14),
 		wAgentCode NVARCHAR(20),
 		wAgentCodeIn varchar(14),
 		wCurrCode varchar(3),
@@ -376,6 +379,7 @@ BEGIN
 		--EXEC dbo.spqGetMthEndInfo 10, @sYearMth, @pAgentCodeIn, '', 'H', 'N', 'N', 1, '', 0, 0, null, 1000000000, 0, ''
 		INSERT INTO #CommList (
 			wCompNo,
+			wCageCodeIn,
 			wAgentCodeIn,
 			wCurr,
 			wCurrCodeLocal,
@@ -385,6 +389,7 @@ BEGIN
 		)
 		SELECT     
 			e.wSettleCompNo as wCompNo,
+			e.wCageCodeIn,
 			e.wAgentCodeIn,
 			e.wCurrCode,
 			e.wCurrCodeLocal,
@@ -402,7 +407,7 @@ BEGIN
 			 and wAgentCodeIn=wDnAgentCodeIn			 
 			 AND (@sLocationGrp = '' OR m.wLocationGrp = @sLocationGrp)
 		group by 
-			e.wAgentCodeIn, e.wSettleCompNo, e.wCurrCode, e.wCurrCodeLocal 
+			e.wAgentCodeIn,e.wCageCodeIn, e.wSettleCompNo, e.wCurrCode, e.wCurrCodeLocal 
  
 		/*
 		INSERT INTO #CommList (
@@ -488,12 +493,14 @@ BEGIN
 		INSERT INTO #BPlayDrinkList
 		(
 		    wCompNo,
+			wCageCodeIn,
 		    wAgentCode,
 		    wAgentCodeIn,
 			wCurrCode,
 		    wDrink
 		)
 		SELECT CAST(ebtd.wGameSite AS int) AS wCompNo,
+			   ebtd.wCageCodeIn,
 			   ag.wAgentCode,
 			   wBPlayAgentCodeIn,
 			   st.wCapitalCurrCode,
@@ -509,18 +516,20 @@ BEGIN
 		AND wCapitalDrink > 0
 		AND isnull(st.wSettleInstantTranNo,'')  = ''
 		AND st.wRollTranYearMth = @sYearMth
-		GROUP BY CAST(ebtd.wGameSite AS int), ag.wAgentCode, wBPlayAgentCodeIn, st.wCapitalCurrCode
+		GROUP BY CAST(ebtd.wGameSite AS int),ebtd.wCageCodeIn, ag.wAgentCode, wBPlayAgentCodeIn, st.wCapitalCurrCode
 
 		/* B play Commission */
 		INSERT INTO #BPlayCommList
 		(
 		    wCompNo,
+			wCageCodeIn,
 		    wAgentCode,
 		    wAgentCodeIn,
 			wCurrCode,
 		    wComm
 		)
 		SELECT CAST(ebtd.wGameSite AS int) AS wCompNo,
+			   ebtd.wCageCodeIn,
 			   ag.wAgentCode,
 			   wBPlayAgentCodeIn,
 			   st.wSettleCurrCode,
@@ -535,7 +544,7 @@ BEGIN
 		AND wBPlayAgentCodeIn = @pAgentCodeIn 
 		AND isnull(st.wSettleInstantTranNo,'')  = ''
 		AND st.wRollTranYearMth = @sYearMth
-		GROUP BY CAST(ebtd.wGameSite AS int), ag.wAgentCode, wBPlayAgentCodeIn, st.wSettleCurrCode
+		GROUP BY CAST(ebtd.wGameSite AS int),ebtd.wCageCodeIn, ag.wAgentCode, wBPlayAgentCodeIn, st.wSettleCurrCode
 
 	END
 
@@ -547,23 +556,25 @@ BEGIN
 	;WITH TmpAllIOUTranDtl
 	AS (
 		SELECT e.wCompNo,
+			e.wCageCodeIn,
 			--CASE WHEN @pLocation = 'MACAU' THEN 'HKD' ELSE e.wCurrCode END AS wCurrCode,
 			 e.wCurrCode AS wCurrCode,
 			sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount,
 			sum((CASE WHEN DateAdd(d, e.wCreditDay - 1, Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0) ELSE 0 END)) AS wIOUExpireAmount
 		FROM eIOUTran e
-		WHERE e.wTranType IN ('SO', 'IO', 'CIO')
+		WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
 			AND @sShowIOU = 'Y'
 			AND e.wStatus = 'O'
 			AND e.wAgentCodeIn IN (
 				SELECT wAgentCodeIn
 				FROM #sTmpLevelList
 				)
-		GROUP BY e.wCompNo,e.wCurrCode
+		GROUP BY e.wCompNo,e.wCageCodeIn,e.wCurrCode
 
 		UNION ALL
 
 		SELECT e.wCompNo,
+			e.wCageCodeIn,
 			'HKD' AS wCurrCode,
 			sum(isnull(e.wAmountHKD, 0) - isnull(e.wTotSetAmtHKD, 0)) AS wAmount,
 			sum((CASE WHEN DateAdd(d, e.wCreditDay - 1, Convert(DATE, e.wCurDateTime)) < @sCutOffDate THEN isnull(e.wAmountHKD, 0) - isnull(e.wTotSetAmtHKD, 0) ELSE 0 END)) AS wIOUExpireAmount
@@ -577,16 +588,17 @@ BEGIN
 				FROM #sTmpLevelList
 				)
 			AND @sSHRInterfaceOn = 'Y'
-		GROUP BY e.wCompNo
+		GROUP BY e.wCompNo,e.wCageCodeIn
 		)
 	, TmpAllIOUTran
 	AS (
 		SELECT e.wCompNo,
+			e.wCageCodeIn,
 			e.wCurrCode,
 			sum(isnull(e.wAmount, 0)) AS wAmount,
 			sum(isnull(e.wIOUExpireAmount,0)) AS wIOUExpireAmount
 		FROM TmpAllIOUTranDtl e
-		GROUP BY e.wCompNo,e.wCurrCode
+		GROUP BY e.wCompNo,e.wCageCodeIn,e.wCurrCode
 		)
 
 	,comp 
@@ -658,13 +670,14 @@ BEGIN
 		-- Get IOU (Expire eg. 8月7日, 15天, 到期日是8月21日, 如到22日就是過期)
 		(
 		SELECT wCompNo,
+			wCageCodeIn,
 			wCurrCode,
 			SUM(wAmount) AS wAmount,
 			SUM(wIOUExpireAmount) AS wIOUExpireAmount
 		FROM TmpAllIOUTran
-		GROUP BY wCompNo,wCurrCode
+		GROUP BY wCompNo,wCageCodeIn,wCurrCode
 		) AS iou
-		ON iou.wCompNo = comp.wCompNo AND iou.wCurrCode = comp.wCurrCode
+		ON iou.wCompNo = comp.wCompNo AND iou.wCurrCode = comp.wCurrCode AND iou.wCageCodeIn = cage.wCageCodeIn
 	LEFT JOIN
 		-- Get Deposit (I)
 		/*  -- Remark by Lego 2015-04-27
@@ -687,7 +700,7 @@ BEGIN
 		ON chip.wCompNo = comp.wCompNo AND chip.wCurrCode = comp.wCurrCode
 		*/
 		(
-		SELECT wCompNo, wCurrCode,
+		SELECT wCompNo,wCageCodeIn, wCurrCode,
 			SUM(isnull(wCashChip, 0) + isnull(wNNChip, 0) - isnull(wTotSetAmt_Cash, 0) - isnull(wTotSetAmt_NN, 0)) AS wIAmount
 		FROM eChipTran
 		WHERE wAgentCodeIn IN (
@@ -700,9 +713,9 @@ BEGIN
 				@sShowDeposit = 'Y'
 				AND wType = 'I'
 				)
-		GROUP BY wCompNo,wCurrCode
+		GROUP BY wCompNo,wCageCodeIn,wCurrCode
 		) AS chip
-		ON chip.wCompNo = comp.wCompNo AND chip.wCurrCode = comp.wCurrCode
+		ON chip.wCompNo = comp.wCompNo AND chip.wCurrCode = comp.wCurrCode AND chip.wCageCodeIn = cage.wCageCodeIn
 	LEFT JOIN
 		-- Get Deposit (B)
 		(
@@ -720,7 +733,7 @@ BEGIN
 		--		)
 		--GROUP BY wCompNo,wCurrCode
 		--SELECT mab.wCompNo,CASE WHEN @pLocation = 'MACAU' THEN 'HKD' ELSE wCurrCode END AS wCurrCode,
-		SELECT mab.wCompNo,wCurrCode AS wCurrCode,
+		SELECT mab.wCompNo,mab.wCageCodeIn,wCurrCode AS wCurrCode,
 		SUM(mab.wStoreCashChip)  as wBAmount
 		 FROM dbo.mAgentBal mab
 		 WHERE wAgentCodeIn IN (
@@ -730,13 +743,13 @@ BEGIN
 			AND (
 				@sShowDepositCard = 'Y'
 				)
-		GROUP BY wCompNo,wCurrCode
+		GROUP BY wCompNo,mab.wCageCodeIn,wCurrCode
 		) AS chipb
-		ON chipb.wCompNo = comp.wCompNo AND chipb.wCurrCode = comp.wCurrCode
+		ON chipb.wCompNo = comp.wCompNo AND chipb.wCurrCode = comp.wCurrCode AND chipb.wCageCodeIn = cage.wCageCodeIn
 	LEFT JOIN
 		-- Get Rolling
 		(
-		SELECT tmp.wCompNo,tmp.wCurrCode,wAmount = SUM(wAmount) FROM (SELECT rd.wCompNo,
+		SELECT tmp.wCompNo,tmp.wCageCodeIn,tmp.wCurrCode,wAmount = SUM(wAmount) FROM (SELECT rd.wCompNo,rd.wCageCodeIn,
 			--CASE WHEN @pLocation = 'MACAU' THEN 'HKD' ELSE rd.wCurrCode END AS wCurrCode,
 			--sum(CASE WHEN @pLocation = 'MACAU' THEN rd.wRolling * rd.wFxRate ELSE rd.wRolling END) AS wAmount
 			t.wCurrCode AS wCurrCode,
@@ -753,14 +766,14 @@ BEGIN
         	@sShowRoll = 'Y'
 		AND 
         	ISNULL(t.wShowType,'') in ('','BX','E')
-		GROUP BY rd.wCompNo,t.wCurrCode) tmp  GROUP BY  wCompNo,wCurrCode
+		GROUP BY rd.wCompNo,rd.wCageCodeIn,t.wCurrCode) tmp  GROUP BY  wCompNo,wCageCodeIn,wCurrCode
 		) AS rolling
-		ON rolling.wCompNo = comp.wCompNo AND rolling.wCurrCode = comp.wCurrCode
+		ON rolling.wCompNo = comp.wCompNo AND rolling.wCurrCode = comp.wCurrCode AND rolling.wCageCodeIn = cage.wCageCodeIn
 	LEFT JOIN
 		-- Get Expense ('' - 食飛)
 		(
 		--SELECT tmp.wCompNo,CASE WHEN @pLocation = 'MACAU' THEN 'HKD' ELSE tmp.wCurCode END AS wCurrCode,
-		SELECT tmp.wCompNo, tmp.wCurCode AS wCurrCode,
+		SELECT tmp.wCompNo,tmp.wCageCodeIn, tmp.wCurCode AS wCurrCode,
 			SUM(CASE WHEN wExpGroup != 'UO' THEN tmp.wAmount ELSE 0 END) AS wAmount,
 			SUM(CASE WHEN wExpGroup = 'UO' THEN tmp.wAmount ELSE 0 END) AS wUOAmount
 		FROM mSettlePeriod s
@@ -770,14 +783,14 @@ BEGIN
         	s.wYear = @pYear AND s.wMonth = @pMonth
 		AND 
         	@sShowExp = 'Y'
-		GROUP BY tmp.wCompNo, tmp.wCurCode
+		GROUP BY tmp.wCompNo,tmp.wCageCodeIn, tmp.wCurCode
 		) AS exp
-		ON exp.wCompNo = comp.wCompNo AND exp.wCurrCode = comp.wCurrCode
+		ON exp.wCompNo = comp.wCompNo AND exp.wCurrCode = comp.wCurrCode AND exp.wCageCodeIn = cage.wCageCodeIn
 	-- Get B/F Expense (BFExp - 其他欠費)
 	-- 因為是前月欠費, 當月月結之欠費及歸還不顯示 (use wPeriodCodeIn_Process), 只是月結, 即出照扣
 	LEFT JOIN (
 		--SELECT tmp.wCompNo,CASE WHEN @pLocation = 'MACAU' THEN 'HKD' ELSE tmp.wCurrCode END AS wCurrCode,
-		SELECT tmp.wCompNo,tmp.wCurrCode AS wCurrCode,
+		SELECT tmp.wCompNo,tmp.wCageCodeIn,tmp.wCurrCode AS wCurrCode,
 			SUM(tmp.wInAmt - tmp.wOutAmt) AS wBFExpAmount
 		FROM mSettlePeriod s
 		INNER JOIN eBFTran tmp
@@ -796,15 +809,15 @@ BEGIN
 			--AND
 			--	wExpGroup = 'BFEXP'
 			AND @sShowExp = 'Y'
-		GROUP BY tmp.wCompNo,tmp.wCurrCode
+		GROUP BY tmp.wCompNo,tmp.wCageCodeIn,tmp.wCurrCode
 		) AS bfExp
-		ON bfExp.wCompNo = comp.wCompNo AND bfExp.wCurrCode = comp.wCurrCode
+		ON bfExp.wCompNo = comp.wCompNo AND bfExp.wCurrCode = comp.wCurrCode AND bfExp.wCageCodeIn = cage.wCageCodeIn
 	-- Get B/F Drink (BF Drink)
 	-- 因為是前月食累, 當月月結之食累及扣數不顯示 (use wPeriodCodeIn_Process), 只是月結, 即出照扣
 	-- When @sPrvMthEndExist ='Y', 先顯示  -- So will not show when 未月結, 但又到左下一個月 (eg. 31號-5號)
 	LEFT JOIN (
 		--SELECT e.wCompNo,CASE WHEN @pLocation = 'MACAU' THEN 'HKD' ELSE e.wCurrCode END AS wCurrCode,
-		SELECT e.wCompNo, e.wCurrCode AS wCurrCode,
+		SELECT e.wCompNo,e.wCageCodeIn, e.wCurrCode AS wCurrCode,
 			SUM(e.wInAmt - isnull(bfs.wSettleAmt, 0)) AS wBFDrinkAmount
 		FROM mSettlePeriod s
 		INNER JOIN eBFTran e
@@ -849,52 +862,52 @@ BEGIN
 				OR e.wExpirePeriod >= @pYear + @pMonth
 				)
 			AND @sPrvMthEndExist = 'Y'
-		GROUP BY e.wCompNo,e.wCurrCode
+		GROUP BY e.wCompNo,e.wCageCodeIn,e.wCurrCode
 		) AS bfDrink
-		ON bfDrink.wCompNo = comp.wCompNo AND bfDrink.wCurrCode = comp.wCurrCode
+		ON bfDrink.wCompNo = comp.wCompNo AND bfDrink.wCurrCode = comp.wCurrCode AND bfDrink.wCageCodeIn = cage.wCageCodeIn
 	-- Get Drink (Share)
 	LEFT JOIN (
-		SELECT wCompNo, wCurrCodeLocal, sum(wDrinkShare) AS wDrink_Share FROM #CommList
-		GROUP BY wCompNo, wCurrCodeLocal
+		SELECT wCompNo,wCageCodeIn, wCurrCodeLocal, sum(wDrinkShare) AS wDrink_Share FROM #CommList
+		GROUP BY wCompNo,wCageCodeIn, wCurrCodeLocal
 		--SELECT wCompNo,
 		--	sum(wDrinkShare) AS wDrink_Share
 		--FROM #CommList
 		--GROUP BY wCompNo
 		) AS dks
-		ON dks.wCompNo = comp.wCompNo AND comp.wCurrCode = dks.wCurrCodeLocal
+		ON dks.wCompNo = comp.wCompNo AND comp.wCurrCode = dks.wCurrCodeLocal AND cage.wCageCodeIn = dks.wCageCodeIn
 	-- Get Drink (Not Share)
 	LEFT JOIN (
-		SELECT wCompNo, wCurrCodeLocal, sum(wDrinkNonShare) AS wDrink_NonShare FROM #CommList
-		GROUP BY wCompNo, wCurrCodeLocal
+		SELECT wCompNo, wCageCodeIn, wCurrCodeLocal, sum(wDrinkNonShare) AS wDrink_NonShare FROM #CommList
+		GROUP BY wCompNo, wCageCodeIn, wCurrCodeLocal
 		--SELECT wCompNo,
 		--	sum(wDrinkNonShare) AS wDrink_NonShare
 		--FROM #CommList
 		--GROUP BY wCompNo
 		) AS dkns
-		ON dkns.wCompNo = comp.wCompNo AND comp.wCurrCode = dkns.wCurrCodeLocal
+		ON dkns.wCompNo = comp.wCompNo AND comp.wCurrCode = dkns.wCurrCodeLocal AND cage.wCageCodeIn = dkns.wCageCodeIn
 	-- Get Comm
 	LEFT JOIN (
-		SELECT wCompNo, wCurr, sum(wCommOrg) AS wComm FROM #CommList
-		GROUP BY wCompNo, wCurr
+		SELECT wCompNo, wCageCodeIn, wCurr, sum(wCommOrg) AS wComm FROM #CommList
+		GROUP BY wCompNo, wCageCodeIn, wCurr
 		--SELECT wCompNo,
 		--	sum(wComm) AS wComm
 		--FROM #CommList
 		--GROUP BY wCompNo
 		) AS comm
-		ON comm.wCompNo = comp.wCompNo AND comp.wCurrCode = comm.wCurr
+		ON comm.wCompNo = comp.wCompNo AND comp.wCurrCode = comm.wCurr AND cage.wCageCodeIn = comm.wCageCodeIn
 	-- Get BPlay Comm
 	LEFT JOIN #BPlayDrinkList AS bPlayDrink
-		ON bPlayDrink.wCompNo = comp.wCompNo AND bPlayDrink.wCurrCode = comp.wCurrCode
+		ON bPlayDrink.wCompNo = comp.wCompNo AND bPlayDrink.wCurrCode = comp.wCurrCode AND bplaydrink.wCageCodeIn = cage.wCageCodeIn
 	-- Get BPlay Comm
 	LEFT JOIN #BPlayCommList AS bPlayComm
-		ON bPlayComm.wCompNo = comp.wCompNo AND bPlayComm.wCurrCode = comp.wCurrCode
+		ON bPlayComm.wCompNo = comp.wCompNo AND bPlayComm.wCurrCode = comp.wCurrCode AND bPlayComm.wCageCodeIn = cage.wCageCodeIn
 	LEFT JOIN mLookUp ml
 		ON comp.wLocation = ml.wCode
 			AND ml.wType = 'COUNTRY'
 	LEFT JOIN
 		-- Get Customer Deposit (TB)
 		(
-			SELECT mcb.wCompNo,
+			SELECT mcb.wCompNo,mcb.wCageCodeIn,
 				wCurrCode AS wCurrCode,
 				SUM(isnull(mcb.wTelBChip, 0)) AS wCustChipBAmt
 			FROM dbo.mCustomerBal mcb
@@ -907,9 +920,10 @@ BEGIN
 					)
 				AND (@sShowCustomerDepositCard = 'Y')
 			GROUP BY mcb.wCompNo,
+				mcb.wCageCodeIn,
 				wCurrCode
 		) AS custChipB
-		ON custChipB.wCompNo = comp.wCompNo AND custChipB.wCurrCode = comp.wCurrCode
+		ON custChipB.wCompNo = comp.wCompNo AND custChipB.wCurrCode = comp.wCurrCode AND custChipB.wCageCodeIn = cage.wCageCodeIn
 	WHERE comp.wStatus <> 'T'
 		AND (
 			@sLocaion = ''

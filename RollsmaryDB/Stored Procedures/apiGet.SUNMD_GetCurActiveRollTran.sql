@@ -58,7 +58,9 @@ BEGIN
 	AS (
 		SELECT rd.wTranNo,
 			SUM(rd.wRollingHKD) AS wTotalRolling
-		FROM dbo.eRollTranDtl rd
+		FROM #sRollTran rt
+		INNER JOIN dbo.eRollTranDtl rd
+		ON rt.wTranNo = rd.wTranNo
 		WHERE (
 				rd.wAgentCodeIn = @pAgentCodeIn
 				OR @pAgentCodeIn = ''
@@ -69,7 +71,9 @@ BEGIN
 	AS (
 		SELECT cwlt.wRollTranNo,
 			SUM(cwlt.wWinLoss * wFxRate) AS wWinLoss
-		FROM dbo.eCustWinLossTran cwlt
+		FROM #sRollTran rt
+		INNER JOIN dbo.eCustWinLossTran cwlt
+		ON rt.wTranNo = cwlt.wRollTranNo
 		GROUP BY wRollTranNo
 		)
 	SELECT rt.wAgentCodeIn,

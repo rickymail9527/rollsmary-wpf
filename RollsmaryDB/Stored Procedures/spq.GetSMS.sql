@@ -29,7 +29,8 @@ CREATE PROCEDURE [spq].[GetSMS]
 	@pMessage		 as nvarchar(4000)=N'',
 	@pStatus         as varchar(6)='',
 	@pPageNum	     as int = 1,
-	@pPageSize		 as int = 15		
+	@pPageSize		 as int = 15,	
+	@pSource         as varchar(30)=''	
 )
 WITH RECOMPILE
 AS
@@ -122,9 +123,10 @@ BEGIN
 			cast('' as nvarchar(4000)) as wMessage,
 			cast(null as varchar(2)) as wStatus,
 			cast(null as varchar(10)) as wSendType,
-			cast(0 as int) as wCnt
+			cast(0 as int) as wCnt,
+			cast(null as varchar(30)) as wSource
 	RETURN
-	*/  
+--	*/  
 	CREATE TABLE #sRtnList
 	(
 		RowID bigint, 
@@ -161,13 +163,15 @@ BEGIN
         wAgentLineGrp nvarchar(10), 
 		wAgentViewGrp varchar(10), 
 		wSMSLang varchar(50),
-		wSendType VARCHAR(10)	
+		wSendType VARCHAR(10),
+		wSource varchar(30)	
 	)
 	-------------------------------------------------------
 
 	create table #sTmpSMS
         (
 		   RowID bigint,
+		   wSource varchar(30)
 		)
 	create table #sTmpSMSStatus
         (
@@ -206,7 +210,8 @@ BEGIN
 			wAgentLevel int,
 			wReferRid bigint,
 			wActionDt datetime2(7),
-			wSendType varchar(10)
+			wSendType varchar(10),
+			wSource varchar(30)
 		)
 	-------------------------------------------------------
 	--declare @sReferRID bigint;
@@ -228,13 +233,18 @@ BEGIN
 		(
 			Select RowID, wCompNo, wCageCodeIn, wDate , wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType,
 			wLineGrp, wStatus, wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid,
-			wActionDt, wSendType
+			wActionDt, wSendType,wSource='RollsMary'
 			from eSMS WITH (nolock)
 			UNION ALL
 			Select RowID, wCompNo, wCageCodeIn, wDate , wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType,
 			wLineGrp, wStatus, wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid,
-			wActionDt, wSendType 
+			wActionDt, wSendType,wSource='RollsMary'
 			from arch.vwSMS WITH (nolock)
+			UNION ALL
+			Select RowID, CompNo as wCompNo, CageCodeIn as wCageCodeIn, [Date] as wDate, CurDateTime as wCurDateTime, [Shift] as wShift, SendGrp as wSendGrp, [Message] as wMessage, SendDateTime as wSendDateTime, [Type] as wType,
+			LineGrp as wLineGrp, RecStatus as wStatus, UpdBy as wUpdBy, UpdDt  as wUpdDt, RelatedAgentCodeIn as wRelatedAgentCodeIn, RoomId as wRoomId, IsSentUpLvl as wIsSentUpLvl, BatchNo as wBatchNo, AgentLevel as wAgentLevel, ReferRid as wReferRid,
+			ActionDt as wActionDt, SendType as wSendType,wSource='SUNERP'
+			from SUNERP.dbo.SMS WITH (nolock)			 
 		)
 		Insert Into #sAllSMS
 			Select *			
@@ -247,7 +257,8 @@ BEGIN
 					and (@pCageCodeIn='' or s.wCageCodeIn =@pCageCodeIn)
 					and (@pAgentCodeIn='' or s.wSendGrp like '%'+@pAgentCodeIn +'%')
 					and (@pType ='' or s.wType=@pType)
-					and (@pSMSType='' or (s.wType like @pSMSType OR (@pSMSType LIKE '%Telb%' AND s.wType = 'SMS_CUSTSTORE') or (@pSMSType LIKE '%Telb%' AND s.wType like 'SMS_EASYBET%') or (@pSMSType LIKE '%CRM%' AND s.wType like 'SMS_CRM_%') ))
+					and (@pSMSType='' or (s.wType like @pSMSType OR (@pSMSType LIKE '%Telb%' AND s.wType = 'SMS_CUSTSTORE') or (@pSMSType LIKE '%Telb%' AND s.wType like 'SMS_EASYBET%') or (@pSMSType LIKE '%CRM%' AND s.wType like 'SMS_CRM_%') or (@pSMSType LIKE '%CRM%' AND s.wType like 'SMS_STORE_CRM_%') ))
+					and (@pSource='' or s.wSource=@pSource)
 	end
 	else if @pIsSpecialType='N'
 	begin
@@ -255,13 +266,18 @@ BEGIN
 		(
 			Select RowID, wCompNo, wCageCodeIn, wDate , wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType,
 			wLineGrp, wStatus, wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid,
-			wActionDt, wSendType
+			wActionDt, wSendType,wSource='RollsMary'
 			from eSMS WITH (nolock)
 			UNION ALL
 			Select RowID, wCompNo, wCageCodeIn, wDate , wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType,
 			wLineGrp, wStatus, wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid,
-			wActionDt, wSendType 
+			wActionDt, wSendType,wSource='RollsMary' 
 			from arch.vwSMS WITH (nolock)
+			UNION ALL
+			Select RowID, CompNo as wCompNo, CageCodeIn as wCageCodeIn, [Date] as wDate, CurDateTime as wCurDateTime, [Shift] as wShift, SendGrp as wSendGrp, [Message] as wMessage, SendDateTime as wSendDateTime, [Type] as wType,
+			LineGrp as wLineGrp, RecStatus as wStatus, UpdBy as wUpdBy, UpdDt  as wUpdDt, RelatedAgentCodeIn as wRelatedAgentCodeIn, RoomId as wRoomId, IsSentUpLvl as wIsSentUpLvl, BatchNo as wBatchNo, AgentLevel as wAgentLevel, ReferRid as wReferRid,
+			ActionDt as wActionDt, SendType as wSendType,wSource='SUNERP'
+			from SUNERP.dbo.SMS WITH (nolock)	
 		)
 		Insert Into #sAllSMS
 			Select *			
@@ -280,23 +296,27 @@ BEGIN
 						and s.wType not like '%SMS_TELB_%'
 						AND s.wType NOT LIKE '%SMS_EASYBET%'
 						AND s.wType NOT LIKE '%SMS_CUSTSTORE%'
-						AND s.wType NOT LIKE 'SMS_CRM_%'	
+						AND s.wType NOT LIKE 'SMS_CRM_%'
+						and (@pSource='' or s.wSource=@pSource)	
 	END
 
 	-- This part very slow because filter using %xxxx%, no index can use, suggest use xxx%xx% if available....
 	;With cteAllSMSDtl AS
 	(
-		Select wRefRowID, wSeqNo, wStatus, wSendSMS, wTel from eSMSDtl dtl WITH (nolock) WHERE dtl.wSendDateTime > @pFromDateTime
+		Select wRefRowID, wSeqNo, wStatus, wSendSMS, wTel,wSource='RollsMary' from eSMSDtl dtl WITH (nolock) WHERE dtl.wSendDateTime > @pFromDateTime
 		UNION ALL
-		Select wRefRowID, wSeqNo, wStatus, wSendSMS, wTel from arch.vwSMSDtl vdtl WITH (nolock) WHERE vdtl.wSendDateTime > @pFromDateTime
+		Select wRefRowID, wSeqNo, wStatus, wSendSMS, wTel,wSource='RollsMary' from arch.vwSMSDtl vdtl WITH (nolock) WHERE vdtl.wSendDateTime > @pFromDateTime
+		UNION ALL
+		Select RefRowID as wRefRowID, SeqNo as wSeqNo, RecStatus as wStatus, SendSMS as wSendSMS, Tel as wTel,wSource='SUNERP' from SUNERP.dbo.SMSDtl dtl WITH (nolock) WHERE dtl.SendDateTime > @pFromDateTime	
 	)
 	SELECT caSMSDtl.* INTO #sAllSMSDtl
 	FROM cteAllSMSDtl as caSMSDtl WITH (nolock)
 	INNER JOIN #sAllSMS s WITH (nolock) ON s.RowID = caSMSDtl.wRefRowID
+	AND s.wSource = caSMSDtl.wSource
 	WHERE (replace(caSMSDtl.wTel,'-','') like '%'+@pTel+'%') OR isnull(@pTel,'') = ''
 	 
 	INSERT INTO #sTmpSMS
-	SELECT s.RowID FROM #sAllSMS s INNER JOIN #sAllSMSDtl dtl WITH (NOLOCK) ON s.RowID = dtl.wRefRowID
+	SELECT s.RowID,s.wSource FROM #sAllSMS s INNER JOIN #sAllSMSDtl dtl WITH (NOLOCK) ON s.RowID = dtl.wRefRowID AND s.wSource = dtl.wSource
 
 	--SELECT * FROM #sTmpSMS 
 	--RETURN
@@ -334,10 +354,11 @@ BEGIN
 			s.wActionDt, 
 			sd.wWaitSendCnt, sd.wSysErrorCnt, sd.wFailCnt, sd.wSuccessCnt,sd.wPushedCnt,sd.wRequestNotSendCnt,sd.wNotSendCnt, sd.wTranID, sd.wSeqNo,
 			u.wCName AS wUpdByCName,
-			a.wLineGrp AS wAgentLineGrp, a.wViewGrp AS wAgentViewGrp, a.wWrittenLang AS wSMSLang, ISNULL(s.wSendType,'') AS wSendType
+			a.wLineGrp AS wAgentLineGrp, a.wViewGrp AS wAgentViewGrp, a.wWrittenLang AS wSMSLang, ISNULL(s.wSendType,'') AS wSendType,
+			s.wSource AS wSource
 	FROM #sTmpSMS ts			
 		Left Join
-			#sAllSMS s on s.RowID=ts.RowID		 
+			#sAllSMS s on s.RowID=ts.RowID AND s.wSource=ts.wSource		 
 		LEFT JOIN
 			mAgent a WITH (NOLOCK) ON LEFT(s.wSendGrp, 10) = a.wAgentCodeIn
 		LEFT JOIN
@@ -372,7 +393,7 @@ BEGIN
 	
 	WITH cteData
 	AS(
-		SELECT distinct RowID,wCurDateTime,wType,wMessage,wStatus,wSendType
+		SELECT distinct RowID,wCurDateTime,wType,wMessage,wStatus,wSendType,wSource
 		FROM #sRtnList
 	),cteCnt
 	AS(

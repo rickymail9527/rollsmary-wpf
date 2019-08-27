@@ -35,6 +35,8 @@ CREATE TABLE [dbo].[eCustWinLossReading]
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eCustWinLossDtlReading_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
 ) ON [PRIMARY]
 GO
+ALTER TABLE [dbo].[eCustWinLossReading] ADD CONSTRAINT [PK_eCustWinLossReading] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
 CREATE UNIQUE CLUSTERED INDEX [PK__eCustWinLossDtlReading__20160919-102010] ON [dbo].[eCustWinLossReading] ([wCustWinLossTranRID], [wSeqNo]) ON [PRIMARY]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'庄 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wBanker_Cash'

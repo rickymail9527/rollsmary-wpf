@@ -21,6 +21,8 @@ BEGIN
         
 	SET @pCompNo = ISNULL(@pCompNo,99)
 
+	SET @pCompNo = (CASE WHEN @pCompNo = 0 THEN 99 ELSE @pCompNo END)
+
     IF LEN(@pCompNo) = 2 
     	SET @sCompNo = @pCompNo * 100
     ELSE
@@ -34,7 +36,7 @@ BEGIN
     
     IF @sSeqExists = 0 BEGIN
     	-- CREATE
-        SET @sDynamicSql = CONCAT('CREATE SEQUENCE ', @sSeqName, ' START WITH 10000 INCREMENT BY 1 MINVALUE 10000 MAXVALUE 99999999999999');
+        SET @sDynamicSql = CONCAT('CREATE SEQUENCE ', @sSeqName, ' START WITH 10000 INCREMENT BY 1 MINVALUE 10000 MAXVALUE 99999999999999 NO CACHE');
         EXEC sp_executesql @sDynamicSql;
     END
 

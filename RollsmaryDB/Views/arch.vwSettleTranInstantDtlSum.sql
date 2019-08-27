@@ -66,6 +66,7 @@ SELECT
       stids.wPt_SettleCurrCode,
       stids.wPt_ShareSettleAmount,
       stids.wPt_NonShareSettleAmount,
+	  stids.wPt_IsWynnShare,
       stids.wCC_ToAgentCodeIn,
       stids.wCC_ToSettleCompNo,
       stids.wCC_ToCurrCode,
@@ -84,9 +85,13 @@ SELECT
 	  stids.wDrinkDiff,
 	  stids.wRpt_Camb_HKD,
 	  stids.wRpt_Camb_CNY,
-	  stids.wRpt_Camb_USD
+	  stids.wRpt_Camb_USD,
+	  stids.wRpt_Macau_WynnShare_HKD, 
+	  stids.wRpt_Macau_WynnShare_CNY
 FROM [RollsMary].[dbo].[eSettleTranInstantDtlSum] AS stids
 WHERE 1 = 0;
+
+
 
 
 

@@ -30554,10 +30554,6 @@ namespace RollsMary.Marketing.MarketingService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
-
-        internal byte[] ToArray() {
-            throw new NotImplementedException();
-        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

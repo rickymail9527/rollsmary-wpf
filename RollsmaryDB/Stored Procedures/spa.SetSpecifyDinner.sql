@@ -21,10 +21,11 @@ BEGIN
 	   @sRowID		BIGINT	  = 0,
 	   @sDocHandle		INT;
 
+    DECLARE @sExistingDinnerCnt INT = 0;
+
     DECLARE @sReturnRowID TABLE (RowID BIGINT);
 
-    --SELECT RowID from @sReturnRowID
-    --RETURN 
+    --SELECT RowID from @sReturnRowID;     RETURN 
 
     SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
@@ -59,19 +60,52 @@ BEGIN
 		  BEGIN TRAN;
 	   END;
 
+	   WITH cteData AS
+	   (
+		  SELECT DISTINCT
+			 ROW_NUMBER() OVER (PARTITION BY esd.wAgentCodeIn ORDER BY esd.wCurDateTime DESC, ect.wDateFrom DESC) AS RN,
+			 esd.RowID,
+			 esd.wTheme,
+			 esd.wRemark,
+			 esd.wAgentCodeIn,
+			 ect.wContactStatus,
+			 ect.RowID AS wRefRID,
+			 ect.wUpdBy,
+			 ect.wUpdDt
+		  FROM dbo.eSpecifyDinner AS esd
+		  INNER JOIN #sDataSet_SetSpecifyDinner AS sdsssd ON sdsssd.wAgentCodeIn = esd.wAgentCodeIn
+		  LEFT JOIN CRM.dbo.eContactTranParticipant AS ectp ON ectp.wAgentCodeIn = esd.wAgentCodeIn
+		  LEFT JOIN CRM.dbo.eContactTran AS ect ON ectp.wContactTranRid = ect.RowID
+										   AND ect.wCategoryCd LIKE '%13%'
+										   AND esd.wCurDateTime <= ect.wDateFrom
+	   ),
+		   cteTmpResult AS
+	   (
+		  SELECT
+			 d.RowID,
+			 d.wAgentCodeIn,
+			 d.wTheme,
+			 d.wRemark,
+			 d.wContactStatus,
+			 d.wRefRID,
+			 d.wUpdBy,
+			 d.wUpdDt
+		  FROM cteData AS d
+		  WHERE d.RN = 1
+	   )
+	   SELECT * INTO #sExistingDinner FROM cteTmpResult;
+
+	   SELECT @sExistingDinnerCnt = COUNT(1)FROM #sExistingDinner AS sed;
+
 	   IF @pActionType = 'I'
 	   BEGIN
-		  -- Set RowID by Sequence
-		  --UPDATE #sDataSet_SetSpecifyDinner SET RowID = 0;
-		  --SELECT @sRecCount = COUNT(*) FROM #sDataSet_SetSpecifyDinner
-		  --WHILE @sRuningIndex <= @sRecCount BEGIN
-		  --	EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+		  IF NOT EXISTS (SELECT 1 FROM #sExistingDinner AS sed WHERE ISNULL(sed.wContactStatus, '') = 'FINISHED')
+			AND @sExistingDinnerCnt > 0
+		  BEGIN
+			 SET @pErrCode = 1;
+			 RAISERROR('已有指定飯局', 16, 1);
+		  END;
 
-		  --	UPDATE #sDataSet_SetSpecifyDinner SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
-		  --             SET @sRuningIndex = @sRuningIndex + 1;
-		  --END    		        
-
-		  -- MAIN Logic here, example here is inserting dataset to mCurrency
 		  INSERT INTO dbo.eSpecifyDinner (	  wAgentCodeIn,
 									  wTheme,
 									  wRemark,
@@ -91,7 +125,7 @@ BEGIN
 			 dbo.fnUTC8Now() AS wUpdDt
 		  FROM #sDataSet_SetSpecifyDinner;
 
-		  UPDATE sdsssd SET sdsssd.RowID = SCOPE_IDENTITY() FROM #sDataSet_SetSpecifyDinner AS sdsssd
+		  UPDATE sdsssd SET sdsssd.RowID = SCOPE_IDENTITY()FROM #sDataSet_SetSpecifyDinner AS sdsssd;
 	   END;
 	   ELSE IF @pActionType = 'U'
 	   BEGIN
@@ -106,15 +140,18 @@ BEGIN
 			 wStatus = tmp.wStatus,
 			 wUpdBy = tmp.wUpdBy,
 			 wUpdDt = dbo.fnUTC8Now()
-		  FROM [dbo].[mDepartment] dp
+		  FROM [dbo].[eSpecifyDinner] dp
 		  INNER JOIN #sDataSet_SetSpecifyDinner tmp ON dp.RowID = tmp.RowID;
 	   END;
 	   ELSE IF @pActionType = 'D'
 	   BEGIN
-		  --DELETE [dbo].[mDepartment] WHERE RowID IN (SELECT RowID FROM #sDataSet_SetSpecifyDinner);
-		  -- Delete is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf*
-		  SET @pErrCode = 1;
-		  RAISERROR('Deleted operation is not allowed', 16, 1);
+		  IF EXISTS (SELECT 1 FROM #sExistingDinner AS sed WHERE ISNULL(sed.wContactStatus, '') NOT IN ('', 'CANCELLED'))
+		  BEGIN
+			 SET @pErrCode = 1;
+			 RAISERROR('指定飯局已有接觸', 16, 1);
+		  END;
+
+		  DELETE dp FROM [dbo].[eSpecifyDinner] dp INNER JOIN #sDataSet_SetSpecifyDinner tmp ON dp.RowID = tmp.RowID;
 	   END;
 
 	   IF @sBeginTranCount = 0
@@ -171,7 +208,11 @@ BEGIN
 
     IF OBJECT_ID('tempdb..#sDataSet_SetSpecifyDinner') IS NOT NULL
 	   DROP TABLE #sDataSet_SetSpecifyDinner;
+    IF OBJECT_ID('tempdb..#sExistingDinner') IS NOT NULL
+	   DROP TABLE #sExistingDinner;
+
 END;
+
 
 
 GO

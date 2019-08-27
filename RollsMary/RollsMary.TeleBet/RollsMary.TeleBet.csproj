@@ -83,6 +83,8 @@
     <Compile Include="Model\GetTelebetAgentWalletBalByAgentCodeInResult.cs" />
     <Compile Include="Model\GetTelebetAgentWalletTranByRowIDResult.cs" />
     <Compile Include="Model\GetTelebetAgentWalletTranListResult.cs" />
+    <Compile Include="Model\GetTelebetPropsChipTranListRequestResult.cs" />
+    <Compile Include="Model\GetTelebetPropsChipTranListResult.cs" />
     <Compile Include="Model\GetTelebetTranDtlLst_ByAdmissionIDResult.cs" />
     <Compile Include="Model\GetTelebetWalletBalByAgentCodeInResult.cs" />
     <Compile Include="Model\GetTelebetWalletTranByRowIDResult.cs" />
@@ -91,6 +93,7 @@
     <Compile Include="Model\Message\EditChipTranMessage.cs" />
     <Compile Include="Model\Message\EditRemittanceTranMessage.cs" />
     <Compile Include="Model\SCMv3TelbApprovalModel.cs" />
+    <Compile Include="Model\SCMv3TelbApprovalTelebetPropChips_Model.cs" />
     <Compile Include="Model\SCMv3TelebetAdjustRollingConfirmModel.cs" />
     <Compile Include="Model\TelebetCustLogDtlModel.cs" />
     <Compile Include="Model\TelebetModel.cs" />
@@ -122,6 +125,8 @@
     <Compile Include="ViewModel\SCMv3TelbTranLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupTelebetAccountImgViewModel.cs" />
     <Compile Include="ViewModel\SCMv3TelebetAdjustRollingViewModel.cs" />
+    <Compile Include="ViewModel\SCMv3TelebetPropsChipTranDtlViewModel.cs" />
+    <Compile Include="ViewModel\SCMv3TelebetPropsChipTranLstViewModel.cs" />
     <Compile Include="ViewModel\TelbAgentWalletTranDtlViewModel.cs" />
     <Compile Include="ViewModel\TelbAgentWalletTranLstViewModel.cs" />
     <Compile Include="ViewModel\TelbTranLstViewModel.cs" />
@@ -200,6 +205,12 @@
     </Compile>
     <Compile Include="View\SCMv3TelebetAdjustRollingView.xaml.cs">
       <DependentUpon>SCMv3TelebetAdjustRollingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SCMv3TelebetPropsChipTranDtlView.xaml.cs">
+      <DependentUpon>SCMv3TelebetPropsChipTranDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SCMv3TelebetPropsChipTranLstView.xaml.cs">
+      <DependentUpon>SCMv3TelebetPropsChipTranLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TelbAgentWalletTranDtlView.xaml.cs">
       <DependentUpon>TelbAgentWalletTranDtlView.xaml</DependentUpon>
@@ -331,6 +342,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\SCMv3TelebetPropsChipTranDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SCMv3TelebetPropsChipTranLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\TelbAgentWalletTranDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -429,6 +448,12 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.CallPreFundInRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.CallPropsChipCompleteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.CallRetryTelebetPropsChipApprovalCallOutCompleteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetBPlayCommRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -517,6 +542,15 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTeleBetGameRollingHistByAdmissionIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetPropsChipTranListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetRequestAccountLstRp.datasource">

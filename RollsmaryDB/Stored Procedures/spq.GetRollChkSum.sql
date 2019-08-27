@@ -58,24 +58,37 @@ BEGIN
 		Insert into #sTmpLevelList Select @pAgentCodeIn	
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+
+		DECLARE @sTable VARCHAR(50),
+		@sDateTime VARCHAR(20),
+		@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+
+
 
 	----------------------------------------------------------------------------
 	;With cteAllRollTran AS (
 		Select RowID, wTranNo, wShowType, wAgentCodeIn, wCardCode
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType, wAgentCodeIn, wCardCode
 		from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS (
-		Select RowID, wTranNo, wCompNo, wDate, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCompNo, wDate, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wDate, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	),
 	RollSum as (
 		Select rd.wCompNo, rd.wdate, rt.wAgentCodeIn,
@@ -107,18 +120,18 @@ BEGIN
 	----------------------------------------------------------------------------
 	;With cteAllRollTran AS (
 		Select RowID, wTranNo, wShowType, wAgentCodeIn, wCardCode
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType, wAgentCodeIn, wCardCode
 		from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS (
-		Select RowID, wTranNo, wCompNo, wDate, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCompNo, wDate, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wDate, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	),
 	RollSum as (
 		Select rd.wCompNo, rt.wAgentCodeIn,

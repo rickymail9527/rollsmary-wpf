@@ -12,12 +12,10 @@ CREATE PROCEDURE [util].[SetSettleItemSetGenerateMissing] (
 /*
 
 */
+
 AS
 BEGIN
     DECLARE @sNow DATETIME2 = dbo.fnUTC8Now();
-
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
 
     CREATE TABLE #sTmpRollData (
 	   wCompNo	 INT,
@@ -43,30 +41,29 @@ BEGIN
 	   wChipCode	 VARCHAR(10),
 	   wPlayType	 VARCHAR(10),
 	   wShowType	 VARCHAR(3)
-    )
+    );
 
-    ;WITH cteAllRollTran AS
+    WITH cteAllRollTran AS
     (
-	   SELECT ert.wCompNo, ert.wCageCodeIn, ert.wAgentCodeIn, ert.wCurrCode, ert.wChipCode, ert.wPlayType, ert.wShowType, ert.wTranNo
+	   SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurrCode, wChipCode, wPlayType, wShowType, wTranNo
 	   FROM dbo.eRollTran AS ert
 	   WHERE (   @sAgentCodeIn = ''
 			   OR ert.wAgentCodeIn = @sAgentCodeIn
 		    )
 		    AND ert.wShowType = @sShowType
 	   UNION ALL
-	   SELECT vrt.wCompNo, vrt.wCageCodeIn, vrt.wAgentCodeIn, vrt.wCurrCode, vrt.wChipCode, vrt.wPlayType, vrt.wShowType, vrt.wTranNo
+	   SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurrCode, wChipCode, wPlayType, wShowType, wTranNo
 	   FROM arch.vwRollTran AS vrt
-	    WHERE @sUseArch = 'Y'
-	       AND (   @sAgentCodeIn = ''
+	   WHERE (   @sAgentCodeIn = ''
 			   OR vrt.wAgentCodeIn = @sAgentCodeIn
 		    )
 		    AND vrt.wShowType = @sShowType
     ),
 	    cteAllRollTranDtl AS
     (
-	   SELECT ertd.wYear, ertd.wMonth, ertd.wFxRate, ertd.wTranNo, ertd.wSeqNo FROM dbo.eRollTranDtl AS ertd WHERE ertd.wYear + ertd.wMonth = @sYearMth AND ertd.wSeqNo = 1
+	   SELECT wYear, wMonth, wFxRate, wTranNo, wSeqNo FROM dbo.eRollTranDtl AS ertd WHERE ertd.wYear + ertd.wMonth = @sYearMth AND ertd.wSeqNo = 1
 	   UNION ALL
-	   SELECT vrtd.wYear, vrtd.wMonth, vrtd.wFxRate, vrtd.wTranNo, vrtd.wSeqNo FROM arch.vwRollTranDtl AS vrtd  WHERE @sUseArch = 'Y' AND vrtd.wYear + vrtd.wMonth = @sYearMth AND vrtd.wSeqNo = 1
+	   SELECT wYear, wMonth, wFxRate, wTranNo, wSeqNo FROM arch.vwRollTranDtl AS vrtd WHERE vrtd.wYear + vrtd.wMonth = @sYearMth AND vrtd.wSeqNo = 1
     )
     INSERT INTO #sTmpRollData (   wCompNo,
 						    wCageCodeIn,
@@ -132,34 +129,24 @@ BEGIN
     -- Update BX to A Chip
     UPDATE strd
     SET
-	   strd.wChipCode = mrc.wChipCode,
+	   strd.wChipCode = mc.wSecretPlayGrpChip,
 	   strd.wShowType = ''
     FROM #sTmpRollData strd
-    INNER JOIN dbo.mRollCombo mrc ON mrc.wLocationGrp = strd.wLocationGrp
-							  AND mrc.wPlayType = strd.wPlayType
-							  AND mrc.wCurrCode = strd.wCurrCode
-							  AND mrc.wShowType = ''
+	INNER JOIN dbo.mChip mc
+		ON mc.wCompNo = strd.wCompNo
+		AND mc.wCageCodeIn = strd.wCageCodeIn
+		AND mc.wChipCode = strd.wChipCode    
     WHERE strd.wShowType = 'BX';
-	
-    WITH cteAllSettleItemSet AS (
-	   SELECT
-		  wCompNo, wCageCodeIn, wAgentCodeIn, wCurrCode, wChipCode, wPlayType, wType, wExpireYearMth
-	   FROM dbo.eSettleItemSet AS esis
-	   UNION ALL
-	   SELECT
-		  wCompNo, wCageCodeIn, wAgentCodeIn, wCurrCode, wChipCode, wPlayType, wType, wExpireYearMth
-	   FROM arch.vwSettleItemSet AS vsis
-    ),
-    cteCurrSettleItemList AS
+    WITH cteCurrSettleItemList AS
     (
 	   SELECT DISTINCT
-		  esis.wCompNo,
+		  wCompNo,
 		  esis.wCageCodeIn,
 		  esis.wAgentCodeIn,
 		  esis.wCurrCode,
 		  esis.wChipCode,
 		  ISNULL(esis.wPlayType, '') AS wPlayType
-	   FROM cteAllSettleItemSet esis
+	   FROM dbo.eSettleItemSet esis
 	   WHERE esis.wType = 'I'
 		    AND esis.wExpireYearMth = ''
     )
@@ -262,6 +249,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sUpdateList') IS NOT NULL
 	   DROP TABLE #sUpdateList;
 END;
+
 
 
 

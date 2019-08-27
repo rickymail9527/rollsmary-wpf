@@ -30,8 +30,23 @@ BEGIN
 	SET @pPageSize = ISNULL(@pPageSize, 0);
 	SET @pPageNum = ISNULL(@pPageNum, 1);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFmDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFmDate, '1900-01-01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCapitalTran VARCHAR(1),
+			@sUseArcheIOUTran VARCHAR(1);
+
+	SET @sTable = 'eCapitalTran';
+	SET @sDateTime = ISNULL(@pFmDate, '1900-01-01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCapitalTran OUTPUT; 	
+
+	SET @sTable = 'eIOUTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT; 	
 
 	;WITH cteAllCapitalTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wOrgDate, wTranType, wAgentCodeIn,
@@ -46,11 +61,11 @@ BEGIN
 			wStatus, wLastSettleDate, wGrpTotAmt, wPeriodCodeIn, wPrtPage, wPrtRow, wLinkRefNo, wGuid, wUpdBy, wDayIssueInterest,
             wUpdDt, wIsInternal, wInterestYearMth, wIsInterest, wAuthBy, wIOURid, wIOUType, wIOURefNo, wIsIncludeCredit, wRate, wIsVoid, wVoidRid, wOperateRefNo,
 			wForeignTourNo, wBPlayRefNo, wToken, wAmountHKD, wAmount_ToNewHKD, wTotSetAmtHKD, wCustomerRid, wFBPlayRefNo
-		FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArcheCapitalTran = 'Y'
 	), cteAllIOUTran AS (
 		  SELECT RowID, wRefNo, wIOUType FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT RowID, wRefNo, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT RowID, wRefNo, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 	), cteAllSpecialIOUTran AS (
 		SELECT RowID, wRefNo, wType FROM dbo.eSpecialIOUTran AS esit
 		UNION ALL

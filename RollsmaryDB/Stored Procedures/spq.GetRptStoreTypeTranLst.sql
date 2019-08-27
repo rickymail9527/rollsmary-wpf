@@ -4,13 +4,13 @@ SET ANSI_NULLS ON
 GO
 /*
 	借貸現況列表
-	exec [spq].[GetRptStoreTypeTranLst] '20141028','20170306',0,'','','ALL'
+	exec [spq].[GetRptStoreTypeTranLst] '20141028','20170306',0,'','','ALL','','N'
 */
 CREATE PROCEDURE [spq].[GetRptStoreTypeTranLst]
 (
 	/*
 		存卡類轉換報表
-		exec [spq].[GetRptStoreTypeTranLst] '20141028','20170306',0,'','','ALL',''
+		exec [spq].[GetRptStoreTypeTranLst] '20141028','20170306',0,'','','ALL','','N'
 	*/
 	@pFDate			AS DATETIME2(7),	-- 開始時間
 	@pTDate			AS DATETIME2(7),	-- 結束時間
@@ -18,7 +18,8 @@ CREATE PROCEDURE [spq].[GetRptStoreTypeTranLst]
 	@pAgentCodeIn   AS VARCHAR(14),	-- 戶口
 	@pCurrCode AS  VARCHAR(3),			-- 貨幣
 	@pType			AS VARCHAR(10),		-- C_TO_W, W_TO_C
-	@pLineGrp		AS NVARCHAR(10)		--20170518 R#30577 加上wLineGrp處理
+	@pLineGrp		AS NVARCHAR(10),		--20170518 R#30577 加上wLineGrp處理
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 
 )
 AS
@@ -26,25 +27,25 @@ BEGIN
 	SET NOCOUNT ON
 	
 	 --For DBML/EDMX
-	--Declare  @Result table(
-	--	wUpdDt  datetime,
-	--	wCompNo  int,
-	--	wCompCName  nvarchar(30),
-	--	Agent  nvarchar(20),
-	--	AgentName  nvarchar(30),
-	--	wCurrCode  varchar(3),
-	--	wCurrCName  nvarchar(20),
-	--	wCash10k  numeric(18,4),
-	--	wUpdBy  nvarchar(30),
-	--	wAuthBy  nvarchar(30),
-	--  wUpdUsrId	 varchar(15),
-	--	wAuthUsrId	 varchar(15),
-	--	wRemark  nvarchar(500),
-	--	wType	VARCHAR(10),
-	--	wCashChip NUMERIC(18,4)
-	--);
-	--  Select * from @Result;
-	--return;
+/*	Declare  @Result table(
+		wUpdDt  datetime,
+		wCompNo  int,
+		wCompCName  nvarchar(30),
+		Agent  nvarchar(20),
+		AgentName  nvarchar(30),
+		wCurrCode  varchar(3),
+		wCurrCName  nvarchar(20),
+		wCash10k  numeric(18,4),
+		wUpdBy  nvarchar(30),
+		wAuthBy  nvarchar(30),
+	  wUpdUsrId	 varchar(15),
+		wAuthUsrId	 varchar(15),
+		wRemark  nvarchar(500),
+		wType	VARCHAR(10),
+		wCashChip NUMERIC(18,4)
+	);
+	  Select * from @Result;
+	return; --*/
 	
 
 
@@ -105,7 +106,8 @@ CREATE TABLE #Result(
 
 			AND ((@pType = 'ALL' AND (t.wType='C_TO_W' OR t.wType='W_TO_C')) OR @pType = t.wType)
 
-			AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ma.wViewGrp = @pLineGrp);	--20170518 R#30577 加上wLineGrp處理
+			AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ma.wViewGrp = @pLineGrp)	--20170518 R#30577 加上wLineGrp處理
+			AND ma.wAgentCodeIn IS NOT NULL and (ma.wStatus='A' OR @pIncludeInactiveAccount='Y');
 	
 
 	SELECT 

@@ -30,27 +30,47 @@ BEGIN
 
 	DECLARE @sUseArch VARCHAR(1)
 	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheBPlayTran VARCHAR(1),
+			@sUseArcheCustWinLossTran VARCHAR(1),
+			@sUseArcheRollTran VARCHAR(1);
 
+	SET @sTable = 'eBPlayTran';
+	SET @sDateTime = @pDate ;
+	EXEC RollsMary.spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBPlayTran OUTPUT;
+
+	SET @sTable = 'eCustWinLossTran';
+	EXEC RollsMary.spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
+
+	SET @sTable = 'eRollTran';
+	EXEC RollsMary.spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;											
 	;WITH cteAllBplayTran AS
 	(
 	    SELECT RowID, wCapLimitAmt, wAgentCodeIn, wRefNo FROM RollsMary.dbo.eBPlayTran AS ebpt WITH (NOLOCK)
 	    UNION ALL
-	    SELECT RowID, wCapLimitAmt, wAgentCodeIn, wRefNo FROM RollsMary.arch.vwBPlayTran AS vbpt WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	    SELECT RowID, wCapLimitAmt, wAgentCodeIn, wRefNo FROM RollsMary.arch.vwBPlayTran AS vbpt WITH (NOLOCK) WHERE @sUseArcheBPlayTran = 'Y'
 	),
 	cteAllBplayTranDtl AS
 	(
 	    SELECT RowID, wSeqNo FROM RollsMary.dbo.eBPlayTranDtl AS ebptd WITH (NOLOCK)
 	    UNION ALL
-	    SELECT RowID, wSeqNo FROM RollsMary.arch.vwBPlayTranDtl AS vbptd WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	    SELECT RowID, wSeqNo FROM RollsMary.arch.vwBPlayTranDtl AS vbptd WITH (NOLOCK) WHERE @sUseArcheBPlayTran = 'Y'
 	),
 	cteAllBPlayTranAgent AS (
 	   SELECT RowID, wRatio, wBPlayTranRID, wAgentCodeIn FROM RollsMary.dbo.eBPlayTranAgent AS ebpta WITH (NOLOCK)
 	   UNION ALL
-	   SELECT RowID, wRatio, wBPlayTranRID, wAgentCodeIn FROM RollsMary.arch.vwBPlayTranAgent AS vbpta WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT RowID, wRatio, wBPlayTranRID, wAgentCodeIn FROM RollsMary.arch.vwBPlayTranAgent AS vbpta WITH (NOLOCK) WHERE @sUseArcheBPlayTran = 'Y'
 	),
 	cteAllWriteRollTran AS
 	(
-		SELECT wAgentCodeIn, wTranNo, wAgentStaffName, wIsOperateTran, wTelbSessionID, wRefNoBPlay, wChipCode, wCardCode, wCurrCode FROM RollsMary_Offline.arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT wAgentCodeIn, wTranNo, wAgentStaffName, wIsOperateTran, wTelbSessionID, wRefNoBPlay, wChipCode, wCardCode, wCurrCode FROM RollsMary_Offline.arch.vwRollTran WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		SELECT wAgentCodeIn, wTranNo, wAgentStaffName, wIsOperateTran, wTelbSessionID, wRefNoBPlay, wChipCode, wCardCode, wCurrCode FROM RollsMary_Offline.dbo.eRollTran WITH (NOLOCK)
 	),
@@ -60,7 +80,7 @@ BEGIN
 		FROM RollsMary.arch.vwRollTran ert WITH (NOLOCK) 
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = ert.wTranNo
 		WHERE wrt.wTranNo IS NULL
-		AND @sUseArch = 'Y'
+		AND @sUseArcheRollTran = 'Y'
 		UNION ALL
 		SELECT vrt.wAgentCodeIn, vrt.wTranNo, vrt.wAgentStaffName, vrt.wIsOperateTran, vrt.wTelbSessionID, vrt.wRefNoBPlay, vrt.wChipCode, vrt.wCardCode, vrt.wCurrCode 
 		FROM RollsMary.dbo.eRollTran vrt WITH (NOLOCK)
@@ -91,20 +111,23 @@ BEGIN
 		SELECT RowID, wRollTranNo, wCurrCode, wCompNo, wCageCodeIn, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wCustRemark,
 		wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wOperateType, wPlayType,
 		wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wAgentType, wSeatType, wRouteSessionID, wRouteUsrID,
-		(CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0)=0 THEN RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, wSMSRemark, wMDAgentType
+		(CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0)=0 THEN RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, wSMSRemark, wMDAgentType,
+		wOpenSMSStatus
 		FROM RollsMary_Offline.dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
 		UNION ALL
 		SELECT RowID, wRollTranNo, wCurrCode, wCompNo, wCageCodeIn, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wCustRemark,
 		wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wOperateType, wPlayType,
 		wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wAgentType, wSeatType, wRouteSessionID, wRouteUsrID,
-		(CASE WHEN ISNULL(vcwlt.wRelateCustWLTranRID,0)=0 THEN RowID ELSE vcwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID,wSMSRemark, wMDAgentType
-		FROM RollsMary_Offline.arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		(CASE WHEN ISNULL(vcwlt.wRelateCustWLTranRID,0)=0 THEN RowID ELSE vcwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID,wSMSRemark, wMDAgentType,
+		wOpenSMSStatus
+		FROM RollsMary_Offline.arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK) WHERE @sUseArcheCustWinLossTran = 'Y'
 	),
 	cteAllReadCustWinLossTran AS (
 		SELECT ecwlt.RowID, ecwlt.wRollTranNo, ecwlt.wCurrCode, ecwlt.wCompNo, ecwlt.wCageCodeIn, ecwlt.wDate, ecwlt.wCapitalAmt, ecwlt.wCapitalRemark, ecwlt.wLeaveRemark, ecwlt.wCustRemark,
 		ecwlt.wLikeRemark, ecwlt.wStartTime, ecwlt.wEndTime, ecwlt.wWinLoss, ecwlt.wFxRate, ecwlt.wTableCodeIn, ecwlt.wRealEndTime, ecwlt.wRealStartTime, ecwlt.wOperateType, ecwlt.wPlayType,
 		ecwlt.wStatus, ecwlt.wRemark, ecwlt.wUpdBy, ecwlt.wUpdDt, ecwlt.wCustomerRid, ecwlt.wRollingAmt, ecwlt.wBatchNo, ecwlt.wAgentType, ecwlt.wSeatType, ecwlt.wRouteSessionID, ecwlt.wRouteUsrID,
-		(CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0)=0 THEN ecwlt.RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, ecwlt.wSMSRemark, ecwlt.wMDAgentType
+		(CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0)=0 THEN ecwlt.RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, ecwlt.wSMSRemark, ecwlt.wMDAgentType, 
+		ecwlt.wOpenSMSStatus
 		FROM RollsMary.dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
 		LEFT JOIN cteAllWriteCustWinLossTran wcwlt ON wcwlt.RowID = ecwlt.RowID
 		WHERE wcwlt.RowID IS NULL
@@ -112,23 +135,24 @@ BEGIN
 		SELECT vcwlt.RowID, vcwlt.wRollTranNo, vcwlt.wCurrCode, vcwlt.wCompNo, vcwlt.wCageCodeIn, vcwlt.wDate, vcwlt.wCapitalAmt, vcwlt.wCapitalRemark, vcwlt.wLeaveRemark, vcwlt.wCustRemark,
 		vcwlt.wLikeRemark, vcwlt.wStartTime, vcwlt.wEndTime, vcwlt.wWinLoss, vcwlt.wFxRate, vcwlt.wTableCodeIn, vcwlt.wRealEndTime, vcwlt.wRealStartTime, vcwlt.wOperateType, vcwlt.wPlayType,
 		vcwlt.wStatus, vcwlt.wRemark, vcwlt.wUpdBy, vcwlt.wUpdDt, vcwlt.wCustomerRid, vcwlt.wRollingAmt, vcwlt.wBatchNo, vcwlt.wAgentType, vcwlt.wSeatType, vcwlt.wRouteSessionID, vcwlt.wRouteUsrID,
-		(CASE WHEN ISNULL(vcwlt.wRelateCustWLTranRID,0)=0 THEN vcwlt.RowID ELSE vcwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, vcwlt.wSMSRemark, vcwlt.wMDAgentType
+		(CASE WHEN ISNULL(vcwlt.wRelateCustWLTranRID,0)=0 THEN vcwlt.RowID ELSE vcwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, vcwlt.wSMSRemark, vcwlt.wMDAgentType,
+		vcwlt.wOpenSMSStatus
 		FROM RollsMary.arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK)
 		LEFT JOIN cteAllWriteCustWinLossTran wcwlt ON wcwlt.RowID = vcwlt.RowID
 		WHERE wcwlt.RowID IS NULL
-		AND @sUseArch = 'Y'
+		AND @sUseArcheCustWinLossTran = 'Y'
 	),
 	cteAllCustWinLossTran AS (
 		SELECT RowID, wRollTranNo, wCurrCode, wCompNo, wCageCodeIn, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wCustRemark,
 		wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wOperateType, wPlayType,
 		wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wAgentType, wSeatType, wRouteSessionID, wRouteUsrID,
-		wRelateCustWLTranRID, wSMSRemark, wMDAgentType
+		wRelateCustWLTranRID, wSMSRemark, wMDAgentType, wOpenSMSStatus
 		FROM cteAllWriteCustWinLossTran 
 		UNION ALL
 		SELECT RowID, wRollTranNo, wCurrCode, wCompNo, wCageCodeIn, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wCustRemark,
 		wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wOperateType, wPlayType,
 		wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wAgentType, wSeatType, wRouteSessionID, wRouteUsrID,
-		wRelateCustWLTranRID,wSMSRemark, wMDAgentType
+		wRelateCustWLTranRID,wSMSRemark, wMDAgentType, wOpenSMSStatus
 		FROM cteAllReadCustWinLossTran
 	),
 	cteWinLossTran
@@ -361,7 +385,8 @@ BEGIN
 		 ISNULL(draft.wCapitalRemark_IPad, '') AS wCapitalRemark_IPad,
 		 ISNULL(draft.wLeaveRemark_IPad, '') AS wLeaveRemark_IPad,
 		 ISNULL(cwtrl.wRealStartTime,cwt.wRealStartTime) AS wFirstRealStartTime,
-		 ISNULL(gvc.wMemberClubID, '') AS wVIPCard
+		 ISNULL(gvc.wMemberClubID, '') AS wVIPCard,
+		 cwt.wOpenSMSStatus
 	FROM cteWinLossTran AS cwt
 	LEFT OUTER JOIN cteAllCustWinLossDtl AS ecwld
 		ON cwt.RowID = ecwld.wCustWinLossTranRID

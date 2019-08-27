@@ -20,15 +20,24 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUPenalty VARCHAR(1);
+
+	SET @sTable = 'eIOUPenalty';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUPenalty OUTPUT;
 
 	---------------------------------------------------------------------------------------
 	;With cteAllIOUPenalty AS
      (
 	   SELECT RowID, wRefNo, wSystem, wActionType, wAgentCodeIn, wYearMth FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
 	   UNION ALL
-	   SELECT RowID, wRefNo, wSystem, wActionType, wAgentCodeIn, wYearMth FROM arch.vwIOUPenalty AS vip WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT RowID, wRefNo, wSystem, wActionType, wAgentCodeIn, wYearMth FROM arch.vwIOUPenalty AS vip WITH (NOLOCK) WHERE @sUseArcheIOUPenalty = 'Y'
      ),
 	cteAllIOUPenaltyDtl AS (
 	   SELECT RowID, wPenaltyRID, wYearMth, wDate, wIOURid,wCurrCode,wFxRate, wBFRemain,wBFRemainHKD, wRtnAmt,wRtnAmtHKD, wRtnDate, 
@@ -37,7 +46,7 @@ BEGIN
 	   UNION ALL
 	   SELECT RowID, wPenaltyRID, wYearMth, wDate, wIOURid,wCurrCode,wFxRate, wBFRemain,wBFRemainHKD, wRtnAmt,wRtnAmtHKD, wRtnDate, 
 	   wPenaltyDays, wPenaltyRate, wCurPenalty,wCurPenaltyHKD, wRemainAmt,wRemainAmtHKD, wStatus, wUpdBy, wUpdDt, wType, wMType  
-	   FROM arch.vwIOUPenaltyDtl AS vipd WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   FROM arch.vwIOUPenaltyDtl AS vipd WITH (NOLOCK) WHERE @sUseArcheIOUPenalty = 'Y'
 	),
 	TmpPenaltyRID as (
 		Select p.RowID, p.wRefNo,p.wSystem From cteAllIOUPenalty p

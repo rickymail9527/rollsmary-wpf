@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+-- Stored Procedure
+
 ------------------------------------------------------------------------------------------------------------------------
 -- Prepared By:    Sum
 -- Procedure Name: [spa].[SubmitJob]
@@ -21,8 +23,8 @@ BEGIN TRY
     DECLARE @vOwner VARCHAR(200)   --Job Owner
     DECLARE @vDBName VARCHAR(200)  --Database Name
     DECLARE @vJobName VARCHAR(200)  --Job Name
-    DECLARE @vJobCode VARCHAR(8000) --CREATE Statement for Job
-    DECLARE @vStepCode VARCHAR(8000) --Script for running the step
+    DECLARE @vJobCode NVARCHAR(MAX) --CREATE Statement for Job
+    DECLARE @vStepCode NVARCHAR(MAX) --Script for running the step
     DECLARE @vDocHandle INT
     DECLARE	@sSchema VARCHAR(10) = 'dbo'
     DECLARE @sIntRate NUMERIC(18,4), @sCanModify VARCHAR(1), @sLastCalcDt DATETIME
@@ -181,7 +183,7 @@ BEGIN TRY
 		  SET @vStepCode = '@pCompNo=' + CONVERT(VARCHAR(4),@vCompNo) +  
 							', @pYearMth=''''' + @vYearMth + '''''' + 
 							', @pAgentCodeIn=''''' + @vAgentCodeIn + '''''' + 
-							', @pLineGrp=''''' + @vLineGrp + '''''' + 
+							', @pLineGrp=N''''' + @vLineGrp + '''''' + 
 							', @pTranType=''''' + @vTranType + '''''' + 
 							', @pIsSummary=''''' + @vIsSummary + '''''' + 
 							', @pCreateRec=''''' + @vCreateRec + '''''' + 
@@ -268,7 +270,7 @@ BEGIN TRY
             					', @pCompNo = ', @vCompNo);
 		END
 
-    SET @vJobCode = 'USE msdb	
+    SET @vJobCode = N'USE msdb	
 	BEGIN TRANSACTION
 	DECLARE @ReturnCode INT
 	SELECT @ReturnCode = 0

@@ -27,7 +27,8 @@ CREATE PROCEDURE [spq].[GetRptFreezePenaltyStatus]
 	@pMType varchar(10),			-- IOU =Month End IOU, F=海外, Y=營運
 	@pShowSubLevel 	varchar(1),	-- N = 單一 / Y = 包括下線 (顯示下線名) 
 	@pCutOffDate datetime2(7) = '',
-	@pUsePeriod varchar(1) = 'N'
+	@pUsePeriod varchar(1) = 'N',
+	@pIncludeInactiveAccount VARCHAR(1) = 'N' 
 )
 AS
 BEGIN
@@ -42,9 +43,9 @@ DECLARE @sLineGrpLst TABLE
 	Declare @sInclude smallint, @sYearMth varchar(6)
 	Declare @sCutOffDate Datetime, @sBase int
 
-	DECLARE @sRtnTable TABLE(
+/*	DECLARE @sRtnTable TABLE(
 		wAgentCodeIn varchar(14), 
-		wAgentCName nvarchar(30), 
+		wAgentCName nvarchar(50), 
 		wAgentCode_Display nvarchar(30),
 		wIOUAgentCodeIn varchar(14),
 		wIOUAgentCName nvarchar(30), 
@@ -61,8 +62,8 @@ DECLARE @sLineGrpLst TABLE
 		wLocation varchar(50)
 	)
 
-	--SELECT * FROM @sRtnTable srt
-	--RETURN
+	SELECT * FROM @sRtnTable srt
+	RETURN   --*/
 	---
 	SET @sYearMth = @pYear + @pMonth;
 	Set @sCutOffDate = CONVERT(date, GETDATE());
@@ -236,6 +237,8 @@ DECLARE @sLineGrpLst TABLE
 		((efap.wYearMth = @pYear + @pMonth AND @pUsePeriod = 'Y') OR @pUsePeriod = 'N') AND
 		ei.RowID = efap.wIOURid
 		AND efap.wTotPenaltyAmount <> ISNULL(efaprt.wTotSettleAmount,0)
+		AND (iouma.wStatus='A' OR @pIncludeInactiveAccount='Y')
+
 	ORDER BY efap.wPenaltyRID,ei.wRefNo, efap.wAgentCodeIn, efap.wYearMth
 
 

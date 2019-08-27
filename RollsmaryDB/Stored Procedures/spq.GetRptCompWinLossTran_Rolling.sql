@@ -50,19 +50,37 @@ BEGIN
 		SET @sYear = SUBSTRING(@pYearMth, 1, 4)
 		SET @sMonth = SUBSTRING(@pYearMth, 5, 2)
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchMthEndFxRate VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eMthEndFxRate';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchMthEndFxRate OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 		/* Group by chip code */
 
 		;WITH cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wShowType, wCurrCode, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wShowType, wCurrCode, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wShowType, wCurrCode, wChipCode from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wCompNo, wDate, wRolling, wRollingHKD, wFxRateChip, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wCompNo, wDate, wRolling, wRollingHKD, wFxRateChip, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wCompNo, wDate, wRolling, wRollingHKD, wFxRateChip, wCurrCode, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteRollingAmtDtl
@@ -145,7 +163,7 @@ BEGIN
 		(
 			SELECT emefr.wFxRate, emefr.wCurrCode, emefr.wToCurrCode, emefr.wYearMth FROM dbo.eMthEndFxRate AS emefr
 			UNION ALL
-			SELECT vmefr.wFxRate, vmefr.wCurrCode, vmefr.wToCurrCode, vmefr.wYearMth FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch = 'Y'
+			SELECT vmefr.wFxRate, vmefr.wCurrCode, vmefr.wToCurrCode, vmefr.wYearMth FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArchMthEndFxRate = 'Y'
 		)
 		SELECT tr.wDate, tr.wCompNo, tr.wCounterType, tr.wCurrCode, tr.wCurrCName, tr.wChipCode, tr.wChipCName, tr.wRolling, tr.wRollingCurrAmt, tr.wRollingHKD, tr.wRollingCurrAmt * ISNULL(emefr.wFxRate, 1) AS wRollingToCurrAmt
 		FROM #tmpRolling tr

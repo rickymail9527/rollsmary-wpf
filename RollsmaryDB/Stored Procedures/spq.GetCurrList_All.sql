@@ -15,7 +15,22 @@ CREATE PROCEDURE [spq].[GetCurrList_All]
 )
 AS
 BEGIN
-	
+	--dtml for Api
+	/*
+	DECLARE @sRateList TABLE (
+		wCurrCode VARCHAR(3),
+		wCName NVARCHAR(30),
+		wEName VARCHAR(30),
+		wFxRate DECIMAL(18, 6),
+		wFxRateDivide DECIMAL(18, 6),
+		wFxRate_Mth DECIMAL(18, 6),
+		wFxRateDivide_Mth DECIMAL(18, 6),
+		wToCurrCode VARCHAR(3),
+		wCurrCodeAvailable CHAR(1)
+	)
+	SELECT * FROM @sRateList;
+	RETURN
+    */
 	CREATE TABLE #sRateList (
 		wCurrCode VARCHAR(3),
 		wCName NVARCHAR(30),

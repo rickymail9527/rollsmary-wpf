@@ -38,7 +38,6 @@ AS
 			wAgentCodeIn VARCHAR(14)
 	    )
 
-
 		SELECT
 		eust.wAgentCodeIn
 		,eust.wDialCode
@@ -48,7 +47,7 @@ AS
 		FROM dbo.eUsrSMSTel eust 
 		INNER JOIN #sDataSet_AgentList al
 		ON al.wAgentCodeIn = eust.wAgentCodeIn
-		WHERE eust.wSMSGrp IN ('TEL_GRP_OTHERS','TEL_GRP_TEL')
+		WHERE eust.wSMSGrp IN ('TEL_GRP_OTHERS','TEL_GRP_TEL', 'SMS_GRP_EXPENSE')
 
 		EXEC sp_xml_removedocument @sDocHandle
 

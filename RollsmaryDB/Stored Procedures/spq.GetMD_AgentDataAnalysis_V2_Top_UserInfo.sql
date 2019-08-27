@@ -92,7 +92,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -200,8 +200,18 @@ AS
                 WHERE   mu.RowID = @pUsrRid;
 
 	   --Top-->登入系統市場部同事TEAMLEADER
-        DECLARE @sUseArch VARCHAR(1);
-        SELECT  @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
+        --DECLARE @sUseArch VARCHAR(1);
+        --SELECT  @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheTeamMembers VARCHAR(1);
+
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheTeamMembers OUTPUT;
+
         WITH    cteAllTeamMembers
                   AS ( SELECT   wUsrRID
                        FROM     dbo.eTeamMembers AS etm WITH ( NOLOCK )
@@ -218,7 +228,7 @@ AS
                        UNION ALL
                        SELECT   wUsrRID
                        FROM     arch.vwTeamMembers AS vtm WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheTeamMembers = 'Y'
                                 AND @sIsCurrent = 'N'
                                 AND vtm.wYearMth = @sCurYearMth
                                 AND vtm.wStatus = 'A'

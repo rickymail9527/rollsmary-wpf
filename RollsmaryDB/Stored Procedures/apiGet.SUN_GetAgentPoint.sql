@@ -37,7 +37,7 @@ BEGIN
 	CREATE TABLE #sPointTable (
 		wAgentCodeIn	  VARCHAR(14),
 	   wAgentCode_Display NVARCHAR(30),
-	   wCName			  NVARCHAR(30),
+	   wCName			  NVARCHAR(50),
 	   wType			  VARCHAR(20),
 	   wLocationGrp	  VARCHAR(15),
 	   wCurrCode		  VARCHAR(3),
@@ -46,16 +46,20 @@ BEGIN
 	);
 
 	CREATE TABLE #sTranList (
-		wAgentCodeIn		VARCHAR(14),
-		wCurrCode			VARCHAR(3),
-		wSharePoint			NUMERIC(18, 4) DEFAULT(0),
-		wNonSharePoint		NUMERIC(18, 4) DEFAULT(0),
-		wShareBFExp  		NUMERIC(18, 4) DEFAULT(0),
-		wNonShareBFExp		NUMERIC(18, 4) DEFAULT(0),
-		wShareCurrentExp	NUMERIC(18, 4) DEFAULT(0),
-		wNonShareCurrentExp NUMERIC(18, 4) DEFAULT(0),
-		wNonShareNetPoint	NUMERIC(18, 4) DEFAULT(0),
-		wShareNetPoint		NUMERIC(18, 4) DEFAULT(0)		
+		wAgentCodeIn				VARCHAR(14),
+		wCurrCode					VARCHAR(3),
+		wSharePoint					NUMERIC(18, 4) DEFAULT(0),
+		wNonSharePoint				NUMERIC(18, 4) DEFAULT(0),
+		wShareBFExp  				NUMERIC(18, 4) DEFAULT(0),
+		wNonShareBFExp				NUMERIC(18, 4) DEFAULT(0),
+		wShareCurrentExp			NUMERIC(18, 4) DEFAULT(0),
+		wNonShareCurrentExp			NUMERIC(18, 4) DEFAULT(0),
+		wNonShareNetPoint			NUMERIC(18, 4) DEFAULT(0),
+		wShareNetPoint				NUMERIC(18, 4) DEFAULT(0),
+		wShareTotalExp_NoCard   	NUMERIC(18, 4) DEFAULT(0),
+		wShareTotalExp_Card			NUMERIC(18, 4) DEFAULT(0),
+		wNonShareTotalExp_NoCard	NUMERIC(18, 4) DEFAULT(0),
+		wNonShareTotalExp_Card		NUMERIC(18, 4) DEFAULT(0),
 	)
 
 	INSERT INTO #sPointTable
@@ -74,17 +78,18 @@ BEGIN
 	WHERE p.wType = 'FREE_POINT'
 
 	-- OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323  
-	UPDATE data 
-	SET data.wAmount_Share = data.wAmount_Share * 1.25,
-		data.wAmount_NonShare = data.wAmount_NonShare * 1.25
-	FROM #sPointTable data  
-	WHERE data.wType IN ('CUR_EXP_CARD','BF_EXP_CARD')
+	--2018-08-16  FORMULA 是... 先用(積分減消費) * 0.8 - 卡消費
+	--UPDATE data 
+	--SET data.wAmount_Share = data.wAmount_Share * 1.25, 
+	--	data.wAmount_NonShare = data.wAmount_NonShare * 1.25 
+	--FROM #sPointTable data  
+	--WHERE data.wType IN ('CUR_EXP_CARD','BF_EXP_CARD')
 
 	----------------------------------------------------------------------
 	-- Trans List
 	----------------------------------------------------------------------
 	INSERT INTO #sTranList 
-			(wAgentCodeIn, wCurrCode, wSharePoint, wNonSharePoint, wShareBFExp, wNonShareBFExp, wShareCurrentExp, wNonShareCurrentExp, wNonShareNetPoint, wShareNetPoint)		
+			(wAgentCodeIn, wCurrCode, wSharePoint, wNonSharePoint, wShareBFExp, wNonShareBFExp, wShareCurrentExp, wNonShareCurrentExp, wNonShareNetPoint, wShareNetPoint,wShareTotalExp_NoCard,wShareTotalExp_Card,wNonShareTotalExp_NoCard,wNonShareTotalExp_Card)		
 		SELECT @pAgentCodeIn AS wAgentCodeIn, spt.wCurrCode,
 		--共用積分(共用) wSharePoint
 		SUM((CASE WHEN  spt.wType IN ('BONUS_POINT', 'BF_TELB_POINT', 'MTHINT_POINT','BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT') THEN spt.wAmount_Share ELSE 0 END)) AS wShare,		
@@ -99,7 +104,15 @@ BEGIN
 		--本月消費(永利) wNonShareCurrentExp
 		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP', 'FREE_POINT' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wCurExp_NonShare,
 		0 AS wNonShareNetPoint, 
-		0 AS wShareNetPoint							  				  		
+		0 AS wShareNetPoint,
+		--本月消費(共用)，不包卡消费
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'FREE_POINT', 'BF_EXP') THEN spt.wAmount_Share ELSE 0 END)) AS wTotalExp_NoCard_Share,
+		--本月卡消費(共用)，只包卡消费
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP_CARD','BF_EXP_CARD') THEN spt.wAmount_Share ELSE 0 END)) AS wTotalExp_Card_Share,		
+		--本月消費(永利) 不包卡消费
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'FREE_POINT', 'BF_EXP' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wTotalExp_NoCard_NonShare,	
+		--本月消費(永利) 只包卡消费
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP_CARD','BF_EXP_CARD' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wTotalExp_Card_NonShare						  				  		
 	FROM #sPointTable spt
 	WHERE
 		spt.wType IN ('BONUS_POINT', 'BF_TELB_POINT', 'MTHINT_POINT', 'BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT',
@@ -109,9 +122,10 @@ BEGIN
 	
 	
 	-- Update Net. Balance
+	--2018-08-16  FORMULA 是... 如果（積分-消費）< 0,直接 積分-消費-卡消費，否則用(積分減消費) * 0.8 - 卡消費
 	UPDATE s SET
-		s.wShareNetPoint =s.wSharePoint - s.wShareCurrentExp -s.wShareBFExp,
-		s.wNonShareNetPoint =s.wNonSharePoint - s.wNonShareCurrentExp -s.wNonShareBFExp	
+		s.wShareNetPoint =IIF(s.wSharePoint - s.wShareTotalExp_NoCard < 0,s.wSharePoint - s.wShareTotalExp_NoCard - s.wShareTotalExp_Card,(s.wSharePoint - s.wShareTotalExp_NoCard) * 0.8 -s.wShareTotalExp_Card),
+		s.wNonShareNetPoint =IIF(s.wNonSharePoint - s.wNonShareTotalExp_NoCard < 0,s.wNonSharePoint - s.wNonShareTotalExp_NoCard - s.wNonShareTotalExp_Card,(s.wNonSharePoint - s.wNonShareTotalExp_NoCard) * 0.8 -s.wNonShareTotalExp_Card)	
 	FROM #sTranList s
 
 
@@ -126,6 +140,8 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sTranList') IS NOT NULL
 		DROP TABLE #sTranList
+	IF OBJECT_ID('tempdb..#sPointTable') IS NOT NULL
+		DROP TABLE #sPointTable
 
 END
 GO

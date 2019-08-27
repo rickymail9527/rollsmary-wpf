@@ -20,13 +20,15 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarkerTran]
 			@pShowSubLevel = 'N', -- varchar(1)
 			@pCompNoXML = @sCompNoXML,
 			@pCageXML = @sCageXML,			
-			@pFDate = '10/10/2013', -- datetime
+			@pFDate = '01/10/2015', -- datetime
 			@pTDate = '11/10/2013', -- datetime
 			@pIOUGroup = '', -- varchar(5)
 			@pRefNo = '', -- varchar(15)
 			@pLineGrp = N'', -- nvarchar(10)
 			@pType = 'Y', -- varchar(1)
-			@pLang = 'en-GB'
+			@pLang = 'en-GB',
+			@pIncludeNonSettle = 'Y',
+			@pIncludeInactiveAccount = 'N'
 
 	*/
 		
@@ -42,22 +44,34 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarkerTran]
 	@pRefNo				VARCHAR(15),
 	@pLineGrp			NVARCHAR(10),
 	@pType				VARCHAR(1), --Y is 營運,F 海外, C 現金借貸
-	@pLang				VARCHAR(10)
+	@pLang				VARCHAR(10),
+	@pIncludeNonSettle  AS VARCHAR(1),  --Y 包括未結算
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSpecialIOUTran  VARCHAR(1);
+
+		SET @sTable = 'eSpecialIOUTran ';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSpecialIOUTran  OUTPUT;	--varchar(1)
 
 	DECLARE	@sDocHandle INT;
 
 	DECLARE @sAmtUnit int = 10000
 
 	-- dbml
-	/*
-	DECLARE @sResult TABLE 
+	
+	/*DECLARE @sResult TABLE 
 	(
     	wRowId bigint,
 		wRptType nvarchar(5),
@@ -83,7 +97,7 @@ BEGIN
 		wSiteCName nvarchar(30),
 		wCheckOutDateTime DateTime,
 		wLoanDateTime DateTime
-    )
+   )
 	SELECT * FROM @sResult sr RETURN
 	--*/
     
@@ -246,7 +260,7 @@ BEGIN
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wLoanDateTime, wCheckOutDateTime, wTranType, wRefNo,
 		wSite, wFxRate, wAmountHKD, wType
-		FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+		FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran  = 'Y'
 	)
 	Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate,wLoanDate,wCheckOutDate, wORefNo, wRRefNo , 
 				wTranType,wSite,wSiteCName, wFxRate, wOAmt, wRAmt, wTranAmt, wBalAmt)
@@ -283,8 +297,8 @@ BEGIN
 		--and		iou.wType=@pType
 		and     ((@pType = 'F' and lk.wType IN ('IOUSITE','F_GAMESITE') and lk.wActive='Y' and iou.wType='F') or (@pType in ('Y','C') and iou.wType = @pType and isNull(iou.wSite,'') = ''))
 		and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
-				(iou.wTranType IN ('SO','SR','TSO','TSR','CWO','CWR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null);
-	
+				(iou.wTranType IN ('SO','SR','TSO','TSR','CWO','CWR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
+	    AND     (iou.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y')
 	--select * from #taResult order by wTranDate 
 	--select sum(wOAmt) as O ,sum(wRAmt) as R,sum(wTranAmt) as T,sum(wBalAmt) as B from #taResult 
 	-----------------------------------------------------------------------------------------------------
@@ -319,6 +333,7 @@ BEGIN
 					(iou.wTranType IN ('SO','SR','TSO','TSR','CWO','CWR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			--and		(@pType in ('Y','C')  and iou.wType=@pType)
 			and     ((@pType = 'F' and lk.wType IN ('IOUSITE','F_GAMESITE') and lk.wActive='Y' and iou.wType='F') or (@pType in ('Y','C') and iou.wType = @pType and isNull(iou.wSite,'') = ''))
+			AND    (iou.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y')
 			group by iou.wAgentCodeIn )
 		----
 		Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate,wLoanDate,wCheckOutDate, wOAmt, wRAmt)
@@ -420,6 +435,8 @@ BEGIN
 		LEFT JOIN mLookUpLang short ON short.wType = 'TT_COMP' AND short.wCode = t.wCompNo AND short.wLang = @pLang 
 		LEFT JOIN dbo.mLookUpLang comp ON comp.wType = 'TT_COMPANY' AND comp.wCode = t.wCompNo AND comp.wLang = @pLang
 		LEFT JOIN dbo.mLookUpLang cage ON cage.wType = 'TT_CAGE' AND cage.wCode = t.wCageCodeIn AND cage.wLang = @pLang
+	WHERE 
+		 (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	ORDER BY a.wAgentCode, wRptType, wTranDate
 	------
 

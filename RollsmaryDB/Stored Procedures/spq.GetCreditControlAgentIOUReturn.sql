@@ -79,9 +79,9 @@ BEGIN
 		LEFT JOIN
 			mAgent ag ON iou.wAgentCodeIn = ag.wAgentCodeIn
         LEFT JOIN
-        	cteAllIOUTran ious ON iou.wRefNo = ious.wRefNo AND ious.wTranType IN ('IO','SO','CIO')
+        	cteAllIOUTran ious ON iou.wRefNo = ious.wRefNo AND ious.wTranType IN ('IO','SO','CIO','PO')
 	    WHERE
-    		iou.wTranType IN ('IR','SR','CIR') AND ISNULL(iou.wIsVoid, 'N') != 'Y'
+    		iou.wTranType IN ('IR','SR','CIR','PR') AND ISNULL(iou.wIsVoid, 'N') != 'Y'
 	    UNION
     	SELECT
     		ag.wAgentCodeIn, ag.wAgentCode_Display, wMType = CONCAT(iou.wType,'IOU'),iou.wTranType, iou.wCurDateTime, iou.wRefNo, wRtnAmount = iou.wAmount, wRtnAmountHKD = iou.wAmountHKD, iou.wCurrCode, iou.wPenaltyRtnAmount, iou.wPenaltyRtnAmount * iou.wFxRate,
@@ -110,5 +110,6 @@ BEGIN
     
     
 END
+
 
 GO

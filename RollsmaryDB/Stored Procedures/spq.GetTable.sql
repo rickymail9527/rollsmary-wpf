@@ -49,12 +49,13 @@ BEGIN
 			) AS tt ON tt.wTableCodeIn = t.wTableCodeIn
 		LEFT JOIN
 			(SELECT	
-				wTableCodeIn, 
+				pts.TableRID AS wTableCodeIn, 
 				COUNT(*) AS wCustomerCount,
-				SUM(CASE WHEN wOccupiedTable = 'Y' THEN 1 ELSE 0 END) AS wOccupiedCount
-			FROM eCustWinLossTran WITH (NOLOCK)
-			WHERE wStatus = 'O'
-			GROUP BY wTableCodeIn
+				SUM(CASE WHEN pts.OccupiedTable = 'Y' THEN 1 ELSE 0 END) AS wOccupiedCount
+			FROM SUNERP.dbo.PitTran pt WITH (NOLOCK)
+			INNER JOIN SUNERP.dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A'
+			WHERE pt.RecStatus = 'A'
+			GROUP BY pts.TableRID
 			) AS cwt ON t.wTableCodeIn = cwt.wTableCodeIn
 		LEFT JOIN 
 			(
@@ -63,7 +64,7 @@ BEGIN
 				FROM dbo.eCustWinLossTableStaff ecwlts  WITH (NOLOCK) 
 				INNER JOIN dbo.mUsr mu
 					ON mu.RowID = ecwlts.wFollowBy
-				WHERE ecwlts.wStatus = 'O'
+				WHERE ecwlts.wStatus = ''
 			) AS ecwlts ON ecwlts.wTableRID = t.RowID
 		LEFT JOIN
 			mCompany c ON c.wCompNo = t.wCompNo 

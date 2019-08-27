@@ -23,10 +23,19 @@ BEGIN
 
 	SET @pShowSubLevel = ISNULL(@pShowSubLevel,'Y')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, '0101'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, '0101'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
 
-	DECLARE @sAgentCodeIn AS TABLE(
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYear + '0101';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
+
+	CREATE TABLE  #sAgentCodeIn (
 		wAgentCodeIn	VARCHAR(14),
 		wEffectYearMth	VARCHAR(6),
 		wExpireYearMth	VARCHAR(6)
@@ -35,7 +44,7 @@ BEGIN
 	-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
 	IF	ISNULL(@pShowSubLevel,'Y') = 'Y' BEGIN
 		
-		INSERT INTO @sAgentCodeIn
+		INSERT INTO #sAgentCodeIn
 		        ( wAgentCodeIn,wEffectYearMth,wExpireYearMth)
 		SELECT wAgentCodeIn ,mal.wEffectYearMth,mal.wExpireYearMth
 		FROM dbo.mAgentLevel mal
@@ -45,7 +54,7 @@ BEGIN
 
 	END
 	ELSE BEGIN
-		INSERT INTO @sAgentCodeIn
+		INSERT INTO #sAgentCodeIn
 		        ( wAgentCodeIn,wEffectYearMth,wExpireYearMth )
 		SELECT wAgentCodeIn ,mal.wEffectYearMth,mal.wExpireYearMth
 		FROM dbo.mAgentLevel AS mal
@@ -56,13 +65,13 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		SELECT wAgentCodeIn, wTranNo, wChipCode FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT wAgentCodeIn, wTranNo, wChipCode FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		SELECT wAgentCodeIn, wTranNo, wChipCode FROM dbo.eRollTran WITH (NOLOCK)
 	), cteAllRollTranDtl AS
 	(
 		SELECT wTranNo, wCageCodeIn, wCompNo, wCurrCode, wYear, wMonth, wAgentCodeIn FROM arch.vwRollTranDtl WITH (NOLOCK)
-		WHERE @sUseArch = 'Y' AND wYear = @pYear
+		WHERE @sUseArcheRollTran = 'Y' AND wYear = @pYear
 		UNION ALL
 		SELECT wTranNo, wCageCodeIn, wCompNo, wCurrCode, wYear, wMonth, wAgentCodeIn FROM dbo.eRollTranDtl WITH (NOLOCK)
 		WHERE wYear = @pYear
@@ -79,7 +88,7 @@ BEGIN
 			AND mc.wStatus = 'A'
 	LEFT JOIN dbo.mCurrency mcc
 		ON mcc.wCurrCode = ertd.wCurrCode
-	INNER JOIN @sAgentCodeIn mal		--OP#17347 [查數易]轉碼概況加入包下線選項20180322 	
+	INNER JOIN #sAgentCodeIn mal		--OP#17347 [查數易]轉碼概況加入包下線選項20180322 	
 		ON mal.wAgentCodeIn = ert.wAgentCodeIn     
 			AND (mal.wEffectYearMth <= (ertd.wYear+ertd.wMonth) AND 
 				(((ertd.wYear+ertd.wMonth) <= mal.wExpireYearMth)  OR mal.wExpireYearMth = ''))
@@ -102,5 +111,6 @@ BEGIN
 			)
 	GROUP BY ertd.wMonth
 END
+
 
 GO

@@ -150,7 +150,7 @@ GO
 						wUpdDt = tmp.wUpdDt,
 						wAuthBy = tmp.wAuthBy,
 						wAuthDt = tmp.wAuthDt,
-						--wEditCount = tmp.wEditCount,--(am.wEditCount + 1),
+						wEditCount = am.wEditCount + 1,
 						wFollowDt = tmp.wFollowDt,
 						wIDNo = tmp.wIDNo
 	            FROM

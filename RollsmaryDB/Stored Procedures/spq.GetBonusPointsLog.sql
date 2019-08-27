@@ -49,7 +49,7 @@ BEGIN
 		,[wIsVoid]			char(1)
 		,[wRemark]			nvarchar(400)
 		,[wAgentCode]		nvarchar(20)
-		,[wCName]			nvarchar(30)
+		,[wCName]			nvarchar(50)
 		,[wSMSStatus]		char(1)
 		,[wWrittenLang]		varchar(50)
 		,[wTitle]			nvarchar(30)

@@ -114,7 +114,7 @@ BEGIN
 	)
 	SELECT 
 		ma.wAgentCodeIn, 
-		ISNULL(mae.wMarketLevelType, '') AS wMarketLevelType, -- 星級
+		CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END AS wMarketLevelType, -- 星級
 		ISNULL(ca.wMthInterestAmt, 0) AS wMthInterestAmt, -- 股息 / 月息
 		ISNULL(ca.wCapitalAmt, 0) AS wCapitalAmt, -- 股東
 		CASE WHEN DATEDIFF(DAY,ma.wCreateDate,dbo.fnUTC8Now()) < 15 THEN 'Y' ELSE 'N' END AS wShowNew, -- 新開戶
@@ -128,6 +128,8 @@ BEGIN
 	FROM dbo.mAgent ma
 	INNER JOIN dbo.mAgentExt mae
 		ON mae.wAgentCodeIn = ma.wAgentCodeIn
+	LEFT JOIN mAgentIdentity mi 
+		ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 	LEFT JOIN cteAgentBal ca
 		ON ca.wAgentCodeIn = ma.wAgentCodeIn
 	WHERE ma.wAgentCodeIn = @pAgentCodeIn

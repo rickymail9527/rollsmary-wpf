@@ -16,6 +16,11 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
+	--if exists(select * from sys.servers where name = N'RMDB-RLM-DB01' and [catalog] = 'Rollsmary') BEGIN
+	--	exec [RMDB-RLM-DB01].[Rollsmary].[spq].[GetMDContactNotesByRollTranNo] @pRollTranNo
+	--	Return;
+	--END
+
     SELECT
 	   md.RowID,
 	   md.wRollTranNo,
@@ -29,7 +34,8 @@ BEGIN
 	   mu3.wCName AS wUpdByCName,
 	   md.wUpdDt,
 	   md.wOnSiteRemark,
-	   md.wAuthIdentity
+	   md.wAuthIdentity,
+	   md.wMDAgentType 
     FROM dbo.eMDContactNotes AS md
     LEFT OUTER JOIN dbo.mUsr mu ON mu.RowID = md.wOnSiteContactBy
     LEFT OUTER JOIN dbo.mUsr mu2 ON mu2.RowID = md.wFollowBy

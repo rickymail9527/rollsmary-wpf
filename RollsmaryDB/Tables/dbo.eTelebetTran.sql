@@ -95,11 +95,15 @@ END
 GO
 ALTER TABLE [dbo].[eTelebetTran] ADD CONSTRAINT [PK_eTelebetTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eTelebetTran_03] ON [dbo].[eTelebetTran] ([wCustomerRid], [wStatus]) ON [OLTP_IFG]
+GO
 CREATE NONCLUSTERED INDEX [PI_eTelebetTran01] ON [dbo].[eTelebetTran] ([wSessionID]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eTelebetTran02] ON [dbo].[eTelebetTran] ([wSysStage]) ON [PRIMARY]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'''佔成''', 'SCHEMA', N'dbo', 'TABLE', N'eTelebetTran', 'COLUMN', N'wRatio'
+EXEC sp_addextendedproperty N'MS_Description', N'佔成 (B數) 的佔成比例', 'SCHEMA', N'dbo', 'TABLE', N'eTelebetTran', 'COLUMN', N'wRatio'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'電投系投交過來既 場次惟一碼', 'SCHEMA', N'dbo', 'TABLE', N'eTelebetTran', 'COLUMN', N'wSessionID'
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'''O=Open C=Close''', 'SCHEMA', N'dbo', 'TABLE', N'eTelebetTran', 'COLUMN', N'wStatus'
 GO
@@ -118,4 +122,6 @@ v2
 204 = 凍結及資金比例確認
 208 = 客人離場 + 交收轉碼
 209 = 交易成功''', 'SCHEMA', N'dbo', 'TABLE', N'eTelebetTran', 'COLUMN', N'wSysStage'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'V1 = 電投, V2 = 好易投', 'SCHEMA', N'dbo', 'TABLE', N'eTelebetTran', 'COLUMN', N'wTelbTranVer'
 GO

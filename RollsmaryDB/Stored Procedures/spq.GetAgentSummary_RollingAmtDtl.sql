@@ -25,17 +25,26 @@ BEGIN
 	SET @sYear = LEFT(@pYearMth, 4)
 	SET @sMonth = RIGHT(@pYearMth, 2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 		
 
 	;With cteAllRollTran AS
 	(
-		Select wTranNo, wAgentCodeIn, wCompNo, wShowType, wCurrCode, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select wTranNo, wAgentCodeIn, wCompNo, wShowType, wCurrCode, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select wTranNo, wAgentCodeIn, wCompNo, wShowType, wCurrCode, wChipCode from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select wCompNo, wRolling, wTranNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select wCompNo, wRolling, wTranNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select wCompNo, wRolling, wTranNo, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	)

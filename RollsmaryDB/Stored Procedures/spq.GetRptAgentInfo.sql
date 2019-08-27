@@ -7,21 +7,22 @@ GO
 */
 
 CREATE PROCEDURE [spq].[GetRptAgentInfo](
--- exec spq.GetRptAgentInfo '01/01/2014', '09/12/2099', '', '', 'N',''
+-- exec spq.GetRptAgentInfo '01/01/2014', '09/12/2099', '', '', 'N','','N'
 @pFCreateDate AS   DATETIME,
 @pTCreateDate AS   DATETIME,
 @pLineGrp       NVARCHAR(10),
 @pAgentCodeIn   VARCHAR(14),
 @pIncludeAll AS    VARCHAR(1), -- 'N' - status='A' only
-@pStoreNegative AS VARCHAR(1)   = ''			--'' =Show All, 'Y' = Show Negative Account , 'N' = Show Not Negative Account
+@pStoreNegative AS VARCHAR(1)   = '',			--'' =Show All, 'Y' = Show Negative Account , 'N' = Show Not Negative Account
+@pIncludeInactiveAccount AS			VARCHAR(1)
 
 )
 AS
      BEGIN
          SET NOCOUNT ON;
 	--dbml
-	/*
-	DECLARE @sRtnList TABLE (
+	
+/*	DECLARE @sRtnList TABLE (
 			wAllLevelAgentCodeIn	varchar(200),
 			wLvlAgentCodeIn			varchar(14),
 			wlevel					int,					
@@ -71,7 +72,7 @@ AS
 
 	SELECT * FROM @sRtnList
 	RETURN
-	*/
+	--*/
 
 
          --DECLARE @sTmpShareLevelList TABLE (
@@ -281,6 +282,7 @@ AS
 					AND (@pStoreNegative = ''
 							OR m.wStoreNegative = @pStoreNegative)
 					AND (@pLineGrp = '' or  m.wLineGrp = @pLineGrp or m.wViewGrp = @pLineGrp) --20170504  R#30577 加上wLineGrp處理
+					AND (ms.wStatus='A' OR @pIncludeInactiveAccount='Y')
               ORDER BY s.wSort1,
                        s.wSort2,
                        s.wSort3,

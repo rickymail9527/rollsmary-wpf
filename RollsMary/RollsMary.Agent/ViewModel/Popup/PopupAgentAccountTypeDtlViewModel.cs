@@ -196,22 +196,28 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private async void SaveData() {
+            IsBusy = true;
+            try {
+                var _rtn = await __repository.SetProcessAgentAccountType(new SetProcessAgentAccountTypeRt {
+                    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                    pAccountType = AgentDtlResult.wAccountType,
+                    pRemark = EditRemark,
+                    pUpdBy = (base.UpdateUserRid ?? 0),
+                    bMainCompNo = RollsMary.Share.Global.LoginInfo.wCompMainNo
+                });
 
-            var _rtn = await __repository.SetProcessAgentAccountType(new SetProcessAgentAccountTypeRt {
-                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                pAccountType = AgentDtlResult.wAccountType,
-                pRemark = EditRemark,
-                pUpdBy = (base.UpdateUserRid ?? 0),
-                bMainCompNo = RollsMary.Share.Global.LoginInfo.wCompMainNo
-            });
-
-            if (_rtn.msg == "OK") {
-                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                //refresh查數易AccountType
-                Messenger.Default.Send<MessengerAction>(MessengerAction.RETURN_REFRESH);
-                Run_CloseCommand(true);
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                if (_rtn.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    //refresh查數易AccountType
+                    Messenger.Default.Send<MessengerAction>(MessengerAction.RETURN_REFRESH);
+                    Run_CloseCommand(true);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
+            } finally {
+                IsBusy = false;
             }
         }
 

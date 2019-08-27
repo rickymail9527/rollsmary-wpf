@@ -22,7 +22,7 @@ BEGIN
 			@pIsEnablePrintContractNo AS wIsEnablePrintContractNo, CONVERT(NUMERIC(18,4), NULL) AS wOutStanding, iou.wAmount AS wOriginalAmount
 	INTO	#temp
 	FROM	cteAllIOUTran AS iou LEFT OUTER JOIN
-			cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO') AND iou.wRefNo = iouCS.wRefNo INNER JOIN
+			cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR','PR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO') AND iou.wRefNo = iouCS.wRefNo INNER JOIN
 			dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
 			dbo.mLookUp AS l ON l.wType = 'TRANTYPE_PRINT' AND l.wActive = 'Y' AND iou.wTranType = l.wCode LEFT OUTER JOIN
 			--dbo.mAgent AS ag WITH (NOLOCK) ON iou.wGuarantorCodeIn = ag.wAgentCodeIn LEFT OUTER JOIN
@@ -36,7 +36,7 @@ BEGIN
 	UPDATE #temp SET wRefNo = ''
 	WHERE @pIsIOURefNo_AutoGen = 0 OR wSunCityline <> 'Y'
 
-	IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR')) > 0
+	IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR','PR')) > 0
 	BEGIN
 		DECLARE @pRefNo	 VARCHAR(15),
 				@pBorrower	NVARCHAR(30),

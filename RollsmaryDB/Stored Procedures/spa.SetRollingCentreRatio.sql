@@ -54,10 +54,9 @@ GO
 				wRollTypeCode varchar(5),
 				wRollKey numeric(18,4),
 				wRatio numeric(18,4),
+				wRollKeyReal numeric(18,4),
 				RecordStage VARCHAR(1)
 			)
-					    
-
 	
 	        IF @sBeginTranCount = 0 BEGIN
 	        	BEGIN TRAN
@@ -76,13 +75,15 @@ GO
 							wBatchGuid,
 							wRollTypeCode,
 							wRollKey,
-							wRatio)
+							wRatio,
+							wRollKeyReal)
 						SELECT
 							@sRowID,
 							wBatchGuid,
 							wRollTypeCode,
 							wRollKey,
-							wRatio
+							wRatio,
+							wRollKeyReal
 						FROM
 							#sDataSet_SetRollingCentreRatio dss
 						WHERE 
@@ -98,7 +99,8 @@ GO
 							wBatchGuid = tmp.wBatchGuid,
 							wRollTypeCode = tmp.wRollTypeCode,
 							wRollKey = tmp.wRollKey,
-							wRatio = tmp.wRatio
+							wRatio = tmp.wRatio,
+							wRollKeyReal = tmp.wRollKeyReal
 						FROM
 	            			[dbo].[eRollingCentreRatio] ercd 
 						INNER JOIN

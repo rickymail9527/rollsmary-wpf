@@ -171,17 +171,32 @@ BEGIN
 
 	SET @sFxRate = isnull((Select top 1 wFxRate FROM RollsMary.dbo.fnGetCurrList(@sCurrCode, 'HKD', @sYearMth, '', '')), 0)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCounterBalAudit VARCHAR(1),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eCounterBalAudit';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCounterBalAudit OUTPUT; 	
+
+	SET @sTable = 'eRollTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
 
 	;WITH cteAllCounterBalAudit AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType, wCurrCode FROM RollsMary.dbo.eCounterBalAudit AS ecba WITH (nolock)
 		UNION ALL
-		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType, wCurrCode  FROM RollsMary.arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType, wCurrCode  FROM RollsMary.arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArcheCounterBalAudit = 'Y'
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType, wCurrCode FROM RollsMary_Offline.dbo.eCounterBalAudit AS ecba WITH (nolock)
 		UNION ALL
-		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType, wCurrCode  FROM RollsMary_Offline.arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wLineGrp, wType, wCurrCode  FROM RollsMary_Offline.arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArcheCounterBalAudit = 'Y'
 	)
     SELECT @sAuditRowID = MAX(RowID) FROM cteAllCounterBalAudit WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn AND wDate = @pDate AND wShift = ISNULL(@pShift,3) AND wLineGrp = @pLineGrp AND wCurrCode = @sCurrCode AND ISNULL(wType,'A') = 'A'
     
@@ -344,9 +359,9 @@ BEGIN
 		  SELECT RowID, wAmount, wTranType, wDate, wShift, wAgentCodeIn, wCompNo, wCageCodeIn, wCurrCode FROM RollsMary.arch.vwIOUTran AS vit WITH (NOLOCK)
 	)
 	SELECT
-		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END)),
-        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO') THEN wAmount ELSE 0 END),
-        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR') THEN wAmount ELSE 0 END)
+		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END)),
+        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO','PO') THEN wAmount ELSE 0 END),
+        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR','PR') THEN wAmount ELSE 0 END)
 	FROM 
 		cteAllIOUTran iou
 		Left Join #sExcludeAgentCodeIn ea on ea.wAgentCodeIn = iou.wAgentCodeIn
@@ -384,7 +399,7 @@ BEGIN
 
 	;With cteAllWriteRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType from RollsMary_Offline.dbo.eRollTran WITH (nolock)
 	),  cteAllReadRollTran AS
@@ -392,7 +407,7 @@ BEGIN
 		Select vrt.RowID, vrt.wAgentCodeIn, vrt.wTranNo, vrt.wShowType from RollsMary.arch.vwRollTran vrt WITH (nolock) 
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
 		WHERE wrt.wTranNo IS NULL
-		AND @sUseArch = 'Y'
+		AND @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select ert.RowID, ert.wAgentCodeIn, ert.wTranNo, ert.wShowType from RollsMary.dbo.eRollTran ert WITH (nolock)
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = ert.wTranNo
@@ -404,11 +419,11 @@ BEGIN
 		Select RowID, wAgentCodeIn, wTranNo, wShowType from cteAllReadRollTran
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift, wCurrCode from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift, wCurrCode from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift, wCurrCode from RollsMary.dbo.eRollTranDtl WITH (nolock)
 		UNION ALL
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift, wCurrCode from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift, wCurrCode from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift, wCurrCode from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)        
 	)
@@ -438,7 +453,7 @@ BEGIN
 		UNION ALL
 		SELECT vcba.RowID, vcba.wCompNo, vcba.wCageCodeIn, vcba.wDate, vcba.wShift, vcba.wLineGrp, vcba.wCashAmt,
 				vcba.wCashChipAmt, vcba.wNNChipAmt, vcba.wNNChipForeignAmt, vcba.wPromissoryNoteAmt, vcba.wBalToBeSettledAmt,
-				vcba.wUpdBy, vcba.wUpdDt, vcba.wType, vcba.wCurrCode, vcba.wFxRate FROM RollsMary.arch.vwCounterBalAudit AS vcba WITH (NOLOCK) WHERE @sUseArch = 'Y'
+				vcba.wUpdBy, vcba.wUpdDt, vcba.wType, vcba.wCurrCode, vcba.wFxRate FROM RollsMary.arch.vwCounterBalAudit AS vcba WITH (NOLOCK) WHERE @sUseArcheCounterBalAudit = 'Y'
 		UNION ALL
 		SELECT ecba.RowID, ecba.wCompNo, ecba.wCageCodeIn, ecba.wDate, ecba.wShift, ecba.wLineGrp, ecba.wCashAmt,
 				ecba.wCashChipAmt, ecba.wNNChipAmt, ecba.wNNChipForeignAmt, ecba.wPromissoryNoteAmt, ecba.wBalToBeSettledAmt,
@@ -446,7 +461,7 @@ BEGIN
 		UNION ALL
 		SELECT vcba.RowID, vcba.wCompNo, vcba.wCageCodeIn, vcba.wDate, vcba.wShift, vcba.wLineGrp, vcba.wCashAmt,
 				vcba.wCashChipAmt, vcba.wNNChipAmt, vcba.wNNChipForeignAmt, vcba.wPromissoryNoteAmt, vcba.wBalToBeSettledAmt,
-				vcba.wUpdBy, vcba.wUpdDt, vcba.wType, vcba.wCurrCode, vcba.wFxRate FROM RollsMary_Offline.arch.vwCounterBalAudit AS vcba WITH (NOLOCK) WHERE @sUseArch = 'Y'
+				vcba.wUpdBy, vcba.wUpdDt, vcba.wType, vcba.wCurrCode, vcba.wFxRate FROM RollsMary_Offline.arch.vwCounterBalAudit AS vcba WITH (NOLOCK) WHERE @sUseArcheCounterBalAudit = 'Y'
 	)
     SELECT
         wTotalChipBAmt	=	CAST(ISNULL(@sTotalChipBAmt, 0) + 
@@ -522,6 +537,7 @@ BEGIN
     
     
 END
+
 
 
 

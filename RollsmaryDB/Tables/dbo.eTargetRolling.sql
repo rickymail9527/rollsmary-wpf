@@ -10,6 +10,8 @@ CREATE TABLE [dbo].[eTargetRolling]
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eTargetRolling_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
 ) ON [PRIMARY]
 GO
+ALTER TABLE [dbo].[eTargetRolling] ADD CONSTRAINT [PK_eTargetRolling] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+GO
 EXEC sp_addextendedproperty N'MS_Description', N'會計總表 - 每月目標轉碼數 RowID', 'SCHEMA', N'dbo', 'TABLE', N'eTargetRolling', 'COLUMN', N'RowID'
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'會計總表 - 每月目標轉碼數 wCompNo', 'SCHEMA', N'dbo', 'TABLE', N'eTargetRolling', 'COLUMN', N'wCompNo'

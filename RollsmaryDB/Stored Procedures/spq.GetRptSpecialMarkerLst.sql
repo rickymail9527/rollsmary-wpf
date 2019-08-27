@@ -21,12 +21,15 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarkerLst]
 			@pCageXML = @sCageXML,
 			@pRefNo = '', -- varchar(15)
 			@pShowOverDueOnly = 'N', -- varchar(1)
-			@pCutOffDate = '11/10/2013', -- datetime
+			@pCutOffDate = '11/10/2015', -- datetime
 			@pShowLineGrp = N'', -- nvarchar(10)
 			@pIncludeOthLineGrp = 'Y', -- varchar(1)
 			@pLineGrp = N'', -- nvarchar(10)
 			@pType = 'Y', -- varchar(1)
-			@pLang = 'en-GB' -- varchar(10)
+			@pLang = 'en-GB', -- varchar(10)
+			@pShowByCurrCode = 'Y',
+			@pIncludeNonSettle = 'N',
+			@pIncludeInactiveAccount = 'N'
 
 	*/
 
@@ -45,15 +48,17 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarkerLst]
 	@pLineGrp				NVARCHAR(10),
 	@pType					VARCHAR(1), --Y is 營運,F 海外, C 現金借貸
 	@pLang					VARCHAR(10),
-	@pShowByCurrCode		VARCHAR(1)
+	@pShowByCurrCode		VARCHAR(1),
+	@pIncludeNonSettle      VARCHAR(1),  --Y 包括未結算
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
 	SET NOCOUNT ON
 
-	/*
+	
 	--use for edmx (wcf)
-	Declare @specialMarkerList Table
+	/*Declare @specialMarkerList Table
 	(
 		wCompCName nvarchar(30), -- wCName (Old)
 		wCompCName_TT NVARCHAR(100),
@@ -63,7 +68,7 @@ BEGIN
 		wShareName nvarchar(40),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wBorrower nvarchar(30),
 		wCurDateTime datetime,
 		wCheckOutDateTime DateTime,
@@ -86,7 +91,7 @@ BEGIN
 		wOperateRefNo varchar(15),
 		wForeignRefNo varchar(15)
 	);
-	SELECT * from @specialMarkerList;
+	SELECT * from @specialMarkerList; RETURN;
 	--*/
 	DECLARE	@sDocHandle INT;
 	
@@ -124,7 +129,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wLvlAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wSort1 nvarchar(20),
 		wSort2 nvarchar(20),
 		wSort3 nvarchar(20)
@@ -254,13 +259,23 @@ BEGIN
 	---------------------------------------------------------------------
 	-- Get Return IOU List after the cutoffDate
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pCutOffDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pCutOffDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSpecialIOUTran VARCHAR(1);
+
+		SET @sTable = 'eSpecialIOUTran';
+		SET @sDateTime = @pCutOffDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 	
 	;WITH cteAllSpecialIOUTran AS (
 		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmount, wType, wCheckOutDateTime FROM dbo.eSpecialIOUTran AS esit
 		UNION ALL
-		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmount, wType, wCheckOutDateTime FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmount, wType, wCheckOutDateTime FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 	)
     Insert into #sAfterRtnList
 		--Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD) 
@@ -284,7 +299,7 @@ BEGIN
 		SELECT RowID, wCurDateTime, wCheckOutDateTime, wRefNo, wCurrCode, wAmount, wTotSetAmt, wTranType, wRemark, wSite,
 		wCreditDay, wFxRate, wType, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wCompNo, wCageCodeIn, wAgentCodeIn,
 		wCustomerRid, wStatus, wRateType, wLastSettleDate, wFxRateHKD 
-		FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+		FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 	)
     SELECT
         comp.wCName AS wCompCName,
@@ -369,6 +384,8 @@ BEGIN
 	--	iou.wType=@pType
 	AND
 	   ((@pType = 'F' AND lk.wType IN ('IOUSITE','F_GAMESITE') AND lk.wActive='Y' AND iou.wType='F') OR iou.wType=@pType)
+	AND (iou.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y')
+	AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
     ORDER BY
 		ag.wSort1, ag.wSort2, ag.wSort3, iou.wCurDateTime DESC	
 

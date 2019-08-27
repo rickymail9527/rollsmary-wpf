@@ -389,8 +389,25 @@ BEGIN
 			,wReportType
 			)
 		SELECT m.wAgentCode_Display
-			,b.*
-			,'rMthEndSettingDiff_IT_CTZ'
+			, b.RowID,
+             b.wRollTranNo,
+             b.wDiffAmt,
+             b.wHoldAgentCodeIn,
+             b.wHoldDatetime,
+             b.wCompleteDatetime,
+             b.wCompleteYear,
+             b.wCompleteMonth,
+             b.wStatus,
+			 b.wCurrCode,
+             b.wFxRate,
+             b.wPartialPercentage,
+             b.wShareRolling,
+             b.wIOURolling,
+             b.wCIOURolling,
+             b.wUpdBy,
+             b.wUpdDt,            
+           --  b.wMIOURolling
+			'rMthEndSettingDiff_IT_CTZ'
 		FROM eIOUBonus b
 		INNER JOIN eRollTranDtl rtd
 			ON b.wRollTranNo = rtd.wTranNo
@@ -424,8 +441,26 @@ BEGIN
 			,wReportType
 			)
 		SELECT m.wAgentCode_Display
-			,b.*
-			,'rMthEndSettingDiff_IT_CNC'
+			, b.RowID,
+             b.wRollTranNo,
+             b.wDiffAmt,
+             b.wHoldAgentCodeIn,
+             b.wHoldDatetime,
+             b.wCompleteDatetime,
+             b.wCompleteYear,
+             b.wCompleteMonth,
+			 b.wCurrCode,
+             b.wFxRate,
+             b.wStatus,
+             b.wPartialPercentage,
+             b.wShareRolling,
+             b.wIOURolling,
+             b.wCIOURolling,
+             b.wUpdBy,
+             b.wUpdDt,
+             
+            -- b.wMIOURolling
+			'rMthEndSettingDiff_IT_CNC'
 		FROM eIOUBonus b
 		LEFT JOIN eRollTranDtl rtd
 			ON b.wRollTranNo = rtd.wTranNo
@@ -468,10 +503,10 @@ BEGIN
 			,wCageMthBal
 			,wReportType
 			)
-		SELECT RowID
+		SELECT rd.RowID
 			,wCompNo
 			,wCageCodeIn
-			,wTranNo
+			,rd.wTranNo
 			,wSeqNo
 			,wDate
 			,wShift
@@ -488,7 +523,7 @@ BEGIN
 			,wPrtPage
 			,wPrtRow
 			,wRollTranBal
-			,wIOURefNo
+			,ertdi.wIOURefNo
 			,wSettleInstantTranNo
 			,wYear
 			,wMonth
@@ -496,15 +531,17 @@ BEGIN
 			,wCageDailyBal
 			,wCageMthBal
 			,'rMthEndSettingDiff_IT_ZCR'
-		FROM eRollTranDtl
-		WHERE wTranNo IN (
+		FROM  eRollTranDtl rd
+			left JOIN dbo.eRollTranDtlIOU ertdi ON rd.RowID=ertdi.wReferRID
+		WHERE rd.wTranNo IN (
 				SELECT rd.wTranNo
-				FROM eRollTranDtl rd
+				FROM  eRollTranDtl rd 
+				left JOIN eRollTranDtlIOU ertdi ON rd.RowID=ertdi.wReferRID
 				INNER JOIN eRollTran r
 					ON r.wTranNo = rd.wTranNo
 				WHERE rd.wYear + wMonth = @pYearMth
 					AND r.wCardCode = 'Z'
-					AND isnull(rd.wIOURefNo, '') = ''
+					AND isnull(ertdi.wIOURefNo, '') = ''
 				)
 	END
 
@@ -576,6 +613,8 @@ BEGIN
 		DROP TABLE #sMthEndAdjustRptForIT
 
 END
+
+
 
 
 

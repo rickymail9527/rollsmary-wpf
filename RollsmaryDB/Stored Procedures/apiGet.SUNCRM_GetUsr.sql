@@ -12,15 +12,33 @@ GO
 -- =============================================
 CREATE PROCEDURE [apiGet].[SUNCRM_GetUsr]
 	-- Add the parameters for the stored procedure here
-	@pActionCode varchar(64)
+	@pActionCode varchar(64),
+	@pAgentCodeIn VARCHAR(14) = ''
 AS
 BEGIN
 	SET NOCOUNT ON;
 
+	DECLARE @sIsVLineAgent VARCHAR(1) = 'N'
+
+	IF (@pAgentCodeIn <> '')
+	BEGIN
+		IF (
+		SELECT 1 
+		FROM dbo.mAgent ma
+		WHERE ma.wAgentCodeIn = @pAgentCodeIn
+			AND ma.wLineGrp = 'V') = 1
+		BEGIN
+			SET @sIsVLineAgent = 'Y'
+		END
+	END
+
 	--select @pActionCode return;
 
 	SELECT usr.wUsrId, usr.wCName,
-	CASE WHEN mrf.wRoleCd is not null THEN
+	CASE 
+	WHEN (usr.wDept = 'DEVELOP' AND @sIsVLineAgent = 'Y') THEN
+		'false'
+	WHEN (mrf.wRoleCd is not null) THEN
 		'true' 
 	ELSE 
 		'false'

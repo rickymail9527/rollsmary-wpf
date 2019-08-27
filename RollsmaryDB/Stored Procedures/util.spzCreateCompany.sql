@@ -49,6 +49,7 @@ CREATE PROCEDURE [util].[spzCreateCompany]
 		42	韓國仁川
 		51	越南皇冠
 		52	柬埔寨金界
+		53  悉尼星城
 		--------
 		** 'Create Sample' at bottom
 		** 'Add Default Setting' at bottom
@@ -135,6 +136,7 @@ BEGIN
 
 	------------------------------------------------
 	Declare @sRecCount int, @sRID bigint, @sStartRID bigint
+	DECLARE @sCreateCageCodeIn VARCHAR(14) = (convert(bigint, @pCreateCompNo) * 100000000)+1
 	DECLARE @sSeq_IOUPrefix varchar(5)
 	DECLARE @sComp_CName nvarchar(30), @sComp_EName nvarchar(40), @sComp_ShortName nvarchar(10), @sComp_SortSeq int, @sComp_RollingSeq int, @sComp_CurrCode varchar(3),
 			@sComp_Location varchar(15), @sComp_LocationCode varchar(5), @sComp_LocationGrp varchar(15), @sComp_TimeZoneID varchar(50),
@@ -146,6 +148,7 @@ BEGIN
 	DECLARE @sPlaceShift_wStartDate varchar(30)
 	DECLARE @sSettleSet_wPlayType varchar(30), @sSettleSet_wIsCreateTypeI varchar(1)		
 	DECLARE @sUsrSMSTel_SunPeopleID varchar(20), @sUsrSMSTel_SunPeopleID_Potential varchar(20)		
+	DECLARE @sTelebetZoneCd VARCHAR(10), @sTelebetChipCode VARCHAR(20), @sEasybetChipCode VARCHAR(20)
 	DECLARE @vDocHandle INT	
 	EXEC sys.sp_xml_preparedocument @vDocHandle OUTPUT, @pInfoXML
 	-------
@@ -181,6 +184,9 @@ BEGIN
 			,@sSettleSet_wIsCreateTypeI = wIsCreateTypeI_eSettleItemSet
 			,@sUsrSMSTel_SunPeopleID = wSunPeopleID_eUsrSMSTel
 			,@sUsrSMSTel_SunPeopleID_Potential = wSunPeopleID_Potential_eUsrSMSTel
+			,@sTelebetZoneCd = wTelebetZoneCd
+			,@sTelebetChipCode = wTelebetChipCode
+			,@sEasybetChipCode = wEasybetChipCode
 	FROM OPENXML (@vDocHandle, 'row', 1)
        WITH (
 				wSeq_IOUPrefix varchar(5) '@wIOUPrefix_mSeqNo'
@@ -220,6 +226,9 @@ BEGIN
 				----- eUsrSMSTel Setting
 				,wSunPeopleID_eUsrSMSTel varchar(20) '@wSunPeopleID_eUsrSMSTel'
 				,wSunPeopleID_Potential_eUsrSMSTel varchar(20) '@wSunPeopleID_Potential_eUsrSMSTel'
+				,wTelebetZoneCd VARCHAR(10) '@wTelebetZoneCd'
+				,wTelebetChipCode VARCHAR(20) '@wTelebetChipCode'
+				,wEasybetChipCode VARCHAR(20) '@wEasybetChipCode'
 		  ) 
 /*
 	Select @sSeq_IOUPrefix, @sComp_CName, @sComp_EName, @sComp_ShortName, @sComp_SortSeq, @sComp_RollingSeq, @sComp_CurrCode, @sComp_Location
@@ -261,7 +270,7 @@ BEGIN
 						wStatus, wTerminateDate, wCageCount, wDrinkGrp, wMapCompNo, wMain, wUpdBy, wUpdDt, wLastUpDt, wLastDownDt, wLastDownRowID, wUserGrp, wSmsStaff, wRoomId, wTel, 
 						wHaveStaff, wNotForRolling, wLocationCode, wLocationGrp, wTimeZoneID, wSmsStaffCage, wEmail, 
 						wCurrCodeAvailable, wEmailMemberDept, wCity)
-				Select (convert(bigint, @pCreateCompNo) * 100000000)+1, @pCreateCompNo, @sComp_CName, @sComp_EName, @sComp_ShortName, @sComp_SortSeq, @sComp_RollingSeq, @sComp_CurrCode, @sComp_Location, 
+				Select @sCreateCageCodeIn, @pCreateCompNo, @sComp_CName, @sComp_EName, @sComp_ShortName, @sComp_SortSeq, @sComp_RollingSeq, @sComp_CurrCode, @sComp_Location, 
 						'A', wTerminateDate, wCageCount, wDrinkGrp, @pCreateCompNo, 0, 1000000001, getdate(), getdate(), null, null, wUserGrp, @sComp_SMSStaff, @sComp_RoomId, @sComp_Tel,
 						1 as wHaveStaff, wNotForRolling, @sComp_LocationCode, @sComp_LocationGrp, @sComp_TimeZoneID, @sComp_SMSStaffCage, @sComp_Email, 
 						@sComp_CurrCodeAvailable, @sComp_EmailMemberDept, @sComp_City
@@ -281,7 +290,7 @@ BEGIN
 			PRINT 'mCage'
 			Insert into dbo.mCage 
 					(RowID, wCompNo, wCageCode, wCageCodeIn, wCName, wEName, wShortName, wStatus, wTerminateDate, wUpdBy, wUpdDt)
-				Select (convert(bigint, @pCreateCompNo) * 100000000)+1, @pCreateCompNo, wCageCode, (convert(bigint, @pCreateCompNo) * 100000000)+1, @sComp_CName, 
+				Select @sCreateCageCodeIn, @pCreateCompNo, wCageCode, @sCreateCageCodeIn, @sComp_CName, 
 						'Cage '+ @sComp_EName, @sComp_CName, wStatus, null, 1000000001, getdate()
 					From dbo.mCage 
 					Where wCompNo=@pSourceCompNo
@@ -291,7 +300,7 @@ BEGIN
 			Insert into dbo.mCompanyLineGrp
 					(wCompNo, wCageCodeIn, wLineGrp, wEffectYearMth, wExpireYearMth, wSettleExcludeLineGrp, wSettleSetCopyTo, wInstantComm, 
 					wHaveCounter, wCounterExcludeLineGrp, wSwitchSiteTo, wLineGrpCompCName, wPlaceExcludeLineGrp, wLineGrpCompEName, wIsTelbSite, wCompCName_IOU )
-				Select @pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, wLineGrp, @pEffectYearMth, '', wSettleExcludeLineGrp, '', wInstantComm, wHaveCounter, '', '-1' as wSwitchSiteTo, 
+				Select @pCreateCompNo, @sCreateCageCodeIn, wLineGrp, @pEffectYearMth, '', wSettleExcludeLineGrp, '', wInstantComm, wHaveCounter, '', '-1' as wSwitchSiteTo, 
 						@sCompLG_CName as wLineGrpCompCName, '' as wPlaceExcludeLineGrp, @sCompLG_EName as wLineGrpCompEName, 'N', @sCompLG_CName as wCompCName_IOU
 					From dbo.mCompanyLineGrp  
 					Where wExpireYearMth='' And wLineGrp=N'' And wCompNo=@pSourceCompNo
@@ -331,7 +340,7 @@ BEGIN
 			Insert into dbo.mBank 
 					(RowID, wCompNo, wCageCodeIn, wBankCode, wCName, wEName, wUpdBy, wUpdDt)
 				Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-						@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, wBankCode, wCName, wEName, 1000000001, getdate()
+						@pCreateCompNo, @sCreateCageCodeIn, wBankCode, wCName, wEName, 1000000001, getdate()
 					From dbo.mBank 
 					WHERE wCompNo=@pSourceCompNo
 
@@ -343,9 +352,9 @@ BEGIN
 				EXEC spa.GetRowID_Mut @pCreateCompNo, 'mChip',@sRecCount, @pReturnRID = @sRID OUTPUT;
 				SET @sStartRID = @sRID - (@sRecCount)
 				INSERT INTO dbo.mChip 
-						(RowID, wCompNo, wCageCodeIn, wChipCode, wCName, wEName, wStatus, wTerminateDate, wUpdBy, wUpdDt, wCurrCodeRelate, wSecretPlayGrpChip, wChipType)
+						(RowID, wCompNo, wCageCodeIn, wChipCode, wCName, wEName, wStatus, wTerminateDate, wUpdBy, wUpdDt, wCurrCodeRelate, wSecretPlayGrpChip, wChipType, wRollingRounding)
 					SELECT (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-							@pCreateCompNo, (CONVERT(BIGINT, @pCreateCompNo) * 100000000)+1, wChipCode, wCName, wEName, wStatus, wTerminateDate, 1000000001, GETDATE(), wCurrCodeRelate, wSecretPlayGrpChip, wChipType
+							@pCreateCompNo, @sCreateCageCodeIn, wChipCode, wCName, wEName, wStatus, wTerminateDate, 1000000001, GETDATE(), wCurrCodeRelate, wSecretPlayGrpChip, wChipType, 10000
 						FROM dbo.mChip 
 						WHERE wStatus='A' AND wCompNo=@pSourceCompNo 
             END
@@ -386,7 +395,7 @@ BEGIN
 			Insert into dbo.mSettlePeriod 
 					(RowID, wCompNo, wCageCodeIn, wPeriodCodeIn, wYear, wMonth, wPeriod, wStartDate, wEndDate, wStartDateTime, wEndDateTime, wUpdBy, wUpdDt)
 				Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-						@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), 
+						@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), 
 						wYear, wMonth, wPeriod, wStartDate, wEndDate, wStartDateTime, wEndDateTime, 1000000001, getdate()
 					From dbo.mSettlePeriod 
 					Where wCompNo=@pSourceCompNo AND wYear+wMonth >= @sCompStartYearMth
@@ -421,10 +430,10 @@ BEGIN
 						Where wFieldName='txtCompName' AND wItemDesc=CAST(@pSourceCompNo AS NVARCHAR(20))
 			END
 
-			IF (SELECT COUNT(*) FROM dbo.mRptLang WHERE wFieldName='txtCageName' AND wItemDesc=CAST((convert(bigint, @pCreateCompNo) * 100000000)+1 AS VARCHAR)) = 0 BEGIN
+			IF (SELECT COUNT(*) FROM dbo.mRptLang WHERE wFieldName='txtCageName' AND wItemDesc=CAST(@sCreateCageCodeIn AS VARCHAR)) = 0 BEGIN
 				Insert into dbo.mRptLang 
 						(wType, wLang, wFieldName, wItemDesc, wValue, wFontName, wFontSize)
-					Select wType, wLang, wFieldName, (convert(bigint, @pCreateCompNo) * 100000000)+1, 
+					Select wType, wLang, wFieldName, @sCreateCageCodeIn, 
 							(CASE	WHEN wLang ='zh-TW' THEN @sComp_CName 
 									WHEN wLang ='en-US' THEN @sComp_EName
 							 ELSE @sComp_EName
@@ -449,10 +458,10 @@ BEGIN
 						WHERE wType = 'TT_COMPANY' and wCode =CAST(@pSourceCompNo AS NVARCHAR(20))
 			END
 
-			IF (SELECT COUNT(*) FROM dbo.mLookUpLang WHERE wType = 'TT_CAGE' and wCode =CAST((convert(bigint, @pCreateCompNo) * 100000000)+1 AS VARCHAR)) = 0 BEGIN
+			IF (SELECT COUNT(*) FROM dbo.mLookUpLang WHERE wType = 'TT_CAGE' and wCode =CAST(@sCreateCageCodeIn AS VARCHAR)) = 0 BEGIN
 				Insert into dbo.mLookUpLang 
 						(wType, wCode, wTitle, wLang )
-					Select wType, (convert(bigint, @pCreateCompNo) * 100000000)+1, 
+					Select wType, @sCreateCageCodeIn, 
 							(CASE	WHEN wLang ='zh-TW' THEN @sComp_CName 
 									WHEN wLang ='en-US' THEN @sComp_EName
 							 ELSE @sComp_EName
@@ -477,7 +486,7 @@ BEGIN
 						wShareLevel, wStoreAmt, wStoreNoInt, wTelSMS_Exp, wSmsSingleRoom, wTelOther, wIntroducerStaff, wAuthIdentity, wCity, wAuthBy, wInternalRemark,
 						wGroupNo, wAgentNo, wAgentCode_Src, wAgentCode_Old, wAgentCode_Display, wStoreNegativeAmt)
 				Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-						@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, @sStoreCard_Code, wSubCode, (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), @sStoreCard_CName, 
+						@pCreateCompNo, @sCreateCageCodeIn, @sStoreCard_Code, wSubCode, (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), @sStoreCard_CName, 
 						'' as wEName, '' as wNickName, wSex, wBirthDate, wAddress, '' as wTel, '' as wTelSMS, 
 						'' as wTelSMS_Roll, wIDType, wIDNo, wNationality, wProvince, wLang1, wLang2, wEmail, wRemark, wGroupRemark, wWebPassword, wAgentLevel, wUpLvlAgentCodeIn, 
 						wIntroducerCodeIn, wIntroducerCodeIn2, wIntroducerRemark, wAllLevelAgentCodeIn, wMemberCardNo, wAuComm, wAuStore, wAuIOU, wAuRoom, wAuTicket, wAuExp, 
@@ -491,8 +500,8 @@ BEGIN
 			/***** mSysTable ****/
 			PRINT 'mSysTable'
 			Insert into dbo.mSysTable 
-					(wItemCode, wDesc, wValue, wType, wCompNo)
-				Select wItemCode, wDesc, wValue, wType, @pCreateCompNo
+					(wItemCode, wDesc, wValue, wType, wCompNo, wLocationGrp, wIsEditByUser)
+				Select wItemCode, wDesc, wValue, wType, @pCreateCompNo, wLocationGrp, wIsEditByUser
 					From dbo.mSysTable 
 					Where wCompNo=@pSourceCompNo
 
@@ -535,7 +544,7 @@ BEGIN
 						(RowID, wCompNo, wCageCodeIn, wExpTypeCode, wExpTargetCode, wExpCode, wExpSubCode1, wExpParentCode, 
 						 wCName, wEName, wPrice, wDeductType, wStatus, wTerminateDate, wUpdBy, wUpdDt, wSortNo, wPrtGrp, 
 						 wLevel, wType, wCurrCode, wFxRate)
-					Select @sRID, @pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, @cuLv0_NewExpCode, wExpTargetCode, @cuLv0_NewExpCode, wExpSubCode1, 
+					Select @sRID, @pCreateCompNo, @sCreateCageCodeIn, @cuLv0_NewExpCode, wExpTargetCode, @cuLv0_NewExpCode, wExpSubCode1, 
 							 wExpParentCode, wCName, wEName, wPrice, wDeductType, wStatus, null, 1000000001, getdate(), 
 							 wSortNo, wPrtGrp, wLevel, wType, @sComp_CurrCode, isnull(@sFxRateToHKD,1)
 						From dbo.mExpense Where RowID=@cuLv0_RowID
@@ -560,7 +569,7 @@ BEGIN
 							(RowID, wCompNo, wCageCodeIn, wExpTypeCode, wExpTargetCode, wExpCode, wExpSubCode1, wExpParentCode, 
 							 wCName, wEName, wPrice, wDeductType, wStatus, wTerminateDate, wUpdBy, wUpdDt, wSortNo, wPrtGrp, 
 							 wLevel, wType, wCurrCode, wFxRate)
-						Select @sRID, @pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, @cuLv0_NewExpCode, wExpTargetCode, @cuLv1_NewExpCode, wExpSubCode1, 
+						Select @sRID, @pCreateCompNo, @sCreateCageCodeIn, @cuLv0_NewExpCode, wExpTargetCode, @cuLv1_NewExpCode, wExpSubCode1, 
 								 @cuLv0_NewExpCode, wCName, wEName, wPrice, wDeductType, wStatus, null, 1000000001, getdate(), 
 								 wSortNo, wPrtGrp, wLevel, wType, @sComp_CurrCode, isnull(@sFxRateToHKD,1)
 							From dbo.mExpense Where RowID=@cuLv1_RowID
@@ -585,7 +594,7 @@ BEGIN
 								(RowID, wCompNo, wCageCodeIn, wExpTypeCode, wExpTargetCode, wExpCode, wExpSubCode1, wExpParentCode, 
 								 wCName, wEName, wPrice, wDeductType, wStatus, wTerminateDate, wUpdBy, wUpdDt, wSortNo, wPrtGrp, 
 								 wLevel, wType, wCurrCode, wFxRate)
-							Select @sRID, @pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, @cuLv0_NewExpCode, @cuLv1_NewExpCode, @cuLv2_NewExpCode, wExpSubCode1, 
+							Select @sRID, @pCreateCompNo, @sCreateCageCodeIn, @cuLv0_NewExpCode, @cuLv1_NewExpCode, @cuLv2_NewExpCode, wExpSubCode1, 
 									 @cuLv1_NewExpCode, wCName, wEName, wPrice, wDeductType, wStatus, null, 1000000001, getdate(), 
 									 wSortNo, wPrtGrp, wLevel, wType, @sComp_CurrCode, isnull(@sFxRateToHKD,1)
 								From dbo.mExpense Where RowID=@cuLv2_RowID
@@ -611,7 +620,7 @@ BEGIN
 									(RowID, wCompNo, wCageCodeIn, wExpTypeCode, wExpTargetCode, wExpCode, wExpSubCode1, wExpParentCode, 
 									 wCName, wEName, wPrice, wDeductType, wStatus, wTerminateDate, wUpdBy, wUpdDt, wSortNo, wPrtGrp, 
 									 wLevel, wType, wCurrCode, wFxRate)
-								Select @sRID, @pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, @cuLv0_NewExpCode, @cuLv1_NewExpCode, @cuLv3_NewExpCode, wExpSubCode1, 
+								Select @sRID, @pCreateCompNo, @sCreateCageCodeIn, @cuLv0_NewExpCode, @cuLv1_NewExpCode, @cuLv3_NewExpCode, wExpSubCode1, 
 										 @cuLv2_NewExpCode, wCName, wEName, wPrice, wDeductType, wStatus, null, 1000000001, getdate(), 
 										 wSortNo, wPrtGrp, wLevel, wType, @sComp_CurrCode, isnull(@sFxRateToHKD,1)
 									From dbo.mExpense Where RowID=@cuLv3_RowID
@@ -656,23 +665,63 @@ BEGIN
 			Insert into dbo.eCompShift
 					(RowID, wCompNo, wCageCodeIn, wDate, wShift, wStartDateTime, wEndDateTime, wComplete, wUpdBy, wUpdDt, wLineGrp)
 				Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY a.RowID))), 
-						@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, @sPlaceShift_wStartDate, '1', @sPlaceShift_wStartDate +' 08:00:00', NULL AS wEndDateTime,
+						@pCreateCompNo, @sCreateCageCodeIn, @sPlaceShift_wStartDate, '1', @sPlaceShift_wStartDate +' 08:00:00', NULL AS wEndDateTime,
 						0 as wComplete, 1000000001, getdate(), ''
 					From (Select top 1 * From dbo.eCompShift Where wCompNo=@pSourceCompNo order by wDate desc) as a
+			-- 唔知有無settlePeriod, 所以 call 下
+			exec spq.GetCompPeriod @pCreateCompNo, @pCreateCompNo, @sCreateCageCodeIn, @sPlaceShift_wStartDate, 'Y', 'Y'
+			
+			/***** SunERP.PitShift (開場日期) ****/
+			PRINT 'SunERP.PitShift'
 
-			/***** ePlaceShift (開場日期) ****/
-			PRINT 'ePlaceShift'
-			Select top 1 @sRecCount = count(*)+1 From (Select 1 AS ROWID) AS a
-			--EXEC spaGetRowID @pCreateCompNo, 'ePlaceShift', @sRecCount, @rtn = @sRID output;
-			EXEC spa.GetRowID_Mut @pCreateCompNo, 'ePlaceShift',@sRecCount, @pReturnRID = @sRID output;
-			SET @sStartRID = @sRID - (@sRecCount)
-			Insert into dbo.ePlaceShift
-					(RowID, wCompNo, wCageCodeIn, wDate, wEndDateTime, wComplete, wUpdBy, wUpdDt)
-				Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY a.RowID))), 
-						@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, @sPlaceShift_wStartDate, @sPlaceShift_wStartDate +' 04:00:00', 
-						0 as wComplete, 1000000001, getdate()
-					From (Select 1 AS ROWID) as a
+			Insert into SUNERP.dbo.PitShift
+			(
+			    CompNo,
+			    CageCodeIn,
+			    PitDate,
+			    PitYear,
+			    PitMonth,
+			    CrtTimestamp,
+			    StartDT,
+			    EndDT,
+			    UpdBy,
+			    UpdDT,
+			    IsShiftSumPeriod
+			)
+			VALUES
+			(   @pCreateCompNo,										-- CompNo - int
+			    @sCreateCageCodeIn,	-- CageCodeIn - varchar(14)
+			    @sPlaceShift_wStartDate,							-- PitDate - date
+			    LEFT(@sCompStartYearMth, 4),						-- PitYear - varchar(4)
+			    RIGHT(@sCompStartYearMth, 2),						-- PitMonth - varchar(2)
+			    dbo.fnUTC8Now(),									-- CrtTimestamp - datetime2(7)
+			    @sPlaceShift_wStartDate +' 04:00:00',				-- StartDT - datetime2(7)
+			    '2099-12-31 00:00:00',						-- EndDT - datetime2(7)
+			    1000000001,											-- UpdBy - bigint
+			    dbo.fnUTC8Now(),									-- UpdDT - datetime2(7)
+			    ''													-- IsShiftSumPeriod - char(1)
+			    )
 
+			/***** SunERP.ECity ****/
+			PRINT 'SunERP.ECity - TelebetCompSet'
+			IF (ISNULL(@sTelebetZoneCd, '') <> '') BEGIN
+				INSERT INTO
+					SUNERP.dbo.TelebetCompSet
+					(
+					    ZoneCD,
+					    CompNo,
+					    CageCodeIn,
+					    TelebetChipCode,
+					    EasyBetChipCode
+					)
+					VALUES
+					(   @sTelebetZoneCd, -- ZoneCD - varchar(10)
+					    @pCreateCompNo,  -- CompNo - int
+					    @sCreateCageCodeIn, -- CageCodeIn - varchar(14)
+					    @sTelebetChipCode, -- TelebetChipCode - varchar(10)
+					    @sEasyBetChipCode  -- EasyBetChipCode - varchar(10)
+					    )
+			END
 			/***** eSettleItemSet ****/
 			PRINT 'eSettleItemSet'
 			--- Default Setting
@@ -732,7 +781,7 @@ BEGIN
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
 						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
 					Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-							@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 							wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 							wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 							wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
@@ -790,7 +839,7 @@ BEGIN
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
 						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
 					Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-							@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 							wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 							wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 							wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
@@ -849,7 +898,7 @@ BEGIN
 							 wAgentLevel08, wAgentLevel09, wAgentLevel10,
 							 wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
 						Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-								@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+								@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 								wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 								wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 						
 								wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
@@ -944,7 +993,7 @@ BEGIN
 			Insert into dbo.mRole 
 					(RowID, wCompNo, wCageCodeIn, wRoleCd, wTitle, wLineGrp, wCrtBy, wCrtDt, wUpdBy, wUpdDt)
 				Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-						@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, replace(wRoleCd, @pSourceLineGrp, @pCreateLineGrp), 
+						@pCreateCompNo, @sCreateCageCodeIn, replace(wRoleCd, @pSourceLineGrp, @pCreateLineGrp), 
 						wTitle, @pCreateLineGrp, wCrtBy, wCrtDt, 1000000001, getdate()
 					From dbo.mRole Where wLineGrp =@pSourceLineGrp
 			Update dbo.mRole set wTitle='Admin ' + @pCreateLineGrp where wRoleCd='Admin'+@pCreateLineGrp or wRoleCd='Administrator'+@pCreateLineGrp
@@ -961,7 +1010,7 @@ BEGIN
 			SET @sStartRID = @sRID - (@sRecCount)
 			Insert into dbo.mRoleProg
 					(wRoleRid, wCompNo, wCageCodeIn, wRoleCd, wProgCd, wAdd, wUpd, wDel, wExp, wPnt, wCrtBy, wCrtDt, wUpdBy, wUpdDt)
-				Select @sRoleRid, @pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, 'Admin'+@pCreateLineGrp, 
+				Select @sRoleRid, @pCreateCompNo, @sCreateCageCodeIn, 'Admin'+@pCreateLineGrp, 
 						rg.wProgCd, rg.wAdd, rg.wUpd, rg.wDel, rg.wExp, rg.wPnt, 0, null, 1000000001, getdate()
 					From dbo.mRoleProg rg inner join dbo.mRole r on r.RowID=rg.wRoleRid 
 					Where r.wLineGrp=@pSourceLineGrp And r.wRoleCd='Admin'+@pSourceLineGrp
@@ -976,7 +1025,7 @@ BEGIN
 			SET @sStartRID = @sRID - (@sRecCount)
 			Insert into dbo.mRoleProg
 					(wRoleRid, wCompNo, wCageCodeIn, wRoleCd, wProgCd, wAdd, wUpd, wDel, wExp, wPnt, wCrtBy, wCrtDt, wUpdBy, wUpdDt)
-				Select @sRoleRid, @pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, 'CageStaff'+@pCreateLineGrp, 
+				Select @sRoleRid, @pCreateCompNo, @sCreateCageCodeIn, 'CageStaff'+@pCreateLineGrp, 
 						rg.wProgCd, rg.wAdd, rg.wUpd, rg.wDel, rg.wExp, rg.wPnt, 0, null, 1000000001, getdate()
 					From dbo.mRoleProg rg inner join dbo.mRole r on r.RowID=rg.wRoleRid 
 					Where r.wLineGrp=@pSourceLineGrp And r.wRoleCd='CageStaff'+@pSourceLineGrp	
@@ -991,7 +1040,7 @@ BEGIN
 			SET @sStartRID = @sRID - (@sRecCount)
 			Insert into dbo.mRoleProg
 					(wRoleRid, wCompNo, wCageCodeIn, wRoleCd, wProgCd, wAdd, wUpd, wDel, wExp, wPnt, wCrtBy, wCrtDt, wUpdBy, wUpdDt)
-				Select @sRoleRid, @pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, 'CageMan'+@pCreateLineGrp, 
+				Select @sRoleRid, @pCreateCompNo, @sCreateCageCodeIn, 'CageMan'+@pCreateLineGrp, 
 						rg.wProgCd, rg.wAdd, rg.wUpd, rg.wDel, rg.wExp, rg.wPnt, 0, null, 1000000001, getdate()
 					From dbo.mRoleProg rg inner join dbo.mRole r on r.RowID=rg.wRoleRid 
 					Where r.wLineGrp=@pSourceLineGrp And r.wRoleCd='CageMan'+@pSourceLineGrp
@@ -1006,7 +1055,7 @@ BEGIN
 					(RowID, wCompNo, wCageCodeIn, wUsrId, wPass, wRoleCd, wTitle, wCName, wName, wEmail, wLineGrp, wStatus, wLstLogin, wLstFailed, wFailCnt, wCrtBy, 
                      wCrtDt, wUpdBy, wUpdDt, wTerminationDate, wActionCode, wDept)
 				Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-						@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, replace(wUsrId, @pSourceLineGrp, @pCreateLineGrp), 
+						@pCreateCompNo, @sCreateCageCodeIn, replace(wUsrId, @pSourceLineGrp, @pCreateLineGrp), 
 						'jr1IR3PSSWebnxjrgDbzd20wO3Q=', 'Admin'+@pCreateLineGrp, wTitle, @sCompLG_wSettleSetCopyToRefCompNo, wName, wEmail, @pCreateLineGrp, 
 						wStatus, null, null, 0, wCrtBy, wCrtDt, 1000000001, getdate(), null, 'sfloBqXBGUUnYfZgAhP/EQ==', wDept
 					From dbo.mUsr Where wLineGrp=@pSourceLineGrp And wUsrId='admin'+@pSourceLineGrp
@@ -1078,7 +1127,7 @@ BEGIN
    						 wAgentLevel08, wAgentLevel09, wAgentLevel10,
 						 wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
 					Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-							@pCreateCompNo, (convert(bigint, @pCreateCompNo) * 100000000)+1, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+							@pCreateCompNo, @sCreateCageCodeIn, convert(varchar(10), @pCreateCompNo)+substring(wPeriodCodeIn,3,11), wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 							wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 							wIntroducerCodeIn01, wIntroducerCodeIn02, wRewardsCodeIn01, wRollTypeCode, 
 							wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  

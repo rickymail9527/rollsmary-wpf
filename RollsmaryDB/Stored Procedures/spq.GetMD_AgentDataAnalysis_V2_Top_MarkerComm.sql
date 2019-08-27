@@ -10,12 +10,17 @@ CREATE PROCEDURE [spq].[GetMD_AgentDataAnalysis_V2_Top_MarkerComm] (
     @pTeamRID BIGINT
 )
 AS
---DECLARE
---    @pUsrRid  BIGINT	  = 21000000010003,
---    @pYearMth VARCHAR(6)	  = '201801',
---    @pLineGrp NVARCHAR(10) = '',
---    @pRole    VARCHAR(30)  = 'MEMBER', -- 身份
---    @pTeamRID BIGINT	  = 0;
+
+/*
+DECLARE
+    @pUsrRid  BIGINT	  = 21000000010003,
+    @pYearMth VARCHAR(6)	  = '201801',
+    @pLineGrp NVARCHAR(10) = '',
+    @pRole    VARCHAR(30)  = 'MEMBER', -- 身份
+    @pTeamRID BIGINT	  = 0;
+
+	exec [spq].[GetMD_AgentDataAnalysis_V2_Top_MarkerComm] @pUsrRid,@pYearMth,@pLineGrp,@pRole,@pTeamRID
+	*/
 BEGIN
     -- SET NOCOUNT ON added to prevent extra result sets from
     -- interfering with SELECT statements.
@@ -83,7 +88,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -240,7 +245,7 @@ BEGIN
 	   LEFT JOIN dbo.eReturnMCommSet AS ermcs ON ermcs.wYearMth = symism.wYearMth
 										AND ermcs.wStatus = 'A'
 										AND ermcs.wRole = @sRole
-	   WHERE iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
+	   WHERE iou.wRollSource IN ('IOU', 'CIOU', 'CIO') AND iou.wMType <> 'Y'
 	   GROUP BY ISNULL(ermcs.wCommRate, 0),
 			  symism.wYearMth
     )
@@ -255,9 +260,9 @@ BEGIN
     ),
 	    cteAllSIOU AS
     (
-	   SELECT * FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK) 
+	   SELECT * FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK) WHERE esit.wType <> 'Y' 
 	   UNION ALL
-	   SELECT * FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK) 
+	   SELECT * FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK) WHERE vsit.wType <> 'Y'
     ),
 	    cteData AS
     (
@@ -270,10 +275,10 @@ BEGIN
 									  AND ISNULL(rtn.wCheckOutDateTime, rtn.wCurDateTime) < symism.wEndDateTime
 									  AND symism.wYearMth = @sCurYearMth
 	   INNER JOIN cteAllIOU AS iou ON iou.wRefNo = rtn.wRefNo
-							    AND iou.wTranType IN ('IO', 'SO', 'CIO')
+							    AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
 	   INNER JOIN #sSettlePeriod AS symism2 ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism2.wStartDateTime
 									   AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism2.wEndDateTime
-	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR')
+	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR','PR')
 		    AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
 	   GROUP BY symism2.wYearMth
 	   UNION ALL
@@ -343,5 +348,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sAllTeamLeader') IS NOT NULL
 	   DROP TABLE #sAllTeamLeader;
 END;
+
+
 
 GO

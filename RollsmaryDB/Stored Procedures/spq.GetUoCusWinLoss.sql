@@ -14,12 +14,29 @@ BEGIN
 	DECLARE @_dateNext AS DATETIME = DATEADD(DAY, 1, @pDate),
 			@_now AS DATETIME  = DATEADD(HOUR, 8, GETDATE());
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 	
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn from dbo.eRollTran WITH (nolock)
 	), cteAllCustWinLossTran AS (
@@ -27,7 +44,7 @@ BEGIN
 		FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
 		SELECT RowID, wRealStartTime, wRealEndTime, wWinLoss, wCurrCode, wRollTranNo, wCompNo, wCustomerRid  
-		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	)
 	SELECT  cwt.RowID,ISNULL(mc.wCustCName, N'') AS wCustName,c.wCName AS wCompCName,cwt.wRealStartTime,
 			cwt.wRealEndTime,cwt.wWinLoss,a.wAgentCodeIn,cwt.wCurrCode,c.wLocationGrp AS wCompLocationGrp

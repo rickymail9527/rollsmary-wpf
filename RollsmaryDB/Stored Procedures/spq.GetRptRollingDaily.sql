@@ -26,14 +26,25 @@ SELECT @pDate = DATEADD(dd, 0, DATEDIFF(dd, 0, @pDate))
 --SELECT * FROM mSettlePeriod WHERE @pDate BETWEEN wStartDate AND wEndDate
 
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 -- All RollTranDtl	
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wCompNo, wDate, wRolling, wPeriodCodeIn
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wDate, wRolling, wPeriodCodeIn
 		from dbo.eRollTranDtl WITH (nolock)

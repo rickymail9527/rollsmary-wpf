@@ -59,7 +59,8 @@ AS
 
 		CREATE TABLE #sDataSet_OfflineRIDMapping (
 			RowID BIGINT ,
-			wTranDtlRID BIGINT ,
+			wHeadTranDtlRID BIGINT ,
+			wTailTranDtlRID BIGINT ,
 			wTableName VARCHAR(50) ,
 			wOfflineRID BIGINT ,
 			wMappingStr VARCHAR(50) ,
@@ -207,7 +208,8 @@ AS
 					INSERT INTO #sDataSet_OfflineRIDMapping
 					(
 					    RowID,
-					    wTranDtlRID,
+						wHeadTranDtlRID ,
+						wTailTranDtlRID ,
 					    wTableName,
 					    wOfflineRID,
 					    wMappingStr,
@@ -215,6 +217,7 @@ AS
 					    wIsDeleted
 					)
 					SELECT	0,
+							0,
 							0,
 							'eCompShift',
 							RowID,
@@ -268,7 +271,8 @@ AS
 				INSERT INTO #sDataSet_OfflineRIDMapping
 				(
 				    RowID,
-				    wTranDtlRID,
+			        wHeadTranDtlRID ,
+					wTailTranDtlRID ,
 				    wTableName,
 				    wOfflineRID,
 				    wMappingStr,
@@ -277,7 +281,8 @@ AS
 				)
 				VALUES
 				(   0,  -- RowID - bigint
-				    0,  -- wTranDtlRID - bigint
+			        0 , -- wHeadTranDtlRID - bigint
+			        0 , -- wTailTranDtlRID - bigint
 				    'eCompShift', -- wTableName - varchar(50)
 				    @sRID,  -- wOfflineRID - bigint
 				    CAST(@sRID AS VARCHAR(50)), -- wMappingStr - varchar(50)
@@ -297,7 +302,8 @@ AS
 		INSERT INTO #sDataSet_OfflineRIDMapping
 		(
 		    RowID,
-		    wTranDtlRID,
+			wHeadTranDtlRID ,
+			wTailTranDtlRID ,
 		    wTableName,
 		    wOfflineRID,
 		    wMappingStr,
@@ -305,7 +311,8 @@ AS
 		    wIsDeleted
 		)
 		SELECT	RowID,
-                wTranDtlRID,
+			    wHeadTranDtlRID ,
+				wTailTranDtlRID ,
                 wTableName,
                 wOfflineRID,
                 wMappingStr,
@@ -313,7 +320,8 @@ AS
                 wIsDeleted
         FROM	OPENXML(@sDocHandle, 'DataSet/Record',1)
 		WITH	( RowID BIGINT ,
-			wTranDtlRID BIGINT ,
+			wHeadTranDtlRID BIGINT ,
+			wTailTranDtlRID BIGINT ,
 			wTableName VARCHAR(50) ,
 			wOfflineRID BIGINT ,
 			wMappingStr VARCHAR(50) ,
@@ -393,7 +401,8 @@ AS
 									INSERT INTO #sDataSet_OfflineRIDMapping
 									(
 									    RowID,
-									    wTranDtlRID,
+										wHeadTranDtlRID,
+										wTailTranDtlRID,
 									    wTableName,
 									    wOfflineRID,
 									    wMappingStr,
@@ -402,7 +411,8 @@ AS
 									)
 									VALUES
 									(   0,  -- RowID - bigint
-									    0,  -- wTranDtlRID - bigint
+										0, -- wHeadTranDtlRID - bigint
+										0, -- wTailTranDtlRID - bigint
 									    'mSettlePeriod', -- wTableName - varchar(50)
 									    @sPeriodStartRid,  -- wOfflineRID - bigint
 									    CAST(@sPeriodStartRid AS VARCHAR(50)) + 'U', -- wMappingStr - varchar(50)
@@ -489,7 +499,8 @@ AS
 									INSERT INTO #sDataSet_OfflineRIDMapping
 									(
 										RowID,
-										wTranDtlRID,
+										wHeadTranDtlRID,
+										wTailTranDtlRID,
 										wTableName,
 										wOfflineRID,
 										wMappingStr,
@@ -497,6 +508,7 @@ AS
 										wIsDeleted
 									)
 									SELECT	0,
+											0,
 											0,
 											'mSettlePeriod',
 											msp.RowID, 
@@ -562,7 +574,8 @@ AS
 		-- Start Offline Tran Dtl Row Mapping Output 20180424
 		SET @pOfflineRIDMappingXML = (
 			SELECT sdsorm.RowID ,
-					sdsorm.wTranDtlRID ,
+					sdsorm.wHeadTranDtlRID ,
+					sdsorm.wTailTranDtlRID ,
 					sdsorm.wTableName ,
 					sdsorm.wOfflineRID ,
 					sdsorm.wMappingStr ,

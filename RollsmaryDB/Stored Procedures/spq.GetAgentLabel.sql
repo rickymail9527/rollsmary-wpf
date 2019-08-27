@@ -2,14 +2,19 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetAgentLabel] 
 	/*
 	 版面: 查數易, 信貸V2, 信貸V3, Remark Popup
 
+	 2019-05-27 OP#28416 查數易加上 "永利特批積分" Label
+	 2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示，這裡去掉這個類型Label
+	 2019-05-30 當狀態為失效時,當月最後一天前 查數易加上 "永利特批積分" Label
+	 2019-05-31 當狀態為失效時,當月最後一天早上8:00 查數易加上 "永利特批積分" Label
 	 EXEC [spq].[GetAgentLabel] '', 'ALL'
 	 EXEC [spq].[GetAgentLabel] ''
 	 EXEC [spq].[GetAgentLabel] '1000049275'
+	 EXEC [spq].[GetAgentLabel] '1000010180','AGENTSUMMARY'
+	 EXEC [spq].[GetAgentLabel] '1000010180','CREDITCONTROL'
 	*/
 
 	@pAgentCodeIn VARCHAR(14)
@@ -34,7 +39,7 @@ BEGIN
 	CREATE CLUSTERED INDEX PI_LabelList_01 ON #LabelList (wLabel);
 
 	CREATE TABLE #ShowLabel(
-		wLabel NVARCHAR(20)
+		wLabel NVARCHAR(30)
 		,wShowType VARCHAR(20)
 	)
 
@@ -85,6 +90,22 @@ BEGIN
 
 	INSERT INTO #ShowLabel SELECT 'STATUS_RECOVER', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'NO_FOLLOW', 'AGENTSUMMARY'
+	INSERT INTO #ShowLabel SELECT 'DENY_CONTACT', 'AGENTSUMMARY'			--VIP拒絕接觸
+
+
+	INSERT INTO #ShowLabel SELECT 'SPECIALCREATE_UNQUALIFIED', 'AGENTSUMMARY' --開戶條件不達標停用
+
+	INSERT INTO #ShowLabel SELECT 'MD_RECOVER', 'AGENTSUMMARY_MD'
+	INSERT INTO #ShowLabel SELECT '90DAY_INACTIVE', 'AGENTSUMMARY_MD'c
+	INSERT INTO #ShowLabel SELECT '180DAY_INACTIVE', 'AGENTSUMMARY_MD'
+	INSERT INTO #ShowLabel SELECT 'MONTH_ACCOUNT_TYPE1', 'AGENTSUMMARY'
+	INSERT INTO #ShowLabel SELECT 'MONTH_ACCOUNT_TYPE2', 'AGENTSUMMARY'
+	INSERT INTO #ShowLabel SELECT 'MONTH_ACCOUNT_TYPE3', 'AGENTSUMMARY'
+	INSERT INTO #ShowLabel SELECT 'MONTH_ACCOUNT_TYPE4', 'AGENTSUMMARY'
+
+	INSERT INTO #ShowLabel SELECT 'WYNN_POINT_SPECIAL', 'AGENTSUMMARY'  --2019-05-27 查數易加上 "永利特批積分" Label
+
+	INSERT INTO #ShowLabel SELECT 'EXCLUDEPOKERCOMM','AGENTSUMMARY' -- Poker 出碼不抽成
 	---------------------------------------------------
 
 	--DECLARE @ResultData TABLE
@@ -100,6 +121,7 @@ BEGIN
 
 	--SELECT * FROM @ResultData
 	--RETURN;
+	DECLARE @sNow DATETIME2 = dbo.fnUTC8Now();
 
 	CREATE TABLE #GetAgentLabel_ResultData
 	(
@@ -137,6 +159,7 @@ BEGIN
 		,wTTLEXPCreditAmt NUMERIC(18,4)
 		,wCreditAmtYellow NUMERIC(18,4)
 		,wCreditAmtForeign NUMERIC(18,4)
+		,wPokerCreditAmt NUMERIC(18,4)
 
 		,wFreezeAmt NUMERIC(18,4)
 		,wTTLFreezeAmt NUMERIC(18,4)
@@ -165,6 +188,7 @@ BEGIN
 		,wOutstanding_F_loan NUMERIC(18,4)
 		,wOutstanding_F_Store NUMERIC(18,4)
 		,wOutstanding_F_NSettle NUMERIC(18,4)
+		,wOutstanding_POKER NUMERIC(18,4)	
 
 		--個人 未扣凍M 借貸 -- 未過期
 		,wOutstanding_CAP_N NUMERIC(18,4)
@@ -178,6 +202,7 @@ BEGIN
 		,wOutstanding_Y_N_loan NUMERIC(18,4)
 		,wOutstanding_F_N NUMERIC(18,4)
 		,wOutstanding_F_N_loan NUMERIC(18,4)
+		,wOutstanding_POKER_N NUMERIC(18,4)	
 
 		--個人 未扣凍M 借貸 -- 已過期
 		,wOutstanding_CAP_OD NUMERIC(18,4)
@@ -191,6 +216,7 @@ BEGIN
 		,wOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wOutstanding_F_OD NUMERIC(18,4)
 		,wOutstanding_F_OD_loan NUMERIC(18,4)
+		,wOutstanding_POKER_OD NUMERIC(18,4)	
 
 	----------------------------------------------------------------------
 
@@ -210,6 +236,7 @@ BEGIN
 		,wTTLOutstanding_F_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_Store NUMERIC(18,4)
 		,wTTLOutstanding_F_NSettle NUMERIC(18,4)
+		,wTTLOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 總 借貸 -- 未過期
 		,wTTLOutstanding_CAP_N NUMERIC(18,4)
@@ -223,6 +250,7 @@ BEGIN
 		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_N NUMERIC(18,4)
 		,wTTLOutstanding_F_N_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 總 借貸 -- 已過期
 		,wTTLOutstanding_CAP_OD NUMERIC(18,4)
@@ -236,6 +264,7 @@ BEGIN
 		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_OD NUMERIC(18,4)
 		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -249,6 +278,7 @@ BEGIN
 		,wRealOutstanding_CH NUMERIC(18,4)
 		,wRealOutstanding_Y NUMERIC(18,4)
 		,wRealOutstanding_F NUMERIC(18,4)
+		,wRealOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 已扣凍M 借貸 -- 未過期
 		,wRealOutstanding_CAP_N NUMERIC(18,4)
@@ -260,6 +290,7 @@ BEGIN
 		,wRealOutstanding_CH_N NUMERIC(18,4)
 		,wRealOutstanding_Y_N NUMERIC(18,4)
 		,wRealOutstanding_F_N NUMERIC(18,4)
+		,wRealOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 已扣凍M 借貸 -- 已過期
 		,wRealOutstanding_CAP_OD NUMERIC(18,4)
@@ -271,6 +302,7 @@ BEGIN
 		,wRealOutstanding_CH_OD NUMERIC(18,4)
 		,wRealOutstanding_Y_OD NUMERIC(18,4)
 		,wRealOutstanding_F_OD NUMERIC(18,4)
+		,wRealOutstanding_POKER_OD NUMERIC(18,4)
 
 		----------------------------------------------------------------------
 
@@ -310,6 +342,7 @@ BEGIN
 		,wTTLEXPCreditAmt NUMERIC(18,4)				NOT NULL
 		,wCreditAmtYellow NUMERIC(18,4)				NOT NULL
 		,wCreditAmtForeign NUMERIC(18,4)			NOT NULL
+		,wPokerCreditAmt NUMERIC(18,4)				NOT NULL
 
 		,wFreezeAmt NUMERIC(18,4)					NOT NULL
 		,wTTLFreezeAmt NUMERIC(18,4)				NOT NULL
@@ -338,6 +371,7 @@ BEGIN
 		,wOutstanding_F_loan NUMERIC(18,4)			NOT NULL
 		,wOutstanding_F_Store NUMERIC(18,4)			NOT NULL
 		,wOutstanding_F_NSettle NUMERIC(18,4)		NOT NULL
+		,wOutstanding_POKER NUMERIC(18,4)			NOT NULL
 
 		--個人 未扣凍M 借貸 -- 未過期
 		,wOutstanding_CAP_N NUMERIC(18,4)			NOT NULL
@@ -351,6 +385,7 @@ BEGIN
 		,wOutstanding_Y_N_loan NUMERIC(18,4)		NOT NULL
 		,wOutstanding_F_N NUMERIC(18,4)				NOT NULL
 		,wOutstanding_F_N_loan NUMERIC(18,4)		NOT NULL
+		,wOutstanding_POKER_N NUMERIC(18,4)			NOT NULL
 
 		--個人 未扣凍M 借貸 -- 已過期
 		,wOutstanding_CAP_OD NUMERIC(18,4)			NOT NULL
@@ -364,6 +399,7 @@ BEGIN
 		,wOutstanding_Y_OD_loan NUMERIC(18,4)		NOT NULL
 		,wOutstanding_F_OD NUMERIC(18,4)			NOT NULL
 		,wOutstanding_F_OD_loan NUMERIC(18,4)		NOT NULL
+		,wOutstanding_POKER_OD NUMERIC(18,4)		NOT NULL
 
 	--------------------------------------------	--------------------------
 
@@ -383,6 +419,7 @@ BEGIN
 		,wTTLOutstanding_F_loan NUMERIC(18,4)		NOT NULL
 		,wTTLOutstanding_F_Store NUMERIC(18,4)		NOT NULL
 		,wTTLOutstanding_F_NSettle NUMERIC(18,4)	NOT NULL
+		,wTTLOutstanding_POKER NUMERIC(18,4)		NOT NULL
 	
 		--連下線 總 借貸 -- 未過期
 		,wTTLOutstanding_CAP_N NUMERIC(18,4)		NOT NULL
@@ -396,6 +433,7 @@ BEGIN
 		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)		NOT NULL
 		,wTTLOutstanding_F_N NUMERIC(18,4)			NOT NULL
 		,wTTLOutstanding_F_N_loan NUMERIC(18,4)		NOT NULL
+		,wTTLOutstanding_POKER_N NUMERIC(18,4)		NOT NULL
 
 		--連下線 總 借貸 -- 已過期
 		,wTTLOutstanding_CAP_OD NUMERIC(18,4)		NOT NULL
@@ -409,6 +447,7 @@ BEGIN
 		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)	NOT NULL
 		,wTTLOutstanding_F_OD NUMERIC(18,4)			NOT NULL
 		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)	NOT NULL
+		,wTTLOutstanding_POKER_OD NUMERIC(18,4)		NOT NULL
 
 	----------------------------------------------------------------------
 
@@ -422,6 +461,7 @@ BEGIN
 		,wRealOutstanding_CH NUMERIC(18,4)			NOT NULL
 		,wRealOutstanding_Y NUMERIC(18,4)			NOT NULL
 		,wRealOutstanding_F NUMERIC(18,4)			NOT NULL
+		,wRealOutstanding_POKER NUMERIC(18,4)		NOT NULL
 	
 		--連下線 已扣凍M 借貸 -- 未過期
 		,wRealOutstanding_CAP_N NUMERIC(18,4)		NOT NULL
@@ -433,6 +473,7 @@ BEGIN
 		,wRealOutstanding_CH_N NUMERIC(18,4)		NOT NULL
 		,wRealOutstanding_Y_N NUMERIC(18,4)			NOT NULL
 		,wRealOutstanding_F_N NUMERIC(18,4)			NOT NULL
+		,wRealOutstanding_POKER_N NUMERIC(18,4)		NOT NULL
 
 		--連下線 已扣凍M 借貸 -- 已過期
 		,wRealOutstanding_CAP_OD NUMERIC(18,4)		NOT NULL
@@ -444,6 +485,7 @@ BEGIN
 		,wRealOutstanding_CH_OD NUMERIC(18,4)		NOT NULL
 		,wRealOutstanding_Y_OD NUMERIC(18,4)		NOT NULL
 		,wRealOutstanding_F_OD NUMERIC(18,4)		NOT NULL
+		,wRealOutstanding_POKER_OD NUMERIC(18,4)		NOT NULL
 
 	)
 
@@ -801,167 +843,66 @@ BEGIN
 		--	SET @sLoopCount = @sLoopCount + 1
 		--END	
 
-		INSERT INTO #AgentSummaryCreditData_ALL	    
-		SELECT wAgentCodeIn
-			,wAgentCode
-			,wAgentCode_Display
-			,wAgentCName
-			,wAgentLevel
-			,wUpLvlAgentCodeIn
-			,wUpLvlAgentCode_Display
-			,wUpLvlCName
-			,wCreditAmt
-			,wCapitalAmt
-			,wMthInterestAmt
-			,wCreditCapitalAmt
-			,wCashLoanAmt
-			,wMasterCasinoCreditAmt
-			,wEXPCreditAmt
-			,wTTLEXPCreditAmt
-			,wCreditAmtYellow
-			,wCreditAmtForeign
-			,wFreezeAmt
-			,wTTLFreezeAmt
-			,wIOUFreezeAmt
-			,wIOUFreezeAmt_OD
-			,wTTLIOUFreezeAmt
-			,wTTLIOUFreezeAmt_OD
-			,wOutstanding_CAP
-			,wOutstanding_MTH
-			,wOutstanding_MASTER
-			,wOutstanding_CREDIT
-			,wOutstanding_IOU
-			,wOutstanding_CIO
-			,wOutstanding_CH
-			,wOutstanding_Y
-			,wOutstanding_Y_loan
-			,wOutstanding_Y_Store
-			,wOutstanding_Y_NSettle
-			,wOutstanding_F
-			,wOutstanding_F_loan
-			,wOutstanding_F_Store
-			,wOutstanding_F_NSettle
-			,wOutstanding_CAP_N
-			,wOutstanding_MTH_N
-			,wOutstanding_MASTER_N
-			,wOutstanding_CREDIT_N
-			,wOutstanding_IOU_N
-			,wOutstanding_CIO_N
-			,wOutstanding_CH_N
-			,wOutstanding_Y_N
-			,wOutstanding_Y_N_loan
-			,wOutstanding_F_N
-			,wOutstanding_F_N_loan
-			,wOutstanding_CAP_OD
-			,wOutstanding_MTH_OD
-			,wOutstanding_MASTER_OD
-			,wOutstanding_CREDIT_OD
-			,wOutstanding_IOU_OD
-			,wOutstanding_CIO_OD
-			,wOutstanding_CH_OD
-			,wOutstanding_Y_OD
-			,wOutstanding_Y_OD_loan
-			,wOutstanding_F_OD
-			,wOutstanding_F_OD_loan
-			,wTTLOutstanding_CAP
-			,wTTLOutstanding_MTH
-			,wTTLOutstanding_MASTER
-			,wTTLOutstanding_CREDIT
-			,wTTLOutstanding_IOU
-			,wTTLOutstanding_CIO
-			,wTTLOutstanding_CH
-			,wTTLOutstanding_Y
-			,wTTLOutstanding_Y_loan
-			,wTTLOutstanding_Y_Store
-			,wTTLOutstanding_Y_NSettle
-			,wTTLOutstanding_F
-			,wTTLOutstanding_F_loan
-			,wTTLOutstanding_F_Store
-			,wTTLOutstanding_F_NSettle
-			,wTTLOutstanding_CAP_N
-			,wTTLOutstanding_MTH_N
-			,wTTLOutstanding_MASTER_N
-			,wTTLOutstanding_CREDIT_N
-			,wTTLOutstanding_IOU_N
-			,wTTLOutstanding_CIO_N
-			,wTTLOutstanding_CH_N
-			,wTTLOutstanding_Y_N
-			,wTTLOutstanding_Y_N_loan
-			,wTTLOutstanding_F_N
-			,wTTLOutstanding_F_N_loan
-			,wTTLOutstanding_CAP_OD
-			,wTTLOutstanding_MTH_OD
-			,wTTLOutstanding_MASTER_OD
-			,wTTLOutstanding_CREDIT_OD
-			,wTTLOutstanding_IOU_OD
-			,wTTLOutstanding_CIO_OD
-			,wTTLOutstanding_CH_OD
-			,wTTLOutstanding_Y_OD
-			,wTTLOutstanding_Y_OD_loan
-			,wTTLOutstanding_F_OD
-			,wTTLOutstanding_F_OD_loan
-			,wRealOutstanding_CAP
-			,wRealOutstanding_MTH
-			,wRealOutstanding_MASTER
-			,wRealOutstanding_CREDIT
-			,wRealOutstanding_IOU
-			,wRealOutstanding_CIO
-			,wRealOutstanding_CH
-			,wRealOutstanding_Y
-			,wRealOutstanding_F
-			,wRealOutstanding_CAP_N
-			,wRealOutstanding_MTH_N
-			,wRealOutstanding_MASTER_N
-			,wRealOutstanding_CREDIT_N
-			,wRealOutstanding_IOU_N
-			,wRealOutstanding_CIO_N
-			,wRealOutstanding_CH_N
-			,wRealOutstanding_Y_N
-			,wRealOutstanding_F_N
-			,wRealOutstanding_CAP_OD
-			,wRealOutstanding_MTH_OD
-			,wRealOutstanding_MASTER_OD
-			,wRealOutstanding_CREDIT_OD
-			,wRealOutstanding_IOU_OD
-			,wRealOutstanding_CIO_OD
-			,wRealOutstanding_CH_OD
-			,wRealOutstanding_Y_OD
-			,wRealOutstanding_F_OD
+		--INSERT INTO #AgentSummaryCreditData_ALL
+		WITH cteAgentSummaryCreditData_ALL AS 
+		(
+			SELECT wAgentCodeIn, wPokerCreditAmt, wRealOutstanding_POKER, wCreditAmtForeign, wRealOutstanding_F, wCreditAmtYellow, wRealOutstanding_Y, 
+			wCapitalAmt , wMthInterestAmt , wCreditAmt , wCreditCapitalAmt , wMasterCasinoCreditAmt, 
+			wRealOutstanding_CAP , wRealOutstanding_IOU , wRealOutstanding_CIO , wOutstanding_CH
 		FROM dbo.mAgentCredit WITH (nolock) WHERE wType = 'LIVE'
-
+		), cteCreditOver AS (
+			SELECT wAgentCodeIn,
+			CASE WHEN (0.9 * wPokerCreditAmt - wRealOutstanding_POKER) < 0 THEN (0.9 * wPokerCreditAmt - wRealOutstanding_POKER) ELSE 0 END AS POKERShareIOU,
+			CASE WHEN (0.9 * wCreditAmtForeign - wRealOutstanding_F) < 0 THEN(0.9 * wCreditAmtForeign - wRealOutstanding_F) ELSE 0 END AS FShareIOU,
+			CASE WHEN (0.9 * wCreditAmtYellow - wRealOutstanding_Y) < 0 THEN (0.9 * wCreditAmtYellow - wRealOutstanding_Y) ELSE 0 END AS YShareIOU
+			 FROM cteAgentSummaryCreditData_ALL
+		)
 		INSERT INTO #GetAgentLabel_ResultData
 		  SELECT  
 				scc.wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
 			FROM 
-				#AgentSummaryCreditData_ALL scc
+				cteAgentSummaryCreditData_ALL scc
 			INNER JOIN #LabelList ll
 				ON ll.wLabel = 'CREDITOVER'
+			INNER JOIN cteCreditOver cco ON cco.wAgentCodeIn = scc.wAgentCodeIn
 			--INNER JOIN @sLineGrpAgentLst al
 			--ON al.wAgentCodeIn = scc.wAgentCodeIn
-			WHERE
-				(
-				(wRealOutstanding_CAP + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y) -- wRealOutstanding_Sum 已簽
-					/ CASE WHEN (wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow ) = 0 THEN 1 ELSE 
-					(wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow ) END -- wCredit_Sum 總信貸
-				)>0.9
-
+			where 0.9 * (wCapitalAmt + wMthInterestAmt + wCreditAmt +wCreditCapitalAmt + wMasterCasinoCreditAmt + cco.POKERShareIOU + cco.FShareIOU + cco.YShareIOU) - (wRealOutstanding_CAP + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH) < 0
+			--0.9 * 總信貸 - 已簽 < 0 -->overCredit
 	END
 	ELSE IF (@pType = 'CREDITCONTROL' AND @pAgentCodeIn <> '') BEGIN
 		INSERT INTO #AgentSummaryCreditData	        
-		EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn, 'N'
+		EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn, 'N','A','HKD'
 
-		IF (
-		SELECT 
-			(wRealOutstanding_CAP + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y) -- wRealOutstanding_Sum 已簽
-			/ CASE WHEN (wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow ) = 0 THEN 1 ELSE 
-			(wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow ) END -- wCredit_Sum 總信貸
-		FROM #AgentSummaryCreditData) > 0.9
-		BEGIN
+		--IF (
+		--SELECT 
+		--	(wRealOutstanding_CAP + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y + wRealOutstanding_POKER) -- wRealOutstanding_Sum 已簽
+		--	/ CASE WHEN (wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow + wPokerCreditAmt) = 0 THEN 1 ELSE 
+		--	(wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow + wPokerCreditAmt ) END -- wCredit_Sum 總信貸
+		--FROM #AgentSummaryCreditData) > 0.9
+		--BEGIN
+		--	INSERT INTO #GetAgentLabel_ResultData
+		--	SELECT  @pAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
+		--	FROM #LabelList ll
+		--	WHERE ll.wLabel = 'CREDITOVER'
+		--END 
+
+		;WITH cteCreditOver2 AS (
+			SELECT wAgentCodeIn,
+			CASE WHEN (0.9 * wPokerCreditAmt - wRealOutstanding_POKER) < 0 THEN (0.9 * wPokerCreditAmt - wRealOutstanding_POKER) ELSE 0 END AS POKERShareIOU, --POKER拎左幾多普通額
+			CASE WHEN (0.9 * wCreditAmtForeign - wRealOutstanding_F) < 0 THEN(0.9 * wCreditAmtForeign - wRealOutstanding_F) ELSE 0 END AS FShareIOU,
+			CASE WHEN (0.9 * wCreditAmtYellow - wRealOutstanding_Y) < 0 THEN (0.9 * wCreditAmtYellow - wRealOutstanding_Y) ELSE 0 END AS YShareIOU
+			 FROM #AgentSummaryCreditData
+			)
+
 			INSERT INTO #GetAgentLabel_ResultData
 			SELECT  @pAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
 			FROM #LabelList ll
+			INNER JOIN #AgentSummaryCreditData ascd ON ascd.wAgentCodeIn = @pAgentCodeIn
+			INNER JOIN cteCreditOver2 cco2 ON cco2.wAgentCodeIn = ascd.wAgentCodeIn
 			WHERE ll.wLabel = 'CREDITOVER'
-		END 
+			AND 0.9 * (ascd.wCapitalAmt + ascd.wMthInterestAmt + ascd.wCreditAmt +ascd.wCreditCapitalAmt + ascd.wMasterCasinoCreditAmt + cco2.POKERShareIOU + cco2.FShareIOU + cco2.YShareIOU) - (ascd.wRealOutstanding_CAP + ascd.wRealOutstanding_IOU + ascd.wRealOutstanding_CIO + ascd.wOutstanding_CH) < 0
+			--0.9 * 總信貸 - 已簽 < 0 -->overCredit
 		/*
 		--Check 二級授信 		
 		if ((Select Top 1 wIsDirectCreditAcc from @AgentSummaryCreditData)='N')
@@ -1104,17 +1045,18 @@ BEGIN
 
 
 
-
-	SELECT ag.wAgentCodeIn, ag.wType, ag.wIVRPwd, ag.wStatus, ag.wIsDirectCreditAcc, ext.wExpAutoPay, ag.wLvl2CreditContractNo,
-		ext.wStopM,ext.wCreditBlackList,ext.wSmallAmount,ext.wLabelCashSecretPlay,ext.wLabelCreditSecretPlay,ext.wLabelIsFreeMargin,ext.wStopSettleTran,ext.wStatusRecoverCount
-	INTO #tmpAgentData
-	FROM #sAgentList al
-	INNER JOIN dbo.mAgent ag WITH (nolock) 
-		ON al.wAgentCodeIn = ag.wAgentCodeIn
-	INNER JOIN dbo.mAgentExt ext WITH (nolock) 
-		ON ag.wAgentCodeIn = ext.wAgentCodeIn
-
-
+	;WITH cteAgentData AS (
+		SELECT ag.wAgentCodeIn, ag.wType, ag.wIVRPwd, ag.wStatus, ag.wIsDirectCreditAcc, ext.wExpAutoPay, ag.wLvl2CreditContractNo,
+			ext.wStopM,ext.wCreditBlackList,ext.wSmallAmount,ext.wLabelCashSecretPlay,ext.wLabelCreditSecretPlay,ext.wLabelIsFreeMargin,ext.wStopSettleTran,ext.wStatusRecoverCount,
+			ISNULL(pa.ExcludePokerComm,'N') AS wExcludePokerComm
+		--INTO #tmpAgentData
+		FROM #sAgentList al
+		INNER JOIN dbo.mAgent ag WITH (nolock) 
+			ON al.wAgentCodeIn = ag.wAgentCodeIn
+		INNER JOIN dbo.mAgentExt ext WITH (nolock) 
+			ON ag.wAgentCodeIn = ext.wAgentCodeIn
+		LEFT JOIN SUNERP.dbo.PokerAgent pa ON pa.AgentCodeIn=ag.wAgentCodeIn
+	)
 
 	INSERT INTO #GetAgentLabel_ResultData
 	SELECT ag.wAgentCodeIn
@@ -1124,7 +1066,7 @@ BEGIN
 	,ll.wColorB
 	,CASE WHEN ll.wLabel = 'STATUS_RECOVER' THEN CONCAT(ll.wTitle, ag.wStatusRecoverCount) ELSE ll.wTitle END 
 	,ll.wTextColor
-	FROM #tmpAgentData ag 
+	FROM cteAgentData ag 
 	JOIN #LabelList ll 
 	ON 1 = 1
 	WHERE (ag.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
@@ -1144,6 +1086,7 @@ BEGIN
 	OR (ll.wLabel = 'FREEMARGIN_UP' AND ISNULL(ag.wLabelIsFreeMargin, 'N') = 'Y' AND @pType IN ('ALL','AGENTSUMMARY'))	
 	OR (ll.wLabel = 'BLACKLIST' AND ISNULL(ag.wCreditBlackList, 'N') = 'Y' AND @pType IN ('ALL','CREDITCONTROL'))
 	OR (ll.wLabel = 'STATUS_RECOVER' AND ISNULL(ag.wStatusRecoverCount, 0) > 0 AND @pType IN ('ALL','AGENTSUMMARY'))	
+	OR (ll.wLabel = 'EXCLUDEPOKERCOMM' AND ISNULL(ag.wExcludePokerComm, 'N') = 'Y')
 	)
 	
 
@@ -1176,7 +1119,8 @@ BEGIN
 	ON ll.wLabel = 'EXP_BOSS_SPECIAL'
 	JOIN dbo.mDepartment md ON ai.wDeptRid = md.RowID AND md.wActive = 'A' AND md.wUserLineGrp = ''
 	WHERE ai.wType = 'EXP_BOSS_SPECIAL' AND wValue = 'Y' AND md.wCode = 'ROOM' AND
-	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
+	@pType <> 'AGENTSUMMARY'
 
 	----------------------------------------------
 	-- Get MD Agent List
@@ -1297,6 +1241,60 @@ BEGIN
 	WHERE @pType IN ('ALL','AGENTSUMMARY') 
 	AND mf.wAgentCodeIn IS NULL
 	AND cr.wAgentCodeIn IS NULL
+
+	--MD復甦x
+	INSERT INTO #GetAgentLabel_ResultData
+	SELECT ai.wAgentCodeIn
+	,ll.wLabel
+	,ll.wSeq
+	,ll.wColorA
+	,ll.wColorB
+	,ll.wTitle + CAST(ai.wRecovery AS VARCHAR(18))
+	,ll.wTextColor
+	FROM dbo.mAgentLossRecover ai
+	INNER JOIN #LabelList ll
+	ON ll.wLabel = 'MD_RECOVER'
+	INNER JOIN #ShowLabel sl
+	ON ll.wLabel = sl.wLabel
+	WHERE @pType IN ('ALL','AGENTSUMMARY_MD') AND
+	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+	AND ai.wRecovery > 0;
+
+	--不活躍-90日流x
+	INSERT INTO #GetAgentLabel_ResultData
+	SELECT ai.wAgentCodeIn
+	,ll.wLabel
+	,ll.wSeq
+	,ll.wColorA
+	,ll.wColorB
+	,ll.wTitle + CAST(ai.w90DaysLost + IIF(ai.wDaysPassAfterLastRoll >= 90 AND ai.wDaysPassAfterLastRoll < 180, 1, 0) AS VARCHAR(18))
+	,ll.wTextColor
+	FROM dbo.mAgentLossRecover ai
+	INNER JOIN #LabelList ll
+	ON ll.wLabel = '90DAY_INACTIVE'
+	INNER JOIN #ShowLabel sl
+	ON ll.wLabel = sl.wLabel
+	WHERE @pType IN ('ALL','AGENTSUMMARY_MD') AND
+	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+	AND ai.w90DaysLost + IIF(ai.wDaysPassAfterLastRoll >= 90 AND ai.wDaysPassAfterLastRoll < 180, 1, 0) > 0;
+
+	--不活躍-180日流失x
+	INSERT INTO #GetAgentLabel_ResultData
+	SELECT ai.wAgentCodeIn
+	,ll.wLabel
+	,ll.wSeq
+	,ll.wColorA
+	,ll.wColorB
+	,ll.wTitle + CAST(ai.w180DaysLost + IIF(ai.wDaysPassAfterLastRoll >= 180, 1, 0) AS VARCHAR(18))
+	,ll.wTextColor
+	FROM dbo.mAgentLossRecover ai
+	INNER JOIN #LabelList ll
+	ON ll.wLabel = '180DAY_INACTIVE'
+	INNER JOIN #ShowLabel sl
+	ON ll.wLabel = sl.wLabel
+	WHERE @pType IN ('ALL','AGENTSUMMARY_MD') AND
+	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+	AND ai.w180DaysLost + IIF(ai.wDaysPassAfterLastRoll >= 180, 1, 0) > 0;
 	
 
 	--Up Level Agent-----------------------------------------------------------------------------------------------
@@ -1334,8 +1332,134 @@ BEGIN
 	OR (ll.wLabel = 'CREDITSECRETPLAY' AND uc.wLabelCreditSecretPlay > 0 AND uc.wLabelCashSecretPlay = 0)	
 	OR (ll.wLabel = 'SECRETPLAY' AND uc.wLabelCreditSecretPlay > 0 AND uc.wLabelCashSecretPlay > 0)
 	--OR (ll.wLabel = 'FREEMARGIN_DN' AND uc.wLabelIsFreeMargin > 0)
-	
 
+	---------------------------------------------------------------------------------------------------------------
+
+	--2018-07-23 OP#20576,會計開戶條件，特批開戶
+	IF EXISTS(SELECT 1 FROM dbo.mSysTable WITH(NOLOCK) WHERE wItemCode = 'IS_ENABLE_SPECIALCREATEACCT' AND wValue = 'Y')
+	BEGIN
+		IF @pType IN ('ALL','AGENTSUMMARY')
+		BEGIN
+			DECLARE @sAgentCreateCheckStartDateTime DATETIME2(7) = '2018-09-01 00:00:00'
+
+			SELECT @sAgentCreateCheckStartDateTime = CONVERT(DATETIME2,ISNULL(mst.wValue,'2018-09-01 00:00:00'))
+			FROM dbo.mSysTable mst WITH(NOLOCK)
+			WHERE mst.wItemCode = 'AGENTCREATECHECK_DATE'
+
+			INSERT INTO #GetAgentLabel_ResultData
+			SELECT mae.wAgentCodeIn
+			,ll.wLabel
+			,ll.wSeq
+			,ll.wColorA
+			,ll.wColorB
+			,ll.wTitle
+			,ll.wTextColor
+			FROM dbo.mAgent ma WITH(NOLOCK)
+			INNER JOIN dbo.mAgentExt mae WITH(NOLOCK) ON mae.wAgentCodeIn = ma.wAgentCodeIn
+			JOIN #LabelList ll
+			ON ll.wLabel = 'SPECIALCREATE_UNQUALIFIED'
+			WHERE (ma.wCreateDate > = @sAgentCreateCheckStartDateTime) AND
+				  (mae.wIsSpecialCreateQualified = 'F') AND
+				 (mae.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+		END
+	END
+
+	--VIP拒絕接觸
+	IF @pType IN ('ALL','AGENTSUMMARY')
+	BEGIN
+		INSERT INTO #GetAgentLabel_ResultData
+		SELECT ai.wAgentCodeIn
+		,ll.wLabel
+		,ll.wSeq
+		,ll.wColorA
+		,ll.wColorB
+		,ll.wTitle
+		,ll.wTextColor
+		FROM dbo.mAgentIdentity ai WITH (nolock) 
+		JOIN #LabelList ll
+		ON ll.wLabel = 'DENY_CONTACT'
+		WHERE ai.wType = 'DENY_CONTACT' AND wValue = 'Y' AND
+		(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+	END
+
+	--OP#28413,月結按XXX，轉移到積分概況顯示，這裡去掉
+	--OP#25439,2019-02-22 月結按卡類型
+	--IF @pType IN ('ALL','AGENTSUMMARY')
+	--BEGIN
+	--    DECLARE @sNowYearMonth VARCHAR(6) =  '';
+	--	SET @sNowYearMonth =CONVERT(VARCHAR(4), YEAR(@sNow)) + CASE WHEN MONTH(@sNow)<10 THEN '0' ELSE '' END  + CONVERT(VARCHAR(4), MONTH(@sNow))
+
+	--    INSERT INTO #GetAgentLabel_ResultData
+	--	SELECT ma.wAgentCodeIn
+	--	,ll.wLabel
+	--	,ll.wSeq
+	--	,ll.wColorA
+	--	,ll.wColorB
+	--	,ll.wTitle
+	--	,ll.wTextColor
+	--	FROM dbo.mAgent ma WITH (nolock) 
+	--	INNER JOIN SUNERP.dbo.AgentAccTypeSnapshot aats ON ma.wAgentCodeIn = aats.AgentCodeIn AND aats.YearMth = @sNowYearMonth
+	--	INNER JOIN #LabelList ll ON 1=1
+	--	WHERE ma.wStatus = 'A' AND ma.wAccountType <> aats.AccountType 
+	--	 AND LEFT(ma.wAccountType,1) = 'G'   --2019-05-28 由尊悅轉為其他會 Label才會出現
+	--	 AND (ma.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+	--	 AND ll.wLabel = CASE WHEN aats.AccountType IN ('G01','G02','G03') THEN 'MONTH_ACCOUNT_TYPE2' 
+	--	                      WHEN aats.AccountType IN ('A01','A02','A03') THEN 'MONTH_ACCOUNT_TYPE3'
+	--						  WHEN aats.AccountType IN ('S01','S02') THEN 'MONTH_ACCOUNT_TYPE4'
+	--						  ELSE 'MONTH_ACCOUNT_TYPE1' END
+	--END
+
+	--2019-05-27 OP#28416 查數易加上 "永利特批積分" Label
+	IF @pType IN ('ALL','AGENTSUMMARY')
+	BEGIN
+		DECLARE @sDate			DATE = DATEADD(DAY, -1, dbo.fnUTC8Now()),
+				@sYearMth		VARCHAR(6) = '';
+
+		SET @sYearMth = CAST(YEAR(@sDate) AS VARCHAR(4)) + RIGHT('00' + CAST(MONTH(@sDate) AS VARCHAR(2)), 2)
+			    INSERT INTO #GetAgentLabel_ResultData
+		SELECT 
+			awpss.AgentCodeIn
+			,ll.wLabel
+			,ll.wSeq
+			,ll.wColorA
+			,ll.wColorB
+			,ll.wTitle
+			,ll.wTextColor
+		FROM SUNERP.dbo.AgentWynnPointSpecialSet awpss
+		INNER JOIN #LabelList ll ON 1=1
+		WHERE 
+			awpss.RecStatus = 'ACTIVE'
+			 AND (awpss.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+			  AND ll.wLabel = 'WYNN_POINT_SPECIAL'
+			AND (awpss.EffectYearMth <= @sYearMth AND (awpss.ExpiredYearMth >= @sYearMth OR awpss.ExpiredYearMth = ''))
+		--2019-05-31 當狀態為失效時,當月最後一天早上8:00前 查數易加上 "永利特批積分" Label
+		DECLARE @sCount INT =0;
+		SELECT @sCount=COUNT(*) FROM #GetAgentLabel_ResultData WHERE wLabel='WYNN_POINT_SPECIAL'
+		IF @sCount=0
+		   BEGIN
+		    INSERT INTO #GetAgentLabel_ResultData
+				SELECT 
+					awpss.AgentCodeIn
+					,ll.wLabel
+					,ll.wSeq
+					,ll.wColorA
+					,ll.wColorB
+					,ll.wTitle
+					,ll.wTextColor
+				FROM SUNERP.dbo.AgentWynnPointSpecialSet awpss
+				INNER JOIN #LabelList ll ON 1=1
+				WHERE 
+					awpss.RecStatus = 'EXPIRED'
+					 AND (awpss.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+					  AND ll.wLabel = 'WYNN_POINT_SPECIAL'
+					AND (awpss.EffectYearMth <= @sYearMth AND (awpss.ExpiredYearMth >= @sYearMth OR awpss.ExpiredYearMth = ''))				
+					AND ISNULL(awpss.EffectYearMth,'') <> ''
+					AND  DATEDIFF(day,dbo.fnUTC8Now(),
+					 DATEADD(DAY,-1,DATEADD(MONTH,1,CAST((LEFT(awpss.EffectYearMth,4)+'-'+SUBSTRING(awpss.EffectYearMth,5,LEN(awpss.EffectYearMth))+'-'+'01 8:00') AS DATETIME)))
+					)>0
+		   END
+           
+	END	
 	---------------------------------------------------------------------------------------------------------------
 
 
@@ -1380,9 +1504,9 @@ BEGIN
 	WHERE ISNULL(wTextColor,'') = ''
 	
 
-	SELECT DISTINCT * INTO #FinalResultData FROM #GetAgentLabel_ResultData
+	SELECT DISTINCT * INTO #FinalResultData FROM #GetAgentLabel_ResultData;
 
-	IF @pType = 'AGENTSUMMARY'
+	IF @pType IN ('AGENTSUMMARY', 'AGENTSUMMARY_MD')
 	BEGIN
 		SELECT rd.* 
 		FROM #FinalResultData rd 
@@ -1425,5 +1549,13 @@ BEGIN
 	IF object_id('tempdb..#sMDAgentList') IS NOT NULL
 	DROP TABLE #sMDAgentList	
 END
+
+
+
+
+
+
+
+
 
 GO

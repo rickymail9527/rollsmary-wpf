@@ -7,13 +7,27 @@ CREATE PROCEDURE [spq].[GetAgentByTelNo] ( @pTel AS VARCHAR(20),
 AS
 BEGIN
     SET NOCOUNT ON;		
+
+	DECLARE @sValue NVARCHAR(300)
+
+	SELECT @sValue = wValue
+	FROM dbo.mSysTable WITH(NOLOCK)
+	WHERE wItemCode = 'IS_ENABLE_IVR_APPSIP'
+
 	-- Find All Agent & Auth which tel no is same as parameter
     ;WITH    cteAllUsrSMSTel
-              AS ( SELECT RowID, wAgentCodeIn, wTel, wDialCode, wSMSGrp
+              AS ( SELECT wAgentCodeIn, wTel, wDialCode
                     FROM dbo.eUsrSMSTel AS eust WITH ( NOLOCK )
                     WHERE eust.wTel = @pTel
                         AND eust.wDialCode = @pDialCode
                         AND eust.wSMSGrp IN ( 'TEL_GRP_TEL', 'TEL_GRP_OTHERS' )
+
+					UNION
+
+					--APP的Caller in是pDialCode為空，pTel為wSIPNumber, 因為 lev 不能提供 dial_code 俾 A&J, 頭三位數字prefix 可能被裁掉, 所以加 or 891 prefix
+					SELECT mas.wAgentCodeIn, mas.wTel, mas.wDialCode
+					FROM dbo.mAppSIP mas
+					WHERE (mas.wSIPNumber = @pTel OR mas.wSIPNumber = CONCAT(@pDialCode, @pTel)) AND @sValue = 'Y'
 
                 --    UNION ALL
 

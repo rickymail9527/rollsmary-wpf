@@ -39,7 +39,7 @@ AS
             team.wTeamName,
             team.wDeptCd,
             team.wTeamGroupID,
-            numOfMember = ISNULL(member.wNumOfMember, 0)
+            wNumOfMember = ISNULL(member.wNumOfMember, 0)
         FROM tTeam AS team
         LEFT JOIN tTeamMember AS member ON member.wTeamRid = team.wTeamRid
     END;

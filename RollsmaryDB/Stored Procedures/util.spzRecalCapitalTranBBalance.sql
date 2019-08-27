@@ -22,8 +22,18 @@ BEGIN
 	SET NOCOUNT ON;
     SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDatetime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDatetime)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCapitalTran VARCHAR(1);
+
+		SET @sTable = 'eCapitalTran';
+		SET @sDateTime = @pFDatetime;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCapitalTran OUTPUT;	--varchar(1)
 
     ----------------------------------------------------------------------------------------
 	-- Skip all trigger
@@ -70,7 +80,7 @@ BEGIN
 	   UNION ALL
 	   SELECT
 		  vct.RowID, vct.wCompNo, vct.wAgentCodeIn, vct.wCurrCode, vct.wAmount, vct.wTranType, vct.wTotSetAmt, vct.wGrpTotAmt, vct.wCurDateTime, vct.wType
-	   FROM arch.vwCapitalTran AS vct WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   FROM arch.vwCapitalTran AS vct WITH (NOLOCK) WHERE @sUseArchCapitalTran = 'Y'
 	)
 	SELECT
     	IDENTITY(INT) AS wUpdateID

@@ -4,21 +4,22 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentSummary] (
     /*
-		exec spq.GetAgentSummary '','aa1', '','','1000010180',''
+		exec spq.GetAgentSummary '','aa1', '','','1000010180','', 1000002505
+		exec spq.GetAgentSummary '','aa1', '','','1000010180','', 1000000263 -- Jay: Luis 要求巿場部睇唔到 V 線戶口 
 	*/
     @pCageCodeIn	VARCHAR(14),
     @pAgentCode AS	NVARCHAR(20),
     @pAgentCName AS NVARCHAR(60),
     @pAgentEName AS NVARCHAR(80),
     @pAgentCodeIn	VARCHAR(14),
-    @pLocation		NVARCHAR(50)
+    @pLocation		NVARCHAR(50),
+	@pUsrId			BIGINT = 0
 )
 AS
 BEGIN
     SET NOCOUNT ON;
-
+	/*
     -- For DBML
-    /*
     DECLARE @sRtn TABLE (
 	   RowID				  BIGINT		  NOT NULL,
 	   wCompNo			  INT		  NOT NULL,
@@ -31,7 +32,7 @@ BEGIN
 	   wAgentCode_Display	  NVARCHAR(42),
 	   wSubCode			  NVARCHAR(5),
 	   wAgentCodeIn		  VARCHAR(14)	  NOT NULL,
-	   wCName			  NVARCHAR(30),
+	   wCName			  NVARCHAR(50),
 	   wEName			  NVARCHAR(40),
 	   wNickName			  NVARCHAR(40),
 	   wSex				  CHAR(1)		  NOT NULL,
@@ -104,7 +105,6 @@ BEGIN
 	   wBdGroup			  NVARCHAR(50),
 	   wMarketResponseStaff	  NVARCHAR(50),
 	   wOverseaResponseStaff  NVARCHAR(50),
-	   wRatioGambler		  INT,
 	   wGrpTotAmt_Cash		  NUMERIC(18, 4) NOT NULL,
 	   wMthInterestAmt		  NUMERIC(18, 4) NOT NULL,
 	   wShareGrp			  NVARCHAR(10),
@@ -122,13 +122,15 @@ BEGIN
 	   wIsShowMDBoss		  VARCHAR(1),
 	   wCreditExpiryDate DATE,
 	   wCommCondition NVARCHAR(20),
-	   wIsMDAgent VARCHAR(1)
+	   wIsMDAgent VARCHAR(1),	 
+	   wCreditFollow nvarchar(200)
     );
+	
+	  
 
     SELECT * FROM @sRtn AS sr;
     RETURN;
-    --*/	
-
+	*/
     -- SHR_MODE ----------------------------------------------------------------
     DECLARE
 	   @sDefaultMainCompNo	  INT,
@@ -161,6 +163,15 @@ BEGIN
 		    AND wType NOT IN ('AUTH');
     END;
 
+	-- 特別檢查, 巿場部不能使用查數易查 V 線 ----------------------------------------------
+	IF EXISTS(SELECT 1 FROM dbo.mUsr u WHERE wDept = 'DEVELOP' AND wLineGrp = '' AND RowID = @pUsrId) BEGIN
+		IF EXISTS(SELECT 1 FROM dbo.mAgent a WHERE wAgentCodeIn = @pAgentCodeIn AND wLineGrp = 'V') BEGIN
+			THROW 60000, N'沒有權限, 如有疑問, 請找資訊科技部協助', 1
+			RETURN;
+		END
+	END
+	------------------------------------------------------------------------------------
+
     SET @sLocationGrp = (SELECT TOP 1 wLocationGrp FROM mCompany WHERE wLocation = @pLocation);
     SET @sDefaultMainCompNo = dbo.fnGetMainCompNo(NULL, @sLocationGrp);
     SELECT @sDefaultMainCageCodeIn = wCageCodeIn FROM mCage WHERE wCompNo = @sDefaultMainCompNo AND wCageCode = '001';
@@ -176,7 +187,7 @@ BEGIN
 	    ) f ON f.wDate
 			 BETWEEN s.wStartDate AND s.wEndDate
 			 AND s.wCompNo = @sDefaultMainCompNo
-			 AND s.wCageCodeIn = @sDefaultMainCompNo;
+			 AND s.wCageCodeIn = @sDefaultMainCageCodeIn;
 
 
     --PRINT @sYearMth;
@@ -227,31 +238,24 @@ BEGIN
 
     DECLARE @sCountAuth INT;
     DECLARE @sAgentCode NVARCHAR(20);
+	DECLARE @sCreditFollow NVARCHAR(200);
 
     SELECT @sAgentCode = wAgentCode FROM mAgent WHERE wAgentCodeIn = @pAgentCodeIn;
 
     SELECT @sCountAuth = COUNT(*)FROM mAgent WHERE wAgentCode = @sAgentCode AND wType = 'AUTH' AND wStatus = 'A';
 
-    --INSERT INTO @temp SELECT wAgentCodeIn FROM mAgentLevel WHERE wLvlAgentCodeIn = @pAgentCodeIn;
-    -- For Agent customer type ratio -----------------------------------
-    DECLARE @sRatioGambler NUMERIC(18, 4);
-    DECLARE @sTableRatio TABLE (
-	   wRowID		INT,
-	   wYearMth	VARCHAR(6),
-	   wCntGambler INT,
-	   wCntAgent	INT
-    );
-
-    INSERT INTO @sTableRatio EXEC spq.GetAgentSummaryCustRatio '', '', @pAgentCodeIn, 0, '', @pLocation, @sYearMth;
-
-    SELECT
-	   --@sRatioGambler = SUM(wCntGambler) / SUM(wCntGambler + wCntAgent)
-	   @sRatioGambler = CAST(SUM(wCntGambler) AS NUMERIC(18, 4)) / CAST(SUM(wCntGambler + wCntAgent) AS NUMERIC(18, 4))
-    FROM @sTableRatio
-    WHERE wCntGambler + wCntAgent > 0;
-
-    SET @sRatioGambler = ISNULL(@sRatioGambler * 100, 0);
-    --------------------------------------------------------------------
+	SELECT @sCreditFollow = STUFF(
+	(
+		select ',' + ex.wCName as 'data()'
+		FROM (
+			select distinct mu.wCName from SUNERP.dbo.AgentFollow as f
+			inner join SUNERP.dbo.AgentFollowDtl as d on d.AgentFollowRid = f.RowID
+			inner join RollsMary.dbo.mUsr as mu on mu.RowID = d.UsrRid
+			inner join RollsMary.dbo.mDepartment as dt on dt.RowID = f.DeptRid
+			where f.Status = 'A' and d.Status = 'A' and d.YearMth = '' and f.YearMth = '' and dt.wCode = 'CENTRALCREDIT' and f.AgentCodeIn = @pAgentCodeIn
+		) as ex
+		FOR XML PATH('')
+	),1,1,'' );
 
     DECLARE @sIsShowMDBoss VARCHAR(1) = 'N';
 
@@ -268,131 +272,6 @@ BEGIN
 	
 	INSERT INTO #sMDAgent
 	EXEC spq.GetMDAgentLst @pAgentCodeIn
-
-
-    /**************************************************Rolling Needed to Next Level******************************************************/
-    /*DECLARE @sAccountTypeReq TABLE (
-	   wAccountType VARCHAR(5),
-	   wAmount	 NUMERIC(22, 4)
-    );
-
-    INSERT INTO @sAccountTypeReq (wAccountType, wAmount) SELECT wAccountType, wAmount FROM dbo.fnAccountTypeReq();
-
-    DECLARE
-	   @sTopAgentCodeIn	 VARCHAR(18),
-	   @sRollingToNextLv NUMERIC(22, 4),
-	   @sRollingPercentToNextLv NUMERIC(22, 4),
-	   @sLastValidDateToNextLv DATE,
-	   @sRollingToKeepLv NUMERIC(22, 4),
-	   @sRollingPercentToKeepLv NUMERIC(22, 4),
-	   @sLastValidDateToKeepLv DATE;
-
-    SET @sLastValidDateToNextLv = CAST(DATEADD(s, -1, DATEADD(mm, DATEDIFF(m, 0, GETDATE()) + 1, 0)) AS DATE);
-
-    SELECT @sLastValidDateToKeepLv = MAX(eaatt.wValidDate)
-    FROM dbo.eAgentAccountTypeTran AS eaatt
-    WHERE eaatt.wAgentCodeIn = @pAgentCodeIn;
-
-    CREATE TABLE #sFilterSubAgent (wAgentCodeIn VARCHAR(14));
-
-    CREATE TABLE #sFilterAgent (wAgentCodeIn VARCHAR(14));
-
-    SELECT @sTopAgentCodeIn = wLvlAgentCodeIn
-    FROM mAgentLevel al
-    WHERE wExpireYearMth = ''
-		AND al.wAgentLevel = 1
-		AND wAgentCodeIn = @pAgentCodeIn;
-
-    INSERT INTO #sFilterSubAgent (wAgentCodeIn)
-    SELECT wAgentCodeIn
-    FROM mAgentLevel al WITH (NOLOCK)
-    WHERE al.wExpireYearMth = ''
-		AND (   ISNULL(@sTopAgentCodeIn, '') = ''
-			   OR al.wLvlAgentCodeIn = @sTopAgentCodeIn
-		    )
-    GROUP BY al.wAgentCodeIn;
-
-    INSERT INTO #sFilterAgent (wAgentCodeIn)
-    SELECT wLvlAgentCodeIn
-    FROM mAgentLevel al WITH (NOLOCK)
-    WHERE al.wExpireYearMth = ''
-		AND wAgentCodeIn = @pAgentCodeIn
-    GROUP BY al.wLvlAgentCodeIn;
-
-    -- Exclude LineGrp
-    SELECT wLineGrp
-    INTO #sOtherLineGrp
-    FROM mCompanyLineGrp cl
-    WHERE cl.wLineGrp != ''
-		AND cl.wExpireYearMth = ''
-    GROUP BY cl.wLineGrp;
-
-    -- Exclude ViewGrp (ZCD)
-    SELECT 'ZCD' AS wViewGrp INTO #sOtherViewGrp;
-
-    ;WITH cteAgentSoleRolling AS
-    (
-	   SELECT
-		  rtd.wAgentCodeIn,
-		  wRolling = ISNULL(SUM(rtd.wRollingClosedAPlayHKD - rtd.wRollingInstantSettledAPlayHKD), 0)
-	   FROM dbo.mAgentBalRollingDay rtd WITH (NOLOCK)
-	   INNER JOIN mAgent a WITH (NOLOCK) ON rtd.wAgentCodeIn = a.wAgentCodeIn
-	   INNER JOIN #sFilterSubAgent filAgent ON filAgent.wAgentCodeIn = rtd.wAgentCodeIn
-	   LEFT JOIN #sOtherLineGrp filLG ON a.wLineGrp = filLG.wLineGrp
-	   LEFT JOIN #sOtherViewGrp vg ON a.wViewGrp = vg.wViewGrp
-	   WHERE rtd.wYearMth = @sYearMth
-		    AND filLG.wLineGrp IS NULL
-		    AND vg.wViewGrp IS NULL
-	   GROUP BY rtd.wAgentCodeIn
-    ),
-		cteAgentLineRolling AS
-    (
-	   SELECT
-		  a.wAgentCodeIn,
-		  wRolling = ISNULL(SUM(r.wRolling), 0)
-	   FROM mAgent a WITH (NOLOCK)
-	   INNER JOIN mAgentLevel al WITH (NOLOCK) ON a.wAgentCodeIn = al.wLvlAgentCodeIn
-										 AND al.wExpireYearMth = ''
-										 AND (	a.wShareLevel = al.wShareLevel
-											    OR al.wGroupHasCapital = 0
-											)
-	   LEFT JOIN #sOtherLineGrp fil ON a.wLineGrp = fil.wLineGrp
-	   LEFT JOIN #sOtherViewGrp vg ON a.wViewGrp = vg.wViewGrp
-	   LEFT JOIN cteAgentSoleRolling r ON r.wAgentCodeIn = al.wAgentCodeIn
-	   WHERE a.wAgentLevel >= 3
-		    AND a.wType = 'AGENT'
-		    AND fil.wLineGrp IS NULL
-		    AND vg.wViewGrp IS NULL
-		    AND (SELECT COUNT(*)FROM #sFilterAgent) = 0
-		    OR a.wAgentCodeIn = @pAgentCodeIn
-	   GROUP BY a.wAgentCodeIn
-    )
-    SELECT
-	   @sRollingToNextLv = (ISNULL(atr.wAmount, 0) - ISNULL(r.wRolling, 0)),
-	   @sRollingToKeepLv = (ISNULL(atr2.wAmount, 0) - ISNULL(r.wRolling, 0)),
-	   @sRollingPercentToNextLv = CASE
-								WHEN @sRollingToNextLv <= 0 THEN 100
-								WHEN ISNULL(atr.wAmount, 0.0000) = 0 THEN 0
-								ELSE (ISNULL(r.wRolling, 0.0000) / (ISNULL(atr.wAmount, 0.0000)) * 100)
-							END,
-	   @sRollingPercentToKeepLv = CASE
-								WHEN @sRollingToKeepLv <= 0 THEN 100
-								WHEN ISNULL(atr2.wAmount, 0.0000) = 0 THEN 0
-								ELSE (ISNULL(r.wRolling, 0.0000) / (ISNULL(atr2.wAmount, 0.0000)) * 100)
-							END
-    FROM cteAgentLineRolling r
-    INNER JOIN mAgent a WITH (NOLOCK) ON r.wAgentCodeIn = a.wAgentCodeIn
-    LEFT JOIN @sAccountTypeReq atr ON a.wAccountType + 1 = atr.wAccountType
-    LEFT JOIN @sAccountTypeReq atr2 ON a.wAccountType = atr.wAccountType
-							    AND @sYearMth = FORMAT(@sLastValidDateToKeepLv, 'yyyyMM');
-
-    
-	*/
-    /**************************************************END Rolling Needed to Next Level******************************************************/
-
-
-
-
 
     ;WITH cteAgentBal AS
     (
@@ -513,13 +392,12 @@ BEGIN
 	   ISNULL(ass.wBdGroup, '') AS wBdGroup,
 	   ISNULL(ass.wMarketResponseStaff, '') AS wMarketResponseStaff,
 	   ISNULL(ass.wOverseaResponseStaff, '') AS wOverseaResponseStaff,
-	   wRatioGambler = CAST(@sRatioGambler AS INT),
 	   wGrpTotAmt_Cash = ISNULL(ab.wStoreCashChip, 0),
 	   wMthInterestAmt = ISNULL(ab.wMthInterestAmt, 0),
 	   a.wShareGrp,
 	   wStopM = ISNULL(ae.wStopM, 'N'),
 	   wStopSettleTran = ISNULL(ae.wStopSettleTran, 'N'),
-	   wMarketLevelType = ISNULL(ae.wMarketLevelType, 'EMPTY'),
+	   wMarketLevelType = CASE WHEN ISNULL(mi.wValue,'N') = 'Y' then 'STAR' else 'EMPTY' end,
 	   ae.wIsPatron,
 	   ae.wIsExtGrp,
 	   --@sRollingToNextLv AS wRollingToNextLv,
@@ -531,12 +409,14 @@ BEGIN
 	   @sIsShowMDBoss AS wIsShowMDBoss,
 	   CASE WHEN actp.wLastCreditPresetDay > ct.wCreditExpiryDate  OR actp.wLastCreditPresetDay IS NULL THEN ct.wCreditExpiryDate ELSE actp.wLastCreditPresetDay END AS wCreditExpiryDate,
 	   N'股東條件' AS wCommCondition,
-	   CASE WHEN mda.wAgentCodeIn IS NULL THEN 'N' ELSE 'Y' END AS wIsMDAgent
+	   CASE WHEN mda.wAgentCodeIn IS NULL THEN 'N' ELSE 'Y' END AS wIsMDAgent,	
+	   @sCreditFollow AS wCreditFollow
     FROM (SELECT * FROM mAgent (NOLOCK) WHERE wAgentCodeIn = @pAgentCodeIn) AS a
     LEFT JOIN mAgent aI ON a.wIntroducerCodeIn = aI.wAgentCodeIn
     LEFT JOIN mAgent aI2 ON a.wIntroducerCodeIn2 = aI2.wAgentCodeIn
     LEFT JOIN mAgent upLv ON a.wUpLvlAgentCodeIn = upLv.wAgentCodeIn
 	LEFT JOIN mAgentExt ae (NOLOCK) ON a.wAgentCodeIn = ae.wAgentCodeIn
+	LEFT JOIN mAgentIdentity mi ON a.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
     LEFT JOIN mCage c ON a.wCageCodeIn = c.wCageCodeIn
     LEFT JOIN mCompany comp ON a.wCompNo = comp.wCompNo
     LEFT JOIN mAgentLang al ON a.wLang1 = al.wLangCode
@@ -568,19 +448,12 @@ BEGIN
 	LEFT JOIN cteAgentCreditTranPreset actp
 	ON actp.wAgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN #sMDAgent mda
-	ON a.wAgentCodeIn = mda.wAgentCodeIn
-	;
+	ON a.wAgentCodeIn = mda.wAgentCodeIn	
 
-    IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
-	   DROP TABLE #sTmpLevelList;
-    IF OBJECT_ID('tempdb..#sFilterAgent') IS NOT NULL
-	   DROP TABLE #sFilterAgent;
-    IF OBJECT_ID('tempdb..#sFilterSubAgent') IS NOT NULL
-	   DROP TABLE #sFilterSubAgent;
-    IF OBJECT_ID('tempdb..#sOtherLineGrp') IS NOT NULL
-	   DROP TABLE #sOtherLineGrp;
-    IF OBJECT_ID('tempdb..#sOtherViewGrp') IS NOT NULL
-	   DROP TABLE #sOtherViewGrp;
-END;
+    IF OBJECT_ID('tempdb..#sMDAgent') IS NOT NULL
+	   DROP TABLE #sMDAgent;
+END
+
+
 
 GO

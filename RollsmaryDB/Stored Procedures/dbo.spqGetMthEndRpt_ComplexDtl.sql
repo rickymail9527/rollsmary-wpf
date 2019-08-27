@@ -342,7 +342,7 @@ BEGIN
 
 		IF (@pTryRunMode = 'Y') BEGIN
 			;With cteRollComm as (
-				Select e.wSettleCompNo, e.wCurrCode,
+				Select e.wSettleCompNo, e.wSettleCageCodeIn, e.wCurrCode,
 					----
 					SUM((CASE WHEN e.wAgentCodeIn=e.wDnAgentCodeIn THEN 
 						isnull(e.wC_RollOrg,0) ELSE 0 END)) as wC_Roll, 
@@ -429,7 +429,7 @@ BEGIN
 						or (@pShowType ='A' and isnull(e.wShowType,'') in ('', 'BX', 'E')) 
 						or (@pShowType='B' and e.wShowType IN ('B', 'BE'))
 				    )				
-				Group by wSettleCompNo, wCurrCode 
+				Group by wSettleCompNo, e.wSettleCageCodeIn, wCurrCode 
 			)
 			Insert into #sMthEndLst
 				Select e.RowId, e.wSettleCompNo, (CASE WHEN isnull(m.wGroupNo, '') ='' THEN m.wShareGrp ELSE m.wGroupNo END) as wShareGrp, e.wAgentCodeIn,
@@ -453,7 +453,7 @@ BEGIN
 					Left Join mAgent m  with (nolock) on m.wAgentCodeIn = e.wAgentCodeIn
 					Left Join mAgent m1 with (nolock) on m1.wAgentCodeIn = e.wDnAgentCodeIn 
 					Left Join @sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
-					Left Join cteRollComm rc on rc.wSettleCompNo = e.wSettleCompNo 
+					Left Join cteRollComm rc on rc.wSettleCompNo = e.wSettleCompNo AND ISNULL(rc.wSettleCageCodeIn, '') = ISNULL(e.wSettleCageCodeIn, '')
 					Where e.wYearMth=@pYearMth 
 						And (@pTranType = '' Or e.wTranType = @pTranType)						
 						--And (@pAgentCodeIn ='' or e.wAgentCodeIn = @pAgentCodeIn) 
@@ -473,7 +473,7 @@ BEGIN
 		END
 		ELSE BEGIN
 			;With cteRollComm as (
-					Select e.wSettleCompNo, e.wCurrCode,
+					Select e.wSettleCompNo, e.wSettleCageCodeIn, e.wCurrCode,
 						----
 						SUM((CASE WHEN e.wAgentCodeIn=e.wDnAgentCodeIn THEN 
 						isnull(e.wC_RollOrg,0) ELSE 0 END)) as wC_Roll, 
@@ -560,7 +560,7 @@ BEGIN
 								or (@pShowType ='A' and isnull(e.wShowType,'') in ('', 'BX','E')) 
 								or (@pShowType='B' and e.wShowType IN ('B','BE'))
 							)				
-					Group by wSettleCompNo, wCurrCode 
+					Group by wSettleCompNo, e.wSettleCageCodeIn, wCurrCode 
 				)
 				Insert into #sMthEndLst
 					Select e.RowId, e.wSettleCompNo, (CASE WHEN isnull(m.wGroupNo, '') ='' THEN m.wShareGrp ELSE m.wGroupNo END) as wShareGrp, e.wAgentCodeIn,
@@ -584,7 +584,7 @@ BEGIN
 						Left Join mAgent m  with (nolock) on m.wAgentCodeIn = e.wAgentCodeIn
 						Left Join mAgent m1  with (nolock) on m1.wAgentCodeIn = e.wDnAgentCodeIn 
 						Left Join @sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
-						Left Join cteRollComm rc on rc.wSettleCompNo = e.wSettleCompNo
+						Left Join cteRollComm rc on rc.wSettleCompNo = e.wSettleCompNo AND ISNULL(rc.wSettleCageCodeIn, '') = ISNULL(e.wSettleCageCodeIn, '')
 						Where e.wYearMth=@pYearMth 
 							And (@pTranType = '' Or e.wTranType = @pTranType)
 							--And (@pAgentCodeIn ='' or e.wAgentCodeIn = @pAgentCodeIn) 
@@ -777,6 +777,9 @@ BEGIN
 		DROP TABLE #sMthEndLst
 	IF OBJECT_ID('tempdb..#sShareList') IS NOT NULL
 		DROP TABLE #sShareList
+	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
+		DROP TABLE #sTmpLevelList
 
 END
+
 GO
