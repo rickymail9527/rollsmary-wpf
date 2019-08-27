@@ -32397,4 +32397,7 @@
   <data name="txtShowInterCompanyInfo" xml:space="preserve">
     <value>顯示中介人牌照公司名稱及編號</value>
   </data>
+  <data name="typeROPERATEEXTERNALV2RPT_Report" xml:space="preserve">
+    <value>私營報表V2</value>
+  </data>
 </root>

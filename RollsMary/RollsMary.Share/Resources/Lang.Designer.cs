@@ -76218,6 +76218,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 私營報表V2.
+        /// </summary>
+        public static string typeROPERATEEXTERNALV2RPT_Report {
+            get {
+                return ResourceManager.GetString("typeROPERATEEXTERNALV2RPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 營運報表.
         /// </summary>
         public static string typeROPERATERPT_Report {
