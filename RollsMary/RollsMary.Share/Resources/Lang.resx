@@ -32258,4 +32258,19 @@
   <data name="txtMDAgentRegisteredFundV2" xml:space="preserve">
     <value>註冊資金</value>
   </data>
+  <data name="txtMD_CONTRACT" xml:space="preserve">
+    <value>信貸合同</value>
+  </data>
+  <data name="txtMD_PROMISSORY_DOC" xml:space="preserve">
+    <value>本票責任聲明書</value>
+  </data>
+  <data name="txtMD_CHEQUE_DOC" xml:space="preserve">
+    <value>支票責任聲明書</value>
+  </data>
+  <data name="txtMD_PROMISSORY" xml:space="preserve">
+    <value>Promissory Note</value>
+  </data>
+  <data name="txtMD_CHEQUE" xml:space="preserve">
+    <value>支票</value>
+  </data>
 </root>

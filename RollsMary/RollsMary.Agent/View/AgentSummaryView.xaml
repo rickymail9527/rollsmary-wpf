@@ -6478,7 +6478,7 @@
                                 Grid.Row="0"
                                 Grid.Column="0"
                                 DisplayMemberPath="Title"
-                                ItemsSource="{x:Static opt:FileTypeLst.OptionsAll}"
+                                ItemsSource="{x:Static opt:FileTypeLst.AgentSummaryDocOptions}"
                                 ScrollViewer.VerticalScrollBarVisibility="Hidden"
                                 SelectedValue="{Binding FilterDocFileType, Mode=TwoWay}"
                                 SelectedValuePath="Key" />

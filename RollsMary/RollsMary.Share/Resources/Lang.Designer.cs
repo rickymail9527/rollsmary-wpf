@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -39264,6 +39264,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 支票.
+        /// </summary>
+        public static string txtMD_CHEQUE {
+            get {
+                return ResourceManager.GetString("txtMD_CHEQUE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 支票責任聲明書.
+        /// </summary>
+        public static string txtMD_CHEQUE_DOC {
+            get {
+                return ResourceManager.GetString("txtMD_CHEQUE_DOC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 信貸合同.
+        /// </summary>
+        public static string txtMD_CONTRACT {
+            get {
+                return ResourceManager.GetString("txtMD_CONTRACT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD 駐場接觸.
         /// </summary>
         public static string txtMD_FLOOR {
@@ -39287,6 +39314,24 @@ namespace RollsMary.Share.Resources {
         public static string txtMD_PickupService {
             get {
                 return ResourceManager.GetString("txtMD_PickupService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Promissory Note.
+        /// </summary>
+        public static string txtMD_PROMISSORY {
+            get {
+                return ResourceManager.GetString("txtMD_PROMISSORY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本票責任聲明書.
+        /// </summary>
+        public static string txtMD_PROMISSORY_DOC {
+            get {
+                return ResourceManager.GetString("txtMD_PROMISSORY_DOC", resourceCulture);
             }
         }
         

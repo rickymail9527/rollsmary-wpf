@@ -2003,7 +2003,8 @@ namespace RollsMary.Marketing.ViewModel {
                 //IsAgentDocBusy = true;
                 GetDocumentByCategoryType_MarketingRp _docRp = await _repository.GetDocumentByCategoryType_MarketingAsync(new GetDocumentByCategoryType_MarketingRt() {
                     pRefRID = Int32.Parse(pAgentCodeIn),
-                    pCategory = FileCategory.AGENT.ToString(), pType = FileType.MD_AGENT_DOC.ToString(), pSizeType = "O"
+                    pCategory = FileCategory.AgentMD.ToString(), pSizeType = "O",
+                    pType = ""
                 });
 
                 //GetDocumentByRefRidRp _docRp = await _repository.GetDocumentByRefRid(new GetDocumentByRefRidRt() {
@@ -2012,7 +2013,7 @@ namespace RollsMary.Marketing.ViewModel {
                 //});
                 if (_docRp.msg == "OK") {
                     AgentDocList = new ObservableCollection<GetDocumentByCategoryType_MarketingResult>();
-                    List<GetDocumentByCategoryType_MarketingResult> _lst = new List<GetDocumentByCategoryType_MarketingResult>(_docRp.wLst.Where(x => x.wType.Contains("MD_AGENT_DOC")).ToList());
+                    List<GetDocumentByCategoryType_MarketingResult> _lst = new List<GetDocumentByCategoryType_MarketingResult>(_docRp.wLst.ToList());
                     AgentDocList = new ObservableCollection<GetDocumentByCategoryType_MarketingResult>(_lst);
                 } else {
                     AgentDocList = new ObservableCollection<GetDocumentByCategoryType_MarketingResult>();
@@ -2031,7 +2032,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if ((!string.IsNullOrEmpty(__ucAgentVM.wAgentCodeIn)) || __ucAgentVM.wAgentCodeIn != ".") {
                     Check_ActionCodeProcess("UPDATE", new UploadFileModel() {
                         wRefRID = __ucAgentVM.wAgentCodeIn,
-                        wCategory = FileCategory.AGENT.ToString(),
+                        wCategory = FileCategory.AgentMD.ToString(),
                         wRefTable = "mAgent",
                         pShowType = FileType.MD_AGENT_DOC,
                         wType = "MD_AGENT_DOC",

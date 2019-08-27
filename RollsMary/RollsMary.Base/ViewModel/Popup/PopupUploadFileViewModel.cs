@@ -51,6 +51,9 @@ namespace RollsMary.Base.ViewModel.Popup {
             wByteFile = (((UploadFileModel)ParamIn).wByteFile);
             Set_CommandEnable(CommandLst.DelCommand, false, true);
             DocumentTypeLst = Share.Global.OptionLst.DocumentTypeLst.Options.Where(q => ((UploadFileModel)ParamIn).pShowType.ToString().Replace(" ", "").Split(',').Contains(q.Key)).ToList();
+            if (wCategory == FileCategory.AgentMD.ToString()) {
+                DocumentTypeLst = Share.Global.OptionLst.DocumentTypeLst.MDAgentOption.ToList();
+            }
 
             if (string.IsNullOrEmpty(wType)) {
                 wType = DocumentTypeLst.FirstOrDefault().Key;
@@ -245,6 +248,10 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private async void SaveFile() {
             try {
+                if (wType.Contains("MD_")) {
+                    wCategory = FileCategory.AgentMD.ToString();
+                }
+
                 List<GetDocumentResult> agentDocLst = new List<GetDocumentResult>();
                 agentDocLst.Add(new GetDocumentResult() {
                     RowID = RowID,
