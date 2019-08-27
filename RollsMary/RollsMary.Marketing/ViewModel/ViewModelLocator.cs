@@ -51,6 +51,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<GiftLstViewModel>();
                 SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
                 SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -86,6 +87,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<GiftLstViewModel>();
                 SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
                 SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
             }
 
         }
@@ -319,6 +321,14 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static PopUpMDAgentOtherInfoViewModel PopUpMDAgentOtherInfoView(string pKey) {
+            string _key = Func.Get_RealKey<PopUpMDAgentOtherInfoViewModel>(pKey);
+            PopUpMDAgentOtherInfoViewModel _vm = ServiceLocator.Current.GetInstance<PopUpMDAgentOtherInfoViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -355,6 +365,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<GiftLstViewModel>();
             SimpleIoc.Default.Unregister<MDPeriodFollowViewModel>();
             SimpleIoc.Default.Unregister<PopUpMDAgentCompInfoViewModel>();
+            SimpleIoc.Default.Unregister<PopUpMDAgentOtherInfoViewModel>();
         }
     }
 }
