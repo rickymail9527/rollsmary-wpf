@@ -435,6 +435,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetRptOperateExternal_V2Result
+        public List<GetRptOperateExternal_V2Result> GetRptOperateExternalV2List(DateTime? pFromDate, DateTime? pToDate, string pLineGrp) {
+            try {
+                List<GetRptOperateExternal_V2Result> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptOperateExternal_V2(pLineGrp, pFromDate, pToDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //GetRptOperateWinLossCompResult
         public List<GetRptOperateWinLossCompResult> GetRptOperateWinLossComp(string pType, long pOperateCompRID, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowType) {
             try {

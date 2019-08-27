@@ -32445,4 +32445,7 @@
   <data name="txtMD_CHEQUE" xml:space="preserve">
     <value>支票</value>
   </data>
+  <data name="typeROPERATEEXTERNALV2RPT_Report" xml:space="preserve">
+    <value>私營報表V2</value>
+  </data>
 </root>
