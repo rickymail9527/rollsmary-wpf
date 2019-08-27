@@ -6504,6 +6504,8 @@
                                 Grid.ColumnSpan="2"
                                 b:GridViewSort.DataSort="True"
                                 ItemsSource="{Binding AgentDocList}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
                                 SelectedItem="{Binding SelectedAgentDoc, Mode=TwoWay}"
                                 SelectionMode="Single">
                                 <b:ListViewEx.View>
