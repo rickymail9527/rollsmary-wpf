@@ -56216,6 +56216,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示中介人牌照公司名稱及編號.
+        /// </summary>
+        public static string txtShowInterCompanyInfo {
+            get {
+                return ResourceManager.GetString("txtShowInterCompanyInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 只有利息戶口.
         /// </summary>
         public static string txtShowInterest {

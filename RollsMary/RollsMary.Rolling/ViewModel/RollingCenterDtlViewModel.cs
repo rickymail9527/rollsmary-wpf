@@ -2049,7 +2049,11 @@ namespace RollsMary.Rolling.ViewModel {
                 LoadData(curBatchGuid);
                 OnSwitchEditCommand();
             }
-
+            if (pParam.bFunctionCd == "UpdateSource") {
+                UpdateSource();
+                LoadData(curBatchGuid);
+                
+            }
             base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }
 
@@ -2538,34 +2542,43 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnSourceProcess(object pObject) {
-            List<long> processLst = (List<long>)pObject;
             if (ShowDialogMessage(Lang.msgAskConfirmUseSource, DialogType.WarningConfirm)) {
-                foreach (var item in processLst) {
-                    string pJson = "{\"sRowID\":\"" + item + "\"}";
-                    UpdateSource(pJson);
-                }
-                LoadData(curBatchGuid);
+                Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = "UpdateSource"}, ViewModelCode.ROLLCENTERDTL);
             }
 
         }
-        private async void UpdateSource(string pJson) {
+        private async void UpdateSource() {
+            
+            string pJson = "[";
+            string _msg = string.Empty;
             try {
-                string _msg = string.Empty;
-                IsBusy2 = true;
-                SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
-                   jsonString = pJson
-                };
-                _msg =  await _repository.SetRollingCentreSourceStatus(_rt);
+                    IsBusy2 = true;
+                    foreach (var item in _PendingProcessingLst) {
+                    
+                        pJson += "{\"sRowID\":\"" + item + "\"}";
+                        if (item != _PendingProcessingLst.Last())
+                            pJson += ",";
+                   
+                }
+                    pJson += "]";
+                
+                    SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
+                       jsonString = pJson
+                    };
+                    _msg =  await _repository.SetRollingCentreSourceStatus(_rt);
                 
 
-            } finally {
+            } 
+            finally {
                 IsBusy2 = false;
             }
             
         }
-        private List<long> _PendingProcessingLst = new List<long>();
+        private List<long> _PendingProcessingLst;
         public List<long> PendingProcessingLst {
             get {
+                if (_PendingProcessingLst == null)
+                    _PendingProcessingLst = new List<long>();
                 return _PendingProcessingLst;
             }
         }
@@ -2586,11 +2599,12 @@ namespace RollsMary.Rolling.ViewModel {
 
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
                     GetRollingCenterSourceHistoryRst = _a.wLst.ToList();
-
+                    
 
                     //左手邊LIST
                     //------------------------------------------------------------------------------------------------------------------
                     List<GetRollingCenterSourceHistoryModel> chipmodelLst = new List<GetRollingCenterSourceHistoryModel>();
+                    _PendingProcessingLst = new List<long>();
                     var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "CASH" || x.wType == "CASH_CHIP" || x.wType == "ECHIP_B" || x.wType == "POKER"))
                             .GroupBy(l => new { l.wGuid, l.wStatus })
                             .Select(cl => new {
@@ -2606,7 +2620,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 wStatus = cl.First().wStatus,
                                 wTotSetAmt = cl.Sum(c => c.wTotSetAmt)
                             }).ToList();
-
+                    
                     foreach (var item in _Rst) {
 
                         if (item.wType == "ECHIP_B" && item.wTranType == "CR" && item.wStatus == 'O') {
@@ -2629,6 +2643,7 @@ namespace RollsMary.Rolling.ViewModel {
                         
 
                     }
+                    
 
                     EnableManualProcessing = nonProcessedAmt < 10000 && nonProcessedAmt > 0;
                     GetRollingCenterLst_CR = chipmodelLst;
