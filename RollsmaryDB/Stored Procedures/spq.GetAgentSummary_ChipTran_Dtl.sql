@@ -10,7 +10,7 @@ CREATE PROCEDURE [spq].[GetAgentSummary_ChipTran_Dtl]
 */
 	@pAgentCodeIn VARCHAR(14),
 	@pAgentCName NVARCHAR(30),
-	@pLineGrp VARCHAR(50),
+	@pLineGrp NVARCHAR(50),
 	@pLocation VARCHAR(50),
 	@pLocationGrp VARCHAR(15),
 	@pCompNo INT,
@@ -24,14 +24,24 @@ CREATE PROCEDURE [spq].[GetAgentSummary_ChipTran_Dtl]
 	@pIsInternal CHAR(1),
 	@pSort VARCHAR(20),
 	@pPageNum INT,
-	@pPageSize INT
+	@pPageSize INT,
+	@pIsSysTran VARCHAR(5)----'Y'/'N', N＝顯示非系統操作　Y＝顯示全部
 AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1);
+
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = @pFmDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT;	
+							
 	DECLARE @dFirstRow AS INT,
 		@dLastRow AS INT;
 
@@ -44,6 +54,7 @@ BEGIN
 	SET @pCurrCode = ISNULL(@pCurrCode, '')
 	SET @pStatus = ISNULL(@pStatus, '')
 	SET @pTranType = ISNULL(@pTranType, '')
+	SET @pIsSysTran = ISNULL(@pIsSysTran, 'N')
 	--SET @pFmDate = ISNULL(@pFmDate, '1900-01-01')
 	--SET @pToDate = ISNULL(@pToDate, '2099-12-31')
 
@@ -109,15 +120,15 @@ BEGIN
 		wShift,wIsInternal,wIsTransfer,wOrgDate,wCounter,wTranType,wRefNo,wChipCode,wCashChip,wNNChip,
 		wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash,
 		wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
-		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo
+		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END 
 		FROM dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID,wCompNo,wAgentCodeIn,wAuthBy,wCustomerRid,wCurrCode,wCageCodeIn,wDate,wCurDateTime,
 		wShift,wIsInternal,wIsTransfer,wOrgDate,wCounter,wTranType,wRefNo,wChipCode,wCashChip,wNNChip,
 		wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash,
 		wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
-		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo 
-		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
 	),
 	cteChipTran
 	AS (
@@ -168,7 +179,8 @@ BEGIN
 			c.wLocation AS wCompLocation,
 			c.wLocationGrp AS wCompLocationGrp,
 			c.wCName AS wCompCName,
-			cg.wCName AS wCageCName
+			cg.wCName AS wCageCName,
+			ct.wIsSysTran
 		FROM cteAllChipTran ct(NOLOCK)
 		INNER JOIN cteComp c
 			ON ct.wCompNo = c.wCompNo
@@ -270,7 +282,8 @@ BEGIN
 			CAST(NULL AS VARCHAR(10)) AS wNewRefNo,
 			uu.wCName AS wAuthCName,
 			ct.wCustomerRid AS wCustomerRowID,
-			ct.wCageCName
+			ct.wCageCName,
+			ct.wIsSysTran
 		FROM cteChipTran ct
 		INNER JOIN cteAgent a(NOLOCK)
 			ON ct.wAgentCodeIn = a.wAgentCodeIn
@@ -282,11 +295,12 @@ BEGIN
 			ON ct.wCustomerRid = mc.RowID
 		LEFT OUTER JOIN dbo.mCurrency AS cu
 			ON ct.wCurrCode = cu.wCurrCode
+		WHERE　@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran
 		),
 	cteCnt
 	AS (
 		SELECT count(cd.RowID) AS wRecordCount
-		FROM cteData cd
+		FROM cteData cd		
 		)
 	SELECT *
 	FROM cteData cd,
@@ -297,5 +311,7 @@ BEGIN
 	FETCH NEXT @pPageSize ROWS ONLY
 		OPTION (RECOMPILE)
 END
+
+
 
 GO

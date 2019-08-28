@@ -34,7 +34,9 @@ BEGIN
 	   @sRowID	  BIGINT	  = 0,
 	   @sMDContactRid BIGINT = 0,
 	   @sActionType	CHAR(1),
-	   @sNow		  DATETIME2 = dbo.fnUTC8Now();
+	   @sNow		  DATETIME2 = dbo.fnUTC8Now(),
+	   @sCompNo_FromXML INT,
+	   @sIsSaveHist CHAR(1) = 'Y';
 
     DECLARE @sRtn TABLE (RowID BIGINT);
 
@@ -53,10 +55,14 @@ BEGIN
 	    #sDataSet
 	FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-			RowID bigint, wAgentType varchar (15) ,wTranNo VARCHAR(14),wContactRemark nvarchar (3800) ,
+			RowID bigint, 
+			wCompNo INT,
+			wAgentType varchar (15) ,wTranNo VARCHAR(14),wContactRemark nvarchar (3800) ,
 			wOnSiteRemark NVARCHAR(3800),wFieldIdentity VARCHAR(15),wOnSiteContactBy bigint, 
 			wMDFollowBy bigint, wMDUpdBy bigint, wMDUpdDt DATETIME2, wPublicIP VARCHAR(50), wOnSitePublicIP VARCHAR(50), wAuthIdentity VARCHAR(15)
 	)
+
+	SELECT TOP 1 @sCompNo_FromXML = wCompNo FROM #sDataSet;
 
 	SELECT @sActionType = CASE WHEN ISNULL(emn.RowID, 0) = 0 THEN 'I' ELSE 'U' END
 	FROM #sDataSet ds
@@ -124,7 +130,31 @@ BEGIN
 
 		--SELECT * FROM #sDataSet
 
-		
+		--為了Save Hist表，先判斷和舊數據是否相同
+		 IF (@sActionType = 'U') BEGIN
+	       IF EXISTS (SELECT 1 FROM #sDataSet n 
+			   INNER JOIN  [dbo].[eMDContactNotes] o 
+			    ON o.wRollTranNo = n.wTranNo
+			   AND ISNULL(o.wAuthIdentity,'') = ISNULL(n.wAuthIdentity,'')
+			   AND ISNULL(o.wContactRemark,'') = ISNULL(n.wContactRemark,'')
+			   AND ISNULL(o.wOnSiteRemark,'') = ISNULL(n.wOnSiteRemark,'')
+               AND ISNULL(o.wOnSiteContactBy, 0) = ISNULL(n.wOnSiteContactBy, 0)
+			   AND ISNULL(o.wFollowBy, 0) = ISNULL(n.wMDFollowBy, 0)) 
+			   AND NOT EXISTS (SELECT 1 FROM #sDtlDataSet n 
+			     INNER JOIN [dbo].[eMDContactNotesDtl] o 
+							  ON n.wCategory = o.wCategory
+							 AND n.wOption = o.wOption 
+							 AND ISNULL(n.wValue,'N') <> ISNULL(o.wValue,'N') 
+				 INNER JOIN [dbo].[eMDContactNotes] md ON md.RowID = o.wMDContactNotesRid
+				 INNER JOIN #sDataSet ds ON ds.wTranNo = md.wRollTranNo
+			   ) BEGIN
+			       SET @sIsSaveHist = 'N';
+			   END
+		 END 
+
+		DECLARE @sContext_info varbinary(128)
+		SET @sContext_info = cast('SUNMD_SetProcessMDContactNotes' as varbinary(128))
+		SET Context_info @sContext_info;
 
 		SET @pXML = (	SELECT TOP 1
 						et.RowID,
@@ -157,7 +187,7 @@ BEGIN
 			        ( RowID )
 		EXEC spa.SetMDContactNotes 
 				@pXML = @pXML, -- xml			 
-			    @pMainCompNo = NULL, -- int
+			    @pMainCompNo = @sCompNo_FromXML, -- int
 			    @pTestMode = '0', -- varchar(64)
 			    @pNonceToken = '',
 				@pReturnResultSet = 'Y',
@@ -202,18 +232,74 @@ BEGIN
 			@pErrCode = @pErrCode OUTPUT, -- int
 			@pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
 
+       --OP#19742, Save To Hist
+       IF @sIsSaveHist = 'Y' BEGIN
+	      DECLARE  @sRowIDHist BIGINT;
+		  DECLARE @sReturnRowID TABLE (RowID BIGINT);
+
+	      SET @pXML =(SELECT 
+						0 AS RowID,	
+						RowID AS wMDContactNotesRid,
+						wRollTranNo,
+						wAgentType ,
+						wFieldIdentity ,
+						wAuthIdentity,
+						wContactRemark,
+						wOnSiteRemark,
+						wOnSiteContactBy ,
+						wFollowBy,
+						wFollowDt,
+						wUpdBy ,
+						wUpdDt,
+						wIsValid,
+						wMDAgentType,
+						'I' AS  RecordState
+				FROM [dbo].[eMDContactNotes] WHERE RowID = @sRowID  ORDER BY RowID DESC
+				FOR XML RAW('Record'),ROOT('DataSet'))
+
+				INSERT INTO @sReturnRowID( RowID )
+				EXEC spa.SetMDContactNotesHist @pXML = @pXML, -- xml			 
+						@pMainCompNo = @sCompNo_FromXML, 
+						@pTestMode = '0', 
+						@pNonceToken = '',
+						@pReturnResultSet = 'Y',
+						@pErrCode = @pErrCode OUTPUT, 
+						@pErrMsg = @pErrMsg OUTPUT 
+			
+				SELECT @sRowIDHist = RowID FROM @sReturnRowID
+
+				SET @pDtlXML=(SELECT  0 AS RowID,
+				        @sRowIDHist AS wMDContactNotesHistRid,
+						wCategory, 
+						wOption,
+						wValue, 
+						'I' AS  RecordState 
+				FROM [dbo].[eMDContactNotesDtl]
+				WHERE [wMDContactNotesRid] = @sRowID
+				ORDER BY RowID DESC
+				FOR XML RAW('Record'),
+					ROOT('DataSet'));
+
+				EXEC spa.SetMDContactNotesDtlHist @pXML = @pDtlXML,
+						@pMainCompNo = @sCompNo_FromXML, 
+						@pTestMode = '0',
+						@pNonceToken = '',
+						@pReturnResultSet = '',
+						@pErrCode = @pErrCode OUTPUT,
+						@pErrMsg = @pErrMsg OUTPUT
+	   END
 
 --BEGIN
 	declare 
 	@sAgentCodeIn VARCHAR(14),
 	@sUpdBy BIGINT,
-	@sUpdDt DATETIME2(7),
+	--@sUpdDt DATETIME2(7),
 	@sCompNo INT,
 	@sRollTranNo VARCHAR(14);
 
     SELECT @sRowID = RowID FROM @sRtn
 
-	SELECT @sUpdBy = wMDUpdBy,@sUpdDt = wMDUpdDt ,@sRollTranNo = wTranNo FROM #sDataSet
+	SELECT @sUpdBy = wMDUpdBy,@sRollTranNo = wTranNo FROM #sDataSet
 
 	SELECT @sAgentCodeIn = ert.wAgentCodeIn,@sCompNo = ert.wCompNo 
 	FROM dbo.eRollTran ert
@@ -226,7 +312,7 @@ BEGIN
 	SELECT @sTripXMLStr = (SELECT @sAgentCodeIn AS wAgentCodeIn,'eMDContactNotes' AS wTableName, @sMDContactRid AS wTableRid,'MARY' AS wFromType,  
 								rt.wInDateTime AS wStartDateTime, rt.wOutDateTime AS wEndDateTime,
 							@sActionType AS RecordState,
-							@sUpdBy AS wUpdBy, @sUpdDt AS wUpdDt, 'apiSet.SUNMD_SetProcessMDContactNotes' AS wCreateSrc,@sCompNo AS wCompNo,'A' AS wStatus 
+							@sUpdBy AS wUpdBy, @sNow AS wUpdDt, 'apiSet.SUNMD_SetProcessMDContactNotes' AS wCreateSrc,@sCompNo AS wCompNo,'A' AS wStatus 
 	FROM #sDataSet ds
 	INNER JOIN dbo.eRollTran rt ON rt.wTranNo = ds.wTranNo
 	FOR XML RAW('Record'),ROOT('DataSet'))

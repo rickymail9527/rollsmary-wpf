@@ -26,7 +26,8 @@ CREATE PROCEDURE [spq].[GetRptMarkerList]
 			@pLineGrp = '', 
 			@pType = '', 
 			@pRollSource = '',
-			@pLang = 'en-GB' 
+			@pLang = 'en-GB',
+			@pIncludeInactiveAccount='N'
 	*/
 	
 
@@ -44,7 +45,8 @@ CREATE PROCEDURE [spq].[GetRptMarkerList]
 	@pLineGrp				NVARCHAR(10),
 	@pType					VARCHAR(5), -- CH 現金借貸, IOU 借貸 CC 現金碼 '' 全部
 	@pRollSource			VARCHAR(10),
-	@pLang					VARCHAR(10)
+	@pLang					VARCHAR(10),
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -62,7 +64,7 @@ BEGIN
 		wShareName nvarchar(30),
 		wAgentCode  nvarchar(20),
 		wAgentCode_Display nvarchar(40),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wBorrower nvarchar(100),
 		wCurDateTime datetime2,
 		wRefNo varchar(15),
@@ -101,7 +103,7 @@ BEGIN
 	--	wAgentCodeIn varchar(14),
 	--	wLvlAgentCodeIn varchar(14),
 	--	wAgentCode nvarchar(20),
-	--	wAgentCName nvarchar(30),
+	--	wAgentCName nvarchar(50),
 	--	wSort1 nvarchar(20),
 	--	wSort2 nvarchar(20),
 	--	wSort3 nvarchar(20)
@@ -154,17 +156,17 @@ BEGIN
 		wShareCode nvarchar(20),
 		wShareName nvarchar(30),
 		wAgentCode  nvarchar(20),
-		wAgentCode_Display nvarchar(40),
-		wAgentCName nvarchar(30),
-		wBorrower nvarchar(100),
-		wCurDateTime datetime2,
+		wAgentCode_Display nvarchar(30),
+		wAgentCName nvarchar(50),
+		wBorrower nvarchar(30),
+		wCurDateTime DATETIME2(7),
 		wRefNo varchar(15),
 		wRollSource VARCHAR(15),
 		wOutstanding NUMERIC(18,4),
-		wParentAgent nvarchar(40),
+		wParentAgent nvarchar(50),
 		wTranType varchar(5),
 		wTranTypeDesc nvarchar(50),
-		wRemark nvarchar(500),
+		wRemark nvarchar(1500),
 		wPassDays int,
 		wCreditDay int,
 		wOverDueDays int,
@@ -183,7 +185,7 @@ BEGIN
 	--	wShareName nvarchar(30),
 	--	wAgentCode  nvarchar(20),
 	--	wAgentCode_Display nvarchar(40),
-	--	wAgentCName nvarchar(30),
+	--	wAgentCName nvarchar(50),
 	--	wBorrower nvarchar(100),
 	--	wCurDateTime datetime,
 	--	wRefNo varchar(15),
@@ -328,13 +330,30 @@ BEGIN
 	---------------------------------------------------------------------
 	-- Get Return IOU List after the cutoffDate
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pCutOffDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pCutOffDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUTran VARCHAR(1),
+				@sUseArchSpecialIOUTran VARCHAR(1);
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@pCutOffDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchIOUTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSpecialIOUTran';
+		SET @sDateTime = ISNULL(@pCutOffDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 
     ;WITH cteAllIOUTran AS (
 		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurrCode, wCurDateTime, wIOUType FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurrCode, wCurDateTime, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurrCode, wCurDateTime, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
     )
     Insert into #sAfterRtnList
 		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmount), e.wCurrCode 
@@ -352,7 +371,7 @@ BEGIN
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #sAfterSpecialRtnList
 			Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD), 'HKD' as wCurrCode 
@@ -374,7 +393,7 @@ BEGIN
 		  wCurrCode, wAgentCodeIn, wCustomerRid, wLastSettleDate, wIOUType, wStatus FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wTotSetAmt, wTranType, wRemark, wCheckOutDateTime, wCreditDay, 
-		  wCurrCode, wAgentCodeIn, wCustomerRid, wLastSettleDate, wIOUType, wStatus FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  wCurrCode, wAgentCodeIn, wCustomerRid, wLastSettleDate, wIOUType, wStatus FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
      )
 	Insert into #MarkerList
 			( wCompNo, wCageCodeIn, wShareCode, wShareName, wAgentCode, wAgentCode_Display, wAgentCName, wBorrower,
@@ -426,7 +445,7 @@ BEGIN
 		--AND
 		--	(@pCageCodeIn = '' OR iou.wCageCodeIn IN (SELECT wCageCodeIn FROM @sCageList))
 		--AND 
-			iou.wTranType in ('SO', 'IO', 'CIO')
+			iou.wTranType in ('SO', 'IO', 'CIO','PO')
 		AND
     		(iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pCutOffDate)
 		AND
@@ -442,7 +461,7 @@ BEGIN
 			(case when @pShowOverDueOnly = 'N' then 
 				((datediff(day, CONVERT(date, iou.wCurDateTime), @pCutOffDate)+1-iou.wCreditDay) -1) 
 			 else 0 end))
-		And	(iou.wTranType In ('IO','CIO') or  
+		And	(iou.wTranType In ('IO','CIO','PO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)	
 		AND
 			Convert(date, iou.wCurDateTime) <= @pCutOffDate	
@@ -453,6 +472,8 @@ BEGIN
 		
 		AND 
 			(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+		AND 
+		    (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
   --  ORDER BY
 		--ag.wSort1, ag.wSort2, ag.wSort3, iou.wCurDateTime desc	
 		----vs.wSort1, vs.wSort2, vs.wSort3, ag.wSort1, ag.wSort2, ag.wSort3, iou.wCurDateTime desc	
@@ -468,7 +489,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmountHKD, wTotSetAmt, wTranType, wRemark,
 			wCreditDay, wCurrCode, wAgentCodeIn, wCustomerRid, wType, wStatus, wLastSettleDate  
-			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchIOUTran = 'Y'
 		)
 		Insert into #MarkerList
 				( wCompNo, wCageCodeIn, wShareCode, wShareName, wAgentCode, wAgentCode_Display, wAgentCName, wBorrower,
@@ -549,6 +570,9 @@ BEGIN
 		
 		AND 
 			(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+		AND 
+		    (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
+
 	END
 
 	;WITH cteAllCapitalTranFreezeDtl AS (
@@ -621,6 +645,7 @@ BEGIN
 
 	EXEC sys.sp_xml_removedocument @sDocHandle
 END
+
 
 
 

@@ -1365,6 +1365,9 @@ namespace RollsMary.SMS.SMSService {
         private string pFlowCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pFromMarkerReturnDayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1482,6 +1485,9 @@ namespace RollsMary.SMS.SMSService {
         private string pToAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pToMarkerReturnDayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1492,6 +1498,9 @@ namespace RollsMary.SMS.SMSService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wActionTypeField;
@@ -1714,6 +1723,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pFlowCdField, value) != true)) {
                     this.pFlowCdField = value;
                     this.RaisePropertyChanged("pFlowCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pFromMarkerReturnDay {
+            get {
+                return this.pFromMarkerReturnDayField;
+            }
+            set {
+                if ((this.pFromMarkerReturnDayField.Equals(value) != true)) {
+                    this.pFromMarkerReturnDayField = value;
+                    this.RaisePropertyChanged("pFromMarkerReturnDay");
                 }
             }
         }
@@ -2226,6 +2248,19 @@ namespace RollsMary.SMS.SMSService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pToMarkerReturnDay {
+            get {
+                return this.pToMarkerReturnDayField;
+            }
+            set {
+                if ((this.pToMarkerReturnDayField.Equals(value) != true)) {
+                    this.pToMarkerReturnDayField = value;
+                    this.RaisePropertyChanged("pToMarkerReturnDay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pTranType {
             get {
                 return this.pTranTypeField;
@@ -2273,6 +2308,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((this.pUpdByField.Equals(value) != true)) {
                     this.pUpdByField = value;
                     this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pYearMthField, value) != true)) {
+                    this.pYearMthField = value;
+                    this.RaisePropertyChanged("pYearMth");
                 }
             }
         }

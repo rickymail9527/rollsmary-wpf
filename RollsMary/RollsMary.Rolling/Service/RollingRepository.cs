@@ -356,6 +356,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        
+        
+        public async Task<string> SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt) {
+            string _rtn = String.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetRollingCentreSourceStatusAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public async Task<GetCounterBalDetailsRp> GetCounterBalDetails(GetCounterBalDetailsRt pRt) {
             GetCounterBalDetailsRp _rtn = new GetCounterBalDetailsRp();
             using (var _client = CreateClient()) {
@@ -993,6 +1006,22 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+        public async Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt)
+        {
+            GetRollingCenterPitLstRp _rtn = new GetRollingCenterPitLstRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = await _client.GetRollingCenterPitLstAsync(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<GetRollingCenterDetailsLstRp> GetRollingCenterDetailsLstAsync(GetRollingCenterDetailsLstRt pRt) {
             GetRollingCenterDetailsLstRp _rtn = new GetRollingCenterDetailsLstRp();
@@ -1450,6 +1479,28 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<SetTelebetPropsChipTranByRowIdRp> SetTelebetPropsChipTranByRowIdAsync(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {
+            SetTelebetPropsChipTranByRowIdRp _rtn = new SetTelebetPropsChipTranByRowIdRp();
+
+            SetTelebetPropsChipTranByRowIdRt pRt = new SetTelebetPropsChipTranByRowIdRt();
+
+            pRt.pRowID = telebetPropsChipRowId;
+            pRt.pUuidChipB = "";
+            pRt.pUuidRolling = inputGuid; 
+            pRt.pIsUuidChipB = "N";
+            pRt.pIsUuidRolling = "Y";
+            pRt.pUpdBy = pUpdBy;
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTelebetPropsChipTranByRowIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+		
         public async Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
             GetPokerAgentRollInfoRp _rtn = new GetPokerAgentRollInfoRp();
             using (var _client = CreateClient()) {

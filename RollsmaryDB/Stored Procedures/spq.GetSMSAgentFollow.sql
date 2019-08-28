@@ -18,7 +18,7 @@ BEGIN
         @sRtn int = 0;
         
 	IF (SELECT TOP 1 wValue FROM dbo.mSysTable WHERE wItemCode = 'SMS_PROVIDER') = 'UO' AND 
-	   (SELECT TOP 1 wValue FROM dbo.mSysTable WHERE wItemCode = 'COMPANY_GROUP_ID') = 'SUNCITY' AND @pSmsType IN ('SMS_CUSTWINLOSS_EXIT', 'SMS_CUSTWINLOSS_OPEN', 'SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2')
+	   (SELECT TOP 1 wValue FROM dbo.mSysTable WHERE wItemCode = 'COMPANY_GROUP_ID') = 'SUNCITY' AND @pSmsType IN ('SMS_CUSTWINLOSS_EXIT', 'SMS_CUSTWINLOSS_OPEN', 'SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2', 'SMS_MD_TRIP')
 	BEGIN
 		;With cteAllRollTran AS
 		(
@@ -44,11 +44,12 @@ BEGIN
 				SELECT RowID, wUsrRID, wTeamRID, wStatus, wYearMth FROM arch.vwTeamMembers AS vtm WITH (nolock)
 			)
 			SELECT
-		        mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept AS wDeptCode, md.wCName AS wDeptCName, mt.wName AS wTeamName, mu.wADAccount, mafd.wIsMainInCharge, mt.wSunPeopleID AS wTeamSunPeopleID
+		        mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept AS wDeptCode, md.wCName AS wDeptCName, mt.wName AS wTeamName, mu.wADAccount,mu.wPrivateTelCountryCode, mu.wPrivateTel, 
+				mafd.wIsMainInCharge, mt.wSunPeopleID AS wTeamSunPeopleID
 		    FROM
 		    	dbo.mAgentFollow maf
 			INNER JOIN dbo.mAgentFollowDtl mafd ON mafd.wAgentFollowRid = maf.RowID AND mafd.wYearMth = maf.wYearMth
-			INNER JOIN dbo.mUsr mu ON mu.RowID = mafd.wUsrRid
+			INNER JOIN dbo.mUsr mu ON mu.RowID = mafd.wUsrRid 
 			INNER JOIN cteAllTeamMembers AS etm ON etm.wUsrRID = mafd.wUsrRid AND etm.wTeamRID = maf.wTeamRid AND etm.wStatus = 'A' AND ISNULL(etm.wYearMth, '') = ''
 			INNER JOIN dbo.mTeam AS mt ON mt.RowID = maf.wTeamRid AND mt.wStatus = 'A' AND ISNULL(mt.wYearMth, '') = ''
 			INNER JOIN dbo.mDepartment AS md ON md.RowID = maf.wDeptRid
@@ -57,22 +58,25 @@ BEGIN
 			AND
 				maf.wStatus = 'A'
 			AND 
-				mafd.wStatus = 'A' 
-			AND ((mu.wDept IN ('DEVELOP', 'HOUSEKEEPER') AND @pSmsType IN ('SMS_CUSTWINLOSS_EXIT', 'SMS_CUSTWINLOSS_OPEN')) OR (@pSmsType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2' AND mu.wDept = 'DEVELOP'))
+				mafd.wStatus = 'A' 		
+			AND ((mu.wDept IN ('DEVELOP', 'HOUSEKEEPER')
+			 AND @pSmsType IN ('SMS_CUSTWINLOSS_EXIT', 'SMS_CUSTWINLOSS_OPEN')) OR (@pSmsType IN ('SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2', 'SMS_MD_TRIP') AND mu.wDept = 'DEVELOP'))
 			AND maf.wYearMth = '' 
 			--AND mafd.wIsMainInCharge = 'Y'
-			GROUP BY mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept, md.wCName, mt.wName, mu.wADAccount, mafd.wIsMainInCharge, mt.wSunPeopleID
+			GROUP BY mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept, md.wCName, mt.wName, mu.wADAccount, mu.wPrivateTelCountryCode, mu.wPrivateTel, mafd.wIsMainInCharge, mt.wSunPeopleID
 		END
 	END
 	ELSE IF ISNULL(@pAgentCodeIn,'') <> '' BEGIN
-		IF @pSmsType IN ('SMS_IOU', 'SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_FOREIGN','SMS_IOU_OPERATE','SMS_ACCOUNTTYPE') BEGIN
+		--IF @pSmsType IN ('SMS_IOU', 'SMS_IOURTN','SMS_IOURTN_FOREIGN','SMS_IOURTN_OPERATE','SMS_IOU_FOREIGN','SMS_IOU_OPERATE','SMS_ACCOUNTTYPE', 'SMS_ROLLING_CASH') BEGIN
+		IF @pSmsType IN ('SMS_ACCOUNTTYPE', 'SMS_ROLLING_CASH','SMS_ROLLTRAN_EXPIRED_HOLD') BEGIN
 			;WITH cteAllTeamMembers AS (
 				SELECT RowID, wUsrRID, wTeamRID, wStatus, wYearMth FROM dbo.eTeamMembers AS etm WITH (nolock)
 				UNION ALL
 				SELECT RowID, wUsrRID, wTeamRID, wStatus, wYearMth FROM arch.vwTeamMembers AS vtm WITH (nolock)
 			)
 			SELECT
-			    mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept AS wDeptCode, md.wCName AS wDeptCName, mt.wName AS wTeamName, mu.wADAccount, mafd.wIsMainInCharge, mt.wSunPeopleID AS wTeamSunPeopleID
+			    mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept AS wDeptCode, md.wCName AS wDeptCName, mt.wName AS wTeamName, mu.wADAccount, mu.wPrivateTelCountryCode, mu.wPrivateTel, 
+				mafd.wIsMainInCharge, mt.wSunPeopleID AS wTeamSunPeopleID
 			FROM
 			   	dbo.mAgentFollow maf
 			INNER JOIN dbo.mAgentFollowDtl mafd ON mafd.wAgentFollowRid = maf.RowID AND mafd.wYearMth = maf.wYearMth
@@ -86,12 +90,13 @@ BEGIN
 				maf.wStatus = 'A'
 			AND 
 				mafd.wStatus = 'A' 
-			AND 
+			AND 			
 				mu.wDept IN ('DEVELOP', 'HOUSEKEEPER')
 			AND 
 				(@pIsMainInCharge = mafd.wIsMainInCharge OR ISNULL(@pIsMainInCharge,'N') = 'N')
 			AND maf.wYearMth = '' 
-			GROUP BY mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept, md.wCName, mt.wName, mu.wADAccount, mafd.wIsMainInCharge, mt.wSunPeopleID
+			GROUP BY mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept, md.wCName, mt.wName, mu.wADAccount, mu.wPrivateTelCountryCode, mu.wPrivateTel, 
+			mafd.wIsMainInCharge, mt.wSunPeopleID
 		END
 		ELSE BEGIN
 			;WITH cteAllTeamMembers AS (
@@ -100,7 +105,8 @@ BEGIN
 				SELECT RowID, wUsrRID, wTeamRID, wStatus, wYearMth FROM arch.vwTeamMembers AS vtm WITH (nolock)
 			)
 			SELECT
-			    mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept AS wDeptCode, md.wCName AS wDeptCName, mt.wName AS wTeamName, mu.wADAccount, mafd.wIsMainInCharge, mt.wSunPeopleID AS wTeamSunPeopleID
+			    mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept AS wDeptCode, md.wCName AS wDeptCName, mt.wName AS wTeamName, mu.wADAccount, mu.wPrivateTelCountryCode, mu.wPrivateTel, 
+				mafd.wIsMainInCharge, mt.wSunPeopleID AS wTeamSunPeopleID
 			FROM
 			   	dbo.mAgentFollow maf
 			INNER JOIN dbo.mAgentFollowDtl mafd ON mafd.wAgentFollowRid = maf.RowID AND mafd.wYearMth = maf.wYearMth
@@ -119,9 +125,12 @@ BEGIN
 			AND 
 				(@pIsMainInCharge = mafd.wIsMainInCharge OR ISNULL(@pIsMainInCharge,'N') = 'N')
 			AND maf.wYearMth = '' 
-			GROUP BY mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept, md.wCName, mt.wName, mu.wADAccount, mafd.wIsMainInCharge, mt.wSunPeopleID
+			GROUP BY mafd.wUsrRid, mu.wUsrId, mu.wCName, mu.wDept, md.wCName, mt.wName, mu.wADAccount, mu.wPrivateTelCountryCode, mu.wPrivateTel, mafd.wIsMainInCharge, mt.wSunPeopleID
 		END
 	END 
 END
  
+
+
+
 GO

@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentActivityDate] (
     /*
-		EXEC [test].[SUNCRM_GetAgentActivityDate] '1000024594', '2017-12-08', 0, ''
+		EXEC [apiGet].[SUNCRM_GetAgentActivityDate] '1000024594', '2017-12-08', 0, ''
 	*/
     @pAgentCodeIn		VARCHAR(14),
 	@pDate				DATE,
@@ -13,22 +13,22 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentActivityDate] (
 )
 AS
 BEGIN
-	/* --DBML
+	 --DBML
 	
-	DECLARE @sTmpRtn AS TABLE (
-		wLastGamingStartDate	DATE,
-		wLastContactStartDate	DATE,
-		wLastBookingStartDate	DATE,
-		wLastComplainStartDate	DATE,
-		wNextGamingStartDate	DATE,
-		wNextContactStartDate	DATE,
-		wNextBookingStartDate	DATE,
-		wNextComplainStartDate	DATE
-	)
+	--DECLARE @sTmpRtn AS TABLE (
+	--	wLastGamingStartDate	DATE,
+	--	wLastContactStartDate	DATE,
+	--	wLastBookingStartDate	DATE,
+	--	wLastComplainStartDate	DATE,
+	--	wNextGamingStartDate	DATE,
+	--	wNextContactStartDate	DATE,
+	--	wNextBookingStartDate	DATE,
+	--	wNextComplainStartDate	DATE
+	--)
 
-	SELECT * FROM @sTmpRtn RETURN;
+	--SELECT * FROM @sTmpRtn RETURN;
 	
-	--*/
+
 	IF (
 		SELECT COUNT(1) 
 		FROM dbo.mAgent ma
@@ -64,23 +64,26 @@ BEGIN
 
 	--------------------------------------------------------------------------
 	-- Gaming
-	SELECT TOP 1 @sLastGamingStartDate = CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE)
-	FROM dbo.eCustWinLossTran ecwlt
+	SELECT TOP 1 @sLastGamingStartDate = CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE)
+	FROM SUNERP.dbo.PitTran pt
 	INNER JOIN dbo.eRollTran ert
-		ON ert.wTranNo = ecwlt.wRollTranNo
-	WHERE CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE) < @pDate
-	AND ert.wAgentCodeIn = @pAgentCodeIn
+		ON ert.wTranNo = pt.RollTranNo
+	WHERE 
+	ert.wAgentCodeIn = @pAgentCodeIn  
+	AND pt.RecStatus IN ('A', 'T')
+	AND CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE) < @pDate
 	AND ISNULL(ert.wTelbSessionID, 0) = 0
-	ORDER BY CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE) DESC 
+	ORDER BY CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE) DESC 
 
-	SELECT TOP 1 @sNextGamingStartDate = CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE)
-	FROM dbo.eCustWinLossTran ecwlt
+	SELECT TOP 1 @sNextGamingStartDate = CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE)
+	FROM SUNERP.dbo.PitTran pt
 	INNER JOIN dbo.eRollTran ert
-		ON ert.wTranNo = ecwlt.wRollTranNo
-	WHERE CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE) > @pDate
-	AND ert.wAgentCodeIn = @pAgentCodeIn
+		ON ert.wTranNo = pt.RollTranNo
+	WHERE ert.wAgentCodeIn = @pAgentCodeIn
+	AND pt.RecStatus IN ('A', 'T')
+	AND CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE) > @pDate
 	AND ISNULL(ert.wTelbSessionID, 0) = 0
-	ORDER BY CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE)  
+	ORDER BY CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE)  
 
 	--------------------------------------------------------------------------
 	-- Contact
@@ -384,5 +387,8 @@ BEGIN
 
 	--------------------------------------------------------------------------
 END
+
+
+
 
 GO

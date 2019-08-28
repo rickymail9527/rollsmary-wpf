@@ -495,7 +495,7 @@ GO
                            
 			IF	(ISNULL(@sXMLmAgentExt,'')!='')
 			BEGIN                           
-				EXEC spa.SetAgentExt @sXMLmAgentExt, 'U', @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
+				EXEC spa.SetAgentExt @sXMLmAgentExt, 'U', @pMainCompNo, 'Y', @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
 	 
 				IF @pErrCode > 0 BEGIN
 				RAISERROR ('UPDATE SetAgent Ext ERROR', 16, 1);

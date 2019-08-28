@@ -73,11 +73,18 @@ BEGIN
 	        
 	    IF @pActionType = 'I' BEGIN
 
-			IF (SELECT  COUNT(0) FROM dbo.eCustWinLossTranLog 		
-					WHERE wCustWinLossTranRID IN (SELECT wCustWinLossTranRID FROM #sDataSet_CustWinLossTranLog)) > 0 BEGIN
+			--IF (SELECT  COUNT(0) FROM dbo.eCustWinLossTranLog 		
+			--		WHERE wCustWinLossTranRID IN (SELECT wCustWinLossTranRID FROM #sDataSet_CustWinLossTranLog)) > 0 BEGIN
+			--	SELECT  TOP 1   @sStep = ISNULL(wStep,1) + 1 
+			--		FROM dbo.eCustWinLossTranLog 
+			--	WHERE wCustWinLossTranRID IN (SELECT wCustWinLossTranRID FROM #sDataSet_CustWinLossTranLog)
+			--	ORDER BY wStep DESC
+			--END
+			IF (SELECT  COUNT(1) FROM dbo.eCustWinLossTranLog cwl
+					INNER JOIN #sDataSet_CustWinLossTranLog tcwl ON cwl.wCustWinLossTranRID = tcwl.wCustWinLossTranRID) > 0 BEGIN
 				SELECT  TOP 1   @sStep = ISNULL(wStep,1) + 1 
-					FROM dbo.eCustWinLossTranLog 
-				WHERE wCustWinLossTranRID IN (SELECT wCustWinLossTranRID FROM #sDataSet_CustWinLossTranLog)
+				FROM dbo.eCustWinLossTranLog cwl
+				INNER JOIN #sDataSet_CustWinLossTranLog tcwl ON cwl.wCustWinLossTranRID = tcwl.wCustWinLossTranRID
 				ORDER BY wStep DESC
 			END
 			 		

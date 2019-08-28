@@ -32,7 +32,7 @@ BEGIN
 	--(
 	--	wAgentCodeIn			VARCHAR(14) not null,						-- AgentCodeIn
 	--	wAgentCode				NVARCHAR(20) not null,						-- 戶口號碼
-	--	wAgentCName				NVARCHAR(30) not null,						-- 戶口姓名
+	--	wAgentCName				NVARCHAR(50) not null,						-- 戶口姓名
 	--	wCurDateTime			DATETIME2(7) not null,						-- 借貸日期
 	--	wIOUType_TT				VARCHAR(50)	not null,						-- wIOUType Translate type
 	--	wIOUType				VARCHAR(1) not null,						-- I: 普通借貸, F:海外, O:營運
@@ -62,7 +62,7 @@ BEGIN
 	(
 		wAgentCodeIn			VARCHAR(14) not null,						-- AgentCodeIn
 		wAgentCode				NVARCHAR(20) not null,						-- 戶口號碼
-		wAgentCName				NVARCHAR(30) not null,						-- 戶口姓名
+		wAgentCName				NVARCHAR(50) not null,						-- 戶口姓名
 		wCurDateTime			DATETIME2(7) not null,						-- 借貸日期
 		wIOUType_TT				VARCHAR(50)	not null,						-- wIOUType Translate type
 		wIOUType				VARCHAR(1) not null,						-- I: 普通借貸, F:海外, O:營運
@@ -212,7 +212,7 @@ BEGIN
 		INNER JOIN #subAgentCodeIn al 
 			ON e.wAgentCodeIn = al.wAgentCodeIn		
 		WHERE
-        	wTranType IN ('SO','IO','CIO')
+        	wTranType IN ('SO','IO','CIO','PO')
 		AND
         	e.wStatus = 'O'
 		AND
@@ -452,5 +452,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sRtnIOUList') IS NOT NULL
 		DROP TABLE #sRtnIOUList
 END
+
 
 GO

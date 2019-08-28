@@ -40,8 +40,19 @@ BEGIN TRY
 		EXEC spq.GetSettleExcludeLineGrp '',@dYearMth,@dSettleExcludeLineGrp OUTPUT
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@dYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@dYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran_TryRun VARCHAR(1);
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@dYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
 
 	;WITH cteAllBFTran AS
      (
@@ -71,7 +82,7 @@ BEGIN TRY
 			 wExpRemainFinal_Card, wCommission, wCommissionCutoff, wStatus, wPaidCompNo, wPaidDate, wPaidShift, wPaidBy, wPaidDt, wUpdBy, wUpdDt, wSettleLineGrp,
 			 wRemark, wRemarkCancel, wGlobalPoint_InHKD, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr, wRecBy, wGlobalPointFxRateToLocal, wCommissionCutoffHKD,
 			 wLocationGrp, wCentralUpdBy, wAuthBy, wIVRAuthBy, wIVRAuthDt
-		  FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	),
 	tViewData AS (
 		SELECT
@@ -118,7 +129,7 @@ BEGIN TRY
 				SUM(cait.wAmountHKD - cait.wTotSetAmtHKD) as wIOUAmt
 			FROM  
 				cteAllIOUTran cait
-			WHERE cait.wTranType IN ('IO','SO','CIO') and cait.wStatus ='O'
+			WHERE cait.wTranType IN ('IO','SO','CIO','PO') and cait.wStatus ='O'
 			GROUP BY
 				cait.wAgentCodeIn
 			) AS iou ON iou.wAgentCodeIn = st.wAgentCodeIn

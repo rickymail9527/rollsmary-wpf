@@ -22,9 +22,7 @@ BEGIN
       ,[wEName]
       ,[wUpdBy]
       ,[wUpdDt]
-	FROM [dbo].[mCurrency] WHERE wCurrCode = @pCurrCode OR RTRIM(LTRIM(ISNULL(@pCurrCode,''))) = ''
+	FROM RollsMary.[dbo].[mCurrency] WHERE wCurrCode = @pCurrCode OR RTRIM(LTRIM(ISNULL(@pCurrCode,''))) = ''
 
 END
-
-
 GO

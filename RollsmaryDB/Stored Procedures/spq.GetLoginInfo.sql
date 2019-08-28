@@ -15,7 +15,8 @@ CREATE PROCEDURE [spq].[GetLoginInfo] (
 	/* 
 		eCompShift - still use lineGrp empty
 		Othe use @pLineGrp to get date (eg. mCompanyLineGrp)
-		will use lineGrp later for different linegrp get their own eCompShift 
+		will use lineGrp later for different linegrp get their own eCompShift
+		2019-07-18 @rExtLineGrp 加默認'' 
 	*/
 	@pCompMainNo INT,
 	@pCageMainCodeIn VARCHAR(14),
@@ -29,6 +30,16 @@ CREATE PROCEDURE [spq].[GetLoginInfo] (
 AS
 BEGIN
 	SET NOCOUNT ON;
+
+	DECLARE
+	@sCompMainNo INT = @pCompMainNo,
+	@sCageMainCodeIn VARCHAR(14) = @pCageMainCodeIn,
+	@sCompNo INT = @pCompNo,
+	@sCageCodeIn VARCHAR(14) = @pCageCodeIn,
+	@sLineGrp NVARCHAR(10) = @pLineGrp,
+	@sAdj_Date DATETIME = @pAdj_Date,
+	@sAdj_Shift VARCHAR(1) = @pAdj_Shift,
+	@sUsrRid BIGINT = @pUsrRid
 
 	DECLARE @rCompMainNo INT = 0,
 		@rCompMainCName NVARCHAR(30) = '',
@@ -94,7 +105,7 @@ BEGIN
 		@rCompLocationCode VARCHAR(5),
 		@rCompLocationGrp VARCHAR(15),
 		@rNotForRolling VARCHAR(1),
-		@rExtLineGrp NVARCHAR(200),
+		@rExtLineGrp NVARCHAR(200) = '',
 		@rPwdExpiryDays INT = 0,
 		@rACExpiryDays INT = 0,
 		@rSHRDeptHiddenModeOn VARCHAR(1),
@@ -111,10 +122,7 @@ BEGIN
 		@rTelExt AS VARCHAR(10),
 		@rCName AS NVARCHAR(30)
 	----------------------------------------------------------------------------------------------------------------------
-	DECLARE @sCompMainNo INT,
-		@sCageMainCodeIn VARCHAR(14),
-		@sCompNo INT,
-		@sCageCodeIn VARCHAR(14),
+	DECLARE
 		@sNeedCounter VARCHAR(1)
 	DECLARE @sNeedSync VARCHAR(1),
 		@sPlaceDate DATETIME,
@@ -125,10 +133,10 @@ BEGIN
 	DECLARE @sMainLineGrp NVARCHAR(10)
 
 	-- Get Default Company Setting
-	SET @sCompMainNo = @pCompMainNo
-	SET @sCageMainCodeIn = @pCageMainCodeIn
-	SET @sCompNo = @pCompNo
-	SET @sCageCodeIn = @pCageCodeIn
+	--SET @sCompMainNo = @pCompMainNo
+	--SET @sCageMainCodeIn = @pCageMainCodeIn
+	--SET @sCompNo = @pCompNo
+	--SET @sCageCodeIn = @pCageCodeIn
 	SET @sNeedCounter = 'N';
 	SET @sMainLineGrp = '';
 	SET @sDept = '';
@@ -156,7 +164,7 @@ BEGIN
 		ON u.wRoleCd = r.wRoleCd
 	LEFT JOIN dbo.mDepartment AS md 
 	     ON md.wCode = u.wDept AND md.wUserLineGrp = u.wLineGrp AND md.wActive = 'A'
-	WHERE u.RowID = @pUsrRid
+	WHERE u.RowID = @sUsrRid
 		
 	SELECT TOP 1 @sTeamRid = etm.wTeamRID,
 		@sTeamName = mt.wName
@@ -165,11 +173,11 @@ BEGIN
 		ON mt.RowID = etm.wTeamRID
 		AND mt.wYearMth = ''
 	WHERE etm.wStatus = 'A'
-		AND etm.wUsrRID = @pUsrRid
+		AND etm.wUsrRID = @sUsrRid
 		AND etm.wYearMth = ''
 	ORDER BY etm.wCreateDt DESC 
 
-	IF (@pCompMainNo = - 1)
+	IF (@sCompMainNo = - 1)
 	BEGIN
 		SELECT @sCompMainNo = COMPNO,
 			@sCageMainCodeIn = CAGECODEIN,
@@ -261,8 +269,8 @@ BEGIN
 
 	-- Get Date and Shift
 	IF (
-			@pAdj_Date IS NULL
-			AND @pAdj_Shift IS NULL
+			@sAdj_Date IS NULL
+			AND @sAdj_Shift IS NULL
 			)
 	BEGIN
 		SELECT @rInputDate = e.wDate,
@@ -287,14 +295,14 @@ BEGIN
 	END
 	ELSE
 	BEGIN
-		SELECT @rInputDate = @pAdj_Date,
-			@rInputShift = @pAdj_Shift
+		SELECT @rInputDate = @sAdj_Date,
+			@rInputShift = @sAdj_Shift
 
 		SELECT @rPeriodCodeIn = wPeriodCodeIn,
 			@rYearMth = wYear + wMonth
 		FROM mSettlePeriod
 		WHERE wCompNo = @sCompNo
-			AND @pAdj_Date BETWEEN wStartDate AND wEndDate
+			AND @sAdj_Date BETWEEN wStartDate AND wEndDate
 	END
 
 	---	
@@ -307,14 +315,15 @@ BEGIN
 		AND e.wLineGrp = @sMainLineGrp
 
 	-- Get Place Date (場面截更日)
-	SELECT @rPlaceDate = e.wDate
+	SELECT @rPlaceDate = e.PitDate
 	FROM (
-		SELECT TOP 1 wDate
-		FROM ePlaceShift
-		WHERE wCompNo = @sCompNo
-			AND wCageCodeIn = @sCageCodeIn
-			AND wComplete = 0
-		ORDER BY wDate DESC
+		SELECT TOP 1 ps.PitDate
+		FROM SUNERP.dbo.PitShift ps
+		WHERE 
+			ps.CompNo = @sCompNo
+			AND ps.CageCodeIn = @sCageCodeIn
+			AND ps.EndDT = SUNERP.dbo.fnShiftCurrEndDT()
+		ORDER BY ps.PitDate DESC
 		) e
 
 	-- Get System Info & Sync Status
@@ -359,7 +368,7 @@ BEGIN
 	/*
 	Select @rPrinterChipI = isnull(PRT_CHIPI,''), @rPrinterChipB = isnull(PRT_CHIPB,''), @rPrinterRolling = isnull(PRT_ROLLING,''), 
 			@rPrinterIOU = isnull(PRT_IOU,''), @rPrinterReport = isnull(PRT_REPORT,''), @rPrinterExp = isnull(PRT_EXP,'')
-		from ( select wItemCode, wValue from mSysTable where wType = 'PRINTER' And wCompNo = @pCompMainNo ) as p
+		from ( select wItemCode, wValue from mSysTable where wType = 'PRINTER' And wCompNo = @sCompMainNo ) as p
 		pivot ( max(wValue) for wItemCode in (PRT_CHIPI, PRT_CHIPB, PRT_ROLLING, PRT_IOU, PRT_REPORT, PRT_EXP)) as pvt
     */
 	-- Jay modified 2013-03-07 11:49, if there is no setting for such company, take wCompNo=0
@@ -380,7 +389,7 @@ BEGIN
 			wValue
 		FROM mSysTable
 		WHERE (
-				wCompNo = @pCompMainNo
+				wCompNo = @sCompMainNo
 				OR wCompNo = 0
 				)
 		) AS p
@@ -396,15 +405,15 @@ BEGIN
     FROM 
     	mSysTable 
     WHERE 
-    	wItemCode = CONCAT('MTHEND_READYPERIOD', CASE WHEN @pLineGrp = '' THEN '' ELSE '_' + @pLineGrp END)
+    	wItemCode = CONCAT('MTHEND_READYPERIOD', CASE WHEN @sLineGrp = '' THEN '' ELSE '_' + @sLineGrp END)
 
 	--- Get LineGrp Company Name (for Rolling Slip PrintOut - Company Name)	
 	SELECT @rLineGrpCompCName = ISNULL(wLineGrpCompCName, ''),
 		@rLineGrpCompEName = ISNULL(wLineGrpCompEName, '')
 	FROM mCompanyLineGrp
-	WHERE wCompNo = @pCompNo
+	WHERE wCompNo = @sCompNo
 		AND wExpireYearMth = ''
-		AND wLineGrp = @pLineGrp
+		AND wLineGrp = @sLineGrp
 
 	--- Get External LineGrp 
 	SELECT @rExtLineGrp = COALESCE(@rExtLineGrp, '') + wLineGrp + '|'
@@ -417,7 +426,7 @@ BEGIN
 	SET @rTelbCompNo = ISNULL((
 				SELECT CONVERT(VARCHAR, mclg.wCompNo) + '|'
 				FROM dbo.mCompanyLineGrp mclg
-				WHERE mclg.wLineGrp = @pLineGrp
+				WHERE mclg.wLineGrp = @sLineGrp
 					AND mclg.wIsTelbSite = 'Y'
 					AND wExpireYearMth = ''
 				GROUP BY mclg.wCompNo
@@ -444,14 +453,14 @@ BEGIN
 				SELECT (CASE WHEN wValue LIKE '%|' + @sDept + '|%' THEN 'Y' ELSE 'N' END)
 				FROM mSysTable
 				WHERE wItemCode = (
-						'SHRDEPT_MODE' + (CASE WHEN @pLineGrp != '' THEN '_' + @pLineGrp ELSE '' END
+						'SHRDEPT_MODE' + (CASE WHEN @sLineGrp != '' THEN '_' + @sLineGrp ELSE '' END
 							)
 						)
 				), 'N')
 
 	--- GET Group Message and Company Message
-	--SELECT TOP 1 @rGroupMessage = wValue FROM mSysTable st WHERE st.wItemCode = 'FRONTMON_GROUPMSG' AND (st.wCompNo = 0 OR st.wCompNo = @pCompMainNo) ORDER BY st.wCompNo DESC
-	--SELECT TOP 1 @rCompMessage = wValue FROM mSysTable st WHERE st.wItemCode = 'FRONTMON_COMPMSG' AND (st.wCompNo = 0 OR st.wCompNo = @pCompMainNo) ORDER BY st.wCompNo DESC
+	--SELECT TOP 1 @rGroupMessage = wValue FROM mSysTable st WHERE st.wItemCode = 'FRONTMON_GROUPMSG' AND (st.wCompNo = 0 OR st.wCompNo = @sCompMainNo) ORDER BY st.wCompNo DESC
+	--SELECT TOP 1 @rCompMessage = wValue FROM mSysTable st WHERE st.wItemCode = 'FRONTMON_COMPMSG' AND (st.wCompNo = 0 OR st.wCompNo = @sCompMainNo) ORDER BY st.wCompNo DESC
 	SELECT @rRemoteRollingCount = COUNT(*)
 	FROM eRemoteOperation
 	WHERE wStatus = 'A'
@@ -549,4 +558,5 @@ BEGIN
 		@rCName AS wCName
 
 END
+
 GO

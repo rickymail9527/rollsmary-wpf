@@ -32,8 +32,25 @@ BEGIN
 	
 	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
 
-	DECLARE @sUseArch VARCHAR(1) = 'N'
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth+'01')
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchCustWinLossTran VARCHAR(1),
+			@sUseArchRollTran VARCHAR(1);
+
+	--DECLARE @sUseArch VARCHAR(1) = 'N'
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth+'01')
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
     SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
 	DECLARE @sFrYearMth VARCHAR(6)	
@@ -68,7 +85,7 @@ BEGIN
 	Select art.RowID, art.wAgentCodeIn, art.wTranNo,art.wCompNo, art.wIsCageFirst, art.wInDateTime, art.wPeriodCodeIn,art.wIsGrpFirst
 	From arch.vwRollTran art WITH (NOLOCK)
 	Where 
-		@sUseArch = 'Y'
+		@sUseArchRollTran = 'Y'
 		AND art.wAgentCodeIn = @pAgentCodeIn
     
 		-- Check 本月 某廳 是否首次
@@ -255,7 +272,7 @@ BEGIN
 	;with cteAllCustWinLossTran AS (
 	   SELECT wRollTranNo FROM dbo.eCustWinLossTran AS ecwlt with (nolock)
 	   UNION ALL
-	   SELECT wRollTranNo FROM arch.vwCustWinLossTran AS vcwlt with (nolock) WHERE @sUseArch = 'Y'
+	   SELECT wRollTranNo FROM arch.vwCustWinLossTran AS vcwlt with (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	),
 	cteTran as (
 		SELECT 
@@ -302,4 +319,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllRollTran') IS NOT NULL
 		DROP TABLE #sAllRollTran
 END
+
 GO

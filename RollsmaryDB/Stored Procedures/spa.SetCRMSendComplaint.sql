@@ -89,15 +89,15 @@ AS
 
         INSERT INTO @sAgentIdentityLookup(wAgentIdentity, wAgentIdentityName, wAgentColor)
         VALUES ('SHARE',                N'股東',       '#b9a46d'),
-               ('SEC_SHARE',            N'二線股東',    '#b9a46d'),
-               ('AGENT',                N'代理',        '#55b85d'),
-               ('CREDIT_AGENT',         N'批額代理',    '#55b85d'),
-               ('GAMBLERS',             N'玩家',        '#f460b5'),
-               ('CREDIT_GAMBLERS',      N'批額玩家',    '#f460b5'),
-               ('SEC_AGENT',            N'二線代理',     '#39d1db'),
-               ('SEC_CREDIT_AGENT',     N'二線批額代理', '#39d1db'),
-               ('SEC_GAMBLERS',         N'二線玩家',     '#39d1db'),
-               ('SEC_CREDIT_GAMBLERS',  N'二線批額玩家', '#39d1db');
+               ('SEC_SHARE',            N'股東',       '#b9a46d'),
+               ('AGENT',                N'代理',       '#55b85d'),
+               ('CREDIT_AGENT',         N'代理',       '#55b85d'),
+               ('GAMBLERS',             N'玩家',       '#f460b5'),
+               ('CREDIT_GAMBLERS',      N'玩家',       '#f460b5'),
+               ('SEC_AGENT',            N'代理',       '#39d1db'),
+               ('SEC_CREDIT_AGENT',     N'代理',       '#39d1db'),
+               ('SEC_GAMBLERS',         N'玩家',       '#39d1db'),
+               ('SEC_CREDIT_GAMBLERS',  N'玩家',       '#39d1db');
         -----------------------------------END 戶口身份----------------------------------------
 
         CREATE TABLE #sTypeList
@@ -108,9 +108,12 @@ AS
 
         CREATE TABLE #sPreTranList
             (
+              RowID INT IDENTITY(1, 1),
+              RowNum INT,
               wType VARCHAR(30) ,
               wRefRid BIGINT ,
-              wFollowBy BIGINT
+              wFollowBy BIGINT,
+              wFollowType INT -- 1 -> 投訴跟進人，2 -> 戶口跟進人， 3 -> 戶口跟進人上級，4 -> 被投訴人員，5 -> 被投訴人員上級，6 -> 場面主管
             );
         CREATE TABLE #sPreTranGrpList
             (
@@ -192,14 +195,10 @@ AS
             );
 
 		-- Define Type
-        INSERT  INTO #sTypeList
-                ( wType
-                )
-                SELECT  'NEWCOMPLAINT'
-                UNION ALL
-                SELECT  'PROGRESS'
-                UNION ALL
-                SELECT  'RESOLVED';
+        INSERT  INTO #sTypeList ( wType )
+        VALUES ('NEWCOMPLAINT'),
+               ('PROGRESS'),
+               ('RESOLVED');
 
         SELECT  @sURL = wValue
         FROM    RollsMary.dbo.mSysTable
@@ -216,10 +215,10 @@ AS
         SET @sTemplate_Org = N'{"token":"<token>",<cr>';	
         SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"sender":"<sender>",<cr>');
         SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"names":"<names>",<cr>');
-         SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"group_id": "<group_id>",<cr>');
+        SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"group_id": "<group_id>",<cr>');
         SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"title":"<titletypename> (<recordcount>)",<cr>'); 
         SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"title_font_color":"<title_font_color>",<cr>');
-         SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"title_bg_color":"<title_bg_color>",<cr>');
+        SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"title_bg_color":"<title_bg_color>",<cr>');
         SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"time":"<time>",<cr>');
         SET @sTemplate_Org = CONCAT(@sTemplate_Org, '"articles":[<articles>]}');
 	
@@ -287,128 +286,305 @@ AS
         --SELECT  @sTemplate_Progress;
         --SELECT  @sTemplate_Resolved;
             
-		
         SET @sBeginTranCount = @@trancount;
 
-        IF @sBeginTranCount = 0
+        BEGIN TRY 
+            IF @sBeginTranCount = 0
             BEGIN
                 BEGIN TRAN;
             END;
 
-        BEGIN TRY 
-			
+            DECLARE @sStartCrtDt DATETIME2(7) = '2018-01-01';
+
+            -- 1 -> 投訴跟進人，2 -> 戶口跟進人， 3 -> 戶口跟進人上級，4 -> 被投訴人員，5 -> 被投訴人員上級，6 -> 場面主管，7 -> Global Manager
             -- SMS發送給投訴跟進人、戶口當前月跟進人
-			-- New Complaint			
-            INSERT  INTO #sPreTranList
-                    ( wType ,
-                      wRefRid ,
-                      wFollowBy
-                    )
-                    SELECT  'NEWCOMPLAINT' ,
-                            h.RowID ,
-                            ISNULL(d.wFollowBy, 0) AS wFollowBy
-                    FROM    CRM.dbo.eComplaint h
-                            LEFT JOIN CRM.dbo.eComplaintFollow d ON d.wComplaintRid = h.RowID
-                    WHERE   h.wCrtDt >= '2018-01-01' -- 記錄為 2018/1/1 前create 的記錄 exclude
-                            AND h.wTranDt >= @sStartDateTime
-                            AND h.wTranDt < @sEndDateTime
-                            AND h.wStatus = 'A'
-                            AND h.wComplaintStatus IN ( 'UNTREATED', 'PROGRESS' )
-                    GROUP BY h.RowID ,ISNULL(d.wFollowBy, 0)
-                    UNION 
-                            SELECT  'NEWCOMPLAINT' ,
-                            h.RowID ,
-                            ISNULL(u.RowID, 0) AS wFollowBy
-                    FROM    CRM.dbo.eComplaint h
-                            INNER JOIN RollsMary.dbo.mAgent AS a ON h.wAgentCodeIn=a.wAgentCodeIn
-                            INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn AND f.wStatus = 'A'
-                            INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid AND l.wStatus = 'A'
-                            INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
-                            INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
-                   WHERE    h.wCrtDt >= '2018-01-01' -- 記錄為 2018/1/1 前create 的記錄 exclude
-                            AND h.wTranDt >= @sStartDateTime
-                            AND h.wTranDt < @sEndDateTime
-                            AND h.wStatus = 'A'
-                            AND h.wComplaintStatus IN ( 'UNTREATED', 'PROGRESS' )
-                            AND (d.wCode = 'DEVELOP' OR d.wCode = 'HOUSEKEEPER')
-                            AND  NULLIF(f.wYearMth, '') IS NULL AND NULLIF(l.wYearMth, '') IS NULL
-                    GROUP BY h.RowID ,ISNULL(u.RowID, 0);
-            
+			-- New Complaint	
+            ---------------------------------------------------------------------
+            INSERT INTO #sPreTranList ( 
+                wType ,
+                wRefRid ,
+                wFollowBy,
+                wFollowType
+            )
+            -- 投訴跟進人
+            SELECT  wType = 'NEWCOMPLAINT' ,
+                    wRefRid = c.RowID ,
+                    wFollowBy = ISNULL(d.wFollowBy, 0),
+                    wFollowType = 1
+            FROM CRM.dbo.eComplaint c
+            LEFT JOIN CRM.dbo.eComplaintFollow d ON d.wComplaintRid = c.RowID
+            WHERE c.wStatus = 'A'
+                AND c.wCrtDt >= @sStartCrtDt -- 記錄為 2018/1/1 前create 的記錄 exclude
+                AND c.wTranDt >= @sStartDateTime
+                AND c.wTranDt < @sEndDateTime
+                AND c.wComplaintStatus IN ( 'UNTREATED', 'PROGRESS' )
+            GROUP BY c.RowID, d.wFollowBy
+            -- 戶口跟進人
+            UNION
+            SELECT  wType = 'NEWCOMPLAINT' ,
+                    wRefRid = c.RowID ,
+                    wFollowBy = u.RowID,
+                    wFollowType = 2
+            FROM CRM.dbo.eComplaint c
+            INNER JOIN RollsMary.dbo.mAgent AS a ON c.wAgentCodeIn=a.wAgentCodeIn
+            INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn
+            INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid
+            INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
+            INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
+            WHERE c.wStatus = 'A' 
+                AND c.wCrtDt >= @sStartCrtDt -- 記錄為 2018/1/1 前create 的記錄 exclude
+                AND c.wTranDt >= @sStartDateTime
+                AND c.wTranDt < @sEndDateTime
+                AND c.wComplaintStatus IN ( 'UNTREATED', 'PROGRESS' )
+                AND (d.wCode = 'DEVELOP' OR d.wCode = 'HOUSEKEEPER')
+                AND f.wStatus = 'A' AND f.wYearMth = '' 
+                AND l.wStatus = 'A' AND l.wYearMth = ''
+            GROUP BY c.RowID , u.RowID;
+
 			-- In Progress
-            INSERT  INTO #sPreTranList
-                    ( wType ,
-                      wRefRid ,
-                      wFollowBy
-                    )
-                    SELECT  'PROGRESS' ,
-                            h.RowID ,
-                            ISNULL(d.wFollowBy, 0) AS wFollowBy
-                    FROM    CRM.dbo.eComplaint h
-                            LEFT JOIN CRM.dbo.eComplaintFollow d ON d.wComplaintRid = h.RowID
-                    WHERE   h.wCrtDt >= '2018-01-01' -- 記錄為 2018/1/1 前create 的記錄 exclude
-                            AND h.wTranDt < @sEndDateTime
-                            AND h.wStatus = 'A'
-                            AND h.wComplaintStatus IN ( 'UNTREATED', 'PROGRESS' )
-                            AND h.RowID NOT IN ( SELECT wRefRid
-                                                 FROM   #sPreTranList
-                                                 WHERE  wType = 'NEWCOMPLAINT' )
-                    GROUP BY h.RowID ,ISNULL(d.wFollowBy, 0)
-                    UNION 
-                            SELECT  'PROGRESS' ,
-                            h.RowID ,
-                            ISNULL(u.RowID, 0) AS wFollowBy
-                    FROM    CRM.dbo.eComplaint h
-                            INNER JOIN RollsMary.dbo.mAgent AS a ON h.wAgentCodeIn=a.wAgentCodeIn
-                            INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn AND f.wStatus = 'A'
-                            INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid AND l.wStatus = 'A'
-                            INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
-                            INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
-                    WHERE   h.wCrtDt >= '2018-01-01' -- 記錄為 2018/1/1 前create 的記錄 exclude
-                            AND h.wTranDt < @sEndDateTime
-                            AND h.wStatus = 'A'
-                            AND h.wComplaintStatus IN ( 'UNTREATED', 'PROGRESS' )
-                            AND h.RowID NOT IN ( SELECT wRefRid
-                                                 FROM   #sPreTranList
-                                                 WHERE  wType = 'NEWCOMPLAINT' )
-                            AND (d.wCode = 'DEVELOP' OR d.wCode = 'HOUSEKEEPER')
-                            AND  NULLIF(f.wYearMth, '') IS NULL AND NULLIF(l.wYearMth, '') IS NULL
-                    GROUP BY h.RowID ,ISNULL(u.RowID, 0);
-           
+            ---------------------------------------------------------------------
+            INSERT INTO #sPreTranList ( 
+                wType ,
+                wRefRid ,
+                wFollowBy,
+                wFollowType
+            )
+            -- 投訴跟進人
+            SELECT  wType = 'PROGRESS' ,
+                    wRefRid = c.RowID ,
+                    wFollowBy = ISNULL(d.wFollowBy, 0),
+                    wFollowType = 1
+            FROM CRM.dbo.eComplaint c
+            LEFT JOIN #sPreTranList ptl ON ptl.wRefRid = c.RowID AND ptl.wType = 'NEWCOMPLAINT' -- 投訴跟進人
+            LEFT JOIN CRM.dbo.eComplaintFollow d ON d.wComplaintRid = c.RowID
+            WHERE c.wStatus = 'A'
+                AND ptl.wRefRid IS NULL
+                AND c.wCrtDt >= @sStartCrtDt -- 記錄為 2018/1/1 前create 的記錄 exclude
+                AND c.wTranDt < @sEndDateTime
+                AND c.wComplaintStatus IN ( 'UNTREATED', 'PROGRESS' )
+            GROUP BY c.RowID , d.wFollowBy
+            -- 戶口跟進人
+            UNION
+            SELECT  wType = 'PROGRESS' ,
+                    wRefRid = c.RowID ,
+                    wFollowBy = u.RowID,
+                    wFollowType = 2
+            FROM CRM.dbo.eComplaint c
+            INNER JOIN RollsMary.dbo.mAgent AS a ON c.wAgentCodeIn=a.wAgentCodeIn
+            INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn
+            INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid
+            INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
+            INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
+            LEFT JOIN #sPreTranList ptl ON ptl.wRefRid = c.RowID AND ptl.wType = 'NEWCOMPLAINT'
+            WHERE c.wStatus = 'A'
+                AND ptl.wRefRid IS NULL
+                AND c.wCrtDt >= @sStartCrtDt -- 記錄為 2018/1/1 前create 的記錄 exclude
+                AND c.wTranDt < @sEndDateTime
+                AND c.wComplaintStatus IN ( 'UNTREATED', 'PROGRESS' )
+                AND (d.wCode = 'DEVELOP' OR d.wCode = 'HOUSEKEEPER')
+                AND f.wStatus = 'A' AND f.wYearMth = '' 
+                AND l.wStatus = 'A' AND l.wYearMth = ''
+            GROUP BY c.RowID , u.RowID;
+           ---------------------------------------------------------------------
+
 		   -- Resolved
-            INSERT  INTO #sPreTranList
-                    ( wType ,
-                      wRefRid ,
-                      wFollowBy
-                    )
-                    SELECT  'RESOLVED' ,
-                            h.RowID ,
-                            ISNULL(d.wFollowBy, 0) AS wFollowBy
-                    FROM    CRM.dbo.eComplaint h
-                            LEFT JOIN CRM.dbo.eComplaintFollow d ON d.wComplaintRid = h.RowID
-                    WHERE   h.wCrtDt >= '2018-01-01' -- 記錄為 2018/1/1 前create 的記錄 exclude
-                            AND h.wDealDt >= @sStartDateTime
-                            AND h.wDealDt < @sEndDateTime
-                            AND h.wStatus = 'A'
-                            AND h.wComplaintStatus = 'RESOLVED'
-                    GROUP BY h.RowID ,ISNULL(d.wFollowBy, 0)
-                    UNION 
-                            SELECT  'RESOLVED' ,
-                            h.RowID ,
-                            ISNULL(u.RowID, 0) AS wFollowBy
-                    FROM    CRM.dbo.eComplaint h
-                            INNER JOIN RollsMary.dbo.mAgent AS a ON h.wAgentCodeIn=a.wAgentCodeIn
-                            INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn AND f.wStatus = 'A'
-                            INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid AND l.wStatus = 'A'
-                            INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
-                            INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
-                    WHERE   h.wCrtDt >= '2018-01-01' -- 記錄為 2018/1/1 前create 的記錄 exclude
-                            AND h.wDealDt >= @sStartDateTime
-                            AND h.wDealDt < @sEndDateTime
-                            AND h.wStatus = 'A'
-                            AND h.wComplaintStatus = 'RESOLVED'
-                            AND (d.wCode = 'DEVELOP' OR d.wCode = 'HOUSEKEEPER')
-                            AND  NULLIF(f.wYearMth, '') IS NULL AND NULLIF(l.wYearMth, '') IS NULL
-                    GROUP BY h.RowID ,ISNULL(u.RowID, 0); 
+           ---------------------------------------------------------------------
+            INSERT INTO #sPreTranList ( 
+                wType ,
+                wRefRid ,
+                wFollowBy,
+                wFollowType
+            )
+            -- 投訴跟進人
+            SELECT  wType = 'RESOLVED' ,
+                    wRefRid = c.RowID ,
+                    wFollowBy = ISNULL(d.wFollowBy, 0),
+                    wFollowBy = 1
+            FROM CRM.dbo.eComplaint c
+            LEFT JOIN CRM.dbo.eComplaintFollow d ON d.wComplaintRid = c.RowID
+            WHERE c.wStatus = 'A'  
+                AND c.wCrtDt >= @sStartCrtDt -- 記錄為 2018/1/1 前create 的記錄 exclude
+                AND c.wDealDt >= @sStartDateTime
+                AND c.wDealDt < @sEndDateTime
+                AND c.wComplaintStatus = 'RESOLVED'
+            GROUP BY c.RowID , d.wFollowBy
+            -- 戶口跟進人
+            UNION 
+            SELECT  wType = 'RESOLVED' ,
+                    wRefRid = c.RowID ,
+                    wFollowBy = u.RowID,
+                    wFollowType = 2
+            FROM    CRM.dbo.eComplaint c
+            INNER JOIN RollsMary.dbo.mAgent AS a ON a.wAgentCodeIn = c.wAgentCodeIn
+            INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn
+            INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid
+            INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
+            INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
+            WHERE c.wStatus = 'A'
+                AND c.wCrtDt >= @sStartCrtDt -- 記錄為 2018/1/1 前create 的記錄 exclude
+                AND c.wDealDt >= @sStartDateTime
+                AND c.wDealDt < @sEndDateTime
+                AND c.wComplaintStatus = 'RESOLVED'
+                AND (d.wCode = 'DEVELOP' OR d.wCode = 'HOUSEKEEPER')
+                AND f.wStatus = 'A' AND f.wYearMth = '' 
+                AND l.wStatus = 'A' AND l.wYearMth = ''
+            GROUP BY c.RowID , u.RowID; 
+            ---------------------------------------------------------------------
+            
+            -- 1 -> 投訴跟進人，2 -> 戶口跟進人， 3 -> 戶口跟進人上級，4 -> 被投訴人員，5 -> 被投訴人員上級，6 -> 場面主管
+            ---------------------------------------------------------------------
+            -- 戶口跟進人上級
+            INSERT INTO #sPreTranList ( 
+                wType ,
+                wRefRid ,
+                wFollowBy,
+                wFollowType
+            )
+            SELECT  wType = ptl.wType,
+                    wRefRid = ptl.wRefRid ,
+                    wFollowBy = u.RowID,
+                    wFollowType = 3
+            FROM #sPreTranList AS ptl
+            INNER JOIN dbo.eTeamMembers AS etm ON etm.wUsrRID = ptl.wFollowBy
+            INNER JOIN dbo.eTeamMembers AS other ON other.wTeamRID = etm.wTeamRID
+            INNER JOIN RollsMary.dbo.mUsr AS u ON u.RowID = other.wUsrRID
+            WHERE ptl.wFollowType = 2
+                AND etm.wStatus = 'A'
+                AND etm.wYearMth = ''
+                AND other.wStatus = 'A'
+                AND other.wYearMth = ''
+                AND other.wRole <> 'MEMBER'
+            GROUP BY ptl.wType, ptl.wRefRid, u.RowID;
+            
+            -- 被投訴人員
+            INSERT INTO #sPreTranList ( 
+                wType ,
+                wRefRid ,
+                wFollowBy,
+                wFollowType
+            )
+            SELECT  wType = ptl.wType,
+                    wRefRid = ptl.wRefRid,
+                    wFollowBy = c.wComplainBy,
+                    wFollowType = 4
+            FROM CRM.dbo.eComplaint c 
+            INNER JOIN #sPreTranList ptl ON ptl.wRefRid = c.RowID AND ptl.wFollowType = 1
+            WHERE c.wComplainBy > 0
+            GROUP BY ptl.wType, ptl.wRefRid, c.wComplainBy;
+
+            -- 被投訴人員上級
+            INSERT INTO #sPreTranList ( 
+                wType ,
+                wRefRid ,
+                wFollowBy,
+                wFollowType
+            )
+            SELECT  wType = ptl.wType,
+                    wRefRid = ptl.wRefRid,
+                    wFollowBy = sms_tm_lvl.UserRID,
+                    wFollowType = 5
+            FROM SUNERP.dbo.HierarchyGroupTeamMember sms_tm_self
+            INNER JOIN SUNERP.dbo.HierarchyGroupTeamLevel sms_lvl ON sms_lvl.TeamRID = sms_tm_self.TeamRID -- 被投訴人員上層組別 
+            INNER JOIN SUNERP.dbo.HierarchyGroupTeamMember sms_tm_lvl ON sms_tm_lvl.TeamRID = sms_lvl.UpLvlTeamRID -- 被投訴人員上層組別人員
+            INNER JOIN #sPreTranList ptl ON ptl.wFollowBy = sms_tm_self.UserRID AND ptl.wFollowType = 4
+            WHERE sms_tm_self.RecStatus = 'A'
+                AND sms_lvl.RecStatus = 'A'
+                AND sms_lvl.TeamRID <> sms_lvl.UpLvlTeamRID -- 不包含被投訴人員層級
+                AND sms_tm_lvl.RecStatus = 'A'
+            GROUP BY ptl.wType, ptl.wRefRid, sms_tm_lvl.UserRID;
+
+            -- 場面主管
+            ---------------------------------------------------------------------
+            INSERT INTO #sPreTranList ( 
+                wType ,
+                wRefRid ,
+                wFollowBy,
+                wFollowType
+            )
+            SELECT  wType = ptl.wType,
+                    wRefRid = ptl.wRefRid,
+                    wFollowBy = sms_tm.UserRID,
+                    wFollowType = 6
+            FROM CRM.dbo.eComplaint c
+            INNER JOIN #sPreTranList ptl ON ptl.wRefRid = c.RowID AND ptl.wFollowType = 1
+            INNER JOIN SUNERP.dbo.HierarchyGroupTeamCompany sms_tc ON sms_tc.CompNo = c.wComplainCompNo
+            INNER JOIN SUNERP.dbo.HierarchyGroupTeamMember sms_tm ON sms_tm.TeamRID = sms_tc.TeamRID
+            WHERE c.wType = 'CASINO' -- 場面投訴
+                AND sms_tc.RecStatus = 'A'
+                AND sms_tm.RecStatus = 'A'
+            GROUP BY ptl.wType, ptl.wRefRid, sms_tm.UserRID;
+            ---------------------------------------------------------------------
+
+            -- Global Manager
+            ---------------------------------------------------------------------
+             INSERT INTO #sPreTranList ( 
+                wType ,
+                wRefRid ,
+                wFollowBy,
+                wFollowType
+            )
+            SELECT  wType = ptl.wType,
+                    wRefRid = ptl.wRefRid,
+                    wFollowBy = sms_gm.UserRID,
+                    wFollowType = 6
+            FROM #sPreTranList ptl
+            CROSS JOIN SUNERP.dbo.HierarchyGlobalManager sms_gm
+            WHERE sms_gm.RecStatus = 'A'
+            GROUP BY ptl.wType, ptl.wRefRid, sms_gm.UserRID;
+            ---------------------------------------------------------------------
+
+            -- 去重
+           ---------------------------------------------------------------------
+           ;WITH tPreTranList AS (
+               SELECT RowID,
+                      RowNum = ROW_NUMBER() OVER (PARTITION BY wType, wRefRid, wFollowBy ORDER BY RowID)
+               FROM #sPreTranList
+           )
+           
+           UPDATE ptl
+           SET ptl.RowNum = tptl.RowNum
+           FROM #sPreTranList ptl
+           INNER JOIN tPreTranList tptl ON tptl.RowID = ptl.RowID;
+
+           DELETE FROM #sPreTranList WHERE RowNum > 1;
+           
+           -- 刪除沒有wADAccount
+           DELETE ptl FROM #sPreTranList ptl LEFT JOIN dbo.mUsr mu WITH(NOLOCK) ON mu.RowID = ptl.wFollowBy WHERE ISNULL(mu.wADAccount, '') = '';
+           ---------------------------------------------------------------------
+           
+            -- Test 冇符合SMS發送要求嘅投訴
+            -- DELETE FROM #sPreTranList;
+            -----------------------------------------------冇符合SMS發送要求嘅投訴---------------------------------
+            IF NOT EXISTS (SELECT 1 FROM #sPreTranList)
+            BEGIN
+                SELECT  @sURL = wValue
+                FROM    RollsMary.dbo.mSysTable
+                WHERE   wItemCode = 'SMS_SUNPEOPLE_URL';
+
+                DECLARE @sTemplate_None NVARCHAR(MAX);
+
+                SET @sTemplate_None = '{"names": "<names>","group_id":"<group_id>","token":"<token>","sender":"<sender>","text":"<text>"}';
+
+                SET @sTemplate_None = REPLACE(@sTemplate_None, '<names>', '');
+                SET @sTemplate_None = REPLACE(@sTemplate_None, '<group_id>', @sGroupId);
+                SET @sTemplate_None = REPLACE(@sTemplate_None, '<token>', '007f6c988553e05a49e129099e969a90');
+                SET @sTemplate_None = REPLACE(@sTemplate_None, '<sender>', 'complaint.sunpeople@suncity-group.com');
+                SET @sTemplate_None = REPLACE(@sTemplate_None, '<text>', N'今天沒有相關的投訴記錄');
+
+                --select @sTemplate_None;
+                EXEC [spa].[WriteApiLog] @pCompNo = @sMainCompNo, @pApiName = N'CRM_Api_SunPeopleComplaint', @pQueryStr = @sURL, @pPostData = @sTemplate_None, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
+                
+                IF @sBeginTranCount = 0 AND @@trancount > 0
+                BEGIN
+                    IF @pErrMsg <> ''
+                        ROLLBACK TRAN;
+                    ELSE
+                        COMMIT TRAN;
+                END;
+
+                RETURN;
+            END;
+            --------------------------------------------END 冇符合SMS發送要求嘅投訴--------------------------------
                     
           --所有跟進人明細
             INSERT  INTO #sFollowMessageList
@@ -1047,7 +1223,14 @@ AS
        
             SET @pErrCode = 0;
             SET @pErrMsg = '';
-            COMMIT;
+            
+            IF @sBeginTranCount = 0 AND @@trancount > 0
+            BEGIN
+                IF @pErrMsg <> ''
+                    ROLLBACK TRAN;
+                ELSE
+                    COMMIT TRAN;
+            END;
         END TRY
         BEGIN CATCH
             DECLARE @sErrorNum INT ,

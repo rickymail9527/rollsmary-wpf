@@ -29,7 +29,7 @@ BEGIN
 		wStatus	nvarchar(100) ,
 		wBookmark	char(1) ,
 		wAgentCode_Display	nvarchar(30) ,
-		wCName	nvarchar(30) ,
+		wCName	nvarchar(50) ,
 		wTel	nvarchar(150) ,
 		wAmountHKD	numeric(18,4) ,
 		wOverdueHKD	numeric(18,4) ,
@@ -138,7 +138,7 @@ BEGIN
 	        FROM
     	    	cteAllIOUTran iou
 	    	WHERE
-    	    	wTranType IN ('SR','IR','CIR') AND ISNULL(wIsVoid, 'N') != 'Y'
+    	    	wTranType IN ('SR','IR','CIR','PR') AND ISNULL(wIsVoid, 'N') != 'Y'
 	        GROUP BY
     	    	wAgentCodeIn
 	        UNION

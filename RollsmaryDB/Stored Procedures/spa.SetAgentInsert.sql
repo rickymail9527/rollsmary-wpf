@@ -13,7 +13,10 @@ GO
 	
 */
 CREATE PROCEDURE [spa].[SetAgentInsert]
-	/* 戶口>戶口列表 */
+	/* 戶口>戶口列表 
+	   2019-07-12 同步推廣信息設定到app個人化設定
+	   2019-07-15 fix bug, 同步推廣信息設定到app個人化設定
+	*/
 	@pSessionInfo	NVARCHAR(255) = '',
     @pRtnCode		INT OUTPUT,
 	@pErrMessage	NVARCHAR(2000) OUTPUT,
@@ -30,6 +33,7 @@ SET XACT_ABORT ON
 BEGIN TRY
 
     DECLARE @vProc VARCHAR(50) = 'spa.SetAgentInsert'
+	DECLARE @sSync_IMMEDIATE VARCHAR(1) = 'N' --APP 新增授權人需要即時SEND OUT
 	DECLARE @sBeginTranCount		INT = @@trancount;	--OP#17353 && OP#17113_Fixbug 20180321 
     DECLARE @vKey BIGINT, @vCheck INT
     DECLARE @vAllowCreate INT, @vAllowRead INT, @vAllowUpdate INT, @vAllowDelete INT, @wRecordState VARCHAR(10)
@@ -38,7 +42,7 @@ BEGIN TRY
     DECLARE @keyList TABLE (
 					  wKeyCol BIGINT)
     DECLARE @RowID BIGINT, @wCompNo INT, @wCageCodeIn varchar(14), @wAgentCode NVARCHAR(20), @wSubCode NVARCHAR(2), @wAgentCodeIn varchar(14),
-    @wCName NVARCHAR(30), @wEName NVARCHAR(40), @wNickName NVARCHAR(40), @wSex VARCHAR(1), @wBirthDate DATETIME, @wAddress NVARCHAR(200),
+    @wCName NVARCHAR(50), @wEName NVARCHAR(40), @wNickName NVARCHAR(40), @wSex VARCHAR(1), @wBirthDate DATETIME, @wAddress NVARCHAR(200),
     @wTel NVARCHAR(150), @wTelSMS NVARCHAR(200), @wTelSMS_Roll NVARCHAR(200), @wIDType VARCHAR(50), @wOthersIDType NVARCHAR(50), @wIDNo VARCHAR(50), @wIDExpireDate DATE, @wNationality VARCHAR(50),
     @wProvince VARCHAR(30), @wLang1 VARCHAR(50), @wLang2 VARCHAR(50), @wEmail NVARCHAR(50), @wRemark NVARCHAR(500), @wGroupRemark NVARCHAR(2000),
     @wWebPassword VARCHAR(64), @wAgentLevel int, @wUpLvlAgentCodeIn varchar(14), @wIntroducerCodeIn VARCHAR(14), @wIntroducerCodeIn2 VARCHAR(14),
@@ -91,7 +95,7 @@ BEGIN TRY
     EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pMAgent
 	EXEC sp_xml_preparedocument @vDocHandle_UsrSMSTel OUTPUT, @pUsrSMSTel
 	EXEC sp_xml_preparedocument @vDocHandle_UsrSMSGroupSet OUTPUT, @pUsrSMSGroupSet
-	
+
     SELECT
        @RowID = RowID,
        @wCompNo = wCompNo,
@@ -225,6 +229,9 @@ BEGIN TRY
 					ELSE 
 						(CASE WHEN wType = 'AGENT' THEN (CASE WHEN isnull(wAgentType, 'GAMBLERS') = 'AGENT' THEN wAgentType ELSE 'GAMBLERS' END) ELSE wAgentType END) 
 					END),
+		-- OP#28895, 當有一個新客人的時候, 他們會第一時間被選定為 "尊華會" 但是那個期間, 他們的身份會暫時是"代理"身份.
+		-- 2019-05-27 跟返舊wo ~
+	   --@wAgentType = 'AGENT',
        @wLevelType = wLevelType,
        @wHoldStoreCashChip = wHoldStoreCashChip,
        @wStoreNegativeAmt = wStoreNegativeAmt,
@@ -252,12 +259,13 @@ BEGIN TRY
 	   @wTelebetCurrCode = wTelebetCurrCode,
 	   @wIsSysTelbPw = wIsSysTelbPw,
 	   @wTelbCashType = wTelbCashType,
-	   @wBindingSunAppTel = wtel
+	   @wBindingSunAppTel = wtel,
+	   @sSync_IMMEDIATE = wSync_IMMEDIATE  
 
 	  FROM OPENXML (@vDocHandle, 'DataSet/Record', 1)
        WITH (
 		  RowID bigint '@RowID', wCompNo int '@wCompNo', wCageCodeIn varchar(14) '@wCageCodeIn', wAgentCode nvarchar(20) '@wAgentCode', wSubCode nvarchar(2) '@wSubCode', 
-		  wAgentCodeIn varchar(14) '@wAgentCodeIn', wCName nvarchar(30) '@wCName', wEName nvarchar(40) '@wEName', wNickName nvarchar(40) '@wNickName', 
+		  wAgentCodeIn varchar(14) '@wAgentCodeIn', wCName nvarchar(50) '@wCName', wEName nvarchar(40) '@wEName', wNickName nvarchar(40) '@wNickName', 
 		  wSex varchar(1) '@wSex', wBirthDate datetime '@wBirthDate', wAddress nvarchar(200) '@wAddress', wTel nvarchar(150) '@wTel', wTelSMS nvarchar(200) '@wTelSMS',
 		  wTelSMS_Roll nvarchar(200) '@wTelSMS_Roll', wIDType varchar(50) '@wIDType', wOthersIDType nvarchar(50) '@wOthersIDType', wIDNo varchar(50) '@wIDNo', wIDExpireDate date '@wIDExpireDate', wNationality varchar(50) '@wNationality',
 		  wProvince nvarchar(30) '@wProvince', wLang1 varchar(50) '@wLang1', wLang2 varchar(50) '@wLang2', wEmail nvarchar(50) '@wEmail', wRemark nvarchar(500) '@wRemark',
@@ -294,8 +302,14 @@ BEGIN TRY
 		  ,wOtherCage nvarchar(200) '@wOtherCage', wOtherCageType varchar(50) '@wOtherCageType', wAgentCreateAmt NVARCHAR(20) '@wAgentCreateAmt'
 		  ,wPercentAgent NVARCHAR(20) '@wPercentAgent', wPercentPlayer NVARCHAR(20) '@wPercentPlayer', wIsDirectCreditAcc VARCHAR(1) '@wIsDirectCreditAcc'
           ,wNoIVR VARCHAR(1), wImportRid bigint '@wImportRid', wFormNumber varchar(20) '@wFormNumber', wExpTerminate CHAR(1) '@wExpTerminate', wExpAutoTransfer CHAR(1) '@wExpAutoTransfer', wEliteMember VARCHAR(15) '@wEliteMember'
-		  ,wViewGrp nvarchar(10) '@wViewGrp', wTelebetCurrCode varchar(3) '@wTelebetCurrCode', wIsSysTelbPw varchar(1) '@wIsSysTelbPw', wTelbCashType varchar(10) '@wTelbCashType' )
+		  ,wViewGrp nvarchar(10) '@wViewGrp', wTelebetCurrCode varchar(3) '@wTelebetCurrCode', wIsSysTelbPw varchar(1) '@wIsSysTelbPw', wTelbCashType varchar(10) '@wTelbCashType'
+		  ,wSync_IMMEDIATE VARCHAR(1) '@wSync_IMMEDIATE' )
 		
+		-- temp
+		IF (@RowID = 0 AND @wAccountType = '1') 
+		BEGIN
+			SET @wAccountType = 'N01'
+		END
 
 		--  SetUsrSMSGroupSet
 		SELECT
@@ -316,7 +330,7 @@ BEGIN TRY
 		    #sDataSet_SetUsrSMSTel_Tmp
 		FROM OPENXML (@vDocHandle_UsrSMSTel, 'DataSet/Record', 1)
 		WITH (
-			RowID BIGINT, wAgentCodeIn VARCHAR(14), wCustomerRid VARCHAR(14), wType VARCHAR(10), wUserLineGrp NVARCHAR(10), wDialCode VARCHAR(5), wTel VARCHAR(20), wSMSGrp VARCHAR(50), wSeq INT, wCountryCode CHAR(3),RecordState VARCHAR(1)
+			RowID BIGINT, wAgentCodeIn VARCHAR(14), wCustomerRid VARCHAR(14), wType VARCHAR(10), wUserLineGrp NVARCHAR(10), wDialCode VARCHAR(5), wTel VARCHAR(20), wSMSGrp VARCHAR(50), wSeq INT, wCountryCode CHAR(3), wSunBinding char(1), RecordState VARCHAR(1)
 		)
 
 	/*
@@ -560,7 +574,7 @@ BEGIN TRY
     -- get RowId for mAgent
     IF @RowID = 0
 	   BEGIN
-		  EXEC dbo.spaGetRowID @pRowCompNo, 'mAgent', 1, @RowID OUTPUT
+		  EXEC spa.GetRowID @pRowCompNo, 'mAgent', @RowID OUTPUT
 		  SET @wAgentCodeIn = @RowID
 	   END
 
@@ -570,12 +584,13 @@ BEGIN TRY
 							    FROM mAgentLevel
 							    WHERE wAgentCodeIn = @wUpLvlAgentCodeIn
 								 AND wExpireYearMth = '')
-    EXEC dbo.spaGetRowID @pRowCompNo, 'mAgentLevel', @vAgentLevelRowReserved, @vAgentLevelRowID OUTPUT
+    DECLARE @pReturnRID BIGINT;
+    EXEC spa.GetRowID_MutV2 @pRowCompNo, 'mAgentLevel', @vAgentLevelRowReserved, @vAgentLevelRowID OUTPUT
     SET @vAgentLevelRowID -= @vAgentLevelRowReserved - 1
 
     -- get RowId for eSettleItemSetlevel
     SET @vSettleSetLevelRowReserved = @vAgentLevelRowReserved
-    EXEC dbo.spaGetRowID @pRowCompNo, 'eSettleItemSetlevel', @vSettleSetLevelRowReserved, @vSettleSetLevelRowID OUTPUT
+    EXEC spa.GetRowID_MutV2 @pRowCompNo, 'eSettleItemSetlevel', @vSettleSetLevelRowReserved, @vSettleSetLevelRowID OUTPUT
     SET @vSettleSetLevelRowID -= @vSettleSetLevelRowReserved - 1
 
     -- initial the columns value for mAgent record
@@ -770,7 +785,7 @@ BEGIN TRY
 	where 
 		ma.wUpLvlAgentCodeIn = @wUpLvlAgentCodeIn --OP#17353 && OP#17113_Fixbug 20180321  CASE WHEN @wType = 'AGENT' THEN @wAgentCodeIn ELSE @wUpLvlAgentCodeIn END
 		AND ma.wAgentCodeIn != @wAgentCodeIn
-		AND (@wNickName = ma.wCName OR @wNickName = ma.wNickName)
+		AND (@wNickName = ma.wCName)
 		AND ma.wNickName != ''
 		AND ma.wType = 'AUTH'	--OP#17353 && OP#17113_Fixbug 20180321 
 
@@ -782,7 +797,7 @@ BEGIN TRY
 		--ma.wAgentCodeIn = CASE WHEN @wType = 'AGENT' THEN @wAgentCodeIn ELSE @wUpLvlAgentCodeIn END OP#17353 && OP#17113_Fixbug 20180321 
 		ma.wAgentCodeIn =  CASE WHEN @wType = 'AGENT' THEN @wUpLvlAgentCodeIn ELSE @wAgentCodeIn END		
 		AND ma.wAgentCodeIn != @wAgentCodeIn
-		AND (@wNickName = ma.wCName OR @wNickName = ma.wNickName)
+		AND (@wNickName = ma.wCName)
 		AND ma.wNickName != ''
 
 	-- 對自己
@@ -797,7 +812,7 @@ BEGIN TRY
 	 --OP#17353 && OP#17113_Fixbug 20180321 
 	IF (ISNULL(@sAuthCheckCount, 0)) > 0
 	BEGIN
-		SET @pErrMessage = N'暱稱不能與[授權人]名稱相同'
+		SET @pErrMessage = N'暱稱不能與[授權人]或[幕後老闆]或[幕佬 - MD提供] 名稱相同'
 		RAISERROR (@pErrMessage, 16, 1);
 	END
 
@@ -864,7 +879,7 @@ BEGIN TRY
 		--(CASE WHEN ((@wShareGrp IN ('AA', 'XX', 'ZZ', 'EO', 'JJ', 'XBD') AND @wType = 'AGENT' AND @wAgentLevel = 3) OR @wIOUContractNo <> '') THEN 'Y' ELSE 'N' END), 
 		@wNoIVR,  @wImportRid, @wFormNumber, @wExpTerminate, @wExpAutoTransfer, @wEliteMember, @wViewGrp, @wTelebetCurrCode, @wIsSysTelbPw, @wTelbCashType, @wLineGrp_CompCName, @wGroupID);
 
-	DECLARE @dExtDataXml XML;
+	DECLARE @dExtDataXml XML, @sSnapshotXML	XML;
 	SET @dExtDataXml = ( 
 		SELECT @wAgentCodeIn AS wAgentCodeIn,
 			   @wBindingSunAppTel AS wBindingSunAppTel,
@@ -872,12 +887,36 @@ BEGIN TRY
 			   @wUpdDt AS wUpdDt
 			   FOR XML RAW('Record'), ROOT('DataSet'));
 
-	EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @pRowCompNo, '', @pRtnCode, @pErrMessage
+	EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @pRowCompNo, 'N', '', @pRtnCode, @pErrMessage
 
 	IF (@pRtnCode != 0)
 	begin
 		RAISERROR (@pErrMessage, 11, 1)
-	end
+	END
+    
+	-- 新開戶加入新會籍Snapshot, 當佢轉 尊盈 / 尊悅 再update同月份既Snapshot
+	SELECT @sSnapshotXML = (
+			SELECT 
+				@wAgentCodeIn AS AgentCodeIn,
+                @vCurrYearMth AS YearMth,
+                'N01' AS AccountType,
+                @wUpdDt AS UpdDT,
+                'I' AS RecordState
+			FOR XML RAW('Record'),
+				ROOT('DataSet')
+			);
+
+	EXEC SUNERP.spa.SetAgentAccTypeSnapshot @pXML = @sSnapshotXML,                 -- xml
+										 @pMainCompNo = @wCompNo,             -- int
+										 @pTestMode = 0,               -- int
+										 @pNonceToken = NULL,            -- varchar(64)
+										 @pErrCode = @pRtnCode OUTPUT, -- int
+										 @pErrMsg = @pErrMessage OUTPUT    -- nvarchar(200)
+
+	IF (@pRtnCode != 0)
+	begin
+		RAISERROR (@pErrMessage, 11, 1)
+	END
 	
 
 	-- New Logic: 如果申請人身份係戶主的時候, 會自動新增戶主授權人
@@ -886,7 +925,7 @@ BEGIN TRY
 		DECLARE @Auth_RowID BIGINT, @Auth_AgentCodeIn varchar(14)
 
 		BEGIN
-		  EXEC dbo.spaGetRowID @pRowCompNo, 'mAgent', 1, @Auth_RowID OUTPUT
+		  EXEC spa.GetRowID @pRowCompNo, 'mAgent', @Auth_RowID OUTPUT
 		  SET @Auth_AgentCodeIn = @Auth_RowID
 	   END
 
@@ -1075,8 +1114,8 @@ BEGIN TRY
 				   @wUpdBy AS wUpdBy, 
 				   @wUpdDt AS wUpdDt
 				   FOR XML RAW('Record'), ROOT('DataSet'));
-
-		EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'I', @pRowCompNo, '', @pRtnCode, @pErrMessage
+				
+		EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'I', @pRowCompNo, 'N', '', @pRtnCode, @pErrMessage
 
 		IF (@pRtnCode != 0)
 		BEGIN
@@ -1360,7 +1399,7 @@ BEGIN TRY
 								    AND wExpireYearMth = '')
 		  IF @vAgentLevelRowTot > @vAgentLevelRowReserved
 			 BEGIN
-				EXEC dbo.spaGetRowID @pRowCompNo, 'mAgentLevel', @vAgentLevelRowTot, @vAgentLevelRowID OUTPUT
+				EXEC spa.GetRowID_MutV2 @pRowCompNo, 'mAgentLevel', @vAgentLevelRowTot, @vAgentLevelRowID OUTPUT
 				SET @vAgentLevelRowID -= @vAgentLevelRowTot - 1
 			 END
 		  -- add records to mAgentLevel for Upper Level
@@ -1425,7 +1464,7 @@ BEGIN TRY
 		  -- check if reserved rows is enough for adding eSettleItemSetLevel records		
 		  IF @vAgentLevelRowTot > @vAgentLevelRowReserved
 			 BEGIN
-				EXEC dbo.spaGetRowID @pRowCompNo, 'eSettleItemSetLevel', @vAgentLevelRowTot, @vSettleSetLevelRowID OUTPUT
+				EXEC spa.GetRowID_MutV2 @pRowCompNo, 'eSettleItemSetLevel', @vAgentLevelRowTot, @vSettleSetLevelRowID OUTPUT
 				SET @vSettleSetLevelRowID -= @vAgentLevelRowTot - 1
 			 END
 		  INSERT INTO eSettleItemSetLevel
@@ -1486,12 +1525,71 @@ BEGIN TRY
 
 		-- Update eUsrSMSGroupSet             
 		EXEC spa.SetUsrSMSGroupSet @pUsrSMSGroupSet,@pRowCompNo,NULL,@pRtnCode OUTPUT,@pErrMessage OUTPUT,'N' 
+
+
+		--2019-07-12 同步推廣信息設定到app個人化設定
+		IF (SUNERP.[dbo].[fnGetAgentIsShare](@wAgentCodeIn,'Y') = 'Y') OR  (SUNERP.[dbo].[fnGetAgentIsShare](@wAgentCodeIn,'N') = 'Y' )  BEGIN
+			;WITH cteDownSet AS (
+				SELECT ISNULL(ap.RowID,0) AS RowID,ma.wAgentCodeIn AS AgentCodeIn, 
+				IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsReceivePromoSMS,'N'),ISNULL(ap.IsReceivePromoSMS,'N')) AS IsReceivePromoSMS, 
+				ISNULL(ap.IsDefaultSetting,'Y') AS IsDefaultSetting,
+				ISNULL(ap.IsBeforeMarkerNotify,'N') AS IsBeforeMarkerNotify,ISNULL(ap.IsHoldCredit,'N') AS IsHoldCredit, 
+				IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.MarkerReturnDay,0),ISNULL(ap.MarkerReturnDay,0))  AS MarkerReturnDay, 
+				IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsMappingAssistantContact,'N'),ISNULL(ap.IsMappingAssistantContact,'N')) AS IsMappingAssistantContact, 
+				ISNULL(ap.IsChipIOrCashNotify,'N') AS IsChipIOrCashNotify,
+				IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsReceiveCashCheckInSMS,'N'),ISNULL(ap.IsReceiveCashCheckInSMS,'N')) AS IsReceiveCashCheckInSMS
+				FROM RollsMary.dbo.mAgent ma WITH(NOLOCK)
+				LEFT JOIN SUNERP.dbo.AgentProfileConditionSet ap WITH(NOLOCK)
+							ON ap.AgentCodeIn = ma.wAgentCodeIn
+							AND ap.RecStatus = 'A'  
+							AND ap.ProfileTranType = 'I'
+				LEFT JOIN SUNERP.dbo.AgentProfileConditionSet aplvl WITH(NOLOCK)
+							ON aplvl.AgentCodeIn = ma.wUpLvlAgentCodeIn
+							AND aplvl.RecStatus = 'A'
+							AND aplvl.ProfileTranType = 'D'
+				WHERE ma.wAgentCodeIn = @wAgentCodeIn
+			),cteSMSGroupSet AS (
+				SELECT wAgentCodeIn = @wAgentCodeIn , wStatus = MAX(CASE WHEN ISNULL(us1.wStatus,'T') = 'T' AND ISNULL(us2.wStatus,'T') = 'T' THEN 'T' ELSE 'A' END) 
+				FROM (SELECT wAgentCodeIn = @wAgentCodeIn) ma
+				LEFT JOIN [RollsMary].dbo.eUsrSMSGroupSet us1 ON ma.wAgentCodeIn =  us1.wAgentCodeIn AND us1.wSMSGrp = 'SMS_GRP_PROMO' AND us1.wOutputType = 'APP_UO'
+				LEFT JOIN [RollsMary].dbo.eUsrSMSGroupSet us2 ON ma.wAgentCodeIn = us2.wAgentCodeIn AND us2.wSMSGrp = 'SMS_GRP_PROMO' AND us2.wOutputType = 'SMS_UO' 
+			)
+			SELECT  ds.RowID, ds.AgentCodeIn, ProfileTranType = 'I', IsDefaultSetting = 'N', 
+					ds.IsBeforeMarkerNotify, ds.IsHoldCredit,  
+					ds.MarkerReturnDay, 
+					ds.IsMappingAssistantContact, 
+					ds.IsChipIOrCashNotify, 
+					ds.IsReceiveCashCheckInSMS, 
+					IsReceivePromoSMS = (CASE WHEN us.wStatus = 'A' THEN 'Y' ELSE 'N' END), 
+					RecStatus = 'A', UpdBy = @wUpdBy,RecordState = CASE WHEN ds.RowID = 0 THEN 'I' ELSE 'U' END
+			INTO #SetAgentUpdate_AgentProfileConditionSetTemp
+			FROM cteDownSet ds
+			INNER JOIN cteSMSGroupSet us ON ds.AgentCodeIn = us.wAgentCodeIn
+			WHERE ds.IsReceivePromoSMS <> (CASE WHEN us.wStatus = 'A' THEN 'Y' ELSE 'N' END)
+
+			IF EXISTS(SELECT 1 FROM #SetAgentUpdate_AgentProfileConditionSetTemp) BEGIN
+				DECLARE @sProcessJson NVARCHAR(MAX),
+						@sBaseJson NVARCHAR(MAX) = N'{
+											"TestMode": "0",
+											"NonceToken": "",
+											"LastUpdDT": ""
+											}';
+				SELECT @sProcessJson = (SELECT *,CreditAction = 'SYNC' FROM #SetAgentUpdate_AgentProfileConditionSetTemp FOR JSON PATH);
+
+				EXEC SUNERP.[spa].[SetProcessAgentProfileConditionSet] @sBaseJson,@sProcessJson, 0 ,'N',@pRtnCode OUTPUT,@pErrMessage OUTPUT;
+
+				IF @pRtnCode <> 0 BEGIN
+					RAISERROR(@pErrMessage,16,1);
+				END
+			END
+		END	
     END
 
 	-- OP#17353 && OP#17113_Fixbug 20180321 
 	--COMMIT
 	IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
-	    COMMIT
+	    COMMIT		
+		--ROLLBACK
 	END
 
 	/************************************************/
@@ -1522,11 +1620,13 @@ BEGIN TRY
     END CATCH
     /************************************************/
 
+	DECLARE @sActionName varchar(100) =  CASE WHEN @sSync_IMMEDIATE = 'Y' THEN 'AGENT_IMMEDIATE' ELSE N'AGENT' END 
+
 	-- Process Sync Api
 	IF (@wAppliedBy = 'HOLDER') BEGIN
 		EXEC [spa].[SynRecToOtherParties]
 				@pCompMainNo = @pRowCompNo,
-				@pActionName = N'AGENT',
+				@pActionName = @sActionName,
 				@pSyncRefRowID = @Auth_RowID,
 				@pSyncData = NULL,
 				@pActionType = N'I',
@@ -1535,7 +1635,7 @@ BEGIN TRY
 	END	
 	EXEC [spa].[SynRecToOtherParties]
 			@pCompMainNo = @pRowCompNo,
-			@pActionName = N'AGENT',
+			@pActionName = @sActionName,
 			@pSyncRefRowID = @RowID,
 			@pSyncData = NULL,
 			@pActionType = N'I',
@@ -1661,6 +1761,9 @@ BEGIN TRY
 	IF @pRtnCode <> 0 RAISERROR (@pErrMessage, 16, 1);
 	*/
 
+	-- VIP(OP#20718 生日系統需要拎mary 最新數據，Mary update 資料時要call 下 CRM SP)
+    EXEC [CRM].[spa].[SetVIPPersonForAgent] @wAgentCodeIn 
+		
     SET @pRtnCode = 0
     SET @pErrMessage = 'OK'
 
@@ -1911,6 +2014,8 @@ END CATCH
 	IF OBJECT_ID('tempdb..#sDataSet_SetUsrSMSTel_Tmp') IS NOT NULL
 		DROP TABLE #sDataSet_SetUsrSMSTel_Tmp
 
+	IF OBJECT_ID('tempdb..#SetAgentInsert_AgentProfileConditionSetTemp') IS NOT NULL
+		DROP TABLE #SetAgentInsert_AgentProfileConditionSetTemp
 
 
 GO

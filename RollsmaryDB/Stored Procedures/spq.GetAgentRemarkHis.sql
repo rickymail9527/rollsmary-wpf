@@ -7,6 +7,7 @@ CREATE PROCEDURE [spq].[GetAgentRemarkHis]
 	/*		
 		版面:	戶口->戶口備註管理
 		Remark:			@LoadData function
+		                --If do have any updates, please also update GetRptAgentRemarkHis
 	
 		exec [spq].[GetAgentRemarkHis] '','','','','','','','',null,null,'','','',null,1,20
 
@@ -57,6 +58,44 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+	-- dhml
+	/*declare @sRtnLst as TABLE
+       (
+		wCnt int,				
+		RowID BIGINT NOT NULL,				
+		wCompNo Int NOT NULL,
+		wCageCodeIn VarChar(14) NOT NULL,
+		wAgentCodeIn VarChar(14) NOT NULL,
+		wCurDateTime DateTime2 NOT NULL,
+		wForCompNo INT,
+		wRemark NVarChar(2000) NOT NULL,
+		wLocation NVarChar(200),
+		wImportance SmallInt NOT NULL,
+		wExpireDatetime DATETIME2,
+		wCrtBy BigInt NOT NULL,
+		wUserLineGrp NVarChar(10) NOT NULL,
+		wType VarChar(10) NOT NULL,
+		wUpdBy BIGINT,
+		wUpdDt dateTime2,
+		wCrtDept VarChar(30),
+		wForCompCName NVarChar(30),
+		wAgentCode NVarChar(20),
+		wAgentCName NVarChar(50),
+		wCrtByCName NVarChar(30),
+		wUpdByCName NVarChar(30),
+		wUsrId VarChar(15),
+		wLineGrp NVarChar(10),
+		wAgentCode_Display NVarChar(30),
+		wForFunction VarChar(200) NOT NULL,
+		wIsIncludeSubLevel Char(1) NOT NULL,
+		wForCompCNameForDG 	NVarChar(30) NOT NULL
+
+	   );
+	
+	
+	select * from @sRtnLst
+	return	*/
+	
 	SET @pLineGrp = ISNULL(@pLineGrp,'');
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn,'');
 	SET @pLocation = ISNULL(@pLocation,'');
@@ -68,7 +107,6 @@ BEGIN
 	SET @pImportance = ISNULL(@pImportance,0);
 	SET @pCrtByCName = ISNULL(@pCrtByCName,'');
 	SET @pUpdByCName = ISNULL(@pUpdByCName,'');
-
 	SET @pForFunc = ISNULL(@pForFunc, '');
 	SET @pKeyWords = ISNULL(@pKeyWords, '');
 
@@ -87,7 +125,7 @@ BEGIN
 	;WITH vwView AS(
 		SELECT     
 			arh.RowID, arh.wCompNo, arh.wCageCodeIn, arh.wAgentCodeIn, arh.wCurDateTime, arh.wForCompNo, arh.wRemark, arh.wLocation, arh.wImportance, 
-			arh.wExpireDatetime, arh.wCrtBy, arh.wUserLineGrp, arh.wType, arh.wUpdBy, arh.wUpdDt, arh.wCrtDept, arh.wForFunction,
+			arh.wExpireDatetime, arh.wCrtBy, arh.wUserLineGrp, arh.wType, arh.wUpdBy, arh.wUpdDt, arh.wCrtDept, arh.wForFunction, arh.wIsIncludeSubLevel,
 			c.wCName AS wForCompCName, a.wAgentCode, 
 			a.wCName AS wAgentCName, uc.wCName AS wCrtByCName, uu.wCName AS wUpdByCName, uc.wUsrId
 			,a.wLineGrp, a.wAgentCode_Display, a.wViewGrp --2017-04-24 加上wViewGrp
@@ -105,12 +143,13 @@ BEGIN
 		--LEFT JOIN 
 			--mCage AS cg ON cg.wCageCodeIn = arh.wCageCodeIn -- mod by Ivan Tsang (+ wFo)
 	)
-	SELECT COUNT(RowID) OVER () AS wCnt,
+	SELECT COUNT(vwView.RowID) OVER () AS wCnt,
 		RowID,wCompNo,wCageCodeIn,wAgentCodeIn,wCurDateTime,wForCompNo,wRemark,wLocation,wImportance,wExpireDatetime
 		,wCrtBy,wUserLineGrp,wType,wUpdBy,wUpdDt,wCrtDept,wForCompCName,wAgentCode, wAgentCName,wCrtByCName
-		,wUpdByCName,wUsrId, wLineGrp,wAgentCode_Display, wForFunction,
+		,wUpdByCName,wUsrId, wLineGrp,wAgentCode_Display, wForFunction, wIsIncludeSubLevel,
 		ISNULL(wForCompCName,N'集團') AS wForCompCNameForDG
 	FROM vwView 
+
 	WHERE 
 	     (@pLineGrp = '' OR  wLineGrp = @pLineGrp OR wViewGrp = @pLineGrp) AND --2017-4-25  R#30398 加上wLineGrp處理
 		 (@pAgentCodeIn = '' OR  wAgentCodeIn = @pAgentCodeIn) AND

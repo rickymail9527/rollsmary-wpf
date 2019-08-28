@@ -10,15 +10,25 @@ CREATE PROCEDURE [spq].[GetUoExpTranByAgentCodeInYearMth]
 )
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllExpTran AS (
 		  SELECT eet.RowID, eet.wCurDateTime, eet.wVoucherNo, eet.wAmount, eet.wAgentCodeIn, eet.wCompNo, eet.wCageCodeIn, eet.wPeriodCodeIn,eet.wCustName, eet.wExpCode, eet.wExpTypeCode 
 		  FROM dbo.eExpTran AS eet WITH (NOLOCK)
 		  UNION ALL
 		  SELECT vet.RowID, vet.wCurDateTime, vet.wVoucherNo, vet.wAmount, vet.wAgentCodeIn, vet.wCompNo, vet.wCageCodeIn, vet.wPeriodCodeIn,vet.wCustName, vet.wExpCode, vet.wExpTypeCode 
-		  FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArchExpTran = 'Y'
 	)
 	SELECT  e.RowID,e.wCurDateTime,e.wVoucherNo,em4.wCName,em2.wCName AS wExpCName,c.wCName AS wCompCName, cg.wCName AS wCageCName,
 			e.wCustName,e.wAmount,e.wAgentCodeIn,e.wCompNo, e.wCageCodeIn, e.wPeriodCodeIn

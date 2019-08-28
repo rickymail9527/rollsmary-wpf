@@ -151,7 +151,7 @@ BEGIN
 			From eIOUTran e
         	inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn			
 		WHERE
-			e.wTranType In ('IO','CIO','SO')  
+			e.wTranType In ('IO','CIO','SO','PO')  
 			And (e.wStatus = 'O' Or 
 					e.RowId In (Select wIOURid from eCapitalTranFreezeDtl Where wIOUType ='IOU'))
 			And (@pCompNo = 0 Or e.wCompNo = @pCompNo)
@@ -193,7 +193,7 @@ BEGIN
 				--(@pIsExpire = '' Or (@pIsExpire ='Y' And wExpireDay >0) Or (@pIsExpire ='N' And wExpireDay <=0))	
 				-- wExpireDay >0
 				-- And 
-					((e.wTableType = 'IOU' And (e.wTranType In ('IO','CIO') or  
+					((e.wTableType = 'IOU' And (e.wTranType In ('IO','CIO','PO') or  
 						(e.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null))
 					Or
 					(e.wTableType = 'SP' And (e.wTranType In ('IO','CIO') or  
@@ -219,6 +219,7 @@ BEGIN
 		DROP TABLE #sFreezeIOU
 
 END
+
 
 
 

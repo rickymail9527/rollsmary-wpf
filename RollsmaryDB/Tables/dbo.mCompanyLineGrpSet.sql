@@ -10,3 +10,5 @@ CREATE TABLE [dbo].[mCompanyLineGrpSet]
 [wExpireYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCompanyLineGrpSet_wExpireYearMth] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
+ALTER TABLE [dbo].[mCompanyLineGrpSet] ADD CONSTRAINT [PK_mCompanyLineGrpSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO

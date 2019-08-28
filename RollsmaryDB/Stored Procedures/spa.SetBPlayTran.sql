@@ -57,7 +57,7 @@ GO
 			, wExchangeStatus CHAR(1), wCapLimitAmt NUMERIC(18, 4), wForeignType CHAR(1), wForeignCommRate NUMERIC(18, 4), wIsSecretPlay CHAR(1)
 			, wIsMaxIOU CHAR(1), wStoreLocal NUMERIC(18, 4), wLocalFxRate NUMERIC(12, 6), wLocalFxRateDiff NUMERIC(12,6), wMaxIOUHoldAmt NUMERIC(18, 4)
 			, wIsStoreLocal CHAR(1), wTelbSessionID VARCHAR(35), wTelebetRid BIGINT, wTelebetSessionID BIGINT, wExchangeCurrCode VARCHAR(3), wIOURtnDigit INT, wRollSource VARCHAR(15)
-			, wIsDiffRate CHAR(1), wRateType CHAR(1), wSourceCurrCode VARCHAR(3)
+			, wIsDiffRate CHAR(1), wRateType CHAR(1), wSourceCurrCode VARCHAR(3), wRewardCommRate NUMERIC(18,4), wGuid VARCHAR(30)
 	    )
 	    
 	    -- better don't put everything within try, for example
@@ -92,7 +92,7 @@ GO
 						,wCapLimitAmt,wForeignType,wForeignCommRate,wIsSecretPlay,wIsMaxIOU,wStoreLocal
 						,wLocalFxRate,wLocalFxRateDiff,wMaxIOUHoldAmt,wIsStoreLocal,wTelbSessionID
 						,wTelebetRid, wTelebetSessionID, wExchangeCurrCode, wIOURtnDigit, wRollSource
-						,wIsDiffRate, wRateType, wSourceCurrCode
+						,wIsDiffRate, wRateType, wSourceCurrCode, wRewardCommRate, wGuid
 						)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eBPlayTran','','N','N','N','') to get below string
@@ -104,7 +104,7 @@ GO
 						,wCapLimitAmt,wForeignType,wForeignCommRate,wIsSecretPlay,wIsMaxIOU,wStoreLocal
 						,wLocalFxRate,wLocalFxRateDiff,wMaxIOUHoldAmt,wIsStoreLocal,wTelbSessionID
 						,wTelebetRid, wTelebetSessionID, ISNULL(wExchangeCurrCode,'HKD'), ISNULL(wIOURtnDigit, -2), ISNULL(wRollSource, '')
-						,ISNULL(wIsDiffRate, 'N'), wRateType, wSourceCurrCode
+						,ISNULL(wIsDiffRate, 'N'), wRateType, wSourceCurrCode, wRewardCommRate, wGuid
 				FROM
 					#sDataSet_SetBPlayTran
 
@@ -134,7 +134,7 @@ GO
 						 , wTelebetRid = tmp.wTelebetRid, wTelebetSessionID = tmp.wTelebetSessionID
 						 , wExchangeCurrCode = ISNULL(tmp.wExchangeCurrCode, ct.wExchangeCurrCode), wIOURtnDigit = ISNULL(tmp.wIOURtnDigit, ct.wIOURtnDigit)
 						 , wRollSource = ISNULL(tmp.wRollSource, ct.wRollSource), wIsDiffRate = ISNULL(tmp.wIsDiffRate, ct.wIsDiffRate)
-						 ,ct.wRateType =  tmp.wRateType, ct.wSourceCurrCode = tmp.wSourceCurrCode
+						 ,ct.wRateType =  tmp.wRateType, ct.wSourceCurrCode = tmp.wSourceCurrCode, ct.wRewardCommRate = tmp.wRewardCommRate, ct.wGuid = tmp.wGuid
 	            FROM
 	            	[dbo].[eBPlayTran] ct 
 	            INNER JOIN
@@ -203,4 +203,6 @@ GO
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
+
+
 GO

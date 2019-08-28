@@ -50,7 +50,8 @@ BEGIN
     CREATE TABLE #sDataSet_OfflineRIDMapping
     (
         RowID BIGINT,
-        wTranDtlRID BIGINT,
+		wHeadTranDtlRID BIGINT ,
+		wTailTranDtlRID BIGINT ,
         wTableName VARCHAR(50),
         wOfflineRID BIGINT,
         wMappingStr VARCHAR(50),
@@ -161,7 +162,8 @@ BEGIN
                 INSERT INTO #sDataSet_OfflineRIDMapping
                 (
                     RowID,
-                    wTranDtlRID,
+					wHeadTranDtlRID ,
+					wTailTranDtlRID ,
                     wTableName,
                     wOfflineRID,
                     wMappingStr,
@@ -169,6 +171,7 @@ BEGIN
                     wIsDeleted
                 )
                 SELECT	0,
+						0,
 						0,
 						'eCustWinLossRemark',
 						@sRowID,
@@ -248,7 +251,8 @@ BEGIN
 					INSERT INTO #sDataSet_OfflineRIDMapping
 					(
 						RowID,
-						wTranDtlRID,
+						wHeadTranDtlRID ,
+						wTailTranDtlRID ,
 						wTableName,
 						wOfflineRID,
 						wMappingStr,
@@ -256,6 +260,7 @@ BEGIN
 						wIsDeleted
 					)
 					SELECT	DISTINCT
+							0,
 							0,
 							0,
 							'eCustWinLossReading',
@@ -577,14 +582,16 @@ BEGIN
                 INSERT INTO #sDataSet_OfflineRIDMapping
                 (
                     RowID,
-                    wTranDtlRID,
-                    wTableName,
+                    wHeadTranDtlRID ,
+					wTailTranDtlRID ,
+					wTableName,
                     wOfflineRID,
                     wMappingStr,
                     wOnlineRID,
                     wIsDeleted
                 )
                 SELECT	0,
+						0,
 						0,
 						'eCustWinLossRemark',
 						@sRowID,
@@ -849,7 +856,8 @@ BEGIN
         SET @pOfflineRIDMappingXML =
         (
             SELECT sdsorm.RowID,
-                    sdsorm.wTranDtlRID,
+                    sdsorm.wHeadTranDtlRID,
+					sdsorm.wTailTranDtlRID,
                     sdsorm.wTableName,
                     sdsorm.wOfflineRID,
                     sdsorm.wMappingStr,

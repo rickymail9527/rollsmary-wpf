@@ -1,9 +1,9 @@
 CREATE TABLE [dbo].[eChipIntTmp_Dtl]
 (
 [RowID] [int] NOT NULL IDENTITY(1, 1),
-[wPeriod] [char] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wDate] [date] NULL,
+[wPeriod] [char] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wDate] [date] NOT NULL,
 [wShift1_Open] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipIntT__wShif__17C67F82] DEFAULT ((0)),
 [wShift1_Close] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipIntT__wShif__18BAA3BB] DEFAULT ((0)),
 [wShift2_Open] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipIntT__wShif__19AEC7F4] DEFAULT ((0)),
@@ -22,11 +22,11 @@ CREATE TABLE [dbo].[eChipIntTmp_Dtl]
 [wTotalInterest] [numeric] (18, 8) NULL CONSTRAINT [DF__eChipIntT__wTota__2338322E] DEFAULT ((0)),
 [wTotalInterestOverDueDeduct] [numeric] (18, 8) NULL CONSTRAINT [DF__eChipIntT__wTota__242C5667] DEFAULT ((0)),
 [wTotalRealInterest] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipIntT__wTota__5B890EF7] DEFAULT ((0)),
-[wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wFxRate] [numeric] (12, 6) NULL,
 [wUserLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eChipIntTmp_Dtl_wUserLineGrp] DEFAULT ('')
 ) ON [PRIMARY]
 GO
-CREATE CLUSTERED INDEX [PI_eChipIntTmp_Dtl01] ON [dbo].[eChipIntTmp_Dtl] ([wPeriod], [wAgentCodeIn], [wDate]) ON [PRIMARY]
+ALTER TABLE [dbo].[eChipIntTmp_Dtl] ADD CONSTRAINT [PK_eChipIntTmp_Dtl] PRIMARY KEY NONCLUSTERED  ([wPeriod], [wAgentCodeIn], [wDate], [wLocationGrp], [wCurrCode]) ON [OLTP_IFG]
 GO

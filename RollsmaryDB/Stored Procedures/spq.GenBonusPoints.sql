@@ -41,12 +41,22 @@ BEGIN
 		--AND ag.wAgentCodeIn IN ('1000048718', '1000048722', '1000048719', '1000048723')
 		;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wCompNo, wRolling, wPeriodCodeIn, wShowType from arch.vwRollTran WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wCompNo, wRolling, wPeriodCodeIn, wShowType from arch.vwRollTran WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wCompNo, wRolling, wPeriodCodeIn, wShowType from dbo.eRollTran
 	),
@@ -224,6 +234,7 @@ END
 		DROP TABLE #tResult
 
 END
+
 
 
 

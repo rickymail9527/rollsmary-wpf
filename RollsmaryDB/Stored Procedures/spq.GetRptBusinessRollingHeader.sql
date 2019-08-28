@@ -55,8 +55,8 @@ BEGIN
 	CREATE TABLE #sTmpLevelListOwn (
 		wAgentCodeIn VARCHAR(14),
 		wAgentCode NVARCHAR(20),
-		wAgentCode_Display NVARCHAR(30),
-		wAgentCName NVARCHAR(30),
+		wAgentCode_Display NVARCHAR(60),
+		wAgentCName NVARCHAR(100),
 		wSort1 NVARCHAR(20),
 		wSort2 NVARCHAR(20),
 		wSort3 NVARCHAR(20),
@@ -102,8 +102,22 @@ BEGIN
 	BEGIN 
 		SET @sCurYearMth = ( CONVERT(NVARCHAR(6), DATEADD(MONTH, - @sCount, convert(DATETIME, @pYearMth + '01')), 112) )
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@sCurYearMth)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@sCurYearMth)
+
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchForeignTran VARCHAR(1);
+			
+
+		SET @sTable = 'eForeignTran';
+		SET @sDateTime = @sCurYearMth;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchForeignTran OUTPUT;	--varchar(1)
+
+
 
 		TRUNCATE TABLE #sTmpLevelList
 		TRUNCATE TABLE #sTmpLevelListOwn
@@ -155,6 +169,8 @@ BEGIN
 			ON ma.wAgentCodeIn = mabrm.wAgentCodeIn
 		LEFT JOIN dbo.mAgentExt mae
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
+		LEFT JOIN mAgentIdentity mi 
+			ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 		WHERE mabrm.wYearMth = @sCurYearMth
 			AND (
 				(mabrm.wRollingAPlay) <> 0 -- Have A Rolling
@@ -172,7 +188,7 @@ BEGIN
 				OR
 				(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 				)
-			AND (mae.wMarketLevelType = @pMarketLevelType OR @pMarketLevelType = '') 
+			AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR @pMarketLevelType = '') 
 		GROUP BY mabrm.wAgentCodeIn,
 			mabrm.wCurrCode
 
@@ -191,6 +207,8 @@ BEGIN
 				ON ma.wAgentCodeIn = mabrm.wAgentCodeIn
 			LEFT JOIN dbo.mAgentExt mae
 				ON mae.wAgentCodeIn = ma.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi 
+				ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 			WHERE mabrm.wYearMth = @sCurYearMth
 				AND (
 					(mabrm.wRollingAPlay) <> 0 -- Have A Rolling
@@ -208,7 +226,7 @@ BEGIN
 					OR
 					(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 					)
-				AND (mae.wMarketLevelType = @pMarketLevelType OR @pMarketLevelType = '') 
+				AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR @pMarketLevelType = '') 
 			GROUP BY mabrm.wAgentCodeIn,
 				mabrm.wCurrCode
 			)
@@ -260,6 +278,8 @@ BEGIN
 				ON ma.wAgentCodeIn = eotd.wAgentCodeIn
 			LEFT JOIN dbo.mAgentExt mae
 				ON mae.wAgentCodeIn = ma.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi 
+				ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 			WHERE eotd.wStatusOperate NOT IN ('4', '9')
 				AND eotd.wAgentCodeIn <> ''
 				AND eotd.wRolling <> 0
@@ -276,7 +296,7 @@ BEGIN
 					OR
 					(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 					)
-				AND (mae.wMarketLevelType = @pMarketLevelType OR @pMarketLevelType = '')  
+				AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR @pMarketLevelType = '')  
 			GROUP BY eotd.wAgentCodeIn,
 				eotd.wCapitalCurrCode
 
@@ -303,6 +323,8 @@ BEGIN
 					ON ma.wAgentCodeIn = eotd.wAgentCodeIn
 				LEFT JOIN dbo.mAgentExt mae
 					ON mae.wAgentCodeIn = ma.wAgentCodeIn
+				LEFT JOIN mAgentIdentity mi 
+					ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 				WHERE eotd.wStatusOperate NOT IN ('4', '9')
 					AND eotd.wAgentCodeIn <> ''
 					AND eotd.wRolling <> 0
@@ -319,7 +341,7 @@ BEGIN
 						OR
 						(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 						)
-					AND (mae.wMarketLevelType = @pMarketLevelType OR @pMarketLevelType = '')  
+					AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR @pMarketLevelType = '')  
 				GROUP BY eotd.wAgentCodeIn,
 					eotd.wCapitalCurrCode
 				)
@@ -352,7 +374,7 @@ BEGIN
 			WITH cteAllForeignTranDtl AS (
 				SELECT eftd.wAgentCodeIn, eftd.wCapitalCurrCode, eftd.wPeriodCodeIn, eftd.wCageCodeIn, eftd.wCompNo, eftd.wStatusForeign, eftd.wRolling FROM dbo.eForeignTranDtl AS eftd
 				UNION ALL
-				SELECT vftd.wAgentCodeIn, vftd.wCapitalCurrCode, vftd.wPeriodCodeIn, vftd.wCageCodeIn, vftd.wCompNo, vftd.wStatusForeign, vftd.wRolling FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArch = 'Y'
+				SELECT vftd.wAgentCodeIn, vftd.wCapitalCurrCode, vftd.wPeriodCodeIn, vftd.wCageCodeIn, vftd.wCompNo, vftd.wStatusForeign, vftd.wRolling FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArchForeignTran = 'Y'
 			)
 			INSERT INTO #sTmpAgentList (
 				wAgentCodeIn,
@@ -372,6 +394,8 @@ BEGIN
 				ON ma.wAgentCodeIn = eotd.wAgentCodeIn
 			LEFT JOIN dbo.mAgentExt mae
 				ON mae.wAgentCodeIn = ma.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi 
+				ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 			WHERE eotd.wStatusForeign NOT IN ('4', '9')
 				AND eotd.wAgentCodeIn <> ''
 				AND eotd.wRolling <> 0
@@ -388,7 +412,7 @@ BEGIN
 					OR
 					(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 					)
-				AND (mae.wMarketLevelType = @pMarketLevelType OR @pMarketLevelType = '')  
+				AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END)  = @pMarketLevelType OR @pMarketLevelType = '')  
 			GROUP BY eotd.wAgentCodeIn,
 				eotd.wCapitalCurrCode
 
@@ -397,7 +421,7 @@ BEGIN
 			;WITH cteAllForeignTranDtl AS (
 				SELECT eftd.wAgentCodeIn, eftd.wCapitalCurrCode, eftd.wPeriodCodeIn, eftd.wCageCodeIn, eftd.wCompNo, eftd.wStatusForeign, eftd.wRolling FROM dbo.eForeignTranDtl AS eftd
 				UNION ALL
-				SELECT vftd.wAgentCodeIn, vftd.wCapitalCurrCode, vftd.wPeriodCodeIn, vftd.wCageCodeIn, vftd.wCompNo, vftd.wStatusForeign, vftd.wRolling FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArch = 'Y'
+				SELECT vftd.wAgentCodeIn, vftd.wCapitalCurrCode, vftd.wPeriodCodeIn, vftd.wCageCodeIn, vftd.wCompNo, vftd.wStatusForeign, vftd.wRolling FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArchForeignTran = 'Y'
 			),
 			cteRolling
 			AS (
@@ -415,6 +439,8 @@ BEGIN
 					ON ma.wAgentCodeIn = eotd.wAgentCodeIn
 				LEFT JOIN dbo.mAgentExt mae
 					ON mae.wAgentCodeIn = ma.wAgentCodeIn
+				LEFT JOIN mAgentIdentity mi 
+					ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 				WHERE eotd.wStatusForeign NOT IN ('4', '9')
 					AND eotd.wAgentCodeIn <> ''
 					AND eotd.wRolling <> 0
@@ -431,7 +457,7 @@ BEGIN
 						OR
 						(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 						)
-					AND (mae.wMarketLevelType = @pMarketLevelType OR @pMarketLevelType = '')  
+					AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR @pMarketLevelType = '')  
 				GROUP BY eotd.wAgentCodeIn,
 					eotd.wCapitalCurrCode
 				)
@@ -491,6 +517,9 @@ BEGIN
 	ORDER BY ma.wAgentCode, ma.wAgentLevel
 
 	----------------------------------------------------------------------------
+	IF OBJECT_ID('tempdb..#sShareHolderList') IS NOT NULL
+		DROP TABLE #sShareHolderList;
+
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
 

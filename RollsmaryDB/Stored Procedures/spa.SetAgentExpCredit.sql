@@ -74,7 +74,7 @@ BEGIN
 
 		IF	(ISNULL(@sXMLmAgentExt,'')!='')
 		BEGIN   
-			EXEC spa.SetAgentExt @sXMLmAgentExt, 'I', @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
+			EXEC spa.SetAgentExt @sXMLmAgentExt, 'I', @pMainCompNo, 'Y', @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
 
 			IF @pErrCode > 0 BEGIN			
 			RAISERROR ('UPDATE Agent Ext ERROR', 16, 1);
@@ -153,7 +153,7 @@ BEGIN
                        
 		IF	(ISNULL(@sXMLmAgentExt,'')!='')
 		BEGIN                           
-			EXEC spa.SetAgentExt @sXMLmAgentExt, 'U', @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
+			EXEC spa.SetAgentExt @sXMLmAgentExt, 'U', @pMainCompNo, 'Y', @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
  
 			IF @pErrCode > 0 BEGIN
 			RAISERROR ('UPDATE SetAgent Ext ERROR', 16, 1);

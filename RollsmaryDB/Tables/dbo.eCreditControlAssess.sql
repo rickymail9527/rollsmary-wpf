@@ -18,6 +18,8 @@ CREATE TABLE [dbo].[eCreditControlAssess]
 GO
 ALTER TABLE [dbo].[eCreditControlAssess] ADD CONSTRAINT [PK__eCreditC__FFEE7451B148D9FE] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eCreditControlAssess_01] ON [dbo].[eCreditControlAssess] ([wAgentCodeIn]) INCLUDE ([RowID], [wRemark]) ON [PRIMARY]
+GO
 CREATE NONCLUSTERED INDEX [PI_eCreditControlAssess02] ON [dbo].[eCreditControlAssess] ([wDate]) INCLUDE ([RowID], [wAgentCodeIn]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eCreditControlAssess01] ON [dbo].[eCreditControlAssess] ([wDept], [wStatus]) INCLUDE ([wAgentCodeIn], [wDate], [wRefNo]) ON [PRIMARY]

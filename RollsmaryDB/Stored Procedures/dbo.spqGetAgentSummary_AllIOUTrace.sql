@@ -56,7 +56,8 @@ BEGIN
 		wAgentCName NVARCHAR(30),
 		wCustCName NVARCHAR(30),
 		wUserCName NVARCHAR(30),
-		wGroupAllTotal_Real numeric(18, 4) default 0
+		wGroupAllTotal_Real numeric(18, 4) default 0,
+		wCageCName NVARCHAR(30)
     )
 	/* for edmx 
 	declare @vTmpIOUList Table (
@@ -86,7 +87,8 @@ BEGIN
 		wAgentCName NVARCHAR(30),
 		wCustCName NVARCHAR(30),
 		wUserCName NVARCHAR(30),
-		wGroupAllTotal_Real numeric(18, 4) default 0
+		wGroupAllTotal_Real numeric(18, 4) default 0,
+		wCageCName NVARCHAR(30)
     )
 	select * from @vTmpIOUList;return;
 	*/
@@ -202,7 +204,7 @@ BEGIN
 				inner join mAgent ag2 WITH (NOLOCK) on ag2.wAgentCodeIn = iou.wAgentCodeIn
 				LEFT JOIN TmpIOUAfterRtnList ir on ir.wTranType=iou.wTranType And ir.wRefNo=iou.wRefNo And ir.wAgentCodeIn=iou.wAgentCodeIn And ir.wIOUType = 'IOU'
 			WHERE iou.wAgentCodeIn In (Select wAgentCodeIn From #sTmpLevelList)
-				And iou.wTranType in ('SO', 'IO', 'CIO')
+				And iou.wTranType in ('SO', 'IO', 'CIO','PO')
 				And (iou.wTranType In ('IO','CIO') or (iou.wTranType IN ('SO') and ag2.wShareLevel = @sRequestAgentShareLevel) or @pShow2ndShareIOU = 'Y')
 				And (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) >= @pStartDateTime)
 				AND	Convert(date, ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)) < @pStartDateTime	
@@ -260,7 +262,7 @@ BEGIN
 				inner join mAgent ag2 WITH (NOLOCK) on ag2.wAgentCodeIn = iou.wAgentCodeIn
 				INNER JOIN TmpIOUAfterOwnList ir on ir.wTranType=iou.wTranType And ir.wRefNo=iou.wRefNo And ir.wAgentCodeIn=iou.wAgentCodeIn And ir.wIOUType = 'IOU'
 			WHERE iou.wAgentCodeIn In (Select wAgentCodeIn From #sTmpLevelList)
-				And iou.wTranType in ('SR', 'IR', 'CIR')
+				And iou.wTranType in ('SR', 'IR', 'CIR','PR')
 				And (iou.wTranType In ('IR','CIR') or (iou.wTranType IN ('SR') and ag2.wShareLevel = @sRequestAgentShareLevel) or @pShow2ndShareIOU = 'Y')
 				--And (iou.wStatus = 'O' or convert(date, CASE WHEN iou.wCheckOutDateTime > iou.wLastSettleDate THEN iou.wCheckOutDateTime ELSE iou.wLastSettleDate END) >= @pStartDateTime)
 				AND	Convert(date, ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)) < @pStartDateTime	
@@ -297,9 +299,10 @@ BEGIN
 				(CASE WHEN e.wTranType In ('IO','IR') THEN 'IOU' 
 					  WHEN e.wTranType In ('SO','SR') THEN N'股本' 
 					  WHEN e.wTranType In ('CIO','CIR') THEN N'公U' 
+					  WHEN e.wTranType IN ('PO','PR') THEN 'Poker Marker'
 				 ELSE '' END) as wIOUTypeDesc, (CASE WHEN e.wTranType like '%R%' THEN N'還' ELSE N'借' END) as wTypeDesc,
 				e.wAgentCodeIn, e.wCustomerRid, e.wRefNo,e.wCurrCode,e.wAmount, e.wAmountHKD AS wAmountHKD, '' as wSiteDesc, e.wRemark, e.wUpdBy, e.wCageTotal, e.wGroupTotal, e.wGroupAllTotal,
-				e.wIsVoid, e.wVoidRid, e.wSettleCompNo 
+				e.wIsVoid, e.wVoidRid, e.wSettleCompNo, e.wCageCodeIn 
 			From eIOUTran e WITH (NOLOCK)
 			inner join mAgent ag2 WITH (NOLOCK) on ag2.wAgentCodeIn = e.wAgentCodeIn 
 			Where  	Convert(date, ISNULL(e.wCheckOutDateTime,e.wCurDateTime)) >= @pStartDateTime
@@ -315,7 +318,7 @@ BEGIN
 					  WHEN s.wType ='C' THEN N'現金' 
 				 ELSE '' END) as wIOUTypeDesc, (CASE WHEN wTranType like '%R%' THEN N'還' ELSE N'借' END) as wTypeDesc,
 				s.wAgentCodeIn, s.wCustomerRid, s.wRefNo,s.wSettleCurrCode AS wCurrCode ,s.wAmount as wAmount,s.wAmountHKD as wAmountHKD, isnull((CASE WHEN s.wType = 'F' THEN u.wTitle ELSE s.wBetLocation END),'') as wSiteDesc,
-				s.wRemark, s.wUpdBy, 0 as wCageTotal, s.wGroupTotal, s.wGroupAllTotal, wIsVoid, wVoidRid, wSettleCompNo 
+				s.wRemark, s.wUpdBy, 0 as wCageTotal, s.wGroupTotal, s.wGroupAllTotal, wIsVoid, wVoidRid, wSettleCompNo, s.wCageCodeIn 
 			From eSpecialIOUTran s WITH (NOLOCK)
 			inner join mAgent ag2 WITH (NOLOCK) on ag2.wAgentCodeIn = s.wAgentCodeIn
 			Left Join (Select wType, wCode, wTitle from mLookup WITH (NOLOCK) Where wType = 'IOUSITE') u on u.wCode = s.wSite
@@ -329,12 +332,13 @@ BEGIN
 	Insert into #sTmpIOUList
 		Select f.wCompNo, f.wCurDateTime, f.wTranType, f.wIOUTypeDesc, f.wTypeDesc, f.wAgentCodeIn, f.wCustomerRid, f.wRefNo,f.wCurrCode,wAmount =  convert(numeric(18, 4), f.wAmount),wAmountHKD =  convert(numeric(18, 4), f.wAmountHKD), f.wSiteDesc,
    			   f.wRemark, f.wUpdBy, f.wCageTotal, f.wGroupTotal, f.wGroupAllTotal, f.wIsVoid, f.wVoidRid, f.wSettleCompNo,
-			   c.wCName as wCompCName, a.wAgentCode_Display, a.wCName as wAgentCName, cust.wCustCName, u.wCName as wUserCName, 0 as wGroupAllTotal_Real 
+			   c.wCName as wCompCName, a.wAgentCode_Display, a.wCName as wAgentCName, cust.wCustCName, u.wCName as wUserCName, 0 as wGroupAllTotal_Real, mcg.wCName AS wCageCName
 		From TmpAllIOU f
 		Left Join mCompany c WITH (NOLOCK) on c.wCompNo = f.wCompNo
 		Left Join mAgent a WITH (NOLOCK) on a.wAgentCodeIn = f.wAgentCodein
 		Left Join mUsr u WITH (NOLOCK) on u.RowId = f.wUpdBy
 		Left Join mCustomer cust WITH (NOLOCK) on cust.RowID = f.wCustomerRid
+		LEFT JOIN dbo.mCage mcg WITH(NOLOCK) ON mcg.wCageCodeIn = f.wCageCodeIn
 		Order by wCurDateTime desc
 	------------------------------------------------------------------------------------------
 	-- Calculate wGroupAllTotal_Real From @sBFIOUBalace

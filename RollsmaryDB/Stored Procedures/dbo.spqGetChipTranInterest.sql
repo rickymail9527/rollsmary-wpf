@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 /*
-	已派存款回贈
+	已派回贈
 */
 CREATE PROCEDURE [dbo].[spqGetChipTranInterest] (
 	/*

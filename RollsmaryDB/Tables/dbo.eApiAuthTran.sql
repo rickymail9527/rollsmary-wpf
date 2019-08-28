@@ -20,6 +20,19 @@ ALTER TABLE [dbo].[eApiAuthTran] ADD CONSTRAINT [PK_eApiAuthTran] PRIMARY KEY CL
 GO
 CREATE NONCLUSTERED INDEX [PI_eApiAuthTran01] ON [dbo].[eApiAuthTran] ([wAgentCodeIn]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eApiAuthTran02] ON [dbo].[eApiAuthTran] ([wReferGuid]) INCLUDE ([RowID], [wType]) ON [OLTP_DFG]
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'(Empty) -  錯
+IVR_CHANGE - 修改 IVR 密碼
+IVR_PARTIAL - 認證
+IVR_PARTIAL_CHANGE - 認證後修改 IVR 密碼
+IVR_RESET - RESET IVR (無用)
+SETEXPTRANSFER - 綜合理財, 轉帳
+SETEXPTRANSFER_V2 - 綜合理財, 轉帳 V2
+SETTRANSFERCENTRE - 綜合理財
+SYNC_EXPENSE - 消費預訂
+SYNC_EXPENSE_V2 - 消費預訂 V2', 'SCHEMA', N'dbo', 'TABLE', N'eApiAuthTran', 'COLUMN', N'wProcessType'
+GO
 EXEC sp_addextendedproperty N'MS_Description', N'Reset One Time Password Counter', 'SCHEMA', N'dbo', 'TABLE', N'eApiAuthTran', 'COLUMN', N'wResetOTPCnt'
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'C=Closed, O=Open, F=Fail', 'SCHEMA', N'dbo', 'TABLE', N'eApiAuthTran', 'COLUMN', N'wStatus'

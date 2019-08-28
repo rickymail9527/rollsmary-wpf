@@ -1098,6 +1098,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
 
             GetMDContactNotesLstResult _model = new GetMDContactNotesLstResult();
+            var _IsEditByMDFollow = 'N';
             if (curGetRollTranInForPlaceByCageV2 != null) {
                 _model.RowID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
                 _model.wMDContactRID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
@@ -1119,6 +1120,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else {
                     _model.wOnSiteContactBy = MDContactNotesData.wOnSiteContactBy;
                     _model.wMDFollowBy = _model.wMDUpdBy;
+                    _IsEditByMDFollow = 'Y';
                 }
                 //_model.wOnSiteContactBy = _model.wMDUpdBy ?? 0;
                 //_model.wMDFollowBy = _model.wMDFollowBy ?? 0;
@@ -1169,6 +1171,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             _rt.pLst = pLst.ToArray();
             _rt.pDltLst = pDtlLst.ToArray();
             _rt.bActionType = _model.wMDContactRID == 0 ? 'I' : 'U';
+            _rt.pIsEditbyMDFollow = _IsEditByMDFollow;
             _rt.bMainCompNo = LoginInfo.wCompMainNo;
 
             try {
@@ -1543,7 +1546,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             if (SelectedMDType == "A") {
                 if (/*string.IsNullOrEmpty(AuthIdentityKey) ||*/
                     (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled)) ||
-                //    string.IsNullOrEmpty(MeetUpReasonCBStr) ||
+                    //    string.IsNullOrEmpty(MeetUpReasonCBStr) ||
                     string.IsNullOrEmpty(MeetUpReasonCB.SelectItemStr) ||
                     string.IsNullOrEmpty(ReferralFollowKey) ||
                     string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) ||
@@ -1570,4 +1573,3 @@ namespace RollsMary.Place.ViewModel.PopUp {
     }
 
 }
-

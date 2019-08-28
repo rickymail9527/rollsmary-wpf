@@ -36,7 +36,7 @@ BEGIN
 		[wRefNo] VARCHAR(200),
 		[wAgentCode] NVARCHAR(20),
 		[wAgentCode_Display] NVARCHAR(30),
-		[wAgentCName] NVARCHAR(30),
+		[wAgentCName] NVARCHAR(50),
 		[wAgentStaff] NVARCHAR(100),
 		[wSunCityline] VARCHAR(1),
 		[wPenaltyRtnAmount] NUMERIC(18, 4),
@@ -51,7 +51,8 @@ BEGIN
 		[wCurrCode] VARCHAR(3),
 		[wCurrCodeCName] NVARCHAR(10),
 		[wRateType] CHAR(1),
-		[wFxRate] NUMERIC(12, 6)
+		[wFxRate] NUMERIC(12, 6),
+		[wCageCodeIn] VARCHAR(14)
 	)
 
 	SELECT * FROM @Result
@@ -106,7 +107,8 @@ BEGIN
 		iou.wRateType,
 		iou.wFxRate,
 		iou.wSourceFxRate, 
-		iou.wSourceCurrCode
+		iou.wSourceCurrCode,
+		iou.wCageCodeIn
 	INTO	#temp
 	FROM	cteAllIOUTran AS iou INNER JOIN
 			dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
@@ -120,7 +122,7 @@ BEGIN
 	UPDATE #temp SET wRefNo = ''
 	WHERE @pIsIOURefNo_AutoGen = 0 OR wSunCityline <> 'Y'
 
-	IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR')) > 0
+	IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR','PR')) > 0
 	BEGIN
 		DECLARE @pRefNo	 VARCHAR(15),
 				@pBorrower	NVARCHAR(30),

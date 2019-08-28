@@ -61,7 +61,7 @@ BEGIN
 			);
 	--SELECT * FROM  @Result	RETURN
 	
-	Create table #sCurrList
+	Create table #sCurrList_Telebet
 	(	
 		wCurr varchar(3),
 		wCName nvarchar(20),
@@ -84,7 +84,7 @@ BEGIN
 		wGUID VARCHAR(30)
 	)
 
-	Insert into #sCurrList (wCurr, wCName, wEName, wFxRate, wFxRateDivide, wToCurr)
+	Insert into #sCurrList_Telebet (wCurr, wCName, wEName, wFxRate, wFxRateDivide, wToCurr)
 	EXEC dbo.spqGetCurrList '', 'HKD', '', '';	
 
 	DECLARE @sThisTableName VARCHAR(50) = 'eTelebetTran', -- For RowID
@@ -767,7 +767,7 @@ BEGIN
 					,wRemark = N'內部轉帳' + @sSessionIDRemark
 					,wSysRemark = N'內部轉帳' + @sSessionIDRemark
 					FROM #sTeleBetInternalTran it 
-					INNER JOIN #sCurrList cl
+					INNER JOIN #sCurrList_Telebet cl
 					ON it.wCurrCode = cl.wCurr
 					WHERE it.wRunID = @sRunIndex
 					FOR XML RAW('TransferModelDtl'), TYPE), 
@@ -800,7 +800,7 @@ BEGIN
 					,wSysRemark = N'內部轉帳' + @sSessionIDRemark
 
 					FROM #sTeleBetInternalTran it 
-					INNER JOIN #sCurrList cl
+					INNER JOIN #sCurrList_Telebet cl
 					ON it.wCurrCode = cl.wCurr
 					WHERE it.wRunID = @sRunIndex
 					FOR XML RAW('TransferModelDtl'), TYPE),
@@ -875,7 +875,7 @@ BEGIN
 						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
 						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
 						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
 						INNER JOIN dbo.mAgent ma
 						ON ma.wAgentCodeIn = @sTransferAgentCodeIn
@@ -910,7 +910,7 @@ BEGIN
 						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
 
 						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
 						INNER JOIN dbo.mAgent ma
 						ON ma.wAgentCodeIn = it.wAgentCodeIn
@@ -944,7 +944,7 @@ BEGIN
 						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
 						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
 						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
 						INNER JOIN dbo.mAgent ma
 						ON ma.wAgentCodeIn = @sTransferAgentCodeIn
@@ -981,7 +981,7 @@ BEGIN
 						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
 
 						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
 						INNER JOIN dbo.mAgent ma
 						ON ma.wAgentCodeIn = it.wAgentCodeIn
@@ -1463,7 +1463,7 @@ BEGIN
 						,wCustomer = ''
 						,wPrtPage = ''
 						FROM #sTeleBetInternalTran it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
 						INNER JOIN dbo.mAgent ma
 						ON ma.wAgentCodeIn = @sTransferAgentCodeIn
@@ -1552,7 +1552,7 @@ BEGIN
 						,wCustomer = ''
 						,wPrtPage = ''
 						FROM #sTeleBetInternalTran it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
 						INNER JOIN dbo.mAgent ma
 						ON ma.wAgentCodeIn = @sTransferAgentCodeIn
@@ -1654,7 +1654,7 @@ BEGIN
 							,wCustomer = ''
 							,wPrtPage = ''
 							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
+							INNER JOIN #sCurrList_Telebet cl
 							ON it.wCurrCode = cl.wCurr
 							INNER JOIN dbo.mAgent ma
 							ON ma.wAgentCodeIn = @sTransferAgentCodeIn
@@ -1743,7 +1743,7 @@ BEGIN
 							,wCustomer = ''
 							,wPrtPage = ''
 							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
+							INNER JOIN #sCurrList_Telebet cl
 							ON it.wCurrCode = cl.wCurr
 							INNER JOIN dbo.mAgent ma
 							ON ma.wAgentCodeIn = it.wAgentCodeIn
@@ -1834,7 +1834,7 @@ BEGIN
 							,wCustomer = ''
 							,wPrtPage = ''
 							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
+							INNER JOIN #sCurrList_Telebet cl
 							ON it.wCurrCode = cl.wCurr
 							INNER JOIN dbo.mAgent ma
 							ON ma.wAgentCodeIn = @sTransferAgentCodeIn
@@ -1925,7 +1925,7 @@ BEGIN
 							,wCustomer = ''
 							,wPrtPage = ''
 							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
+							INNER JOIN #sCurrList_Telebet cl
 							ON it.wCurrCode = cl.wCurr
 							INNER JOIN dbo.mAgent ma
 							ON ma.wAgentCodeIn = it.wAgentCodeIn
@@ -2254,8 +2254,8 @@ BEGIN
 	DROP TABLE #stmpTeleBetTranData
 	IF OBJECT_ID('tempdb..#sSetTelebetExchange_BPlayResult') IS NOT NULL
 	DROP TABLE #sSetTelebetExchange_BPlayResult
-	IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
-	DROP TABLE #sCurrList
+	IF OBJECT_ID('tempdb..#sCurrList_Telebet') IS NOT NULL
+	DROP TABLE #sCurrList_Telebet
 
 END
 GO

@@ -47,6 +47,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "B", ""));
 
+     
+
 
             //2018-08-13 OP#20985 好E投櫃數表
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34,43"));
@@ -67,7 +69,6 @@ namespace RollsMary.Share.Global.OptionLst {
                 __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EC", "EAB", "34"));
                 __lst_org.Add(new Tuple<string, string, string, string>("philip02", "NEB", "EAB", "30,43"));
                 __lst_org.Add(new Tuple<string, string, string, string>("camb01", "EC", "EAB", "54"));
-
 
             }
         }

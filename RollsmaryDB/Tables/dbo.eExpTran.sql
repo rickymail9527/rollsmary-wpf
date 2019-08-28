@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[eExpTran]
 [wCardCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__tmp_ms_xx__wCard__0BFD6516] DEFAULT (''),
 [wCustName] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eExpTran__wCustN__162F4418] DEFAULT (''),
 [wRequestAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wShopName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wShopName] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wExpTypeCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wExpTargetCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wExpCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eExpTran__wExpCo__17236851] DEFAULT (''),
@@ -141,15 +141,17 @@ END
 GO
 ALTER TABLE [dbo].[eExpTran] ADD CONSTRAINT [PK__eExpTran__0F824689] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eExpTran09] ON [dbo].[eExpTran] ([wAgentCodeIn], [wDate], [wExpGroup], [wExpCategory]) ON [OLTP_DFG]
+GO
 CREATE NONCLUSTERED INDEX [PI_eExpTran04] ON [dbo].[eExpTran] ([wAgentCodeIn], [wPeriodCodeIn]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eExpTran02] ON [dbo].[eExpTran] ([wExpGroup]) INCLUDE ([wAmount], [wCardCodeIn], [wExpType], [wPeriodCodeIn]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eExpTran03] ON [dbo].[eExpTran] ([wPeriodCodeIn]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eExpTran08] ON [dbo].[eExpTran] ([wPeriodCodeIn]) INCLUDE ([RowID], [wAgentCodeIn], [wAmount], [wAmountActual_CRM], [wAuthorizer_CRM], [wCageCodeIn], [wCardCodeIn], [wCompNo], [wCurCode], [wCurDateTime], [wCustName], [wDate], [wDeductType], [wExpCategory], [wExpCode], [wExpDesc], [wExpGroup], [wExpLocation], [wExpSite], [wExpSubCode1], [wExpTargetCode], [wExpType], [wExpTypeCode], [wExtUpdBy], [wFxRateHKD], [wIsAdj], [wNight], [wPrice], [wProductCategory], [wProductDetail], [wPrtPage], [wPrtRow], [wRemark], [wRoomBookDt], [wRoomCfmCode], [wRoomCheckInDt], [wRoomDeptDt], [wRoomExpAmt], [wRoomNo], [wShift], [wShopName], [wTotSetAmt], [wTranNo], [wUnit], [wUpdBy], [wUpdDt], [wVoucherDt], [wVoucherNo]) ON [PRIMARY]
-GO
 CREATE NONCLUSTERED INDEX [PI_eExpTran01] ON [dbo].[eExpTran] ([wPeriodCodeIn]) INCLUDE ([wCurCode]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eExpTran08] ON [dbo].[eExpTran] ([wPeriodCodeIn]) INCLUDE ([RowID], [wAgentCodeIn], [wAmount], [wAmountActual_CRM], [wAuthorizer_CRM], [wCageCodeIn], [wCardCodeIn], [wCompNo], [wCurCode], [wCurDateTime], [wCustName], [wDate], [wDeductType], [wExpCategory], [wExpCode], [wExpDesc], [wExpGroup], [wExpLocation], [wExpSite], [wExpSubCode1], [wExpTargetCode], [wExpType], [wExpTypeCode], [wExtUpdBy], [wFxRateHKD], [wIsAdj], [wNight], [wPrice], [wProductCategory], [wProductDetail], [wPrtPage], [wPrtRow], [wRemark], [wRoomBookDt], [wRoomCfmCode], [wRoomCheckInDt], [wRoomDeptDt], [wRoomExpAmt], [wRoomNo], [wShift], [wShopName], [wTotSetAmt], [wTranNo], [wUnit], [wUpdBy], [wUpdDt], [wVoucherDt], [wVoucherNo]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eExpTran06] ON [dbo].[eExpTran] ([wReferId]) ON [OLTP_DFG]
 GO

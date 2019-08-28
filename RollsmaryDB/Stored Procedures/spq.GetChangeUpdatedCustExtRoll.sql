@@ -7,8 +7,18 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @sUseArch VARCHAR(1);
-    SELECT @sUseArch = dbo.fnGetUseArch(@pLatestUpdateTime);
+   -- DECLARE @sUseArch VARCHAR(1);
+    --SELECT @sUseArch = dbo.fnGetUseArch(@pLatestUpdateTime);
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCustExternalRoll VARCHAR(1);
+
+	SET @sTable = 'eCustExternalRoll';
+	SET @sDateTime = @pLatestUpdateTime ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustExternalRoll OUTPUT; 	
+
     WITH cteAllCustExternalRoll
     AS (SELECT RowID,
                wCompNo
@@ -17,7 +27,7 @@ BEGIN
         SELECT RowID,
                wCompNo
         FROM arch.vwCustExternalRoll AS vcer WITH (NOLOCK)
-        WHERE @sUseArch = 'Y'),
+        WHERE @sUseArcheCustExternalRoll = 'Y'),
          cteAllCustExternalRollDtl
     AS (SELECT RowID,
                wUpdDt,
@@ -32,7 +42,7 @@ BEGIN
                wUpdBy,
                wType
         FROM arch.vwCustExternalRollDtl AS vcerd WITH (NOLOCK)
-        WHERE @sUseArch = 'Y')
+        WHERE @sUseArcheCustExternalRoll = 'Y')
     SELECT COUNT(*) AS wCount,
            MAX(ecerd.wUpdDt) AS wUpdDt,
            ecer.wCompNo,

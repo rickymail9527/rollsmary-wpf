@@ -12,15 +12,19 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+            <converter:SmallerRedElseGreenConverter x:Key="SmallerRedElseGreenConverter" />
+            <sys:Int32 x:Key="zero">0</sys:Int32>
             <Style TargetType="{x:Type GridViewColumnHeader}">
                 <Setter Property="MinWidth" Value="180" />
                 <Setter Property="HorizontalContentAlignment" Value="Left" />
+
             </Style>
 
         </DockPanel.Resources>
@@ -195,6 +199,7 @@
                             </Style.Triggers>
 
                         </Style>
+
                     </DataGrid.CellStyle>
                     <DataGrid.Columns>
 
@@ -205,12 +210,12 @@
                                     <Grid>
                                         <Button
                                             Command="{Binding Path=DataContext.ShowSubCardCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                            CommandParameter="{Binding}"
+                                            CommandParameter="{Binding DataContext, RelativeSource={RelativeSource Self}}"
                                             Style="{StaticResource ButtonStyle_ListView_Down_List}"
                                             Visibility="{Binding wIsSelected, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
                                         <Button
                                             Command="{Binding Path=DataContext.ShowSubCardCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                            CommandParameter="{Binding}"
+                                            CommandParameter="{Binding DataContext, RelativeSource={RelativeSource Self}}"
                                             Style="{StaticResource ButtonStyle_ListView_Up_List}"
                                             Visibility="{Binding wIsSelected, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     </Grid>
@@ -288,64 +293,293 @@
                         <DataGridTextColumn
                             Width="Auto"
                             MinWidth="130"
-                            Binding="{Binding wUpdDt}"
+                            Binding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
                             Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
 
 
                     </DataGrid.Columns>
-
                     <DataGrid.RowDetailsTemplate>
                         <DataTemplate>
                             <DockPanel Margin="35,0,0,10" Visibility="{Binding wIsSelected, Converter={StaticResource BoolToVisibilityConverter}}">
-
-                                <Grid>
-
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-
-                                    </Grid.ColumnDefinitions>
-
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
+                                <DockPanel.Resources>
+                                    <converter:DateTimeConverter x:Key="dateTimeConverter" />
+                                </DockPanel.Resources>
+                                <Grid DockPanel.Dock="Top">
                                     <AdornerDecorator>
-                                        <b:ListViewEx
-                                            x:Name="lvGetRollingCenter"
-                                            Grid.Row="0"
-                                            Grid.Column="1"
-                                            VerticalAlignment="Stretch"
-                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
-                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
-                                            ItemsSource="{Binding wRollingCardSubList}"
+                                        <DataGrid
+                                            x:Name="DataGrid"
+                                            Grid.Row="1"
+                                            Grid.Column="0"
+                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                                            AutoGenerateColumns="False"
+                                            CanUserAddRows="False"
+                                            CanUserDeleteRows="False"
+                                            CanUserResizeColumns="True"
+                                            CanUserResizeRows="False"
+                                            CanUserSortColumns="False"
+                                            EnableColumnVirtualization="True"
+                                            EnableRowVirtualization="True"
+                                            GridLinesVisibility="None"
+                                            IsReadOnly="True"
+                                            IsSynchronizedWithCurrentItem="True"
+                                            ItemsSource="{Binding wRollingCardSubList, IsAsync=True}"
+                                            RowDetailsVisibilityMode="Visible"
                                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                            ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                            Tag="GetRollingCenterLstResult">
+                                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                            SelectionMode="Single"
+                                            SelectionUnit="FullRow">
 
-                                            <b:ListViewEx.View>
-                                                <GridView>
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wExchangeCardCode}" Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCapital}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRolling_10K}" />
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
-                                                        <GridViewColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Foreground="{Binding wTmpStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options_Roll_ATA}}" Text="{Binding wTmpStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options_Roll_ATA}}" />
-                                                            </DataTemplate>
-                                                        </GridViewColumn.CellTemplate>
-                                                    </GridViewColumn>
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wInDateTime}" Header="{x:Static lang:Lang.wInDateTime}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt}" Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdBy}" Header="{x:Static lang:Lang.wUpdByLastCName}" />
-                                                </GridView>
-                                            </b:ListViewEx.View>
-                                        </b:ListViewEx>
+                                            <DataGrid.ItemContainerStyle>
+                                                <Style TargetType="DataGridRow">
+
+                                                    <Style.Triggers>
+
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter Property="Background" Value="#D4EEFE" />
+                                                            <Setter Property="BorderThickness" Value="0" />
+                                                            <Setter Property="BorderBrush">
+                                                                <Setter.Value>
+                                                                    <DrawingBrush
+                                                                        TileMode="Tile"
+                                                                        Viewport="0,0,8,8"
+                                                                        ViewportUnits="Absolute">
+                                                                        <DrawingBrush.Drawing>
+                                                                            <DrawingGroup>
+                                                                                <GeometryDrawing Brush="#D4EEFE">
+                                                                                    <GeometryDrawing.Geometry>
+                                                                                        <GeometryGroup>
+                                                                                            <!--<RectangleGeometry Rect="0,0,50,50" />-->
+                                                                                            <RectangleGeometry Rect="50,25,50,25" />
+                                                                                        </GeometryGroup>
+                                                                                    </GeometryDrawing.Geometry>
+                                                                                </GeometryDrawing>
+                                                                            </DrawingGroup>
+                                                                        </DrawingBrush.Drawing>
+                                                                    </DrawingBrush>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Trigger>
+                                                        <Trigger Property="IsSelected" Value="False">
+                                                            <Setter Property="BorderThickness" Value="0,1" />
+                                                            <Setter Property="Margin" Value="1,0" />
+                                                        </Trigger>
+
+                                                    </Style.Triggers>
+
+                                                </Style>
+                                            </DataGrid.ItemContainerStyle>
+
+                                            <DataGrid.ColumnHeaderStyle>
+                                                <Style TargetType="{x:Type DataGridColumnHeader}">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                                                                <Border
+                                                                    Background="#EFF9FF"
+                                                                    BorderBrush="#EFF9FF"
+                                                                    BorderThickness="0,0,0,0">
+                                                                    <TextBlock
+                                                                        x:Name="ContentHeader"
+                                                                        Width="{TemplateBinding Width}"
+                                                                        Padding="5,5,5,0"
+                                                                        VerticalAlignment="Bottom"
+                                                                        Style="{StaticResource FontAwesome}"
+                                                                        Text="{TemplateBinding Content}"
+                                                                        TextAlignment="Left" />
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Setter Property="OverridesDefaultStyle" Value="True" />
+                                                    <Setter Property="Foreground" Value="#272c2d" />
+                                                    <Setter Property="FontSize" Value="14" />
+                                                    <Setter Property="Height" Value="25" />
+                                                    <Setter Property="FontWeight" Value="Bold" />
+                                                    <Setter Property="VerticalAlignment" Value="Bottom" />
+                                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                </Style>
+                                            </DataGrid.ColumnHeaderStyle>
+
+                                            <DataGrid.CellStyle>
+                                                <Style TargetType="DataGridCell">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="{x:Type DataGridCell}">
+                                                                <Grid Background="{TemplateBinding Background}">
+                                                                    <ContentPresenter VerticalAlignment="Center" />
+                                                                </Grid>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+
+                                                    <Setter Property="Foreground" Value="#525a66" />
+                                                    <Setter Property="FontSize" Value="14" />
+                                                    <Setter Property="BorderThickness" Value="0,1,0,1" />
+                                                    <Setter Property="Margin" Value="0" />
+                                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                                                    <Setter Property="VerticalAlignment" Value="Stretch" />
+
+                                                    <Style.Triggers>
+
+
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter Property="Background" Value="#D4EEFE" />
+                                                            <Setter Property="BorderThickness" Value="1" />
+                                                            <Setter Property="BorderBrush">
+                                                                <Setter.Value>
+                                                                    <DrawingBrush
+                                                                        TileMode="Tile"
+                                                                        Viewport="0,0,8,8"
+                                                                        ViewportUnits="Absolute">
+                                                                        <DrawingBrush.Drawing>
+                                                                            <DrawingGroup>
+                                                                                <GeometryDrawing Brush="#D4EEFE">
+                                                                                    <GeometryDrawing.Geometry>
+                                                                                        <GeometryGroup>
+                                                                                            <!--<RectangleGeometry Rect="0,0,50,50" />-->
+                                                                                            <RectangleGeometry Rect="50,25,50,25" />
+                                                                                        </GeometryGroup>
+                                                                                    </GeometryDrawing.Geometry>
+                                                                                </GeometryDrawing>
+                                                                            </DrawingGroup>
+                                                                        </DrawingBrush.Drawing>
+                                                                    </DrawingBrush>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Trigger>
+                                                        <Trigger Property="IsSelected" Value="False">
+                                                            <Setter Property="BorderThickness" Value="0,1" />
+                                                            <Setter Property="Margin" Value="1,0" />
+                                                        </Trigger>
+
+
+                                                    </Style.Triggers>
+
+                                                </Style>
+                                            </DataGrid.CellStyle>
+                                            <DataGrid.Columns>
+
+
+                                                <DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Grid>
+                                                                <Button
+                                                                    Command="{Binding Path=DataContext.ShowPitCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                    CommandParameter="{Binding DataContext, RelativeSource={RelativeSource Self}}"
+                                                                    Style="{StaticResource ButtonStyle_ListView_Down_List}"
+                                                                    Visibility="{Binding wIsSelected, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
+                                                                <Button
+                                                                    Command="{Binding Path=DataContext.ShowPitCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                    CommandParameter="{Binding DataContext, RelativeSource={RelativeSource Self}}"
+                                                                    Style="{StaticResource ButtonStyle_ListView_Up_List}"
+                                                                    Visibility="{Binding wIsSelected, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+
+                                                <DataGridTextColumn
+                                                    Width="Auto"
+                                                    MinWidth="130"
+                                                    Binding="{Binding wExchangeCardCode}"
+                                                    Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
+
+                                                <DataGridTextColumn
+                                                    Width="Auto"
+                                                    MinWidth="100"
+                                                    Binding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.wCapital}" />
+                                                <DataGridTextColumn
+                                                    Width="Auto"
+                                                    MinWidth="130"
+                                                    Binding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.wRolling_10K}" />
+                                                <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.wStatus}">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Foreground="{Binding wTmpStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options_Roll_ATA}}" Text="{Binding wTmpStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options_Roll_ATA}}" />
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                <DataGridTextColumn
+                                                    Width="Auto"
+                                                    MinWidth="170"
+                                                    Binding="{Binding wInDateTime}"
+                                                    Header="{x:Static lang:Lang.wInDateTime}" />
+                                                <DataGridTextColumn
+                                                    Width="Auto"
+                                                    MinWidth="170"
+                                                    Binding="{Binding wUpdDt}"
+                                                    Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
+                                                <DataGridTextColumn
+                                                    Width="Auto"
+                                                    MinWidth="130"
+                                                    Binding="{Binding wUpdBy}"
+                                                    Header="{x:Static lang:Lang.wUpdByLastCName}" />
+                                            </DataGrid.Columns>
+                                            <DataGrid.RowDetailsTemplate>
+                                                <DataTemplate>
+                                                    <DockPanel Margin="35,0,0,10" Visibility="{Binding wIsSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                        <Grid DockPanel.Dock="Top">
+                                                            <AdornerDecorator>
+                                                                <b:ListViewEx
+                                                                    x:Name="lvGetRollingCenterPit"
+                                                                    Grid.Row="0"
+                                                                    Grid.Column="1"
+                                                                    VerticalAlignment="Stretch"
+                                                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
+                                                                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
+                                                                    ItemsSource="{Binding wPitTranSubList}"
+                                                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                                                    Tag="GetRollingCenterPitLstResult">
+
+                                                                    <b:ListViewEx.View>
+
+                                                                        <GridView>
+                                                                            <GridViewColumn DisplayMemberBinding="{Binding CustName}" Header="{x:Static lang:Lang.wCustName}" />
+                                                                            <GridViewColumn DisplayMemberBinding="{Binding PitDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.PitDate}" />
+
+                                                                            <GridViewColumn Header="{x:Static lang:Lang.wWinLossAmt}">
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <TextBlock Foreground="{Binding WinLoss, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter={StaticResource zero}}" Text="{Binding WinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
+
+                                                                        </GridView>
+
+                                                                    </b:ListViewEx.View>
+                                                                </b:ListViewEx>
+
+                                                            </AdornerDecorator>
+
+                                                        </Grid>
+
+
+                                                    </DockPanel>
+
+                                                </DataTemplate>
+                                            </DataGrid.RowDetailsTemplate>
+                                        </DataGrid>
                                     </AdornerDecorator>
+
                                 </Grid>
 
+
                             </DockPanel>
+
                         </DataTemplate>
                     </DataGrid.RowDetailsTemplate>
+
+
+
                 </DataGrid>
+
             </Grid>
         </AdornerDecorator>
 

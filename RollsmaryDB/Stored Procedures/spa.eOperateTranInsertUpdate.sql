@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+-- Stored Procedure
+
 CREATE PROCEDURE [spa].[eOperateTranInsertUpdate]
 /*
 	
@@ -1181,7 +1183,6 @@ BEGIN
     EXEC sp_xml_removedocument @sDocHandleOperateTranIOU
 	EXEC sp_xml_removedocument @sDocHandleOperateTranCustHis
 END
-
 
 
 GO

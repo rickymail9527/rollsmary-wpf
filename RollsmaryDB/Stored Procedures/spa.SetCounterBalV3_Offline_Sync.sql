@@ -52,7 +52,7 @@ BEGIN
 		UPDATE eotdm
 		SET eotdm.wOnlineRID = @pCounterBalRID
 		FROM dbo.eOfflineTranDtlMapping AS eotdm
-		WHERE eotdm.wTranDtlRID = @pOfflineDtlRID
+		WHERE eotdm.wHeadTranDtlRID = @pOfflineDtlRID
 		AND eotdm.wMappingStr = @sOfflineCounterBalRIDStr;
 
 		-- Update CounterBal Update
@@ -63,7 +63,7 @@ BEGIN
 		SET eotdm.wOnlineRID = ecb.RowID
 		FROM dbo.eOfflineTranDtlMapping AS eotdm
 		INNER JOIN cteCounterBal AS ecb ON eotdm.wMappingStr = ecb.wMappingStr
-		WHERE eotdm.wTranDtlRID = @pOfflineDtlRID
+		WHERE eotdm.wHeadTranDtlRID = @pOfflineDtlRID
 		AND RIGHT(eotdm.wMappingStr, 1) = 'U'
 
 

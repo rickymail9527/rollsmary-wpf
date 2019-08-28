@@ -160,8 +160,8 @@ BEGIN
 
 	
 	;WITH cteStore AS(
-		SELECT cur.item + ',' + CAST(ISNULL(SUM(mab.wStoreCashChip),0) AS NVARCHAR(30)) AS wAmt  , 
-			CASE WHEN mab.wCurrCode = @sCurrCode THEN 0 ELSE 1 END AS wOrder 
+		SELECT (CASE WHEN cur.item = 'VND' THEN 'DONG' ELSE cur.item END) + ',' + CAST(ISNULL(SUM(mab.wStoreCashChip),0) AS NVARCHAR(30)) AS wAmt  , 
+			CASE WHEN mab.wCurrCode = @sCurrCode THEN 0 WHEN cur.item = 'VND' THEN 2 ELSE 1 END AS wOrder 
 		FROM (SELECT DISTINCT item FROM dbo.fnSplit(@results,',')) cur
 		LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = @sAgentCodeIn
 		LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND @sCompNo = mclg.wCompNo AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1 
@@ -256,7 +256,7 @@ BEGIN
         CAST(credit.wMthInterestAmt AS NUMERIC(18, 4)) as wMthInterestAmt,
         u.wUsrId, u.wCName AS wUpdByCName,
         uA.wUsrId AS wAuthByUsrId, uA.wCName AS wAuthByCName,
-        @sAgentLine AS wAgentLine,ct.wCurrCode, @sStoreCashStr  AS wStoreCashStr,ctAmtGroupHKD.wStoreCashChipHKD AS wStoreCashChipHKD,@sBPlayRefNo AS wBPlayRefNo,@sBPlayIsSecretPlay AS wBPlayIsSecretPlay,@sAgentPortionStr AS wBPlayAgentPortionStr,
+        @sAgentLine AS wAgentLine,(CASE WHEN ct.wCurrCode = 'VND' THEN 'DONG' ELSE ct.wCurrCode END) AS wCurrCode, @sStoreCashStr  AS wStoreCashStr,ctAmtGroupHKD.wStoreCashChipHKD AS wStoreCashChipHKD,@sBPlayRefNo AS wBPlayRefNo,@sBPlayIsSecretPlay AS wBPlayIsSecretPlay,@sAgentPortionStr AS wBPlayAgentPortionStr,
 		@sMthInterestAmtStr AS wMthInterestAmtStr
     FROM
     	#sAllChipTran ct

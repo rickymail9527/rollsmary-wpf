@@ -16,10 +16,10 @@ BEGIN
       cteAllIOUTran iou
   LEFT JOIN
       (SELECT wAgentCodeIn, wRefNo, SUM(wAmount) AS wRAmount
-      FROM cteAllIOUTran WHERE wTranType IN ('SR','IR','CIR') GROUP BY wAgentCodeIn, wRefNo 
+      FROM cteAllIOUTran WHERE wTranType IN ('SR','IR','CIR','PR') GROUP BY wAgentCodeIn, wRefNo 
       ) AS iouR ON iou.wAgentCodeIn = iouR.wAgentCodeIn AND iou.wRefNo = iouR.wRefNo
   WHERE
-      iou.wTranType IN ('SO','IO','CIO')
+      iou.wTranType IN ('SO','IO','CIO','PO')
   AND iou.wTotSetAmt != ISNULL(iouR.wRAmount,0)
 END
 

@@ -5,17 +5,33 @@ GO
 CREATE PROCEDURE [spq].[GetRptRollingShare]
 	/*
 		版面:報表-->轉碼報表-->股東轉碼報表
-		exec spq.GetRptRollingShare '2015-10-31',''
+		exec spq.GetRptRollingShare '2015-10-31','','N'
 
 		--OP#14914  (mSysTable裡面wItemCode = 'IS_ENABLE_COMPGROUP_ROLLINGSHARE'的wValue = 'Y'用2018年1月1號后的新計法，否則用原來的計法)
 		--2018年1月1日開始合併澳門股及馬尼拉股，統一變為集團股、每股為港幣500萬，
 		--因此，會對原來澳門及馬尼拉股東的股本數作出調整：
 		--"澳門股東"由原來的港幣1000萬為一股轉為兩股港幣500萬
 		--"馬尼拉股東"由原來的人民幣500萬為一股轉為一股港幣500萬
+
+		--OP#26186 月息及股東倍數新計法(19年4月起用)
+		--1. 如下線月息轉碼不達標, 月息只收0.5%的話, 該下線之轉碼歸上線;
+		--2. 如下線月息轉碼剛好1:1達標, 月息收1%的話, 該下線之轉碼不歸上線;
+		--3. 如下線月息轉碼大於1:1超標, 月息收1%的話, 該下線超出1:1 之轉碼歸上線.
+
+		***當月轉碼數需要先扣除..達標月轉碼
+
 	*/
 	@pDate AS DATETIME,
-	@pLineGrp AS NVARCHAR(10) --2017-05-16 R#30577 加上wLineGrp處理
+	@pLineGrp AS NVARCHAR(10), --2017-05-16 R#30577 加上wLineGrp處理
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 AS
+
+--DECLARE
+
+--@pDate AS DATETIME = '2019-04-29 07:42:22',
+--@pLineGrp AS NVARCHAR(10) = '', --2017-05-16 R#30577 加上wLineGrp處理
+--@pIncludeInactiveAccount AS			VARCHAR(1) = ''
+
 BEGIN
 	SET NOCOUNT ON
 	SET XACT_ABORT ON
@@ -25,8 +41,10 @@ BEGIN
 	DECLARE @sMonth AS NVARCHAR(2)
 	DECLARE @sLstYear AS NVARCHAR(4)
 	DECLARE @sLstMonth AS NVARCHAR(2)
+	DECLARE @sLstDate AS DATETIME
 	DECLARE @sLstTwoYear AS NVARCHAR(4)
 	DECLARE @sLstTwoMonth AS NVARCHAR(2)
+	DECLARE @sLstTwoDate AS DATETIME
 	DECLARE @sLstPrvYear AS NVARCHAR(4)
 	DECLARE @sLstPrvMonth AS NVARCHAR(2)
 	DECLARE @sDefaultMainCompNo INT
@@ -57,6 +75,8 @@ BEGIN
 		AND wStartDate <= CONVERT(DATE,@sDate)
 		AND wEndDate >= CONVERT(DATE,@sDate)
 	
+
+	SET @sLstDate = @sYear + '-' + @sMonth + '-01'
 	SET @sLstMonth =  @sMonth  - 1
 	SET @sLstYear =  @sYear
 
@@ -67,6 +87,7 @@ BEGIN
 
 	SET @sLstMonth =  RIGHT('0' + CAST(@sLstMonth AS VARCHAR(2)),2)
 
+	SET @sLstTwoDate = @sLstYear + '-' + @sLstMonth + '-01'
 	SET @sLstTwoMonth =  @sLstMonth  - 1
 	SET @sLstTwoYear =  @sLstYear
 
@@ -80,17 +101,32 @@ BEGIN
 	SET @sLstPrvYear = CAST(YEAR(DATEADD(YEAR,-1,LEFT(@sYear + @sMonth, 4) + '-' + RIGHT(@sYear + @sMonth, 2) + '-01')) AS VARCHAR(4))
 	SET @sLstPrvMonth =  CAST(right('0'+ CAST(MONTH(DATEADD(MONTH,1,LEFT(@sYear + @sMonth, 4) + '-' + RIGHT(@sYear + @sMonth, 2) + '-01')) AS VARCHAR(2)),2)AS VARCHAR(2))
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sLstTwoYear, @sLstTwoMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sLstTwoYear, @sLstTwoMonth, '01'))
 
-	/*
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sLstTwoYear, @sLstTwoMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+
+	--唔理二線股東 OP#30328
+	SELECT wAgentCodeIn 
+	INTO #sSpecialAgent
+	FROM dbo.mAgent WHERE wAgentCode = 'RR1' AND wType = 'agent'
+	
 	-- For edmx	--
-	DECLARE @taRtnLst TABLE
+/*	DECLARE @taRtnLst TABLE
     (
     	wAgentCodeIn VARCHAR(14),
 		wShareGrp NVARCHAR(10),
 		wAgentNo NVARCHAR(20),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wMacauShare NUMERIC(18,4),
 		wManilaShare NUMERIC(18,4),
 		wShareType NVARCHAR(10), -- MACAU = 澳門股東 MANLIA = 馬尼拉股東 Mix = 雙重股東
@@ -148,14 +184,21 @@ BEGIN
 		wGroupShare NUMERIC(18,4),
 		wGroupDailyRolling NUMERIC(22,4) DEFAULT 0,
 		wGroupMthRolling NUMERIC(22,4) DEFAULT 0,
+		wGroupMthRollingMthInt NUMERIC(22,4) DEFAULT 0,
+		wGroupMthRollingMthInt_Self NUMERIC(22,4) DEFAULT 0,
+		wGroupMthRollingMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
+		wGroupMthInt NUMERIC(22,4) DEFAULT 0,
+		wGroupMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
 		wGroupMthMultiple VARCHAR(20) DEFAULT 0,
 		wGroupMthRanking INT,
 
 		wGroupLstMthRolling NUMERIC(22,4) DEFAULT 0,
+		wGroupLstMthRollingMthInt NUMERIC(22,4) DEFAULT 0,
 		wGroupLstMthMultiple VARCHAR(20) DEFAULT 0,
 		wGroupLstMthRanking INT,
 
 		wGroupLstTwoMthRolling NUMERIC(22,4) DEFAULT 0,
+		wGroupLstTwoMthRollingMthInt NUMERIC(22,4) DEFAULT 0,
 		wGroupLstTwoMthMultiple VARCHAR(20) DEFAULT 0,
 		wGroupLstTwoMthRanking INT,
 
@@ -179,15 +222,15 @@ BEGIN
     )
 
 	select * from @taRtnLst					
-	return;
-	*/
+	return;   --*/
+	
 
 	------------------------------------------------------------------------------------------------------------------------
 	CREATE TABLE #sRtnLst (
 		wAgentCodeIn VARCHAR(14),
 		wShareGrp NVARCHAR(10),
 		wAgentNo NVARCHAR(20),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wMacauShare NUMERIC(18,4),
 		wMacauShareYearMth VARCHAR(6),
 		wMacauShareMth INT,
@@ -247,16 +290,24 @@ BEGIN
 		--"澳門股東"由原來的港幣1000萬為一股轉為兩股港幣500萬
 		--"馬尼拉股東"由原來的人民幣500萬為一股轉為一股港幣500萬
 		wGroupShare NUMERIC(18,4),
+		
 		wGroupDailyRolling NUMERIC(22,4) DEFAULT 0,
 		wGroupMthRolling NUMERIC(22,4) DEFAULT 0,
+		wGroupMthRollingMthInt NUMERIC(22,4) DEFAULT 0,
+		wGroupMthRollingMthInt_Self NUMERIC(22,4) DEFAULT 0,
+		wGroupMthRollingMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
+		wGroupMthInt NUMERIC(22,4) DEFAULT 0,
+		wGroupMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
 		wGroupMthMultiple VARCHAR(20) DEFAULT 0,
 		wGroupMthRanking INT,
 
 		wGroupLstMthRolling NUMERIC(22,4) DEFAULT 0,
+		wGroupLstMthRollingMthInt NUMERIC(22,4) DEFAULT 0,
 		wGroupLstMthMultiple VARCHAR(20) DEFAULT 0,
 		wGroupLstMthRanking INT,
 
 		wGroupLstTwoMthRolling NUMERIC(22,4) DEFAULT 0,
+		wGroupLstTwoMthRollingMthInt NUMERIC(22,4) DEFAULT 0,
 		wGroupLstTwoMthMultiple VARCHAR(20) DEFAULT 0,
 		wGroupLstTwoMthRanking INT,
 
@@ -482,10 +533,10 @@ BEGIN
 	WHERE ma.wType = 'AGENT' AND ma.wStatus != 'T'
 
 	;WITH cteAllCreditTran AS (
-		SELECT RowID, wAgentCodeIn, wCreateDate, wCurrCode, wCapitalAmt, wForeignCapitalAmt, wCurDateTime
+		SELECT RowID, wAgentCodeIn, wCreateDate, wCurrCode, wCapitalAmt, wForeignCapitalAmt, ect.wMthInterestAmt, wCurDateTime
 		FROM dbo.eCreditTran AS ect WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCreateDate, wCurrCode, wCapitalAmt, wForeignCapitalAmt, wCurDateTime
+		SELECT RowID, wAgentCodeIn, wCreateDate, wCurrCode, wCapitalAmt, wForeignCapitalAmt, vct.wMthInterestAmt, wCurDateTime
 		FROM arch.vwCreditTran AS vct WITH (nolock)
 	)
 	SELECT * INTO #sAllCreditTran
@@ -859,21 +910,43 @@ BEGIN
 	AND wLvlAgentCodeIn IN (SELECT wAgentCodeIn FROM #sRtnLst WHERE wShareGrp = 'JO')
 	)
 	
-
-
-	 
-
-	INSERT INTO #AgentLevel (wAgentCodeIn,wLvlAgentCodeIn,wAgentLevel)
-	SELECT wAgentCodeIn,wLvlAgentCodeIn,wAgentLevel FROM dbo.mAgentLevel WHERE  
-	(
-		wEffectYearMth <= @sYear + @sMonth
-	AND (
-			wExpireYearMth = ''
-		OR wExpireYearMth >= @sYear + @sMonth
+	INSERT INTO #AgentLevel (
+		wAgentCodeIn,
+		wLvlAgentCodeIn,
+		wAgentLevel
 		)
-	)
+	SELECT wAgentCodeIn,
+		wLvlAgentCodeIn,
+		wAgentLevel
+	FROM dbo.mAgentLevel
+	WHERE (
+			wEffectYearMth <= @sYear + @sMonth
+			AND (
+				wExpireYearMth = ''
+				OR wExpireYearMth >= @sYear + @sMonth
+				)
+			)
+		AND wLvlAgentCodeIn IN (
+			SELECT wAgentCodeIn
+			FROM #sRtnLst
+			WHERE wShareGrp = 'JO'
+			)
 
-		AND wLvlAgentCodeIn IN (SELECT wAgentCodeIn FROM #sRtnLst WHERE wShareGrp = 'JO')
+	--2019-07-08 舊版個人化設定停用
+	--個人化 - Get 股本SETTING, 連結戶口INSERT
+	--INSERT INTO #AgentLevel
+	--(
+	--    wAgentCodeIn,
+	--    wLvlAgentCodeIn,
+	--    wAgentLevel
+	--)
+	--SELECT aprr.RelatedAgentCodeIn, 
+	--	AgentCodeIn,
+	--	0 
+	--FROM SUNERP.dbo.AgentProfileRollingRelated aprr
+	--WHERE aprr.RecStatus = 'A'
+	--	AND aprr.RollTypeCode = 'S'
+	--	AND aprr.AgentCodeIn IN (SELECT wAgentCodeIn FROM #sRtnLst)
 	
 	--Get 澳門開股日期
 		-- 找現有股東
@@ -1021,7 +1094,7 @@ BEGIN
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, wMonth, wDate
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, wMonth, wDate
 		from dbo.eRollTranDtl WITH (nolock)
@@ -1043,7 +1116,7 @@ BEGIN
 	;WITH cteAllRollTran AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wShowType, wCurrCode
 		from dbo.eRollTran WITH (nolock)
@@ -1051,7 +1124,7 @@ BEGIN
 	SELECT DISTINCT rt.* INTO #sAllRollTran
 	FROM #sAllRollTranDtl rtd WITH (nolock)
 	INNER JOIN cteAllRollTran rt ON rt.wTranNo = rtd.wTranNo
-
+	
 	INSERT INTO #Rolling (wAgentCodeIn,wLocationGrp,wCurrCode,wMonthlyRollAmt,wYearMth) 
 		--Gen 全年 Rolling 數的 Agent
 		SELECT wAgentCodeIn = ml.wLvlAgentCodeIn,
@@ -1066,11 +1139,11 @@ BEGIN
 										OR (wManilaShareYearMth IS NOT NULL AND (mc.wLocationGrp  = 'philip02' or mc.wLocationGrp  = 'philip01') AND wManilaShareYearMth <= rtd.wYear + rtd.wMonth)
 										 THEN rtd.wRolling * rtd.wFxRateChip ELSE 0 END
 								ELSE 
-									CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
+									CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' OR mc.wCompNo = 54 ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
 										--(rtd.wRolling/2) * rtd.wFxRateChip			
 										CASE WHEN wMacauShareYearMth IS NULL OR wManilaShareYearMth IS NULL 
-										OR  (wMacauShareYearMth IS NOT NULL AND (mc.wLocationGrp  != 'philip02' AND mc.wLocationGrp  != 'philip01') AND wMacauShareYearMth <= rtd.wYear + rtd.wMonth)
-										OR (wManilaShareYearMth IS NOT NULL AND (mc.wLocationGrp  = 'philip02' or mc.wLocationGrp  = 'philip01') AND wManilaShareYearMth <= rtd.wYear + rtd.wMonth)
+										OR  (wMacauShareYearMth IS NOT NULL AND (mc.wLocationGrp  != 'philip02' AND mc.wLocationGrp  != 'philip01' AND mc.wCompNo != 54) AND wMacauShareYearMth <= rtd.wYear + rtd.wMonth)
+										OR (wManilaShareYearMth IS NOT NULL AND (mc.wLocationGrp  = 'philip02' or mc.wLocationGrp  = 'philip01' OR mc.wCompNo = 54) AND wManilaShareYearMth <= rtd.wYear + rtd.wMonth)
 										 THEN rtd.wRolling/2 * rtd.wFxRateChip ELSE 0 END
 									ELSE 
 										0
@@ -1092,7 +1165,6 @@ BEGIN
 			mc.wLocationGrp,
 			ert.wCurrCode
 
-
 		
 	INSERT INTO #Rolling (wAgentCodeIn,wLocationGrp,wCurrCode,wMonthlyRollAmt,wYearMth)
 		--Gen 前月 Rolling 數的 Agent
@@ -1105,7 +1177,7 @@ BEGIN
 								CASE WHEN  ISNULL(ert.wShowType,'') in ('','E')  THEN 
 									 rtd.wRolling * rtd.wFxRateChip 
 								ELSE 
-									CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
+									CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' OR mc.wCompNo = 54 ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
 										(rtd.wRolling/2) * rtd.wFxRateChip			
 									ELSE 
 										0
@@ -1140,7 +1212,7 @@ BEGIN
 								CASE WHEN  ISNULL(ert.wShowType,'') in ('','E')  THEN 
 									 rtd.wRolling * rtd.wFxRateChip 
 								ELSE 
-									CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
+									CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' OR mc.wCompNo = 54 ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
 										(rtd.wRolling/2) * rtd.wFxRateChip			
 									ELSE 
 										0
@@ -1175,7 +1247,7 @@ BEGIN
 					CASE WHEN  ISNULL(ert.wShowType,'') in ('','E')  THEN 
 						rtd.wRolling * rtd.wFxRateChip 
 				ELSE 
-					CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' ) AND ISNULL(ert.wShowType,'')IN ('B','BG','BE','BX') THEN 
+					CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' OR mc.wCompNo = 54 ) AND ISNULL(ert.wShowType,'')IN ('B','BG','BE','BX') THEN 
 						(rtd.wRolling/2) * rtd.wFxRateChip   
 					ELSE 
 						0
@@ -1186,7 +1258,7 @@ BEGIN
 				CASE WHEN  ISNULL(ert.wShowType,'') in ('','E')  THEN 
 					rtd.wRolling * rtd.wFxRateChip 
 				ELSE 
-					CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
+					CASE WHEN (mc.wLocationGrp  = 'philip02' OR mc.wLocationGrp  = 'philip01' OR mc.wCompNo = 54 ) AND ISNULL(ert.wShowType,'') IN ('B','BG','BE','BX') THEN 
 					(rtd.wRolling/2) * rtd.wFxRateChip   
 				ELSE 
 					0
@@ -1210,6 +1282,294 @@ BEGIN
 			mc.wLocationGrp,
 			ert.wCurrCode
 	
+	--由下線推上線計算月息達標數字-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	DECLARE @sMthIntDate datetime2 
+	,@sMthIntDate_LstMth datetime2
+	,@sMthIntDate_Lst2Mth datetime2
+	SET @sMthIntDate = DATEADD(DAY, - 1, DATEADD(MM,1,@sYear + '-' + @sMonth + '-01'))
+	SET @sMthIntDate_LstMth = DATEADD(DAY, - 1, DATEADD(MM,0,@sYear + '-' + @sMonth + '-01'))
+	SET @sMthIntDate_Lst2Mth = DATEADD(DAY, - 1, DATEADD(MM,-1,@sYear + '-' + @sMonth + '-01'))
+
+	CREATE TABLE #sTmpAgentLvlList_lv (
+		wYearMth VARCHAR(6),
+		wUpLvlAgentCodeIn varchar(14),
+		wAgentCodeIn varchar(14),
+		wAgentLevel  INT,
+		wShareLevel INT 
+	)
+
+	CREATE TABLE #sTmpCapitalList (
+		wYearMth VARCHAR(6),
+		wAgentCodeIn varchar(14),
+		wAmount DECIMAL(18,4)
+	)
+
+
+	;WITH cteAllCapitalTran AS (
+			SELECT RowID, wType, wTranType, wStatus, wLastSettleDate, wOrgDate, wRefNo, wCurDateTime, wLinkRefNo, wCurrCode,
+			wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, wCounter, wAgentCodeIn
+			FROM dbo.eCapitalTran AS ect WITH (nolock)
+			--UNION ALL
+			--SELECT RowID, wType, wTranType, wStatus, wLastSettleDate, wOrgDate, wRefNo, wCurDateTime, wLinkRefNo, wCurrCode,
+			--wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, wCounter, wAgentCodeIn FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArcheCapitalTran = 'Y'
+		)
+	INSERT INTO #sTmpCapitalList
+	(
+	    wYearMth,
+	    wAgentCodeIn,
+	    wAmount
+	)
+	SELECT 
+		@sYear+@sMonth, wAgentCodeIn , SUM(wAmount * cr.wFxRate)
+	FROM cteAllCapitalTran ect
+	LEFT JOIN dbo.fnGetCurrList('','HKD',@sYear+@sMonth,'','') cr 
+	ON ect.wCurrCode = cr.wCurr
+	WHERE ect.wType = 'M'
+		AND ect.wTranType = 'CS'
+		AND (
+			ect.wStatus = 'O'
+			OR Convert(DATE, ect.wLastSettleDate) >= @sMthIntDate		-- if 31/08/2016 提走, 都有息
+			)
+		AND (
+			Convert(DATE, ect.wOrgDate) <= DATEADD(DAY,-1,@sMthIntDate)		-- get 單 up to 30/08/2016
+			)
+		AND ect.wRefNo NOT IN (SELECT ect2.wRefNo 
+								FROM cteAllCapitalTran ect2 WHERE 
+									ect2.wType = 'M'
+								AND 
+									ect2.wTranType = 'CS'
+								AND 
+									(
+									ect.wStatus = 'O'
+									OR Convert(DATE, ect.wLastSettleDate) >= @sMthIntDate
+								)
+								AND
+									Convert(DATE, ect2.wCurDateTime) >= @sMthIntDate
+								AND 
+									ISNULL(ect2.wLinkRefNo ,'')!=''
+								)
+		AND (ect.wCurrCode = 'HKD' OR ect.wCurrCode = 'CNY' ) 
+		GROUP BY ect.wAgentCodeIn
+	UNION ALL
+	SELECT 
+		@sLstYear+@sLstMonth, wAgentCodeIn , SUM(wAmount * cr.wFxRate)
+	FROM cteAllCapitalTran ect
+	LEFT JOIN dbo.fnGetCurrList('','HKD',@sLstYear+@sLstMonth,'','') cr 
+	ON ect.wCurrCode = cr.wCurr
+	WHERE ect.wType = 'M'
+		AND ect.wTranType = 'CS'
+		AND (
+			ect.wStatus = 'O'
+			OR Convert(DATE, ect.wLastSettleDate) >= @sMthIntDate_LstMth		-- if 31/08/2016 提走, 都有息
+			)
+		AND (
+			Convert(DATE, ect.wOrgDate) <= DATEADD(DAY,-1,@sMthIntDate_LstMth)		-- get 單 up to 30/08/2016
+			)
+		AND ect.wRefNo NOT IN (SELECT ect2.wRefNo 
+								FROM cteAllCapitalTran ect2 WHERE 
+									ect2.wType = 'M'
+								AND 
+									ect2.wTranType = 'CS'
+								AND 
+									(
+									ect.wStatus = 'O'
+									OR Convert(DATE, ect.wLastSettleDate) >= @sMthIntDate_LstMth
+								)
+								AND
+									Convert(DATE, ect2.wCurDateTime) >= @sMthIntDate_LstMth
+								AND 
+									ISNULL(ect2.wLinkRefNo ,'')!=''
+								)
+		AND (ect.wCurrCode = 'HKD' OR ect.wCurrCode = 'CNY' ) 
+		GROUP BY ect.wAgentCodeIn
+	UNION ALL
+	SELECT 
+		@sLstTwoYear+@sLstTwoMonth, wAgentCodeIn , SUM(wAmount * cr.wFxRate)
+	FROM cteAllCapitalTran ect
+	LEFT JOIN dbo.fnGetCurrList('','HKD',@sLstTwoYear+@sLstTwoMonth,'','') cr 
+	ON ect.wCurrCode = cr.wCurr
+	WHERE ect.wType = 'M'
+		AND ect.wTranType = 'CS'
+		AND (
+			ect.wStatus = 'O'
+			OR Convert(DATE, ect.wLastSettleDate) >= @sMthIntDate_Lst2Mth		-- if 31/08/2016 提走, 都有息
+			)
+		AND (
+			Convert(DATE, ect.wOrgDate) <= DATEADD(DAY,-1,@sMthIntDate_Lst2Mth)		-- get 單 up to 30/08/2016
+			)
+		AND ect.wRefNo NOT IN (SELECT ect2.wRefNo 
+								FROM cteAllCapitalTran ect2 WHERE 
+									ect2.wType = 'M'
+								AND 
+									ect2.wTranType = 'CS'
+								AND 
+									(
+									ect.wStatus = 'O'
+									OR Convert(DATE, ect.wLastSettleDate) >= @sMthIntDate_Lst2Mth
+								)
+								AND
+									Convert(DATE, ect2.wCurDateTime) >= @sMthIntDate_Lst2Mth
+								AND 
+									ISNULL(ect2.wLinkRefNo ,'')!=''
+								)
+		AND (ect.wCurrCode = 'HKD' OR ect.wCurrCode = 'CNY' ) 
+		GROUP BY ect.wAgentCodeIn
+	----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	;WITH cteCapital AS (
+			SELECT stcl.wYearMth, stcl.wAgentCodeIn FROM #sTmpCapitalList stcl GROUP BY stcl.wYearMth, stcl.wAgentCodeIn
+		)
+	INSERT INTO #sTmpAgentLvlList_lv
+	(
+		wYearMth,
+		wUpLvlAgentCodeIn,
+		wAgentCodeIn,
+		wAgentLevel,
+		wShareLevel
+	)
+	SELECT
+		DISTINCT -- 如果上下線都有月息..會出現重覆記錄
+		cc.wYearMth,
+		ma.wUpLvlAgentCodeIn, 
+		mal.wAgentCodeIn,
+		ma.wAgentLevel,
+		CASE WHEN cc.wagentCodeIn IN (SELECT cc.wAgentCodeIn FROM #sSpecialAgent) THEN 1 ELSE mal2.wShareLevel END AS wShareLevel
+		--mal2.wShareLevel
+	FROM dbo.mAgentLevel mal
+	INNER JOIN dbo.mAgent ma
+		ON mal.wAgentCodeIn = ma.wAgentCodeIn
+	INNER JOIN cteCapital cc
+		ON mal.wLvlAgentCodeIn = cc.wAgentCodeIn 
+	INNER JOIN dbo.mAgentLevel mal2
+		ON mal.wAgentCodeIn = mal2.wAgentCodeIn
+		AND mal.wAgentCodeIn = mal2.wLvlAgentCodeIn
+		AND (
+			mal2.wEffectYearMth <= cc.wYearMth
+			AND (
+				mal2.wExpireYearMth = ''
+				OR mal2.wExpireYearMth >= cc.wYearMth
+				)
+			)
+	WHERE (
+			mal.wEffectYearMth <= cc.wYearMth
+			AND (
+				mal.wExpireYearMth = ''
+				OR mal.wExpireYearMth >= cc.wYearMth
+				)
+			)
+
+	-- OP#24509 Get Rolling Sum 月息計算業績方法:(澳門+韓國+澳洲+越南+柬埔寨+菲律賓)A數+(菲律賓)B數/2,全部以HKD結算
+	-- OP#26186 月息及股東倍數新計法(19年4月起用)
+	/*
+		1. 如下線月息轉碼不達標, 月息只收0.5%的話, 該下線之轉碼歸上線;
+		2. 如下線月息轉碼剛好1:1達標, 月息收1%的話, 該下線之轉碼不歸上線;
+		3. 如下線月息轉碼大於1:1超標, 月息收1%的話, 該下線超出1:1 之轉碼歸上線.
+	*/
+
+	--SELECT stcl.wAgentCodeIn, SUM(wAmount) AS wMthIntAmt FROM #sTmpCapitalList stcl　 GROUP BY stcl.wAgentCodeIn
+
+	;WITH cteCapital AS (
+		SELECT stcl.wYearMth, stcl.wAgentCodeIn, SUM(wAmount) AS wMthIntAmt FROM #sTmpCapitalList stcl GROUP BY stcl.wYearMth,stcl.wAgentCodeIn
+	), cteRolling AS (
+		SELECT 
+		sall.wYearMth
+		,sall.wShareLevel
+		,sall.wUpLvlAgentCodeIn
+		,sall.wAgentCodeIn
+		,sall.wAgentLevel
+		,ISNULL(cc.wMthIntAmt,0) AS wMthIntAmt
+		,cast(0 as decimal(22,4)) AS wUpLvMthIntAmt
+		,cast(0 as decimal(22,4)) AS wDnLvMthIntAmt
+		,SUM(ISNULL(mabrm.wRollingAPlayHKD + CASE WHEN (mc.wLocationGrp = 'philip02' OR mabrm.wCompNo = 54) THEN mabrm.wRollingBPlayHKD / 2 ELSE 0 END,0)) AS wRolling
+		,cast(0 as decimal(22,4)) AS wUpLvRolling
+		,cast(0 as decimal(22,4)) AS wDnLvRolling
+		,cast(0 as decimal(22,4)) AS wRealRolling
+		,cast(0 as decimal(22,4)) AS wDnLvGoalRolling
+		FROM #sTmpAgentLvlList_lv sall		
+		LEFT JOIN cteCapital cc
+			ON sall.wAgentCodeIn = cc.wAgentCodeIn
+			AND sall.wYearMth = cc.wYearMth		
+		LEFT JOIN dbo.mAgentBalRollingMonth mabrm
+			ON mabrm.wAgentCodeIn = sall.wAgentCodeIn
+			AND mabrm.wYearMth = sall.wYearMth
+		LEFT JOIN dbo.mCompany mc
+			ON mc.wCompNo = mabrm.wCompNo
+		GROUP BY sall.wYearMth
+		,sall.wShareLevel
+		,sall.wUpLvlAgentCodeIn
+		,sall.wAgentCodeIn
+		,sall.wAgentLevel		
+		,ISNULL(cc.wMthIntAmt,0)	
+			
+	)
+
+	SELECT  cr.wYearMth,
+			cr.wShareLevel,
+			cr.wUpLvlAgentCodeIn,
+            cr.wAgentCodeIn,
+            cr.wAgentLevel,
+            cr.wMthIntAmt,
+			cr.wUpLvMthIntAmt,
+			cr.wDnLvMthIntAmt,
+            cr.wRolling,
+            cr.wUpLvRolling,
+			cr.wDnLvRolling,
+            cr.wRealRolling,
+			cr.wDnLvGoalRolling	
+	INTO #sAgentRolling_MthInt
+	FROM cteRolling cr
+	ORDER BY cr.wAgentLevel DESC
+				
+	DECLARE @sLoopEND INT = 1, @sLoopStart INT = 10
+	WHILE (@sLoopStart >= @sLoopEND)
+	BEGIN
+		IF (SELECT COUNT(1) FROM #sAgentRolling_MthInt WHERE wAgentLevel = @sLoopStart) > 0
+		BEGIN
+			UPDATE ar SET
+			ar.wUpLvMthIntAmt = ar.wMthIntAmt + ar.wDnLvMthIntAmt
+			,ar.wUpLvRolling = CASE WHEN wRolling + wDnLvRolling >= wMthIntAmt  THEN wRolling + wDnLvRolling - wMthIntAmt ELSE wRolling + wDnLvRolling END
+			,ar.wRealRolling = CASE WHEN wRolling + wDnLvRolling >= wMthIntAmt  THEN wMthIntAmt ELSE 0 END
+			FROM #sAgentRolling_MthInt ar 
+			WHERE wAgentLevel = @sLoopStart
+
+			IF (SELECT COUNT(1) FROM #sAgentRolling_MthInt ar WHERE ar.wAgentLevel = @sLoopStart - 1) > 0
+			BEGIN
+					
+				;WITH cteUp AS (
+					SELECT * FROM #sAgentRolling_MthInt ar WHERE ar.wAgentLevel = @sLoopStart - 1	
+				), cteDown AS (
+					SELECT * FROM #sAgentRolling_MthInt ar WHERE ar.wAgentLevel = @sLoopStart AND (ar.wUpLvRolling > 0  OR wUpLvMthIntAmt > 0)
+				), cteDownGroup AS (
+					SELECT up.wYearMth
+					, up.wAgentCodeIn
+					, SUM(dn.wUpLvMthIntAmt) AS wUpLvMthIntAmt
+					, SUM(dn.wUpLvRolling) AS wUpLvRolling
+					, SUM(dn.wRealRolling + dn.wDnLvGoalRolling) AS wUpLvGoalRolling
+					FROM cteUp up
+					INNER JOIN cteDown dn
+					ON up.wAgentCodeIn = dn.wUpLvlAgentCodeIn
+					AND dn.wShareLevel = up.wShareLevel
+					AND up.wYearMth = dn.wYearMth
+					GROUP BY up.wYearMth, up.wAgentCodeIn
+				)
+
+				UPDATE up 
+				SET up.wDnLvMthIntAmt = dn.wUpLvMthIntAmt
+				, up.wDnLvRolling = dn.wUpLvRolling 
+				, up.wDnLvGoalRolling = dn.wUpLvGoalRolling
+				FROM #sAgentRolling_MthInt up
+				INNER JOIN cteDownGroup dn
+				ON up.wAgentCodeIn = dn.wAgentCodeIn
+				AND up.wYearMth = dn.wYearMth
+
+			END
+		END
+		SET @sLoopStart = @sLoopStart - 1
+	END
+
+	--SELECT * FROM #sAgentRolling_MthInt WHERE wAgentCodeIn = '9000013579' OR wUpLvlAgentCodeIn = '9000013579' AND wDnLvGoalRolling > 0
+	--ORDER BY wYearMth, wAgentLevel
 	
 	--UPDATE 根據身份 Update Rolling 數------------------------------------------------------------------------------------------------------------------
 	UPDATE rtl
@@ -1460,24 +1820,30 @@ BEGIN
 
 
 	---Update 馬尼拉股東的非馬尼拉的數到澳門股東
-	
-
 	UPDATE rtl
-	SET 
-		wExtDailyRolling =  ISNULL(nManilaRolling.wMacauDailyRolling,0),
-		wExtMthRolling =  ISNULL(nManilaRolling.wMacauMonthlyRolling,0),
-		wExtLstMthRolling =  ISNULL(nManilaRolling.wMacauLstRolling,0),
-		wExtLstTwoMthRolling =  ISNULL(nManilaRolling.wMacauLstTwoMthRolling,0)
-	FROM #sRtnLst  rtl 
-	INNER JOIN 
-	(SELECT wLvlAgentCodeIn AS wAgentCodeIn,SUM(wMacauDailyRolling) AS wMacauDailyRolling,SUM(wMacauMthRolling) AS wMacauMonthlyRolling
-			,SUM(wMacauLstMthRolling) AS wMacauLstRolling,SUM(wMacauLstTwoMthRolling) AS wMacauLstTwoMthRolling
-	FROM  (SELECT DISTINCT wAgentCodeIn,wLvlAgentCodeIn FROM #MacauAgentLevel)  mmal 
-	INNER JOIN  #sRtnLst rtl ON mmal.wAgentCodeIn = rtl.wAgentCodeIn WHERE wShareType = 'MANLIA' GROUP BY mmal.wLvlAgentCodeIn)
-	 AS nManilaRolling ON 
-	rtl.wAgentCodeIn = nManilaRolling.wAgentCodeIn
-
-
+	SET wExtDailyRolling = ISNULL(nManilaRolling.wMacauDailyRolling, 0),
+		wExtMthRolling = ISNULL(nManilaRolling.wMacauMonthlyRolling, 0),
+		wExtLstMthRolling = ISNULL(nManilaRolling.wMacauLstRolling, 0),
+		wExtLstTwoMthRolling = ISNULL(nManilaRolling.wMacauLstTwoMthRolling, 0)
+	FROM #sRtnLst rtl
+	INNER JOIN (
+		SELECT wLvlAgentCodeIn AS wAgentCodeIn,
+			SUM(wMacauDailyRolling) AS wMacauDailyRolling,
+			SUM(wMacauMthRolling) AS wMacauMonthlyRolling,
+			SUM(wMacauLstMthRolling) AS wMacauLstRolling,
+			SUM(wMacauLstTwoMthRolling) AS wMacauLstTwoMthRolling
+		FROM (
+			SELECT DISTINCT wAgentCodeIn,
+				wLvlAgentCodeIn
+			FROM #MacauAgentLevel
+			) mmal
+		INNER JOIN #sRtnLst rtl
+			ON mmal.wAgentCodeIn = rtl.wAgentCodeIn
+		WHERE wShareType = 'MANLIA'
+		GROUP BY mmal.wLvlAgentCodeIn
+		) AS nManilaRolling
+		ON rtl.wAgentCodeIn = nManilaRolling.wAgentCodeIn
+		
 	UPDATE rtl
 	SET 
 		wMacauDailyRolling = wMacauDailyRolling + wExtDailyRolling,
@@ -1487,7 +1853,143 @@ BEGIN
 	FROM #sRtnLst  rtl 
 
 
+	--DECLARE @sMthInterest TABLE (
+	--	wAgentCodeIn varchar(14), wMthInterestAmt decimal(18,4), wYear VARCHAR(4) , wMth VARCHAR(2)
+	--)
+	--;WITH cteCreditDtl_Mth AS
+	--(
+	--   SELECT RowID,
+	--		 @sYear AS wYear,
+	--		 @sMonth AS wMth,
+	--		 ROW_NUMBER() OVER (PARTITION BY wAgentCodeIn, wCurrCode ORDER BY wCurDateTime DESC) AS rn
+	--   FROM #sAllCreditTran
+	--   WHERE CONVERT(datetime, wCurDateTime) <= @pDate  
+	--), cteCreditDtl_LastMth AS
+	--(
+	--   SELECT RowID,
+	--		 @sLstYear AS wYear,
+	--		 @sLstMonth AS wMth,
+	--		 ROW_NUMBER() OVER (PARTITION BY wAgentCodeIn, wCurrCode ORDER BY wCurDateTime DESC) AS rn
+	--   FROM #sAllCreditTran
+	--   WHERE CONVERT(datetime, wCurDateTime) <= @pDate  
+	--), cteCreditDtl_LastTwoMth AS
+	--(
+	--   SELECT RowID,
+	--		 @sLstTwoYear AS wYear,
+	--		 @sLstTwoMonth AS wMth,
+	--		 ROW_NUMBER() OVER (PARTITION BY wAgentCodeIn, wCurrCode ORDER BY wCurDateTime DESC) AS rn
+	--   FROM #sAllCreditTran
+	--   WHERE CONVERT(datetime, wCurDateTime) <= @pDate  
+	--), cteCreditDtl AS (
+	--	SELECT  wAgentCodeIn, ct.wMthInterestAmt, cd.wYear, cd.wMth
+	--	FROM cteCreditDtl_Mth cd
+	--	INNER JOIN #sAllCreditTran ct ON cd.RowID = ct.RowID
+	--	WHERE rn = 1
+	--		AND wMthInterestAmt != 0
+
+	--	UNION ALL
+
+	--	SELECT  wAgentCodeIn, ct.wMthInterestAmt, cd.wYear, cd.wMth
+	--	FROM cteCreditDtl_LastMth cd
+	--	INNER JOIN #sAllCreditTran ct ON cd.RowID = ct.RowID
+	--	WHERE rn = 1
+	--		AND wMthInterestAmt != 0
+
+	--	UNION ALL
+
+	--	SELECT  wAgentCodeIn, ct.wMthInterestAmt, cd.wYear, cd.wMth
+	--	FROM cteCreditDtl_LastTwoMth cd
+	--	INNER JOIN #sAllCreditTran ct ON cd.RowID = ct.RowID
+	--	WHERE rn = 1
+	--		AND wMthInterestAmt != 0
+	--)
 	
+
+	--INSERT INTO @sMthInterest
+	--(
+	--    wAgentCodeIn,
+	--	wYear,
+	--	wMth,
+	--    wMthInterestAmt
+	--)
+	--SELECT cd.wAgentCodeIn,
+	--	   cd.wYear,
+	--	   cd.wMth,
+	--	   SUM(cd.wMthInterestAmt) 
+	--FROM cteCreditDtl cd 
+	--GROUP BY 
+	--cd.wAgentCodeIn,
+	--cd.wYear,
+	--cd.wMth
+
+	--;WITH cteMthInterestRolling AS (
+	--	SELECT mi.wAgentCodeIn, mi.wMthInterestAmt, mi.wYear, mi.wMth, SUM(wRolling * rtd.wFxRateChip) AS wRolling 
+	--	FROM @sMthInterest mi
+	--	INNER JOIN #sAllRollTranDtl rtd
+	--	ON mi.wAgentCodeIn = rtd.wAgentCodeIn
+	--	AND mi.wYear = rtd.wYear
+	--	AND mi.wMth = rtd.wMonth
+	--	WHERE rtd.wDate <= @sDate
+	--	GROUP BY mi.wAgentCodeIn, mi.wMthInterestAmt, mi.wYear, mi.wMth
+	--), cteHoldMthInt AS (
+	--	SELECT mr.wAgentCodeIn,
+	--		   mr.wYear,
+	--		   mr.wMth,
+	--		   mr.wMthInterestAmt,
+	--		   mr.wRolling,
+	--		   CASE WHEN mr.wRolling > mr.wMthInterestAmt THEN mr.wMthInterestAmt ELSE 0 END AS wHoldMthInterestAmt
+	--	FROM cteMthInterestRolling mr
+	--	WHERE CASE WHEN mr.wRolling > mr.wMthInterestAmt THEN mr.wMthInterestAmt ELSE 0 END > 0
+	--), cteAgentHoldMthIntRolling AS (
+	--	SELECT al.wLvlAgentCodeIn AS wAgentCodeIn,
+	--		hi.wYear,
+	--		hi.wMth,
+	--		SUM(hi.wMthInterestAmt) AS wMthInterestAmt,
+	--		SUM(hi.wRolling) AS wRolling,
+	--		SUM(hi.wHoldMthInterestAmt) AS wHoldMthInterestAmt 
+	--		FROM cteHoldMthInt hi
+	--	INNER JOIN #AgentLevel al
+	--	ON hi.wAgentCodeIn = al.wAgentCodeIn
+	--	GROUP BY al.wLvlAgentCodeIn,
+	--	hi.wYear,
+	--	hi.wMth
+	--)
+
+	--SELECT mr.wAgentCodeIn,
+ --          mr.wYear,
+ --          mr.wMth,
+ --          mr.wMthInterestAmt,
+ --          mr.wRolling,
+ --          mr.wHoldMthInterestAmt
+	--INTO #sMthIntRolling
+	--FROM cteAgentHoldMthIntRolling mr
+
+	UPDATE srl 
+	SET srl.wGroupMthRollingMthInt = mr.wRealRolling + mr.wDnLvGoalRolling
+	, srl.wGroupMthRollingMthInt_Self = mr.wRealRolling
+	, srl.wGroupMthRollingMthInt_DnLv = mr.wDnLvGoalRolling
+	, srl.wGroupMthInt = mr.wMthIntAmt
+	, srl.wGroupMthInt_DnLv = mr.wDnLvMthIntAmt
+	FROM #sRtnLst srl
+	INNER JOIN #sAgentRolling_MthInt mr
+	ON srl.wAgentCodeIn = mr.wAgentCodeIn
+	WHERE mr.wYearMth = @sYear + @sMonth
+
+	UPDATE srl 
+	SET srl.wGroupLstMthRollingMthInt = mr.wRealRolling + mr.wDnLvGoalRolling
+	FROM #sRtnLst srl
+	INNER JOIN #sAgentRolling_MthInt mr
+	ON srl.wAgentCodeIn = mr.wAgentCodeIn
+	WHERE mr.wYearMth = @sLstYear + @sLstMonth
+
+	UPDATE srl 
+	SET srl.wGroupLstTwoMthRollingMthInt = mr.wRealRolling + mr.wDnLvGoalRolling
+	FROM #sRtnLst srl
+	INNER JOIN #sAgentRolling_MthInt mr
+	ON srl.wAgentCodeIn = mr.wAgentCodeIn
+	WHERE mr.wYearMth = @sLstTwoYear + @sLstTwoMonth
+
+	------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	--UPDATE rtl 
 	--SET	
@@ -1541,11 +2043,11 @@ BEGIN
 	--2017-12-22 @sIsEnable_CompGroup_RollingShare = 'Y'的时候不需要算上wImportMthRolling等
 	UPDATE rtl 
 	SET	
-		wMacauMthMultiple = CONVERT(NVARCHAR, FORMAT(ROUND(((ISNULL(rtl.wMacauMthRolling, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(rtl.wImportMthRolling,0))) / (@sBase * @sMacauShareAmt)) / 
+		wMacauMthMultiple = CONVERT(NVARCHAR, FORMAT(ROUND(((ISNULL(rtl.wMacauMthRolling, 0) - ISNULL(rtl.wGroupMthRollingMthInt, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(rtl.wImportMthRolling,0))) / (@sBase * @sMacauShareAmt)) / 
 						(ISNULL(wMacauShare, 0) / (@sBase * @sMacauShareAmt)), 3, 1), '#,##0.##')),
-		wMacauLstMthMultiple = CONVERT(NVARCHAR, FORMAT(ROUND(((ISNULL(rtl.wMacauLstMthRolling, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(rtl.wImportLstMthRolling,0))) / (@sBase * @sMacauShareAmt)) / 
+		wMacauLstMthMultiple = CONVERT(NVARCHAR, FORMAT(ROUND(((ISNULL(rtl.wMacauLstMthRolling, 0) - ISNULL(rtl.wGroupLstMthRollingMthInt, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(rtl.wImportLstMthRolling,0))) / (@sBase * @sMacauShareAmt)) / 
 						(ISNULL(wMacauShare, 0) / (@sBase * @sMacauShareAmt)), 3, 1), '#,##0.##')),
-		wMacauLstTwoMthMultiple =CONVERT(NVARCHAR, FORMAT(ROUND(((ISNULL(rtl.wMacauLstTwoMthRolling, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(rtl.wImportLstTwoMthRolling,0))) / (@sBase * @sMacauShareAmt)) / 
+		wMacauLstTwoMthMultiple =CONVERT(NVARCHAR, FORMAT(ROUND(((ISNULL(rtl.wMacauLstTwoMthRolling, 0) - ISNULL(rtl.wGroupLstTwoMthRollingMthInt, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(rtl.wImportLstTwoMthRolling,0))) / (@sBase * @sMacauShareAmt)) / 
 						(ISNULL(wMacauShare, 0) / (@sBase * @sMacauShareAmt)), 3, 1), '#,##0.##')),
 		wMacauLstYearMthMultiple =CONVERT(NVARCHAR, FORMAT(ROUND(((ISNULL(rtl.wMacauLstYearMthRolling, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(rtl.wImportLstYearMthRolling,0))) / (@sBase * @sMacauShareAmt)) / 
 						(ISNULL(wMacauShare, 0) / (@sBase * @sMacauShareAmt)), 3, 1), '#,##0.##'))
@@ -1581,9 +2083,9 @@ BEGIN
 	--2017-12-22 @sIsEnable_CompGroup_RollingShare = 'Y'的时候不需要算上wImportMthRolling等
 	;WITH cteMacau AS (
 		SELECT wAgentCodeIn,
-			(ROW_NUMBER() OVER (ORDER BY (ISNULL(wMacauMthRolling, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(wImportMthRolling,0))) DESC )) AS wMacauMthRanking,
-			(ROW_NUMBER() OVER (ORDER BY (ISNULL(wMacauLstMthRolling, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(wImportLstMthRolling,0))) DESC )) AS wMacauLstMthRanking,
-			(ROW_NUMBER() OVER (ORDER BY (ISNULL(wMacauLstTwoMthRolling, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(wImportLstTwoMthRolling,0))) DESC )) AS wMacauLstTwoMthRanking
+			(ROW_NUMBER() OVER (ORDER BY (ISNULL(wMacauMthRolling, 0) - ISNULL(wGroupMthRollingMthInt, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(wImportMthRolling,0))) DESC )) AS wMacauMthRanking,
+			(ROW_NUMBER() OVER (ORDER BY (ISNULL(wMacauLstMthRolling, 0) - ISNULL(wGroupLstMthRollingMthInt, 0)  + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(wImportLstMthRolling,0))) DESC )) AS wMacauLstMthRanking,
+			(ROW_NUMBER() OVER (ORDER BY (ISNULL(wMacauLstTwoMthRolling, 0) - ISNULL(wGroupLstTwoMthRollingMthInt, 0) + IIF(@sIsEnable_CompGroup_RollingShare = 'Y',0,ISNULL(wImportLstTwoMthRolling,0))) DESC )) AS wMacauLstTwoMthRanking
 		FROM #sRtnLst WHERE wShareType IN ('MACAU','MIX') AND wLineGrp  = ''
 	)
 
@@ -1669,197 +2171,238 @@ BEGIN
             AND wEndDate >= @sDate;
 
        
-    SET @sRollingDividends = ( SELECT TOP 1
-                                        ISNULL(aci.wAmt, 0)
-                                FROM     dbo.eAccountingIncome aci
-                                        INNER JOIN dbo.mAccountingIncomeItem aii ON aii.RowID = aci.wAccountingIncomeItemRid
-                                WHERE    aii.wItemCd = 'ROLLING_DIVIDENDS_FOREACH'
-                                        AND aci.wStatus = 'A'
-                                        AND aci.wYearMth = @sYearMth
-                                );
+    SELECT  wRptSection = CAST('DTL' AS VARCHAR(30)) ,
+            rl.wAgentCodeIn ,
+			-- 股份
+            wCapitalAmt = rl.wGroupShare * ISNULL(cp.wFxRate, 0) , --要用線組的股本，應該要換成港幣
+			-- 股數 ( @每手股)
+            wAgentShareMultiple = CAST(0 AS NUMERIC(18, 6)) ,
+			--分紅金額
+            wDividendsAmt = CAST(0 AS NUMERIC(18, 6)) ,
+			--轉碼倍數
+            wAgentRollingMultiple = CAST(0 AS NUMERIC(18, 6)) ,
+            wOrgDividendsRate = CAST(0 AS NUMERIC(18, 6)) ,
+            wDividendsRate = CAST(0 AS NUMERIC(18, 6)) ,
+            wExtraBonusRate = CAST(0 AS NUMERIC(18, 6)) ,
+            wRealDividendsRate = CAST(0 AS NUMERIC(18, 6)) ,					
+			--扣減轉碼不達標後實收分紅金額
+            wDividends = CAST(0 AS NUMERIC(18, 6)) ,  					
+			--分紅業績獎賞
+            wExtraBonus = CAST(0 AS NUMERIC(18, 6)) ,
+			--付過期M息	refer Excel Col(M)	  
+            wIOUPenality = CAST(0 AS NUMERIC(18, 6)) ,
+			--實收金額
+            wNetBalance = CAST(0 AS NUMERIC(18, 6)) ,
+			--實收之佣金差額數	
+            wNetCommDiff = CAST(0 AS NUMERIC(18, 6)) ,
+			--應收/付盈虧為
+            wProfitAndLossAmt = CAST(0 AS NUMERIC(18, 6)) ,
+			--扣減金額
+            wDeductAmt = CAST(0 AS NUMERIC(18, 6))
+    INTO    #sAgentCapitalLst
+    FROM    #sRtnLst rl
+	LEFT JOIN (SELECT  * FROM dbo.fnGetCurrList('','HKD',@sYearMth,'','')) cp ON rl.wDefCurrCode = cp.wCurr
+
+	SET @sRollingDividends = ( SELECT TOP 1
+                                            ISNULL(aci.wAmt, 0)
+                                   FROM     dbo.eAccountingIncome aci WITH ( NOLOCK )
+                                            INNER JOIN dbo.mAccountingIncomeItem aii WITH ( NOLOCK ) ON aii.RowID = aci.wAccountingIncomeItemRid
+                                   WHERE    aii.wItemCd = 'ROLLING_DIVIDENDS_FOREACH'
+                                            AND aci.wStatus = 'A'
+                                            AND aci.wYearMth = @sYearMth
+                                 );
 	--轉碼倍數分紅(每股)
     SET @sRollingDividends = ISNULL(@sRollingDividends, 0);
 
-	
-	;WITH cteAllCapitalTran
-            AS ( SELECT   wAgentCodeIn ,
-                        wCompNo ,
-                        wCageCodeIn ,
-                        wCounter ,
-                        wType ,
-                        wCurrCode ,
-                        wTranType ,
-                        wAmount
-                FROM     dbo.eCapitalTran AS ect WITH ( NOLOCK )
-                WHERE    ( ect.wDate < @sStartDate
-                            OR ( ect.wDate >= @sStartDate
-                                AND ect.wDate <= @pDate
-                                AND ect.wType = 'S'
-                                AND ect.wTranType = 'CR'
+	UPDATE  cap
+        SET     -- 股數  refer Excel Col(D)
+                wAgentShareMultiple = ROUND(cap.wCapitalAmt / @sCapitalAmt, 0, 1) ,
+				--分紅金額 refer Excel Col(F)
+                wDividendsAmt = ROUND(ROUND(cap.wCapitalAmt / @sCapitalAmt, 0, 1) * @sRollingDividends, 2) ,
+
+				--轉碼倍數 refer Excel Col(G)
+                wAgentRollingMultiple = r.wGroupMthMultiple
+
+        FROM    #sAgentCapitalLst cap
+                LEFT JOIN #sRtnLst r ON r.wAgentCodeIn = cap.wAgentCodeIn;
+
+
+	-- 付過期M息     
+
+    WITH    cteAgentCapitalLst
+                AS ( SELECT   ( CASE WHEN mag.wGroupID IS NOT NULL THEN mag.wForeignID
+                                    ELSE cap.wAgentCodeIn
+                                END ) AS wAgentCodeIn ,
+                            mag.wGroupID
+                    FROM     #sAgentCapitalLst cap
+                            LEFT JOIN dbo.mAccountingGroup mag WITH ( NOLOCK ) ON mag.wGroupID = cap.wAgentCodeIn
+                                                                                    AND mag.wType = 'SHAREHOLDER_PROFIT_AND_LOSS'
+                                                                                    AND mag.wStatus = 'A'
+                                                                                    AND mag.wEffectYearMth <= FORMAT(@sStartDate, 'yyyyMM')
+                                                                                    AND ( ISNULL(mag.wExpiryYearMth, '') = ''
+                                                                                        OR mag.wExpiryYearMth >= @pDate
+                                                                                        )
+                    ),
+            cteIOUPen
+                AS ( SELECT   RowID AS wPenaltyRID ,
+                            wCurrCode ,
+                            SUM(wInAmt) AS wInAmt
+                    FROM     eIOUPenalty ip WITH ( NOLOCK )
+                            INNER JOIN cteAgentCapitalLst cap ON cap.wAgentCodeIn = ip.wAgentCodeIn
+                    WHERE    ip.wActionType = ''
+                            AND ( ip.wStatus <> 'O'
+                                    OR ( ip.wStatus = 'C'
+                                        AND ip.wLastSettleDate > @pDate
+                                        )
                                 )
-                        )
-                UNION ALL
-                SELECT   wAgentCodeIn ,
-                        wCompNo ,
-                        wCageCodeIn ,
-                        wCounter ,
-                        wType ,
-                        wCurrCode ,
-                        wTranType ,
-                        wAmount
-                FROM     arch.vwCapitalTran AS vct WITH ( NOLOCK )
-                WHERE    ( vct.wDate < @sStartDate
-                            OR ( vct.wDate >= @sStartDate
-                                AND vct.wDate <= @pDate
-                                AND vct.wType = 'S'
-                                AND vct.wTranType = 'CR'
-                                )
-                        )
-                ),
-        cteCapital
-            AS ( SELECT   cap.wAgentCodeIn ,
-                        cap.wCompNo ,
-                        cap.wCurrCode ,
-                        wCapitalAmt = SUM(CASE WHEN ( cap.wType = 'S' ) THEN CASE WHEN cap.wTranType = 'CS' THEN 1
-                                                                                    ELSE -1
-                                                                                END * cap.wAmount
-                                                ELSE 0
-                                            END)
-                FROM     cteAllCapitalTran cap
-                        LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = cap.wAgentCodeIn
-                        LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp
-																AND cap.wCompNo = mclg.wCompNo
-																AND cap.wCageCodeIn = mclg.wCageCodeIn
-																AND mclg.wExpireYearMth = ''
-																AND mclg.wHaveCounter = 1
-                GROUP BY cap.wAgentCodeIn ,
-                        cap.wCompNo ,
-                        cap.wCurrCode
-                ),
-		cteCapitalAmt 
-			AS ( SELECT  wAgentCodeIn ,
-						-- 股份
-						wCapitalAmt = SUM(c.wCapitalAmt * ISNULL(cp.wFxRate, 0)) 					
-				FROM    cteCapital c
-						LEFT JOIN ( SELECT  *
-									FROM    dbo.fnGetCurrList('', 'HKD', '', '', '')
-									) cp ON c.wCurrCode = cp.wCurr
-				GROUP BY c.wAgentCodeIn
-				HAVING  ( SUM(c.wCapitalAmt * ISNULL(cp.wFxRate, 0)) > @sCapitalAmt )
-			),
-		cteRolling
-            AS ( SELECT   cap.wAgentCodeIn ,
-                        SUM(b.wRollingAPlayHKD) AS wRollingAPlayHKD ,
-                        SUM(CASE WHEN ( mc.wLocationGrp = 'philip01'
-                                        OR mc.wLocationGrp = 'philip02'
-                                        ) THEN b.wRollingBPlayHKD
-                                    ELSE 0
-                            END) AS wRollingBPlayHKD_Philip
-                FROM     dbo.mAgentBalRollingDay b
-                        INNER JOIN dbo.mCompany mc ON mc.wCompNo = b.wCompNo
-                        INNER JOIN cteCapitalAmt cap ON cap.wAgentCodeIn = b.wAgentCodeIn
-                WHERE    b.wDate >= @sStartDate
-                        AND b.wDate <= @sDate
-                GROUP BY cap.wAgentCodeIn
-                ),
-		cteDividendsAmt 
-			AS ( SELECT  cap.wAgentCodeIn,
-						-- 股數  refer Excel Col(D)
-						wAgentShareMultiple = ROUND(cap.wCapitalAmt / @sCapitalAmt, 0, 1) ,
-						--分紅金額 refer Excel Col(F)
-						wDividendsAmt = ROUND(ROUND(cap.wCapitalAmt / @sCapitalAmt, 0, 1) * @sRollingDividends, 2) ,
+                    GROUP BY RowID ,
+                            wCurrCode
+                    ),
+            cteIOUPenSet
+                AS ( SELECT   ps.wPenaltyRID ,
+                            ip.wCurrCode ,
+                            SUM(ps.wAmount) AS wOutAmt
+                    FROM     eIOUPenalty ip WITH ( NOLOCK )
+                            INNER JOIN cteAgentCapitalLst cap ON cap.wAgentCodeIn = ip.wAgentCodeIn
+                            LEFT JOIN eIOUPenaltySettle ps WITH ( NOLOCK ) ON ps.wSettleRID = ip.RowID
+                    WHERE    ip.wActionType = 'ADJ'
+                            AND ip.wDate <= @pDate
+                    GROUP BY ps.wPenaltyRID ,
+                            ip.wCurrCode
+                    ),
+            cteTran
+                AS ( SELECT   p.wPenaltyRID ,
+                            p.wCurrCode ,
+                            --SUM(ISNULL(p.wInAmt, 0)) AS wInAmt ,
+                            --SUM(ISNULL(ps.wOutAmt, 0)) AS wOutAmt ,
+                            SUM(ISNULL(p.wInAmt, 0) - ISNULL(ps.wOutAmt, 0)) AS wBal
+                    FROM     cteIOUPen p
+                            LEFT JOIN cteIOUPenSet ps ON ps.wPenaltyRID = p.wPenaltyRID
+                    GROUP BY p.wPenaltyRID ,
+                            p.wCurrCode
+                    HAVING   SUM(ISNULL(p.wInAmt, 0) - ISNULL(ps.wOutAmt, 0)) <> 0
+                    ),
+            cteGrpTran
+                AS ( SELECT   ( CASE WHEN cap.wGroupID IS NOT NULL THEN cap.wGroupID
+                                    ELSE ioup.wAgentCodeIn
+                                END ) AS wAgentCodeIn ,
+                            SUM(ip.wBal * cp.wFxRate) AS wBalance
+                    FROM     cteTran ip
+                            INNER JOIN dbo.eIOUPenalty ioup WITH ( NOLOCK ) ON ioup.RowID = ip.wPenaltyRID
+                            INNER JOIN cteAgentCapitalLst cap ON cap.wAgentCodeIn = ioup.wAgentCodeIn
+                            LEFT JOIN ( SELECT  *
+                                        FROM    dbo.fnGetCurrList('', 'HKD', '', '', '')
+                                        ) cp ON ip.wCurrCode = cp.wCurr
+                    GROUP BY ( CASE WHEN cap.wGroupID IS NOT NULL THEN cap.wGroupID
+                                    ELSE ioup.wAgentCodeIn
+                                END )
+                    )
+        UPDATE  cap
+        SET     cap.wIOUPenality = c.wBalance
+        FROM    #sAgentCapitalLst cap
+                INNER JOIN cteGrpTran c ON c.wAgentCodeIn = cap.wAgentCodeIn;
 
-						--轉碼倍數 refer Excel Col(G)
-						wAgentRollingMultiple = ( CASE WHEN cap.wCapitalAmt = 0 THEN 0
-														ELSE ( ( ISNULL(r.wRollingAPlayHKD, 0) + ( ISNULL(r.wRollingBPlayHKD_Philip, 0) / 2 ) ) / cap.wCapitalAmt )
-													END )
-				FROM    cteCapital cap
-				LEFT JOIN cteRolling r ON r.wAgentCodeIn = cap.wAgentCodeIn
-			),
-		cteIOUPen
-                  AS ( SELECT   RowID AS wPenaltyRID ,
-                                ip.wCurrCode ,
-                                SUM(wInAmt) AS wInAmt
-                       FROM     eIOUPenalty ip
-                                INNER JOIN cteCapital cap ON cap.wAgentCodeIn = ip.wAgentCodeIn
-                       WHERE    ip.wActionType = ''
-                                AND ( ip.wStatus <> 'O'
-                                      OR ( ip.wStatus = 'C'
-                                           AND ip.wLastSettleDate > @pDate
-                                         )
-                                    )
-                       GROUP BY RowID ,
-                                ip.wCurrCode
-                     ),
-        cteIOUPenSet
-                  AS ( SELECT   ps.wPenaltyRID ,
-                                ip.wCurrCode ,
-                                SUM(ps.wAmount) AS wOutAmt
-                       FROM     eIOUPenalty ip
-                                INNER JOIN cteCapital cap ON cap.wAgentCodeIn = ip.wAgentCodeIn
-                                LEFT JOIN eIOUPenaltySettle ps ON ps.wSettleRID = ip.RowID
-                       WHERE    ip.wActionType = 'ADJ'
-                                AND ip.wDate <= @pDate
-                       GROUP BY ps.wPenaltyRID ,
-                                ip.wCurrCode
-                     ),
-        cteTran
-                  AS ( SELECT   p.wPenaltyRID ,
-                                p.wCurrCode ,
-                                --SUM(ISNULL(p.wInAmt, 0)) AS wInAmt ,
-                                --SUM(ISNULL(ps.wOutAmt, 0)) AS wOutAmt ,
-                                SUM(ISNULL(p.wInAmt, 0) - ISNULL(ps.wOutAmt, 0)) AS wBal
-                       FROM     cteIOUPen p
-                                LEFT JOIN cteIOUPenSet ps ON ps.wPenaltyRID = p.wPenaltyRID
-                       GROUP BY p.wPenaltyRID ,
-                                p.wCurrCode
-                       HAVING   SUM(ISNULL(p.wInAmt, 0) - ISNULL(ps.wOutAmt, 0)) <> 0
-                     ),
-        cteGrpTran
-                  AS ( SELECT   ioup.wAgentCodeIn ,
-                                SUM(ip.wBal * cp.wFxRate) AS wBalance
-                       FROM     cteTran ip
-                                INNER JOIN dbo.eIOUPenalty ioup ON ioup.RowID = ip.wPenaltyRID
-                                LEFT JOIN ( SELECT  *
-                                            FROM    dbo.fnGetCurrList('', 'HKD', '', '', '')
-                                          ) cp ON ip.wCurrCode = cp.wCurr
-                       GROUP BY ioup.wAgentCodeIn
-                     )
-	UPDATE data 
-	SET 
-		--原可得分紅(比例)
-		data.wOrgDividendsRate =  dbo.fnAccountingConditionResultValue('BONUS_ORIGINAL_PERCENT', div.wAgentRollingMultiple, @sYearMth, data.wAgentCodeIn),
-		--分紅業績獎賞(比例)
-		data.wExtraBonusRate =  dbo.fnAccountingConditionResultValue('BONUS_ACHIEVEMENT_PERCENT', div.wAgentRollingMultiple, @sYearMth, data.wAgentCodeIn),
-		-- 分紅金額
-		data.wDividendsAmt = div.wDividendsAmt,
-		-- 付過期M息     
-		data.wIOUPenality = c.wBalance		
-	FROM #sRtnLst AS data
-	INNER JOIN cteCapitalAmt AS cap ON data.wAgentCodeIn = cap.wAgentCodeIn
-	LEFT JOIN cteDividendsAmt AS div ON data.wAgentCodeIn = div.wAgentCodeIn
-	LEFT JOIN cteGrpTran AS c ON data.wAgentCodeIn = c.wAgentCodeIn
+		 -- Get 原可得分紅(比例)
+        UPDATE  cap
+        SET     cap.wOrgDividendsRate = dbo.fnAccountingConditionResultValue('BONUS_ORIGINAL_PERCENT', cap.wAgentRollingMultiple, @sYearMth, wAgentCodeIn)
+        FROM    #sAgentCapitalLst cap;
 
-	UPDATE rtn 
-	SET wDividendsRate = wOrgDividendsRate,									-- 可得分紅(比例)
-		wRealDividendsRate = wOrgDividendsRate + wExtraBonusRate,			--實可得分紅(比例)
-		wDividends = ROUND(wDividendsAmt * wOrgDividendsRate, 3, 1)			-- 扣減轉碼不達標後實收分紅金額
-	FROM #sRtnLst AS rtn
-	
-	----------------------------------------------------------------------------------------------------------------------------------------------------
-	-- Remark Case 1: **當股東欠之過期利息大於分紅數, 即扣曬成份分紅後都係欠過期息者, 就不用考慮倍數問題, 所以 "原可得" 及 "實可得" 分紅百分比都以 "100%" 表示*
-	----------------------------------------------------------------------------------------------------------------------------------------------------
-    UPDATE  rtn
-    SET     rtn.wDividendsRate = 1 ,
-            rtn.wDividends = ROUND(wDividendsAmt * 1, 3, 1)				-- 100%
-    FROM    #sRtnLst rtn
-    WHERE   rtn.wDividends <> 0
-            AND ( rtn.wDividends - rtn.wIOUPenality ) <= 0
-            AND rtn.wIOUPenality <> 0
-            AND rtn.wRealDividendsRate <> 1;
+        UPDATE  cap
+        SET     cap.wDividendsRate = cap.wOrgDividendsRate
+        FROM    #sAgentCapitalLst cap;
 
-    ------------------------------------------------------------------------------------------------------------------------------------------
+		-- Get 分紅業績獎賞(比例)
+        UPDATE  cap
+        SET     cap.wExtraBonusRate = dbo.fnAccountingConditionResultValue('BONUS_ACHIEVEMENT_PERCENT', cap.wAgentRollingMultiple, @sYearMth, wAgentCodeIn)
+        FROM    #sAgentCapitalLst cap;
 
+				
+		-- 扣減轉碼不達標後實收分紅金額 refer Excel Col(L)
+        UPDATE  cap
+        SET     cap.wDividends = ROUND(wDividendsAmt * wDividendsRate, 3, 1)
+        FROM    #sAgentCapitalLst cap;
+		
+
+		-- 實可得分紅(比例) refer Excel Col(K)
+        UPDATE  cap
+        SET     cap.wRealDividendsRate = wDividendsRate + wExtraBonusRate
+        FROM    #sAgentCapitalLst cap;
+
+		----------------------------------------------------------------------------------------------------------------------------------------------------
+		-- Remark Case 1: **當股東欠之過期利息大於分紅數, 即扣曬成份分紅後都係欠過期息者, 就不用考慮倍數問題, 所以 "原可得" 及 "實可得" 分紅百分比都以 "100%" 表示*
+		----------------------------------------------------------------------------------------------------------------------------------------------------
+        UPDATE  cap
+        SET     cap.wDividendsRate = 1 ,
+                cap.wDividends = ROUND(wDividendsAmt * 1, 3, 1)				-- 100%
+        FROM    #sAgentCapitalLst cap
+        WHERE   cap.wDividends <> 0
+                AND ( cap.wDividends - cap.wIOUPenality ) <= 0
+                AND cap.wIOUPenality <> 0
+                AND cap.wRealDividendsRate <> 1;
+
+        ------------------------------------------------------------------------------------------------------------------------------------------
+
+		-------------------------------------------------------------------------------------------------------------------------------
+		-- Remark Case 2: **當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 "實可得" 分紅百分比為100%者, 就直接分紅數減利息數就可**
+		-------------------------------------------------------------------------------------------------------------------------------
+        UPDATE  cap
+        SET     cap.wDividends = ( cap.wDividendsAmt - cap.wIOUPenality )
+        FROM    #sAgentCapitalLst cap
+        WHERE   cap.wDividends <> 0
+                AND ( cap.wDividends - cap.wIOUPenality ) > 0
+                AND cap.wIOUPenality <> 0
+                AND cap.wRealDividendsRate = 1;
+		------------------------------------------------------------------------------------------------------------------------------------------
+
+		------------------------------------------------------------------------------------------------------------------------------------------------------
+		-- Remark Case 3: **當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 "實可得" 分紅百分比小於100%者, 就要先用分紅數扣減左利息數後得出之數再作倍數% 計算**
+		------------------------------------------------------------------------------------------------------------------------------------------------------
+        UPDATE  cap
+        SET     cap.wDividends = ROUND(( cap.wDividendsAmt - cap.wIOUPenality ) * wDividendsRate, 3, 1)
+        FROM    #sAgentCapitalLst cap
+        WHERE   cap.wDividends <> 0
+                AND ( cap.wDividends - cap.wIOUPenality ) > 0
+                AND cap.wIOUPenality <> 0
+                AND ( cap.wDividendsRate + cap.wExtraBonusRate ) < 1;
+		------------------------------------------------------------------------------------------------------------------------------------------
+
+
+		-- 實可得分紅(比例) refer Excel Col(K)
+        UPDATE  cap
+        SET     cap.wRealDividendsRate = wDividendsRate + wExtraBonusRate
+        FROM    #sAgentCapitalLst cap;
+
+		-- 分紅業績獎賞 refer Excel Col(M)
+        UPDATE  cap
+        SET     cap.wExtraBonus = ROUND(wDividendsAmt * wExtraBonusRate, 3, 1)
+        FROM    #sAgentCapitalLst cap;
+		
+
+		-- 實收金額  refer Excel Col(P)= (L+M+N+O)  -- N  收過期M息 (唔計)
+        UPDATE  cap
+        SET     cap.wNetBalance = ROUND(cap.wDividends + cap.wExtraBonus + cap.wIOUPenality, 4, 1)
+        FROM    #sAgentCapitalLst cap;
+
+		-- 應收/付盈虧為 refer Excel Col(P+Q) 
+        UPDATE  cap
+        SET     cap.wProfitAndLossAmt = ROUND(cap.wNetBalance + cap.wNetCommDiff, 3, 1)
+        FROM    #sAgentCapitalLst cap;
+
+		-- 扣減金額 refer Excel Col (P-F-N-O-M) -- N  收過期M息 (唔計)
+        UPDATE  cap
+        SET     cap.wDeductAmt = ROUND(cap.wNetBalance - wDividendsAmt - cap.wIOUPenality - cap.wExtraBonus, 3, 1)
+        FROM    #sAgentCapitalLst cap;
+
+		UPDATE data
+		SET data.wOrgDividendsRate = cap.wOrgDividendsRate,
+			data.wDividendsRate = cap.wDividendsRate,
+			data.wExtraBonusRate = cap.wExtraBonusRate,
+			data.wRealDividendsRate = cap.wRealDividendsRate,
+			data.wDividendsAmt = cap.wDividendsAmt,
+			data.wDividends = cap.wDividends,
+			data.wIOUPenality = cap.wIOUPenality
+		FROM #sRtnLst AS data
+		INNER JOIN #sAgentCapitalLst AS cap ON data.wAgentCodeIn = cap.wAgentCodeIn
 
 	-------------  OP#15915  股東轉碼報表加入欄位  END  --------------------------------------------
 
@@ -1868,6 +2411,7 @@ BEGIN
 	FROM #sRtnLst rtn
 	LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rtn.wAgentCodeIn
 	WHERE (@pLineGrp = '' OR @pLineGrp IN(ma.wLineGrp,ma.wViewGrp)) --2017-05-16 R#30577 加上wLineGrp處理
+	and ma.wAgentCodeIn IS NOT NULL and (ma.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	 	
 	
 		IF OBJECT_ID('tempdb..#sRtnLst') IS NOT NULL
@@ -1902,6 +2446,29 @@ BEGIN
 
 		IF OBJECT_ID('tempdb..#sAllRollTran') IS NOT NULL
 		DROP TABLE #sAllRollTran;
+
+		IF OBJECT_ID('tempdb..#sAgentCapitalLst') IS NOT NULL
+        DROP TABLE #sAgentCapitalLst;
+
+		IF OBJECT_ID('tempdb..#sMthIntRolling') IS NOT NULL
+		DROP TABLE #sMthIntRolling
+
+		IF OBJECT_ID('tempdb..#sTmpCapitalList') IS NOT NULL
+		DROP TABLE #sTmpCapitalList
+
+		IF OBJECT_ID('tempdb..#sTmpAgentLvlList_lv') IS NOT NULL
+		DROP TABLE #sTmpAgentLvlList_lv
+
+		IF OBJECT_ID('tempdb..#sAgentRolling_MthInt') IS NOT NULL
+		DROP TABLE #sAgentRolling_MthInt
+
+		IF OBJECT_ID('tempdb..#sSpecialAgent') IS NOT NULL
+			DROP TABLE #sSpecialAgent
 END
+
+
+
+
+
 
 GO

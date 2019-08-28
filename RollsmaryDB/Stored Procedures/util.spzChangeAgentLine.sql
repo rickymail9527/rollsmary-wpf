@@ -49,7 +49,9 @@ CREATE PROCEDURE [util].[spzChangeAgentLine]
 	@pIsExcludeLineGrp VARCHAR(1) ='N',		-- if @pChgUpperTo='舊' And @pIsExcludeLineGrp='Y', then wLineGrp will change to '舊N1007' ['舊'+old lineGrp+'YYMM'] and not using lineGrp='舊' 
 	@pPreview VARCHAR(1),
 	@pAgentCode_DefaultFormat NVARCHAR(50) = null,
-	@pAgentNewGroupNo NVARCHAR(15),
+	@pAgentPrefixOld NVARCHAR(10),		
+	@pAgentPrefixNew NVARCHAR(10),
+	@pAgentNewShareLevel_IsShareGrp int = null,			-- null- no change, 1/2 level
 	@pRtn INT output,
 	@pErrMessage NVARCHAR(2000) output
 )
@@ -68,9 +70,9 @@ BEGIN
         wNewShareGrp nvarchar(20),     
 		wNewAgentCode nvarchar(20),     
 		wNewAgentCode_Src nvarchar(20),     
-		wNewAgentCode_Display nvarchar(20),  		
+		wNewAgentCode_Display nvarchar(30),  		
 		wNewAgentCode_Old nvarchar(20),     
-		wNewGroupNo nvarchar(20),
+		wNewGroupNo nvarchar(15),
 		wNewAgentNo nvarchar(20),
         wNewAgentLevel int,
 		wNewShareLevel int,
@@ -88,7 +90,7 @@ BEGIN
 	Declare @sCurIntro01 varchar(14), @sCurIntro02 varchar(14), @sCurIsShareGrp varchar(1), @sCurAgentRid bigint, @sCurIsAgentType varchar(1), @sCurCompNo INT
 	Declare @sStartAgentLevel int, @sCheckAgentLevel int
 	Declare @sChgToUpperCodeIn varchar(14), @sUpperShareLevel int, @sUpperLineGrp nvarchar(10), @sUpperGroupNo nvarchar(15), @sUpperViewGrp NVARCHAR(10), @sUpperGroupID NVARCHAR(20)  --, @sUpperIsCompRelate VARCHAR(1), @sUpperAgentCodeIn_CompRelate VARCHAR(14)	
-	Declare @sNewAgentLevel int
+	Declare @sNewAgentLevel int, @sNewAgentNo nvarchar(20)
 	Declare @sLvlAgentCodeIn varchar(14), @sLvlIsShareGrp varchar(1), @sLvlShareLevel int, @sPrvLvlShareLevel int
 	Declare @sRID bigint
 	Declare @sDnLineChgToUpperCodeIn varchar(14), @sAllLevelAgentCodeIn nvarchar(200)
@@ -102,11 +104,17 @@ BEGIN
 	Declare @sLevelMax int
 	--Declare @sIsUseGroupNoFormat varchar(1)
 	DECLARE @sCurAgentCode nvarchar(20), @sCurAgentCode_Old nvarchar(20), @sCurShareGrp nvarchar(20), @sUpperShareGrp nvarchar(20)
-	DECLARE @sIsChangeToLineGrpOld_And_RenameGroupNo VARCHAR(1)='N'
+	DECLARE @sIsChangeToLineGrpOld VARCHAR(1)='N'
 	DECLARE @sIsUppperAgentAllStatus char(1)='N'
 	DECLARE @sIsCompRelate VARCHAR(1), @sAgentCodeIn_CompRelate VARCHAR(14), @sAgentCodeIn_CompRelate_Temp VARCHAR(14)
 	----------------------------------------------------------------------------------------
-	---- Agent Change to 舊 LineGrp
+	IF (@pActiveAgentOnly = 'N') Begin
+		IF (Select count(*) From dbo.mAgent Where wAgentCode = @pAgentCode And wType ='AGENT') >1 BEGIN
+			SET @pActiveAgentOnly = 'Y';
+		END  
+	END
+
+	/*** change to 舊 line handle ***/
 	IF (@pChgUpperTo = N'舊') BEGIN
 		SET @sIsUppperAgentAllStatus ='Y'
 		IF (Select count(*) From dbo.mAgent Where wAgentCode = @pChgUpperTo And wType ='AGENT') >1 BEGIN
@@ -114,11 +122,6 @@ BEGIN
 		END  
 	END
 
-	IF (@pActiveAgentOnly = 'N') Begin
-		IF (Select count(*) From dbo.mAgent Where wAgentCode = @pAgentCode And wType ='AGENT') >1 BEGIN
-			SET @pActiveAgentOnly = 'Y';
-		END  
-	END
 	----------------------------------------------------------------------------------------
 	---- Get Current Agent Information
 	Select @sCurAgentRid = a.RowID, @sCurAgentCodeIn = a.wAgentCodeIn, @sCurIntro01 = a.wIntroducerCodeIn, @sCurIntro02 = a.wIntroducerCodeIn2,
@@ -132,7 +135,7 @@ BEGIN
 	Select @sChgToUpperCodeIn = a.wAgentCodeIn, @sNewAgentLevel = a.wAgentLevel + 1,--CONVERT(nvarchar(2), CAST(wAgentLevel as int) +1),
 		   @sAllLevelAgentCodeIn = a.wAllLevelAgentCodeIn + @sCurAgentCodeIn + '|',
 		   @sUpperShareLevel = isnull(a.wShareLevel, 1), 
-		   @sUpperLineGrp = (CASE WHEN @pIsExcludeLineGrp = 'Y' AND a.wAgentCodeIn = '1000034672'
+		   @sUpperLineGrp = (CASE WHEN @pIsExcludeLineGrp = 'Y' AND a.wAgentCodeIn = '1000034672'  -- 1000034672 舊
 		   					 THEN 
 								-- 舊N1007 ['舊'+old lineGrp+'YYMM'] and not using linegrp='舊' 
 								ISNULL(a.wLineGrp, '') + @sCurLineGrp + SUBSTRING(CONVERT(NVARCHAR(10), GETDATE(), 112), 3, 4)
@@ -144,82 +147,121 @@ BEGIN
 		From dbo.mAgent a
 		Where a.wAgentCode = @pChgUpperTo And a.wType = 'AGENT' And (@sIsUppperAgentAllStatus ='Y' or a.wStatus In ('A','I'));
 
-	---- Set CompRelate
-	/* 
-	SELECT @sUpperIsCompRelate = e.wIsCompRelate, @sUpperAgentCodeIn_CompRelate = e.wAgentCodeIn_CompRelate
-		FROM  dbo.mAgentExt e
-		WHERE e.wAgentCodeIn = @sChgToUpperCodeIn
-	*/
-
-	--- Check is using GroupNo
-	-- 舊 LineGrp, 1000034672
-	SET @sIsChangeToLineGrpOld_And_RenameGroupNo = 'N';
-	IF @sCurGroupNo != '' 
-		AND (@sChgToUpperCodeIn = '1000034672' 
-				OR (SELECT COUNT(*) FROM dbo.mAgentLevel WHERE wExpireYearMth='' AND wAgentCodeIn = @sChgToUpperCodeIn AND wLvlAgentCodeIn = '1000034672') > 0
-			 ) 
-	BEGIN
-		SET @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y';
-	END
-	
-
-	---
-	--SET @sIsUseGroupNoFormat = (CASE WHEN isnull(@sUpperLineGrp, '') != '' THEN 'Y' ELSE 'N' END)
---Print @sChgToUpperCodeIn
---SELECT @sUpperLineGrp	
-
-	-- Check if the change target is ShareGrp
-	IF (isnull(@sCurIsShareGrp,'') = 'Y') BEGIN
-		SET @sUpperGroupNo = (CASE WHEN @sIsChangeToLineGrpOld_And_RenameGroupNo = 'Y' THEN @pAgentNewGroupNo ELSE @sCurGroupNo END);
-		SET @sUpperShareGrp = @sCurShareGrp;
-		SET @sUpperShareLevel = @sCurShareLevel;		
-	END
-	IF (isnull(@sCurIsShareGrp,'') = '') begin
-		SET @sCurShareLevel = @sUpperShareLevel
-	end
-	----------------------------------------------------------------------------------------------
-	-- Get Agent Display Format
-	Declare @sAgentCode_GroupFormat nvarchar(50), @sAgentCode_SrcFormat nvarchar(50), @sAgentCode_DisplayFormat nvarchar(50), @sAgentCodeNew_Old nvarchar(50) 
+	---- Get Agent Display Format
 	Declare @sCheckLineGrp nvarchar(10)
 	SET @sCheckLineGrp = '';
 	IF (SELECT count(*) FROM dbo.mCompanyLineGrp WHERE wExpireYearMth ='' And wLineGrp = @sUpperLineGrp) > 0 begin
 		SET @sCheckLineGrp = @sUpperLineGrp;
 	END
-	----------------------------------
-	-- **** For wAgentCode --> <wGroupNo>組 <wAgentNo> *****
-	SET @sAgentCode_GroupFormat = @pAgentCode_DefaultFormat;
-	IF (@pAgentCode_DefaultFormat is null) BEGIN
-		Select @sAgentCode_GroupFormat = wValue from dbo.mSysTable Where wType ='COMP_CTRL' And wItemCode In ('AGENTCODE_FORMAT_GROUP'+
-													(CASE WHEN @sCheckLineGrp <> '' THEN '_'+@sCheckLineGrp ELSE '' END));
-		IF (@sAgentCode_GroupFormat is null) BEGIN
-			SET @sAgentCode_GroupFormat = '<wGroupNo><wAgentNo>'
-		END	
+
+	/*** change to 舊 line handle ***/
+	--- Check is using GroupNo (舊 LineGrp, 1000034672)
+	SET @sIsChangeToLineGrpOld = 'N';
+	IF (@sChgToUpperCodeIn = '1000034672' 
+				OR (SELECT COUNT(*) FROM dbo.mAgentLevel WHERE wExpireYearMth='' AND wAgentCodeIn = @sChgToUpperCodeIn AND wLvlAgentCodeIn = '1000034672') > 0
+			 ) 
+	BEGIN
+		SET @sIsChangeToLineGrpOld = 'Y';
 	END
-	----------------------------------
-	-- **** For wAgentCode_Src --> <wGroupNo><wAgentNo> *****
-	Select @sAgentCode_SrcFormat = wValue from dbo.mSysTable Where wType ='COMP_CTRL' And wItemCode In ('AGENTCODE_FORMAT_SRC'+
-												(CASE WHEN @sCheckLineGrp <> '' THEN '_'+@sCheckLineGrp ELSE '' END));
-	IF (@sAgentCode_SrcFormat is null) BEGIN
-		SET @sAgentCode_SrcFormat = '<wGroupNo><wAgentNo>'
-	END	
-	----------------------------------
-	-- **** For wAgentCode_Display --> (<wShareGrp>) <wAgentCode> *****
-	SET @sAgentCode_DisplayFormat = '<wAgentCode>'
-	IF (@pAgentCode_DefaultFormat is null) BEGIN
-		Select @sAgentCode_DisplayFormat = wValue from dbo.mSysTable Where wType ='COMP_CTRL' And wItemCode In ('AGENTCODE_FORMAT_DISPLAY'+
-													(CASE WHEN @sCheckLineGrp <> '' THEN '_'+@sCheckLineGrp ELSE '' END));
-		IF (@sAgentCode_DisplayFormat is null) BEGIN
-			SET @sAgentCode_DisplayFormat = '<wAgentCode>'
-		END	
+
+	----------------------------------------------------------------------------------------------
+	-- Find Agent Line Change Type (refer sample of util.spzChangeAgentLine_All [Find Agent Line Change Type])
+	Declare @sAgentCode_Format nvarchar(50), @sAgentCode_SrcFormat nvarchar(50), @sAgentCode_DisplayFormat nvarchar(50), @sAgentCodeNew_Old nvarchar(50) 
+	SET @sAgentCode_Format=null;
+	SET @sAgentCode_SrcFormat=null;
+	SET @sAgentCode_DisplayFormat=null;
+	SET @sAgentCodeNew_Old=null;
+
+	IF @sIsChangeToLineGrpOld  ='Y' BEGIN
+		/*** change to 舊 line handle ***/		
+		-- change to 舊lineGrp (must change from agentLevel 2 [ShareGrp])
+		IF (isnull(@sCurIsShareGrp,'') = 'Y') BEGIN
+			SET @sUpperGroupNo = @sCurGroupNo;
+			SET @sUpperShareGrp = @sCurShareGrp;
+			SET @sUpperShareLevel = @sCurShareLevel;
+		END
+		--
+		SET @sUpperGroupNo = (CASE WHEN @sUpperGroupNo != '' THEN @pAgentPrefixNew ELSE '' END) + @sUpperGroupNo;
+		SET @sNewAgentNo = (CASE WHEN @sUpperGroupNo = '' THEN @pAgentPrefixNew ELSE '' END) + @sCurAgentNo;
+		SET @sUpperShareGrp = @pAgentPrefixNew + @sUpperShareGrp;
+		SET @sAgentCode_Format = @pAgentCode_DefaultFormat;
+		SET @sAgentCode_SrcFormat = N'<wGroupNo><wAgentNo>';
+		SET @sAgentCode_DisplayFormat = (CASE WHEN @sUpperGroupNo != '' THEN N'(<wShareGrp>) <wAgentCode>' ELSE N'<wAgentCode>' END);
+		--
+		SET @sAgentCodeNew = REPLACE(REPLACE(@sAgentCode_Format, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo);		
+		SET @sAgentCodeNew_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo);		
+		SET @sAgentCodeNew_Display = REPLACE(REPLACE(@sAgentCode_DisplayFormat, '<wShareGrp>', REPLACE(@sUpperShareGrp, @pAgentPrefixNew, '')), '<wAgentCode>', @sAgentCodeNew);
+		SET @sAgentCodeNew_Old = @pAgentPrefixNew + @sCurAgentCode_Old;
 	END
-	-- if group no is empty, then use old format, and new agent code get from new parameter pAgentCodeNew
-	SET @sCurAgentNo = (CASE WHEN @sUpperGroupNo = '' THEN @pAgentCodeNew ELSE @sCurAgentNo END) 
-	---- Get New Agent Code	
-	Set @sAgentCodeNew = REPLACE(REPLACE(@sAgentCode_GroupFormat, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sCurAgentNo);		
-	Set @sAgentCodeNew_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sCurAgentNo);		
-	Set @sAgentCodeNew_Display = REPLACE(REPLACE(@sAgentCode_DisplayFormat, '<wShareGrp>', @sUpperShareGrp), '<wAgentCode>', @sAgentCodeNew);
-	Set @sAgentCodeNew_Old = REPLACE(@sCurAgentCode_Old, @sCurShareGrp, @sUpperShareGrp);
--- select @sAgentCodeNew, @sAgentCodeNew_Src, @sAgentCodeNew_Display, @sAgentCodeNew_Old, @sAgentCode_GroupFormat, @sAgentCode_SrcFormat, @sAgentCode_DisplayFormat;return;
+	ELSE BEGIN
+		IF (isnull(@sCurIsShareGrp,'') = 'Y') AND @pAgentNewShareLevel_IsShareGrp IS NOT NULL BEGIN
+			SET @sUpperGroupNo = @sCurGroupNo;
+			SET @sUpperShareGrp = @sCurShareGrp;
+			SET @sUpperShareLevel = (CASE WHEN ISNULL(@pAgentNewShareLevel_IsShareGrp, 0) IN (1,2) THEN @pAgentNewShareLevel_IsShareGrp ELSE @sCurShareLevel END)
+		END
+		ELSE IF (isnull(@sCurIsShareGrp,'') = '') BEGIN	-- no use ??
+			SET @sCurShareLevel = @sUpperShareLevel
+		END
+
+		-- **** For wAgentCode --> <wGroupNo>組 <wAgentNo> *****
+		SET @sAgentCode_Format = @pAgentCode_DefaultFormat;
+		IF (@pAgentCode_DefaultFormat is null) BEGIN
+			Select @sAgentCode_Format = wValue from dbo.mSysTable Where wType ='COMP_CTRL' And wItemCode In ('AGENTCODE_FORMAT_GROUP'+
+														(CASE WHEN @sCheckLineGrp <> '' THEN '_'+@sCheckLineGrp ELSE '' END));
+			IF (@sAgentCode_Format is null) BEGIN
+				SET @sAgentCode_Format = '<wGroupNo><wAgentNo>'
+			END	
+		END
+				
+		-- **** For wAgentCode_Src --> <wGroupNo><wAgentNo> *****
+		Select @sAgentCode_SrcFormat = wValue from dbo.mSysTable Where wType ='COMP_CTRL' And wItemCode In ('AGENTCODE_FORMAT_SRC'+
+													(CASE WHEN @sCheckLineGrp <> '' THEN '_'+@sCheckLineGrp ELSE '' END));
+		IF (@sAgentCode_SrcFormat is null) BEGIN
+			SET @sAgentCode_SrcFormat = '<wGroupNo><wAgentNo>'
+		END	
+		
+		-- **** For wAgentCode_Display --> (<wShareGrp>) <wAgentCode> *****
+		SET @sAgentCode_DisplayFormat = '<wAgentCode>'
+		IF (@pAgentCode_DefaultFormat is null) BEGIN
+			Select @sAgentCode_DisplayFormat = wValue from dbo.mSysTable Where wType ='COMP_CTRL' And wItemCode In ('AGENTCODE_FORMAT_DISPLAY'+
+														(CASE WHEN @sCheckLineGrp <> '' THEN '_'+@sCheckLineGrp ELSE '' END));
+			IF (@sAgentCode_DisplayFormat is null) BEGIN
+				SET @sAgentCode_DisplayFormat = '<wAgentCode>'
+			END	
+		END
+
+		--
+		-- SET @sUpperGroupNo = @sUpperGroupNo;
+		IF (@sCurGroupNo != '' AND @sUpperGroupNo != '') BEGIN
+			SET @sNewAgentNo = @sCurAgentNo;
+		END
+		ELSE IF (@sCurGroupNo != '' AND @sUpperGroupNo = '') BEGIN
+			SET @sNewAgentNo = @sUpperShareGrp + @sCurAgentNo;
+		END
+		ELSE IF (@sCurGroupNo = '' AND @sUpperGroupNo != '') BEGIN
+			SET @sNewAgentNo = REPLACE(@sCurAgentNo, @pAgentPrefixOld, '');
+		END
+		ELSE IF (@sCurGroupNo = '' AND @sUpperGroupNo = '') BEGIN
+			SET @sNewAgentNo = @pAgentCodeNew;
+		END
+
+		--
+		SET @sAgentCodeNew = REPLACE(REPLACE(@sAgentCode_Format, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo);		
+		SET @sAgentCodeNew_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @sUpperGroupNo), '<wAgentNo>', @sNewAgentNo);		
+		SET @sAgentCodeNew_Display = REPLACE(REPLACE(@sAgentCode_DisplayFormat, '<wShareGrp>', @sUpperShareGrp), '<wAgentCode>', @sAgentCodeNew);
+		SET @sAgentCodeNew_Old = (CASE 
+									WHEN @sCurGroupNo = '' AND @sUpperGroupNo = '' THEN REPLACE(@sCurAgentCode_Old, @pAgentPrefixOld, @pAgentPrefixNew)
+									WHEN @sUpperGroupNo != '' THEN (@sUpperShareGrp + @sNewAgentNo)
+									ELSE @sNewAgentNo
+								END)
+	END
+
+print @sAgentCode_Format
+print @sAgentCode_SrcFormat
+print @sAgentCode_DisplayFormat
+	
+--select @sUpperLineGrp, @sUpperShareLevel, @sNewAgentLevel, @sUpperGroupNo, @sUpperShareGrp, @sUpperViewGrp, @sUpperGroupID
+--select @sAgentCodeNew, @sAgentCodeNew_Src, @sAgentCodeNew_Display, @sAgentCodeNew_Old, @sAgentCodeNew, @sAgentCode_SrcFormat, @sAgentCode_DisplayFormat;	
 
 	----------------------------------------------------------------------------------------
 	-- Check the exist of Agent Code And Upper Agent
@@ -275,12 +317,24 @@ BEGIN
 				raiserror (@pErrMessage, 11, 1);return;
 			END	
 		END
+
+		IF EXISTS(SELECT 1 FROM dbo.mAgentCategory ac WHERE ac.wValue=@sAgentCodeNew_Old AND ac.wType = 'RESERVED_ACC_NO' AND (ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))) BEGIN
+			SELECT * 
+			FROM dbo.mAgentCategory ac
+			WHERE ac.wValue=@sAgentCodeNew_Old AND ac.wType = 'RESERVED_ACC_NO' AND (ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))
+			---
+			SET @pRtn = 3
+			SET @pErrMessage = 'New Agent Code exsits on mAgentCategory.wType = ''RESERVED_ACC_NO''';
+			RAISERROR (@pErrMessage, 11, 1)
+		END
+		/*
 		-- Check have same group no format
 		if ((isnull(@sCurGroupNo, '') ='' And isnull(@sUpperGroupNo, '') !='') Or (isnull(@sCurGroupNo, '') !='' And isnull(@sUpperGroupNo, '') ='')) begin
 			set @pRtn = 2
 			set @pErrMessage = 'Only Allow to change agent with same group no setting (both have group or both have no group)'
 			raiserror (@pErrMessage, 11, 1);return;
 		end
+		*/
 		-- Check the new agentcode's agentlevel must <= 10 (eSettleItemSet have 10 field, wAgentCodeIn09 (reserve) have not use now, exclude sharegrp)
 		-- (eg. level 10 - sharelevel 1 =9 (need 9 field) *** 最盡只可開到 agentlevel 10
 		if (Select @sNewAgentLevel - @sUpperShareLevel) >9 begin
@@ -291,6 +345,7 @@ BEGIN
 			--raiserror (@pErrMessage, 11, 1);return;
 		end
 	END
+
 	----------------------------------------------------------------------------------------	
 	BEGIN TRY			
 		--- mAgent
@@ -317,16 +372,28 @@ BEGIN
 		Insert into #sAgentLst 
 			Select @sCurAgentCodeIn, @sCurAgentCode, @sCurGroupNo, @sCurAgentNo, 
 				   @sUpperShareGrp, @sAgentCodeNew, @sAgentCodeNew_Src, @sAgentCodeNew_Display, @sAgentCodeNew_Old,
-				   @sUpperGroupNo, @sCurAgentNo, @sNewAgentLevel, @sUpperShareLevel,
+				   @sUpperGroupNo, @sNewAgentNo, @sNewAgentLevel, @sUpperShareLevel,
 				   @sChgToUpperCodeIn, @sAllLevelAgentCodeIn, @sCurIsShareGrp, @sIsCompRelate, @sAgentCodeIn_CompRelate
 
 		--- Update Agent Master		
 		IF @pPreview = 'Y'
 		BEGIN
+			/*
 			Select e.wCurAgentCode, e.wNewAgentCode, e.wNewGroupNo, e.wNewAgentNo, e.wNewAgentCode_Src, e.wNewAgentCode_Display, e.wNewAgentCode_Old, 
 					e.wNewShareGrp, e.wNewAgentLevel, e.wNewShareLevel, e.wUpperAgentCodeIn, e.wAllLevelAgentCodeIn, e.wIsShareGrp, e.wIsCompRelate, e.wAgentCodeIn_CompRelate
 					From dbo.mAgent m Left Join #sAgentLst e on e.wCurAgentCodeIn = m.wAgentCodeIn 
 					Where e.wRowID is not null --And m.wType = 'AGENT'
+			*/
+
+			Select m.wGroupNo, m.wAgentNo, m.wShareGrp, m.wAgentLevel, m.wShareLevel, m.wAgentCode, m.wAgentCode_Src, m.wAgentCode_Display, m.wAgentCode_Old, 
+					m.wUpLvlAgentCodeIn, m.wAllLevelAgentCodeIn, m.wIsShareGrp, m.wLineGrp, m.wViewGrp, m.wGroupID, wUpdBy
+				From dbo.mAgent m Left Join #sAgentLst e on e.wCurAgentCodeIn = m.wAgentCodeIn 
+				Where e.wRowID is not null And (@sCurIsAgentType = 'N' or (@sCurIsAgentType = 'Y' And m.wType = 'AGENT'))
+			union all
+			Select e.wNewGroupNo, e.wNewAgentNo, e.wNewShareGrp, e.wNewAgentLevel, e.wNewShareLevel, e.wNewAgentCode, e.wNewAgentCode_Src, e.wNewAgentCode_Display, e.wNewAgentCode_Old,
+					e.wUpperAgentCodeIn, e.wAllLevelAgentCodeIn, e.wIsShareGrp, @sUpperLineGrp, @sUpperViewGrp, @sUpperGroupID, @sSysUserCodeIn
+				From dbo.mAgent m Left Join #sAgentLst e on e.wCurAgentCodeIn = m.wAgentCodeIn
+				Where e.wRowID is not null And (@sCurIsAgentType = 'N' or (@sCurIsAgentType = 'Y' And m.wType = 'AGENT'))
 		END
 		ELSE
 		BEGIN
@@ -334,6 +401,34 @@ BEGIN
 				Need to update wGroupNo, wAgentNo, wShareGrp, wAgentLevel, wShareLevel, wAgentCode, wAgentCode_Src, wAgentCode_Display, wAgentCode_Old
 				wUpLvlAgentCodeIn, wAllLevelAgentCodeIn, wIsShareGrp, wLineGrp
 			*/
+
+			/* --- AgentCode should not be reused --- */
+			DECLARE @vXMLAgentCategory XML
+			SET @vXMLAgentCategory = (
+				SELECT
+					DISTINCT
+					wType = 'RESERVED_ACC_NO',
+					wValue = m.wAgentCode_Old,
+					wYearMth = '',
+					wUpdBy = 1000000000,
+					wRemark = CONCAT(N'轉線 SP, 新戶號: ', e.wNewAgentCode_Old)
+				FROM
+					dbo.mAgent m 
+				LEFT JOIN
+					#sAgentLst e ON e.wCurAgentCodeIn = m.wAgentCodeIn 
+				Where 
+					e.wRowID is not null 
+				AND
+					(@sCurIsAgentType = 'N' OR (@sCurIsAgentType = 'Y' AND m.wType = 'AGENT'))
+				AND
+					m.wAgentCode <> e.wNewAgentCode
+				FOR XML RAW('Record'), ROOT('DataSet') 
+			)
+
+			IF @vXMLAgentCategory IS NOT NULL
+				EXEC [spa].[SetAgentCategory] @vXMLAgentCategory, 'I', 10, '', 0, '', 0;
+			/* --- END AgentCode should not be reused --- */
+
 			Update m set 
 					m.wGroupNo = e.wNewGroupNo,
 					m.wAgentNo = e.wNewAgentNo,
@@ -351,7 +446,8 @@ BEGIN
 					m.wViewGrp= @sUpperViewGrp,
 					m.wGroupID = @sUpperGroupID,
 					m.wUpdBy = @sSysUserCodeIn, m.wUpdDt = GETDATE()
-				From dbo.mAgent m Left Join #sAgentLst e on e.wCurAgentCodeIn = m.wAgentCodeIn 
+				From dbo.mAgent m 
+				Left Join #sAgentLst e on e.wCurAgentCodeIn = m.wAgentCodeIn 
 				Where e.wRowID is not null And (@sCurIsAgentType = 'N' or (@sCurIsAgentType = 'Y' And m.wType = 'AGENT'))
 				
 			UPDATE ae SET 
@@ -578,14 +674,10 @@ BEGIN
 		end
 		IF (@sCurIsAgentType ='N') begin
 			goto EXITCHG;
-		end
+		END
+
 		--- eSettleItemSet
-		Declare @sSetRID bigint, @sEffectYearMth varchar(6), @sNewSetRID bigint
-		--Select @sCurAgentCodeIn, @sAgentCodeIn01, @sAgentCodeIn02, @sAgentCodeIn03, @sAgentCodeIn04,
-		--	   @sAgentCodeIn05, @sAgentCodeIn06, @sAgentCodeIn07 
-		--Select @sAgentLevel01, @sAgentLevel02, @sAgentLevel03, @sAgentLevel04, @sAgentLevel05,
-		--	   @sAgentLevel06, @sAgentLevel07 
-		--
+		Declare @sSetRID bigint, @sEffectYearMth varchar(6), @sNewSetRID bigint		--
 		DECLARE set_cursor CURSOR FOR
 			WITH cteAllSettleItemSet AS (
 				SELECT RowID, wEffectYearMth, wAgentCodeIn, wExpireYearMth, wCompNo FROM dbo.eSettleItemSet AS esis
@@ -647,10 +739,12 @@ BEGIN
 				END
 				NEXT1:
 			END
+
 			-- Apply New Setting to New Period Record
 			IF (@pPreview = 'N')
 			BEGIN
-				Update dbo.eSettleItemSet Set wAgentCodeIn01=@sAgentCodeIn01, wAgentCodeIn02=@sAgentCodeIn02,
+				Update dbo.eSettleItemSet Set 
+						wAgentCodeIn01=@sAgentCodeIn01, wAgentCodeIn02=@sAgentCodeIn02,
 						wAgentCodeIn03=@sAgentCodeIn03, wAgentCodeIn04=@sAgentCodeIn04,
 						wAgentCodeIn05=@sAgentCodeIn05, wAgentCodeIn06=@sAgentCodeIn06,
 						wAgentCodeIn07=@sAgentCodeIn07, wAgentCodeIn08=@sAgentCodeIn08, 
@@ -715,7 +809,122 @@ BEGIN
 		END;
 		CLOSE set_cursor;
 		DEALLOCATE set_cursor;
+
+		--- eBPlaySettleItemSet
+		DECLARE set_cursor CURSOR FOR
+			WITH cteAllSettleItemSet AS (
+				SELECT RowID, wEffectYearMth, wAgentCodeIn, wExpireYearMth, wCompNo FROM dbo.eBPlaySettleItemSet AS esis
+			)
+			SELECT RowID, wEffectYearMth FROM cteAllSettleItemSet Where wAgentCodeIn = @sCurAgentCodeIn 
+					 And wEffectYearMth<=@pEffYearMth And wExpireYearMth = '' Order by wCompNo
+		OPEN set_cursor;
+		FETCH NEXT FROM set_cursor INTO @sSetRID, @sEffectYearMth;
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+			-- Copy a New Record for New Setting if @pEffYearMth > Previous Effect YearMth
+			SET @sNewSetRID = @sSetRID;
+			IF (@sEffectYearMth < @pEffYearMth)
+			BEGIN
+				IF (@pPreview ='Y')
+				BEGIN
+					GOTO NEXT2
+				END
+				ELSE
+				BEGIN
+					-- Set Previous Setting to Expire
+					Update dbo.eBPlaySettleItemSet Set wExpireYearMth = @sPrvYearMth Where RowID = @sSetRID;
+					-- Create New For New Period Setting
+					EXEC spa.GetRowID '10', 'eBPlaySettleItemSet', @sNewSetRID output;
+					Insert into dbo.eBPlaySettleItemSet
+						 (RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wLineGrp, wRatio, wType, wCurrCode, wChipCode, wPlayType, wCustType, wCapitalType, wStatus, 
+                         wEffectYearMth, wExpireYearMth, wSettleCurrCode, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, 
+                         wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02, 
+						 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
+                         wIntroCommRate01, wIntroCommRate02, 
+						 wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
+						 wIntroDrinkRate01, wIntroDrinkRate02, 
+						 wDrinkToCashRate, wDrinkToCashRate_Share, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, 
+						 wAgentLevel09, wAgentLevel10, wUpdBy, wUpdDt, wRemark)
+					Select @sNewSetRID, s.wCompNo, s.wCageCodeIn, s.wAgentCodeIn, s.wLineGrp, s.wRatio, s.wType, s.wCurrCode, s.wChipCode, s.wPlayType, s.wCustType, s.wCapitalType, 'O',
+							@pEffYearMth, '', s.wSettleCurrCode, s.wCompCodeIn, s.wAgentCodeIn01, s.wAgentCodeIn02, s.wAgentCodeIn03, s.wAgentCodeIn04, s.wAgentCodeIn05, 
+							s.wAgentCodeIn06, s.wAgentCodeIn07, s.wAgentCodeIn08, s.wAgentCodeIn09, s.wAgentCodeIn10, '' as wIntroducerCodeIn01, '' as wIntroducerCodeIn02, 
+							-- CommRate, DrinkRate -----------------------
+							s.wCompCommRate, s.wCommRate01, s.wCommRate02, s.wCommRate03, s.wCommRate04, s.wCommRate05, s.wCommRate06, s.wCommRate07, s.wCommRate08, s.wCommRate09, s.wCommRate10,
+							0 as wIntroCommRate01, 0 as wIntroCommRate02, 
+							s.wCompDrinkRate, s.wDrinkRate01, s.wDrinkRate02, s.wDrinkRate03, s.wDrinkRate04, s.wDrinkRate05, s.wDrinkRate06, s.wDrinkRate07, s.wDrinkRate08, s.wDrinkRate09, s.wDrinkRate10,
+							0 as wIntroDrinkRate01,0 as wIntroDrinkRate02, 
+							-----------------------------------
+							s.wDrinkToCashRate, s.wDrinkToCashRate_Share, @sAgentLevel01, @sAgentLevel02, @sAgentLevel03, @sAgentLevel04, @sAgentLevel05, @sAgentLevel06, @sAgentLevel07, @sAgentLevel08, 
+							@sAgentLevel09, @sAgentLevel10, @sSysUserCodeIn, @sCurDateTime, s.wRemark
+						FROM dbo.eBPlaySettleItemSet s
+						WHERE s.RowID = @sSetRID
+
+				END
+				NEXT2:
+			END
+			-- Apply New Setting to New Period Record
+			IF (@pPreview = 'N')
+			BEGIN
+				Update dbo.eBPlaySettleItemSet Set 
+						wAgentCodeIn01=@sAgentCodeIn01, wAgentCodeIn02=@sAgentCodeIn02,
+						wAgentCodeIn03=@sAgentCodeIn03, wAgentCodeIn04=@sAgentCodeIn04,
+						wAgentCodeIn05=@sAgentCodeIn05, wAgentCodeIn06=@sAgentCodeIn06,
+						wAgentCodeIn07=@sAgentCodeIn07, wAgentCodeIn08=@sAgentCodeIn08, 
+						wAgentCodeIn09=@sAgentCodeIn09, wAgentCodeIn10=@sAgentCodeIn10, 
+						wAgentLevel01=@sAgentLevel01, wAgentLevel02=@sAgentLevel02, wAgentLevel03=@sAgentLevel03,
+						wAgentLevel04=@sAgentLevel04, wAgentLevel05=@sAgentLevel05, wAgentLevel06=@sAgentLevel06,
+						wAgentLevel07=@sAgentLevel07, wAgentLevel08=@sAgentLevel08, wAgentLevel09=@sAgentLevel09,
+						wAgentLevel10=@sAgentLevel10,
+						wIntroducerCodeIn01 ='', wIntroducerCodeIn02 = (CASE WHEN @sAgentCodeIn_CompRelate != '' THEN @sAgentCodeIn_CompRelate ELSE '' END),						
+						-- CommRate -----------------------
+						wCommRate02=(CASE WHEN @sAgentLevel02 is null THEN 0 ELSE wCommRate02 +
+										(CASE WHEN @sAgentLevel03 is null THEN wCommRate03+wCommRate04+wCommRate05+wCommRate06+wCommRate07+wCommRate08+wCommRate09 ELSE 0 END) + 
+										(CASE WHEN @sAgentLevel10 is null THEN wCommRate10 ELSE 0 END) END),
+						wCommRate03=(CASE WHEN @sAgentLevel03 is null THEN 0 ELSE wCommRate03 +
+										(CASE WHEN @sAgentLevel04 is null THEN wCommRate04+wCommRate05+wCommRate06+wCommRate07+wCommRate08+wCommRate09 ELSE 0 END) END), 
+						wCommRate04=(CASE WHEN @sAgentLevel04 is null THEN 0 ELSE wCommRate04 +
+										(CASE WHEN @sAgentLevel05 is null THEN wCommRate05+wCommRate06+wCommRate07+wCommRate08+wCommRate09 ELSE 0 END) END), 		
+						wCommRate05=(CASE WHEN @sAgentLevel05 is null THEN 0 ELSE wCommRate05 +
+										(CASE WHEN @sAgentLevel06 is null THEN wCommRate06+wCommRate07+wCommRate08+wCommRate09 ELSE 0 END) END), 
+						wCommRate06=(CASE WHEN @sAgentLevel06 is null THEN 0 ELSE wCommRate06 +
+										(CASE WHEN @sAgentLevel07 is null THEN wCommRate07+wCommRate08+wCommRate09 ELSE 0 END) END), 
+						wCommRate07=(CASE WHEN @sAgentLevel07 is null THEN 0 ELSE wCommRate07 +
+										(CASE WHEN @sAgentLevel08 is null THEN wCommRate08+wCommRate09 ELSE 0 END) END), 
+						wCommRate08=(CASE WHEN @sAgentLevel08 is null THEN 0 ELSE wCommRate08 +
+										(CASE WHEN @sAgentLevel09 is null THEN wCommRate09 ELSE 0 END) END), 
+						wCommRate09=(CASE WHEN @sAgentLevel09 is null THEN 0 ELSE wCommRate09 END),
+						wCommRate10=(CASE WHEN @sAgentLevel10 is null THEN 0 ELSE wCommRate10 END),
+						-- DrinkRate ----------------------
+						wDrinkRate02=(CASE WHEN @sAgentLevel02 is null THEN 0 ELSE wDrinkRate02 +
+										(CASE WHEN @sAgentLevel03 is null THEN wDrinkRate03+wDrinkRate04+wDrinkRate05+wDrinkRate06+wDrinkRate07+wDrinkRate08+wDrinkRate09 ELSE 0 END) + 
+										(CASE WHEN @sAgentLevel10 is null THEN wDrinkRate10 ELSE 0 END) END),
+						wDrinkRate03=(CASE WHEN @sAgentLevel03 is null THEN 0 ELSE wDrinkRate03 +
+										(CASE WHEN @sAgentLevel04 is null THEN wDrinkRate04+wDrinkRate05+wDrinkRate06+wDrinkRate07+wDrinkRate08+wDrinkRate09 ELSE 0 END) END), 
+						wDrinkRate04=(CASE WHEN @sAgentLevel04 is null THEN 0 ELSE wDrinkRate04 +
+										(CASE WHEN @sAgentLevel05 is null THEN wDrinkRate05+wDrinkRate06+wDrinkRate07+wDrinkRate08+wDrinkRate09 ELSE 0 END) END), 		
+						wDrinkRate05=(CASE WHEN @sAgentLevel05 is null THEN 0 ELSE wDrinkRate05 +
+										(CASE WHEN @sAgentLevel06 is null THEN wDrinkRate06+wDrinkRate07+wDrinkRate08+wDrinkRate09 ELSE 0 END) END), 
+						wDrinkRate06=(CASE WHEN @sAgentLevel06 is null THEN 0 ELSE wDrinkRate06 +
+										(CASE WHEN @sAgentLevel07 is null THEN wDrinkRate07+wDrinkRate08+wDrinkRate09 ELSE 0 END) END), 
+						wDrinkRate07=(CASE WHEN @sAgentLevel07 is null THEN 0 ELSE wDrinkRate07 +
+										(CASE WHEN @sAgentLevel08 is null THEN wDrinkRate08+wDrinkRate09 ELSE 0 END) END), 
+						wDrinkRate08=(CASE WHEN @sAgentLevel08 is null THEN 0 ELSE wDrinkRate08 +
+										(CASE WHEN @sAgentLevel09 is null THEN wDrinkRate09 ELSE 0 END) END), 
+						wDrinkRate09=(CASE WHEN @sAgentLevel09 is null THEN 0 ELSE wDrinkRate09 END),
+						wDrinkRate10=(CASE WHEN @sAgentLevel10 is null THEN 0 ELSE wDrinkRate10 END),
+						-----------------------------------
+						wIntroCommRate01=0, wIntroCommRate02=0,wIntroDrinkRate01=0, wIntroDrinkRate02=0, 
+						wStatus ='O',
+						wUpdBy = @sSysUserCodeIn, wUpdDt = @sCurDateTime
+					Where RowID = @sNewSetRID
+			END
+						
+			FETCH NEXT FROM set_cursor INTO @sSetRID, @sEffectYearMth;
+		END;
+		CLOSE set_cursor;
+		DEALLOCATE set_cursor;
 		--------------------------------------------------------------------------------------------	
+
 	EXITCHG:        
 		-- UPDATE AgentLevel Staging table
         DECLARE @sAgentLevelRtnMsg VARCHAR(200)
@@ -757,7 +966,7 @@ BEGIN
 										'pUpdSettleItemSet:' + fns.ToString(@pUpdSettleItemSet) + ',' +
 										'pPreview:' + fns.ToString(@pPreview) + ','  +
 										'sGroupNoNew:' + fns.ToString(@sUpperGroupNo) + ',' + 
-										'sAgentNoNew:' + fns.ToString(@sCurAgentNo) + ',' + 
+										'sAgentNoNew:' + fns.ToString(@sNewAgentNo) + ',' + 
 										'sAgentCodeNew:' + fns.ToString(@sAgentCodeNew) + ',' + 
 										'sAgentCodeNew_Src:' + fns.ToString(@sAgentCodeNew_Src) + ',' + 
 										'sAgentCodeIn:' + fns.ToString(@sCurAgentCodeIn) + ',' + 

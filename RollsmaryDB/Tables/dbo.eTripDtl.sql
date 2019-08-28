@@ -86,5 +86,9 @@ END
 GO
 ALTER TABLE [dbo].[eTripDtl] ADD CONSTRAINT [PK_eTripDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
+CREATE NONCLUSTERED INDEX [PI_eTripDtl03] ON [dbo].[eTripDtl] ([wStatus], [wAgentActivitiesRid]) ON [OLTP_IFG]
+GO
 CREATE NONCLUSTERED INDEX [PI_eTripDtl01] ON [dbo].[eTripDtl] ([wTableRid], [wTableName], [wStatus]) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eTripDtl02] ON [dbo].[eTripDtl] ([wTripRid]) INCLUDE ([wTableName], [wTableRid]) ON [OLTP_DFG]
 GO

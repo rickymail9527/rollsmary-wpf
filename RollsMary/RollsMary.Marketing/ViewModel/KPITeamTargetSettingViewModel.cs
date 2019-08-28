@@ -318,6 +318,7 @@ namespace RollsMary.Marketing.ViewModel {
                             wYearMth = item.wYearMth,
                             wDeptRid = item.wDeptRid,
                             wPoint = item.wPoint,
+                            wAmount = item.wAmount,
                             wTarget = item.wTarget,
                             wTeamRid = _spvm.UcDepartmentVM.AllTeamResult.Where(m => m.wName == item.wTeamName).Select(s => s.RowID).FirstOrDefault(),
                             wType = item.wType,
@@ -391,7 +392,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool Validation(List<GetKPITeamTargetDtlResult> _lst) {
             Dictionary<string, bool> _toChk = new Dictionary<string, bool>();
-            _toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _lst.Any(o => o.wTeamRid == 0));
+            //_toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _lst.Any(o => o.wTeamRid == 0));
             _toChk.Add(string.Format("{0} {1}", Lang.txtDepartment, Lang.global_txtIsRequired), _lst.Any(o => o.wDeptRid == 0));
             _toChk.Add(string.Format("{0} {1}", Lang.txtGroupID, Lang.global_txtIsRequired), _lst.Any(m => string.IsNullOrEmpty(m.wGroupID)));
             _toChk.Add(string.Format("{0} {1}", Lang.wRole, Lang.txtTargetType), _lst.Any(m => string.IsNullOrEmpty(m.wType)));

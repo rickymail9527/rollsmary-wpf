@@ -90,7 +90,7 @@ BEGIN
 				SET eebgi.wCheckOutDateTime = tmp.wCheckOutDateTime
 				FROM telb.eEasyBetGameInfo eebgi
 				INNER JOIN #sDataSet tmp
-					ON tmp.wSessionID = tmp.wSessionID
+					ON eebgi.wSessionID = tmp.wSessionID
 				WHERE 
 					tmp.wRowNum = @sRuningIndex
 			END

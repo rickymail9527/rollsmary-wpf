@@ -31,8 +31,27 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCapitalTran VARCHAR(1),
+				@sUseArchChipTran VARCHAR(1);
+
+
+		SET @sTable = 'eCapitalTran';
+		SET @sDateTime = ISNULL(@pFromDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCapitalTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eChipTran';
+		SET @sDateTime = ISNULL(@pFromDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchChipTran OUTPUT;	--varchar(1)
 
 	--DECLARE @tmp TABLE(
 	--RowID BIGINT, 
@@ -143,7 +162,7 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wDate, wCurDateTime, wOrgDate, wAgentCodeIn, wRefNo, wCashChip, wRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash ,
 				wNNChip, wGrpTotAmt_Cash, wType, wTranType, wTotSetAmt_NN, wCurrCode, wCompNo, wCageCodeIn, wUpdBy, wAuthBy, wCustomerRid 
-				FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArchChipTran = 'Y'
 			)
 			SELECT
 				ct.RowID, ct.wDate, ct.wCurDateTime, ct.wOrgDate, ct.wAgentCodeIn, 
@@ -223,7 +242,7 @@ BEGIN
 					SELECT RowID, wDate, wCurDateTime, wOrgDate, wAgentCodeIn, wRefNo, wIOURefNo , wAmount, wRemark, wStatus,
 					wLastSettleDate, wTotSetAmt, wGrpTotAmt, wType, wTranType, wRate, wDayIssueInterest, wCurrCode, wCompNo,
 					wCageCodeIn, wUpdBy, wAuthBy, wCustomerRid 
-					FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+					FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 				)
 				SELECT
 					ct.RowID, ct.wDate, ct.wCurDateTime,ct.wOrgDate, ct.wAgentCodeIn, 

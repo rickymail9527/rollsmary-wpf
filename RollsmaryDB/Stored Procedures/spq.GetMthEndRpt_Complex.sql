@@ -20,9 +20,23 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran_TryRun VARCHAR(1),
+			@sUseArcheSettleTran VARCHAR(1);
+
+	SET @sTable = 'eSettleTran_TryRun';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
+
+	SET @sTable = 'eSettleTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT;
+							
 	declare @sSettleTranNo varchar(14)
 	
 	/*
@@ -32,7 +46,7 @@ BEGIN
 			cast('' as varchar(14)) as wAgentCodeIn,
 			cast('' as nvarchar(18)) as wShareGrp,
 			cast('' as nvarchar(20)) as wAgentCode,
-			cast('' as nvarchar(30)) as wAgentCName,
+			cast('' as nvarchar(50)) as wAgentCName,
 			cast('' as varchar(14)) as wSettleTranNo,
 			cast('' as varchar(10)) as wSortID,
 			cast('' as varchar(20)) as wType,
@@ -88,7 +102,7 @@ BEGIN
 			wAgentCodeIn		varchar(14),
 			wShareGrp			nvarchar(18),
 			wAgentCode			nvarchar(20),
-			wAgentCName         nvarchar(30),
+			wAgentCName         nvarchar(50),
 			wSettleTranNo		varchar(14),
 			wSortID				varchar(10),
 			wType				varchar(20),			
@@ -141,7 +155,7 @@ BEGIN
 			SELECT RowID, wAgentCodeIn, wCurrCode, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wC_CommOrg, wS_CommOrg,
 			wI_CommOrg, wCI_CommOrg, wSettleTranNo, wSettleCompNo, wSettleCageCodeIn, wTranType, wDnAgentCodeIn, wYearMth,
 			wSettleLineGrp, wShowType  
-			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 		), cteRollDtl as 
 			(
 			SELECT  e.wAgentCodeIn, m.wLocationGrp,
@@ -250,7 +264,7 @@ BEGIN
 			SELECT RowID, wAgentCodeIn, wCurrCode, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wC_CommOrg, wS_CommOrg,
 			wI_CommOrg, wCI_CommOrg, wSettleTranNo, wSettleCompNo, wSettleCageCodeIn, wTranType, wDnAgentCodeIn, wYearMth,
 			wSettleLineGrp, wShowType  
-			FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArcheSettleTran = 'Y'
 		  ),cteRollDtl as 
 			(
 			SELECT  e.wAgentCodeIn, m.wLocationGrp,
@@ -368,7 +382,7 @@ BEGIN
 		WITH cteAllSettleTran_TryRun AS (
 		  SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus FROM dbo.eSettleTran_TryRun AS esttr with (nolock)
 		  UNION ALL
-		  SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran_TryRun AS vsttr with (nolock) WHERE @sUseArch = 'Y'
+		  SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran_TryRun AS vsttr with (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	     )
 		insert into #sSettleTranNoLst (wSettleTranNo)
 			Select e.wSettleTranNo
@@ -387,7 +401,7 @@ BEGIN
 		WITH cteAllSettleTran AS (
 			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus FROM dbo.eSettleTran AS est with (nolock)
 			UNION ALL
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran AS vst with (nolock) WHERE @sUseArch = 'Y'
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran AS vst with (nolock) WHERE @sUseArcheSettleTran = 'Y'
 		)
 		insert into #sSettleTranNoLst (wSettleTranNo)
 			Select e.wSettleTranNo
@@ -451,13 +465,13 @@ BEGIN
 		insert into #sTranDtlSum (RowID, wLocationGrp, wSettleTranNo, wAgentCodeIn, 
 									wTranType, wSettleCompNo, wSettleCageCodeIn, wCurrCode, wRolling,
 									wComm, wRemark, wPoint)
-			exec spqGetSettleTranDtlSum @pYearMth, @zSettleTranNo, @pAgentCodeIn , '',@pLineGrp, @pTryRunMode, 'H_Paid'
+			exec spq.GetSettleTranDtlSum @pYearMth, @zSettleTranNo, @pAgentCodeIn , '',@pLineGrp, @pTryRunMode, 'H_Paid'
 		
 		-- Get 佣金匯率差額
 		insert into #sTranDtlSum (RowID, wLocationGrp, wSettleTranNo, wAgentCodeIn, 
 									wTranType, wSettleCompNo, wSettleCageCodeIn, wCurrCode, wRolling,
 									wComm, wRemark, wPoint)
-			exec spqGetSettleTranDtlSum @pYearMth, @zSettleTranNo, @pAgentCodeIn , '',@pLineGrp, @pTryRunMode, 'H_SupComm'			
+			exec spq.GetSettleTranDtlSum @pYearMth, @zSettleTranNo, @pAgentCodeIn , '',@pLineGrp, @pTryRunMode, 'H_SupComm'			
 		FETCH NEXT FROM cuList INTO  @zSettleTranNo
 	END
 	CLOSE cuList
@@ -674,7 +688,7 @@ BEGIN
 		WITH cteAllSettleTran_TryRun AS (
 			 SELECT wDrinkToCash, wAgentCodeIn, wYearMth, wLocationGrp, wStatus, wCurrCode FROM dbo.eSettleTran_TryRun AS esttr with (nolock) 
 			 UNION ALL
-			 SELECT wDrinkToCash, wAgentCodeIn, wYearMth, wLocationGrp, wStatus, wCurrCode FROM arch.vwSettleTran_TryRun AS vsttr with (nolock) WHERE @sUseArch = 'Y'
+			 SELECT wDrinkToCash, wAgentCodeIn, wYearMth, wLocationGrp, wStatus, wCurrCode FROM arch.vwSettleTran_TryRun AS vsttr with (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	     )
 		insert into #TmpResultSet (wSettleTranNo,	
 								wSortID,
@@ -887,7 +901,7 @@ BEGIN
 		;WITH cteAllSettleTran AS (
 			SELECT wAgentCodeIn, wStatus, wLocationGrp, wCurrCode, wDrinkToCash, wYearMth FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wAgentCodeIn, wStatus, wLocationGrp, wCurrCode, wDrinkToCash, wYearMth FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wAgentCodeIn, wStatus, wLocationGrp, wCurrCode, wDrinkToCash, wYearMth FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 		)
 		insert into #TmpResultSet (wSettleTranNo,
 								wSortID,

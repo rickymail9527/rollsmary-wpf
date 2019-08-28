@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROCEDURE [spq].[GetRptCreditControlV2] (
 		/* 
 			版面: 信用監控列表 
@@ -66,14 +68,17 @@ CREATE PROCEDURE [spq].[GetRptCreditControlV2] (
 		@pDayMissingContactTo		INT = 0,					-- 失聯天數 To
 		@pSuccessFm					INT	= -1,					-- 約見逹標次數	Fm 
 		@pSuccessTo					INT	= -1,					-- 約見逹標次數	To
-		@pLineGrp					NVARCHAR(10) = ''           -- 線組 --2017-05-05 加上wLineGrp處理
+		@pLineGrp					NVARCHAR(10) = '',           -- 線組 --2017-05-05 加上wLineGrp處理
+		@pArrearage                 CHAR(1) = 'N'               --欠消費  OP#18519, 信用監控V2及報表加顯示消費數
 
 )AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
-	/*
+	
+/*
+
 	DECLARE @RtnTable TABLE(
 			wAgentSort								BIGINT,
 			wSort1									NVARCHAR(20),
@@ -95,15 +100,15 @@ BEGIN
 			wPenalty								NUMERIC(18, 4),
 			wPenaltyHKD								numeric(18,4),
 			wAgentCode								NVARCHAR(20),
-			wAgentCName								NVARCHAR(30),
+			wAgentCName								NVARCHAR(50),
 			wAgentCode_Display						NVARCHAR(40),
 			wUpAgentCodeIn							varchar(18),
 			wUpAgentCode							NVARCHAR(20),
-			wUpAgentCName							NVARCHAR(30),
+			wUpAgentCName							NVARCHAR(50),
 			wUpAgentCode_Display					NVARCHAR(40),
 			wGrpAgentCodeIn							varchar(18),
 			wGrpAgentCode							NVARCHAR(20),
-			wGrpAgentCName							NVARCHAR(30),
+			wGrpAgentCName							NVARCHAR(50),
 			wGrpAgentCode_Display					NVARCHAR(40),
 			wCreateDate								DATETIME,
 			wResponse								NVARCHAR(1000),
@@ -138,11 +143,17 @@ BEGIN
 			wAssessRemark							nvarchar(4000),
 			wPenaltyProblemRemark					nvarchar(2000),
 			wTmpCreditRemark						nvarchar(2000),
-			wCreditDate								date
+			wCreditDate								date,
+			wArrearageAmount                        NUMERIC(18,4)  --欠消費  OP#18519, 信用監控V2及報表加顯示消費數
+
+
 	)
 	SELECT * FROM @RtnTable
 		RETURN
+
 	--*/	
+
+	
 	DECLARE @sCheckPlan CHAR(1) = 'A';
 	
 	IF (@pHasPlan = @pNoPlan)
@@ -174,15 +185,15 @@ BEGIN
 		wPenalty								NUMERIC(18, 4),
 		wPenaltyHKD								NUMERIC(18,4),
 		wAgentCode								NVARCHAR(20),
-		wAgentCName								NVARCHAR(30),
+		wAgentCName								NVARCHAR(50),
 		wAgentCode_Display						NVARCHAR(40),
 		wUpAgentCodeIn							varchar(18),
 		wUpAgentCode							NVARCHAR(20),
-		wUpAgentCName							NVARCHAR(30),
+		wUpAgentCName							NVARCHAR(50),
 		wUpAgentCode_Display					NVARCHAR(40),
 		wGrpAgentCodeIn							varchar(18),
 		wGrpAgentCode							NVARCHAR(20),
-		wGrpAgentCName							NVARCHAR(30),
+		wGrpAgentCName							NVARCHAR(50),
 		wGrpAgentCode_Display					NVARCHAR(40),
 		wCreateDate								DATETIME,
 		wResponse								NVARCHAR(1000),
@@ -217,7 +228,8 @@ BEGIN
 		wAssessRemark							nvarchar(4000),
 		wPenaltyProblemRemark					nvarchar(2000),
 		wTmpCreditRemark						nvarchar(2000),
-		wCreditDate								date
+		wCreditDate								date,
+		wArrearageAmount                        NUMERIC(18,4)
 	)
 
 	CREATE TABLE  #sTmpLstMarkerAgent(		
@@ -1009,6 +1021,24 @@ BEGIN
 			-- SELECT RowID, wAgentCodeIn, wUpdDt, wCreditAmt, wCapitalAmt, wCreditCapitalAmt, wMasterCasinoCreditAmt, 
 			-- wCreditDay, wCreateDate, wMthInterestAmt, wCurrCode, wStatus 
 			-- FROM arch.vwCreditTran AS vct WITH (nolock)
+			),	cteCreditMinUpdDt AS (
+		--跟回信貸監控v2版面右手邊的批額資料裡面的批額日期，sp: GetCreditControlAgent 中的 @sCreditDate
+		SELECT ct.wAgentCodeIn, MIN(ct.wUpdDt) AS wUpdDt
+		FROM 
+			cteAllCreditTran ct
+		INNER JOIN
+			#sAgentFilter fil ON ct.wAgentCodeIn = fil.wAgentCodeIn
+		GROUP BY ct.wAgentCodeIn
+	),  cteCreditCreditDate AS (
+		--跟回信貸監控v2版面右手邊的批額資料裡面的批額日期，sp: GetCreditControlAgent 中的 @sCreditDate
+		SELECT ct.wAgentCodeIn, MIN(ct.wCreateDate) AS wCreateDate
+		FROM 
+			cteAllCreditTran ct
+		INNER JOIN
+			#sAgentFilter fil ON ct.wAgentCodeIn = fil.wAgentCodeIn
+		INNER JOIN 
+			cteCreditMinUpdDt cmu ON cmu.wAgentCodeIn = ct.wAgentCodeIn AND cmu.wUpdDt = ct.wUpdDt
+		GROUP BY ct.wAgentCodeIn
 	),  cteCredit AS (
     	SELECT
         	ct.wAgentCodeIn,
@@ -1018,13 +1048,15 @@ BEGIN
             wCreditCapitalAmt = SUM(ISNULL(ct.wCreditCapitalAmt, 0) * cur.wFxRate), 
             wMasterCasinoCreditAmt = SUM(ISNULL(ct.wMasterCasinoCreditAmt, 0) * cur.wFxRate),
 			wCreditExpDay = MAX(DATEDIFF(DAY,@sNow,DATEADD(DAY,ct.wCreditDay,ct.wCreateDate))),
-			wCreditDate = MAX(ct.wCreateDate)
+			wCreditDate = MIN(ccd.wCreateDate)
         FROM
         	cteAllCreditTran ct
 		INNER JOIN
 			#sAgentFilter fil ON ct.wAgentCodeIn = fil.wAgentCodeIn
         LEFT JOIN
         	dbo.fnGetCurrList('', 'HKD', '', '', '') cur ON ct.wCurrCode = cur.wCurr
+		LEFT JOIN
+			cteCreditCreditDate ccd ON ccd.wAgentCodeIn = ct.wAgentCodeIn
         WHERE
         	ct.wStatus = 'O'
         GROUP BY
@@ -1227,7 +1259,19 @@ BEGIN
 	), cteDayPassed AS (
 		SELECT 
 			stgll.wLvlAgentCodeIn AS wAgentCodeIn,
-			ROW_NUMBER() OVER (PARTITION BY stgll.wLvlAgentCodeIn ORDER BY miou.wCurDateTime) AS wSeq,
+			--ROW_NUMBER() OVER (PARTITION BY stgll.wLvlAgentCodeIn ORDER BY miou.wCurDateTime) AS wSeq,
+			ROW_NUMBER() OVER (
+				PARTITION BY stgll.wLvlAgentCodeIn ORDER BY (
+						CASE 
+							WHEN miou.wMType IN (
+									'Y'
+									,'F'
+									)
+								THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+							ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+							END
+						) DESC
+				) AS wSeq,
 			CASE WHEN miou.wMType IN ('Y','F')
 			THEN  
 				DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime,miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
@@ -1254,7 +1298,21 @@ BEGIN
 		SELECT ecb.RowID, ecb.wType, ecb.wActive, ecb.wBookmarkTeam, ecb.wAgentCodeIn FROM dbo.eCreditControlBookmark AS ecb WITH (nolock)
 		UNION ALL
 		SELECT vcb.RowID, vcb.wType, vcb.wActive, vcb.wBookmarkTeam, vcb.wAgentCodeIn FROM arch.vwCreditControlBookmark AS vcb WITH (nolock)
+	),cteAllBFTran AS ( 
+				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmtHKD, wTotSetAmtHKD, wPeriodCodeIn_Process,
+					       wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,wUpdBy
+					FROM dbo.eBFTran AS ebt WITH (nolock)
+				    UNION ALL
+				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmtHKD, wTotSetAmtHKD, wPeriodCodeIn_Process,
+                           wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,wUpdBy 
+					FROM arch.vwBFTran AS vbt WITH (nolock)
+	),cteAllBFTranSum AS (  --欠消費數  OP#18519, 信用監控V2及報表加顯示消費數
+	   SELECT wAgentCodeIn,SUM(ISNULL(wInAmtHKD,0) - ISNULL(wTotSetAmtHKD,0)) AS wOutstandAmt
+	   FROM cteAllBFTran 
+	   WHERE wItemGrp = 'BFEXP' AND wActionType = ''
+	   GROUP BY wAgentCodeIn
 	)
+
 	
 	INSERT INTO #RtnTable (
 		wAgentSort
@@ -1325,6 +1383,7 @@ BEGIN
 		,wPenaltyProblemRemark
 		,wTmpCreditRemark
 		,wCreditDate
+		,wArrearageAmount
 		)
     SELECT
 		0 
@@ -1400,6 +1459,7 @@ BEGIN
 		,wPenaltyProblemRemark=isnull(crPenaltyRemark.wPenaltyProblem,'')
 		,wTmpCreditRemark = isnull(crTmpCreditRemark.wRemark,'')
 		,ct.wCreditDate
+		,wArrearageAmount = ISNULL(abf.wOutstandAmt,0)
     FROM
     	#sResult_IOU iou
     INNER JOIN
@@ -1446,6 +1506,8 @@ BEGIN
 		cteTmpCreditRemark crTmpCreditRemark on crTmpCreditRemark.wAgentCodeIn =a.wAgentCodeIn
 	LEFT JOIN 
 		cteDayPassedWithFreeze cdwf ON cdwf.wAgentCodeIn = iou.wAgentCodeIn
+	LEFT JOIN 
+	    cteAllBFTranSum  abf ON abf.wAgentCodeIn = iou.wAgentCodeIn
     WHERE			
 	---- Filter Label
 		--(wLabelCount = (SELECT COUNT(*) FROM dbo.fnSplit(@pLabel,',')) OR ISNULL(@pLabel,'') = '')
@@ -1469,6 +1531,8 @@ BEGIN
 		(@pDayMissingContactFm = 0 OR (@pDayMissingContactFm >= (DATEDIFF(DAY,c.wCannotContactDate,@sNow)) AND (@pDayMissingContactTo <= (DATEDIFF(DAY,c.wCannotContactDate,@sNow)))))
 	AND
 		((ISNULL(@pSuccessFm,-1) <= ISNULL(c.wSuccessCount,0) AND ISNULL(@pSuccessTo,-1) >= ISNULL(c.wSuccessCount,0)) OR (ISNULL(@pSuccessFm,-1) = -1 AND ISNULL(@pSuccessTo,-1) = -1))	
+	AND --欠消費 
+	    (ISNULL(@pArrearage,'N')='N' OR (ISNULL(@pArrearage,'N')='Y' AND ISNULL(abf.wOutstandAmt,0) <> 0))
 	ORDER BY
     	CASE WHEN 
 		   DATEDIFF(DAY,@sNow, c.wFirstActiveFollowDt) > 0
@@ -1549,7 +1613,8 @@ BEGIN
         rtn.wAssessRemark ,
         rtn.wPenaltyProblemRemark ,
         rtn.wTmpCreditRemark,
-		rtn.wCreditDate	 							
+		rtn.wCreditDate,
+		rtn.wArrearageAmount	 							
 	FROM 
     	#RtnTable rtn
 	LEFT JOIN dbo.mAgent a ON a.wAgentCodeIn = rtn.wAgentCodeIn
@@ -1644,5 +1709,6 @@ BEGIN
 		DROP TABLE #sResult_Penalty
 	
 END
+
 
 GO

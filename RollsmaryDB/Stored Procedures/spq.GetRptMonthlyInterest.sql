@@ -4,16 +4,16 @@ SET ANSI_NULLS ON
 GO
 /*
 已派月息報表
-	exec [spq].[GetRptMonthlyInterest] 0,'','','2015-06-01','2015-06-30',null,null,'macau',''
-	exec [spq].[GetRptMonthlyInterest] 0,'','',null,null,'2014-01-09','2014-01-16','macau',''
+	exec [spq].[GetRptMonthlyInterest] 0,'','','2015-06-01','2015-06-30',null,null,'macau','','N'
+	exec [spq].[GetRptMonthlyInterest] 0,'','',null,null,'2014-01-09','2014-01-16','macau','','N'
 
-	exec [spq].[GetRptMonthlyInterest] 0,'','','2014-01-09','2014-02-25',null,null,'macau',''
-	exec [spq].[GetRptMonthlyInterest] 0,'1000010180','','2014-01-09','2014-02-25',null,null,'macau',''
+	exec [spq].[GetRptMonthlyInterest] 0,'','','2014-01-09','2014-02-25',null,null,'macau','','N'
+	exec [spq].[GetRptMonthlyInterest] 0,'1000010180','','2014-01-09','2014-02-25',null,null,'macau','','N'
 
-	exec [spq].[GetRptMonthlyInterest] 21,'1000010546','V','2013-12-09','2014-02-25',null,null,'macau',''
-	exec [spq].[GetRptMonthlyInterest] 0,'','V','2014-01-09','2014-02-25',null,null,'macau',''
+	exec [spq].[GetRptMonthlyInterest] 21,'1000010546','V','2013-12-09','2014-02-25',null,null,'macau','','N'
+	exec [spq].[GetRptMonthlyInterest] 0,'','V','2014-01-09','2014-02-25',null,null,'macau','','N'
 
-	exec [spq].[GetRptMonthlyInterest] 0,'','ZA','2014-01-09','2014-02-25',null,null,'macau',''
+	exec [spq].[GetRptMonthlyInterest] 0,'','ZA','2014-01-09','2014-02-25',null,null,'macau','','N'
 */
 CREATE PROCEDURE [spq].[GetRptMonthlyInterest] 
 (
@@ -27,7 +27,8 @@ CREATE PROCEDURE [spq].[GetRptMonthlyInterest]
 @pFUpdtDate		AS DateTime,
 @pTUpdtDate		AS DateTime, 
 @pLocaton		AS VARCHAR(50),
-@pLocationGrp 	AS varchar(15)
+@pLocationGrp 	AS varchar(15),
+@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -57,8 +58,18 @@ declare @sFDate as varchar(6),
 			 And Convert(DATE, @pFIntDate) between wStartDate And wEndDate 
 		END
 	
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFUpdtDate)
+ --   DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFUpdtDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchMonthlyInterest VARCHAR(1);
+
+		SET @sTable = 'eMonthlyInterest';
+		SET @sDateTime = @pFUpdtDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchMonthlyInterest OUTPUT;	--varchar(1)
 
 	;WITH cteAllCapitalTran AS (
 		SELECT ect.RowID, ect.wCompNo, ect.wCageCodeIn FROM dbo.eCapitalTran AS ect WITH (nolock)
@@ -74,7 +85,7 @@ declare @sFDate as varchar(6),
 
 	   SELECT vmi.wRefNo, vmi.wDepositDateTime, vmi.wInterestDate, vmi.wCapitalAmount, vmi.wRate, vmi.wInterestAmount, vmi.wChargePenalty, vmi.wConfrimInterestAmount, 
 	   vmi.wConfrimPenalty, vmi.wTtlRolling, vmi.wTtlCapitalAmount, vmi.wConfrimPoint, vmi.wYearMth, vmi.wRemark, vmi.wUpdDt, vmi.wStatus, vmi.wCurrCode, vmi.wAgentCodeIn,
-	   vmi.wCustomerRid, vmi.wCapitalTranRid, vmi.wUpdBy, vmi.wChargeBFExpAmount, vmi.wConfrimBFExpAmount, vmi.wChargeBFExpCardAmount, vmi.wConfrimBFExpCardAmount FROM arch.vwMonthlyInterest AS vmi WHERE @sUseArch = 'Y'
+	   vmi.wCustomerRid, vmi.wCapitalTranRid, vmi.wUpdBy, vmi.wChargeBFExpAmount, vmi.wConfrimBFExpAmount, vmi.wChargeBFExpCardAmount, vmi.wConfrimBFExpCardAmount FROM arch.vwMonthlyInterest AS vmi WHERE @sUseArchMonthlyInterest = 'Y'
 	)
 	SELECT 	
 		--ma.wLineGrp,
@@ -165,9 +176,11 @@ declare @sFDate as varchar(6),
 						--Compare two joining and exlude each other line group	
 		)
 	and
-		mc.wLocation =@pLocaton
+		(@pLocaton = '' OR mc.wLocation =@pLocaton)
 	and 
 		(@pLocationGrp ='' or mc.wLocationGrp = @pLocationGrp)
+	AND
+		ma.wAgentCodeIn IS NOT NULL and (ma.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	order by em.wStatus,ma.wSort1,ma.wSort2,ma.wSort3,em.wInterestDate
 				
 END

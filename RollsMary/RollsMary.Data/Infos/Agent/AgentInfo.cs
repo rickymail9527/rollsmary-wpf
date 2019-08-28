@@ -2193,6 +2193,7 @@ namespace RollsMary.Data.Infos.Agent {
 
                         if (_rtnLst2 != null && _rtnLst2.Count > 0)
                             _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
+
                     } else {
                         _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                     }
@@ -5130,6 +5131,39 @@ namespace RollsMary.Data.Infos.Agent {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentAccountTypeLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentTypeLabelEliteResult> GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt, ref string pMsg) {
+            List<GetAgentTypeLabelEliteResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentTypeLabelElite(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentTypeLabelElite", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DailyAgentAccountTypeUpDownV3Result> DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DailyAgentAccountTypeUpDownV3Result> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.DailyAgentAccountTypeUpDownV3(pRt.pAgentCodeIn, pRt.pDate, pRt.pIsUpdate, pRt.pIsKeepLog).ToList();
+                }
+                pErrCode = 0;
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("DailyAgentAccountTypeUpDownV3", _ex);
                 throw new Exception(_ex.Message);
             }
         }

@@ -13,7 +13,7 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarker]
 	Remark:  		@ExportExcelReport @ExportPDFReport  function
 
 	-- AgentLevel =0
-		exec [spq].[GetRptSpecialMarker] '1000010188', 'N','O','Y','N', '10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90','', '11/10/2013','3', '0', '', 'Y', null, '','F', null, null, 'N', ''
+		exec [spq].[GetRptSpecialMarker] '1000010188', 'N','O','Y','N', '10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90','', '2013-10-11','3', '0', '', 'Y', null, '','F', null, null, 'N', '','N'
 		exec [spq].[GetRptSpecialMarker] '1000010188', 'N','O','Y','N', '10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90','', '11/10/2013','3', '0', '', 'Y', null, '','F', '2013-10-02 00:00:00.000', '2013-10-10 00:00:00.000', 'N'	, ''
 
 		exec [spq].[GetRptSpecialMarker] N'', 'N','O','N','N', '10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90',N'', '2014-04-20','3', '0', N'', 'Y', 0, N'','F', null, null, 'N',''
@@ -26,8 +26,10 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarker]
 		exec [spq].[GetRptSpecialMarker] '', 'N','O','G','N', '10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90','', '11/10/2013','3', '1', '', 'Y', null, '','F'
 
 
-		exec [spq].[GetRptSpecialMarker] '', 'N', 'O', 'N', 'N', '10,40,50,90,27,16,86,19,21,24,29,22,60,70,18,61,15,23,25,26,80,28,85,62,95', '', '09/17/2015', '1', '0',
-											'', 'N', null, '', 'Y', null, null, 'N', '', ''
+		exec [spq].[GetRptSpecialMarker] '', 
+		'N', 'O', 'N', 'N', 
+		'10,40,50,90,27,16,86,19,21,24,29,22,60,70,18,61,15,23,25,26,80,28,85,62,95',
+		 '','', '2015-09-17', '1', '0','', 'N', null, '', 'Y', null, null, 'N', '', '','en-GB','N'
 
 		---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 		 declare @sCompNoXML xml
@@ -57,7 +59,9 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarker]
 			@pShowNonSettle	= 'N',
 			@pOperateRefNo = '',
 			@pForeignTourNo	= '',
-			@pLang = 'en-GB' -- varchar(10)
+			@pLang = 'en-GB', -- varchar(10),
+			@pIncludeNonSettle ='N',
+			@pIncludeInactiveAccount='Y'
 	*/
 	@pAgentCodeIn			AS VARCHAR(14) = NULL,
 	@pIOUType				AS VARCHAR(10) = NULL, -- 歸還資料 (Y = 顯示, N = 不顯示)
@@ -82,14 +86,27 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarker]
 	@pShowNonSettle			AS VARCHAR(1),
 	@pOperateRefNo			AS VARCHAR(20) = NULL,
 	@pForeignTourNo			AS VARCHAR(20) = NULL,   -- 海外團號
-	@pLang					AS VARCHAR(10)
+	@pLang					AS VARCHAR(10),
+	@pIncludeNonSettle      AS VARCHAR(1),   --  Y 包括未結算 
+    @pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSpecialIOUTran  VARCHAR(1);
+
+
+		SET @sTable = 'eSpecialIOUTran ';
+		SET @sDateTime = ISNULL(@pDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran  OUTPUT;	--varchar(1)
 
 	DECLARE	@sDocHandle INT;
 
@@ -124,8 +141,8 @@ BEGIN
 	);
 
 	--For DBML/EDMX
-	/*
-	Declare @SpecialMarkerReport table(
+	
+	/*Declare @SpecialMarkerReport table(
 		RowID BIGINT,
 		wDate DATE,
 		wCurDateTime DATETIME2,
@@ -140,10 +157,10 @@ BEGIN
 		wIOUType VARCHAR(50) , 
 		wAgentCodeIn VARCHAR(14) , 
 		wAgentCode nvarchar(20) , 
-		wAgentCName NVARCHAR(30) ,
+		wAgentCName NVARCHAR(50) ,
 		wAgentCode_Display NVARCHAR(40) ,  
 		wDnAgentCode NVARCHAR(20) , 		
-		wDnAgentCName NVARCHAR(30) ,
+		wDnAgentCName NVARCHAR(50) ,
 		wDnAgentCode_Display NVARCHAR(40) , 
 		wLineGrp NVARCHAR(10) , 
 		wBorrower NVARCHAR(100) , 
@@ -180,7 +197,7 @@ BEGIN
 		AmountForeign NUMERIC(18,4)
 	);
 	  Select * from @SpecialMarkerReport;
-	return;
+	 return;
 	--*/
 
 	CREATE TABLE #SpecialMarkertmp(
@@ -200,10 +217,10 @@ BEGIN
 		wIOUType VARCHAR(50) , 
 		wAgentCodeIn VARCHAR(14) , 
 		wAgentCode nvarchar(20) , 
-		wAgentCName NVARCHAR(30) ,
+		wAgentCName NVARCHAR(50) ,
 		wAgentCode_Display NVARCHAR(40) ,  
 		wDnAgentCode NVARCHAR(20) , 		
-		wDnAgentCName NVARCHAR(30) ,
+		wDnAgentCName NVARCHAR(50) ,
 		wDnAgentCode_Display NVARCHAR(40) , 
 		wLineGrp NVARCHAR(10) , 
 		wBorrower NVARCHAR(100) , 
@@ -377,7 +394,7 @@ BEGIN
 	;WITH cteAllSpecialIOUTran AS (
 		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmount, wType, wDate FROM dbo.eSpecialIOUTran AS esit
 		UNION ALL
-		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmount, wType, wDate FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmount, wType, wDate FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran  = 'Y'
 	)
     Insert into #sAfterRtnList
 		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn,convert(decimal(18,4), sum(e.wAmount)) From cteAllSpecialIOUTran e
@@ -406,7 +423,7 @@ BEGIN
 			wCurrCode, wSettleCurrCode, wAmount, wTotSetAmt, wRemark, wAgentCodeInRoll, wOrgDate, wPenaltyRate, wType, wSite,
 			wRateType, wFxRateHKD, wInputDateTime, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wForeignTourNo,
 			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate
-			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran  = 'Y'
 		)
 		INSERT INTO #SpecialMarkertmp
 				( RowID, wDate, wCurDateTime, wCompNo, wCageCodeIn, wCName, wCompCName, wCageCName, wRefNo, wTranType, wIOUType,
@@ -533,15 +550,21 @@ BEGIN
 				(
 					(@pShowNonSettle = 'N' 
 					AND 
+					  (	
 						(@pFromDate is null OR iou.wCheckOutDateTime >= @pFromDate)
-					AND
-						(@pToDate is null OR iou.wCheckOutDateTime <= @pToDate))
+					   AND --2018-07-02 Fix case. 顯示所有(@pShowNonSettle='N') , 結算日期不選(@pFromDate is null) 未結算的沒有顯示的Bug
+						(@pToDate is null OR iou.wCheckOutDateTime <= @pToDate OR (iou.wCheckOutDateTime IS NULL AND @pFromDate IS NULL AND DATEDIFF(DAY,CONVERT(DATE,@pToDate),CONVERT(DATE,dbo.fnUTC8Now())) = 0))
+					   )
+					AND (iou.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y')
+					)
 					OR					
 					(@pShowNonSettle = 'Y' AND iou.wCheckOutDateTime is null))
 			AND 
 				(ISNULL(@pOperateRefNo,'') = '' OR iou.wOperateRefNo = @pOperateRefNo)
 			AND 
 				(ISNULL(@pForeignTourNo,'') = '' OR iou.wForeignTourNo = @pForeignTourNo)
+			AND 
+			    (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 		ORDER BY
 			ag.wSort1,
 			ag.wSort2,
@@ -566,7 +589,7 @@ BEGIN
 			wCurrCode, wSettleCurrCode, wAmount, wTotSetAmt, wRemark, wAgentCodeInRoll, wOrgDate, wPenaltyRate, wType, wSite,
 			wRateType, wFxRateHKD, wInputDateTime, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wForeignTourNo,
 			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate
-			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran  = 'Y'
 		)
 		INSERT INTO #SpecialMarkertmp
 				( RowID, wDate, wCurDateTime, wCompNo, wCageCodeIn, wCName, wCompCName, wCageCName, wRefNo, wTranType, wIOUType,
@@ -689,19 +712,25 @@ BEGIN
 				(@pOverDueDays IS NULL OR (DATEDIFF(DAY, CONVERT(DATE, ISNULL(iou.wCheckOutDateTime,@pDate)), @sCutOffDate)+1-iou.wCreditDay)=@pOverDueDays)
 			AND
 				((@pType = 'F' AND lk.wType IN ('IOUSITE','F_GAMESITE') AND lk.wActive='Y' AND iou.wType='F') OR iou.wType=@pType)
-			AND
+			AND 
 				(
 					(@pShowNonSettle = 'N' 
 					AND 
+					  (
 						(@pFromDate is null OR iou.wCheckOutDateTime >= @pFromDate)
-					AND
-						(@pToDate is null OR iou.wCheckOutDateTime <= @pToDate))
+					   AND --2018-07-02 Fix case. 顯示所有(@pShowNonSettle='N') , 結算日期不選(@pFromDate is null) 未結算的沒有顯示的Bug
+						(@pToDate is null OR iou.wCheckOutDateTime <= @pToDate OR (iou.wCheckOutDateTime IS NULL AND @pFromDate IS NULL AND DATEDIFF(DAY,CONVERT(DATE,@pToDate),CONVERT(DATE,dbo.fnUTC8Now())) = 0))
+					  )
+					AND (iou.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y')
+					) 
 					OR					
 					(@pShowNonSettle = 'Y' AND iou.wCheckOutDateTime is null))
 			AND 
 				(ISNULL(@pOperateRefNo,'') = '' OR iou.wOperateRefNo = @pOperateRefNo)
 			AND 
 				(ISNULL(@pForeignTourNo,'') = '' OR iou.wForeignTourNo = @pForeignTourNo)
+			AND 
+			    (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 		ORDER BY
     		(CASE WHEN @pShowSubLevel = 'G' THEN ag2.wSort1 ELSE ag.wSort1 END), 
     		(CASE WHEN @pShowSubLevel = 'G' THEN ag2.wSort2 ELSE ag.wSort2 END), 

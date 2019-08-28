@@ -26,32 +26,37 @@ CREATE PROCEDURE [spq].[GetRptFoodDrinkBF]
 	@pShowCurrent varchar(1),		-- Y/N
 	@pLineGrp nvarchar(10),
 	@pLocationGrp varchar(15)='',
-	@pIsSHRMode varchar(1) = 'N' -- Only Enable SHR mode IN report
+	@pIsSHRMode varchar(1) = 'N', -- Only Enable SHR mode IN report
+	@pIncludeInactiveAccount VARCHAR(1) = 'N'
 )
 AS
 BEGIN
 	SET NOCOUNT ON
-	--Declare @sResult TABLE
-	--(
-	--	wAgentCode varchar(14), 
-	--	wAgentName nvarchar(20), 
-	--	wCompName nvarchar(30), 
-	--	wCageCName nvarchar(30), 
-	--	wInAmtShare NUMERIC(18,4) default 0, 
-	--	wInAmtNonShare NUMERIC(18,4) default 0, 
-	--	wTotSetAmtShare NUMERIC(18,4) default 0, 
-	--	wTotSetAmtNonShare NUMERIC(18,4) default 0,
-	--	wBalShare NUMERIC(18,4) default 0, 
-	--	wBalNonShare NUMERIC(18,4) default 0, 
-	--	wYearMth varchar(6), 
-	--	wExpirePeriod varchar(6), 
-	--	wRemark nvarchar(150), 
-	--	wAgentCode_Display nvarchar(30), 
-	--	wCurrCode varchar(3), 
-	--	wLocationGrp varchar(15)
-	--)
+/*	
+	Declare @sResult TABLE
+	(
+		wAgentCode varchar(14), 
+		wAgentName nvarchar(20), 
+		wCompName nvarchar(30), 
+		wCageCName nvarchar(30), 
+		wInAmtShare NUMERIC(18,4) default 0, 
+		wInAmt_wynn NUMERIC(18,4) default 0, 
+		wInAmtNonShare NUMERIC(18,4) default 0, 
+		wTotSetAmtShare NUMERIC(18,4) default 0, 
+		wTotSetAmt_wynn NUMERIC(18,4) default 0,
+		wTotSetAmtNonShare NUMERIC(18,4) default 0,
+		wBalShare NUMERIC(18,4) default 0, 
+		wBal_wynn NUMERIC(18,4) default 0, 
+		wBalNonShare NUMERIC(18,4) default 0, 
+		wYearMth varchar(6), 
+		wExpirePeriod varchar(6), 
+		wRemark nvarchar(150), 
+		wAgentCode_Display nvarchar(30), 
+		wCurrCode varchar(3), 
+		wLocationGrp varchar(15)
+	) 
 
-	--Select * from @sResult
+	Select * from @sResult  --*/
 
 	DECLARE @sBFList TABLE
     (	
@@ -61,10 +66,13 @@ BEGIN
         wCompName nvarchar(30),
 		wCageCName nvarchar(30),
         wInAmtShare NUMERIC(18,4) default 0,
+		wInAmt_wynn NUMERIC(18,4) default 0,
         wInAmtNonShare NUMERIC(18,4) default 0,
         wTotSetAmtShare NUMERIC(18,4) default 0,
+		wTotSetAmt_wynn NUMERIC(18,4) default 0,
         wTotSetAmtNonShare NUMERIC(18,4) default 0,
         wBalShare NUMERIC(18,4) default 0,
+		wBal_wynn NUMERIC(18,4) default 0,
         wBalNonShare NUMERIC(18,4) default 0,
         wYearMth varchar(6),
         wExpirePeriod varchar(6),
@@ -126,11 +134,54 @@ BEGIN
 
     ;WITH cteAllBFTran AS
     (
-	   SELECT wAgentCodeIn, wInAmt, wExpirePeriod, wCurrCode, wCompNo, wCageCodeIn, wPeriodCodeIn, wPeriodCodeIn_Process, RowID, 
-	   wItemGrp, wActionType, wLastSettleDate, wStatus, wRemark FROM dbo.eBFTran AS ebt
+	   SELECT 
+		   wAgentCodeIn, 
+		   wInAmt, 
+		   wExpirePeriod, 
+		   wCurrCode, 
+		   wCompNo, 
+		   wCageCodeIn, 
+		   wPeriodCodeIn, 
+		   wPeriodCodeIn_Process, 
+		   RowID, 
+		   wItemGrp, 
+		   wActionType, 
+		   wLastSettleDate, 
+		   wStatus, 
+		   wRemark,
+		   (CASE
+				WHEN wPointType not in ('WYNN_POINT','WYNN_NONSHARE_POINT') THEN 1
+				ELSE 0
+			END) AS wSharePoint,
+		   (CASE
+				WHEN wPointType='WYNN_POINT' THEN 1
+				ELSE 0
+			END) AS wSharePoint_Wynn,
+		   (CASE
+				WHEN wPointType='WYNN_NONSHARE_POINT' THEN 1
+				ELSE 0
+			END) AS wNonSharePoint_Wynn
+	   FROM dbo.eBFTran AS ebt
 	   UNION ALL
-	   SELECT wAgentCodeIn, wInAmt, wExpirePeriod, wCurrCode, wCompNo, wCageCodeIn, wPeriodCodeIn, wPeriodCodeIn_Process, RowID, 
-	   wItemGrp, wActionType, wLastSettleDate, wStatus, wRemark FROM arch.vwBFTran AS vbt
+	   SELECT 
+		   wAgentCodeIn, 
+		   wInAmt, 
+		   wExpirePeriod, 
+		   wCurrCode, 
+		   wCompNo, 
+		   wCageCodeIn, 
+		   wPeriodCodeIn, 
+		   wPeriodCodeIn_Process, 
+		   RowID, 
+		   wItemGrp, 
+		   wActionType, 
+		   wLastSettleDate, 
+		   wStatus, 
+		   wRemark
+		   ,0 AS wSharePoint
+		   ,0 AS wSharePoint_Wynn
+		   ,0 AS wNonSharePoint_Wynn
+	   FROM arch.vwBFTran AS vbt
     )
     SELECT *
     INTO #sAllBFTran
@@ -144,10 +195,13 @@ BEGIN
 		IF (@pShowCurrent = 'Y')
 		BEGIN
 			WITH cteCompany AS (
-				SELECT c.wCompNo, c.wCName, cg.wCageCodeIn, cg.wCName AS wCageCName,
-					(CASE WHEN c.wDrinkGrp = 0 THEN 1 ELSE 0 END) AS wShareValue,
-					(CASE WHEN c.wDrinkGrp = 1 THEN 1 ELSE 0 END) AS wNonShareValue,
-					c.wDrinkGrp, c.wLocationGrp
+				SELECT 
+						c.wCompNo, 
+						c.wCName, 
+						cg.wCageCodeIn, 
+						cg.wCName AS wCageCName,
+						c.wDrinkGrp, 
+						c.wLocationGrp
 				FROM dbo.mCompany c
 				INNER JOIN dbo.mCage cg
 				ON cg.wCompNo = c.wCompNo
@@ -161,17 +215,31 @@ BEGIN
 				SELECT wBFRID, wAmount, wSettleRID FROM arch.vwBFTranSettle AS vbts WITH (NOLOCK)
 			)
 			INSERT INTO @sBFList				
-				SELECT ag.wAgentCodeIn, ag.wAgentCode, ag.wCName AS wAgentName, 
-					'' AS wCompName, '' AS wCageCName, --m.wCName AS wCompName, 
-					SUM(ISNULL(e.wInAmt,0) * wShareValue) AS wInAmtShare, 
-					SUM(ISNULL(e.wInAmt,0) * m.wNonShareValue) AS wInAmtNonShare,
-					SUM(ISNULL(s.wTotSetAmt,0) * m.wShareValue) AS wTotSetAmtShare,
-					SUM(ISNULL(s.wTotSetAmt,0) * m.wNonShareValue) AS wTotSetAmtNonShare,
-					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * wShareValue) AS wBalShare, 
-					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * wNonShareValue) AS wBalNonShare,
-					p.wYear+p.wMonth AS wYearMth, e.wExpirePeriod, '' AS wRemark, m.wDrinkGrp, 
-					e.wExpirePeriod AS wSortPeriod, 0, 0,
-					ag.wAgentCode_Display, e.wCurrCode, m.wLocationGrp 
+				SELECT 
+					ag.wAgentCodeIn, 
+					ag.wAgentCode, 
+					ag.wCName AS wAgentName, 
+					'' AS wCompName,
+					'' AS wCageCName, --m.wCName AS wCompName, 
+					SUM(ISNULL(e.wInAmt,0) * e.wSharePoint) AS wInAmtShare, 
+					SUM(ISNULL(e.wInAmt,0) * e.wSharePoint_Wynn) AS wInAmt_wynn,
+					SUM(ISNULL(e.wInAmt,0) * e.wNonSharePoint_Wynn) AS wInAmtNonShare,
+					SUM(ISNULL(s.wTotSetAmt,0) * e.wSharePoint) AS wTotSetAmtShare,
+					SUM(ISNULL(s.wTotSetAmt,0) * e.wSharePoint_Wynn) AS wTotSetAmt_wynn,
+					SUM(ISNULL(s.wTotSetAmt,0) * e.wNonSharePoint_Wynn) AS wTotSetAmtNonShare,
+					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wSharePoint) AS wBalShare, 
+					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wSharePoint_Wynn) AS wBal_wynn, 
+					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wNonSharePoint_Wynn) AS wBalNonShare,
+					p.wYear+p.wMonth AS wYearMth, 
+					e.wExpirePeriod, 
+					'' AS wRemark, 
+					m.wDrinkGrp, 
+					e.wExpirePeriod AS wSortPeriod, 
+					0, 
+					0,
+					ag.wAgentCode_Display, 
+					e.wCurrCode, 
+					m.wLocationGrp 
 				FROM #sAllBFTran e 
 				INNER JOIN cteCompany m ON m.wCompNo = e.wCompNo AND m.wCageCodeIn = e.wCageCodeIn
 				INNER JOIN dbo.mSettlePeriod p ON e.wPeriodCodeIn = p.wPeriodCodeIn
@@ -199,6 +267,7 @@ BEGIN
 					AND (e.wExpirePeriod ='' OR e.wExpirePeriod >= @pYear+@pMonth)
 					AND (ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0))<>0
 					AND ((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL))
+					AND (ag.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND ag.wStatus ='I'))
 				GROUP BY ag.wAgentCodeIn, ag.wAgentCode, ag.wAgentCode_Display, ag.wCName, p.wYear, p.wMonth, e.wExpirePeriod,
 						 m.wDrinkGrp, e.wCurrCode, m.wLocationGrp 
 		END
@@ -215,23 +284,38 @@ BEGIN
 				WHERE @pCompNo = 0 OR c.wCompNo = @pCompNo
 				AND cg.wCageCodeIn = @pCageCodeIn
 				),
-		     cteAllBFTranSettle AS
+			 cteAllBFTranSettle AS
 			(
 				SELECT wBFRID, wAmount, wSettleRID FROM dbo.eBFTranSettle AS ebts WITH (NOLOCK)
 				UNION ALL
 				SELECT wBFRID, wAmount, wSettleRID FROM arch.vwBFTranSettle AS vbts WITH (NOLOCK)
 			)
 			INSERT INTO @sBFList				
-				SELECT ag.wAgentCodeIn, ag.wAgentCode, ag.wCName AS wAgentName, '' AS wCompName, '' AS wCageCName, --m.wCName AS wCompName,
-					SUM(ISNULL(e.wInAmt,0) * wShareValue) AS wInAmtShare, 
-					SUM(ISNULL(e.wInAmt,0) * m.wNonShareValue) AS wInAmtNonShare,
-					SUM(ISNULL(s.wTotSetAmt,0) * m.wShareValue) AS wTotSetAmtShare,
-					SUM(ISNULL(s.wTotSetAmt,0) * m.wNonShareValue) AS wTotSetAmtNonShare,
-					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * wShareValue) AS wBalShare, 
-					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * wNonShareValue) AS wBalNonShare,
-					p.wYear+p.wMonth AS wYearMth, e.wExpirePeriod, '' AS wRemark, m.wDrinkGrp, 
-					e.wExpirePeriod AS wSortPeriod, 0, 0,
-					ag.wAgentCode_Display, e.wCurrCode, m.wLocationGrp
+				SELECT 
+					ag.wAgentCodeIn, 
+					ag.wAgentCode, 
+					ag.wCName AS wAgentName, 
+					'' AS wCompName, 
+					'' AS wCageCName, --m.wCName AS wCompName,
+					SUM(ISNULL(e.wInAmt,0) * e.wSharePoint) AS wInAmtShare, 
+					SUM(ISNULL(e.wInAmt,0) * e.wSharePoint_Wynn) AS wInAmt_wynn,
+					SUM(ISNULL(e.wInAmt,0) * e.wNonSharePoint_Wynn) AS wInAmtNonShare,
+					SUM(ISNULL(s.wTotSetAmt,0) * e.wSharePoint) AS wTotSetAmtShare,
+					SUM(ISNULL(s.wTotSetAmt,0) * e.wSharePoint_Wynn) AS wTotSetAmt_wynn,
+					SUM(ISNULL(s.wTotSetAmt,0) * e.wNonSharePoint_Wynn) AS wTotSetAmtNonShare,
+					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wSharePoint) AS wBalShare, 
+					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wSharePoint_Wynn) AS wBal_wynn, 
+					SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wNonSharePoint_Wynn) AS wBalNonShare,
+					p.wYear+p.wMonth AS wYearMth, 
+					e.wExpirePeriod, 
+					'' AS wRemark, 
+					m.wDrinkGrp, 
+					e.wExpirePeriod AS wSortPeriod, 
+					0, 
+					0,
+					ag.wAgentCode_Display, 
+					e.wCurrCode, 
+					m.wLocationGrp
 				FROM #sAllBFTran e 
 				INNER JOIN cteCompany m ON m.wCompNo = e.wCompNo AND m.wCageCodeIn = e.wCageCodeIn
 				INNER JOIN dbo.mSettlePeriod p ON e.wPeriodCodeIn = p.wPeriodCodeIn
@@ -259,6 +343,7 @@ BEGIN
 					AND (e.wExpirePeriod ='' OR e.wExpirePeriod >= @pYear+@pMonth)  -- ExpirePeriod = '' never Expire
 					AND (ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0))<>0
 					AND ((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL))
+					AND (ag.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND ag.wStatus ='I'))
 				GROUP BY ag.wAgentCodeIn, ag.wAgentCode, ag.wAgentCode_Display, ag.wCName, p.wYear, p.wMonth, e.wExpirePeriod,
 						 m.wDrinkGrp, e.wCurrCode, m.wLocationGrp 
 		END
@@ -284,16 +369,31 @@ BEGIN
 				SELECT wBFRID, wAmount, wSettleRID FROM arch.vwBFTranSettle AS vbts WITH (NOLOCK)
 			)
 		INSERT INTO @sBFList				
-			SELECT ag.wAgentCodeIn, ag.wAgentCode, ag.wCName AS wAgentName, '' AS wCompName, '' AS wCageCName, --m.wCName AS wCompName,
-				SUM(ISNULL(e.wInAmt,0) * wShareValue) AS wInAmtShare, 
-				SUM(ISNULL(e.wInAmt,0) * m.wNonShareValue) AS wInAmtNonShare,
-				SUM(ISNULL(s.wTotSetAmt,0) * m.wShareValue) AS wTotSetAmtShare,
-				SUM(ISNULL(s.wTotSetAmt,0) * m.wNonShareValue) AS wTotSetAmtNonShare,
-				SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * wShareValue) AS wBalShare, 
-				SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * wNonShareValue) AS wBalNonShare,
-				p.wYear+p.wMonth AS wYearMth, e.wExpirePeriod, '' AS wRemark, m.wDrinkGrp, 
-				e.wExpirePeriod AS wSortPeriod, 0, 0,
-				ag.wAgentCode_Display, e.wCurrCode, m.wLocationGrp 
+			SELECT 
+				ag.wAgentCodeIn, 
+				ag.wAgentCode, 
+				ag.wCName AS wAgentName, 
+				'' AS wCompName, 
+				'' AS wCageCName, --m.wCName AS wCompName,
+				SUM(ISNULL(e.wInAmt,0) * e.wSharePoint) AS wInAmtShare, 
+				SUM(ISNULL(e.wInAmt,0) * e.wSharePoint_Wynn) AS wInAmt_wynn,
+				SUM(ISNULL(e.wInAmt,0) * e.wNonSharePoint_Wynn) AS wInAmtNonShare,
+				SUM(ISNULL(s.wTotSetAmt,0) * e.wSharePoint) AS wTotSetAmtShare,
+				SUM(ISNULL(s.wTotSetAmt,0) * e.wSharePoint_Wynn) AS wTotSetAmt_wynn,
+				SUM(ISNULL(s.wTotSetAmt,0) * e.wNonSharePoint_Wynn) AS wTotSetAmtNonShare,
+				SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wSharePoint) AS wBalShare, 
+				SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wSharePoint_Wynn) AS wBal_wynn, 
+				SUM((ISNULL(e.wInAmt,0)- ISNULL(s.wTotSetAmt,0)) * e.wNonSharePoint_Wynn) AS wBalNonShare,
+				p.wYear+p.wMonth AS wYearMth, 
+				e.wExpirePeriod, 
+				'' AS wRemark, 
+				m.wDrinkGrp, 
+				e.wExpirePeriod AS wSortPeriod, 
+				0, 
+				0,
+				ag.wAgentCode_Display, 
+				e.wCurrCode, 
+				m.wLocationGrp 
 			FROM #sAllBFTran e 
 			INNER JOIN cteCompany m ON m.wCompNo = e.wCompNo AND m.wCageCodeIn = e.wCageCodeIn
 			INNER JOIN dbo.mSettlePeriod p ON e.wPeriodCodeIn = p.wPeriodCodeIn
@@ -321,6 +421,7 @@ BEGIN
 				AND (e.wExpirePeriod ='' OR e.wExpirePeriod >= @pYear+@pMonth)
 				AND ISNULL(e.wInAmt,0) <> 0
 				AND ((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL))
+				AND (ag.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND ag.wStatus ='I'))
 			GROUP BY ag.wAgentCodeIn, ag.wAgentCode, ag.wAgentCode_Display, ag.wCName, p.wYear, p.wMonth, e.wExpirePeriod,
 					 m.wDrinkGrp, e.wCurrCode, m.wLocationGrp;
 		-- Get Settle
@@ -347,14 +448,30 @@ BEGIN
 				SELECT wBFRID, wAmount, wSettleRID FROM arch.vwBFTranSettle AS vbts WITH (NOLOCK)
 			)
 		INSERT INTO @sBFList
-			SELECT  ag.wAgentCodeIn, ag.wAgentCode, ag.wCName AS wAgentName, '' AS wCompName, '' AS wCageCName,
-				0 AS wInAmtShare, 0 AS wInAmtNonShare, 
-				(ISNULL(bs.wAmount,0) * m.wShareValue) AS wTotSetAmtShare, 
-				(ISNULL(bs.wAmount,0) * m.wNonShareValue) AS wTotSetAmtNonShare, 
-				(ISNULL(bs.wAmount,0) * m.wShareValue * -1) AS wBalShare, 
-				(ISNULL(bs.wAmount,0) * m.wNonShareValue * -1) AS wBalNonShare, 
-				p.wYear+p.wMonth AS wYearMth, '', e.wRemark, m.wDrinkGrp, bf.wExpirePeriod AS wSortPeriod, 
-				bs.wBFRID, bs.wSettleRID, ag.wAgentCode_Display, e.wCurrCode, m.wLocationGrp 
+			SELECT  
+					ag.wAgentCodeIn, 
+					ag.wAgentCode, 
+					ag.wCName AS wAgentName, 
+					'' AS wCompName, 
+					'' AS wCageCName,
+					0 AS wInAmtShare, 
+					0 AS wInAmt_wynn,
+					0 AS wInAmtNonShare, 
+					(ISNULL(bs.wAmount,0) * m.wShareValue) AS wTotSetAmtShare, 
+					(ISNULL(bs.wAmount,0) * wSharePoint_Wynn ) AS wTotSetAmt_wynn,
+					(ISNULL(bs.wAmount,0) * m.wNonShareValue) AS wTotSetAmtNonShare, 
+					(ISNULL(bs.wAmount,0) * m.wShareValue * -1) AS wBalShare, 
+					(ISNULL(bs.wAmount,0) * wSharePoint_Wynn ) AS wBal_wynn,
+					(ISNULL(bs.wAmount,0) * m.wNonShareValue * -1) AS wBalNonShare, 
+					p.wYear+p.wMonth AS wYearMth, 
+					'', e.wRemark, 
+					m.wDrinkGrp, 
+					bf.wExpirePeriod AS wSortPeriod, 
+					bs.wBFRID, 
+					bs.wSettleRID, 
+					ag.wAgentCode_Display, 
+					e.wCurrCode, 
+					m.wLocationGrp 
 			FROM #sAllBFTran e 
 				INNER JOIN cteAllBFTranSettle bs ON bs.wSettleRID = e.RowID
 				INNER JOIN cteAllBFTran bf ON bf.RowID = bs.wBFRID
@@ -368,7 +485,8 @@ BEGIN
 				  AND (@pAgentCodeIn = '' OR ag.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sTmpLevelList) )
 				  --AND p1.wYear = @pYear AND p1.wMonth =@pMonth
 				  AND (p1.wYear < @pYear OR (p1.wYear = @pYear AND p1.wMonth <=@pMonth))
-				  AND ((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL));
+				  AND ((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL))
+				  AND (ag.wStatus='A' OR (@pIncludeInactiveAccount='Y' AND ag.wStatus ='I'));
 		-- BF Drink Tran
 			--WITH Company2 AS (
 			--	SELECT wCompNo, wCName, 
@@ -405,8 +523,26 @@ BEGIN
 			--			 m.wDrinkGrp								  
 	END
 	-----------------------------------------------------------------------------------------
-	SELECT wAgentCode, wAgentName, wCompName, wCageCName, wInAmtShare, wInAmtNonShare, wTotSetAmtShare, wTotSetAmtNonShare,
-		   wBalShare, wBalNonShare, wYearMth, wExpirePeriod, wRemark, wAgentCode_Display, wCurrCode, wLocationGrp 
+	SELECT 
+			wAgentCode, 
+			wAgentName, 
+			wCompName, 
+			wCageCName, 
+			wInAmtShare, 
+			wInAmt_wynn,
+			wInAmtNonShare, 
+			wTotSetAmtShare, 
+			wTotSetAmt_wynn,
+			wTotSetAmtNonShare,
+	  	    wBalShare, 
+			wBal_wynn,
+		    wBalNonShare, 
+		    wYearMth, 
+		    wExpirePeriod, 
+		    wRemark, 
+		    wAgentCode_Display, 
+		    wCurrCode, 
+		    wLocationGrp 
 		FROM @sBFList
 		WHERE (@pExpirePeriod = '' OR wExpirePeriod = @pExpirePeriod)
 		ORDER BY wLocationGrp, wAgentCode_Display, wDrinkGrp, wSortPeriod, wSettleRID

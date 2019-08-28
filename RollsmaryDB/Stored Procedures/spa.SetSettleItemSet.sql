@@ -5,6 +5,12 @@ GO
 /****93- eSettleItemSet ****/
 CREATE PROCEDURE [spa].[SetSettleItemSet]
 (
+/*
+	版面: 月結->佣金設定表 Save
+	2019-07-31 17:34 OP#31524  Two way update commission setting(同步Sync到AgentProfileCommSet) ***s***
+	2019-08-04 16:57:06 OP#31524 狀態改變時也要Sync Two way update commission setting(同步Sync到AgentProfileCommSet) ***s***
+	2019-08-09 18:05:45 OP#31524 同步時Check Company Status='A', 否則Sync到佣金設定時會有Error ***s***
+*/
 	@pXML		    XML,
 	@pRowCompNo INT = 0,
 	@pLineGrp NVARCHAR(20) = '',
@@ -390,7 +396,184 @@ BEGIN
 		wType NVARCHAR(20)
 		,wCompNo INT
 	);
-	      
+
+	--2019-07-31 17:34 OP#31524  Two way update commission setting(同步Sync到AgentProfileCommSet)
+	CREATE TABLE #sAgentProfileCommSet_SetSettleItemSet (
+		AgentCodeIn VARCHAR(14),
+		RollTypeGroup VARCHAR(10),
+		LocationGrp VARCHAR(15),
+		CompNo INT,
+		CageCodeIn VARCHAR(14),
+		CurrCode VARCHAR(3),
+		CommRate NUMERIC(18,4),
+		HavePoint VARCHAR(1)
+	);
+	--用於Check股東佣金Value有沒改,跟@sRtnSettleItemList對比, 因爲@sRtnSettleItemList就是取得最新的
+	CREATE TABLE #settleItemOrg_SetSettleItemSet (
+		RowID					BIGINT
+		,wItemSetCodeIn			VARCHAR(14)
+		,wCompNo				INT
+		,wPeriodCodeIn			VARCHAR(14)
+		,wChipCode				VARCHAR(10)
+		,wSettleType			VARCHAR(10)
+		,wType					VARCHAR(5)
+		,wAgentCodeIn			VARCHAR(14)
+		,wCompCodeIn			VARCHAR(10)
+		,wAgentCodeIn01			VARCHAR(14)
+		,wAgentCodeIn02			VARCHAR(14)
+		,wAgentCodeIn03			VARCHAR(14)
+		,wAgentCodeIn04			VARCHAR(14)
+		,wAgentCodeIn05			VARCHAR(14)
+		,wAgentCodeIn06			VARCHAR(14)
+		,wAgentCodeIn07			VARCHAR(14)
+		,wAgentCodeIn08			VARCHAR(14)
+		,wAgentCodeIn09			VARCHAR(14)
+		,wAgentCodeIn10			VARCHAR(14)
+		,wIntroducerCodeIn01	VARCHAR(14)
+		,wIntroducerCodeIn02	VARCHAR(14)
+		,wRollTypeCode			VARCHAR(5)
+		,wCompCommRate			NUMERIC(18, 4)
+		,wCommRate01			NUMERIC(18, 4)
+		,wCommRate02			NUMERIC(18, 4)
+		,wCommRate03			NUMERIC(18, 4)
+		,wCommRate04			NUMERIC(18, 4)
+		,wCommRate05			NUMERIC(18, 4)
+		,wCommRate06			NUMERIC(18, 4)
+		,wCommRate07			NUMERIC(18, 4)
+		,wCommRate08			NUMERIC(18, 4)
+		,wCommRate09			NUMERIC(18, 4)
+		,wCommRate10			NUMERIC(18, 4)
+		,wIntroCommRate01		NUMERIC(18, 4)
+		,wIntroCommRate02		NUMERIC(18, 4)
+		,wCompDrinkRate			NUMERIC(18, 4)
+		,wDrinkRate01			NUMERIC(18, 4)
+		,wDrinkRate02			NUMERIC(18, 4)
+		,wDrinkRate03			NUMERIC(18, 4)
+		,wDrinkRate04			NUMERIC(18, 4)
+		,wDrinkRate05			NUMERIC(18, 4)
+		,wDrinkRate06			NUMERIC(18, 4)
+		,wDrinkRate07			NUMERIC(18, 4)
+		,wDrinkRate08			NUMERIC(18, 4)
+		,wDrinkRate09			NUMERIC(18, 4)
+		,wDrinkRate10			NUMERIC(18, 4)
+		,wIntroDrinkRate01		NUMERIC(18, 4)
+		,wIntroDrinkRate02		NUMERIC(18, 4)
+		,wStatus				CHAR(1)
+		,wUpdBy					BIGINT
+		,wUpdDt					DATETIME
+		,wDrinkToCashRate		NUMERIC(18, 4)
+		,wDrinkPeriod			INT
+		,wDrinkStatus			CHAR(1)
+		,wUpdBy_Drink			BIGINT
+		,wUpdDt_Drink			DATETIME
+		,wEffectYearMth			VARCHAR(6)
+		,wExpireYearMth			VARCHAR(6)
+		,wDrinkToCashRate_Share NUMERIC(18, 4)
+		,wLineGrp				NVARCHAR(10)
+		,wAgentLevel01			INT
+		,wAgentLevel02			INT
+		,wAgentLevel03			INT
+		,wAgentLevel04			INT
+		,wAgentLevel05			INT
+		,wAgentLevel06			INT
+		,wAgentLevel07			INT
+		,wAgentLevel08			INT
+		,wAgentLevel09			INT
+		,wAgentLevel10			INT
+		,wCurrCode				VARCHAR(3)
+		,wFxRate				NUMERIC(12,6)
+		,wSettleCurrCode		VARCHAR(3)
+		,wRemark				NVARCHAR(100)
+		,wPlayType				VARCHAR(10)
+		,wCageCodeIn			VARCHAR(14)
+		,wRewardsCodeIn01		VARCHAR(14)
+		,wRewardsCommRate01		NUMERIC(18, 4)
+		,wRewardsDrinkRate01	NUMERIC(18, 4)
+	);
+
+	CREATE TABLE #sSettleItemList_Ag_SetSettleItemSet(
+		RowID					BIGINT
+		,wItemSetCodeIn			VARCHAR(14)
+		,wCompNo				INT
+		,wPeriodCodeIn			VARCHAR(14)
+		,wChipCode				VARCHAR(10)
+		,wSettleType			VARCHAR(10)
+		,wType					VARCHAR(5)
+		,wAgentCodeIn			VARCHAR(14)
+		,wCompCodeIn			VARCHAR(10)
+		,wAgentCodeIn01			VARCHAR(14)
+		,wAgentCodeIn02			VARCHAR(14)
+		,wAgentCodeIn03			VARCHAR(14)
+		,wAgentCodeIn04			VARCHAR(14)
+		,wAgentCodeIn05			VARCHAR(14)
+		,wAgentCodeIn06			VARCHAR(14)
+		,wAgentCodeIn07			VARCHAR(14)
+		,wAgentCodeIn08			VARCHAR(14)
+		,wAgentCodeIn09			VARCHAR(14)
+		,wAgentCodeIn10			VARCHAR(14)
+		,wIntroducerCodeIn01	VARCHAR(14)
+		,wIntroducerCodeIn02	VARCHAR(14)
+		,wRollTypeCode			VARCHAR(5)
+		,wCompCommRate			NUMERIC(18, 4)
+		,wCommRate01			NUMERIC(18, 4)
+		,wCommRate02			NUMERIC(18, 4)
+		,wCommRate03			NUMERIC(18, 4)
+		,wCommRate04			NUMERIC(18, 4)
+		,wCommRate05			NUMERIC(18, 4)
+		,wCommRate06			NUMERIC(18, 4)
+		,wCommRate07			NUMERIC(18, 4)
+		,wCommRate08			NUMERIC(18, 4)
+		,wCommRate09			NUMERIC(18, 4)
+		,wCommRate10			NUMERIC(18, 4)
+		,wIntroCommRate01		NUMERIC(18, 4)
+		,wIntroCommRate02		NUMERIC(18, 4)
+		,wCompDrinkRate			NUMERIC(18, 4)
+		,wDrinkRate01			NUMERIC(18, 4)
+		,wDrinkRate02			NUMERIC(18, 4)
+		,wDrinkRate03			NUMERIC(18, 4)
+		,wDrinkRate04			NUMERIC(18, 4)
+		,wDrinkRate05			NUMERIC(18, 4)
+		,wDrinkRate06			NUMERIC(18, 4)
+		,wDrinkRate07			NUMERIC(18, 4)
+		,wDrinkRate08			NUMERIC(18, 4)
+		,wDrinkRate09			NUMERIC(18, 4)
+		,wDrinkRate10			NUMERIC(18, 4)
+		,wIntroDrinkRate01		NUMERIC(18, 4)
+		,wIntroDrinkRate02		NUMERIC(18, 4)
+		,wStatus				CHAR(1)
+		,wUpdBy					BIGINT
+		,wUpdDt					DATETIME
+		,wDrinkToCashRate		NUMERIC(18, 4)
+		,wDrinkPeriod			INT
+		,wDrinkStatus			CHAR(1)
+		,wUpdBy_Drink			BIGINT
+		,wUpdDt_Drink			DATETIME
+		,wEffectYearMth			VARCHAR(6)
+		,wExpireYearMth			VARCHAR(6)
+		,wDrinkToCashRate_Share NUMERIC(18, 4)
+		,wLineGrp				NVARCHAR(10)
+		,wAgentLevel01			INT
+		,wAgentLevel02			INT
+		,wAgentLevel03			INT
+		,wAgentLevel04			INT
+		,wAgentLevel05			INT
+		,wAgentLevel06			INT
+		,wAgentLevel07			INT
+		,wAgentLevel08			INT
+		,wAgentLevel09			INT
+		,wAgentLevel10			INT
+		,wCurrCode				VARCHAR(3)
+		,wFxRate				NUMERIC(12,6)
+		,wSettleCurrCode		VARCHAR(3)
+		,wRemark				NVARCHAR(100)
+		,wPlayType				VARCHAR(10)
+		,wCageCodeIn			VARCHAR(14)
+		,wRewardsCodeIn01		VARCHAR(14)
+		,wRewardsCommRate01		NUMERIC(18, 4)
+		,wRewardsDrinkRate01	NUMERIC(18, 4)
+	);
+
+
 	SET @sBeginTranCount = @@trancount;
 	SELECT @pErrCode = 0, @pErrMsg = '';
 
@@ -804,6 +987,16 @@ BEGIN
 	    --IF @sBeginTranCount = 0 BEGIN
 	    --    BEGIN TRAN
 	    --END
+
+		--2019-07-31 17:34 OP#31524  Two way update commission setting 
+		--因爲股東數據不多,爲了避免Join時的速度慢, 先Get出來
+		 SELECT ma.wAgentCodeIn 
+		 INTO #sCapitalAgentList_SetSettleItemSet 
+		 FROM RollsMary.dbo.mAgent ma WITH(NOLOCK)
+			   INNER JOIN RollsMary.dbo.mAgentBal mab WITH(NOLOCK) ON ma.wAgentCodeIn = mab.wAgentCodeIn
+			   WHERE (mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0)
+			   GROUP BY ma.wAgentCodeIn
+
 	        
 	    DECLARE @sLoopCount INT = (	SELECT COUNT(*) FROM #sDataSet)
 				,@sLoopStart INT = 0;
@@ -818,6 +1011,8 @@ BEGIN
 			delete #compLineGrpRecTemp
 			delete #copyCompNoLstTemp
 			delete #changeLstTemp
+			DELETE  #settleItemOrg_SetSettleItemSet
+			DELETE #sAgentProfileCommSet_SetSettleItemSet
 			set @addnew = 0
 			
 			SELECT top 1 
@@ -1722,6 +1917,45 @@ BEGIN
 						)
 					AND wCompNo In (Select wCompNo From #copyCompNoLstTemp Where wType = 'AGENT')
 					AND wCurrCode = @wCurrCode
+
+			-- 拎要Copy既Setting時, 如果要Copy既Setting個wEffectYearMth後過Base果條, 會拎唔到, 所以再重新拎多1次, 拎最新果條
+			INSERT INTO #changeLstTemp
+					(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04,
+					 wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode,
+					 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
+					 wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, 
+					 wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, 
+					 wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, 
+					 wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, 
+					 wCurrCode, wFxRate, wSettleCurrCode, wRemark, wPlayType, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01)
+				SELECT 
+					 s.RowID, s.wItemSetCodeIn, s.wCompNo, s.wPeriodCodeIn, s.wChipCode, s.wSettleType, s.wType, s.wAgentCodeIn, s.wCompCodeIn, s.wAgentCodeIn01, s.wAgentCodeIn02, s.wAgentCodeIn03, s.wAgentCodeIn04,
+					 s.wAgentCodeIn05, s.wAgentCodeIn06, s.wAgentCodeIn07, s.wAgentCodeIn08, s.wAgentCodeIn09, s.wAgentCodeIn10, s.wIntroducerCodeIn01, s.wIntroducerCodeIn02, s.wRollTypeCode,
+					 s.wCompCommRate, s.wCommRate01, s.wCommRate02, s.wCommRate03, s.wCommRate04, s.wCommRate05, s.wCommRate06, s.wCommRate07, s.wCommRate08, s.wCommRate09, s.wCommRate10, 
+					 s.wIntroCommRate01, s.wIntroCommRate02, s.wCompDrinkRate, s.wDrinkRate01, s.wDrinkRate02, s.wDrinkRate03, s.wDrinkRate04, s.wDrinkRate05, s.wDrinkRate06, s.wDrinkRate07, 
+					 s.wDrinkRate08, s.wDrinkRate09, s.wDrinkRate10, s.wIntroDrinkRate01, s.wIntroDrinkRate02, s.wStatus, s.wUpdBy, s.wUpdDt, s.wDrinkToCashRate, s.wDrinkPeriod, 
+					 s.wDrinkStatus, s.wUpdBy_Drink, s.wUpdDt_Drink, s.wEffectYearMth, s.wExpireYearMth, s.wDrinkToCashRate_Share, s.wLineGrp, s.wAgentLevel01, s.wAgentLevel02, 
+					 s.wAgentLevel03, s.wAgentLevel04, s.wAgentLevel05, s.wAgentLevel06, s.wAgentLevel07, s.wAgentLevel08, s.wAgentLevel09, s.wAgentLevel10, 
+					 s.wCurrCode, s.wFxRate, s.wSettleCurrCode, s.wRemark, s.wPlayType, s.wCageCodeIn, s.wRewardsCodeIn01, s.wRewardsCommRate01, s.wRewardsDrinkRate01
+				FROM eSettleItemSet s
+				LEFT JOIN #changeLstTemp clt
+					ON clt.wAgentCodeIn = s.wAgentCodeIn
+					AND clt.wType = s.wType
+					AND clt.wRollTypeCode = s.wRollTypeCode
+					AND clt.wCurrCode = s.wCurrCode
+					AND clt.wChipCode = s.wChipCode
+				WHERE s.RowID != @ridSkip
+					AND s.RowID != @ridPrvRecSkip
+					AND s.wExpireYearMth = ''
+					AND s.wAgentCodeIn = @wAgentCodeIn 
+					AND s.wType = @wType
+					AND s.wRollTypeCode = @wRollTypeCode
+					AND (@sIsAllSelectModeCompNo ='N' Or
+							(@sIsAllSelectModeCompNo='Y' And s.wChipCode = @wChipCode And s.wCurrCode =@wCurrCode)
+						)
+					AND s.wCompNo In (Select wCompNo From #copyCompNoLstTemp Where wType = 'AGENT')
+					AND s.wCurrCode = @wCurrCode
+					AND clt.wAgentCodeIn IS NULL
 		END
 
 --select @ridSkip, @ridPrvRecSkip
@@ -1765,13 +1999,17 @@ BEGIN
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
 				-- PeriodCodeIn Format ***
-				DECLARE @newCageCode VARCHAR(50)
+				DECLARE @newCageCode VARCHAR(50), @checkYearMth VARCHAR(6), @cwYearMth VARCHAR(6), @OrgYearMth VARCHAR(6);
 				SELECT @newCageCode = mc.wCageCode FROM dbo.mCage mc WHERE mc.wCompNo = @cwCompNo AND mc.wCageCodeIn = @cwCageCodeIn
+
+				-- 原方法會update原紀錄令 ExpireYearMth > EffectYearMth, 所以更新Check是否新增record的方法
+				SET @cwYearMth = dbo.fnGetPeriodCodeInYearMth(@cwPeriodCodeIn, 'N', 'N');
+				SET @OrgYearMth = dbo.fnGetPeriodCodeInYearMth(@wPeriodCodeIn, 'N', 'N');
+				SET @checkYearMth = CASE WHEN @cwYearMth > @OrgYearMth THEN @cwYearMth ELSE @OrgYearMth END;
 
 				SET @newPeriodCodeIn = 
 						SUBSTRING(@cwPeriodCodeIn, 1, CHARINDEX('_', @cwPeriodCodeIn) - 1) + '_' + 
-						dbo.fnGetPeriodCodeInYearMth(@wPeriodCodeIn, 'N', 'N') + '_' +
-						@newCageCode
+						@checkYearMth + '_' + @newCageCode
 						--SUBSTRING(@cwPeriodCodeIn, LEN(@cwPeriodCodeIn) - CHARINDEX('_', REVERSE(@cwPeriodCodeIn)) + 2, CHARINDEX('_', REVERSE(@cwPeriodCodeIn)) - 1)
 				-----
 				IF (@cwPeriodCodeIn != @newPeriodCodeIn)
@@ -1954,6 +2192,20 @@ BEGIN
 					SET @setRecwRewardsDrinkRate01 = @cwRewardsDrinkRate01
 				END
 
+			 --OP#31524 用於Sync到AgentProfileCommSet 對比股東佣金,以及Drink有沒改
+			  INSERT INTO #settleItemOrg_SetSettleItemSet(
+				RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, 
+					wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
+					wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,
+					wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, 
+					wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, 
+					wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, 
+					wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, wCurrCode, wFxRate, wSettleCurrCode,
+					wRemark, wPlayType, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01)
+                 SELECT es.RowID, es.wItemSetCodeIn, es.wCompNo, es.wPeriodCodeIn, es.wChipCode, es.wSettleType, es.wType, es.wAgentCodeIn, es.wCompCodeIn, es.wAgentCodeIn01, es.wAgentCodeIn02, es.wAgentCodeIn03, es.wAgentCodeIn04, es.wAgentCodeIn05, es.wAgentCodeIn06, es.wAgentCodeIn07, es.wAgentCodeIn08, es.wAgentCodeIn09, es.wAgentCodeIn10, es.wIntroducerCodeIn01, es.wIntroducerCodeIn02, es.wRollTypeCode, es.wCompCommRate, es.wCommRate01, es.wCommRate02, es.wCommRate03, es.wCommRate04, es.wCommRate05, es.wCommRate06, es.wCommRate07, es.wCommRate08, es.wCommRate09, es.wCommRate10, es.wIntroCommRate01, es.wIntroCommRate02, es.wCompDrinkRate, es.wDrinkRate01, es.wDrinkRate02, es.wDrinkRate03, es.wDrinkRate04, es.wDrinkRate05, es.wDrinkRate06, es.wDrinkRate07, es.wDrinkRate08, es.wDrinkRate09, es.wDrinkRate10, es.wIntroDrinkRate01, es.wIntroDrinkRate02, es.wStatus, es.wUpdBy, es.wUpdDt, es.wDrinkToCashRate, es.wDrinkPeriod, es.wDrinkStatus, es.wUpdBy_Drink, es.wUpdDt_Drink, es.wEffectYearMth, es.wExpireYearMth, es.wDrinkToCashRate_Share, es.wLineGrp, es.wAgentLevel01, es.wAgentLevel02, es.wAgentLevel03, es.wAgentLevel04, es.wAgentLevel05, es.wAgentLevel06, es.wAgentLevel07, es.wAgentLevel08, es.wAgentLevel09, 
+				 es.wAgentLevel10, es.wCurrCode, es.wFxRate, es.wSettleCurrCode, es.wRemark, es.wPlayType, es.wCageCodeIn, es.wRewardsCodeIn01, es.wRewardsCommRate01, es.wRewardsDrinkRate01 
+					FROM  eSettleItemSet es
+					WHERE es.RowID = @setRecRowID;
 				-----
 				-- Change Agent
 				SET @cwStatus = 'O'
@@ -2493,6 +2745,111 @@ BEGIN
 
 			IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
 		END
+		------------------------
+		--2019-07-31 17:34 OP#31524  Two way update commission setting(同步Sync到AgentProfileCommSet) ***s***
+		--Sync的條件: 1.戶口的上線一定是股東,有股本  2.有改佣金/Drink
+
+		INSERT INTO #sSettleItemList_Ag_SetSettleItemSet(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+				wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
+				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, 
+				wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, 
+				wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, 
+				wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, 
+				wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, wCurrCode, wFxRate, wSettleCurrCode, wRemark, wPlayType, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01)
+			SELECT esis.RowID, esis.wItemSetCodeIn, esis.wCompNo, esis.wPeriodCodeIn, esis.wChipCode, esis.wSettleType, esis.wType, esis.wAgentCodeIn, esis.wCompCodeIn, esis.wAgentCodeIn01, 
+			esis.wAgentCodeIn02, esis.wAgentCodeIn03, esis.wAgentCodeIn04, esis.wAgentCodeIn05, esis.wAgentCodeIn06, esis.wAgentCodeIn07, esis.wAgentCodeIn08, esis.wAgentCodeIn09, 
+			esis.wAgentCodeIn10, esis.wIntroducerCodeIn01, esis.wIntroducerCodeIn02, esis.wRollTypeCode, esis.wCompCommRate, esis.wCommRate01, esis.wCommRate02, esis.wCommRate03, esis.wCommRate04, 
+			esis.wCommRate05, esis.wCommRate06, esis.wCommRate07, esis.wCommRate08, esis.wCommRate09, esis.wCommRate10, esis.wIntroCommRate01, esis.wIntroCommRate02, esis.wCompDrinkRate, esis.wDrinkRate01,
+			esis.wDrinkRate02, esis.wDrinkRate03, esis.wDrinkRate04, esis.wDrinkRate05, esis.wDrinkRate06, esis.wDrinkRate07, esis.wDrinkRate08, esis.wDrinkRate09, esis.wDrinkRate10, esis.wIntroDrinkRate01, 
+			esis.wIntroDrinkRate02, esis.wStatus, esis.wUpdBy, esis.wUpdDt, esis.wDrinkToCashRate, esis.wDrinkPeriod, esis.wDrinkStatus, esis.wUpdBy_Drink, esis.wUpdDt_Drink, esis.wEffectYearMth, esis.wExpireYearMth, 
+			esis.wDrinkToCashRate_Share, esis.wLineGrp, esis.wAgentLevel01, esis.wAgentLevel02, esis.wAgentLevel03, esis.wAgentLevel04, esis.wAgentLevel05, esis.wAgentLevel06, esis.wAgentLevel07, esis.wAgentLevel08, 
+			esis.wAgentLevel09, esis.wAgentLevel10, esis.wCurrCode, esis.wFxRate, esis.wSettleCurrCode, esis.wRemark, esis.wPlayType, esis.wCageCodeIn, esis.wRewardsCodeIn01, esis.wRewardsCommRate01, esis.wRewardsDrinkRate01 
+			FROM @sRtnSettleItemList esis
+			INNER JOIN  dbo.mAgent ma ON esis.wAgentCodeIn = ma.wAgentCodeIn
+			INNER JOIN  #sCapitalAgentList_SetSettleItemSet cma ON ma.wUpLvlAgentCodeIn = cma.wAgentCodeIn
+			INNER JOIN dbo.mChip mc2
+				ON mc2.wChipCode = esis.wChipCode
+				AND mc2.wCompNo = esis.wCompNo
+			INNER JOIN dbo.mCompany mc
+				ON mc.wCompNo = esis.wCompNo
+			WHERE --esis.RowID = @setRecRowID AND  
+				esis.wExpireYearMth = ''
+				AND mc.wNotForRolling = 0
+				AND esis.wStatus = 'C' --確認的才會Sync,  2019-08-04 16:58:42
+				AND esis.wType = 'I'
+				AND mc2.wChipType IN ('A','AB')
+				AND esis.wRollTypeCode IN ('I', 'C', 'S')
+
+		IF EXISTS(SELECT 1 FROM #sSettleItemList_Ag_SetSettleItemSet)
+		BEGIN
+			DECLARE @sUpdateJson AS NVARCHAR(MAX),@sBaseJson AS NVARCHAR(MAX);
+
+				SELECT @sBaseJson = (
+					SELECT TestMode =  0,
+						    NonceToken = ''
+	
+						FOR JSON PATH
+				) ;   		
+		--2019-07-31 17:34 OP#31524  Two way update commission setting(同步Sync到AgentProfileCommSet) ***s***
+		--Sync的條件: 1.戶口的上線一定是股東,有股本  2.有改佣金/Drink
+			;WITH cteChangeList AS (
+				SELECT esis.*
+					FROM #sSettleItemList_Ag_SetSettleItemSet esis
+					LEFT JOIN  #settleItemOrg_SetSettleItemSet  orgsis ON esis.RowID = orgsis.RowID
+					WHERE orgsis.RowID IS  NULL OR 
+							(orgsis.RowID IS NOT NULL AND (esis.wStatus <> orgsis.wStatus OR  esis.wCommRate02 <> orgsis.wCommRate02 OR IIF(esis.wDrinkRate10 > 0, 'Y', 'N') <> IIF(orgsis.wDrinkRate10 > 0, 'Y', 'N')))
+			),
+			cteAgentCommList AS (
+			  SELECT 
+					AgentCodeIn = esis.wAgentCodeIn,
+					LocationGrp = mc.wLocationGrp,
+					CompNo = esis.wCompNo,
+					CageCodeIn = esis.wCageCodeIn,
+					CurrCode = esis.wCurrCode,
+					RollTypeGroup = CASE WHEN (esis.wRollTypeCode = 'CI') THEN 'IOU' 
+						 WHEN (esis.wRollTypeCode = 'S') THEN 'CAPTITAL' 
+						 WHEN (esis.wRollTypeCode = 'C') THEN 'CASH' 
+					END,
+					CommRate = esis.wCommRate02 * 10,
+					HavePoint = IIF(esis.wDrinkRate10 > 0, 'Y', 'N')
+				FROM cteChangeList esis
+				INNER JOIN dbo.mChip mc2
+					ON mc2.wChipCode = esis.wChipCode
+					AND mc2.wCompNo = esis.wCompNo
+				INNER JOIN dbo.mCompany mc
+					ON mc.wCompNo = esis.wCompNo
+				WHERE esis.wExpireYearMth = ''
+					AND mc.wNotForRolling = 0
+					AND esis.wStatus = 'C' --確認的才會Sync,  2019-08-01 16:26:52 
+					AND esis.wType = 'I'
+					AND mc2.wChipType IN ('A','AB')
+					AND esis.wRollTypeCode IN ('CI', 'C', 'S')
+					AND mc.wStatus = 'A' --2019-08-09 18:05:45 OP#31524 同步時Check Company Status='A', 否則Sync到佣金設定時會有Error ***s***
+						GROUP BY esis.wAgentCodeIn, mc.wLocationGrp, esis.wCompNo, esis.wCageCodeIn, esis.wCurrCode, esis.wRollTypeCode, esis.wCommRate02, esis.wDrinkRate10
+			)
+			SELECT @sUpdateJson = (
+				SELECT *
+					FROM cteAgentCommList 
+					FOR JSON PATH);
+			PRINT(@sUpdateJson)
+			IF ISNULL(@sUpdateJson,'') <> ''
+			BEGIN
+				EXEC SUNERP.[spa].[SetProcessUpdateCommissionSettingToAgentProfileCommSet] @pBaseJson = @sBaseJson ,             -- nvarchar(max)
+                                       @pJson = @sUpdateJson,                 -- nvarchar(max)
+                                       @pMainCompNo = @pMainCompNo,             -- int
+                                       @pReturnResultSet = 'N',       -- char(1)
+                                       @pErrCode = @pErrCode OUTPUT, -- int
+                                       @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+            
+				IF ISNULL(@pErrMsg,'') <> ''
+				BEGIN
+					RAISERROR(@pErrMsg,16,1);
+				END	
+			END
+
+		END
+
+		
 
 		-----		
 	    COMMIT
@@ -2555,7 +2912,16 @@ BEGIN
 		DROP TABLE #copyCompNoLstTemp
 	IF OBJECT_ID('tempdb..#changeLstTemp') IS NOT NULL
 		DROP TABLE #changeLstTemp
-
-
+	IF OBJECT_ID('tempdb..#sDataSet') IS NOT NULL
+		DROP TABLE #sDataSet
+	IF OBJECT_ID('tempdb..#sAgentProfileCommSet_SetSettleItemSet') IS NOT NULL
+		DROP TABLE #sAgentProfileCommSet_SetSettleItemSet;
+	IF OBJECT_ID('tempdb..#settleItemOrg_SetSettleItemSet') IS NOT NULL
+		DROP TABLE #settleItemOrg_SetSettleItemSet;
+		--#sCapitalAgentList_SetSettleItemSet
+	IF OBJECT_ID('tempdb..#sCapitalAgentList_SetSettleItemSet') IS NOT NULL
+		DROP TABLE #sCapitalAgentList_SetSettleItemSet;
+	IF OBJECT_ID('tempdb..#sSettleItemList_Ag_SetSettleItemSet') IS NOT NULL
+		DROP TABLE  #sSettleItemList_Ag_SetSettleItemSet;
 END
 GO

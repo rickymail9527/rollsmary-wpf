@@ -15,6 +15,7 @@ CREATE PROCEDURE [spa].[eRollTranRecordInsertXML]
 
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
 	*/
 AS 
 SET NOCOUNT ON
@@ -41,9 +42,9 @@ BEGIN TRY
 	--SELECT * FROM  @dbml
 	--RETURN 
 	declare @vProc nvarchar(50) = 'spa.eRollTranRecordInsertXML'
-    declare @vKey bigint, @vCheck int, @vNow datetime = getdate()
+    declare @vKey bigint, @vCheck int, @vNow datetime2 = getdate()
     declare @vAllowCreate int, @vAllowRead int, @vAllowUpdate int, @vAllowDelete int
-	declare @vToken varchar(50), @vServerId varchar(50), @vSessionUserId int, @vSessionTime datetime, @vSessionCulture varchar(10)	
+	declare @vToken varchar(50), @vServerId varchar(50), @vSessionUserId int, @vSessionTime datetime2, @vSessionCulture varchar(10)	
     declare @key int, @vCount int
     declare @keyList table (wKeyCol bigint)
     declare @RowID bigint,
@@ -53,7 +54,7 @@ BEGIN TRY
 			@wSeqNo int,
 			@wDate datetime,
 			@wShift char(1),
-			@wRollDateTime datetime,
+			@wRollDateTime datetime2,
 			@wCashType varchar(5),
 			@wRolling NUMERIC(22,4),
 			@wDailyBal NUMERIC(22,4),
@@ -63,7 +64,7 @@ BEGIN TRY
 			@wRemark nvarchar(100),
 			@wSetType varchar(5),
 			@wUpdBy bigint,
-			@wUpdDt datetime,
+			@wUpdDt datetime2,
 			@wPrtPage int,
 			@wPrtRow int,
 			@wCardCode nvarchar(5),
@@ -112,7 +113,9 @@ BEGIN TRY
 			@wGuid VARCHAR(30),
 			@wTableCheckOutAmt NUMERIC(22,4),
 			@wTips NUMERIC(22,4),
-			@wWinLoss NUMERIC(22,4)
+			@wWinLoss NUMERIC(22,4),
+			@wSettleInstantRefNo VARCHAR(20),
+			@wPlaceUpdBy BIGINT
 			
 	DECLARE @pShowType varchar(3), @pChipType varchar(3), @pPassShowTypeCheck CHAR(1), @wIsSkipNation CHAR(1), @wSettleCurrCode VARCHAR(3)
     declare @sRollTranRowNo bigint, @sRollTranRolling NUMERIC(22,4), @sRollTranDtlRowNo bigint, @sLastRollTranDtlRowNo bigint, @sRollTranDtlRatioRowNo bigint
@@ -163,7 +166,8 @@ BEGIN TRY
 		wUpdCName NVARCHAR(30), wRefNoOperate VARCHAR(200), wRefNoForeign VARCHAR(200), wRefNoBPlay VARCHAR(200),
 		wSettleInstantTranNo VARCHAR(20), wIsMthInterestRoll char(1), wIsLocalCapital char(1), wFxRateChip NUMERIC(12, 6), wRollingHKD NUMERIC(22, 4),
 		wTelbSessionID BIGINT, wCustType char(1), wPlayType VARCHAR(50), wRollSource VARCHAR(15), wGuid VARCHAR(30),
-		wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wShowType VARCHAR(3), wPassShowTypeCheck CHAR(1), wIsSkipNation CHAR(1), wSettleCurrCode VARCHAR(3)
+		wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wShowType VARCHAR(3), wPassShowTypeCheck CHAR(1), wIsSkipNation CHAR(1), wSettleCurrCode VARCHAR(3), wSettleInstantRefNo VARCHAR(20),
+		wPlaceUpdBy BIGINT
     )
     set @pErrMessage = '(XML Done)'
     
@@ -199,7 +203,8 @@ BEGIN TRY
 			wCashRatio, wCapitalRatio, wIOURatio, wCIOURatio, ISNULL(wMIORatio,0),
 			wUpdCName, wIOURefNo,wAgentStaffName, wRefNoOperate, wRefNoForeign, wRefNoBPlay, wSettleInstantTranNo, 
 			wIsMthInterestRoll, wIsLocalCapital, wFxRateChip, wRollingHKD,wTelbSessionID, wCustType, wPlayType, wRollSource, wFxRate, ISNULL(wGuid,''),
-			ISNULL(wTableCheckOutAmt,0),ISNULL(wTips,0),ISNULL(wWinLoss,0), ISNULL(wShowType,'') , ISNULL(wPassShowTypeCheck,'N'), wIsSkipNation,  wSettleCurrCode
+			ISNULL(wTableCheckOutAmt,0),ISNULL(wTips,0),ISNULL(wWinLoss,0), ISNULL(wShowType,'') , ISNULL(wPassShowTypeCheck,'N'), wIsSkipNation,  wSettleCurrCode, wSettleInstantRefNo,
+			wPlaceUpdBy
 		from #sVwRollTranDtl Order by wRollDateTime;
     
     open vRecCursor
@@ -210,7 +215,8 @@ BEGIN TRY
 		@wCashRatio,@wCapitalRatio,@wIOURatio,@wCIOURatio,@wMIORatio,
 		@wUpdCName, @wIOURefNo,@wAgentStaffName,@wRefNoOperate,@wRefNoForeign, @wRefNoBPlay, @wSettleInstantTranNo,@wIsMthInterestRoll,
 		@wIsLocalCapital, @wFxRateChip, @wRollingHKD,@wTelbSessionID,@wCustType, @wPlayType, @wRollSource, @wFxRate, @wGuid, 
-		@wTableCheckOutAmt, @wTips, @wWinLoss, @pShowType, @pPassShowTypeCheck, @wIsSkipNation, @wSettleCurrCode
+		@wTableCheckOutAmt, @wTips, @wWinLoss, @pShowType, @pPassShowTypeCheck, @wIsSkipNation, @wSettleCurrCode, @wSettleInstantRefNo,
+		@wPlaceUpdBy
 	close vRecCursor
 	deallocate vRecCursor
 
@@ -615,7 +621,7 @@ BEGIN TRY
 
 	ELSE IF @wSetType <> 'KEY' BEGIN
 --print 's002:' + convert(varchar, getdate(), 121)
-		set @sLastKeyDtlRowId = IsNull((select Max(RowId) from eRollTranDtl where wTranNo = convert(varchar(14),@sRollTranRowNo) and wSetType = 'KEY'),0)
+		set @sLastKeyDtlRowId = IsNull((select Max(RowId) from eRollTranDtl where wTranNo = convert(varchar(14),@sRollTranRowNo) /*and wSetType = 'KEY'*/),0)
 		if @sLastKeyDtlRowId = 0 or 
 			isnull((select count(*) from eRollTranDtlRatio rr where round(rr.wRatio, 6) <> 0 and rr.wReferRID = @sLastKeyDtlRowId 
 				--and  rr.wReferRID = (select Max(RowId) from eRollTranDtl where wTranNo = @sRollTranRowNo and wSetType = 'KEY')
@@ -837,7 +843,13 @@ BEGIN TRY
 		-- Normal type : don't have to calc new ratio, just follow the previous one
 		ELSE BEGIN 
 --print 's020:' + convert(varchar, getdate(), 121)
-			set @sLastRollTranDtlRowNo = (select Max(RowId) from eRollTranDtl where wTranNo = @wTranNo and wSetType = 'KEY')
+			IF (SELECT COUNT(1) from eRollTranDtl WHERE wTranNo = @wTranNo and wSetType = 'KEY') > 0 BEGIN
+				set @sLastRollTranDtlRowNo = (select Max(RowId) from eRollTranDtl where wTranNo = @wTranNo and wSetType = 'KEY')
+			END
+			ELSE BEGIN
+				SET @sLastRollTranDtlRowNo = (select Max(RowId) from eRollTranDtl where wTranNo = @wTranNo)
+			END
+
 			-- use the last Tran Ratio
 			set @wCashRatio = ISNULL((select wRatio from eRollTranDtlRatio where wReferRID = @sLastRollTranDtlRowNo and wRollTypeCode='C'),0)
 			set @wCapitalRatio = ISNULL((select wRatio from eRollTranDtlRatio where wReferRID = @sLastRollTranDtlRowNo and wRollTypeCode='S'),0)
@@ -1084,18 +1096,38 @@ BEGIN TRY
 			IF ((ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N' AND @sRollTypeCount != @sCurrSettleItemSetCount) OR
 				(@sRollTypeCount != @sCurrLineGrpSettleItemSetCount OR @sRollTypeCount != @sCurrShareGrpSettleItemSetCount))
 			BEGIN
-				EXEC spa.SetSettleItemSetGenerate 
-					@pCompNo = @wCompNo,
-					@pCageCodeIn = @wCageCodeIn,
-					@pAgentCodeIn = @wAgentCodeIn,
-					@pYearMth = @sYearMth,
-					@pCurrCode = @wCurrCode,
-					@pFxRate = @wFxRate,
-					@pChipCode = @wChipCode,
-					@pPlayType = @wPlayType,
-					@pShowType = @pShowType,
-					@pUpdBy	= @wUpdBy,
-					@pUpdDt = @wUpdDt
+				--EXEC spa.SetSettleItemSetGenerate 
+				--	@pCompNo = @wCompNo,
+				--	@pCageCodeIn = @wCageCodeIn,
+				--	@pAgentCodeIn = @wAgentCodeIn,
+				--	@pYearMth = @sYearMth,
+				--	@pCurrCode = @wCurrCode,
+				--	@pFxRate = @wFxRate,
+				--	@pChipCode = @wChipCode,
+				--	@pPlayType = @wPlayType,
+				--	@pShowType = @pShowType,
+				--	@pUpdBy	= @wUpdBy,
+				--	@pUpdDt = @wUpdDt
+
+				-- #2 Nick 2018-06-04, spa.SetSettleItemSetGenerate 搬入去eQueProcs
+				DECLARE @vXML XML;
+				SELECT @vXML=
+					(SELECT 
+							@wCompNo as pCompNo,
+							@wCageCodeIn AS pCageCodeIn,
+							@wAgentCodeIn AS pAgentCodeIn,
+							@sYearMth AS pYearMth,
+							@wCurrCode AS pCurrCode,
+							@wFxRate AS pFxRate,
+							@wChipCode AS pChipCode,
+							@wPlayType AS pPlayType,
+							@pShowType AS pShowType,
+							@wUpdBy AS pUpdBy,
+							@wUpdDt AS pUpdDt
+					FOR XML RAW('Record'), ROOT('DataSet'))
+
+				EXEC [spa].[SetQueProcs] 'SETSETTLEITEMSET', @vXML,@pRtnCode OUTPUT, @pErrMessage OUTPUT
+				IF @pRtnCode <> 0 RAISERROR (@pErrMessage, 16, 1);
 			END			
 
 			/* Cancel CRM2011 Old API 20160323
@@ -1247,7 +1279,7 @@ BEGIN TRY
             wYear = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'Y', 'N'), wMonth = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'N', 'Y'), 
             wSettleInstantTranNo = @wSettleInstantTranNo, wCurrCode = @wCurrCode, wFxRate = @wFxRate, wIsMthInterestRoll = @wIsMthInterestRoll,
             wIsLocalCapital = @wIsLocalCapital, wFxRateChip = @wFxRateChip, wRollingHKD = @wRollingHKD, wTelbSessionID= '', wRollSource = ISNULL(@wRollSource,''), wGuid = ISNULL(@wGuid,''),
-			wSettleCurrCode = @wSettleCurrCode
+			wSettleCurrCode = @wSettleCurrCode, wSettleInstantRefNo = @wSettleInstantRefNo, wPlaceUpdBy = @wPlaceUpdBy
 		FOR XML RAW('Record'), ROOT('DataSet'))
        -- PRINT CAST ( @sRollTranDtlXML AS NVARCHAR(MAX)) + 'ABC'
         PRINT @wRollDateTime
@@ -1463,6 +1495,50 @@ BEGIN TRY
 		SELECT RowID, wReferRID, wRollTypeCode, wRollInput, wRollRatio, wRatio, wUpdBy, wUpdDt FROM #tmpRollTranDtlRatio 
 		
 		----------------------------------------------------------------------------------------------------------------------
+
+		--2018-08-29 OP#21412,月結特批Marker佣金顯示，更新 RollTranDtlIOURatio記錄
+		DECLARE @sRollTranDtlIOURatioXML			XML,
+				@sRollTranDtlIOURatioErrorCode		INT = 0,
+				@sRollTranDtlIOURatioErrorMsg		NVARCHAR(200) = ''
+
+		DECLARE @sTempRollTranDtlRID TABLE(
+			wRollTranDtlRID   BIGINT
+		)
+
+		--因為這裡的eRollTran和eRollTranDtl都是全新插入的，所以速度不會慢
+		--需要有IOU單的轉碼才需要計算
+		;WITH cteRollTranDtl AS(
+			SELECT ertd.RowID,ertd.wTranNo,ertd.wSeqNo
+			FROM dbo.eRollTranDtl ertd WITH(NOLOCK)
+			WHERE ertd.RowID = @sRollTranDtlRowNo
+		)
+		INSERT INTO @sTempRollTranDtlRID (wRollTranDtlRID)
+		SELECT crtd.RowID
+		FROM dbo.eRollTranDtl ertd WITH(NOLOCK)
+		INNER JOIN dbo.eRollTranDtlIOU ertdi WITH(NOLOCK) ON ertdi.wTranNo = ertd.wTranNo AND ertdi.wReferRID = ertd.RowID
+		INNER JOIN cteRollTranDtl crtd WITH(NOLOCK) ON crtd.wTranNo = ertd.wTranNo AND crtd.wSeqNo >= ertd.wSeqNo
+		GROUP BY crtd.RowID
+
+		IF EXISTS(SELECT 1 FROM @sTempRollTranDtlRID)
+		BEGIN
+			--插入新的記錄
+			SELECT @sRollTranDtlIOURatioXML = (SELECT wRollTranDtlRID
+												FROM @sTempRollTranDtlRID
+												FOR XML RAW('Record'), ROOT('DataSet'));
+			--插入新的記錄
+			EXEC spa.SetProcessRollTranDtlIOURatio @pTranNoXML = NULL, -- xml
+				@pRollTranDtlRIDXML = @sRollTranDtlIOURatioXML,
+				@pMainCompNo = @pRowCompNo, -- int
+				@pErrCode = @sRollTranDtlIOURatioErrorCode OUTPUT, -- int
+				@pErrMsg = @sRollTranDtlIOURatioErrorMsg OUTPUT -- nvarchar(200)
+
+			IF @sRollTranDtlIOURatioErrorCode <> 0
+			BEGIN
+				RAISERROR (@sRollTranDtlIOURatioErrorMsg, 11, 1)
+			END
+		END
+
+		----------------------------------------------------------------------------------------------------------------------
 		--Insert eRollTranDtlSourceRatio
 
 		UPDATE #tmpRollTranDtlSourceRatio SET wReferRID = @sRollTranDtlRowNo
@@ -1556,7 +1632,7 @@ BEGIN TRY
 				(
 					RowID,wRollTranRID,wCompNo,wType,wAgentCodeIn,wDescrption,wAmount,wCurDateTime,wCreateBy,wUpdDt,wConfirmBy,wConfirmDt
 				)
-				SELECT 0, @sRollTranRowNo, @wCompNo, 'M',@wAgentCodeIn,'',SUM(ISNULL(ertdr.wRollRatio, 0)) ,@wUpdDt,@wUpdBy,@wUpdDt,0, NULL
+				SELECT 0, @sRollTranRowNo, @wCompNo, 'M',@wAgentCodeIn,'',ISNULL(SUM(ISNULL(ertdr.wRollRatio, 0)), 0) ,@wUpdDt,@wUpdBy,@wUpdDt,0, NULL
 				FROM dbo.eRollTranDtl ertd
 				INNER JOIN dbo.eRollTran ert ON ert.wTranNo = ertd.wTranNo
 				INNER JOIN dbo.eRollTranDtlRatio ertdr ON ertdr.wReferRID = ertd.RowID AND ertdr.wRollTypeCode = 'C'
@@ -1912,7 +1988,6 @@ IF OBJECT_ID('tempdb..#tmpRollTranDtlSourceRatio') IS NOT NULL
 		
 IF OBJECT_ID('tempdb..#sMDAgentLst') IS NOT NULL
 	DROP TABLE #sMDAgentLst	
-
 
 /*ENDREGION*/
 

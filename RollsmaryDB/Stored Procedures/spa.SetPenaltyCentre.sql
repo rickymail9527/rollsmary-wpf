@@ -167,7 +167,7 @@ BEGIN
 	)
 
 	INSERT INTO #tmpCurrRate        
-	exec [spq].[GetCurrList] '', '', '', ''
+	SELECT * FROM dbo.fnGetCurrList_All('', '', '', '')
 
 	SET	@pGUID = CASE WHEN ISNULL(@pGUID,'') = '' THEN dbo.fnGetGuid(@pMainCompNo,'SPC') ELSE @pGUID END
 	SET @pUpdDt = CASE WHEN ISNULL(@pUpdDt,'') = '' THEN dbo.fnUTC8Now() ELSE @pUpdDt END
@@ -256,57 +256,133 @@ BEGIN
 	IF (@sFlow = 2 AND @pActionType = 'R')
 	BEGIN
 
+		SELECT TmpID = ROW_NUMBER() OVER(ORDER BY ds.wRowNum
+		,CASE WHEN mc.wLocationGrp = mc2.wLocationGrp THEN 1 ELSE 2 END 
+		,CASE WHEN ioup.wCurrCode = ds.wCurrCode THEN 1 ELSE 2 END
+		,ioup.wCurDateTime), 
+			ioup.RowID,
+            ioup.wCompNo,
+            ioup.wCageCodeIn,
+            ioup.wDate,
+            ioup.wShift,
+            ioup.wCurDateTime,
+            ioup.wPeriodCodeIn,
+            ioup.wTranNo,
+            ioup.wAgentCodeIn,
+            ioup.wInAmt,
+            ioup.wOutAmt,
+            ioup.wSettleTranNo,
+            ioup.wTotSettleAmt,
+            ioup.wItemType,
+            --ioup.wRemark,
+            ioup.wUpdBy,
+            ioup.wUpdDt,
+            ioup.wRefNo,
+            ioup.wIOURid,
+            ioup.wCreateDate,
+            ioup.wAmount,
+            ioup.wCreditDays,
+            ioup.wPenaltyStartDate,
+            ioup.wBFRemain,
+            ioup.wRtnAmt,
+            ioup.wRtnDate,
+            ioup.wPenaltyDays,
+            ioup.wPenaltyRate,
+            ioup.wCurPenalty,
+            ioup.wRemainAmt,
+            ioup.wDisable_Permanent,
+            ioup.wDisable_Current,
+            ioup.wStatus,
+            ioup.wActionType,
+            ioup.wLastSettleDate,
+            ioup.wPenaltyRID,
+            ioup.wSystem,
+            ioup.wYearMth,
+            ioup.wLastGenDate,
+            ioup.wSettleInstantTranNo,
+            ioup.wMType,
+            ioup.wSettleType,
+            ioup.wCurrCode,
+            ioup.wFxRate,
+            ioup.wInAmtHKD,
+            ioup.wOutAmtHKD,
+            ioup.wTotSettleAmtHKD,
+            ioup.wAmountHKD,
+            ioup.wBFRemainHKD,
+            ioup.wRtnAmtHKD,
+            ioup.wCurPenaltyHKD,
+            ioup.wRemainAmtHKD,
+            ioup.wGuid,
+            ioup.wDisable_Penalty, 
+			ds.wRowNum, 
+			ds.wCurrCode AS wRtnCurrCode, 
+			ds.wIOUType,
+			ds.wRemark,
+			ds.wSysRemark
+			INTO #sIOUPenalty_Flow2
+			FROM 
+			#sDataSet_SetPenaltyCentre ds
+			INNER JOIN dbo.mCompany mc
+			ON ds.wCompNo = mc.wCompNo
+			INNER JOIN dbo.eIOUPenalty ioup WITH (INDEX(PI_eIOUPenalty03))
+			ON ioup.wAgentCodeIn = ds.wAgentCodeIn
+			AND ioup.wStatus = 'O'				
+			AND ioup.wDisable_Permanent = 0 
+			AND ioup.wDisable_Current = 0
+			AND ioup.wInAmt - ioup.wTotSettleAmt > 0 
+			AND (ioup.wMType = ds.wMType OR ISNULL(ds.wMType,'') = '')
+			INNER JOIN dbo.mCompany mc2
+			ON ioup.wCompNo = mc2.wCompNo
+
 		--Get Data and Gen SetIOUPenalty | SetIOUPenaltySettle | ChipTran			
 		;WITH cte_IOUPenalty AS(
-		SELECT TmpID = ROW_NUMBER() OVER(ORDER BY ds.wRowNum,CASE WHEN ioup.wCurrCode = ds.wCurrCode THEN 1 ELSE 2 END,ioup.wCurDateTime),
-		ds.wRowNum,ioup.wCurDateTime,
-		ISNULL(iou.wCompNo,siou.wCompNo) AS wCompNo,ISNULL(iou.wCageCodeIn,siou.wCageCodeIn) AS wCageCodeIn,ISNULL(iou.wCounter,siou.wCounter) AS wCounter,
-		ioup.RowID,ioup.wRefNo,ioup.wIOURid,ioup.wMType,ioup.wCurrCode,cr.wFxRate,crHKD.wFxRate AS wFxRateToHKD,ds.wCurrCode AS wRtnCurrCode,
-		--CurrCode Seq
-		CASE WHEN ioup.wCurrCode = ds.wCurrCode THEN 1 ELSE 2 END AS wCurrSeq,
-		ioup.wInAmt - ioup.wTotSettleAmt AS wPenalty,
-		(ioup.wInAmt - ioup.wTotSettleAmt) / cr.wFxRate AS wPenaltyRtnCurr, 
-		0 AS wRtnPenaltyOrg, 0 AS wRtnPenalty,		
+			SELECT ioup.TmpID,
+			ioup.wRowNum,ioup.wCurDateTime,
+			ISNULL(iou.wCompNo,siou.wCompNo) AS wCompNo,ISNULL(iou.wCageCodeIn,siou.wCageCodeIn) AS wCageCodeIn,ISNULL(iou.wCounter,siou.wCounter) AS wCounter,
+			ioup.RowID,ioup.wRefNo,ioup.wIOURid,ioup.wMType,ioup.wCurrCode,cr.wFxRate,crHKD.wFxRate AS wFxRateToHKD,ioup.wRtnCurrCode,
+			--CurrCode Seq
+			CASE WHEN ioup.wCurrCode = ioup.wRtnCurrCode THEN 1 ELSE 2 END AS wCurrSeq,
+			ioup.wInAmt - ioup.wTotSettleAmt AS wPenalty,
+			(ioup.wInAmt - ioup.wTotSettleAmt) / cr.wFxRate AS wPenaltyRtnCurr, 
+			0 AS wRtnPenaltyOrg, 0 AS wRtnPenalty,		
 
-		/*** 存卡 (戶口[過期M],名[過期M息咭]) ***/
-		-- 海外 (use 華1 card only)
-		CASE WHEN ds.wIOUType = 'F' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOUPENALTY_F_CHIPB')
-		WHEN ds.wIOUType = 'Y' THEN 
-			-- 營運卡
-			CASE WHEN siou.wCheckOutDatetime IS NULL OR siou.wCheckOutDatetime >= '20140301' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB01')
-			-- 太股3388
-			WHEN siou.wCheckOutDatetime BETWEEN '20131201' AND '20140228' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB02')
-			-- 2柜 OP#1484          
-			ELSE (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB03') END 
-		ELSE 
-		(SELECT wValue FROM mSysTable s WHERE wItemCode = 'IOUPENALTY_CHIPB') 
-		END
-		AS wIOUPenaltyeCardCodeIn,
-		ds.wRemark,ds.wSysRemark,ioup.wAgentCodeIn
+			/*** 存卡 (戶口[過期M],名[過期M息咭]) ***/
+			-- 海外 (use 華1 card only)
+			CASE WHEN ioup.wIOUType = 'F' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOUPENALTY_F_CHIPB')
+			WHEN ioup.wIOUType = 'Y' THEN 
+				-- 營運卡
+				CASE WHEN siou.wCheckOutDatetime IS NULL OR siou.wCheckOutDatetime >= '20140301' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB01')
+				-- 太股3388
+				WHEN siou.wCheckOutDatetime BETWEEN '20131201' AND '20140228' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB02')
+				-- 2柜 OP#1484          
+				ELSE (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB03') END 
+			ELSE 
+			(SELECT wValue FROM mSysTable s WHERE wItemCode = 'IOUPENALTY_CHIPB') 
+			END
+			AS wIOUPenaltyeCardCodeIn,
+			ioup.wRemark,ioup.wSysRemark,ioup.wAgentCodeIn
 
-		FROM dbo.eIOUPenalty ioup
-		INNER JOIN #sDataSet_SetPenaltyCentre ds
-		ON ioup.wAgentCodeIn = ds.wAgentCodeIn
-		AND ioup.wStatus = 'O'
-		AND (ioup.wMType = ds.wMType OR ISNULL(ds.wMType,'') = '')
-		AND ioup.wInAmt - ioup.wTotSettleAmt > 0 
-		AND ioup.wDisable_Permanent = 0 
-		AND ioup.wDisable_Current = 0
-		INNER JOIN #tmpCurrRate cr
-		ON cr.wCurrCode = ds.wCurrCode
-		AND cr.wToCurrCode = ioup.wCurrCode
-		INNER JOIN #tmpCurrRate crHKD
-		ON crHKD.wCurrCode = ioup.wCurrCode
-		AND crHKD.wToCurrCode = 'HKD'
-		INNER JOIN #tmpCurrRate crRtn
-		ON crRtn.wCurrCode = ioup.wCurrCode
-		AND crRtn.wToCurrCode = ds.wCurrCode
-		LEFT JOIN eSpecialIOUTran siou 
-		ON ioup.wIOURid = siou.RowID
-		AND ioup.wRefNo = siou.wRefNo
-		LEFT JOIN dbo.eIOUTran iou 
-		ON ioup.wIOURid = iou.RowID      
-		AND ioup.wRefNo = iou.wRefNo
+			FROM #sIOUPenalty_Flow2 ioup
+
+			INNER JOIN #tmpCurrRate cr
+			ON cr.wCurrCode = ioup.wRtnCurrCode
+			AND cr.wToCurrCode = ioup.wCurrCode
+
+			INNER JOIN #tmpCurrRate crHKD
+			ON crHKD.wCurrCode = ioup.wCurrCode
+			AND crHKD.wToCurrCode = 'HKD'
+
+			INNER JOIN #tmpCurrRate crRtn
+			ON crRtn.wCurrCode = ioup.wCurrCode
+			AND crRtn.wToCurrCode = ioup.wRtnCurrCode
+
+			LEFT JOIN eSpecialIOUTran siou 
+			ON ioup.wIOURid = siou.RowID
+			AND ioup.wRefNo = siou.wRefNo
+
+			LEFT JOIN dbo.eIOUTran iou 
+			ON ioup.wIOURid = iou.RowID      
+			AND ioup.wRefNo = iou.wRefNo
 		)
 
 		INSERT INTO #sXMLIOUPenalty 
@@ -331,7 +407,9 @@ BEGIN
 			   wSysRemark,
 			   wMType AS wIOUType,
 			   wAgentCodeIn
-			  FROM  cte_IOUPenalty		  
+			  FROM  cte_IOUPenalty		
+		ORDER BY cte_IOUPenalty.TmpID
+			  
 	END
   
 	IF (@sFlow = 3 AND @pActionType = 'I')
@@ -432,7 +510,7 @@ BEGIN
 			IF @pErrCode = 0
 			BEGIN
 				;WITH cte_IOUPenalty AS (
-					SELECT TOP 100 PERCENT * FROM #sXMLIOUPenalty WHERE wRowNum = @sLoopStart ORDER BY TmpID 
+					SELECT TOP 1000000 * FROM #sXMLIOUPenalty WHERE wRowNum = @sLoopStart ORDER BY TmpID 
 				)
 			
 				UPDATE cte_IOUPenalty
@@ -1592,6 +1670,7 @@ BEGIN
 	    END
 
 		RETURN 0
+
 	END TRY
 	BEGIN CATCH
 			DECLARE 
@@ -1620,7 +1699,9 @@ BEGIN
 
 	        -- Write Log
 	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
-		RETURN -1
+
+			RETURN -1
+
 	END CATCH
 
 	IF OBJECT_ID('tempdb..#sXMLIOUPenalty') IS NOT NULL
@@ -1629,8 +1710,19 @@ BEGIN
 	DROP TABLE #tmpCurrRate	
 	IF OBJECT_ID('tempdb..#sIOUPenaltyAgentDtlTran') IS NOT NULL
 	DROP TABLE #sIOUPenaltyAgentDtlTran	
-	
-	
+	IF OBJECT_ID('tempdb..#sDataSet_RtnData') IS NOT NULL
+	DROP TABLE #sDataSet_RtnData
+	IF OBJECT_ID('tempdb..#sDataSet_SetPenaltyCentre') IS NOT NULL
+	DROP TABLE #sDataSet_SetPenaltyCentre
+	IF OBJECT_ID('tempdb..#sDataSet_eIOUPenaltyDtl') IS NOT NULL
+	DROP TABLE #sDataSet_eIOUPenaltyDtl
+	IF OBJECT_ID('tempdb..#sIOUPenalty_Flow2') IS NOT NULL
+	DROP TABLE #sIOUPenalty_Flow2
 END
+
+
+
+
+
 
 GO

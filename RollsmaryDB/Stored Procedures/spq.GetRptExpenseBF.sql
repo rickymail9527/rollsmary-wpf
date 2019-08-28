@@ -9,12 +9,12 @@ GO
 CREATE PROCEDURE [spq].[GetRptExpenseBF]
 (
 	/*
-		exec spqGetExpenseBF 0, '', '2013', '02', 'N', 'N', ''
-		exec spqGetExpenseBF 0, 'A', '2013', '02', 'N', 'N', ''
-		exec spqGetExpenseBF 0, 'CC32', '2013', '02', 'N', 'N', ''
-		exec spqGetExpenseBF 0, '001-1', '2013', '02', 'N', 'N', ''
-		exec spqGetExpenseBF 'macau', 'mac01', 0, '001-1', '2013', '02', 'N', 'N', ''
-		exec [spq].[GetRptExpenseBF] 'macau', 'mac01', 0,'', '2015', '10', 'Y', 'N', ''
+		exec spqGetExpenseBF 0, '', '2013', '02', 'N', 'N', '','N'
+		exec spqGetExpenseBF 0, 'A', '2013', '02', 'N', 'N', '','N'
+		exec spqGetExpenseBF 0, 'CC32', '2013', '02', 'N', 'N', '','N'
+		exec spqGetExpenseBF 0, '001-1', '2013', '02', 'N', 'N', '','N'
+		exec spqGetExpenseBF 'macau', 'mac01', 0, '001-1', '2013', '02', 'N', 'N', '','N'
+		exec [spq].[GetRptExpenseBF] 'macau', 'mac01', 0,'', '2015', '10', 'Y', 'N', '','N'
 	*/
 	@pLocation VARCHAR(50)='macau',
 	@pLocationGrp varchar(15)='mac01',
@@ -24,27 +24,29 @@ CREATE PROCEDURE [spq].[GetRptExpenseBF]
 	@pMonth varchar(2),	
 	@pShowSettle varchar(1),		-- Y/N
 	@pShowCurrent varchar(1),		-- Y/N
-	@pLineGrp nvarchar(10)
+	@pLineGrp nvarchar(10),
+	@pIncludeInactiveAccount AS			VARCHAR(1)
+
 )
 AS
 BEGIN
 	SET NOCOUNT ON
-	--DECLARE @Result table(
-	--	wAgentCode nvarchar(20), 
-	--	wAgentName nvarchar(30), 
-	--	wAgentCode_Display nvarchar(30), 
-	--	wCompName nvarchar(30), 
-	--	wCageCName nvarchar(30),
-	--	wInAmt NUMERIC(18,4) default 0,
-	--	wTotSetAmt NUMERIC(18,4) default 0, 
-	--	wBalAmt NUMERIC(18,4) default 0, 
-	--	wYearMth varchar(6), 
-	--	wRemark nvarchar(150), 
-	--	wCurrCode  varchar(3) NULL DEFAULT ''
-	--)
+/*	DECLARE @Result table(
+		wAgentCode nvarchar(20), 
+		wAgentName nvarchar(30), 
+		wAgentCode_Display nvarchar(30), 
+		wCompName nvarchar(30), 
+		wCageCName nvarchar(30),
+		wInAmt NUMERIC(18,4) default 0,
+		wTotSetAmt NUMERIC(18,4) default 0, 
+		wBalAmt NUMERIC(18,4) default 0, 
+		wYearMth varchar(6), 
+		wRemark nvarchar(150), 
+		wCurrCode  varchar(3) NULL DEFAULT ''
+	)
 
-	--Select * from @Result
-
+	Select * from @Result
+--*/
 	DECLARE @sBFList TABLE
     (	
 		wCompNo int,
@@ -297,7 +299,8 @@ BEGIN
 				  And p1.wYear = @pYear And p1.wMonth =@pMonth
 				  And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 				  And (@pLocation='' Or m.wLocation=@pLocation)
-				  And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp);				  
+				  And (@pLocationGrp='' Or m.wLocationGrp=@pLocationGrp)
+				  AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y');			  
 		---- bFTran
 			--with Company2 as (select wCompNo, wCName from mCompany)
 			--Insert into @sBFList	

@@ -8,11 +8,22 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
-    DECLARE @sUseArch VARCHAR(1);
-    SELECT @sUseArch = dbo.fnGetUseArch(@pLatestUpdateTime);
+   -- DECLARE @sUseArch VARCHAR(1);
+   -- SELECT @sUseArch = dbo.fnGetUseArch(@pLatestUpdateTime);
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCompShift VARCHAR(1);
+
+	SET @sTable = 'eCompShift';
+	SET @sDateTime = @pLatestUpdateTime ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCompShift OUTPUT;
+
     WITH cteAllCompShift
     AS (SELECT RowID,
                wCompNo,
+			   wCageCodeIn,
                wDate,
                wUpdDt,
                wShift,
@@ -21,14 +32,16 @@ BEGIN
         UNION ALL
         SELECT RowID,
                wCompNo,
+			   wCageCodeIn,
                wDate,
                wUpdDt,
                wShift,
                wUpdBy
         FROM arch.vwCompShift AS vct WITH (NOLOCK)
-        WHERE @sUseArch = 'Y')
+        WHERE @sUseArcheCompShift = 'Y')
     SELECT COUNT(*) AS wCount,
            cs.wCompNo,
+		   'CAGE_' + cs.wCageCodeIn AS wCageCodeIn,
            cs.wDate AS wShiftDate,
            cs.wShift,
            MAX(cs.wUpdDt) AS wUpdDt,
@@ -38,7 +51,9 @@ BEGIN
             ON cs.wUpdBy = u.RowID
     WHERE cs.wUpdDt > @pLatestUpdateTime
     GROUP BY cs.wCompNo,
+			 'CAGE_' + cs.wCageCodeIn,
              cs.wDate,
              cs.wShift;
 END;
+
 GO

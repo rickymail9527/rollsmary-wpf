@@ -3,8 +3,11 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentSummary_CreditRollRatio_Offline]
-@pAgentCodeIn varchar(14), @pYear varchar(4), @pMonth varchar(2)
-WITH EXEC AS CALLER
+(
+	@pAgentCodeIn varchar(14),
+	@pYear varchar(4),
+	@pMonth varchar(2)
+)
 AS
 BEGIN
 	SET NOCOUNT ON
@@ -101,12 +104,21 @@ BEGIN
 
 	SELECT @sTotalCredit = wCreditAmt + wCreditCapitalAmt + wCreditAmtYellow + wCreditAmtForeign FROM #tmpCreditTran
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
 
 	;With cteAllWriteRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wCurrCode from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wCurrCode from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wCurrCode from RollsMary_Offline.dbo.eRollTran WITH (nolock)
 	), cteAllReadRollTran AS
@@ -114,7 +126,7 @@ BEGIN
 		Select vrt.RowID, vrt.wAgentCodeIn, vrt.wTranNo, vrt.wPeriodCodeIn, vrt.wCurrCode from RollsMary.arch.vwRollTran vrt WITH (nolock)
     LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
     WHERE wrt.wTranNo IS NULL
-    AND @sUseArch = 'Y'
+    AND @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select ert.RowID, ert.wAgentCodeIn, ert.wTranNo, ert.wPeriodCodeIn, ert.wCurrCode from RollsMary.dbo.eRollTran ert WITH (nolock)
     LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = ert.wTranNo
@@ -126,21 +138,21 @@ BEGIN
 		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wCurrCode from cteAllReadRollTran
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo  from RollsMary.dbo.eRollTranDtl WITH (nolock)		
     UNION ALL
-    Select RowID, wTranNo from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+    Select RowID, wTranNo from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo  from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)
 	), cteAllRollTranDtlRatio AS (
 		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM RollsMary.dbo.eRollTranDtlRatio AS ertdr
 		 UNION ALL
-		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'		 
+		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'		 
      UNION ALL
      SELECT wRollTypeCode, wRollRatio, wReferRID FROM RollsMary_Offline.dbo.eRollTranDtlRatio AS ertdr
 		 UNION ALL
-		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 	), etcRollTran as (
     	SELECT 
     		ert.wAgentCodeIn, SUM(ertdr.wRollRatio) AS wRolling, ert.wCurrCode, msp.wYear, msp.wMonth

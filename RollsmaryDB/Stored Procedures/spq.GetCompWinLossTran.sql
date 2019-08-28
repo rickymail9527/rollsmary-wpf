@@ -16,8 +16,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCompWinLossTran VARCHAR(1);
+
+	SET @sTable = 'eCompWinLossTran';
+	SET @sDateTime = @pFromDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCompWinLossTran OUTPUT; 	
 
 	SET @pToDate = ISNULL(@pToDate,GETDATE());
 
@@ -27,7 +36,7 @@ BEGIN
 		FROM dbo.eCompWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
 		SELECT RowID, wDate, wCurDateTime
-		FROM arch.vwCompWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCompWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCompWinLossTran = 'Y'
 	), 
 	cteAllCompWinLossTranDtl
 	AS (
@@ -35,7 +44,7 @@ BEGIN
 		FROM dbo.eCompWinLossTranDtl AS ecwltd WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompWLTranRowID, wUpdDt
-		FROM arch.vwCompWinLossTranDtl AS vcwltd WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCompWinLossTranDtl AS vcwltd WITH (nolock) WHERE @sUseArcheCompWinLossTran = 'Y'
 	), 
 	cteUpDt AS (
 		SELECT ecwltd.wCompWLTranRowID, MAX(ecwltd.wUpdDt) AS wUpdDt FROM cteAllCompWinLossTranDtl AS ecwltd

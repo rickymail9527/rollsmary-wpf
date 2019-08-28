@@ -11,6 +11,7 @@ GO
 
 
 
+
 CREATE VIEW [arch].[vwRemittanceTran]
 AS
 SELECT
@@ -42,7 +43,8 @@ SELECT
       rt.wIsVoid,
       rt.wExchangeStatus,
       rt.wAuthBy,
-      rt.wGuid
+      rt.wGuid,
+	  rt.wMoneyChanger
 FROM [RollsMary].[dbo].[eRemittanceTran] AS rt
 WHERE 1 = 0;
 

@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
-using RollsMary.Others.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -69,6 +68,11 @@ namespace RollsMary.Others.Helper {
         public string PassJsonToMary(string json) {
             ModelBase test = JsonConvert.DeserializeObject<ModelBase>(json);
             return "The param type is:" + test.GetType();
+        }
+
+        public void EditEAgentMD(string agentCodeIn) {
+            __callbackVM.CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", "", new ModelBase { bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.MDAGENTINFODTL, bAgentCodeIn = agentCodeIn }, true, ActionType.EDIT, true, true);
+
         }
 
     }

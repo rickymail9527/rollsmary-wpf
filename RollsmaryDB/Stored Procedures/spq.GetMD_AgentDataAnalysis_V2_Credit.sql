@@ -39,15 +39,22 @@ AS
             @sCurDateTime DATETIME2(7) ,
             @sCurMonthStartDate DATE ,
             @sCurMonthEndDate DATE ,
-		  @sCurMonthStartDateTime DATETIME2 ,
+			@sCurMonthStartDateTime DATETIME2 ,
             @sCurMonthEndDateTime DATETIME2 ,
             @sIsCurrent VARCHAR(1) = 'Y' ,
             @sTeamList VARCHAR(1000) ,
             @sDefaultMainCompNo INT = 95 , --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
-            @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001';
+            @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001',
+			@sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
 
         SET @sTeamList = IIF(ISNULL(@pTeamRID, 0) = 0, '', CAST(@sTeamList AS VARCHAR(1000)));
-
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate,'1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheIOUTran OUTPUT;
 	   --獲取當前月份	
 	   --本月的開始時間和結束時間
 	    ;
@@ -84,7 +91,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -377,7 +384,7 @@ AS
                                 INNER JOIN dbo.eIOUTran iou WITH ( NOLOCK ) ON tala.wAgentCodeIn = iou.wAgentCodeIn
                                                               AND iou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( iou.wLastSettleDate > @sCurMonthEndDate
                                                               OR iou.wStatus = 'O'
                                                               )
@@ -396,12 +403,11 @@ AS
                                            @sCurMonthEndDate)
                                   - ISNULL(aiou.wCreditDay, 0) + 1 ) AS wDayPassed
                        FROM     #sTmpAgentListAmt tala
-                                INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate,
-                                                              '1900-01-01')) = 'Y'
+                                INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON @sUseArcheIOUTran = 'Y'
                                                               AND tala.wAgentCodeIn = aiou.wAgentCodeIn
                                                               AND aiou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( aiou.wLastSettleDate > @sCurMonthEndDate
                                                               OR aiou.wStatus = 'O'
                                                               )

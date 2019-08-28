@@ -259,7 +259,7 @@
     <value>退款</value>
   </data>
   <data name="action_REJECT_type" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="action_REPORTGRP_type" xml:space="preserve">
     <value>報表GRP</value>
@@ -544,7 +544,7 @@
     <value>系統登錄</value>
   </data>
   <data name="btnReject" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="btnRemarkCount" xml:space="preserve">
     <value>戶口重要備註</value>
@@ -1009,10 +1009,10 @@
     <value>更新</value>
   </data>
   <data name="global_btnRegister" xml:space="preserve">
-    <value>注冊</value>
+    <value>註冊</value>
   </data>
   <data name="global_btnReject" xml:space="preserve">
-    <value>不批準</value>
+    <value>不批准</value>
   </data>
   <data name="global_btnReprint" xml:space="preserve">
     <value>重印</value>
@@ -1027,7 +1027,7 @@
     <value>重設戶口認証密碼</value>
   </data>
   <data name="global_btnResetRegister" xml:space="preserve">
-    <value>重置注冊</value>
+    <value>重置註冊</value>
   </data>
   <data name="global_btnReturn" xml:space="preserve">
     <value>歸還</value>
@@ -14240,16 +14240,16 @@
     <value>借貸</value>
   </data>
   <data name="typeMarkerDtlV2_CH_Core" xml:space="preserve">
-    <value>綜合借貸-個人</value>
+    <value>綜合借貸-個人借貸</value>
   </data>
   <data name="typeMarkerDtlV2_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
   <data name="typeMarkerDtlV2_F_Core" xml:space="preserve">
-    <value>綜合借貸-海外</value>
+    <value>綜合借貸-海外借貸</value>
   </data>
   <data name="typeMarkerDtlV2_Y_Core" xml:space="preserve">
-    <value>綜合借貸-營運</value>
+    <value>綜合借貸-營運借貸</value>
   </data>
   <data name="typeMARKERDTL_Core" xml:space="preserve">
     <value>貸款記錄</value>
@@ -15177,6 +15177,9 @@
   </data>
   <data name="typeRREMITTANCERPT_Report" xml:space="preserve">
     <value>匯款報表</value>
+  </data>
+  <data name="typeRREMITTANCERPTV2_Report" xml:space="preserve">
+    <value>匯款報表V2</value>
   </data>
   <data name="typeRREMOTEOPERATIONRPT_Report" xml:space="preserve">
     <value>遙距指令報表</value>
@@ -27974,7 +27977,7 @@
     <value>更改日期/時間</value>
   </data>
   <data name="typeAGENT_FOLLOWHISTORY_Core" xml:space="preserve">
-    <value>歷史跟進人</value>
+    <value>(歷史跟進人)</value>
   </data>
   <data name="typeRAGENTFOLLOWHISTORYRPT_REPORT" xml:space="preserve">
     <value>MD戶口歷史跟進人</value>
@@ -30002,6 +30005,9 @@
   <data name="typeSCMV3TELBTRANLST_Core" xml:space="preserve">
     <value>電投記錄管理V3</value>
   </data>
+  <data name="typeSCMV3TELEBETPROPSCHIPTRANLST_Core" xml:space="preserve">
+    <value>E城道具碼管理V3</value>
+  </data>
   <data name="txtIDFront" xml:space="preserve">
     <value>正面</value>
   </data>
@@ -30204,10 +30210,10 @@
     <value>全單狀態</value>
   </data>
   <data name="txtOperatRemark" xml:space="preserve">
-    <value>操作備注</value>
+    <value>操作備註</value>
   </data>
   <data name="txtCageRemark" xml:space="preserve">
-    <value>帳房備注</value>
+    <value>帳房備註</value>
   </data>
   <data name="txtTransferAgentCodeIn" xml:space="preserve">
     <value>轉帳戶口號碼</value>
@@ -31595,6 +31601,9 @@
   <data name="txtChangeDeptStatus" xml:space="preserve">
     <value>確定將部門狀態修改為：{0}?/r/n(注意：請確保要求人填寫正確并保存!)</value>
   </data>
+  <data name="txtCreditFollow" xml:space="preserve">
+    <value>信貸跟進人</value>
+  </data>
   <data name="txtAgentAccTypeN" xml:space="preserve">
     <value>月結按尊華會卡</value>
   </data>
@@ -31949,6 +31958,24 @@
   <data name="typeCefTableFollowManagement_Core" xml:space="preserve">
     <value>PitPad跟單員工管理</value>
   </data>
+  <data name="txtRequest_2" xml:space="preserve">
+    <value>要求</value>
+  </data>
+  <data name="txt_CallOut_fail" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="txt_CallOut_non" xml:space="preserve">
+    <value>未有</value>
+  </data>
+  <data name="txt_CallOut_status" xml:space="preserve">
+    <value>SCM狀態</value>
+  </data>
+  <data name="txt_CallOut_success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="txtApproveData_TelebetPropsChip" xml:space="preserve">
+    <value>批准資料(道具碼)</value>
+  </data>
   <data name="typeStatusRequest_NotProcess" xml:space="preserve">
     <value>待處理</value>
   </data>
@@ -32011,9 +32038,6 @@
   </data>
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
-  </data>
-  <data name="typeROOMALLOTMENTDAILYRECORDLST_Core" xml:space="preserve">
-    <value>每日房間配置</value>
   </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
     <value>POKER玩家出碼及上下數報表</value>
@@ -32111,6 +32135,9 @@
   <data name="typeADVICEFOLLOWDTL_Core" xml:space="preserve">
     <value>意見需求跟進</value>
   </data>
+  <data name="PitDate" xml:space="preserve">
+    <value>入場日期</value>
+  </data>
   <data name="txtRollingCallRtnSMS" xml:space="preserve">
     <value>現金退碼</value>
   </data>
@@ -32161,6 +32188,9 @@
   </data>
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
+  </data>
+  <data name="txtSMSAgentProfileConditionSet_MarkerReturnDay" xml:space="preserve">
+    <value>股東下線設定回M數期</value>
   </data>
   <data name="txtGameType_Poker" xml:space="preserve">
     <value>遊戲類</value>
@@ -32297,6 +32327,9 @@
   <data name="txtAgentGeneralLabel" xml:space="preserve">
     <value>一般設定</value>
   </data>
+  <data name="action_TEST_type" xml:space="preserve">
+    <value>模擬</value>
+  </data>
   <data name="txtTestMode" xml:space="preserve">
     <value>模擬</value>
   </data>
@@ -32318,6 +32351,15 @@
   <data name="txtIncludeLongRoom" xml:space="preserve">
     <value>包含長房</value>
   </data>
+  <data name="txtUpdateAccountType" xml:space="preserve">
+    <value>計算會籍</value>
+  </data>  
+  <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
+    <value>重置部門狀態</value>
+  </data>
+  <data name="txtRoomQty" xml:space="preserve">
+    <value>房數</value>
+  </data>
   <data name="txtIsPriority" xml:space="preserve">
     <value>[優先處理]</value>
   </data>
@@ -32330,13 +32372,85 @@
   <data name="typeSUNERP_REMITTANCE_CUTSHIFT_Core" xml:space="preserve">
     <value>匯款截更</value>
   </data>
-  <data name="txtPart6_Doc" xml:space="preserve">
-    <value>第六部分: 文件</value>
+  <data name="action_UPDATE_CI_COMM_type" xml:space="preserve">
+    <value>更新公司IOU額外權限</value>
+  </data>
+  <data name="txtUse" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="msgAskConfirmUseSource" xml:space="preserve">
+    <value>確定使用資金來源?</value>
+  </data>
+  <data name="wTelExt_Out" xml:space="preserve">
+    <value>撥號內線</value>
+  </data>
+  <data name="msgConfirmCancel" xml:space="preserve">
+    <value>確認取消?</value>
+  </data>
+  <data name="wTelExt_Incoming" xml:space="preserve">
+    <value>來電內線</value>
+  </data>
+  <data name="txtShowInterCompanyInfo" xml:space="preserve">
+    <value>顯示中介人牌照公司名稱及編號</value>
+  </data>
+  <data name="txtPart5_Doc" xml:space="preserve">
+    <value>第五部分: 文件</value>
   </data>
   <data name="txtMDAgentDocument" xml:space="preserve">
     <value>背景資料</value>
   </data>
   <data name="txtPokerDate" xml:space="preserve">
     <value>賭局日期</value>
+  </data>
+  <data name="txtMDAgentOtherCageRoom" xml:space="preserve">
+    <value>其他場館</value>
+  </data>
+  <data name="txtMDAgentOperateHighestAmt" xml:space="preserve">
+    <value>最高營運金額(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentOperateAvgAmt" xml:space="preserve">
+    <value>平均營運金額(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentMonthRolling" xml:space="preserve">
+    <value>月轉碼(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentSOMarker" xml:space="preserve">
+    <value>股本及借貸</value>
+  </data>
+  <data name="txtMDAgentSO" xml:space="preserve">
+    <value>股本(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentMarker" xml:space="preserve">
+    <value>貸款額(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentArrears" xml:space="preserve">
+    <value>欠款(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentRegisteredFund" xml:space="preserve">
+    <value>註冊資金(萬HKD)</value>
+  </data>
+  <data name="txtMDAgentUpdtBy" xml:space="preserve">
+    <value>操作人員</value>
+  </data>
+  <data name="txtMDAgentRegisteredFundV2" xml:space="preserve">
+    <value>註冊資金</value>
+  </data>
+  <data name="txtMD_CONTRACT" xml:space="preserve">
+    <value>信貸合同</value>
+  </data>
+  <data name="txtMD_PROMISSORY_DOC" xml:space="preserve">
+    <value>本票責任聲明書</value>
+  </data>
+  <data name="txtMD_CHEQUE_DOC" xml:space="preserve">
+    <value>支票責任聲明書</value>
+  </data>
+  <data name="txtMD_PROMISSORY" xml:space="preserve">
+    <value>Promissory Note</value>
+  </data>
+  <data name="txtMD_CHEQUE" xml:space="preserve">
+    <value>支票</value>
+  </data>
+  <data name="typeROPERATEEXTERNALV2RPT_Report" xml:space="preserve">
+    <value>私營報表V2</value>
   </data>
 </root>

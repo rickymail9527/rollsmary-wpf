@@ -30,17 +30,23 @@ CREATE PROCEDURE [spq].[GetHaveStoreChipNotRollingByHour]
 		
 		SET @sDateTime = DATEADD(HOUR,@pHour * -1 ,GETDATE())
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@sDateTime)
-		
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@sDateTime)
+		DECLARE @sTable VARCHAR(50),
+				@sUseArcheRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheRollTran OUTPUT;			
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wCompNo, wRollDateTime from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wCompNo, wRollDateTime from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wCompNo, wRollDateTime from dbo.eRollTranDtl WITH (nolock)
 		)

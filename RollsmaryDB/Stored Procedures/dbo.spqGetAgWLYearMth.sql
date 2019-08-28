@@ -21,22 +21,113 @@ GO
  AS
  BEGIN
 	--- temp getting CageCodeIn
-	DECLARE @sCageCodeIn VARCHAR(14)
+	DECLARE @sCageCodeIn VARCHAR(14),
+	@sDateTime VARCHAR(20); -- added on 14/06/2019
+
+	-- added on 14/06/2019
+	-- to narrow down the scope, first get the agentcodein in PitTran confined by @pCompNo,  @pCageCodeIn , @pAgentCodeIn
+	CREATE TABLE #sPitTran(
+		RowID			BIGINT,
+		CompNo			INT,
+		CageCodeIn		VARCHAR(14), 
+		AgentCodeIn		VARCHAR(14),
+		CheckOutPitDate	DATE,
+		RollTranNo		VARCHAR(14),
+		CurrCode		VARCHAR(3)
+	);
+	-- this is a temp table for PitTranRoll with Arch records (if any)
+	CREATE TABLE #sPitWinLoss(
+		RowID		BIGINT, 
+		wCompNo		INT,
+		wCageCodeIn	VARCHAR(14), 
+		wWinLoss	NUMERIC(18,4), 
+		-- wStartTime	DATETIME2(7), -- crtTimeStamp
+		wCurrCode	VARCHAR(3),
+		wRollTranNo	VARCHAR(14)
+	);
 
 	SELECT TOP 1 @sCageCodeIn = mc.wCageCodeIn 
 	FROM dbo.mCage mc
 	WHERE mc.wCompNo = @pCompNo
 	--------------------------------
 
-	Declare @sAmtUnit NUMERIC(18,4) = 10000
-	Declare @sYear varchar(4), @sMonth varchar(2)
-    Set @sYear = left(@pYearMth,4);
-    Set @sMonth = substring(@pYearMth,5,2);
+	-- logic reference from 
+	SET @sDateTime = CONCAT(@pYearMth, '01'); -- added on 11/06/2019
+
+	-- added on 11/06/2019
+	DECLARE
+	@sLastDayOfMonth DATE =  EOMONTH ( @sDateTime),
+	@sLastDayOfPrevMonth DATE =  EOMONTH ( @sDateTime , -1);
+
+	--Declare @sAmtUnit NUMERIC(18,4) = 10000
+	--Declare @sYear varchar(4), @sMonth varchar(2)
+ --   Set @sYear = left(@pYearMth,4);
+ --   Set @sMonth = substring(@pYearMth,5,2);
 
 	declare @exAgentList table (rAgentCodeIn varchar(14))
 	--- add exclude counter linegrp agent
 	INSERT INTO @exAgentList(rAgentCodeIn)	
 		SELECT rAgentCodeIn FROM dbo.fnCounterExcludeLineGrp(@pCompNo, @sCageCodeIn)
+
+	-- added on 11/06/2019
+	-- Notice the @pCageCodeIn filter is not here in this SP
+	---------------NEW LOGIC HERE------------------
+	INSERT INTO #sPitTran
+	(
+		RowID,
+		CompNo,
+		CageCodeIn,
+	    AgentCodeIn,
+	    CheckOutPitDate,
+		RollTranNo,
+		CurrCode
+	)
+	SELECT
+		pt.RowID,
+		pt.CompNo,
+		pt.CageCodeIn,
+		pt.AgentCodeIn,
+	    pt.CheckOutPitDate,
+		pt.RollTranNo,	-- this is needed to join dbo.eRollTran
+		pt.CurrCode
+	FROM SUNERP.dbo.PitTran pt
+	WHERE
+		(@pCompNo = 0 or pt.CompNo = @pCompNo)
+	AND pt.CheckOutPitDate >= @sLastDayOfPrevMonth AND pt.CheckOutPitDate < @sLastDayOfMonth
+	AND pt.RecStatus <> 'D'
+
+	;WITH ctePitWinLoss AS(
+		SELECT 
+			ptc.PitTranRID AS RowID,
+			SUM(ptc.Amt * CASE WHEN ptc.RecType = 'CAPITAL' THEN -1 ELSE 1 END) AS Winloss
+		FROM #sPitTran spt 
+		INNER JOIN SUNERP.dbo.PitTranCapital ptc ON ptc.PitTranRID = spt.RowID
+		WHERE 
+		ptc.RecStatus = 'A'
+		GROUP BY ptc.PitTranRID
+	)
+	INSERT INTO #sPitWinLoss
+	(
+	    RowID,
+	    wCompNo,
+	    wCageCodeIn,
+	    wWinLoss,
+	    wCurrCode,
+	    wRollTranNo
+	)
+	SELECT 
+	spt.RowID, 
+	spt.CompNo AS wCompNo, 
+	spt.CageCodeIn AS wCageCodeIn,
+	cpwl.WinLoss AS wWinLoss,
+	spt.CurrCode AS wCurrCode,
+	spt.RollTranNo AS wRollTranNo
+	FROM #sPitTran spt
+	INNER JOIN 
+	ctePitWinLoss cpwl ON spt.RowID = cpwl.RowID 
+	------------------- END OF NEW LOGIC
+
+
 
 	--- add win/loss transaction
 	declare @taWL table
@@ -51,16 +142,18 @@ GO
 	---
 	Insert into @taWL(wCompNo, wAgentCodeIn, wWAmt, wLAmt,wCurrCode)
 		SELECT a.wCompNo, ag.wAgentCodeIn, sum(CASE WHEN a.wWinLoss >= 0 THEN a.wWinLoss ELSE 0 END),sum(CASE WHEN a.wWinLoss < 0 THEN a.wWinLoss ELSE 0 END),a.wCurrCode
-		FROM eCustWinLossTran a 
-			inner join mSettlePeriod p on p.wCompNo = a.wCompNo And a.wStartTime between p.wStartDate and p.wEndDate
+		FROM #sPitWinLoss a  -- old TABLE: eCustWinLossTran a 
+			--inner join mSettlePeriod p on p.wCompNo = a.wCompNo And a.wStartTime between p.wStartDate and p.wEndDate
 			inner join eRollTran r on  r.wTranNo = a.wRollTranNo
 			inner join mAgent ag on r.wAgentCodeIn = ag.wAgentCodeIn
 			left join mCompany mc on a.wCompNo = mc.wCompNo
-		WHERE (@pCompNo = 0 or a.wCompNo = @pCompNo)
-			and (@pAgentCode = '' or ag.wAgentCode = @pAgentCode)
-			and	(@pLineGrp = '' OR ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
-			and p.wYear = @sYear 
-			and p.wMonth = @sMonth
+		WHERE 
+			--(@pCompNo = 0 or a.wCompNo = @pCompNo) -- old filter
+			--and (@pAgentCode = '' or ag.wAgentCode = @pAgentCode) -- old filter
+			--and	
+			(@pLineGrp = '' OR ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
+			--and p.wYear = @sYear  -- old filter
+			--and p.wMonth = @sMonth -- old filter
 			and ag.wType ='Agent'
 			and (@pLocation='' or mc.wLocation = @pLocation)
 			and (@pLocationGrp='' or mc.wLocationGrp = @pLocationGrp)

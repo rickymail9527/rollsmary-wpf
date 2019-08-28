@@ -8,7 +8,11 @@ CREATE TABLE [dbo].[eSpecifyDinner]
 [wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF_eSpecifyDinner_wCurDateTime] DEFAULT ([dbo].[fnUTC8Now]()),
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [OLTP_DFG] TEXTIMAGE_ON [OLTP_DFG]
+) ON [OLTP_DFG]
 GO
 ALTER TABLE [dbo].[eSpecifyDinner] ADD CONSTRAINT [PK_eSpecifyDinner] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eSpecifyDinner01] ON [dbo].[eSpecifyDinner] ([wAgentCodeIn]) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eSpecifyDinner02] ON [dbo].[eSpecifyDinner] ([wCurDateTime]) ON [OLTP_DFG]
 GO

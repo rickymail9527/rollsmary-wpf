@@ -7,12 +7,26 @@ CREATE PROCEDURE [spq].[GetCommissionCard]
 AS
 BEGIN
 	DECLARE @dAgentCode VARCHAR(6) = SUBSTRING(@pYearMth, 3, 2) + '-' + SUBSTRING(@pYearMth, 5, 2)
+	;WITH cteAuthAccess AS (
+		SELECT maaa.wAgentCodeIn,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_ROOM') THEN maaa.wValue END), 'N') AS wAuRoom,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_SHOPPING') THEN maaa.wValue END), 'N') AS wAuShopping
+		FROM dbo.mLookUp mlu
+		LEFT JOIN dbo.mAgentAuthAccess maaa
+			ON maaa.wAuTypeCode = mlu.wCode
+		WHERE mlu.wType = 'AG_AUTH_ACCESS'
+			AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_ROOM', 'AU_STORE', 'AU_SHOPPING')
+		GROUP BY maaa.wAgentCodeIn
+	)
 	SELECT [RowID]
       ,[wCompNo]
       ,[wCageCodeIn]
       ,[wAgentCode]
       ,[wSubCode]
-      ,[wAgentCodeIn]
+      ,a.wAgentCodeIn
       ,[wCName]
       ,[wEName]
       ,[wNickName]
@@ -39,10 +53,10 @@ BEGIN
       ,[wIntroducerRemark]
       ,[wAllLevelAgentCodeIn]
       ,[wMemberCardNo]
-      ,[wAuComm]
-      ,[wAuStore]
-      ,[wAuIOU]
-      ,[wAuRoom]
+      ,ISNULL(caa.wAuComm, 'N') AS wAuComm
+	  ,ISNULL(caa.wAuStore, 'N') AS wAuStore
+	  ,ISNULL(caa.wAuIOU, 'N') AS wAuIOU
+	  ,ISNULL(caa.wAuRoom, 'N') AS wAuRoom
       ,[wAuTicket]
       ,[wAuExp]
       ,[wAuStoreBook]
@@ -138,7 +152,7 @@ BEGIN
       ,[wOtherCage]
       ,[wOtherCageType]
       ,[wPost]
-      ,[wAuShopping]
+      ,ISNULL(caa.wAuShopping, 'N') AS wAuShopping
       ,[wTelSMS_Foreign]
       ,[wCounty]
       ,[wIOUContractNo]
@@ -164,7 +178,10 @@ BEGIN
       ,[wLine]
       ,[wExpireDatetime]
       ,[wEliteMember]
-  FROM [dbo].[mAgent] WHERE wStatus = 'A' AND wAgentCode = @dAgentCode
+  FROM [dbo].[mAgent] a
+LEFT JOIN cteAuthAccess caa
+	ON caa.wAgentCodeIn = a.wAgentCodeIn
+  WHERE wStatus = 'A' AND wAgentCode = @dAgentCode
 END
 
 GO

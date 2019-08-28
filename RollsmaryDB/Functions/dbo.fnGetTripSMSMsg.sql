@@ -67,7 +67,7 @@ BEGIN
 		wCName NVARCHAR(30), --場館名稱
 		wStartTime DATETIME2(7), --入場時間發
 		wEndTime DATETIME2(7), --離場時間
-		wCapitalRemark NVARCHAR(1000), --本金
+		wCapitalRemark NVARCHAR(MAX), --本金
 		wWinLoss NUMERIC(18,4), --輸贏數
 		wCurrCode VARCHAR(3), --貨幣
 		wCustName NVARCHAR(50) --客人名稱
@@ -144,9 +144,10 @@ BEGIN
 		WHERE wStatus = 'O' AND
 			  wAgentCodeIn = @pAgentCodeIn
 
-		SELECT @sMarketLevelType = ISNULL(mae.wMarketLevelType,'EMPTY'),@sMarketLevelTypeTitle = lu.wTitle --用於判斷戶口級別
+		SELECT @sMarketLevelType = CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END ,@sMarketLevelTypeTitle = lu.wTitle --用於判斷戶口級別
 		FROM dbo.mAgentExt mae WITH(NOLOCK)
-		LEFT JOIN dbo.mLookUp lu ON lu.wCode = ISNULL(mae.wMarketLevelType,'EMPTY') AND lu.wType = 'MarketLevelType'
+		LEFT JOIN mAgentIdentity mi ON mae.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
+		LEFT JOIN dbo.mLookUp lu ON lu.wCode =CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END AND lu.wType = 'MarketLevelType'
 		WHERE mae.wAgentCodeIn = @pAgentCodeIn
 
 		;WITH cteAgentOptions AS

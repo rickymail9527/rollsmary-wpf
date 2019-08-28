@@ -38,7 +38,7 @@ cteIOUR AS (
     FROM 
     	cteAllIOUTran
     WHERE
-    	wTranType IN ('SR','IR','CIR')
+    	wTranType IN ('SR','IR','CIR','PR')
     GROUP BY
     	wAgentCodeIn, wCompNo, wRefNo
 )
@@ -50,7 +50,7 @@ FROM
 LEFT JOIN
 	cteIOUR iouR ON iouO.wRefNo = iouR.wRefNo AND iouO.wAgentCodeIn = iouR.wAgentCodeIn AND iouO.wCompNo = iouR.wCompNo
 WHERE
-	iouO.wTranType IN ('SO','IO','CIO')
+	iouO.wTranType IN ('SO','IO','CIO','PO')
 AND
 	ISNULL(iouO.wTotSetAmt ,0) != ISNULL(iouR.wAmount,0)
     
@@ -157,6 +157,7 @@ inner join
 	cteAllOperateTran ot ON otd.wOperateTranRID = ot.RowID
 WHERE
 	ot.wCapitalHKD != ROUND(otd.wCapital * otd.wCapitalFxRate / otd.wCapitalFxRateDiv * otd.wCustFxRate / otd.wCustFxRateDiv, 0)
+
 
 
 

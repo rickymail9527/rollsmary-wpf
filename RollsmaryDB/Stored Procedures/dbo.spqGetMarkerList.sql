@@ -47,6 +47,32 @@ BEGIN
 	--	wSort3 nvarchar(20)
 	--);    
 
+	--Declare  @MarkerList table(
+	--	wCName nvarchar(30),
+	--	wShareCode nvarchar(20),
+	--	wShareName nvarchar(30),
+	--	wAgentCode  nvarchar(20),
+	--	wAgentCode_Display nvarchar(40),
+	--	wAgentCName nvarchar(30),
+	--	wBorrower nvarchar(100),
+	--	wCurDateTime datetime,
+	--	wRefNo nvarchar(15),
+	--	wOutstanding NUMERIC(18,4),
+	--	wOutstandingHKD NUMERIC(18,4),
+	--	wParentAgent nvarchar(30),
+	--	wTranType nvarchar(5),
+	--	wTranTypeDesc nvarchar(50),
+	--	wRemark nvarchar(500),
+	--	wPassDays int,
+	--	wCreditDay int,
+	--	wOverDueDays int,
+	--	wCurrCode VARCHAR(3) NULL DEFAULT ''
+	----	wSort1 nvarchar(30),
+	----	wSort2 nvarchar(30),
+	----	wSort3 nvarchar(30)
+	--);
+	--SELECT * FROM @MarkerList ml RETURN
+
 	DECLARE @sCompList TABLE
     (
         wCompNo int primary key
@@ -64,6 +90,7 @@ BEGIN
 		wRefNo varchar(15),		
         wAgentCodeIn varchar(14),
         wAfterSettleAmt NUMERIC(18,4) default 0,
+		wAfterSettleAmtHKD NUMERIC(18,4) default 0,
 		wCurrCode VARCHAR(3) NULL DEFAULT ''
     );
 	Create table #sAfterSpecialRtnList
@@ -72,6 +99,7 @@ BEGIN
 		wRefNo varchar(15),		
         wAgentCodeIn varchar(14),
         wAfterSettleAmt NUMERIC(18,4) default 0,
+		wAfterSettleAmtHKD NUMERIC(18,4) default 0,
 		wCurrCode VARCHAR(3) NULL DEFAULT ''
     );
 
@@ -92,6 +120,7 @@ BEGIN
 		wCurDateTime datetime,
 		wRefNo varchar(15),
 		wOutstanding NUMERIC(18,4),
+		wOutstandingHKD NUMERIC(18,4),
 		wParentAgent nvarchar(40),
 		wTranType varchar(5),
 		wTranTypeDesc nvarchar(50),
@@ -104,28 +133,7 @@ BEGIN
 		wSort3 nvarchar(20),
 		wCurrCode VARCHAR(3) NULL DEFAULT ''
 	);
-	--Declare  @MarkerList table(
-	--	wCName nvarchar(30),
-	--	wShareCode nvarchar(20),
-	--	wShareName nvarchar(30),
-	--	wAgentCode  nvarchar(20),
-	--	wAgentCode_Display nvarchar(40),
-	--	wAgentCName nvarchar(30),
-	--	wBorrower nvarchar(100),
-	--	wCurDateTime datetime,
-	--	wRefNo nvarchar(15),
-	--	wOutstanding NUMERIC(18,4),
-	--	wParentAgent nvarchar(30),
-	--	wTranType nvarchar(5),
-	--	wTranTypeDesc nvarchar(50),
-	--	wRemark nvarchar(500),
-	--	wPassDays int,
-	--	wCreditDay int,
-	--	wOverDueDays int,
-	----	wSort1 nvarchar(30),
-	----	wSort2 nvarchar(30),
-	----	wSort3 nvarchar(30)
-	--);
+	
     ---------------------------------------------------------------------
     Declare @sAgentCount int, @sEndDateTime as datetime
     Declare @sCurrentDate Datetime
@@ -159,18 +167,22 @@ BEGIN
 	if (@pAgentCodeIn = '') begin		
 			Insert #sTmpLevelList 
 				Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, 0 From mAgentLevel vs
+				INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = vs.wAgentCodeIn
 				Where (wEffectYearMth <= @sYearMth And (wExpireYearMth ='' Or wExpireYearMth >= @sYearMth))And
-						((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn) Or 
+						((@pShowSubLevel = 'N' And vs.wAgentCodeIn = wLvlAgentCodeIn) Or 
 						@pShowSubLevel In ('Y'))
+						AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 	end
 	else begin
 		-------------SHR--MODE-------------------
 		Insert into #sTmpLevelList
-		Select wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
-		From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'N','',@pAgentCodeIn,'0','Y')
+		Select vs.wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
+		From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'N','',@pAgentCodeIn,'0','Y') vs
+		INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = vs.wAgentCodeIn
 		 where
-			((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn And wLvlAgentCodeIn = @pAgentCodeIn) Or
+			((@pShowSubLevel = 'N' And vs.wAgentCodeIn = wLvlAgentCodeIn And wLvlAgentCodeIn = @pAgentCodeIn) Or
 			(@pShowSubLevel In ('Y') And wLvlAgentCodeIn = @pAgentCodeIn))
+			AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 		----------------------------------------------------------------------------
 	end	
 
@@ -185,20 +197,20 @@ BEGIN
 	---------------------------------------------------------------------
 	-- Get Return IOU List after the cutoffDate
     Insert into #sAfterRtnList
-		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmount), wCurrCode 
+		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmount), sum(e.wAmountHKD), wCurrCode 
 		From eIOUTran e
 		inner join #sTmpLevelList v on v.wAgentCodeIn=e.wAgentCodeIn
 		Where 
 			--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 			Convert(date, e.wCurDateTime) > @pCutOffDate
-			And e.wTranType IN ('SR','IR','CIR') 
+			And e.wTranType IN ('SR','IR','CIR','PR') 
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 			And (@pType ='' Or e.wIOUType = @pType)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn, wCurrCode
 --Select * from #sAfterRtnList order by wRefNo		
 	IF (@sSHRInterfaceOn = 'Y') BEGIN
 		Insert into #sAfterSpecialRtnList
-			Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD), 'HKD' as wCurrCode 
+			Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD),sum(e.wAmountHKD), 'HKD' as wCurrCode 
 			From eSpecialIOUTran e
 			inner join #sTmpLevelList v on v.wAgentCodeIn=e.wAgentCodeIn
 			Where 
@@ -224,6 +236,7 @@ BEGIN
         iou.wCurDateTime,
         iou.wRefNo,
 		(iou.wAmount - ISNULL(iou.wTotSetAmt, 0) + isnull(ir.wAfterSettleAmt,0)) AS wOutstanding,
+		(iou.wAmountHKD - ISNULL(iou.wTotSetAmtHKD, 0) + isnull(ir.wAfterSettleAmtHKD,0)) AS wOutstandingHKD,
 		--(case when agParent.wAgentCode = agParent.wCName then agParent.wAgentCode 
 		--		else agParent.wAgentCode + '/' + agParent.wCName end) as wParentAgent,
 		(case when agParent.wAgentCode = agParent.wCName then agParent.wAgentCode_Display 
@@ -252,7 +265,7 @@ BEGIN
     WHERE
 		(@pCompNo = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
     AND
-		iou.wTranType in ('SO', 'IO', 'CIO')
+		iou.wTranType in ('SO', 'IO', 'CIO','PO')
 	AND
     	(iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pCutOffDate)
     AND
@@ -268,7 +281,7 @@ BEGIN
 		(case when @pShowOverDueOnly = 'N' then 
 			((datediff(day, CONVERT(date, iou.wCurDateTime), @pCutOffDate)+1-iou.wCreditDay) -1) 
 		 else 0 end))
-	And	(iou.wTranType In ('IO','CIO') or  
+	And	(iou.wTranType In ('IO','CIO','PO') or  
 			(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)	
 	AND
 		Convert(date, iou.wCurDateTime) <= @pCutOffDate	
@@ -296,6 +309,7 @@ BEGIN
 			iou.wCurDateTime,
 			iou.wRefNo,
 			(iou.wAmountHKD - ISNULL(iou.wTotSetAmt, 0) + isnull(ir.wAfterSettleAmt,0)) AS wOutstanding,
+			(iou.wAmountHKD - ISNULL(iou.wTotSetAmtHKD, 0) + isnull(ir.wAfterSettleAmtHKD,0)) AS wOutstandingHKD,
 			--(case when agParent.wAgentCode = agParent.wCName then agParent.wAgentCode 
 			--		else agParent.wAgentCode + '/' + agParent.wCName end) as wParentAgent,
 			(case when agParent.wAgentCode = agParent.wCName then agParent.wAgentCode_Display 
@@ -361,6 +375,7 @@ BEGIN
 		wCurDateTime,
 		wRefNo ,
 		wOutstanding ,
+		wOutstandingHKD ,
 		wParentAgent,
 		wTranType,
 		wTranTypeDesc,
@@ -387,6 +402,7 @@ BEGIN
 		DROP TABLE #MarkerList
 
 END
+
 
 
 

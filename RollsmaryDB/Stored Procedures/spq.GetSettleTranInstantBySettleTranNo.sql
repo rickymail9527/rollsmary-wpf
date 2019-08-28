@@ -105,7 +105,7 @@ BEGIN
 				(
 				SELECT
     				cait.wAgentCodeIn,
-					SUM(CASE WHEN cait.wTranType IN ('IO','SO','CIO') THEN 1 ELSE -1 END * cait.wAmount) AS wIOUAmt
+					SUM(CASE WHEN cait.wTranType IN ('IO','SO','CIO','PO') THEN 1 ELSE -1 END * cait.wAmount) AS wIOUAmt
 				FROM
     				cteAllIOUTran cait
 				GROUP BY

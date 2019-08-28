@@ -12,8 +12,19 @@ BEGIN
 	SET NOCOUNT ON;
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran_TryRun VARCHAR(1);
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
 
 	--- Get Original data  -------------------------------------
 	DECLARE @sSettleExcludeLineGrp VARCHAR(30)
@@ -44,12 +55,12 @@ BEGIN
 	;WITH cteAllSettleTranDtlSum_TryRun AS (
 		SELECT RowID, wSettleCurrCode, wComm, wGuid, wAgentCodeIn, wSettleTranNo, wTranType FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 		UNION ALL
-		SELECT RowID, wSettleCurrCode, wComm, wGuid, wAgentCodeIn, wSettleTranNo, wTranType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wSettleCurrCode, wComm, wGuid, wAgentCodeIn, wSettleTranNo, wTranType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 	),
 	cteAllSettleTran_TryRun AS (
 	   SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth, wStatus,wSettleLineGrp FROM dbo.eSettleTran_TryRun AS esttr
 	   UNION ALL
-	   SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth, wStatus,wSettleLineGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+	   SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth, wStatus,wSettleLineGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	)
 	SELECT 
 		est.wGuid,

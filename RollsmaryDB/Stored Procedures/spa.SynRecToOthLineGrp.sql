@@ -22,6 +22,8 @@ CREATE PROCEDURE [spa].[SynRecToOthLineGrp]
 AS
 BEGIN
 	SET NOCOUNT ON;
+
+
 	DECLARE
 	    @dCurDt					AS datetime = dbo.fnUTC8Now(),
 	    @dCurYearMth			AS varchar(6),
@@ -35,6 +37,8 @@ BEGIN
 		@dDataXml				AS xml,
 		@dCntTmp				AS int = 0,
 		@dDataStr				AS nvarchar(max) = 'data='
+
+
 
 	SET @pAgentLineGrp = ISNULL(@pAgentLineGrp, '');
 	SET @dCurYearMth = CONVERT(varchar(6), @dCurDt, 112);
@@ -183,7 +187,7 @@ BEGIN
 			SELECT TOP 1 rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo, ISNULL(rtd.wDate, '') AS wDate, rtd.wShift, rtd.wRollDateTime, rtd.wCashType, rtd.wRolling
 				,rtd.wDailyBal, rtd.wMthBal, ISNULL(rtd.wRemark, '') AS wRemark, ISNULL(rtd.wSetType, '') AS wSetType, ISNULL(CAST(rtd.wUpdBy AS varchar(20)), '') AS wUpdBy
 				,ISNULL(rtd.wUpdDt, '') AS wUpdDt, ISNULL(CAST(rtd.wPrtPage AS varchar(20)), '') AS wPrtPage, ISNULL(CAST(rtd.wPrtRow AS varchar(20)), '') AS wPrtRow
-				,ISNULL(rtd.wYear, '') AS wYear, ISNULL(rtd.wMonth, '') AS wMonth, ISNULL(rtd.wIOURefNo, '') AS wIOURefNo, ISNULL(rt.wCardCode, '') AS wCardCode
+				,ISNULL(rtd.wYear, '') AS wYear, ISNULL(rtd.wMonth, '') AS wMonth, ISNULL(rtdiou.wIOURefNo, '') AS wIOURefNo, ISNULL(rt.wCardCode, '') AS wCardCode
 				,ISNULL(rtd.wPeriodCodeIn, '') AS wPeriodCodeIn, ISNULL(rt.wCurrCode, '') AS wCurrCode, rtd.wFxRate, ISNULL(rtd.wSettleInstantTranNo, '') AS wSettleInstantTranNo
 				,ISNULL(rt.wCounter, '') AS wCounter, ISNULL(rt.wAgentStaffName, '') AS wAgentStaffName, ISNULL(CAST(rtd.wRollTranBal AS varchar(20)), '') AS wRollTranRolling
 				,ISNULL(a.wAgentCodeIn, '') AS wAgentCodeIn, ISNULL(a.wAgentCode, '') AS wAgentCode, ISNULL(a.wAgentCode_Old, '') AS wAgentCode_Old
@@ -214,6 +218,7 @@ BEGIN
 			INTO
 	    		#syncRollTranDtl
 			FROM dbo.eRollTranDtl AS rtd LEFT OUTER JOIN
+				 dbo.eRollTranDtlIOURatio AS rtdiou ON rtd.RowID = rtdiou.wReferRID LEFT JOIN 
                  dbo.mCage AS c ON rtd.wCageCodeIn = c.wCageCodeIn LEFT OUTER JOIN
                  dbo.eRollTran AS rt ON rtd.wTranNo = rt.wTranNo LEFT OUTER JOIN
                  dbo.eRollTranDtlRatio AS rtdrCAS ON rtdrCAS.wReferRID = rtd.RowID AND rtdrCAS.wRollTypeCode = 'C' LEFT OUTER JOIN
@@ -742,31 +747,103 @@ BEGIN
 				--	SET @dSyncUrl_Q_CNY = @dSyncUrl_Q_CNY + '/Api_For_Rollex/RollexCapitalTran.aspx';
 			END
 		END
-		ELSE IF @pTableName IN ('eCustWinLossTran','vwCustWinLossTran','vwCustWinLossTranDisplay') --2.8 場面數 
+		ELSE IF @pTableName = 'PitTran' --2.8 場面數 
 		BEGIN
 			IF @pAgentLineGrp = 'V'
 			BEGIN
-				IF @pActionType IN ('I','U') --//2.8.1 新增場面數, //2.8.2 修改場面數
+			CREATE TABLE #sPitCapital (
+			PitTranRID				BIGINT,			
+			CapitalDisplay			NVARCHAR(1000),
+			LeaveDisplay			NVARCHAR(1000)
+			)
+
+			CREATE TABLE #sPitWinLoss (
+			PitTranRID			BIGINT,
+			Rolling				NUMERIC(18,4),
+			WinLoss				NUMERIC(18,4)
+			)
+
+			;WITH ctePitTranCapital --PitTranCapital
+			AS ( SELECT ptc.PitTranRID ,
+						ptc.Amt ,
+						CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + ISNULL(lui.Title, '') AS AmtDisplay ,
+						ptc.RecType
+				 FROM   SUNERP.dbo.PitTranCapital ptc
+						LEFT JOIN SUNERP.dbo.LookUpItem lui ON 
+						lui.RecCode = ptc.AmtType
+						AND lui.RecType = 'PIT_CAPITAL_TYPE'
+				 WHERE  ptc.PitTranRID = @pRowId
+						AND ptc.RecStatus = 'A' ) 
+			INSERT INTO #sPitCapital ( 
+						PitTranRID ,
+						CapitalDisplay,
+						LeaveDisplay 						
+						 )
+			SELECT DISTINCT PitTranRID ,
+			STUFF(( SELECT clr2.AmtDisplay + N' + '
+					FROM   ctePitTranCapital clr2
+					WHERE  clr2.PitTranRID = clr.PitTranRID
+					       AND clr2.RecType = 'CAPITAL'
+					FOR XML PATH('')) , 1 , 0 , '') AS CapitalDisplay ,
+			STUFF(( SELECT clr2.AmtDisplay + N' + '
+					FROM   ctePitTranCapital clr2
+					WHERE  clr2.PitTranRID = clr.PitTranRID
+							AND clr2.RecType = 'LEAVE'
+					FOR XML PATH('')) , 1 , 0 , '') AS LeaveDisplay
+				 FROM ctePitTranCapital clr 
+
+			UPDATE srll SET srll.CapitalDisplay = LEFT(srll.CapitalDisplay, LEN(srll.CapitalDisplay)-1)
+			FROM #sPitCapital srll
+			WHERE LEN(srll.CapitalDisplay) > 2
+
+			UPDATE srll SET srll.LeaveDisplay = LEFT(srll.LeaveDisplay, LEN(srll.LeaveDisplay)-1)
+			FROM #sPitCapital srll
+			WHERE LEN(srll.LeaveDisplay) > 2
+
+			;WITH cteTmpPitTranRoll AS ( 
+			SELECT 
+				ROW_NUMBER() OVER(PARTITION BY ptr.PitTranRID ORDER BY ptr.CrtTimestamp DESC) AS RowNum, 
+				ptr.PitTranRID, 
+				ptr.Rolling,
+				ptr.WinLoss
+			FROM SUNERP.dbo.PitTranRoll ptr
+			WHERE 
+				ptr.PitTranRID = @pRowId
+			)	
+			INSERT INTO #sPitWinLoss ( 
+				PitTranRID ,
+			    Rolling ,
+			    WinLoss 
+				)
+			SELECT 
+                ctpt.PitTranRID ,
+                ctpt.Rolling ,
+                ctpt.WinLoss FROM cteTmpPitTranRoll ctpt 
+				WHERE ctpt.RowNum = 1
+		
+				IF @pActionType IN ('I', 'U') 
 					SET @dDataXml = (
-						SELECT TOP 1 cwt.RowID AS scenesID, ISNULL(a.wAgentCodeIn,'') AS agentCodeIn, ISNULL(a.wAgentCode,'') AS agentCode, ISNULL(a.wAgentCode_Old,'') AS agentCode_Old, ISNULL(a.wCName,'') AS agentName
-							,ISNULL(d.wTableCName,'') AS stageNumber, ISNULL(cwt.wCapitalRemark,'') AS enterAmount, ISNULL(cwt.wLeaveRemark,0) AS leaveAmount
-							,ISNULL(CAST(cwt.wWinLoss AS VARCHAR(20)),'') AS udNumber, ISNULL(cwt.wRollingAmt,0) AS rollingAmount,ISNULL(CAST(cwt.wCompNo AS VARCHAR(20)),'') AS hallID
-							,ISNULL(c.wCName,'') AS hallName,ISNULL(CONVERT(VARCHAR(23),cwt.wStartTime,121),'') AS startDateTime
-							,ISNULL(CONVERT(VARCHAR(23),cwt.wEndTime,121),'0000-00-00 00:00:00.000') AS endDateTime,ISNULL(cwt.wRollTranNo,'') AS roundSeqNumber
-							,ISNULL(cwt.wRemark,'') AS remark, (CASE @pActionType WHEN 'I' THEN '1' ELSE '2' END) AS status, ISNULL(CONVERT(VARCHAR(10),cwt.wDate,120),'') AS shiftDate
-						FROM  dbo.eCustWinLossTran AS cwt LEFT OUTER JOIN
-                              dbo.eRollTran AS rt ON cwt.wRollTranNo = rt.wTranNo LEFT OUTER JOIN
-                              dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
-                              dbo.mCompany AS c WITH (NOLOCK) ON c.wCompNo = cwt.wCompNo LEFT OUTER JOIN
-                              dbo.mTable AS d WITH (NOLOCK) ON d.wTableCodeIn = cwt.wTableCodeIn
-						WHERE cwt.RowID = @pRowId and cwt.wEndTime is not null
+						SELECT TOP 1 pt.RowID AS scenesID, ISNULL(a.wAgentCodeIn,'') AS agentCodeIn, ISNULL(a.wAgentCode,'') AS agentCode, ISNULL(a.wAgentCode_Old,'') AS agentCode_Old, ISNULL(a.wCName,'') AS agentName
+							,ISNULL(d.wTableCName,'') AS stageNumber, ISNULL(sptc.CapitalDisplay,'') AS enterAmount, ISNULL(sptc.LeaveDisplay,'') AS leaveAmount
+							,ISNULL(CAST(spwl.WinLoss AS VARCHAR(20)),'') AS udNumber, ISNULL(spwl.Rolling,0) AS rollingAmount,ISNULL(CAST(pt.CompNo AS VARCHAR(20)),'') AS hallID
+							,ISNULL(c.wCName,'') AS hallName,ISNULL(CONVERT(VARCHAR(23),pt.CheckInDT,121),'') AS startDateTime
+							,ISNULL(CONVERT(VARCHAR(23),pt.CheckOutDT,121),'0000-00-00 00:00:00.000') AS endDateTime,ISNULL(pt.RollTranNo,'') AS roundSeqNumber
+							,ISNULL(pt.Remark,'') AS remark, (CASE @pActionType WHEN 'I' THEN '1' ELSE '2' END) AS status, ISNULL(CONVERT(VARCHAR(10),pt.PitDate,120),'') AS shiftDate
+						FROM  SUNERP.dbo.PitTran AS pt LEFT OUTER JOIN
+                              #sPitCapital AS sptc ON sptc.PitTranRID = @pRowId LEFT OUTER JOIN
+							  #sPitWinLoss AS spwl ON spwl.PitTranRID = @pRowId LEFT OUTER JOIN
+							  SUNERP.dbo.PitTranSeat AS pts ON pts.PitTranRID = @pRowId LEFT OUTER JOIN
+                              dbo.mAgent AS a ON pt.AgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
+                              dbo.mCompany AS c WITH (NOLOCK) ON c.wCompNo = pt.CompNo LEFT OUTER JOIN
+                              dbo.mTable AS d WITH (NOLOCK) ON d.RowID = pts.TableRID
+						WHERE pt.RowID = @pRowId and pt.CheckOutDT is not NULL AND pts.RecStatus IN ('A', 'P') AND pt.RecStatus != 'D'
 						FOR XML PATH ('scenes')
 					);
-				ELSE IF @pActionType = 'D' --2.8.3場面數刪除
+					ELSE IF @pActionType = 'D' --2.8.3場面數刪除
 					SET @dDataXml = (
-						SELECT TOP 1 RowID AS scenesID, '3' AS status FROM dbo.eCustWinLossTran	WHERE RowID = @pRowId FOR XML PATH ('scenes')
+						SELECT TOP 1 RowID AS scenesID, '3' AS status FROM SUNERP.dbo.PitTran WHERE RowID = @pRowId FOR XML PATH ('scenes')
 					);
-
+		
 				SET @dApiName = @dApiName + (CASE @pActionType WHEN 'I' THEN 'vInsCustWinLossTran' WHEN 'U' THEN 'vUpdCustWinLossTran' WHEN 'D' THEN 'vDelCustWinLossTran' ELSE '' END);
 				SET @dSyncUrl = @dSyncUrl + '/scenes/' + @dPushVerNo;
 				SET @dDataStr = @dDataStr + dbo.fn_UrlEncode(CAST(@dDataXml AS nvarchar(max)));
@@ -810,16 +887,31 @@ BEGIN
 				--	SET @dSyncUrl_Q_CNY = @dSyncUrl_Q_CNY + '/Api_For_Rollex/RollexCompShift.aspx';
 			END
 		END
-		ELSE IF @pTableName IN ('ePlaceShift','vwPlaceShift')
+		ELSE IF @pTableName like 'PitShift%' --@pTableName example : PitShift_CageCodeIn_PitDate
 		BEGIN
 			IF @pAgentLineGrp <> 'V'
 			BEGIN
+			CREATE TABLE #sPitShiftInfo (
+			wRowNum         INT,
+			ContentValue	VARCHAR(50)
+			)
+			DECLARE @sCageCodeIn VARCHAR(14), @sPitDate DATE
+			INSERT INTO #sPitShiftInfo ( 
+			wRowNum,
+			ContentValue
+			 )
+			SELECT ROW_NUMBER() OVER(ORDER BY (SELECT NULL)) AS RowID , value AS Content FROM STRING_SPLIT(@pTableName,'_')
+				
+			SELECT @sCageCodeIn = ContentValue FROM #sPitShiftInfo WHERE wRowNum = 2
+		    SELECT @sPitDate = ContentValue FROM #sPitShiftInfo WHERE wRowNum = 3
+
 				SET @dDataXml = (
-					SELECT TOP 1RowID, wCompNo, wCageCodeIn, wDate, ISNULL(wEndDateTime, '') AS wEndDateTime, ISNULL(CAST(wComplete AS varchar(20)), '') AS wComplete
-						,ISNULL(CAST(wUpdBy AS varchar(20)), '') AS wUpdBy, ISNULL(wUpdDt, '') AS wUpdDt
-					FROM dbo.ePlaceShift WHERE RowID = @pRowId
+					SELECT TOP 1 0 AS RowID, CompNo AS wCompNo, CageCodeIn AS wCageCodeIn, PitDate AS wDate, ISNULL(EndDT, '') AS wEndDateTime, ISNULL(CAST(CASE WHEN ISNULL(EndDT, '') = '2099-12-31 00:00:00.0000000' THEN 0 ELSE 1 END AS varchar(20)), '')  AS wComplete
+						,ISNULL(CAST(UpdBy AS varchar(20)), '') AS wUpdBy, ISNULL(UpdDt, '') AS wUpdDt
+					FROM SUNERP.dbo.PitShift WHERE CompNo = @pCompMainNo AND CageCodeIn = @sCageCodeIn AND PitDate = @sPitDate
 					FOR XML PATH ('compshift')
 				);
+				SELECT @dDataXml
 				SET @dApiName = @dOtherLineName + 'PlaceShift';
 				SET @dSyncUrl = @dSyncUrl + '/Api_For_Rollex/RollexPlaceShift.aspx';
 				SET @dDataStr = @dDataStr + dbo.fn_UrlEncode(dbo.fn_XmlToJson(@dDataXml));
@@ -893,5 +985,7 @@ BEGIN
 	  	EXEC spa.WriteErrorLog @pCompMainNo, @pCompMainNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 	END CATCH
 END
+
+
 
 GO

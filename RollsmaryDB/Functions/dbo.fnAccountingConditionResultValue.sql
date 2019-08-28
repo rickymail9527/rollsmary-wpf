@@ -31,6 +31,7 @@ AS
         DECLARE @sQueryCase VARCHAR(10);
         DECLARE @sResultValue NUMERIC(18, 6)= 0;
         DECLARE @sIsCustom CHAR(1)= 'N';
+        DECLARE @sIsStop CHAR(1)= 'N';
 
 		-- Get Custom Setting By AgentCodeIn
         IF @pQueryType = 'BONUS_ORIGINAL_PERCENT'
@@ -93,6 +94,7 @@ AS
                 FROM    @tmpQueryLst;
 
                 WHILE @sRuningIndex <= @sRecCount
+                    AND @sIsStop = 'N'
                     BEGIN
                         SELECT  @sQueryCase = wQueryCase ,
                                 @sQueryValue = CAST(wQueryValue AS NUMERIC(18, 6)) ,
@@ -105,6 +107,7 @@ AS
                            )
                             BEGIN
                                 SET @result = @sResultValue;
+                                SET @sIsStop = 'Y';
                             END; 
                         ELSE
                             IF ( @sQueryCase = '>='
@@ -112,6 +115,7 @@ AS
                                )
                                 BEGIN
                                     SET @result = @sResultValue;
+                                    SET @sIsStop = 'Y';
                                 END; 				
                         SET @sRuningIndex = @sRuningIndex + 1;
                     END;       

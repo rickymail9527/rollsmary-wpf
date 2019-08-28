@@ -13,13 +13,13 @@ CREATE PROCEDURE  [apiGet].[CRM_GetAgentInfo_Auth]
 AS
 BEGIN
 	SET NOCOUNT ON
-/*
+	/*
 	declare @sRtnLst as TABLE
 	(
-		RowID			BIGINT,			-- RowID
+		RowID			BIGINT not null,			-- RowID
 		wAgentCodeIn	VARCHAR(14),	-- AgentCodeIn
 		wAgentCode		NVARCHAR(20),	-- AgentCode
-		wAgentCName		NVARCHAR(30),	-- 中文名稱
+		wAgentCName		NVARCHAR(50),	-- 中文名稱
 		wAgentEName		NVARCHAR(30),	-- 英文名稱
 		wNickName		NVARCHAR(40),	-- 別名
 		wAuthIdentity		VARCHAR(10),	-- 身份
@@ -33,24 +33,24 @@ BEGIN
 		wIDExpireDate	DATE,				-- 證件到期日
 		wSpokenLang		VARCHAR(50),		--
 		wWrittenLang	VARCHAR(50),		--
-		wSex			CHAR(1),			-- 性別 M/F
+		wSex			CHAR(1) not null,			-- 性別 M/F
 		wSexCName		NCHAR(1),			-- 性別 男/女
 		wBirthDate		DATE,				-- 出生日期
-		wAuComm			VARCHAR(1),
-		wAuShopping		VARCHAR(1),
-		wAuStore		VARCHAR(1),
-		wAuIOU			VARCHAR(1),
-		wAuRoom			VARCHAR(1),
-		wAuTicket		VARCHAR(1),
-		wAuExp			VARCHAR(1),
-		wAuStoreBook	VARCHAR(1),
-		wAuOther		VARCHAR(1),
+		wAuComm			CHAR(1) not null,
+		wAuShopping		CHAR(1) not null,
+		wAuStore		CHAR(1) not null,
+		wAuIOU			CHAR(1) not null,
+		wAuRoom			CHAR(1) not null,
+		wAuTicket		CHAR(1) not null,
+		wAuExp			CHAR(1) not null,
+		wAuStoreBook	CHAR(1) not null,
+		wAuOther		CHAR(1) not null,
 		wAuOtherRemark	NVARCHAR(100),
-		wContactStatus	VARCHAR(1)			-- ?? 
+		wContactStatus	CHAR(1) not null			-- ?? 
 	);
 	select * from @sRtnLst
 	return	
-*/
+--*/
 	DECLARE @sSearchKey NVARCHAR(50) = replace(@pAgentCode,' ','')
 	DECLARE @sAgentCodeIn NVARCHAR(14) = @pAgentCodeIn
 
@@ -68,7 +68,59 @@ BEGIN
 	END
 	--SELECT @sAgentCodeIn
 	--------------------------------------------------------------------------------------------------------------------------------
-
+	;WITH cteAuthAccess AS (
+		SELECT maaa.wAgentCodeIn,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_ROOM') THEN maaa.wValue END), 'N') AS wAuRoom,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_SHOPPING') THEN maaa.wValue END), 'N') AS wAuShopping
+		FROM dbo.mLookUp mlu
+		LEFT JOIN dbo.mAgentAuthAccess maaa
+			ON maaa.wAuTypeCode = mlu.wCode
+		WHERE mlu.wType = 'AG_AUTH_ACCESS'
+			AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_ROOM', 'AU_STORE', 'AU_SHOPPING')
+			AND (
+				wAgentCodeIn = @sAgentCodeIn
+				OR @sAgentCodeIn = ''
+				)
+		GROUP BY maaa.wAgentCodeIn
+	), cteAgentAuth AS (
+		SELECT a.RowID,
+			a.wAgentCodeIn,
+			a.wAgentCode,
+			a.wCName,
+			a.wEName,
+			a.wNickName,
+			a.wAuthIdentity,
+			a.wTel,
+			a.wTelSMS,
+			a.wTelSMS_Roll,
+			a.wIDType,
+			a.wIDNo,
+			a.wIDExpireDate,
+			a.wSpokenLang,
+			a.wWrittenLang,
+			a.wSex,
+			a.wBirthDate,
+			ISNULL(caa.wAuComm, 'N') AS wAuComm,
+			ISNULL(caa.wAuShopping, 'N') AS wAuShopping,
+			ISNULL(caa.wAuStore, 'N') AS wAuStore,
+			ISNULL(caa.wAuIOU, 'N') AS wAuIOU,
+			ISNULL(caa.wAuRoom, 'N') AS wAuRoom,
+			a.wAuTicket,
+			a.wAuExp,
+			a.wAuStoreBook,
+			a.wAuOther,
+			a.wAuOtherRemark,
+			a.wStatus
+		FROM mAgent a WITH (NOLOCK)
+		LEFT JOIN cteAuthAccess caa
+			ON caa.wAgentCodeIn = a.wAgentCodeIn
+		WHERE wUpLvlAgentCodeIn = @sAgentCodeIn
+			AND wType = 'AUTH'
+			AND wStatus = 'A'
+	)
 	SELECT
 		a.RowID
 		,a.wAgentCodeIn
@@ -100,37 +152,7 @@ BEGIN
 		,wAuOther = ISNULL(a.wAuOther, 'N')
 		,a.wAuOtherRemark
 		,wContactStatus = a.wStatus
-	FROM (
-		SELECT a.RowID, a.wAgentCodeIn, a.wAgentCode
-		,a.wCName
-		,a.wEName
-		,a.wNickName
-		,a.wAuthIdentity
-		,a.wTel
-		,a.wTelSMS
-		,a.wTelSMS_Roll
-		,a.wIDType
-		,a.wIDNo
-		,a.wIDExpireDate
-		,a.wSpokenLang
-		,a.wWrittenLang
-		,a.wSex
-		,a.wBirthDate
-		,a.wAuComm
-		,a.wAuShopping
-		,a.wAuStore
-		,a.wAuIOU
-		,a.wAuRoom
-		,a.wAuTicket
-		,a.wAuExp
-		,a.wAuStoreBook
-		,a.wAuOther
-		,a.wAuOtherRemark
-		,a.wStatus
-		FROM mAgent a with (nolock) WHERE 
-			wUpLvlAgentCodeIn = @sAgentCodeIn AND wType = 'AUTH'
-		AND wStatus = 'A'
-		) AS a
+	FROM cteAgentAuth AS a
 	LEFT JOIN mLookUp luAuthId with (nolock)
 		ON a.wAuthIdentity = luAuthId.wCode
 			AND luAuthId.wType = 'ACCT_AUTHTYPE'

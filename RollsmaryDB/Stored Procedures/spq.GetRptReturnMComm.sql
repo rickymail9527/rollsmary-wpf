@@ -8,10 +8,16 @@ CREATE PROCEDURE [spq].[GetRptReturnMComm] (
     @pRole    VARCHAR(30)  = ''
 )
 AS
---DECLARE
---    @pYearMth VARCHAR(6)	  = '201802',
---    @pLineGrp NVARCHAR(10) = '',
---    @pRole    VARCHAR(30)  = ''; -- 身份
+
+/*
+DECLARE
+    @pYearMth VARCHAR(6)	  = '201802',
+    @pLineGrp NVARCHAR(10) = '',
+    @pRole    VARCHAR(30)  = ''; -- 身份
+
+	exec [spq].[GetRptReturnMComm] @pYearMth,@pLineGrp,@pRole
+
+*/
 BEGIN
     -- SET NOCOUNT ON added to prevent extra result sets from
     -- interfering with SELECT statements.
@@ -41,7 +47,7 @@ BEGIN
 	   wUsrCName		  NVARCHAR(30),
 	   wCompCName		  NVARCHAR(30),
 	   wAgentCode_Display NVARCHAR(30),
-	   wAgentCName		  NVARCHAR(30),
+	   wAgentCName		  NVARCHAR(50),
 	   wCustCName		  NVARCHAR(30),
 	   wRefNo			  VARCHAR(50),
 	   wCheckOutDateTime  DATETIME2(7),
@@ -77,7 +83,7 @@ BEGIN
 	   wTeamRID	    BIGINT,
 	   wGroupID	    NVARCHAR(100),
 	   wUsrRiD	    BIGINT,
-	   wRole		    VARCHAR(10),
+	   wRole		    VARCHAR(30),
 	   wLvlAgentCodeIn VARCHAR(14),
 	   wAgentCodeIn    VARCHAR(14),
 	   wIsFollow	    VARCHAR(1)
@@ -239,9 +245,9 @@ BEGIN
     ),
 	    cteAllSIOU AS
     (
-	   SELECT * FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK)
+	   SELECT * FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK) WHERE esit.wType <> 'Y'
 	   UNION ALL
-	   SELECT * FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK)
+	   SELECT * FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK) WHERE vsit.wType <> 'Y'
     ),
 	    cteData AS
     (
@@ -265,10 +271,10 @@ BEGIN
 									  AND ISNULL(rtn.wCheckOutDateTime, rtn.wCurDateTime) < symism.wEndDateTime
 									  AND symism.wYearMth = @sCurYearMth
 	   INNER JOIN cteAllIOU AS iou ON iou.wRefNo = rtn.wRefNo
-							    AND iou.wTranType IN ('IO', 'SO', 'CIO')
+							    AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
 	   INNER JOIN #sSettlePeriod AS symism2 ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism2.wStartDateTime
 									   AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism2.wEndDateTime
-	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR')
+	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR','PR')
 		    AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		    AND rtn.wAmount <> 0
 	   UNION ALL
@@ -292,10 +298,10 @@ BEGIN
 									  AND ISNULL(rtn.wCheckOutDateTime, rtn.wCurDateTime) < symism.wEndDateTime
 									  AND symism.wYearMth = @sCurYearMth
 	   INNER JOIN cteAllSIOU AS iou ON iou.wRefNo = rtn.wRefNo
-								AND iou.wTranType IN ('IO', 'SO', 'CIO')
+								AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
 	   INNER JOIN #sSettlePeriod AS symism2 ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism2.wStartDateTime
 									   AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism2.wEndDateTime
-	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR')
+	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR','PR')
 		    AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		    AND rtn.wAmount <> 0
     ),
@@ -388,7 +394,7 @@ BEGIN
 	   CAST(d.wIOUAmt * d.wFxRate AS NUMERIC(18, 4)) AS wIOUAmt,
 	   CAST(d.wOutstandingAmt * d.wFxRate AS NUMERIC(18, 4)) AS wOutstandingAmt,
 	   CAST(d.wRtnAmt * d.wFxRate AS NUMERIC(18, 4)) AS wRtnAmt,
-	   CAST(d.wRtnAmt * d.wFxRate * ISNULL(ermcs.wCommRate, 0) / 100 AS NUMERIC(18, 4)) AS wRtnComm
+	   CAST(d.wRtnAmt * d.wFxRate * (IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0))) / 100 AS NUMERIC(18, 4)) AS wRtnComm
     FROM cteData AS d
     LEFT JOIN dbo.mTeam AS mt ON mt.RowId = d.wTeamRID
     LEFT JOIN dbo.mUsr AS mu ON mu.RowID = d.wUsrRID
@@ -399,6 +405,9 @@ BEGIN
     LEFT JOIN dbo.eReturnMCommSet AS ermcs ON ermcs.wYearMth = d.wYearMth
 									 AND ermcs.wStatus = 'A'
 									 AND ermcs.wRole = d.wRole
+    LEFT JOIN dbo.eReturnMCommSet_Usr AS ermcsu ON ermcsu.wYearMth = d.wYearMth
+									   AND ermcsu.wStatus = 'A'
+									   AND ermcsu.wUsrRid = d.wUsrRID
     WHERE d.wRtnAmt * d.wFxRate > 0;
 
     IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
@@ -434,6 +443,8 @@ BEGIN
     IF OBJECT_ID('tempdb..#sAllRtnIOU') IS NOT NULL
 	   DROP TABLE #sAllRtnIOU;
 END;
+
+
 
 
 GO

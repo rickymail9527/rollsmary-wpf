@@ -68,12 +68,19 @@ namespace RollsMary.Others.ViewModel {
                     //        pCompIsShowComp = false
                     //    });
 
-
+            
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusOptLst.Options, pUcList_ItemListName = Lang.txtType
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusExchangeOptLst.Options, pUcList_ItemListName = Lang.wTradingStatus });
 
-                    _spvm.UcList1VM.SelectedValue = "A";
+                    _spvm.UcList1VM.SelectedValue = "0";
+                    _spvm.UcList2VM.SelectedValue = "A";
 
 
                 }
@@ -126,6 +133,16 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+        private RelayCommand<object> __CancelCommand;
+        public RelayCommand<object> CancelCommand {
+            get {
+                if (__CancelCommand == null) {
+                    __CancelCommand = new RelayCommand<object>((param) => OnCancel(param));
+                }
+                return __CancelCommand;
+            }
+        }
+
         private ICommand _PopDetail;
 
         public ICommand PopDetail {
@@ -173,6 +190,30 @@ namespace RollsMary.Others.ViewModel {
                     ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
                     CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, false);
                     break;
+                case "DELETE":
+                    ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
+
+                    SetRemittanceExchangeRp _u = _repository.SetRemittanceExchange(
+                    new SetRemittanceExchangeRt() {
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        pCompNo = LoginInfo.wCompNo,
+                        bCageCodeIn = LoginInfo.wCageCodeIn,
+                        bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
+                        bMainCounter = LoginInfo.wCounterMain,
+                        pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)pParam).bData).SubList.ToArray(),
+                        pUpdBy = UpdateUserRid ?? 0,
+                        pAuthBy = UpdateAuthRid ?? 0,
+                        pTryRun = 'N',
+                        pIsCancel = 'Y'
+                    });
+
+                    if (_u.ErrCode == 0) {
+                        LoadData();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
+                    }
+
+                    break;
             }
         }
 
@@ -196,7 +237,8 @@ namespace RollsMary.Others.ViewModel {
                 _rt.pCageCodeIn = LoginInfo.wCageCodeIn;
                 _rt.pFmDT = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wFmDateTime : null;
                 _rt.pToDT = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wToDateTime : null;
-                _rt.pRecStatus = (_spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? _spvm.UcList1VM.SelectedItem.Key : "A"; ;
+                _rt.pRemittanceRecStatus = (_spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? int.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0;
+                _rt.pRecStatus = (_spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.Key : "A"; 
                 _rt.pageNum = _UcPagerVM.PageNum;
                 _rt.pageSize = _UcPagerVM.PageSize;
 
@@ -259,6 +301,13 @@ namespace RollsMary.Others.ViewModel {
             Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
 
         }
+        private void OnCancel(object pData) {
+            var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
+            if (ShowDialogMessage(Lang.msgConfirmCancel, DialogType.WarningConfirm)) {
+                Check_ActionCodeProcess("DELETE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.DELETE });
+            }
+        }
+
 
         private void OnPopDetail(object pRecord) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pRecord);

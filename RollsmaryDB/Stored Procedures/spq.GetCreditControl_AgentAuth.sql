@@ -17,22 +17,42 @@ BEGIN
 	IF (@pType NOT IN ('CHIP', 'IOU'))
 		SET @pType = '';
 
+	;WITH cteAuthAccess AS (
+		SELECT maaa.wAgentCodeIn,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_ROOM') THEN maaa.wValue END), 'N') AS wAuRoom,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_SHOPPING') THEN maaa.wValue END), 'N') AS wAuShopping
+		FROM dbo.mLookUp mlu
+		LEFT JOIN dbo.mAgentAuthAccess maaa
+			ON maaa.wAuTypeCode = mlu.wCode
+		WHERE mlu.wType = 'AG_AUTH_ACCESS'
+			AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_ROOM', 'AU_STORE', 'AU_SHOPPING')
+			AND (
+				wAgentCodeIn = ISNULL(@pAgentCodeIn, wAgentCodeIn)
+				OR @pAgentCodeIn = ''
+				)
+		GROUP BY maaa.wAgentCodeIn
+	)
 	SELECT a.RowID,
 		
 		a.wCName,
 		a.wEName,
 		a.wTel,
 		a.wLang1,
-		a.wAuComm,
-		a.wAuStore,
-		a.wAuIOU,
-		a.wAuRoom,
+		ISNULL(caa.wAuComm, 'N') AS wAuComm,
+		ISNULL(caa.wAuStore, 'N') AS wAuStore,
+		ISNULL(caa.wAuIOU, 'N') AS wAuIOU,
+		ISNULL(caa.wAuRoom, 'N') AS wAuRoom,
 		CASE WHEN ISNULL(wIVRPwd,'')!= '' THEN 'Y' ELSE 'N' END AS wIsIVRPw,
 		ml.wTitle AS wAuthIdentity,
 		al.wCName AS wLangName,
-		CASE WHEN ISNULL(wAuComm,'') = 'Y' THEN 1 ELSE 0 END  + CASE WHEN ISNULL(wAuStore,'N') = 'Y' THEN 1 ELSE 0 END + CASE WHEN ISNULL(wAuIOU,'N') = 'Y' THEN 1 ELSE 0 END AS wRecord,
+		CASE WHEN ISNULL(caa.wAuComm,'') = 'Y' THEN 1 ELSE 0 END  + CASE WHEN ISNULL(caa.wAuStore,'N') = 'Y' THEN 1 ELSE 0 END + CASE WHEN ISNULL(caa.wAuIOU,'N') = 'Y' THEN 1 ELSE 0 END AS wRecord,
 		a.wAgentCodeIn
 	FROM [dbo].[mAgent] a
+	LEFT JOIN cteAuthAccess caa
+		ON caa.wAgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN [dbo].[mAgentLang] al
 	ON a.wLang1 = al.wLangCode
 	LEFT JOIN dbo.mLookUp ml ON a.wAuthIdentity = ml.wCode AND ml.wType = 'ACCT_AUTHTYPE'
@@ -43,13 +63,13 @@ BEGIN
 			(
 				@pType = 'CHIP'
 				AND (
-					wAuStore = 'Y'
+					ISNULL(caa.wAuStore, 'N') = 'Y'
 					OR wAuStoreBook = 'Y'
 					)
 				)
 			OR (
 				@pType = 'IOU'
-				AND wAuIOU = 'Y'
+				AND ISNULL(caa.wAuIOU, 'N') = 'Y'
 				)
 			OR @pType = ''
 			)

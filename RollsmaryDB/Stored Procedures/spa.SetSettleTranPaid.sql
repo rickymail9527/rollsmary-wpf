@@ -30,6 +30,7 @@ CREATE PROCEDURE [spa].[SetSettleTranPaid]
 	AS
 	BEGIN
 		SET NOCOUNT ON;
+		SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
 		/*
 			
 			2015-09-29 出佣FLOW
@@ -736,8 +737,8 @@ CREATE PROCEDURE [spa].[SetSettleTranPaid]
 						,wIVRAuthDt = @pIVRAuthDt
 
 					FROM dbo.eSettleTran st
-					INNER JOIN mSettlePeriod sp ON sp.wCompNo = @pMainCompNo
-					INNER JOIN eCompShift cs ON cs.wCompNo=sp.wCompNo and cs.wComplete=0 And cs.wDate between sp.wStartDate And sp.wEndDate
+					INNER JOIN mSettlePeriod sp ON sp.wCompNo = @pMainCompNo AND sp.wCageCodeIn = @pMainCageCodeIn
+					INNER JOIN eCompShift cs ON cs.wCompNo=sp.wCompNo AND cs.wCageCodeIn = sp.wCageCodeIn and cs.wComplete=0 And cs.wDate between sp.wStartDate And sp.wEndDate
 					WHERE wGuid = @pSettleTranGuid
 					AND wStatus = 'O'
 				END

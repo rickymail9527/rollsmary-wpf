@@ -47,7 +47,8 @@ BEGIN
 		ag.wSort1 AS rSort1,
 		ag.wSort2 AS rSort2,
 		ag.wSort3 AS rSort3,
-		ag.wLineGrp AS rLineGrp
+		ag.wLineGrp AS rLineGrp,
+		RollDtl.rCardCode
 	FROM (
 		SELECT TOP 100 MAX(b.RowID) AS RowID,
 			a.wAgentCodeIn AS wAgentCodeIn,
@@ -137,7 +138,8 @@ BEGIN
 		ag.wSort1 AS rSort1,
 		ag.wSort2 AS rSort2,
 		ag.wSort3 AS rSort3,
-		ag.wLineGrp AS rLineGrp
+		ag.wLineGrp AS rLineGrp,
+		'' AS rCardCode
 	FROM (
 		SELECT TOP 100 MAX(b.RowID) AS RowID,
 			a.wAgentCodeIn AS wAgentCodeIn,
