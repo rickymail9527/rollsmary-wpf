@@ -28,6 +28,7 @@ namespace RollsMary.Marker.ViewModel {
         #region private properties
         private IMarkerRepository __repository;
         private bool __IsAgentSummary = false;
+        private string __ApplicationRefRID;
         #endregion private properties
 
         public override void Set_ViewModel() {
@@ -55,6 +56,12 @@ namespace RollsMary.Marker.ViewModel {
                     __prevCurrCode = "HKD";
                     LoadCreditTran(ParamIn.bAgentCodeIn, "HKD");
                     //LoadCreditTran
+                }
+                if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL) {
+                    __IsAgentSummary = true;
+                    __ApplicationRefRID = ParamIn.bRefNo;
+                    __prevCurrCode = ((CreditDtlPresetModel)ParamIn).pCurrCode;
+                    LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
                 }
             }
             UcAgentCodeVM.wIsEnabled = IsNew;//wIsEnabled must be set before UcAgentCodeVM.wAgentCodeIn Set to avoid show agent remark in edit
@@ -706,6 +713,11 @@ namespace RollsMary.Marker.ViewModel {
             if (IsNotCentralCredit) {
                 CreditTranData.wUpdBy = UpdateUserRid;
                 CreditTranData.wAuthBy = UpdateAuthRid;
+            }
+
+            __ApplicationRefRID = "10000000010002";
+            if (__ApplicationRefRID != null) {
+                CreditTranData.wCreditAppRid = long.Parse(__ApplicationRefRID);
             }
 
             CreditTranData.wCentralCreditUpdBy = (IsNotCentralCredit) ? null : UpdateUserRid;
