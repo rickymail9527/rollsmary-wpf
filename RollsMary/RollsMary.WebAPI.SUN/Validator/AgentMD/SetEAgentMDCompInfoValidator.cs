@@ -35,7 +35,6 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
             RuleFor(r => r.wBusinessType).Must(CheckBusinessTypeValid).WithMessage("The businessType is not supported.");
             RuleFor(r => r.wBusinessCategory).Must(CheckBusinessCategoryValid).WithMessage("The businessCategory is not supported.");
             RuleFor(r => r.CountryDialCode).Must(CheckNationalityCodeValid).WithMessage("The countryDialCode is not supported.");
-            RuleFor(r => r.wUpdBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid updBy.");
             RuleFor(r => r.RecordState).Must(CheckRecordStatusKeyValid).WithMessage("The record status is not supported.");
         }
 

@@ -26,6 +26,7 @@ namespace RollsMary.Marker.ViewModel {
         private long __Rowid;
         private string __CurrCode;
         private string __AgentCodeIn;
+        private string __RefRID;
 
         #endregion private properties
 
@@ -50,6 +51,7 @@ namespace RollsMary.Marker.ViewModel {
                 __CurrCode = m.pCurrCode;
                 __PageType = m.bActionType;
                 __AgentCodeIn = m.bAgentCodeIn;
+                __RefRID = m.bRefNo;
             }
             //            Set_CommandEnable(CommandLst.DelCommand, __PageType == ActionType.EDIT);
             LoadData();
@@ -206,6 +208,12 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranPresetData.wUpdBy = base.UpdateUserRid ?? 0;
             CreditTranPresetData.wUpdDt = DateTime.UtcNow.AddHours(8);
             CreditTranPresetData.wAuthBy = base.UpdateAuthRid ?? 0;
+
+            if (__RefRID != null) {
+                CreditTranPresetData.wCreditAppRid = long.Parse(__RefRID);
+            }            
+
+
             if (CreditTranPresetURemarkOptList.Any(x => x.IsSelected)) {
                 CreditTranPresetData.wURemark = String.Join(",", CreditTranPresetURemarkOptList.Where(x => x.IsSelected).Select(x => x.Key));
             } else {

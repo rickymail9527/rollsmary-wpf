@@ -199,7 +199,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
         public override bool Before_SaveCommand() {
-            
+
             if (AgentDtlResult == null || OverseasAreaList == null) {
                 return false;
             }
@@ -558,6 +558,9 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.msgSunAppTransferLimitError);
                 return false;
             }
+
+            // OP#32910, 修改所有值都要加入二次授權
+            __IsAuthNeeded = true;
 
             if (!__IsAuthNeeded) {
                 Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.AGENTMEMBERCARDOTHER);
@@ -1071,7 +1074,7 @@ namespace RollsMary.Agent.ViewModel {
                     __UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
                 }
                 return __UcNationVM;
-                
+
             }
         }
         private UcTelInputViewModel __UcTelInputVM;

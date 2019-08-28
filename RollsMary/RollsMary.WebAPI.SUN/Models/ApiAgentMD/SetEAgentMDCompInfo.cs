@@ -85,12 +85,6 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         [XmlAttribute]
         [JsonProperty("businessCategory")]
         public string wBusinessCategory { get; set; }
-		[XmlAttribute]
-        [JsonProperty("updBy")]
-        public long wUpdBy { get; set; }
-        [XmlAttribute]
-        [JsonIgnore]
-        public DateTime wUpdDt = DateTime.Now;
         [XmlAttribute]
         [JsonIgnore]
         public string wCountryCode { get; set; }
