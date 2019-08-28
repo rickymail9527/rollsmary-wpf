@@ -5,6 +5,7 @@ namespace RollsMary.Poker.Service {
     public interface IPokerRepository {
 
         Task<GetPokerTranLstRp> GetPokerTranLstAsync(GetPokerTranLstRt pRt);
+        GetPokerTranLstRp GetPokerTranLst(GetPokerTranLstRt pRt);
         //Task<GetPokerInsuranceTranDtlRp> GetPokerInsuranceTranDtlAsync(GetPokerInsuranceTranDtlRt pRt);
         //Task<GenPokerInsuranceRatioLstRp> GenPokerInsuranceRatioLstAsync(GenPokerInsuranceRatioLstRt pRt);
         //Task<GetPokerInsuranceTran_ByInsTranRIDRp> GetPokerInsuranceTran_ByInsTranRIDAsync(GetPokerInsuranceTran_ByInsTranRIDRt pRt);
@@ -38,7 +39,7 @@ namespace RollsMary.Poker.Service {
         //Task<GetPokerInsuranceTranDtl_byInsRIDRp> GetPokerInsuranceTranDtl_byInsRIDAsync(GetPokerInsuranceTranDtl_byInsRIDRt pRt);
         //Task<SetBaseRp> SetProcessPokerInsuranceTranDtlAsync(SetProcessPokerInsuranceTranDtlRt pRt);
         Task<GetPokerReserveLstRp> GetPokerReserveLstAsync(GetPokerReserveLstRt pRt);
-        Task<SetPokerReserveRp> SetPokerReserveAsync(SetPokerReserveRt pRt);
+        Task<SetPokerReserveWithPokerNickNameRp> SetPokerReserveWithPokerNickNameAsync(SetPokerReserveWithPokerNickNameRt pRt);
         Task<GetPokerAgentRollLstRp> GetPokerAgentRollLstAsync(GetPokerAgentRollLstRt pRt);
         GetPokerAgentRollLstRp GetPokerAgentRollLst(GetPokerAgentRollLstRt pRt);
         Task<GetPokerAgentRollDtl_ByRowIDRp> GetPokerAgentRollDtl_ByRowIDAsync(GetPokerAgentRollDtl_ByRowIDRt pRt);

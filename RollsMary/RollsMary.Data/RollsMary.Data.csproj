@@ -2108,7 +2108,7 @@
     <Compile Include="RequestModels\Poker\GetPokerTranLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTran_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Poker\GetTableRt.cs" />
-    <Compile Include="RequestModels\Poker\SetPokerReserveRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerReserveWithPokerNickNameRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollLstRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerInsuranceTranDtlRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerTranAgentRt.cs" />
