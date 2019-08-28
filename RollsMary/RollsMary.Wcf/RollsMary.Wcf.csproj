@@ -117,6 +117,7 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ExcelTemplate\RptAgentRemarkHisLst.xlsx" />
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
     <Content Include="Global.asax" />
     <Content Include="HTMLPage\css\bootstrap.min.css" />
