@@ -106,7 +106,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
                 wRefRID = pAgentRowID,
                 wType = pType,
                 wUpdDt = pCurrentTime,
-                wCategory = ConstantString.DOCUMENT_CAT_AGENT,
+                wCategory = ConstantString.DOCUMENT_CAT_AGENTMD,
                 wDesc = pDesc ?? string.Empty,
                 wDocExt = ext.Length > 1 ? ext.Substring(1) : ext,
                 wDocName = Path.GetFileNameWithoutExtension(pFileName),
