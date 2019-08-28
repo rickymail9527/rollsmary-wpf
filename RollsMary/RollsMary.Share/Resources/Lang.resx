@@ -32372,7 +32372,7 @@
   <data name="typeSUNERP_REMITTANCE_CUTSHIFT_Core" xml:space="preserve">
     <value>匯款截更</value>
   </data>
-  <data name="action_UPDATE_CI_COMM_Core" xml:space="preserve">
+  <data name="action_UPDATE_CI_COMM_type" xml:space="preserve">
     <value>更新公司IOU額外權限</value>
   </data>
   <data name="txtUse" xml:space="preserve">
