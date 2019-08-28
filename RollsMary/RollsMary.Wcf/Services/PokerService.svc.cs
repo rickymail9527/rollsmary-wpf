@@ -540,14 +540,14 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetPokerReserveRp SetPokerReserve(SetPokerReserveRt pRt) {
-            SetPokerReserveRp _rp = new SetPokerReserveRp();
+        public SetPokerReserveWithPokerNickNameRp SetPokerReserveWithPokerNickName(SetPokerReserveWithPokerNickNameRt pRt) {
+            SetPokerReserveWithPokerNickNameRp _rp = new SetPokerReserveWithPokerNickNameRp();
             int? _errCode = 0;
             string _msg = String.Empty;
 
             try {
                 PokerInfo _info = new PokerInfo();
-                _info.SetPokerReserve(pRt, ref _errCode, ref _msg);
+                _info.SetPokerReserveWithPokerNickName(pRt, ref _errCode, ref _msg);
                 _rp.ErrCode = _errCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

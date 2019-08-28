@@ -51,6 +51,15 @@
                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                         SelectedItem="{Binding PokerReserveData}">
+                        <sc:ListViewEx.ItemContainerStyle>
+                            <Style TargetType="{x:Type ListViewItem}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding RecStage}" Value="WAITING">
+                                        <Setter Property="Background" Value="#CCCCCC" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </sc:ListViewEx.ItemContainerStyle>
                         <sc:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn Header="">
@@ -66,11 +75,15 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding GameType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtPokerGameType}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding CompCName}" Header="{x:Static lang:Lang.global_txtComp}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding TableCName}" Header="{x:Static lang:Lang.global_txtGambleTable}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtPokerActivityNo}" />
+                                <GridViewColumn
+                                    Width="100"
+                                    DisplayMemberBinding="{Binding PokerDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                    Header="{x:Static lang:Lang.wDate}" />
                                 <GridViewColumn
                                     Width="150"
                                     DisplayMemberBinding="{Binding AgentCode_Display}"
                                     Header="{x:Static lang:Lang.wAgentCode_Display}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtPokerActivityNo}" />
                                 <GridViewColumn
                                     Width="100"
                                     DisplayMemberBinding="{Binding ReservedDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
@@ -79,10 +92,7 @@
                                     Width="100"
                                     DisplayMemberBinding="{Binding ReservedCount}"
                                     Header="{x:Static lang:Lang.txtPokerReservedCount}" />
-                                <GridViewColumn
-                                    Width="100"
-                                    DisplayMemberBinding="{Binding PokerDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                                    Header="{x:Static lang:Lang.wDate}" />
+
                                 <GridViewColumn DisplayMemberBinding="{Binding UpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                 <GridViewColumn
                                     Width="170"

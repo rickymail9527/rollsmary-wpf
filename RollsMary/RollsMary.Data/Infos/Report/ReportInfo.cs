@@ -2460,7 +2460,7 @@ namespace RollsMary.Data.Infos {
                 }
                 return _lst;
             } catch (Exception e) {
-                AcsUtils.WriteEvtLog("GetAgentRemarkHis", e);
+                AcsUtils.WriteEvtLog("GetRptAgentRemarkHis", e);
                 throw new Exception(e.Message);
             }
         }
@@ -2477,7 +2477,7 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-		
+
         public List<WS_OPDB.GetRptOperateResult> GetRptOperate(WS_OPDB.GetRptOperateRt pRt) {
             List<WS_OPDB.GetRptOperateResult> _lst = new List<WS_OPDB.GetRptOperateResult>();
             WS_OPDB.OperateDbSoapClient _opDbs = new WS_OPDB.OperateDbSoapClient();

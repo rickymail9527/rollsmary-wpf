@@ -298,6 +298,11 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             foreach (var item in _modelList) {
                                                 _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
                                             }
+                                        } else if (__queryName == QueryName.PokerReserveList) {
+                                            List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
+                                            }
                                         } else {
                                             //_context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         }

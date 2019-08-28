@@ -60,7 +60,7 @@ namespace RollsMary.Marker.ViewModel {
                 if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL) {
                     __IsAgentSummary = true;
                     __ApplicationRefRID = ParamIn.bRefNo;
-                    __prevCurrCode = ((CreditDtlPresetModel)ParamIn).pCurrCode;
+                    __prevCurrCode = ParamIn.bCurrCode;
                     LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
                 }
             }
@@ -529,11 +529,11 @@ namespace RollsMary.Marker.ViewModel {
 
         private void PopupCreditTranTmp(long pRowID, ActionType pActionType) {
             CreatePopup(typeof(CreditDtlPresetView), "CreditDtlPresetView",
-                    new CreditDtlPresetModel {
+                    new ModelBase {
                         bAgentCodeIn = UcAgentCodeVM.wAgentCodeIn,
                         bRowID = pRowID,
                         bActionType = pActionType,
-                        pCurrCode = CreditTranData.wCurrCode
+                        bCurrCode = CreditTranData.wCurrCode
                     },
                     true, pActionType);
         }

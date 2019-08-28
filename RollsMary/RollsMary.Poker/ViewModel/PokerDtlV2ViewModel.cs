@@ -206,10 +206,6 @@ namespace RollsMary.Poker.ViewModel {
             }
 
 
-
-
-
-
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
@@ -1581,7 +1577,7 @@ namespace RollsMary.Poker.ViewModel {
                     IsEnableSendSMSButton = false;
                 }
                 GetPokerAgentRollDtlListData(selectedAgentRollTran.PokerAgentRollRID);
-                LoadPokerTranLst();
+                //  LoadPokerTranLst();
 
 
 

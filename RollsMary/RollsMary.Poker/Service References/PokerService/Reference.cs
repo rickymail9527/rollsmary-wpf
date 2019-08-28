@@ -3009,6 +3009,12 @@ namespace RollsMary.Poker.PokerService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pPokerTranRIDField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPokerTranRecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableCodeInField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -3058,16 +3064,62 @@ namespace RollsMary.Poker.PokerService {
                 this.pPokerTranRIDField = value;
             }
         }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPokerTranRecStage {
+            get {
+                return this.pPokerTranRecStageField;
+            }
+            set {
+                this.pPokerTranRecStageField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableCodeIn {
+            get {
+                return this.pTableCodeInField;
+            }
+            set {
+                this.pTableCodeInField = value;
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerReserveRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerReserveWithPokerNickNameRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class SetPokerReserveRt : RollsMary.SMS.SMSService.BaseListRt {
+    public partial class SetPokerReserveWithPokerNickNameRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PokerAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PokerNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Poker.PokerService.PokerReserveItem[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PokerAgentCodeIn {
+            get {
+                return this.PokerAgentCodeInField;
+            }
+            set {
+                this.PokerAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PokerNickName {
+            get {
+                return this.PokerNickNameField;
+            }
+            set {
+                this.PokerNickNameField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Poker.PokerService.PokerReserveItem[] pLst {
@@ -3103,6 +3155,9 @@ namespace RollsMary.Poker.PokerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string GameTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsInsertInviteField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> PokerAgentRollRIDField;
@@ -3191,6 +3246,16 @@ namespace RollsMary.Poker.PokerService {
             }
             set {
                 this.GameTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsInsertInvite {
+            get {
+                return this.IsInsertInviteField;
+            }
+            set {
+                this.IsInsertInviteField = value;
             }
         }
         
@@ -7637,9 +7702,9 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerReserveRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerReserveWithPokerNickNameRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
     [System.SerializableAttribute()]
-    public partial class SetPokerReserveRp : RollsMary.Base.BaseService.BaseRp {
+    public partial class SetPokerReserveWithPokerNickNameRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -12564,10 +12629,16 @@ namespace RollsMary.Poker.PokerService {
         private string GameTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PokerAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long PokerAgentRollRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime PokerDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PokerNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long PokerReserveRIDField;
@@ -12736,6 +12807,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PokerAgentCodeIn {
+            get {
+                return this.PokerAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PokerAgentCodeInField, value) != true)) {
+                    this.PokerAgentCodeInField = value;
+                    this.RaisePropertyChanged("PokerAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long PokerAgentRollRID {
             get {
                 return this.PokerAgentRollRIDField;
@@ -12757,6 +12841,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.PokerDateField.Equals(value) != true)) {
                     this.PokerDateField = value;
                     this.RaisePropertyChanged("PokerDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PokerNickName {
+            get {
+                return this.PokerNickNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PokerNickNameField, value) != true)) {
+                    this.PokerNickNameField = value;
+                    this.RaisePropertyChanged("PokerNickName");
                 }
             }
         }
@@ -15693,16 +15790,10 @@ namespace RollsMary.Poker.PokerService {
         private System.DateTime CrtTimestampField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long ExpField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char IsActivatePokerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRankField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int LevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string LevelChangedField;
@@ -15717,7 +15808,13 @@ namespace RollsMary.Poker.PokerService {
         private char PokerShowWinPercentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int RankField;
+        private int RankingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RecExpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RecLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
@@ -15858,19 +15955,6 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long Exp {
-            get {
-                return this.ExpField;
-            }
-            set {
-                if ((this.ExpField.Equals(value) != true)) {
-                    this.ExpField = value;
-                    this.RaisePropertyChanged("Exp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public char IsActivatePoker {
             get {
                 return this.IsActivatePokerField;
@@ -15892,19 +15976,6 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.LastRankField.Equals(value) != true)) {
                     this.LastRankField = value;
                     this.RaisePropertyChanged("LastRank");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Level {
-            get {
-                return this.LevelField;
-            }
-            set {
-                if ((this.LevelField.Equals(value) != true)) {
-                    this.LevelField = value;
-                    this.RaisePropertyChanged("Level");
                 }
             }
         }
@@ -15962,14 +16033,40 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Rank {
+        public int Ranking {
             get {
-                return this.RankField;
+                return this.RankingField;
             }
             set {
-                if ((this.RankField.Equals(value) != true)) {
-                    this.RankField = value;
-                    this.RaisePropertyChanged("Rank");
+                if ((this.RankingField.Equals(value) != true)) {
+                    this.RankingField = value;
+                    this.RaisePropertyChanged("Ranking");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RecExp {
+            get {
+                return this.RecExpField;
+            }
+            set {
+                if ((this.RecExpField.Equals(value) != true)) {
+                    this.RecExpField = value;
+                    this.RaisePropertyChanged("RecExp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RecLevel {
+            get {
+                return this.RecLevelField;
+            }
+            set {
+                if ((this.RecLevelField.Equals(value) != true)) {
+                    this.RecLevelField = value;
+                    this.RaisePropertyChanged("RecLevel");
                 }
             }
         }
@@ -17715,11 +17812,11 @@ namespace RollsMary.Poker.PokerService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/GetPokerReserveLst", ReplyAction="http://tempuri.org/IPokerService/GetPokerReserveLstResponse")]
         System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetPokerReserveLstRp> GetPokerReserveLstAsync(RollsMary.Poker.PokerService.GetPokerReserveLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/SetPokerReserve", ReplyAction="http://tempuri.org/IPokerService/SetPokerReserveResponse")]
-        RollsMary.Poker.PokerService.SetPokerReserveRp SetPokerReserve(RollsMary.Poker.PokerService.SetPokerReserveRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/SetPokerReserveWithPokerNickName", ReplyAction="http://tempuri.org/IPokerService/SetPokerReserveWithPokerNickNameResponse")]
+        RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRp SetPokerReserveWithPokerNickName(RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/SetPokerReserve", ReplyAction="http://tempuri.org/IPokerService/SetPokerReserveResponse")]
-        System.Threading.Tasks.Task<RollsMary.Poker.PokerService.SetPokerReserveRp> SetPokerReserveAsync(RollsMary.Poker.PokerService.SetPokerReserveRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/SetPokerReserveWithPokerNickName", ReplyAction="http://tempuri.org/IPokerService/SetPokerReserveWithPokerNickNameResponse")]
+        System.Threading.Tasks.Task<RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRp> SetPokerReserveWithPokerNickNameAsync(RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/GetPokerAgentRollDtl_ByRowID", ReplyAction="http://tempuri.org/IPokerService/GetPokerAgentRollDtl_ByRowIDResponse")]
         RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRp GetPokerAgentRollDtl_ByRowID(RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRt pRt);
@@ -18049,12 +18146,12 @@ namespace RollsMary.Poker.PokerService {
             return base.Channel.GetPokerReserveLstAsync(pRt);
         }
         
-        public RollsMary.Poker.PokerService.SetPokerReserveRp SetPokerReserve(RollsMary.Poker.PokerService.SetPokerReserveRt pRt) {
-            return base.Channel.SetPokerReserve(pRt);
+        public RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRp SetPokerReserveWithPokerNickName(RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRt pRt) {
+            return base.Channel.SetPokerReserveWithPokerNickName(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Poker.PokerService.SetPokerReserveRp> SetPokerReserveAsync(RollsMary.Poker.PokerService.SetPokerReserveRt pRt) {
-            return base.Channel.SetPokerReserveAsync(pRt);
+        public System.Threading.Tasks.Task<RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRp> SetPokerReserveWithPokerNickNameAsync(RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRt pRt) {
+            return base.Channel.SetPokerReserveWithPokerNickNameAsync(pRt);
         }
         
         public RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRp GetPokerAgentRollDtl_ByRowID(RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRt pRt) {

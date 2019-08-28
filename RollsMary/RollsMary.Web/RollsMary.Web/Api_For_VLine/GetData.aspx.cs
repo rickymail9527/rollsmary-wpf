@@ -293,46 +293,31 @@ namespace RollsMary.Web.Api_For_VLine {
                                 pYearMonth = __yearMth
                             }, ref __errMsg);
 
-                        __responseXml = new XElement("result",
-                                    new XElement("Code", __errCode),
-                                    new XElement("Msg", "Success"),
-                                    new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
-                                    new XElement("Count", _result.Count),
-                                    from p in _result
-                                    select new XElement("Data",
-                                            new XElement("agentCodeIn", p.wAgentCodeIn),
-                                            new XElement("totalIou", p.wTtlAmt),
-                                            new XElement("personalIou", p.wPersonalAmt),
-                                            new XElement("subIou", p.wSubAmt),
-                                            new XElement("rollingAmount", p.wPersonalRoll),
-                                            new XElement("dnRollingAmount", p.wSubRoll)
-                                            ),
-                                   new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
-                        /*        
-                        List<spqGetAgentSummary_AmountByCageResult> _result = __wcf.GetAgentSummary_AmountByCageByAgentCode(__agentCode, __yearMth);
+                        if (_result != null && _result.Count > 0) {
+                            string _agentCodeIn = _result.Select(q => q.wAgentCodeIn).FirstOrDefault();
 
-                        if (__errCode == 0) {
                             __responseXml = new XElement("result",
-                                            new XElement("Code", __errCode),
-                                            new XElement("Msg", "Success"),
-                                            new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
-                                            new XElement("Count", _result.Count),
+                                        new XElement("Code", __errCode),
+                                        new XElement("Msg", "Success"),
+                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
+                                        new XElement("Count", _result.Count),
+                                        new XElement("Data",
+                                            new XElement("agentCodeIn", _agentCodeIn),
+                                            new XElement("totalIou", _result.Sum(q => q.wPersonalAmtHKD + q.wSubAmtHKD)),
+                                            new XElement("personalIou", _result.Sum(q => q.wPersonalAmtHKD)),
+                                            new XElement("subIou", _result.Sum(q => q.wSubAmtHKD)),
+                                            new XElement("rollingAmount", _result.Sum(q => q.wPersonalRoll)),
+                                            new XElement("dnRollingAmount", _result.Sum(q => q.wSubRoll)),
                                             from p in _result
-                                            select new XElement("Data",
-                                                    new XElement("CompNo", p.wCompNo),
-                                                    new XElement("CompCName", p.wCompCName),
-                                                    new XElement("RollingAmount", Math.Round(p.wRollingAmount ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("ChipCardAmount", Math.Round(p.wBAmount ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("IOUAmount", Math.Round(p.wIOUAmount ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("ExpAmount", Math.Round(p.wExpAmount ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("ExpAmountUO", Math.Round(p.wExpAmountUO ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("DrinkShareAmount", Math.Round(p.wDrinkShareAmount ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("DrinkNonShareAmount", Math.Round(p.wDrinkNonShareAmount ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("BFDrinkAmount", Math.Round(p.wBFDrinkAmount ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("BFExpAmount", Math.Round(p.wBFExpAmount ?? 0, 2, MidpointRounding.AwayFromZero)),
-                                                    new XElement("CommAmount", Math.Round(p.wCommAmount ?? 0, 2, MidpointRounding.AwayFromZero))
-                                                    ));
-                        }*/
+                                            select new XElement("currencyData",
+                                                    new XElement("totalIou", p.wPersonalAmt + p.wSubAmt),
+                                                    new XElement("personalIou", p.wPersonalAmt),
+                                                    new XElement("subIou", p.wSubAmt),
+                                                    new XElement("rollingAmount", p.wPersonalRoll),
+                                                    new XElement("dnRollingAmount", p.wSubRoll)
+                                                )),
+                                       new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
+                        }
                     }
                 } catch (Exception ex) {
                     __errCode = 2;
@@ -359,22 +344,26 @@ namespace RollsMary.Web.Api_For_VLine {
                     bPageNum = __pageNo
                 }, ref __errMsg);
             if (__errCode == 0) {
+                var _resultAgent = _result.Select(i => new { i.wAgentCode, i.wCompNo, i.wAmountHKD }).Distinct();
+
                 __responseXml = new XElement("result",
                           new XElement("Code", __errCode),
                           new XElement("Msg", "Success"),
                           new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
                           new XElement("Count", _result.Count),
-                          from p in _result
+                          from p in _resultAgent
                           select new XElement("Data",
                                   new XElement("agentCode", p.wAgentCode),
                                   new XElement("compno", p.wCompNo),
-                                  new XElement("iouAmount", p.wAmountHKD)
-                                  ),
-                                   new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
+                                  new XElement("iouAmount", p.wAmountHKD),
+                                  from d in _result.Where(q => q.wAgentCode == p.wAgentCode && q.wCompNo == p.wCompNo)
+                                  select new XElement("currencyData",
+                                    new XElement("currency", d.wCurrCode),
+                                    new XElement("amount", d.wAmount)
+                                    )
+                            ),
+                          new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
             }
-
-
-            //}
 
         }
 
@@ -407,6 +396,7 @@ namespace RollsMary.Web.Api_For_VLine {
                                                 new XElement("acsid", p.RowID),
                                                 new XElement("agentCode", p.wAgentCode),
                                                 new XElement("customer", p.wBorrower),
+                                                new XElement("currency", p.wCurrCode),
                                                 new XElement("amount", p.wAmount),
                                                 new XElement("dt", p.wCurDateTime.ToString(ConstantString.STR_DATETIME_LONG)),
                                                 new XElement("refNo", p.wRefNo),
@@ -458,6 +448,7 @@ namespace RollsMary.Web.Api_For_VLine {
                                             new XElement("acsid", p.RowID),
                                             new XElement("agentCode", p.wAgentCode),
                                             new XElement("customer", p.wBorrower),
+                                            new XElement("currency", p.wCurrCode),
                                             new XElement("amount", p.wAmount),
                                             new XElement("outstanding", p.wOutstanding),
                                             new XElement("dt", p.wCurDateTime.ToString(ConstantString.STR_DATETIME_LONG)),
@@ -496,19 +487,24 @@ namespace RollsMary.Web.Api_For_VLine {
                             bPageNum = __pageNo
                         }, ref __errMsg);
                 if (__errCode == 0) {
+                    var _resultCage = _result.Select(i => new { i.wCompNo, i.wCageCodeIn }).Distinct();
                     __responseXml =
                         new XElement("result",
                                     new XElement("Code", __errCode),
                                     new XElement("Msg", "Success"),
                                     new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
                                     new XElement("Count", _result.Count),
-                                    from p in _result
+                                    from p in _resultCage
                                     select new XElement("Data",
                                             new XElement("compNo", p.wCompNo),
                                             new XElement("cageCodeIn", p.wCageCodeIn),
-                                            new XElement("rolling", p.wRolling)//,
-                                                                               //new XElement("RecordCount", p.wRecordCount)
-                                            ),
+                                            new XElement("rolling", _result.Where(q => q.wCageCodeIn == p.wCageCodeIn).Sum(q => q.wRolling)),
+                                            from r in _result.Where(q => q.wCageCodeIn == p.wCageCodeIn)
+                                            select new XElement("Data",
+                                                new XElement("currency", r.wCurrCode),
+                                                new XElement("rolling", r.wRolling)
+                                            )
+                                   ),
                                    new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
                 }
                 //}
@@ -550,6 +546,7 @@ namespace RollsMary.Web.Api_For_VLine {
                                             new XElement("inDatetime", p.wInDatetime),
                                             new XElement("outDatetime", p.wOutDatetime),
                                             new XElement("compNo", p.wCompNo),
+                                            new XElement("currency", p.wCurrCode),
                                             new XElement("rolling", p.wRolling),
                                             new XElement("winloss", p.wWinLoss),
                                             new XElement("tranNo", p.wTranNo),
@@ -603,6 +600,7 @@ namespace RollsMary.Web.Api_For_VLine {
                                         from p in _result
                                         select new XElement("Data",
                                                 new XElement("agentCode", p.wAgentCode),
+                                                new XElement("currency", p.wCurrCode),
                                                 new XElement("rolling", p.wRolling),
                                                 new XElement("compNo", p.wCompNo),
                                                 new XElement("rollingDatetime", p.wRollDateTime),
@@ -658,6 +656,7 @@ namespace RollsMary.Web.Api_For_VLine {
                                             new XElement("compNo", p.wCompNo),
                                             new XElement("agentCode", p.wAgentCode),
                                             new XElement("customer", p.wCustName),
+                                            new XElement("currency", p.wCurrCode),
                                             new XElement("winloss", p.wWinLoss),
                                             new XElement("exitRemark", p.wLeaveRemark),
                                             new XElement("capitalRemark", p.wCapitalRemark),
@@ -712,6 +711,7 @@ namespace RollsMary.Web.Api_For_VLine {
                                             new XElement("acsid", p.RowID),
                                             new XElement("compNo", p.wCompNo),
                                             new XElement("expenseType", p.wExpType),
+                                            new XElement("currency", p.wCurrCode),
                                             new XElement("amount", p.wAmount),
                                             new XElement("customer", p.wCustName),
                                             new XElement("expDatetime", p.wDate),
@@ -739,20 +739,28 @@ namespace RollsMary.Web.Api_For_VLine {
                             bPageNum = __pageNo
                         }, ref __errMsg);
                 if (__errCode == 0) {
+                    var _resultAgent = _result.Select(i => new { i.wAgentCode, i.wCompNo, i.wRecordCount }).Distinct();
+
                     __responseXml =
                         new XElement("result",
                                     new XElement("Code", __errCode),
                                     new XElement("Msg", "Success"),
                                     new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
                                     new XElement("Count", _result.Count),
-                                    from p in _result
+                                    from p in _resultAgent
                                     select new XElement("Data",
                                             new XElement("agentCode", p.wAgentCode),
                                             new XElement("compNo", p.wCompNo),
-                                            new XElement("chipBBalance", p.wChipBBalance),
-                                            new XElement("chipIBalance", p.wChipIBalance),
-                                            new XElement("RecordCount", p.wRecordCount)
+                                            new XElement("chipBBalance", _result.Where(q => q.wAgentCode == p.wAgentCode && q.wCompNo == p.wCompNo).Sum(q => q.wChipBBalanceHKD)),
+                                            new XElement("chipIBalance", _result.Where(q => q.wAgentCode == p.wAgentCode && q.wCompNo == p.wCompNo).Sum(q => q.wChipIBalanceHKD)),
+                                            from r in _result.Where(q => q.wAgentCode == p.wAgentCode && q.wCompNo == p.wCompNo)
+                                            select new XElement("currencyData",
+                                                new XElement("currency", r.wCurrCode),
+                                                new XElement("chipBBalance", r.wChipBBalance),
+                                                new XElement("chipIBalance", r.wChipIBalance)
                                             ),
+                                            new XElement("RecordCount", p.wRecordCount)
+                                       ),
                                    new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
                 }
             } catch (Exception ex) {
@@ -799,6 +807,7 @@ namespace RollsMary.Web.Api_For_VLine {
                                             new XElement("acsid", p.RowID),
                                             new XElement("agentCode", p.wAgentCode),
                                             new XElement("compNo", p.wCompNo),
+                                            new XElement("currency", p.wCurrCode),
                                             new XElement("amount", p.wAmount),
                                             new XElement("remark", p.wRemark),
                                             new XElement("dt", p.wDate),

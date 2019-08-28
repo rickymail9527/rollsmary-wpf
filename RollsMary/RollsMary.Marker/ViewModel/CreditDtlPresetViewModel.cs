@@ -43,15 +43,15 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         public override void Preload() {
-            var m = ParamIn as CreditDtlPresetModel;
+            //var m = ParamIn as CreditDtlPresetModel;
             CreditTranPresetURemarkOptList = new ObservableCollection<Option>(CreditTranPresetURemarkOpt.Options);
 
             if (ParamIn != null) {
-                __Rowid = m.bRowID;
-                __CurrCode = m.pCurrCode;
-                __PageType = m.bActionType;
-                __AgentCodeIn = m.bAgentCodeIn;
-                __RefRID = m.bRefNo;
+                __Rowid = ParamIn.bRowID;
+                __CurrCode = ParamIn.bCurrCode;
+                __PageType = ParamIn.bActionType;
+                __AgentCodeIn = ParamIn.bAgentCodeIn;
+                __RefRID = ParamIn.bRefNo;
             }
             //            Set_CommandEnable(CommandLst.DelCommand, __PageType == ActionType.EDIT);
             LoadData();
