@@ -6,13 +6,14 @@ CREATE PROCEDURE  [spq].[GetRptAgentSummaryCredit]
 (
 /*  	
 	版面:	報表 -> 信貸額況列表
-	exec [spq].[GetRptAgentSummaryCredit]  '1000010180','macau', 'Y' ,''
+	exec [spq].[GetRptAgentSummaryCredit]  '1000010180','macau', 'Y' ,'','N'
 
 */
     @pAgentCodeIn			VARCHAR(14) = '',
 	@pLocation				VARCHAR(15) = 'macau',
 	@pShowSubLevel			VARCHAR(1) = 'N',
-	@pLineGrp				NVARCHAR(10)		--20170516 R#30577 加上wLineGrp處理
+	@pLineGrp				NVARCHAR(10),		--20170516 R#30577 加上wLineGrp處理
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
 )
 AS
 BEGIN
@@ -24,12 +25,12 @@ BEGIN
 	DECLARE @sSHRInterfaceOn VARCHAR(1) = 'N'
 	DECLARE @sKey INT = 1, @sKeyMax INT;
 
-	/*for demo
+	--for demo
 
-	DECLARE @sRtn AS TABLE
+/*	DECLARE @sRtn AS TABLE
 	(
 		wAgentCode	NVARCHAR(20) ,
-		wAgentCName	 NVARCHAR(30) ,
+		wAgentCName	 NVARCHAR(50) ,
 		wStoreCashChip	NUMERIC(18,4) ,
 		wHoldChipAmt	NUMERIC(18,4) ,
 		wIOUPenalty	NUMERIC(18,4) ,
@@ -70,7 +71,7 @@ BEGIN
 	)
 
 	SELECT * FROM @sRtn RETURN;
-	*/
+	--*/
 
 	--戶口/包括下線
     CREATE TABLE #sTmpLevelList (
@@ -100,7 +101,7 @@ BEGIN
 	CREATE TABLE #sRtnSummaryList(
 	    wAgentCodeIn VARCHAR(14),
 		wAgentCode   NVARCHAR(20), --A 戶口	
-		wAgentCName   NVARCHAR(30), --B 姓名
+		wAgentCName   NVARCHAR(50), --B 姓名
 		wStoreCashChip NUMERIC(18,4),--C 全球結存
 		wHoldChipAmt   NUMERIC(18,4), --D 凍結存款
 		wIOUPenalty  NUMERIC(18,4), --AM M
@@ -981,6 +982,7 @@ BEGIN
 			#sRtnAgentExpCreditAmt AS ec ON ec.wAgentCodeIn = c.wAgentCodeIn
 		LEFT JOIN dbo.mAgent AS ma ON s.wAgentCodeIn = ma.wAgentCodeIn		--20170516 R#30577 加上wLineGrp處理
 		WHERE @pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ma.wViewGrp = @pLineGrp	--20170516 R#30577 加上wLineGrp處理
+		AND ma.wAgentCodeIn IS NOT NULL and (ma.wStatus='A' OR @pIncludeInactiveAccount='Y')
 		ORDER BY s.wAgentCode;
 
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL

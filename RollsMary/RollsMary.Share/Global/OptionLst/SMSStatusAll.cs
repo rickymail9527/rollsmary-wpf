@@ -101,6 +101,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY.ToString(), Title = Lang.txtSMSSCMv3MoreThanEightMillionDaily });
 
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString(), Title = Lang.txtSMSAgentProfileCreditSet });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString(), Title = Lang.txtSMSAgentProfileConditionSet_MarkerReturnDay });
         }
 
         public static List<Option> OptionsType {

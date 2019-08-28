@@ -15,6 +15,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "EB", Title = Lang.txtTelbV2 });   //EB 好E投
 
             __lst_TB.Add(new Option() { Key = "TB", Title = Lang.global_txtTelB }); //TB 電投
+
+            __lst_TB.Add(new Option() { Key = "EB", Title = Lang.txtTelbV2 });   //EB 好E投
         }
 
         public static List<Option> Options { get { return __lst; } }

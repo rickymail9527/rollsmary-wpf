@@ -68,7 +68,8 @@ BEGIN
 	INNER JOIN cteAllBplayTran AS ft
 		ON ftd.wBPlayTranRID = ft.RowID
 	WHERE v.wBPlayTranDtlRID = @pBPlayTranDtlRID
-	AND wInOutType = 'TIPS'
+	AND (v.wInOutType = 'TIPS' OR v.wInOutType = 'CASH') -- 2018-12-28：OP#4997，加多一種類型“取現”
 END
+
 
 GO

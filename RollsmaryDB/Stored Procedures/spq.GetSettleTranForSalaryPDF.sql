@@ -13,13 +13,23 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllSettleTran AS (
 		 SELECT wAgentCodeIn, wSettleLineGrp, wStatus, wYearMth, wLocationGrp FROM dbo.eSettleTran AS est
 		 UNION ALL
-		 SELECT wAgentCodeIn, wSettleLineGrp, wStatus, wYearMth, wLocationGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+		 SELECT wAgentCodeIn, wSettleLineGrp, wStatus, wYearMth, wLocationGrp FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	)
 	SELECT DISTINCT est.wAgentCodeIn FROM cteAllSettleTran AS est
 	WHERE ISNULL(est.wSettleLineGrp, '') = ''

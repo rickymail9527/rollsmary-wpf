@@ -46,7 +46,7 @@ BEGIN
 					SELECT
 						RowID = 0
 						,wRefRowID = @pRequestID
-						,wProcessID = CASE WHEN @pIsSuccess = 'Y' THEN 'RESPONSE_SUCCESS' ELSE 'RESPONSE_FAIL' END 
+						,wProcessID = CASE WHEN @pIsSuccess = 'Y' THEN 'RESPONSE_SUCCESS' WHEN @pIsSuccess = 'L' THEN 'RESPONSE_LOG' ELSE 'RESPONSE_FAIL' END 
 						,wStartDateTime = dbo.fnUTC8Now()									
 						,wQueryStr = @pQueryStr						
 					FOR
@@ -64,40 +64,42 @@ BEGIN
 
 			---------------------------------------------------------------------------------------------------
 
-				-- Update Header
-				SET @sXMLStr = (
-					SELECT
-						RowID 
-						,wType
-						,wProcessType
-						,wAgentCodeIn
-						,wAgentCodeIn_Auth
-						,wCurDateTime
-						,wReferGuid
-						,wGuid=@pGUID
-						,wStatus=CASE WHEN @pIsSuccess = 'Y' THEN 'C' ELSE 'F' END 
-						,wOneTimePassword						
-						,wFailCnt
-						,wIVRFailCnt
-						,wSysFailCnt
-						,wResetOTPCnt
-					from 
-						dbo.eApiAuthTran h
-					where 
-						h.RowID =@pRequestID				
-				FOR
-					XML RAW('Record'),
-						ROOT('DataSet')
-				);				
-
-				INSERT INTO #Api_ReturnRowID
-				EXEC [spa].[SetApiAuthTran] @sXMLStr, 'U', 99, '', @pErrCode OUTPUT, @pErrMsg OUTPUT;
-			
-				IF (@pErrCode != 0)
+				IF	@pIsSuccess <> 'L'
 				BEGIN
-					RAISERROR (@pErrMsg, 16, 1);     
+					-- Update Header
+					SET @sXMLStr = (
+						SELECT
+							RowID 
+							,wType
+							,wProcessType
+							,wAgentCodeIn
+							,wAgentCodeIn_Auth
+							,wCurDateTime
+							,wReferGuid
+							,wGuid = CASE WHEN ISNULL(@pGUID,'')  = '' THEN h.wGuid ELSE @pGUID END  
+							,wStatus=CASE WHEN @pIsSuccess = 'Y' THEN 'C' ELSE 'F' END 
+							,wOneTimePassword						
+							,wFailCnt
+							,wIVRFailCnt
+							,wSysFailCnt
+							,wResetOTPCnt
+						from 
+							dbo.eApiAuthTran h
+						where 
+							h.RowID =@pRequestID				
+					FOR
+						XML RAW('Record'),
+							ROOT('DataSet')
+					);
+				
+					INSERT INTO #Api_ReturnRowID
+					EXEC [spa].[SetApiAuthTran] @sXMLStr, 'U', 99, '', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+			
+					IF (@pErrCode != 0)
+					BEGIN
+						RAISERROR (@pErrMsg, 16, 1);     
+					END
 				END
-
 			---------------------------------------------------------------------------------------------------
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
@@ -143,4 +145,6 @@ BEGIN
 		DROP TABLE #Api_ReturnRowID
 
 END
+
+
 GO

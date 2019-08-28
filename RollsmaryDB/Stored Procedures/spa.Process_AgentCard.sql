@@ -6,10 +6,14 @@ GO
 	Rollex.Web\Services\Wcf.cs Process_AgentCard
 */
 CREATE PROCEDURE [spa].[Process_AgentCard]
+/*
+	    版面A：API_UO
+	    2019-08-16 OP#29647,wShopName字段長度由NVARCHAR(30)改為NVARCHAR(100)
+*/
 	@pTxId					VARCHAR(14),
 	@pCompNo				INT,
 	@pCardNo				VARCHAR(50), 
-	@pShopName				NVARCHAR(30),
+	@pShopName				NVARCHAR(100),
 	@pInternalTx			VARCHAR(2), 
 	@pCardType				VARCHAR(2), 
 	@pTxTime				DATETIME , 
@@ -107,7 +111,7 @@ BEGIN
 		wAgentCodeIn	VARCHAR(14),
 		wCustName		NVARCHAR(200),
 		wAuthorizer_CRM		NVARCHAR(200),
-		wShopName		NVARCHAR(30),
+		wShopName		NVARCHAR(100),
 		wAmount			NUMERIC(18,4),
 		wExpType		VARCHAR(2),
 		wRemark			NVARCHAR(500),
@@ -218,7 +222,7 @@ BEGIN
 					Select @pCompNo, @sCageCodeIn, @sCardCodeIn, @sEliteCodeIn, ISNULL(@sDate,CAST(@pTxTime AS DATE)), GETDATE(),
 						@pCurrCode,'UO', (CASE WHEN @pCompsumptionType = '8' OR @pCompsumptionType = '5' THEN 'X' ELSE 'DC' END) as wDeductType,
 						'', @sShift, @sPeriodCodeIn, @sAgentCodeIn, @pCustName, @pAuthorizer_CRM,
-						(CASE WHEN LEN(@pShopName) > 30 THEN SUBSTRING(@pShopName,1,30) ELSE @pShopName END) as wShopName,
+						(CASE WHEN LEN(@pShopName) > 100 THEN SUBSTRING(@pShopName,1,100) ELSE @pShopName END) as wShopName,
 						@pTotalPrice, (CASE WHEN @pInternalTx = '1' THEN 'I' ELSE 'E' END) as wExpType,
 						(CASE WHEN @pCompsumptionType = '8' OR @pCompsumptionType = '5' THEN  N'此消費不需要扣食額('+CAST(@pTotalPrice AS NVARCHAR(50))+') ' ELSE '' END) as wRemark,
 						@pTxId, 'N',@pExpCategory, @pProductCategory, @pProductDetail,

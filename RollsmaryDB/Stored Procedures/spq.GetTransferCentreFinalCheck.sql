@@ -66,6 +66,7 @@ BEGIN
 		,wChipStoreType			VARCHAR(10)
 		,wCustomerRid			BIGINT
 		,wCustomerCName			NVARCHAR(100)
+		,wPrtPage				INT
 	);
 
 	EXEC sp_xml_removedocument @sDocHandle 
@@ -133,7 +134,6 @@ BEGIN
 		END 
 
 		----------------------------------------------------------------------------------------------------------------------------------------
-		
 		--Checking Bal
 		--櫃數唔平
 		;WITH cte_CheckBal AS (
@@ -191,8 +191,110 @@ BEGIN
 			RETURN 0;
 
 		END 
+		--------------------------------------------------------------------------------------------------------------------------------------------
+		--Checking IOU and Chip Out
+		IF ( (SELECT COUNT(*) FROM #sTranTable tt WHERE tt.wTransferType IN ('IOU') AND tt.wTransferTranType = 'TO') > 0 
+		AND (SELECT COUNT(*) FROM #sTranTable tt WHERE tt.wTransferType IN ('CHIP') AND tt.wType = 'B' AND tt.wTransferTranType = 'FROM') > 0 )
+		BEGIN
+		
+
+			--;WITH cteIOU AS (
+			--	SELECT tt.wCompNo, tt.wCageCodeIn, tt.wCounter, SUM(wAmount) AS wIOUAmount  FROM #sTranTable tt
+			--	WHERE tt.wTransferType IN ('IOU','SPIOU')
+			--	AND tt.wTransferTranType = 'TO'
+			--	GROUP BY tt.wCompNo, tt.wCageCodeIn, tt.wCounter
+			--)
+			--	SELECT iou.wCompNo, iou.wCageCodeIn, iou.wCounter, iou.wIOUAmount, SUM(tt.wAmount * CASE WHEN tt.wTransferTranType = 'FROM' THEN 1 ELSE -1 END) AS wAmount FROM #sTranTable tt
+			--	INNER JOIN cteIOU iou
+			--	ON tt.wCompNo = iou.wCompNo
+			--	AND tt.wCageCodeIn = iou.wCageCodeIn
+			--	AND tt.wCounter = iou.wCounter
+			--	WHERE (tt.wTransferType = 'CHIP' OR tt.wTransferType = 'CAPITAL' AND tt.wType = 'F')
+			--	AND tt.wAction = 'Y' 
+			--	GROUP BY iou.wCompNo, iou.wCageCodeIn, iou.wCounter, iou.wIOUAmount
+			
 
 
+			DECLARE @sIOUDiffCount INT = 0
+
+			;WITH cteIOU AS (
+				SELECT tt.wCompNo, tt.wCageCodeIn, tt.wCounter, SUM(tt.wAmount + tt.wPenalty) AS wIOUAmount  FROM #sTranTable tt
+				WHERE tt.wTransferType IN ('IOU')
+				AND tt.wTransferTranType = 'TO'
+				GROUP BY tt.wCompNo, tt.wCageCodeIn, tt.wCounter
+			), cteIOUWithChip AS (
+				SELECT iou.wCompNo, iou.wCageCodeIn, iou.wCounter, iou.wIOUAmount, 
+				SUM((tt.wAmount + tt.wPenalty) * CASE WHEN tt.wTransferTranType = 'FROM' THEN 1 ELSE -1 END) AS wAmount FROM #sTranTable tt
+				INNER JOIN cteIOU iou
+				ON tt.wCompNo = iou.wCompNo
+				AND tt.wCageCodeIn = iou.wCageCodeIn
+				AND tt.wCounter = iou.wCounter
+				WHERE (tt.wTransferType = 'CHIP' OR (tt.wTransferType = 'CAPITAL' AND tt.wType = 'F'))
+				AND tt.wAction = 'Y' 
+				GROUP BY iou.wCompNo, iou.wCageCodeIn, iou.wCounter, iou.wIOUAmount
+			)
+
+			SELECT @sIOUDiffCount = COUNT(*) FROM cteIOUWithChip WHERE wIOUAmount <> wAmount
+
+			IF (@sIOUDiffCount > 0)
+			BEGIN
+
+				SET @sFinalLogErrMsg = CONCAT(@pXML_Log,CHAR(10),CHAR(11),CHAR(10),CHAR(11),'---------------------',CHAR(10),CHAR(11),CHAR(10),CHAR(11)
+				--,@pAgentBal_Log,CHAR(10),CHAR(11),CHAR(10),CHAR(11),'---------------------',CHAR(10),CHAR(11),CHAR(10),CHAR(11)
+				--,@pTransferModelDtl_Log,CHAR(10),CHAR(11),CHAR(10),CHAR(11),'---------------------',CHAR(10),CHAR(11),CHAR(10),CHAR(11)
+				,cast(@pXMLTranTable as nvarchar(max)),CHAR(10),CHAR(11),CHAR(10),CHAR(11),'---------------------',CHAR(10),CHAR(11),CHAR(10),CHAR(11)
+				);	
+
+			    -- Write Log
+  				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'GetTransferCentre_FC4', @sFinalLogErrMsg, @pErrCode OUTPUT, @pErrMsg OUTPUT
+  
+				SET @pErrCode = 10008004
+				SET @pErrMsg = N'Update Error FC4';              
+		
+				RETURN 0;
+			END
+			
+			--如果一條數都冇都係錯------------------------------------
+
+			;WITH cteIOU AS (
+				SELECT tt.wCompNo, tt.wCageCodeIn, tt.wCounter, SUM(tt.wAmount + tt.wPenalty) AS wIOUAmount  FROM #sTranTable tt
+				WHERE tt.wTransferType IN ('IOU')
+				AND tt.wTransferTranType = 'TO'
+				GROUP BY tt.wCompNo, tt.wCageCodeIn, tt.wCounter
+			), cteIOUWithChip AS (
+				SELECT iou.wCompNo, iou.wCageCodeIn, iou.wCounter, iou.wIOUAmount, 
+				SUM((tt.wAmount + tt.wPenalty) * CASE WHEN tt.wTransferTranType = 'FROM' THEN 1 ELSE -1 END) AS wAmount FROM #sTranTable tt
+				INNER JOIN cteIOU iou
+				ON tt.wCompNo = iou.wCompNo
+				AND tt.wCageCodeIn = iou.wCageCodeIn
+				AND tt.wCounter = iou.wCounter
+				WHERE (tt.wTransferType = 'CHIP' OR (tt.wTransferType = 'CAPITAL' AND tt.wType = 'F'))
+				AND tt.wAction = 'Y' 
+				GROUP BY iou.wCompNo, iou.wCageCodeIn, iou.wCounter, iou.wIOUAmount
+			)
+
+			SELECT @sIOUDiffCount = COUNT(*) FROM cteIOUWithChip 
+
+			IF (@sIOUDiffCount = 0)
+			BEGIN
+
+				
+				SET @sFinalLogErrMsg = CONCAT(@pXML_Log,CHAR(10),CHAR(11),CHAR(10),CHAR(11),'---------------------',CHAR(10),CHAR(11),CHAR(10),CHAR(11)
+				--,@pAgentBal_Log,CHAR(10),CHAR(11),CHAR(10),CHAR(11),'---------------------',CHAR(10),CHAR(11),CHAR(10),CHAR(11)
+				--,@pTransferModelDtl_Log,CHAR(10),CHAR(11),CHAR(10),CHAR(11),'---------------------',CHAR(10),CHAR(11),CHAR(10),CHAR(11)
+				,cast(@pXMLTranTable as nvarchar(max)),CHAR(10),CHAR(11),CHAR(10),CHAR(11),'---------------------',CHAR(10),CHAR(11),CHAR(10),CHAR(11)
+				);	
+
+			    -- Write Log
+  				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'GetTransferCentre_FC4', @sFinalLogErrMsg, @pErrCode OUTPUT, @pErrMsg OUTPUT
+  
+				SET @pErrCode = 10008004
+				SET @pErrMsg = N'Update Error FC4';              
+		
+				RETURN 0;
+			END
+
+		END
 		--------------------------------------------------------------------------------------------------------------------------------------------
 	END	
 
@@ -200,4 +302,10 @@ BEGIN
 		DROP TABLE #sTranTable
 
 END
+
+
+
+
+
+
 GO

@@ -93,5 +93,7 @@ CREATE UNIQUE NONCLUSTERED INDEX [eRollTranDtlRatio_idx] ON [dbo].[eRollTranDtlR
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtlRatio02] ON [dbo].[eRollTranDtlRatio] ([wRollRatio]) INCLUDE ([wReferRID], [wRollTypeCode]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
 GO
+EXEC sp_addextendedproperty N'MS_Description', N'eRollTranDtl.RowID', 'SCHEMA', N'dbo', 'TABLE', N'eRollTranDtlRatio', 'COLUMN', N'wReferRID'
+GO
 EXEC sp_addextendedproperty N'MS_Description', N'CASH/CAPITAL/IOU/CIOU', 'SCHEMA', N'dbo', 'TABLE', N'eRollTranDtlRatio', 'COLUMN', N'wRollTypeCode'
 GO

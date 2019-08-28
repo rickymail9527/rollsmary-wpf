@@ -33,5 +33,7 @@ namespace RollsMary.WebAPI.BTM.Properties {
                 return ((string)(this["RollsMaryConnectionString"]));
             }
         }
+        
+
     }
 }

@@ -48,6 +48,15 @@ namespace RollsMary.WebAPI.SUN.IMService {
             //XMPPHelper.SetLicense();
             __xmppClient = new XmppClientConnection();
 
+            __xmppClient.OnLogin += __xmppClient_OnLogin;
+            __xmppClient.OnAuthError += __xmppClient_OnAuthError; ;
+            __xmppClient.OnError += __xmppClient_OnError; ;
+            __xmppClient.OnMessage += __xmppClient_OnMessage;
+            __xmppClient.OnStreamError += __xmppClient_OnStreamError;
+            __xmppClient.OnReadXml += __xmppClient_OnReadXml;
+            __xmppClient.OnWriteXml += __xmppClient_OnWriteXml;
+            __xmppClient.OnSaslStart += __xmppClient_OnSaslStart;
+            __xmppClient.OnSocketError += __xmppClient_OnSocketError;
 
             __mm = new MucManager(__xmppClient);
 
@@ -81,20 +90,17 @@ namespace RollsMary.WebAPI.SUN.IMService {
             __xmppClient.Username = jid.User;
             __xmppClient.Server = jid.Server;
             __xmppClient.ConnectServer = jid.Server;
-            __xmppClient.AutoResolveConnectServer = true;
+            __xmppClient.AutoResolveConnectServer = false;//true 有overflow error
             __xmppClient.Port = XMPPHelper.Port;
-            __xmppClient.OnLogin += __xmppClient_OnLogin;
-            __xmppClient.OnAuthError += __xmppClient_OnAuthError; ;
-            __xmppClient.OnError += __xmppClient_OnError; ;
-            __xmppClient.OnMessage += __xmppClient_OnMessage;
-            __xmppClient.OnStreamError += __xmppClient_OnStreamError;
-            __xmppClient.OnReadXml += __xmppClient_OnReadXml;
-            __xmppClient.OnWriteXml += __xmppClient_OnWriteXml;
-            __xmppClient.OnSaslStart += __xmppClient_OnSaslStart;
+            __xmppClient.Resource = "sun";//为了区别resouce name，不踢mary的同一账号下线
             __userid = name;
             __xmppClient.Open();
             return loginResult.Task;
             //Console.WriteLine("XMPP hashcode: " + __xmppClient.GetHashCode());
+        }
+
+        private void __xmppClient_OnSocketError(object sender, Exception ex) {
+            loginResult?.TrySetResult(false);
         }
 
         private void __xmppClient_OnStreamError(object sender, agsXMPP.Xml.Dom.Element e) {
@@ -325,7 +331,7 @@ namespace RollsMary.WebAPI.SUN.IMService {
             if (array.Length == 2) {
                 userid = array[0];
                 name = array[1];
-            } else if (array.Length == 3) {
+            } else if (array.Length >= 3) {
                 dept = array[0];
                 userid = array[1];
                 name = array[2];
@@ -346,7 +352,7 @@ namespace RollsMary.WebAPI.SUN.IMService {
             //__xmppClient.Close();
             //__instance = null;
             //__isAuth = false;
-            //loginResult?.TrySetResult(false);
+            loginResult?.TrySetResult(false);
         }
 
         private void __xmppClient_OnAuthError(object sender, agsXMPP.Xml.Dom.Element e) {

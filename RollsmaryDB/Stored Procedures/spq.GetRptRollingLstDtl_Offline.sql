@@ -245,20 +245,30 @@ BEGIN
 			(@pShowSubLevel ='Y'))
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@pFDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	-- All RollTran
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wCompNo, wCageCodeIn, wDate, wRolling, wShift, wRollDateTime, wYear, wMonth, wFxRate, wFxRateChip, wUpdBy, wRemark
-		from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wCageCodeIn, wDate, wRolling, wShift, wRollDateTime, wYear, wMonth, wFxRate, wFxRateChip, wUpdBy, wRemark
 		from RollsMary.dbo.eRollTranDtl WITH (nolock)
 		UNION ALL
         Select RowID, wTranNo, wCompNo, wCageCodeIn, wDate, wRolling, wShift, wRollDateTime, wYear, wMonth, wFxRate, wFxRateChip, wUpdBy, wRemark
-		from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wCageCodeIn, wDate, wRolling, wShift, wRollDateTime, wYear, wMonth, wFxRate, wFxRateChip, wUpdBy, wRemark
 		from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)
@@ -274,7 +284,7 @@ BEGIN
 	;WITH cteAllWriteRollTran AS
 	(
 		Select RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode
-		from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode
 		from RollsMary_Offline.dbo.eRollTran WITH (nolock)
@@ -284,7 +294,7 @@ BEGIN
 		from RollsMary.arch.vwRollTran vrt WITH (nolock)
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
 		WHERE wrt.wTranNo IS NULL
-		AND @sUseArch = 'Y'
+		AND @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wRefNoBPlay, ert.wCardCode, ert.wAgentCodeIn, ert.wTranNo, ert.wShowType, ert.wPlayType, ert.wCustType, ert.wChipCode, ert.wCurrCode, ert.wSettleCurrCode
 		from RollsMary.dbo.eRollTran ert WITH (nolock)
@@ -301,7 +311,7 @@ BEGIN
 	cteAllRollTranDtlForeign AS (
 	   SELECT wTranNo FROM RollsMary.dbo.eRollTranDtlForeign AS ertdf
 	   UNION ALL
-	   SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+	   SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 	)
 	SELECT DISTINCT rt.* INTO #sAllRollTran
 	FROM #sAllRollTranDtl rtd WITH (nolock)
@@ -323,16 +333,16 @@ BEGIN
 		;WITH cteAllRollTranDtlForeign AS (
 			 SELECT wTranNo FROM RollsMary.dbo.eRollTranDtlForeign AS ertdf
 			 UNION ALL
-			 SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+			 SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 		),
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'            
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'            
 	     ),
 		RollRatioSum AS (
 			SELECT wReferRID, 
@@ -412,16 +422,16 @@ BEGIN
 		WITH cteAllRollTranDtlForeign AS (
 			 SELECT wTranNo FROM RollsMary.dbo.eRollTranDtlForeign AS ertdf
 			 UNION ALL
-			 SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+			 SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 		),
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
             SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     ),
 		RollRatioSum AS (
 			SELECT wReferRID, 

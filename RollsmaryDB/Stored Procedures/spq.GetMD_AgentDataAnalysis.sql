@@ -35,8 +35,14 @@ AS
 	SELECT *  FROM @sRtnTable;
 	RETURN;*/
 
-       DECLARE @sUseArch VARCHAR(1)
-	
+       --DECLARE @sUseArch VARCHAR(1)
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheTeamMembers VARCHAR(1),
+				@sUseArcheIOUTran VARCHAR(1),
+				@sUseArcheAgentContact VARCHAR(1),
+				@sUseArcheCustWinLossTran VARCHAR(1),
+				@sUseArcheTeamTarget VARCHAR(1);
 
         DECLARE @sCurYearMth VARCHAR(6) ,
             @sCurDateTime DATETIME2(7) ,
@@ -197,7 +203,38 @@ AS
                                                            RIGHT(@sCurYearMth,
                                                               2), 1)));
 
-		
+
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheTeamMembers OUTPUT;	
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
+
+		SET @sTable = 'eTeamTarget';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheTeamTarget OUTPUT;
+							 							
+														
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = @sCurMonthStartDate;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
+							 							
         SELECT  @sGroupID = wGroupID
         FROM    dbo.mTeam mt
         WHERE   mt.wYearMth = CASE WHEN @sIsCurrent = 'Y' THEN ''
@@ -224,7 +261,8 @@ AS
                         AND sp.wCageCodeIn = @sDefaultMainCageCodeIn
                         AND sp.wYear = LEFT(@sCurYearMth, 4);
 
-        SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+        --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+
 
      --獲取所有組員
         INSERT  INTO #sAllTeamMembers
@@ -260,7 +298,7 @@ AS
                         wYearMth ,
                         wUsrRID
                 FROM    arch.vwTeamMembers AS vtm WITH ( NOLOCK )
-                WHERE   @sUseArch = 'Y'
+                WHERE   @sUseArcheTeamMembers = 'Y'
                         AND @sIsCurrent = 'N'
                         AND vtm.wYearMth = @sCurYearMth
                         AND vtm.wStatus = 'A'
@@ -627,7 +665,7 @@ AS
                                         INNER JOIN dbo.eIOUTran iou WITH ( NOLOCK ) ON tala.wAgentCodeIn = iou.wAgentCodeIn
                                                               AND iou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( iou.wLastSettleDate > @sCurMonthEndDate
                                                               OR iou.wStatus = 'O'
                                                               )
@@ -648,11 +686,11 @@ AS
                                                    @sCurMonthEndDate)
                                           - ISNULL(aiou.wCreditDay, 0) + 1 ) AS wDayPassed
                                FROM     #sTmpAgentListAmt tala
-                                        INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+                                        INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON @sUseArcheIOUTran = 'Y'
 															  AND tala.wAgentCodeIn = aiou.wAgentCodeIn
                                                               AND aiou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( aiou.wLastSettleDate > @sCurMonthEndDate
                                                               OR aiou.wStatus = 'O'
                                                               )
@@ -797,7 +835,7 @@ AS
             BEGIN
 		--判斷Agent是否接觸過
 
-                SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime)
+                --SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime)
 
 		; WITH    cteAgentContactCurrentMonth
                           AS ( SELECT   ac.wAgentCodeIn
@@ -814,7 +852,7 @@ AS
                                SELECT   ac.wAgentCodeIn
                                FROM     arch.vwAgentContact ac
                                         INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-                               WHERE    @sUseArch = 'Y'
+                               WHERE    @sUseArcheAgentContact = 'Y'
                                         AND ac.wContactDateTime BETWEEN @sCurMonthStartDateTime AND @sCurMonthEndDateTime
                                         AND ac.wStatus = 'A'
                                GROUP BY ac.wAgentCodeIn
@@ -1102,7 +1140,7 @@ AS
 		--OPERATE_ROLLING		 營運轉碼目標				 TargetRollingOperate   
 		--CNY_ROLLING			 人民幣轉碼目標				 TargetRollingCNY	  
                 
-                SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+                --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
                 
                 ;WITH    cteAllTeamTarget
                           AS ( SELECT   ett.wType ,
@@ -1115,7 +1153,7 @@ AS
                                SELECT   vtt.wType ,
                                         vtt.wTarget
                                FROM     arch.vwTeamTarget vtt
-                               WHERE    @sUseArch = 'Y'
+                               WHERE    @sUseArcheTeamTarget = 'Y'
                                         AND vtt.wYearMth = @sCurYearMth
                                         AND vtt.wStatus = 'A'
                                         AND vtt.wTeamRid = @pTeamRID
@@ -1487,7 +1525,7 @@ AS
                           AS ( SELECT   wRefNo
                                FROM     arch.vwIOUTran
                                WHERE    wTranType IN ( 'CIO', 'IO', 'SIO',
-                                                       'SO' )
+                                                       'SO','PO' )
                                         AND wStatus = 'C'
                                         AND wLastSettleDate >= @sCurYearMthFm
                                         AND wLastSettleDate <= @sCurYearMthTo
@@ -1495,33 +1533,35 @@ AS
                                SELECT   wRefNo
                                FROM     dbo.eIOUTran
                                WHERE    wTranType IN ( 'CIO', 'IO', 'SIO',
-                                                       'SO' )
+                                                       'SO','PO' )
                                         AND wStatus = 'C'
                                         AND wLastSettleDate >= @sCurYearMthFm
                                         AND wLastSettleDate <= @sCurYearMthTo
                              ),
                         cteAllRollTranDtl
-                          AS ( SELECT   RowID ,
-                                        wTranNo ,
-                                        wIOURefNo ,
-                                        wAgentCodeIn ,
+                          AS ( SELECT   erd.RowID ,
+                                        erd.wTranNo ,
+                                        ertdi.wIOURefNo ,
+                                        erd.wAgentCodeIn ,
                                         wRollingHKD
-                               FROM     arch.vwRollTranDtl
-                               WHERE    wYear = @sCurYear
-                                        AND wMonth = @sCurMonth
-                                        AND wIOURefNo IS NOT NULL
-                                        AND wIOURefNo <> ''
+                               FROM     arch.vwRollTranDtl erd
+							   LEFT JOIN dbo.eRollTranDtlIOU ertdi ON erd.RowID=ertdi.wReferRID
+                               WHERE    erd.wYear = @sCurYear
+                                        AND erd.wMonth = @sCurMonth
+                                        AND ertdi.wIOURefNo IS NOT NULL
+                                        AND ertdi.wIOURefNo <> ''
                                UNION ALL
-                               SELECT   RowID ,
-                                        wTranNo ,
-                                        wIOURefNo ,
+                               SELECT   erd.RowID ,
+                                        erd.wTranNo ,
+                                        ertdi.wIOURefNo ,
                                         wAgentCodeIn ,
                                         wRollingHKD
-                               FROM     dbo.eRollTranDtl
+                               FROM     dbo.eRollTranDtl erd
+							   LEFT JOIN dbo.eRollTranDtlIOU ertdi ON erd.RowID=ertdi.wReferRID
                                WHERE    wYear = @sCurYear
                                         AND wMonth = @sCurMonth
-                                        AND wIOURefNo IS NOT NULL
-                                        AND wIOURefNo <> ''
+                                        AND ertdi.wIOURefNo IS NOT NULL
+                                        AND ertdi.wIOURefNo <> ''
                              ),
                         cteCurrentRollTranDtl
                           AS ( SELECT DISTINCT
@@ -1923,7 +1963,7 @@ AS
 
 		--Top-->入場次數   (所有跟進戶口場面入場（客人）入場次數)  
 
-	        SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDate)
+	        --SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDate)
 
 		;WITH    cteAllCustWinLossTran
                           AS ( SELECT   RowID ,
@@ -1935,7 +1975,7 @@ AS
                                SELECT   RowID ,
                                         wRollTranNo
                                FROM     arch.vwCustWinLossTran AS vcwlt WITH ( NOLOCK )
-                               WHERE    @sUseArch = 'Y' AND vcwlt.wStartTime BETWEEN @sCurMonthStartDate
+                               WHERE    @sUseArcheCustWinLossTran = 'Y' AND vcwlt.wStartTime BETWEEN @sCurMonthStartDate
                                                          AND  @sCurMonthEndDate
                              ),
                         cteAllRollTran
@@ -2028,7 +2068,7 @@ AS
 
 
 		--Top-->接觸次數
-                SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime)
+                --SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime)
 
 		;WITH    cteUniqueAgentList
                           AS ( SELECT DISTINCT
@@ -2050,7 +2090,7 @@ AS
                                SELECT   COUNT(1) AS wAgentContactCnt
                                FROM     arch.vwAgentContact vac WITH ( NOLOCK )
                                         INNER JOIN cteUniqueAgentList tal ON tal.wAgentCodeIn = vac.wAgentCodeIn
-                               WHERE    @sUseArch = 'Y'
+                               WHERE    @sUseArcheAgentContact = 'Y'
                                         AND vac.wContactDateTime BETWEEN @sCurMonthStartDateTime AND @sCurMonthEndDateTime
                                         AND vac.wStatus = 'A'
                                GROUP BY vac.wAgentCodeIn
@@ -2314,7 +2354,8 @@ AS
                                               + wCashLoanAmt
                                               + wMasterCasinoCreditAmt
                                               + wCreditAmtYellow
-                                              + wCreditAmtForeign) ,
+                                              + wCreditAmtForeign
+											  + wPokerCreditAmt) ,
                             @sTtlRealOutStanding = SUM(wRealOutstanding_CAP
                                                        + wRealOutstanding_MTH
                                                        + wRealOutstanding_MASTER
@@ -2323,7 +2364,8 @@ AS
                                                        + wRealOutstanding_CIO
                                                        + wOutstanding_CH
                                                        + wRealOutstanding_Y
-                                                       + wRealOutstanding_F) ,
+                                                       + wRealOutstanding_F
+													   + wRealOutstanding_POKER) ,
                             @sTtlRealOutStanding_OD = SUM(wRealOutstanding_CAP_OD
                                                           + wRealOutstanding_MTH_OD
                                                           + wRealOutstanding_MASTER_OD
@@ -2332,7 +2374,8 @@ AS
                                                           + wRealOutstanding_CIO_OD
                                                           + wOutstanding_CH_OD
                                                           + wRealOutstanding_Y_OD
-                                                          + wRealOutstanding_F_OD)
+                                                          + wRealOutstanding_F_OD
+														  + wRealOutstanding_POKER_OD)
                     FROM    dbo.mAgentCredit mac
                             INNER JOIN cteAgentList al ON mac.wAgentCodeIn = al.wAgentCodeIn
                                                           AND ( ( @sIsCurrent = 'Y'
@@ -3409,8 +3452,13 @@ AS
                             GROUP BY IIF(cg.wAgentCodeIn IS NULL, 'PlaceInGift_NoGift', N'PlaceInGift_YesGift') ,
                                     IIF(cg.wAgentCodeIn IS NULL, N'未禮遇', N'已禮遇')--入場-->入場記錄      (跟進戶口[本月有入場] / [31-60天前有入場] / [61-90天前有入場] / [流失(90天以上無入場)] 獨立戶口%)
 		
-                SELECT @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime))
-                
+                --SELECT @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime))
+				SET @sTable = 'eCustWinLossTran';
+				SET @sDateTime = DATEADD(DAY, -90, @sCurDateTime);
+				EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+									@pDateTime = @sDateTime,  -- varchar(20)
+									@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;          
+									      
                 ;WITH    cteAllCustWinLossTran
                           AS ( SELECT   RowID ,
                                         wRollTranNo ,
@@ -3426,7 +3474,7 @@ AS
                                         wRollTranNo ,
                                         wStartTime
                                FROM     arch.vwCustWinLossTran AS vcwlt WITH ( NOLOCK )
-                               WHERE    @sUseArch = 'Y' AND vcwlt.wStartTime BETWEEN DATEADD(DAY,
+                               WHERE    @sUseArcheCustWinLossTran = 'Y' AND vcwlt.wStartTime BETWEEN DATEADD(DAY,
                                                               -90,
                                                               @sCurDateTime)
                                                          AND  @sCurDateTime
@@ -4716,7 +4764,8 @@ AS
                                                    + wRealOutstanding_CIO_OD
                                                    + wOutstanding_CH_OD
                                                    + wRealOutstanding_Y_OD
-                                                   + wRealOutstanding_F_OD), 0) AS wTTLOutstanding_OD　-- 總過期
+                                                   + wRealOutstanding_F_OD
+												   + wRealOutstanding_POKER), 0) AS wTTLOutstanding_OD　-- 總過期
                                FROM     dbo.mAgentCredit mac
                                WHERE    ( ( @sIsCurrent = 'Y'
                                             AND mac.wType = 'LIVE'
@@ -4946,6 +4995,9 @@ AS
         IF OBJECT_ID('tempdb..#sAgentFollow') IS NOT NULL
             DROP TABLE #sAgentFollow;
     END;
+
+
+
 
 
 

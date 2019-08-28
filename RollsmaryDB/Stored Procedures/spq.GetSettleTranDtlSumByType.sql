@@ -48,8 +48,25 @@ BEGIN
 		RETURN
 	--*/
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+			DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchSettleTran_TryRun VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
 
 	SELECT 
 	   mc.wCurrCode, 
@@ -82,12 +99,12 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wSettleTranNo, wAgentCodeIn, wTranType, wPoint, wExpense, wComm, wSettleCompNo, wSettleCageCodeIn,
 				wRolling, wRemark, wRelateSettleTranNo, wRelateKey, wProcessType, wCurrCode  
-				FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 			),
 			cteAllSettleTran AS (
 			    SELECT est.wLocationGrp, est.wSettleTranNo, est.wAgentCodeIn, est.wGuid, est.wYearMth, est.wSettleLineGrp, est.wStatus FROM dbo.eSettleTran AS est
 			    UNION ALL
-			    SELECT vst.wLocationGrp, vst.wSettleTranNo, vst.wAgentCodeIn, vst.wGuid, vst.wYearMth, vst.wSettleLineGrp, vst.wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			    SELECT vst.wLocationGrp, vst.wSettleTranNo, vst.wAgentCodeIn, vst.wGuid, vst.wYearMth, vst.wSettleLineGrp, vst.wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 		     )
 			SELECT 
 				isnull(ROW_NUMBER() OVER (
@@ -163,12 +180,12 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wSettleTranNo, wAgentCodeIn, wTranType, wSettleCompNo, wSettleCageCodeIn, wCurrCode, wRolling,
 				wComm, wRemark, wPoint, wRelateSettleTranNo 
-				FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 			),
 			cteAllSettleTran AS (
 			    SELECT est.wLocationGrp, est.wSettleTranNo, est.wAgentCodeIn, est.wGuid, est.wYearMth, est.wSettleLineGrp, est.wStatus FROM dbo.eSettleTran AS est
 			    UNION ALL
-			    SELECT vst.wLocationGrp, vst.wSettleTranNo, vst.wAgentCodeIn, vst.wGuid, vst.wYearMth, vst.wSettleLineGrp, vst.wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			    SELECT vst.wLocationGrp, vst.wSettleTranNo, vst.wAgentCodeIn, vst.wGuid, vst.wYearMth, vst.wSettleLineGrp, vst.wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 		     )
 			SELECT 
 				isnull(ROW_NUMBER() OVER (
@@ -237,12 +254,12 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wSettleTranNo, wAgentCodeIn, wTranType, wPoint, wExpense, wComm, wSettleCompNo, wSettleCageCodeIn,
 				wRolling, wRemark, wRelateSettleTranNo, wRelateKey, wProcessType, wCurrCode  
-				FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 			),
 			cteAllSettleTran_TryRun AS (
 				SELECT wLocationGrp, wSettleTranNo, wAgentCodeIn, wGuid, wYearMth, wSettleLineGrp, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 				UNION ALL
-				SELECT wLocationGrp, wSettleTranNo, wAgentCodeIn, wGuid, wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+				SELECT wLocationGrp, wSettleTranNo, wAgentCodeIn, wGuid, wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran = 'Y'
 		     )
 			SELECT 
 				isnull(ROW_NUMBER() OVER (
@@ -318,12 +335,12 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wSettleTranNo, wAgentCodeIn, wTranType, wSettleCompNo, wSettleCageCodeIn, wCurrCode, wRolling,
 				wComm, wRemark, wPoint, wRelateSettleTranNo 
-				FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 			),
 			cteAllSettleTran_TryRun AS (
 				SELECT wLocationGrp, wSettleTranNo, wAgentCodeIn, wGuid, wYearMth, wSettleLineGrp, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 				UNION ALL
-				SELECT wLocationGrp, wSettleTranNo, wAgentCodeIn, wGuid, wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+				SELECT wLocationGrp, wSettleTranNo, wAgentCodeIn, wGuid, wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 		     )
 			SELECT 
 				isnull(ROW_NUMBER() OVER (

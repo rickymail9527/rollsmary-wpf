@@ -40,6 +40,48 @@ CREATE PROCEDURE [dbo].[spqGetMarkerReport]
 AS
 BEGIN
 	SET NOCOUNT ON	
+
+	--Declare  @MarkerReport table(
+	--	RowID bigint,
+	--	wDate datetime,
+	--	wCurDateTime datetime,
+	--	wCName nvarchar(10) , 
+	--	wRefNo varchar(15) , 
+	--	wTranType varchar(5) , 
+	--	wIOUType nvarchar(10) , 
+	--	wAgentCodeIn varchar(14) , 
+	--	wAgentCode nvarchar(20) , 
+	--	wAgentCode_Display nvarchar(40) , 
+	--	wAgentCName nvarchar(30) , 
+	--	wDnAgentCode nvarchar(20) , 		
+	--	wDnAgentCName nvarchar(30) ,
+	--	wDnAgentCode_Display nvarchar(40) , 
+	--	wLineGrp nvarchar(10) , 
+	--	wBorrower nvarchar(100) , 
+	--	wDueDate datetime,
+	--	wCurrCode varchar(3) , 
+	--	wAmount NUMERIC(18,4),
+	--	wAmountHKD NUMERIC(18,4),
+	--	wOutstanding NUMERIC(18,4),
+	--	wOverdueDay int,
+	--	wRemark  nvarchar(500) , 
+	--	wTranGroup nvarchar(5) , 
+	--	wAgentCodeInRoll varchar(18) , 
+	--	wAgentRoll nvarchar(20) , 
+	--	wAgentRollCName nvarchar(30) , 
+	--	wOrgDate datetime,
+	--	wCreditDay int,
+	--	wPassDays int,
+	--	wUpdateUser  nvarchar(30) 
+	--	--ag1Sort1 nvarchar(20) ,
+	--	--ag1Sort2 nvarchar(20) ,
+	--	--ag1Sort3 nvarchar(20) ,
+	--	--ag2Sort1 nvarchar(20) ,
+	--	--ag2Sort2 nvarchar(20) ,
+	--	--ag2Sort3 nvarchar(20) 
+	--);
+	--SELECT * FROM @MarkerReport mr RETURN;
+
 	DECLARE @sCompList TABLE
     (
         wCompNo int primary key
@@ -70,45 +112,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wLvlAgentCodeIn varchar(14),
 		wLevel int
-	);
-	--Declare  @MarkerReport table(
-	--	RowID bigint,
-	--	wDate datetime,
-	--	wCurDateTime datetime,
-	--	wCName nvarchar(10) , 
-	--	wRefNo varchar(15) , 
-	--	wTranType varchar(5) , 
-	--	wIOUType nvarchar(10) , 
-	--	wAgentCodeIn varchar(14) , 
-	--	wAgentCode nvarchar(20) , 
-	--	wAgentCode_Display nvarchar(40) , 
-	--	wAgentCName nvarchar(30) , 
-	--	wDnAgentCode nvarchar(20) , 		
-	--	wDnAgentCName nvarchar(30) ,
-	--	wDnAgentCode_Display nvarchar(40) , 
-	--	wLineGrp nvarchar(10) , 
-	--	wBorrower nvarchar(100) , 
-	--	wDueDate datetime,
-	--	wCurrCode varchar(3) , 
-	--	wAmount NUMERIC(18,4),
-	--	wOutstanding NUMERIC(18,4),
-	--	wOverdueDay int,
-	--	wRemark  nvarchar(500) , 
-	--	wTranGroup nvarchar(5) , 
-	--	wAgentCodeInRoll varchar(18) , 
-	--	wAgentRoll nvarchar(20) , 
-	--	wAgentRollCName nvarchar(30) , 
-	--	wOrgDate datetime,
-	--	wCreditDay int,
-	--	wPassDays int,
-	--	wUpdateUser  nvarchar(30) 
-	--	--ag1Sort1 nvarchar(20) ,
-	--	--ag1Sort2 nvarchar(20) ,
-	--	--ag1Sort3 nvarchar(20) ,
-	--	--ag2Sort1 nvarchar(20) ,
-	--	--ag2Sort2 nvarchar(20) ,
-	--	--ag2Sort3 nvarchar(20) 
-	--);
+	);	
 
 	Create   table #Markertmp(
 		RowID bigint identity(1,1) primary key,
@@ -130,7 +134,8 @@ BEGIN
 		wDueDate datetime,
 		wCurrCode varchar(3) , 
 		wAmount NUMERIC(18,4),
-		wOutstanding NUMERIC(18,4),
+		wAmountHKD NUMERIC(18,4),
+		wOutstanding NUMERIC(18,4),		
 		wOverdueDay int,
 		wRemark  nvarchar(500) , 
 		wTranGroup varchar(5) , 
@@ -168,7 +173,8 @@ BEGIN
 		wDueDate datetime,
 		wCurrCode varchar(3) , 
 		wAmount NUMERIC(18,4),
-		wOutstanding NUMERIC(18,4),
+		wAmountHKD NUMERIC(18,4),
+		wOutstanding NUMERIC(18,4),		
 		wOverdueDay int,
 		wRemark  nvarchar(500) , 
 		wTranGroup nvarchar(5) , 
@@ -205,7 +211,7 @@ BEGIN
 	SET @sLocationGrp = (Select top 1 wLocationGrp From mCompany Where wCompNo In (Select wCompNo From @sCompList))
 	SET @sDefaultMainCompNo = dbo.fnGetMainCompNo(null, @sLocationGrp)
 
-	IF (@pIncludeOthLineGrp = 'N') begin
+	IF (@pIncludeOthLineGrp = 'N' AND @pLineGrp = '') begin
 		INSERT INTO #TmpExcludeAgentLst(rAgentCodeIn,rCompNo)
 			SELECT rAgentCodeIn,rCompNo FROM dbo.fnCounterExcludeLineGrpByStr(@pCompNo)	
 	END
@@ -233,18 +239,22 @@ BEGIN
 
 	if @pShowLevel = 0 begin
 			Insert into #sTmpLevelList
-				Select wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
+				Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, 0 as wLevel
 				From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'N','',@pAgentCodeIn,@pShowLevel,'Y') vs 
+				INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = vs.wAgentCodeIn
 				Where ((@pShowSubLevel = 'N' And vs.wAgentCodeIn = vs.wLvlAgentCodeIn) Or
 					    (@pShowSubLevel In ('Y','G')))
+					AND (@pLineGrp = ''	or ma.wLineGrp = @pLineGrp or ISNULL(ma.wViewGrp, '') = @pLineGrp)
 	end
 	else begin
 			Insert into #sTmpLevelList
-				Select wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
+				Select vs.wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
 				From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'N','',@pAgentCodeIn,@pShowLevel,'Y') vs 
+				INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = vs.wAgentCodeIn
 				 where
-					((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn) Or 
+					((@pShowSubLevel = 'N' And vs.wAgentCodeIn = wLvlAgentCodeIn) Or 
 					@pShowSubLevel In ('Y','G'))
+					AND (@pLineGrp = ''	or ma.wLineGrp = @pLineGrp or ISNULL(ma.wViewGrp, '') = @pLineGrp)
 	end
 	-- Get Return IOU List after the cutoffDate
 	-- Normal Marker
@@ -255,7 +265,7 @@ BEGIN
 		Where 
 			--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 			Convert(date, e.wCurDateTime) > @pDate
-			And e.wTranType IN ('SR','IR','CIR') 
+			And e.wTranType IN ('SR','IR','CIR','PR') 
 			And (@pType = '' Or e.wIOUType = @pType)
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn
@@ -285,6 +295,14 @@ BEGIN
     ---------------------------------------------------------------------
     if @pShowLevel = 0 begin
 		-- Normarl Marker
+		;WITH cteTmpIOU AS (
+			SELECT iou.RowID FROM dbo.eIOUTran iou
+			INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = iou.wAgentCodeIn
+			WHERE 
+				((@pLineGrp = '' and not exists (select * from #TmpExcludeAgentLst tmp where tmp.rAgentCodeIn = iou.wAgentCodeIn and tmp.rCompNo=iou.wCompNo) )
+				or 
+				ma.wLineGrp = @pLineGrp or ISNULL(ma.wViewGrp, '') = @pLineGrp)
+		)
 		Insert into #MarkerReport
 			SELECT
 				ROW_NUMBER() OVER (ORDER BY ag2.wSort1, ag2.wSort2, ag2.wSort3, ag.wSort1, ag.wSort2, ag.wSort3, iou.wRefNo ASC, iou.wIOUType ASC) AS RowID,
@@ -294,7 +312,7 @@ BEGIN
 				, 
 				isnull(mc.wCustCName,'') as wBorrower, DATEADD(DAY, wCreditDay-1, CONVERT(date, wCurDateTime)) AS wDueDate,
 				iou.wCurrCode, 
-				(iou.wAmount / 10000) AS wAmount,        
+				(iou.wAmount / 10000) AS wAmount, (iou.wAmountHKD / 10000) AS wAmountHKD,
 				((iou.wAmount - ISNULL(iou.wTotSetAmt, 0) + isnull(ir.wAfterSettleAmt,0)) / 10000) AS wOutstanding,
 				(datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-wCreditDay as wOverdueDay,
 				iou.wRemark,
@@ -304,8 +322,9 @@ BEGIN
 				datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCurrentDate) + 1 as wPassDays, 
 				 usr.wCName as wUpdateUser,ag2.wSort1 as ag2Sort1, ag2.wSort2 as ag2Sort2, ag2.wSort3 as ag2Sort3, ag.wSort1 as ag1Sort1, ag.wSort2 as ag1Sort2, ag.wSort3 as ag1Sort3
 			FROM
-				eIOUTran iou		
-				inner join mCompany comp on iou.wCompNo = comp.wCompNo 
+				eIOUTran iou WITH (NOLOCK)
+				INNER JOIN cteTmpIOU ON cteTmpIOU.RowID = iou.RowID
+				inner join mCompany comp WITH (NOLOCK) on iou.wCompNo = comp.wCompNo 
 				inner join #sTmpLevelList v on v.wAgentCodeIn = iou.wAgentCodeIn 
 				inner join mAgent ag on ag.wAgentCodeIn = v.wAgentCodeIn 
 				inner join mAgent ag2 on ag2.wAgentCodeIn = v.wLvlAgentCodeIn 
@@ -318,10 +337,10 @@ BEGIN
 			And 
 				( ag2.wLineGrp=@pShowLineGrp or @pShowLineGrp='' )
 			And
-				(iou.wTranType In ('IO','CIO') or  
+				(iou.wTranType In ('IO','CIO','PO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
 			AND
 				(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
 			AND
@@ -329,11 +348,7 @@ BEGIN
 			AND
 				(ISNULL(@pRefNo,'') = '' OR iou.wRefNo = @pRefNo)
 			AND
-				Convert(date, iou.wCurDateTime) <= @pDate
-			AND
-				((@pLineGrp = '' and not exists (select * from #TmpExcludeAgentLst tmp where tmp.rAgentCodeIn = iou.wAgentCodeIn and tmp.rCompNo=iou.wCompNo) )
-				or 
-				ag.wLineGrp = @pLineGrp or ag.wViewGrp = @pLineGrp)
+				Convert(date, iou.wCurDateTime) <= @pDate			
 			AND	
 				--((datediff(day, iou.wdate, getdate())+1-iou.wCreditDay) > 
 				--(case when @pShowOverDueOnly = 'N' then ((datediff(day, iou.wdate, getdate())+1-iou.wCreditDay) -1) else 0 end))
@@ -359,7 +374,8 @@ BEGIN
 					,
 					isnull(mc.wCustCName,'') as wBorrower, DATEADD(DAY, wCreditDay-1, CONVERT(date, wCurDateTime)) AS wDueDate,
 					iou.wCurrCode, 
-					convert(decimal(18,4), (iou.wAmountHKD / 10000)) AS wAmount,        
+					convert(decimal(18,4), (iou.wAmountHKD / 10000)) AS wAmount,
+					convert(decimal(18,4), (iou.wAmountHKD / 10000)) AS wAmountHKD,
 					convert(decimal(18,4), ((iou.wAmountHKD - ISNULL(iou.wTotSetAmt, 0) + isnull(ir.wAfterSettleAmt,0)) / 10000)) AS wOutstanding,
 					(datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-wCreditDay as wOverdueDay,
 					iou.wRemark,        
@@ -431,6 +447,7 @@ BEGIN
 				wDueDate ,
 				wCurrCode, 
 				wAmount ,
+				wAmountHKD ,
 				wOutstanding ,
 				wOverdueDay ,
 				wRemark , 
@@ -460,7 +477,7 @@ BEGIN
 				,
 				isnull(mc.wCustCName,'') as wBorrower, DATEADD(DAY, wCreditDay-1, CONVERT(date, wCurDateTime)) AS wDueDate,
 				iou.wCurrCode,
-				(iou.wAmount / 10000) AS wAmount,        
+				(iou.wAmount / 10000) AS wAmount,(iou.wAmountHKD / 10000) AS wAmountHKD,
 				((iou.wAmount - ISNULL(iou.wTotSetAmt, 0) + isnull(ir.wAfterSettleAmt,0)) / 10000) AS wOutstanding,
 				(datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-wCreditDay as wOverdueDay,
 				iou.wRemark,        
@@ -484,10 +501,10 @@ BEGIN
 			And 
 				( ag2.wLineGrp=@pShowLineGrp or @pShowLineGrp='' )
 			And
-				(iou.wTranType In ('IO','CIO') or  
+				(iou.wTranType In ('IO','CIO','PO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
 			AND
 				(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
 			AND
@@ -525,7 +542,7 @@ BEGIN
 				,
 				isnull(mc.wCustCName,'') as wBorrower, DATEADD(DAY, wCreditDay-1, CONVERT(date, wCurDateTime)) AS wDueDate,
 				iou.wCurrCode,
-				convert(decimal(18,4), (iou.wAmountHKD / 10000)) AS wAmount,        
+				convert(decimal(18,4), (iou.wAmountHKD / 10000)) AS wAmount,convert(decimal(18,4), (iou.wAmountHKD / 10000)) AS wAmountHKD,
 		 		convert(decimal(18,4), ((iou.wAmountHKD - ISNULL(iou.wTotSetAmt, 0) + isnull(ir.wAfterSettleAmt,0)) / 10000)) AS wOutstanding,
 				(datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-wCreditDay as wOverdueDay,
 				iou.wRemark,        
@@ -604,6 +621,7 @@ BEGIN
 				wDueDate ,
 				wCurrCode, 
 				wAmount ,
+				wAmountHKD ,
 				wOutstanding ,
 				wOverdueDay ,
 				wRemark , 
@@ -642,6 +660,7 @@ BEGIN
 		DROP TABLE #sTmpLevelList
 
 END
+
 
 
 

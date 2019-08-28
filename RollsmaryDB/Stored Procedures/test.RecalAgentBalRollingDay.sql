@@ -17,8 +17,32 @@ BEGIN
     SET NOCOUNT ON;
     SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTelebetTran VARCHAR(1),
+				@sUseArchPlaceShift VARCHAR(1),
+				@sUseArchTelebetTranInfo_EasyBet VARCHAR(1);
+
+		SET @sTable = 'eTelebetTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchTelebetTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eTelebetTranInfo_EasyBet';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchTelebetTranInfo_EasyBet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'ePlaceShift';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchPlaceShift OUTPUT;	--varchar(1)
 
     CREATE TABLE #sAgentBalRollingDay (
 		wDate					    DATE		    NOT NULL,
@@ -302,7 +326,7 @@ BEGIN
 	),cteAllTelebetTran AS (
 		SELECT RowID, wAgentCodeIn, wSessionID, wRatio FROM dbo.eTelebetTran AS ett WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wSessionID, wRatio  FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wSessionID, wRatio  FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArchTelebetTran = 'Y'
 	), cteBPlayRatio AS
 	(
 		SELECT SUM(bpta.wRatio) AS wRatio, bpta.wBPlayTranRID FROM
@@ -319,7 +343,7 @@ BEGIN
 		FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
 		UNION ALL
 		SELECT RowID, wSessionID, wType, wYearMth, wDate, wCompNo, wCageCodeIn
-		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArchTelebetTranInfo_EasyBet = 'Y'
 	), cteTelebetTranDtlBPlay AS (
 		SELECT wTelebetTranRid, MAX(wBPlayRefNo) AS wBPlayRefNo
 		FROM cteAllTelebetTranDtl ettd
@@ -370,9 +394,9 @@ BEGIN
 	   SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK)
     ),
     cteAllForeignTranDtl AS (
-	   SELECT wAgentCodeIn, wDate, wCompNo, wCageCodeIn, wRolling, wWinLoss, wGameSite, wPeriodCodeIn, wStatusForeign, wCustCurrCode FROM dbo.eForeignTranDtl AS eftd WITH (NOLOCK)
+	   SELECT wAgentCodeIn, wDate, wCompNo, wCageCodeIn, wRolling, wWinLoss, wGameSite, wPeriodCodeIn, wStatusForeign, wCustCurrCode, wCapitalFxRate, wCapitalFxRateDiv, wCapitalCurrCode FROM dbo.eForeignTranDtl AS eftd WITH (NOLOCK)
 	   UNION ALL
-	   SELECT wAgentCodeIn, wDate, wCompNo, wCageCodeIn, wRolling, wWinLoss, wGameSite, wPeriodCodeIn, wStatusForeign, wCustCurrCode FROM arch.vwForeignTranDtl AS vftd WITH (NOLOCK)
+	   SELECT wAgentCodeIn, wDate, wCompNo, wCageCodeIn, wRolling, wWinLoss, wGameSite, wPeriodCodeIn, wStatusForeign, wCustCurrCode, wCapitalFxRate, wCapitalFxRateDiv, wCapitalCurrCode FROM arch.vwForeignTranDtl AS vftd WITH (NOLOCK)
     ),
     cteAllCustWinLossTran AS (
 	   SELECT wDate, wCompNo, wCageCodeIn, wCurrCode, wWinLoss, wFxRate, wRollTranNo FROM dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
@@ -382,7 +406,7 @@ BEGIN
     cteAllPlaceShift AS (
 	   SELECT wCompNo, wCageCodeIn, wDate FROM dbo.ePlaceShift AS eps WITH (NOLOCK)
 	   UNION ALL
-	   SELECT wCompNo, wCageCodeIn, wDate FROM arch.vwPlaceShift AS vps WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wCompNo, wCageCodeIn, wDate FROM arch.vwPlaceShift AS vps WITH (NOLOCK) WHERE @sUseArchPlaceShift = 'Y'
     ),
     cteAllBPlayTran AS (
 	   SELECT wDate, wAgentCodeIn, wCompNo, wCageCodeIn, wCurrCode, wWinLoss, wTelbSessionID, wPeriodCodeIn, wStatus, ISNULL(wIsSecretPlay, 'N') AS wIsSecretPlay FROM dbo.eBPlayTran AS ebpt WITH (NOLOCK)
@@ -455,17 +479,18 @@ BEGIN
 		  eftd.wAgentCodeIn,
 		  eftd.wDate,
 		  eftd.wCompNo,
-		  IIF(curr.wFxRate IS NOT NULL, eftd.wCustCurrCode, mfgs.wCurrCode) AS wCurrCode, --海外點用wCustCurrCode
+		  eftd.wCustCurrCode AS wCurrCode, --海外點用wCustCurrCode
 		  eftd.wCageCodeIn,
 		  wYearMth = msp.wYear + msp.wMonth,
 		  wForeignTran = SUM(eftd.wRolling),
-		  wForeignTranHKD = SUM(eftd.wRolling * ISNULL(curr.wFxRate,mfgs.wCustFxRate / mfgs.wCustFxRateDiv)),
+		  wForeignTranHKD = SUM(eftd.wRolling * ISNULL(mcp.wFxRateDivide, eftd.wCapitalFxRateDiv)),
 		  wWinLoss = SUM(eftd.wWinLoss),
-		  wWinLossHKD = SUM(eftd.wWinLoss * ISNULL(curr.wFxRate,mfgs.wCustFxRate / mfgs.wCustFxRateDiv))
+		  wWinLossHKD = SUM(eftd.wWinLoss * ISNULL(mcp.wFxRateDivide, eftd.wCapitalFxRateDiv))
 	   FROM cteAllForeignTranDtl AS eftd WITH (NOLOCK)
 	   INNER JOIN dbo.mForeignGameSite mfgs WITH (NOLOCK) ON eftd.wGameSite = mfgs.wGameSiteCode
 	   INNER JOIN dbo.mSettlePeriod AS msp WITH (NOLOCK) ON msp.wPeriodCodeIn = eftd.wPeriodCodeIn
-	   LEFT JOIN #tmpCurrRate curr ON curr.wCurrCode = eftd.wCustCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth) --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
+	   LEFT JOIN dbo.mCurrencyPeriod mcp ON mcp.wCurrCode = 'HKD' AND mcp.wToCurrCode = eftd.wCapitalCurrCode AND mcp.wDate = eftd.wDate
+	   --LEFT JOIN #tmpCurrRate curr ON curr.wCurrCode = eftd.wCustCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth) --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
 	   WHERE (   @pAgentCodeIn = ''
 			   OR eftd.wAgentCodeIn = @pAgentCodeIn
 		    )
@@ -483,13 +508,12 @@ BEGIN
 				  OR eftd.wCageCodeIn = @pCageCodeIn
 			   )
 		    AND eftd.wStatusForeign NOT IN ('4', '9')
-	   GROUP BY eftd.wAgentCodeIn,
-			  eftd.wDate,
-			  eftd.wCompNo,
-			 -- mfgs.wCurrCode,
-			  eftd.wCageCodeIn,
-			  msp.wYear + msp.wMonth,
-			  IIF(curr.wFxRate IS NOT NULL, eftd.wCustCurrCode, mfgs.wCurrCode)
+	   GROUP BY msp.wYear + msp.wMonth,
+                eftd.wAgentCodeIn,
+                eftd.wDate,
+                eftd.wCompNo,
+                eftd.wCustCurrCode,
+                eftd.wCageCodeIn
     ),
 	    cteRollTran AS
     (
@@ -508,8 +532,8 @@ BEGIN
 		  wRollingClosedAPlayHKD = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  --wTelAPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E') THEN rtdI.wRolling ELSE 0 END), 0),
 		  --wTelAPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
-		  wTelAPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E') THEN IIF(mctl.wSessionID IS NULL, 0, rtdI.wRolling) ELSE 0 END), 0),
-		  wTelAPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E') THEN IIF(mctl.wSessionID IS NULL, 0, rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
+		  wTelAPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX') THEN IIF(mctl.wSessionID IS NULL, 0, rtdI.wRolling) ELSE 0 END), 0),
+		  wTelAPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX') THEN IIF(mctl.wSessionID IS NULL, 0, rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
 		  wRollingInstantSettledAPlay = ISNULL(SUM(CASE WHEN ISNULL(rtdI.wSettleInstantTranNo, '') != '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingInstantSettledAPlayHKD = ISNULL(SUM(   CASE
 												    WHEN ISNULL(rtdI.wSettleInstantTranNo, '') != ''
@@ -536,8 +560,8 @@ BEGIN
 		  wRollingClosedBPlayHKD = ISNULL(SUM(CASE WHEN rt.wStatus = 'C' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
 		  --wTelBPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling ELSE 0 END), 0),
 		  --wTelBPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip ELSE 0 END), 0),
-		  wTelBPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN IIF(mctl.wSessionID IS NULL, 0, rtdI.wRolling) ELSE 0 END), 0),
-		  wTelBPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN IIF(mctl.wSessionID IS NULL, 0, rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
+		  wTelBPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG') THEN IIF(mctl.wSessionID IS NULL, 0, rtdI.wRolling) ELSE 0 END), 0),
+		  wTelBPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG') THEN IIF(mctl.wSessionID IS NULL, 0, rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
 		  wRollingInstantSettledBPlay = ISNULL(SUM(CASE WHEN ISNULL(rtdI.wSettleInstantTranNo, '') != '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN rtdI.wRolling ELSE 0 END), 0),
 		  wRollingInstantSettledBPlayHKD = ISNULL(SUM(   CASE
 												    WHEN ISNULL(rtdI.wSettleInstantTranNo, '') != ''
@@ -579,11 +603,7 @@ BEGIN
 		  wRollingBPlayTypeSHKD_WithoutInstant = ISNULL(MAX(crtdr.wRollingBPlayTypeSHKD_WithoutInstant), 0),
 		  wRollingBPlayTypeIHKD_WithoutInstant = ISNULL(MAX(crtdr.wRollingBPlayTypeIHKD_WithoutInstant), 0),
 		  wRollingBPlayTypeCIHKD_WithoutInstant = ISNULL(MAX(crtdr.wRollingBPlayTypeCIHKD_WithoutInstant), 0),
-		  wRollingBPlayTypeMIHKD_WithoutInstant = ISNULL(MAX(crtdr.wRollingBPlayTypeMIHKD_WithoutInstant), 0),
-          wEasyBetAPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E') THEN IIF(ett.wSessionID IS NULL, 0, rtdI.wRolling) ELSE 0 END), 0),
-		  wEasyBetAPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E') THEN IIF(ett.wSessionID IS NULL, 0, rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0),
-          wEasyBetBPlay = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN IIF(ett.wSessionID IS NULL, 0, rtdI.wRolling) ELSE 0 END), 0),
-		  wEasyBetBPlayHKD = ISNULL(SUM(CASE WHEN ISNULL(rt.wTelbSessionID, '') <> '' AND ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN IIF(ett.wSessionID IS NULL, 0, rtdI.wRolling * rtdI.wFxRate * rtdI.wFxRateChip) ELSE 0 END), 0)
+		  wRollingBPlayTypeMIHKD_WithoutInstant = ISNULL(MAX(crtdr.wRollingBPlayTypeMIHKD_WithoutInstant), 0)
 	   FROM #tmpRollTranDtl AS rtdI
 	   INNER JOIN cteAllRollTran AS rt WITH (NOLOCK) ON rtdI.wTranNo = rt.wTranNo
 	   LEFT JOIN cteRollTranDtlRatio AS crtdr ON rtdI.wDate = crtdr.wDate
@@ -596,8 +616,6 @@ BEGIN
 		LEFT JOIN mCustomerTelebetLog mctl ON mctl.wType = 'CUSTLOG'
 			AND mctl.wRollingStatus <> 9
 			AND mctl.wSessionID = rt.wTelbSessionID
-		--好E投
-		LEFT JOIN eTelebetTran ett ON ett.wSessionID = rt.wTelbSessionID
 	   --WHERE (@pCompNo = 0 OR rtdI.wCompNo = @pCompNo) AND (@pCageCodeIn = '' OR rtdI.wCageCodeIn = @pCageCodeIn)
 	   GROUP BY rtdI.wAgentCodeIn,
 			  rtdI.wDate,
@@ -606,6 +624,47 @@ BEGIN
 			  rtdI.wCageCodeIn,
 			  rtdI.wYear + rtdI.wMonth
     ),
+		cteRollEasyBet AS (
+		SELECT 
+			ettieb.wDate,
+			ett.wAgentCodeIn,
+			ettieb.wCompNo,
+			ettieb.wCageCodeIn,
+			ett.wCurrCode,
+			ettieb.wYearMth,
+			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) = 0 THEN ettieb.wRolling ELSE 0 END) AS wEasyBetAPlay,
+			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) > 0 THEN ettieb.wRolling ELSE 0 END) AS wEasyBetBPlay,
+			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) = 0 THEN ettieb.wRolling * curr.wFxRate ELSE 0 END) AS wEasyBetAPlayHKD,
+			SUM(CASE WHEN ISNULL(tsb.wBPlayRatio, 0) > 0 THEN ettieb.wRolling * curr.wFxRate ELSE 0 END) AS wEasyBetBPlayHKD			
+		FROM dbo.eTelebetTranInfo_EasyBet ettieb
+		INNER JOIN dbo.eTelebetTran ett On ett.wSessionID = ettieb.wSessionID
+		LEFT JOIN #tmpCurrRate curr
+			ON ett.wCurrCode = curr.wCurrCode AND curr.wYearMth = ettieb.wYearMth
+		LEFT JOIN #sTelebetSessionBPlay tsb ON tsb.wSessionID = ettieb.wSessionID
+		WHERE (   @pAgentCodeIn = ''
+			   OR ett.wAgentCodeIn = @pAgentCodeIn
+		    )
+		    AND ((   ISNULL(@pFmDate, '') = ''
+				   OR ettieb.wDate >= @pFmDate
+			    )
+			    AND (	  ISNULL(@pToDate, '') = ''
+					  OR ettieb.wDate <= @pToDate
+			    )
+			   )
+		    AND (	  @pCompNo = 0
+				  OR ettieb.wCompNo = @pCompNo
+			   )
+		    AND (	  @pCageCodeIn = ''
+				  OR ettieb.wCageCodeIn = @pCageCodeIn
+			   )
+			AND ettieb.wType = 'DAY_END_SETTLE'
+		GROUP BY ett.wAgentCodeIn,
+			  ettieb.wDate,
+			  ettieb.wCompNo,
+			  ett.wCurrCode,
+			  ettieb.wCageCodeIn,
+			  ettieb.wYearMth
+	),
 	    cteWinLossAPlay AS
     (
 	   SELECT
@@ -751,7 +810,8 @@ BEGIN
 		  k.wCurrCode,
 		  k.wYearMth
 	   FROM
-	   (	  SELECT
+	   (	  
+		  SELECT
 			 cteRollTran.wDate,
 			 cteRollTran.wAgentCodeIn,
 			 cteRollTran.wCompNo,
@@ -759,6 +819,15 @@ BEGIN
 			 cteRollTran.wCurrCode,
 			 cteRollTran.wYearMth
 		  FROM cteRollTran
+		  UNION ALL
+		  SELECT
+			 cteRollEasyBet.wDate,
+			 cteRollEasyBet.wAgentCodeIn,
+			 cteRollEasyBet.wCompNo,
+			 cteRollEasyBet.wCageCodeIn,
+			 cteRollEasyBet.wCurrCode,
+			 cteRollEasyBet.wYearMth
+		  FROM cteRollEasyBet
 		  UNION ALL
 		  SELECT
 			 cteWinLossAPlay.wDate,
@@ -849,12 +918,12 @@ BEGIN
 	   wForeignTranHKD = ISNULL(cft.wForeignTranHKD, 0),
 	   wWinLossAPlay = ISNULL(cwla.wWinLoss, 0) + ISNULL(cwle.wEasyBetAPlayWinLossSum,0) + ISNULL(cwlb.wWinLoss_BX, 0),
 	   wWinLossAPlayHKD = ISNULL(cwla.wWinLossHKD, 0) + ISNULL(cwle.wEasyBetAPlayWinLossSumHKD,0) + ISNULL(cwlb.wWinLossHKD_BX, 0),
-	   wWinLossTelAPlay = ISNULL(cwla.wWinLossTel, 0) + ISNULL(cwle.wEasyBetAPlayWinLossSum,0) + ISNULL(cwlb.wWinLossTel_BX, 0),
-	   wWinLossTelAPlayHKD = ISNULL(cwla.wWinLossTelHKD, 0) + ISNULL(cwle.wEasyBetAPlayWinLossSumHKD,0) + ISNULL(cwlb.wWinLossTelHKD_BX, 0),
+	   wWinLossTelAPlay = ISNULL(cwla.wWinLossTel, 0) + ISNULL(cwlb.wWinLossTel_BX, 0),
+	   wWinLossTelAPlayHKD = ISNULL(cwla.wWinLossTelHKD, 0) + ISNULL(cwlb.wWinLossTelHKD_BX, 0),
 	   wWinLossBPlay = ISNULL(cwlb.wWinLoss, 0) + ISNULL(cwle.wEasyBetBPlayWinLossSum,0),
 	   wWinLossBPlayHKD = ISNULL(cwlb.wWinLossHKD, 0) + ISNULL(cwle.wEasyBetBPlayWinLossSumHKD,0),
-	   wWinLossTelBPlay = ISNULL(cwlb.wWinLossTel, 0) + ISNULL(cwle.wEasyBetBPlayWinLossSum,0),
-	   wWinLossTelBPlayHKD = ISNULL(cwlb.wWinLossTelHKD, 0) + ISNULL(cwle.wEasyBetBPlayWinLossSumHKD,0),
+	   wWinLossTelBPlay = ISNULL(cwlb.wWinLossTel, 0),
+	   wWinLossTelBPlayHKD = ISNULL(cwlb.wWinLossTelHKD, 0),
 	   wWinLossForeign = ISNULL(cft.wWinLoss, 0),
 	   wWinLossForeignHKD = ISNULL(cft.wWinLossHKD, 0),
 	   wRollingAPlay_WithoutInstant = ISNULL(crt.wRollingAPlay_WithoutInstant, 0),
@@ -881,10 +950,10 @@ BEGIN
 	   wRollingBPlayTypeIHKD_WithoutInstant = ISNULL(crt.wRollingBPlayTypeIHKD_WithoutInstant, 0),
 	   wRollingBPlayTypeCIHKD_WithoutInstant = ISNULL(crt.wRollingBPlayTypeCIHKD_WithoutInstant, 0),
 	   wRollingBPlayTypeMIHKD_WithoutInstant = ISNULL(crt.wRollingBPlayTypeMIHKD_WithoutInstant, 0),
-	   wEasyBetAPlay = ISNULL(crt.wEasyBetAPlay, 0),
-	   wEasyBetAPlayHKD = ISNULL(crt.wEasyBetAPlayHKD, 0),
-       wEasyBetBPlay = ISNULL(crt.wEasyBetBPlay, 0),
-	   wEasyBetBPlayHKD = ISNULL(crt.wEasyBetBPlayHKD, 0)
+	   wEasyBetAPlay = ISNULL(creb.wEasyBetAPlay, 0),
+	   wEasyBetAPlayHKD = ISNULL(creb.wEasyBetAPlayHKD, 0),
+       wEasyBetBPlay = ISNULL(creb.wEasyBetBPlay, 0),
+	   wEasyBetBPlayHKD = ISNULL(creb.wEasyBetBPlayHKD, 0)
     FROM cteKey ck
     LEFT JOIN cteRollTran AS crt ON crt.wAgentCodeIn = ck.wAgentCodeIn
 							 AND crt.wCageCodeIn = ck.wCageCodeIn
@@ -892,6 +961,12 @@ BEGIN
 							 AND crt.wCurrCode = ck.wCurrCode
 							 AND crt.wDate = ck.wDate
 							 AND crt.wYearMth = ck.wYearMth
+	LEFT JOIN cteRollEasyBet AS creb ON creb.wAgentCodeIn = ck.wAgentCodeIn
+							 AND creb.wCageCodeIn = ck.wCageCodeIn
+							 AND creb.wCompNo = ck.wCompNo
+							 AND creb.wCurrCode = ck.wCurrCode
+							 AND creb.wDate = ck.wDate
+							 AND creb.wYearMth = ck.wYearMth
     LEFT JOIN cteWinLossAPlay cwla ON cwla.wAgentCodeIn = ck.wAgentCodeIn
 							   AND cwla.wCageCodeIn = ck.wCageCodeIn
 							   AND cwla.wCompNo = ck.wCompNo
@@ -1271,6 +1346,11 @@ BEGIN
     IF OBJECT_ID('tempdb..#sToDo') IS NOT NULL
 	   DROP TABLE #sToDo;
 END;
+
+
+
+
+
 
 
 GO

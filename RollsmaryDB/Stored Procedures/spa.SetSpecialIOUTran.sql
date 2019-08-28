@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+-- Stored Procedure
+
 /****97- eSpecialIOUTran ****/
 CREATE PROCEDURE [spa].[SetSpecialIOUTran] (
 	@pXML XML,

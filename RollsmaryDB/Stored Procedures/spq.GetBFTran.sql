@@ -41,9 +41,18 @@ BEGIN
 	SET @pPageSize = ISNULL(@pPageSize, 0);
 	SET @pPageNum = ISNULL(@pPageNum, 1);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheBFTran VARCHAR(1);
 
+	SET @sTable = 'eBFTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBFTran OUTPUT; 	
+	
 	;WITH cteAllBFTran AS (
 				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmt, wTotSetAmt, wPeriodCodeIn_Process,
 					wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,
@@ -53,7 +62,7 @@ BEGIN
 				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmt, wTotSetAmt, wPeriodCodeIn_Process,
 					wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,
 					wUpdBy 
-					FROM arch.vwBFTran AS vbt WITH (nolock) WHERE @sUseArch = 'Y'
+					FROM arch.vwBFTran AS vbt WITH (nolock) WHERE @sUseArcheBFTran = 'Y'
 				),
 	cteView
 	AS (

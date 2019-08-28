@@ -20,8 +20,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheGroupMarkerSettle VARCHAR(1);
+
+	SET @sTable = 'eGroupMarkerSettle';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheGroupMarkerSettle OUTPUT;
 
 	;WITH cteAllGroupMarkerSettle AS (
 	   SELECT RowID, wLocationGrp, wCurDateTime, wYearMth, wAgentCodeIn, wCurrCode, wStatus, wRolling, wWinLoss, wTips,
@@ -30,7 +39,7 @@ BEGIN
 	   UNION ALL
 	   SELECT RowID, wLocationGrp, wCurDateTime, wYearMth, wAgentCodeIn, wCurrCode, wStatus, wRolling, wWinLoss, wTips,
 	   wSettleAmount, wCompSettleAmt, wGrpSettleAmt, wGuid, wRollBackGuid, wUpdBy, wUpdDt, wAuthBy  
-	   FROM arch.vwGroupMarkerSettle AS vgms WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   FROM arch.vwGroupMarkerSettle AS vgms WITH (NOLOCK) WHERE @sUseArcheGroupMarkerSettle = 'Y'
 	), 
 	cteData AS(
 		SELECT 

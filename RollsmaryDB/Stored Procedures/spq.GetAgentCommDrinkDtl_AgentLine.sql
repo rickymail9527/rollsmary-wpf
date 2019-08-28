@@ -50,8 +50,25 @@ BEGIN
 	--(@pLocationGrp ='' or  m.wLocationGrp = @pLocationGrp)   
 	--Order by wSeqNo	
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSetLevel VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSetLevel';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSetLevel OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	Create table #sLocCompList_ACD
     (	
@@ -231,7 +248,7 @@ BEGIN
 	;WITH cteAllSettleItemSetLevel AS (
 	   SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM dbo.eSettleItemSetLevel AS esisl
 	   UNION ALL
-	   SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+	   SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArchSettleItemSetLevel = 'Y'
      )
 	Insert into #sSettleItemSetLevel
 		Select distinct s.wAgentCodeIn From cteAllSettleItemSetLevel s		
@@ -258,7 +275,7 @@ BEGIN
 
 	;With cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wFxRateChip, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wFxRateChip, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wFxRateChip, wCurrCode, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	)
@@ -301,7 +318,7 @@ BEGIN
 			-- Get IOU Bonus Tran (A數 Only)
 			;With cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from dbo.eRollTran WITH (nolock)
 			),
@@ -329,14 +346,14 @@ BEGIN
 			-- 日結M only have 'Gain 現金佣', 月結 have 'Gain 獎金' and 'Gain 現金佣'
 			;WITH cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from dbo.eRollTran WITH (nolock)
 			),
 			cteAllRollTranDtlRatio AS (
 				SELECT ertdr.wRollTypeCode, ertdr.wRollRatio, ertdr.wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
 				UNION ALL
-				SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+				SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 			)
 			Insert into #sRollList_Bonus
 				Select ib.wRollCompNo, ib.wRollTranNo, rd.wYear+rd.wMonth, ib.wRollAgentCodeIn, ib.wRollCardCode, rr.wRollTypeCode, 
@@ -439,26 +456,26 @@ BEGIN
 				    UNION ALL
 				    SELECT RowID, wRollTranNo, wYearMth_Create, wCommGain_Cash, wCommGain_IOU, wCommGain_Share, wCommGain_CIOU,
 					wAgentCodeIn_Gain, wStatus 
-					FROM arch.vwIOUBonusDtl AS vibd WHERE @sUseArch = 'Y'
+					FROM arch.vwIOUBonusDtl AS vibd WHERE @sUseArchRollTran = 'Y'
 			), TmpBonusKeepDtl as (
 				select wRollTranNo, wYearMth_Create as wYearMth, wCommGain_Cash, wCommGain_IOU, wCommGain_Share, wCommGain_CIOU, wAgentCodeIn_Gain 
 					From cteAllIOUBonusDtl Where wStatus='KEEP'
 			),
 			cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wCustType, wTableType, wTranNo, wCompNo, wCardCode, wCurrCode, wChipCode, wShowType, wPlayType, wStatus from dbo.eRollTran WITH (nolock)
 			),
 			cteAllRollTranDtlRatio AS (
 				SELECT ertdr.wRollTypeCode, ertdr.wRollRatio, ertdr.wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
 				UNION ALL
-				SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+				SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 			),
 			cteAllIOUBonus AS (
 				SELECT wPartialPercentage, wRollTranNo, wCompleteYear, wCompleteMonth FROM dbo.eIOUBonus AS eib
 				UNION ALL
-				SELECT wPartialPercentage, wRollTranNo, wCompleteYear, wCompleteMonth FROM arch.vwIOUBonus AS vib WHERE @sUseArch = 'Y'
+				SELECT wPartialPercentage, wRollTranNo, wCompleteYear, wCompleteMonth FROM arch.vwIOUBonus AS vib WHERE @sUseArchRollTran = 'Y'
 			)
 			,TmpBonusRtn as (
 				Select rt.wCompNo, bd.wRollTranNo, bd.wYearMth, rr.wRollTypeCode,
@@ -507,19 +524,19 @@ BEGIN
 	-- Get Rolling (A數)
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wChipCode, wCurrCode, wPlayType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wChipCode, wCurrCode, wPlayType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wChipCode, wCurrCode, wPlayType, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wYear, wMonth, wCompNo, wFxRateChip from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wYear, wMonth, wCompNo, wFxRateChip from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wYear, wMonth, wCompNo, wFxRateChip from dbo.eRollTranDtl WITH (nolock)
 	),
 	cteAllRollTranDtlRatio AS (
 	     SELECT ertdr.wRollTypeCode, ertdr.wRollRatio, ertdr.wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
 	     UNION ALL
-	     SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+	     SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
      )
 	Insert into #sRolling
 		Select rd.wCompNo, t.wAgentCodeIn, rr.wRollTypeCode, isnull(t.wPlayType,''), t.wChipCode, t.wCurrCode,
@@ -546,19 +563,19 @@ BEGIN
 	-- Rolling (B/BX數)
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCustType , wTableType, wChipCode, wCurrCode, wPlayType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCustType , wTableType, wChipCode, wCurrCode, wPlayType, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCustType , wTableType, wChipCode, wCurrCode, wPlayType, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wYear, wMonth, wCompNo, wFxRateChip, wCurrCode, wIsLocalCapital from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wYear, wMonth, wCompNo, wFxRateChip, wCurrCode, wIsLocalCapital from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wYear, wMonth, wCompNo, wFxRateChip, wCurrCode, wIsLocalCapital from dbo.eRollTranDtl WITH (nolock)
 	), cteAllRollTranDtlBPlay AS 
 	(
 		SELECT wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID FROM dbo.eRollTranDtlBPlay AS ertdbp
 		UNION ALL
-		SELECT wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArch = 'Y'
+		SELECT wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArchRollTran = 'Y'
 	), cteBPlayComm as (
 		Select bpd.wCompNo, bps.wBPlayAgentCodeIn as wAgentCodeIn, (CASE WHEN isnull(bpd.wCapitalType,'') In ('C','CM') THEN 'C' ELSE bpd.wCapitalType END) as wRollTypeCode, 
 			isnull(rt.wTableType,'') as wTableType, isnull(rt.wCustType,'N') as wCustType,isnull(rt.wPlayType,'') as wPlayType, rt.wChipCode, 

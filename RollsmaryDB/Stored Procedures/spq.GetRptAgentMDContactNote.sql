@@ -2,6 +2,10 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+/*
+	exec [spq].[GetRptAgentMDContactNote] '201601',22,0,''
+*/
 CREATE PROCEDURE [spq].[GetRptAgentMDContactNote] (
     @pYearMth AS VARCHAR(6),
     @pDeptRID AS BIGINT,
@@ -13,27 +17,28 @@ BEGIN
     SET NOCOUNT ON;
 
     /*DBML*/
-    --DECLARE @sRtn TABLE (
-    --wAgentCodeIn	  VARCHAR(14),
-    --wAgentCode_Display NVARCHAR(30),
-    --wAgentCode_Old	  NVARCHAR(20),
-    --wCName			  NVARCHAR(30),
-    --wAgentType		  NVARCHAR(50),
-    --wMarketLevelType	  NVARCHAR(50),
-    --wInDateTime		  DATETIME2(7),
-    --wOutDateTime		  DATETIME2(7),
-    --wFollowDt		  DATETIME2(7),
-    --wRecordTime		  INT,
-    --wRollingKey		  DECIMAL(22, 4),
-    --wLocation		  NVARCHAR(50),
-    --wCompCName		  NVARCHAR(30),
-    --wContactCompCName  NVARCHAR(30),
-    --wIsValid		  VARCHAR(3),
-    --wTeamName		  NVARCHAR(40),
-    --wFollowByCName	  NVARCHAR(30)
-    --);
-    --SELECT * FROM @sRtn AS sr;
-    --RETURN;
+ --   DECLARE @sRtn TABLE (
+ --   wAgentCodeIn	  VARCHAR(14),
+ --   wAgentCode_Display NVARCHAR(30),
+ --   wAgentCode_Old	  NVARCHAR(20),
+ --   wCName			  NVARCHAR(50),
+ --   wAgentType		  NVARCHAR(50),
+ --   wMarketLevelType	  NVARCHAR(50),
+ --   wInDateTime		  DATETIME2(7),
+ --   wOutDateTime		  DATETIME2(7),
+ --   wFollowDt		  DATETIME2(7),
+ --   wRecordTime		  INT,
+ --   wRollingKey		  DECIMAL(22, 4),
+ --   wLocation		  NVARCHAR(50),
+ --   wCompCName		  NVARCHAR(30),
+ --   wContactCompCName  NVARCHAR(30),
+	--wContactNoteCompCName  NVARCHAR(30),
+ --   wIsValid		  VARCHAR(3),
+ --   wTeamName		  NVARCHAR(40),
+ --   wFollowByCName	  NVARCHAR(30)
+ --   );
+ --   SELECT * FROM @sRtn AS sr;
+ --   RETURN;
 
     DECLARE
 	   @sCurYearMth		  VARCHAR(6),
@@ -49,7 +54,7 @@ BEGIN
 	   wAgentCodeIn	  VARCHAR(14),
 	   wAgentCode_Display NVARCHAR(30),
 	   wAgentCode_Old	  NVARCHAR(20),
-	   wCName			  NVARCHAR(30),
+	   wCName			  NVARCHAR(50),
 	   wAgentType		  NVARCHAR(50),
 	   wMarketLevelType	  NVARCHAR(50),
 	   wInDateTime		  DATETIME2(7),
@@ -60,6 +65,7 @@ BEGIN
 	   wLocation		  NVARCHAR(50),
 	   wCompCName		  NVARCHAR(30),
 	   wContactCompCName  NVARCHAR(30),
+	   wContactNoteCompCName NVARCHAR(30),
 	   wIsValid		  VARCHAR(3),
 	   wTeamName		  NVARCHAR(40),
 	   wFollowByCName	  NVARCHAR(30)
@@ -156,7 +162,8 @@ BEGIN
 	   ma.wAgentCode_Display,
 	   ma.wAgentCode_Old,
 	   ma.wCName,
-	   mlu3.wTitle AS wAgentType,
+	   --mlu3.wTitle AS wAgentType,
+	   (SELECT mlu2.wTitle FROM dbo.fnGetAgentIdentity(ma.wAgentCodeIn) LEFT JOIN dbo.mLookUp AS mlu2 ON mlu2.wCode = wAgentIdentity AND mlu2.wType = 'AGENTIDENTITY'),
 	   mlu2.wTitle AS wMarketLevelType,
 	   ert2.wInDateTime,
 	   ert2.wOutDateTime,
@@ -166,6 +173,7 @@ BEGIN
 	   mlu.wTitle AS wLocation,
 	   mc.wCName AS wCompCName,
 	   IIF(ISNULL(emcn.wFollowBy, 0) <> 0, mc.wCName, '') AS wContactCompCName,
+	   mc_cn.wCName AS wContactNoteCompCName,
 	   IIF(emcn.wIsValid = 'Y', 'YES', 'NO') AS wIsValid,
 	   smfl.wTeamName,
 	   smfl.wFollowByCName
@@ -174,16 +182,18 @@ BEGIN
 	INNER JOIN dbo.eRollTran ert2 ON ert.wTranNo = ert2.wTranNo
     INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = smal.wAgentCodeIn
     INNER JOIN dbo.mAgentExt AS mae ON mae.wAgentCodeIn = smal.wAgentCodeIn
+	LEFT JOIN mAgentIdentity mi ON mi.wAgentCodeIn = smal.wAgentCodeIn AND mi.wType = 'STAR'
     LEFT JOIN dbo.eMDContactNotes AS emcn ON emcn.wRollTranNo = ert.wTranNo
     LEFT JOIN #sMDFollowList AS smfl ON smfl.wAgentCodeIn = smal.wAgentCodeIn
     LEFT JOIN #sAllCurrLst AS sacl ON sacl.wCurrCode = ert.wCurrCode
     LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ert.wCompNo
+	LEFT JOIN dbo.mCompany AS mc_cn ON emcn.wCompNo = mc_cn.wCompNo
     LEFT JOIN dbo.mLookUp AS mlu ON mlu.wType = 'COUNTRY'
 							 AND mlu.wCode = mc.wLocation
     LEFT JOIN dbo.mLookUp AS mlu2 ON mlu2.wType = 'MarketLevelType'
-							  AND mlu2.wCode = mae.wMarketLevelType
-    LEFT JOIN dbo.mLookUp AS mlu3 ON mlu3.wType = 'AGENTTYPE'
-							  AND mlu3.wCode = ma.wAgentType
+							  AND mlu2.wCode = (CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) 
+    --LEFT JOIN dbo.mLookUp AS mlu3 ON mlu3.wType = 'AGENTTYPE'
+				--			  AND mlu3.wCode = ma.wAgentType
     WHERE (   ISNULL(@pDeptRID, 0) = 0
 			   OR smfl.wDeptRid = @pDeptRID
 		    )

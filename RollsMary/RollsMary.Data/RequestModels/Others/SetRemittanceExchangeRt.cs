@@ -17,6 +17,9 @@ namespace RollsMary.Data.RequestModels.Others {
         public char pTryRun;
 
         [DataMember]
+        public char pIsCancel;
+
+        [DataMember]
         public long pUpdBy;
 
         [DataMember]

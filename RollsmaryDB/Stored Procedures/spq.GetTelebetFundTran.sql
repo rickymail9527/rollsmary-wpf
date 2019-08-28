@@ -26,15 +26,25 @@ BEGIN TRY
 	DECLARE @sTotCustWinLossAmt AS NUMERIC(18, 4)
 	DECLARE @sTotAgentWinLossAmt AS NUMERIC(18, 4)
 
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+ --   DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTelebetFundTran VARCHAR(1);
+
+		SET @sTable = 'eTelebetFundTran';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTelebetFundTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllTelebetFundTran AS (
 		SELECT RowID, wCustomerRid, wAmount, wTelbBPlayRatio, wCurrCode, wType, wActionType, wCurDateTime
 		FROM dbo.eTelebetFundTran AS etft WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCustomerRid, wAmount, wTelbBPlayRatio, wCurrCode, wType, wActionType, wCurDateTime 
-		FROM arch.vwTelebetFundTran AS vtft WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetFundTran AS vtft WITH (nolock) WHERE @sUseArchTelebetFundTran = 'Y'
 	)
 	SELECT @recCnt = COUNT(*),
 		@sTotCustWinLossAmt = sum(etft.wAmount),
@@ -83,7 +93,7 @@ BEGIN TRY
 		UNION ALL
 		SELECT RowID, wType, wActionType, wCurDateTime, wCustomerRid, wCurrCode, wAmount, wTotSetAmt, wCompanyCode, wSessionID,
 		wTranNo, wRemark, wUpdDt, wTelbBPlayRatio
-		FROM arch.vwTelebetFundTran AS vtft WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetFundTran AS vtft WITH (nolock) WHERE @sUseArchTelebetFundTran = 'Y'
 	)
 	SELECT @recCnt AS RecCnt,
 		@sTotCustWinLossAmt AS wTotCustWinLossAmt,

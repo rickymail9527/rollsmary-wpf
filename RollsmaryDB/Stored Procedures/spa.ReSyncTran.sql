@@ -39,8 +39,18 @@ AS
 	        BEGIN TRAN
 	    END
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDt, '1900-01-01'))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDt, '1900-01-01'))
+
+		DECLARE @sTableForArch VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTableForArch = 'eRollTran';
+		SET @sDateTime = ISNULL(@pFromDt, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 		IF(ISNULL(@pACSId,'') = '') BEGIN--RowID為空的話
 		   IF(@pTranType = 'ALL') BEGIN
@@ -58,7 +68,7 @@ AS
 			  ;WITH cteAllRollTranDtl AS (
 				SELECT ertd.RowID, ertd.wCompNo, ertd.wRollDateTime FROM dbo.eRollTranDtl AS ertd
 				UNION ALL
-				SELECT vrtd.RowID, vrtd.wCompNo, vrtd.wRollDateTime FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArch = 'Y' OR @pFromDt IS NULL
+				SELECT vrtd.RowID, vrtd.wCompNo, vrtd.wRollDateTime FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArchRollTran = 'Y' OR @pFromDt IS NULL
 			   )
 			  INSERT INTO @sTable
 			  SELECT RowID,wCompNo,'eRollTranDtl' FROM cteAllRollTranDtl rtd
@@ -85,7 +95,7 @@ AS
 				;WITH cteAllRollTranDtl AS (
 				    SELECT ertd.RowID, ertd.wCompNo, ertd.wRollDateTime FROM dbo.eRollTranDtl AS ertd
 				    UNION ALL
-				    SELECT vrtd.RowID, vrtd.wCompNo, vrtd.wRollDateTime FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArch = 'Y' OR @pFromDt IS NULL
+				    SELECT vrtd.RowID, vrtd.wCompNo, vrtd.wRollDateTime FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArchRollTran = 'Y' OR @pFromDt IS NULL
 				  )
 			      INSERT INTO @sTable 
 				  SELECT RowID,wCompNo,'eRollTranDtl' FROM cteAllRollTranDtl rtd
@@ -215,5 +225,6 @@ AS
 	  	--EXEC spa.WriteErrorLog 0, 0, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 	END CATCH
 RETURN 0
+
 
 GO

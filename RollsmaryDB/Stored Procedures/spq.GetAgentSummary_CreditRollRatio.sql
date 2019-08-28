@@ -83,23 +83,32 @@ BEGIN
 
 	SELECT @sTotalCredit = wCreditAmt + wCreditCapitalAmt + wCreditAmtYellow + wCreditAmtForeign FROM #tmpCreditTran
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wCurrCode from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo  from dbo.eRollTranDtl WITH (nolock)
 	), cteAllRollTranDtlRatio AS (
 		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
 		 UNION ALL
-		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		 SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 	), etcRollTran as (
 		SELECT 
 			ert.wAgentCodeIn, SUM(ertdr.wRollRatio) AS wRolling, ert.wCurrCode, msp.wYear, msp.wMonth

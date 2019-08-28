@@ -74,7 +74,7 @@ SET XACT_ABORT ON;
 		wCustExtID NVARCHAR(20),wCustExtName NVARCHAR(50),
 		wInDateTime DATETIME2(7), wOutDateTime DATETIME2(7), wAuthBy BIGINT,wPoint NUMERIC(18, 4), wCreditExpireDate DATETIME2, wQuickRepayDay INT, 
 		wQuickRepayExpireDate DATETIME2, wQuickRepayCommRebateRate NUMERIC(12,6), wForeignCashRollQuickRepayRebateRate NUMERIC(12,6),
-		wGambleTableDownAmt NUMERIC(18, 4), wGambleTableUpAmt NUMERIC(18, 4), wCapitalTmpStr VARCHAR(200), wIsTourFinish CHAR(1)
+		wGambleTableDownAmt NUMERIC(18, 4), wGambleTableUpAmt NUMERIC(18, 4), wCapitalTmpStr VARCHAR(200), wIsTourFinish CHAR(1), wIsTurnoverTran CHAR(1)
 	)
         
 	SELECT
@@ -129,7 +129,8 @@ SET XACT_ABORT ON;
 		@sCustCurrCode						VARCHAR(3) = '',
 		@sSettleCurrCode_Old				VARCHAR(3) = '',
 		@sSettleCurrCode					VARCHAR(3) = '',
-		@sRecalRollDay						VARCHAR(1) = 'N';
+		@sRecalRollDay						VARCHAR(1) = 'N',
+		@sIsTurnoverTran					CHAR(1) = 'N';
 	
 	Create Table #tempForeignTourDtl(
 		RowID bigint,	
@@ -174,7 +175,8 @@ SET XACT_ABORT ON;
 		@sCompNo = wCompNo,
 		@sCageCodeIn = wCageCodeIn,
 		@sCustCurrCode = wCustCurrCode,
-		@sSettleCurrCode = wSettleCurrCode
+		@sSettleCurrCode = wSettleCurrCode,
+		@sIsTurnoverTran = wIsTurnoverTran
 	FROM #sForeignTranDtl
 	
 	BEGIN TRY
@@ -349,7 +351,20 @@ SET XACT_ABORT ON;
 		WHILE (@@FETCH_STATUS = 0)
 		BEGIN			
 			declare @sTmpRtnForeignTranRefNo varchar(15) = ''
-			exec dbo.spaGetAutoGenRefNo -1, @sTranCompNo, 'F_TRAN', @sTmpRtnForeignTranRefNo output;
+
+			-- 2018-12-24：R#54391雙面轉碼RefNo Like 'TTA000001'
+			IF @sIsTurnoverTran = 'Y'
+			BEGIN
+			    IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTurnoverTranRefNo') AND type = 'SO') BEGIN
+			        CREATE SEQUENCE seqeTurnoverTranRefNo START WITH 1 INCREMENT BY 1 MAXVALUE 99999999999999
+			    END
+
+			    SET @sTmpRtnForeignTranRefNo = 'TTA' + FORMAT(NEXT VALUE FOR dbo.seqeTurnoverTranRefNo, '000000')
+			END
+			ELSE
+			BEGIN
+			    exec dbo.spaGetAutoGenRefNo -1, @sTranCompNo, 'F_TRAN', @sTmpRtnForeignTranRefNo output;
+			END
 
 			update #tempForeignTourDtl set wForeignTranRefNo = @sTmpRtnForeignTranRefNo where rowId = @cuRowId
 
@@ -401,7 +416,54 @@ SET XACT_ABORT ON;
 			AND mDtl.wCustomerRid = @sCustomerRID
 			OR ISNULL ( @sCustExtID , '') != ''
 			AND mDtl.wCustExtID = @sCustExtID);
-			
+		
+        -- 2019-01-09: 由單面轉碼 --> 雙面轉碼、由雙面轉碼 --> 單面轉碼，RefNo要跟住一齊轉	
+        ---------------------------------------------------------------------------------------------------
+        --IF EXISTS (SELECT 1 FROM #sForeignTranDtl)
+        --BEGIN
+        --    DECLARE @vRefNo VARCHAR(15),
+        --            @vRowID BIGINT;
+
+        --    DECLARE curForeignTran CURSOR LOCAL STATIC READ_ONLY
+        --    FOR SELECT RowID FROM #sForeignTranDtl;
+								
+        --    OPEN curForeignTran;
+        --    FETCH NEXT FROM curForeignTran INTO @vRowID; 
+
+        --    WHILE (@@FETCH_STATUS = 0)
+        --    BEGIN
+        --        SET @vRefNo = (SELECT TOP(1) wRefNo FROM #sForeignTranDtl WHERE RowID = @vRowID);
+
+        --        IF @sIsTurnoverTran = 'Y'
+        --        BEGIN
+        --            IF @vRefNo NOT LIKE 'TTA%'
+        --            BEGIN
+        --                IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTurnoverTranRefNo') AND type = 'SO') 
+        --                BEGIN
+        --                    CREATE SEQUENCE seqeTurnoverTranRefNo START WITH 1 INCREMENT BY 1 MAXVALUE 99999999999999
+        --                END
+
+        --                SET @vRefNo = 'TTA' + FORMAT(NEXT VALUE FOR dbo.seqeTurnoverTranRefNo, '000000')
+        --            END;
+        --        END
+        --        ELSE
+        --        BEGIN
+        --            IF @vRefNo LIKE 'TTA%'
+        --            BEGIN
+        --                EXEC dbo.spaGetAutoGenRefNo -1, @sTranCompNo, 'F_TRAN', @vRefNo OUTPUT;
+        --            END
+        --        END
+
+        --        UPDATE #sForeignTranDtl SET wRefNo = @vRefNo WHERE RowID = @vRowID
+
+        --        FETCH NEXT FROM curForeignTran INTO @vRowID;
+        --    END;
+
+        --    CLOSE curForeignTran;
+        --    DEALLOCATE curForeignTran;
+        --END;
+        ---------------------------------------------------------------------------------------------------
+        -- END 2019-01-09: 由單面轉碼 --> 雙面轉碼、由雙面轉碼 --> 單面轉碼，RefNo要跟住一齊轉	
 	END
 	-------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -666,6 +728,7 @@ SET XACT_ABORT ON;
 			wPeriodCodeIn = ot.wPeriodCodeIn,
 			wForeignTourNo = ot.wForeignTourNo,
 			wRefNo = ot.wRefNo,
+			-- wRefNo = ISNULL(otd.wRefNo, ot.wRefNo), -- 2019-01-09: 由單面轉碼 --> 雙面轉碼、由雙面轉碼 --> 單面轉碼，RefNo要跟住一齊轉	
 			wSPIOURefNo = ot.wSPIOURefNo,
 			wAgentCodeIn = otd.wAgentCodeIn,
 			wCustomerRID = otd.wCustomerRID,
@@ -704,8 +767,9 @@ SET XACT_ABORT ON;
 			ot.wCompDrinkRate != otd.wCompDrinkRate OR
 			ot.wCompDiscountRebateRate != otd.wCompDiscountRebateRate OR
 			isnull(ot.wGameSiteCode,0) != otd.wGameSite
+			-- OR ot.wRefNo != otd.wRefNo
 		FOR XML RAW('Record'), ROOT('DataSet'))
-
+        
 		IF	ISNULL(@sXMLStr,'') != ''
 		BEGIN
 			--------------------EXEC Update ForeignTran --------------------------
@@ -1125,10 +1189,11 @@ SET XACT_ABORT ON;
 		@sForeignTranSPIOURefNo = iou.wSPIOURefNo 
 	FROM 
 		eRollTranDtl rtd WITH (NOLOCK)
+    INNER JOIN dbo.eRollTranDtlIOU rtdi WITH (NOLOCK) ON rtd.RowID = rtdi.wReferRID
 	INNER JOIN
 		#sForeignTranDtl tmp ON rtd.wTranNo = tmp.wRollTranNo
 	INNER JOIN
-		eIOUTran iou WITH (NOLOCK) ON rtd.wIOURefNo = iou.wRefNo
+		eIOUTran iou WITH (NOLOCK) ON rtdi.wIOURefNo = iou.wRefNo
 	WHERE 
 		rtd.wSetType = 'KEY'
 		AND 
@@ -1432,6 +1497,8 @@ SET XACT_ABORT ON;
 			AND f.wForeignTourNo = @sForeignTourNo
 	end
 
+	-- 2018-12-24：雙面轉碼
+	EXEC spa.SetTurnoverTranForForeign @pXMLForeignTranDtl, @sForeignTranRID, @sForeignTranDtlRID, @pMainCompNo;
 
 	IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 		COMMIT

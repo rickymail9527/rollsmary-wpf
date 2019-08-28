@@ -164,6 +164,19 @@ AS
 
 					END
 					ELSE IF (SELECT RecordState FROM #sDataSet WHERE wRowNum = @sLoopStart) = 'U' BEGIN
+					   IF EXISTS (   SELECT 1
+								  FROM [dbo].[mCurrencyPeriod] ct
+								  INNER JOIN #sDataSet tmp ON ct.wCurrCode = tmp.wCurrCode
+														AND ISNULL(tmp.wDate, '') = ISNULL(ct.wDate, '')
+														AND tmp.wToCurrCode = ct.wToCurrCode
+														AND tmp.wType = ct.wType
+														AND ISNULL(tmp.wYearMth, '') = ISNULL(ct.wYearMth, '')
+								  WHERE tmp.wRowNum = @sLoopStart AND ct.RowID <> tmp.RowID
+							   )
+					   BEGIN
+						  RAISERROR(N'同一日期/週期下, 貨幣和兌換貨幣不能重複。', 16, 1);
+					   END;
+
 						  UPDATE  ct
                         SET     -- Can use dbo.fnGetAllFieldNameInTable('mCurrencyPeriod','','N','N','Y','tmp') to get below string
                                 wCompNo = tmp.wCompNo ,

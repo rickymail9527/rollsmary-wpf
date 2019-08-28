@@ -12,7 +12,7 @@ CREATE PROCEDURE [spq].[GetAgentList]
 	@pStype			AS varchar(2),	-- 0 - From MainPage, 1 - From Entry
 	@pAgentCode		AS nvarchar(20),
     @pTel			AS nvarchar(150),
-	@pCName			AS nvarchar(30),
+	@pCName			AS nvarchar(50),
 	@pNickName		AS nvarchar(40),
 	@pLineGrp       AS nvarchar(10),
 	@pType			AS varchar(50),	-- 0 =Header	 1=Detail
@@ -32,46 +32,47 @@ CREATE PROCEDURE [spq].[GetAgentList]
 	@pPageSize		AS int = 20
 AS
 	SET NOCOUNT ON;
-	--DECLARE @Result TABLE 
-	--(
-	--	wRowNum BigInt,
-	--	RowID	BigInt,
-	--	wCompNo	INT,
-	--	wCageCodeIn	varchar(14),
-	--	wAgentCode_Old varchar(20),
-	--	wAgentCode_Display varchar(20),
-	--	wAgentCode varchar(20),
-	--	wAgentCodeIn varchar(14),
-	--	wCName varchar(30),
-	--	wNickName varchar(40),
-	--	wSex char(1),
-	--	wTel nvarchar(150),
-	--	wAgentLevel int,
-	--	wUpLvlAgentCodeIn varchar(14),
-	--	wAccountType varchar(10),
-	--	wCreateDate datetime,
-	--	wStatus char(1),
-	--	wType varchar(50),
-	--	wUpdBy bigint,
-	--	wUpdDt datetime,
-	--	wIsShareGrp char(1),
-	--	wShareLevel int,
-	--	wShareGrp nvarchar(10),
-	--	wSearchAgentLevel int,
-	--	wCageCName nvarchar(30),
-	--	wCompCName nvarchar(30),
-	--	wUpdByCName nvarchar(30),
-	--	wCageEName nvarchar(40),
-	--	wCompEName nvarchar(40),
-	--	wAuthByCName nvarchar(30),
-	--	wAuthByUsrId varchar(15),
-	--	wAuthIdentity VARCHAR(10),
-	--	wRecordCount INT,
-	--	wPopAgentCodeIn VARCHAR(14)
-	--) 
-	--Select * from @Result
 
-
+	/*
+	DECLARE @Result TABLE 
+	(
+		wRowNum BigInt,
+		RowID	BigInt,
+		wCompNo	INT,
+		wCageCodeIn	varchar(14),
+		wAgentCode_Old varchar(20),
+		wAgentCode_Display varchar(20),
+		wAgentCode varchar(20),
+		wAgentCodeIn varchar(14),
+		wCName varchar(50),
+		wNickName varchar(40),
+		wSex char(1),
+		wTel nvarchar(150),
+		wAgentLevel int,
+		wUpLvlAgentCodeIn varchar(14),
+		wAccountType varchar(10),
+		wCreateDate datetime,
+		wStatus char(1),
+		wType varchar(50),
+		wUpdBy bigint,
+		wUpdDt datetime,
+		wIsShareGrp char(1),
+		wShareLevel int,
+		wShareGrp nvarchar(10),
+		wSearchAgentLevel int,
+		wCageCName nvarchar(30),
+		wCompCName nvarchar(30),
+		wUpdByCName nvarchar(30),
+		wCageEName nvarchar(40),
+		wCompEName nvarchar(40),
+		wAuthByCName nvarchar(30),
+		wAuthByUsrId varchar(15),
+		wAuthIdentity VARCHAR(10),
+		wRecordCount INT,
+		wPopAgentCodeIn VARCHAR(14)
+	) 
+	Select * from @Result
+	--*/
 
     DECLARE @sYearMth			AS varchar(6),
 			@sDefaultMainCompNo AS int,

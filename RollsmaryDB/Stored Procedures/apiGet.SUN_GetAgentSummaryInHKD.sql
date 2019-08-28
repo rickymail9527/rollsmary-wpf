@@ -9,10 +9,12 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentSummaryInHKD]
 	1.13   Get Agent Summary In HKD
 	列出戶口概況-折算成HKD
 	 exec [apiGet].[SUN_GetAgentSummaryInHKD] '1000010180'
-	 exec [apiGet].[SUN_GetAgentSummaryInHKD] '1000010180','201510'	
+	 exec [apiGet].[SUN_GetAgentSummaryInHKD] '1000010180','201510','B'	
 	*/
 	@pAgentCodeIn varchar(14),
-	@pYearMth varchar(6)=''
+	@pYearMth varchar(6)='',
+	@pType    VARCHAR(3)=''               --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+	--2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
 )
 AS
 BEGIN
@@ -25,12 +27,13 @@ BEGIN
 	(
     	wAgentCodeIn			VARCHAR(14),						-- 戶口
 		wCurrCode				VARCHAR(3),							-- 貨幣
-		wCurrCode_TT			VARCHAR(50),						-- wCurrCode Translate Type
+		--- wCurrCode_TT			VARCHAR(50),						-- wCurrCode Translate Type
 		wSumCapital				NUMERIC(18,4) default 0,			-- 總股本
 		wSumChip				NUMERIC(18,4) default 0,			-- 總存款
 		wSumRoll				NUMERIC(22,4) default 0,			-- 總轉碼 (連下線)
 		wSumWinLoss				NUMERIC(22,4) default 0,			-- 總上下數 (連下線)
-		wExpense				NUMERIC(18,4) default 0				-- 本月消費
+		wExpense				NUMERIC(18,4) default 0	,			-- 本月消費
+		wType                   VARCHAR(3)  -- 2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 	);
 	select * from @sRtnLst
 	return
@@ -47,7 +50,8 @@ BEGIN
 		wSumChip				NUMERIC(18,4) default 0,			
 		wSumRoll				NUMERIC(22,4) default 0,
 		wSumWinLoss				NUMERIC(22,4) default 0,
-		wExpense				NUMERIC(18,4) default 0
+		wExpense				NUMERIC(18,4) default 0,
+		wType                   VARCHAR(3)  -- 2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 	)
 
     SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
@@ -123,14 +127,24 @@ BEGIN
 		AND v.wLvlAgentCodeIn=@sAgentCodeIn And a.wShareLevel=@sAgentShareLevelUse
 	--------------------------------------------------------------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	-- All RollTranDtl
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wAgentCodeIn, wCurrCode, wRolling, wTranNo, wYear, wMonth, wSettleInstantTranNo 
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wCurrCode, wRolling, wTranNo, wYear, wMonth, wSettleInstantTranNo 
 		from dbo.eRollTranDtl WITH (nolock)
@@ -142,7 +156,7 @@ BEGIN
 	
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	)
@@ -152,7 +166,7 @@ BEGIN
 
 	;WITH cteAllWinLossTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wStatus, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wStatus, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wStatus, wShowType from dbo.eRollTran WITH (nolock)
 	)
@@ -173,11 +187,16 @@ BEGIN
 	)
 	CREATE table #sRolling (
 		wAgentCodeIn		VARCHAR(14),
-		wRoll				numeric(18,4)		
+		wRoll				numeric(18,4),
+		wRollA				numeric(18,4), -- 2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+		wRollB				numeric(18,4),  -- 2018-05-28 OP#19300  
+		wType               VARCHAR(3) 
 	)
 	CREATE table #sWinLoss (
 		wAgentCodeIn		VARCHAR(14),
-		wWinLoss			numeric(18,4)		
+		wWinLoss			numeric(18,4),
+		wWinLossA			numeric(18,4), -- 2018-05-28 OP#19300 
+		wWinLossB			numeric(18,4)  -- 2018-05-28 OP#19300
 	)		
 	Create table #sExpense (
 		wAgentCodeIn		VARCHAR(14),
@@ -207,27 +226,18 @@ BEGIN
 
 	--總轉碼
 	------------------------------------------------------------------------
-	insert into #sRolling (wAgentCodeIn, wRoll)
-	   SELECT 			
-			al.wLvlAgentCodeIn,
-			sum(rtd.wRolling * curr.wFxRate_Mth)
-    	--FROM
-        ---	mSettlePeriod s WITH (NOLOCK) 
-		FROM
-        	#sAllRollTranDtl rtd WITH (NOLOCK)
-		INNER JOIN
-        	#sAllRollTran rt WITH (NOLOCK) ON rt.wTranNo=rtd.wTranNo
-        INNER JOIN
-        	#subAgentCodeInRolling al ON rtd.wAgentCodeIn = al.wAgentCodeIn
-		INNER JOIN
-			#tmpCurrRate curr ON rtd.wCurrCode = curr.wCurrCode
-		WHERE 
-        	--s.wYear = @pYear AND s.wMonth = @pMonth
-			rtd.wYear = @pYear AND rtd.wMonth = @pMonth
-		AND 
-			ISNULL(rt.wShowType,'') in ('','BX','B','BG','E','BE') 
-		GROUP BY			
-			al.wLvlAgentCodeIn
+	insert into #sRolling (wAgentCodeIn, wRoll,wRollA,wRollB,wType)
+	   SELECT al.wLvlAgentCodeIn,sum(rtd.wRolling * curr.wFxRate_Mth),
+	   SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E') THEN (rtd.wRolling * curr.wFxRate_Mth) ELSE 0 END),  -- 2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type 
+	   SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('B','BG','BE') THEN (rtd.wRolling * curr.wFxRate_Mth) ELSE 0 END), -- 2018-05-28 OP#19300  
+		wType = CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E') THEN 'A' WHEN ISNULL(rt.wShowType,'') in ('B','BG','BE') THEN 'B' END
+		FROM #sAllRollTranDtl rtd WITH (NOLOCK)
+		INNER JOIN #sAllRollTran rt WITH (NOLOCK) ON rt.wTranNo=rtd.wTranNo
+        INNER JOIN #subAgentCodeInRolling al ON rtd.wAgentCodeIn = al.wAgentCodeIn
+		INNER JOIN #tmpCurrRate curr ON rtd.wCurrCode = curr.wCurrCode
+		WHERE rtd.wYear = @pYear AND rtd.wMonth = @pMonth
+		AND ISNULL(rt.wShowType,'') in ('','BX','B','BG','E','BE') 
+		GROUP BY al.wLvlAgentCodeIn,CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E') THEN 'A' WHEN ISNULL(rt.wShowType,'') in ('B','BG','BE') THEN 'B' END
 
 	--總上下數
 	-------------------------------------------------------------------------------------------
@@ -258,8 +268,10 @@ BEGIN
 		GROUP BY 
 			al.wLvlAgentCodeIn
 	*/
-	INSERT INTO #sWinLoss (wAgentCodeIn, wWinLoss) --2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據 
-	SELECT al.wLvlAgentCodeIn, SUM(IIF(curr.wFxRate_Mth IS NULL,abrm.wWinLossAPlayHKD + abrm.wWinLossBPlayHKD,(abrm.wWinLossAPlay + abrm.wWinLossBPlay) * curr.wFxRate_Mth))
+	INSERT INTO #sWinLoss (wAgentCodeIn, wWinLoss,wWinLossA,wWinLossB) --2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據 
+	SELECT al.wLvlAgentCodeIn, SUM(IIF(curr.wFxRate_Mth IS NULL,abrm.wWinLossAPlayHKD + abrm.wWinLossBPlayHKD,(abrm.wWinLossAPlay + abrm.wWinLossBPlay) * curr.wFxRate_Mth)),
+	       SUM(IIF(curr.wFxRate_Mth IS NULL,abrm.wWinLossAPlayHKD,abrm.wWinLossAPlay * curr.wFxRate_Mth)),    -- 2018-05-28 OP#19300  
+		   SUM(IIF(curr.wFxRate_Mth IS NULL,abrm.wWinLossBPlayHKD,abrm.wWinLossBPlayHKD * curr.wFxRate_Mth))  -- 2018-05-28 OP#19300 
 	FROM dbo.mAgentBalRollingMonth abrm WITH(NOLOCK)
 	INNER JOIN #subAgentCodeInRolling al ON abrm.wAgentCodeIn = al.wAgentCodeIn
 	LEFT JOIN #tmpCurrRate curr ON abrm.wCurrCode = curr.wCurrCode	
@@ -288,23 +300,52 @@ BEGIN
 	------------------------------------------------------------------------------
 
 	insert into  @sRtnList
-				(wAgentCodeIn,wCurrCode,wSumCapital,wSumChip,wSumRoll,wSumWinLoss,wExpense)
-		SELECT  
-				c.wAgentCodeIn,
+				(wAgentCodeIn,wCurrCode,wSumCapital,wSumChip,wSumRoll,wSumWinLoss,wExpense,wType)
+		SELECT c.wAgentCodeIn,
 				'HKD' AS wCurrCode,
 				ISNULL(c.wCapital,0),
 				ISNULL(c.wChip,0),
-				ISNULL(r.wRoll,0),
+				SUM(ISNULL(r.wRoll,0)),
 				ISNULL(wl.wWinLoss,0),
-				ISNULL(e.wExpense,0)
-		FROM 
-			#sChip AS c
-			LEFT JOIN #sRolling as r ON  c.wAgentCodeIn = r.wAgentCodeIn
-			LEFT JOIN #sWinLoss AS wl ON c.wAgentCodeIn = wl.wAgentCodeIn
-			LEFT JOIN #sExpense AS e ON c.wAgentCodeIn = e.wAgentCodeIn
+				ISNULL(e.wExpense,0),
+				'All' AS wType
+		FROM #sChip AS c
+		LEFT JOIN #sRolling as r ON  c.wAgentCodeIn = r.wAgentCodeIn
+		LEFT JOIN #sWinLoss AS wl ON c.wAgentCodeIn = wl.wAgentCodeIn 
+		LEFT JOIN #sExpense AS e ON c.wAgentCodeIn = e.wAgentCodeIn
+		WHERE ISNULL(@pType,'') = 'All' OR ISNULL(@pType,'') = ''
+		GROUP BY c.wAgentCodeIn, c.wCapital, c.wChip, wl.wWinLoss, e.wExpense
+		UNION ALL  -- 2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+		SELECT c.wAgentCodeIn,
+				'HKD' AS wCurrCode,
+				ISNULL(c.wCapital,0),
+				ISNULL(c.wChip,0),
+				ISNULL(r.wRollA,0),
+				ISNULL(wl.wWinLossA,0),
+				ISNULL(e.wExpense,0),
+				'A' AS wType
+		FROM #sChip AS c
+		LEFT JOIN #sRolling as r ON  c.wAgentCodeIn = r.wAgentCodeIn
+		LEFT JOIN #sWinLoss AS wl ON c.wAgentCodeIn = wl.wAgentCodeIn 
+		LEFT JOIN #sExpense AS e ON c.wAgentCodeIn = e.wAgentCodeIn
+		WHERE (ISNULL(@pType,'') = 'A' OR (@pType IS NOT NULL AND @pType = '')) AND r.wType = 'A' --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+		UNION ALL  -- 2018-05-28 OP#19300 
+		SELECT c.wAgentCodeIn,
+				'HKD' AS wCurrCode,
+				ISNULL(c.wCapital,0),
+				ISNULL(c.wChip,0),
+				ISNULL(r.wRollB,0),
+				ISNULL(wl.wWinLossB,0),
+				ISNULL(e.wExpense,0),
+				'B' AS wType
+		FROM #sChip AS c
+		LEFT JOIN #sRolling as r ON  c.wAgentCodeIn = r.wAgentCodeIn
+		LEFT JOIN #sWinLoss AS wl ON c.wAgentCodeIn = wl.wAgentCodeIn 
+		LEFT JOIN #sExpense AS e ON c.wAgentCodeIn = e.wAgentCodeIn
+		WHERE (ISNULL(@pType,'') = 'B' OR (@pType IS NOT NULL AND @pType = '')) AND r.wType = 'B' --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
 	-- Return
 	Select 
-		wAgentCodeIn,wCurrCode,wSumCapital,wSumChip,wSumRoll,wSumWinLoss,wExpense
+		wAgentCodeIn,wCurrCode,wSumCapital,wSumChip,wSumRoll,wSumWinLoss,wExpense,wType
 	from 
 		@sRtnList
 	--SELECT  
@@ -338,6 +379,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllWinLossTran') IS NOT NULL
 		DROP TABLE #sAllWinLossTran
 END
+
 
 
 

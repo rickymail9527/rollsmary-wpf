@@ -72,10 +72,11 @@ BEGIN
 				FOR XML PATH('')
 				) AS wRemark
 			,(
-				SELECT wIOURefNo + CASE WHEN isnull(wIOURefNo, '') = '' THEN '' ELSE ',' END
-				FROM eRollTranDtl rtd3
-				WHERE v.wTranNo = rtd3.wTranNo
-				GROUP BY wIOURefNo
+				SELECT ertdi.wIOURefNo + CASE WHEN isnull(ertdi.wIOURefNo, '') = '' THEN '' ELSE ',' END
+				FROM  eRollTranDtl rtd3  
+				left JOIN dbo.eRollTranDtlIOU ertdi ON rtd3.RowID=ertdi.wReferRID
+				WHERE v.wTranNo = ertdi.wTranNo
+				GROUP BY ertdi.wIOURefNo
 				FOR XML PATH('')
 				) AS wMarkerRefno
 		FROM [dbo].[vwRollTranDtl] AS v
@@ -116,6 +117,8 @@ BEGIN
 	WHERE wRowNum BETWEEN @dFirstRow AND (CASE WHEN @dLastRow = 0 THEN tCount.wRecordCount ELSE @dLastRow END)
 	ORDER BY wRowNum;
 END
+
+
 
 
 

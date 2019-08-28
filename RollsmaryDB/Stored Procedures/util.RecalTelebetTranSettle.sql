@@ -130,7 +130,8 @@ BEGIN
 						  wRolling_I ,
 						  wRolling_CI ,
 						  wRolling_MI ,
-						  wCommission
+						  wCommission,
+						  wSessionID
 						)
 				SELECT ROW_NUMBER() OVER (ORDER BY RowID),
 					ettieb.RowID,
@@ -147,7 +148,8 @@ BEGIN
 					ROUND(ettieb.wRolling * (ettieb.wCapital_I / ettieb.wCapital), -4),
 					ROUND(ettieb.wRolling * (ettieb.wCapital_CI / ettieb.wCapital), -4),
 					ROUND(ettieb.wRolling * (ettieb.wCapital_MI / ettieb.wCapital), -4),
-					0
+					0,
+					@pSessionID
 				FROM dbo.eTelebetTranInfo_EasyBet ettieb
 				WHERE ettieb.wSessionID = @pSessionID
 					AND ettieb.wYearMth = @pYearMth
@@ -351,7 +353,8 @@ BEGIN
 						  wRolling_I ,
 						  wRolling_CI ,
 						  wRolling_MI ,
-						  wCommission
+						  wCommission,
+						  wSessionID
 						)
 				SELECT ROW_NUMBER() OVER (ORDER BY RowID),
 					ettieb.RowID,
@@ -368,7 +371,8 @@ BEGIN
 					ROUND(ettieb.wRolling * (ettieb.wCapital_I / ettieb.wCapital), -4),
 					ROUND(ettieb.wRolling * (ettieb.wCapital_CI / ettieb.wCapital), -4),
 					ROUND(ettieb.wRolling * (ettieb.wCapital_MI / ettieb.wCapital), -4),
-					0
+					0,
+					@pSessionID
 				FROM dbo.eTelebetTranCheckOut ettieb
 				WHERE ettieb.wSessionID = @pSessionID
 	
@@ -427,6 +431,32 @@ BEGIN
 						end
 					END
 	
+					;WITH cteMaxRatio AS (
+						SELECT mbps.wCapitalType,
+							MAX(mbps.wAgentRatio) AS wRatio
+						FROM dbo.mBPlaySet mbps
+						WHERE mbps.wCompNo = @sCompNo
+							AND mbps.wPlayType = 'TEL'
+							AND mbps.wCurrCode = @sCurrCode
+							AND mbps.wExpireDate IS NULL
+							AND (
+								(
+									mbps.wAgentRatio > 50
+									AND (
+										@sRatio = 80
+										OR @sRatio = 86
+										OR @sRatio = 85
+										OR @sRatio = 88
+										)
+									)
+								OR (
+									mbps.wAgentRatio = @sRatio
+									AND @sRatio <= 50
+									)
+								)
+						GROUP BY mbps.wCompNo,
+							mbps.wCapitalType
+					)
 					SELECT 
 						@sCommRate_C = SUM(CASE WHEN (mbps.wCapitalType = 'C') THEN mbps.wCommRate / 100 ELSE 0 END),
 						@sCommRate_S = SUM(CASE WHEN (mbps.wCapitalType = 'S') THEN mbps.wCommRate / 100 ELSE 0 END),
@@ -434,12 +464,19 @@ BEGIN
 						@sCommRate_CI =SUM(CASE WHEN (mbps.wCapitalType = 'I') THEN mbps.wCommRate / 100 ELSE 0 END),
 						@sCommRate_MI =SUM(CASE WHEN (mbps.wCapitalType = 'M') THEN mbps.wCommRate / 100 ELSE 0 END)
 					FROM dbo.mBPlaySet mbps
+					INNER JOIN cteMaxRatio cmr
+						ON cmr.wCapitalType = mbps.wCapitalType
+							AND cmr.wRatio = mbps.wAgentRatio
 					WHERE mbps.wCompNo = @sCompNo
 						AND mbps.wPlayType = 'TEL'
 						AND mbps.wCurrCode = @sCurrCode
 						AND mbps.wExpireDate IS NULL
-						AND mbps.wAgentRatio = @sRatio
-					GROUP BY mbps.wCompNo
+
+					SET @sCommRate_C = ISNULL(@sCommRate_C, 0)
+					SET @sCommRate_S  = ISNULL(@sCommRate_S , 0)
+					SET @sCommRate_I  = ISNULL(@sCommRate_I , 0)
+					SET @sCommRate_CI = ISNULL(@sCommRate_CI, 0)
+					SET @sCommRate_MI = ISNULL(@sCommRate_MI, 0)
 
 					SELECT TOP 1 @sYearMth = msp.wYear + msp.wMonth
 					FROM dbo.eCompShift ecs

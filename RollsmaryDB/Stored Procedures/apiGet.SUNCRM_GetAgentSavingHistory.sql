@@ -46,7 +46,7 @@ BEGIN
 			 @sLastCurrCode  VARCHAR(3),
 			 @sLastChipTranRid BIGINT;
 
-
+	SET @pTop = ISNULL(@pTop, 200);
 	CREATE TABLE #sResult (
 		wIndex  BIGINT IDENTITY(1,1),
 		wRecordType  VARCHAR(20),--RECORD/BALANCE/wStoreCashChipHKD/wFreezeAmtHKD/
@@ -125,14 +125,17 @@ BEGIN
 		ORDER BY mcp.wYearMth DESC),1) 	
 	FROM dbo.mCurrency mc;
 
+	--SELECT * FROM #sCurrRate;
+
 	WITH cteAllChipTran AS(
 		SELECT ec.RowID,ec.wAgentCodeIn, ec.wCurDateTime,ec.wCashChip, ec.wStoreType,ec.wCurrCode,ec.wIsInternal,ec.wType,wGuid,wTranType FROM dbo.eChipTran AS ec
+		--WHERE vc.wAgentCodeIn = @pAgentCodeIn  2018-08-10 不能在這個位置加上這個Filter,  因為要Show 相關戶口
 		UNION ALL
 		SELECT  vc.RowID,vc.wAgentCodeIn, vc.wCurDateTime,vc.wCashChip, vc.wStoreType,vc.wCurrCode,vc.wIsInternal,vc.wType,wGuid,wTranType  FROM arch.vwChipTran AS vc 
-			
+		--WHERE vc.wAgentCodeIn = @pAgentCodeIn  2018-08-10 不能在這個位置加上這個Filter,  因為要Show 相關戶口	
 
 	),cteChipTranFilter AS(
-		SELECT  wRowNum = (RANK() OVER( ORDER BY ec.wCurDateTime DESC)),
+		SELECT  wRowNum = (ROW_NUMBER()  OVER( ORDER BY ec.wCurDateTime DESC)),
 				wChipTranRid = ec.RowID,
 				ec.wCurDateTime,
 				ec.wCashChip,
@@ -160,7 +163,7 @@ BEGIN
 						cc.wCurrCode,
 				wRelateAccount = (CASE WHEN (SELECT  COUNT(a.RowID)  FROM cteAllChipTran AS sc INNER JOIN
 												dbo.mAgent AS a ON sc.wAgentCodeIn = a.wAgentCodeIn AND a.wType = 'AGENT' WHERE sc.wGuid = cc.wGuid AND sc.wAgentCodeIn <> @pAgentCodeIn) 
-											> 100  --2018-03-01 存款回贈只GET 本戶,  因為存款回贈是批量增加的,不能根據wGuid來找Relate, 而存款回贈沒有明顯的標識,  所以根據RelateAccount 數來Check,  如果超過一定的Agent數,就當存款回贈
+											> 100  --2018-03-01 回贈只GET 本戶,  因為回贈是批量增加的,不能根據wGuid來找Relate, 而回贈沒有明顯的標識,  所以根據RelateAccount 數來Check,  如果超過一定的Agent數,就當回贈
 										THEN (SELECT a.wAgentCode_Display FROM dbo.mAgent AS a WHERE a.wAgentCodeIn = @pAgentCodeIn) ELSE
 										(SELECT  STUFF((SELECT  ',' + ISNULL(a.wAgentCode_Display, '')  FROM cteAllChipTran AS sc INNER JOIN
 											dbo.mAgent AS a ON sc.wAgentCodeIn = a.wAgentCodeIn AND a.wType = 'AGENT' WHERE sc.wGuid = cc.wGuid AND sc.wAgentCodeIn <> @pAgentCodeIn
@@ -173,9 +176,10 @@ BEGIN
 	
 	WITH cteAllChipTran AS(
 		SELECT ec.RowID,ec.wAgentCodeIn, ec.wCurDateTime,ec.wCashChip, ec.wStoreType,ec.wCurrCode,ec.wIsInternal,ec.wType,wGuid,ec.wStatus,ec.wRefNo,ec.wTranType,ec.wIOURefNo FROM dbo.eChipTran AS ec
+		--WHERE vc.wAgentCodeIn = @pAgentCodeIn  2018-08-10 不能在這個位置加上這個Filter,  因為要查這個Record是不是轉賬 是用GUID來JOIN的.  如果同一個GUID,  有2個或以上的wAgentCode In(wIsInternal = 'N') , 就當是轉賬.
 		UNION ALL
 		SELECT  vc.RowID,vc.wAgentCodeIn, vc.wCurDateTime,vc.wCashChip, vc.wStoreType,vc.wCurrCode,vc.wIsInternal,vc.wType,wGuid,vc.wStatus,vc.wRefNo,vc.wTranType,vc.wIOURefNo  FROM arch.vwChipTran AS vc 		
-
+		--WHERE vc.wAgentCodeIn = @pAgentCodeIn  2018-08-10 不能在這個位置加上這個Filter,  因為要查這個Record是不是轉賬 是用GUID來JOIN的.  如果同一個GUID,  有2個或以上的wAgentCode In(wIsInternal = 'N') , 就當是轉賬.
 	)
 	INSERT INTO #sAllGuidChipTran
 	        ( RowID ,
@@ -236,10 +240,12 @@ BEGIN
 		BEGIN
 		   ;WITH cteAllIOUTran AS(
 				SELECT iou.RowID,iou.wRefNo,iou.wStatus
-					FROM dbo.eIOUTran AS iou
+					FROM #sAllGuidChipTran c 
+					INNER JOIN dbo.eIOUTran AS iou ON iou.wRefNo = c.wIOURefNo 
 				UNION ALL
 				SELECT viou.RowID,viou.wRefNo,viou.wStatus
-					FROM arch.vwIOUTran AS viou
+					FROM #sAllGuidChipTran c 
+					INNER JOIN arch.vwIOUTran AS viou ON viou.wRefNo = c.wIOURefNo 
 		   )	   
 			SELECT @sGroupIOUTranCnt = COUNT(1)
 				FROM cteAllIOUTran AS iou INNER JOIN 

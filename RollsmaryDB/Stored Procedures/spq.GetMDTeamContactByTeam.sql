@@ -43,8 +43,17 @@ AS
     --);
     --SELECT * FROM @sRtn;
 
-        DECLARE @sUseArch VARCHAR(1)
-	    SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+        --DECLARE @sUseArch VARCHAR(1)
+	    --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheAgentContact VARCHAR(1);
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
 
         DECLARE @sCurDateTime DATETIME2(7) ,
             @sIsCurrent VARCHAR(1) = 'Y' ,
@@ -129,7 +138,7 @@ AS
 						  --,wUpdDt
 						  --,wCrtBy
 						  --,wContactStatus
-                       FROM     arch.vwAgentContact WHERE @sUseArch = 'Y'
+                       FROM     arch.vwAgentContact WHERE @sUseArcheAgentContact = 'Y'
 
                        UNION ALL
 

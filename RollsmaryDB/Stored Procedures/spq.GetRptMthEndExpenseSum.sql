@@ -8,7 +8,7 @@ GO
 */
 CREATE PROCEDURE [spq].[GetRptMthEndExpenseSum] (
 	/*
-		exec spq.GetRptMthEndExpenseSum '9500027145', '2018', '02'
+		exec spq.GetRptMthEndExpenseSum '3000013387', '2016', '01'
 		exec spq.GetRptMthEndExpenseSum '1000010180', '2016', '01'
 	*/
 	@pAgentCodeIn VARCHAR(14),
@@ -37,9 +37,9 @@ BEGIN
 		  emefr.wFxRateDaily,
 		  emefr.wFxRateDivideDaily,
 		  wYearMth,
-		  wLineGrp,
-		  emefr.wType
+		  wLineGrp
 	   FROM dbo.eMthEndFxRate AS emefr
+	   WHERE emefr.wType = 'MTH_END_SETTLE'
 	   UNION ALL
 	   SELECT
 		  vmefr.wCurrCode,
@@ -49,9 +49,9 @@ BEGIN
 		  vmefr.wFxRateDaily,
 		  vmefr.wFxRateDivideDaily,
 		  wYearMth,
-		  wLineGrp,
-		  vmefr.wType
+		  wLineGrp
 	   FROM arch.vwMthEndFxRate AS vmefr
+	   WHERE vmefr.wType = 'MTH_END_SETTLE'
      )
 	INSERT INTO @sMthEndFxRate
 	        ( wCurrCode ,
@@ -69,10 +69,9 @@ BEGIN
 	       emefr.wFxRateDivideDaily
 	FROM cteAllMthEndFxRate emefr
 	WHERE emefr.wYearMth = @pYear+@pMonth
-		AND emefr.wLineGrp = ''
-		AND emefr.wType = 'MTH_END_SETTLE'
+		AND emefr.wLineGrp = '';
 		
-    ;WITH cteAllMthEndFxRate AS (
+     WITH cteAllMthEndFxRate AS (
 	   SELECT wCurrCode, wYearMth, wLineGrp FROM dbo.eMthEndFxRate AS emefr
 	   UNION ALL
 	   SELECT wCurrCode, wYearMth, wLineGrp FROM arch.vwMthEndFxRate AS vmefr
@@ -153,4 +152,6 @@ BEGIN
 			  ELSE me.wCName END)
 			  
 END
+
+
 GO

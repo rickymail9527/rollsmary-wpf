@@ -93,7 +93,7 @@ BEGIN
 
 	UNION SELECT 'KeyF2' AS wType, CAST(mc.RowID AS varchar(14)) AS wCode,ROW_NUMBER() OVER(ORDER BY mc.RowID) AS wSeqNo, mc.wValue AS wTitle, 'CHN_T' AS wLang,CAST(NULL  AS varchar(10)) AS wUserLineGrp,CAST(NULL  AS varchar(10)) AS wDescr ,CAST('N'  AS char(1)) AS wCanEdit ,CAST('Y'  AS char(1)) AS wCanSelect FROM dbo.mSysTable mc WHERE mc.wType = 'KeyF2'
 
-	UNION SELECT 'SMSTYPE_AGENT' AS wType, CAST(sms.wSMSGrp AS varchar(50)) AS wCode,ROW_NUMBER() OVER(ORDER BY sms.wSeq) AS wSeqNo, sms.wSMSGrp AS wTitle, 'CHN_T' AS wLang,CAST(NULL  AS varchar(10)) AS wUserLineGrp,CAST(NULL  AS varchar(10)) AS wDescr ,CAST('N'  AS char(1)) AS wCanEdit ,CAST('Y'  AS char(1)) AS wCanSelect FROM dbo.mUsrSMSGroup sms WHERE sms.wType = 'AGENT' GROUP BY sms.wSMSGrp,sms.wSeq
+	UNION SELECT 'SMSTYPE_AGENT' AS wType, CAST(sms.wSMSGrp AS varchar(50)) AS wCode,ROW_NUMBER() OVER(ORDER BY MAX(sms.wSeq)) AS wSeqNo, sms.wSMSGrp AS wTitle, 'CHN_T' AS wLang,CAST(NULL  AS varchar(10)) AS wUserLineGrp,CAST(NULL  AS varchar(10)) AS wDescr ,CAST('N'  AS char(1)) AS wCanEdit ,CAST('Y'  AS char(1)) AS wCanSelect FROM dbo.mUsrSMSGroup sms WHERE sms.wType = 'AGENT' GROUP BY sms.wSMSGrp
 
 	UNION SELECT 'SMSTYPE_CUST' AS wType, CAST(sms.wSMSGrp AS varchar(50)) AS wCode,ROW_NUMBER() OVER(ORDER BY sms.wSeq) AS wSeqNo, sms.wSMSGrp AS wTitle, 'CHN_T' AS wLang,CAST(NULL  AS varchar(10)) AS wUserLineGrp,CAST(NULL  AS varchar(10)) AS wDescr ,CAST('N'  AS char(1)) AS wCanEdit ,CAST('Y'  AS char(1)) AS wCanSelect FROM dbo.mUsrSMSGroup sms WHERE sms.wType = 'CUST' GROUP BY sms.wSMSGrp,sms.wSeq
 

@@ -33,7 +33,7 @@ BEGIN
     --)
     --SELECT *  FROM @sRtnTable;
     --RETURN;
-    DECLARE @sUseArch VARCHAR(1);
+    --DECLARE @sUseArch VARCHAR(1);
 
     DECLARE
 	   @sCurYearMth		  VARCHAR(6),
@@ -62,6 +62,17 @@ BEGIN
 	   @sIsCurrent = wIsCurrent
     FROM [dbo].[fnGetMD_MthPeriod](@pYearMth);
 
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1),
+			@sUseArcheMDContactNotes VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
     --返回的table
     CREATE TABLE #sRtnTable (
 	   wTabType		    VARCHAR(30),
@@ -82,7 +93,7 @@ BEGIN
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -314,7 +325,7 @@ BEGIN
 		  (DATEDIFF(DAY, iou.wCurDateTime, @sCurMonthEndDate) - ISNULL(iou.wCreditDay, 0) + 1) AS wDayPassed
 	   FROM #sTmpAgentListAmt tala
 	   INNER JOIN dbo.eIOUTran iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-										   AND iou.wTranType IN ('SO', 'IO', 'CIO')
+										   AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 										   AND (	 iou.wLastSettleDate > @sCurMonthEndDate
 												 OR iou.wStatus = 'O'
 											  )
@@ -330,9 +341,9 @@ BEGIN
 		  ) AS wIsOverdue,
 		  (DATEDIFF(DAY, aiou.wCurDateTime, @sCurMonthEndDate) - ISNULL(aiou.wCreditDay, 0) + 1) AS wDayPassed
 	   FROM #sTmpAgentListAmt tala
-	   INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+	   INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON @sUseArcheIOUTran = 'Y'
 											 AND tala.wAgentCodeIn = aiou.wAgentCodeIn
-											 AND aiou.wTranType IN ('SO', 'IO', 'CIO')
+											 AND aiou.wTranType IN ('SO', 'IO', 'CIO','PO')
 											 AND (   aiou.wLastSettleDate > @sCurMonthEndDate
 												    OR aiou.wStatus = 'O'
 												)
@@ -411,8 +422,17 @@ BEGIN
 
     BEGIN
 	   --判斷Agent是否接觸過
-	   SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+	   --SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+		SET @sTable = 'eMDContactNotes';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheMDContactNotes OUTPUT;
 
+		SET @sTable = 'eIOUTran';
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheIOUTran OUTPUT;
 	   WITH cteAllRollTran AS
 	   (
 		  SELECT
@@ -427,7 +447,7 @@ BEGIN
 			 rt.wTranNo
 		  FROM arch.vwRollTran rt WITH (NOLOCK)
 		  INNER JOIN #sTmpAgentList tgll ON tgll.wAgentCodeIn = rt.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArcheIOUTran = 'Y'
 			   AND SUBSTRING(rt.wPeriodCodeIn, 4, 6) = @sCurYearMth
 	   ),
 		   cteMDContactCurrentMonth AS
@@ -438,7 +458,7 @@ BEGIN
 			 vmcn.wRollTranNo,
 			 vmcn.wIsValid
 		  FROM arch.vwMDContactNotes AS vmcn
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArcheMDContactNotes = 'Y'
 			   AND ISNULL(vmcn.wFollowBy, 0) <> 0
 	   ),
 		   cteData AS

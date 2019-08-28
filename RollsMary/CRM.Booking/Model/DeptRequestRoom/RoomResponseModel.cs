@@ -293,6 +293,7 @@ namespace CRM.Booking.Model {
 
                     switch (value) {
                         case "RA":
+                        case "CB":
                         case "CS_RA":
                         case "CS_RU":
                         case "CS_RC":

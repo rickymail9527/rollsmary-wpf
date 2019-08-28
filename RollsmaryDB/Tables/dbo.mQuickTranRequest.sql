@@ -19,5 +19,7 @@ CREATE TABLE [dbo].[mQuickTranRequest]
 GO
 ALTER TABLE [dbo].[mQuickTranRequest] ADD CONSTRAINT [PK__mQuickTr__FFEE74510E4DE823] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
+CREATE NONCLUSTERED INDEX [PI_mQuickTranRequest_02] ON [dbo].[mQuickTranRequest] ([wToFollowBy], [wToDeviceUID], [wCustWinLossTranRID]) ON [OLTP_IFG]
+GO
 CREATE NONCLUSTERED INDEX [PI_mQuickTranRequest_01] ON [dbo].[mQuickTranRequest] ([wUpdDt]) ON [OLTP_DFG]
 GO

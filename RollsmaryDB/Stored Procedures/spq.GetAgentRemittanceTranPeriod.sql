@@ -8,13 +8,22 @@ CREATE PROCEDURE [spq].[GetAgentRemittanceTranPeriod]
     @pTYearMth AS	 VARCHAR(6)
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRemittanceTran VARCHAR(1);
 
+	SET @sTable = 'eRemittanceTran';
+	SET @sDateTime = CONCAT(@pFYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRemittanceTran OUTPUT;
+	
     ;WITH cteAllRemittanceTran AS (
 	   SELECT ert.wDate, ert.wTranType, ert.wFromCurrCode, ert.wToCurrCode, ert.wTrasferredAmt, ert.wAgentCodeIn, ert.wPeriodCodeIn, ert.wIsVoid FROM dbo.eRemittanceTran AS ert
 	   UNION ALL
-	   SELECT vrt.wDate, vrt.wTranType, vrt.wFromCurrCode, vrt.wToCurrCode, vrt.wTrasferredAmt, vrt.wAgentCodeIn, vrt.wPeriodCodeIn, vrt.wIsVoid FROM arch.vwRemittanceTran AS vrt WHERE @sUseArch = 'Y'
+	   SELECT vrt.wDate, vrt.wTranType, vrt.wFromCurrCode, vrt.wToCurrCode, vrt.wTrasferredAmt, vrt.wAgentCodeIn, vrt.wPeriodCodeIn, vrt.wIsVoid FROM arch.vwRemittanceTran AS vrt WHERE @sUseArcheRemittanceTran = 'Y'
     )
     SELECT
 	   ert.wDate,

@@ -107,7 +107,7 @@ BEGIN
 		And m.wCreateDate >= @pFCreateDate and m.wCreateDate <= @pTCreateDate and (s.wLvlAgentCodeIn = @pAgentCodeIn or @pAgentCodeIn = '')
 		--And m.wAgentCodeIn='1000032236'
 		And (@pStoreNegative='' or m.wStoreNegative=@pStoreNegative)
-		AND (@pLineGrp = '' or  m.wLineGrp = @pLineGrp or m.wViewGrp = @pLineGrp) --20170504  R#30577 加上wLineGrp處理
+		AND (@pLineGrp = '' or  m.wLineGrp = @pLineGrp or ISNULL(m.wViewGrp, '') = @pLineGrp) --20170504  R#30577 加上wLineGrp處理
 	Order by s.wSort1, s.wSort2, s.wSort3, m.wSort1, m.wSort2, m.wSort3,m.wAgentCode
 	
 	IF OBJECT_ID('tempdb..#sTmpShareLevelList') IS NOT NULL 

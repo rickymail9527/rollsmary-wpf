@@ -38,32 +38,34 @@ BEGIN
 
     -- FOR DBML
 	
- --   SELECT
-	--	wAgentCode_up	= CAST('' AS NVARCHAR(20)), 
- --       wAgentCodeIn_up	= CAST('' AS VARCHAR(14)), 
- --       wAgentCName_up	= CAST('' AS NVARCHAR(30)),
-	--	wAgentLevel_up	= CAST(0 AS INT),	
+	/*
+    SELECT
+		wAgentCode_up	= CAST('' AS NVARCHAR(20)), 
+        wAgentCodeIn_up	= CAST('' AS VARCHAR(14)), 
+        wAgentCName_up	= CAST('' AS NVARCHAR(50)),
+		wAgentLevel_up	= CAST(0 AS INT),	
 		
-	--	-- 直屬上線
-	--	wUpLvlAgentCode   =CAST('' AS NVARCHAR(20)), 
-	--	wUpLvlAgentCodeIn =CAST('' AS VARCHAR(14)), 
-	--	wUpLvlAgentCName  =CAST('' AS NVARCHAR(30)),
-	--	wUpLvlAgentLevel  =CAST(0 AS INT),
+		-- 直屬上線
+		wUpLvlAgentCode   =CAST('' AS NVARCHAR(20)), 
+		wUpLvlAgentCodeIn =CAST('' AS VARCHAR(14)), 
+		wUpLvlAgentCName  =CAST('' AS NVARCHAR(50)),
+		wUpLvlAgentLevel  =CAST(0 AS INT),
 
-	--	wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
- --   	wAgentCode		= CAST('' AS NVARCHAR(20)),
-	--	wAgentLevel		= CAST(0 AS INT),
- --       wAgentCName		= CAST('' AS NVARCHAR(30)),
-	--	wCurrCode_TT	= CAST('TT_CURRENCY' AS VARCHAR(50)),
-	--	wCurrCode		= CAST('' AS VARCHAR(3)),
-	--	wAmount			= CAST(0 AS NUMERIC(22, 4))
-	--RETURN;
+		wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
+    	wAgentCode		= CAST('' AS NVARCHAR(20)),
+		wAgentLevel		= CAST(0 AS INT),
+        wAgentCName		= CAST('' AS NVARCHAR(50)),
+		wCurrCode_TT	= CAST('TT_CURRENCY' AS VARCHAR(50)),
+		wCurrCode		= CAST('' AS VARCHAR(3)),
+		wAmount			= CAST(0 AS NUMERIC(22, 4))
+	RETURN;
+	--*/
 	
 	CREATE TABLE #sRtnLst
 	(
 		wAgentCodeIn	VARCHAR(14) NOT NULL, 
     	wAgentCode		NVARCHAR(20), 
-        wAgentCName		NVARCHAR(30),
+        wAgentCName		NVARCHAR(50),
         wCurrCode		VARCHAR(3),
 		wAmount			NUMERIC(22, 4),
 	)
@@ -73,7 +75,7 @@ BEGIN
 			@sAgentCodeIn VARCHAR(14),
 			@sMType		VARCHAR(5),
 			@sAgentLevel INT,				
-			@sAgentCName_up	NVARCHAR(30)
+			@sAgentCName_up	NVARCHAR(50)
 		
 
 	IF @pShowType='P'		-- 罰息(IOU)
@@ -176,7 +178,7 @@ BEGIN
     			#subAgentCodeIn al ON iou.wAgentCodeIn = al.wAgentCodeIn
 			WHERE				
             	--RIGHT(wTranType, 1) = 'O' 
-				wTranType IN ('SO','IO','CIO')
+				wTranType IN ('SO','IO','CIO','PO')
 			--AND wStatus = 'O'
 			AND
 				(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
@@ -296,17 +298,27 @@ BEGIN
 	-- exec apiGet.UO_GetSubAgentInfoByType '1000010180', '', 'R'
 	ELSE IF (@pShowType = 'R') -- 轉碼
 	BEGIN
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 		;With cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wAgentCodeIn, wShowType from dbo.eRollTran
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wAgentCodeIn, wRolling, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wAgentCodeIn, wRolling, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wAgentCodeIn, wRolling, wCurrCode, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteSorting AS (
@@ -427,12 +439,12 @@ BEGIN
 
 		;With cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wAgentCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wAgentCodeIn, wRolling, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wAgentCodeIn, wRolling, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wAgentCodeIn, wRolling, wCurrCode, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteSorting AS (
@@ -570,6 +582,9 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sLocalCommRtnList') IS NOT NULL 			
 		DROP TABLE #sLocalCommRtnList
 END
+
+
+
 
 
 

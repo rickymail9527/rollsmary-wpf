@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[GetCiscoActionHistory_Enquiry]
 	版面：電話記錄查詢
 	EXEC [spq].[GetCiscoActionHistory_Enquiry] '','','',NULL,NULL,'','','','',1,100
 	EXEC [spq].[GetCiscoActionHistory_Enquiry] '','','',NULL,NULL,'3','','',1,100
-	EXEC [spq].[GetCiscoActionHistory_Enquiry] '','','','2017-03-01 19:53:50.1292194','2017-03-13 19:53:50.1292194','3','','',1,100
+	EXEC [spq].[GetCiscoActionHistory_Enquiry] '','','','2017-03-01 19:53:50.1292194','2017-03-13 19:53:50.1292194','3','','',1,100,20,1
 	EXEC [spq].[GetCiscoActionHistory_Enquiry] '1000049257','','',NULL,NULL,'3','CLICK_TO_DIAL','',1,100
 */
     @pAgentCodeIn  VARCHAR(14), --戶口
@@ -74,13 +74,22 @@ AS
     IF @pPageSize <= 0
 	   SET @pPageSize = 0;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDateFrom)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDateFrom)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheTelRequest VARCHAR(1);
+
+	SET @sTable = 'eTelRequest';
+	SET @sDateTime = @pDateFrom ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelRequest OUTPUT; 
 
 	;WITH cteAllTelRequest AS (
 		SELECT RowID, wKey, wCrtDt, wTelNo, wTelExt_In, wTelExt_Out, wHasIVR, wAgentCodeIn, wDuration, wType FROM dbo.eTelRequest AS etr WITH (nolock)
 		UNION ALL
-		SELECT RowID, wKey, wCrtDt, wTelNo, wTelExt_In, wTelExt_Out, wHasIVR, wAgentCodeIn, wDuration, wType FROM arch.vwTelRequest AS vtr WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wKey, wCrtDt, wTelNo, wTelExt_In, wTelExt_Out, wHasIVR, wAgentCodeIn, wDuration, wType FROM arch.vwTelRequest AS vtr WITH (nolock) WHERE @sUseArcheTelRequest = 'Y'
 	)
     SELECT
 	   tr.wKey,

@@ -2,6 +2,17 @@
 
 namespace RollsMary.TeleBet.TelebetService {
     public partial class GetTelebetWalletTranListResult {
+        private bool _IsShowEdit = false;
+        public bool IsShowEdit {
+            get {
+                return _IsShowEdit;
+            }
+            set {
+                _IsShowEdit = value;
+                RaisePropertyChanged("IsShowEdit");
+            }
+        }
+
         private bool _IsShowDetail = false;
         public bool IsShowDetail {
             get {

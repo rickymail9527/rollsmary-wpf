@@ -77,13 +77,37 @@ BEGIN
 
 	--當月消費數
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1),
+				@sUseArchSettleTran_TryRun VARCHAR(1),
+				@sUseArchSettleTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllExpTran AS (
 		  SELECT eet.wExpGroup, eet.wAmount, eet.wExpType, eet.wPeriodCodeIn, eet.wCompNo, eet.wCageCodeIn, eet.wAgentCodeIn FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT vet.wExpGroup, vet.wAmount, vet.wExpType, vet.wPeriodCodeIn, vet.wCompNo, vet.wCageCodeIn, vet.wAgentCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT vet.wExpGroup, vet.wAmount, vet.wExpType, vet.wPeriodCodeIn, vet.wCompNo, vet.wCageCodeIn, vet.wAgentCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArchExpTran = 'Y'
 	)
 	SELECT @sExpenseShare = SUM(CASE WHEN eet.wExpGroup != 'UO' THEN isnull(eet.wAmount, 0) ELSE CASE WHEN eet.wExpGroup = 'UO'
 							AND eet.wExpType = 'I' THEN eet.wAmount ELSE 0 END END * cc.wShareValue),
@@ -240,7 +264,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wAgentCodeIn, wC_Drink, wS_Drink, wI_Drink, wSettleCompNo, wDrinkShareExpirePeriod, wDrinkNonShareExpirePeriod,
 			wTranType, wYearMth 
-			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		)
 		INSERT INTO #ShrBalDtl_L
 		SELECT e.wAgentCodeIn,
@@ -350,7 +374,7 @@ BEGIN
 		;WITH cteAllSettleTranDtl_TryRun AS (
 			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
 			UNION ALL
-			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		)
 		SELECT @sBFPointShare = SUM(ISNULL(est.wBFDrink, 0)),
 			@sPointShare = SUM(ISNULL(est.wCurTotDrink, 0))
@@ -367,7 +391,7 @@ BEGIN
 		;WITH cteAllSettleTranDtl_TryRun AS (
 			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
 			UNION ALL
-			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		)
 		SELECT @sBFPointNonShare = SUM(ISNULL(est.wBFDrink, 0)),
 			@sPointNonShare = SUM(est.wCurTotDrink)
@@ -386,7 +410,7 @@ BEGIN
 		;WITH cteAllSettleTranDtl AS (
 			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM dbo.eSettleTranDtl AS estd WITH (nolock)
 			UNION ALL
-			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		)
 		SELECT @sBFPointShare = SUM(ISNULL(est.wBFDrink, 0)),
 			@sPointShare = SUM(ISNULL(est.wCurTotDrink, 0))
@@ -403,7 +427,7 @@ BEGIN
 		;WITH cteAllSettleTranDtl AS (
 			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM dbo.eSettleTranDtl AS estd WITH (nolock)
 			UNION ALL
-			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wBFDrink, wCurTotDrink, wSettleCompNo, wAgentCodeIn, wSettleTranNo, wDrinkGrp, wTranType FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		)
 		SELECT @sBFPointNonShare = SUM(ISNULL(est.wBFDrink, 0)),
 			@sPointNonShare = SUM(ISNULL(est.wCurTotDrink, 0))

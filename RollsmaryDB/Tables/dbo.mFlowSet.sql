@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[mFlowSet]
 [wFunctionCd] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCheckField] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCheckValue] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wQuery] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wQuery] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDisplayModel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wParamField] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wValueField] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,

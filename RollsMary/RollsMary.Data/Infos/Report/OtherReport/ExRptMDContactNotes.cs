@@ -51,7 +51,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["E" + _rowNumStr].Value = item.wAgentCName;
                         _tempWS.Cells["F" + _rowNumStr].Value = item.wNickName;
                         _tempWS.Cells["G" + _rowNumStr].Value = item.wAgentTypeTitle;
-                        //_tempWS.Cells["F" + _rowNumStr].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == item.wAgentTypeTitle).Select(x => x.Title).FirstOrDefault() ?? "";
                         _tempWS.Cells["H" + _rowNumStr].Value = item.wMarkerLevelTypeTitle;
                         _tempWS.Cells["I" + _rowNumStr].Value = item.wInDateTime == null ? null : ((DateTime)item.wInDateTime).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY + " " + ConstantString.STR_DATE_HOURMIN);
 
@@ -63,11 +62,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["N" + _rowNumStr].Value = item.wLocationGrpName;
                         _tempWS.Cells["O" + _rowNumStr].Value = item.wHasOnSiteContactBy;
                         _tempWS.Cells["P" + _rowNumStr].Value = item.wOnSiteContactDt;
-                        _tempWS.Cells["Q" + _rowNumStr].Value = item.wHasFollowBy;
-                        _tempWS.Cells["R" + _rowNumStr].Value = item.wOnSiteContactByCName;
-                        _tempWS.Cells["S" + _rowNumStr].Value = item.wMDTranFollowTitle;
-                        _tempWS.Cells["T" + _rowNumStr].Value = item.wFollowByTeamName;
-                        _tempWS.Cells["U" + _rowNumStr].Value = item.wFollowByCName;
+                        _tempWS.Cells["Q" + _rowNumStr].Value = item.wOnSiteContactInputType;
+                        _tempWS.Cells["R" + _rowNumStr].Value = item.wContactRemark;
+                        _tempWS.Cells["S" + _rowNumStr].Value = item.wHasFollowBy;
+                        _tempWS.Cells["T" + _rowNumStr].Value = item.wFollowDt;
+                        _tempWS.Cells["U" + _rowNumStr].Value = item.wFollowInputType;
+                        _tempWS.Cells["V" + _rowNumStr].Value = item.wOnSiteRemark;
+                        _tempWS.Cells["W" + _rowNumStr].Value = item.wOnSiteContactByCName;
+                        _tempWS.Cells["X" + _rowNumStr].Value = item.wMDTranFollowTitle;
+                        _tempWS.Cells["Y" + _rowNumStr].Value = item.wFollowByTeamName;
+                        _tempWS.Cells["Z" + _rowNumStr].Value = item.wFollowByCName;
+                        _tempWS.Cells["AA" + _rowNumStr].Value = item.wIsValidGPS;
 
                         //Set Font Color
                         _tempWS.Cells["A" + _rowNumStr].Style.Font.Color = _normalColor;
@@ -102,12 +107,18 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["S" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["T" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["U" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["V" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["W" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["X" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["Y" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["Z" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["AA" + _rowNumStr].Style.Font.Color = _normalColor;
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }
 
-                    _tempWS.Columns["Q"].AutoFit();
+                    _tempWS.Columns["S"].AutoFit();
                 } else {
                     _tempWS.Cells["A" + _tempStartRow.ToString()].Value = Lang.global_msgNoRecord;
                 }

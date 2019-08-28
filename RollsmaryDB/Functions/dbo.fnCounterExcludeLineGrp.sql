@@ -30,15 +30,22 @@ BEGIN
 	IF RTRIM(@sCounterExcludeLineGrp) <> ''
 	BEGIN
 		INSERT INTO @sList(rAgentCodeIn)
+
 			SELECT wAgentCodeIn 
 				FROM mAgent ag (NOLOCK)
-				INNER JOIN dbo.fnSplit(@sCounterExcludeLineGrp,',') as ex on ex.item In (ag.wLineGrp, ag.wViewGrp)
+				INNER JOIN dbo.fnSplit(@sCounterExcludeLineGrp,',') as ex on ex.item = ag.wLineGrp --In (ag.wLineGrp, ag.wViewGrp)
             GROUP BY
             	ag.wAgentCodeIn
-				--WHERE wLineGrp IN (SELECT item FROM dbo.fnSplit(@sCounterExcludeLineGrp,','))
-						--Or wViewGrp IN (SELECT item FROM dbo.fnSplit(@sCounterExcludeLineGrp,','))
+			UNION ALL
+			SELECT wAgentCodeIn 
+				FROM mAgent ag (NOLOCK)
+				INNER JOIN dbo.fnSplit(@sCounterExcludeLineGrp,',') as ex on ex.item = ag.wViewGrp --In (ag.wLineGrp, ag.wViewGrp)
+            GROUP BY
+            	ag.wAgentCodeIn
 	END
 
     RETURN;
 END
+
+
 GO

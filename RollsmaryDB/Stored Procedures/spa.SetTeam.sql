@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 	/****130- eIOUPenalty ****/
 CREATE PROCEDURE [spa].[SetTeam]
-    (
+(
 	 @pXML XML,
 	 @pXMLDtl XML,
 	 @pActionType CHAR(1), -- I/U/D
@@ -12,30 +12,14 @@ CREATE PROCEDURE [spa].[SetTeam]
 	 @pNonceToken VARCHAR(64),
 	 @pErrCode INT = 0 OUTPUT,
 	 @pErrMsg NVARCHAR(200) = '' OUTPUT
-	
-    )
+)
 AS
     BEGIN
 	   SET NOCOUNT ON;
 	   SET FMTONLY OFF;
 		--dbml
-     --   DECLARE @RtnResult AS TABLE
-     --       (
-     --         RowID BIGINT ,
-     --         wCName NVARCHAR(30) ,
-     --         wName NVARCHAR(40) ,
-     --         wCountryCode CHAR(3) ,
-     --         wUpdBy BIGINT ,
-     --         wStatus CHAR(1) ,
-     --         wDeptRID BIGINT,
-			  --wGroupID NVARCHAR(50),
-			  --wSunPeopleID varchar(50)
-     --       );
-     --   SELECT  *
-     --   FROM    @RtnResult;
-     --   RETURN;
-
-
+		DECLARE @sReturnRowID TABLE ( RowID BIGINT );
+		--SELECT * FROM @sReturnRowID;
 
 	   DECLARE
 		  @sThisTableName VARCHAR(50) = 'mTeam', -- For RowID
@@ -47,8 +31,6 @@ AS
 		  @sName	NVARCHAR(40),
 		  @sNow DATETIME2 = dbo.fnUTC8Now();
 			
-	        
-	   DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 	        
 	   SET @sBeginTranCount = @@trancount;
 	   SELECT
@@ -66,12 +48,25 @@ AS
 	   FROM
 		  OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
-	    	RowID BIGINT,wCName NVARCHAR(30),wName NVARCHAR(40),wUpdBy BIGINT,wStatus CHAR(1),wDeptRID BIGINT,wGroupID NVARCHAR(50), wSunPeopleID varchar(50), wLocation varchar(50)
+	    	[RowID] bigint, 
+			[wName] nvarchar(40), 
+			[wStatus] char(1), 
+			[wDept] bigint, 
+			[wDeptCName] nvarchar(50), 
+			[wDeptName] nvarchar(100), 
+			[wDeptCode] varchar(30), 
+			[wCreateDt] datetime2(7), 
+			[wDeptTeamCName] nvarchar(93), 
+			[wGroupID] nvarchar(50), 
+			[wSunPeopleID] varchar(50), 
+			[wLocation] varchar(50), 
+			[wExcludeMDKPI] char(1), 
+			[wKPIDevelopmentRateType] varchar(10),
+			[wIncludeCreditRatioTarget] char(1), 
+			[wUpdBy] bigint, 
+			[wUpdDt] datetime2(7)
 	    );
 
-		
-
-    
 	     --better don't put everything within try, for example
 	     --getting mSysTable value
 	     --getting currency, period, mCompany ...
@@ -88,7 +83,7 @@ AS
 		  IF (SELECT t.RowID
 				FROM dbo.mTeam AS t
 				INNER JOIN #sDataSet_SetTeam AS data ON t.wName = data.wName 
-				WHERE t.RowID <> data.RowID AND t.wDeptRID = data.wDeptRID  AND t.wGroupID = data.wGroupID AND t.wLocation = data.wLocation AND ISNULL(t.wYearMth ,'') = '') > 0 BEGIN			
+				WHERE t.RowID <> data.RowID AND t.wDeptRID = data.[wDept]  AND t.wGroupID = data.wGroupID AND t.wLocation = data.wLocation AND ISNULL(t.wYearMth ,'') = '') > 0 BEGIN			
 					
 					SELECT @sName = wName FROM #sDataSet_SetTeam
 					SET @pErrMsg = CONCAT(N'組別名稱',@sName,N'已存在!')
@@ -121,6 +116,7 @@ AS
 					   SET @sRuningIndex = @sRuningIndex + 1;
 				    END;    		        
 				
+				SELECT * FROM dbo.mTeam
 				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
 				INSERT  INTO dbo.mTeam
 					   (RowID,
@@ -134,12 +130,16 @@ AS
 						wOrgRID,
                         wGroupID,
 						wSunPeopleID,
-						wLocation)
+						wLocation,
+						wExcludeMDKPI,
+						wKPIDevelopmentRateType,
+						wIncludeCreditRatioTarget
+						)
 					   SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','N','') to get below string
 						  s.RowID,
 						  s.wName,
-						  s.wDeptRID,
+						  s.[wDept],
 						  @sNow,
 						  s.wStatus,
 						  s.wUpdBy,
@@ -148,7 +148,10 @@ AS
 						  s.RowID,
                           s.wGroupID,
 						  s.wSunPeopleID,
-						  s.wLocation
+						  s.wLocation,
+						  s.wExcludeMDKPI,
+						  s.wKPIDevelopmentRateType,
+						  ISNULL(s.wIncludeCreditRatioTarget, 'N')
 					   FROM
 						  #sDataSet_SetTeam s;
 
@@ -167,13 +170,16 @@ AS
 					   ct
 				    SET
 					   wName = tmp.wName,
-					   wDeptRID = tmp.wDeptRID,
+					   wDeptRID = tmp.[wDept],
 					   wStatus = tmp.wStatus,
 					   wUpdBy = tmp.wUpdBy,
 					   wUpdDt = @sNow,
                        ct.wGroupID = tmp.wGroupID,
-					   ct.wSunPeopleID = tmp.wSunPeopleID,
-					   ct.wLocation = tmp.wLocation
+					   --ct.wSunPeopleID = tmp.wSunPeopleID,
+					   ct.wLocation = tmp.wLocation,
+					   ct.wExcludeMDKPI = tmp.wExcludeMDKPI,
+					   ct.wKPIDevelopmentRateType = tmp.wKPIDevelopmentRateType,
+					   ct.wIncludeCreditRatioTarget = ISNULL(tmp.wIncludeCreditRatioTarget, 'N')
 				    FROM
 					   dbo.mTeam ct
 					   INNER JOIN #sDataSet_SetTeam tmp ON ct.RowID = tmp.RowID
@@ -274,6 +280,7 @@ AS
 		
 		
     END;
+
 
 
 

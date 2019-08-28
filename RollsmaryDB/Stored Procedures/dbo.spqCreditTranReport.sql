@@ -81,7 +81,7 @@ BEGIN
 		WHERE
         	(ec.wAgentCodeIn IS NOT NULL OR ab.wAgentCodeIn IS NOT NULL)
         AND
-		    (@pLineGrp = '' OR ec.wLineGrp = @pLineGrp)
+		    (@pLineGrp = '' OR ec.wLineGrp = @pLineGrp OR ec.wViewGrp = @pLineGrp)
 		--AND
 		--	(@pAgentCode = '' OR ma.wAgentCode = @pAgentCode ) 
 		AND

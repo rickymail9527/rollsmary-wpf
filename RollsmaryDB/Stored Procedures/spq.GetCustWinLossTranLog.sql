@@ -11,7 +11,7 @@ BEGIN
     --DECLARE @sRtn TABLE (
 	   --wStep			INT,
 	   --wAgentCode_Display NVARCHAR(30),
-	   --wCName			NVARCHAR(30),
+	   --wCName			NVARCHAR(50),
 	   --wAccountType		VARCHAR(10),
 	   --wDealCName		NVARCHAR(50),
 	   --wPlayRatio		DECIMAL(18, 4),

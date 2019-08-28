@@ -270,9 +270,9 @@ BEGIN
 
     -- 總貸款
 	SELECT
-		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END)),
-        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO') THEN wAmount ELSE 0 END),
-        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR') THEN wAmount ELSE 0 END)
+		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END)),
+        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO','PO') THEN wAmount ELSE 0 END),
+        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR','PR') THEN wAmount ELSE 0 END)
 	FROM 
 		eIOUTran iou WITH (NOLOCK)
 	WHERE

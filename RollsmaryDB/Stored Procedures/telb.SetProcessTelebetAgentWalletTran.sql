@@ -206,8 +206,11 @@ BEGIN
 		-- 9. Check Ratio and Currcode is not mapping.
 		IF (SELECT COUNT(1) 
 			FROM #sDataSet_SetProcessTelebetAgentWalletTran tawt
-			WHERE (tawt.wCurrCode = 'HKD' AND CAST(tawt.wRatio AS INT) NOT IN(0,50,86)) OR
-				  (tawt.wCurrCode = 'CNY' AND CAST(tawt.wRatio AS INT) NOT IN(0,50,88))) > 0
+			LEFT JOIN telb.eTelebetAgentWalletTran otawt ON otawt.RowID = tawt.RowID
+			WHERE (tawt.wCurrCode = 'HKD' AND tawt.wTranType = 'CS' AND (CAST(tawt.wRatio AS INT) NOT IN(0,50,80,86) OR (CAST(ISNULL(otawt.wRatio,0) AS INT) != 86 AND CAST(tawt.wRatio AS INT) = 86))) OR
+				  (tawt.wCurrCode = 'HKD' AND tawt.wTranType = 'CR' AND CAST(tawt.wRatio AS INT) NOT IN(0,50,80,86)) OR
+				  (tawt.wCurrCode = 'CNY' AND tawt.wTranType = 'CS' AND (CAST(tawt.wRatio AS INT) NOT IN(0,50,85,88) OR (CAST(ISNULL(otawt.wRatio,0) AS INT) != 88 AND CAST(tawt.wRatio AS INT) = 88))) OR
+				  (tawt.wCurrCode = 'CNY' AND tawt.wTranType = 'CR' AND CAST(tawt.wRatio AS INT) NOT IN(0,50,85,88))) > 0
 		BEGIN
 			SET @pErrCode = 1009
 			SET @pErrMsg = 'ERR_RATIO_CURRCODE_NOT_MAPPING'
@@ -237,7 +240,7 @@ BEGIN
 					SUM(CASE WHEN iou.wRollSource IN ('MTHINT') THEN iou.wAmount ELSE 0 END) AS wAmount_MI
 				FROM #sDataSet_SetProcessTelebetAgentWalletTran ptawt
 				LEFT JOIN eIOUTran iou ON iou.wGuid = ptawt.wIOUGuid
-				WHERE iou.wTranType IN ('SO', 'IO', 'CIO') AND
+				WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO') AND
 						ptawt.RecordState = 'U' AND
 						ISNULL(ptawt.wIOUGuid,'') <> ''
 				GROUP BY ptawt.RowID
@@ -258,8 +261,20 @@ BEGIN
 
 		--如果wChipGuid不為空update eTelebetAgentWalletTran wAmount_C, wAmount_S, wAmount_I, wAmount_CI, wAmount_MI 20180404
 		IF EXISTS(SELECT 1 FROM #sDataSet_SetProcessTelebetAgentWalletTran WHERE RecordState = 'U' AND ISNULL(wChipGuid,'') <> '' )
-
 		BEGIN
+
+			--Check ChipTran GUID EXISTS
+			IF ((SELECT COUNT(*)
+			FROM #sDataSet_SetProcessTelebetAgentWalletTran ptawt
+			INNER JOIN dbo.eChipTran ct ON ptawt.wChipGuid = ct.wGuid
+			WHERE ptawt.RecordState = 'U' AND ISNULL(wChipGuid,'') <> '' ) = 0)
+			BEGIN
+				SET @pErrCode = 1006
+				SET @pErrMsg = 'ERR_RECORD_NOT_EXIST'
+				RAISERROR(@pErrMsg,16,1)
+			END
+
+			
 			-- 參考[spa].[SetTelebetTranDtl] 
 
 		   --因為卡錢,即存款 wAmount = wAmount_C 所以直接Update  2018-04-26
@@ -343,6 +358,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sDataSet_SetProcessTelebetAgentWalletTran') IS NOT NULL
         DROP TABLE #sDataSet_SetProcessTelebetAgentWalletTran;
 END
+
 
 
 

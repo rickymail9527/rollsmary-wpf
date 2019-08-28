@@ -158,7 +158,7 @@ BEGIN
     ;
     WITH cteLocationLst AS
     (
-	   SELECT DISTINCT wLocation FROM dbo.mCompany mc WHERE mc.wStatus = 'A' AND mc.wLocation <> 'philippines'
+	   SELECT DISTINCT (CASE WHEN mc.wLocation = 'philippines' THEN 'manila' ELSE mc.wLocation END) AS wLocation FROM dbo.mCompany mc WHERE mc.wStatus = 'A' --AND mc.wLocation <> 'philippines'
 	   UNION
 	   SELECT 'FOREIGN'
     )

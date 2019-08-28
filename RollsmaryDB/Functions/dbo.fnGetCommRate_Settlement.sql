@@ -5,6 +5,13 @@ GO
 CREATE FUNCTION [dbo].[fnGetCommRate_Settlement] (
     /*
 		Select * from [dbo].[fnGetCommRate_Settlement](0, '201703', '1000010180', '', '', 'N', 'N')	
+
+	***要1齊改的SP***
+	***
+	[dbo].[fnGetCommRate_Settlement]  係1樣, 要1齊改（沒有特批佣金差額)
+	[spq].[GetCommRateV2_Settlement] 系1樣，要1齊改 (有特批佣金差額)
+	[spq].[GetCommRateV2_ByAgentList] 系1樣，要1齊改 (有特批佣金差額，用於查某些Agent)
+	***
 	*/
     @pCompNo		INT,
 	@pCageCodeIn VARCHAR(14),
@@ -161,8 +168,16 @@ BEGIN
 					       Part 2: exclude IOUBonus Rolling, then return IOU, Shre Rate this when calculate normal rolling
 		**/
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pYearMth + '01';
+		SELECT @sUseArchRollTran = dbo.fnGetUseArchTable( @sTable, @sDateTime,@sUseArchRollTran )
 
 	   IF (@pAgentCodeIn = '')
 	   BEGIN
@@ -170,13 +185,13 @@ BEGIN
 
 		  ;WITH cteAllRollTran AS
 		   (
-			  SELECT wAgentCodeIn, wTranNo, wShowType FROM arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			  SELECT wAgentCodeIn, wTranNo, wShowType FROM arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			  UNION ALL
 			  SELECT wAgentCodeIn, wTranNo, wShowType FROM dbo.eRollTran WITH (nolock)
 		   ),
 			   cteAllRollTranDtl AS
 		   (
-			  SELECT wCompNo, wCageCodeIn, wTranNo, RowID, wYear, wMonth FROM arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			  SELECT wCompNo, wCageCodeIn, wTranNo, RowID, wYear, wMonth FROM arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			  UNION ALL
 			  SELECT wCompNo, wCageCodeIn, wTranNo, RowID, wYear, wMonth FROM dbo.eRollTranDtl WITH (nolock)
 		   )
@@ -221,13 +236,13 @@ BEGIN
 		   ),
 			   cteAllRollTran AS
 		   (
-			  SELECT wAgentCodeIn, wTranNo, wShowType FROM arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			  SELECT wAgentCodeIn, wTranNo, wShowType FROM arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			  UNION ALL
 			  SELECT wAgentCodeIn, wTranNo, wShowType FROM dbo.eRollTran WITH (nolock)
 		   ),
 			   cteAllRollTranDtl AS
 		   (
-			  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wTranNo, RowID, wYear, wMonth FROM arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wTranNo, RowID, wYear, wMonth FROM arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			  UNION ALL
 			  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wTranNo, RowID, wYear, wMonth FROM dbo.eRollTranDtl WITH (nolock)
 		   )

@@ -6,32 +6,36 @@ GO
 CREATE PROCEDURE [spq].[GetRptAgentType]
 	/*
 	版面:報表 戶口資料表 戶口身份判定報表 
-	 exec [spq].[GetRptAgentType] '','2015','02','2'
+	 exec [spq].[GetRptAgentType] '','2015','10','2','N'
+	 exec [spq].[GetRptAgentType] '','2015','02','2','N'
 	*/
 	@pAgentCodeIn varchar(14) = '',
 	@pEndYear varchar(4) = '2015',
 	@pEndMonth varchar(2) = '02',
-	@pNumOfMonth int = 2
+	@pNumOfMonth int = 2,
+	@pIncludeInactiveAccount AS			VARCHAR(1) ='N'
 AS
 BEGIN
 	SET NOCOUNT ON;
 
 	--For dbml
-	/*
-	DECLARE @sRtn TABLE(
-		wAgentCodeIn varchar(14),
-		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
-		wAuto_AgentType varchar(15),
-		wAgentType varchar(15),
-		wPlace_AgentCount INT,
-		wPlace_GamblersCount INT,
-		wPlace_Capital numeric(22,4),
-		wGamblersCapital numeric(22,4),
-		wIsManualSetAgentType varchar(1),
-		wHaveDownLine varchar(1),
-		wMarketLevelType varchar(10)
+	
+     /*   DECLARE @sRtn TABLE(
+		[wAgentCodeIn] varchar(14), 
+		[wAgentCode_Display] nvarchar(30), 
+		[wAgentCName] nvarchar(50), 
+		[wAuto_AgentType] varchar(15), 
+		[wAgentType] varchar(15), 
+		[wPSAgentType] nvarchar(50), 
+		[wPlace_AgentCount] int, 
+		[wPlace_GamblersCount] int, 
+		[wPlace_Capital] decimal(22,4), 
+		[wGamblersCapital] decimal(22,4), 
+		[wIsManualSetAgentType] char(1), 
+		[wHaveDownLine] varchar(1), 
+		[wMarketLevelType] varchar(4)
 	)
+
 	SELECT * FROM @sRtn sr RETURN
 	--*/
 
@@ -100,6 +104,8 @@ BEGIN
 		SET @sMonth = @sMonth -1
 	END
 
+
+
 	SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrListByDate('','HKD', dbo.fnUTC8Now())
 
 	INSERT INTO #tmpAgentLst
@@ -116,8 +122,8 @@ BEGIN
 --		matr.wType = 'P'
 --	AND 
 --		ma.wAgentType <> 'AGENT'
-	AND 
-		mae.wIsManualAgentType <> 'Y'
+	--AND 
+	--	mae.wIsManualAgentType <> 'Y'
 	GROUP BY matr.wAgentCodeIn
 	/*
 	Rules 1 : mAgentExt wIsManualAgentType = 'Y' then use mAgent.wAgentType
@@ -158,7 +164,33 @@ BEGIN
 	INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mal.wAgentCodeIn
 	WHERE ma.wType = 'AGENT' AND ma.wStatus <> 'T'
 	AND ISNULL(mal.wExpireYearMth,'') = ''
-	GROUP BY tal.wAgentCodeIn
+	GROUP BY tal.wAgentCodeIn;
+
+	CREATE TABLE #sTmpGrpLevelList (
+		wAgentCodeIn VARCHAR(14),
+		wLvlAgentCodeIn VARCHAR(14)
+        PRIMARY KEY (wAgentCodeIn, wLvlAgentCodeIn)
+	)
+
+	--get 本戶連下線
+			Declare @sCurYearMth varchar(7) = RIGHT(REPLICATE('0', 4) + CAST(YEAR(GETDATE()) as VARCHAR), 4) +
+											  RIGHT(REPLICATE('0', 2) + CAST(MONTH(GETDATE()) as VARCHAR), 2)
+			INSERT 
+				#sTmpGrpLevelList (wAgentCodeIn, wLvlAgentCodeIn)
+			SELECT 
+				mal.wAgentCodeIn, mal.wLvlAgentCodeIn
+			FROM 
+				mAgentLevel mal
+			WHERE 
+				wEffectYearMth <= @sCurYearMth
+				AND (
+					wExpireYearMth = ''
+					OR wExpireYearMth >= @sCurYearMth
+					)
+				AND 
+					(ISNULL(@pAgentCodeIn,'') = '' OR mal.wLvlAgentCodeIn = @pAgentCodeIn)
+            GROUP BY
+                mal.wAgentCodeIn, mal.wLvlAgentCodeIn;
 
 	-----------Cast Agent Type Ratio---------
 --	SELECT @sCastRatio = cast(ISNULL(mst.wValue,'70') AS numeric(16,4)) FROM dbo.mSysTable mst WHERE mst.wItemCode = 'AGENT_TYPE_RATIO'
@@ -169,6 +201,41 @@ BEGIN
 	--    wAgentType,
 	--	wIsUpdateType
 	--)
+
+	--SELECT TOP 50 * FROM dbo.eMDContactNotes
+
+	--WITH cteRollTranMDContact as(
+	--	SELECT rt.wAgentCodeIn,rt.wTranNo, n.wMDAgentType,n.wUpdDt, ROW_NUMBER() OVER(PARTITION BY rt.wAgentCodeIn ORDER BY n.wUpdDt DESC) AS wAgentOrder
+	--	FROM dbo.eRollTran rt INNER JOIN dbo.eMDContactNotes n ON rt.wTranNo = n.wRollTranNo 
+	--),
+	--cteRollTranMDContactFilter as(
+	--	SELECT cteRollTranMDContact.wAgentCodeIn ,
+ --              cteRollTranMDContact.wTranNo ,
+ --              cteRollTranMDContact.wMDAgentType ,
+ --              cteRollTranMDContact.wUpdDt ,
+ --              cteRollTranMDContact.wAgentOrder FROM cteRollTranMDContact WHERE wAgentOrder = 1
+	--)
+
+	--WITH cteAgentTypeRatio AS (
+	--	SELECT gl.wAgentCodeIn AS wAgentCodeIn, SUM(wAgentCount) AS wAgentCount, SUM(wGamblersCount) AS wGamblersCount, 
+	--			SUM(wAgentCapital) AS wAgentCapital, SUM(wGamblersCapital) AS wGamblersCapital, wYearMonth  
+	--	FROM  #sTmpGrpLevelList gl 
+	--	INNER JOIN mAgentTypeRatio atr ON gl.wAgentCodeIn = atr.wAgentCodeIn
+	--	INNER JOIN @tmpPeriodList tpl ON atr.wYearMonth = tpl.wYear+tpl.wMonth
+	--	GROUP BY gl.wAgentCodeIn,wYearMonth
+	--)
+	--SELECT * FROM cteAgentTypeRatio ORDER BY wYearMonth DESC;
+
+
+
+	WITH cteAgentTypeRatio AS (
+		SELECT gl.wAgentCodeIn AS wAgentCodeIn, SUM(wAgentCount) AS wAgentCount, SUM(wGamblersCount) AS wGamblersCount, 
+				SUM(wAgentCapital) AS wAgentCapital, SUM(wGamblersCapital) AS wGamblersCapital  
+		FROM  #sTmpGrpLevelList gl 
+		INNER JOIN mAgentTypeRatio atr
+		ON gl.wAgentCodeIn = atr.wAgentCodeIn
+		GROUP BY gl.wAgentCodeIn
+	)
 	SELECT ma.wAgentCodeIn,ma.wAgentCode_Display,ma.wCName AS wAgentCName, /*ISNULL(tat.wAgentCount,0) AS wAgentCount, ISNULL(tat.wGamblersCount,0) AS wGamblersCount, ISNULL(tat.wAgentCapital,0) AS wAgentCapital, ISNULL(tat.wGamblersCapital,0) AS wGamblersCapital,*/
 		(CASE WHEN mae.wIsManualAgentType = 'Y' THEN ma.wAgentType ELSE --Rules 1
 			CASE WHEN tac.wAgentCount > 1 THEN 'AGENT' ELSE  --Rules 2
@@ -183,6 +250,8 @@ BEGIN
 			END
 		END) as wAuto_AgentType,
 		ISNULL(ma.wAgentType,'') AS wAgentType,
+		--mdcontact.wMDAgentType AS wPSAgentType,
+		N'玩' + CONVERT(VARCHAR, CONVERT(DECIMAL(10,2),((ratio.wGamblersCount / CONVERT(DECIMAL(10,2),(ratio.wAgentCount + ratio.wGamblersCount)) * 100)))) + '%' + ' | ' + CONVERT(VARCHAR, CONVERT(DECIMAL(10,2),((ratio.wAgentCount / CONVERT(DECIMAL(10,2),(ratio.wAgentCount + ratio.wGamblersCount)) * 100)))) +'%' + N'代' AS wPSAgentType,
 		tat.wAgentCount as wPlace_AgentCount, 
 		tat.wGamblersCount as wPlace_GamblersCount,
 		tat.wAgentCapital as wPlace_Capital,
@@ -192,9 +261,12 @@ BEGIN
 		(CASE WHEN ma.wAccountType = 'G03' THEN 'STAR' ELSE '' END) as wMarketLevelType -- mAgentIdentity (Star)
 	FROM #tmpAgentLst tal
 	INNER JOIN dbo.mAgent ma ON tal.wAgentCodeIn = ma.wAgentCodeIn
+	--LEFT JOIN cteRollTranMDContactFilter mdcontact ON tal.wAgentCodeIn = mdcontact.wAgentCodeIn
+	LEFT JOIN cteAgentTypeRatio ratio ON ma.wAgentCodeIn = ratio.wAgentCodeIn
 	LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
 	LEFT JOIN #tmpAgentType tat ON tat.wAgentCodeIn = ma.wAgentCodeIn
 	LEFT JOIN #tmpAgentDownLevelCount tac ON ma.wAgentCodeIn = tac.wAgentCodeIn
+	WHERE (ma.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	--GROUP BY ma.wAgentCodeIn
 
 	--SELECT * FROM #tmpAgentTypeResult

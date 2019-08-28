@@ -6,6 +6,8 @@ CREATE PROCEDURE [spq].[GetCiscoActionHistoryDtl_Enquiry]
 /*
 	版面：電話記錄查詢 -> 詳情
 	EXEC [spq].[GetCiscoActionHistoryDtl_Enquiry] '26366ecc-0475-45c0-b8a7-c1e828225524','',1,9999	
+	 EXEC [spq].[GetCiscoActionHistoryDtl_Enquiry]  '7f4149d5-c740-4818-903f-4b8046b315eb','',1,9999	
+	Update 2018-06-28 11:49 加入OP#19745 新IVR ACTION流程
 */  @pGuid AS VARCHAR(200) ,
     @pSort AS VARCHAR(200) ,
     @pPageNum AS INT ,
@@ -70,6 +72,31 @@ AS
                             LEFT JOIN dbo.mAgent a ON a.wAgentCodeIn = tr.wAgentCodeIn
                                                       AND a.wStatus = 'A'
 					WHERE tr.wKey = @pGuid
+					UNION ALL
+					--OP#19745 新IVR ACTION流程 2018-06-28 11:49
+					SELECT 	ivr.RowID,
+							ivr.wGuid AS wKey,
+							ivr.wAgentCodeIn,
+							a.wCName AS wAgentCName,
+							a.wEName AS wAgentEName,
+							a.wAgentCode_Display,
+							'IVR_VERIFY_TO_PLAY_ACTION' AS wType,
+							ivr.wTelExt_In,
+							'' AS wTelExt_Out,
+							''  AS wTelNo,
+							CONVERT(CHAR(1),'') AS wHasIVR,
+							0 AS wDuration,
+							ivr.wStatus,
+							'' AS wTarget,
+							'' AS wValue,
+							'' AS wDetails,
+							'' AS wStatusCode,
+							'' AS wIVRResult,
+							ivr.wUpdDt
+						FROM  dbo.eIVRActionVerifyRequest  ivr LEFT JOIN
+                              dbo.mAgent a ON ivr.wAgentCodeIn = a.wAgentCodeIn AND a.wStatus = 'A'
+						WHERE ivr.wGuid = @pGuid
+					
                  ),
             cteCnt
               AS ( SELECT   COUNT(*) AS record_count

@@ -86,7 +86,7 @@ SET NOCOUNT ON;
 		wRemark nvarchar(400) ,
 		wUpdBy bigint ,
 		wUpdDt datetime2 ,
-		wAgentCodeIn bigint ,
+		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(40) ,
 		wCardCode nvarchar(5) ,
 		wLineGrp nvarchar(10) ,
@@ -153,6 +153,8 @@ SET NOCOUNT ON;
 		wLastRowID bigint,
 		wLastStatus char(1),
 		wLastPotentialSMS CHAR(1),
+		wAdmissionID BIGINT,
+		wZoneCD varchar(10),
 		wCnt int ,
 		wGuid VARCHAR(30)
 	)
@@ -208,7 +210,7 @@ SET NOCOUNT ON;
 						wRelateCustWLTranRID, wGameCName, wGameRid, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS,
 						wSeatType, wOccupiedTable, wSMSRemark, wShowSMSRemark, wIpadRemark, wIpadWinLoss, wIpadStatus, wIpadEndTime,
 						wIpadCapitalRemark, wIpadLeaveRemark, wIpadTableAmount, wFollower, wOpenSMSStatus, wLastRowID ,wLastStatus,
-						wLastPotentialSMS, wCnt )
+						wLastPotentialSMS, wAdmissionID, wZoneCD, wCnt )
 			EXEC [spq].[GetCustWinLoss_PLACE] 
 			@pLineGrp = '', --現時無check linegrp 20171129
 			@pRowID = @pWinLossRowID,
@@ -290,13 +292,6 @@ SET NOCOUNT ON;
 					WHERE rtd.wSetType = 'KEY'
 					GROUP BY rtd.wTranNo,
 						rtd.wSetType
-					),
-				cteHasOperate
-				AS (
-					SELECT wTranNo,
-						COUNT(*) AS wOpCnt
-					FROM dbo.eRollTranDtlOperate
-					GROUP BY wTranNo
 					)
 
 				INSERT INTO #sWinLoss
@@ -395,72 +390,10 @@ SET NOCOUNT ON;
 					ON cwt.wRollTranNo = rt.wTranNo
 				LEFT OUTER JOIN dbo.eOperateTranDtl AS otd
 					ON otd.wRollTranNo = rt.wTranNo
-				--LEFT OUTER JOIN cteHasOperate AS hasOp
-				--	ON hasOp.wTranNo = rt.wTranNo
-				--LEFT OUTER JOIN dbo.mCage AS mc
-				--	ON mc.wCageCodeIn = rt.wCageCodeIn
-				--		AND mc.wStatus = 'A'
-				--LEFT JOIN dbo.eCustExternalRoll ecer
-				--	ON ecer.wRollTranRid = rt.RowID
-				--LEFT JOIN dbo.mCustExternal mce
-				--	ON mce.wCustomerRid = ecer.wCustomerRid
 				LEFT JOIN cteCust AS c ON c.wAgentCodeIn = rt.wAgentCodeIn  AND c.wCustCName = a.wCName
 				WHERE 
 					 rt.RowID = @pRollTranID;
 
-				--客人名稱儲空白 20170502
-				--IF ( SELECT ISNULL( wCustomerRid,0) FROM #sWinLoss ) = 0 BEGIN
-					
-				--	EXEC spa.GetRowID @pMainCompNo,
-				--	'mCustomer',
-				--	@sCustomerRowID OUTPUT;
-										
-				--	INSERT INTO #sCust
-				--	    ( 
-				--		  RowID,
-				--		  wCompNo ,
-				--		  wCageCodeIn ,
-				--		  wAgentCodeIn ,
-				--		  wCustCName ,
-				--		  wCustEName ,
-				--		  wNickName ,       
-				--		  wStatus ,
-				--		  wType ,
-				--		  wUpdBy ,
-				--		  wUpdDt ,
-				--		  wIDNo ,     
-				--		  wIsTelbet ,        
-				--		  wTelbBPlayRatio ,        
-				--		  wCreateDateTime,       
-				--		  wIsTelbPremiumAcc ,
-				--		  wUpLvlCustomerRid ,
-				--		  wTelbAcctVer
-				--		)
-
-				--	SELECT @sCustomerRowID,wCompNo,wCageCodeIn,wAgentCodeIn,wCustName,wCustName ,wCustName ,'A','CUST',@pUpdBy,GETDATE(),'','N',0,GETDATE(),'C',0,0 FROM #sWinLoss 
-					
-				--	SET @sCustXML = (SELECT * FROM #sCust FOR XML RAW('Record'),ROOT('DataSet'))
-					
-				--	EXEC [spa].[SetCustomer] @sCustXML,
-				--		'I',
-				--		@pMainCompNo,
-				--		NULL,
-				--		'N',
-				--		@sCustomerRowID OUTPUT,
-				--		@pErrCode OUTPUT,
-				--		@pErrMsg OUTPUT
-
-				--	IF @pErrMsg <>  '' AND @pErrMsg <> 'OK'
-				--	BEGIN
-				--		RAISERROR(@pErrMsg,16,1);
-				--	END
-
-				--	UPDATE #sWinLoss SET wCustomerRid = @sCustomerRowID ;
-
-				--END
-
-
-				
 				SET @sWinLossXML = (SELECT  * FROM #sWinLoss FOR XML RAW('Record'), ROOT('DataSet'))		;		
 
 				EXEC  [spa].[SetCustWinLossTran]

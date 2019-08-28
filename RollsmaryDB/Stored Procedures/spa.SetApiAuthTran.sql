@@ -68,6 +68,8 @@ CREATE PROCEDURE [spa].[SetApiAuthTran]
 				INNER JOIN eApiAuthTran ar	ON  ds.wType = ar.wType	
 											AND ds.wProcessType = ar.wProcessType										
 											AND ds.wReferGuid = ar.wReferGuid 
+											AND NOT (ds.wType  IN ('SUN') 
+											AND ds.wProcessType IN ('IVR_PARTIAL','IVR_RESET','IVR_CHANGE'))
 				WHERE
 					@pActionType='I' 
 				) > 0
@@ -124,12 +126,20 @@ CREATE PROCEDURE [spa].[SetApiAuthTran]
 	            	dbo.eApiAuthTran h 
 	            INNER JOIN
 	            	#sDataSet_SetApiAuthTran tmp ON h.RowID = tmp.RowID
-					
+				
+
+				;WITH cteApiAuthTran AS (
+					SELECT h.* 	FROM
+	            		dbo.eApiAuthTran h WITH (NOLOCK)
+					INNER JOIN
+	            	#sDataSet_SetApiAuthTran tmp 
+					ON h.wReferGuid = tmp.wReferGuid
+				)	
 
 				SELECT h.RowID, tmp.wStatus 
 				INTO #UpLst
 				FROM
-	            	dbo.eApiAuthTran h WITH (NOLOCK)
+	            	cteApiAuthTran h WITH (NOLOCK)
 				INNER JOIN
 	            	#sDataSet_SetApiAuthTran tmp 
 					ON h.wReferGuid = tmp.wReferGuid
@@ -195,5 +205,8 @@ CREATE PROCEDURE [spa].[SetApiAuthTran]
 		IF OBJECT_ID('tempdb..#UpLst') IS NOT NULL 
 			DROP TABLE #UpLst
 	END
+
+
+
 
 GO

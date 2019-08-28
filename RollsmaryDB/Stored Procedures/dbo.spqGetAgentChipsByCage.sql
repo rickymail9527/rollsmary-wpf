@@ -18,12 +18,12 @@ BEGIN
 	SET NOCOUNT ON;
 	Declare @sAddnLocationGrp varchar(15)
 	SET @sAddnLocationGrp = ''
-	IF (@pLocationGrp = 'philip01') BEGIN
-		SET @sAddnLocationGrp = 'philip02'
-	END
-	ELSE IF (@pLocationGrp = 'philip02') BEGIN
-		SET @sAddnLocationGrp = 'philip01'
-	END
+	--IF (@pLocationGrp = 'philip01') BEGIN
+	--	SET @sAddnLocationGrp = 'philip02'
+	--END
+	--ELSE IF (@pLocationGrp = 'philip02') BEGIN
+	--	SET @sAddnLocationGrp = 'philip01'
+	--END
 
 
 	------------------------------

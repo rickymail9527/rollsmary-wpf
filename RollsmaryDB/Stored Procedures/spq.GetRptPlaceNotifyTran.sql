@@ -20,8 +20,18 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pStartDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pStartDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pStartDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
@@ -34,7 +44,7 @@ BEGIN
 		  epnt.wUpdDt, epnt.wConfirmBy, epnt.wConfirmDt FROM dbo.ePlaceNotifyTran AS epnt
 		  UNION ALL
 		  SELECT vpnt.RowID, vpnt.wRollTranRID, vpnt.wCompNo, vpnt.wType, vpnt.wAgentCodeIn, vpnt.wDescrption, vpnt.wAmount, vpnt.wCurDateTime, vpnt.wCreateBy,
-		  vpnt.wUpdDt, vpnt.wConfirmBy, vpnt.wConfirmDt FROM arch.vwPlaceNotifyTran AS vpnt WHERE @sUseArch = 'Y'
+		  vpnt.wUpdDt, vpnt.wConfirmBy, vpnt.wConfirmDt FROM arch.vwPlaceNotifyTran AS vpnt WHERE @sUseArchRollTran = 'Y'
 	)
 	SELECT epnt.RowID, wRollTranRID, ma.wCName, ma.wEName, ma.wAgentCode_Display + ISNULL(ert.wCardCode,'') AS wAgentCode_Display, epnt.wCompNo,mc.wCName as wCompCName, epnt.wType, epnt.wAgentCodeIn, ert.wInDateTime, wDescrption, wAmount, wCurDateTime, wCreateBy, 
 	mu.wCName AS wCreateCName, epnt.wUpdDt, wConfirmBy, wConfirmDt, wMarketResponseStaff, mcu.wCName AS wConfirmedCName,

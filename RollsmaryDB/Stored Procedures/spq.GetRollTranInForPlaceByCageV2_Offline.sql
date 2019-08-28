@@ -245,8 +245,20 @@ AS --DECLARE
 													AND     wEndDateTime );
 			END
 
-        DECLARE @sUseArch VARCHAR(1);
-        SELECT  @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
+        --DECLARE @sUseArch VARCHAR(1);
+        --SELECT  @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
+
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
         WITH    cteAllWriteCustWinLossTran
                   AS ( SELECT   ecwlt.RowID ,
@@ -394,7 +406,7 @@ AS --DECLARE
                                 wTelbSessionID ,
                                 wPlayType
                        FROM     RollsMary_Offline.arch.vwRollTran WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArchRollTran = 'Y'
                                 AND wCompNo = @pCompNo
                                 AND wCageCodeIn = @pCageCodeIn
                                 AND ( ISNULL(@pRowID, 0) = 0
@@ -484,7 +496,7 @@ AS --DECLARE
                        FROM     RollsMary.arch.vwRollTran vrt WITH ( NOLOCK )
 					   LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
                        WHERE    wrt.wTranNo IS NULL
-								AND @sUseArch = 'Y'
+								AND @sUseArchRollTran = 'Y'
                                 AND vrt.wCompNo = @pCompNo
                                 AND vrt.wCageCodeIn = @pCageCodeIn
                                 AND ( ISNULL(@pRowID, 0) = 0
@@ -857,7 +869,7 @@ AS --DECLARE
                                 vrtd.wSetType
                        FROM     RollsMary.arch.vwRollTranDtl AS vrtd WITH ( NOLOCK )
                                 INNER JOIN #sAllRollTran AS sart ON sart.wTranNo = vrtd.wTranNo
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArchRollTran = 'Y'
                                 AND vrtd.wSetType = 'KEY'
                        UNION ALL
                        SELECT   ertd.RowID ,
@@ -874,7 +886,7 @@ AS --DECLARE
                                 vrtd.wSetType
                        FROM     RollsMary_Offline.arch.vwRollTranDtl AS vrtd WITH ( NOLOCK )
                                 INNER JOIN #sAllRollTran AS sart ON sart.wTranNo = vrtd.wTranNo
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArchRollTran = 'Y'
                                 AND vrtd.wSetType = 'KEY'
                        UNION ALL
                        SELECT   ertd.RowID ,
@@ -1002,7 +1014,7 @@ AS --DECLARE
                                 ISNULL(ab.wMthInterestAmt, 0) AS wMthInterestAmt ,
                                 ISNULL(ab.wStoreCashChip, 0) AS wStoreCashChip ,
                                 ISNULL(ct.wCapitalAmt, 0) AS wShareAmt ,
-                                ISNULL(mae.wMarketLevelType, 'EMPTY') AS wMarketLevelType ,
+                                CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END AS wMarketLevelType ,
                                 ( CASE WHEN ( ISNULL(rt.wRefNoBPlay, '') <> '' )
                                        THEN 'B'
                                        WHEN ( ISNULL(rt.wRefNoOperate, '') <> '' )
@@ -1055,6 +1067,7 @@ AS --DECLARE
                                 LEFT JOIN cteAgentBal AS ab ON rt.wAgentCodeIn = ab.wAgentCodeIn
                                                               AND rt.wCurrCode = ab.wCurrCode
                                 LEFT OUTER JOIN RollsMary.dbo.mAgentExt AS mae ON a.wAgentCodeIn = mae.wAgentCodeIn
+								LEFT OUTER JOIN RollsMary.dbo.mAgentIdentity AS mi ON a.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
                                 LEFT OUTER JOIN #sAllCreditTran AS ct ON rt.wAgentCodeIn = ct.wAgentCodeIn
                                 LEFT OUTER JOIN #sAllBPlayTranAgent AS bpa ON bpa.wRefNo = rt.wRefNoBPlay
                                 LEFT OUTER JOIN RollsMary.dbo.eMDContactNotes emn ON rt.wTranNo = emn.wRollTranNo

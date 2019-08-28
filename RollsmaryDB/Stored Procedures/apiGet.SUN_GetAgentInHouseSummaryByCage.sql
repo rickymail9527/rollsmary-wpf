@@ -8,7 +8,9 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentInHouseSummaryByCage]
 	@pAgentCodeIn AS VARCHAR(14)
 	,@pCurrCode varchar(3)
 	,@pLocationGrp varchar(15)
-	-- exec [apiGet].[SUN_GetAgentInHouseSummaryByCage] '1000010180', 'HKD', 'mac01'
+	,@pType    VARCHAR(3)=''               --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+	--2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+	-- exec [apiGet].[SUN_GetAgentInHouseSummaryByCage] '1000010180', 'HKD', 'mac01','B'
 )
 AS
 BEGIN
@@ -26,7 +28,8 @@ BEGIN
 		--wIOUAmount		NUMERIC(22,4) DEFAULT 0,
 		wCurrCode_TT   VARCHAR(50),
 		wCurrCode      VARCHAR(3),
-		wRollingAmount NUMERIC(22, 4) DEFAULT 0
+		wRollingAmount NUMERIC(22, 4) DEFAULT 0,
+		wType          VARCHAR(3)
 	);
 	-- End ---------------------------------------
 
@@ -92,14 +95,29 @@ BEGIN
 	--	AND (mc.wLocationGrp = @pLocationGrp or @pLocationGrp = '')
 	--Group by rd.wCompNo, rd.wCageCodeIn, rd.wCurrCode 
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTranDtl AS
 	(
-		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wPeriodCodeIn, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID,wTranNo, wCompNo, wCageCodeIn, wCurrCode, wRolling, wPeriodCodeIn, wAgentCodeIn, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wPeriodCodeIn, wAgentCodeIn, wYear, wMonth from dbo.eRollTranDtl WITh (nolock)
+		Select RowID,wTranNo, wCompNo, wCageCodeIn, wCurrCode, wRolling, wPeriodCodeIn, wAgentCodeIn, wYear, wMonth from dbo.eRollTranDtl WITh (nolock)
+	),cteAllRollTran AS 
+	(
+	    Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		UNION ALL
+		Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	)
 	SELECT
 	   rd.wCompNo,
@@ -107,10 +125,12 @@ BEGIN
 	   rd.wCurrCode,
 	   rd.wRolling,
 	   rd.wPeriodCodeIn,
-	   rd.wAgentCodeIn
+	   rd.wAgentCodeIn,
+	   rt.wShowType
     INTO #sRollTranDtl
     FROM cteAllRollTranDtl AS rd WITH (NOLOCK)    
-        INNER JOIN mCompany mc ON mc.wCompNo = rd.wCompNo
+    INNER JOIN mCompany mc ON mc.wCompNo = rd.wCompNo
+	LEFT JOIN cteAllRollTran rt ON rt.wTranNo = rd.wTranNo
     WHERE rd.wYear + rd.wMonth = @sYearMth
     AND (   rd.wCurrCode = @pCurrCode
 			   OR @pCurrCode = ''
@@ -119,7 +139,7 @@ BEGIN
 			   OR @pLocationGrp = ''
 		    );
 
-    SELECT
+    /* SELECT
 	   rd.wCompNo,
 	   rd.wCageCodeIn,
 	   rd.wCurrCode,
@@ -127,9 +147,24 @@ BEGIN
     INTO #sRolling
     FROM #sRollTranDtl rd
     INNER JOIN #sAgentLst mal ON rd.wAgentCodeIn = mal.wAgentCodeIn
-    GROUP BY rd.wCompNo,
-		   rd.wCageCodeIn,
-		   rd.wCurrCode;
+    GROUP BY rd.wCompNo,rd.wCageCodeIn,rd.wCurrCode */
+
+   ;WITH cteRolling AS 
+   ( 
+    SELECT
+	   rd.wCompNo,
+	   rd.wCageCodeIn,
+	   rd.wCurrCode,
+	   SUM(ISNULL(rd.wRolling, 0)) AS wAmount,
+	   SUM(CASE WHEN ISNULL(rd.wShowType,'') IN ('','BX','E') THEN ISNULL(rd.wRolling, 0) ELSE 0 END) AS wAmountA,  -- 2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	   SUM(CASE WHEN ISNULL(rd.wShowType,'') IN ('B','BG','BE') THEN ISNULL(rd.wRolling, 0) ELSE 0 END) AS wAmountB, -- 2018-05-28 OP#19300
+       wType = CASE WHEN ISNULL(rd.wShowType,'') in ('','BX','E') THEN 'A' WHEN ISNULL(rd.wShowType,'') in ('B','BG','BE') THEN 'B' END
+	FROM #sRollTranDtl rd
+    INNER JOIN #sAgentLst mal ON rd.wAgentCodeIn = mal.wAgentCodeIn
+    GROUP BY rd.wCompNo,rd.wCageCodeIn,rd.wCurrCode,CASE WHEN ISNULL(rd.wShowType,'') in ('','BX','E') THEN 'A' WHEN ISNULL(rd.wShowType,'') in ('B','BG','BE') THEN 'B' END
+	)
+	SELECT * INTO  #sRolling FROM cteRolling
+
 
 	INSERT INTO
     	@RtnList
@@ -143,9 +178,10 @@ BEGIN
     			  wAgentCodeIn,
     			  wCurrCode_TT,
     			  wCurrCode,
-    			  wRollingAmount )
-	SELECT
-    	ROW_NUMBER() OVER (ORDER BY  comp.wSortSeq) AS RowID,
+    			  wRollingAmount,wType )
+  SELECT  ROW_NUMBER() OVER (ORDER BY wSortSeq) AS RowID,wCompNo_TT,wCompNo,wCompCName,wCageCodeIn_TT,wCageCodeIn
+         ,wCageCName,wAgentCodeIn,wCurrCode_TT,wCurrCode,wRollingAmount,wType FROM (
+	SELECT 
 		'TT_COMPANY' as wCompNo_TT,
         comp.wCompNo, 
 		comp.wCName AS wCompCName, 
@@ -153,17 +189,52 @@ BEGIN
         cage.wCageCodeIn,
 		cage.wCName AS wCageCName,
         @sAgentCodeIn AS wAgentCodeIn,
-		--totalIou.wAmount as wIOUAmount,
 		'TT_CURRENCY' as wCurrCode_TT,
 		rolling.wCurrCode,
-        ISNULL(rolling.wAmount, 0) AS wRollingAmount
-    FROM
-		dbo.mCage AS cage (NOLOCK)
-	LEFT JOIN mCompany comp WITH (NOLOCK)
-		ON comp.wCompNo = cage.wCompNo
+        ISNULL(rolling.wAmount, 0) AS wRollingAmount, 
+		'All' as wType,comp.wSortSeq
+    FROM dbo.mCage AS cage (NOLOCK)
+	LEFT JOIN mCompany comp WITH (NOLOCK) ON comp.wCompNo = cage.wCompNo
     LEFT JOIN #sRolling AS rolling ON rolling.wCompNo  = comp.wCompNo AND rolling.wCageCodeIn = cage.wCageCodeIn
-
-	where comp.wStatus='A' and comp.wNotForRolling = 0 AND cage.wStatus = 'A'
+	where comp.wStatus='A' and comp.wNotForRolling = 0 AND cage.wStatus = 'A'  AND ISNULL(rolling.wAmount, 0) <> 0 
+	      AND (ISNULL(@pType,'') = 'All' OR ISNULL(@pType,'') = '')
+	UNION ALL   -- 2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	SELECT 
+		'TT_COMPANY' as wCompNo_TT,
+        comp.wCompNo, 
+		comp.wCName AS wCompCName, 
+		'TT_CAGE' as wCageCodeIn_TT,
+        cage.wCageCodeIn,
+		cage.wCName AS wCageCName,
+        @sAgentCodeIn AS wAgentCodeIn,
+		'TT_CURRENCY' as wCurrCode_TT,
+		rolling.wCurrCode,
+        ISNULL(rolling.wAmountA, 0) AS wRollingAmount, 
+		'A' as wType,comp.wSortSeq
+    FROM dbo.mCage AS cage (NOLOCK)
+	LEFT JOIN mCompany comp WITH (NOLOCK) ON comp.wCompNo = cage.wCompNo
+    LEFT JOIN #sRolling AS rolling ON rolling.wCompNo  = comp.wCompNo AND rolling.wCageCodeIn = cage.wCageCodeIn
+	where comp.wStatus='A' and comp.wNotForRolling = 0 AND cage.wStatus = 'A' AND ISNULL(rolling.wAmount, 0) <> 0
+	     AND (ISNULL(@pType,'') = 'A' OR (@pType IS NOT NULL AND @pType = ''))  AND rolling.wType = 'A' --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+	UNION ALL  -- 2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	SELECT 
+		'TT_COMPANY' as wCompNo_TT,
+        comp.wCompNo, 
+		comp.wCName AS wCompCName, 
+		'TT_CAGE' as wCageCodeIn_TT,
+        cage.wCageCodeIn,
+		cage.wCName AS wCageCName,
+        @sAgentCodeIn AS wAgentCodeIn,
+		'TT_CURRENCY' as wCurrCode_TT,
+		rolling.wCurrCode,
+        ISNULL(rolling.wAmountB, 0) AS wRollingAmount, 
+		'B' as wType,comp.wSortSeq
+    FROM dbo.mCage AS cage (NOLOCK)
+	LEFT JOIN mCompany comp WITH (NOLOCK) ON comp.wCompNo = cage.wCompNo
+    LEFT JOIN #sRolling AS rolling ON rolling.wCompNo  = comp.wCompNo AND rolling.wCageCodeIn = cage.wCageCodeIn
+	where comp.wStatus='A' and comp.wNotForRolling = 0 AND cage.wStatus = 'A' AND ISNULL(rolling.wAmount, 0) <> 0
+	      AND (ISNULL(@pType,'') = 'B' OR (@pType IS NOT NULL AND @pType = ''))  AND rolling.wType = 'B' --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)
+	) AS roll
 
     --------------------------------------------------------------------------------------------------------------
     INSERT INTO
@@ -178,7 +249,7 @@ BEGIN
     			  wAgentCodeIn,
     			  wCurrCode_TT,
     			  wCurrCode,
-    			  wRollingAmount )
+    			  wRollingAmount,wType )
     SELECT
     	0 AS RowID,
 		'TT_COMPANY' as wCompNo_TT,
@@ -191,13 +262,14 @@ BEGIN
 		--SUM(wIOUAmount) AS wIOUAmount,
 		'TT_CURRENCY' as wCurrCode_TT,
 		wCurrCode,
-        SUM(wRollingAmount) AS wRollingAmount        
+        SUM(wRollingAmount) AS wRollingAmount,wType        
     FROM
     	@RtnList 
-	GROUP BY wCurrCode 
+	GROUP BY wCurrCode ,wType
     --------------------------------------------------------------------------------------------------------------
 	-- Return
-	SELECT * FROM @RtnList where wRollingAmount<>0 order by RowID  
+	SELECT * FROM @RtnList --where wRollingAmount<>0 
+	order by RowID  
 
 	
 	IF object_id('tempdb..#sAgentLst') IS NOT NULL
@@ -211,6 +283,8 @@ BEGIN
 END
 
 SET ANSI_NULLS ON
+
+
 
 
 

@@ -71,8 +71,18 @@ BEGIN
 	--END
 	Select @sYearMth = max(rtd.wYear+rtd.wMonth) From #sAllRollTranDtl rtd Where rtd.wAgentCodeIn = @pAgentCodeIn
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchExpTran VARCHAR(1);							
+
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = CONCAT(@sYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
 	----------------------------------------------------------------------------------------
 	--- Has Agent DownLine
 	Select @sDownAgentCnt = COUNT(*) From dbo.mAgent Where wUpLvlAgentCodeIn = @pAgentCodeIn And wStatus ='A' and wType = 'AGENT'
@@ -152,7 +162,7 @@ BEGIN
 		;With cteAllExpTran AS (
 		  SELECT eet.wAgentCodeIn, eet.wExpGroup, eet.wAmount, eet.wDeductType, eet.wExpType, eet.wCompNo, eet.wCageCodeIn, eet.wPeriodCodeIn FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT vet.wAgentCodeIn, vet.wExpGroup, vet.wAmount, vet.wDeductType, vet.wExpType, vet.wCompNo, vet.wCageCodeIn, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT vet.wAgentCodeIn, vet.wExpGroup, vet.wAmount, vet.wDeductType, vet.wExpType, vet.wCompNo, vet.wCageCodeIn, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArchExpTran = 'Y'
 		),
 		TmpExp as (
 			Select 	SUM(CASE WHEN m.wDrinkGrp = 0 And e.wExpGroup!='UO'
@@ -237,6 +247,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllChipTran') IS NOT NULL
 		DROP TABLE #sAllChipTran;
 END
+
 
 
 

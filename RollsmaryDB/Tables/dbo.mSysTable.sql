@@ -105,7 +105,7 @@ BEGIN
 	SET @sContext_info = CONTEXT_INFO()
 	Declare @sItemCode varchar(40), @sValue nvarchar(3000)
 
-	IF @sContext_info is null or cast(@sContext_info as varchar(128)) = 'canUpdateSystemTable' BEGIN
+	IF @sContext_info is null or cast(@sContext_info as varchar(128)) = N'canUpdateSystemTable' BEGIN
 		Update s Set 
 			wItemCode = i.wItemCode,
 			wDesc = i.wDesc,

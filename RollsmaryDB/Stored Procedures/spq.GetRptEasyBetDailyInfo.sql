@@ -17,27 +17,27 @@ AS
 BEGIN
 
 	--/* FOR edmx */
+	/*
+	Declare @rtnList table
+    (
+		wSessionID				bigint,
+		wTelbCustomerID			varchar(30),
+		wCurrCode				varchar(3),
+		wAllBetCnt				INT,
+		wCapitalSum				numeric(22, 4) default 0,
+		wRollingSum				numeric(22, 4) default 0,
+		wWinLossSum				numeric(22, 4) default 0,
+		wWithdrawal_CapitalSum	numeric(22, 4) default 0,
+		wWithdrawal_WinSum		numeric(22, 4) default 0,
+		wTableCheckOutAmt		numeric(22, 4) default 0,
+		wBPlayRatio				numeric(18, 4) default 0,
+		wBplayRatioHold			numeric(18, 4) default 0,
+		wIsExit					varchar(1)
+	);
+	Select * from @rtnList
 
-	--Declare @rtnList table
- --   (
-	--	wSessionID				bigint,
-	--	wTelbCustomerID			varchar(30),
-	--	wCurrCode				varchar(3),
-	--	wAllBetCnt				INT,
-	--	wCapitalSum				numeric(22, 4) default 0,
-	--	wRollingSum				numeric(22, 4) default 0,
-	--	wWinLossSum				numeric(22, 4) default 0,
-	--	wWithdrawal_CapitalSum	numeric(22, 4) default 0,
-	--	wWithdrawal_WinSum		numeric(22, 4) default 0,
-	--	wTableCheckOutAmt		numeric(22, 4) default 0,
-	--	wBPlayRatio				numeric(18, 4) default 0,
-	--	wBplayRatioHold			numeric(18, 4) default 0,
-	--	wIsExit					varchar(1)
-	--);
-	--Select * from @rtnList
-
-	--return
---*/
+	return
+	--*/
 	SET NOCOUNT ON
 
 	Create table #rtnList
@@ -112,8 +112,9 @@ BEGIN
 		sps.wEndDateTime,
 		eps.wEndDateTime
 	FROM #sPeriodByComp pbc
-	LEFT JOIN ePlaceShift sps ON sps.wDate = DATEADD(DAY,-1,pbc.wStartDate) AND sps.wCageCodeIn = pbc.wCageCodeIn
-	LEFT JOIN ePlaceShift eps ON eps.wDate = pbc.wEndDate AND eps.wCageCodeIn = pbc.wCageCodeIn
+	LEFT JOIN ePlaceShift sps ON sps.wDate = pbc.wStartDate AND sps.wCageCodeIn = pbc.wCageCodeIn
+	LEFT JOIN ePlaceShift eps ON eps.wDate = DATEADD(DAY,1,pbc.wEndDate) AND eps.wCageCodeIn = pbc.wCageCodeIn
+
 	--------------------------------------------------------------------------------------------------------
 	--取出相關的好易投紀錄及其B數率以確定該紀錄為A/B數:
 	;WITH cteAllBPlayTran AS
@@ -220,6 +221,15 @@ BEGIN
 			AND (ISNULL(pbc.wEndDate, '') = '' OR ettieb.wDate <= pbc.wEndDate))
 			AND ettieb.wType = 'DAY_END_SETTLE'
 		GROUP BY ettieb.wSessionID
+	),
+	cteCheckOutList AS (
+		SELECT 
+			eebgi.wSessionID 
+		FROM telb.eEasyBetGameInfo eebgi
+		INNER JOIN #sPlaceShift sps
+			ON sps.wCageCodeIn = eebgi.wCageCodeIn
+		WHERE 
+			eebgi.wCheckOutDateTime <= sps.wEndDateTime
 	)
 	INSERT INTO #rtnList
 	SELECT tt.wSessionID,
@@ -233,19 +243,19 @@ BEGIN
 		ss.wWithdrawal_WinSum,
 		ss.wTableCheckOutAmt,
 		tsb.wBPlayRatio,
-		0 AS wBplayRatioHold,
-		CASE WHEN ISNULL(ettd.RowID,0) > 0 THEN 'Y' ELSE 'N' END AS wIsExit
+		tsb.wBPlayRatio AS wBplayRatioHold,
+		CASE WHEN ISNULL(eebgi.wSessionID,0) > 0 THEN 'Y' ELSE 'N' END AS wIsExit
 	FROM cteAllTelebetTran tt
 	INNER JOIN cteSessionSum ss ON ss.wSessionID = tt.wSessionID
 	INNER JOIN #sTelebetSessionBPlay tsb ON tsb.wSessionID = tt.wSessionID
 	INNER JOIN #sPeriodByComp pbc ON pbc.wCageCodeIn = tt.wCageCodeIn
 	LEFT JOIN #sTelebetSessionBetCnt tsbc ON tsbc.wSessionID = tt.wSessionID
-	INNER JOIN dbo.mCustomer c ON c.RowID = tt.wCustomerRid AND c.wIsTelbet = 'Y'
-	LEFT JOIN #sPlaceShift ps ON ps.wCageCodeIn = tt.wCageCodeIn
-	LEFT JOIN cteAllTelebetTranDtl ettd 
-		ON ettd.wTelebetTranRid = tt.RowID
-		AND ettd.wCurDateTime <= ps.wEndDateTime
-		AND ettd.wType = 'PLAYEXIT'
+	INNER JOIN dbo.mCustomer c ON c.RowID = tt.wCustomerRid AND c.wIsTelbet = 'Y'	
+	LEFT JOIN cteCheckOutList eebgi
+		ON eebgi.wSessionID = tt.wSessionID
+		
+
+
 	--------------------------------------------------------------------------------------------------------  
 	Select  *  From #rtnList
 	Order by wTelbCustomerID, wSessionID

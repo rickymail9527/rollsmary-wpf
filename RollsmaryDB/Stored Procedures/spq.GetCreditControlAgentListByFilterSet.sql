@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetCreditControlAgentListByFilterSet]
 (
 	@pAgentCodeIn		VARCHAR(14),  
@@ -24,7 +23,7 @@ BEGIN
 	----------------------------------------------------------------------------
 	/*
 	DECLARE @sRtnTable TABLE(
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wAgentCode_Display NVARCHAR(60),
 		wAgentCode NVARCHAR(20),
 		wLineGrp NVARCHAR(10),
@@ -103,7 +102,7 @@ BEGIN
 	-- All Result set
 	----------------------------------------------------------------------------
 	CREATE TABLE #RtnTable (
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wAgentCode_Display NVARCHAR(60),
 		wAgentCode NVARCHAR(20),
 		wLineGrp NVARCHAR(10),
@@ -197,8 +196,8 @@ BEGIN
 		wColorA VARCHAR(20),
 		wColorB VARCHAR(20),
 		wTitle NVARCHAR(100),
-		wTextColor VARCHAR(20),
-		wRemark  NVARCHAR(2000) --2018-02-06 OP#15282 查數易 [消費特批] 顯示備注,改了spq.GetAgentLabel 的返回值,所以相關的調用都加上wRemark 
+		wTextColor VARCHAR(20)
+		-- wRemark  NVARCHAR(2000) fix bug 20180504  --2018-02-06 OP#15282 查數易 [消費特批] 顯示備注,改了spq.GetAgentLabel 的返回值,所以相關的調用都加上wRemark 
 	)
 
 	INSERT INTO #sLabel
@@ -1340,6 +1339,7 @@ BEGIN
 	--#sCurrRate
 	--
 END
+
 
 
 GO

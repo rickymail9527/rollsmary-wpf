@@ -23,6 +23,9 @@ BEGIN
         @vRowID					BIGINT = 0,
 		@vNow					DATETIME2 = dbo.fnUTC8Now(),
 		@vPeriodCodeIn			VARCHAR(50) = '',
+		@vOldPeriodCodeIn		VARCHAR(50) = '',
+		@vIsDepositExposed		CHAR(1) = 'N',
+		@vOldIsDepositDone		CHAR(1) = '',
 		@vDate					DATE,
 		@vShift					CHAR(1),
 		@vXMLUpdate				NVARCHAR(MAX) = '',
@@ -52,7 +55,7 @@ BEGIN
 		);
 
         ---  use need to cancel record's compNo
-        SELECT TOP 1 @pMainCompNo = e.wCompNo			 
+        SELECT TOP 1 @pMainCompNo = e.wCompNo, @vOldPeriodCodeIn = e.wPeriodCodeIn, @vIsDepositExposed = e.wIsDepositExposed, @vOldIsDepositDone = e.wIsDepositDone
 		FROM
 			dbo.eExpTran e
 		INNER JOIN
@@ -65,12 +68,19 @@ BEGIN
 		 --better don't put everything within try, for example
 	     --getting mSysTable value
 	     --getting currency, period, mCompany ...
-		EXEC dbo.spqGetCompPeriod @pMainCompNo, @pMainCompNo, @vNow, 'Y', 'N'
-
+		
         SELECT @vDate = cs.wDate, @vShift = cs.wShift FROM RollsMary.dbo.eCompShift cs WHERE cs.wCompNo = @pMainCompNo AND @vNow BETWEEN cs.wStartDateTime AND cs.wEndDateTime
 		-- If there is no date shift, Shall we use following value?
         SELECT @vDate = ISNULL(@vDate, ISNULL(@pVoidDt, @vNow)), @vShift = ISNULL(@vShift, 1); 
+
+		EXEC dbo.spqGetCompPeriod @pMainCompNo, @pMainCompNo, @vDate, 'Y', 'N'
         SELECT TOP 1 @vPeriodCodeIn = sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @pMainCompNo AND CAST(FORMAT(ISNULL(@vDate, dbo.fnUTC8Now()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime ORDER BY sp.wPeriodCodeIn
+
+		IF(@vOldPeriodCodeIn != '' AND @vOldIsDepositDone = 'N' AND @vOldPeriodCodeIn != @vPeriodCodeIn)  --- 跨月要在報表顯示
+			SET @vIsDepositExposed = 'Y';
+
+		IF (ISNULL(@vPeriodCodeIn, '') = '')
+			THROW 50001, 'PeriodCodeIn cannot be null', 1;
 
         BEGIN TRY
 		    -- Try to make the transaction scope as small as possible to reduce locking
@@ -92,7 +102,7 @@ BEGIN
 					e.wSettleInstantTranNo, e.wIsAdj, e.wForeignTranRefNo, e.wFxRateHKD, e.wFxRateRMB, e.wExpDesc, 
 					e.wExtUpdBy, e.wInvoiceDateTime_CRM, wAmountActual_CRM = -1 * e.wAmountActual_CRM, e.wCardNo_CRM, e.wAuthorizer_CRM, 
 					e.wExpCategory, wGuid = @pNonceToken, e.wIsDeposit, wIsDepositDone = 'Y', e.wProductCategory, e.wProductDetail,
-					e.wBookingRid, e.wBookingActionRid, e.wIsDepositExposed, e.wBookingStatus
+					e.wBookingRid, e.wBookingActionRid, wIsDepositExposed = @vIsDepositExposed, e.wBookingStatus
 				FROM
 					dbo.eExpTran e
 				INNER JOIN
@@ -116,7 +126,7 @@ BEGIN
 					e.wSettleInstantTranNo, e.wIsAdj, e.wForeignTranRefNo, e.wFxRateHKD, e.wFxRateRMB, e.wExpDesc, 
 					e.wExtUpdBy, e.wInvoiceDateTime_CRM, e.wAmountActual_CRM, e.wCardNo_CRM, e.wAuthorizer_CRM, 
 					e.wExpCategory, e.wGuid, e.wIsDeposit, wIsDepositDone = 'Y', e.wProductCategory, e.wProductDetail,
-					e.wBookingRid, e.wBookingActionRid, e.wIsDepositExposed, e.wBookingStatus
+					e.wBookingRid, e.wBookingActionRid, wIsDepositExposed = @vIsDepositExposed, e.wBookingStatus
 				FROM
 					dbo.eExpTran e
 				INNER JOIN
@@ -145,6 +155,11 @@ BEGIN
 			    @pNonceToken = @pNonceToken, -- varchar(64)
 			    @pErrCode = @pErrCodeInsertExp OUTPUT, -- int
 			    @pErrMsg = @pErrMsgInsertExp OUTPUT -- nvarchar(200)
+			IF @pErrCodeInsertExp != 0
+            BEGIN
+                SET @pErrMsg = @pErrMsgInsertExp;
+                THROW @pErrCodeInsertExp, @pErrMsgInsertExp, 1;
+            END;
 
 			EXEC spa.SetExpTran @pXML = @vXMLUpdate, -- xml
 			    @pActionType = 'U', -- char(1)
@@ -153,9 +168,15 @@ BEGIN
 			    @pErrCode = @pErrCodeUpdateExp OUTPUT, -- int
 			    @pErrMsg = @pErrMsgUpdateExp OUTPUT -- nvarchar(200)
 
-			 IF @vBeginTranCount = 0 BEGIN
-                COMMIT;
-			 END;
+			IF @pErrCodeUpdateExp != 0
+            BEGIN
+                SET @pErrMsg = @pErrMsgUpdateExp;
+                THROW @pErrCodeUpdateExp, @pErrMsgUpdateExp, 1;
+            END;
+
+			IF @vBeginTranCount = 0 BEGIN
+               COMMIT;
+			END;
         END TRY
         BEGIN CATCH
             DECLARE @vErrorNum INT ,
@@ -192,5 +213,4 @@ BEGIN
 		IF OBJECT_ID('tempdb..#sDataSet_ActionDepositDone') IS NOT NULL
 			DROP TABLE #sDataSet_ActionDepositDone
 END;
-
 GO

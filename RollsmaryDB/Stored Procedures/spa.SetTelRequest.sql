@@ -22,6 +22,7 @@ AS
             @sDocHandle INT;
 
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
+		--SELECT * FROM @sReturnRowID; RETURN;
 
         SET @sBeginTranCount = @@trancount;
 
@@ -47,6 +48,7 @@ AS
 			wDuration	INT,
 			wStatus VARCHAR(20),
 			wCrtDt	DATETIME2(7),
+			wUpdBy	BIGINT,
 			wUpdDt	DATETIME2(7)	
 			);
 
@@ -86,6 +88,7 @@ AS
                               wDuration,
 							  wStatus,
                               wCrtDt,
+							  wUpdBy,
                               wUpdDt )
                     SELECT  ISNULL(wKey, ''),
 							wAgentCodeIn,
@@ -97,6 +100,7 @@ AS
                             wDuration,
 							wStatus,
                             dbo.fnUTC8Now(),
+							ISNULL(wUpdBy, 0),
                             dbo.fnUTC8Now()
                     FROM    #sDataSet;
                 END;
@@ -114,6 +118,7 @@ AS
                                 wDuration = ISNULL(tmp.wDuration, tr.wDuration),
 								wStatus =ISNULL(tmp.wStatus, tr.wStatus),
                                 wCrtDt = tr.wCrtDt,
+								wUpdBy = ISNULL(tmp.wUpdBy, 0),
                                 wUpdDt = dbo.fnUTC8Now()
                         FROM    dbo.eTelRequest tr
                         INNER JOIN #sDataSet tmp

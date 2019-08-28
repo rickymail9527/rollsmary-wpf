@@ -34,7 +34,7 @@ namespace CRM.Other.ViewModel {
         private ChromiumWebBrowser _winFormsBrowser;
         public WindowsFormsHost ComplaintRequestSummaryWindowsFormsHost {
             get {
-                var sysMode = RollsMary.Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL_LSH" && w.wType == "SYS").FirstOrDefault();
+                var sysMode = RollsMary.Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;

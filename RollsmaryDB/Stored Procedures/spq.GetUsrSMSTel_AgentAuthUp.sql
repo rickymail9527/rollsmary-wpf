@@ -49,7 +49,7 @@ BEGIN
 	FROM dbo.mAgent ma
 	INNER JOIN dbo.mAgent ma2 ON ma.wUpLvlAgentCodeIn = ma2.wUpLvlAgentCodeIn AND ma2.wType = 'AUTH'
 	WHERE ma2.wType = 'AUTH' AND (ma2.wAuthIdentity = 'OWNER' OR ma2.wAgentCodeIn = ma.wAgentCodeIn)
-	AND ma.wAgentCodeIn = @pAgentCodeIn AND ma.wAuthIdentity <> 'MDBOSS' AND ma2.wAuthIdentity <> 'MDBOSS'
+	AND ma.wAgentCodeIn = @pAgentCodeIn AND ISNULL(ma.wAuthIdentity,'') <> 'MDBOSS' AND ISNULL(ma2.wAuthIdentity,'') <> 'MDBOSS'
 
 	INSERT INTO #tmpAgent
 	SELECT ma2.wAgentCodeIn,ma2.wAgentCodeIn, ma2.wType, ma2.wAuthIdentity
@@ -57,7 +57,7 @@ BEGIN
 	INNER JOIN dbo.mAgent ma2 ON ma.wUpLvlAgentCodeIn = ma2.wAgentCodeIn AND ma2.wType = 'AGENT'
 	WHERE ma2.wType = 'AGENT'
 	AND ma.wAgentCodeIn = @pAgentCodeIn
-	 AND ma.wAuthIdentity <> 'MDBOSS' AND ma2.wAuthIdentity <> 'MDBOSS'
+	 AND ISNULL(ma.wAuthIdentity,'') <> 'MDBOSS' AND ISNULL(ma2.wAuthIdentity,'') <> 'MDBOSS'
 
 	--SELECT eus.wAgentCodeIn, eus.wCustomerRid, eus.wType, eus.wUserLineGrp, '+'+ eus.wDialCode +'-'+ eus.wTel AS wTel, eus.wSMSGrp
 	;WITH cteAllUsrSMSTel AS (

@@ -10,7 +10,7 @@ GO
 	    @pNonceToken	VARCHAR(64), 
 	    @pErrCode		INT = 0 OUTPUT,
 	    @pErrMsg		NVARCHAR(200) OUTPUT,
-		@pRowID			BIGINT OUTPUT
+		@pRowID			BIGINT OUTPUT		
 	)
 	AS
 	BEGIN
@@ -21,7 +21,10 @@ GO
 	        @sRecCount				INT = 0,
 	        @sRuningIndex			INT = 1,
 	        @sRowID					BIGINT = 0,
-	        @sDocHandle				INT
+	        @sDocHandle				INT,
+			@sRefNo					varchar(30),
+			@sPlayType				VARCHAR(15),
+			@sRefNoType				VARCHAR(30)
 	        
 	    DECLARE @sReturnRowID TABLE (
 	    	RowID		BIGINT
@@ -47,10 +50,17 @@ GO
 			wSystage int,
 			wStatus char(1),
 		    wAgentCodeIn varchar(14),
-		    wChipCode varchar(14),
-			wCurrCode varchar(14),
-			wRateType varchar(14),
-			wIsSkipNation varchar(14) 
+		    wChipCode varchar(10),
+			wCurrCode varchar(3),
+			wRateType char(1),
+			wIsSkipNation char(1),
+			wSettleCurrCode varchar(3),
+			wRefNo varchar(30), ---Add on 26-6-2018 by Derrick
+			wPlayType varchar(15),
+			wCompNo INT,
+			wUpdBy BIGINT,
+			wUpdDt DATETIME2(7),
+			wFxRate NUMERIC(12,6)
 	    )
 
 	    -- better don't put everything within try, for example
@@ -70,9 +80,20 @@ GO
 				SELECT @sRecCount = COUNT(*) FROM #sDataSet_SetRollingCentre;
 				SET @sRuningIndex = 1 ;
 				WHILE @sRuningIndex <= @sRecCount BEGIN
-					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
-
+					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT		
+					
+					SELECT @sPlayType = wPlayType FROM #sDataSet_SetRollingCentre WHERE wRowNum = @sRuningIndex
+								
 					UPDATE #sDataSet_SetRollingCentre SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
+					IF (SELECT wRefNo FROM #sDataSet_SetRollingCentre) = '' BEGIN
+                    
+					set @sRefNoType = CASE WHEN @sPlayType = 'P' THEN 'P_TRAN' ELSE 'A_TRAN' END 					
+					EXEC dbo.spaGetAutoGenRefNo 0, '', @sRefNoType, @sRefNo OUTPUT
+					
+					UPDATE #sDataSet_SetRollingCentre SET wRefNo = @sRefNo WHERE wRowNum = @sRuningIndex
+					END
+
+
 					SET @sRuningIndex = @sRuningIndex + 1;
 				END 
 				-- MAIN Logic here, example here is inserting dataset to mCurrency
@@ -86,7 +107,14 @@ GO
 						wChipCode,
 						wCurrCode,
 						wRateType,
-						wIsSkipNation)
+						wIsSkipNation,
+						wSettleCurrCode,
+						wRefNo, 
+						wPlayType,
+						wCompNo,
+						wUpdBy,
+						wUpdDt,
+						wFxRate)
 				SELECT
 	            		RowID,
 						wBatchGuid,
@@ -96,7 +124,14 @@ GO
 						wChipCode,
 						wCurrCode,
 						wRateType,
-						wIsSkipNation
+						wIsSkipNation,
+						wSettleCurrCode,
+						wRefNo, 
+						wPlayType,
+						wCompNo,
+						wUpdBy,
+						wUpdDt,
+						wFxRate
 				FROM
 					#sDataSet_SetRollingCentre rc
 	        END
@@ -111,7 +146,13 @@ GO
 						wChipCode = tmp.wChipCode,
 						wCurrCode = tmp.wCurrCode,
 						wRateType = tmp.wRateType,
-						wIsSkipNation = tmp.wIsSkipNation
+						wIsSkipNation = tmp.wIsSkipNation,
+						wSettleCurrCode = tmp.wSettleCurrCode,
+						wCompNo = tmp.wCompNo,
+						wUpdBy = tmp.wUpdBy,
+						wUpdDt = tmp.wUpdDt,
+						wFxRate = tmp.wFxRate,
+						rc.wPlayType = tmp.wPlayType
 	            FROM
 	            	[dbo].[eRollingCentre] rc
 	            INNER JOIN
@@ -176,6 +217,12 @@ GO
 		IF OBJECT_ID('tempdb..#sDataSet_SetRollingCentre') IS NOT NULL 
 			DROP TABLE #sDataSet_SetRollingCentre
 	END
+
+
+
+
+
+
 
 
 GO

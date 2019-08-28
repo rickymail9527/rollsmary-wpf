@@ -9,6 +9,7 @@ GO
 
 
 
+
 CREATE VIEW [dbo].[vwSettleTranInstant] 
 AS
 SELECT
@@ -83,7 +84,7 @@ LEFT JOIN
 	(
     SELECT
     	wAgentCodeIn,
-        SUM(CASE WHEN wTranType IN ('IO','SO','CIO') THEN 1 ELSE -1 END * wAmount) AS wIOUAmt
+        SUM(CASE WHEN wTranType IN ('IO','SO','CIO','PO') THEN 1 ELSE -1 END * wAmount) AS wIOUAmt
     FROM
     	eIOUTran
     GROUP BY

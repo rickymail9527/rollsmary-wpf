@@ -18,8 +18,26 @@ GO
  AS
  BEGIN
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	SET @pAmt = @pAmt * 10000
  
@@ -54,7 +72,7 @@ GO
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 		),
@@ -65,7 +83,7 @@ GO
 			UNION ALL
 			SELECT RowID, wDate, wCapitalRemark, wLeaveRemark, wLikeRemark, wStartTime, wRealStartTime, wEndTime, wWinLoss,
 			wStatus, wRemark, wRollTranNo, wCompNo, wTableCodeIn, wCustomerRid, wRealEndTime 
-			FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 		)
 		 SELECT a.RowID, r.wCompNo AS rCompNo, c.wCName AS rCompName, ca.wCName AS rCageName, t.wTableCName AS rTableName , 
 			a.wDate AS rDate,isnull(mc.wCustCName,'') AS rCustName,wCapitalRemark AS rCapitalRemark,

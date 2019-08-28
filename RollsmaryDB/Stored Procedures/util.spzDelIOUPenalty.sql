@@ -55,7 +55,7 @@ BEGIN
 	BEGIN
 		SET @sInclude = 0;
 		INSERT INTO #sLineGrpLst
-			Select wLineGrp from dbo.fnSettleExcludeLineGrp('', @pYearMth, '') Where wLineGrp != '';
+			Select wLineGrp from dbo.fnSettleExcludeLineGrp('', @pYearMth, '') WHERE (wLineGrp != '' AND wLineGrp NOT IN ('Q','R'));
 	END
 	ELSE
 	BEGIN

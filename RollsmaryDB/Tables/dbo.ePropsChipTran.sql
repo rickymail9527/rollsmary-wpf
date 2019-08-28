@@ -3,6 +3,7 @@ CREATE TABLE [dbo].[ePropsChipTran]
 [RowID] [bigint] NOT NULL,
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wEPlayType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePropsChipTran_wPlayType] DEFAULT (''),
 [wType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wDate] [date] NOT NULL,
 [wCurDateTime] [datetime2] NOT NULL,
@@ -20,4 +21,6 @@ CREATE TABLE [dbo].[ePropsChipTran]
 ) ON [OLTP_DFG]
 GO
 ALTER TABLE [dbo].[ePropsChipTran] ADD CONSTRAINT [PK_ePropsChipTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'遊戲類：TB=電投，EB=好E投', 'SCHEMA', N'dbo', 'TABLE', N'ePropsChipTran', 'COLUMN', N'wEPlayType'
 GO

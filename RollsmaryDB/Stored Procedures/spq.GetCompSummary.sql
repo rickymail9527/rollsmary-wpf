@@ -113,7 +113,7 @@ BEGIN
      SELECT @sTotalIOU = SUM(isnull(wAmount,0)-isnull(wtotSetAmt,0))/@sBase From cteAllIOUTran i
 			Left Join mAgent m on m.wAgentCodeIn = i.wAgentCodeIn
 			Left Join @sLineGrpLst g on g.wLineGrp IN (m.wLineGrp,m.wViewGrp) --2017-4-28  R#30371 加上wLineGrp處理
-			Where i.wCompNo=@pCompNo AND i.wCageCodeIn = @pCageCodeIn And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO') 
+			Where i.wCompNo=@pCompNo AND i.wCageCodeIn = @pCageCodeIn And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO','PO') 
 				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
                 AND ((@sIsMultiCurrency = 0) or (@sIsMultiCurrency = 1 AND i.wCurrCode = @sCurrCode))
 	--- Special IOU	(營運,海外)
@@ -127,7 +127,7 @@ BEGIN
 		From cteAllSpecialIOUTran i WITH (NOLOCK)
 			Left Join mAgent m on m.wAgentCodeIn = i.wAgentCodeIn
 			Left Join @sLineGrpLst g on g.wLineGrp IN (m.wLineGrp,m.wViewGrp) --2017-4-28  R#30371 加上wLineGrp處理
-			Where i.wCompNo=@pCompNo AND i.wCageCodeIn = @pCageCodeIn And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO','TSO','CWO') 				
+			Where i.wCompNo=@pCompNo AND i.wCageCodeIn = @pCageCodeIn And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO','TSO','CWO','PO') 				
 				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 				AND ((@sIsMultiCurrency = 0) or (@sIsMultiCurrency = 1 AND i.wCurrCode = @sCurrCode))
 --select @sTotalIOU
@@ -201,17 +201,26 @@ BEGIN
 	Select @sYear = wYear, @sMonth = wMonth, @sPeriodCodeIn = wPeriodCodeIn from mSettlePeriod with(index(PI_mSettlePeriod01)) 
 			Where wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn And wStartDate <= @sDate And wEndDate >= @sDate
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@sYear, @sMonth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType  from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wPeriodCodeIn, wCurrCode from dbo.eRollTranDtl WITH (nolock)
 	)

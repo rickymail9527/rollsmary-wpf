@@ -33,31 +33,31 @@ BEGIN
 
 
 	declare @sStatus varchar(10)
-	declare @sStartDateTime datetime2(7)
-	declare @sRemainTime int=0
-	declare @sMaxTimeOut int
-	declare @sRequestID bigint
-	
-	
+	, @sStartDateTime datetime2(7)
+	, @sRemainTime int=0
+	, @sMaxTimeOut int
+	, @sRequestID bigint
+	, @sGetCurDateTime datetime2(7)= dbo.fnUTC8Now()
+	, @sIS_DISABLE_RM_OTP VARCHAR(1) = 'N'
+	, @sResetOTPCnt INT = 0
 
 	--Checking------------------------------------------------------------------------------------------------
 	-- Load Config
 	
+	SELECT @sIS_DISABLE_RM_OTP = ISNULL(wValue,'N') FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_DISABLE_RM_OTP'
 	SELECT @sMaxTimeOut=cast(wValue as int) FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SUN_API_ONETIMEPASS_TIMEOUT'
 	set @sMaxTimeOut=isnull(@sMaxTimeOut,0)
-
-	declare @sGetCurDateTime datetime2(7)= dbo.fnUTC8Now()
 	
-	set @sRequestID =cast(@pRequestID as bigint)
+	SET @sRequestID =cast(@pRequestID as bigint)
 
-	if not exists (Select RowID from eApiAuthTran with (nolock) where wType='SUN' and RowID = @sRequestID)
+	if not exists (Select RowID from eApiAuthTran with (nolock) where wType IN ('SUN','SUNTRIP') and RowID = @sRequestID)
 	begin
 		SET @pCode = 5;
 		SET @pMsg = N'RequestID Not Found';		
 	end
 	else
 	begin
-		Select @sStartDateTime =wCurDateTime, @sStatus=wStatus from eApiAuthTran with (nolock) where wType='SUN' and RowID = @sRequestID
+		Select @sStartDateTime =wCurDateTime, @sStatus=wStatus, @sResetOTPCnt = wResetOTPCnt from eApiAuthTran with (nolock) where wType IN ('SUN','SUNTRIP') and RowID = @sRequestID
 		set  @sRemainTime =@sMaxTimeOut - DATEDIFF(second, @sStartDateTime, @sGetCurDateTime)
 		
 		if (@sStatus='C')
@@ -71,6 +71,12 @@ BEGIN
 			SET @pCode = 8;
 			SET @pMsg = N'Failed'
 			SET @sRemainTime = 0
+		END
+        ELSE IF (@sIS_DISABLE_RM_OTP = 'Y' AND @sResetOTPCnt = -1)
+		begin
+			SET @pCode = 9;
+			SET @pMsg = N'SetSMS'
+			SET @sRemainTime = -1
 		end
 		else if (@sRemainTime<=0)
 		begin
@@ -102,4 +108,5 @@ BEGIN
 		@sRtnLst
 
 end
+
 GO

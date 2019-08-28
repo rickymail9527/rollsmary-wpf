@@ -65,8 +65,9 @@ BEGIN
 		@sSeqNo BIGINT,
 		@sFundInRid BIGINT,
 		@sFundOutRid BIGINT,
-		@sPropsChipRollTranRid BIGINT
-		
+		@sPropsChipRollTranRid BIGINT,
+		@sHasSeat CHAR(1),
+		@sSeatNo INT
 
 	DECLARE 
 		@sOld_ZoneCD VARCHAR(5),
@@ -90,7 +91,9 @@ BEGIN
 		@sOld_SeqNo BIGINT,
 		@sOld_FundInRid BIGINT,
 		@sOld_FundOutRid BIGINT,
-		@sOld_PropsChipRollTranRid BIGINT
+		@sOld_PropsChipRollTranRid BIGINT,
+		@sOld_HasSeat CHAR(1),
+		@sOld_SeatNo INT
 
 	SET @sBeginTranCount = @@trancount;
 
@@ -125,7 +128,9 @@ BEGIN
 			wSeqNo BIGINT,
 			wFundInRid BIGINT,
 			wFundOutRid BIGINT,
-			wPropsChipRollTranRid BIGINT
+			wPropsChipRollTranRid BIGINT,
+			wHasSeat CHAR(1),
+			wSeatNo INT
 	)
 			
 	UPDATE dst
@@ -176,7 +181,9 @@ BEGIN
 				mc.wSeqNo,
 				mc.wFundInRid,
 				mc.wFundOutRid,
-				mc.wPropsChipRollTranRid
+				mc.wPropsChipRollTranRid,
+				mc.wHasSeat,
+				mc.wSeatNo
 			FROM #sDataSet_EasyBetGameHist mc
 			ORDER BY mc.wSessionID, mc.wSeqNo
 
@@ -204,20 +211,12 @@ BEGIN
 				@sSeqNo,
 				@sFundInRid,
 				@sFundOutRid,
-				@sPropsChipRollTranRid
+				@sPropsChipRollTranRid,
+				@sHasSeat,
+				@sSeatNo
 				
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
-
-				SELECT TOP 1 @sFundInRid = ettd.RowID FROM dbo.eTelebetTranDtl ettd
-				INNER JOIN dbo.eTelebetTran ett
-					ON ett.RowID = ettd.wTelebetTranRid
-				WHERE 
-					ett.wSessionID = @sSessionID
-					AND ettd.wType = 'FUND_IN'
-					AND ettd.wCurDateTime < @sTranDateTime
-				ORDER BY 
-					ett.wCurDateTime DESC
 				
 				--------- Start Insert / Update eEasyBetGameHist ------------------------------
 				IF (
@@ -250,7 +249,9 @@ BEGIN
 						wUpdDt, 
 						wFundInRid, 
 						wFundOutRid,
-						wPropsChipRollTranRid )
+						wPropsChipRollTranRid,
+						wHasSeat,
+						wSeatNo )
 					VALUES (
 						@sCompNo,
 						@sCageCodeIn,
@@ -273,7 +274,9 @@ BEGIN
 						dbo.fnUTC8Now(),
 						@sFundInRid,
 						@sFundOutRid,
-						@sPropsChipRollTranRid
+						@sPropsChipRollTranRid,
+						@sHasSeat,
+						@sSeatNo
 						);
 				END
 				ELSE
@@ -304,6 +307,8 @@ BEGIN
 					eebgh.wFundInRid = ISNULL(@sFundInRid, 0),
 					eebgh.wFundOutRid = ISNULL(@sFundOutRid, 0),
 					eebgh.wPropsChipRollTranRid = ISNULL(@sPropsChipRollTranRid, 0),
+					eebgh.wHasSeat = ISNULL(@sHasSeat, 'N'),
+					eebgh.wSeatNo = ISNULL(@sSeatNo, 0),
 
 					@sOld_CompNo = eebgh.wCompNo,
 					@sOld_CageCodeIn = eebgh.wCageCodeIn,
@@ -325,7 +330,9 @@ BEGIN
 					@sOld_SeqNo = eebgh.wSeqNo,
 					@sOld_FundInRid = eebgh.wFundInRid,
 					@sOld_FundOutRid = eebgh.wFundOutRid,
-					@sOld_PropsChipRollTranRid = eebgh.wPropsChipRollTranRid
+					@sOld_PropsChipRollTranRid = eebgh.wPropsChipRollTranRid,
+					@sOld_HasSeat =	eebgh.wHasSeat,
+					@sOld_SeatNo = eebgh.wSeatNo
 					FROM telb.eEasyBetGameHist eebgh
 					WHERE eebgh.wImportRid = @sImportRid
 				END
@@ -418,7 +425,9 @@ BEGIN
 					@sSeqNo,
 					@sFundInRid,
 					@sFundOutRid,
-					@sPropsChipRollTranRid
+					@sPropsChipRollTranRid,
+					@sHasSeat,
+					@sSeatNo
 			END
 				
 			CLOSE @merge_cursor 

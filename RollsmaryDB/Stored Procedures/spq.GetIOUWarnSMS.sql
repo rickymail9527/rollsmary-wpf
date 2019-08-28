@@ -54,15 +54,24 @@ BEGIN
 	--- Status (S [Send], CS [Can Send], NS [Not Send])
 	SET @pMsg = 'OK';
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = @pDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
 	;WITH cteAllIOUWarn AS (
 	   SELECT RowID, wReportType, wAgentCodeIn, wShowOverDue, wShowSubLevel, wOverDueDays, wMessage, wNeedNotSend, wStatus, 
 	   wSendDateTime, wUpdBy, wDate, wMType FROM dbo.eIOUWarn AS eiw
 	   UNION ALL
 	   SELECT RowID, wReportType, wAgentCodeIn, wShowOverDue, wShowSubLevel, wOverDueDays, wMessage, wNeedNotSend, wStatus, 
-	   wSendDateTime, wUpdBy, wDate, wMType FROM arch.vwIOUWarn AS viw WHERE @sUseArch = 'Y'
+	   wSendDateTime, wUpdBy, wDate, wMType FROM arch.vwIOUWarn AS viw WHERE @sUseArcheIOUTran = 'Y'
 	),
 	cteSMSTel AS (
 	   SELECT

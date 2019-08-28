@@ -270,7 +270,7 @@ BEGIN
 
 	--Get amount from [spq].[GetAgentSummaryCredit_UpLvl_V3]
 	INSERT INTO #GetAgentSummaryCredit_UpLvl_V3_ResultData
-	EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn,'A'
+	EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn,'A','A','HKD'
 
 	--Get Agent Type
 	INSERT INTO #tmpAgentType

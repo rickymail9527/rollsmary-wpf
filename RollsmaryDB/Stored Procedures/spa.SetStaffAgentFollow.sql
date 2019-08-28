@@ -19,6 +19,8 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
+
+
     DECLARE
 	   @sHdrTableName	VARCHAR(50) = 'mAgentFollow', -- For RowID
 	   @sDtlTableName	VARCHAR(50) = 'mAgentFollowDtl',
@@ -29,8 +31,16 @@ BEGIN
 	   @sDtlRowID		BIGINT	  = 0,
 	   @sDocHandle		INT,
 	   @sLoopStart		INT		  = 1,
-	   @sUpdDt		DATETIME2	  = dbo.fnUTC8Now();
+	   @sUpdDt		DATETIME2	  = dbo.fnUTC8Now(),
+	   @stmpCount INT = 0,
+	   @sTmpDtlRowID BIGINT = 0 ,
+	   @pIsSyncToSUNPBX BIT =0,
+	   @pAgentCodeIn VARCHAR(14);
     DECLARE @sReturnRowID TABLE (RowID BIGINT);
+
+	DECLARE @sAgentCodeInSyncToSUNPBX TABLE(
+		wAgentCodeIn VARCHAR(14)
+	)
 
     -- For dbml 
     /*
@@ -65,6 +75,8 @@ BEGIN
 				 wUpdDt DATETIME2(7),
 				 wYearMth VARCHAR(6),
 				 wIsMainInCharge CHAR(1),
+				 wIsComm CHAR(1),
+				 wIsNewComm CHAR(1),
 				 RecordState CHAR
 			  );
 
@@ -88,6 +100,12 @@ BEGIN
 	   --SELECT * FROM #sDataSet_SetStaffFollow;
 
 	   DECLARE @sActiveCount INT = 0;
+
+	   DECLARE @tmpHdrRowID AS TABLE
+       (
+			RowID BIGINT
+	   );
+
 	   IF @sBeginTranCount = 0
 	   BEGIN
 		  BEGIN TRAN;
@@ -96,8 +114,44 @@ BEGIN
 	   SET @sLoopStart = 1;
 	   WHILE (@sLoopStart <= (SELECT COUNT(*)FROM #sDataSet_SetStaffFollow))
 	   BEGIN
+	   
+	  --error checking
+	  IF((SELECT TOP 1 wIsComm FROM #sDataSet_SetStaffFollow tmp) = 'Y')
+	  BEGIN
+		--  SELECT @stmpCount = COUNT(*) 
+		--  FROM mAgentFollowdtl dtl INNER JOIN #sDataSet_SetStaffFollow sf 
+		--  ON 
+		--	 dtl.wStatus = sf.wStatus 
+		--	AND dtl.wYearMth = sf.wYearMth
+		--	AND dtl.wIsComm = sf.wIsComm
+		--  INNER JOIN mAgentFollow maf ON dtl.wAgentFollowRid = maf.RowID
+		--;
 
-		  IF (SELECT RecordState FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart) = 'I'
+		SELECT @sTmpDtlRowID = Rowid FROM mAgentFollow WHERE rowid = (
+			SELECT wAgentFollowRid FROM #sDataSet_SetStaffFollow  WHERE wRowNum = @sLoopStart
+		);
+        
+		SELECT @stmpCount = COUNT(*)  FROM mAgentFollow maF INNER JOIN dbo.mAgentFollow maF1
+		ON 
+			maf.wStatus = maf1.wStatus AND
+			maf.wAgentCodeIn = maf1.wAgentCodeIn AND
+			maf.wDeptRid = maf1.wDeptRid AND
+			maf.wTeamRid = maf1.wTeamRid AND
+			maf.wStatus = maf1.wStatus AND
+			maf.wYearMth = maf1.wYearMth
+		WHERE maF1.RowID = @sTmpDtlRowID
+
+			IF(@stmpCount > 1)
+			BEGIN
+				RAISERROR (N'已有多於一位業績歸屬', 16, 1);
+			END;
+
+
+
+	  END;
+      
+
+	  IF (SELECT RecordState FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart) = 'I'
 		  BEGIN
 
 			 IF ISNULL((SELECT wAgentFollowRid FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart), 0) = 0
@@ -136,19 +190,12 @@ BEGIN
 				WHERE wRowNum = @sLoopStart
 					 AND ISNULL(wAgentFollowRid, 0) = 0;
 			 END;
-
-			 -- Reset Other IsMainInCharge to 'N'
-			 UPDATE mafd
-			 SET mafd.wIsMainInCharge = 'N'
-			 FROM dbo.mAgentFollowDtl AS mafd
-			 INNER JOIN #sDataSet_SetStaffFollow AS sdsssf ON sdsssf.wAgentFollowRid = mafd.wAgentFollowRid
-			 WHERE sdsssf.wIsMainInCharge = 'Y'
-				  AND mafd.wStatus = 'A'
-				  AND ISNULL(sdsssf.RowID, 0) = 0
-				  AND sdsssf.wRowNum = @sLoopStart;
-
+			 
+			 SET @pIsSyncToSUNPBX=1;
+			 INSERT INTO @sAgentCodeInSyncToSUNPBX
+	     	 SELECT tmp.wAgentCodeIn FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum = @sLoopStart;
+			    
 			 EXEC spa.GetRowID @pMainCompNo, @sDtlTableName, @sDtlRowID OUTPUT;
-
 			 INSERT INTO dbo.mAgentFollowDtl (	  RowID,
 										  wAgentFollowRid,
 										  wUsrRid,
@@ -157,7 +204,9 @@ BEGIN
 										  wUpdDt,
 										  wYearMth,
 										  wOrgRID,
-										  wIsMainInCharge
+										  wIsMainInCharge,
+										  wCurDateTime,
+										  wIsComm
 									   )
 			 SELECT
 				@sDtlRowID,
@@ -168,14 +217,115 @@ BEGIN
 				@sUpdDt,
 				'',
 				@sDtlRowID,
-				tmp.wIsMainInCharge
+				tmp.wIsMainInCharge,
+				GETDATE(),
+				tmp.wIsComm
 			 FROM #sDataSet_SetStaffFollow tmp
 			 WHERE wRowNum = @sLoopStart
 				  AND ISNULL(RowID, 0) = 0;
 
+
+			-- Reset IsMainInCharge and wIsComm to 'N'
+			 INSERT INTO @tmpHdrRowID 
+			 SELECT DISTINCT maf.wOrgRID AS RowID 
+			 FROM #sDataSet_SetStaffFollow ds INNER JOIN dbo.mAgentFollow maf ON ds.wAgentCodeIn = maf.wAgentCodeIn
+			 WHERE wRowNum = @sLoopStart AND maf.wYearMth='';
+
+			IF((SELECT TOP 1 wIsMainInCharge FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum=@sLoopStart) = 'Y')
+			 BEGIN
+			 
+				 UPDATE mafd
+				 SET mafd.wIsMainInCharge = 'N'
+				 FROM #sDataSet_SetStaffFollow tmpStaffFollow  
+				 INNER JOIN dbo.mAgentFollowDtl AS mafd ON tmpStaffFollow.wAgentFollowRid = mafd.wAgentFollowRid 
+				  WHERE mafd.wIsMainInCharge = 'Y'						
+						 AND mafd.wStatus = 'A'
+						 AND mafd.wYearMth = ''
+					     AND tmpStaffFollow.wRowNum=@sLoopStart
+						  AND mafd.RowID != @sDtlRowID;		
+			END;
+
+			IF((SELECT TOP 1 wIsComm FROM #sDataSet_SetStaffFollow tmp) = 'Y')
+			BEGIN
+				 UPDATE mafd
+				 SET mafd.wIsComm = 'N'
+				 FROM #sDataSet_SetStaffFollow AS tmpStaffFollow 		
+				 INNER JOIN dbo.mAgentFollow maf ON maf.wDeptRid= tmpStaffFollow.wDeptRid  AND maf.wAgentCodeIn=tmpStaffFollow.wAgentCodeIn AND maf.wYearMth=''
+				 INNER JOIN dbo.mAgentFollowDtl AS mafd ON maf.wOrgRID = mafd.wAgentFollowRid 
+				 WHERE mafd.wIsComm = 'Y'							
+						 AND mafd.RowID != @sDtlRowID;
+			 END;
+
 		  END;
 		  ELSE IF (SELECT RecordState FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart) = 'U'
 		  BEGIN
+
+
+		  --handle new commset
+		  IF((SELECT TOP 1 wIsNewComm FROM #sDataSet_SetStaffFollow tmp WHERE wRowNum = @sLoopStart) = 'Y')
+		  BEGIN
+			 --DELETE FROM mAgentFollowdtl 
+			 --WHERE RowID = (SELECT RowID FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum = @sLoopStart);
+
+			 
+			 SET @pIsSyncToSUNPBX=1;
+			 INSERT INTO @sAgentCodeInSyncToSUNPBX
+	     	 SELECT tmp.wAgentCodeIn FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum = @sLoopStart;
+
+			 UPDATE mAgentFollowdtl SET wStatus = 'T', wIsComm = 'N' WHERE RowID = (SELECT RowID FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum = @sLoopStart);
+
+			 EXEC spa.GetRowID @pMainCompNo, @sDtlTableName, @sDtlRowID OUTPUT;
+			 INSERT INTO dbo.mAgentFollowDtl (RowID,wAgentFollowRid,wUsrRid,wStatus,wUpdBy,wUpdDt,wYearMth,
+										  wOrgRID,wIsMainInCharge,wCurDateTime,wIsComm)
+			 SELECT
+				@sDtlRowID,
+				wAgentFollowRid,
+				tmp.wUsrRid,
+				tmp.wStatus,
+				@pUpdBy,
+				@sUpdDt,
+				'',
+				@sDtlRowID,
+				tmp.wIsMainInCharge,
+				GETDATE(),
+				tmp.wIsComm
+			 FROM #sDataSet_SetStaffFollow tmp
+			 WHERE wRowNum = @sLoopStart AND ISNULL(RowID, 0) = 0;		
+			END;
+
+		    SELECT @sDtlRowID = tmp.RowID FROM #sDataSet_SetStaffFollow tmp;
+
+			DECLARE @pIsMainInCharge_org CHAR(1)='',
+					@pIsMainInCharge_new CHAR(1);
+
+			SELECT @pIsMainInCharge_org=mafd.wIsMainInCharge,
+					@pIsMainInCharge_new=tmp.wIsMainInCharge 
+			FROM dbo.mAgentFollowDtl mafD INNER JOIN #sDataSet_SetStaffFollow tmp ON mafD.RowID = tmp.RowID
+			 WHERE tmp.wRowNum = @sLoopStart;
+
+			 IF @pIsMainInCharge_org<>@pIsMainInCharge_new
+			 BEGIN
+				  SET @pIsSyncToSUNPBX=1;
+				 INSERT INTO @sAgentCodeInSyncToSUNPBX
+	     		 SELECT tmp.wAgentCodeIn FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum = @sLoopStart;
+			 END
+
+			UPDATE mafDtl
+			 SET
+				wAgentFollowRid = tmp.wAgentFollowRid,
+				wUsrRid = tmp.wUsrRid,
+				wStatus = tmp.wStatus,
+				wUpdBy = tmp.wUpdBy,
+				wUpdDt = @sUpdDt,
+				wYearMth = tmp.wYearMth,
+				--wOrgRID = tmp.wOrgRID,
+				wIsMainInCharge = tmp.wIsMainInCharge,
+				--wCurDateTime = mafDtl.wCurDateTime,
+				wIsComm = tmp.wIsComm
+			 FROM dbo.mAgentFollowDtl mafDtl
+			 INNER JOIN #sDataSet_SetStaffFollow tmp ON mafDtl.RowID = tmp.RowID
+			 WHERE tmp.wRowNum = @sLoopStart;
+			 
 
 			 UPDATE maf
 			 SET
@@ -193,31 +343,48 @@ BEGIN
 			 WHERE tmp.wRowNum = @sLoopStart;
 
 			 -- Reset Other IsMainInCharge to 'N'
-			 UPDATE mafd
-			 SET mafd.wIsMainInCharge = 'N'
-			 FROM dbo.mAgentFollowDtl AS mafd
-			 INNER JOIN #sDataSet_SetStaffFollow AS sdsssf ON sdsssf.wAgentFollowRid = mafd.wAgentFollowRid
-			 WHERE sdsssf.wIsMainInCharge = 'Y'
-				  AND mafd.wStatus = 'A'
-				  AND sdsssf.wRowNum = @sLoopStart;
+			 INSERT INTO @tmpHdrRowID 
+			 SELECT DISTINCT maf.wOrgRID AS RowID
+			 FROM #sDataSet_SetStaffFollow ds INNER JOIN dbo.mAgentFollow maf ON ds.wAgentCodeIn = maf.wAgentCodeIn
+			 WHERE ds.wRowNum = @sLoopStart AND maf.wYearMth='';
 
-			 UPDATE mafd
-			 SET
-				wAgentFollowRid = tmp.wAgentFollowRid,
-				wUsrRid = tmp.wUsrRid,
-				wStatus = tmp.wStatus,
-				wIsMainInCharge = tmp.wIsMainInCharge,
-				wUpdBy = @pUpdBy,
-				wUpdDt = @sUpdDt
-			 FROM dbo.mAgentFollowDtl mafd
-			 INNER JOIN #sDataSet_SetStaffFollow tmp ON mafd.RowID = tmp.RowID
-			 WHERE tmp.wRowNum = @sLoopStart;
+			IF((SELECT TOP 1 wIsMainInCharge FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum=@sLoopStart) = 'Y')
+			 BEGIN
+			 
+				 UPDATE mafd
+				 SET mafd.wIsMainInCharge = 'N'
+				 FROM #sDataSet_SetStaffFollow tmpStaffFollow  
+				 INNER JOIN dbo.mAgentFollowDtl AS mafd ON tmpStaffFollow.wAgentFollowRid = mafd.wAgentFollowRid 
+				    	  WHERE mafd.wIsMainInCharge = 'Y'						
+						 AND mafd.wStatus = 'A'
+						 AND mafd.wYearMth = ''
+					     AND tmpStaffFollow.wRowNum=@sLoopStart
+						  AND mafd.RowID != @sDtlRowID;		
+			END;
+
+			IF((SELECT TOP 1 wIsComm FROM #sDataSet_SetStaffFollow tmp  WHERE tmp.wRowNum=@sLoopStart) = 'Y')
+			BEGIN
+				 UPDATE mafd
+				 SET mafd.wIsComm = 'N'
+				 FROM #sDataSet_SetStaffFollow AS tmpStaffFollow 		
+				 INNER JOIN dbo.mAgentFollow maf ON maf.wDeptRid= tmpStaffFollow.wDeptRid  AND maf.wAgentCodeIn=tmpStaffFollow.wAgentCodeIn AND maf.wYearMth=''
+				 INNER JOIN dbo.mAgentFollowDtl AS mafd ON maf.wOrgRID = mafd.wAgentFollowRid 
+				 WHERE mafd.wIsComm = 'Y'							
+						 AND mafd.RowID != @sDtlRowID;
+			 END;
+                     
 
 		  END;
 		  ELSE IF (SELECT RecordState FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart) = 'D'
 		  BEGIN
 
-			 --Delete mean update wExpireDate to now
+
+		  		
+				 SET @pIsSyncToSUNPBX=1;
+				 INSERT INTO @sAgentCodeInSyncToSUNPBX
+	     		 SELECT tmp.wAgentCodeIn FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum = @sLoopStart;
+		
+			--Delete mean update wExpireDate to now
 
 			 UPDATE mafd
 			 SET
@@ -268,6 +435,26 @@ BEGIN
 			   AND maf.wYearMth = ''
 			   AND mafd.RowID IS NULL;
 	   END
+
+
+	    IF @pIsSyncToSUNPBX =1
+		BEGIN							
+				DECLARE MY_CURSOR CURSOR 
+				LOCAL STATIC READ_ONLY FORWARD_ONLY
+				FOR 
+				SELECT DISTINCT wAgentCodeIn 
+				FROM @sAgentCodeInSyncToSUNPBX
+
+				OPEN MY_CURSOR
+				FETCH NEXT FROM MY_CURSOR INTO @pAgentCodeIn
+				WHILE @@FETCH_STATUS = 0
+				BEGIN 					
+					EXEC [spa].[SetSyncApiToSUNPBX] @pAgentCodeIn
+					FETCH NEXT FROM MY_CURSOR INTO @pAgentCodeIn
+				END
+				CLOSE MY_CURSOR
+				DEALLOCATE MY_CURSOR			
+		END
 
 
 	   -- Return RowID affected
@@ -322,4 +509,7 @@ BEGIN
 
     EXEC sp_xml_removedocument @sDocHandle;
 END;
+
+
+
 GO

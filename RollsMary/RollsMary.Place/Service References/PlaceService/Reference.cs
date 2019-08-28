@@ -6101,6 +6101,9 @@ namespace RollsMary.Place.PlaceService {
         private RollsMary.Place.PlaceService.GetMDContactNotesDtlLstResult[] pDltLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pIsEditbyMDFollowField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Place.PlaceService.GetMDContactNotesLstResult[] pLstField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -6122,6 +6125,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.pDltLstField, value) != true)) {
                     this.pDltLstField = value;
                     this.RaisePropertyChanged("pDltLst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pIsEditbyMDFollow {
+            get {
+                return this.pIsEditbyMDFollowField;
+            }
+            set {
+                if ((this.pIsEditbyMDFollowField.Equals(value) != true)) {
+                    this.pIsEditbyMDFollowField = value;
+                    this.RaisePropertyChanged("pIsEditbyMDFollow");
                 }
             }
         }
@@ -24192,6 +24208,9 @@ namespace RollsMary.Place.PlaceService {
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24207,7 +24226,7 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<int> wCustomerCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wFollowByField;
+        private string wFollowByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFollowByCNameField;
@@ -24323,6 +24342,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCity {
+            get {
+                return this.wCityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCityField, value) != true)) {
+                    this.wCityField = value;
+                    this.RaisePropertyChanged("wCity");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCompCName {
             get {
                 return this.wCompCNameField;
@@ -24388,12 +24420,12 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wFollowBy {
+        public string wFollowBy {
             get {
                 return this.wFollowByField;
             }
             set {
-                if ((this.wFollowByField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.wFollowByField, value) != true)) {
                     this.wFollowByField = value;
                     this.RaisePropertyChanged("wFollowBy");
                 }

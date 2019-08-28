@@ -86,8 +86,18 @@ BEGIN
 	INTO #sCreditTranRec
 	FROM cteInitCredit c
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sStartReCalDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sStartReCalDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCreditTran VARCHAR(1);
+
+		SET @sTable = 'eCreditTran';
+		SET @sDateTime = @sStartReCalDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCreditTran OUTPUT;	--varchar(1)
 
 	-- Add eCreditTran Record to #sCreditTranRec and set (股本, 月息) diff & bal to zero
 	;With cteAllCreditTran AS (
@@ -105,7 +115,7 @@ BEGIN
 		  wCreditYellow_Type, wCreditForeign_Type, wCreditAmtDiff, wCapitalAmtDiff, wMthInterestAmtDiff, wCreditCapitalAmtDiff, wMasterCasinoCreditAmtDiff,
 		  wCashLoanAmtDiff, wCreditAmtYellowDiff, wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, wIOUContractNo, wAuthBy,
 		  wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wFxRate, wShareDate, wCreditExpiryDate
-	   FROM arch.vwCreditTran AS vct WHERE @sUseArch = 'Y'
+	   FROM arch.vwCreditTran AS vct WHERE @sUseArchCreditTran = 'Y'
 	)
 	INSERT INTO #sCreditTranRec
 	SELECT c.RowID, c.wCompNo, c.wCageCodeIn, c.wCurDateTime, c.wAgentCodeIn, c.wType, c.wCreditDay, c.wCreditAmt, c.wCapitalAmt, c.wMthInterestAmt, c.wPercent, c.wGuarantorCodeIn, c.wCreateDate, c.wRemark, c.wUpdBy, c.wUpdDt, 
@@ -591,7 +601,7 @@ print 'B'
 			 RowID, wCapitalAmt, wCreditCapitalAmt, wMthInterestAmt, wCreditAmt, wCashLoanAmt, wCreditAmtYellow, wMasterCasinoCreditAmt, wCreditAmtForeign,
 			 wCapitalAmtDiff, wForeignCapitalAmtDiff, wMthInterestAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff, wCashLoanAmtDiff, wCreditAmtYellowDiff,
 			 wMasterCasinoCreditAmtDiff, wCreditAmtForeignDiff, wStatus, wShareDate, wForeignCapitalAmt, wAgentCodeIn
-		  FROM arch.vwCreditTran AS vct WHERE @sUseArch = 'Y'
+		  FROM arch.vwCreditTran AS vct WHERE @sUseArchCreditTran = 'Y'
 		)
 		SELECT 'FINAL', c.RowID, c.wAgentCodeIn, c.wCurrCode, c.wCurDateTime,
 				---

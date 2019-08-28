@@ -34,8 +34,20 @@ BEGIN
 
 	DECLARE @sYearMth VARCHAR(6)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate);
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate);
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
 
 	IF ((SELECT COUNT(*) FROM RollsMary_Offline.dbo.mSettlePeriod msp WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn AND (CONVERT(DATE, @pDate) BETWEEN wStartDateTime AND wEndDateTime)) > 0)
 	BEGIN
@@ -57,7 +69,7 @@ BEGIN
 		SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter,
 		wAgentCodeIn, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn
 		FROM RollsMary_Offline.arch.vwRollTran WITH (NOLOCK)
-		WHERE @sUseArch = 'Y'
+		WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter,
 		wAgentCodeIn, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn
@@ -68,7 +80,7 @@ BEGIN
 		vrt.wAgentCodeIn, vrt.wStatus, vrt.wStatus_Place, vrt.wStatus_SMS, vrt.wPeriodCodeIn
 		FROM RollsMary.arch.vwRollTran vrt WITH (NOLOCK)
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
-		WHERE @sUseArch = 'Y'
+		WHERE @sUseArchRollTran = 'Y'
 		AND wrt.wTranNo IS NULL
 		UNION ALL
 		SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wDate, ert.wShift, ert.wInDateTime, ert.wOutDateTime, ert.wCounter,

@@ -210,7 +210,7 @@ BEGIN
 		mae.wExpCreditAmt,
 		mae.wStopExp,
 		mae.wExpAutoPay,
-		mae.wMarketLevelType,
+		CASE WHEN ISNULL(mi.wValue,'N') = 'Y' then 'STAR' else 'EMPTY' end as wMarketLevelType,
 		mae.wAccAppFormData,
 		mae.wAccAppFormSignRID,
 		mae.wSmallAmount,
@@ -219,6 +219,7 @@ BEGIN
 	FROM dbo.mAgent ma
 	LEFT JOIN dbo.mAgentExt mae
 		ON mae.wAgentCodeIn = ma.wAgentCodeIn
+	LEFT JOIN mAgentIdentity mi ON ma.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 	WHERE (
 			ma.wAgentCodeIn = @pAgentCodeIn
 			OR @pAgentCodeIn = ''

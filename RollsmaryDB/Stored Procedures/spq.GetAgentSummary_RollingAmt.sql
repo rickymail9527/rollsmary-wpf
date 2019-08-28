@@ -51,8 +51,18 @@ BEGIN
 	SET @sMonth = RIGHT(@pYearMth,2)
 	SET @pShowSubLevel = ISNULL(@pShowSubLevel,'N')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
 
 	-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
 	IF	ISNULL(@pShowSubLevel,'N') = 'Y' BEGIN
@@ -80,12 +90,12 @@ BEGIN
 	;
 	;With cteAllRollTran AS
 	(
-		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	),

@@ -13,26 +13,28 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    --DECLARE @sRtn TABLE (
-    --wAgentCodeIn		VARCHAR(14),
-    --wAgentCode_Old		NVARCHAR(20),
-    --wCName				NVARCHAR(30),
-    --wAgentType_Org		VARCHAR(15),
-    --wAgentType_New		VARCHAR(15),
-    --wUpdDt				DATETIME2,
-    --wUpdBy				BIGINT,
-    --wBatchNo			VARCHAR(30),
-    --wIsUnique			VARCHAR(1),
-    --wIsMatchAgentCode_Old VARCHAR(1),
-    --wIsMatchDBRecord		VARCHAR(1),
-    --wIsValid			VARCHAR(1)
-    --);
-    --SELECT * FROM @sRtn; RETURN;
+	/*
+    DECLARE @sRtn TABLE (
+    wAgentCodeIn		VARCHAR(14),
+    wAgentCode_Old		NVARCHAR(20),
+    wCName				NVARCHAR(50),
+    wAgentType_Org		VARCHAR(15),
+    wAgentType_New		VARCHAR(15),
+    wUpdDt				DATETIME2,
+    wUpdBy				BIGINT,
+    wBatchNo			VARCHAR(30),
+    wIsUnique			VARCHAR(1),
+    wIsMatchAgentCode_Old VARCHAR(1),
+    wIsMatchDBRecord		VARCHAR(1),
+    wIsValid			VARCHAR(1)
+    );
+    SELECT * FROM @sRtn; RETURN;
+	--*/
 
     CREATE TABLE #sTmpResult (
 	   wAgentCodeIn		VARCHAR(14),
 	   wAgentCode_Old		NVARCHAR(20),
-	   wCName				NVARCHAR(30),
+	   wCName				NVARCHAR(50),
 	   wAgentType_Org		VARCHAR(15),
 	   wAgentType_New		VARCHAR(15),
 	   wUpdDt				DATETIME2,
@@ -43,6 +45,11 @@ BEGIN
 	   wIsMatchDBRecord		VARCHAR(1),
 	   wIsValid			VARCHAR(1)
     );
+
+	CREATE TABLE #sUpDownAgentList (
+		RowNum				INT,
+		wAgentCodeIn		VARCHAR(14)
+	)
 
     DECLARE
 	   @sThisTableName	VARCHAR(50) = 'eAgentTypeImport', -- For RowID
@@ -180,6 +187,21 @@ BEGIN
 			 ; THROW 99999, @pErrMsg, 1;
 		  END;
 
+		  INSERT INTO #sUpDownAgentList
+		  (
+		      RowNum,
+		      wAgentCodeIn
+		  )
+		  SELECT 
+			ROW_NUMBER() OVER(ORDER BY ma.wAgentCodeIn) AS RowNum, 
+			ma.wAgentCodeIn 
+		  FROM dbo.mAgent AS ma
+		  INNER JOIN dbo.eAgentTypeImport AS eati 
+				ON eati.wAgentCodeIn = ma.wAgentCodeIn
+				AND eati.wBatchNo = @sBatchNo
+		  WHERE 
+				ma.wAgentType <> eati.wAgentType_New
+
 		  UPDATE ma
 		  SET
 			 ma.wAgentType = eati.wAgentType_New,
@@ -188,6 +210,57 @@ BEGIN
 		  FROM dbo.mAgent AS ma
 		  INNER JOIN dbo.eAgentTypeImport AS eati ON eati.wAgentCodeIn = ma.wAgentCodeIn
 											AND eati.wBatchNo = @sBatchNo;
+
+		DECLARE 
+			@sAgentCount		INT = 1, 
+			@sLoopCount			INT, 
+			@sAgentCodeIn		VARCHAR(14),
+			@qSpParam			VARCHAR(2000),
+			@qRowID				BIGINT
+
+		SELECT @sLoopCount = COUNT(*) FROM #sUpDownAgentList sudal
+		WHILE @sAgentCount < @sLoopCount BEGIN
+			SELECT @sAgentCodeIn = wAgentCodeIn FROM #sUpDownAgentList sudal WHERE RowNum = @sAgentCount
+
+			SET @qSpParam = '@pAgentCodeIn='''+ CONVERT(VARCHAR(14), @sAgentCodeIn) + '''' +
+						',@pDate=NULL' + 
+						',@pIsUpdate=''Y''' +
+						',@pIsKeepLog=''Y''' 
+
+			EXEC spa.GetRowId 10, 'eQueProcs', @qRowID OUTPUT
+			INSERT INTO dbo.eQueProcs
+			(
+				RowID,
+				wCompNo,
+				wProcsType,
+				wSpName,
+				wSpParam,
+				wStatus,
+				wCrtDt,
+				wCrtBy,
+				wUpdDt,
+				wUpdBy,
+				wResponse,
+				wPriority
+			)
+			VALUES
+			( 
+				@qRowID,	--RowId bigint
+				10,	-- wCompNo - int
+				'AccountTypeUpDown',	-- wProcsType - varchar(50)
+				'spa.DailyAgentAccountTypeUpDownV3',	-- wSpName - varchar(50)
+				@qSpParam,	--wSpParam - nvarchar(max)
+				'O',	-- wStatus - varchar(1)
+				SYSDATETIME(), -- wCrtDt - datetime2(7)
+				1000000000, -- wCrtBy - bigint
+				SYSDATETIME(), -- wUpdDt - datetime2(7)
+				1000000000, -- wUpdBy - bigint
+				N'', -- wResponse - nvarchar(max)
+				5 -- wPriority - int
+			)
+
+			SET @sAgentCount = @sAgentCount + 1
+		END
 
 		  SELECT TOP 1
 			 eati.wAgentCodeIn,
@@ -204,6 +277,7 @@ BEGIN
 			 'Y' AS wIsValid
 		  FROM dbo.eAgentTypeImport AS eati
 		  WHERE eati.wBatchNo = @sBatchNo;
+		  
 
 	   END;
 
@@ -259,6 +333,8 @@ BEGIN
 	   DROP TABLE #sPATIDataSet;
     IF OBJECT_ID('tempdb..#sTmpResult') IS NOT NULL
 	   DROP TABLE #sTmpResult;
+	IF OBJECT_ID('tempdb..#sUpDownAgentList') IS NOT NULL
+	   DROP TABLE #sUpDownAgentList
 END;
 
 

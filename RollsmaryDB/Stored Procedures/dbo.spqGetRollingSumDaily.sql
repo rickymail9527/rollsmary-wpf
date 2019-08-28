@@ -152,7 +152,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wLineGrp nvarchar(10),
 		wViewGrp nvarchar(10),
 		wDayCashRollS NUMERIC(22,4) default 0,		-- Daily Rolling Amount
@@ -184,7 +184,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wSort1 nvarchar(20),
 		wSort2 nvarchar(20),
 		wSort3 nvarchar(20),
@@ -225,7 +225,7 @@ BEGIN
 
 	--SELECT * FROM #sCageList AS scl;
 	-------------------------------------------------------------------------------
-	IF (@sIncludeOthLineGrp = 'N') begin
+	IF (@sIncludeOthLineGrp = 'N' AND @pLineGrp = '') begin
 		Insert into #sExcludeAgentLst (wCompNo, wAgentCodeIn)
 			select rCompNo, rAgentCodeIn FROM dbo.fnCounterExcludeLineGrpByStr(@sCompNo)
 	END
@@ -339,8 +339,10 @@ BEGIN
 				(Select rr.* from eRollTranDtl rd 
 						inner join eRollTranDtlRatio rr on rr.wReferRID=rd.RowID
 						inner join #sSettlePeriod sp on sp.wCompNo = rd.wCompNo AND sp.wCageCodeIn = rd.wCageCodeIn
+						INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 					Where 
 						rd.wDate between sp.wStartDate and @sDate
+						AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 				) as rr
 				PIVOT(SUM(wRollRatio) FOR wRollTypeCode IN ([S],[C],[I],[CI],[MI])) AS pt
 			GROUP BY
@@ -425,8 +427,10 @@ BEGIN
 					(Select rr.* from eRollTranDtl rd 
 							inner join eRollTranDtlRatio rr on rr.wReferRID=rd.RowID
 							inner join #sSettlePeriod sp on sp.wCompNo = rd.wCompNo AND sp.wCageCodeIn = rd.wCageCodeIn
+							INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 						Where 
 							rd.wDate between sp.wStartDate and @sDate
+							AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 					) as rr
 					PIVOT(SUM(wRollRatio) FOR wRollTypeCode IN ([S],[C],[I],[CI],[MI])) AS pt
 				GROUP BY
@@ -501,8 +505,10 @@ BEGIN
 					(Select rr.* from eRollTranDtl rd 
 							inner join eRollTranDtlRatio rr on rr.wReferRID=rd.RowID
 							inner join #sSettlePeriod sp on sp.wCompNo = rd.wCompNo AND sp.wCageCodeIn = rd.wCageCodeIn
+							INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 						Where 
 							rd.wDate between sp.wStartDate and @sDate
+							AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 					) as rr
 					PIVOT(SUM(wRollRatio) FOR wRollTypeCode IN ([S],[C],[I],[CI],[MI])) AS pt
 				GROUP BY

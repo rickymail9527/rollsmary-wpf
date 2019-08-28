@@ -232,8 +232,23 @@ BEGIN
 	--------------------------------------------------------------------------------------------------------------------------------
 	PRINT @sShowRoll;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth,'01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth,'01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheExpTran VARCHAR(1),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = CONCAT(@sYearMth,'01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
+
+	SET @sTable = 'eRollTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
 
 	;With cteAllIOUTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wAmount, wTotSetAmt, wCreditDay, wCurDateTime, wTranType, wCheckOutDateTime,
@@ -254,7 +269,7 @@ BEGIN
 			,sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount
 			,sum((CASE WHEN DateAdd(d, e.wCreditDay - 1, Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0) ELSE 0 END)) AS wIOUExpireAmount
 		FROM cteAllIOUTran e
-		WHERE e.wTranType IN ('SO', 'IO', 'CIO')
+		WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
 			AND @sShowIOU = 'Y'
 			AND e.wStatus = 'O'
 			--AND e.wAgentCodeIn IN (
@@ -336,12 +351,12 @@ BEGIN
 		WHERE comp.wCurrCodeAvailable > ''
 		), cteAllRollTran 
 	AS (
-		Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl 
 	AS (
-		Select RowID, wTranNo, wCompNo, wCageCodeIn, wRolling, wCurrCode, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCompNo, wCageCodeIn, wRolling, wCurrCode, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wCageCodeIn, wRolling, wCurrCode, wPeriodCodeIn from dbo.eRollTranDtl WITH (nolock)
 		), 
@@ -369,7 +384,7 @@ BEGIN
 		cteAllExpTran AS (
 		  SELECT eet.wCompNo, eet.wCageCodeIn, eet.wCurCode, eet.wExpGroup, eet.wAmount, eet.wPeriodCodeIn, eet.wAgentCodeIn FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT vet.wCompNo, vet.wCageCodeIn, vet.wCurCode, vet.wExpGroup, vet.wAmount, vet.wPeriodCodeIn, vet.wAgentCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT vet.wCompNo, vet.wCageCodeIn, vet.wCurCode, vet.wExpGroup, vet.wAmount, vet.wPeriodCodeIn, vet.wAgentCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 		)
 		--SELECT * FROM comp
 	INSERT INTO #RtnList

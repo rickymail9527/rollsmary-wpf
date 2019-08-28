@@ -175,8 +175,10 @@ BEGIN
 	 ( 'aust01' ,  31 , '3100000001' , 1 )
 	 ,( 'kor01' ,  42 , '4200000001' , 1 )
 	 ,( 'mac01' ,  95 , '9500000001' , 1 )
+	 ,( 'philip01' , 97 , '9700000001' , 1 )
 	 ,( 'philip02' , 97 , '9700000001' , 1 )
 	 ,( 'viet01' ,  51 , '5100000001' , 1 )
+	 ,( 'camb01' ,  52 , '5200000001' , 1 )
 
 	Create table #sCurrList_SUN_SetTransferCentre
 	(	
@@ -562,7 +564,7 @@ BEGIN
 								@sToAgentCodeIn,
 								td.wCurrCode,
 								CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END,
-								td.wStoreType							
+								'STORE_C' AS wStoreType							
 							FROM #TransferData td 
 							INNER JOIN #TranComp comp
 							ON td.wLocationGrp = comp.wLocationGrp
@@ -810,6 +812,8 @@ BEGIN
 	IF object_id('tempdb..#sCurrList_SUN_SetTransferCentre') IS NOT NULL
 		DROP TABLE #sCurrList_SUN_SetTransferCentre
 END
+
+
 
 
 GO

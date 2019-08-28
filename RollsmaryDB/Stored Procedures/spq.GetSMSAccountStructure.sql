@@ -347,7 +347,7 @@ AS
 			 mac.wAgentCodeIn,
 			 ISNULL(
 					 SUM(mac.wRealOutstanding_CAP_OD + mac.wRealOutstanding_MTH_OD + mac.wRealOutstanding_MASTER_OD + mac.wRealOutstanding_CREDIT_OD + mac.wRealOutstanding_IOU_OD
-						+ mac.wRealOutstanding_CIO_OD + mac.wOutstanding_CH_OD + mac.wRealOutstanding_Y_OD + mac.wRealOutstanding_F_OD
+						+ mac.wRealOutstanding_CIO_OD + mac.wOutstanding_CH_OD + mac.wRealOutstanding_Y_OD + mac.wRealOutstanding_F_OD + mac.wRealOutstanding_POKER_OD
 					    ), 0
 				  ) AS wTTLOutstanding_OD -- 總過期
 		  FROM dbo.mAgentCredit mac
@@ -427,4 +427,5 @@ AS
         IF OBJECT_ID('tempdb..#sTmpCurrRate') IS NOT NULL
             DROP TABLE #sTmpCurrRate;
 END;
+
 GO

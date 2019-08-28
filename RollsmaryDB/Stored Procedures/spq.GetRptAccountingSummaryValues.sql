@@ -85,8 +85,26 @@ BEGIN
 	END
 --Select @pYearMth, @vSettleDate; return;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@vSettleDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@vSettleDate)
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCounterBalAudit VARCHAR(1),
+				@sUseArchCounterBal VARCHAR(1);
+
+		SET @sTable = 'eCounterBalAudit';
+		SET @sDateTime = @vSettleDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCounterBalAudit OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eCounterBal';
+		SET @sDateTime = @vSettleDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchCounterBal OUTPUT;	--varchar(1)
 
 	-- Get Comp Shift Info
 	;WITH cteAllCompShift
@@ -152,7 +170,7 @@ BEGIN
 		  SELECT wAmount, wTranType, wAgentCodeIn, wCompNo, wCageCodeIn, wDate FROM arch.vwIOUTran AS vit
 	)
 	SELECT
-		@wMarkerTotal = SUM(iou.wAmount * (CASE WHEN iou.wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END))/@sBase
+		@wMarkerTotal = SUM(iou.wAmount * (CASE WHEN iou.wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END))/@sBase
 	FROM cteAllIOUTran iou
 		Left Join dbo.mAgent m on m.wAgentCodeIn = iou.wAgentCodeIn
 		Left Join @sCounterExcludeLineGrp g on g.wCompNo = iou.wCompNo And g.wLineGrp = m.wLineGrp
@@ -167,7 +185,7 @@ BEGIN
 			FROM dbo.eCounterBalAudit AS ecba WITH (nolock)
 			UNION ALL
 			SELECT vcba.RowID, vcba.wCashAmt, vcba.wCashChipAmt, vcba.wNNChipAmt, vcba.wNNChipForeignAmt, vcba.wPromissoryNoteAmt, vcba.wBalToBeSettledAmt, vcba.wDate, vcba.wShift, vcba.wLineGrp 
-			FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCounterBalAudit AS vcba WITH (nolock) WHERE @sUseArchCounterBalAudit = 'Y'
 		)
 		SELECT @wCashTotal = SUM(isnull(cteAllCounterBalAudit.wCashAmt,0)) /@sBase, 
 			   @wCChipTotal = SUM(isnull(cteAllCounterBalAudit.wCashChipAmt,0)) /@sBase, 
@@ -184,7 +202,7 @@ BEGIN
 			FROM dbo.eCounterBal AS ecb WITH (nolock)
 			UNION ALL
 			SELECT vcb.RowID, vcb.wCash, vcb.wCChip_Cur, vcb.wNNChip_Cur, vcb.wDate, vcb.wShift, vcb.wLineGrp
-			FROM arch.vwCounterBal AS vcb WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCounterBal AS vcb WITH (nolock) WHERE @sUseArchCounterBal = 'Y'
 		)
 		SELECT @wCashTotal = SUM(isnull(cteAllCounterBal.wCash,0)) /@sBase, 
 			   @wCChipTotal = SUM(isnull(cteAllCounterBal.wCChip_Cur,0)) /@sBase, 

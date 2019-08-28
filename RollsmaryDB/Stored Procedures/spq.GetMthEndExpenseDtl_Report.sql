@@ -20,9 +20,18 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheExpTran VARCHAR(1);
 
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
+	
 	DECLARE @sDefaultMainCompNo INT, @sDefaultMainCageCodeIn varchar(14)
 
 	SET @sDefaultMainCompNo = dbo.fnGetMainCompNo(NULL, @pLocationGrp)
@@ -52,7 +61,7 @@ BEGIN
 		  SELECT vet.RowID, vet.wDate, vet.wCurDateTime, vet.wExpGroup, vet.wCageCodeIn, vet.wPrice, vet.wUnit, vet.wAmount, vet.wSettleInstantTranNo, vet.wExpTypeCode,
 		  vet.wExpDesc, vet.wShopName, vet.wRemark, vet.wAuthorizer_CRM, vet.wCustName, vet.wPeriodCodeIn, vet.wCompNo, vet.wAgentCodeIn FROM arch.vwExpTran AS vet with (nolock) 
 		  WHERE 
-			@sUseArch = 'Y'
+			@sUseArcheExpTran = 'Y'
 			AND (ISNULL(vet.wIsDeposit, 'N') = 'N'
 				OR (
 					vet.wIsDeposit = 'Y'

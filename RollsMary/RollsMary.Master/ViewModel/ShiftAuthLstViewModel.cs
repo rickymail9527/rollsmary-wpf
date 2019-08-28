@@ -93,6 +93,9 @@ namespace RollsMary.Master.ViewModel {
         //Just override the command which you use.
         public override void Run_ResetCommand() {
             _spvm.Reset();
+            _spvm.UcDateTimePeriodVM.wFmDateTime = LoginInfo.wInputDate;
+            _spvm.UcDateTimePeriodVM.wToDateTime = ((DateTime)LoginInfo.wInputDate).AddDays(7).AddSeconds(-1);
+
             Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }

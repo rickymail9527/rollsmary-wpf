@@ -15,8 +15,26 @@ AS
 BEGIN
 	SET NOCOUNT ON
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran_TryRun VARCHAR(1),
+				@sUseArchSettleTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
+
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
 
 	/*
 	DECLARE @Result AS TABLE(
@@ -117,12 +135,12 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, 
 			wSettleCurrCode, wFxRate, wDrinkGrp, wProcessType, wRelateKey 
-			FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		),
 		cteAllSettleTran_TryRun AS (
 		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     )
 		insert into #sTmpResult 
 			(wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, wSettleCurrCode, wSettleTranType, wSettleComm, wSettlePoint, wSettleExpense, wFxRate, wDrinkGrp, wProcessType, wRelateKey, wLocationGrp)
@@ -176,12 +194,12 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, 
 			wSettleCurrCode, wFxRate, wDrinkGrp, wProcessType, wRelateKey 
-			FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		),
 		cteAllSettleTran_TryRun AS (
 		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     )
 		insert into #sTmpResult
 			(wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, wSettleCurrCode, wSettleTranType, wSettleComm, wSettlePoint, wSettleExpense, wFxRate, wDrinkGrp, wProcessType, wRelateKey, wLocationGrp)
@@ -235,12 +253,12 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wProcessType, wPoint, wExpense,
 			wRelateSettleTranNo, wSettleCurrCode, wFxRate, wDrinkGrp, wRelateKey
-			FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		),
 		cteAllSettleTran_TryRun AS (
 		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wSettleTranNo, wCompNo, wStatus, wYearMth, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     )
 		insert into #sTmpResult
 			(wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, wSettleCurrCode, wSettleTranType, wSettleComm, wSettlePoint, wSettleExpense, wFxRate, wDrinkGrp, wProcessType, wRelateKey, wLocationGrp)
@@ -288,7 +306,7 @@ BEGIN
 		WITH cteAllSettleTran AS (
 			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 		), cteAllSettleTranDtlSum AS (
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, 
 			wSettleCurrCode, wFxRate, wDrinkGrp, wProcessType, wRelateKey
@@ -296,7 +314,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, 
 			wSettleCurrCode, wFxRate, wDrinkGrp, wProcessType, wRelateKey 
-			FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		)
 		insert into #sTmpResult 
 			(wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, wSettleCurrCode, wSettleTranType, wSettleComm, wSettlePoint, wSettleExpense, wFxRate, wDrinkGrp, wProcessType, wRelateKey, wLocationGrp)
@@ -350,11 +368,11 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, 
 			wSettleCurrCode, wFxRate, wDrinkGrp, wProcessType, wRelateKey 
-			FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		), cteAllSettleTran AS (
 			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 		)
 		insert into #sTmpResult
 			(wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, wSettleCurrCode, wSettleTranType, wSettleComm, wSettlePoint, wSettleExpense, wFxRate, wDrinkGrp, wProcessType, wRelateKey, wLocationGrp)
@@ -404,7 +422,7 @@ BEGIN
 		WITH cteAllSettleTran AS (
 			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wCompNo, wStatus, wSettleLineGrp, wLocationGrp FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 		), cteAllSettleTranDtlSum AS (
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wProcessType, wPoint, wExpense,
 			wRelateSettleTranNo, wSettleCurrCode, wFxRate, wDrinkGrp, wRelateKey
@@ -412,7 +430,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wProcessType, wPoint, wExpense,
 			wRelateSettleTranNo, wSettleCurrCode, wFxRate, wDrinkGrp, wRelateKey
-			FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		)
 		insert into #sTmpResult
 			(wSettleTranNo, wAgentCodeIn, wCurrCode, wTranType, wComm, wPoint, wExpense, wRelateSettleTranNo, wSettleCurrCode, wSettleTranType, wSettleComm, wSettlePoint, wSettleExpense, wFxRate, wDrinkGrp, wProcessType, wRelateKey, wLocationGrp)

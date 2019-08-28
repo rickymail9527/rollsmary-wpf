@@ -20,7 +20,7 @@ AS
 			 [wCompNo] INT,
 			 [wCompCName] NVARCHAR(30),
 			 [wAgentCode_Display] NVARCHAR(30),
-			 [wAgentCName] NVARCHAR(30),
+			 [wAgentCName] NVARCHAR(50),
 			 [wCustCName] NVARCHAR(30),
 			 [wCustomerRid] BIGINT,
 			 [wCurrCode] VARCHAR(3),

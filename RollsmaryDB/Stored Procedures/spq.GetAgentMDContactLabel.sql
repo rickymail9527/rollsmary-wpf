@@ -2,12 +2,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+-- Stored Procedure
 
 CREATE PROCEDURE [spq].[GetAgentMDContactLabel] 
 AS
 BEGIN
 	SET NOCOUNT ON;
-	
+
 	DECLARE @ResultData TABLE (
 		wAgentCodeIn VARCHAR(14),
 		wLabel NVARCHAR(50),
@@ -120,7 +121,7 @@ BEGIN
 	(
 		wAgentCodeIn VARCHAR(14),
 		wDateFrom DATETIME2(7),
-		wCategoryCd VARCHAR(30)
+		wCategoryCd VARCHAR(100)
 	)
 
 	CREATE TABLE #sContactCount
@@ -192,7 +193,7 @@ BEGIN
 	FROM dbo.eCreditTran ect WITH (NOLOCK)
 
 	WHILE @sLoopMth >= 0 BEGIN
-	
+
 		SET @sLoopDate = DATEADD(ms, -3, DATEADD(mm, DATEDIFF(m, 0, DATEADD(MONTH, @sLoopMth*-1, @sCurDate)) + 1, 0))
 		SET @sLoopYearMth = CONVERT(VARCHAR(6), CAST(@sLoopDate AS DATETIME2), 112)
 
@@ -217,7 +218,7 @@ BEGIN
 				tcr.wToCurrCode, tcr.wCurrCodeAvailable, @sLoopYearMth
 		FROM #sTmpCurrRate tcr
 
-		
+
 		;WITH cteLastCredit AS (
 			SELECT 
 				stct.wAgentCodeIn,
@@ -314,7 +315,7 @@ BEGIN
 			(v.wEffectYearMth <= syml.wYearMth AND 
 			(v.wExpireYearMth='' OR v.wExpireYearMth>= syml.wYearMth))
 			AND otds.wStatusOperate NOT IN ('4', '9')
-			
+
 	)
 	INSERT INTO #sAgentRoll	( wAgentCodeIn, wUplvlAgentCodeIn, wYearMth, wRolling, wWinLoss )		
 	SELECT 
@@ -328,7 +329,7 @@ BEGIN
 		cr.wAgentCodeIn,
 		cr.wLvlAgentCodeIn,
 		cr.wYearMth
-	
+
 	INSERT INTO #sContactTran ( wAgentCodeIn, wDateFrom, wCategoryCd )
 	SELECT 		
 		ectp.wAgentCodeIn,
@@ -339,8 +340,8 @@ BEGIN
 		ON ectp.wContactTranRid = ect.RowID
 	WHERE 
 		ectp.wParticipated = 'Y'
-		
-				
+
+
 	INSERT INTO #sContactCount ( wYearMth, wAgentCodeIn, wMeetCount, wOthMeetCount )		
 	SELECT 
 		syml.wYearMth,
@@ -354,7 +355,7 @@ BEGIN
 		syml.wYearMth,
 		ect.wAgentCodeIn
 
-	
+
 	;WITH cteAgentRoll AS (
 		SELECT 
 			sar.wUplvlAgentCodeIn,
@@ -383,7 +384,7 @@ BEGIN
 		AND sac.wYearMth = syml.wYearMth
 	GROUP BY
 		sar.wUplvlAgentCodeIn
-	
+
 	-- 拎3個月內既全線Rolling
 	INSERT INTO #sAgentRollWinLoss_3Month ( wAgentCodeIn, wRolling_Curr, wRolling_Last, wRolling_Last2, wWinLoss_Curr, wWinLoss_Last, wWinLoss_Last2 )		
 	SELECT 
@@ -435,7 +436,7 @@ BEGIN
 	FROM #sAgentRollWinLoss_3Month sarwlm
 	WHERE sarwlm.wRolling_Last2 > sarwlm.wRolling_Last 
 		AND sarwlm.wRolling_Last > sarwlm.wRolling_Curr
-	
+
 	-- 拎首次批額月份在3個月前
 	;WITH cteFirstCredit AS (
 		SELECT sac.wUplvlAgentCodeIn, syml2.wMthCount, sac.wCreditCapitalAmt
@@ -628,8 +629,8 @@ BEGIN
 	WHERE 
 		 sac.wCreditCapitalAmt >= 20000000
 		 AND ISNULL(com.wOthMeetCount, 0) = 0
-		
-	 
+
+
 	 -- 過2億轉碼連升三個月飯局
 	 INSERT INTO #sAgentLabel ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
 	 SELECT 
@@ -650,7 +651,7 @@ BEGIN
 		sarwlm.wWinLoss_Last2 < -10000000		
 		AND sarwlm.wWinLoss_Curr < sarwlm.wWinLoss_Last
 		AND sarwlm.wWinLoss_Last < sarwlm.wWinLoss_Last2
-	
+
 
 	;WITH cteAgentBal AS (
 		SELECT 
@@ -670,7 +671,7 @@ BEGIN
 		ON mab.wAgentCodeIn = sarwlm.wAgentCodeIn
 	INNER JOIN dbo.mAgent ma
 		ON ma.wAgentCodeIn = sarwlm.wAgentCodeIn
-	
+
 	-- 當月殺數及轉碼排名股東/代理/玩家飯局
 	-- 股東
 	INSERT INTO #sAgentLabel ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
@@ -695,7 +696,7 @@ BEGIN
 		AND sarwlm.wWinLoss_Curr > 0
 	ORDER BY
 		sarwlm.wWinLoss_Curr DESC
-		
+
 	INSERT INTO #sAgentLabel ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
 	SELECT
 		TOP 10 sarwlm.wAgentCodeIn, 'Top10List', 92, '', '', N'當月殺數及轉碼排名股東/代理/玩家飯局'
@@ -732,7 +733,7 @@ BEGIN
 		AND sarwlm.wWinLoss_Curr > 0
 	ORDER BY
 		sarwlm.wWinLoss_Curr DESC
-		
+
 	INSERT INTO #sAgentLabel ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
 	SELECT
 		TOP 10 sarwlm.wAgentCodeIn, 'Top10List', 92, '', '', N'當月殺數及轉碼排名股東/代理/玩家飯局'
@@ -769,7 +770,7 @@ BEGIN
 		AND sarwlm.wWinLoss_Curr > 0
 	ORDER BY
 		sarwlm.wWinLoss_Curr DESC
-		
+
 	INSERT INTO #sAgentLabel ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
 	SELECT
 		TOP 10 sarwlm.wAgentCodeIn, 'Top10List', 92, '', '', N'當月殺數及轉碼排名股東/代理/玩家飯局'
@@ -817,6 +818,7 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sTop10AgentTempLst') IS NOT NULL
 		DROP TABLE #sTop10AgentTempLst
-	
+
 END;
+
 GO

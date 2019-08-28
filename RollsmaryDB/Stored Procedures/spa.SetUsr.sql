@@ -33,7 +33,7 @@ AS
 			@sDocHandle INT;
 		DECLARE	@sReturnRowID TABLE ( RowID BIGINT );
 
-		--SELECT * FROM @sReturnRowID RETURN;
+	--	SELECT * FROM @sReturnRowID RETURN;
 
 		-- Customer gunner group set no expire action code
 		DECLARE	@sCustGunnerRoleCD NVARCHAR(3000);
@@ -100,7 +100,8 @@ AS
             wPrivateTel VARCHAR(20),
             --wSMSTelCountryCode VARCHAR(10),
             wPrivateTelCountryCode VARCHAR(10),
-			wADAccount varchar(40)
+			wADAccount varchar(40),
+			wNickName NVARCHAR(40)
 			);
 
 		SELECT TOP 1
@@ -218,7 +219,8 @@ AS
 							  wPrivateTel,
 							  --wSMSTelCountryCode,
 							  wPrivateTelCountryCode,
-							  wADAccount )
+							  wADAccount,
+							  wNickname )
 							SELECT
 				-- Can use dbo.fnGetAllFieldNameInTable('mUsr','','N','N','N','') to get below string
 								RowID,
@@ -258,7 +260,8 @@ AS
 								wPrivateTel,
 								--wSMSTelCountryCode,
 								ISNULL(wPrivateTelCountryCode, ''),
-								ISNULL(wADAccount,'')
+								ISNULL(wADAccount,''),
+								ISNULL(wNickname,'')
 							FROM
 								#sDataSet;
 
@@ -373,7 +376,8 @@ AS
 							--wSMSTelCountryCode = tmp.wSMSTelCountryCode,
 							wPrivateTelCountryCode = ISNULL(tmp.wPrivateTelCountryCode, u.wPrivateTelCountryCode),
 
-							wADAccount = ISNULL(tmp.wADAccount,u.wADAccount)
+							wADAccount = ISNULL(tmp.wADAccount,u.wADAccount),
+							u.wNickname  =	ISNULL(tmp.wNickname,'')
 						FROM
 							[dbo].[mUsr] u
 							INNER JOIN #sDataSet tmp
@@ -600,5 +604,8 @@ AS
 
 		EXEC sp_xml_removedocument @sDocHandle;
 	END;
+
+
+
 
 GO

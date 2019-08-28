@@ -86,14 +86,26 @@ CREATE TABLE [dbo].[mAgentBalRollingDay]
 [wEasyBetAPlay] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__05C0D693] DEFAULT ((0)),
 [wEasyBetAPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__06B4FACC] DEFAULT ((0)),
 [wEasyBetBPlay] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__07A91F05] DEFAULT ((0)),
-[wEasyBetBPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__089D433E] DEFAULT ((0))
+[wEasyBetBPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__089D433E] DEFAULT ((0)),
+[wEasyBetSettledAPlay] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_mAgentBalRollingDay_wEasyBetAPlay1] DEFAULT ((0)),
+[wEasyBetSettledAPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_mAgentBalRollingDay_wEasyBetAPlayHKD1] DEFAULT ((0)),
+[wEasyBetSettledBPlay] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_mAgentBalRollingDay_wEasyBetBPlay1] DEFAULT ((0)),
+[wEasyBetSettledBPlayHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_mAgentBalRollingDay_wEasyBetBPlayHKD1] DEFAULT ((0)),
+[wTelAPlay_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wTelA__14659253] DEFAULT ((0)),
+[wTelAPlayHKD_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wTelA__1559B68C] DEFAULT ((0)),
+[wTelBPlay_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wTelB__164DDAC5] DEFAULT ((0)),
+[wTelBPlayHKD_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wTelB__1741FEFE] DEFAULT ((0)),
+[wEasyBetSettledAPlay_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__18362337] DEFAULT ((0)),
+[wEasyBetSettledAPlayHKD_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__192A4770] DEFAULT ((0)),
+[wEasyBetSettledBPlay_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__1A1E6BA9] DEFAULT ((0)),
+[wEasyBetSettledBPlayHKD_WithoutInstant] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wEasy__1B128FE2] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
 ALTER TABLE [dbo].[mAgentBalRollingDay] ADD CONSTRAINT [PK_mAgentBalRollingDay] PRIMARY KEY CLUSTERED  ([wDate], [wAgentCodeIn], [wCompNo], [wCageCodeIn], [wCurrCode], [wYearMth]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mAgentBalRollingDay02] ON [dbo].[mAgentBalRollingDay] ([wAgentCodeIn], [wDate] DESC, [wCompNo], [wCageCodeIn], [wCurrCode]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_mAgentBalRollingDay03] ON [dbo].[mAgentBalRollingDay] ([wAgentCodeIn], [wYearMth]) INCLUDE ([wCompNo], [wCurrCode], [wForeignTran], [wForeignTranHKD], [wRollingAPlay], [wRollingAPlayHKD], [wRollingBPlay], [wRollingBPlayHKD], [wTelAPlay], [wTelAPlayHKD], [wTelBPlay], [wTelBPlayHKD], [wWinLossAPlay], [wWinLossAPlayHKD], [wWinLossBPlay], [wWinLossBPlayHKD], [wWinLossForeign], [wWinLossForeignHKD]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_mAgentBalRollingDay03] ON [dbo].[mAgentBalRollingDay] ([wAgentCodeIn], [wYearMth]) INCLUDE ([wCompNo], [wCurrCode], [wForeignTran], [wForeignTranHKD], [wRollingAPlay], [wRollingAPlay_WithoutInstant], [wRollingAPlayHKD], [wRollingAPlayHKD_WithoutInstant], [wRollingBPlay], [wRollingBPlay_WithoutInstant], [wRollingBPlayHKD], [wRollingBPlayHKD_WithoutInstant], [wTelAPlay], [wTelAPlayHKD], [wTelBPlay], [wTelBPlayHKD], [wWinLossAPlay], [wWinLossAPlayHKD], [wWinLossBPlay], [wWinLossBPlayHKD], [wWinLossForeign], [wWinLossForeignHKD]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mAgentBalRollingDay01] ON [dbo].[mAgentBalRollingDay] ([wAgentCodeIn], [wYearMth] DESC, [wCompNo], [wCageCodeIn], [wCurrCode]) ON [OLTP_DFG]
 GO

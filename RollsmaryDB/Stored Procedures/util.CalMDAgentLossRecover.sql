@@ -42,7 +42,7 @@ BEGIN
 		  ma.wAgentCodeIn,
 		  IIF(ISNULL(malr.wLastRollDate, '1900-01-01') = '1900-01-01', IIF(CAST(ma.wCreateDate AS DATE) > @pCurDate, @pCurDate, CAST(ma.wCreateDate AS DATE)), malr.wLastRollDate) AS wDate
 	   FROM dbo.mAgent AS ma WITH (NOLOCK)
-	   LEFT JOIN test.mAgentLossRecover AS malr ON malr.wAgentCodeIn = ma.wAgentCodeIn
+	   LEFT JOIN dbo.mAgentLossRecover AS malr ON malr.wAgentCodeIn = ma.wAgentCodeIn
 	   WHERE (   ma.wAgentCodeIn = ISNULL(@pAgentCodeIn, '')
 			   OR ISNULL(@pAgentCodeIn, '') = ''
 		    )
@@ -67,7 +67,7 @@ BEGIN
 												OR mal.wExpireYearMth >= ertd.wYearMth
 									    )
 									   )
-	   LEFT JOIN test.mAgentLossRecover AS malr2 ON malr2.wAgentCodeIn = mal.wLvlAgentCodeIn
+	   LEFT JOIN dbo.mAgentLossRecover AS malr2 ON malr2.wAgentCodeIn = mal.wLvlAgentCodeIn
 	   WHERE ertd.wRolling > 0
 		    AND (	  mal.wLvlAgentCodeIn = ISNULL(@pAgentCodeIn, '')
 				  OR ISNULL(@pAgentCodeIn, '') = ''
@@ -97,7 +97,7 @@ BEGIN
     SELECT d.* INTO #sAllDayDiff FROM cteData AS d
     OPTION (MAXRECURSION 0);
 
-    SELECT * FROM #sAllDayDiff AS sadd WHERE sadd.wAgentCodeIn = @pAgentCodeIn ORDER BY sadd.wAgentCodeIn, sadd.RN;
+    --SELECT * FROM #sAllDayDiff AS sadd WHERE sadd.wAgentCodeIn = @pAgentCodeIn ORDER BY sadd.wAgentCodeIn, sadd.RN;
 
     SELECT
 	   sadd.wAgentCodeIn,
@@ -108,13 +108,20 @@ BEGIN
 	   ISNULL(DATEDIFF(DAY, MAX(sadd.wDate), @pCurDate), 0) AS wDaysPassAfterLastRoll
     INTO #sTmpResult
     FROM #sAllDayDiff AS sadd
+    INNER JOIN dbo.mAgentExt AS mae ON mae.wAgentCodeIn = sadd.wAgentCodeIn
     LEFT JOIN dbo.mAgentCredit AS mac WITH (NOLOCK) ON mac.wAgentCodeIn = @pAgentCodeIn
 											AND mac.wDate = sadd.wDate
+    LEFT JOIN dbo.mAgentIdentity AS mai ON mai.wAgentCodeIn = sadd.wAgentCodeIn AND mai.wType = 'BOSS_SPECIAL' AND mai.wValue = 'Y'
     WHERE ISNULL(mac.wCapitalAmt, 0) = 0
 		AND ISNULL(mac.wCreditAmt, 0) = 0
+		AND ISNULL(mac.wCreditCapitalAmt, 0) = 0
+		AND ISNULL(mac.wMasterCasinoCreditAmt, 0) = 0
+		AND mai.RowID IS NULL
+		AND mae.wStopM = 'N'
+		AND mae.wCreditBlackList = 'N'
     GROUP BY sadd.wAgentCodeIn;
 
-    SELECT * FROM #sTmpResult AS strr ORDER BY strr.wAgentCodeIn;
+    --SELECT * FROM #sTmpResult AS strr ORDER BY strr.wAgentCodeIn;
 
     UPDATE
 	   malr
@@ -132,13 +139,13 @@ BEGIN
 	   malr.wLastRollDate = sadd.wLastRollDate,
 	   malr.wDaysPassAfterLastRoll = sadd.wDaysPassAfterLastRoll,
 	   malr.wRecovery = malr.w90DaysLost + sadd.w90DaysLost + malr.w180DaysLost + sadd.w180DaysLost
-					- IIF(sadd.wDaysPassAfterLastRoll <= 90 AND (malr.w90DaysLost + sadd.w90DaysLost + malr.w180DaysLost + sadd.w180DaysLost) > 0, 0, 1),
+					/*- IIF(sadd.wDaysPassAfterLastRoll <= 90 AND (malr.w90DaysLost + sadd.w90DaysLost + malr.w180DaysLost + sadd.w180DaysLost) > 0, 0, 1)*/,
 	   malr.wUpdDt = @sNow
-    FROM test.mAgentLossRecover AS malr
+    FROM dbo.mAgentLossRecover AS malr
     INNER JOIN #sTmpResult AS sadd ON sadd.wAgentCodeIn = malr.wAgentCodeIn
     WHERE 1 = 1;
 
-    INSERT INTO test.mAgentLossRecover (   wAgentCodeIn,
+    INSERT INTO dbo.mAgentLossRecover (   wAgentCodeIn,
 								   w90DaysLost,
 								   w180DaysLost,
 								   wRecovery,
@@ -153,10 +160,10 @@ BEGIN
 	   sadd.wLastRollDate,
 	   sadd.wDaysPassAfterLastRoll
     FROM #sTmpResult AS sadd
-    LEFT JOIN test.mAgentLossRecover AS malr ON malr.wAgentCodeIn = sadd.wAgentCodeIn
+    LEFT JOIN dbo.mAgentLossRecover AS malr ON malr.wAgentCodeIn = sadd.wAgentCodeIn
     WHERE malr.wAgentCodeIn IS NULL;
 
-    --SELECT * FROM test.mAgentLossRecover AS malr;
+    --SELECT * FROM dbo.mAgentLossRecover AS malr;
 
     IF OBJECT_ID('tempdb..#sAllRolling') IS NOT NULL
 	   DROP TABLE #sAllRolling;
@@ -165,6 +172,8 @@ BEGIN
     IF OBJECT_ID('tempdb..#sTmpResult') IS NOT NULL
 	   DROP TABLE #sTmpResult;
 END;
+
+
 
 
 GO

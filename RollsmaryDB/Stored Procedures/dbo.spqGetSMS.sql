@@ -106,6 +106,7 @@ BEGIN
 	create table #sTmpSMS
         (
 		   RowID bigint,
+		   wSource varchar(30)
 		)
 	create table #sTmpSMSStatus
         (
@@ -114,46 +115,73 @@ BEGIN
 		   wSeqNo varchar(30),
 		   wSuccessCnt int,
 		   wFailCnt int,
-		   wNotSendCnt int
+		   wNotSendCnt INT,
+		   wSource varchar(30)
 		   UNIQUE Clustered (wRefRowID, wTranID, wSeqNo)
 		 )
 	-------------------------------------------------------
 	declare @sReferRID bigint;
 	DECLARE @sIsUAT varchar(1)='Y'
 
-	if isnull(@pTel,'')='' and isnull(@pSeqNo,'')<>''
-		Select Top 1 @sReferRID=RowID from eSMSDtl where wSeqNo like '%'+@pSeqNo 
-	else if isnull(@pTel,'')<>''	
-		Select Top 1 @sReferRID=wRefRowID from eSMSDtl where (replace(wTel,'-','') like '%'+@pTel+'%') and (wSeqNo like '%'+@pSeqNo)
+	--if isnull(@pTel,'')='' and isnull(@pSeqNo,'')<>''
+	--	Select Top 1 @sReferRID=RowID from eSMSDtl where wSeqNo like '%'+@pSeqNo 
+	--else if isnull(@pTel,'')<>''	
+	--	Select Top 1 @sReferRID=wRefRowID from eSMSDtl where (replace(wTel,'-','') like '%'+@pTel+'%') and (wSeqNo like '%'+@pSeqNo)
 
 
 	set @sReferRID =isnull(@sReferRID, 0)
-		--goto ResultHandle
 
 	-------------------------------------------------------
 	if @pIsSpecialType='Y'
 	begin		
 		Insert into #sTmpSMS
-			Select RowID			
+			SELECT DISTINCT s.RowID, 'RollsMary'		
 				From eSMS s WITH (NOLOCK)
+				LEFT JOIN dbo.eSMSDtl esd
+					ON esd.wRefRowID = s.RowID
+				LEFT JOIN dbo.mAgent ma
+					ON ma.wAgentCodeIn = esd.wAgentCodeIn
 				Where
 					(@pRowID=-1 or s.RowID =@pRowID )
-					and (@sReferRID=0 or s.RowID =@sReferRID )
+					--and (@sReferRID=0 or s.RowID =@sReferRID )
 					and (s.wCurDateTime between @pFromDateTime and @pToDateTime)
 					and (@pCompNo=0 or s.wCompNo=@pCompNo)
 					and (@pCageCodeIn='' or s.wCageCodeIn =@pCageCodeIn)
 					and (@pAgentCodeIn='' or s.wSendGrp like '%'+@pAgentCodeIn +'%')
 					and (@pType ='' or s.wType=@pType)
 					and (@pSMSType='' or s.wType like @pSMSType)
+					AND (@pLineGrp= '' OR( s.wLineGrp = @pLineGrp or ISNULL(ma.wLineGrp, '') = @pLineGrp or ISNULL(ma.wViewGrp, '') = @pLineGrp) )
+
+		Insert into #sTmpSMS
+			SELECT DISTINCT s.RowID, 'SUNERP'		
+				From SUNERP.dbo.SMS s WITH (NOLOCK)
+				LEFT JOIN SUNERP.dbo.SMSDtl esd
+					ON esd.RefRowID = s.RowID
+				LEFT JOIN dbo.mAgent ma
+					ON ma.wAgentCodeIn = esd.AgentCodeIn
+				Where
+					(@pRowID=-1 or s.RowID =@pRowID )
+					--and (@sReferRID=0 or s.RowID =@sReferRID )
+					and (s.CurDateTime between @pFromDateTime and @pToDateTime)
+					and (@pCompNo=0 or s.CompNo=@pCompNo)
+					and (@pCageCodeIn='' or s.CageCodeIn =@pCageCodeIn)
+					and (@pAgentCodeIn='' or s.SendGrp like '%'+@pAgentCodeIn +'%')
+					and (@pType ='' or s.[Type]=@pType)
+					and (@pSMSType='' or s.[Type] like @pSMSType)
+					AND (@pLineGrp= '' OR( s.LineGrp = @pLineGrp or ISNULL(ma.wLineGrp, '') = @pLineGrp or ISNULL(ma.wViewGrp, '') = @pLineGrp) )
 	end
 	else if @pIsSpecialType='N'
 	begin		
 		Insert into #sTmpSMS
-			Select RowID			
-				From eSMS s WITH (NOLOCK)				
+			SELECT DISTINCT s.RowID, 'RollsMary'			
+				From eSMS s WITH (NOLOCK)
+				LEFT JOIN dbo.eSMSDtl esd
+					ON esd.wRefRowID = s.RowID
+				LEFT JOIN dbo.mAgent ma
+					ON ma.wAgentCodeIn = esd.wAgentCodeIn				
 				Where
 					(@pRowID=-1 or s.RowID =@pRowID )
-					and (@sReferRID=0 or s.RowID =@sReferRID )
+					--and (@sReferRID=0 or s.RowID =@sReferRID )
 					and (s.wCurDateTime between @pFromDateTime and @pToDateTime)
 					and (@pCompNo=0 or s.wCompNo=@pCompNo)
 					and (@pCageCodeIn='' or s.wCageCodeIn =@pCageCodeIn)
@@ -163,72 +191,137 @@ BEGIN
 					and s.wType not like 'SMS_FOREIGN_%'
 					and s.wType not like 'SMS_BPLAY_%'
 					and s.wType not like '%SMS_TELB_%'
+					AND (@pLineGrp= '' OR( s.wLineGrp = @pLineGrp or ISNULL(ma.wLineGrp, '') = @pLineGrp or ISNULL(ma.wViewGrp, '') = @pLineGrp) )
+
+
+		Insert into #sTmpSMS
+			SELECT DISTINCT s.RowID, 'SUNERP'			
+				From SUNERP.dbo.SMS s WITH (NOLOCK)
+				LEFT JOIN SUNERP.dbo.SMSDtl esd
+					ON esd.RefRowID = s.RowID
+				LEFT JOIN dbo.mAgent ma
+					ON ma.wAgentCodeIn = esd.AgentCodeIn				
+				Where
+					(@pRowID=-1 or s.RowID =@pRowID )
+					--and (@sReferRID=0 or s.RowID =@sReferRID )
+					and (s.CurDateTime between @pFromDateTime and @pToDateTime)
+					and (@pCompNo=0 or s.CompNo=@pCompNo)
+					and (@pCageCodeIn='' or s.CageCodeIn =@pCageCodeIn)
+					and (@pAgentCodeIn='' or s.SendGrp like '%'+@pAgentCodeIn +'%')
+					and (@pType ='' or s.[Type]=@pType)
+					and s.[Type] not like 'SMS_OPERATE_%'
+					and s.[Type] not like 'SMS_FOREIGN_%'
+					and s.[Type] not like 'SMS_BPLAY_%'
+					and s.[Type] not like '%SMS_TELB_%'
+					AND (@pLineGrp= '' OR( s.LineGrp = @pLineGrp or ISNULL(ma.wLineGrp, '') = @pLineGrp or ISNULL(ma.wViewGrp, '') = @pLineGrp) )
 	end
 	-------------------------------------------------------
 	Insert into #sTmpSMSStatus
-		Select wRefRowID, wTranID = '', wSeqNo, [C1] as wSuccessCnt, [F] as wFailCnt, [O] as wNotSendCnt
+		Select wRefRowID, wTranID = '', wSeqNo, [C1] as wSuccessCnt, [F] as wFailCnt, [O] as wNotSendCnt, 'RollsMary' AS wSource
 			From (Select sd.wRefRowID, wTranID = '', sd.wSeqNo, sd.wStatus From eSMSDtl sd WITH (NOLOCK)
-					Where sd.wRefRowID In (Select RowID From #sTmpSMS)
+					Where sd.wRefRowID In (Select RowID From #sTmpSMS WHERE wSource = 'RollsMary')
 			) as p			
-			PIVOT (COUNT(p.wStatus) FOR p.wStatus IN ([C1], [F], [O])) as pvt
+			PIVOT (COUNT(p.wStatus) FOR p.wStatus IN ([C1], [F], [O], [S])) as pvt
+
+
+	Insert into #sTmpSMSStatus
+		Select RefRowID, wTranID = '', SeqNo, [C1] as wSuccessCnt, [F] as wFailCnt, [O] as wNotSendCnt, 'SUNERP' AS wSource
+			From (Select sd.RefRowID, wTranID = '', sd.SeqNo, sd.RecStatus From SUNERP.dbo.SMSDtl sd WITH (NOLOCK)
+					Where sd.RefRowID In (Select RowID From #sTmpSMS WHERE wSource = 'SUNERP')
+			) as p			
+			PIVOT (COUNT(p.RecStatus) FOR p.RecStatus IN ([C1], [F], [O])) as pvt
 
 	-------------------------------------------------------	
-	/*
-	--insert into #tmpSMS (RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, 
- --                           wType, wLineGrp, wStatus, wUpdBy, wUpdDt, wRelatedAgentCodeIn, wIsSentUpLvl, wAgentLevel, wBatchNo, 
- --                           wRoomId, wReferRid, wActionDt, wSuccessCnt, wFailCnt, wNotSendCnt, wTranID, wSeqNo, wUpdByCName, 
- --                           wAgentLineGrp, wAgentViewGrp, wSMSLang)
-	*/
-	SELECT  s.RowID, 
-			s.wCompNo, s.wCageCodeIn, s.wDate, s.wCurDateTime, s.wShift, s.wSendGrp, 
-			(CASE WHEN @sIsUAT='N' And s.wType in ('SMS_TELB_NEWCUSTOMER','SMS_TELB_RESETPW','SMS_TELB_AGENT_WEBPW','SMS_TELB_OTBUYCHIP')
-				THEN '' ELSE s.wMessage END) AS wMessage,					
-			s.wSendDateTime, s.wType, s.wLineGrp, s.wStatus, 
-			s.wUpdBy, s.wUpdDt, s.wRelatedAgentCodeIn, s.wIsSentUpLvl, s.wAgentLevel, s.wBatchNo, s.wRoomId, s.wReferRid,
-			s.wActionDt, 
-			sd.wSuccessCnt, sd.wFailCnt, sd.wNotSendCnt, sd.wTranID, sd.wSeqNo,
-			u.wCName AS wUpdByCName,
-			a.wLineGrp AS wAgentLineGrp, a.wViewGrp AS wAgentViewGrp, a.wWrittenLang AS wSMSLang
-		FROM #sTmpSMS ts			
-			Left Join
+
+	;WITH cteAllSMS AS (
+		SELECT  s.RowID, 
+				s.wCompNo, s.wCageCodeIn, s.wDate, s.wCurDateTime, s.wShift, s.wSendGrp, 
+				(CASE WHEN @sIsUAT='N' And s.wType in ('SMS_TELB_NEWCUSTOMER','SMS_TELB_RESETPW','SMS_TELB_AGENT_WEBPW','SMS_TELB_OTBUYCHIP')
+					THEN '' ELSE s.wMessage END) AS wMessage,					
+				s.wSendDateTime, s.wType, s.wLineGrp, s.wStatus, 
+				s.wUpdBy, s.wUpdDt, s.wRelatedAgentCodeIn, s.wIsSentUpLvl, s.wAgentLevel, s.wBatchNo, s.wRoomId, s.wReferRid,
+				s.wActionDt, 
+				sd.wSuccessCnt, sd.wFailCnt, sd.wNotSendCnt, sd.wTranID, sd.wSeqNo,
+				u.wCName AS wUpdByCName,
+				a.wLineGrp AS wAgentLineGrp, a.wViewGrp AS wAgentViewGrp, a.wWrittenLang AS wSMSLang
+			FROM #sTmpSMS ts			
+			INNER Join
 				eSMS s on s.RowID=ts.RowID		 
 			LEFT JOIN
 				mAgent a WITH (NOLOCK) ON LEFT(s.wSendGrp, 10) = a.wAgentCodeIn
 			LEFT JOIN
    				mUsr u ON s.wUpdBy = u.RowID
 			Left join 
-				#sTmpSMSStatus as sd on sd.wRefRowID = s.RowID
-		--WHERE (s.wLineGrp ='' or s.wLineGrp =@pLineGrp or a.wLineGrp=@pLineGrp or a.wViewGrp =@pLineGrp )				
-		WHERE (@pLineGrp= '' OR( s.wLineGrp =@pLineGrp or a.wLineGrp=@pLineGrp or a.wViewGrp =@pLineGrp) )
-				--and (@pRowID=-1 or s.RowID =@pRowID )
-				--and (@pLineGrp ='' or s.wLineGrp =@pLineGrp )
-				--and (@pAgentLineGrp='' or a.wLineGrp=@pAgentLineGrp)
-				--and (@pAgentViewGrp='' or a.wViewGrp=@pAgentViewGrp)				
-				--and ((@pIsSpecialType='N' and (t.wKey is null))
-				--	    or (@pIsSpecialType='Y' and (t.wKey is not null)) )
-				--and (@sReferRID=0 or s.RowID =@sReferRID )
-				--and (s.wCurDateTime between @pFromDateTime and @pToDateTime)
+				#sTmpSMSStatus as sd on sd.wRefRowID = s.RowID					
+			--WHERE (@pLineGrp= '' OR( s.wLineGrp =@pLineGrp or a.wLineGrp=@pLineGrp or a.wViewGrp =@pLineGrp) )
+			WHERE
+				ts.wSource = 'RollsMary'
+				AND sd.wSource = 'RollsMary'
+			--ORDER BY s.wCurDateTime desc
 
-	-- Not Show Password
-		--update e set e.wMessage =''
-		--from #tmpSMS e
-		--where wType in ('SMS_TELB_NEWCUSTOMER','SMS_TELB_RESETPW','SMS_TELB_AGENT_WEBPW')
+		UNION ALL
+    
+		SELECT  s.RowID, 
+				s.CompNo AS wCompNo, s.CageCodeIn AS wCageCodeIn, s.[Date] AS wDate, s.CurDateTime AS wCurDateTime, s.[Shift] AS wShift, s.SendGrp AS wSendGrp, 
+				(CASE WHEN @sIsUAT='N' And s.[Type] in ('SMS_TELB_NEWCUSTOMER','SMS_TELB_RESETPW','SMS_TELB_AGENT_WEBPW','SMS_TELB_OTBUYCHIP')
+					THEN '' ELSE s.[Message] END) AS wMessage,					
+				s.SendDateTime AS wSendDateTime, s.[Type] AS wType, s.[LineGrp] AS wLineGrp, s.RecStatus AS wStatus, 
+				s.UpdBy AS wUpdBy, s.UpdDt AS wUpdDt, s.RelatedAgentCodeIn AS wRelatedAgentCodeIn, s.IsSentUpLvl AS wIsSentUpLvl, s.AgentLevel AS wAgentLevel, s.BatchNo AS wBatchNo, s.RoomId AS wRoomId, s.ReferRid AS wReferRid,
+				s.ActionDt AS wActionDt, 
+				sd.wSuccessCnt, sd.wFailCnt, sd.wNotSendCnt, sd.wTranID, sd.wSeqNo,
+				u.wCName AS wUpdByCName,
+				a.wLineGrp AS wAgentLineGrp, a.wViewGrp AS wAgentViewGrp, a.wWrittenLang AS wSMSLang
+			FROM #sTmpSMS ts			
+			INNER Join
+				SUNERP.dbo.SMS s on s.RowID=ts.RowID		 
+			LEFT JOIN
+				mAgent a WITH (NOLOCK) ON LEFT(s.SendGrp, 10) = a.wAgentCodeIn
+			LEFT JOIN
+   				mUsr u ON s.UpdBy = u.RowID
+			Left join 
+				#sTmpSMSStatus as sd on sd.wRefRowID = s.RowID					
+			--WHERE (@pLineGrp= '' OR( s.wLineGrp =@pLineGrp or a.wLineGrp=@pLineGrp or a.wViewGrp =@pLineGrp) )
+			WHERE
+				ts.wSource = 'SUNERP'
+				AND sd.wSource = 'SUNERP'
+	)		
+	SELECT 
+		s.RowID,
+        s.wCompNo,
+        s.wCageCodeIn,
+        s.wDate,
+        s.wCurDateTime,
+        s.wShift,
+        s.wSendGrp,
+        s.wMessage,
+        s.wSendDateTime,
+        s.wType,
+        s.wLineGrp,
+        s.wStatus,
+        s.wUpdBy,
+        s.wUpdDt,
+        s.wRelatedAgentCodeIn,
+        s.wIsSentUpLvl,
+        s.wAgentLevel,
+        s.wBatchNo,
+        s.wRoomId,
+        s.wReferRid,
+        s.wActionDt,
+        s.wSuccessCnt,
+        s.wFailCnt,
+        s.wNotSendCnt,
+        s.wTranID,
+        s.wSeqNo,
+        s.wUpdByCName,
+        s.wAgentLineGrp,
+        s.wAgentViewGrp,
+        s.wSMSLang
+	FROM cteAllSMS s
+	ORDER BY s.wCurDateTime desc
 
-
-	-- Return 
-
-ResultHandle:	
---	Select 
---			RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, 
---                            wType, wLineGrp, wStatus, wUpdBy, wUpdDt, wRelatedAgentCodeIn, wIsSentUpLvl, wAgentLevel, wBatchNo, 
---                            wRoomId, wReferRid, wActionDt, wSuccessCnt, wFailCnt, wNotSendCnt, wTranID, wSeqNo, wUpdByCName, 
---                            wAgentLineGrp, wAgentViewGrp, wSMSLang
---	from #tmpSMS
-
-
-IF OBJECT_ID('tempdb..#tmpSMS') IS NOT NULL
-		DROP TABLE #tmpSMS
-IF OBJECT_ID('tempdb..#sTmpSMSStatus') IS NOT NULL
+	IF OBJECT_ID('tempdb..#sTmpSMS') IS NOT NULL
+		DROP TABLE #sTmpSMS
+	IF OBJECT_ID('tempdb..#sTmpSMSStatus') IS NOT NULL
 		DROP TABLE #sTmpSMSStatus
 
 END
