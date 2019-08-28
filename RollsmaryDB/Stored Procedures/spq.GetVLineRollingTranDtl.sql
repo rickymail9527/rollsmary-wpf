@@ -24,19 +24,16 @@ BEGIN
 	IF @pPageNo <=0 BEGIN
 		SET @pPageNo = 1;
 	END
-
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
 	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchRollTran VARCHAR(1);
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);
 
-		SET @sTable = 'eRollTran';
-		SET @sDateTime = @pFromDate;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pFromDate;
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTran AS
 	(
@@ -45,9 +42,9 @@ BEGIN
 		Select RowID, wTranNo, wAgentCodeIn from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID,wRolling,  wCompNo, wRollDateTime, wTranNo, wShift , wRemark, wIOURefNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		Select RowID, wCurrCode, wRolling, wCompNo, wRollDateTime, wTranNo, wShift , wRemark, wIOURefNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID,wRolling,  wCompNo, wRollDateTime, wTranNo, wShift , wRemark, wIOURefNo from dbo.eRollTranDtl WITH (nolock)
+		Select RowID, wCurrCode, wRolling, wCompNo, wRollDateTime, wTranNo, wShift , wRemark, wIOURefNo from dbo.eRollTranDtl WITH (nolock)
 	), cteView
 	AS(
 
@@ -55,7 +52,7 @@ BEGIN
 		SELECT	rtd.RowID, rtd.wCompNo,
 				--a.wAgentCode,
 				a.wAgentCode_Old as wAgentCode,
-				rtd.wRollDateTime,a.wLineGrp,rtd.wTranNo,rtd.wRolling,
+				rtd.wRollDateTime,a.wLineGrp,rtd.wTranNo, rtd.wCurrCode, rtd.wRolling,
 				rtd.wShift,rtd.wRemark,rtdi.wIOURefNo
 		FROM    cteAllRollTranDtl AS rtd 
 		        Left JOIN eRollTranDtlIOU rtdi ON rtd.RowID = rtdi.wReferRID
@@ -65,7 +62,7 @@ BEGIN
 	),
     cteViewIOURefNo
 	AS(
-	     SELECT DISTINCT v.RowID,v.wCompNo,v.wAgentCode,v.wRollDateTime,v.wLineGrp,v.wTranNo,v.wRolling,v.wShift,v.wRemark, wIOURefNo = STUFF((SELECT ',' +  wIOURefNo
+	     SELECT DISTINCT v.RowID,v.wCompNo,v.wAgentCode,v.wRollDateTime,v.wLineGrp,v.wTranNo, v.wCurrCode,v.wRolling,v.wShift,v.wRemark, wIOURefNo = STUFF((SELECT ',' +  wIOURefNo
                                                                                                                                FROM cteView AS v2 WHERE v2.RowID = v.RowID
                                                                                                                                FOR XML PATH('')), 1, 1, '')
          FROM cteView AS v
@@ -81,7 +78,7 @@ BEGIN
 	),tCount AS(
 		SELECT COUNT(*) AS wRecordCount FROM tResult
 	)
-	SELECT RowID, wAgentCode, wRolling,  wCompNo, wRollDateTime, wTranNo, wShift , wRemark, wIOURefNo,tCount.wRecordCount
+	SELECT RowID, wAgentCode, wCurrCode, wRolling, wCompNo, wRollDateTime, wTranNo, wShift , wRemark, wIOURefNo,tCount.wRecordCount
 		FROM tResult, tCount
 		--WHERE wRowNum BETWEEN @dFirstRow AND (CASE WHEN @dLastRow = 0 THEN tCount.wRecordCount ELSE @dLastRow END)
 		ORDER BY wRowNum
