@@ -12,6 +12,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Web.Http.Cors;
 using System.Web.Http.Results;
 using System.Xml.Linq;
 using System.Xml.Serialization;
@@ -2161,6 +2162,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
         public JsonResult<GetAgentMDWinLossV5Rp> GetRptMDWinLossInfoV5([FromBody] GetAgentMDWinLossV5Rt pRt) {
             var _rp = new GetAgentMDWinLossV5Rp();
 
