@@ -339,10 +339,6 @@ namespace RollsMary.Poker.ViewModel {
 
         public override bool Before_SaveCommand() {
 
-            if (wPokerGameType == "open_area") {
-                PokerTranRID = PokerTranLst.Where(q => q.CageCodeIn == CageCodeIn && q.PokerDate == DateTime.Parse(PokerDate) && q.GameType == "open_area").FirstOrDefault().PokerTranRID;
-            }
-
             if (string.IsNullOrEmpty(UcAgentCodeVM.wAgentCodeIn) || string.IsNullOrEmpty(PokerReserveData.RecStage) || string.IsNullOrEmpty(wPokerGameType)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
@@ -350,11 +346,6 @@ namespace RollsMary.Poker.ViewModel {
 
             if (PokerReserveData.ReservedCount <= 0) {
                 ShowMessage(DialogType.Caution, Lang.msg_QuantityCanNotBeZero);
-                return false;
-            }
-
-            if (PokerReserveDataLst != null && ParamIn.bActionType == ActionType.INSERT && PokerReserveDataLst.Where(x => x.AgentCodeIn == UcAgentCodeVM.wAgentCodeIn && x.PokerTranRID == PokerTranRID).Any()) {
-                ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
                 return false;
             }
 
@@ -368,12 +359,24 @@ namespace RollsMary.Poker.ViewModel {
                 return false;
             }
 
-            if ((wPokerGameType == "public" && PokerRefNo == null)) {
+            if (PokerDate == "") {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
 
+            if (PokerReserveData.PokerNickName == "") {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                return false;
+            }
 
+            if (wPokerGameType == "open_area") {
+                PokerTranRID = PokerTranLst.Where(q => q.CageCodeIn == CageCodeIn && q.PokerDate == DateTime.Parse(PokerDate) && q.GameType == "open_area").FirstOrDefault().PokerTranRID;
+            }
+
+            if (PokerReserveDataLst != null && ParamIn.bActionType == ActionType.INSERT && PokerReserveDataLst.Where(x => x.AgentCodeIn == UcAgentCodeVM.wAgentCodeIn && x.PokerTranRID == PokerTranRID).Any()) {
+                ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+                return false;
+            }
 
 
             //if (PokerTranRID == 0) {
