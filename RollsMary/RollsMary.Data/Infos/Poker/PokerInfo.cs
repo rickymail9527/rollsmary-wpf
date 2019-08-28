@@ -699,14 +699,14 @@ namespace RollsMary.Data.Infos.Poker {
             }
         }
 
-        public string SetPokerReserve(SetPokerReserveRt pRt, ref int? pErrCode, ref string pMsg) {
+        public string SetPokerReserveWithPokerNickName(SetPokerReserveWithPokerNickNameRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<PokerReserveItem>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetPokerReserve(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _dc.SetPokerReserveWithPokerNickName(pXML, pRt.PokerAgentCodeIn, pRt.PokerNickName, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1138,8 +1138,5 @@ namespace RollsMary.Data.Infos.Poker {
                 throw new Exception(_ex.Message);
             }
         }
-
-
-
     }
 }
