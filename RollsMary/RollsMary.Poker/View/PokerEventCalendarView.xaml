@@ -364,7 +364,7 @@
                     </sdk:Calendar.Resources>
                 </sdk:Calendar>
                 <DockPanel Grid.Column="2" Background="{StaticResource Faded_LightBlue_FFEFF9FF}">
-                    <DockPanel
+                    <!--<DockPanel
                         Height="50"
                         Background="{StaticResource Faded_LightBlue_FFB6C7DA}"
                         DockPanel.Dock="Top">
@@ -536,7 +536,7 @@
                             Grid.Column="3"
                             VerticalAlignment="Center"
                             Text="{Binding BalanceBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
-                    </Grid>
+                    </Grid>-->
                 </DockPanel>
             </Grid>
         </DockPanel>

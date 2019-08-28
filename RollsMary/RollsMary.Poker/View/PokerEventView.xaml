@@ -44,7 +44,7 @@
                             FontSize="16"
                             FontWeight="Bold"
                             Foreground="{StaticResource Faded_Blue_FF347BCC}"
-                            Text="{x:Static lang:Lang.typeVIPBIRTHDAY_Core}" />
+                            Text="" />
                         <Button
                             Width="90"
                             Height="26"
