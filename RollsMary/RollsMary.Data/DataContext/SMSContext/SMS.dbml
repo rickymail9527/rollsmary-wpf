@@ -2805,9 +2805,9 @@
   <Function Name="spq.GetAgentProfileCheckInSMSSet" Method="GetAgentProfileCheckInSMSSet">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgentProfileCheckInSMSSetResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wLvlAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsReceiveCashCheckInSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="UpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="IsReceiveCashCheckInSMS" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

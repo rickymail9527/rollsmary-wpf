@@ -2,3 +2,5 @@
 [SUNERP].[spq].[GetAgentProfileConditionSetByAgentCodeIn]
 [SUNERP].[spq].[GetAgentSummaryProfileNotifyByAgentCodeIn]
 [SUNERP].[spq].[CheckCanBPlayMaxRatio]
+[SUNERP].[spq].[GetAgentProfileCheckInSMSSet]
+[RollsMary].[spq].[GetAgentProfileCheckInSMSSet]
