@@ -498,6 +498,7 @@
     <Compile Include="Extend\Base\GetDocumentByCategoryDocTypeResult.cs" />
     <Compile Include="Extend\Base\GetSettleTranDtlSumDeduct_BaseResult.cs" />
     <Compile Include="Extend\IVR\GetIVRActionVerifyRequestByRowIDResult.cs" />
+    <Compile Include="Extend\Marker\GetCreditTranPresetByRowIDResult.cs" />
     <Compile Include="Extend\Marker\GetIVRActionVerifyRequestDtlByRidResult.cs" />
     <Compile Include="Extend\Marker\GetTelebetWalletTranByRowIDResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentFollowByIsCommResult.cs" />
