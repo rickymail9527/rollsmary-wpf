@@ -2555,7 +2555,7 @@ namespace RollsMary.Rolling.ViewModel {
                     IsBusy2 = true;
                     foreach (var item in _PendingProcessingLst) {
                     
-                        pJson += "{\"sRowID\":\"" + item + "\"}";
+                        pJson += "{\"RowID\":\"" + item + "\",\"wUpdBy\":" + (UpdateUserRid ?? 0) + "}";
                         if (item != _PendingProcessingLst.Last())
                             pJson += ",";
                    
@@ -2563,7 +2563,10 @@ namespace RollsMary.Rolling.ViewModel {
                     pJson += "]";
                 
                     SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
-                       jsonString = pJson
+                       jsonString = pJson,
+                       BaseJsonString = "{\"TestMode\":0, \"NonceToken\": \"\"}",
+                       ReturnResultSet = 'N',
+                       bMainCompNo = LoginInfo.wCompMainNo
                     };
                     _msg =  await _repository.SetRollingCentreSourceStatus(_rt);
                 

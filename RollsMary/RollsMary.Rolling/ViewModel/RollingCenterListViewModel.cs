@@ -289,7 +289,8 @@ namespace RollsMary.Rolling.ViewModel {
                 List<GetRollingCenterPitLstResult> pitListRst = new List<GetRollingCenterPitLstResult>();
                 GetRollingCenterPitLstRt _rt = new GetRollingCenterPitLstRt()
                 {
-                    pJson = jsonString
+                    pJson = jsonString,
+                    
                 };
                 GetRollingCenterPitLstRp _tmp = await _repository.GetRollingCenterPitLstAsync(_rt);
                 pitListRst = _tmp.wLst.ToList();

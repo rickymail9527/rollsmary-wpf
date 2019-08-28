@@ -22,19 +22,20 @@ namespace RollsMary.Data.Infos.Rolling {
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         
         public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
-            int _rtn;
-
+            int? _errorCode = 0;
+            object _obj;
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.SetRollingCentreSourceStatus(pRt.jsonString);
+                    _obj = _dc.SetRollingCentreSourceStatus(pRt.BaseJsonString, pRt.jsonString,pRt.bMainCompNo, pRt.ReturnResultSet, ref _errorCode, ref pMsg);
                 }
+                return pMsg;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetRollingCentreSourceStatus", _ex);
                 throw new Exception(_ex.Message);
             }
-            return _rtn == 0 ? "OK" : "Error";
+            
         }
         public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg)
         {

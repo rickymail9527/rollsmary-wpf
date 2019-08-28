@@ -3254,7 +3254,14 @@
     </ElementType>
   </Function>
   <Function Name="spa.SetRollingCentreSourceStatus" Method="SetRollingCentreSourceStatus">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Return Type="System.Int32" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pReturnResultSet" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetRollingCentreSourceStatusResult">
+      <Column Name="" Member="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
   </Function>
 </Database>

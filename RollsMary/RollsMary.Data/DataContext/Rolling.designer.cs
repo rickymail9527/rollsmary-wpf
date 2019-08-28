@@ -1063,10 +1063,12 @@ namespace RollsMary.Data.DataContext.RollingContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetRollingCentreSourceStatus")]
-		public int SetRollingCentreSourceStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson)
+		public ISingleResult<SetRollingCentreSourceStatusResult> SetRollingCentreSourceStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pJson);
-			return ((int)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SetRollingCentreSourceStatusResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -39723,6 +39725,32 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wCardStatus != value))
 				{
 					this._wCardStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetRollingCentreSourceStatusResult
+	{
+		
+		private int _Column1;
+		
+		public SetRollingCentreSourceStatusResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="Int NOT NULL")]
+		public int Column1
+		{
+			get
+			{
+				return this._Column1;
+			}
+			set
+			{
+				if ((this._Column1 != value))
+				{
+					this._Column1 = value;
 				}
 			}
 		}
