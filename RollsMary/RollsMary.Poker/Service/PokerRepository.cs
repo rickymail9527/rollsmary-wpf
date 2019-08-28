@@ -369,6 +369,18 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public GetTableRp GetTable(GetTableRt pRt) {
+            GetTableRp _rtn = new GetTableRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTable(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
         public async Task<GetPokerChipAmtAndLeaveAmtTypeRp> GetPokerChipAmtAndLeaveAmtTypeAsync() {
             GetPokerChipAmtAndLeaveAmtTypeRp _rtn = new GetPokerChipAmtAndLeaveAmtTypeRp();

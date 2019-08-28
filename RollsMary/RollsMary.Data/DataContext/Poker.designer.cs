@@ -420,13 +420,6 @@ namespace RollsMary.Data.DataContext
 			return ((ISingleResult<GetPokerLevelResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerReserveLst")]
-		public ISingleResult<GetPokerReserveLstResult> GetPokerReserveLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pGameType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pPokerDate)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokaiAppRID, pPokerTranRID, pAgentCodeIn, pCompNo, pCageCodeIn, pGameType, pPokerDate);
-			return ((ISingleResult<GetPokerReserveLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPokerReserveWithPokerNickName")]
 		public ISingleResult<SetPokerReserveWithPokerNickNameResult> SetPokerReserveWithPokerNickName([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pPokerAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pPokerNickName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -434,6 +427,13 @@ namespace RollsMary.Data.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
 			pErrMsg = ((string)(result.GetParameterValue(7)));
 			return ((ISingleResult<SetPokerReserveWithPokerNickNameResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerReserveLst")]
+		public ISingleResult<GetPokerReserveLstResult> GetPokerReserveLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pGameType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pPokerDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pPokerTranRecStage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTableCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokaiAppRID, pPokerTranRID, pAgentCodeIn, pCompNo, pCageCodeIn, pGameType, pPokerDate, pPokerTranRecStage, pTableCodeIn);
+			return ((ISingleResult<GetPokerReserveLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -12507,6 +12507,32 @@ namespace RollsMary.Data.DataContext
 		}
 	}
 	
+	public partial class SetPokerReserveWithPokerNickNameResult
+	{
+		
+		private System.Nullable<long> _pRowID;
+		
+		public SetPokerReserveWithPokerNickNameResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pRowID", DbType="BigInt")]
+		public System.Nullable<long> pRowID
+		{
+			get
+			{
+				return this._pRowID;
+			}
+			set
+			{
+				if ((this._pRowID != value))
+				{
+					this._pRowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetPokerReserveLstResult
 	{
 		
@@ -12960,32 +12986,6 @@ namespace RollsMary.Data.DataContext
 				if ((this._RankingOrder != value))
 				{
 					this._RankingOrder = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetPokerReserveWithPokerNickNameResult
-	{
-		
-		private System.Nullable<long> _pRowID;
-		
-		public SetPokerReserveWithPokerNickNameResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pRowID", DbType="BigInt")]
-		public System.Nullable<long> pRowID
-		{
-			get
-			{
-				return this._pRowID;
-			}
-			set
-			{
-				if ((this._pRowID != value))
-				{
-					this._pRowID = value;
 				}
 			}
 		}
