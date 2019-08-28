@@ -3009,6 +3009,12 @@ namespace RollsMary.Poker.PokerService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pPokerTranRIDField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPokerTranRecStageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTableCodeInField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -3056,6 +3062,26 @@ namespace RollsMary.Poker.PokerService {
             }
             set {
                 this.pPokerTranRIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPokerTranRecStage {
+            get {
+                return this.pPokerTranRecStageField;
+            }
+            set {
+                this.pPokerTranRecStageField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTableCodeIn {
+            get {
+                return this.pTableCodeInField;
+            }
+            set {
+                this.pTableCodeInField = value;
             }
         }
     }
