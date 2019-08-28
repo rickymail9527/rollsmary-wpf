@@ -397,6 +397,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wPoint = item.wPoint,
                     wTarget = item.wTarget,
                     wTeamRid = item.wTeamRid,
+                    wAmount = item.wAmount,
                     wType = item.wType,
                     wStatus = item.wStatus,
                     wUpdBy = 0,
@@ -417,6 +418,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wPoint = item.wPoint,
                     wTarget = item.wTarget,
                     wTeamRid = item.wTeamRid,
+                    wAmount = item.wAmount,
                     wType = item.wType,
                     wStatus = item.wStatus,
                     wUpdBy = 0,
@@ -437,6 +439,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wPoint = item.wPoint,
                     wTarget = item.wTarget,
                     wTeamRid = item.wTeamRid,
+                    wAmount = item.wAmount,
                     wType = item.wType,
                     wStatus = item.wStatus,
                     wUpdBy = 0,
@@ -458,6 +461,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wPoint = item.wPoint,
                     wTarget = item.wTarget,
                     wTeamRid = item.wTeamRid,
+                    wAmount = item.wAmount,
                     wType = item.wType,
                     wStatus = item.wStatus,
                     wUpdBy = 0,
@@ -473,14 +477,14 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool Validation(GetKPITeamTargetDtlResult _obj) {
             Dictionary<string, bool> _toChk = new Dictionary<string, bool>();
-            _toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _obj.wTeamRid == 0);
+            //_toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _obj.wTeamRid == 0);
 
             return DoValidation(_toChk);
         }
 
         private bool Validation(List<GetKPITeamTargetDtlResult> _lst) {
             Dictionary<string, bool> _toChk = new Dictionary<string, bool>();
-            _toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _lst.Any(o => o.wTeamRid == 0));
+            //_toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _lst.Any(o => o.wTeamRid == 0));
 
             return DoValidation(_toChk);
         }
@@ -610,6 +614,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wStatus = 'A',
                     wPoint = 0,
                     wTarget = 0,
+                    wAmount = 0,
                     wTeamRid = 0,
                     wType = item.Key,
                     wYearMth = _paramIn.pYearMth,
@@ -631,6 +636,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wStatus = 'A',
                     wPoint = 0,
                     wTarget = 0,
+                    wAmount = 0,
                     wTeamRid = 0,
                     wType = item.Key,
                     wYearMth = _paramIn.pYearMth,
@@ -657,6 +663,7 @@ namespace RollsMary.Marketing.ViewModel {
                 wStatus = 'A',
                 wPoint = 0,
                 wTarget = 0,
+                wAmount = 0,
                 wTeamRid = 0,
                 wType = "KPI_DEVELOP",
                 wYearMth = UcDateVM.wYearMth,
@@ -676,6 +683,7 @@ namespace RollsMary.Marketing.ViewModel {
                 wStatus = 'A',
                 wPoint = 0,
                 wTarget = 0,
+                wAmount = 0,
                 wTeamRid = 0,
                 wType = "KPI_RETURNM",
                 wYearMth = UcDateVM.wYearMth,
@@ -695,6 +703,7 @@ namespace RollsMary.Marketing.ViewModel {
                 wStatus = 'A',
                 wPoint = 0,
                 wTarget = 0,
+                wAmount = 0,
                 wTeamRid = 0,
                 wType = "KPI_DEVELOP",
                 wYearMth = UcDateVM.wYearMth,
@@ -714,6 +723,7 @@ namespace RollsMary.Marketing.ViewModel {
                 wStatus = 'A',
                 wPoint = 0,
                 wTarget = 0,
+                wAmount = 0,
                 wTeamRid = 0,
                 wType = "KPI_RETURNM",
                 wYearMth = UcDateVM.wYearMth,

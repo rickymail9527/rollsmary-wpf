@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
     #endregion
 		
 		public SUNVIPDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}

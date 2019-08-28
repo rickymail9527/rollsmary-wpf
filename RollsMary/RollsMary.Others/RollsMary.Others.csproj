@@ -100,6 +100,7 @@
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
     <Compile Include="Helper\SerializeStatic.cs" />
+    <Compile Include="Model\CreditDtlPresetModel.cs" />
     <Compile Include="Model\Extend\GetEventGift_ByEventRidResult.cs" />
     <Compile Include="Model\GiftTranRedemModel.cs" />
     <Compile Include="Model\GetIOUWarnSMSResult.cs" />

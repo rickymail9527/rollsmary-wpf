@@ -436,6 +436,7 @@
     <Content Include="ExcelTemplate\RptPitContact.xlsx" />
     <Content Include="ExcelTemplate\RptPitFollower.xlsx" />
     <Content Include="ExcelTemplate\RptRemittanceV2.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateExternalV2Report.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

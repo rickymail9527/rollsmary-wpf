@@ -437,6 +437,7 @@ namespace RollsMary.Enquiry.ViewModel {
             _spvm.UcDateTimePeriodVM.wDateShift = "";
             _spvm.UcDateTimePeriodVM.wFmDate = DateTime.UtcNow.AddHours(8).AddDays(-3).Date;
             _spvm.UcDateTimePeriodVM.wToDate = DateTime.UtcNow.AddHours(8).AddDays(1).Date;
+            _spvm.wText2 = "";
 
             //SearchPanelVM.TextBoxKeyDown = new RelayCommand<KeyEventArgs>(EnableRegister_KeyDown);
         }

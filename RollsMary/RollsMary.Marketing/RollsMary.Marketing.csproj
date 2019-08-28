@@ -180,6 +180,7 @@
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
     <Compile Include="ViewModel\KPIRoleCommissionSettingViewModel.cs" />
+    <Compile Include="ViewModel\PupUp\PopUpMDAgentOtherInfoViewModel.cs" />
     <Compile Include="ViewModel\PupUp\PopUpMDAgentCompInfoViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
@@ -219,6 +220,9 @@
     </Compile>
     <Compile Include="View\MDVIPAgentFollowActionView.xaml.cs">
       <DependentUpon>MDVIPAgentFollowActionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PopUp\PopUpMDAgentOtherInfoView.xaml.cs">
+      <DependentUpon>PopUpMDAgentOtherInfoView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PopUp\PopUpMDAgentCompInfoView.xaml.cs">
       <DependentUpon>PopUpMDAgentCompInfoView.xaml</DependentUpon>
@@ -463,6 +467,18 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService91.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService93.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService94.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService95.xsd">
@@ -855,6 +871,10 @@
     <Page Include="View\MDVIPAgentFollowActionView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PopUp\PopUpMDAgentOtherInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\PopUp\PopUpMDAgentCompInfoView.xaml">
       <Generator>MSBuild:Compile</Generator>
