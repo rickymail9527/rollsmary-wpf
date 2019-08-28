@@ -254,6 +254,7 @@ namespace RollsMary.Share.Global.Constants {
 
         public const string AGENT_TABLE_NAME = "mAgent";
         public const string DOCUMENT_CAT_AGENT = "AGENT";
+        public const string DOCUMENT_CAT_AGENTMD = "AgentMD";
 
         public const int NATIONALITY_LEVEL = 0;
         public const int PROVINCE_LEVEL = 1;

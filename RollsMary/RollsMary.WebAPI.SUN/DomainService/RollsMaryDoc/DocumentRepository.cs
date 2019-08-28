@@ -36,7 +36,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc
         public GetDocumentByRowIDRp GetDocumentFileDataBy(long pRowID, long pRefRID)
         {
             Func<SUNCRMDataContext, GetDocumentByRowIDRp> logic =
-                dc => dc.GetDocumentByRowID(pRefRID.ToString(), pRowID, 1, 1).Select(r => new GetDocumentByRowIDRp() { wDocName = r.wDocName, wFileData = r.wFileData }).FirstOrDefault();
+                dc => dc.GetDocumentByRowID(pRefRID.ToString(), pRowID, 1, 1).Select(r => new GetDocumentByRowIDRp() { wDocName = $"{r.wDocName}.{r.wDocExt}", wFileData = r.wFileData }).FirstOrDefault();
             return RetrieveDataFromRollsMaryDoc(logic);
         }
     }
