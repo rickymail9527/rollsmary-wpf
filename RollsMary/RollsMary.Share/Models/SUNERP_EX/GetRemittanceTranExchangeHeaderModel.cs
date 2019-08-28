@@ -9,6 +9,8 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public event PropertyChangedEventHandler PropertyChanged;
 
+        public string AgentCodeIn { get; set; }
+
         public double Amt_CR { get; set; }
         public double Amt_CS { get; set; }
 
@@ -36,7 +38,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string ResponseStatus { get; set; }
         public string RecStatusExchange { get; set; }
 
-        private bool __wIsSelected = false;
+        private bool __wIsSelected = true;
         public bool wIsSelected { get { return __wIsSelected; } set { __wIsSelected = value; RaisePropertyChanged("wIsSelected"); } }
         public List<GetRemittanceTranExchangeModel> SubList { get; set; }
 
