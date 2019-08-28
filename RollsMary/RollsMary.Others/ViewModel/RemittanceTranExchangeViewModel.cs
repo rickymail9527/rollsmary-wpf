@@ -251,6 +251,7 @@ namespace RollsMary.Others.ViewModel {
 
                     List<GetRemittanceTranExchangeHeaderModel> result = _u.wLst.GroupBy(g => g.BatchUUID)
                         .Select(s => new GetRemittanceTranExchangeHeaderModel {
+                            AgentCodeIn = s.First().AgentCodeIn,
                             BatchUUID = s.First().BatchUUID,
                             IsPriority = s.Max(c => c.IsPriority),
                             RecStatus = s.First().RecStatus,
@@ -297,7 +298,7 @@ namespace RollsMary.Others.ViewModel {
 
         private void OnExchange(object pData) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
-
+            __PageAgentCodeIn = selectedItem.AgentCodeIn;
             Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
 
         }

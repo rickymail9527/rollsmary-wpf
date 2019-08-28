@@ -15,8 +15,5 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
         [XmlAttribute]
         [JsonProperty("updBy")]
         public long wUpdBy { get; set; }
-        [XmlAttribute]
-        [JsonProperty("recordStatus")]
-        public RecordStatus wRecordstatus { get; set; }
     }
 }

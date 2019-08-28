@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
+using RollsMary.Others.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -75,5 +76,19 @@ namespace RollsMary.Others.Helper {
 
         }
 
+        public void CallCreditPreset(string agentCodeIn, string currCode, long refRID) {
+            __callbackVM.CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlPresetView", "CreditDtlPresetView", new CreditDtlPresetModel {
+                bAgentCodeIn = agentCodeIn,
+                bRowID = 0,
+                bActionType = ActionType.INSERT,
+                pCurrCode = currCode,
+                bRefNo = refRID.ToString()
+            }, true, ActionType.INSERT, true, true);
+
+        }
+
+        public void CallCredit(string agentCodeIn, string currCode, long refRID) {
+            __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new CreditDtlPresetModel() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.CREDITDTL, pCurrCode = currCode, bRefNo = refRID.ToString() }, ActionType.EDIT);
+        }
     }
 }

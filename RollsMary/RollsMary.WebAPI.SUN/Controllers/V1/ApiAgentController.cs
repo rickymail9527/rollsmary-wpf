@@ -73,14 +73,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
+            SetAgentDocumentsRp rp = new SetAgentDocumentsRp();
             Func<SUNCRMApiResponseBase, Task<SetAgentDocumentsRp>> logic = async pRp => await SetDocumentsAsync(uploadDocumentsRt, pRp);
-            return Json(await ExecuteAsync(null, logic));
+            return Json(await ExecuteAsync(rp, logic));
         }
         private async Task<SetAgentDocumentsRp> SetDocumentsAsync(SetDocumentsRt uploadDocumentsRt, SUNCRMApiResponseBase pRp)
         {
             return await _agentService.ManageDocuments(uploadDocumentsRt.AgentRowID, uploadDocumentsRt.FileInfoList, uploadDocumentsRt.UpdBy)
                                             .ContinueWith(r => {
-                                                SetAgentDocumentsRp response = new SetAgentDocumentsRp();
+                                                SetAgentDocumentsRp response = (SetAgentDocumentsRp)pRp;
                                                 response.DocumentResult = r.Result;
                                                 return response;
                                             });
