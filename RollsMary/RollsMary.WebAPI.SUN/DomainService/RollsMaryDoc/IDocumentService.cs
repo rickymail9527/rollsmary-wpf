@@ -1,8 +1,4 @@
-﻿using RollsMary.WebAPI.SUN.Models.ApiAgent;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 
 namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc
 {

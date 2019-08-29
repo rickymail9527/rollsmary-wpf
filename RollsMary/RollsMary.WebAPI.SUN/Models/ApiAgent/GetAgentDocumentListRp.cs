@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Newtonsoft.Json;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 
 namespace RollsMary.WebAPI.SUN.Models.ApiAgent
