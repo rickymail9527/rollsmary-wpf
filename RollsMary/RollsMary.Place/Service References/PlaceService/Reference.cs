@@ -6101,6 +6101,9 @@ namespace RollsMary.Place.PlaceService {
         private RollsMary.Place.PlaceService.GetMDContactNotesDtlLstResult[] pDltLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pIsEditbyMDFollowField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Place.PlaceService.GetMDContactNotesLstResult[] pLstField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -6122,6 +6125,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.pDltLstField, value) != true)) {
                     this.pDltLstField = value;
                     this.RaisePropertyChanged("pDltLst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pIsEditbyMDFollow {
+            get {
+                return this.pIsEditbyMDFollowField;
+            }
+            set {
+                if ((this.pIsEditbyMDFollowField.Equals(value) != true)) {
+                    this.pIsEditbyMDFollowField = value;
+                    this.RaisePropertyChanged("pIsEditbyMDFollow");
                 }
             }
         }

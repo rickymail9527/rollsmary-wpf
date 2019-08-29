@@ -1,21 +1,27 @@
-﻿using RollsMary.WebAPI.SUN.Models.ApiAgent;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using RollsMary.WebAPI.SUN.Models.ApiGeneral;
+using RollsMary.WebAPI.SUN.Models.AutoMapper;
 
 namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc
 {
     public class DocumentService : IDocumentService
     {
         private readonly DocumentRepository _ownDocRepository;
-        public DocumentService(DocumentRepository pOwnDocRepository)
+        private readonly IAutoMapper _autoMapper;
+        public DocumentService(DocumentRepository pOwnDocRepository, IAutoMapper pAutoMapper)
         {
             _ownDocRepository = pOwnDocRepository;
+            _autoMapper = pAutoMapper;
         }
         public GetDocumentByRowIDRp GetDocumentFileDataBy(long pRowID, long pRefRID)
         {
-            return _ownDocRepository.GetDocumentFileDataBy(pRowID, pRefRID);
+            var result = _autoMapper.Mapper.Map<GetDocumentFileData, GetDocumentByRowIDRp>(_ownDocRepository.GetDocumentFileDataBy(pRowID, pRefRID));
+            GetDocumentByRowIDRp rp = new GetDocumentByRowIDRp();
+            rp.wSuccess = true;
+            if (result != null) {
+                rp.wDocName = result.wDocName;
+                rp.wFileData = result.wFileData;
+            }
+            return rp;
         }
     }
 }

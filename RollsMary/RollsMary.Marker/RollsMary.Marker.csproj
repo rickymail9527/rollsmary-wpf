@@ -293,6 +293,12 @@
     <None Include="Service References\MarkerService\MarkerService9.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarkerService\MarkerService91.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.BoolRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

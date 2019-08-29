@@ -19,5 +19,9 @@ namespace RollsMary.Marketing.View {
             base.ResetViewModel();
             this.DataContext = ViewModel.ViewModelLocator.KPITeamTargetSettingDtlView(null);
         }
+
+        private void NumberValidationTextBox(object sender, System.Windows.Input.TextCompositionEventArgs e) {
+
+        }
     }
 }

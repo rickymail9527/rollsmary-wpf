@@ -41,6 +41,18 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public GetPokerTranLstRp GetPokerTranLst(GetPokerTranLstRt pRt) {
+            GetPokerTranLstRp _rtn = new GetPokerTranLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerTranLst(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         //public async Task<GetPokerInsuranceTranDtl_byInsRIDRp> GetPokerInsuranceTranDtl_byInsRIDAsync(GetPokerInsuranceTranDtl_byInsRIDRt pRt) {
         //    GetPokerInsuranceTranDtl_byInsRIDRp _rtn = new GetPokerInsuranceTranDtl_byInsRIDRp();
         //    using (var _client = CreateClient()) {
@@ -357,6 +369,18 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public GetTableRp GetTable(GetTableRt pRt) {
+            GetTableRp _rtn = new GetTableRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTable(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
         public async Task<GetPokerChipAmtAndLeaveAmtTypeRp> GetPokerChipAmtAndLeaveAmtTypeAsync() {
             GetPokerChipAmtAndLeaveAmtTypeRp _rtn = new GetPokerChipAmtAndLeaveAmtTypeRp();
@@ -446,12 +470,12 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
-        public async Task<SetPokerReserveRp> SetPokerReserveAsync(SetPokerReserveRt pRt) {
-            SetPokerReserveRp _rtn = new SetPokerReserveRp();
+        public async Task<SetPokerReserveWithPokerNickNameRp> SetPokerReserveWithPokerNickNameAsync(SetPokerReserveWithPokerNickNameRt pRt) {
+            SetPokerReserveWithPokerNickNameRp _rtn = new SetPokerReserveWithPokerNickNameRp();
             using (var _client = CreateClient()) {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rtn = await _client.SetPokerReserveAsync(pRt);
+                    _rtn = await _client.SetPokerReserveWithPokerNickNameAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

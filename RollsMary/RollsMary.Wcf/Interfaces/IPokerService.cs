@@ -178,8 +178,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerReserve")]
-        SetPokerReserveRp SetPokerReserve(SetPokerReserveRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerReserveWithPokerNickName")]
+        SetPokerReserveWithPokerNickNameRp SetPokerReserveWithPokerNickName(SetPokerReserveWithPokerNickNameRt pRt);
 
 
         [OperationInspectorBehavior]

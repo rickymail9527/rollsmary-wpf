@@ -3,6 +3,6 @@
 namespace RollsMary.Wcf.ResponseModels.Poker {
 
     [DataContract]
-    public class SetPokerReserveRp : BaseRp {
+    public class SetPokerReserveWithPokerNickNameRp : BaseRp {
     }
 }

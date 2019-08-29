@@ -42,5 +42,7 @@ namespace RollsMary.Share.Models {
 
         public bool bIsPrint { get; set; }
 
+        public string bCurrCode { get; set; }
+
     }
 }

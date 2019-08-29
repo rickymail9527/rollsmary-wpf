@@ -169,6 +169,21 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.Amount}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBox
+                                                                        Name="txtPoint"
+                                                                        PreviewTextInput="NumberValidationTextBox"
+                                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                                        Text="{Binding wAmount, StringFormat='{}{0:#0.##}'}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
                                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
                                             </GridView>
@@ -255,6 +270,21 @@
                                                                         PreviewTextInput="NumberValidationTextBox"
                                                                         Style="{StaticResource TextBoxStyle_Text}"
                                                                         Text="{Binding wPoint}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.Amount}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBox
+                                                                        Name="txtPoint"
+                                                                        PreviewTextInput="NumberValidationTextBox"
+                                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                                        Text="{Binding wAmount, StringFormat='{}{0:#0.##}'}" />
                                                                 </StackPanel>
                                                             </StackPanel>
                                                         </DataTemplate>
@@ -353,6 +383,21 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.Amount}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBox
+                                                                        Name="txtPoint"
+                                                                        PreviewTextInput="NumberValidationTextBox"
+                                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                                        Text="{Binding wAmount, StringFormat='{}{0:#0.##}'}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
                                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
                                             </GridView>
@@ -439,6 +484,21 @@
                                                                         PreviewTextInput="NumberValidationTextBox"
                                                                         Style="{StaticResource TextBoxStyle_Text}"
                                                                         Text="{Binding wPoint}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.Amount}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBox
+                                                                        Name="txtPoint"
+                                                                        PreviewTextInput="NumberValidationTextBox"
+                                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                                        Text="{Binding wAmount, StringFormat='{}{0:#0.##}'}" />
                                                                 </StackPanel>
                                                             </StackPanel>
                                                         </DataTemplate>

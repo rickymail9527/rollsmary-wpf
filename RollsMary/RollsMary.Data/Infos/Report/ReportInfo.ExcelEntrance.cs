@@ -462,6 +462,10 @@ namespace RollsMary.Data.Infos {
                 case "CALAGENTTYPERPT":
                     _rpt = new ExRptCalAgentType(__valCollect);
                     break;
+                // 客戶備註報表
+                case "AGENTREMARKHIS":
+                    _rpt = new ExRptAgentRemarkHis(__valCollect);
+                    break;
 
                 #endregion
 
@@ -540,6 +544,17 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
                     break;
 
+                    #endregion "GrpReport_OperateExternalReport"
+
+                #region 私營報表V2(ROPERATEEXTERNALRPT)
+                    
+                //私營報表                  --ok
+                case "ROPERATEEXTERNALV2RPT":
+                    _rpt = new ExRptOperateExternalV2(__valCollect);
+                    //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
+                    break;
+                    
+                    
                 #endregion "GrpReport_OperateExternalReport"
 
                 #region 即出報表(RSETTTRANINSLSTRPT)

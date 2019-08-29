@@ -2,13 +2,16 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.Infos.Base;
 using RollsMary.Data.RequestModels.Base;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 
 namespace RollsMary.WebAPI.SUN.DomainService.Agent
 {
@@ -74,6 +77,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
             }
             var currentTime = DateTime.UtcNow.AddHours(8);
             List<Task<long?>> taskList = new List<Task<long?>>();
+            LoginInfo.wCompMainNo = ConstantString.MOBILE_DOC_MAIN_COMPNO;
             foreach (var postedFile in pFileInfoList)
             {
                 long rowID = postedFile.RowID;
@@ -81,6 +85,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
                 string desc = postedFile.Desc;
                 RecordStatus recordStatus = postedFile.RecordStatus;
                 taskList.Add(Task<long?>.Factory.StartNew(() => SetDocument(pAgentRowID, string.IsNullOrWhiteSpace(postedFile.File) ? null : Convert.FromBase64String(postedFile.File), postedFile.FileName, rowID, type, desc, recordStatus, cageCodeIn, currentTime, pUpdBy)));
+                Thread.Sleep(1000);//avoid same Guids when generating a new guid at the same time
             }
             return await Task.WhenAll(taskList.ToArray()).ContinueWith(rowIDs => rowIDs.Result.Where(r => r.HasValue).Select(r => r.Value).ToList());
         }
@@ -102,10 +107,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
                 wRefRID = pAgentRowID,
                 wType = pType,
                 wUpdDt = pCurrentTime,
-                wCategory = ConstantString.DOCUMENT_CAT_AGENT,
+                wCategory = ConstantString.DOCUMENT_CAT_AGENTMD,
                 wDesc = pDesc ?? string.Empty,
                 wDocExt = ext.Length > 1 ? ext.Substring(1) : ext,
-                wDocName = pFileName,
+                wDocName = Path.GetFileNameWithoutExtension(pFileName),
                 wUpdBy = pUpdBy,
                 wSysRemark = ConstantString.MOBILE_DOC_MAIN_COMPNO.ToString()
             });

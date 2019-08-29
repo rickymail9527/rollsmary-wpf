@@ -5,7 +5,14 @@ using System.Runtime.Serialization;
 namespace RollsMary.Data.RequestModels.Poker {
 
     [DataContract]
-    public class SetPokerReserveRt : BaseListRt {
+    public class SetPokerReserveWithPokerNickNameRt : BaseListRt {
+
+        [DataMember]
+        public string PokerNickName { get; set; }
+
+        [DataMember]
+        public string PokerAgentCodeIn { get; set; }
+
 
         [DataMember]
         public List<PokerReserveItem> pLst { get; set; }
@@ -47,6 +54,7 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public string RecStage { get; set; }
 
+
         [DataMember]
         public DateTime? CrtTimestamp { get; set; }
 
@@ -62,6 +70,8 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public string RecordState { get; set; }
 
+        [DataMember]
+        public string IsInsertInvite { get; set; }
 
     }
 }
