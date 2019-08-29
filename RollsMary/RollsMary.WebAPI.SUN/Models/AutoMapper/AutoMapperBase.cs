@@ -30,7 +30,8 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper
                 cfg.CreateMap<SUN_GetCreditApplicationTotalByStatusResult, GetCreditApplicationTotalItemRp>().ForMember(dest => dest.RecStatus, 
                     opt => opt.MapFrom(src => src.RecStatus.Value)).ForMember(dest => dest.Total,
                     opt => opt.MapFrom(src => src.Total.Value)).ForMember(dest => dest.Key, src => src.Ignore());
-                cfg.CreateMap<GetDocumentByCategoryAndTypesResult, GetDocumentByCategoryTypeRp>();
+                cfg.CreateMap<GetDocumentByCategoryAndTypesResult, GetDocumentByCategoryTypeRp>().ForMember(dest => dest.wDocName,
+                    opt => opt.MapFrom(src => string.Concat(src.wDocName, ".", src.wDocExt)));
                 cfg.CreateMap<GetDocumentFileData, GetDocumentByRowIDRp>().ForMember(dest => dest.wFileData, 
                     opt => opt.MapFrom(src => src.wFileData == null ? null : Convert.ToBase64String(src.wFileData.ToArray(), Base64FormattingOptions.None)));
             });
