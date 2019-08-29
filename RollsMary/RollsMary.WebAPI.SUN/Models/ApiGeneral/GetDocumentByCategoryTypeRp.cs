@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgent
+namespace RollsMary.WebAPI.SUN.Models.ApiGeneral
 {
     public class GetDocumentByCategoryTypeRp
     {

@@ -11,6 +11,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 
 namespace RollsMary.WebAPI.SUN.DomainService.Agent
 {

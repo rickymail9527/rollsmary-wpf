@@ -318,8 +318,8 @@
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiAgent\FileInfoRt.cs" />
     <Compile Include="Models\ApiAgent\GetCageAndAgentMDInfo.cs" />
-    <Compile Include="Models\ApiAgent\GetDocumentByCategoryTypeRp.cs" />
-    <Compile Include="Models\ApiAgent\GetDocumentByRowIDRp.cs" />
+    <Compile Include="Models\ApiGeneral\GetDocumentByCategoryTypeRp.cs" />
+    <Compile Include="Models\ApiGeneral\GetDocumentByRowIDRp.cs" />
     <Compile Include="Models\ApiGeneral\DownloadDocumentRt.cs" />
     <Compile Include="Models\ApiAgent\GetAgentDocumentListRt.cs" />
     <Compile Include="Models\ApiAgent\GetAgentDocumentListRp.cs" />
@@ -356,6 +356,7 @@
     <Compile Include="Models\ApiCreditApplication\GetCreditApplicationListByStatusRt.cs" />
     <Compile Include="Models\ApiCreditApplication\GetCreditApplicationTotalByStatusRt.cs" />
     <Compile Include="Models\ApiCreditApplication\GetCreditApplicationTotalItemRp.cs" />
+    <Compile Include="Models\ApiGeneral\GetDocumentFileData.cs" />
     <Compile Include="Models\ApiGeneral\GetOptionListByAgentCodeInRt.cs" />
     <Compile Include="Models\ApiGeneral\OptionList.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDInfoRt.cs" />

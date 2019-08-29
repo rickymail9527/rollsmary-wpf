@@ -4,6 +4,8 @@ using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
+using System;
 
 namespace RollsMary.WebAPI.SUN.Models.AutoMapper
 {
@@ -29,6 +31,8 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper
                     opt => opt.MapFrom(src => src.RecStatus.Value)).ForMember(dest => dest.Total,
                     opt => opt.MapFrom(src => src.Total.Value)).ForMember(dest => dest.Key, src => src.Ignore());
                 cfg.CreateMap<GetDocumentByCategoryAndTypesResult, GetDocumentByCategoryTypeRp>();
+                cfg.CreateMap<GetDocumentFileData, GetDocumentByRowIDRp>().ForMember(dest => dest.wFileData, 
+                    opt => opt.MapFrom(src => src.wFileData == null ? null : Convert.ToBase64String(src.wFileData.ToArray(), Base64FormattingOptions.None)));
             });
 
             _mapper = config.CreateMapper();

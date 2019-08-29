@@ -1,16 +1,11 @@
 ﻿using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Global;
-using RollsMary.WebAPI.SUN.Models.ApiAgent;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Xml;
-using System.Xml.Linq;
-using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
-using System.Data.Linq;
 
 namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc
 {
@@ -33,10 +28,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc
             return RetrieveDataFromRollsMaryDoc(logic);
         }
 
-        public GetDocumentByRowIDRp GetDocumentFileDataBy(long pRowID, long pRefRID)
+        public GetDocumentFileData GetDocumentFileDataBy(long pRowID, long pRefRID)
         {
-            Func<SUNCRMDataContext, GetDocumentByRowIDRp> logic =
-                dc => dc.GetDocumentByRowID(pRefRID.ToString(), pRowID, 1, 1).Select(r => new GetDocumentByRowIDRp() { wDocName = $"{r.wDocName}.{r.wDocExt}", wFileData = r.wFileData }).FirstOrDefault();
+            Func<SUNCRMDataContext, GetDocumentFileData> logic =
+                dc => dc.GetDocumentByRowID(pRefRID.ToString(), pRowID, 1, 1).Select(r => new GetDocumentFileData() { wDocName = $"{r.wDocName}.{r.wDocExt}", wFileData = r.wFileData }).FirstOrDefault();
             return RetrieveDataFromRollsMaryDoc(logic);
         }
     }
