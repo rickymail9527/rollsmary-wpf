@@ -131,7 +131,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent
             {
                 throw new Exception($"There is not cageCodeIn for the compNo: {ConstantString.MOBILE_DOC_MAIN_COMPNO}.");
             }
-            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENT, $"|{string.Join("|", pTypeList == null ? CreditApplicationDocumentType.TYPE_LIST : pTypeList.Distinct().Select(type => type))}|", pPage, pPageSize);
+            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, $"|{string.Join("|", pTypeList == null ? CreditApplicationDocumentType.TYPE_LIST : pTypeList.Distinct().Select(type => type))}|", pPage, pPageSize);
         }
 
 
