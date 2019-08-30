@@ -2002,7 +2002,7 @@ namespace RollsMary.Marketing.ViewModel {
             try {
                 //IsAgentDocBusy = true;
                 GetDocumentByCategoryType_MarketingRp _docRp = await _repository.GetDocumentByCategoryType_MarketingAsync(new GetDocumentByCategoryType_MarketingRt() {
-                    pRefRID = Int32.Parse(pAgentCodeIn),
+                    pRefRID = Int64.Parse(pAgentCodeIn),
                     pCategory = FileCategory.AgentMD.ToString(), pSizeType = "O",
                     pType = ""
                 });
