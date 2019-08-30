@@ -47628,6 +47628,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賭局日期.
+        /// </summary>
+        public static string txtPokerDate {
+            get {
+                return ResourceManager.GetString("txtPokerDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 差額(萬).
         /// </summary>
         public static string txtPokerDeffAmt {

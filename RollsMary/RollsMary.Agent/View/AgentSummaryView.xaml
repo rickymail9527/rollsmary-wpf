@@ -1629,7 +1629,7 @@
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel VerticalAlignment="Center"  HorizontalAlignment="Left">
+                                                    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
 
 
                                                         <auc:UcAgentFollowView DataContext="{Binding UcAgentFollowVM}" />
@@ -1638,7 +1638,10 @@
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
-                                        <TextBlock Style="{StaticResource TextStyle_Path}" HorizontalAlignment="Right" Text="{x:Static lang:Lang.typeAGENT_FOLLOWHISTORY_Core}">
+                                        <TextBlock
+                                            HorizontalAlignment="Right"
+                                            Style="{StaticResource TextStyle_Path}"
+                                            Text="{x:Static lang:Lang.typeAGENT_FOLLOWHISTORY_Core}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding Command="{Binding ShowAgentFollowHistoryCommand}" MouseAction="LeftClick" />
                                             </TextBlock.InputBindings>
@@ -1818,7 +1821,10 @@
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.wIsSpecialAccount}" />
                                         </Border>-->
-                                        <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}" ToolTip="{Binding HighlyValuedRemark}">
+                                        <Border
+                                            Background="#222222"
+                                            ToolTip="{Binding HighlyValuedRemark}"
+                                            Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <TextBlock Foreground="#FABB28" Text="{x:Static lang:Lang.wIsHighlyValued}" />
                                         </Border>
                                     </StackPanel>
@@ -1982,18 +1988,24 @@
                                                     <StackPanel>
                                                         <!--  賬房授權  -->
                                                         <StackPanel Orientation="Horizontal">
-                                                            <StackPanel Margin="0,0,-400,0" Orientation="Horizontal">
+                                                            <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
                                                                 <TextBlock
                                                                     MaxWidth="400"
-                                                                    Text="{Binding wCageAuthDataStr}"
-                                                                    Foreground="Red"
                                                                     FontWeight="Bold"
+                                                                    Foreground="Red"
+                                                                    Text="{Binding wCageAuthDataStr}"
                                                                     TextWrapping="Wrap" />
-                                                                
+
                                                             </StackPanel>
-                                                            <Line Stroke="Black" X1="0" Y1="25" X2="400" Y2="25" />
+
                                                         </StackPanel>
-                                                        
+                                                        <Line
+                                                            Margin="0,-20,0,0"
+                                                            Stroke="Black"
+                                                            X1="0"
+                                                            X2="400"
+                                                            Y1="25"
+                                                            Y2="25" />
                                                         <!--  消費授權  -->
                                                         <StackPanel Orientation="Horizontal">
                                                             <StackPanel Margin="0,0,10,0" Orientation="Horizontal">

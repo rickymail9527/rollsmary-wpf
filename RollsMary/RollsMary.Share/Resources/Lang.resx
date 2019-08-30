@@ -32399,6 +32399,9 @@
   <data name="txtMDAgentDocument" xml:space="preserve">
     <value>背景資料</value>
   </data>
+  <data name="txtPokerDate" xml:space="preserve">
+    <value>賭局日期</value>
+  </data>
   <data name="txtMDAgentOtherCageRoom" xml:space="preserve">
     <value>其他場館</value>
   </data>

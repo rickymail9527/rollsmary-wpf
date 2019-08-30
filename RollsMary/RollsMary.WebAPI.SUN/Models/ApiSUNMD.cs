@@ -196,9 +196,6 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "mdContactNoteDtl")]
         public List<MDContactNoteDtlDataModel> wDtl { get; set; }
-
-        [JsonProperty(PropertyName = "isEditByMDFollow")]
-        public char? IsEditByMDFollow { get; set; }
     }
 
     public class GetAgentActivityByDateRt {

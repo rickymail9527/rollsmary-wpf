@@ -2410,10 +2410,10 @@ namespace RollsMary.Marketing.ViewModel {
                 return false;
             }
 
-            if (string.IsNullOrEmpty(wFundSourceRemark)) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.msgInfoPlsInput + Lang.txtPart5_FundFlowSource);
-                return false;
-            }
+            //if (string.IsNullOrEmpty(wFundSourceRemark)) {
+            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.msgInfoPlsInput + Lang.txtPart5_FundFlowSource);
+            //    return false;
+            //}
 
             GetEAgentMDOtherInfoLst.AddRange(DeleteAgentMDOtherInfoLst);
             string _character = "";

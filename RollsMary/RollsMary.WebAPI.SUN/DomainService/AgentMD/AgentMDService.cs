@@ -20,14 +20,12 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
     public class AgentMDService : IAgentMDService
     {
         private IAgentMDRepository _agentMDRepository;
-        private IAutoMapper _autoMapper;
         private ICountryOptionRepository _countryOptionRepository;
         
         
-        public AgentMDService(IAgentMDRepository pAgentMDRepository, IAutoMapper pAutoMapper, ICountryOptionRepository pCountryOptionRepository)
+        public AgentMDService(IAgentMDRepository pAgentMDRepository, ICountryOptionRepository pCountryOptionRepository)
         {
             _agentMDRepository = pAgentMDRepository;
-            _autoMapper = pAutoMapper;
             _countryOptionRepository = pCountryOptionRepository;
         }
         public GetEAgentMDResult RetrieveEAgentMD(string pAgentCodeIn)
@@ -50,7 +48,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
             return _agentMDRepository.RetrieveEAgentMDInfo(pAgentCodeIn, string.Empty, pIsNew, pUserID);
         }
 
-        public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, char pActionType, long pUpdBy)
+        public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, long pUpdBy)
         {
             XElement agentMDCompInfoListXML = null, agentMDOtherInfoListXML = null;
             if (pEAgentMDCompInfoList != null)
@@ -81,7 +79,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
                 }
                 agentMDOtherInfoListXML = pEAgentMDOtherInfoList != null ? XElement.Parse(Xml.Serializer(pEAgentMDOtherInfoList)) : null;
             }
-            return _agentMDRepository.SetProcessEAgentMD(pAgentCodeIn, null, agentMDCompInfoListXML, agentMDOtherInfoListXML, null, pActionType, pUpdBy, ConstantString.MOBILE_MAIN_COMPNO, null);
+            return _agentMDRepository.SetProcessEAgentMD(pAgentCodeIn, null, agentMDCompInfoListXML, agentMDOtherInfoListXML, null, null, pUpdBy, ConstantString.MOBILE_MAIN_COMPNO, null);
         }
 
         public SetEAgentMDRp SetEAgentMDInfoByRefRID(string pAgentCodeIn, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy)

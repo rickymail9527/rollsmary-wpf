@@ -2481,7 +2481,7 @@ namespace RollsMary.Others.OthersService {
         private string wMessageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wNeedNotSendField;
+        private char wNeedNotSendField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wOverDueDaysField;
@@ -2505,7 +2505,7 @@ namespace RollsMary.Others.OthersService {
         private System.Nullable<char> wShowSubLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wStatusField;
+        private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelSMSField;
@@ -2634,7 +2634,7 @@ namespace RollsMary.Others.OthersService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wNeedNotSend {
+        public char wNeedNotSend {
             get {
                 return this.wNeedNotSendField;
             }
@@ -2738,7 +2738,7 @@ namespace RollsMary.Others.OthersService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wStatus {
+        public char wStatus {
             get {
                 return this.wStatusField;
             }

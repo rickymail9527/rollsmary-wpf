@@ -498,6 +498,7 @@
     <Compile Include="Extend\Base\GetDocumentByCategoryDocTypeResult.cs" />
     <Compile Include="Extend\Base\GetSettleTranDtlSumDeduct_BaseResult.cs" />
     <Compile Include="Extend\IVR\GetIVRActionVerifyRequestByRowIDResult.cs" />
+    <Compile Include="Extend\Marker\GetCreditTranPresetByRowIDResult.cs" />
     <Compile Include="Extend\Marker\GetIVRActionVerifyRequestDtlByRidResult.cs" />
     <Compile Include="Extend\Marker\GetTelebetWalletTranByRowIDResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentFollowByIsCommResult.cs" />
@@ -2107,7 +2108,7 @@
     <Compile Include="RequestModels\Poker\GetPokerTranLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerTran_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Poker\GetTableRt.cs" />
-    <Compile Include="RequestModels\Poker\SetPokerReserveRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerReserveWithPokerNickNameRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollLstRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerInsuranceTranDtlRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerTranAgentRt.cs" />

@@ -102,7 +102,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp =>
             {
-                return _agentMDService.SetProcessEAgentMD(pEAgentMDCompInfoRt.wAgentCodeIn, pEAgentMDCompInfoRt.eAgentMDCompInfoList, null, (char)pEAgentMDCompInfoRt.wRecordstatus, pEAgentMDCompInfoRt.wUpdBy);
+                return _agentMDService.SetProcessEAgentMD(pEAgentMDCompInfoRt.wAgentCodeIn, pEAgentMDCompInfoRt.eAgentMDCompInfoList, null, pEAgentMDCompInfoRt.wUpdBy);
             };
             return Json(Execute(null, logic));
         }
@@ -114,7 +114,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp =>
             {
-                return _agentMDService.SetProcessEAgentMD(pEAgentMDOtherInfoRt.wAgentCodeIn, null, pEAgentMDOtherInfoRt.eAgentMDOtherInfoList, (char)pEAgentMDOtherInfoRt.wRecordstatus, pEAgentMDOtherInfoRt.wUpdBy);
+                return _agentMDService.SetProcessEAgentMD(pEAgentMDOtherInfoRt.wAgentCodeIn, null, pEAgentMDOtherInfoRt.eAgentMDOtherInfoList, pEAgentMDOtherInfoRt.wUpdBy);
             };
             return Json(Execute(null, logic));
         }
