@@ -10,7 +10,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
     public class SetCreditApplicationCreatedRtValidator : AbstractValidator<SetCreditApplicationCreatedRt>
     {
         private IOptionListService _optionListService;
-        public SetCreditApplicationCreatedRtValidator(IOptionListService pOptionListService) : base()
+        public SetCreditApplicationCreatedRtValidator(IOptionListService pOptionListService)
         {
             _optionListService = pOptionListService;
             RuleFor(r => r.AgentCodeIn).NotEmpty();
