@@ -426,5 +426,10 @@ namespace RollsMary.Data.RequestModels.WebApi {
         public string pGameSite { get; set; }
         public long pTelebetTranDtlRowID { get; set; }
         public long pTelebetTranRowID { get; set; }
+        public string pReportName { get; set; }
+        public string pRptName { get; set; }
+        public string pDatev2 { get; set; }
+        public string pDialCode { get; set; }
+        public string pOneTimePassword { get; set; }
     }
 }
