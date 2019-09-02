@@ -1,6 +1,8 @@
 ﻿using FluentValidation;
 using RollsMary.Share.Global.Constants;
+using RollsMary.WebAPI.SUN.DomainService.OptionList;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,8 +12,10 @@ namespace RollsMary.WebAPI.SUN.Validator.Agent
 {
     public class SetDocumentsRtValidator : AbstractValidator<SetDocumentsRt>
     {
-        public SetDocumentsRtValidator()
+        private IOptionListService _optionListService;
+        public SetDocumentsRtValidator(IOptionListService pOptionListService)
         {
+            _optionListService = pOptionListService;
             RuleFor(r => r.AgentRowID).NotEmpty();
             RuleFor(r => r.FileInfoList).NotEmpty();
             RuleFor(r => r.FileInfoList).Must(CheckFileContent).WithMessage("For the inserted records, the file cannot be empty.");
@@ -25,9 +29,10 @@ namespace RollsMary.WebAPI.SUN.Validator.Agent
             if (pRt == null || pRt.Count() == 0)
                 return true;
             bool bInvalidExist = false;
-            foreach(var r in pRt)
+            var optionList = _optionListService.GetOptionListBy<string>(OptionListKey.DOC_TYPE_AGENTMD);
+            foreach (var r in pRt)
             {
-                if (!(r.RecordStatus == RecordStatus.DELETE || CreditApplicationDocumentType.TYPE_LIST.Any(t => t.Equals(r.Type))))
+                if (!(r.RecordStatus == RecordStatus.DELETE || optionList.Any(opt => opt.Key.Equals(r.Type))))
                 {
                     bInvalidExist = true;
                     break;
