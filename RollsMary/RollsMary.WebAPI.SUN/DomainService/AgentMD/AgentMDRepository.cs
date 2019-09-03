@@ -139,6 +139,9 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
                 rp.wCode = 503;
                 rp.wMessage = "Get agentMD by agentCodeIn fail.";
                 return null;
+            } else
+            {
+                rp.wSuccess = true;
             }
             return refRID;
         } 

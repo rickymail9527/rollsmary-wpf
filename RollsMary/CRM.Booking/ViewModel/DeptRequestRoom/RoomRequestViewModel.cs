@@ -569,7 +569,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                         await this.LoadData(_roomRequest, RowId);
                         // 重新獲取未跟進、未完成、未取匙
-                        this.LoadDeptReqRoomSummary();
+                        // 如果SignalR連接上，由SignalR推送Update數據
+                        if (!SysInfo.SignalRConnected) {
+                            this.LoadDeptReqRoomSummary();
+                        }
 
                         // Load回覆信息，必須放在Set _roomRequest.IsExpanded後面，_roomRequest.IsExpanded = true才Load數據
                         this.LoadRoomResponseData(new[] { _roomRequest });
@@ -1264,7 +1267,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public async void LoadData(long deptRoomReqRid, bool updateSubRecord) {
             var roomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == deptRoomReqRid);
 
-            await this.LoadData(roomRequest, deptRoomReqRid);
+            if (roomRequest != null)
+                await this.LoadData(roomRequest, deptRoomReqRid);
 
             if (roomRequest != null && updateSubRecord)
                 this.LoadRoomResponseData(new[] { roomRequest });

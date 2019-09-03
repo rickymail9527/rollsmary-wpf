@@ -298,7 +298,7 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             foreach (var item in _modelList) {
                                                 _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
                                             }
-                                        } else if (__queryName == QueryName.PokerReserveList) {
+                                        } else if (__queryName == QueryName.PokerReserve) {
                                             List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
                                             foreach (var item in _modelList) {
                                                 _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
