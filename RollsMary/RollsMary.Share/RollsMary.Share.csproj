@@ -114,6 +114,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
+    <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
+    <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\DocumentStatus.cs" />
+    <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
       <DependentUpon>Calendar.xaml</DependentUpon>
     </Compile>
@@ -168,11 +173,21 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\Constants\DocumentType.cs" />
+    <Compile Include="Global\Constants\LookupType.cs" />
+    <Compile Include="Global\Constants\IsNew.cs" />
+    <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
     <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRelatedCategoryOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRoleStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentLevelOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentRecStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
@@ -226,6 +241,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\RecStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -237,6 +253,8 @@
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
     <Compile Include="Global\OptionLst\TeleBetGameHistBetResultOptLst.cs" />
     <Compile Include="Global\OptionLst\TeleBetGameHistTranTypeCdOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetPropsChipTranResponseStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetPropsChipTranSysStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetTranSysStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
@@ -362,6 +380,7 @@
     <Compile Include="Helper\APIMsg.cs" />
     <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\CallApiRpMsg.cs" />
+    <Compile Include="Helper\Converters\AmountWordConvertorDec.cs" />
     <Compile Include="Helper\Converters\CRM\CRMOptionProvider.cs" />
     <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
@@ -1092,6 +1111,7 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeHeaderModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
@@ -1771,6 +1791,7 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Constants\" />
     <Folder Include="Models\GoogleTranslate\" />
   </ItemGroup>
   <ItemGroup>
@@ -1803,6 +1824,12 @@
   <ItemGroup>
     <Resource Include="Resources\Images\IOU_Return_OCHO.png" />
     <Resource Include="Resources\Images\IOU_Return_WynnJoli.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_Wynn.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_Mac.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

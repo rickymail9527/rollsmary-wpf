@@ -28441,6 +28441,9 @@ namespace RollsMary.Marketing.MarketingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -28511,6 +28514,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAmount {
+            get {
+                return this.wAmountField;
+            }
+            set {
+                if ((this.wAmountField.Equals(value) != true)) {
+                    this.wAmountField = value;
+                    this.RaisePropertyChanged("wAmount");
                 }
             }
         }

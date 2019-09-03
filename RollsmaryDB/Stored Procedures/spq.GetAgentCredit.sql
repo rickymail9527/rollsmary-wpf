@@ -39,18 +39,35 @@ BEGIN
 	SET @pPageNum = ISNULL(@pPageNum, 1);
 	SET @dNow = dbo.fnUTC8Now();
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@dNow)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@dNow)
 
-	DECLARE @sUseArch2 VARCHAR(1)
-	SELECT @sUseArch2 = dbo.fnGetUseArch(@pCurDateTimeFrom)
+	--DECLARE @sUseArch2 VARCHAR(1)
+	--SELECT @sUseArch2 = dbo.fnGetUseArch(@pCurDateTimeFrom)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCreditTranPreset VARCHAR(1),
+				@sUseArchCreditTran VARCHAR(1);
+
+		SET @sTable = 'eCreditTranPreset';
+		SET @sDateTime = @dNow;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCreditTranPreset OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eCreditTran';
+		SET @sDateTime = @pCurDateTimeFrom;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchCreditTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllCreditTranPreset AS (
 		SELECT RowID, wAgentCodeIn, wCurrCode, wStatus, wCreditStartDate, wCreditEndDate, wCreditCapitalAmt, wURemark, wUpdBy
 		FROM dbo.eCreditTranPreset AS ectp WITH (nolock)
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wCurrCode, wStatus, wCreditStartDate, wCreditEndDate, wCreditCapitalAmt, wURemark, wUpdBy 
-		FROM arch.vwCreditTranPreset AS vctp WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCreditTranPreset AS vctp WITH (nolock) WHERE @sUseArchCreditTranPreset = 'Y'
 	), cteCreditTranPreset AS (
 		SELECT 
 			ectt.wAgentCodeIn,
@@ -74,7 +91,8 @@ BEGIN
 		wMthInterestAmtDiff, wCreditCapitalAmtDiff, wMasterCasinoCreditAmtDiff, wCashLoanAmtDiff, wCreditAmtYellowDiff, 
 		wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, wIOUContractNo, wAuthBy,
 		wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wCreditDay,
-		wPercent,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff
+		wPercent,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff, ect.wCentralCreditUpdBy, ect.wCentralCreditUpdDt, ect.wCreditPresetAmt,
+		ect.wPokerCreditAmt, ect.wPokerCreditAmtDiff
 		FROM dbo.eCreditTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wType, wCreditAmt, wCashLoanAmt, wCapitalAmt, wCreditCapitalAmt,
@@ -83,8 +101,9 @@ BEGIN
 		wMthInterestAmtDiff, wCreditCapitalAmtDiff, wMasterCasinoCreditAmtDiff, wCashLoanAmtDiff, wCreditAmtYellowDiff, 
 		wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, wIOUContractNo, wAuthBy,
 		wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wCreditDay,
-		wPercent,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff 
-		FROM arch.vwCreditTran AS vct WITH (nolock) WHERE @sUseArch2 = 'Y'
+		wPercent,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff, vct.wCentralCreditUpdBy, vct.wCentralCreditUpdDt, vct.wCreditPresetAmt,
+		wPokerCreditAmt, wPokerCreditAmtDiff
+		FROM arch.vwCreditTran AS vct WITH (nolock) WHERE @sUseArchCreditTran = 'Y'
 	),
 	tResult AS (
 		SELECT CASE @pSort
@@ -113,7 +132,12 @@ BEGIN
 					ct.wURemarkDiff, ct.wCreditYellow_TypeDiff, ct.wCreditForeign_TypeDiff,
 					ct.wIOUContractNo, ct.wAuthBy,
 					ct.wLocationGrp, ct.wCurrCode, ct.wExpiryDateTime, ISNULL(ct.wForeignCapitalAmt,0) AS wForeignCapitalAmt, ISNULL(ct.wForeignCapitalAmtDiff,0) AS wForeignCapitalAmtDiff,
-					ct.wCreditDay,ct.wPercent,ct.wShareDate,ct.wCreditExpiryDate,ct.wExtGrpCreditAmt,ct.wExtGrpCreditAmtDiff
+					ct.wCreditDay,ct.wPercent,ct.wShareDate,ct.wCreditExpiryDate,ct.wExtGrpCreditAmt,ct.wExtGrpCreditAmtDiff,
+					ct.wCentralCreditUpdBy,
+					ct.wCentralCreditUpdDt,
+					ct.wCreditPresetAmt,
+					ct.wPokerCreditAmt,
+					ct.wPokerCreditAmtDiff
 	FROM
 		cteAllCreditTran ct
 	INNER JOIN

@@ -8,12 +8,14 @@ BEGIN
 	SET NOCOUNT ON;
 
 	SELECT
-	   [wCountryCode]
+	   [RowID]
+	  ,[wCountryCode]
       ,[wCName]
       ,[wEName]
       ,[wDialCode]
     FROM [dbo].[mCountry]
     ORDER BY 
-    	wSeqNo DESC, wCountryCode 
+    	wDialCode, wSeqNo DESC, wCountryCode 
 END
+
 GO

@@ -11,6 +11,7 @@ CREATE TABLE [dbo].[eTelRequest]
 [wDuration] [int] NOT NULL,
 [wStatus] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCrtDt] [datetime2] NOT NULL,
+[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_eTelRequest_wUpdBy] DEFAULT ((0)),
 [wUpdDt] [datetime2] NOT NULL
 ) ON [PRIMARY]
 GO

@@ -80,10 +80,10 @@ BEGIN
 			SEC_CREDIT_AGENT		= 二線批額代理 << cancel 批額
 		*/
 		SET @sAgentIdentity = 
-			CASE WHEN @sIsCapital = 'Y' AND @sShareLevel = 1 THEN 'SHARE' 
+			CASE WHEN @sAgentLevel <= 2 THEN '' WHEN @sIsCapital = 'Y' AND @sShareLevel = 1 THEN 'SHARE' 
 			WHEN @sIsCapital = 'Y' AND @sShareLevel = 2 THEN 'SEC_SHARE'
-			WHEN @sDirectCredit = 'Y' THEN (CASE WHEN @sAgentType = 'GAMBLERS' THEN 'CREDIT_GAMBLERS' ELSE 'CREDIT_AGENT' END)
-			WHEN @sIsCredit = 'Y' THEN 
+			--WHEN @sDirectCredit = 'Y' THEN (CASE WHEN @sAgentType = 'GAMBLERS' THEN 'CREDIT_GAMBLERS' ELSE 'CREDIT_AGENT' END)
+			WHEN @sIsCredit = 'Y' OR @sDirectCredit = 'Y' THEN 
 				(CASE WHEN @sAgentLevel = 3 THEN 
 					(CASE WHEN @sAgentType = 'GAMBLERS' THEN 'CREDIT_GAMBLERS' ELSE 'CREDIT_AGENT' END) 
 				ELSE

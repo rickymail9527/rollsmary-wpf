@@ -4,8 +4,8 @@ CREATE TABLE [dbo].[mCustomer]
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCustCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCustEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCustCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
+[wCustEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wNickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFeatureRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLikeRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[mCustomer]
 [wOccupation] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPost] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wSex__245D69DE] DEFAULT (''),
-[wBirthDate] [date] NULL,
+[wBirthDate] [date] MASKED WITH (FUNCTION = 'default()') NULL,
 [wBirthNationality] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wBirthNationa__2CF2ADDF] DEFAULT (''),
 [wIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wIDType__33BFA6FG] DEFAULT (''),
 [wIDNationality] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCustomer__wNationa__2CF3ADDG] DEFAULT (''),
@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[mCustomer]
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__6BD9E2F0] DEFAULT ([dbo].[fnUTC8Now]()),
-[wIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wEliteCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGroup] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wImportRid] [bigint] NULL,
@@ -136,6 +136,28 @@ CREATE NONCLUSTERED INDEX [PI_mCustomer03] ON [dbo].[mCustomer] ([wAgentCodeIn],
 GO
 CREATE NONCLUSTERED INDEX [PI_mCustomer05] ON [dbo].[mCustomer] ([wCustCName]) ON [PRIMARY]
 GO
+SET NUMERIC_ROUNDABORT OFF
+GO
+SET ANSI_PADDING ON
+GO
+SET ANSI_WARNINGS ON
+GO
+SET CONCAT_NULL_YIELDS_NULL ON
+GO
+SET ARITHABORT ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE UNIQUE NONCLUSTERED INDEX [UQ_mCustomer_wImportRid] ON [dbo].[mCustomer] ([wImportRid]) WHERE ([wImportRid] IS NOT NULL) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_mCustomer02] ON [dbo].[mCustomer] ([wStatus]) INCLUDE ([RowID], [wCustCName]) ON [PRIMARY]
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'''Is Real Certification 實名登記''', 'SCHEMA', N'dbo', 'TABLE', N'mCustomer', 'COLUMN', N'wIsCertification'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'''SCM,SCDN''', 'SCHEMA', N'dbo', 'TABLE', N'mCustomer', 'COLUMN', N'wPlatform'
+GO
 SET ANSI_NULLS ON
 GO
 SET ANSI_PADDING ON
@@ -149,12 +171,4 @@ GO
 SET NUMERIC_ROUNDABORT OFF
 GO
 SET QUOTED_IDENTIFIER ON
-GO
-CREATE UNIQUE NONCLUSTERED INDEX [UQ_mCustomer_wImportRid] ON [dbo].[mCustomer] ([wImportRid]) WHERE ([wImportRid] IS NOT NULL) ON [PRIMARY]
-GO
-CREATE NONCLUSTERED INDEX [PI_mCustomer02] ON [dbo].[mCustomer] ([wStatus]) INCLUDE ([RowID], [wCustCName]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'''Is Real Certification 實名登記''', 'SCHEMA', N'dbo', 'TABLE', N'mCustomer', 'COLUMN', N'wIsCertification'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'''SCM,SCDN''', 'SCHEMA', N'dbo', 'TABLE', N'mCustomer', 'COLUMN', N'wPlatform'
 GO

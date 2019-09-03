@@ -96,7 +96,7 @@ BEGIN
 				inner join mAgent m on m.wAgentCodeIn=e.wAgentCodeIn
 				inner join eIOUPenaltySet cs on cs.wType='D' And cs.wAgentCodeIn_Share=e.wAgentCodeIn And cs.wAgentCodeIn_Share !=''
 				INNER JOIN mCompany mc ON cs.wCompNo = mc.wCompNo AND mc.wLocationGrp = @pLocationGrp
-				Where cs.wAgentCodeIn_Group = @pAgentCodeIn_Group And cs.wAgentCodeIn_Share = @pAgentCodeIn_Share And e.wTranType In ('IO','SO','CIO')  
+				Where cs.wAgentCodeIn_Group = @pAgentCodeIn_Group And cs.wAgentCodeIn_Share = @pAgentCodeIn_Share And e.wTranType In ('IO','SO','CIO','PO')  
 					  And e.wCurDateTime between @pFromDate And @sToDate And (@pIOURefNo = '' Or e.wRefNo = @pIOURefNo)
 					  And (e.wCreditDay<>cs.wCreditDay_Share Or e.wPenaltyRate<>cs.wPenaltyRate_Share)
 					  And ((@pIOURefNo = '' And wConditionType = @pConditionType) OR @pIOURefNo !='')  -- 無refer no 先default normal condition
@@ -113,7 +113,7 @@ BEGIN
 							on v.wAgentCodeIn=e.wAgentCodeIn
 				inner join eIOUPenaltySet cs on cs.wType='D' And cs.wAgentCodeIn_Group=v.wLvlAgentCodeIn And cs.wAgentCodeIn_Group !=''
 				INNER JOIN mCompany mc ON cs.wCompNo = mc.wCompNo AND mc.wLocationGrp = @pLocationGrp
-				Where cs.wAgentCodeIn_Group = @pAgentCodeIn_Group And cs.wAgentCodeIn_Share = @pAgentCodeIn_Share And e.wTranType In ('IO','SO','CIO')  				  
+				Where cs.wAgentCodeIn_Group = @pAgentCodeIn_Group And cs.wAgentCodeIn_Share = @pAgentCodeIn_Share And e.wTranType In ('IO','SO','CIO','PO')  				  
 					  And e.wCurDateTime between @pFromDate And @sToDate And (@pIOURefNo = '' Or e.wRefNo = @pIOURefNo)
 					  And (e.wCreditDay<>cs.wCreditDay Or e.wPenaltyRate<>cs.wPenaltyRate)
 					  And ((@pIOURefNo = '' And wConditionType = @pConditionType) OR @pIOURefNo !='')  -- 無refer no 先default normal condition
@@ -138,7 +138,7 @@ BEGIN
 					From eIOUTran e 
 					inner join mAgent m on m.wAgentCodeIn=e.wAgentCodeIn
 					INNER JOIN mCompany mc ON e.wCompNo = mc.wCompNo AND mc.wLocationGrp = @pLocationGrp
-					Where e.wAgentCodeIn = @pAgentCodeIn And e.wTranType In ('IO','SO','CIO') And e.wCurDateTime between @pFromDate And @sToDate
+					Where e.wAgentCodeIn = @pAgentCodeIn And e.wTranType In ('IO','SO','CIO','PO') And e.wCurDateTime between @pFromDate And @sToDate
 						  And (@pIOURefNo = '' Or e.wRefNo = @pIOURefNo)
 						  And ((@pIOURefNo = '' And wConditionType = @pConditionType) OR @pIOURefNo !='')  -- 無refer no 先default normal condition
 						  AND (e.wCurrCode = @pCurrCode OR @pCurrCode = '') 
@@ -148,11 +148,11 @@ BEGIN
 							 wCreditDay = @pCreditDay, wPenaltyRate = @pPenaltyRate
 					From eIOUTran r 
 					inner join 
-						(Select wAgentCodeIn, wAgentCodeInRoll, wRefNo From eIOUTran e Where e.wAgentCodeIn = @pAgentCodeIn And e.wTranType In ('IO','SO','CIO') 
+						(Select wAgentCodeIn, wAgentCodeInRoll, wRefNo From eIOUTran e Where e.wAgentCodeIn = @pAgentCodeIn And e.wTranType In ('IO','SO','CIO','PO') 
 							And e.wCurDateTime between @pFromDate And @sToDate And (@pIOURefNo = '' Or e.wRefNo = @pIOURefNo)) i
 						 on i.wAgentCodeIn = r.wAgentCodeIn And i.wRefNo = r.wRefNo 		
 					INNER JOIN mCompany mc ON r.wCompNo = mc.wCompNo AND mc.wLocationGrp = @pLocationGrp
-					Where r.wTranType In ('IR','SR','CIR')	
+					Where r.wTranType In ('IR','SR','CIR','PR')	
 						And ((@pIOURefNo = '' And wConditionType = @pConditionType) OR @pIOURefNo !='')  -- 無refer no 先default normal condition
 						AND (r.wCurrCode = @pCurrCode OR @pCurrCode = '') 
 						AND (r.wRollSource = @pRollSource OR @pRollSource = '')
@@ -218,6 +218,7 @@ BEGIN
 		if @@TRANCOUNT <> 0 ROLLBACK;
 	END CATCH		
 END
+
 
 
 GO

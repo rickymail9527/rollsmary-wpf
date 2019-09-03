@@ -3336,6 +3336,7 @@ namespace CRM.Data.Infos.Booking {
 
             var _lst = this.CRM_Set(_dc => _dc.SetDeptRequsetRoomTestMode(
                 null,
+                pRt.pRequestDept,
                 pRt.pUpdBy,
                 pRt.bMainCompNo,
                 0,

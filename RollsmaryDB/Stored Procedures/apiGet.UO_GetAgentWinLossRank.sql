@@ -21,23 +21,25 @@ CREATE PROCEDURE [apiGet].[UO_GetAgentWinLossRank]
 AS
 BEGIN
 	SET NOCOUNT ON
-/*
+
+	/*
 	declare @sRtnLst as TABLE
 	(
 	  wRank				int,
 	  wAgentCodeIn		VARCHAR(14),
 		wAgentCode			NVARCHAR(20),
-		wAgentCName			NVARCHAR(30),
+		wAgentCName			NVARCHAR(50),
 	  wWinLoss			NUMERIC(22,4)
 	);
 	select * from @sRtnLst
 	return	
-*/
+--*/
+
 	CREATE TABLE #sUoAgentWinLossRankResult
 	(
 		wAgentCodeIn		VARCHAR(14),				-- 下線 CodeIn
 		wAgentCode			NVARCHAR(20),				-- 下線
-		wAgentCName			NVARCHAR(30),				-- 下線名稱
+		wAgentCName			NVARCHAR(50),				-- 下線名稱
         wWinLoss			NUMERIC(22,4)				-- 上下數(全部轉成HKD)
 	);
 
@@ -52,12 +54,22 @@ BEGIN
 	 END
 	SELECT * INTO #subAgentCodeInRolling FROM dbo.fnGetLevelListWithFilter(NULL, @pYearMth, 'N', 'N', '', @pAgentCodeIn, 0, 'N')
 	------------------------------------------------------------------------------------
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 		),

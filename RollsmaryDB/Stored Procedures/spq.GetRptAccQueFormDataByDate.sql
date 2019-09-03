@@ -55,7 +55,7 @@ AS
 		(
 			[wVersion] INT,
 			[wAgentCode_Display] NVARCHAR(30),
-			[wCName] NVARCHAR(30),
+			[wCName] NVARCHAR(50),
 			[wCompCName] NVARCHAR(30),
 			[wCreateDate] DATETIME2(7),
 			[wQ1_Friend] VARCHAR(1),
@@ -134,7 +134,7 @@ AS
 			(
 			  [wVersion] INT,
 			  [wAgentCode_Display] NVARCHAR(30),
-			  [wCName] NVARCHAR(30),
+			  [wCName] NVARCHAR(50),
 			  [wCompCName] NVARCHAR(30),
 			  [wCreateDate] DATETIME2(7),
 			  [wQ1_Friend] VARCHAR(1),

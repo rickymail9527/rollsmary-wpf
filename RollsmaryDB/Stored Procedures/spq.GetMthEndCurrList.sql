@@ -41,9 +41,35 @@ BEGIN
 	);
 	SELECT * FROM @sSettleCurrList; RETURN;
 	*/
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pSettlePeriod, '01'))
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pSettlePeriod, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheMthEndFxRate VARCHAR(1),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheBFTran VARCHAR(1),
+			@sUseArcheExpTran VARCHAR(1);
+
+	SET @sTable = 'eMthEndFxRate';
+	SET @sDateTime = CONCAT(@pSettlePeriod, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheMthEndFxRate OUTPUT;	
+
+	SET @sTable = 'eRollTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
+	SET @sTable = 'eBFTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBFTran OUTPUT;
+						
+	SET @sTable = 'eExpTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
 	DECLARE @sSettleCurrList table
 	(	
 		wYearMth			VARCHAR(6),
@@ -105,7 +131,7 @@ BEGIN
 			vmefr.wFxRateDaily, 
 			vmefr.wFxRateDivideDaily,
 			vmefr.wType
-			FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch = 'Y'
+			FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArcheMthEndFxRate = 'Y'
     )
     SELECT * INTO #sAllMthEndFxRate FROM cteAllMthEndFxRate WHERE cteAllMthEndFxRate.wYearMth = @pSettlePeriod AND cteAllMthEndFxRate.wType = 'MTH_END_SETTLE';
 
@@ -130,7 +156,7 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wCurrCode, wPeriodCodeIn, wTableType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wCurrCode, wPeriodCodeIn, wTableType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wCurrCode, wPeriodCodeIn, wTableType  from dbo.eRollTran WITH (nolock)
 		),
@@ -144,13 +170,13 @@ BEGIN
 		(
 			 SELECT ebt.wCurrCode, ebt.wItemGrp, ebt.wActionType, ebt.wStatus, ebt.wExpirePeriod FROM dbo.eBFTran AS ebt
 			 UNION ALL
-			 SELECT vbt.wCurrCode, vbt.wItemGrp, vbt.wActionType, vbt.wStatus, vbt.wExpirePeriod FROM arch.vwBFTran AS vbt WHERE @sUseArch = 'Y'
+			 SELECT vbt.wCurrCode, vbt.wItemGrp, vbt.wActionType, vbt.wStatus, vbt.wExpirePeriod FROM arch.vwBFTran AS vbt WHERE @sUseArcheBFTran = 'Y'
 		),
 		cteAllExpTran AS 
 		(
 		  SELECT eet.wCurCode, eet.wPeriodCodeIn FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT vet.wCurCode, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT vet.wCurCode, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 		)
 		insert into #sTempCurrList_MEC
 		select 

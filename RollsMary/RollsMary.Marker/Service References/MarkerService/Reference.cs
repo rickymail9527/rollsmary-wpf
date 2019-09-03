@@ -3462,6 +3462,9 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wCreditAmtYellowOrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCreditAppRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCreditCapitalAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3968,6 +3971,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wCreditAmtYellowOrgField.Equals(value) != true)) {
                     this.wCreditAmtYellowOrgField = value;
                     this.RaisePropertyChanged("wCreditAmtYellowOrg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCreditAppRid {
+            get {
+                return this.wCreditAppRidField;
+            }
+            set {
+                if ((this.wCreditAppRidField.Equals(value) != true)) {
+                    this.wCreditAppRidField = value;
+                    this.RaisePropertyChanged("wCreditAppRid");
                 }
             }
         }
@@ -10777,6 +10793,9 @@ namespace RollsMary.Marker.MarkerService {
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCreditAppRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCreditCapitalAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10867,6 +10886,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wCompNoField.Equals(value) != true)) {
                     this.wCompNoField = value;
                     this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCreditAppRid {
+            get {
+                return this.wCreditAppRidField;
+            }
+            set {
+                if ((this.wCreditAppRidField.Equals(value) != true)) {
+                    this.wCreditAppRidField = value;
+                    this.RaisePropertyChanged("wCreditAppRid");
                 }
             }
         }

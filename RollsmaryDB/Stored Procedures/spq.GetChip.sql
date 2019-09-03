@@ -13,6 +13,11 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+	DECLARE
+	@sCompNo INT = @pCompNo,
+	@sPageSize INT = @pPageSize,
+	@sPageNum INT = @pPageNum;
+
 	WITH cteData
 	AS (
 		SELECT RowID,
@@ -26,12 +31,13 @@ BEGIN
 			wUpdBy,
 			wUpdDt,
 			wCurrCodeRelate,
-			wSecretPlayGrpChip
+			wSecretPlayGrpChip,
+			wRollingRounding
 		FROM mChip
-		WHERE (wCompNo = @pCompNo
-			OR @pCompNo = 0)
-			--AND (wCageCodeIn = @pCageCodeIn
-			--OR @pCageCodeIn = ''
+		WHERE (wCompNo = @sCompNo
+			OR @sCompNo = 0)
+			--AND (wCageCodeIn = @sCageCodeIn
+			--OR @sCageCodeIn = ''
 			--)
 			AND wStatus = 'A'
 		),
@@ -43,10 +49,12 @@ BEGIN
 	SELECT *
 	FROM cteData cd,
 		cteCnt cc
-	ORDER BY wChipCode OFFSET @pPageSize * (@pPageNum - 1) ROWS
+	ORDER BY wChipCode OFFSET @sPageSize * (@sPageNum - 1) ROWS
 
-	FETCH NEXT @pPageSize ROWS ONLY
+	FETCH NEXT @sPageSize ROWS ONLY
 END
+
+
 
 
 GO

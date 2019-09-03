@@ -8,7 +8,7 @@ CREATE PROCEDURE [spq].[GetBFPointSummary_Report] (
 	@pYear VARCHAR(4),
 	@pMonth VARCHAR(2)
 	/*
-		exec [spq].[GetBFPointSummary_Report] '1000010378', '2016', '01'
+		exec [spq].[GetBFPointSummary_Report] '9000029569', '2018', '08'
 	*/
 	)
 AS
@@ -33,15 +33,30 @@ BEGIN
 	--SELECT * FROM @rtn;
 	--RETURN;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran VARCHAR(1),
+			@sUseArcheSettleTranPointSum_TryRun VARCHAR(1);
+
+	SET @sTable = 'eSettleTran';
+	SET @sDateTime = CONCAT(@pYear, @pMonth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT; 	
+
+	SET @sTable = 'eSettleTranPointSum_TryRun';	
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTranPointSum_TryRun OUTPUT; 
 
 	DECLARE @sHasMthEndCount INT 
 
 	;WITH cteAllSettleTran AS (
 	   SELECT wYearMth, wSettleLineGrp FROM dbo.eSettleTran AS est
 	   UNION ALL
-	   SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+	   SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
      )
 	SELECT TOP 1 @sHasMthEndCount = COUNT(1)
 	FROM cteAllSettleTran est
@@ -66,7 +81,8 @@ BEGIN
 				wLastSettleDate,
 				wCurrCode,
 				wSettleTranNo,
-				wInAmt
+				wInAmt,
+				wPointType
 			 FROM dbo.eBFTran AS ebt
 			 UNION ALL
 			 SELECT
@@ -83,7 +99,8 @@ BEGIN
 				wLastSettleDate,
 				wCurrCode,
 				wSettleTranNo,
-				wInAmt
+				wInAmt,
+				wPointType
 			 FROM arch.vwBFTran AS vbt
 		),
 		cteAllBFTranSettle AS (
@@ -92,9 +109,9 @@ BEGIN
 			 SELECT wBFRID, wAmount, wSettleRID, wSettleInstantTranNo FROM arch.vwBFTranSettle AS vbts
 		),
 		cteAllSettleTran AS (
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM dbo.eSettleTran AS est
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM dbo.eSettleTran AS est WHERE est.wStatus != 'X'
 			UNION ALL
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y' AND vst.wStatus != 'X'
 		)
 		, cteBFPointSettle
 		AS (
@@ -137,20 +154,20 @@ BEGIN
 			(msp.wYear + msp.wMonth) AS wYearMth,
 			ebt.wExpirePeriod,
 			-- Share
-			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wHKD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wCNY_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'PHP' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wPHP_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wAUD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'TWD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wTWD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'USD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wUSD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wHKD_SharePoint, --OP#25787,[尊華會]糧單layout修改
+			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wCNY_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'PHP' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wPHP_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wAUD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'TWD' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wTWD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'USD' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wUSD_SharePoint,
 			-- NonShare
-			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = 1 THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wHKD_NonSharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = 1 THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wCNY_NonSharePoint
+			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND ebt.wPointType IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wHKD_NonSharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND ebt.wPointType IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wCNY_NonSharePoint
 		FROM cteAllBFTran ebt
-		INNER JOIN dbo.mCompany mc
-				ON mc.wCompNo = ebt.wCompNo
-		INNER JOIN dbo.mCage cg
-				ON cg.wCageCodeIn = ebt.wCageCodeIn
+		--INNER JOIN dbo.mCompany mc
+		--		ON mc.wCompNo = ebt.wCompNo
+		--INNER JOIN dbo.mCage cg
+		--		ON cg.wCageCodeIn = ebt.wCageCodeIn
 		INNER JOIN dbo.mSettlePeriod msp
 				ON msp.wPeriodCodeIn = ebt.wPeriodCodeIn
 		INNER JOIN dbo.mSettlePeriod msp2
@@ -183,18 +200,18 @@ BEGIN
 			(msp.wYear + msp.wMonth) AS wYearMth,
 			ebt.wExpirePeriod,
 			-- Share
-			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wHKD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCNY_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'PHP' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wPHP_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAUD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'TWD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wTWD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'USD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wUSD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wHKD_SharePoint, --OP#25787,[尊華會]糧單layout修改
+			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCNY_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'PHP' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wPHP_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAUD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'TWD' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wTWD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'USD' AND ebt.wPointType NOT IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wUSD_SharePoint,
 			-- NonShare
-			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = 1 THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wHKD_NonSharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = 1 THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCNY_NonSharePoint
+			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND ebt.wPointType IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wHKD_NonSharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND ebt.wPointType IN('WYNN_NONSHARE_POINT') THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCNY_NonSharePoint
 		FROM cteAllBFTran ebt
-		INNER JOIN dbo.mCompany mc
-				ON mc.wCompNo = ebt.wCompNo
+		--INNER JOIN dbo.mCompany mc
+		--		ON mc.wCompNo = ebt.wCompNo
 		INNER JOIN dbo.mSettlePeriod msp
 				ON msp.wPeriodCodeIn = ebt.wPeriodCodeIn
 		INNER JOIN cteAllSettleTran est
@@ -215,34 +232,35 @@ BEGIN
 	BEGIN
 		;WITH cteAllSettleTranPointSum_TryRun AS (
 			SELECT RowID, wAgentCodeIn, wYearMth, wExpirePeriod, wCurrCode, wDrinkShare, wDrinkNonShare, wDrinkShareSettle,
-			wDrinkNonShareSettle, wCompNo, wSettleYearMth 
+			wDrinkNonShareSettle, wCompNo, wSettleYearMth, wDrinkGrp 
 			FROM dbo.eSettleTranPointSum_TryRun AS estpt WITH (nolock)
 			UNION ALL
 			SELECT RowID, wAgentCodeIn, wYearMth, wExpirePeriod, wCurrCode, wDrinkShare, wDrinkNonShare, wDrinkShareSettle,
-			wDrinkNonShareSettle, wCompNo, wSettleYearMth  
-			FROM arch.vwSettleTranPointSum_TryRun AS vstpt WITH (nolock) WHERE @sUseArch = 'Y'
+			wDrinkNonShareSettle, wCompNo, wSettleYearMth, wDrinkGrp  
+			FROM arch.vwSettleTranPointSum_TryRun AS vstpt WITH (nolock) WHERE @sUseArcheSettleTranPointSum_TryRun = 'Y'
 		)
 		SELECT ebt.wAgentCodeIn,
 			ISNULL(wYearMth, @pYear + @pMonth) AS wYearMth,
 			ebt.wExpirePeriod,
 			-- Share
-			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wHKD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wCNY_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'PHP' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wPHP_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wAUD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'TWD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wTWD_SharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'USD' AND mc.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wUSD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND ebt.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wHKD_SharePoint, --OP#25787,[尊華會]糧單layout修改
+			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND ebt.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wCNY_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'PHP' AND ebt.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wPHP_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND ebt.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wAUD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'TWD' AND ebt.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wTWD_SharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'USD' AND ebt.wDrinkGrp = 0 THEN (ISNULL(ebt.wDrinkShare, 0) - ISNULL(ebt.wDrinkShareSettle, 0)) ELSE 0 END)) AS wUSD_SharePoint,
 			-- NonShare
-			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = 1 THEN (ISNULL(ebt.wDrinkNonShare, 0) - ISNULL(ebt.wDrinkNonShareSettle, 0)) ELSE 0 END)) AS wHKD_NonSharePoint,
-			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = 1 THEN (ISNULL(ebt.wDrinkNonShare, 0) - ISNULL(ebt.wDrinkNonShareSettle, 0)) ELSE 0 END)) AS wCNY_NonSharePoint
+			SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND ebt.wDrinkGrp = 1 THEN (ISNULL(ebt.wDrinkNonShare, 0) - ISNULL(ebt.wDrinkNonShareSettle, 0)) ELSE 0 END)) AS wHKD_NonSharePoint,
+			SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND ebt.wDrinkGrp = 1 THEN (ISNULL(ebt.wDrinkNonShare, 0) - ISNULL(ebt.wDrinkNonShareSettle, 0)) ELSE 0 END)) AS wCNY_NonSharePoint
 		FROM cteAllSettleTranPointSum_TryRun ebt
-		INNER JOIN dbo.mCompany mc
-			ON mc.wCompNo = ebt.wCompNo
+		--INNER JOIN dbo.mCompany mc
+		--	ON mc.wCompNo = ebt.wCompNo
 		--INNER JOIN dbo.mCage cg
 		--	ON cg.wCageCodeIn = mc.w
 		WHERE ebt.wSettleYearMth = @pYear + @pMonth
 			AND ebt.wAgentCodeIn = @pAgentCodeIn
 			AND ebt.wExpirePeriod > @pYear + @pMonth
+			AND (ebt.wDrinkShare + ebt.wDrinkNonShare - ebt.wDrinkShareSettle - ebt.wDrinkNonShareSettle) <> 0
 		GROUP BY ebt.wAgentCodeIn,
 			ISNULL(wYearMth, @pYear + @pMonth),
 			ebt.wExpirePeriod

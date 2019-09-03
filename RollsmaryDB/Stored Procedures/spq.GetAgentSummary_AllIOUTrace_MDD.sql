@@ -35,8 +35,23 @@ AS
     BEGIN
         SET NOCOUNT ON
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pStartDateTime, '1900-01-01'))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pStartDateTime, '1900-01-01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheIOUTran VARCHAR(1),
+				@sUseArcheSpecialIOUTran VARCHAR(1);
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@pStartDateTime, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+		SET @sTable = 'eSpecialIOUTran';
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSpecialIOUTran OUTPUT;
 
         SET @pSort = CASE WHEN ISNULL(@pSort, '') = ''
                           THEN '|wCurDateTime_DESC|'
@@ -116,7 +131,7 @@ AS
 		wSettleCageCodeIn VARCHAR(14) ,
         wCageCName NVARCHAR(30) ,
 		wAgentCode_Display NVARCHAR(30),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wCustCName NVARCHAR(30),
 		wUserCName NVARCHAR(30),
 		wGroupAllTotal_Real numeric(18, 4) default 0,
@@ -319,7 +334,7 @@ AS
 				UNION ALL
 				SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmount, wAmountHKD, wCurDateTime, wIOUType, wTotSetAmtHKD, wTotSetAmt,
 				wStatus, wLastSettleDate, wCheckOutDateTime 
-				FROM arch.vwIOUTran AS vit WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+				FROM arch.vwIOUTran AS vit WITH ( NOLOCK ) WHERE @sUseArcheIOUTran = 'Y'
 			 ),
 			 cteAllSpecialIOUTran AS (
 				SELECT RowID, wTranType, wType, wRefNo, wAgentCodeIn, wAmount, wAmountHKD, wCurDateTime, wTotSetAmt, wTotSetAmtHKD,
@@ -328,7 +343,7 @@ AS
 				UNION ALL
 				SELECT RowID, wTranType, wType, wRefNo, wAgentCodeIn, wAmount, wAmountHKD, wCurDateTime, wTotSetAmt, wTotSetAmtHKD,
 				wStatus, wLastSettleDate 
-				FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+				FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArcheSpecialIOUTran = 'Y'
 			),
 			 TmpIOUAfterRtnList
                   AS ( SELECT   'IOU' AS wIOUType ,
@@ -404,7 +419,7 @@ AS
                                                               AND ir.wIOUType = 'IOU'
                        WHERE    iou.wAgentCodeIn IN ( SELECT  wAgentCodeIn
                                                       FROM    #sTmpLevelList )
-                                AND iou.wTranType IN ( 'SO', 'IO', 'CIO' )
+                                AND iou.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
                                 AND ( iou.wTranType IN ( 'IO', 'CIO' )
                                       OR ( iou.wTranType IN ( 'SO' )
                                            AND ag2.wShareLevel = @sRequestAgentShareLevel
@@ -485,7 +500,7 @@ AS
 				wIOUType,wLastSettleDate FROM dbo.eIOUTran AS eit WITH ( NOLOCK )
 				UNION ALL
 				SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wCurrCode, wAmountHKD, wAmount, wCheckOutDateTime, wCurDateTime,
-				wIOUType,wLastSettleDate FROM arch.vwIOUTran AS vit WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+				wIOUType,wLastSettleDate FROM arch.vwIOUTran AS vit WITH ( NOLOCK ) WHERE @sUseArcheIOUTran = 'Y'
 			 ),
 			 cteAllSpecialIOUTran AS (
 				SELECT RowID, wTranType, wType, wRefNo, wAgentCodeIn, wSettleCurrCode, wAmountHKD, wAmount, wCheckOutDateTime,
@@ -667,7 +682,7 @@ AS
 				UNION ALL
 				SELECT RowID, wCompNo, wCageCodeIn, wCheckOutDateTime, wCurDateTime, wTranType, wAgentCodeIn, wCustomerRid,
 				wRefNo, wCurrCode, wAmount, wRateType, wFxRate, wCageTotal, wRemark, wUpdBy, wGroupTotal, wGroupAllTotal,
-				wIsVoid, wVoidRid, wSettleCompNo, wIOUType FROM arch.vwIOUTran AS vit WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+				wIsVoid, wVoidRid, wSettleCompNo, wIOUType FROM arch.vwIOUTran AS vit WITH ( NOLOCK ) WHERE @sUseArcheIOUTran = 'Y'
 			 ), cteAllSpecialIOUTran AS (
 				SELECT RowID, wCompNo, wCageCodeIn, wCheckOutDateTime, wCurDateTime, wTranType, wType, wAgentCodeIn, wCustomerRid,
 				wRefNo, wSettleCurrCode, wAmount, wRateType, wFxRate, wBetLocation, wRemark, wUpdBy, wGroupTotal, wGroupAllTotal,
@@ -692,6 +707,8 @@ AS
                                        THEN N'股本'
                                        WHEN e.wTranType IN ( 'CIO', 'CIR' )
                                        THEN N'公U'
+									   WHEN e.wTranType IN ( 'PO', 'PR' )
+                                       THEN 'Poker Marker'
                                        ELSE ''
                                   END ) AS wIOUTypeDesc ,
                                 ( CASE WHEN e.wTranType LIKE '%R%' THEN N'還'

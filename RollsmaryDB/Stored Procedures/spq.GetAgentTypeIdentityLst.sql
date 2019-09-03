@@ -22,6 +22,19 @@ BEGIN
 
     EXEC [spq].[GetAgentTypeIdentityLst] @pAgentCodeInXML = @sAgentCodeInXML
 	*/
+	--DECLARE @result TABLE(
+	--	wAgentCodeIn VARCHAR(14),
+	--	wShareLevel INT,
+	--	wAgentLevel INT,
+	--	wIsCapital CHAR(1),
+	--	wDirectCredit CHAR(1),
+	--	wIsCredit CHAR(1),
+	--	wAgentType VARCHAR(15),
+	--	wIsDownLevel CHAR(1),
+	--	wAgentIdentity VARCHAR(20)
+	--)
+	--SELECT * FROM @result
+	
 
 	---------------------------------------------------------------------------
 
@@ -121,7 +134,9 @@ BEGIN
 			AND ect.wStatus = 'O'
 		GROUP BY caa.wAgentCodeIn
 	)
-	SELECT caa.wShareLevel AS wShareLevel
+	SELECT 
+		caa.wAgentCodeIn
+		,caa.wShareLevel AS wShareLevel
 		,caa.wAgentLevel AS wAgentLevel
 		,ISNULL(cact.wIsCapital, 'N') AS wIsCapital
 		,caa.wDirectCredit AS wDirectCredit

@@ -63,24 +63,67 @@ BEGIN
 		@sQueryType AS VARCHAR(20),
 		@sPriority AS INT = 5
 
+	DECLARE @sRtnCodeLog INT,
+	        @sErrMessageLog NVARCHAR(4000)
+
 	--RollsMary.Queue https://redmine.acsdev.net/issues/11784
+	IF @pApiName IN ('sms','SMS_MTHINT','sms_internal','sms_sunpeople','sms_sunsms','SMS_SUN_MTHINT','SMS_SC','AgentStatusChangeSMS','OpTeleBetMonitoringSMSToOpsMan') BEGIN
+		IF (SELECT TOP 1 wValue FROM dbo.mSysTable WHERE wItemCode = 'ON_TELB') = 'Y' BEGIN
+				IF @pPostData LIKE N'%太陽城%' OR @pPostData LIKE N'%SUNCITY%'
+						OR  @pPostData LIKE N'%聯盟E城%' OR @pPostData LIKE N'%E-city%'
+						OR  @pPostData LIKE N'%好E投%' OR @pPostData LIKE N'%Easybet%'
+						OR  @pPostData LIKE N'SCM%' OR @pPostData LIKE '%Scm888.com%' BEGIN
+							SET @pQueryStr = '';
+							EXEC spa.WriteErrorLog 99, 99, 'spa.WriteApiLog', @pPostData, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+				END
+			END ELSE BEGIN
+				IF @pPostData LIKE N'%環球貴賓會%' OR @pPostData LIKE N'%Universal Group%'
+					OR  @pPostData LIKE N'%環球E城%' OR @pPostData LIKE N'UE%'
+					OR  @pPostData LIKE N'%好運來%' OR @pPostData LIKE N'%Simplybet%'
+					OR  @pPostData LIKE N'%Easywin%' OR @pPostData LIKE '%ue-888.com%' BEGIN
+						SET @pQueryStr = '';
+						EXEC spa.WriteErrorLog 99, 99, 'spa.WriteApiLog', @pPostData, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+				END
+			END
+	END
+
 	IF @pApiName = 'sms' BEGIN
 		SET @sQueryType = 'SMS_UO';
 		SET @sPriority = 4;
+
+		--IF (SELECT TOP 1 es.wType FROM dbo.eSMSDtl AS esd INNER JOIN dbo.eSMS AS es ON es.RowID = esd.wRefRowID WHERE esd.RowID = ISNULL(@pReferRID,-1)) = 'SMS_MONTHLYINT'
+		--BEGIN
+		--	SET @sQueryType = 'SMS_MTHINT';
+		--END
+	END
+	--回贈
+	ELSE IF @pApiName = 'SMS_MTHINT' BEGIN
+		SET @sQueryType = 'SMS_MTHINT';
+		--SET @sQueryType = 'SMS_UO';
+		SET @sPriority = 4;
+		SET @pApiName = 'sms'
 	END
 	ELSE IF @pApiName = 'sms_internal'
 		SET @sQueryType = 'SMS_INTERNAL'
 	ELSE IF @pApiName = 'sms_sunpeople'
 		SET @sQueryType = 'SMS_SUNPEOPLE'
-	ELSE IF @pApiName = 'sms_sunsms'
+	ELSE IF @pApiName = 'sms_sunsms' BEGIN
 		SET @sQueryType = 'SMS_SUNSMS'
 	--ELSE IF @pSrc = 'CRM'
+	END
+	--回贈
+	ELSE IF @pApiName = 'SMS_SUN_MTHINT' BEGIN
+		SET @sQueryType = 'SMS_SUN_MTHINT';
+		SET @pApiName = 'sms_sunsms';
+	END
 	ELSE IF @pApiName LIKE 'CRM_API_%'
 		SET @sQueryType = 'CRM'
 	ELSE IF @pApiName = 'SOFITEL_FXRATE'
 		SET @sQueryType = 'SOFITEL_FXRATE'
 	ELSE IF @pSrc LIKE 'UOApps%' OR @pApiName LIKE 'UOApp%'
 		SET @sQueryType = 'UOAPP'
+	ELSE IF @pApiName = 'SUNAppAgent_IMMEDIATE'
+		SET @sQueryType = 'SUNAPP_IM'
 	ELSE IF @pSrc LIKE 'SUNApps%' OR @pApiName LIKE 'SUNApp%'
 		SET @sQueryType = 'SUNAPP'
 	ELSE IF @pSrc LIKE 'BTM%'
@@ -89,6 +132,10 @@ BEGIN
 		SET @sQueryType = 'BNU_VISA'
 	ELSE IF @pSrc = 'LUCKY'
 		SET @sQueryType = 'LUCKY_DRAW'
+	ELSE IF @pSrc = 'SUNPBX'
+		SET @sQueryType = 'SUNPBX'
+	ELSE IF @pApiName = 'SUN_POKER'
+		SET @sQueryType = 'SUN_POKER'
 	ELSE IF @pSrc = 'DBJOB'	-- Cancel CRM2011 Old API 20160323
 		SET @sQueryType = 'APILOG_DBJOB'
 	ELSE IF @pApiName LIKE 'CALI_API_%'
@@ -113,6 +160,22 @@ BEGIN
 		SET @sQueryType='OP_to_RollsMary'
 	ELSE IF @pApiName LIKE 'TG_API_%'
 		SET @sQueryType = 'TG'
+	ELSE IF @pApiName IN ('TeleBetMonitoringSMS','SCMv3_TeleBetMonitoringSMS')
+		SET @sQueryType = 'SMS_V2ARTICLE'
+	ELSE IF @pApiName = 'AgentStatusChangeSMS'
+		SET @sQueryType = 'SMS_SUNPEOPLE'
+	ELSE IF @pApiName = 'OpTeleBetMonitoringSMSToOpsMan'
+		SET @sQueryType = 'SMS_SUNPEOPLE'
+	ELSE IF @pApiName LIKE 'SUNERP_API%'
+		SET @sQueryType = 'SUNERP_API'
+	ELSE IF @pApiName LIKE 'SunFace%'
+		SET @sQueryType = 'SUNFACE'
+	ELSE IF @pApiName = 'SMS_SC' BEGIN
+		SET @sQueryType = 'SMS_SC';
+		--SET @sQueryType = 'SMS_UO';
+		SELECT TOP 1 @pQueryStr = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SCSMS_URL'; 
+		SET @sPriority = 1;
+	END
 	ELSE
 		SET @sQueryType = 'OTHER'
     
@@ -207,4 +270,6 @@ Begin Catch
 End Catch
 ExitWrite:
 END
+
+
 GO

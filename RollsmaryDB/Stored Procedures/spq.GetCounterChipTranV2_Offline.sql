@@ -108,15 +108,30 @@ BEGIN
 	-------------------------------------------------------------------------------------------------
 	--- 存卡
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1),
+			@sUseArcheCapitalTran VARCHAR(1)
+
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT; 	
+
+	SET @sTable = 'eCapitalTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCapitalTran OUTPUT; 	
 
 	;WITH cteAllWriteChipTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wCashChip, wNNChip, wType, wRemark, wUpdBy, wCustomerRid, wCurrCode
 		FROM RollsMary_Offline.dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wCashChip, wNNChip, wType, wRemark, wUpdBy, wCustomerRid, wCurrCode
-		FROM RollsMary_Offline.arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM RollsMary_Offline.arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
 	), cteAllReadChipTran AS (
 		SELECT ect.RowID, ect.wCompNo, ect.wCageCodeIn, ect.wDate, ect.wShift, ect.wCurDateTime, ect.wTranType, ect.wAgentCodeIn, ect.wCashChip, ect.wNNChip, ect.wType, ect.wRemark, ect.wUpdBy, ect.wCustomerRid, ect.wCurrCode
 		FROM RollsMary.dbo.eChipTran AS ect WITH (nolock)
@@ -127,7 +142,7 @@ BEGIN
 		FROM RollsMary.arch.vwChipTran AS vct WITH (nolock) 
 		LEFT JOIN cteAllWriteChipTran wct ON wct.RowID = vct.RowID
 		WHERE wct.RowID IS NULL
-		AND @sUseArch = 'Y'
+		AND @sUseArcheChipTran = 'Y'
 	), cteAllChipTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wCashChip, wNNChip, wType, wRemark, wUpdBy, wCustomerRid, wCurrCode
 		FROM cteAllWriteChipTran
@@ -168,7 +183,7 @@ BEGIN
 			FROM RollsMary.dbo.eCapitalTran AS ect WITH (NOLOCK)
 			UNION ALL
 			SELECT RowID,wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn,wAmount, wType, wRemark, wUpdBy, wCustomerRid, wCurrCode
-			FROM RollsMary.arch.vwCapitalTran AS vct WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			FROM RollsMary.arch.vwCapitalTran AS vct WITH (NOLOCK) WHERE @sUseArcheCapitalTran = 'Y'
 		)
 		INSERT INTO #sChipTran (wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wDepositor, wCustomerRowID, wCashChip, wNNChip, wType, 
 								wTypeDesc, wRemark, wCompCName, wCageCName, wAgentCode_Display, wAgentCName, wUserName)

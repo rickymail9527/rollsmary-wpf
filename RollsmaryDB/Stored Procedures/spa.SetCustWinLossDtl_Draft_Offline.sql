@@ -3,6 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
+
 CREATE PROCEDURE [spa].[SetCustWinLossDtl_Draft_Offline]
 (
     /*
@@ -112,7 +113,8 @@ BEGIN
     CREATE TABLE #sDataSet_OfflineRIDMapping
     (
         RowID BIGINT,
-        wTranDtlRID BIGINT,
+		wHeadTranDtlRID BIGINT ,
+		wTailTranDtlRID BIGINT ,
         wTableName VARCHAR(50),
         wOfflineRID BIGINT,
         wMappingStr VARCHAR(50),
@@ -217,18 +219,19 @@ BEGIN
                    ISNULL(wStatus, 'O'),
                    wEndTime,
                    ISNULL(wRemark, ''),
-                   wCapitalRemark_IPad,
-                   wLeaveRemark_IPad,
+                   ISNULL(wCapitalRemark_IPad, ''),
+                   ISNULL(wLeaveRemark_IPad, ''),
                    wUpdBy,
                    wUpdDt,
-                   wTableAmt_IPad
+                   ISNULL(wTableAmt_IPad, 0)
             FROM #sDataSet_CustWinLossDtl_Draft;
 
             --Offline Tran Dtl Row Mapping
             INSERT INTO #sDataSet_OfflineRIDMapping
             (
                 RowID,
-                wTranDtlRID,
+			    wHeadTranDtlRID ,
+				wTailTranDtlRID ,
                 wTableName,
                 wOfflineRID,
                 wMappingStr,
@@ -237,6 +240,7 @@ BEGIN
             )
             SELECT 0,
                    0,
+				   0,
                    'eCustWinLossDtl_Draft',
                    RowID,
                    '', --Append eCustWinLossTran GUID outside
@@ -259,15 +263,15 @@ BEGIN
             BEGIN
                 UPDATE cwr
                 SET wCustWinLossTranRID = dcwdd.wCustWinLossTranRID,
-                    wWinLoss = ISNULL(dcwdd.wWinLoss, 0),
+                    wWinLoss = ISNULL(dcwdd.wWinLoss, ISNULL(cwr.wWinLoss, 0)),
                     wStatus = ISNULL(dcwdd.wStatus, 'O'),
                     wEndTime = dcwdd.wEndTime,
                     wRemark = ISNULL(dcwdd.wRemark, ''),
-                    wCapitalRemark_IPad = dcwdd.wCapitalRemark_IPad,
-                    wLeaveRemark_IPad = dcwdd.wLeaveRemark_IPad,
+                    wCapitalRemark_IPad = ISNULL(dcwdd.wCapitalRemark_IPad, ISNULL(cwr.wCapitalRemark_IPad, '')),
+                    wLeaveRemark_IPad = ISNULL(dcwdd.wLeaveRemark_IPad, ISNULL(cwr.wLeaveRemark_IPad, '')),
                     wUpdBy = dcwdd.wUpdBy,
                     wUpdDt = dcwdd.wUpdDt,
-                    wTableAmt_IPad = dcwdd.wTableAmt_IPad
+                    wTableAmt_IPad = ISNULL(dcwdd.wTableAmt_IPad, cwr.wTableAmt_IPad)
                 FROM dbo.eCustWinLossDtl_Draft cwr
                     INNER JOIN #sDataSet_CustWinLossDtl_Draft AS dcwdd
                         ON cwr.wCustWinLossTranRID = dcwdd.wCustWinLossTranRID;
@@ -306,18 +310,19 @@ BEGIN
                        ISNULL(wStatus, 'O'),
                        wEndTime,
                        ISNULL(wRemark, ''),
-                       wCapitalRemark_IPad,
-                       wLeaveRemark_IPad,
+                       ISNULL(wCapitalRemark_IPad, ''),
+                       ISNULL(wLeaveRemark_IPad, ''),
                        wUpdBy,
                        wUpdDt,
-                       wTableAmt_IPad
+                       ISNULL(wTableAmt_IPad, 0)
                 FROM #sDataSet_CustWinLossDtl_Draft;
 
                 --Offline Tran Dtl Row Mapping
                 INSERT INTO #sDataSet_OfflineRIDMapping
                 (
                     RowID,
-                    wTranDtlRID,
+			        wHeadTranDtlRID ,
+					wTailTranDtlRID ,
                     wTableName,
                     wOfflineRID,
                     wMappingStr,
@@ -326,6 +331,7 @@ BEGIN
                 )
                 SELECT 0,
                        0,
+					   0,
                        'eCustWinLossDtl_Draft',
                        RowID,
                        '', -- Append eCustWinLossTran Guid outside
@@ -359,7 +365,8 @@ BEGIN
             SET @pOfflineRIDMappingXML =
             (
                 SELECT sdsorm.RowID,
-                       sdsorm.wTranDtlRID,
+                       sdsorm.wHeadTranDtlRID,
+                       sdsorm.wTailTranDtlRID,
                        sdsorm.wTableName,
                        sdsorm.wOfflineRID,
                        sdsorm.wMappingStr,
@@ -427,6 +434,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sDataSet_OfflineRIDMapping') IS NOT NULL
         DROP TABLE #sDataSet_OfflineRIDMapping;
 END;
+
 
 
 

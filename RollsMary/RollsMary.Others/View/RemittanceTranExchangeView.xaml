@@ -264,7 +264,7 @@
                                             Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                             CommandParameter="{Binding}"
                                             Content="{x:Static lang:Lang.global_txtDetails}"
-                                            Visibility="{Binding VisExchangeBtn, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                                            Visibility="{Binding VisExchangeDtlBtn, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Button.Style>
                                                 <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
                                             </Button.Style>
@@ -274,9 +274,30 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
+                        <DataGridTemplateColumn>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Button
+                                            Width="50"
+                                            Margin="0,0,5,0"
+                                            Command="{Binding DataContext.CancelCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                            CommandParameter="{Binding}"
+                                            Content="{x:Static lang:Lang.global_btnCancel}"
+                                            Visibility="{Binding VisExchangeBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <Button.Style>
+                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                            </Button.Style>
+                                        </Button>
+
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
 
 
-                        <DataGridTextColumn
+
+                        <!--<DataGridTextColumn
                             Width="Auto"
                             MinWidth="130"
                             Binding="{Binding Amt_CS, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
@@ -285,7 +306,7 @@
                             Width="Auto"
                             MinWidth="130"
                             Binding="{Binding Amt_CR, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                            Header="{x:Static lang:Lang.txtRemittanceAmt_CR}" />
+                            Header="{x:Static lang:Lang.txtRemittanceAmt_CR}" />-->
 
                         <DataGridTemplateColumn Header="{x:Static lang:Lang.txtStatus}">
                             <DataGridTemplateColumn.CellTemplate>
@@ -302,17 +323,42 @@
                         </DataGridTemplateColumn>
 
 
-                        <DataGridTextColumn
+                        <DataGridTemplateColumn>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <TextBlock
+                                            Width="Auto"
+                                            MinWidth="130"
+                                            Text="{x:Static lang:Lang.txtIsPriority}"
+                                            Visibility="{Binding IsPriority, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!--<DataGridTextColumn
                             Width="Auto"
                             MinWidth="130"
-                            Binding="{Binding UpdByMapCName}"
-                            Header="{x:Static lang:Lang.global_txtMapUpdBy}" />
+                            Binding="{x:Static lang:Lang.txtIsPriority}"
+                            Visibility="{Binding IsPriority, Converter={StaticResource YesNoToVisibilityConverter}}" />-->
 
                         <DataGridTextColumn
                             Width="Auto"
                             MinWidth="130"
-                            Binding="{Binding AuthByMapCName}"
-                            Header="{x:Static lang:Lang.global_txtMapAuthBy}" />
+                            Binding="{Binding RecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optRe:RecStatusOptLst.Options}}" />
+
+                        <DataGridTextColumn
+                            Width="Auto"
+                            MinWidth="130"
+                            Binding="{Binding UpdByCName}"
+                            Header="{x:Static lang:Lang.global_txtRemittanceUpdBy}" />
+
+                        <DataGridTextColumn
+                            Width="Auto"
+                            MinWidth="130"
+                            Binding="{Binding AuthByCName}"
+                            Header="{x:Static lang:Lang.global_txtRemittanceAuthBy}" />
 
                         <DataGridTextColumn
                             Width="Auto"
@@ -369,15 +415,15 @@
                                                     <GridViewColumn CellTemplate="{StaticResource Template_DataGrid_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding CName}" Header="{x:Static lang:Lang.wCName}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.global_txtRefNo}" />
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wTranType}">
+                                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wTranType}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <TextBlock Foreground="{Binding TranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemittanceTransTypeLst.Options}}" Text="{Binding TranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemittanceTransTypeLst.Options}}" />
+                                                                <TextBlock Foreground="{Binding TranTypeRecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemittanceTransTypeLst.Options}}" Text="{Binding TranTypeRecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemittanceTransTypeLst.Options}}" />
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
 
-                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtTransferCard}">
+                                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtTransferCard}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <TextBlock Text="{Binding Store, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemittanceStoreLst.Options}}" />
@@ -385,13 +431,33 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
 
-                                                    <GridViewColumn DisplayMemberBinding="{Binding Amt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                                                    <!--<GridViewColumn DisplayMemberBinding="{Binding Amt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding HandlingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wHandlingAmt10K}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding TransferredAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTranAmt10k}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding TransferredAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTranAmt10k}" />-->
+                                                    <GridViewColumn
+                                                        Width="80"
+                                                        DisplayMemberBinding="{Binding FromCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                                        Header="{x:Static lang:Lang.global_txtCurrCode}" />
+                                                    <GridViewColumn
+                                                        Width="80"
+                                                        DisplayMemberBinding="{Binding DisplayAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                        Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                                                    <GridViewColumn
+                                                        Width="80"
+                                                        DisplayMemberBinding="{Binding DisplayHandlingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                        Header="{x:Static lang:Lang.wHandlingAmt10K}" />
+                                                    <GridViewColumn
+                                                        Width="80"
+                                                        DisplayMemberBinding="{Binding ToCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                                        Header="{x:Static lang:Lang.global_txtToCurrCode}" />
+                                                    <GridViewColumn
+                                                        Width="80"
+                                                        DisplayMemberBinding="{Binding DisplayTranAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                        Header="{x:Static lang:Lang.txtTranAmt10k}" />
+
+
                                                     <GridViewColumn DisplayMemberBinding="{Binding Remark}" Header="{x:Static lang:Lang.global_txtRemark}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding UpdDT, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding UpdByCName}" Header="{x:Static lang:Lang.wUpdByLastCName}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding AuthByCName}" Header="{x:Static lang:Lang.global_txtAuthorize}" />
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>

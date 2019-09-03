@@ -3,9 +3,8 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
-
 CREATE VIEW [mdRpt].[vwAgentRollTran_MD]
+--2019-05-28  有從 eTelebetTranInfo_EasyBet讀取EASTBET 的WINLOSS 跟ROLLING 的SP/View都要加上E城數據(TelebetTranDailySnapshot) 
 AS
 	WITH cteRollTran AS (
 		SELECT
@@ -57,6 +56,17 @@ AS
 			  ettieb.wCompNo,
 			  ettieb.wCageCodeIn
 	),
+	--2019-05-28 E城數據 
+	cteRollingWinLossSCMv3Snapshot AS (
+	    SELECT ttds.AdmissionID AS wSessionID,
+			tt.CurrCode AS wCurrCode,
+			ttds.CompNo AS wCompNo,
+			tt.CageCodeIn AS wCageCodeIn,
+			SUM(ISNULL(ttds.WinLoss,0)) AS wSCMv3WinLossSum
+		FROM SUNERP.dbo.TelebetTranDailySnapshot ttds
+			   INNER JOIN SUNERP.dbo.TelebetTran tt ON tt.AdmissionID = ttds.AdmissionID
+		GROUP BY ttds.AdmissionID, tt.CurrCode,ttds.CompNo,tt.CageCodeIn
+		 ),
 	cteMonthRate AS
     (
 		SELECT wYearMth
@@ -84,7 +94,7 @@ AS
 		cr.wRoll_S,
 		cr.wRoll_Total,
 		--
-		ISNULL(cw.wWinLoss,0) + ISNULL(eb.wEasyBetWinLossSum,0) AS wWinLoss,
+		ISNULL(cw.wWinLoss,0) + ISNULL(eb.wEasyBetWinLossSum,0) + ISNULL(ctw.wSCMv3WinLossSum,0) AS wWinLoss,
 		cmr.wFxRate,
 		--
 		cr.wRoll_Key_C,
@@ -108,9 +118,17 @@ AS
 		AND ert.wCurrCode = eb.wCurrCode
 		AND ert.wCompNo = eb.wCompNo
 		AND ert.wCageCodeIn = eb.wCageCodeIn
+    LEFT JOIN cteRollingWinLossSCMv3Snapshot ctw --2019-05-28 加上E城
+	    ON ctw.wSessionID = ert.wTelbSessionID
+		AND ert.wCurrCode = ctw.wCurrCode
+		AND ert.wCompNo = ctw.wCompNo
+		AND ert.wCageCodeIn = ctw.wCageCodeIn
+
 	INNER JOIN cteMonthRate cmr
 		ON cmr.wCurrCode = ert.wCurrCode
 			AND cmr.wYearMth = cr.wYearMth
+	WHERE ma.wLineGrp <> 'V'
+
 
 
 

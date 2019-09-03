@@ -69,6 +69,7 @@ BEGIN
 			SET @sLicenseKey = 
 			CASE WHEN @pType = 'TG' THEN 'TG_API_LICENSE_KEY'
 			WHEN @pType = 'SUN' THEN 'SUN_API_LICENSE_KEY'
+			WHEN @pType = 'SUNTRIP' THEN 'SUNTRIP_API_LICENSE_KEY'
 			ELSE 'Not Support Type' END 
 
 
@@ -359,6 +360,7 @@ ReGen:
 
 			
 END
+
 
 
 GO

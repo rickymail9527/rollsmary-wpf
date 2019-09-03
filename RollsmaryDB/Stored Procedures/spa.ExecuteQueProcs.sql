@@ -5,7 +5,8 @@ GO
 CREATE PROCEDURE [spa].[ExecuteQueProcs]
 	/*
 		版面: Execute Queue Process
-		Special Handle: 存款回贈
+		Special Handle: 回贈
+     2019-06-13  處理Lock問題
 	*/
 	@pRowId BIGINT,
 	@pRtnBatchNo NVARCHAR(30) = '' OUTPUT
@@ -27,7 +28,7 @@ BEGIN
 		BEGIN TRAN
 		--SELECT TOP 1 @vUserId = RowID FROM mUsr WHERE wUsrId = 'SYSTEM'
 		--UPDATE eQueProcs SET wStatus = 'P', wUpdBy = @vUserId, wUpdDt = GETDATE() WHERE RowID = @pRowId
-		SELECT @dSpName = wSpName, @dSpParam = wSpParam, @dProcsType = wProcsType, @dStatus = wStatus FROM eQueProcs WHERE RowID = @pRowId
+		SELECT @dSpName = wSpName, @dSpParam = wSpParam, @dProcsType = wProcsType, @dStatus = wStatus FROM eQueProcs WITH (ROWLOCK,UPDLOCK) WHERE RowID = @pRowId
 		SET @vSqlStr = N'EXEC ' + @dSpName + N' ' + @dSpParam-- + N', @pErrCode=@pErrCode OUTPUT, @pErrMsg=@pErrMsg OUTPUT'
 		
 		DECLARE @pRtnGuid VARCHAR(30) = '';
@@ -73,6 +74,18 @@ BEGIN
 			END
 			ELSE IF @dProcsType = 'IOUWARNSMS' BEGIN
 				SET @pErrCode = 0;
+			END		
+			ELSE IF @dProcsType  = 'SCMV3_TELEBET_EXCHANGE' BEGIN 
+				--OP#19874, R#55392  ExchangeData加上Queue處理發SMS  2019-01-25 
+				SELECT @vSqlStr as v1sqlsTR;
+				EXEC sp_executesql 
+				@vSqlStr,
+				N'@pRtnGuid AS NVARCHAR(30) OUTPUT, @pErrCode AS INT OUTPUT, @pErrMsg AS NVARCHAR(200) OUTPUT',
+				@pRtnGuid = @pRtnGuid OUTPUT,
+				@pErrCode = @pErrCode OUTPUT,
+				@pErrMsg = @pErrMsg OUTPUT
+
+				SET @pRtnBatchNo = @pRtnGuid;
 			END
 			ELSE BEGIN
 				EXEC sp_executesql 

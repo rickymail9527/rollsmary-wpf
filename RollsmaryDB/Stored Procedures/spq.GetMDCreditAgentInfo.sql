@@ -29,7 +29,7 @@ BEGIN
 	DECLARE @sTemp TABLE(
 		wAgentCodeIn VARCHAR(14),
 		wAgentCode_Display NVARCHAR(30),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wAgentGamblersRatio NVARCHAR(30),
 		wLastInDateTime DATETIME2(2),
 		wPhoneContactCount int,
@@ -172,18 +172,27 @@ BEGIN
 		AND (@pLineGrp ='' OR @pLineGrp IN (ma.wLineGrp,ma.wViewGrp)) --2017-05-17 R#30577 加上wLineGrp處理
 	-------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wInDateTime, wPeriodCodeIn, wCustWinLoss, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wInDateTime, wPeriodCodeIn, wCustWinLoss, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wInDateTime, wPeriodCodeIn, wCustWinLoss, wCurrCode from dbo.eRollTran WITH (nolock)
 	), 
 	cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wYear, wMonth, wCurrCode, wFxRate, wFxRateChip, wRolling from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wYear, wMonth, wCurrCode, wFxRate, wFxRateChip, wRolling from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wYear, wMonth, wCurrCode, wFxRate, wFxRateChip, wRolling from dbo.eRollTranDtl WITH (nolock)
 	), 
@@ -231,7 +240,7 @@ BEGIN
 	cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 	),
 	cteLastContactAgentInfo
 	AS (
@@ -316,8 +325,8 @@ BEGIN
 		--Get Agent credit
 		SELECT sral.wAgentCodeIn,
 			ISNULL(mac.wCapitalAmt, 0) + ISNULL(mac.wMthInterestAmt, 0) + ISNULL(mac.wCreditAmt, 0) + ISNULL(mac.wCreditCapitalAmt, 0) + ISNULL(mac.wMasterCasinoCreditAmt, 0) AS wCredit_Sum,
-			ISNULL(mac.wRealOutstanding_CAP, 0) + ISNULL(mac.wRealOutstanding_MTH, 0) + ISNULL(mac.wRealOutstanding_MASTER, 0) + ISNULL(mac.wRealOutstanding_CREDIT, 0) + ISNULL(mac.wOutstanding_IOU, 0) + ISNULL(mac.wOutstanding_CIO, 0) + ISNULL(mac.wOutstanding_CH, 0) + ISNULL(mac.wRealOutstanding_F, 0) + ISNULL(mac.wRealOutstanding_Y, 0) AS wRealOutstanding_Sum,
-			ISNULL(mac.wRealOutstanding_CAP_OD, 0) + ISNULL(mac.wRealOutstanding_MTH_OD, 0) + ISNULL(mac.wRealOutstanding_MASTER_OD, 0) + ISNULL(mac.wRealOutstanding_CREDIT_OD, 0) + ISNULL(mac.wRealOutstanding_IOU_OD, 0) + ISNULL(mac.wRealOutstanding_CIO_OD, 0) + ISNULL(mac.wOutstanding_CH_OD, 0) + ISNULL(mac.wRealOutstanding_F_OD, 0) + ISNULL(mac.wRealOutstanding_Y_OD, 0) AS wRealOutstanding_OD_Sum
+			ISNULL(mac.wRealOutstanding_CAP, 0) + ISNULL(mac.wRealOutstanding_MTH, 0) + ISNULL(mac.wRealOutstanding_MASTER, 0) + ISNULL(mac.wRealOutstanding_CREDIT, 0) + ISNULL(mac.wOutstanding_IOU, 0) + ISNULL(mac.wOutstanding_CIO, 0) + ISNULL(mac.wOutstanding_CH, 0) + ISNULL(mac.wRealOutstanding_F, 0) + ISNULL(mac.wRealOutstanding_Y, 0) + ISNULL(mac.wRealOutstanding_POKER, 0) AS wRealOutstanding_Sum,
+			ISNULL(mac.wRealOutstanding_CAP_OD, 0) + ISNULL(mac.wRealOutstanding_MTH_OD, 0) + ISNULL(mac.wRealOutstanding_MASTER_OD, 0) + ISNULL(mac.wRealOutstanding_CREDIT_OD, 0) + ISNULL(mac.wRealOutstanding_IOU_OD, 0) + ISNULL(mac.wRealOutstanding_CIO_OD, 0) + ISNULL(mac.wOutstanding_CH_OD, 0) + ISNULL(mac.wRealOutstanding_F_OD, 0) + ISNULL(mac.wRealOutstanding_Y_OD, 0) + ISNULL(mac.wRealOutstanding_POKER_OD, 0) AS wRealOutstanding_OD_Sum
 		FROM #sRespAgentList sral
 		LEFT JOIN dbo.mAgentCredit mac
 			ON mac.wAgentCodeIn = sral.wAgentCodeIn
@@ -456,6 +465,7 @@ BEGIN
 		DROP TABLE #sRespAgentList
 
 END
+
 
 
 

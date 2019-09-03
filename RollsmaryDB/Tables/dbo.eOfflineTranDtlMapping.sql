@@ -1,7 +1,8 @@
 CREATE TABLE [dbo].[eOfflineTranDtlMapping]
 (
 [RowID] [bigint] NOT NULL,
-[wTranDtlRID] [bigint] NOT NULL,
+[wHeadTranDtlRID] [bigint] NOT NULL CONSTRAINT [DF_eOfflineTranDtlMapping_wHeadTranDtlRID] DEFAULT ((0)),
+[wTailTranDtlRID] [bigint] NOT NULL CONSTRAINT [DF_eOfflineTranDtlMapping_wTailTranDtlRID] DEFAULT ((0)),
 [wTableName] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOfflineRID] [bigint] NOT NULL,
 [wMappingStr] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,

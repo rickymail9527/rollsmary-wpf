@@ -151,6 +151,11 @@ BEGIN
 		r.wMType in ('IOU','CH')
 
 	-- Update related Special IOU Info.
+	;WITH cteAllSpecialIOUTran AS (
+		  SELECT RowID, wRemark, wUpdBy, wCustomerRid FROM dbo.eSpecialIOUTran AS eit WITH ( NOLOCK )
+		  UNION ALL
+		  SELECT RowID, wRemark, wUpdBy, wCustomerRid FROM arch.vwSpecialIOUTran AS vit WITH ( NOLOCK )
+	)
 	update r set
 		r.wBorrower=ISNULL(mc.wCustCName,''),
 		r.wRemark=isnull(iou.wRemark,''),
@@ -158,7 +163,7 @@ BEGIN
 	from 
 		#RtnData r
 	inner join
-		dbo.eSpecialIOUTran iou with (nolock) on iou.RowID=r.wRefRID
+		cteAllSpecialIOUTran iou with (nolock) on iou.RowID=r.wRefRID
 	left Join 
 		mCustomer mc WITH (NOLOCK)  on mc.RowID = iou.wCustomerRid
 	inner join 

@@ -22,33 +22,33 @@ AS
 	BEGIN
 		SET NOCOUNT ON;
 	--SET FMTONLY OFF
-	/*--
-DECLARE @RtnTable TABLE(
-		wAgentCodeIn							varchar(18),
-		wAgentCode_Display						NVARCHAR(30),
-		wAgentCName								NVARCHAR(30),
-		wCountry								NVARCHAR(200),
-		wCreditExpiryDate						DATE,
-		wCapitalAmt								NUMERIC(18, 4),
-		wCreditAmt								NUMERIC(18, 4),
-		wCreditCapitalAmt						NUMERIC(18, 4),
-		wForeignCapitalAmt						NUMERIC(18, 4),
-		wMthInterestAmt							NUMERIC(18, 4),
-		wCashLoanAmt							NUMERIC(18, 4),
-		wCreditAmtYellow						NUMERIC(18, 4),
-		wCreditAmtForeign						NUMERIC(18, 4),
-		wTotCreditAmt							NUMERIC(18, 4),
-		wOutStanding							NUMERIC(18, 4),
-		wOutStandingExpire						NUMERIC(18, 4),
-		wFreezeAmt								NUMERIC(18, 4),
-		wIOUTypeCReturnAmt						NUMERIC(18, 4),
-		wRollingAmt								NUMERIC(18, 4),
-		wCustWinLossAmt							NUMERIC(18, 4),
-		wUpdDt									DATETIME2(7)		
-	)
-	SELECT * FROM @RtnTable
-		RETURN
-	*/
+	
+	--DECLARE @RtnTable TABLE(
+	--	wAgentCodeIn							varchar(18),
+	--	wAgentCode_Display						NVARCHAR(30),
+	--	wAgentCName								NVARCHAR(50),
+	--	wCountry								NVARCHAR(200),
+	--	wCreditExpiryDate						DATE,
+	--	wCapitalAmt								NUMERIC(18, 4),
+	--	wCreditAmt								NUMERIC(18, 4),
+	--	wCreditCapitalAmt						NUMERIC(18, 4),
+	--	wForeignCapitalAmt						NUMERIC(18, 4),
+	--	wMthInterestAmt							NUMERIC(18, 4),
+	--	wCashLoanAmt							NUMERIC(18, 4),
+	--	wCreditAmtYellow						NUMERIC(18, 4),
+	--	wCreditAmtForeign						NUMERIC(18, 4),
+	--	wTotCreditAmt							NUMERIC(18, 4),
+	--	wOutStanding							NUMERIC(18, 4),
+	--	wOutStandingExpire						NUMERIC(18, 4),
+	--	wFreezeAmt								NUMERIC(18, 4),
+	--	wIOUTypeCReturnAmt						NUMERIC(18, 4),
+	--	wRollingAmt								NUMERIC(18, 4),
+	--	wCustWinLossAmt							NUMERIC(18, 4),
+	--	wUpdDt									DATETIME2(7)		
+	--)
+	--SELECT * FROM @RtnTable
+	--	RETURN
+	
 		DECLARE	@sCurrRateLst TABLE
 			(
 			  wCurrCode VARCHAR(3),
@@ -60,7 +60,7 @@ DECLARE @RtnTable TABLE(
 			(
 			  wAgentCodeIn VARCHAR(14),
 			  wAgentCode_Display NVARCHAR(30),
-			  wAgentCName NVARCHAR(30),
+			  wAgentCName NVARCHAR(50),
 			  wCountry NVARCHAR(200),
 			  wLineGrp NVARCHAR(10),
 			  UNIQUE ( wAgentCodeIn ASC )
@@ -282,7 +282,7 @@ DECLARE @RtnTable TABLE(
 			  wAgentCodeIn VARCHAR(14),
 			  wAgentCode NVARCHAR(20),
 			  wAgentCode_Display NVARCHAR(30),
-			  wAgentCName NVARCHAR(30),
+			  wAgentCName NVARCHAR(50),
 			  wSort1 NVARCHAR(20),
 			  wSort2 NVARCHAR(20),
 			  wSort3 NVARCHAR(20),
@@ -418,7 +418,7 @@ DECLARE @RtnTable TABLE(
 				  wCreditAmtForeign )
 				SELECT
 					ec.wAgentCodeIn,
-					ISNULL(ec.wCreditExpiryDate, CONVERT(DATE, DATEADD(DAY, @sCreditExpiryDay, MAX(ec.wCurDateTime)))) AS wCreditExpiryDate,
+					ISNULL(MAX(ec.wCreditExpiryDate), CONVERT(DATE, DATEADD(DAY, @sCreditExpiryDay, MAX(ec.wCurDateTime)))) AS wCreditExpiryDate,
 					SUM(ISNULL(ec.wCapitalAmt, 0) * crl.wFxRate) AS wCapitalAmt,
 					SUM(ISNULL(ec.wCreditAmt, 0) * crl.wFxRate) AS wCreditAmt,
 					SUM(ISNULL(ec.wCreditCapitalAmt, 0) * crl.wFxRate) AS wCreditCapitalAmt,
@@ -437,9 +437,8 @@ DECLARE @RtnTable TABLE(
 					(@pIncludeAll = 'Y' OR ec.wStatus = 'O')
 					AND (ISNULL(ec.wCreditExpiryDate, CONVERT(DATE, DATEADD(DAY, @sCreditExpiryDay, ec.wCurDateTime))) BETWEEN @pFDate AND @pTDate) 
 				GROUP BY
-					ec.wAgentCodeIn,
-					ec.wCreditExpiryDate;
-		WITH	cteAgentLineGrp
+					ec.wAgentCodeIn
+		;WITH	cteAgentLineGrp
 				  AS (
 					   SELECT
 						wLineGrp
@@ -523,18 +522,29 @@ DECLARE @RtnTable TABLE(
 
 	SELECT @sYearMth = SUBSTRING(@pYearMth, 1, 4) + '-' + SUBSTRING(@pYearMth, 5, 6)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 		;WITH cteAllRollTran AS
 	     (
-	         Select RowID, wTranNo, wAgentCodeIn, wCustWinLoss, wCurrCode, wPeriodCodeIn, wCageCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+	         Select RowID, wTranNo, wAgentCodeIn, wCustWinLoss, wCurrCode, wPeriodCodeIn, wCageCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 	         UNION ALL
 	         Select RowID, wTranNo, wAgentCodeIn, wCustWinLoss, wCurrCode, wPeriodCodeIn, wCageCodeIn from dbo.eRollTran WITH (nolock)
 	     ), cteAllRollTranDtl AS
 	     (
 	         Select RowID, wTranNo, wYear, wMonth, wRolling, wCurrCode
-	         from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+	         from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 	         UNION ALL
 	         Select RowID, wTranNo, wYear, wMonth, wRolling, wCurrCode
 	         from dbo.eRollTranDtl WITH (nolock)
@@ -687,9 +697,9 @@ DECLARE @RtnTable TABLE(
 				ec.wCreditExpiryDate,
 				ISNULL(rd.wTTLFreezeAmt, 0) AS wFreezeAmt,
 				ISNULL(rd.wRealOutstanding_CAP, 0) + ISNULL(rd.wRealOutstanding_IOU, 0) + ISNULL(rd.wRealOutstanding_CIO, 0) + ISNULL(rd.wOutstanding_CH, 0)
-				+ ISNULL(rd.wRealOutstanding_Y, 0) + ISNULL(rd.wRealOutstanding_F, 0) AS wOutStanding,
+				+ ISNULL(rd.wRealOutstanding_Y, 0) + ISNULL(rd.wRealOutstanding_F, 0) + ISNULL(rd.wRealOutstanding_POKER, 0) AS wOutStanding,
 				ISNULL(rd.wRealOutstanding_CAP_OD, 0) + ISNULL(rd.wRealOutstanding_IOU_OD, 0) + ISNULL(rd.wRealOutstanding_CIO_OD, 0) + ISNULL(rd.wOutstanding_CH_OD, 0)
-				+ ISNULL(rd.wOutstanding_Y_OD, 0) + ISNULL(rd.wOutstanding_F_OD, 0) AS wOutStandingExpire,
+				+ ISNULL(rd.wOutstanding_Y_OD, 0) + ISNULL(rd.wOutstanding_F_OD, 0) + ISNULL(rd.wOutstanding_POKER_OD, 0) AS wOutStandingExpire,
 				( ISNULL(cwdl.wIOUTypeCReturnAmt, 0) + ISNULL(cwdl.wSpecialIOUTypeCReturnAmt, 0) ) AS wIOUTypeCReturnAmt,
 				ISNULL(cwdl.wRollingAmt, 0) AS wRollingAmt,
 				ISNULL(cwdl.wCustWinLossAmt, 0) AS wCustWinLossAmt,
@@ -704,7 +714,7 @@ DECLARE @RtnTable TABLE(
 				ON iosl.wAgentCodeIn = ec.wAgentCodeIn
 				--LEFT JOIN @AgentSummaryDataLst rd
 				LEFT JOIN dbo.mAgentCredit rd --2018-05-23 即時唱M太久了，所以改成mAgentCredit，不過要把唱M的時間Get出去
-				ON rd.wAgentCodeIn = ec.wAgentCodeIn
+				ON rd.wAgentCodeIn = ec.wAgentCodeIn AND rd.wType = 'LIVE'
 				LEFT JOIN cteWithDownline cwdl
 				ON cwdl.wLvlAgentCodeIn = ec.wAgentCodeIn
 				LEFT JOIN dbo.mAgent AS ma			--20170516 R#30577 加上wLineGrp處理
@@ -722,6 +732,7 @@ DECLARE @RtnTable TABLE(
 			DROP TABLE #sTmpLevelListOwn
 		
 	END;
+
 
 
 

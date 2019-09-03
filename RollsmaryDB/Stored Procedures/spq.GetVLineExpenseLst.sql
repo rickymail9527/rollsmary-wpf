@@ -18,9 +18,9 @@ CREATE PROCEDURE  [spq].[GetVLineExpenseLst]
 AS
 BEGIN
 	SET NOCOUNT ON;
-	DECLARE @dFDate AS Datetime,
-			@dTDate AS Datetime,
-			@dData	AS Datetime;
+	DECLARE @dFDate AS DATETIME2,
+			@dTDate AS DATETIME2,
+			@dData	AS DATETIME2;
 
 
 	IF @pPageSize <=0 BEGIN
@@ -33,7 +33,7 @@ BEGIN
 
 
 	IF (ISNULL(@pYearMonth, '') <> '' AND LEN(@pYearMonth) = 6) BEGIN
-		SET @dData = CONVERT(DATETIME,@pYearMonth+'01');
+		SET @dData = CONVERT(DATETIME2,@pYearMonth+'01');
 			--FirstDayOfMonth & LastDayOfMonth
 		SET @dFDate =  DATEADD(mm , DATEDIFF (mm, 0, @dData ), 0) ;
 		SET @dTDate =  DATEADD(mm , DATEDIFF (mm, 0, @dData )+1, -1 );
@@ -48,14 +48,19 @@ BEGIN
 		SET @dFDate = NULL;
 		SET @dTDate = NULL;
 	END
+	
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchExpTran VARCHAR(1);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@dFDate)
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = @dFDate;
+
 
 	;WITH cteAllExpTran AS (
-		  SELECT eet.wAgentCodeIn, eet.RowID, eet.wCompNo, eet.wExpType,eet.wAmount, eet.wCustName, eet.wDate, eet.wCurDateTime FROM dbo.eExpTran AS eet WITH (NOLOCK)
+		  SELECT eet.wAgentCodeIn, eet.RowID, eet.wCompNo, eet.wExpType, eet.wCurCode, eet.wAmount, eet.wCustName, eet.wDate, eet.wCurDateTime FROM dbo.eExpTran AS eet WITH (NOLOCK)
 		  UNION ALL
-		  SELECT vet.wAgentCodeIn, vet.RowID, vet.wCompNo, vet.wExpType,vet.wAmount, vet.wCustName, vet.wDate, vet.wCurDateTime FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  SELECT vet.wAgentCodeIn, vet.RowID, vet.wCompNo, vet.wExpType, vet.wCurCode, vet.wAmount, vet.wCustName, vet.wDate, vet.wCurDateTime FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArchExpTran = 'Y'
 	),
 	tResult AS(
 		SELECT  ROW_NUMBER() OVER(ORDER BY 
@@ -70,7 +75,7 @@ BEGIN
 	),tCount AS(
 		SELECT COUNT(*) AS wRecordCount FROM tResult
 	)
-	SELECT tResult.RowID, tResult.wAgentCode, tResult.wCompNo, tResult.wExpType,tResult.wAmount, tResult.wCustName, tResult.wDate, tResult.wCurDateTime, tCount.wRecordCount 
+	SELECT tResult.RowID, tResult.wAgentCode, tResult.wCompNo, tResult.wExpType, wCurrCode = tResult.wCurCode, tResult.wAmount, tResult.wCustName, tResult.wDate, tResult.wCurDateTime, tCount.wRecordCount 
 		FROM tResult, tCount
 		--WHERE wRowNum BETWEEN @dFirstRow AND (CASE WHEN @dLastRow = 0 THEN tCount.wRecordCount ELSE @dLastRow END)
 		ORDER BY tResult.wRowNum

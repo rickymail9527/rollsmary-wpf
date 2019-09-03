@@ -624,7 +624,7 @@ namespace RollsMary.Share.IM.Service {
             if (array.Length == 2) {
                 userid = array[0];
                 name = array[1];
-            } else if (array.Length == 3) {
+            } else if (array.Length >= 3) {
                 dept = array[0];
                 userid = array[1];
                 name = array[2];

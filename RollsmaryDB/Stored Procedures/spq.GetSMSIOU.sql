@@ -68,8 +68,8 @@ BEGIN
 	END
 	SELECT @sLocationCName = wTitle FROM mLookUpLang WHERE wLang = 'CHN_T' and wCode = @sIOULocationGrp and wType = 'LOCATIONGRP'
 	SELECT @sLocationEName = wTitle FROM mLookUpLang WHERE wLang = 'ENG' and wCode = @sIOULocationGrp and wType = 'LOCATIONGRP'
-	/*	
-	DECLARE @tmpRtn TABLE(/
+		
+	DECLARE @tmpRtn TABLE(
 		RowID							bigint,
 		wCompNo							int,
 		wLocationGrp					varchar(15),
@@ -146,10 +146,11 @@ BEGIN
 		wBPlayAgentPortionStr			nvarchar(300),
 		wBPlayIsSecretPlay				char(1),
 		wRollSource						varchar(15), 
-		wMaxIOUHoldAmt					numeric(18,4)
+		wMaxIOUHoldAmt					numeric(18,4),
+		wRatio					        numeric(18,4)
 	)
-	SELECT * FROM @tmpRtn RETURN 
-	*/
+	--SELECT * FROM @tmpRtn RETURN 
+	
 	 CREATE TABLE #sAgentUpLv
     (
     	wUpAgentCodeIn  		varchar(14) NOT NULL DEFAULT '',
@@ -669,9 +670,11 @@ BEGIN
 			@sAgentPortionStr AS wBPlayAgentPortionStr,
 			@sBPlayIsSecretPlay AS wBPlayIsSecretPlay,
 			iou.wRollSource,
-			cimi.wMaxIOUHoldAmt
+			cimi.wMaxIOUHoldAmt,
+			ISNULL(tawt.wRatio,tawt2.Ratio) AS wRatio
 		FROM
 			eIOUTran AS iou WITH (NOLOCK)
+			--select wtelebetrid,* from eIOUTran where wtelebetrid in (select rowid from telb.eTelebetAgentWalletTran)
 		LEFT JOIN
 			mCage AS c ON iou.wCageCodeIn = c.wCageCodeIn
 		LEFT JOIN
@@ -712,6 +715,10 @@ BEGIN
 			mCustomer mc on iou.wCustomerRid=mc.RowID 
 		LEFT JOIN 
 			cteIOUTranMaxIOUHold cimi ON iou.wGuid = cimi.wGuid
+		LEFT JOIN 
+		    telb.eTelebetAgentWalletTran tawt ON tawt.wIOUGuid =  iou.wGuid
+		LEFT JOIN 
+		    SUNERP.dbo.TelebetWalletTran tawt2 ON tawt2.UUIDMarker =  iou.wGuid
 		WHERE
 			iou.RowID = @pRowID
 	END 
@@ -1059,7 +1066,7 @@ BEGIN
 			--iou.RowID, iou.wCompNo,wLocationGrp = @sIOULocationGrp,wLocationCName =  @sLocationCName, wLocationEName = @sLocationEName, iou.wCageCodeIn, iou.wDate, iou.wCurDateTime, iou.wShift, iou.wCounter, CAST (iou.wTranType AS varchar(5)), CAST (iou.wIOUType AS VARCHAR(10),CAST(iou.wType AS VARCHAR(1), iou.wAgentCodeIn, iou.wAgentCodeInRoll, 
 			iou.wAgentStaff, 
 			CASE WHEN (ISNULL(mc.wTelbCustomerID ,'') != '') THEN mc.wTelbCustomerID + ' ' ELSE '' END + isnull(mc.wCustCName,'') as wBorrower, 
-			iou.wOrgDate,CAST( iou.wRefNo AS VARCHAR(15)) AS wRefNo, iou.wCurrCode,
+			iou.wOrgDate,CAST( iou.wRefNo AS VARCHAR(15)) AS wRefNo, (CASE WHEN iou.wCurrCode = 'VND' THEN 'DONG' ELSE iou.wCurrCode END) AS wCurrCode,
 			iou.wAmount, wAmount_ToNew = iou.wAmount, iou.wPenaltyRtnAmount, iou.wPenaltyRtnRid,
 			iou.wCreditDay, iou.wPenaltyRate, iou.wRemark, iou.wGuarantorCodeIn, iou.wChqCodeIn, iou.wStatus, iou.wLastSettleDate, iou.wReturnType, iou.wTotSetAmt, 
 			--CAST (iou.wReferRID AS VARCHAR(15)) AS wReferRID, iou.wLinkRefNo, iou.wPeriodCodeIn, 
@@ -1102,7 +1109,8 @@ BEGIN
 			'' AS wBPlayAgentPortionStr,
 			'N' AS wBPlayIsSecretPlay,
 			iou.wRollSource,
-			cimi.wMaxIOUHoldAmt
+			cimi.wMaxIOUHoldAmt,
+			NULL AS wRatio
 		FROM
 			eSpecialIOUTran AS iou WITH (NOLOCK)
 		LEFT JOIN
@@ -1162,9 +1170,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sDirectCreditAccAgentLst') IS NOT NULL
 		DROP TABLE #sDirectCreditAccAgentLst
    END
-
-
-
 
 
 

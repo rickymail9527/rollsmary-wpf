@@ -260,6 +260,8 @@ namespace RollsMary.SignalR.Model {
                                             }
                                         } else if (__queryName == QueryName.SUNERP_TelebetTranFundInRequest) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.SUNERP_TelebetPropsChipTranRequest) {
+                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         } else if (__queryName == QueryName.SUNERP_TelebetTranList) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         } else if (__queryName == QueryName.SUNERP_PokerTranCentreRequest) {
@@ -509,7 +511,7 @@ namespace RollsMary.SignalR.Model {
                                     }
                                 }
 
-                                if(_latestUpdateTime == null)
+                                if (_latestUpdateTime == null)
                                     _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
 
                                 Func.SetLatestUpdateTime(__queryName, null, __connectionStr);

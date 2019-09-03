@@ -5,7 +5,7 @@ namespace RollsMary.Share.Models {
     public class PopupAgentSummaryListModel : ModelBase {
 
         public List<object> pDataSet { get; set; }
-
+        public List<object> pHeaderSet { get; set; }
         public GridView pView { get; set; }
 
         public string pTitle { get; set; }

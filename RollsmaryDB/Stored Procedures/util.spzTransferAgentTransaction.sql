@@ -38,7 +38,7 @@ CREATE PROCEDURE [util].[spzTransferAgentTransaction]
 
 	@pOldAgentCode	as nvarchar(20),
 	@pNewAgentCode	as nvarchar(20),
-	@pUpperAgentCode as nvarchar(20),
+	@pUpperAgentCode as nvarchar(20),			-- for checking outstanding Tran only, @pIsUpdate must 'N', the agent with downline 
 	@pUpdateType as nvarchar(100),		-- IOU,營運,海外,月息單,存單,轉碼,消費,凍M卡
 	--@pTransferMarker as nvarchar(1) = 'N',		-- IOU
 	--@pTransferYellowMarker as nvarchar(1) = 'N',		-- 營運
@@ -50,7 +50,7 @@ CREATE PROCEDURE [util].[spzTransferAgentTransaction]
 	--@pTransferCapitalF as nvarchar(1) = 'N',	-- 凍M卡	
 	@pYearMth varchar(6),						-- 201304
 	@pIsUpdate as varchar(1) = 'N',
-	@pAgentCodeInCheck as nvarchar(20) ='',
+	@pAgentCodeInCheck as nvarchar(20) ='',		-- for Checking, if AgentCodeIn existed
 	@pRtnCode int output,
 	@pErrMessage nvarchar(2000) output
 )
@@ -87,6 +87,22 @@ BEGIN
 	Insert into #sUpdateTypeList
 		SELECT item FROM dbo.fnSplit(@pUpdateType, ',')
 	SET @sIsNormalFlow = (CASE WHEN @pAgentCodeInCheck = '' THEN 'Y' ELSE 'N' END);
+
+	------------------------------------------------
+	-- Check Miss Match Parameter	
+	SELECT item AS wType
+	INTO #CheckUpdateTypeList
+	FROM dbo.fnSplit(N'IOU,營運U,海外U,月息單,存單,轉碼,消費,凍M卡,前食津,M息', ',')
+	----
+
+	IF (SELECT COUNT(*) FROM #sUpdateTypeList
+			WHERE wType NOT IN (SELECT wType FROM #CheckUpdateTypeList)) > 0 BEGIN
+		set @pRtnCode = 1
+		set @pErrMessage = 'Invalid @pUpdateType: ' +
+				ISNULL(STUFF((Select ', ' + wType From #sUpdateTypeList WHERE wType NOT IN (SELECT wType FROM #CheckUpdateTypeList) FOR XML PATH('')), 1, 2, ''),'')
+		raiserror (@pErrMessage, 11, 1)
+		GOTO spReturn
+	END
 	
 	------------------------------------------------	
 	IF (@sIsNormalFlow = 'Y') BEGIN
@@ -94,22 +110,26 @@ BEGIN
 			set @pRtnCode = 1
 			set @pErrMessage = 'if input pUpperAgentCode, pOldAgentCode And pNewAgentCode must be empty'
 			raiserror (@pErrMessage, 11, 1)
+			GOTO spReturn
 		END
 		IF (@pUpperAgentCode ='' And (@pOldAgentCode ='' or @pNewAgentCode ='')) BEGIN
 			set @pRtnCode = 1
 			set @pErrMessage = 'pOldAgentCode And pNewAgentCode must be input'
 			raiserror (@pErrMessage, 11, 1)
+			GOTO spReturn
 		END
 		IF (@pUpperAgentCode != '' And @pIsUpdate='Y') BEGIN
 			set @pRtnCode = 1
 			set @pErrMessage = 'if input pUpperAgentCode, pIsUpdate must be N'
 			raiserror (@pErrMessage, 11, 1)
+			GOTO spReturn
 		END
 	END
 	if (@pYearMth = '') BEGIN
 		set @pRtnCode = 1
 		set @pErrMessage = 'YearMth must be input'
 		raiserror (@pErrMessage, 11, 1)
+		GOTO spReturn
 	END
 	------------------------------------------------
 	Declare @pUpperAgentCount int, @sOldAgentCount int, @sOldAgentRid bigint, @sNewAgentCount int, @sBase int
@@ -128,6 +148,7 @@ BEGIN
 				set @pRtnCode = 2
 				set @pErrMessage = 'Old Upper AgentCode Not found'
 				raiserror (@pErrMessage, 11, 1)
+				GOTO spReturn
 			END
 			---
 
@@ -149,11 +170,13 @@ BEGIN
 				set @pRtnCode = 2
 				set @pErrMessage = 'Old/New AgentCode Not found (' + @pOldAgentCode +','+@pNewAgentCode +')'
 				raiserror (@pErrMessage, 11, 1)
+				GOTO spReturn
 			END
 			IF (@sOldAgentCount > 1 or @sNewAgentCount > 1) BEGIN
 				set @pRtnCode = 3
 				set @pErrMessage = 'Old/New AgentCode More Than One (' + @pOldAgentCode +','+@pNewAgentCode +')'
 				raiserror (@pErrMessage, 11, 1)
+				GOTO spReturn
 			END
 			---
 			INSERT INTO #sAgentRec
@@ -161,14 +184,12 @@ BEGIN
 		END
 	END
 	ELSE BEGIN
-			INSERT INTO #sAgentRec
-			EXEC util.spzCheckAgentOutstanding  @pAgentCodeInCheck, @pYearMth, 'N'
+		INSERT INTO #sAgentRec
+		EXEC util.spzCheckAgentOutstanding  @pAgentCodeInCheck, @pYearMth, 'N'
 	END
 
 --Select * from #sTmpLevelList; goto spReturn;
-	------------------------------------------------	
-	
-	------------------------------------------------	
+	------------------------------------------------		
 	DECLARE @sBeginTranCount INT
 	IF (@pIsUpdate ='Y' And @sIsNormalFlow = 'Y') BEGIN
 		-- skip RecalAgentIOU
@@ -182,6 +203,7 @@ BEGIN
 		BEGIN TRY
 			BEGIN TRAN	
 			--------------
+			--- At Last Process, Run RecalAgentIOU
 			IF (Select count(*) from #sUpdateTypeList Where wType = 'IOU') >0 BEGIN
 				WITH cteAllIOUTran AS (
 				    SELECT wAgentCodeIn, wAgentCodeInRoll, wRefNo, wTranType, wStatus, RowID FROM dbo.eIOUTran AS eit
@@ -198,7 +220,7 @@ BEGIN
 					From cteAllIOUTran u
 					Where u.wAgentCodeIn = @sOldAgentCodeIn 
 						  And (u.wRefNo In (Select wRefNo from cteAllIOUTran
-											Where wTranType In ('IO','SO','CIO') And wStatus='O' And wAgentCodeIn=@sOldAgentCodeIn)
+											Where wTranType In ('IO','SO','CIO','PO') And wStatus='O' And wAgentCodeIn=@sOldAgentCodeIn)
 								Or
 								u.RowID In (select i.wIOURid from cteAllIOUPenalty i 
 											 Where i.wMType = 'IOU' And (i.wYearMth) <= @pYearMth And i.wItemType ='' And i.wActionType ='' And i.wStatus = 'O'
@@ -207,6 +229,7 @@ BEGIN
 								)
 			END
 			--------------
+			--- At Last Process, Run RecalAgentIOU
 			IF (Select count(*) from #sUpdateTypeList Where wType = N'營運U') >0 BEGIN
 				WITH cteAllSpecialIOUTran AS (
 				    SELECT wAgentCodeIn, wAgentCodeInRoll, wRefNo, wTranType, wStatus, RowID, wType FROM dbo.eSpecialIOUTran AS esit
@@ -232,6 +255,7 @@ BEGIN
 							   )
 			END
 			--------------
+			--- At Last Process, Run RecalAgentIOU
 			IF (Select count(*) from #sUpdateTypeList Where wType = N'海外U') >0 BEGIN
 				WITH cteAllSpecialIOUTran AS (
 				    SELECT wAgentCodeIn, wAgentCodeInRoll, wRefNo, wTranType, wStatus, RowID, wType FROM dbo.eSpecialIOUTran AS esit
@@ -257,6 +281,7 @@ BEGIN
 							   )
 			END
 			--------------
+			--- At Last Process, Run RecalAgentBalWithLineGrp_Agent
 			IF (Select count(*) from #sUpdateTypeList Where wType = N'月息單') >0 BEGIN
 				WITH cteAllCapitalTran AS (
 				    SELECT wAgentCodeIn, wType, wRefNo, wTranType, wStatus FROM dbo.eCapitalTran AS ect
@@ -268,38 +293,42 @@ BEGIN
 					Where c.wAgentCodeIn = @sOldAgentCodeIn And wType='M'
 						  And c.wRefNo In (Select wRefNo from cteAllCapitalTran
 											Where wType='M' And wTranType='CS' And wStatus='O' And wAgentCodeIn=@sOldAgentCodeIn)
-				--- update Old Agent mAgentBal-wMthInterestAmt
-				;With cteAllCapitalTran AS (
-				    SELECT wAgentCodeIn, wCompNo, wAmount, wTotSetAmt, wType, wTranType, wStatus FROM dbo.eCapitalTran AS ect
-				    --UNION ALL
-				    --SELECT wAgentCodeIn, wCompNo, wAmount, wTotSetAmt, wType, wTranType, wStatus FROM arch.vwCapitalTran AS vct
-				),
-				TmpBal as (
-					Select wAgentCodeIn, wCompNo, isnull(sum(wAmount - wTotSetAmt),0) as wMthInterest 
-					from cteAllCapitalTran
-					Where wType ='M' And wTranType='CS' And wStatus='O' And wAgentCodeIn=@sOldAgentCodeIn
-					Group by wAgentCodeIn, wCompNo
-				)
-				Update b Set b.wMthInterestAmt=isnull(t.wMthInterest,0)
-					from dbo.mAgentBal b Left join TmpBal t on t.wAgentCodeIn = b.wAgentCodeIn And t.wCompNo = b.wCompNo
-					Where b.wAgentCodeIn=@sOldAgentCodeIn
-				--- update New Agent mAgentBal-wMthInterestAmt
-				;With cteAllCapitalTran AS (
-				    SELECT wAgentCodeIn, wCompNo, wAmount, wTotSetAmt, wType, wTranType, wStatus FROM dbo.eCapitalTran AS ect
-				    --UNION ALL
-				    --SELECT wAgentCodeIn, wCompNo, wAmount, wTotSetAmt, wType, wTranType, wStatus FROM arch.vwCapitalTran AS vct
-				),
-				TmpBal as (
-					Select wAgentCodeIn, wCompNo, isnull(sum(wAmount - wTotSetAmt),0) as wMthInterest 
-					from cteAllCapitalTran
-					Where wType ='M' And wTranType='CS' And wStatus='O' And wAgentCodeIn=@sNewAgentCodeIn
-					Group by wAgentCodeIn, wCompNo
-				)
-				Update b Set b.wMthInterestAmt=isnull(t.wMthInterest,0)
-					from dbo.mAgentBal b Left join TmpBal t on t.wAgentCodeIn = b.wAgentCodeIn And t.wCompNo = b.wCompNo
-					Where b.wAgentCodeIn=@sNewAgentCodeIn
+				/*
+					--- update Old Agent mAgentBal-wMthInterestAmt
+					;With cteAllCapitalTran AS (
+						SELECT wAgentCodeIn, wCompNo, wAmount, wTotSetAmt, wType, wTranType, wStatus FROM dbo.eCapitalTran AS ect
+						--UNION ALL
+						--SELECT wAgentCodeIn, wCompNo, wAmount, wTotSetAmt, wType, wTranType, wStatus FROM arch.vwCapitalTran AS vct
+					),
+					TmpBal as (
+						Select wAgentCodeIn, wCompNo, isnull(sum(wAmount - wTotSetAmt),0) as wMthInterest 
+						from cteAllCapitalTran
+						Where wType ='M' And wTranType='CS' And wStatus='O' And wAgentCodeIn=@sOldAgentCodeIn
+						Group by wAgentCodeIn, wCompNo
+					)
+					Update b Set b.wMthInterestAmt=isnull(t.wMthInterest,0)
+						from dbo.mAgentBal b Left join TmpBal t on t.wAgentCodeIn = b.wAgentCodeIn And t.wCompNo = b.wCompNo
+						Where b.wAgentCodeIn=@sOldAgentCodeIn
+				
+					--- update New Agent mAgentBal-wMthInterestAmt
+					;With cteAllCapitalTran AS (
+						SELECT wAgentCodeIn, wCompNo, wAmount, wTotSetAmt, wType, wTranType, wStatus FROM dbo.eCapitalTran AS ect
+						--UNION ALL
+						--SELECT wAgentCodeIn, wCompNo, wAmount, wTotSetAmt, wType, wTranType, wStatus FROM arch.vwCapitalTran AS vct
+					),
+					TmpBal as (
+						Select wAgentCodeIn, wCompNo, isnull(sum(wAmount - wTotSetAmt),0) as wMthInterest 
+						from cteAllCapitalTran
+						Where wType ='M' And wTranType='CS' And wStatus='O' And wAgentCodeIn=@sNewAgentCodeIn
+						Group by wAgentCodeIn, wCompNo
+					)
+					Update b Set b.wMthInterestAmt=isnull(t.wMthInterest,0)
+						from dbo.mAgentBal b Left join TmpBal t on t.wAgentCodeIn = b.wAgentCodeIn And t.wCompNo = b.wCompNo
+						Where b.wAgentCodeIn=@sNewAgentCodeIn
+				*/
 			END
 			--------------
+			--- At Last Process, Run RecalAgentBalWithLineGrp_Agent
 			IF (Select count(*) from #sUpdateTypeList Where wType = N'存單') >0 BEGIN
 				WITH cteAllChipTran AS (
 				    SELECT wAgentCodeIn, wRefNo, wType, wTranType, wStatus FROM dbo.eChipTran AS ect
@@ -313,6 +342,7 @@ BEGIN
 											Where wType='I' And wTranType='CS' And wStatus='O' And wAgentCodeIn=@sOldAgentCodeIn)
 			END
 			--------------
+			--- Need recal mAgentBalRollingDay, mAgentBalRollingMonth ?
 			IF (Select count(*) from #sUpdateTypeList Where wType = N'轉碼') >0 BEGIN
 				WITH cteAllRollTran AS (
 				    SELECT wAgentCodeIn, wTranNo FROM dbo.eRollTran AS ert
@@ -355,6 +385,7 @@ BEGIN
 						AND e.wExpGroup != 'UO'
 			END
 			--------------
+			--- At Last Process, Run RecalAgentBalWithLineGrp_Agent
 			IF (Select count(*) from #sUpdateTypeList Where wType = N'凍M卡') >0 BEGIN	
 				-- Header
 				With cteAllCapitalTran AS (
@@ -430,9 +461,6 @@ BEGIN
 						And i.wAgentCodeIn = @sOldAgentCodeIn
 			END
 
-			-- RecalAgentIOU
-			EXEC util.RecalAgentIOU @sOldAgentCodeIn
-			EXEC util.RecalAgentIOU @sNewAgentCodeIn
 			-------------------------------------------
 			-- Add Log when update
 			DECLARE @sContentNew	NVARCHAR(1000),
@@ -459,6 +487,12 @@ BEGIN
 			set @pRtnCode = 0
 			set @pErrMessage = ''			
 			COMMIT	
+
+			-- Recal staging Table
+			EXEC util.RecalAgentIOU @sOldAgentCodeIn
+			EXEC util.RecalAgentIOU @sNewAgentCodeIn
+			EXEC util.RecalAgentBalWithLineGrp_Agent 'Y', @sOldAgentCodeIn
+			EXEC util.RecalAgentBalWithLineGrp_Agent 'Y', @sNewAgentCodeIn
 		END TRY
 		BEGIN CATCH
 			DECLARE @error int, @message nvarchar(4000), @xstate int;
@@ -468,8 +502,10 @@ BEGIN
 			IF @xstate = -1 BEGIN
 				IF @sBeginTranCount = 0
 					ROLLBACK;
-				ELSE
+				ELSE BEGIN
 					RAISERROR (@message, 11, 1)
+					GOTO spReturn
+				END
 			END
 
 			IF @xstate = 1 AND @sBeginTranCount = 0 BEGIN
@@ -491,9 +527,23 @@ spReturn:
 		DROP TABLE #sAgentRec
 	IF OBJECT_ID('tempdb..#sUpdateTypeList') IS NOT NULL 
 		DROP TABLE #sUpdateTypeList
-		
-
+	IF OBJECT_ID('tempdb..#CheckUpdateTypeList') IS NOT NULL 
+		DROP TABLE #CheckUpdateTypeList
 END
 
 
+/*
+	util.spzRecalCapitalTranBBalance
+		- eCapitalTran
+	util.spzRecalChipTranBBalance
+		- eChipTran
+	util.RecalAgentIOU
+		- mAgentIOU (relate eIOUTran, eSpecialIOUTran)
+	util.RecalAgentBalWithLineGrp_Agent 
+		- mAgentBal (relate eChipTran, eCapitalTran)
+	util.RecalAgentBalRollingDay
+		- mAgentBalRollingDay (relate eRollTran, eRollTranDtl, eRollTranDtlRatio)
+	util.RecalAgentBalRollingMonth
+		- mAgentBalRollingMonth (relate mAgentBalRollingDay)
+*/
 GO

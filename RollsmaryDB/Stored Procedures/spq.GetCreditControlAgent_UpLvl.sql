@@ -324,13 +324,22 @@ BEGIN
         GROUP BY
         	wAgentCodeIn
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
-		
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheExpTran VARCHAR(1);
+
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = CONCAT(@sYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
+								
     ;WITH cteAllExpTran AS (
 		  SELECT wAmount, wTotSetAmt, wCurCode, wAgentCodeIn, wPeriodCodeIn FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT wAmount, wTotSetAmt, wCurCode, wAgentCodeIn, wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT wAmount, wTotSetAmt, wCurCode, wAgentCodeIn, wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
     )
     SELECT 
 	   @sExpenseHKD = SUM((wAmount - wTotSetAmt) * er.wFxRate) 

@@ -15,15 +15,48 @@ CREATE PROCEDURE [spq].[GetRptOutstandingComm] (
 	@pToYearMth		VARCHAR(6),
 	@pAgentCodeIn	VARCHAR(14),
 	@pLineGrp		NVARCHAR(10)  = '',
-	@pLocationGrp	VARCHAR(15) = ''
+	@pLocationGrp	VARCHAR(15) = '',
+	@pIncludeInactiveAccount VARCHAR(1)	
 	)
 AS
 
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFmYearMth, '01'))
+	--for dbml
+	/*
+	DECLARE @sRtn TABLE (
+		wAgentCodeIn	varchar(14)	not NULL,
+		wAgentCode_Display	nvarchar(30)	NULL,
+		wAgentCName	nvarchar(50)	NULL,
+		wAgentEName	nvarchar(40)	NULL,
+		wYearMth	varchar(6)	NULL,
+		wLocationName	nvarchar(50)	NULL,
+		wLocationEName	varchar(30)	not NULL,
+		wLocationGrp	VARCHAR(15)	NULL,
+		wCurrCode	varchar(3)	NULL,
+		wCommissionCutoff	NUMERIC(18,4)	NULL,
+		wCommissionCutoffHKD	NUMERIC(18,4)	NULL,
+		wIOUAmt		NUMERIC(18,4) NULL,
+		wBFExpAmt	NUMERIC(18,4)	NULL
+	)
+
+	SELECT * FROM @sRtn
+	RETURN;
+		--*/
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFmYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1);
+
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pFmYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
 
 	;With cteAllIOUTran AS (
 		  SELECT wAgentCodeIn, wAmountHKD, wTotSetAmtHKD, wTranType, wStatus FROM dbo.eIOUTran AS eit
@@ -33,12 +66,12 @@ BEGIN
 	cteAllSettleTran AS (
 		 SELECT wYearMth, wLocationGrp, wCompNo, wSettleTranNo, wAgentCodeIn, wSettleLineGrp, wStatus FROM dbo.eSettleTran AS est
 		 UNION ALL
-		 SELECT wYearMth, wLocationGrp, wCompNo, wSettleTranNo, wAgentCodeIn, wSettleLineGrp, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+		 SELECT wYearMth, wLocationGrp, wCompNo, wSettleTranNo, wAgentCodeIn, wSettleLineGrp, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
      ),
 	 cteAllSettleTranDtlSum AS (
 		SELECT RowID, wAgentCodeIn, wSettleCurrCode, wRolling, wComm, wSettleTranNo, wTranType FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wSettleCurrCode, wRolling, wComm, wSettleTranNo, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wSettleCurrCode, wRolling, wComm, wSettleTranNo, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 	),
 	cteSettleTranDtlSum AS (
 		SELECT 
@@ -90,7 +123,7 @@ BEGIN
 		INNER JOIN cteSettleTranDtlSum cstds
 			ON cstds.wAgentCodeIn = i.wAgentCodeIn
 		WHERE 
-			i.wTranType IN ('IO','SO','CIO') AND i.wStatus ='O'
+			i.wTranType IN ('IO','SO','CIO','PO') AND i.wStatus ='O'
 		GROUP BY
 			i.wAgentCodeIn
 	),
@@ -121,7 +154,7 @@ BEGIN
 				GROUP BY wCurrCode, wToCurrCode)
 			AND c.wToCurrCode = 'HKD'
 	)
-	
+
 	SELECT 
 		m.wAgentCodeIn, 
 		m.wAgentCode_Display, 
@@ -138,7 +171,7 @@ BEGIN
 		cbea.wBFExpAmt 
 	FROM cteSettleTranDtlSum AS stds
 	INNER JOIN dbo.mAgent m
-		ON m.wAgentCodeIn = stds.wAgentCodeIn
+		ON m.wAgentCodeIn = stds.wAgentCodeIn AND (m.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	LEFT JOIN dbo.mCompany mc 
 		ON stds.wCompNo = mc.wCompNo
 	LEFT JOIN dbo.mLookUp ml 
@@ -151,6 +184,10 @@ BEGIN
 		ON crth.wCurrCode = stds.wCurrCode
 	
 END
+
+
+
+
 
 
 GO

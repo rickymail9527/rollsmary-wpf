@@ -22,7 +22,8 @@ CREATE PROCEDURE [spq].[GetRptMarkerTran]
 			@pLineGrp = '',
 			@pType = '',
 			@pRollSource = '', 
-			@pLang = 'en-GB'
+			@pLang = 'en-GB',
+			@pIncludeInactiveAccount = 'N'
 
 	*/
 	@pAgentCodeIn	VARCHAR(14),
@@ -38,7 +39,8 @@ CREATE PROCEDURE [spq].[GetRptMarkerTran]
 	@pLineGrp		NVARCHAR(10),
 	@pType			VARCHAR(5), -- CH 現金借貸, IOU 借貸 CC 現金碼 '' 全部
 	@pRollSource	VARCHAR(10),
-	@pLang			VARCHAR(5)
+	@pLang			VARCHAR(5),
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -67,9 +69,9 @@ BEGIN
 		wRealCustName NVARCHAR(30)
     )
 
-	/*
+	
 	--for edmx
-	DECLARE @taResult TABLE
+	/*DECLARE @taResult TABLE
 	(
     	wRowID				BIGINT IDENTITY (1, 1) NOT NULL,
 		wRptType			NVARCHAR(1) NOT NULL,
@@ -279,13 +281,30 @@ BEGIN
 	----
 	-- Normal Marker
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUTran VARCHAR(1),
+				@sUseArchSpecialIOUTran VARCHAR(1);
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchIOUTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSpecialIOUTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllIOUTran AS (
 		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wRollSource, wAmount, wCurrCode, wIOUType FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wRollSource, wAmount, wCurrCode, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wRollSource, wAmount, wCurrCode, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 	)
 	Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wORefNo, wRRefNo,wRollSource , 
 				wTranType, wOAmt, wRAmt, wTranAmt, wBalAmt, wCurrCode, wRealCustName)
@@ -327,7 +346,7 @@ BEGIN
 			and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
 			and		(@pRefNo = '' or iou.wRefNo = @pRefNo)
 			and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
-			and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
+			and		(iou.wTranType In ('IO','CIO','PO','IR','CIR','PR') or  
 					(iou.wTranType IN ('SO','SR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			And 
 					(@pType = '' Or iou.wIOUType = @pType)
@@ -335,13 +354,14 @@ BEGIN
 			AND 
 					(@pRollSource = '' OR iou.wRollSource = @pRollSource)
 
+
  -- select * from #taResult
 	-- Special Marker
 	IF (@sSHRInterfaceOn = 'Y') BEGIN
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wAmount, wIOUType, wCurrCode, wType, wRollSource FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wAmount, wIOUType, wCurrCode, wType, wRollSource FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wAmount, wIOUType, wCurrCode, wType, wRollSource FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wORefNo, wRRefNo,wRollSource , 
 					wTranType, wOAmt, wRAmt, wTranAmt, wBalAmt, wCurrCode, wRealCustName)
@@ -431,7 +451,7 @@ BEGIN
 				--and		
 				(CONVERT(date, iou.wCurDateTime) < @pFDate) 
 				and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
-				and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
+				and		(iou.wTranType In ('IO','CIO','PO','IR','CIR','PR') or  
 						(iou.wTranType IN ('SO','SR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 				And 
 						(@pType = '' Or iou.wIOUType = @pType)
@@ -677,6 +697,7 @@ BEGIN
 		LEFT JOIN dbo.mLookUpLang mlul ON mlul.wCode = t.wCompNo AND mlul.wType = 'TT_COMP' AND mlul.wLang = @pLang
 		LEFT JOIN dbo.mLookUpLang comp ON comp.wType = 'TT_COMPANY' AND comp.wCode = t.wCompNo AND comp.wLang = @pLang
 		LEFT JOIN dbo.mLookUpLang cage ON cage.wType = 'TT_CAGE' AND cage.wCode = mc.wCageCodeIn AND cage.wLang = @pLang
+	   WHERE (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	-- where wCurrCode  = 'RMB'
 	ORDER BY t.wCurrCode, a.wAgentCode, wRptType, t.wTranDate 
 	
@@ -693,6 +714,7 @@ BEGIN
 
 	EXEC sys.sp_xml_removedocument @sDocHandle
 END
+
 
 
 

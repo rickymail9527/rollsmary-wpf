@@ -45,7 +45,7 @@ AS
         INTO    #sDataSet_SetCompanyCoverage
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
-         RowID BIGINT, wCompNo INT, wName NVARCHAR(50), wRadius NUMERIC(18,4), wLatitude NUMERIC(18,4), wLongitude NUMERIC(18,4), wStatus CHAR(1), wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+         RowID BIGINT, wCompNo INT, wName NVARCHAR(50), wRadius NUMERIC(18,4), wLatitude NUMERIC(11,6), wLongitude NUMERIC(11,6), wStatus CHAR(1), wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN

@@ -34,16 +34,19 @@ AS
 		--SELECT *  FROM @sRtnTable;
 		--RETURN;
 
-        DECLARE @sCurYearMth VARCHAR(6) ,
-            @sCurDateTime DATETIME2(7) ,
-            @sCurMonthStartDate DATE ,
-            @sCurMonthEndDate DATE ,
-		  @sCurMonthStartDateTime DATETIME2 ,
-		  @sCurMonthEndDateTime DATETIME2 ,
-            @sIsCurrent VARCHAR(1) = 'Y' ,
-            @sTeamList VARCHAR(1000) ,
-            @sDefaultMainCompNo INT = 95 , --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
-            @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001';
+		DECLARE @sCurYearMth VARCHAR(6),
+				@sCurDateTime DATETIME2(7),
+				@sCurMonthStartDate DATE,
+				@sCurMonthEndDate DATE,
+				@sCurMonthStartDateTime DATETIME2,
+				@sCurMonthEndDateTime DATETIME2,
+				@sIsCurrent VARCHAR(1) = 'Y',
+				@sTeamList VARCHAR(1000),
+				@sDefaultMainCompNo INT = 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
+				@sDefaultMainCageCodeIn VARCHAR(14) = '9500000001',
+				@sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheCustWinLossTran VARCHAR(1);
 
         SET @sTeamList = IIF(ISNULL(@pTeamRID, 0) = 0, '', CAST(@pTeamRID AS VARCHAR(1000)));
 
@@ -54,11 +57,17 @@ AS
                 @sCurDateTime = wCurDateTime ,
                 @sCurMonthStartDate = wCurMonthStartDate ,
                 @sCurMonthEndDate = wCurMonthEndDate ,
-			 @sCurMonthStartDateTime = wCurMonthStartDateTime ,
+				@sCurMonthStartDateTime = wCurMonthStartDateTime ,
                 @sCurMonthEndDateTime = wCurMonthEndDateTime ,
                 @sIsCurrent = wIsCurrent
         FROM    [dbo].[fnGetMD_MthPeriod](@pYearMth)
 
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = DATEADD(DAY, -90, @sCurDateTime);
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
+		
 	    --返回的table
 	    ;       	           
         CREATE TABLE #sRtnTable
@@ -82,7 +91,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -714,8 +723,8 @@ AS
 
 	   --入場-->入場記錄      (跟進戶口[本月有入場] / [31-60天前有入場] / [61-90天前有入場] / [流失(90天以上無入場)] 獨立戶口%)
 
-        DECLARE @sUseArch VARCHAR(1);
-        SELECT  @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime));
+        --DECLARE @sUseArch VARCHAR(1);
+        --SELECT  @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime));
         WITH    cteAllCustWinLossTran
                   AS ( SELECT   RowID ,
                                 wRollTranNo ,
@@ -729,7 +738,7 @@ AS
                                 wRollTranNo ,
                                 wStartTime
                        FROM     arch.vwCustWinLossTran AS vcwlt WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheCustWinLossTran = 'Y'
                                 AND vcwlt.wStartTime BETWEEN DATEADD(DAY, -90,
                                                               @sCurDateTime)
                                                      AND     @sCurDateTime

@@ -20,8 +20,25 @@ CREATE PROCEDURE [spq].[GetRptCustStayInfo]
 )
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
  	--- temp getting CageCodeIn
 	DECLARE @sCageCodeIn VARCHAR(14)
@@ -32,12 +49,12 @@ BEGIN
 	---------------------------------
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wRolling from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wRolling from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wRolling from dbo.eRollTranDtl WITH (nolock)
 	), cteAllCustWinLossTran AS (
@@ -53,7 +70,7 @@ BEGIN
 		wUpdDt, wCapitalAmt, wCustomerRid, wRollingAmt, wBatchNo, wCurrCode, wFxRate, wOperateType, wPlayType, wRouteUsrID, 
 		wRouteSessionID, wAgentType, wRelateCustWLTranRID, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS, 
 		wSeatType, wOccupiedTable, wGunterLogin, wGunterPassword, wSMSRemark, wShowSMSRemark  
-		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	)
 	SELECT a.wAgentCode, a.wAgentCode_Display, ISNULL(c.wCName, '') as wCompName, ISNULL(t.wTableCName, '') as wTableCName, tbl1.wNumOfPeople, wlt.*, tbl1.wTotRoll 
 	FROM (	SELECT * FROM cteAllCustWinLossTran 

@@ -13,8 +13,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran VARCHAR(1);
+
+	SET @sTable = 'eSettleTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT;
 
 	DECLARE @sRowNum INT,
 			@sCurrCode VARCHAR(3);
@@ -22,7 +31,7 @@ BEGIN
      WITH cteAllSettleTran AS (
 	  SELECT RowId, wLocationGrp, wYearMth,  wSettleLineGrp FROM dbo.eSettleTran AS est
 	  UNION ALL
-	  SELECT RowId, wLocationGrp, wYearMth,  wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+	  SELECT RowId, wLocationGrp, wYearMth,  wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
      )
 	SELECT @sRowNum = COUNT(RowId)
 		FROM cteAllSettleTran

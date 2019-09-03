@@ -21,12 +21,12 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-/*
+	/*
 	declare @sRtnLst as TABLE
 	(
 		--wAgentCodeIn		VARCHAR(14) NOT NULL,	-- AgentCodeIn
 		--wAgentCode			NVARCHAR(20) NOT NULL,	-- AgentCode
-		--wAgentCName			NVARCHAR(30) NOT NULL,	-- Agent中文名稱
+		--wAgentCName			NVARCHAR(50) NOT NULL,	-- Agent中文名稱
 		wYear				VARCHAR(4) NOT NULL,	-- 年份
 		wMonth				VARCHAR(2) NOT NULL,	-- 月份
 		wCurrCode			VARCHAR(3) NOT NULL,	-- 貨幣
@@ -36,7 +36,7 @@ BEGIN
 	);
 	select * from @sRtnLst
 	return
-*/
+	--*/
 
 	DECLARE @sSearchKey NVARCHAR(50) = replace(@pAgentCode,' ','')
 	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
@@ -68,8 +68,18 @@ BEGIN
 	
 	SET @sFromYearMth = substring(convert(NVARCHAR, (dateadd(month, (@sShowMonths - 1)*-1, convert(DATE, @sYear+@sMonth + '01'))), 112), 1, 6)
 	
-	DECLARE @sUseArch VARCHAR(1) = 'N'
-	SELECT @sUseArch =  dbo.fnGetUseArch(@sFromYearMth+'01')
+	--DECLARE @sUseArch VARCHAR(1) = 'N'
+	--SELECT @sUseArch =  dbo.fnGetUseArch(@sFromYearMth+'01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sFromYearMth+'01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	--get 下線
 	SELECT * INTO #subAgentCodeInRolling FROM dbo.fnGetLevelListWithFilter(NULL, @sYear + @sMonth, 'N', 'Y', '', @sAgentCodeIn, 0, 'N')
@@ -79,12 +89,12 @@ BEGIN
 	--------------------------------------------------------------------------------------------------------------------------------
 		;With cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wAgentCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wRolling, wCurrCode, wYear, wMonth, wPeriodCodeIn from dbo.eRollTranDtl WITH (nolock)
 		), cteRoll AS (
@@ -135,4 +145,5 @@ BEGIN
 		ORDER BY
 			wYear + wMonth 
 END
+
 GO

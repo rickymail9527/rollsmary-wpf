@@ -25,8 +25,17 @@ BEGIN
 	SELECT @sYear = LEFT(@pYearMth ,4)
 	SELECT @sMonth = RIGHT(@pYearMth, 2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01' ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
 
 	--SELECT 
 	--		ISNULL(SUM(CASE WHEN wRollTypeCode = 'C' THEN erdr.wRollRatio ELSE 0 END),0) AS wCashRoll,
@@ -50,7 +59,7 @@ BEGIN
 	--		erd.wYear + erd.wMonth = @pYearMth
 	;WITH cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wCompNo, wFxRateChip, wFxRate, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wCompNo, wFxRateChip, wFxRate, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wCompNo, wFxRateChip, wFxRate, wCurrCode, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 	)
@@ -62,7 +71,7 @@ BEGIN
 	     WITH cteAllRollTranDtlRatio AS (
 			SELECT wRollTypeCode, wRollRatio, wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
 			UNION ALL
-			SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+			SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 		)
 		SELECT 
 			ISNULL(SUM(CASE WHEN wRollTypeCode = 'C' THEN erdr.wRollRatio * wFxRateChip * wFxRate ELSE 0 END),0) AS wCashRoll,
@@ -89,7 +98,7 @@ BEGIN
 		WITH cteAllRollTranDtlRatio AS (
 			SELECT wRollTypeCode, wRollRatio, wReferRID FROM dbo.eRollTranDtlRatio AS ertdr
 			UNION ALL
-			SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+			SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArcheRollTran = 'Y'
 		)
 		SELECT 
 			ISNULL(SUM(CASE WHEN wRollTypeCode = 'C' THEN erdr.wRollRatio ELSE 0 END),0) AS wCashRoll,

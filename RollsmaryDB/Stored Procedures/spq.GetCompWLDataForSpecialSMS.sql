@@ -89,8 +89,17 @@ AS
 		FROM
 			dbo.fnGetCurrListByDate('', @pToCurrCode, dbo.fnUTC8Now());
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@sFirstDate)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@sFirstDate)
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheCompWinLossTran VARCHAR(1);
+
+		SET @sTable = 'eCompWinLossTran';
+		SET @sDateTime = @sFirstDate;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheCompWinLossTran OUTPUT; 	
 
 		;WITH	cteAllCompWinLossTran
 				 AS (
@@ -98,7 +107,7 @@ AS
 					FROM dbo.eCompWinLossTran AS ecwlt WITH (nolock)
 					UNION ALL
 					SELECT RowID, wCompNo, wCageCodeIn, wDate
-					FROM arch.vwCompWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+					FROM arch.vwCompWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCompWinLossTran = 'Y'
 				),
 				cteAllCompWinLossTranDtl
 				AS (
@@ -106,7 +115,7 @@ AS
 					FROM dbo.eCompWinLossTranDtl AS ecwltd WITH (nolock)
 					UNION ALL
 					SELECT RowID, wCompName, wCurrCode, wChipType, wWinLossAmt, wBuyChipAmt, wCasinoWinLossAmt, wCompWLTranRowID
-					FROM arch.vwCompWinLossTranDtl AS vcwltd WITH (nolock) WHERE @sUseArch = 'Y'
+					FROM arch.vwCompWinLossTranDtl AS vcwltd WITH (nolock) WHERE @sUseArcheCompWinLossTran = 'Y'
 				),
 				cteCompWinLossTran
 				  AS (

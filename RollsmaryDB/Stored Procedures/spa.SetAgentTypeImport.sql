@@ -18,9 +18,12 @@ BEGIN
 	   @sRecCount		INT		  = 0,
 	   @sRuningIndex	INT		  = 1,
 	   @sRowID		BIGINT	  = 0,
+	   @sRecordRowID		BIGINT	  = 0,
 	   @sDocHandle		INT,
 	   @sLoopStart		INT		  = 1,
-	   @sUpdDt		DATETIME2	  = dbo.fnUTC8Now();
+	   @sUpdDt		DATETIME2	  = dbo.fnUTC8Now(),
+	   @pUpdBy		BIGINT;
+
     DECLARE @sReturnRowID TABLE (RowID BIGINT);
 
     SET @sBeginTranCount = @@trancount;
@@ -74,8 +77,7 @@ BEGIN
 										   wAgentType_New,
 										   wUpdDt,
 										   wUpdBy,
-										   wBatchNo
-									    )
+										   wBatchNo)
 			 SELECT
 				wAgentCodeIn,
 				wAgentCode_Old,
@@ -87,6 +89,10 @@ BEGIN
 				wBatchNo
 			 FROM #sATIDataSet
 			 WHERE wRowNum = @sLoopStart;
+
+			 SET @sRecordRowID = SCOPE_IDENTITY();
+			 SET @pUpdBy = (SELECT TOP 1 wUpdBy FROM #sATIDataSet WHERE wRowNum = @sLoopStart);
+
 		  END;
 		  ELSE IF (SELECT RecordState FROM #sATIDataSet WHERE wRowNum = @sLoopStart) = 'U'
 		  BEGIN
@@ -105,6 +111,10 @@ BEGIN
 			 FROM dbo.eAgentTypeImport cwl
 			 INNER JOIN #sATIDataSet tmp ON tmp.wRowNum = @sLoopStart
 									  AND cwl.RowID = tmp.RowID;
+
+			SET @sRecordRowID = (SELECT RowID FROM #sATIDataSet tmp WHERE tmp.wRowNum = @sLoopStart);
+			SET @pUpdBy = (SELECT TOP 1 wUpdBy FROM #sATIDataSet WHERE wRowNum = @sLoopStart);
+
 		  END;
 		  ELSE IF (SELECT RecordState FROM #sATIDataSet WHERE wRowNum = @sLoopStart) = 'D'
 		  BEGIN
@@ -115,6 +125,34 @@ BEGIN
 		  END;
 
 		  SET @sLoopStart = @sLoopStart + 1;
+
+		  -- Send AGENTMDFOLLOWUPD SMS
+			EXEC spa.GetRowID @pMainCompNo, 'eQueProcs', @sRowID OUTPUT;
+			 INSERT INTO dbo.eQueProcs (	 RowID,
+									 wCompNo,
+									 wProcsType,
+									 wSpName,
+									 wSpParam,
+									 wStatus,
+									 wCrtDt,
+									 wCrtBy,
+									 wUpdDt,
+									 wUpdBy
+								  )
+			 SELECT
+				@sRowID,
+				@pMainCompNo,
+				'MDAGENTIDENTITYBATCHUPDATE',
+				'spq.GetSMSAgentTypeImport',
+				'@pRowID=''' + CAST(@sRecordRowID AS VARCHAR(14)) + '''',
+				'O',
+				@sUpdDt,
+				@pUpdBy,
+				@sUpdDt,
+				@pUpdBy;
+
+
+
 	   END;
 
 	   -- Return RowID affected
@@ -172,6 +210,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sATIDataSet') IS NOT NULL
 	   DROP TABLE #sATIDataSet;
 END;
+
 
 
 

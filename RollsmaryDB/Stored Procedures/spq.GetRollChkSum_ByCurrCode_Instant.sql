@@ -63,12 +63,29 @@ BEGIN
 		@dLastRow = @pPageNum * @pPageSize;	
 	----------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+		DECLARE @sTable VARCHAR(50),
+		@sDateTime VARCHAR(20),
+		@sUseArchSettleTranInstant VARCHAR(1),
+		@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTranInstant';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTranInstant OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType, wChipCode from dbo.eRollTran WITH (nolock)
 	)
@@ -78,7 +95,7 @@ BEGIN
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wSettleInstantTranNo,
 		wCageCodeIn, wRolling, wRollDateTime, wCurrCode, wYear, wMonth, wUpdBy
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wSettleInstantTranNo,
 		wCageCodeIn, wRolling, wRollDateTime, wCurrCode, wYear, wMonth, wUpdBy
@@ -87,12 +104,12 @@ BEGIN
 	cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK) 
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	), 
 	cteAllSettleTranInstant AS (
 		SELECT DISTINCT wSettleTranNo, wAgentCodeIn, wYearMth, wType FROM dbo.eSettleTranInstant AS esti WITH (nolock)
 		UNION ALL
-		SELECT DISTINCT wSettleTranNo, wAgentCodeIn, wYearMth, wType FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT DISTINCT wSettleTranNo, wAgentCodeIn, wYearMth, wType FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArchSettleTranInstant = 'Y'
 	),
 	cteRollSum as (
 		Select 

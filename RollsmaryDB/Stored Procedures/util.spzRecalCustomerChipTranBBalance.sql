@@ -59,9 +59,19 @@ BEGIN
 
 	----------------------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDatetime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDatetime)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArch VARCHAR(1);
 
+		SET @sTable = 'Arch';
+		SET @sDateTime = @pFDatetime;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArch OUTPUT;	--varchar(1)
+	
 	;WITH cteAllCustomerChipTran AS (
 	   SELECT
 		  ecct.RowID, ecct.wCompNo, ecct.wCustomerRid, ecct.wCurrCode, ecct.wCashChip, ecct.wTranType, ecct.wTotSetAmt_Cash, ecct.wGrpTotAmt_Cash, ecct.wAgentCodeIn, ecct.wCurDateTime, ecct.wType

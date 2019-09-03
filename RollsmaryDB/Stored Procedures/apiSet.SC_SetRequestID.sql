@@ -43,7 +43,8 @@ BEGIN
 		@sBeginTranCount INT = 0,
 		@sXMLStr XML,
 		@sUpdBy BIGINT,
-		@sAuthBy BIGINT
+		@sAuthBy BIGINT,
+		@sIS_DISABLE_RM_OTP VARCHAR(1) = 'N'
 
 	SET @sBeginTranCount = @@trancount;
 
@@ -72,6 +73,8 @@ BEGIN
 			WHEN @pType = 'SUN' THEN 'SUN_API_LICENSE_KEY'
 			WHEN @pType = 'IPAD3BO' THEN 'IPAD3BO_API_LICENSE_KEY'
 			WHEN @pType = 'SUNTRIP' THEN 'SUNTRIP_API_LICENSE_KEY'
+			WHEN @pType = 'PITPAD' THEN 'PITPAD_API_LICENSE_KEY'
+			WHEN @pType = 'BTM' THEN 'BTM_API_LICENSE_KEY'
 			ELSE 'Not Support Type' END 
 
 
@@ -119,7 +122,9 @@ BEGIN
 				SET @pErrMsg = N'No relation between Agent and Authorizer';
 				RAISERROR (@pErrMsg, 16, 1);     
 			END					
-			ELSE IF (exists (SELECT RowID FROM dbo.eApiAuthTran auth where auth.wType=@pType AND auth.wProcessType = @pProcessType and auth.wReferGuid=@pReferGuid))
+			ELSE IF (exists (SELECT RowID FROM dbo.eApiAuthTran auth where auth.wType=@pType AND auth.wProcessType = @pProcessType and auth.wReferGuid=@pReferGuid 
+				AND NOT (auth.wType  IN ('SUN') AND auth.wProcessType IN ('IVR_PARTIAL','IVR_RESET','IVR_CHANGE'))
+			))
 			BEGIN
 				SET @pErrCode = '10017005';
 				SET @pErrMsg = CONCAT(N'對方GUID已存在:', isnull(@pReferGuid,'') );
@@ -150,7 +155,7 @@ BEGIN
 			END	
 	
 
-			
+			SELECT @sIS_DISABLE_RM_OTP = ISNULL(wValue,'N') FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_DISABLE_RM_OTP'
 						
 			-- Generate One Time Password
 			declare @sPwd varchar(30)
@@ -167,7 +172,10 @@ BEGIN
 
 			set @sPwd = cast(@Random as varchar)
 
-			IF	@pType = 'IPAD3BO'
+			IF	@pType IN ('IPAD3BO','PITPAD') OR @pProcessType IN ('SYNC_EXPENSE_V2','SYNC_EXPENSE_V2','SETEXPTRANSFER_V2','SETCREDIT', 
+																	'SET_AG_OVERDUE_MARKER_SET', 'SET_AG_CONDITION_SET', 'SET_AG_COMMSET', 'SET_AG_COMMSET_LOCATION', 'SET_AG_COMMSET_COMP', 'SET_AG_COMMSET_CURRCODE', 
+																	'SET_AG_BPLAYRATIO', 'SET_AG_BPLAYRATIO_COMP', 'SET_AG_SELF_CONDITIONSET', 'SET_AG_DOWN_CONDITIONSET', 'SET_AG_HOLD_CHIP_TRAN', 'SET_AG_CANCEL_HOLD_CHIP_TRAN','SET_AG_CREDIT_SET','SET_AG_ENABLE_APPS_SETTING',
+																	'QR_EXPENSE')
 			BEGIN
 				SET @sPwd = ''
 			END 
@@ -189,7 +197,13 @@ BEGIN
 					,wFailCnt=0
 					,wIVRFailCnt=0
 					,wSysFailCnt=0
-					,wResetOTPCnt=0
+					--如果APPS第一次為不發送SMS, 需要設為-1 SCSERVICE 如果為-1 會要求發送SMS
+					,wResetOTPCnt=CASE WHEN @sIS_DISABLE_RM_OTP = 'Y'AND @pType = 'SUN' AND @pProcessType IN (
+					'IVR_CHANGE'
+					,'IVR_PARTIAL'
+					,'IVR_PARTIAL_CHANGE'
+					,'IVR_RESET'
+					) THEN -1 ELSE 0 END 
 			FOR
 				XML RAW('Record'),
 					ROOT('DataSet')
@@ -292,6 +306,14 @@ BEGIN
 		DROP TABLE #Api_ReturnRowID
 		
 END
+
+
+
+
+
+
+
+
 
 
 GO

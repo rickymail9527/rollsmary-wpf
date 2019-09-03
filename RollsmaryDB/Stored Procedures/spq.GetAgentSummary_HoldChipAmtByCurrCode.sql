@@ -151,13 +151,22 @@ BEGIN
 		SET @sPrvMthEndExist = 'Y'
 	ELSE
 	BEGIN
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
-		
+		--DECLARE @sUseArch VARCHAR(1)
+		---SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheSettleTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@sPrvYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSettleTran OUTPUT;
+								
 		;WITH cteAllSettleTran AS (
 			 SELECT wYearMth, wSettleLineGrp FROM dbo.eSettleTran AS est
 			 UNION ALL
-			 SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			 SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 	     )
 		SELECT @sPrvMthEndExist = (CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END)
 		FROM cteAllSettleTran

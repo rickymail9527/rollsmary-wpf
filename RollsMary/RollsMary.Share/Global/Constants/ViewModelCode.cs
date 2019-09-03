@@ -1260,7 +1260,11 @@
         public const string POKERLSTV2 = "POKERLSTV2";
         public const string POKERAGENTROLLMANAGEMENT = "POKERAGENTROLLMANAGEMENT";
         public const string POKERLEVEL = "POKERLEVEL";
-
+        public const string POKERNEWSLST = "POKERNEWSLST";
+        public const string POKERNEWSDTL = "POKERNEWSDTL";
+        public const string POKERNEWSCONTENTDTL = "POKERNEWSCONTENTDTL";
+        public const string POKERAGENTLST = "POKERAGENTLST";
+        public const string POKERAGENTDTL = "POKERAGENTDTL";
 
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
@@ -1285,6 +1289,10 @@
         //SCMv3
         public const string SCMV3TELBAPPROVALDTL = "SCMV3TELBAPPROVALDTL";
         public const string SCMV3TELBAPPROVALINFO = "SCMV3TELBAPPROVALINFO";
+        
+        //E城道具碼管理
+        public const string SCMV3TELEBETPROPSCHIPTRANLST = "SCMV3TELEBETPROPSCHIPTRANLST";
+        public const string SCMV3TELEBETPROPSCHIPTRANDTL = "SCMV3TELEBETPROPSCHIPTRANDTL";
 
         //賬房買碼
         public const string POPUPSCMV3TELBCAGEBUYCHIP = "POPUPSCMV3TELBCAGEBUYCHIP";
@@ -1314,6 +1322,7 @@
 
         //--V4---------------------------------------------------------------------------------------------
         public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
+        public const string SUNERP_APPROVAL = "SUNERP_APPROVAL";
         public const string SUNERP_REMITTANCE_EXCHNAGE = "SUNERP_REMITTANCE_EXCHNAGE";
 
 

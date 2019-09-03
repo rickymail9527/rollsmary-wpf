@@ -41,6 +41,18 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public GetPokerTranLstRp GetPokerTranLst(GetPokerTranLstRt pRt) {
+            GetPokerTranLstRp _rtn = new GetPokerTranLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerTranLst(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         //public async Task<GetPokerInsuranceTranDtl_byInsRIDRp> GetPokerInsuranceTranDtl_byInsRIDAsync(GetPokerInsuranceTranDtl_byInsRIDRt pRt) {
         //    GetPokerInsuranceTranDtl_byInsRIDRp _rtn = new GetPokerInsuranceTranDtl_byInsRIDRp();
         //    using (var _client = CreateClient()) {
@@ -357,6 +369,18 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public GetTableRp GetTable(GetTableRt pRt) {
+            GetTableRp _rtn = new GetTableRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTable(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
         public async Task<GetPokerChipAmtAndLeaveAmtTypeRp> GetPokerChipAmtAndLeaveAmtTypeAsync() {
             GetPokerChipAmtAndLeaveAmtTypeRp _rtn = new GetPokerChipAmtAndLeaveAmtTypeRp();
@@ -446,12 +470,12 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
-        public async Task<SetPokerReserveRp> SetPokerReserveAsync(SetPokerReserveRt pRt) {
-            SetPokerReserveRp _rtn = new SetPokerReserveRp();
+        public async Task<SetPokerReserveWithPokerNickNameRp> SetPokerReserveWithPokerNickNameAsync(SetPokerReserveWithPokerNickNameRt pRt) {
+            SetPokerReserveWithPokerNickNameRp _rtn = new SetPokerReserveWithPokerNickNameRp();
             using (var _client = CreateClient()) {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rtn = await _client.SetPokerReserveAsync(pRt);
+                    _rtn = await _client.SetPokerReserveWithPokerNickNameAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -661,6 +685,142 @@ namespace RollsMary.Poker.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPokerLevelAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerNewsRp> GetPokerNewsAsync(GetPokerNewsRt pRt) {
+            GetPokerNewsRp _rtn = new GetPokerNewsRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerNewsAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerNewsByRowIDRp> GetPokerNewsByRowIDAsync(GetPokerNewsByRowIDRt pRt) {
+            GetPokerNewsByRowIDRp _rtn = new GetPokerNewsByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerNewsByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerNewsContentRp> GetPokerNewsContentAsync(GetPokerNewsContentRt pRt) {
+            GetPokerNewsContentRp _rtn = new GetPokerNewsContentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerNewsContentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerNewsContentByRowIDRp> GetPokerNewsContentByRowIDAsync(GetPokerNewsContentByRowIDRt pRt) {
+            GetPokerNewsContentByRowIDRp _rtn = new GetPokerNewsContentByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerNewsContentByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerNewsGroupRp> GetPokerNewsGroupAsync(GetPokerNewsGroupRt pRt) {
+            GetPokerNewsGroupRp _rtn = new GetPokerNewsGroupRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerNewsGroupAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPokerNewsGroupRp GetPokerNewsGroup(GetPokerNewsGroupRt pRt) {
+            GetPokerNewsGroupRp _rtn = new GetPokerNewsGroupRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerNewsGroup(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessPokerNewsRp> SetProcessPokerNewsAsync(SetProcessPokerNewsRt pRt) {
+            SetProcessPokerNewsRp _rtn = new SetProcessPokerNewsRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessPokerNewsAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPokerAgentRp GetPokerAgent(GetPokerAgentRt pRt) {
+            GetPokerAgentRp _rtn = new GetPokerAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerAgent(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerAgentRp> GetPokerAgentAsync(GetPokerAgentRt pRt) {
+            GetPokerAgentRp _rtn = new GetPokerAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetPokerAgentRp SetPokerAgent(SetPokerAgentRt pRt) {
+            SetPokerAgentRp _rtn = new SetPokerAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.SetPokerAgent(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerAgentRp> SetPokerAgentAsync(SetPokerAgentRt pRt) {
+            SetPokerAgentRp _rtn = new SetPokerAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerAgentAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

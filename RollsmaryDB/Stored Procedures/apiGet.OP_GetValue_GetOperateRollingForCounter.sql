@@ -35,7 +35,7 @@ BEGIN
 		--wIntroducer  VARCHAR(14),
 		wAgentCode NVARCHAR(20),
 		wAgentCode_Display NVARCHAR(30),
-		wAgentCName	 NVARCHAR(30),
+		wAgentCName	 NVARCHAR(50),
 		wIntroducerAgentCName NVARCHAR(30),
 		wUpdCName  NVARCHAR(30),
 		wLineGrp NVARCHAR(10),

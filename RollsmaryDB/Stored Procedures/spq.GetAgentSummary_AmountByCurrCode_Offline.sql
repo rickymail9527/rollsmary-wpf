@@ -26,9 +26,22 @@ BEGIN
 
 	DECLARE @sYearMth VARCHAR(6) = CONCAT(@pYear ,@pMonth)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@sYearMth + '01')
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@sYearMth + '01')
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheSettleTran VARCHAR(1),
+			@sUseArcheExpTran VARCHAR(1),
+			@sUseArcheSettleTranInstant VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
+							
 	-- Jay: Clone for VS get DataStructure ------
 	/*
     DECLARE @sRtnLst TABLE
@@ -113,6 +126,7 @@ BEGIN
 		,wTTLEXPCreditAmt	numeric(18,4)
 		,wCreditAmtYellow	numeric(18,4)
 		,wCreditAmtForeign	numeric(18,4)
+		,wPokerCreditAmt NUMERIC(18,4)
 		,wFreezeAmt	numeric(18,4)
 		,wTTLFreezeAmt	numeric(18,4)
 		,wIOUFreezeAmt	numeric(18,4)
@@ -134,6 +148,7 @@ BEGIN
 		,wOutstanding_F_loan	numeric(18,4)
 		,wOutstanding_F_Store	numeric(18,4)
 		,wOutstanding_F_NSettle	numeric(18,4)
+		,wOutstanding_POKER NUMERIC(18,4)
 		,wOutstanding_CAP_N	numeric(18,4)
 		,wOutstanding_MTH_N	numeric(18,4)
 		,wOutstanding_MASTER_N	numeric(18,4)
@@ -145,6 +160,7 @@ BEGIN
 		,wOutstanding_Y_N_loan	numeric(18,4)
 		,wOutstanding_F_N	numeric(18,4)
 		,wOutstanding_F_N_loan	numeric(18,4)
+		,wOutstanding_POKER_N NUMERIC(18,4)
 		,wOutstanding_CAP_OD	numeric(18,4)
 		,wOutstanding_MTH_OD	numeric(18,4)
 		,wOutstanding_MASTER_OD	numeric(18,4)
@@ -156,6 +172,7 @@ BEGIN
 		,wOutstanding_Y_OD_loan	numeric(18,4)
 		,wOutstanding_F_OD	numeric(18,4)
 		,wOutstanding_F_OD_loan	numeric(18,4)
+		,wOutstanding_POKER_OD NUMERIC(18,4)
 		,wTTLOutstanding_CAP	numeric(18,4)
 		,wTTLOutstanding_MTH	numeric(18,4)
 		,wTTLOutstanding_MASTER	numeric(18,4)
@@ -171,6 +188,7 @@ BEGIN
 		,wTTLOutstanding_F_loan	numeric(18,4)
 		,wTTLOutstanding_F_Store	numeric(18,4)
 		,wTTLOutstanding_F_NSettle	numeric(18,4)
+		,wTTLOutstanding_POKER	numeric(18,4)
 		,wTTLOutstanding_CAP_N	numeric(18,4)
 		,wTTLOutstanding_MTH_N	numeric(18,4)
 		,wTTLOutstanding_MASTER_N	numeric(18,4)
@@ -182,6 +200,7 @@ BEGIN
 		,wTTLOutstanding_Y_N_loan	numeric(18,4)
 		,wTTLOutstanding_F_N	numeric(18,4)
 		,wTTLOutstanding_F_N_loan	numeric(18,4)
+		,wTTLOutstanding_POKER_N	numeric(18,4)
 		,wTTLOutstanding_CAP_OD	numeric(18,4)
 		,wTTLOutstanding_MTH_OD	numeric(18,4)
 		,wTTLOutstanding_MASTER_OD	numeric(18,4)
@@ -193,6 +212,7 @@ BEGIN
 		,wTTLOutstanding_Y_OD_loan	numeric(18,4)
 		,wTTLOutstanding_F_OD	numeric(18,4)
 		,wTTLOutstanding_F_OD_loan	numeric(18,4)
+		,wTTLOutstanding_POKER_OD	numeric(18,4)
 		,wRealOutstanding_CAP	numeric(18,4)
 		,wRealOutstanding_MTH	numeric(18,4)
 		,wRealOutstanding_MASTER	numeric(18,4)
@@ -202,6 +222,7 @@ BEGIN
 		,wRealOutstanding_CH	numeric(18,4)
 		,wRealOutstanding_Y	numeric(18,4)
 		,wRealOutstanding_F	numeric(18,4)
+		,wRealOutstanding_POKER	numeric(18,4)
 		,wRealOutstanding_CAP_N	numeric(18,4)
 		,wRealOutstanding_MTH_N	numeric(18,4)
 		,wRealOutstanding_MASTER_N	numeric(18,4)
@@ -211,6 +232,7 @@ BEGIN
 		,wRealOutstanding_CH_N	numeric(18,4)
 		,wRealOutstanding_Y_N	numeric(18,4)
 		,wRealOutstanding_F_N	numeric(18,4)
+		,wRealOutstanding_POKER_N	numeric(18,4)
 		,wRealOutstanding_CAP_OD	numeric(18,4)
 		,wRealOutstanding_MTH_OD numeric(18,4)
 		,wRealOutstanding_MASTER_OD numeric(18,4)	
@@ -220,6 +242,7 @@ BEGIN
 		,wRealOutstanding_CH_OD	numeric(18,4)
 		,wRealOutstanding_Y_OD	numeric(18,4)
 		,wRealOutstanding_F_OD	numeric(18,4)
+		,wRealOutstanding_POKER_OD	numeric(18,4)
 		,wIOUPenalty	numeric(18,4)
 		,wIOUPenalty_Y	numeric(18,4)
 		,wIOUPenalty_F	numeric(18,4)
@@ -335,13 +358,13 @@ BEGIN
 	;With cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wRolling, wCurrCode, wFxRateChip, wYear, wMonth, wSettleInstantTranNo
-		from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wRolling, wCurrCode, wFxRateChip, wYear, wMonth, wSettleInstantTranNo 
 		from RollsMary.dbo.eRollTranDtl WITH (nolock)
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wRolling, wCurrCode, wFxRateChip, wYear, wMonth, wSettleInstantTranNo
-		from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wCompNo, wCageCodeIn, wRolling, wCurrCode, wFxRateChip, wYear, wMonth, wSettleInstantTranNo 
 		from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)
@@ -353,7 +376,7 @@ BEGIN
 	;With cteAllWriteRollTran AS
 	(
 		Select RowID, wAgentCodeIn, wInDateTime, wOutDateTime, wShowType, wCompNo, wCurrCode, wTranNo, wPeriodCodeIn, wUpdDt 
-		from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION
 		Select RowID, wAgentCodeIn, wInDateTime, wOutDateTime, wShowType, wCompNo, wCurrCode, wTranNo, wPeriodCodeIn, wUpdDt  
 		from RollsMary_Offline.dbo.eRollTran WITH (nolock)
@@ -362,7 +385,7 @@ BEGIN
 		Select vrt.RowID, vrt.wAgentCodeIn, vrt.wInDateTime, vrt.wOutDateTime, vrt.wShowType, vrt.wCompNo, vrt.wCurrCode, vrt.wTranNo, vrt.wPeriodCodeIn, vrt.wUpdDt 
 		from arch.vwRollTran vrt WITH (nolock) 
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
-		WHERE @sUseArch = 'Y'
+		WHERE @sUseArcheRollTran = 'Y'
 		AND wrt.wTranNo IS NULL
 		UNION
 		Select ert.RowID, ert.wAgentCodeIn, ert.wInDateTime, ert.wOutDateTime, ert.wShowType, ert.wCompNo, ert.wCurrCode, ert.wTranNo, ert.wPeriodCodeIn, ert.wUpdDt  
@@ -444,16 +467,37 @@ BEGIN
 	--SET @sPrvYearMth = Convert(VARCHAR(6), DATEADD(month, - 1, CONVERT(DATETIME, Left(@sYearMth, 4) + '/' + Right(@sYearMth, 2) + '/01')), 112)
 	SET @sPrvYearMth = Convert(VARCHAR(6), DATEADD(month, - 1, CONVERT(DATETIME, @sYearMth + '01',112)), 112)
 
+	SET @sTable = 'eSettleTran';
+	SET @sDateTime = CONCAT(@sPrvYearMth, '01')
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT;
+
+	SET @sTable = 'eRollTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
+	SET @sTable = 'eExpTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
+
+	SET @sTable = 'eSettleTranInstant';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTranInstant OUTPUT;
+
 	IF (@sYearMth <= '201206')
 		SET @sPrvMthEndExist = 'Y'
 	ELSE
 	BEGIN
-		SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
+		--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
 
 	     ;WITH cteAllSettleTran AS (
 			 SELECT wYearMth, wSettleLineGrp FROM RollsMary.dbo.eSettleTran AS est
 			 UNION ALL
-			 SELECT wYearMth, wSettleLineGrp FROM RollsMary.arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			 SELECT wYearMth, wSettleLineGrp FROM RollsMary.arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 	     )
 		SELECT @sPrvMthEndExist = (CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END)
 		FROM cteAllSettleTran
@@ -518,7 +562,7 @@ BEGIN
 		wTranType, wStatus, wAgentCodeIn , wRateType, wFxRate FROM RollsMary.dbo.eIOUTran AS eit
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wCurrCode, wAmount, wTotSetAmt, wCreditDay, wCheckOutDateTime, wCurDateTime,
-		wTranType, wStatus, wAgentCodeIn , wRateType, wFxRate FROM RollsMary.arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		wTranType, wStatus, wAgentCodeIn , wRateType, wFxRate FROM RollsMary.arch.vwIOUTran AS vit WHERE @sUseArcheRollTran = 'Y'
 	), cteAllSpecialIOUTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wCurrCode, wAmount, wTotSetAmt, wCreditDay, wCheckOutDateTime, wCurDateTime,
 		wTranType, wStatus, wAgentCodeIn, wType , wRateType, wFxRate FROM RollsMary.dbo.eSpecialIOUTran AS esit
@@ -535,7 +579,7 @@ BEGIN
 			,sum((isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) * (CASE WHEN ISNULL(e.wRateType,'D') = 'D' THEN ISNULL(scr.wFxRate,1) ELSE e.wFxRate END)) AS wAmountHKD
 		FROM cteAllIOUTran e
 		LEFT JOIN #sCurrRate scr ON e.wCurrCode = scr.wCurrCode
-		WHERE e.wTranType IN ('SO', 'IO', 'CIO')
+		WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
 			AND @sShowIOU = 'Y'
 			AND e.wStatus = 'O'
 			--AND e.wAgentCodeIn IN (
@@ -662,7 +706,7 @@ BEGIN
 	cteAllExpTran AS (
 		  SELECT wCompNo, wCageCodeIn, wCurCode, wExpGroup, wAmount, wPeriodCodeIn, wAgentCodeIn FROM RollsMary.dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT wCompNo, wCageCodeIn, wCurCode, wExpGroup, wAmount, wPeriodCodeIn, wAgentCodeIn FROM RollsMary.arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT wCompNo, wCageCodeIn, wCurCode, wExpGroup, wAmount, wPeriodCodeIn, wAgentCodeIn FROM RollsMary.arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 	)
 	--SELECT * FROM TmpAllIOUTran tai
 	--RETURN
@@ -1018,7 +1062,7 @@ BEGIN
 		insert into #ResultCredit_UpLvl (
 				wAgentCodeIn , wAgentCode , wAgentCode_Display ,wCName,wAgentLevel ,wIsDirectCreditAcc,wUpLvlAgentCodeIn ,wUpLvlAgentCode_Display ,wUpLvlCName ,wURemark 
 
-				,wCreditAmt	,wCapitalAmt ,wMthInterestAmt,wCreditCapitalAmt ,wCashLoanAmt ,wMasterCasinoCreditAmt,wEXPCreditAmt ,wTTLEXPCreditAmt ,wCreditAmtYellow	,wCreditAmtForeign 
+				,wCreditAmt	,wCapitalAmt ,wMthInterestAmt,wCreditCapitalAmt ,wCashLoanAmt ,wMasterCasinoCreditAmt,wEXPCreditAmt ,wTTLEXPCreditAmt ,wCreditAmtYellow	,wCreditAmtForeign ,wPokerCreditAmt
 
 				,wFreezeAmt ,wTTLFreezeAmt 
 		
@@ -1028,44 +1072,44 @@ BEGIN
 				,wTTLIOUFreezeAmt ,wTTLIOUFreezeAmt_OD 
 				--個人 未扣凍M 借貸
 				,wOutstanding_CAP 	,wOutstanding_MTH 	,wOutstanding_MASTER 	,wOutstanding_CREDIT 	,wOutstanding_IOU 	,wOutstanding_CIO 	,wOutstanding_CH 	,wOutstanding_Y 
-				,wOutstanding_Y_loan ,wOutstanding_Y_Store 	,wOutstanding_Y_NSettle ,wOutstanding_F ,wOutstanding_F_loan 	,wOutstanding_F_Store 	,wOutstanding_F_NSettle 
+				,wOutstanding_Y_loan ,wOutstanding_Y_Store 	,wOutstanding_Y_NSettle ,wOutstanding_F ,wOutstanding_F_loan 	,wOutstanding_F_Store 	,wOutstanding_F_NSettle	,wOutstanding_POKER
 
 				--個人 未扣凍M 借貸 -- 未過期
 				,wOutstanding_CAP_N ,wOutstanding_MTH_N ,wOutstanding_MASTER_N ,wOutstanding_CREDIT_N ,wOutstanding_IOU_N ,wOutstanding_CIO_N ,wOutstanding_CH_N ,wOutstanding_Y_N 
-				,wOutstanding_Y_N_loan 	,wOutstanding_F_N ,wOutstanding_F_N_loan 
+				,wOutstanding_Y_N_loan 	,wOutstanding_F_N ,wOutstanding_F_N_loan ,wOutstanding_POKER_N
 
 				--個人 未扣凍M 借貸 -- 已過期
 				,wOutstanding_CAP_OD ,wOutstanding_MTH_OD ,wOutstanding_MASTER_OD ,wOutstanding_CREDIT_OD ,wOutstanding_IOU_OD 	,wOutstanding_CIO_OD 	,wOutstanding_CH_OD ,wOutstanding_Y_OD 
-				,wOutstanding_Y_OD_loan ,wOutstanding_F_OD 	,wOutstanding_F_OD_loan 
+				,wOutstanding_Y_OD_loan ,wOutstanding_F_OD 	,wOutstanding_F_OD_loan ,wOutstanding_POKER_OD
 
 			----------------------------------------------------------------------
 
 				--連下線 總 借貸
 				,wTTLOutstanding_CAP ,wTTLOutstanding_MTH 	,wTTLOutstanding_MASTER ,wTTLOutstanding_CREDIT ,wTTLOutstanding_IOU ,wTTLOutstanding_CIO 	,wTTLOutstanding_CH ,wTTLOutstanding_Y 
-				,wTTLOutstanding_Y_loan ,wTTLOutstanding_Y_Store ,wTTLOutstanding_Y_NSettle ,wTTLOutstanding_F ,wTTLOutstanding_F_loan ,wTTLOutstanding_F_Store ,wTTLOutstanding_F_NSettle 
+				,wTTLOutstanding_Y_loan ,wTTLOutstanding_Y_Store ,wTTLOutstanding_Y_NSettle ,wTTLOutstanding_F ,wTTLOutstanding_F_loan ,wTTLOutstanding_F_Store ,wTTLOutstanding_F_NSettle  ,wTTLOutstanding_POKER
 	
 				--連下線 總 借貸 -- 未過期
 				,wTTLOutstanding_CAP_N 	,wTTLOutstanding_MTH_N 	,wTTLOutstanding_MASTER_N 	,wTTLOutstanding_CREDIT_N 	,wTTLOutstanding_IOU_N 	,wTTLOutstanding_CIO_N 	,wTTLOutstanding_CH_N 
-				,wTTLOutstanding_Y_N ,wTTLOutstanding_Y_N_loan 	,wTTLOutstanding_F_N ,wTTLOutstanding_F_N_loan 	
+				,wTTLOutstanding_Y_N ,wTTLOutstanding_Y_N_loan 	,wTTLOutstanding_F_N ,wTTLOutstanding_F_N_loan 	,wTTLOutstanding_POKER_N
 		
 				--連下線 總 借貸 -- 已過期
 				,wTTLOutstanding_CAP_OD ,wTTLOutstanding_MTH_OD ,wTTLOutstanding_MASTER_OD 	,wTTLOutstanding_CREDIT_OD 	,wTTLOutstanding_IOU_OD ,wTTLOutstanding_CIO_OD 
-				,wTTLOutstanding_CH_OD 	,wTTLOutstanding_Y_OD 	,wTTLOutstanding_Y_OD_loan 	,wTTLOutstanding_F_OD 	,wTTLOutstanding_F_OD_loan 
+				,wTTLOutstanding_CH_OD 	,wTTLOutstanding_Y_OD 	,wTTLOutstanding_Y_OD_loan 	,wTTLOutstanding_F_OD 	,wTTLOutstanding_F_OD_loan 	,wTTLOutstanding_POKER_OD 
 
 	
 
 				--連下線 已扣凍M 借貸
 				,wRealOutstanding_CAP ,wRealOutstanding_MTH ,wRealOutstanding_MASTER ,wRealOutstanding_CREDIT 
 				,wRealOutstanding_IOU ,wRealOutstanding_CIO ,wRealOutstanding_CH ,wRealOutstanding_Y 
-				,wRealOutstanding_F 
+				,wRealOutstanding_F ,wRealOutstanding_POKER
 			
 				--連下線 已扣凍M 借貸 -- 未過期
 				,wRealOutstanding_CAP_N ,wRealOutstanding_MTH_N ,wRealOutstanding_MASTER_N 	,wRealOutstanding_CREDIT_N 	,wRealOutstanding_IOU_N 
-				,wRealOutstanding_CIO_N ,wRealOutstanding_CH_N 	,wRealOutstanding_Y_N 	,wRealOutstanding_F_N 
+				,wRealOutstanding_CIO_N ,wRealOutstanding_CH_N 	,wRealOutstanding_Y_N 	,wRealOutstanding_F_N ,wRealOutstanding_POKER_N
 
 				--連下線 已扣凍M 借貸 -- 已過期
 				,wRealOutstanding_CAP_OD ,wRealOutstanding_MTH_OD 	,wRealOutstanding_MASTER_OD ,wRealOutstanding_CREDIT_OD ,wRealOutstanding_IOU_OD 
-				,wRealOutstanding_CIO_OD ,wRealOutstanding_CH_OD 	,wRealOutstanding_Y_OD 	,wRealOutstanding_F_OD 
+				,wRealOutstanding_CIO_OD ,wRealOutstanding_CH_OD 	,wRealOutstanding_Y_OD 	,wRealOutstanding_F_OD ,wRealOutstanding_POKER_OD
 
 				----------------------------------------------------------------------
 
@@ -1077,7 +1121,7 @@ BEGIN
 
 
 								
-		 	 exec RollsMary.spq.GetAgentSummaryCredit_UpLvl_V2 @pAgentCodeIn, 'Y', 'A'
+		 	 exec RollsMary.spq.GetAgentSummaryCredit_UpLvl_V3 @pAgentCodeIn, 'Y', 'A','HKD'
 
 		Select Top 1 
 			-- 全線 (包括自己)
@@ -1085,13 +1129,13 @@ BEGIN
 							wTTLOutstanding_IOU + wTTLOutstanding_CIO +
 							wTTLOutstanding_CH +
 							wTTLOutstanding_Y +
-							wTTLOutstanding_F,
+							wTTLOutstanding_F + wTTLOutstanding_POKER,
 			-- 個人
 			@sIOUAmount_M_P = wOutstanding_CAP + wOutstanding_MTH + wOutstanding_MASTER + wOutstanding_CREDIT+
 							wOutstanding_IOU + wOutstanding_CIO +
 							wOutstanding_CH +
 							wOutstanding_Y +
-							wOutstanding_F 
+							wOutstanding_F + wOutstanding_POKER
 		 from #ResultCredit_UpLvl 
 
 		 set @sIOUAmount_M_ALL =isnull(@sIOUAmount_M_ALL, 0) 
@@ -1119,7 +1163,7 @@ BEGIN
 		;WITH cteAllSettleTranInstant AS (
 			SELECT RowID, wSettleTranNo, wAgentCodeIn, wYearMth, wType FROM RollsMary.dbo.eSettleTranInstant AS esti WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSettleTranNo, wAgentCodeIn, wYearMth, wType FROM RollsMary.arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSettleTranNo, wAgentCodeIn, wYearMth, wType FROM RollsMary.arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArcheSettleTranInstant = 'Y'
 		), cteAllWriteRollTran AS (
       SELECT rt.wTranNo, rt.wShowType FROM RollsMary_Offline.dbo.eRollTran rt
     ), cteAllReadRollTran AS (
@@ -1342,10 +1386,18 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sSettleTranInstant') IS NOT NULL
 		DROP TABLE #sSettleTranInstant
+		
+	IF object_id('tempdb..#sAllRollTranDtl') IS NOT NULL
+		DROP TABLE #sAllRollTranDtl
+
+	IF object_id('tempdb..#sAllRollTran') IS NOT NULL
+		DROP TABLE #sAllRollTran
+			
 
 	IF OBJECT_ID('tempdb..#sAllSettlePeriod') IS NOT NULL
 		DROP TABLE #sAllSettlePeriod	
 END
 
 SET ANSI_NULLS ON
+
 GO

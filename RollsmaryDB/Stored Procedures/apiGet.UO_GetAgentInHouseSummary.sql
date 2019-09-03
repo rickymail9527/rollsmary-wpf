@@ -41,7 +41,7 @@ BEGIN
 	--	wCageCName      NVARCHAR(30),               -- Cage
 	--	wAgentCodeIn    VARCHAR(14),                -- AgentCodeIn
 	--	wAgentCode      NVARCHAR(20),               -- 戶口號碼
-	--	wAgentCName     NVARCHAR(30),               -- 戶口姓名
+	--	wAgentCName     NVARCHAR(50),               -- 戶口姓名
 	--	wCustCName      NVARCHAR(30),               -- 客人姓名
 	--	wDate           DATE,                       -- 轉碼日期
 	--	wCurrCode_TT    VARCHAR(50),                -- wCurrCode Translate Type
@@ -74,7 +74,7 @@ BEGIN
 		wCageCName				NVARCHAR(30),						-- Cage
 		wAgentCodeIn			VARCHAR(14),						-- AgentCodeIn
 		wAgentCode				NVARCHAR(20),						-- 戶口號碼
-		wAgentCName				NVARCHAR(30),						-- 戶口姓名
+		wAgentCName				NVARCHAR(50),						-- 戶口姓名
 		wCustCName				NVARCHAR(30),						-- 客人姓名
 		wDate					DATE,								-- 轉碼日期
 		wCurrCode				VARCHAR(3),							-- 貨幣碼
@@ -111,13 +111,23 @@ BEGIN
 	 -- 下線戶口 --------------------------------------------------------------------------------------------------------------------
     SELECT * INTO #subAgentCodeInRolling FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'Y', '', @pAgentCodeIn, 0, 'N')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	--delete from #subAgentCodeInRolling where wAgentCodeIn=@pAgentCodeIn
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wRolling, wTelbSessionID, wShowType, wRefNoOperate from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wTelbSessionID, wShowType, wRefNoOperate from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wTelbSessionID, wShowType, wRefNoOperate from dbo.eRollTran WITH (nolock)
 	), 
@@ -323,12 +333,12 @@ BEGIN
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wRolling, wCurrCode, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wRolling, wCurrCode, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wRolling, wCurrCode, wPeriodCodeIn from dbo.eRollTranDtl WITH (nolock)
 	)
@@ -395,4 +405,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#subAgentCodeInRolling') IS NOT NULL
 		DROP TABLE #subAgentCodeInRolling
 END
+
 GO

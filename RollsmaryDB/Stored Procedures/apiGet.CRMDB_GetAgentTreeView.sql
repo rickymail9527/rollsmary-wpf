@@ -21,6 +21,7 @@ BEGIN
 		wAgentName				NVARCHAR(60) NOT NULL,				-- 戶口名稱				
 		wAccountIdentity		NVARCHAR(50) NOT NULL,				-- 戶口身份	
 		wAccountLevel			VARCHAR(10)  NOT NULL,				-- 戶口級別
+		wAgentTiers				VARCHAR(10)  NOT NULL,				-- 尊華會級別
 		wAccountTypePlayerRatio decimal(18,4) NOT NULL default(0),	-- 戶口玩家比率
 		wAccountTypeAgentRatio	decimal(18,4) NOT NULL default(0)	-- 戶口代理比率		
 	);
@@ -30,9 +31,7 @@ BEGIN
 	--select * from @sRtnLst
 	--return	
 	
-	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
-
-    SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+    -- SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
 	DECLARE @sYearMth VARCHAR(6)
 	DECLARE @sYear VARCHAR(4), @sMonth VARCHAR(2)
 	SET @sYearMth = convert(varchar(6), getdate(), 112)
@@ -195,7 +194,8 @@ BEGIN
 				  ELSE	
 						N'現金戶口'
 			 END)*/
-		,wAccountLevel =a.wAccountType		  --  cast('' as varchar(10))
+		,wAccountLevel = '1'	  --  cast('' as varchar(10))
+		,wAgentTiers = a.wAccountType
 		,wAccountTypePlayerRatio = isnull(ag.wPlayerRatio,0)
 		,wAccountTypeAgentRatio = isnull(ag.wAgentRatio, 0)		
 	FROM 

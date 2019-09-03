@@ -15,6 +15,19 @@ CREATE PROCEDURE [spq].[GetIOUBonusWorkList] (
 	@pPageSize AS INT
 	)
 AS
+
+--DECLARE
+--	@pLineGrp NVARCHAR(10) = N'',
+--	@pStatus VARCHAR(2) = '',
+--	@pNormalMDay INT = 7,
+--	@pAgentCodeIn VARCHAR(14) =NULL, -- 不帶此條件的話，傳  NULL
+--	@pConditionType VARCHAR(10) = '', -- 不帶此條件的話，傳  NULL
+--	@pIOURefNos NVARCHAR(50) = N'',
+--	@pSort AS VARCHAR(30) = '',
+--	@pPageNum AS INT = 1,
+--	@pPageSize AS INT = 120
+	
+
 BEGIN
 	SET NOCOUNT ON;
 
@@ -146,17 +159,70 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		eIOUBonus - Status 'A'[未處理]
 	*/
 
+
+
+
 	;WITH cteAllIOUBonus AS (
 		SELECT wRollTranNo, wStatus FROM dbo.eIOUBonus AS eib
 		UNION ALL
 		SELECT wRollTranNo, wStatus FROM arch.vwIOUBonus AS vib
+	),cteROllTranDtl AS(
+		SELECT DISTINCT ertd.wTranNo,
+						ertdi.wIOURefNo,
+						ertd.wYear,
+						ertd.wMonth 
+				FROM eROllTranDtl ertd
+				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
 	)
 	INSERT INTO #sRollingRowId
+	-- 一條龍
 	SELECT rt.RowId,
 		rt.wTranNo,
 		rt.wAgentCodeIn
 	FROM dbo.eRollTran AS rt WITH (NOLOCK)
 	INNER JOIN dbo.eROllTranDtl AS rtd WITH (NOLOCK)
+		ON rt.wTranNo = rtd.wTranNo
+	INNER JOIN dbo.mAgent AS a
+		ON a.wAgentCodeIn = rt.wAgentCodeIn
+	INNER JOIN dbo.eRollingCentreDtl dtl
+		ON rt.wTranNo = dtl.wRefNo
+		AND dtl.wType = 'ROLLING'
+	INNER JOIN eRollingCentreDtl dtliou
+		ON dtl.wBatchGuid = dtliou.wBatchGuid
+		AND dtliou.wType = 'EIOU'
+	WHERE a.wLineGrp NOT IN (
+			SELECT DISTINCT wLineGrp
+			FROM dbo.mCompanyLineGrp
+			WHERE wExpireYearMth = ''
+				AND wLineGrp != @pLineGrp
+			)
+		AND rt.wDate < @sTodayAccountDate
+		AND (
+				(
+				rt.wCardCode LIKE '%Z%'
+				AND DATEADD(DAY, 180, rt.wDate) >= @sTodayAccountDate
+				)
+			OR (
+				rt.wRolling >= 25000000
+				AND rt.wStatus = 'C'
+				AND rt.wCustWinLoss < 0
+				AND (DATEADD(DAY, @pNormalMDay, rt.wOutDateTime) >= @sTodayAccountDate
+					)
+				)
+			)
+		AND rtd.wYear + rtd.wMonth >= @sFromAccountYearMonth
+		AND ISNULL(rt.wShowType, '') IN ('', 'BX','E')
+	GROUP BY rt.RowId, 
+		rt.wTranNo,
+		rt.wAgentCodeIn
+
+	UNION
+	-- 普通轉碼
+	SELECT rt.RowId,
+		rt.wTranNo,
+		rt.wAgentCodeIn
+	FROM dbo.eRollTran AS rt WITH (NOLOCK)
+	INNER JOIN cteROllTranDtl AS rtd WITH (NOLOCK)
 		ON rt.wTranNo = rtd.wTranNo
 	INNER JOIN dbo.mAgent AS a
 		ON a.wAgentCodeIn = rt.wAgentCodeIn
@@ -210,10 +276,54 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	-- Get Rolling Tran DetalInfo
 	-----------------------------------------------------------------------------------
 	-- Insert eRollTranDtl to TempTable
-	Select rtd.*
+
+
+	
+	Select rtd.RowID,
+           rtd.wCompNo,
+           rtd.wCageCodeIn,
+           rtd.wTranNo,
+           rtd.wSeqNo,
+           rtd.wDate,
+           rtd.wShift,
+           rtd.wPeriodCodeIn,
+           rtd.wRollDateTime,
+           rtd.wCashType,
+           rtd.wRolling,
+           rtd.wDailyBal,
+           rtd.wMthBal,
+           rtd.wRemark,
+           rtd.wSetType,
+           rtd.wUpdBy,
+           rtd.wUpdDt,
+           rtd.wPrtPage,
+           rtd.wPrtRow,
+           rtd.wRollTranBal,
+           ertdi.wIOURefNo,
+           rtd.wSettleInstantTranNo,
+           rtd.wYear,
+           rtd.wMonth,
+           rtd.wAgentCodeIn,
+           rtd.wCageDailyBal,
+           rtd.wCageMthBal,
+           rtd.wCurrCode,
+           rtd.wFxRate,
+           rtd.wIsMthInterestRoll,
+           rtd.wIsLocalCapital,
+           rtd.wAuthBy,
+           rtd.wFxRateChip,
+           rtd.wRollingHKD,
+           rtd.wTelbSessionID,
+           rtd.wRollSource,
+           rtd.wGuid,
+           rtd.wArchive,
+           rtd.wSettleCurrCode,
+           rtd.wSettleInstantRefNo,
+           rtd.wPlaceUpdBy
 	INTO #sRollTranDtl
 	FROM #sRollingRowId x
 	INNER JOIN dbo.eRollTranDtl rtd WITH (NOLOCK)
+	LEFT JOIN dbo.eRollTranDtlIOU ertdi ON rtd.RowID=ertdi.wReferRID
 		ON x.wTranNo = rtd.wTranNo
 
 	------
@@ -235,6 +345,30 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		  SELECT RowID, wAmount, wTotSetAmt, wRefNo, wTranType FROM dbo.eIOUTran AS eit WITH (NOLOCK)
 		  UNION ALL
 		  SELECT RowID, wAmount, wTotSetAmt, wRefNo, wTranType FROM arch.vwIOUTran AS vit WITH (NOLOCK)
+	), cteRollingIOU AS (
+		SELECT ri.*, ISNULL(rdiou.wRefNo, ertdi.wIOURefNo) AS wIOURefNo 
+		FROM #sRollingRowId ri
+		LEFT JOIN dbo.eRollingCentreDtl rd
+		ON ri.wTranNo = rd.wRefNo
+		AND rd.wType = 'ROLLING'
+		LEFT JOIN dbo.eRollingCentreDtl rdiou
+		ON rd.wBatchGuid = rdiou.wBatchGuid
+		AND rdiou.wType = 'EIOU'
+	--	LEFT JOIN dbo.eRollTranDtl dtl
+	--	ON ri.wTranNo = dtl.wTranNo	AND ISNULL(dtl.wIOURefNo, '') != ''
+        LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wTranNo=ri.wTranNo
+	
+	), cteRollingIOUGrp AS (
+		SELECT iou.wAgentCodeIn,
+               iou.wTranNo,
+               iou.RowId,
+               iou.wIOURefNo 
+		FROM cteRollingIOU iou
+		GROUP BY iou.wAgentCodeIn,
+               iou.wTranNo,
+               iou.RowId,
+               iou.wIOURefNo 
+
 	), cteRollIOU
 	AS (
 		SELECT rtd.wTranNo,
@@ -242,32 +376,24 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 			SUM(iou.wTotSetAmt) AS wTotSetAmt,
 			SUM(iou.wAmount - iou.wTotSetAmt) AS wOutstanding,
 			SUM(ct.wCnt) AS wChipTranICnt
-		FROM #sRollTranDtl rtd
+		FROM cteRollingIOUGrp rtd
 		INNER JOIN cteAllIOUTran iou
 			ON rtd.wIOURefNo = iou.wRefNo
 		LEFT OUTER JOIN (
-			SELECT wIOURefNo,
+			SELECT ct.wIOURefNo,
 				COUNT(*) AS wCnt
-			FROM cteAllChipTran
+			FROM cteAllChipTran ct
+			INNER JOIN cteRollingIOUGrp iou
+			ON ct.wIOURefNo = iou.wIOURefNo
 			WHERE wType = 'I'
 				AND wStatus = 'O'
 				AND wTranType = 'CS'
-				AND wIOURefNo In (select wIOURefNo FROM #sRollTranDtl)
-			GROUP BY wIOURefNo
+			GROUP BY ct.wIOURefNo
 			) AS ct
 			ON ct.wIOURefNo = iou.wRefNo
-		WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
-			AND rtd.wSetType = 'KEY'
+		WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 		GROUP BY rtd.wTranNo
 		),
-	cteRollDtl
-	AS (
-		SELECT rtd.wTranNo,
-			rtd.wIOURefNo
-		FROM #sRollTranDtl rtd
-		GROUP BY rtd.wTranNo,
-			rtd.wIOURefNo
-	),
      cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
 		UNION ALL
@@ -317,7 +443,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		ISNULL(iou.wChipTranICnt, 0) AS wChipTranICnt,
 		(CASE WHEN rt.wCustWinLoss >= 0 THEN N'(贏) ' ELSE '' END) + (
 			SELECT wIOURefNo + ','
-			FROM cteRollDtl
+			FROM cteRollingIOUGrp
 			WHERE wTranNo = rt.wTranNo
 			FOR XML PATH('')
 			) AS wIOURefNos, --iou.wMaxIOURefNo, 		
@@ -406,7 +532,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 			@pIOURefNos = ''
 			OR (
 				SELECT wIOURefNo + ','
-				FROM cteRollDtl
+				FROM cteRollingIOUGrp
 				WHERE wTranNo = rt.wTranNo
 				FOR XML PATH('')
 				) LIKE '%' + @pIOURefNos + '%'
@@ -857,5 +983,7 @@ exitsp:
 		DROP TABLE #sSettleRateList
 
 END
+
+
 
 GO

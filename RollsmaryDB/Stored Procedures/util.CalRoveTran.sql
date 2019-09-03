@@ -613,9 +613,9 @@ BEGIN
 												WHEN wds.wRefTable = 'eChipTran'
 													AND wds.wTranType = 'CR' THEN 'N'
 												WHEN wds.wRefTable IN ('eIOUTran', 'eSpecialIOUTran')
-													AND wds.wTranType IN ('CIO', 'IO', 'SO', 'CWO', 'TSO') THEN 'P'
+													AND wds.wTranType IN ('CIO', 'IO', 'SO','PO', 'CWO', 'TSO') THEN 'P'
 												WHEN wds.wRefTable IN ('eIOUTran', 'eSpecialIOUTran')
-													AND wds.wTranType IN ('CIR', 'IR', 'SR', 'CWR', 'TSR') THEN 'E'
+													AND wds.wTranType IN ('CIR', 'IR', 'SR','PR', 'CWR', 'TSR') THEN 'E'
 											END,
 								   wTenderType = CASE
 												  WHEN wds.wRefTable = 'eChipTran'
@@ -623,9 +623,9 @@ BEGIN
 												  WHEN wds.wRefTable = 'eChipTran'
 													  AND wds.wTranType = 'CR' THEN 'Cash'
 												  WHEN wds.wRefTable IN ('eIOUTran', 'eSpecialIOUTran')
-													  AND wds.wTranType IN ('CIO', 'IO', 'SO', 'CWO', 'TSO') THEN 'NNC'
+													  AND wds.wTranType IN ('CIO', 'IO', 'SO','PO', 'CWO', 'TSO') THEN 'NNC'
 												  WHEN wds.wRefTable IN ('eIOUTran', 'eSpecialIOUTran')
-													  AND wds.wTranType IN ('CIR', 'IR', 'SR', 'CWR', 'TSR') THEN 'Cash'
+													  AND wds.wTranType IN ('CIR', 'IR', 'SR','PR', 'CWR', 'TSR') THEN 'Cash'
 											  END,
 								   wAmountHKD = wds.wAmountHKD,
 								   wCurrCode = wds.wCurrCode,
@@ -758,6 +758,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#WorkingDataSet') IS NOT NULL
 	   DROP TABLE #WorkingDataSet;
 END;
+
 
 
 

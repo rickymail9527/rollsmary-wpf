@@ -83,32 +83,9 @@ BEGIN
 	WITH (
 		wCompNo INT
 	);
-
-	;WITH cteAllQuestionnaireResult AS (
-	   SELECT eqr.wAgentCodeIn,
-			eqr.wCompNo,
-			eqr.wVersion,
-			eqr.wQuestion,
-			eqr.wValue,
-			eqr.wOtherValue,
-			eqr.wHandledBy,
-			eqr.wApprovedBy,
-			eqr.wUpdDt
-	   FROM dbo.eQuestionnaireResult AS eqr
-	  -- UNION ALL
-	  -- SELECT vqr.wAgentCodeIn,
-			--vqr.wCompNo,
-			--vqr.wVersion,
-			--vqr.wQuestion,
-			--vqr.wValue,
-			--vqr.wOtherValue,
-			--vqr.wHandledBy,
-			--vqr.wApprovedBy,
-			--vqr.wUpdDt
-	  -- FROM arch.vwQuestionnaireResult AS vqr
-	)
+	
 	SELECT eqr.* INTO #sTempQuestionnaireResult
-	FROM cteAllQuestionnaireResult eqr
+	FROM dbo.eQuestionnaireResult eqr
 	INNER JOIN @sCompList c 
 		ON c.wCompNo = eqr.wCompNo
 	WHERE 
@@ -118,6 +95,13 @@ BEGIN
 		AND ( eqr.wUpdDt <= @pToDate
 		OR @pToDate IS NULL )
 
+	;WITH cteQ1AnswerSplit AS
+	(
+		SELECT x.item AS wValue
+		FROM #sTempQuestionnaireResult t
+		cross apply (select item from dbo.fnSplit(t.wValue,',') ) x
+		where t.wQuestion = 'Q1'
+	)
 	INSERT INTO @sRtn
 	(
 		wQuestionNo,
@@ -129,13 +113,18 @@ BEGIN
 		ans.wCode,
 		COUNT(CASE WHEN PATINDEX(ans.wCode, tqr.wValue) > 0 AND (@pQ1Ans = '' OR PATINDEX(q1Ans.wValue,tqr.wValue) > 0) THEN 1 END) AS wCount
 	FROM
-		#sTempQuestionnaireResult tqr
+		cteQ1AnswerSplit tqr
 	CROSS APPLY (Select wCode FROM mLookUp where wType = 'ACCT_RECOMTYPE') ans
 	CROSS APPLY (Select wValue from @sQ1Ans) q1Ans
-	WHERE 
-		tqr.wQuestion = 'Q1'
 	Group by ans.wCode
 
+	;WITH cteQ2AnswerSplit AS
+	(
+		SELECT x.item AS wValue
+		FROM #sTempQuestionnaireResult t
+		cross apply (select item from dbo.fnSplit(t.wValue,',') ) x
+		where t.wQuestion = 'Q2'
+	)
 	INSERT INTO @sRtn
 	(
 		wQuestionNo,
@@ -147,13 +136,23 @@ BEGIN
 		ans.wCode,
 		COUNT(CASE WHEN PATINDEX(ans.wCode, tqr.wValue) > 0 AND (@pQ2Ans = '' OR PATINDEX(q2Ans.wValue,tqr.wValue) > 0) THEN 1 END) AS wCount
 	FROM
-		#sTempQuestionnaireResult tqr
-	CROSS APPLY (Select wCode FROM mLookUp where wType = 'ACCT_SATIS') ans
-	CROSS APPLY (Select wValue from @sQ2Ans) q2Ans
-	WHERE 
-		tqr.wQuestion = 'Q2'
+		cteQ2AnswerSplit tqr
+	CROSS APPLY (
+		SELECT wCode FROM mLookUp 
+		WHERE 
+			(@pVersion = 1 AND wType = 'ACCT_SATIS')
+			OR (@pVersion = 2 AND wType = 'ACCT_SERVICE')
+			) ans
+		CROSS APPLY (Select wValue from @sQ2Ans) q2Ans
 	Group by ans.wCode
 
+	;WITH cteQ3AnswerSplit AS
+	(
+		SELECT x.item AS wValue
+		FROM #sTempQuestionnaireResult t
+		cross apply (select item from dbo.fnSplit(t.wValue,',') ) x
+		where t.wQuestion = 'Q3'
+	)
 	INSERT INTO @sRtn
 	(
 		wQuestionNo,
@@ -165,11 +164,14 @@ BEGIN
 		ans.wCode,
 		COUNT(CASE WHEN PATINDEX(ans.wCode, tqr.wValue) > 0 AND (@pQ3Ans = '' OR PATINDEX(q3Ans.wValue,tqr.wValue) > 0) THEN 1 END) AS wCount
 	FROM
-		#sTempQuestionnaireResult tqr
-	CROSS APPLY (Select wCode FROM mLookUp where wType = 'ACCT_SATIS') ans
+		cteQ3AnswerSplit tqr
+	CROSS APPLY (
+		SELECT wCode FROM mLookUp 
+		WHERE 
+			(@pVersion = 1 AND wType = 'ACCT_SATIS')
+			OR (@pVersion = 2 AND wType = 'ACCT_SATIS2')
+			) ans
 	CROSS APPLY (Select wValue from @sQ3Ans) q3Ans
-	WHERE 
-		tqr.wQuestion = 'Q3'
 	Group by ans.wCode
 
 	;WITH cteQ4AnswerSplit AS
@@ -191,10 +193,22 @@ BEGIN
 		COUNT(CASE WHEN PATINDEX(ans.wCode, tqr.wValue) > 0 AND (@pQ4Ans = '' OR PATINDEX(q4Ans.wValue,tqr.wValue) > 0) THEN 1 END) AS wCount
 	FROM
 		cteQ4AnswerSplit tqr
-	CROSS APPLY (Select wCode FROM mLookUp where wType = 'ACCT_EXP') ans
+	CROSS APPLY (
+		SELECT wCode FROM mLookUp 
+		WHERE 
+			(@pVersion = 1 AND wType = 'ACCT_EXP')
+			OR (@pVersion = 2 AND wType = 'ACCT_IMPRESSION')
+			) ans
 	CROSS APPLY (Select wValue from @sQ4Ans) q4Ans
 	Group by ans.wCode
 
+	;WITH cteQ5AnswerSplit AS
+	(
+		SELECT x.item AS wValue
+		FROM #sTempQuestionnaireResult t
+		cross apply (select item from dbo.fnSplit(t.wValue,',') ) x
+		where t.wQuestion = 'Q5'
+	)
 	INSERT INTO @sRtn
 	(
 		wQuestionNo,
@@ -206,14 +220,20 @@ BEGIN
 		ans.wCode,
 		COUNT(CASE WHEN PATINDEX(ans.wCode, tqr.wValue) > 0 AND (@pQ5Ans = '' OR PATINDEX(q5Ans.wValue,tqr.wValue) > 0) THEN 1 END) AS wCount
 	FROM
-		#sTempQuestionnaireResult tqr
-	CROSS APPLY (Select wCode FROM mLookUp where wType = 'ACCT_SATIS') ans
+		cteQ5AnswerSplit tqr
+	CROSS APPLY (
+		SELECT wCode FROM mLookUp 
+		WHERE 
+			(@pVersion = 1 AND wType = 'ACCT_SATIS')
+			OR (@pVersion = 2 AND wType = 'ACCT_COMMENT')
+			) ans
 	CROSS APPLY (Select wValue from @sQ5Ans) q5Ans
-	WHERE 
-		tqr.wQuestion = 'Q5'
 	Group by ans.wCode
 
 	SELECT * FROM @sRtn
+
+	IF OBJECT_ID('tempdb..#sTempQuestionnaireResult') IS NOT NULL
+		DROP TABLE #sTempQuestionnaireResult;
 END
 
 

@@ -29,7 +29,7 @@ BEGIN
 		wSite NVARCHAR(18),
 		wAgentCodeIn varchar(14),
 		wAgentCode NVARCHAR(20),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wAgentCode_Display NVARCHAR(40),
 		wUpAgentCodeIn varchar(14),
 		wUpAgentCode NVARCHAR(20),
@@ -83,7 +83,7 @@ BEGIN
 	--	wFreezeAmt NUMERIC(18, 6),
 	--	wPenalty NUMERIC(18, 4),
 	--	wAgentCode NVARCHAR(20),
-	--	wAgentCName NVARCHAR(30),
+	--	wAgentCName NVARCHAR(50),
 	--	wAgentCode_Display NVARCHAR(40),
 	--	wUpAgentCodeIn varchar(14),
 	--	wUpAgentCode NVARCHAR(20),
@@ -424,13 +424,24 @@ BEGIN
 	---------------------------------------------------------------------
 	-- Get Return IOU List after the cutoffDate
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUTran VARCHAR(1);
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchIOUTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllIOUTran AS (
 		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCurDateTime FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCurDateTime FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCurDateTime FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 	)
 	INSERT INTO #sAfterRtnList
 	SELECT replace(e.wTranType, 'R', 'O'),
@@ -443,7 +454,7 @@ BEGIN
 	WHERE
 		--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 		Convert(DATE, e.wCurDateTime) > @pDate
-		AND e.wTranType IN ('SR', 'IR', 'CIR')
+		AND e.wTranType IN ('SR', 'IR', 'CIR','PR')
 		AND (
 			@pAgentCodeIn = ''
 			OR v.wLvlAgentCodeIn = @pAgentCodeIn
@@ -513,7 +524,7 @@ BEGIN
 		  wTranType, wRefNo, wStatus, wLastSettleDate, wBadDebt FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wAgentCodeIn, wCheckOutDateTime, wCurDateTime, wCreditDay, wAmountHKD, wTotSetAmtHKD, wPenaltyRtnAmount,
-		  wTranType, wRefNo, wStatus, wLastSettleDate, wBadDebt FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  wTranType, wRefNo, wStatus, wLastSettleDate, wBadDebt FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 	)
 	INSERT #sCreditControlList
 	SELECT '' AS wSite,
@@ -555,7 +566,7 @@ BEGIN
 		ON stgll.wAgentCodeIn = ag.wAgentCodeIn
 	INNER JOIN mAgent agg
 		ON agg.wAgentCodeIn = stgll.wLvlAgentCodeIn
-	WHERE (iou.wTranType IN ('IO', 'CIO', 'SO'))
+	WHERE (iou.wTranType IN ('IO', 'CIO', 'SO','PO'))
 		AND Convert(DATE, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 		AND (
 			(
@@ -1012,6 +1023,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
 END
+
 
 
 

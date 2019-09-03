@@ -31,20 +31,30 @@ BEGIN
 	SET @sSMSTel ='+' + @pDialCode +'-'+ @pTel
 	--------------------------------------------------------------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchSMS VARCHAR(1);							
+
+	SET @sTable = 'eSMS';
+	SET @sDateTime = ISNULL(@pFromDate, '1900-01-01');
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
 
 	;With cteAllSMS AS
 	(
 		Select RowID, wType, wCompNo, wSendType, wMessage from eSMS WITH (nolock)
 		UNION ALL
-		Select RowID, wType, wCompNo, wSendType, wMessage from arch.vwSMS WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wType, wCompNo, wSendType, wMessage from arch.vwSMS WITH (nolock) WHERE @sUseArchSMS = 'Y'
 	),
 	cteAllSMSDtl AS
 	(
 		Select wAgentCodeIn, wSendDateTime, wRefRowID, wLang, wSendSMS, wTel, wSMSProvider from eSMSDtl WITH (nolock)
 		UNION ALL
-		Select wAgentCodeIn, wSendDateTime, wRefRowID, wLang, wSendSMS, wTel, wSMSProvider from arch.vwSMSDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select wAgentCodeIn, wSendDateTime, wRefRowID, wLang, wSendSMS, wTel, wSMSProvider from arch.vwSMSDtl WITH (nolock) WHERE @sUseArchSMS = 'Y'
 	)
 	SELECT  TOP (@pTop)
 		sd.wAgentCodeIn,
@@ -78,4 +88,5 @@ BEGIN
 		AND (isnull(sh.wSendType,'') !='MANAGE')
 	ORDER BY sd.wSendDateTime DESC
 END
+
 GO

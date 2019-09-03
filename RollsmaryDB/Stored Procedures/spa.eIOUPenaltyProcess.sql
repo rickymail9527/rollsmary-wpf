@@ -374,7 +374,7 @@ BEGIN
 						exec dbo.spaGetRowID @pRowCompNo, 'eIOUPenalty', 1, @sRID output	
 						IF (isnull(@wRefNo, '') <> '') BEGIN	
 							if @wMType='IOU'		
-								SET @wIOURid = (Select RowID From eIOUTran Where wRefNo = @wRefNo And wTranType In ('IO','SO','CIO'))
+								SET @wIOURid = (Select RowID From eIOUTran Where wRefNo = @wRefNo And wTranType In ('IO','SO','CIO','PO'))
 							else
 								SET @wIOURid = (Select RowID From eSpecialIOUTran Where wRefNo = @wRefNo And wTranType In ('IO','SO','CIO') and wType=@wMType )
 						END

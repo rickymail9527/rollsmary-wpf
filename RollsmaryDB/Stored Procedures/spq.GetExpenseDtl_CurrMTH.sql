@@ -15,9 +15,18 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentCommDrinkDtl VARCHAR(1);
+
+	SET @sTable = 'eAgentCommDrinkDtl';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheAgentCommDrinkDtl OUTPUT;
+							
 	;WITH cteAllAgentCommDrinkDtl AS (
 	   SELECT 
 		  eacdd.RowID,
@@ -57,7 +66,7 @@ BEGIN
 		  vacdd.wRollTypeCode,
 		  vacdd.wIsTelbRolling
 	   FROM arch.vwAgentCommDrinkDtl AS vacdd
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArcheAgentCommDrinkDtl = 'Y'
 	   	   AND vacdd.wAgentCodeIn = @pAgentCodeIn 
 		   AND vacdd.wYearMth = @pYearMth 
 		   AND (vacdd.wIsTelbRolling = @pIsTelbRolling OR @pYearMth < '201611' )--'201611先開始有電投積分'
@@ -84,11 +93,12 @@ BEGIN
 	AND CDD.wYearMth = @pYearMth 
 	AND (CDD.wIsTelbRolling = @pIsTelbRolling OR @pYearMth < '201611' )--'201611先開始有電投積分'
 	AND (CDD.wDrinkShareOrg <> 0 OR CDD.wDrinkNonShareOrg <> 0)
-	AND */CP.wDrinkGrp = @pDrinkGrp
+	AND */CDD.wDrinkGrp = @pDrinkGrp
 	AND (@pLocationGrp= ''  or ((@pLocationGrp = 'philip' AND CP.wLocationGrp IN('philip01','philip02')) 
 									OR (@pLocationGrp <> 'philip' AND CP.wLocationGrp = @pLocationGrp)))--菲律賓特殊處理,傳philip獲取philip01和philip02
 	--AND (@pCurrCode= '' or CDD.wCurr = @pCurrCode)
 
 
 END
+
 GO

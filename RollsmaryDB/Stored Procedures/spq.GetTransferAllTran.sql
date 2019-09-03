@@ -17,7 +17,12 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
-
+		-- Gonna check back to use main db to ensure data exists, remove following block in next update
+	--if exists(select * from sys.servers where name = N'RMDB-RLM-DB01' and [catalog] = 'Rollsmary') BEGIN
+	--	exec [RMDB-RLM-DB01].[Rollsmary].[spq].[GetTransferAllTran] @pGuid
+	--	Return;
+	--END
+	--
 	Declare @Result AS TABLE (
 		[wTransferType] VARCHAR(7),
 		[RowID] BIGINT,
@@ -29,7 +34,7 @@ BEGIN
 		[wCounter] VARCHAR(2),
 		[wAgentCodeIn] VARCHAR(14),
 		[wAgentCode_Display] NVARCHAR(30),
-		[wAgentCName] NVARCHAR(30),
+		[wAgentCName] NVARCHAR(50),
 		[wCustName] NVARCHAR(30),
 		[wTranType] VARCHAR(50),
 		[wAmount] NUMERIC(18, 6),

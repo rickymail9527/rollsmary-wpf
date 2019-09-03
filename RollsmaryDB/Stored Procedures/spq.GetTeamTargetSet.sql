@@ -18,15 +18,25 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamTarget VARCHAR(1);
+
+		SET @sTable = 'eTeamTarget';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTeamTarget OUTPUT;	--varchar(1)
 
 	;WITH cteAllTeamTarget AS (
 		SELECT RowID, wDeptRid, wCurDateTime, wTeamRid, wYearMth, wType, wTarget, wPoint, wStatus, wUpdBy, wUpdDt
 		FROM dbo.eTeamTarget AS ett WITH (nolock)
 		UNION ALL
 		SELECT RowID, wDeptRid, wCurDateTime, wTeamRid, wYearMth, wType, wTarget, wPoint, wStatus, wUpdBy, wUpdDt 
-		FROM arch.vwTeamTarget AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTeamTarget AS vtt WITH (nolock) WHERE @sUseArchTeamTarget = 'Y'
 	)
 	SELECT ett.RowID,
 		ett.wDeptRid,

@@ -28,7 +28,8 @@ CREATE PROCEDURE [spq].[GetRptSettleInstantLst]
      @pTDate datetime,
 	@pInstantCardCodeIn varchar(14),
 	@pSettleType varchar(2),
-	@pEliteMember varchar(15)
+	@pEliteMember varchar(15),
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -54,9 +55,9 @@ BEGIN
 	轉帳來自	轉帳金額
 	*/
 
-	/*
+	
 	-- Fox edmx
-	DECLARE @rtn TABLE (
+/*	DECLARE @rtn TABLE (
 		rSettleRID					BIGINT DEFAULT 0,		
 		rSettleTranNo				varchar(20),
 		rAgentCodeIn				varchar(14),	
@@ -375,8 +376,19 @@ BEGIN
 	INSERT INTO #TmpCompList(rCompNo)
 		SELECT distinct item FROM dbo.fnSplit(@pCompanies,',')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYrMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYrMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1),
+				@sUseArchSettleTranInstant VARCHAR(1);
+
+		SET @sTable = 'eSettleTranInstant';
+		SET @sDateTime = CONCAT(@pYrMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTranInstant OUTPUT;	--varchar(1)
 		
 	;WITH cteAllSettleTranInstant AS (
 		SELECT RowID, wSettleTranNo, wCompNo, wAgentCodeIn, wDate, wC_Roll, wCommission, wExpRemain, wCommissionCutoff, wToAgentCodeIn, 
@@ -385,7 +397,7 @@ BEGIN
 		UNION ALL
 		SELECT RowID, wSettleTranNo, wCompNo, wAgentCodeIn, wDate, wC_Roll, wCommission, wExpRemain, wCommissionCutoff, wToAgentCodeIn, 
 		wShift, wCurDateTime, wToExpCard2CodeIn, wToDiffCardCodeIn, wRefChipMoveTranNo, wSettleType, wType, wYearMth, wUpLvlAgentCodeIn, wEliteMember 
-		FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArchSettleTranInstant = 'Y'
 	)
 	INSERT INTO #TmpHeaderList (rKey, rSettleRID, rSettleTranNo, rCompNo, rAgentCodeIn, rAgentCode, rAgentCode_Display, rAgentCName, rCompCName, rDate, rShift, rCurDateTime,
 								rRolling, rCommission, rExpRemain, rDiffCardAmt, rCommissionCutoff, rToAgentCodeIn, 
@@ -1194,7 +1206,9 @@ BEGIN
 		rTxAmt_Dtl ,RTRIM(rSettleType) AS rSettleType, rEliteMemberName,
 		rSortDateTime
 	from 
-		#TmpRptResult 
+		#TmpRptResult
+    INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = #TmpRptResult.rAgentCodeIn
+	WHERE (ma.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	--where rSettleTranNo ='40_20140220_000040'
 	order by 
 		rSortDateTime, rSettleTranNo , rKey, rMaxKey 

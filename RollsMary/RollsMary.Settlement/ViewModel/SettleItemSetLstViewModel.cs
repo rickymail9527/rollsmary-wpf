@@ -60,6 +60,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         private TextBox __tbAgentCode;
         private string __focusTextBox = string.Empty;
+        private bool __needAuth = false;
         #endregion
 
         public SettleItemSetLstViewModel(ISettlementRepository pRepository) {
@@ -614,6 +615,33 @@ namespace RollsMary.Settlement.ViewModel {
                 }
             }
 
+            // OP#29505, 公U佣金條件鎖定 (3.09) 今轉唔上住
+            //if (SettleItemSetLst.Select(s => s.wRollTypeCode).FirstOrDefault() == "CI") {
+            //    foreach (GetSettleItemSetResult s in SettleItemSetLst) {
+            //        // Check 公司佣金係咪0
+            //        if (s.wCompCommRate == 0) {
+            //            __needAuth = true;
+            //            break;
+            //        }
+
+            //        // check 代理佣金率是否高過公司預設
+            //        SettleItemSetDef = GetSettleItemSetDef(s.wCurrCode, s.wChipCode, s.wPlayTypeCode ?? "");
+            //        decimal _commRate = 0;
+            //        _commRate = s.wAgentCodeIn == s.wAgentCodeIn10 ? (s.wCommRate10 ?? 0) : (s.wCommRate02 ?? 0);
+            //        if (SettleItemSetDef != null) {
+            //            if (SettleItemSetDef.wCommRate10 < _commRate) {
+            //                __needAuth = true;
+            //                break;
+            //            }
+            //        }
+            //    }
+
+            //    if (__needAuth) {
+            //        Check_ActionCodeProcess("UPDATE_CI_COMM", new ModelBase(), this.FunctionCd);
+            //        return false;
+            //    }
+            //}
+
             return base.Before_SaveCommand();
         }
 
@@ -635,7 +663,12 @@ namespace RollsMary.Settlement.ViewModel {
             base.Run_SearchCommand();
         }
 
-
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+            if (pActionType == "UPDATE_CI_COMM") {
+                SaveData();
+            }
+        }
         //public override void Run_ListViewExportCommand(object pListView) {
         //    base.Base_ListViewExport<GetSettleItemSetResult>(pListView);
         //}
@@ -704,7 +737,7 @@ namespace RollsMary.Settlement.ViewModel {
         private async void LoadData() {
             await Task.Run(() => HideColumnSetting());
             //HideColumnSetting();
-
+            __needAuth = false;
             LoadSettleDefSet();
             LoadSettleSet();
         }
@@ -1089,7 +1122,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private async void SaveData() {
-
+            __needAuth = false;
             if (SettleItemSetLst != null) {
                 foreach (var item in SettleItemSetLst) {
                     var _current = __SettleItemSetTot.Where(s => s.RowID == item.RowID).FirstOrDefault();

@@ -90,8 +90,23 @@ BEGIN
 	SET @sYear = LEFT(@pYearMth,4)
 	SET @sMonth = RIGHT(@pYearMth,2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheSettleTranInstant VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
+	SET @sTable = 'eSettleTranInstant';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTranInstant OUTPUT;
 
 	INSERT INTO #sCurrRate
 	SELECT mc.wCurrCode, 
@@ -127,18 +142,18 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType, wAgentCodeIn from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from dbo.eRollTranDtl WITH (nolock)
 	), cteAllSettleTranInstant AS (
 		SELECT DISTINCT wSettleTranNo, wType, wYearMth, wAgentCodeIn FROM dbo.eSettleTranInstant AS esti WITH (nolock)
 		UNION ALL
-		SELECT DISTINCT wSettleTranNo, wType, wYearMth, wAgentCodeIn FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT DISTINCT wSettleTranNo, wType, wYearMth, wAgentCodeIn FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArcheSettleTranInstant = 'Y'
 	),comp (
 		wCompNo
 		,wCageCodeIn

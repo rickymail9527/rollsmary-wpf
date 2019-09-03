@@ -18,8 +18,29 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheBPlayTran VARCHAR(1),
+			@sUseArcheSettleTran_TryRun VARCHAR(1),
+			@sUseArcheBPlayTranSettle VARCHAR(1);			
+
+	SET @sTable = 'eBPlayTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBPlayTran OUTPUT;
+
+	SET @sTable = 'eSettleTran_TryRun';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
+
+	SET @sTable = 'eBPlayTranSettle';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBPlayTranSettle OUTPUT;
 
 	/*
 	Declare @sRtn table(
@@ -43,12 +64,12 @@ BEGIN
 	;WITH cteAllBPlayTranSettle AS (
 	   SELECT wRefNo, wSettleCurrCode, wSettleDrink, wCompNo, wRollTranYearMth, wBPlayAgentCodeIn, wType, wCurDateTime FROM dbo.eBPlayTranSettle AS ebpts
 	   UNION ALL
-	   SELECT wRefNo, wSettleCurrCode, wSettleDrink, wCompNo, wRollTranYearMth, wBPlayAgentCodeIn, wType, wCurDateTime FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArch = 'Y'
+	   SELECT wRefNo, wSettleCurrCode, wSettleDrink, wCompNo, wRollTranYearMth, wBPlayAgentCodeIn, wType, wCurDateTime FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArcheBPlayTranSettle = 'Y'
 	),
 	cteAllBPlayTran AS (
 	   SELECT wRefNo, wAgentCodeIn FROM dbo.eBPlayTran AS ebpt
 	   UNION ALL
-	   SELECT wRefNo, wAgentCodeIn FROM arch.vwBPlayTran AS vbpt WHERE @sUseArch = 'Y'
+	   SELECT wRefNo, wAgentCodeIn FROM arch.vwBPlayTran AS vbpt WHERE @sUseArcheBPlayTran = 'Y'
 	)
 	INSERT INTO #sRtn
 	        ( wDnLvlAgentCode ,
@@ -81,15 +102,15 @@ BEGIN
 				FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 				UNION ALL
 				SELECT RowID, wCurrCode, wExpense, wGuid, wAgentCodeIn, wSettleTranNo, wProcessType, wTranType  
-				FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 			), cteAllBPlayTranSettle AS (
 			 SELECT RowID, wSettleCurrCode, wSettleDrink, wType, wRollTranYearMth, wBPlayAgentCodeIn FROM dbo.eBPlayTranSettle AS ebpts
 			 UNION ALL
-			 SELECT RowID, wSettleCurrCode, wSettleDrink, wType, wRollTranYearMth, wBPlayAgentCodeIn FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArch = 'Y'
+			 SELECT RowID, wSettleCurrCode, wSettleDrink, wType, wRollTranYearMth, wBPlayAgentCodeIn FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArcheBPlayTran = 'Y'
 		   ), cteAllSettleTran_TryRun AS (
 			 SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM dbo.eSettleTran_TryRun AS esttr WITH (NOLOCK)
 			 UNION ALL
-			 SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			 SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 		   ), cteBPointChip AS (
 			-- 當月B分消費
 			SELECT ebpts.wSettleCurrCode AS wCurrCode,
@@ -139,15 +160,15 @@ BEGIN
 				FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 				UNION ALL
 				SELECT RowID, wCurrCode, wExpense, wGuid, wAgentCodeIn, wSettleTranNo, wProcessType, wTranType  
-				FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArcheBPlayTran = 'Y'
 		), cteAllBPlayTranSettle AS (
 			 SELECT RowID, wSettleCurrCode, wSettleDrink, wType, wRollTranYearMth, wBPlayAgentCodeIn FROM dbo.eBPlayTranSettle AS ebpts
 			 UNION ALL
-			 SELECT RowID, wSettleCurrCode, wSettleDrink, wType, wRollTranYearMth, wBPlayAgentCodeIn FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArch = 'Y'
+			 SELECT RowID, wSettleCurrCode, wSettleDrink, wType, wRollTranYearMth, wBPlayAgentCodeIn FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArcheBPlayTran = 'Y'
 		), cteAllSettleTran AS (
 			SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM dbo.eSettleTran AS est WITH (NOLOCK)
 			UNION ALL
-			SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran AS vst WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			SELECT wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran AS vst WITH (NOLOCK) WHERE @sUseArcheBPlayTran = 'Y'
 		), cteBPointChip AS (
 			-- 當月B分消費
 			SELECT ebpts.wSettleCurrCode AS wCurrCode,

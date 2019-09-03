@@ -10,14 +10,15 @@ CREATE   PROCEDURE [spq].[GetRptSMSType]
 		exec [spq].[GetRptSMSType] '','q'
 	*/
 	@TEL NVARCHAR(200),
-	@pLineGrp NVARCHAR(10) 
+	@pLineGrp NVARCHAR(10),
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 AS
 
 BEGIN
 SET NOCOUNT ON 
 DECLARE @tmpTEL NVARCHAR(200)
-/* use for edmx (wcf)
-Declare @sTmpListSMS TAble
+-- use for edmx (wcf)
+/*Declare @sTmpListSMS TAble
 	(
 	wAgentCode nvarchar(20),
 	wAgentCode_Display nvarchar(30),
@@ -29,8 +30,8 @@ Declare @sTmpListSMS TAble
 	wTelSMS_OpIntroducer nvarchar(40)
 );
 select * From @sTmpListSMS
-Return
-*/
+Return  --*/
+
 
 CREATE TABLE #tmpListSMS
 (
@@ -88,6 +89,8 @@ DECLARE LoopTEL cursor FORWARD_ONLY for
 			AND (
 			 @pLineGrp = '' OR wLineGrp = @pLineGrp OR wViewGrp = @pLineGrp
 			) --20170504  R#30577 加上wLineGrp處理 
+			AND (wStatus='A' OR @pIncludeInactiveAccount='Y')
+
 		Order by 
 			wSort1, 
 			wSort2, 

@@ -18,9 +18,11 @@ CREATE TABLE [dbo].[eDeptNotification]
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eDeptNotification_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
 [wUpdBy] [bigint] NOT NULL,
 [wCreateBy] [bigint] NOT NULL
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eDeptNotification] ADD CONSTRAINT [PK_eDeptNotification] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eDeptNotification01] ON [dbo].[eDeptNotification] ([wToDeptRid], [wToCompNo], [wAgentCodeIn]) ON [OLTP_IFG]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'From CompNo', 'SCHEMA', N'dbo', 'TABLE', N'eDeptNotification', 'COLUMN', N'wCompNo'
 GO

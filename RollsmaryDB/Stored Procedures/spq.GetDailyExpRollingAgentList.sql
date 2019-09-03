@@ -29,20 +29,36 @@ BEGIN
 			AND ma.wAgentLevel >= 3
 			AND ma.wStatus = 'A'
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(CONVERT(DATE, @pDate))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONVERT(DATE, @pDate))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheRollTran VARCHAR(1),
+				@sUseArcheExpTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONVERT(DATE, @pDate);
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime, -- varchar(20)
+							@pUseArch = @sUseArcheRollTran OUTPUT;
+
+
+		SET @sTable = 'eExpTran'
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime, -- varchar(20)
+							@pUseArch = @sUseArcheExpTran OUTPUT;
 
 		-- Get Today agent List
 		;WITH cteAllRollTranDtl AS
 		(
-			Select wAgentCodeIn, wCompNo, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select wAgentCodeIn, wCompNo, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select wAgentCodeIn, wCompNo, wDate from dbo.eRollTranDtl WITH (nolock)
 		),
 		cteAllExpTran AS (
 			 SELECT eet.wAgentCodeIn, eet.wCompNo, eet.wDate FROM dbo.eExpTran AS eet
 			 UNION ALL
-			 SELECT vet.wAgentCodeIn, vet.wCompNo, vet.wDate FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+			 SELECT vet.wAgentCodeIn, vet.wCompNo, vet.wDate FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 		)
 		SELECT 
 			rtd.wAgentCodeIn

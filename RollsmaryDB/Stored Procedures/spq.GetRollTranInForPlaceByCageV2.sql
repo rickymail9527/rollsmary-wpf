@@ -36,95 +36,96 @@ AS --DECLARE
         SET NOCOUNT ON;
 
         DECLARE @sYearMth VARCHAR(6);
-	/*
-    DECLARE @sRtnTable AS TABLE (
-    wCnt INT ,
-    RowID BIGINT NOT NULL,
-    wCompNo INT ,
-    wCageCodeIn VARCHAR(14) ,
-    wTranNo VARCHAR(14) ,
-    wDate DATE ,
-    wShift CHAR(1) ,
-    wInDateTime DATETIME2(7) ,
-    wOutDateTime DATETIME2(7) ,
-    wCounter VARCHAR(2) ,
-    wRollCount VARCHAR(2) ,
-    wChipCode VARCHAR(10) ,
-    wAgentCodeIn VARCHAR(14) ,
-    wCurrCode VARCHAR(3) ,
-    wFxRate DECIMAL(12, 6) ,
-    wCardCode NVARCHAR(5) ,
-    wRolling DECIMAL(22, 4) ,
-    wRollingKey DECIMAL(22, 4) ,
-    wCustWinLoss DECIMAL(22, 4) ,
-    wStatus CHAR(1) ,
-    wStatus_Place CHAR(1) ,
-    wStatus_SMS CHAR(1) ,
-    wPeriodCodeIn VARCHAR(14) ,
-    wUpdBy BIGINT ,
-	wLastUpdateUsrCName NVARCHAR(50) ,
-    wUpdDt DATETIME2(7) ,
-    wAgentStaffName NVARCHAR(50) ,
-    wIsOperateTran CHAR(1) ,
-    wPlayType VARCHAR(10) ,
-    wAgentCode NVARCHAR(20) ,
-    wCName NVARCHAR(30) ,
-    wNickName NVARCHAR(40) ,
-    wLineGrp NVARCHAR(10) ,
-    wAgentType VARCHAR(50) ,
-    wCreateDate DATETIME2(7) ,
-    wSort1 NVARCHAR(20) ,
-    wSort2 NVARCHAR(20) ,
-    wSort3 NVARCHAR(20) ,
-    wCapital DECIMAL(22, 4) ,
-    wIsCageFirst CHAR(1) ,
-    wIsGrpFirst CHAR(1) ,
-    wRefNoOperate VARCHAR(200) ,
-    wRefNoForeign VARCHAR(200) ,
-    wRefNoBPlay VARCHAR(200) ,
-    wPlaceCount INT ,
-    wPlaceWinLoss DECIMAL(38, 4) ,
-    wAgentCode_Display NVARCHAR(30) ,
-    wOperateTranDtlRID BIGINT ,
-    wOpStatusOperate VARCHAR(5) ,
-    wOpStatusPlace VARCHAR(5) ,
-    wOpAmount DECIMAL(18, 4) ,
-    wOpRolling DECIMAL(18, 4) ,
-    wOpWinLoss DECIMAL(18, 4) ,
-    wOpCapitalTemp DECIMAL(18, 4) ,
-    wOpCnt INT ,
-    wCageName NVARCHAR(30) ,
-    wSetType VARCHAR(3) ,
-    wTelbSessionID BIGINT ,
-    wCustExternalRollRid BIGINT ,
-    wCustExternalRollCapitalAmt DECIMAL(18, 4) ,
-    wCustExternalRollCustRid BIGINT ,
-    wCustExternalCustID VARCHAR(50) ,
-    wMthRollCount INT ,
-    wAccountType VARCHAR(10) ,
-    wMthInterestAmt DECIMAL(38, 6) ,
-    wStoreCashChip DECIMAL(38, 6) ,
-    wShareAmt DECIMAL(38, 4) ,
-    wMarketLevelType VARCHAR(20) ,
-    wProductType VARCHAR(1) ,
-    wProductRefNo VARCHAR(200) ,
-    wBPlayRatio DECIMAL(18, 4) ,
-    wDaysAfterLastCheckIn INT ,
-    wOnSiteContactBy BIGINT ,
-    wOnSiteContactByCName NVARCHAR(30) ,
-    wFollowBy BIGINT ,
-    wFollowByCName NVARCHAR(30) ,
-    wContactUpdBy BIGINT ,
-    wContactUpdByCName NVARCHAR(30) ,
-	wContactUpdDt DATETIME2(7) ,
-    wAgentIdentity VARCHAR(20) ,
-    wIsMDAgent VARCHAR(1) ,
-    wMDBossCName NVARCHAR(30) ,
-    wMDBossNickName NVARCHAR(40)
-    );
-    SELECT * FROM @sRtnTable;
-    RETURN;
-	--*/
+	
+ --   DECLARE @sRtnTable AS TABLE (
+ --   wCnt INT ,
+ --   RowID BIGINT NOT NULL,
+ --   wCompNo INT ,
+ --   wCageCodeIn VARCHAR(14) ,
+ --   wTranNo VARCHAR(14) ,
+ --   wDate DATE ,
+ --   wShift CHAR(1) ,
+ --   wInDateTime DATETIME2(7) ,
+ --   wOutDateTime DATETIME2(7) ,
+ --   wCounter VARCHAR(2) ,
+ --   wRollCount VARCHAR(2) ,
+ --   wChipCode VARCHAR(10) ,
+ --   wAgentCodeIn VARCHAR(14) ,
+ --   wCurrCode VARCHAR(3) ,
+ --   wFxRate DECIMAL(12, 6) ,
+ --   wCardCode NVARCHAR(5) ,
+ --   wRolling DECIMAL(22, 4) ,
+ --   wRollingKey DECIMAL(22, 4) ,
+ --   wCustWinLoss DECIMAL(22, 4) ,
+ --   wStatus CHAR(1) ,
+ --   wStatus_Place CHAR(1) ,
+ --   wStatus_SMS CHAR(1) ,
+ --   wPeriodCodeIn VARCHAR(14) ,
+ --   wUpdBy BIGINT ,
+	--wLastUpdateUsrCName NVARCHAR(50) ,
+ --   wUpdDt DATETIME2(7) ,
+ --   wAgentStaffName NVARCHAR(50) ,
+ --   wIsOperateTran CHAR(1) ,
+ --   wPlayType VARCHAR(10) ,
+ --   wAgentCode NVARCHAR(20) ,
+ --   wCName NVARCHAR(50) ,
+ --   wNickName NVARCHAR(40) ,
+ --   wLineGrp NVARCHAR(10) ,
+ --   wAgentType VARCHAR(50) ,
+ --   wCreateDate DATETIME2(7) ,
+ --   wSort1 NVARCHAR(20) ,
+ --   wSort2 NVARCHAR(20) ,
+ --   wSort3 NVARCHAR(20) ,
+ --   wCapital DECIMAL(22, 4) ,
+ --   wIsCageFirst CHAR(1) ,
+ --   wIsGrpFirst CHAR(1) ,
+ --   wRefNoOperate VARCHAR(200) ,
+ --   wRefNoForeign VARCHAR(200) ,
+ --   wRefNoBPlay VARCHAR(200) ,
+ --   wPlaceCount INT ,
+ --   wPlaceWinLoss DECIMAL(38, 4) ,
+ --   wAgentCode_Display NVARCHAR(30) ,
+ --   wOperateTranDtlRID BIGINT ,
+ --   wOpStatusOperate VARCHAR(5) ,
+ --   wOpStatusPlace VARCHAR(5) ,
+ --   wOpAmount DECIMAL(18, 4) ,
+ --   wOpRolling DECIMAL(18, 4) ,
+ --   wOpWinLoss DECIMAL(18, 4) ,
+ --   wOpCapitalTemp DECIMAL(18, 4) ,
+ --   wOpCnt INT ,
+ --   wCageName NVARCHAR(30) ,
+ --   wSetType VARCHAR(3) ,
+ --   wTelbSessionID BIGINT ,
+ --   wCustExternalRollRid BIGINT ,
+ --   wCustExternalRollCapitalAmt DECIMAL(18, 4) ,
+ --   wCustExternalRollCustRid BIGINT ,
+ --   wCustExternalCustID VARCHAR(50) ,
+ --   wMthRollCount INT ,
+ --   wAccountType VARCHAR(10) ,
+ --   wMthInterestAmt DECIMAL(38, 6) ,
+ --   wStoreCashChip DECIMAL(38, 6) ,
+ --   wShareAmt DECIMAL(38, 4) ,
+ --   wMarketLevelType VARCHAR(20) ,
+ --   wProductType VARCHAR(1) ,
+ --   wProductRefNo VARCHAR(200) ,
+ --   wBPlayRatio DECIMAL(18, 4) ,
+ --   wDaysAfterLastCheckIn INT ,
+ --   wOnSiteContactBy BIGINT ,
+ --   wOnSiteContactByCName NVARCHAR(30) ,
+ --   wFollowBy BIGINT ,
+ --   wFollowByCName NVARCHAR(30) ,
+ --   wContactUpdBy BIGINT ,
+ --   wContactUpdByCName NVARCHAR(30) ,
+	--wContactUpdDt DATETIME2(7) ,
+ --   wAgentIdentity VARCHAR(20) ,
+ --   wIsMDAgent VARCHAR(1) ,
+ --   wMDBossCName NVARCHAR(30) ,
+ --   wMDBossNickName NVARCHAR(40) ,
+	--wIsHighly_Valued VARCHAR(1)
+ --   );
+ --   SELECT * FROM @sRtnTable;
+ --   RETURN;
+	
 
         CREATE TABLE #sAllRollTran
             (
@@ -418,13 +419,13 @@ AS --DECLARE
                                 LEFT JOIN ctePlaceCustWinLoss cpcwl ON wTranNo = cpcwl.wRollTranNo
                        WHERE    ( ( ISNULL(@pSMSStatus, '') = 'C'
                                     AND ISNULL(wStatus_SMS, '') = 'C'
-                                    AND cpcwl.wRollTranNo IS NOT NULL
+                                    AND (cpcwl.wRollTranNo IS NOT NULL OR cart.wDate = @pDate)
                                   )
                                   OR ( ISNULL(@pSMSStatus, '') = 'O'
                                        AND ISNULL(cart.wStatus_SMS, '') = ''
                                      )
                                   OR ( ISNULL(@pSMSStatus, '') = 'A'
-                                       AND ( ( wRollTranNo IS NOT NULL
+                                       AND ( ((wRollTranNo IS NOT NULL OR cart.wDate = @pDate)
                                                AND ISNULL(cart.wStatus_SMS, '') = 'C'
                                              )
                                              OR ISNULL(cart.wStatus_SMS, '') = ''
@@ -618,7 +619,9 @@ AS --DECLARE
                     FROM    cteAllBplayTran cabt
                             INNER JOIN cteAllBPlayTranAgent cabta ON ( cabta.wBPlayTranRID = cabt.RowID
                                                               AND cabta.wAgentCodeIn = cabt.wAgentCodeIn
-                                                              );
+                                                              )
+					GROUP BY cabt.wRefNo ,
+                            cabta.wRatio;
 
         WITH    cteAllRollTranDtl
                   AS ( SELECT   vrtd.RowID ,
@@ -712,7 +715,7 @@ AS --DECLARE
                                 a.wCName ,
                                 a.wNickName ,
                                 a.wLineGrp ,
-                                a.wType AS wAgentType ,
+                                a.wAgentType AS wAgentType ,
                                 a.wCreateDate ,
                                 a.wSort1 ,
                                 a.wSort2 ,
@@ -751,7 +754,7 @@ AS --DECLARE
                                 ISNULL(ab.wMthInterestAmt, 0) AS wMthInterestAmt ,
                                 ISNULL(ab.wStoreCashChip, 0) AS wStoreCashChip ,
                                 ISNULL(ct.wCapitalAmt, 0) AS wShareAmt ,
-                                ISNULL(mae.wMarketLevelType, 'EMPTY') AS wMarketLevelType ,
+                                CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END AS wMarketLevelType ,
                                 ( CASE WHEN ( ISNULL(rt.wRefNoBPlay, '') <> '' )
                                        THEN 'B'
                                        WHEN ( ISNULL(rt.wRefNoOperate, '') <> '' )
@@ -790,7 +793,8 @@ AS --DECLARE
                                        ELSE 'Y'
                                   END ) AS wIsMDAgent ,
                                 maLvl.wCName AS wMDBossCName ,
-                                maLvl.wNickName AS wMDBossNickName
+                                maLvl.wNickName AS wMDBossNickName,
+								(CASE WHEN mi1.RowID IS NOT NULL THEN 'Y' ELSE 'N' END ) AS wIsHighly_Valued
                        FROM     #sAllRollTran rt
                                 LEFT JOIN #sRollTran cteRt ON rt.wTranNo = cteRt.wTranNo
                                 LEFT OUTER JOIN dbo.mAgent AS a WITH ( NOLOCK ) ON rt.wAgentCodeIn = a.wAgentCodeIn
@@ -805,6 +809,8 @@ AS --DECLARE
                                 LEFT JOIN cteAgentBal AS ab ON rt.wAgentCodeIn = ab.wAgentCodeIn
                                                               AND rt.wCurrCode = ab.wCurrCode
                                 LEFT OUTER JOIN dbo.mAgentExt AS mae ON a.wAgentCodeIn = mae.wAgentCodeIn
+								LEFT OUTER JOIN mAgentIdentity AS mi ON a.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
+								LEFT OUTER JOIN mAgentIdentity AS mi1 ON a.wAgentCodeIn = mi1.wAgentCodeIn AND mi1.wType = 'HIGHLY_VALUED' AND mi1.wValue = 'Y'
                                 LEFT OUTER JOIN #sAllCreditTran AS ct ON rt.wAgentCodeIn = ct.wAgentCodeIn
                                 LEFT OUTER JOIN #sAllBPlayTranAgent AS bpa ON bpa.wRefNo = rt.wRefNoBPlay
                                 LEFT OUTER JOIN dbo.eMDContactNotes emn ON rt.wTranNo = emn.wRollTranNo
@@ -910,7 +916,8 @@ AS --DECLARE
                     ) AS wAgentIdentity ,
                     crr.wIsMDAgent ,
                     crr.wMDBossCName ,
-                    crr.wMDBossNickName
+                    crr.wMDBossNickName,
+					crr.wIsHighly_Valued
             FROM    cteReturnRoll crr
             ORDER BY crr.wStatus_Place ,
                     crr.wAgentCode ,

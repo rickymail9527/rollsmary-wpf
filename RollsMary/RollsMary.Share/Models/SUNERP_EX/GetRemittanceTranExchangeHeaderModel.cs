@@ -9,6 +9,8 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public event PropertyChangedEventHandler PropertyChanged;
 
+        public string AgentCodeIn { get; set; }
+
         public double Amt_CR { get; set; }
         public double Amt_CS { get; set; }
 
@@ -18,12 +20,14 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public DateTime UpdDtExchange { get; set; }
 
-        public long UpdByMap { get; set; }
-        public long AuthByMap { get; set; }
+        public string IsPriority { get; set; }
+        public int RecStatus { get; set; }
 
-        public string UpdByMapCName { get; set; }
-        public string AuthByMapCName { get; set; }
-   
+        public long UpdBy { get; set; }
+        public long AuthBy { get; set; }
+
+        public string UpdByCName { get; set; }
+        public string AuthByCName { get; set; }
 
         public long UpdByExchange { get; set; }
         public long AuthByExchange { get; set; }
@@ -34,11 +38,12 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string ResponseStatus { get; set; }
         public string RecStatusExchange { get; set; }
 
-        private bool __wIsSelected = false;
+        private bool __wIsSelected = true;
         public bool wIsSelected { get { return __wIsSelected; } set { __wIsSelected = value; RaisePropertyChanged("wIsSelected"); } }
         public List<GetRemittanceTranExchangeModel> SubList { get; set; }
 
         public bool VisExchangeBtn { get { return RecStatusExchange == "A"; } }
+        public bool VisExchangeDtlBtn { get { return RecStatusExchange == "T"; } }
 
         private void RaisePropertyChanged(string propertyName) {
             PropertyChangedEventHandler propertyChanged = PropertyChanged;

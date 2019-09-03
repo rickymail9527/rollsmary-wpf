@@ -24,7 +24,7 @@ BEGIN
 	(
 		wAgentCodeIn		VARCHAR(14),	-- AgentCodeIn
 		wAgentCode			NVARCHAR(20),	-- AgentCode
-		wAgentCName			NVARCHAR(30),	-- Agent中文名稱
+		wAgentCName			NVARCHAR(50),	-- Agent中文名稱
 		wAgentLevel			INT,			-- AgentLevel
 		wAccountType		VARCHAR(10),	-- 級別, 1 - 7 see below
 		wAccountTypeName	NVARCHAR(5),	-- 1:太陽客戶, 2:金太陽, 3:卓越, 4:非凡, 5:奇蹟, 6:傳奇, 7:至尊
@@ -34,7 +34,7 @@ BEGIN
 	);
 	select * from @sRtnLst
 	return	
-	*/
+	--*/
 	DECLARE @sSearchKey NVARCHAR(50) = replace(@pAgentCode,' ','')
 	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
 

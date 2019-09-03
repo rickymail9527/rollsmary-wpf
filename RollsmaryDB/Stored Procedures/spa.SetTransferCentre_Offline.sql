@@ -93,6 +93,7 @@ BEGIN
 
 											--INSERT INTO @RunCheckPoint VALUES (8) -- 海外營運回M 後自動轉帳到 海外卡|營運卡
 											--INSERT INTO @RunCheckPoint VALUES (16) -- 暫存未取 自動轉帳到 海外卡|營運卡
+											--INSERT INTO @RunCheckPoint VALUES (19) -- InsertRollingBatch
 
 											--INSERT INTO @RunCheckPoint VALUES (1000) -- 最後detail
 
@@ -121,12 +122,18 @@ BEGIN
 
 												RowNum 
 						
-												*** RowNum = 100000 調整指定公司提款
-
-												*** RowNum = 10000 CompNo 0 StoreC
-												*** RowNum = 100000 CompNo 0 Win
+												*** RowNum = 1100000 調整指定公司提款 
+												*** RowNum = 1200000 調整指定公司提款 
+												*** RowNum = 1300000 調整指定公司提款 
+												*** RowNum = 1400000 調整指定公司提款 
+												*** RowNum = 1500000 調整指定公司提款 
+												*** RowNum = 1600000 調整指定公司提款 
+																								
+												*** RowNum = 100000 CompNo 0 
 
 												*** RowNum = 20000 Fill CompNo Not Equal to Main CompNo
+
+												*** RowNum = 200000 如果提其他館需要在本管加入一條對應類別提款
 
 												*** RowNum = 30000 營運海外 M 存回 Fm
 												*** RowNum = 31000 營運海外 M 存回 To
@@ -311,10 +318,16 @@ BEGIN
 											2018-04-18 Alfred
 											--9. Check Only Chip available in offline mode
 											--10. Check Chip I withdrawal only for base in offline mode
+											2018-05-05
+											--Add RollingCentre
+											--If have BatchGuid then insert to eRollingCentre
 											****************************************************************************/
 	
 	DECLARE		
+		@sAgentCodeIn				VARCHAR(14),
 		@pStartTime				DATETIME2 = dbo.fnUTC8Now(),
+		@pLockAgentCodeIn			VARCHAR(14), 
+		@pEndTime					DATETIME2,
 		@pMainCompNo			INT	= 0,
 		@pMainCageCodeIn		VARCHAR(14),
 		@pMainCounter			VARCHAR(2),
@@ -330,6 +343,7 @@ BEGIN
     	@sBeginTranCount		INT = 0,
         @sDocHandle				INT,
 		@sLoopStart				INT = 1,				--For loop
+		@sSubLoopStart				INT = 1,				--For loop
     	@sUserLineGrp			NVARCHAR(10),
 		@sAgentLineGrp			NVARCHAR(10),
 		@sRowID					BIGINT = 0,		
@@ -348,7 +362,10 @@ BEGIN
 		@sSelfTransfer			CHAR(1) = 'N',			-- 自己轉自己 要處理過數卡
 		@sDiffCurrRtnMRate		CHAR(1) = 'N',			-- 其他貨幣回月RATE單
 		@sHardCodeFlow1			CHAR(1) = 'N',			-- OP#985
-		@sSkipSpecialIOU		CHAR(1) = 'N'			-- N = 營運/海外MARKER 交易至營運卡/海1卡 , Y = 只做回M(取消用)
+		@sSkipSpecialIOU			CHAR(1) = 'N',			-- N = 營運/海外MARKER 交易至營運卡/海1卡 , Y = 只做回M(取消用)
+		@sRollingBatchGuid			VARCHAR(30) = '',		-- RollingCentre
+		@sXMLStr_RollingCentreDtl	NVARCHAR(MAX),			-- RollingCentre XML
+		@sRollingAgent				VARCHAR(14)				-- RollingCentre Agent
 
     SET @sBeginTranCount = @@trancount;
 
@@ -358,10 +375,10 @@ BEGIN
 	DECLARE @sOSTransferMap TABLE (wAgentCode NVARCHAR(50), wLocationGrp VARCHAR(15), wCompNo varchar(50),wRateBase varchar(10),wAgentCodeIn VARCHAR(14),wExchangeCurrCode VARCHAR(30))
 
 	INSERT INTO @sOSTransferMap
-	SELECT N'卡11' AS wAgentCode,'philip02' AS wLocationGrp,'30' AS wCompNo, 'D,M' AS wRateBase,'',''
+	--SELECT N'卡11' AS wAgentCode,'philip02' AS wLocationGrp,'30' AS wCompNo, 'D,M' AS wRateBase,'',''
 	--UNION SELECT N'馬晨1' AS wAgentCode,'philip02' AS wLocationGrp,'33,34,38' AS wCompNo, 'D,M' AS wRateBase,'',''
 	--UNION SELECT N'馬濠1' AS wAgentCode,'philip02' AS wLocationGrp,'36,37' AS wCompNo, 'D,M' AS wRateBase,'',''
-	UNION SELECT N'馬尼拉' AS wAgentCode,'philip02' AS wLocationGrp,'33,34,36,37,38,39,41,96,97,43' AS wCompNo, 'D,M' AS wRateBase,'',''
+	SELECT N'馬尼拉' AS wAgentCode,'philip02' AS wLocationGrp,'30,33,34,36,37,38,39,41,96,97,43' AS wCompNo, 'D,M' AS wRateBase,'',''
 	UNION SELECT N'韓國11' AS wAgentCode,'kor01' AS wLocationGrp,'' AS wCompNo, 'M' AS wRateBase,'',''
 	UNION SELECT N'韓國10' AS wAgentCode,'kor01' AS wLocationGrp,'' AS wCompNo, 'D' AS wRateBase,'',''
 
@@ -387,19 +404,11 @@ BEGIN
 	UNION SELECT N'墨3' AS wAgentCode,'aust01' AS wLocationGrp,'' AS wCompNo, 'D' AS wRateBase,'','CNY,AUD'
 	UNION SELECT N'墨3' AS wAgentCode,'aust01' AS wLocationGrp,'' AS wCompNo, 'D' AS wRateBase,'','AUD,CNY'
 
-	--UNION SELECT N'墨3' AS wAgentCode,'aust01' AS wLocationGrp,'' AS wCompNo, 'D' AS wRateBase,'','CNY,PHP'
-	--UNION SELECT N'墨3' AS wAgentCode,'aust01' AS wLocationGrp,'' AS wCompNo, 'D' AS wRateBase,'','PHP,CNY'
+	UNION SELECT N'墨3' AS wAgentCode,'aust01' AS wLocationGrp,'' AS wCompNo, 'D' AS wRateBase,'','CNY,PHP'
+	UNION SELECT N'墨3' AS wAgentCode,'aust01' AS wLocationGrp,'' AS wCompNo, 'D' AS wRateBase,'','PHP,CNY'
 
 	UPDATE osm SET wAgentCodeIn = ag.wAgentCodeIn FROM @sOSTransferMap osm INNER JOIN mAgent ag ON osm.wAgentCode = ag.wAgentCode AND ag.wType = 'STORE'
-
-
-	---------------------------------------------------------------------------------------------------------------
-	--TransferCentre CompNo Cage Counter RowNum Map
-
-	SELECT wRowNum = ROW_NUMBER() OVER(ORDER BY mc.wCompNo,mc.wCageCodeIn), mc.wCompNo, mc.wCageCodeIn, '1' AS wCounter 
-	INTO #sRowNumMap
-	FROM RollsMary.dbo.mCage mc WITH (NOLOCK)
-
+	
     ---------------------------------------------------------------------------------------------------------------
 
     EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
@@ -436,9 +445,12 @@ BEGIN
 		,wDiffCurrRtnMRate		CHAR(1)
 		,wHardCodeFlow1			CHAR(1)
 		,wSkipSpecialIOU		CHAR(1)
+		,wRollingBatchGuid		VARCHAR(30)
+		,wRollingAgentCodeIn	VARCHAR(14)
     );
 
-	SELECT	@pMainCompNo = wMainCompNo, 
+	SELECT	@sAgentCodeIn = wAgentCodeIn,
+			@pMainCompNo = wMainCompNo, 
 			@pMainCageCodeIn = wMainCageCodeIn,
 			@pMainCounter = wMainCounter,
 			@pCompNo = wCompNo, 
@@ -458,7 +470,9 @@ BEGIN
 			@sSelfTransfer = ISNULL(wSelfTransfer,'N'),
 			@sDiffCurrRtnMRate = ISNULL(wDiffCurrRtnMRate,'N'),
 			@sHardCodeFlow1 = ISNULL(wHardCodeFlow1,'N'),
-			@sSkipSpecialIOU = ISNULL(wSkipSpecialIOU,'N')
+			@sSkipSpecialIOU = ISNULL(wSkipSpecialIOU,'N'),
+			@sRollingBatchGuid = ISNULL(wRollingBatchGuid,''),
+			@sRollingAgent = ISNULL(wRollingAgentCodeIn,wAgentCodeIn)
 		FROM #sTransferModel;
 
 	-- For Update eTransferCentre
@@ -524,6 +538,7 @@ BEGIN
 		,wSysRemark				NVARCHAR(1500)
 		,wLocationGrp			VARCHAR(15) 
 		,wChipStoreType			VARCHAR(10)		--Special with split Store | Win
+		,wIsOffline				CHAR(1)
     );
 	
 	-- Del Not Run TestData
@@ -537,6 +552,17 @@ BEGIN
 		 
 	------------------------- Get DTL Data from XML------------------------------
 	---------------------------- 由XML 導入資料 ----------------------------------
+
+	SELECT * INTO #sRollingDtl
+    FROM OPENXML (@sDocHandle, 'DataSet/RollingDtl', 1)
+	WITH (
+
+        wChipCode			VARCHAR(10),
+        wCurrCode			VARCHAR(3),
+        wRateType			CHAR(1), 
+        wIsSkipNation		CHAR(1),
+        wSettleCurrCode		VARCHAR(3)
+    )
 
 	SELECT * INTO #sChipTranDtl
     FROM OPENXML (@sDocHandle, 'DataSet/ChipTranDtl', 1)
@@ -678,6 +704,36 @@ BEGIN
 		wMaxIOUHoldAmt			NUMERIC(18,4),
 		wCreditAgentCodeIn		VARCHAR(14)
     )
+
+	--For Check Seq
+	DECLARE @sSeqTable TABLE (wSeqNo INT, wStoreType VARCHAR(10), wSubType VARCHAR(10), wType VARCHAR(10))
+
+	IF (@sWinFirst = 'N')
+	BEGIN
+		INSERT INTO @sSeqTable VALUES (1,'STORE_C','S','ALL')
+		INSERT INTO @sSeqTable VALUES (2,'STORE_CC','S','ALL')
+		INSERT INTO @sSeqTable VALUES (3,'STORE_CH','S','ALL')
+		INSERT INTO @sSeqTable VALUES (4,'WIN_R','W','ALL')
+		INSERT INTO @sSeqTable VALUES (5,'WIN_C','W','ALL')
+		INSERT INTO @sSeqTable VALUES (6,'WIN','W','ALL')
+	END
+	ELSE
+	BEGIN			
+		INSERT INTO @sSeqTable VALUES (1,'WIN_R','W','ALL')
+		INSERT INTO @sSeqTable VALUES (2,'WIN_C','W','ALL')
+		INSERT INTO @sSeqTable VALUES (3,'WIN','W','ALL')
+		INSERT INTO @sSeqTable VALUES (4,'STORE_C','S','ALL')
+		INSERT INTO @sSeqTable VALUES (5,'STORE_CC','S','ALL')
+		INSERT INTO @sSeqTable VALUES (6,'STORE_CH','S','ALL')
+	END
+
+	---------------------------------------------------------------------------------------------------------------
+	--TransferCentre CompNo Cage Counter RowNum Map
+
+	SELECT wRowNum = ROW_NUMBER() OVER(ORDER BY mc.wCompNo,mc.wCageCodeIn), mc.wCompNo, mc.wCageCodeIn, '1' AS wCounter, st.wStoreType
+	INTO #sRowNumMap
+	FROM RollsMary.dbo.mCage mc WITH (NOLOCK)
+	INNER JOIN @sSeqTable st ON 1=1
 	
 	--Lock Agent Lock for edit same agent -----------------------------------------------------------------------------------------
 	--BEGIN TRY
@@ -703,42 +759,6 @@ BEGIN
 	--		ON tm.wAgentCodeIn = tcl.wAgentCodeIn
 	--		AND tcl.wGuid != @pGUID
 	--	END
-		
-		--DECLARE @sLockTime INT, @sLockCompCName NVARCHAR(60), @sLockCageCName NVARCHAR(60), @sLockMachineName VARCHAR(100)
-		--SELECT @sLockTime = wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'AGENTLOCK_TIME'
-					
-		--SELECT eal.RowID, eal.wToken, mc.wCName AS wCompCName, mca.wCName AS wCageCName, eal.wMachineName
-		--INTO #AgentLockCheck
-		--FROM dbo.eAgentLock eal  
-		--INNER JOIN #sTransferModelDtl tdd
-		--on eal.wAgentCodeIn = tdd.wAgentCodeIn
-		--INNER JOIN dbo.mCompany mc
-		--ON eal.wCompNo = mc.wCompNo
-		--INNER JOIN dbo.mCage mca
-		--ON eal.wCageCodeIn = mca.wCageCodeIn
-		--WHERE eal.wActionCode = 'TRANSFERCENTRE_UPDATE'
-		--	AND eal.wStatus = 'O'
-		--	AND eal.wFinalAuthID IS NOT NULL 
-		--	AND eal.wCurDateTime > DATEADD(SECOND, @sLockTime * -1, dbo.fnUTC8Now())
-		--	AND @sLockTime > 0
-		--GROUP BY eal.RowID, eal.wToken, mc.wCName, mca.wCName, eal.wMachineName
-		
-		--SELECT 
-		--@pErrCode = CASE WHEN COUNT(*) > 1 THEN 10000002 ELSE 0 END 
-		--,@pErrMsg = CASE WHEN COUNT(*) > 1 THEN N'因其他用戶對該代理進行操作中,請之後再做嘗試!' END
-		--FROM #AgentLockCheck
-		
-		--IF @pErrCode != 0
-		--BEGIN
-		--	SELECT TOP 1
-		--	@sLockCompCName = wCompCName
-		--	,@sLockCageCName = wCageCName
-		--	,@sLockMachineName = wMachineName
-		--	FROM #AgentLockCheck 
-		--	ORDER BY RowID ASC
-
-		--	SET @pErrMsg = CONCAT(@pErrMsg,CHAR(10),CHAR(10),N'場館: ',@sLockCageCName,CHAR(10),N'電腦: ',@sLockMachineName,CHAR(10))
-		--END
 
 	--END TRY
 	--BEGIN CATCH 
@@ -815,7 +835,7 @@ BEGIN
 	;WITH cteResultTransferAmount AS (
 	SELECT tddTo.TranID,tddTo.wCurrCode, ROUND(tddTo.wAmount,0) AS wAmount
 	FROM #sTransferModelDtl tddFm
-	INNER JOIN (SELECT TranID,wAgentCodeIn,wCompNo,wCageCodeIn,wCounter,wCurrCode,wAmount AS wAmount 
+	INNER JOIN (SELECT TranID,wAgentCodeIn,wCompNo,wCageCodeIn,wCounter,wCurrCode,wAmount + wPenalty AS wAmount 
 		FROM #sTransferModelDtl WHERE wTransferTranType = 'TO' AND ((wTransferType = 'CHIP' AND wType ='B') OR wTransferType IN ('CASH','IOU')) ) tddTo
 	ON tddFm.wTransferTranType = 'FROM'
 	AND wTransferType = 'CHIP'
@@ -1025,7 +1045,7 @@ BEGIN
 		FROM #sTransferModelDtl tdd 
 				INNER JOIN eIOUTran eIou ON tdd.wRefNo = eIou.wRefNo
 		WHERE tdd.wTransferType = 'IOU' 	
-			AND eIou.wTranType IN ('CIO','IO','SO')
+			AND eIou.wTranType IN ('CIO','IO','SO','PO')
 			AND	tdd.wTransferTranType = 'TO';
 
 	--IOU Dtl (還單)
@@ -1037,7 +1057,7 @@ BEGIN
 				INNER JOIN #sTransferModelDtl tdd ON IOUDtl.DtlID = tdd.DtlId
 				INNER JOIN eIOUTran eIou ON tdd.wRefNo = eIou.wRefNo
 		WHERE tdd.wTransferType = 'IOU' 
-			AND eIou.wTranType IN ('CIO','IO','SO')
+			AND eIou.wTranType IN ('CIO','IO','SO','PO')
 			AND	tdd.wTransferTranType = 'TO';
 
 	--SPIOU (還單)
@@ -1178,7 +1198,7 @@ BEGIN
 
 
 		INSERT INTO #sTransferModelDtl
-			SELECT wRowNum = 50000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = cap.wCompNo AND wCageCodeIn = cap.wCageCodeIn AND wCounter = cap.wCounter) 
+			SELECT wRowNum = 50000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = cap.wCompNo AND wCageCodeIn = cap.wCageCodeIn AND wCounter = cap.wCounter AND wStoreType = 'STORE_C') 
 				,RunData = 'Y'
 				,TranID = 500				
 				,DtlID = (SELECT COUNT(*) FROM #sTransferModelDtl) + tdd.DtlID 				
@@ -1708,7 +1728,7 @@ BEGIN
 		
 		-- for balance
 		INSERT INTO #sTransferModelDtl
-		SELECT wRowNum = 30000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = eSPIOU.wCompNo AND wCageCodeIn = eSPIOU.wCageCodeIn AND wCounter = eSPIOU.wCounter) 
+		SELECT wRowNum = 30000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = eSPIOU.wCompNo AND wCageCodeIn = eSPIOU.wCageCodeIn AND wCounter = eSPIOU.wCounter AND wStoreType = 'STORE_C') 
 			,RunData = 'Y'
 			,TranID = 300 + tdd.DtlID 					
 			,DtlID = (SELECT COUNT(*) FROM #sTransferModelDtl) + tdd.DtlID  				
@@ -1758,7 +1778,7 @@ BEGIN
 		
 
 		INSERT INTO #sTransferModelDtl
-		SELECT wRowNum = 31000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = eSPIOU.wCompNo AND wCageCodeIn = eSPIOU.wCageCodeIn AND wCounter = eSPIOU.wCounter) 
+		SELECT wRowNum = 31000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = eSPIOU.wCompNo AND wCageCodeIn = eSPIOU.wCageCodeIn AND wCounter = eSPIOU.wCounter AND wStoreType = 'STORE_C') 
 			,RunData = 'Y'
 			,TranID = 300 + tdd.DtlID 	 				
 			,DtlID = (SELECT COUNT(*) FROM #sTransferModelDtl) + tdd.DtlID 				
@@ -1825,7 +1845,7 @@ BEGIN
 		
 
 		INSERT INTO #sTransferModelDtl
-		SELECT wRowNum = 40000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter) 
+		SELECT wRowNum = 40000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = 'WIN') 
 			,RunData = 'Y'
 			,TranID = 400 				
 			,DtlID = (SELECT COUNT(*) FROM #sTransferModelDtl) + tdd.DtlID 				
@@ -1864,7 +1884,7 @@ BEGIN
 
 		-- for balance
 		INSERT INTO #sTransferModelDtl
-		SELECT wRowNum = 41000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter) 
+		SELECT wRowNum = 41000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = 'WIN') 
 			,RunData = 'Y'
 			,TranID = 400			
 			,DtlID = (SELECT COUNT(*) FROM #sTransferModelDtl) + tdd.DtlID  				
@@ -1987,7 +2007,7 @@ BEGIN
 				BEGIN					
 					
 					INSERT INTO #sTransferModelDtl
-					SELECT wRowNum = 70000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sF_CompNo AND wCageCodeIn = @sF_CageCodeIn AND wCounter = @sF_Counter) 
+					SELECT wRowNum = 70000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sF_CompNo AND wCageCodeIn = @sF_CageCodeIn AND wCounter = @sF_Counter AND wStoreType = 'STORE_C') 
 						,RunData = 'Y'
 						,TranID = tdd.TranID 
 						,DtlID = tdd.DtlID		
@@ -2284,7 +2304,7 @@ BEGIN
 
 	
 							INSERT INTO #sTransferModelDtl
-								SELECT wRowNum = 60000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sReleaseCompNo AND wCageCodeIn = @sReleaseCageCodeIn AND wCounter = @sReleaseCounter)
+								SELECT wRowNum = 60000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sReleaseCompNo AND wCageCodeIn = @sReleaseCageCodeIn AND wCounter = @sReleaseCounter AND wStoreType = 'STORE_C')
 									,RunData = 'Y'
 									,TranID = 200 + @sLoopStart * 10 + @sFreezeLoopUpdateStart 
 									,DtlID = (SELECT COUNT(1) FROM #sTransferModelDtl) + 100		
@@ -2307,7 +2327,7 @@ BEGIN
 									,wSysRemark = CONCAT(N'系統解凍 - 借貸單 ' ,rfut.wRefNo , N' 金額 ', FORMAT(@sReleaseAmount / 10000,'#,##0.######'), N' 萬 ', mc.wCName)
 									,wLocationGrp = CASE WHEN @sReleaseCompNo = 30 THEN 'philip02' ELSE (SELECT wLocationGrp FROM dbo.mCompany WHERE wCompNo = @sReleaseCompNo) END 
 									,wChipStoreType = 'STORE_C'
-									,wPairNum = 60000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sReleaseCompNo AND wCageCodeIn = @sReleaseCageCodeIn AND wCounter = @sReleaseCounter) 
+									,wPairNum = 60000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sReleaseCompNo AND wCageCodeIn = @sReleaseCageCodeIn AND wCounter = @sReleaseCounter AND wStoreType = 'STORE_C') 
 								FROM #ReleaseFreezeUpdateTable rfut
 								INNER JOIN dbo.mCurrency mc
 								ON rfut.wCurrCode = mc.wCurrCode
@@ -2325,7 +2345,7 @@ BEGIN
 								,NULL AS wMonthlyRowID
  
 							INSERT INTO #sTransferModelDtl
-								SELECT wRowNum = 61000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sReleaseCompNo AND wCageCodeIn = @sReleaseCageCodeIn AND wCounter = @sReleaseCounter)
+								SELECT wRowNum = 61000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sReleaseCompNo AND wCageCodeIn = @sReleaseCageCodeIn AND wCounter = @sReleaseCounter AND wStoreType = 'STORE_C')
 									,RunData = 'Y'
 									,TranID = 200 + @sLoopStart * 10 + @sFreezeLoopUpdateStart 
 									,DtlID = (SELECT COUNT(1) FROM #sTransferModelDtl) + 100		
@@ -2348,7 +2368,7 @@ BEGIN
 									,wSysRemark = CONCAT(N'系統解凍 - 借貸單 ' ,rfut.wRefNo , N' 金額 ', FORMAT(@sReleaseAmount / 10000,'#,##0.######'), N' 萬 ', mc.wCName)
 									,wLocationGrp = CASE WHEN @sReleaseCompNo = 30 THEN 'philip02' ELSE (SELECT wLocationGrp FROM dbo.mCompany WHERE wCompNo = @sReleaseCompNo) END
 									,wChipStoreType = 'STORE_C'
-									,wPairNum = 61000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sReleaseCompNo AND wCageCodeIn = @sReleaseCageCodeIn AND wCounter = @sReleaseCounter) 
+									,wPairNum = 61000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sReleaseCompNo AND wCageCodeIn = @sReleaseCageCodeIn AND wCounter = @sReleaseCounter AND wStoreType = 'STORE_C') 
 								FROM #ReleaseFreezeUpdateTable rfut
 								INNER JOIN dbo.mCurrency mc
 								ON rfut.wCurrCode = mc.wCurrCode
@@ -2448,7 +2468,7 @@ BEGIN
 	IF @pErrCode = 0 BEGIN
 		SELECT @pErrCode = CASE WHEN COUNT(*) > 0 THEN 10000021 ELSE 0 END
 			  ,@pErrMsg = CASE WHEN COUNT(*) > 0 THEN N'資料錯誤 - 沒有貨幣' ELSE '' END
-		FROM #sTransferModelDtl WHERE wCurrCode IS NULL
+		FROM #sTransferModelDtl WHERE ISNULL(wCurrCode,'') = ''
 	END  
 
 	--12. Check wFxRate missing
@@ -2486,15 +2506,37 @@ BEGIN
 	
 
 	--調整指定公司提款 先取STORE 後取WIN (存卡ONLY)------------------------------------------------------------------
-	--指定公司STORE 錢不足
+	--指定公司STORE 錢不足不處理,SetChipTran 會檢查可負數
+	--6個類型需要以先後次序扣	
 	IF @pErrCode = 0 BEGIN
   
 		SELECT IDENTITY(INT) AS TmpID,tdd1.wRowNum,tdd1.TranID,tdd1.DtlID,tdd1.wAgentCodeIn
 		,tdd1.wCompNo,tdd1.wCageCodeIn,tdd1.wCounter
 		,tdd1.wCurrCode,tdd1.wAmount,tdd1.wChipStoreType,tdd2.wLocationGrp
-		,CASE WHEN tdd1.wChipStoreType = CASE WHEN @sWinFirst = 'N' THEN 'STORE_C' ELSE 'WIN' END  
-		THEN CASE WHEN @sWinFirst = 'N' THEN FLOOR(ab.wChip_Store) ELSE FLOOR(ab.wChip_Win) END   
-		ELSE 0 END AS wChip_Store
+		,CASE WHEN @sWinFirst = 'N' 
+		THEN CASE WHEN tdd1.wChipStoreType IN ('STORE_C','STORE_CC','STORE_CH') THEN FLOOR(ab.wChip_S_Cash) ELSE 0 END 
+		ELSE CASE WHEN tdd1.wChipStoreType IN ('WIN_R','WIN_C','WIN') THEN FLOOR(ab.wChip_W_Remittance) ELSE 0 END
+		END AS wChip_Store1
+		,CASE WHEN @sWinFirst = 'N' 
+		THEN CASE WHEN tdd1.wChipStoreType IN ('STORE_C','STORE_CC','STORE_CH') THEN FLOOR(ab.wChip_S_CashChip) ELSE 0 END 
+		ELSE CASE WHEN tdd1.wChipStoreType IN ('WIN_R','WIN_C','WIN') THEN FLOOR(ab.wChip_W_Comm) ELSE 0 END
+		END AS wChip_Store2
+		,CASE WHEN @sWinFirst = 'N' 
+		THEN CASE WHEN tdd1.wChipStoreType IN ('STORE_C','STORE_CC','STORE_CH') THEN FLOOR(ab.wChip_S_Cheque) ELSE 0 END 
+		ELSE CASE WHEN tdd1.wChipStoreType IN ('WIN_R','WIN_C','WIN') THEN FLOOR(ab.wChip_W_Win) ELSE 0 END
+		END AS wChip_Store3
+		,CASE WHEN @sWinFirst = 'N' 
+		THEN FLOOR(ab.wChip_W_Remittance)  
+		ELSE CASE WHEN @sWithStore = 'Y' THEN FLOOR(ab.wChip_S_Cash) ELSE 0 END
+		END AS wChip_Store4
+		,CASE WHEN @sWinFirst = 'N' 
+		THEN FLOOR(ab.wChip_W_Comm)  
+		ELSE CASE WHEN @sWithStore = 'Y' THEN FLOOR(ab.wChip_S_CashChip) ELSE 0 END
+		END AS wChip_Store5
+		,CASE WHEN @sWinFirst = 'N' 
+		THEN FLOOR(ab.wChip_W_Win)  
+		ELSE CASE WHEN @sWithStore = 'Y' THEN FLOOR(ab.wChip_S_Cheque) ELSE 0 END
+		END AS wChip_Store6
 
 		INTO #AdjustStoreTypeTable 
 			FROM #sTransferModelDtl tdd1 
@@ -2510,9 +2552,8 @@ BEGIN
 			AND FLOOR(ISNULL(ab.wStoreCashChip,0)) 
 			+ ISNULL((SELECT SUM(wAmount) FROM #sTransferChipAmount WHERE wCompNo = tdd1.wCompNo AND wCageCodeIn = tdd1.wCageCodeIn AND wCounter = tdd1.wCounter AND wCurrCode = tdd1.wCurrCode AND wAgentCodeIn = tdd1.wAgentCodeIn),0) 
 			>= tdd1.wAmount 
-			AND CASE WHEN @sWinFirst = 'N' THEN ISNULL(ab.wChip_Store,0)  ELSE ISNULL(ab.wChip_Win,0)  END 
-			+ ISNULL((SELECT SUM(wAmount) FROM #sTransferChipAmount WHERE wCompNo = tdd1.wCompNo AND wCageCodeIn = tdd1.wCageCodeIn AND wCounter = tdd1.wCounter AND wCurrCode = tdd1.wCurrCode AND wAgentCodeIn = tdd1.wAgentCodeIn),0) 
-			< tdd1.wAmount
+
+		---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 		
 		--CheckPoint 10 
 		IF (SELECT COUNT(*) FROM @RunCheckPoint WHERE  CheckPointNum = 10) > 0 BEGIN
@@ -2524,52 +2565,204 @@ BEGIN
 		IF @sAdjustStoreTypeLoopCount > 0 BEGIN			
 			SET @sLoopStart = 1;
 
+			--如果為Y則UPDATE原RECORD
+			DECLARE @sAdjustStoreTypeCheck CHAR(1) = 'N', @sAdjustStoreTypeAmount_Outstand DECIMAL(22,6), @sAdjustStoreTypeAmount DECIMAL(22,6)
+
 			WHILE (@sLoopStart <= @sAdjustStoreTypeLoopCount)
 			BEGIN	
-        
-				--如果完全冇STORE C 直接改 STORETYPE
-				IF	((SELECT wChip_Store FROM #AdjustStoreTypeTable WHERE TmpID = @sLoopStart) > 0 )
-				BEGIN
-					INSERT INTO #sTransferModelDtl
-					SELECT wRowNum = 100000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter) 
-						,RunData = 'Y'
-						,TranID = tdd.TranID				
-						,DtlID = tdd.DtlID 		
-						,wTranSeq = tdd.wTranSeq + 1
-						,wTransferTranType = tdd.wTransferTranType	
-						,wTransferType = tdd.wTransferType	
-						,RowID = tdd.RowID				
-						,wAgentCodeIn = tdd.wAgentCodeIn		
-						,wType = tdd.wType				
-						,wCompNo = tdd.wCompNo		
-						,wCageCodeIn = tdd.wCageCodeIn	
-						,wCounter = tdd.wCounter
-						,wAmount = tdd.wAmount - at.wChip_Store
-						,wPenalty = 0
-						,wCurrCode = tdd.wCurrCode			
-						,wFxRate = tdd.wFxRate	
-						,wFxRateToHKD = tdd.wFxRateToHKD		
-						,wRefNo = tdd.wRefNo				
-						,wRemark = tdd.wRemark		
-						,wSysRemark = tdd.wSysRemark	
-						,wLocationGrp = tdd.wLocationGrp
-						,wChipStoreType = CASE WHEN @sWinFirst = 'Y' THEN 'STORE_C' ELSE 'WIN' END
-						,wPairNum = tdd.wPairNum
-					FROM #sTransferModelDtl tdd
-							INNER JOIN  #AdjustStoreTypeTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0;
-  
-  					UPDATE tdd SET wAmount = at.wChip_Store		
-					FROM #sTransferModelDtl tdd
-							INNER JOIN  #AdjustStoreTypeTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0;
-                            
-				END
-				ELSE
-				BEGIN 				
-					UPDATE tdd SET wChipStoreType = CASE WHEN @sWinFirst = 'Y' THEN 'STORE_C' ELSE 'WIN' END	
-					FROM #sTransferModelDtl tdd
-							INNER JOIN  #AdjustStoreTypeTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0;				             
-				END              
+				--Reset
+				SET @sAdjustStoreTypeCheck = 'N'
+				--提款餘數 
+				SELECT @sAdjustStoreTypeAmount_Outstand = wAmount FROM #AdjustStoreTypeTable WHERE TmpID = @sLoopStart
 				
+
+				SET @sSubLoopStart = 1;
+				WHILE (@sSubLoopStart <= 6)
+				BEGIN
+
+					--如果有數就UPDATE 返, 如果已經UPDATE 左原REOCRD 就加新RECORD
+					IF (@sSubLoopStart = 1 AND ((SELECT wChip_Store1 FROM #AdjustStoreTypeTable WHERE TmpID = @sLoopStart) > 0 ) AND @sAdjustStoreTypeCheck = 'N')
+					OR (@sSubLoopStart = 2 AND ((SELECT wChip_Store2 FROM #AdjustStoreTypeTable WHERE TmpID = @sLoopStart) > 0 ) AND @sAdjustStoreTypeCheck = 'N')
+					OR (@sSubLoopStart = 3 AND ((SELECT wChip_Store3 FROM #AdjustStoreTypeTable WHERE TmpID = @sLoopStart) > 0 ) AND @sAdjustStoreTypeCheck = 'N')
+					OR (@sSubLoopStart = 4 AND ((SELECT wChip_Store4 FROM #AdjustStoreTypeTable WHERE TmpID = @sLoopStart) > 0 ) AND @sAdjustStoreTypeCheck = 'N')
+					OR (@sSubLoopStart = 5 AND ((SELECT wChip_Store5 FROM #AdjustStoreTypeTable WHERE TmpID = @sLoopStart) > 0 ) AND @sAdjustStoreTypeCheck = 'N')
+					OR (@sSubLoopStart = 6 AND ((SELECT wChip_Store6 FROM #AdjustStoreTypeTable WHERE TmpID = @sLoopStart) > 0 ) AND @sAdjustStoreTypeCheck = 'N')
+					BEGIN 
+						SET @sAdjustStoreTypeCheck = 'Y'
+
+						UPDATE tdd SET @sAdjustStoreTypeAmount_Outstand = @sAdjustStoreTypeAmount_Outstand - 
+						CASE 
+						WHEN @sSubLoopStart = 1 THEN CASE WHEN at.wAmount > at.wChip_Store1 THEN at.wChip_Store1 else at.wAmount END 
+						WHEN @sSubLoopStart = 2 THEN CASE WHEN at.wAmount > at.wChip_Store2 THEN at.wChip_Store2 else at.wAmount END 
+						WHEN @sSubLoopStart = 3 THEN CASE WHEN at.wAmount > at.wChip_Store3 THEN at.wChip_Store3 else at.wAmount END 
+						WHEN @sSubLoopStart = 4 THEN CASE WHEN at.wAmount > at.wChip_Store4 THEN at.wChip_Store4 else at.wAmount END 
+						WHEN @sSubLoopStart = 5 THEN CASE WHEN at.wAmount > at.wChip_Store5 THEN at.wChip_Store5 else at.wAmount END 
+						WHEN @sSubLoopStart = 6 THEN CASE WHEN at.wAmount > at.wChip_Store6 THEN at.wChip_Store6 else at.wAmount END END 
+						,wAmount = CASE 
+						WHEN @sSubLoopStart = 1 THEN CASE WHEN at.wAmount > at.wChip_Store1 THEN at.wChip_Store1 else at.wAmount END 
+						WHEN @sSubLoopStart = 2 THEN CASE WHEN at.wAmount > at.wChip_Store2 THEN at.wChip_Store2 else at.wAmount END 
+						WHEN @sSubLoopStart = 3 THEN CASE WHEN at.wAmount > at.wChip_Store3 THEN at.wChip_Store3 else at.wAmount END 
+						WHEN @sSubLoopStart = 4 THEN CASE WHEN at.wAmount > at.wChip_Store4 THEN at.wChip_Store4 else at.wAmount END 
+						WHEN @sSubLoopStart = 5 THEN CASE WHEN at.wAmount > at.wChip_Store5 THEN at.wChip_Store5 else at.wAmount END 
+						WHEN @sSubLoopStart = 6 THEN CASE WHEN at.wAmount > at.wChip_Store6 THEN at.wChip_Store6 else at.wAmount END END
+						,wChipStoreType = CASE 
+							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_C' ELSE 'WIN_R' END 
+							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CC' ELSE 'WIN_C' END 
+							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CH' ELSE 'WIN' END 
+							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_R' ELSE 'STORE_C' END 
+							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_C' ELSE 'STORE_CC' END 
+							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'STORE_CH' END END   
+						FROM #sTransferModelDtl tdd
+								INNER JOIN  #AdjustStoreTypeTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0;
+					END
+					ELSE	
+					BEGIN
+						
+						SET @sAdjustStoreTypeAmount = 0;
+
+						SELECT @sAdjustStoreTypeAmount =
+						CASE 
+							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sAdjustStoreTypeAmount_Outstand > at.wChip_Store1 THEN at.wChip_Store1 ELSE @sAdjustStoreTypeAmount_Outstand END 
+							WHEN @sSubLoopStart = 2	THEN CASE WHEN @sAdjustStoreTypeAmount_Outstand > at.wChip_Store2 THEN at.wChip_Store2 ELSE @sAdjustStoreTypeAmount_Outstand END 
+							WHEN @sSubLoopStart = 3	THEN CASE WHEN @sAdjustStoreTypeAmount_Outstand > at.wChip_Store3 THEN at.wChip_Store3 ELSE @sAdjustStoreTypeAmount_Outstand END 
+							WHEN @sSubLoopStart = 4	THEN CASE WHEN @sAdjustStoreTypeAmount_Outstand > at.wChip_Store4 THEN at.wChip_Store4 ELSE @sAdjustStoreTypeAmount_Outstand END 
+							WHEN @sSubLoopStart = 5	THEN CASE WHEN @sAdjustStoreTypeAmount_Outstand > at.wChip_Store5 THEN at.wChip_Store5 ELSE @sAdjustStoreTypeAmount_Outstand END 
+							WHEN @sSubLoopStart = 6	THEN CASE WHEN @sAdjustStoreTypeAmount_Outstand > at.wChip_Store6 THEN at.wChip_Store6 ELSE @sAdjustStoreTypeAmount_Outstand END END						
+						FROM #AdjustStoreTypeTable at WHERE TmpID = @sLoopStart
+						AND CASE 
+							WHEN @sSubLoopStart = 1 THEN at.wChip_Store1
+							WHEN @sSubLoopStart = 2	THEN at.wChip_Store2
+							WHEN @sSubLoopStart = 3	THEN at.wChip_Store3
+							WHEN @sSubLoopStart = 4	THEN at.wChip_Store4
+							WHEN @sSubLoopStart = 5	THEN at.wChip_Store5
+							WHEN @sSubLoopStart = 6	THEN at.wChip_Store6 END > 0
+
+						SET @sAdjustStoreTypeAmount_Outstand = @sAdjustStoreTypeAmount_Outstand - @sAdjustStoreTypeAmount
+
+						INSERT INTO #sTransferModelDtl
+						SELECT wRowNum = CASE 
+							WHEN @sSubLoopStart = 1 THEN 1100000 
+							WHEN @sSubLoopStart = 2 THEN 1200000 
+							WHEN @sSubLoopStart = 3 THEN 1300000 
+							WHEN @sSubLoopStart = 4 THEN 1400000 
+							WHEN @sSubLoopStart = 5 THEN 1500000 
+							WHEN @sSubLoopStart = 6 THEN 1600000 END  
+							+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = CASE 
+							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_C' ELSE 'WIN_R' END 
+							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CC' ELSE 'WIN_C' END 
+							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CH' ELSE 'WIN' END 
+							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_R' ELSE 'STORE_C' END 
+							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_C' ELSE 'STORE_CC' END 
+							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'STORE_CH' END END ) 
+							,RunData = 'Y'
+							,TranID = tdd.TranID				
+							,DtlID = tdd.DtlID 		
+							,wTranSeq = tdd.wTranSeq + @sSubLoopStart
+							,wTransferTranType = tdd.wTransferTranType	
+							,wTransferType = tdd.wTransferType	
+							,RowID = tdd.RowID				
+							,wAgentCodeIn = tdd.wAgentCodeIn		
+							,wType = tdd.wType				
+							,wCompNo = tdd.wCompNo		
+							,wCageCodeIn = tdd.wCageCodeIn	
+							,wCounter = tdd.wCounter
+							,wAmount = @sAdjustStoreTypeAmount
+							,wPenalty = 0
+							,wCurrCode = tdd.wCurrCode			
+							,wFxRate = tdd.wFxRate	
+							,wFxRateToHKD = tdd.wFxRateToHKD		
+							,wRefNo = tdd.wRefNo				
+							,wRemark = tdd.wRemark		
+							,wSysRemark = tdd.wSysRemark	
+							,wLocationGrp = tdd.wLocationGrp
+							,wChipStoreType = CASE 
+							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_C' ELSE 'WIN_R' END 
+							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CC' ELSE 'WIN_C' END 
+							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CH' ELSE 'WIN' END 
+							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_R' ELSE 'STORE_C' END 
+							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_C' ELSE 'STORE_CC' END 
+							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'STORE_CH' END END 
+							,wPairNum = tdd.wPairNum
+						FROM #sTransferModelDtl tdd
+							INNER JOIN  #AdjustStoreTypeTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0
+						WHERE @sAdjustStoreTypeAmount > 0
+						AND CASE 
+							WHEN @sSubLoopStart = 1 THEN at.wChip_Store1
+							WHEN @sSubLoopStart = 2	THEN at.wChip_Store2
+							WHEN @sSubLoopStart = 3	THEN at.wChip_Store3
+							WHEN @sSubLoopStart = 4	THEN at.wChip_Store4
+							WHEN @sSubLoopStart = 5	THEN at.wChip_Store5
+							WHEN @sSubLoopStart = 6	THEN at.wChip_Store6 END > 0;
+					END
+
+					--餘數為0 跳走
+					SET @sSubLoopStart = @sSubLoopStart + 1 + CASE WHEN @sAdjustStoreTypeAmount_Outstand = 0 THEN 100 ELSE 0 END;
+				END
+
+
+				--場館結餘不足 就直接扣原本TYPE 
+				--如不可負數則會在SETCHIPTRAN 檢查
+				IF	@sAdjustStoreTypeAmount_Outstand > 0
+				BEGIN
+
+					IF ((SELECT COUNT(1)
+						FROM #sTransferModelDtl tdd
+						INNER JOIN #AdjustStoreTypeTable at
+							ON at.TmpID = @sLoopStart
+								AND tdd.wRowNum = at.wRowNum
+								AND tdd.TranID = at.TranID
+								AND tdd.DtlID = at.DtlID
+								AND wPairNum = 0
+								AND tdd.wChipStoreType = at.wChipStoreType) > 0)
+					BEGIN
+						UPDATE tdd SET wAmount = (CASE WHEN @sAdjustStoreTypeAmount_Outstand < at.wAmount THEN tdd.wAmount + @sAdjustStoreTypeAmount_Outstand ELSE @sAdjustStoreTypeAmount_Outstand END)
+						FROM #sTransferModelDtl tdd
+						INNER JOIN #AdjustStoreTypeTable at
+							ON at.TmpID = @sLoopStart
+								AND tdd.wRowNum = at.wRowNum
+								AND tdd.TranID = at.TranID
+								AND tdd.DtlID = at.DtlID
+								AND wPairNum = 0
+								AND tdd.wChipStoreType = at.wChipStoreType
+					END
+					ELSE
+					BEGIN
+						
+						INSERT INTO #sTransferModelDtl
+						SELECT wRowNum = 1700000 
+							+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = at.wChipStoreType) 
+							,RunData = 'Y'
+							,TranID = tdd.TranID				
+							,DtlID = tdd.DtlID 		
+							,wTranSeq = tdd.wTranSeq + @sSubLoopStart
+							,wTransferTranType = tdd.wTransferTranType	
+							,wTransferType = tdd.wTransferType	
+							,RowID = tdd.RowID				
+							,wAgentCodeIn = tdd.wAgentCodeIn		
+							,wType = tdd.wType				
+							,wCompNo = tdd.wCompNo		
+							,wCageCodeIn = tdd.wCageCodeIn	
+							,wCounter = tdd.wCounter
+							,wAmount = @sAdjustStoreTypeAmount_Outstand
+							,wPenalty = 0
+							,wCurrCode = tdd.wCurrCode			
+							,wFxRate = tdd.wFxRate	
+							,wFxRateToHKD = tdd.wFxRateToHKD		
+							,wRefNo = tdd.wRefNo				
+							,wRemark = tdd.wRemark		
+							,wSysRemark = tdd.wSysRemark	
+							,wLocationGrp = tdd.wLocationGrp
+							,wChipStoreType = at.wChipStoreType 
+							,wPairNum = tdd.wPairNum
+						FROM #sTransferModelDtl tdd
+							INNER JOIN  #AdjustStoreTypeTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0
+						
+
+					END
+
+				END
+		
+
 
 				--Recal Seq			
 				UPDATE tdd SET tdd.wTranSeq = t2.SortOrder 
@@ -2585,7 +2778,8 @@ BEGIN
 			END
             
 		END   
-		
+
+
 		--CheckPoint 10 
 		IF (SELECT COUNT(*) FROM @RunCheckPoint WHERE  CheckPointNum = 10) > 0 BEGIN
 			SELECT N'處理完 指定公司 提款 記錄' AS RecordMark, * FROM #sTransferModelDtl;
@@ -2614,6 +2808,12 @@ BEGIN
 	--3. Largest store 
 	IF @pErrCode = 0 BEGIN
   
+  		--ALL 成個COMP 唔要
+		--S 只係唔要 'STORE_C','STORE_CC','STORE_CH'
+		--W 只係唔要 'WIN_R','WIN_C','WIN'
+		--其他則為獨立
+		CREATE TABLE #sTmpExcludeComp (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20),wStoreType VARCHAR(10)) --排除公司名單
+
 		--檢查COMPNO 為零 ** 每條TRAN 理論上最多得一條
 		--如果TransferType = 'IOU' 開放STORE_C
 		--如果@sWithStore = 'Y' 連本金 開放STORE_C		
@@ -2683,6 +2883,7 @@ BEGIN
 				AND wLineGrp = ''
 				AND wHaveCounter = 1
 				
+				-- 第一次做RECORD
 				-- Insert #sAgentBal when no record
 				IF ((SELECT COUNT(1) 
 				FROM #sAgentBal ab 
@@ -2747,6 +2948,7 @@ BEGIN
 					ON at.TmpID = @sLoopStart
 					AND ab.wAgentCodeIn = at.wAgentCodeIn
 				
+					-- 如果新數同時存入+提取
 					-- 2017-0720 Handle Same Agent deposit chip as before Tran----------------------------------------------------------------
 					;WITH cte_AddAgentBal AS (
 						SELECT 
@@ -2766,9 +2968,15 @@ BEGIN
 						,0 AS wHoldChipAmt
 						,0 AS wGroupMarkerAmt
 						,0 AS wStoreChip
-						,CASE WHEN tdd.wChipStoreType = 'STORE_C' THEN tdd.wAmount ELSE 0 end AS wChip_Store
-						,CASE WHEN tdd.wChipStoreType = 'WIN' THEN tdd.wAmount ELSE 0 end AS wChip_Win
+						,CASE WHEN tdd.wChipStoreType IN ('STORE_C','STORE_CC','STORE_CH') THEN tdd.wAmount ELSE 0 end AS wChip_Store
+						,CASE WHEN tdd.wChipStoreType IN ('WIN_R','WIN_C','WIN') THEN tdd.wAmount ELSE 0 end AS wChip_Win
 						,'' AS wLineGrp
+						,CASE WHEN tdd.wChipStoreType = 'STORE_C' THEN tdd.wAmount ELSE 0 end AS wChip_S_Cash
+						,CASE WHEN tdd.wChipStoreType = 'STORE_CC' THEN tdd.wAmount ELSE 0 end AS wChip_S_CashChip
+						,CASE WHEN tdd.wChipStoreType = 'STORE_CH' THEN tdd.wAmount ELSE 0 end AS wChip_S_Cheque
+						,CASE WHEN tdd.wChipStoreType = 'WIN_R' THEN tdd.wAmount ELSE 0 end AS wChip_W_Remittance
+						,CASE WHEN tdd.wChipStoreType = 'WIN_C' THEN tdd.wAmount ELSE 0 end AS wChip_W_Comm
+						,CASE WHEN tdd.wChipStoreType = 'WIN' THEN tdd.wAmount ELSE 0 end AS wChip_W_Win
 						FROM #AutoFindCompNoTable at
 						INNER JOIN #sTransferModelDtl tdd 
 						ON at.wAgentCodeIn = tdd.wAgentCodeIn
@@ -2796,6 +3004,12 @@ BEGIN
 						,SUM(wChip_Store) AS wChip_Store
 						,SUM(wChip_Win) AS wChip_Win
 						,wLineGrp
+						,SUM(wChip_S_Cash) AS wChip_S_Cash
+						,SUM(wChip_S_CashChip) AS wChip_S_CashChip
+						,SUM(wChip_S_Cheque) AS wChip_S_Cheque
+						,SUM(wChip_W_Remittance) AS wChip_W_Remittance
+						,SUM(wChip_W_Comm) AS wChip_W_Comm
+						,SUM(wChip_W_Win) AS wChip_W_Win
 						FROM cte_AddAgentBal
 						GROUP BY wCounterKey
 						,wAgentCodeIn
@@ -2824,7 +3038,13 @@ BEGIN
 					          wLineGrp ,
 					          wCageCodeIn ,
 					          wCounter ,
-					          wGroupMarkerAmt
+					          wGroupMarkerAmt,
+							  wChip_S_Cash,
+							  wChip_S_CashChip,
+							  wChip_S_Cheque,
+							  wChip_W_Remittance,
+							  wChip_W_Comm,
+							  wChip_W_Win
 					        )
 					SELECT wCounterKey, 
 							  wAgentCodeIn ,
@@ -2844,7 +3064,13 @@ BEGIN
 					          wLineGrp ,
 					          wCageCodeIn ,
 					          wCounter ,
-					          wGroupMarkerAmt
+					          wGroupMarkerAmt,
+							  wChip_S_Cash,
+							  wChip_S_CashChip,
+							  wChip_S_Cheque,
+							  wChip_W_Remittance,
+							  wChip_W_Comm,
+							  wChip_W_Win
 					FROM cte_AddAgentBalSum
 
 					IF (
@@ -2878,7 +3104,13 @@ BEGIN
 						          wLineGrp ,
 						          wCageCodeIn ,
 						          wCounter ,
-						          wGroupMarkerAmt
+						          wGroupMarkerAmt,
+								  wChip_S_Cash,
+								  wChip_S_CashChip,
+								  wChip_S_Cheque,
+								  wChip_W_Remittance,
+								  wChip_W_Comm,
+								  wChip_W_Win
 						        )
 						SELECT wAgentCodeIn ,
 						          wCompNo ,
@@ -2897,7 +3129,13 @@ BEGIN
 						          wLineGrp ,
 						          wCageCodeIn ,
 						          wCounter ,
-						          wGroupMarkerAmt 
+						          wGroupMarkerAmt,
+								  wChip_S_Cash,
+								  wChip_S_CashChip,
+								  wChip_S_Cheque,
+								  wChip_W_Remittance,
+								  wChip_W_Comm,
+								  wChip_W_Win 
 						FROM #sAddAgentBalSum
 					END 
 					ELSE
@@ -2907,6 +3145,12 @@ BEGIN
 							wStoreCashChip = aabs.wStoreCashChip + sab.wStoreCashChip
 							,wChip_Store = aabs.wChip_Store + sab.wChip_Store
 							,wChip_Win = aabs.wChip_Win + sab.wChip_Win
+							,wChip_S_Cash = aabs.wChip_S_Cash + sab.wChip_S_Cash
+							,wChip_S_CashChip = aabs.wChip_S_CashChip + sab.wChip_S_CashChip
+							,wChip_S_Cheque = aabs.wChip_S_Cheque + sab.wChip_S_Cheque
+							,wChip_W_Remittance = aabs.wChip_W_Remittance + sab.wChip_W_Remittance
+							,wChip_W_Comm = aabs.wChip_W_Comm + sab.wChip_W_Comm
+							,wChip_W_Win = aabs.wChip_W_Win + sab.wChip_W_Win
 						FROM #sAgentBal sab
 						INNER JOIN #sAddAgentBalSum aabs
 							ON aabs.wCounterKey = sab.wCounterKey
@@ -2925,13 +3169,13 @@ BEGIN
 				-- 一定先轉比 現場
 				UPDATE tdd SET tdd.wCompNo = @sTmpwCompNo,tdd.wCageCodeIn = @sTmpwCageCodeIn,tdd.wCounter = @sTmpwCounter,tdd.wTranSeq = 1000
 					,tdd.wChipStoreType = CASE WHEN (CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END = @sTmpLoctionGrp_To AND tdd.wCurrCode = @sTmpCurrCode_To) 
-					OR @sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR (@sWithStore = 'Y' AND @sWinFirst = 'N') THEN 'STORE_C' ELSE 'WIN' END 
+					OR @sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR (@sWithStore = 'Y' AND @sWinFirst = 'N') THEN 'STORE_C' ELSE 'WIN_R' END 
 
 					,@sTmpFirstChipStoreType = CASE WHEN (CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END = @sTmpLoctionGrp_To AND tdd.wCurrCode = @sTmpCurrCode_To)  
-					OR @sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR (@sWithStore = 'Y' AND @sWinFirst = 'N') THEN 'STORE_C' ELSE 'WIN' END
+					OR @sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR (@sWithStore = 'Y' AND @sWinFirst = 'N') THEN 'STORE_C' ELSE 'WIN_R' END
   
 					,@sTmpCompAmt = CASE WHEN (CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END = @sTmpLoctionGrp_To AND tdd.wCurrCode = @sTmpCurrCode_To) 
-					OR @sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR (@sWithStore = 'Y' AND @sWinFirst = 'N') THEN FLOOR(ISNULL(ab.wChip_Store,0)) ELSE FLOOR(ISNULL(ab.wChip_Win,0)) END
+					OR @sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR (@sWithStore = 'Y' AND @sWinFirst = 'N') THEN FLOOR(ISNULL(ab.wChip_S_Cash,0)) ELSE FLOOR(ISNULL(ab.wChip_W_Remittance,0)) END
                     
 					FROM #sTransferModelDtl tdd
 						 INNER JOIN #AutoFindCompNoTable at ON at.TmpID = @sLoopStart AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID
@@ -2946,7 +3190,7 @@ BEGIN
 							ag.wAgentCodeIn = at.wAgentCodeIn             
 					WHERE mc.wCurrCodeAvailable LIKE '%'+@sTmpCurrCode+'%' 
 					AND CASE WHEN (CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END = @sTmpLoctionGrp_To AND tdd.wCurrCode = @sTmpCurrCode_To) 
-						OR @sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR (@sWithStore = 'Y' AND @sWinFirst = 'N') THEN FLOOR(ISNULL(ab.wChip_Store,0)) ELSE FLOOR(ISNULL(ab.wChip_Win,0)) END  > 0
+						OR @sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR (@sWithStore = 'Y' AND @sWinFirst = 'N') THEN FLOOR(ISNULL(ab.wChip_S_Cash,0)) ELSE FLOOR(ISNULL(ab.wChip_W_Remittance,0)) END  > 0
 					AND (
 						(@sUserLineGrp = '' AND (ISNULL(ag.wLineGrp,'') = '' OR (ISNULL(ag.wLineGrp,'') != '' AND @sCounterExcludeLineGrp NOT LIKE '%' + ISNULL(ag.wLineGrp,'') + '%')))
 						OR 
@@ -2956,8 +3200,14 @@ BEGIN
 				-- Update #sAgentBal---------------------------------------------------------------------
 				UPDATE ab SET  
 				wStoreCashChip = wStoreCashChip - CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END
-				,wChip_Store = wChip_Store - CASE WHEN @sTmpFirstChipStoreType = 'STORE_C' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
-				,wChip_Win = wChip_Win - CASE WHEN @sTmpFirstChipStoreType = 'WIN' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+				,wChip_Store = wChip_Store - CASE WHEN @sTmpFirstChipStoreType IN ('STORE_C','STORE_CC','STORE_CH') THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+				,wChip_Win = wChip_Win - CASE WHEN @sTmpFirstChipStoreType IN ('WIN_R','WIN_C','WIN') THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+				,wChip_S_Cash = wChip_S_Cash - CASE WHEN @sTmpFirstChipStoreType = 'STORE_C' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+				,wChip_S_CashChip = wChip_S_CashChip - CASE WHEN @sTmpFirstChipStoreType = 'STORE_CC' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+				,wChip_S_Cheque = wChip_S_Cheque - CASE WHEN @sTmpFirstChipStoreType = 'STORE_CH' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+				,wChip_W_Remittance = wChip_W_Remittance - CASE WHEN @sTmpFirstChipStoreType = 'WIN_R' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+				,wChip_W_Comm = wChip_W_Comm - CASE WHEN @sTmpFirstChipStoreType = 'WIN_C' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+				,wChip_W_Win = wChip_W_Win - CASE WHEN @sTmpFirstChipStoreType = 'WIN' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
 				FROM #sAgentBal ab 
 				INNER JOIN #AutoFindCompNoTable at 
 				ON at.TmpID = @sLoopStart
@@ -2976,14 +3226,13 @@ BEGIN
 										
 					@sTmpLoctionGrp VARCHAR(15)					--提款地區
 
-					DECLARE
-					@sTmpExcludeComp_Store TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))		--排除公司名單 Store
-					DECLARE                  
-					@sTmpExcludeComp_Win TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))		--排除公司名單 WIN
 
-					DELETE @sTmpExcludeComp_Store
-					DELETE @sTmpExcludeComp_Win
-										
+					--ALL 成個COMP 唔要
+					--S 只係唔要 'STORE_C','STORE_CC','STORE_CH'
+					--W 只係唔要 'WIN_R','WIN_C','WIN'
+					--其他則為獨立
+					DELETE FROM #sTmpExcludeComp
+									
 
 					--Update Amount
 					UPDATE tdd SET tdd.wAmount = @sTmpCompAmt
@@ -3001,18 +3250,13 @@ BEGIN
 					SET @sAgentLineGrp = (SELECT ISNULL(wLineGrp,'') FROM RollsMary.dbo.mAgent WHERE wAgentCodeIn = (SELECT TOP 1 wAgentCodeIn FROM #AutoFindCompNoTable WHERE TmpID = @sLoopStart ));     
 					             
 					---- 現場唔洗再CHECK
-					IF (ISNULL(@sTmpFirstChipStoreType,CASE WHEN @sWinFirst = 'Y' THEN 'WIN' ELSE 'STORE_C' END) = 'STORE_C')
-					BEGIN
-						INSERT INTO @sTmpExcludeComp_Store VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);
-					END 
-					ELSE 
-					BEGIN
-						INSERT INTO @sTmpExcludeComp_Win VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);                  
-					END     
+					INSERT INTO #sTmpExcludeComp (wCompNo,wCageCodeIn,wCounter,wCounterKey,wStoreType)
+					SELECT @sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter,ISNULL(@sTmpFirstChipStoreType,CASE WHEN @sWinFirst = 'Y' THEN 'WIN_R' ELSE 'STORE_C' END) 
 					
+										
 					-- 沒有權限唔洗CHECK
-					INSERT INTO @sTmpExcludeComp_Store
-						SELECT wCompNo, wCageCodeIn, wCounter, wCageCodeIn + '_' + wCounter AS wCounterKey FROM
+					INSERT INTO #sTmpExcludeComp
+						SELECT wCompNo, wCageCodeIn, wCounter, wCageCodeIn + '_' + wCounter AS wCounterKey, 'ALL' FROM
 							(SELECT	clg.wCompNo, rmap.wCageCodeIn, rmap.wCounter, clg.wLineGrp, clg.wCounterExcludeLineGrp,
 								wHasRight = CASE 
     											-- CASE 1  太陽城情況, 
@@ -3028,94 +3272,65 @@ BEGIN
 							FROM RollsMary.dbo.mCompanyLineGrp clg
 							INNER JOIN #sRowNumMap rmap
 							ON clg.wCageCodeIn = rmap.wCageCodeIn
+							AND rmap.wStoreType = 'STORE_C'
 							WHERE clg.wHaveCounter = 1
 						 		AND	clg.wExpireYearMth = ''
 								AND	clg.wLineGrp = '') AS HasRight
 						WHERE wHasRight = 'N';
-
-					-- 沒有權限唔洗CHECK
-					INSERT INTO @sTmpExcludeComp_Win
-						SELECT wCompNo, wCageCodeIn, wCounter, wCageCodeIn + '_' + wCounter AS wCounterKey FROM
-							(SELECT	clg.wCompNo, rmap.wCageCodeIn, rmap.wCounter, clg.wLineGrp, clg.wCounterExcludeLineGrp,
-								wHasRight = CASE 
-    											-- CASE 1  太陽城情況, 
-        										--	1, 因部份內容存卡wLineGrp = '', 但內容存卡太陽城有full access
-        										--	2, Agent的線頭於該場有櫃檯, 無權限
-        										-- CASE 2  外線情況
-        										--  1, Agent Line Grp一定要用User一樣,
-												--	2, 讓場地要有外櫃counter
-        										WHEN @sUserLineGrp = '' AND (@sAgentLineGrp != '' AND ',' + clg.wCounterExcludeLineGrp + ',' LIKE '%,' + @sAgentLineGrp + ',%') THEN 'N' 
-												WHEN @sUserLineGrp != '' AND @sUserLineGrp = @sAgentLineGrp AND ',' + clg.wCounterExcludeLineGrp + ',' NOT LIKE '%,' + @sUserLineGrp + ',%' THEN 'N'
-												ELSE 'Y' 
-            								END
-							FROM RollsMary.dbo.mCompanyLineGrp clg							
-							INNER JOIN #sRowNumMap rmap
-							ON clg.wCageCodeIn = rmap.wCageCodeIn
-							WHERE clg.wHaveCounter = 1
-						 		AND	clg.wExpireYearMth = ''
-								AND	wLineGrp = '') AS HasRight
-						WHERE wHasRight = 'N';
-											
-					
+										
 					/*
 					--唔同LocationGrp 唔洗Check 
 					2015-10-20 
 					--*****@sSearchOverSea 控制同區 OR 跨區
 					--改為可以不同LocationGrp 可以轉WIN 錢
 					--Curr not Available		唔洗CHECK
-					--不同LocationGrp冇WIN錢		唔洗CHECK
-					
+					--不同LocationGrp冇WIN錢		唔洗CHECK					
 					*/
 					--PRINT @sTmpTransferType
 
-					INSERT INTO @sTmpExcludeComp_Store
-						SELECT mc.wCompNo, rmap.wCageCodeIn, rmap.wCounter, rmap.wCageCodeIn + '_' + rmap.wCounter AS wCounterKey
+					INSERT INTO #sTmpExcludeComp						
+					SELECT mc.wCompNo, rmap.wCageCodeIn, rmap.wCounter, rmap.wCageCodeIn + '_' + rmap.wCounter AS wCounterKey, 'S'
 						FROM RollsMary.dbo.mCompany mc
 						INNER JOIN #sRowNumMap rmap
 						ON mc.wCompNo = rmap.wCompNo
+						AND rmap.wStoreType = 'STORE_C'
 						WHERE (CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END != @sTmpLoctionGrp_To OR @sTmpCurrCode != @sTmpCurrCode_To) 
 						AND NOT (@sTmpTransferType = 'IOU' OR @sTmpTransferType = 'SPIOU' OR @sWithStore = 'Y') 
 
-					INSERT INTO @sTmpExcludeComp_Win
-						SELECT mc.wCompNo, rmap.wCageCodeIn, rmap.wCounter, rmap.wCageCodeIn + '_' + rmap.wCounter AS wCounterKey 
+					INSERT INTO #sTmpExcludeComp
+						SELECT mc.wCompNo, rmap.wCageCodeIn, rmap.wCounter, rmap.wCageCodeIn + '_' + rmap.wCounter AS wCounterKey, 'W'
 						FROM RollsMary.dbo.mCompany mc
 						INNER JOIN #sRowNumMap rmap
 						ON mc.wCompNo = rmap.wCompNo
+						AND rmap.wStoreType = 'STORE_C'
 						WHERE CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END != @sTmpLoctionGrp_To AND @sSearchOverSea = 'N'
 
-					INSERT INTO @sTmpExcludeComp_Store
-						SELECT mc.wCompNo, rmap.wCageCodeIn, rmap.wCounter, rmap.wCageCodeIn + '_' + rmap.wCounter AS wCounterKey 
+					INSERT INTO #sTmpExcludeComp
+						SELECT mc.wCompNo, rmap.wCageCodeIn, rmap.wCounter, rmap.wCageCodeIn + '_' + rmap.wCounter AS wCounterKey, 'ALL' 
 						FROM RollsMary.dbo.mCompany mc
 						INNER JOIN #sRowNumMap rmap
 						ON mc.wCompNo = rmap.wCompNo
-						WHERE mc.wCurrCodeAvailable NOT LIKE '%'+@sTmpCurrCode+'%'
-
-					INSERT INTO @sTmpExcludeComp_Win
-						SELECT mc.wCompNo, rmap.wCageCodeIn, rmap.wCounter, rmap.wCageCodeIn + '_' + rmap.wCounter AS wCounterKey 
-						FROM RollsMary.dbo.mCompany mc
-						INNER JOIN #sRowNumMap rmap
-						ON mc.wCompNo = rmap.wCompNo
+						AND rmap.wStoreType = 'STORE_C'
 						WHERE mc.wCurrCodeAvailable NOT LIKE '%'+@sTmpCurrCode+'%'
 						
-					INSERT INTO @sTmpExcludeComp_Win
-						SELECT ab.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCageCodeIn + '_' + ab.wCounter AS wCounterKey
+					INSERT INTO #sTmpExcludeComp
+						SELECT ab.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCageCodeIn + '_' + ab.wCounter AS wCounterKey, 'W'
 						FROM #sAgentBal ab
 							INNER JOIN  #AutoFindCompNoTable at 
 								ON at.TmpID = @sLoopStart 
 								AND ab.wAgentCodeIn = at.wAgentCodeIn 
 								AND ab.wCurrCode = at.wCurrCode 
-								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Win)
+								AND ab.wCounterKey NOT IN (SELECT wCounterKey FROM #sTmpExcludeComp WHERE wStoreType IN ('ALL','W','WIN_R','WIN_C','WIN'))
 							INNER JOIN RollsMary.dbo.mCompany mc 
 								ON ab.wCompNo = mc.wCompNo
 							WHERE CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END != @sTmpLoctionGrp_To
 							AND FLOOR(ISNULL(ab.wChip_Win,0)) <= 0
 							 
 					----------------------------------------------------------------------------------------
-					
 					-- Loop Check
 					-- @sTTLTmpCompAmt 不足額
 					SELECT @sTTLTmpCompAmt = wAmount FROM #AutoFindCompNoTable WHERE TmpID = @sLoopStart;
-
+					
 					WHILE (@sTTLTmpCompAmt > 0)
 					BEGIN
   
@@ -3126,124 +3341,54 @@ BEGIN
 						SET @stmpwCounter = ''
 						SET @sTmpCompAmt = 0 
 						SET @sTmpLoctionGrp = ''
-
-						-- Comp Seq, same Location has first Priority           
-						;WITH cteCompSeq AS (
-							SELECT ROW_NUMBER() OVER (ORDER BY CASE WHEN @sWinFirst = 'Y' THEN ab.wChip_Win ELSE ab.wChip_Store END DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 
-							CASE WHEN @sWinFirst = 'Y' THEN 'WIN' ELSE 'STORE_C' END AS wChipStoreType
-							FROM #sAgentBal ab
-								 INNER JOIN  #AutoFindCompNoTable at ON at.TmpID = @sLoopStart 
-																		AND ab.wAgentCodeIn = at.wAgentCodeIn 
-																		AND ab.wCurrCode = at.wCurrCode 
-																		
-								 INNER JOIN RollsMary.dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
-							WHERE CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END = @sTmpLoctionGrp_To
-							AND CASE WHEN @sWinFirst = 'Y' THEN FLOOR(ab.wChip_Win) ELSE FLOOR(ab.wChip_Store) END > 0 
-							AND ((ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Store) AND @sWinFirst = 'N')
-							OR (ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Win) AND @sWinFirst = 'Y'))	
-
-							UNION ALL  
-
-							SELECT 1000 + ROW_NUMBER() OVER (ORDER BY CASE WHEN @sWinFirst = 'Y' THEN ab.wChip_Win ELSE ab.wChip_Store END DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 
-							CASE WHEN @sWinFirst = 'Y' THEN 'WIN' ELSE 'STORE_C' END AS wChipStoreType
-							FROM #sAgentBal ab
-								 INNER JOIN  #AutoFindCompNoTable at ON at.TmpID = @sLoopStart 
-																		AND ab.wAgentCodeIn = at.wAgentCodeIn 
-																		AND ab.wCurrCode = at.wCurrCode 
-																		
-								 INNER JOIN RollsMary.dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
-							WHERE CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END != @sTmpLoctionGrp_To
-							AND CASE WHEN @sWinFirst = 'Y' THEN FLOOR(ab.wChip_Win) ELSE FLOOR(ab.wChip_Store) END > 0 
-							AND ((ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Store) AND @sWinFirst = 'N')
-							OR (ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Win) AND @sWinFirst = 'Y'))	
-
-							UNION ALL 
-
-							SELECT 2000 + ROW_NUMBER() OVER (ORDER BY CASE WHEN @sWinFirst = 'N' THEN ab.wChip_Win ELSE ab.wChip_Store END DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey,
-							CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'STORE_C' END AS wChipStoreType
-							FROM #sAgentBal ab
-								 INNER JOIN  #AutoFindCompNoTable at ON at.TmpID = @sLoopStart 
-																		AND ab.wAgentCodeIn = at.wAgentCodeIn 
-																		AND ab.wCurrCode = at.wCurrCode 
-																		
-								 INNER JOIN RollsMary.dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
-							WHERE CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END = @sTmpLoctionGrp_To 
-							AND CASE WHEN @sWinFirst = 'N' THEN FLOOR(ab.wChip_Win) ELSE FLOOR(ab.wChip_Store) END > 0
-							AND ((ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Store) AND @sWinFirst = 'Y')
-							OR (ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Win) AND @sWinFirst = 'N')) 
-
-							UNION ALL  
-  
-							SELECT 3000 + ROW_NUMBER() OVER (ORDER BY CASE WHEN @sWinFirst = 'N' THEN ab.wChip_Win ELSE ab.wChip_Store END DESC) AS wCompSeq, 
-							mc.wCompNo, ab.wCageCodeIn, ab.wCounter, ab.wCounterKey, 
-							CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'STORE_C' END AS wChipStoreType
-							FROM #sAgentBal ab
-								 INNER JOIN  #AutoFindCompNoTable at ON at.TmpID = @sLoopStart 
-																		AND ab.wAgentCodeIn = at.wAgentCodeIn 
-																		AND ab.wCurrCode = at.wCurrCode 
-																		
-								 INNER JOIN RollsMary.dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
-							WHERE CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END != @sTmpLoctionGrp_To	
-							AND CASE WHEN @sWinFirst = 'N' THEN FLOOR(ab.wChip_Win) ELSE FLOOR(ab.wChip_Store) END > 0 
-							AND ((ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Store) AND @sWinFirst = 'Y')
-							OR (ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Win) AND @sWinFirst = 'N'))                          
-
-						), cteStore_data AS (
-							SELECT Top 1 wCompNo = ab.wCompNo, 
-								wCageCodeIn = ab.wCageCodeIn,
-								wCounter = ab.wCounter,
-								wCounterKey = ab.wCounterKey,
-								wAmount = CASE WHEN @sWinFirst = 'Y' THEN FLOOR(ISNULL(ab.wChip_Win,0)) ELSE FLOOR(ISNULL(ab.wChip_Store,0)) END,
-								wlocationGrp = CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END,
-								wChipStoreType = cs.wChipStoreType
+																																	 
+						;WITH ctw_data AS (
+							SELECT ROW_NUMBER() OVER (ORDER BY sst.wSeqNo, 
+							CASE WHEN sst.wStoreType = 'STORE_C' THEN ab.wChip_S_Cash
+								 WHEN sst.wStoreType = 'STORE_CC' THEN ab.wChip_S_CashChip
+								 WHEN sst.wStoreType = 'STORE_CH' THEN ab.wChip_S_Cheque
+								 WHEN sst.wStoreType = 'WIN_R' THEN ab.wChip_W_Remittance
+								 WHEN sst.wStoreType = 'WIN_C' THEN ab.wChip_W_Comm
+								 WHEN sst.wStoreType = 'WIN' THEN ab.wChip_W_Win END  
+							DESC) AS wCompSeq, 
+								mc.wCompNo
+								,ab.wCageCodeIn
+								,ab.wCounter
+								,ab.wCounterKey
+								,CASE WHEN sst.wStoreType = 'STORE_C' THEN ab.wChip_S_Cash
+								 WHEN sst.wStoreType = 'STORE_CC' THEN ab.wChip_S_CashChip
+								 WHEN sst.wStoreType = 'STORE_CH' THEN ab.wChip_S_Cheque
+								 WHEN sst.wStoreType = 'WIN_R' THEN ab.wChip_W_Remittance
+								 WHEN sst.wStoreType = 'WIN_C' THEN ab.wChip_W_Comm
+								 WHEN sst.wStoreType = 'WIN' THEN ab.wChip_W_Win END AS wAmount
+								,wlocationGrp = CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END
+								,sst.wStoreType AS wChipStoreType 
 								FROM #sAgentBal ab
 									 INNER JOIN  #AutoFindCompNoTable at ON at.TmpID = @sLoopStart 
 																			AND ab.wAgentCodeIn = at.wAgentCodeIn 
-																			AND ab.wCurrCode = at.wCurrCode 
-																			
+																			AND ab.wCurrCode = at.wCurrCode 																		
 									 INNER JOIN RollsMary.dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
-									 INNER JOIN cteCompSeq cs ON ab.wCompNo = cs.wCompNo AND ab.wCounterKey = cs.wCounterKey
-								WHERE cs.wChipStoreType = CASE WHEN @sWinFirst = 'Y' THEN 'WIN' ELSE 'STORE_C' END
-								AND ((ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Store) AND @sWinFirst = 'N')
-								OR (ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Win) AND @sWinFirst = 'Y'))
-								ORDER BY cs.wCompSeq 
-						), cteWin_data AS (
-							SELECT Top 1 wCompNo = ab.wCompNo,
-								wCageCodeIn = ab.wCageCodeIn,
-								wCounter = ab.wCounter,
-								wCounterKey = ab.wCounterKey, 
-								wAmount = CASE WHEN @sWinFirst = 'N' THEN FLOOR(ISNULL(ab.wChip_Win,0)) ELSE FLOOR(ISNULL(ab.wChip_Store,0)) END,
-								wlocationGrp = CASE WHEN mc.wCompNo = 30 THEN 'philip02' ELSE mc.wLocationGrp END,
-								wChipStoreType = cs.wChipStoreType
-								FROM #sAgentBal ab
-									 INNER JOIN  #AutoFindCompNoTable at ON at.TmpID = @sLoopStart 
-																			AND ab.wAgentCodeIn = at.wAgentCodeIn 
-																			AND ab.wCurrCode = at.wCurrCode 
-																			
-									 INNER JOIN RollsMary.dbo.mCompany mc ON ab.wCompNo = mc.wCompNo
-									 INNER JOIN cteCompSeq cs ON ab.wCompNo = cs.wCompNo AND ab.wCounterKey = cs.wCounterKey 
-								WHERE cs.wChipStoreType = CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'STORE_C' END 
-								AND ((ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Store) AND @sWinFirst = 'Y')
-								OR (ab.wCounterKey NOT IN (SELECT wCounterKey FROM @sTmpExcludeComp_Win) AND @sWinFirst = 'N'))
-								ORDER BY cs.wCompSeq 
-						), ctw_data AS (
-							SELECT * FROM cteStore_data
-							UNION ALL
-                            SELECT * FROM cteWin_data
+									 INNER JOIN @sSeqTable sst ON 1=1
+									 LEFT JOIN #sTmpExcludeComp stec ON ab.wCounterKey = stec.wCounterKey AND (stec.wStoreType = sst.wStoreType OR stec.wStoreType = sst.wSubType OR stec.wStoreType = sst.wType)
+								WHERE CASE WHEN sst.wStoreType = 'STORE_C' THEN FLOOR(ab.wChip_S_Cash)
+								 WHEN sst.wStoreType = 'STORE_CC' THEN FLOOR(ab.wChip_S_CashChip)
+								 WHEN sst.wStoreType = 'STORE_CH' THEN FLOOR(ab.wChip_S_Cheque)
+								 WHEN sst.wStoreType = 'WIN_R' THEN FLOOR(ab.wChip_W_Remittance)
+								 WHEN sst.wStoreType = 'WIN_C' THEN FLOOR(ab.wChip_W_Comm)
+								 WHEN sst.wStoreType = 'WIN' THEN FLOOR(ab.wChip_W_Win) END > 0 
+								AND stec.wCounterKey IS NULL 
 						)                							
-											        
+								        
+
 						--Check Comp enough credit---------------------------
-						SELECT Top 1 @sTmpwCompNo = wCompNo, 
+						SELECT TOP 1 @sTmpwCompNo = wCompNo, 
 							@sTmpwCageCodeIn = wCageCodeIn,
 							@sTmpwCounter = wCounter,
 							@sTmpCompAmt = wAmount,
 							@sTmpLoctionGrp = wlocationGrp,
 							@sTmpChipStoreType = wChipStoreType
-							FROM ctw_data		
-																			     																		
+							FROM ctw_data ORDER BY ctw_data.wCompSeq
+
 						IF (@sTmpCompAmt > 0)
 						BEGIN
   
@@ -3256,20 +3401,18 @@ BEGIN
 								tdd.wCompNo = @sTmpwCompNo
 								,tdd.wCageCodeIn = @sTmpwCageCodeIn
 								,tdd.wCounter = @sTmpwCounter
-								, tdd.wTranSeq = 1000
-								, tdd.wAmount = CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END
-								, tdd.wLocationGrp = @sTmpLoctionGrp
-								, tdd.wChipStoreType = @sTmpChipStoreType
+								,tdd.wTranSeq = 1000
+								,tdd.wAmount = CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END
+								,tdd.wLocationGrp = @sTmpLoctionGrp
+								,tdd.wChipStoreType = @sTmpChipStoreType
 								FROM #sTransferModelDtl tdd
 									 INNER JOIN #AutoFindCompNoTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID
-
 							END 
 							ELSE
-							BEGIN                           
-
-								INSERT INTO #sTransferModelDtl
-									SELECT wRowNum = 10000 + CASE WHEN @sTmpChipStoreType = 'WIN' THEN 100000 ELSE 0 END 
-										+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sTmpwCompNo AND wCageCodeIn = @sTmpwCageCodeIn AND wCounter = @sTmpwCounter) 
+							BEGIN   
+								INSERT INTO #sTransferModelDtl                        
+									SELECT wRowNum = 100000 
+										+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sTmpwCompNo AND wCageCodeIn = @sTmpwCageCodeIn AND wCounter = @sTmpwCounter AND wStoreType = @sTmpChipStoreType) 
 										,RunData = 'Y'
 										,TranID = tdd.TranID
 										,DtlID = tdd.DtlID 		
@@ -3298,9 +3441,8 @@ BEGIN
 										,wPairNum = CASE WHEN 
 										(@sTmpwCompNo = @pCompNo) OR (at.wCurrCode != wToCurrCode)
 										THEN 0                                         
-										--WIN 以10萬開始 STORE 以1萬開始 目的為分開JOIN
-										ELSE 10000 + CASE WHEN @sTmpChipStoreType = 'WIN' THEN 100000 ELSE 0 END  
-										+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sTmpwCompNo AND wCageCodeIn = @sTmpwCageCodeIn AND wCounter = @sTmpwCounter)  END
+										ELSE 100000  
+										+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @sTmpwCompNo AND wCageCodeIn = @sTmpwCageCodeIn AND wCounter = @sTmpwCounter AND wStoreType = @sTmpChipStoreType)  END
 
 									FROM #sTransferModelDtl tdd
 										 INNER JOIN  #AutoFindCompNoTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0;
@@ -3310,8 +3452,14 @@ BEGIN
 							-- Update #sAgentBal
 							UPDATE ab SET  
 							wStoreCashChip = wStoreCashChip - CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END
-							,wChip_Store = wChip_Store - CASE WHEN @sTmpChipStoreType = 'STORE_C' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
-							,wChip_Win = wChip_Win - CASE WHEN @sTmpChipStoreType = 'WIN' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+							,wChip_Store = wChip_Store - CASE WHEN @sTmpChipStoreType IN ('STORE_C','STORE_CC','STORE_CH') THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+							,wChip_Win = wChip_Win - CASE WHEN @sTmpChipStoreType IN ('WIN_R','WIN_C','WIN') THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+							,wChip_S_Cash = wChip_S_Cash - CASE WHEN @sTmpChipStoreType = 'STORE_C' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+							,wChip_S_CashChip = wChip_S_CashChip - CASE WHEN @sTmpChipStoreType = 'STORE_CC' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+							,wChip_S_Cheque = wChip_S_Cheque - CASE WHEN @sTmpChipStoreType = 'STORE_CH' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+							,wChip_W_Remittance = wChip_W_Remittance - CASE WHEN @sTmpChipStoreType = 'WIN_R' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+							,wChip_W_Comm = wChip_W_Comm - CASE WHEN @sTmpChipStoreType = 'WIN_C' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
+							,wChip_W_Win = wChip_W_Win - CASE WHEN @sTmpChipStoreType = 'WIN' THEN CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END ELSE 0 END 
 							FROM #sAgentBal ab 
 							INNER JOIN #AutoFindCompNoTable at 
 							ON at.TmpID = @sLoopStart
@@ -3323,14 +3471,7 @@ BEGIN
 														
 							  
 							-- Update ExcludeComp List
-							IF (@sTmpChipStoreType = 'STORE_C')
-							BEGIN
-								INSERT INTO @sTmpExcludeComp_Store VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);;
-							END
-							ELSE
-							BEGIN								                       
-								INSERT INTO @sTmpExcludeComp_Win VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter);;     
-							END                          
+							INSERT INTO #sTmpExcludeComp VALUES (@sTmpwCompNo,@sTmpwCageCodeIn,@sTmpwCounter,@sTmpwCageCodeIn + '_' + @sTmpwCounter,@sTmpChipStoreType);
 
 							--Update TTL Amt
 							SET @sTTLTmpCompAmt = CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN 0 ELSE @sTTLTmpCompAmt - @sTmpCompAmt END;
@@ -3515,7 +3656,7 @@ BEGIN
 								ELSE
   							    BEGIN
 									INSERT INTO #sTransferModelDtl
-									SELECT wRowNum = 10000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn AND wCounter = @pCounter)
+									SELECT wRowNum = 100000 + (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn AND wCounter = @pCounter AND wStoreType = 'STORE_C')
 										,RunData = 'Y'
 										,TranID = tdd.TranID
 										,DtlID = tdd.DtlID 		
@@ -3646,7 +3787,7 @@ BEGIN
 		SELECT * FROM #sHardCodeFlow1_tb1
 
 		--Update PairNum
-		UPDATE tdd SET wPairNum = (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter) 
+		UPDATE tdd SET wPairNum = (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = tdd.wChipStoreType) 
 		FROM #sTransferModelDtl tdd WHERE tdd.TranID = 1
 			
 		--Step 2
@@ -3711,7 +3852,7 @@ BEGIN
 			--如非提現場..要增加一條現場提款記錄
 
 			--檢查COMPNO 不等於現場
-			--會先加入內部交易數據,wPairNum 會相等 10000 + #sRowNumMap
+			--會先加入內部交易數據,wPairNum 會相等 100000 + #sRowNumMap (+StoreType)
 			
 			--之後再加入或修改現場COMPNO 記錄作為提取記錄(如沒有則只會作內部記錄)
 
@@ -3754,10 +3895,9 @@ BEGIN
 			BEGIN   
 					
 				-- 增加一條現場 TO Record, 作用為之後計算內部轉帳
-				-- Win PairNum 100000 + compno
-				-- Store PairNum 10000 + compno
-				UPDATE tdd SET tdd.wPairNum = 10000 + CASE WHEN tdd.wChipStoreType = 'WIN' THEN 100000 ELSE 0 END 
-					+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter) 
+				-- PairNum 100000 + compno
+				UPDATE tdd SET tdd.wPairNum = 100000  
+					+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = tdd.wChipStoreType) 
 					FROM  #sTransferModelDtl tdd
 					INNER JOIN  #NoEqualCompNoTable at 
 					ON at.TmpID = @sLoopStart
@@ -3769,7 +3909,7 @@ BEGIN
 
 				INSERT INTO #sTransferModelDtl
 					SELECT wRowNum = 20000 
-						+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter)
+						+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = tdd.wChipStoreType)
 						,RunData = 'Y'
 						,TranID = tdd.TranID				
 						,DtlID = tdd.DtlID				
@@ -3792,8 +3932,8 @@ BEGIN
 						,wSysRemark = tdd.wSysRemark		
 						,wLocationGrp = wToLocationGrp
 						,wChipStoreType = tdd.wChipStoreType
-						,wPairNum = 10000 + CASE WHEN tdd.wChipStoreType = 'WIN' THEN 100000 ELSE 0 END 
-						+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter)
+						,wPairNum = 100000  
+						+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = tdd.wChipStoreType)
 					FROM #sTransferModelDtl tdd
 						 INNER JOIN  #NoEqualCompNoTable at 
 						ON at.TmpID = @sLoopStart
@@ -3833,6 +3973,7 @@ BEGIN
 			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #tmpTranIDwithIndex))
 			BEGIN
 
+				--如果提其他館需要在本管加入一條對應類別提款
 				--增加 或 加大 現場提款額 記錄, 模擬 現場 提錢
 				--如果 貨幣不同, 因為其他場館用RATE 卡轉換時已直接提取, 所以應變為減少
 				DECLARE @sTranID_byIndex INT = 0, @sTmpID_ByIndex INT = 0
@@ -3869,20 +4010,24 @@ BEGIN
 								AND tdd.wCageCodeIn = @pCageCodeIn
 								AND tdd.wCounter = @pCounter) = 0
 					BEGIN
-                                
-						-- 要同增加 存C 贏錢
+
+						-- 要同增加 所有類型
 						;WITH cteGrpChip AS (
-							SELECT TranID
-								,wCurrCode
-								,wToCurrCode
-								,wFxRate
-								,wToFxRate
-								,wToFxRateToHKD
-								,wChipStoreType
-								,wToLocationGrp
-							FROM #NoEqualCompNoTable
+							SELECT sst.wSeqNo
+								,nec.TranID
+								,nec.wCurrCode
+								,nec.wToCurrCode
+								,nec.wFxRate
+								,nec.wToFxRate
+								,nec.wToFxRateToHKD
+								,nec.wChipStoreType
+								,nec.wToLocationGrp
+							FROM @sSeqTable sst 
+							INNER JOIN #NoEqualCompNoTable nec
+							ON sst.wStoreType = nec.wChipStoreType
 							WHERE TranID = @sTranID_byIndex
-							GROUP BY TranID
+							GROUP BY sst.wSeqNo
+								,TranID
 								,wCurrCode
 								,wToCurrCode
 								,wFxRate
@@ -3893,11 +4038,11 @@ BEGIN
 						)
 
 						INSERT INTO #sTransferModelDtl
-							SELECT wRowNum = 1000 
+							SELECT wRowNum = 200000 + at.wSeqNo 
 								,RunData = 'Y'
 								,TranID = tdd.TranID				
 								,DtlID = (SELECT TOP 1 DtlID FROM #sTransferModelDtl WHERE wPairNum != 0 AND wTransferTranType = 'FROM' AND TranID = @sTranID_byIndex ORDER BY DtlID desc )
-								,wTranSeq = 1000 
+								,wTranSeq = 200000 + at.wSeqNo  
 								,wTransferTranType = 'FROM'	
 								,wTransferType = tdd.wTransferType	
 								,RowID = tdd.RowID				
@@ -3927,9 +4072,9 @@ BEGIN
 
 					END
 					ELSE
-					BEGIN  																										
+					BEGIN
 
-  						-- 如果本身有提現場, 需要增加另一隻STORE TYPE
+						-- 如果本身有提現場, 需要增加MISSING 個種類型
 						;WITH cteGrpChip AS (
 							SELECT TranID
 								,wCurrCode
@@ -3950,33 +4095,29 @@ BEGIN
 								,wChipStoreType
 								,wToLocationGrp
 						), cteMissStoreChip AS (
-							SELECT gc.* FROM cteGrpChip gc
-							INNER JOIN #sTransferModelDtl tdd
-							on tdd.TranID = gc.TranID
+							SELECT sst.wSeqNo,gc.*
+							FROM @sSeqTable sst 
+							LEFT JOIN cteGrpChip gc 
+							ON sst.wStoreType = gc.wChipStoreType						
+							LEFT JOIN #sTransferModelDtl tdd
+							ON tdd.TranID = gc.TranID
 							AND tdd.wCompNo = @pCompNo
 							AND tdd.wCageCodeIn = @pCageCodeIn
 							AND tdd.wCounter = @pCounter
 							AND tdd.wTransferTranType = 'FROM' 
 							AND tdd.wTransferType = 'CHIP'
 							AND tdd.wType = 'B'
-							AND tdd.wChipStoreType != gc.wChipStoreType	
-							--如果有兩條已經齊左兩種TYPE
-							AND ((SELECT COUNT(*) FROM #sTransferModelDtl tdd2 
-							WHERE tdd2.wCompNo = @pCompNo 
-							AND tdd2.wCageCodeIn = @pCageCodeIn
-							AND tdd2.wCounter = @pCounter
-							AND tdd2.wTransferType = 'CHIP' 
-							AND tdd2.wType = 'B' 
-							AND tdd2.wTransferTranType = 'FROM' 
-							AND tdd2.TranID = tdd.TranID) != 2)					
+							AND tdd.wChipStoreType = sst.wStoreType
+							WHERE gc.wChipStoreType IS NOT NULL
+							AND tdd.wChipStoreType IS NULL 
 						)
-
+												
 						INSERT INTO #sTransferModelDtl
-							SELECT wRowNum = 1000 
+							SELECT wRowNum = 200000 + at.wSeqNo
 								,RunData = 'Y'
 								,TranID = tdd.TranID				
 								,DtlID = (SELECT TOP 1 DtlID FROM #sTransferModelDtl WHERE wPairNum != 0 AND wTransferTranType = 'FROM' AND TranID = @sTranID_byIndex ORDER BY DtlID desc )
-								,wTranSeq = 1000 
+								,wTranSeq = 200000 + at.wSeqNo 
 								,wTransferTranType = 'FROM'	
 								,wTransferType = tdd.wTransferType	
 								,RowID = tdd.RowID				
@@ -3998,7 +4139,6 @@ BEGIN
 								,wPairNum = 0
 							FROM #sTransferModelDtl tdd
 								INNER JOIN  cteMissStoreChip at ON tdd.TranID = at.TranID AND wTranSeq = 1
-							WHERE (SELECT COUNT(1) FROM cteMissStoreChip) = 1 
 
 						------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -4007,7 +4147,7 @@ BEGIN
 								INNER JOIN  #NoEqualCompNoTable at ON at.TmpID = @sTmpID_ByIndex 
 																		AND Subtdd.TranID = at.TranID	
 																		AND Subtdd.wTransferTranType = 'FROM' 
-																		AND Subtdd.wTransferType IN ('CHIP','CAPITAL')) > 0
+																		AND Subtdd.wTransferType in ('CHIP','CAPITAL')) > 0
 						BEGIN
 
 							UPDATE tdd Set tdd.wAmount = (SELECT SUM(Subtdd.wAmount)
@@ -4034,7 +4174,7 @@ BEGIN
 				ELSE
 				BEGIN											
                 
-						UPDATE tdd SET tdd.wAmount = tdd.wAmount - ISNULL((SELECT SUM(Subtdd.wAmount) 
+						UPDATE tdd Set tdd.wAmount = tdd.wAmount - ISNULL((SELECT SUM(Subtdd.wAmount) 
 														FROM #sTransferModelDtl Subtdd
 															INNER JOIN  #NoEqualCompNoTable at ON at.TmpID = @sTmpID_ByIndex 
 																								  AND Subtdd.TranID = at.TranID	
@@ -4518,7 +4658,7 @@ BEGIN
 	BEGIN
 		IF((SELECT SUM(CASE WHEN tdd.wAmount + IOU.wTotSetAmt > IOU.wAmount THEN 1 ELSE 0 END)
 				FROM #sTransferModelDtl tdd
-					INNER JOIN eIOUTran IOU ON tdd.wRefNo = IOU.wRefNo AND IOU.wStatus='O' AND IOU.wTranType IN ('CIO','IO','SO')
+					INNER JOIN eIOUTran IOU ON tdd.wRefNo = IOU.wRefNo AND IOU.wStatus='O' AND IOU.wTranType IN ('CIO','IO','SO','PO')
 				WHERE wTransferTranType = 'IOU' 
 					 AND tdd.wTransferTranType = 'TO') > 0)
 		BEGIN
@@ -4590,14 +4730,15 @@ BEGIN
 			,wCustomerCName			NVARCHAR(100)			
 			,wNeedGroupTran			CHAR(1) DEFAULT('N') --N = 正常 | Y = 需要GROUP | G = GROUP左
 			,wPrtPage				INT	-- 1 = Print
+			,wIsOffline				CHAR(1)
 		)
 
 		INSERT INTO @TranTable (Update_Seq,TranID,DtlID,wTranSeq,wTranSubSeq,wTransferTranType,wTransferType,wType,wRefNo,RowID,wTranAgentCodeIn
 			,wIntAgentCodeIn,wRelateAgentCodeIn,wCompNo,wCageCodeIn,wCounter,wLocationGrp,wCurrCode,wCurDateTime,wRemark,wSysRemark,wIsInternalTran
-			,wAmount,wPenalty,wPairNum,wAction,wFxRate,wFxRateToHKD,wChipStoreType,wCustomerRid,wCustomerCName,wNeedGroupTran,wPrtPage)
+			,wAmount,wPenalty,wPairNum,wAction,wFxRate,wFxRateToHKD,wChipStoreType,wCustomerRid,wCustomerCName,wNeedGroupTran,wPrtPage, wIsOffline)
 			SELECT 0,TranID,DtlID,wTranSeq,'0',wTransferTranType,wTransferType,wType,wRefNo,RowID,wAgentCodeIn
 				,null,null,wCompNo,wCageCodeIn,wCounter,wLocationGrp,wCurrCode,@sCurDateTime,wRemark,wSysRemark,'N'
-				,wAmount,wPenalty,wPairNum,'Y',wFxRate,wFxRateToHKD,wChipStoreType,'-1','','N',1
+				,wAmount,wPenalty,wPairNum,'Y',wFxRate,wFxRateToHKD,wChipStoreType,'-1','','N',1,wIsOffline
 			FROM #sTransferModelDtl 
 			ORDER BY TranID,DtlID,wTranSeq;
 		
@@ -5101,23 +5242,21 @@ BEGIN
 				FROM #sResultTransferAmount
 				WHERE TmpID = @sLoopStart
 
-				SELECT @sTTLAmount = SUM(wToAmount)
-				FROM #InternalTranTable
-				WHERE TranID = @sAdjTranID
-
-				-- In case got another problem......
-				IF	(ABS(@sResultAmount-@sTTLAmount) < 200)
+				IF	@sResultAmount > 0 
 				BEGIN
-				
+					SELECT @sTTLAmount = SUM(wToAmount)
+					FROM #InternalTranTable
+					WHERE TranID = @sAdjTranID
+
 					;WITH cteUpdateData AS (
 					SELECT TOP 1 *
 					FROM #InternalTranTable
 					WHERE TranID = @sAdjTranID
-					ORDER BY wToAmount DESC)
+					ORDER BY wToAmount desc)
                     
 					UPDATE cteUpdateData SET 
 					wToAmount = wToAmount + (@sResultAmount - @sTTLAmount)
-				END               
+				END
 
 				SET @sLoopStart = @sLoopStart + 1
 			END          	
@@ -5139,26 +5278,23 @@ BEGIN
 				FROM #sIOUResultTransferAmount
 				WHERE TmpID = @sLoopStart
 							
-				SELECT @sI_TTLAmount = SUM(wToAmount)
-				FROM #InternalTranTable
-				WHERE TranID = @sI_AdjTranID
-				AND wToCompNo = @sI_AdjCompNo
-				
-				-- In case got another problem......
-				IF	(ABS(@sI_ResultAmount-@sI_TTLAmount) < 200)
+				IF	@sResultAmount > 0 
 				BEGIN
-				
+					SELECT @sI_TTLAmount = SUM(wToAmount)
+					FROM #InternalTranTable
+					WHERE TranID = @sI_AdjTranID
+					AND wToCompNo = @sI_AdjCompNo
+								
 					;WITH cteUpdateData AS (
 					SELECT TOP 1 *
 					FROM #InternalTranTable
 					WHERE TranID = @sI_AdjTranID
 					AND wToCompNo = @sI_AdjCompNo
-					ORDER BY wToAmount DESC)
+					ORDER BY wToAmount desc)
                     
 					UPDATE cteUpdateData SET 
 					wToAmount = wToAmount + (@sI_ResultAmount - @sI_TTLAmount)
-				END               
-
+				END
 				SET @sLoopStart = @sLoopStart + 1
 			END          	
 
@@ -5215,7 +5351,7 @@ BEGIN
 				FROM #InternalTranTable WHERE TmpID = @sLoopStart;
 
 				IF  @sTranCase = 1 
-				BEGIN          
+				BEGIN
 
 					--Internal Tranaction
 					--AA1 
@@ -5281,6 +5417,7 @@ BEGIN
 						,wCustomerCName = (SELECT TOP 1 wCName FROM RollsMary.dbo.mAgent WHERE wType = 'STOREC' AND wCompNo = tt.wCompNo AND wStatus = 'A')  
 						,wNeedGroupTran = 'N'
 						,wPrtPage = 0
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num;
 
@@ -5327,6 +5464,7 @@ BEGIN
 						,wCustomerCName = (SELECT TOP 1 wCName FROM RollsMary.dbo.mAgent WHERE wType = 'STOREC' AND wCompNo = tt.wCompNo AND wStatus = 'A')  
 						,wNeedGroupTran = 'N'
 						,wPrtPage = 0
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num;
 		
@@ -5373,6 +5511,7 @@ BEGIN
 						,wCustomerCName = (SELECT TOP 1 wCName FROM RollsMary.dbo.mAgent WHERE wType = 'STOREC' AND wCompNo = tt.wCompNo AND wStatus = 'A')                   
 						,wNeedGroupTran = 'N'
 						,wPrtPage = 0
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num
 						AND tt.wPairNum != 0
@@ -5435,6 +5574,7 @@ BEGIN
 						,wCustomerCName = 'RATE'	
 						,wNeedGroupTran = 'N'	
 						,wPrtPage = 0
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num;
 
@@ -5481,6 +5621,7 @@ BEGIN
 						,wCustomerCName = 'RATE'
 						,wNeedGroupTran = 'N'
 						,wPrtPage = 0
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num;
 					 
@@ -5527,6 +5668,7 @@ BEGIN
 						,wCustomerCName = 'RATE'	
 						,wNeedGroupTran = 'N'		
 						,wPrtPage = 0
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num
 						--AND tt.wPairNum != 0
@@ -5574,6 +5716,7 @@ BEGIN
 						,wCustomerCName = @sCustomer		
 						,wNeedGroupTran = 'Y'	
 						,wPrtPage = 1						
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE tt.id_num = @sid_num
 						--AND tt.wPairNum != 0
@@ -5677,6 +5820,7 @@ BEGIN
 						,wCustomerCName = @sTranAgentCode
 						,wNeedGroupTran = 'N'
 						,wPrtPage = 0
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num;
 
@@ -5719,6 +5863,7 @@ BEGIN
 						,wCustomerCName = @sTranAgentCode
 						,wNeedGroupTran = 'N'
 						,wPrtPage = 0
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num;         
 					
@@ -5761,6 +5906,7 @@ BEGIN
 						,wCustomerCName = @sTranAgentCode 
 						,wNeedGroupTran = 'N'    
 						,wPrtPage = 0            
+						,wIsOffline
 					FROM @TranTable tt 
 					WHERE id_num = @sid_num
 						--AND tt.wPairNum != 0
@@ -5808,6 +5954,7 @@ BEGIN
 						,wCustomerCName = @sCustomer 
 						,wNeedGroupTran = 'Y'
 						,wPrtPage = 1                
+						,wIsOffline
 					FROM @TranTable tt 			
 					WHERE tt.id_num = @sid_num
 						--AND tt.wPairNum != 0
@@ -5865,6 +6012,7 @@ BEGIN
 				,tt.wCustomerCName	
 				,'G' AS wNeedGroupTran	
 				,tt.wPrtPage
+				,tt.wIsOffline
 			FROM @TranTable tt WHERE tt.wTransferTranType = 'FROM' AND wNeedGroupTran = 'Y'
 			GROUP BY 
 				tt.TranID
@@ -5897,6 +6045,7 @@ BEGIN
 				,tt.wCustomerCName	
 				,tt.wNeedGroupTran
 				,tt.wPrtPage
+				,tt.wIsOffline
 
 		END
 
@@ -6019,7 +6168,8 @@ BEGIN
 		--Offline Tran Dtl Row Mapping
 		CREATE TABLE #sDataSet_OfflineRIDMapping (
 			RowID BIGINT ,
-			wTranDtlRID BIGINT ,
+			wHeadTranDtlRID BIGINT ,
+			wTailTranDtlRID BIGINT ,
 			wTableName VARCHAR(50) ,
 			wOfflineRID BIGINT ,
 			wMappingStr VARCHAR(50) ,
@@ -6420,7 +6570,7 @@ BEGIN
 									--,wToken
 									,'N' AS wIsTransfer
 									,tt.wSysRemark AS wSysRemark
-																
+									,tt.wIsOffline AS wIsOffline																
 								FROM @TranTable tt
 								LEFT JOIN #sChipTranDtl Dtl
 								ON tt.DtlID = Dtl.DtlID
@@ -6441,7 +6591,8 @@ BEGIN
 								
 								INSERT INTO #sDataSet_OfflineRIDMapping
 										(	RowID ,
-											wTranDtlRID ,
+											wHeadTranDtlRID ,
+											wTailTranDtlRID ,
 											wTableName ,
 											wOfflineRID ,
 											wMappingStr ,
@@ -6449,17 +6600,18 @@ BEGIN
 											wIsDeleted
 										)
 								SELECT	RowID ,
-                                        wTranDtlRID ,
+										wHeadTranDtlRID ,
+										wTailTranDtlRID ,
                                         wTableName ,
                                         wOfflineRID ,
                                         wMappingStr ,
                                         wOnlineRID ,
 										wIsDeleted
                                 FROM	OPENXML(@sDocHandle, 'DataSet/Record', 1)
-								WITH (RowID BIGINT, wTranDtlRID BIGINT, wTableName VARCHAR(50), wOfflineRID BIGINT, wMappingStr VARCHAR(50), wOnlineRID BIGINT, wIsDeleted CHAR(1));
+								WITH (RowID BIGINT, wHeadTranDtlRID BIGINT, wTailTranDtlRID BIGINT, wTableName VARCHAR(50), wOfflineRID BIGINT, wMappingStr VARCHAR(50), wOnlineRID BIGINT, wIsDeleted CHAR(1));
 
 								--Fill RowID
-								UPDATE tt SET tt.RowID = @sRowID FROM @TranTable tt WHERE Update_Seq = @sLoopStart
+								UPDATE tt SET tt.RowID = @sRowID, tt.wRefNo = (SELECT wRefNo FROM dbo.eChipTran ect WHERE RowID = @sRowID) FROM @TranTable tt WHERE Update_Seq = @sLoopStart
 
 								-------------------Insert Chip Tran Mapping--------------------------------
 
@@ -6491,7 +6643,8 @@ BEGIN
 								
 									INSERT INTO #sDataSet_OfflineRIDMapping
 											(	RowID ,
-												wTranDtlRID ,
+												wHeadTranDtlRID ,
+												wTailTranDtlRID ,
 												wTableName ,
 												wOfflineRID ,
 												wMappingStr ,
@@ -6499,14 +6652,15 @@ BEGIN
 												wIsDeleted
 											)
 									SELECT	RowID ,
-											wTranDtlRID ,
+											wHeadTranDtlRID ,
+											wTailTranDtlRID ,
 											wTableName ,
 											wOfflineRID ,
 											wMappingStr ,
 											wOnlineRID ,
 											wIsDeleted
 									FROM	OPENXML(@sDocHandle, 'DataSet/Record', 1)
-									WITH (RowID BIGINT, wTranDtlRID BIGINT, wTableName VARCHAR(50), wOfflineRID BIGINT, wMappingStr VARCHAR(50), wOnlineRID BIGINT, wIsDeleted CHAR(1));
+									WITH (RowID BIGINT, wHeadTranDtlRID BIGINT, wTailTranDtlRID BIGINT, wTableName VARCHAR(50), wOfflineRID BIGINT, wMappingStr VARCHAR(50), wOnlineRID BIGINT, wIsDeleted CHAR(1));
 
 									IF @pErrCode > 0 BEGIN
 									RAISERROR ('UPDATE CHIP TRAN MAPPING ERROR', 16, 1);
@@ -7396,7 +7550,144 @@ BEGIN
 
 					SET @sLoopStart = @sLoopStart + 1
 
-				END							
+				END	
+						
+				/****************************************************************************/ 
+				--Rolling Centre
+				--Chip B | Chip I | IOU
+				--@sRollingBatchGuid	
+				
+				IF (ISNULL(@sRollingBatchGuid,'') != '')
+				BEGIN
+
+					DECLARE @sRollingChipCode VARCHAR(10),
+					@sRollingCurrCode VARCHAR(3),
+					@sRollingRateType CHAR(1),
+					@sRollingIsSkipNation CHAR(1),
+					@sRollingSettleCurrCode VARCHAR(3)
+
+					SELECT  @sRollingChipCode = ISNULL(wChipCode,''), 
+					@sRollingCurrCode = ISNULL(wCurrCode,''), 
+					@sRollingRateType = ISNULL(wRateType,''), 
+					@sRollingIsSkipNation = ISNULL(wIsSkipNation,''), 
+					@sRollingSettleCurrCode = ISNULL(wSettleCurrCode,'') 
+					FROM #sRollingDtl
+
+					--ChipTran
+					--IOUTran
+					;WITH cteFmRecord AS (
+						SELECT tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, tt.wChipStoreType AS wSourceType,SUM(itt.wAmount) AS wFmAmount, SUM(itt.wToAmount) AS wAmount, tt.wFxRate, tt.wCurrCode, tt.wPairNum
+						FROM  @TranTable tt
+						INNER JOIN #InternalTranTable itt
+						ON tt.id_num = itt.id_num
+						WHERE tt.wCompNo <> @pCompNo AND tt.wTransferTranType = 'FROM' AND tt.wTransferType IN ('CHIP','CAPITAL') AND tt.wAction = 'Y'
+						GROUP BY tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, tt.wChipStoreType, tt.wFxRate, tt.wCurrCode, tt.wPairNum
+					), cteToRecord AS (
+						SELECT CASE WHEN tt.wTransferType = 'IOU' THEN 'EIOU' 
+							WHEN tt.wTransferType = 'SPIOU' THEN 'ESPIOU'
+							WHEN tt.wTransferType = 'CHIP' AND tt.wType = 'B' THEN 'ECHIP_B'
+							WHEN tt.wTransferType = 'CHIP' AND tt.wType = 'I' THEN 'ECHIP_I'
+							END AS wType
+						,CASE WHEN wTransferTranType = 'VOID' THEN 'VOID' 
+							WHEN wTransferTranType = 'UPDATE' THEN 'UPDATE' ELSE								
+							CASE WHEN wTransferType = 'CHIP' AND tt.wType = 'B' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'CR' ELSE 'CS' END
+							WHEN wTransferType = 'CHIP' AND tt.wType = 'I' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'ICR' ELSE 'ICS' END
+							WHEN wTransferType = 'CASH' THEN
+								CASE WHEN wTransferTranType = 'FROM' THEN 'CASHR' ELSE 'CASHS' END
+							WHEN wTransferType IN ('IOU','SPIOU')   THEN
+								CASE WHEN wTransferTranType = 'FROM' THEN IOUDtl.wTranType ELSE REPLACE(IOUDtl.wTranType,'O','R') END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'M' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'MCR' ELSE 'MCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'H' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'HCR' ELSE 'HCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'F' AND sctd.wMType = 'IOU' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'FCR' ELSE 'FCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'F' AND sctd.wMType = 'F' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'FFCR' ELSE 'FFCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'F' AND sctd.wMType = 'Y' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'FYCR' ELSE 'FYCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'S' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'SCR' ELSE 'SCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'C' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'CCR' ELSE 'CCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'Y' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'YCR' ELSE 'YCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'O' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'OCR' ELSE 'OCS' END
+							WHEN wTransferType = 'CAPITAL' AND tt.wType = 'G' THEN 
+								CASE WHEN wTransferTranType = 'FROM' THEN 'GCR' ELSE 'GCS' END
+							WHEN wTransferType = 'IOUSTORE' AND tt.wType = 'Y' THEN 
+								CASE WHEN wTransferTranType = 'FROM' AND IOUDtl.wTranType = 'CWO' THEN 'CWR' 
+									WHEN wTransferTranType = 'FROM' AND IOUDtl.wTranType = 'TSO' THEN 'TSR' ELSE '' END
+							ELSE '' END 
+						END AS wTranType
+						,tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, ISNULL(tt.wChipStoreType,IOUDtl.wRollSource) AS wSourceType, SUM(tt.wAmount) AS wAmount, tt.wFxRate, tt.wCurrCode, tt.RowID, tt.wRefNo
+						FROM @TranTable tt
+						LEFT JOIN #sIOUTranDtl IOUDtl ON tt.DtlID = IOUDtl.DtlID
+						LEFT JOIN #sCapitalTranDtl sctd ON tt.DtlID = sctd.DtlID
+						WHERE tt.wIsInternalTran = 'N' AND tt.wCompNo = @pCompNo AND tt.wPrtPage = 1 AND tt.wTransferTranType = 'FROM' AND tt.wTransferType IN ('CHIP','IOU','SPIOU','CAPITAL') AND tt.wAction = 'Y'
+						GROUP BY tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, tt.wTransferType, tt.wType, tt.wChipStoreType, tt.wFxRate, tt.wCurrCode, IOUDtl.wRollSource, tt.RowID, tt.wRefNo, IOUDtl.wTranType, sctd.wMType
+					),ctexml (xmlstr) AS (
+						select  (SELECT 
+						RowID = -1
+						,wCompNo = tor.wCompNo
+						,wCageCodeIn = tor.wCageCodeIn
+						,wCurDateTime = @sCurDateTime
+						,wBatchGuid = @sRollingBatchGuid
+						,wGuid = @pGUID
+						,wRefRid = tor.RowID
+						,wRefNo = tor.wRefNo
+						,wType = tor.wType
+						,wTranType = tor.wTranType
+						,wCurrCode = tor.wCurrCode
+						,wAmount = ISNULL(fmr.wAmount,tor.wAmount)
+						,wTotSetAmt = 0
+						,wSourceType = tor.wSourceType
+						,wStatus = 'O'
+						,wRemark = ''
+						,wCurrCode_Org = ISNULL(fmr.wCurrCode,tor.wCurrCode)
+						,wFxRate = CASE WHEN tor.wCurrCode = ISNULL(fmr.wCurrCode,tor.wCurrCode) THEN 1 ELSE ISNULL(fmr.wFxRate,tor.wFxRate) END 
+						,wCompNo_Org = ISNULL(fmr.wCompNo,tor.wCompNo)
+						,wCageCodeIn_Org = ISNULL(fmr.wCageCodeIn,tor.wCageCodeIn)
+						,wAgentCodeIn_Org = @sAgentCodeIn
+						,wAmount_Org = ISNULL(fmr.wFmAmount,tor.wAmount)
+						,RecordStage = 'I'
+						FROM cteToRecord tor
+						LEFT JOIN cteFmRecord fmr
+						ON fmr.wSourceType = tor.wSourceType
+						FOR XML RAW('Record'), TYPE)
+						FOR XML PATH('DataSet') 
+					)
+
+					SELECT @sXMLStr_RollingCentreDtl = ctexml.xmlstr FROM ctexml
+					EXEC spa.SetProcessRollingCentre @pRollingCentreDtlXML = @sXMLStr_RollingCentreDtl, -- xml
+					@pRollingCentreRatioXML = NULL,
+					@pBatchGuid = @sRollingBatchGuid, 
+					@pSystage = 0, 
+					@pStatus = 'O', 
+					@pAgentCodeIn = @sRollingAgent, 
+					@pChipCode = @sRollingChipCode, 
+					@pCurrCode = @sRollingCurrCode, 
+					@pRateType = @sRollingRateType, 
+					@pIsSkipNation = @sRollingIsSkipNation, 
+					@pSettleCurrCode = @sRollingSettleCurrCode,
+					@pCompNo = @pCompNo,
+					@pMainCompNo = @pMainCompNo, 
+					@pUpdBy=@sUpdBy,
+					@pUpdDt=@sUpdDt,
+					@pNonceToken = '', 
+					@pRefNo		= '',-- varchar(30)
+					@pPlayType	= '',-- varchar(15)
+					@pErrCode = @pErrCode output,
+					@pErrMsg = @pErrMsg OUTPUT
+			
+					IF @pErrCode > 0 BEGIN
+						RAISERROR ('UPDATE Rolling Centre ERROR', 16, 1);
+					END	
+			
+				END				
 
 				/****************************************************************************/ 
 				-- Run Recal IOU
@@ -7421,7 +7712,8 @@ BEGIN
 				-- Start Offline Tran Dtl Row Mapping Output 20180424
 				SET @pOfflineRIDMappingXML = (
 					SELECT sdsorm.RowID ,
-							sdsorm.wTranDtlRID ,
+							sdsorm.wHeadTranDtlRID ,
+							sdsorm.wTailTranDtlRID ,
 							sdsorm.wTableName ,
 							sdsorm.wOfflineRID ,
 							sdsorm.wMappingStr ,
@@ -7451,8 +7743,7 @@ BEGIN
 					--if eTransferCentre_lock wLstUpdDt > @pStartTime
 					--mean another section commit between this section, need to rollback this
 					
-					DECLARE @pLockAgentCodeIn VARCHAR(14), @pEndTime DATETIME2 = dbo.fnUTC8Now()
-					SELECT TOP 1 @pLockAgentCodeIn = wAgentCodeIn FROM #sTransferModel
+					SELECT TOP 1 @pLockAgentCodeIn = wAgentCodeIn, @pEndTime = dbo.fnUTC8Now() FROM #sTransferModel
 	
 					IF (SELECT COUNT(1) FROM eTransferCentre_lock tcl WITH (ROWLOCK,NOWAIT)
 						WHERE tcl.wAgentCodeIn = @pLockAgentCodeIn
@@ -7477,6 +7768,7 @@ BEGIN
 						END 
 						ELSE
 						BEGIN
+							SET @sKeepLockLog = 'Y'
 							RAISERROR (@pErrMsg, 16, 1);
 						END    
 					END
@@ -7485,14 +7777,13 @@ BEGIN
 				BEGIN CATCH 
 					
 					SET @sKeepLockLog = 'Y'
-					--SET @pErrCode = 10000002
-					--SET @pErrMsg = N'因其他用戶對該代理進行操作中,請之後再做嘗試!!'
+					IF ((SELECT COUNT(*) FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @pLockAgentCodeIn AND ma.wType = 'AGENT') > 0)
+					BEGIN
+						SET @pErrCode = 10000002
+						SET @pErrMsg = N'因其他用戶對該代理進行操作中,請之後再做嘗試!!'
+					END
 	
 				END CATCH
-
-				--IF @pErrCode > 0 BEGIN
-					--RAISERROR (@pErrMsg, 16, 1);
-				--END
 
 				IF	@sKeepLockLog = 'Y'
 				BEGIN
@@ -7506,6 +7797,10 @@ BEGIN
 					WHERE tcl.wAgentCodeIn = @pLockAgentCodeIn
 					AND ISNULL(@pLockAgentCodeIn,'') != ''
 				END
+
+				IF @pErrCode > 0 BEGIN
+					RAISERROR (@pErrMsg, 16, 1);
+				END
 				-----------------------------------------------------------------------------------------
 
 
@@ -7514,6 +7809,106 @@ BEGIN
 			END
 		END
 
+		IF ((SELECT COUNT(*) FROM @RunCheckPoint WHERE  CheckPointNum = 19) > 0) 
+		AND (ISNULL(@sRollingBatchGuid,'') != '')
+		BEGIN
+		
+			--ChipTran
+			--IOUTran
+			;WITH cteFmRecord AS (
+				SELECT tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, tt.wChipStoreType AS wSourceType,SUM(itt.wAmount) AS wFmAmount, SUM(itt.wToAmount) AS wAmount, tt.wFxRate, tt.wCurrCode, tt.wPairNum
+				FROM  @TranTable tt
+				INNER JOIN #InternalTranTable itt
+				ON tt.id_num = itt.id_num
+				WHERE tt.wCompNo <> @pCompNo AND tt.wTransferTranType = 'FROM' AND tt.wTransferType IN ('CHIP','CAPITAL') AND tt.wAction = 'Y'
+				GROUP BY tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, tt.wChipStoreType, tt.wFxRate, tt.wCurrCode, tt.wPairNum
+			), cteToRecord AS (
+				SELECT CASE WHEN tt.wTransferType = 'IOU' THEN 'EIOU' 
+					WHEN tt.wTransferType = 'SPIOU' THEN 'ESPIOU'
+					WHEN tt.wTransferType = 'CHIP' AND tt.wType = 'B' THEN 'ECHIP_B'
+					WHEN tt.wTransferType = 'CHIP' AND tt.wType = 'I' THEN 'ECHIP_I'
+					END AS wType
+				,CASE WHEN wTransferTranType = 'VOID' THEN 'VOID' 
+					WHEN wTransferTranType = 'UPDATE' THEN 'UPDATE' ELSE								
+					CASE WHEN wTransferType = 'CHIP' AND tt.wType = 'B' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'CR' ELSE 'CS' END
+					WHEN wTransferType = 'CHIP' AND tt.wType = 'I' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'ICR' ELSE 'ICS' END
+					WHEN wTransferType = 'CASH' THEN
+						CASE WHEN wTransferTranType = 'FROM' THEN 'CASHR' ELSE 'CASHS' END
+					WHEN wTransferType IN ('IOU','SPIOU')   THEN
+						CASE WHEN wTransferTranType = 'FROM' THEN IOUDtl.wTranType ELSE REPLACE(IOUDtl.wTranType,'O','R') END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'M' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'MCR' ELSE 'MCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'H' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'HCR' ELSE 'HCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'F' AND sctd.wMType = 'IOU' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'FCR' ELSE 'FCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'F' AND sctd.wMType = 'F' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'FFCR' ELSE 'FFCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'F' AND sctd.wMType = 'Y' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'FYCR' ELSE 'FYCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'S' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'SCR' ELSE 'SCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'C' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'CCR' ELSE 'CCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'Y' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'YCR' ELSE 'YCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'O' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'OCR' ELSE 'OCS' END
+					WHEN wTransferType = 'CAPITAL' AND tt.wType = 'G' THEN 
+						CASE WHEN wTransferTranType = 'FROM' THEN 'GCR' ELSE 'GCS' END
+					WHEN wTransferType = 'IOUSTORE' AND tt.wType = 'Y' THEN 
+						CASE WHEN wTransferTranType = 'FROM' AND IOUDtl.wTranType = 'CWO' THEN 'CWR' 
+							WHEN wTransferTranType = 'FROM' AND IOUDtl.wTranType = 'TSO' THEN 'TSR' ELSE '' END
+					ELSE '' END 
+				END AS wTranType
+				,tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, ISNULL(tt.wChipStoreType,IOUDtl.wRollSource) AS wSourceType, SUM(tt.wAmount) AS wAmount, tt.wFxRate, tt.wCurrCode, tt.RowID, tt.wRefNo
+				FROM @TranTable tt
+				LEFT JOIN #sIOUTranDtl IOUDtl ON tt.DtlID = IOUDtl.DtlID
+				LEFT JOIN #sCapitalTranDtl sctd ON tt.DtlID = sctd.DtlID
+				WHERE tt.wIsInternalTran = 'N' AND tt.wCompNo = @pCompNo AND tt.wPrtPage = 1 AND tt.wTransferTranType = 'FROM' AND tt.wTransferType IN ('CHIP','IOU','SPIOU','CAPITAL') AND tt.wAction = 'Y'
+				GROUP BY tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, tt.wTransferType, tt.wType, tt.wChipStoreType, tt.wFxRate, tt.wCurrCode, IOUDtl.wRollSource, tt.RowID, tt.wRefNo, IOUDtl.wTranType, sctd.wMType
+			)
+
+			SELECT 
+			RowID = -1
+			,wCompNo = tor.wCompNo
+			,wCageCodeIn = tor.wCageCodeIn
+			,wCurDateTime = @sCurDateTime
+			,wBatchGuid = @sRollingBatchGuid
+			,wGuid = @pGUID
+			,wRefRid = tor.RowID
+			,wRefNo = tor.wRefNo
+			,wType = tor.wType
+			,wTranType = tor.wTranType
+			,wCurrCode = tor.wCurrCode
+			,wAmount = ISNULL(fmr.wAmount,tor.wAmount)
+			,wTotSetAmt = 0
+			,wSourceType = tor.wSourceType
+			,wStatus = 'O'
+			,wRemark = ''
+			,wCurrCode_Org = ISNULL(fmr.wCurrCode,tor.wCurrCode)
+			,wFxRate = CASE WHEN tor.wCurrCode = ISNULL(fmr.wCurrCode,tor.wCurrCode) THEN 1 ELSE ISNULL(fmr.wFxRate,tor.wFxRate) END 
+			,wCompNo_Org = ISNULL(fmr.wCompNo,tor.wCompNo)
+			,wCageCodeIn_Org = ISNULL(fmr.wCageCodeIn,tor.wCageCodeIn)
+			,wAgentCodeIn_Org = @sAgentCodeIn
+			,wAmount_Org = ISNULL(fmr.wFmAmount,tor.wAmount)
+			,RecordStage = 'I'
+			FROM cteToRecord tor
+			LEFT JOIN cteFmRecord fmr
+			ON fmr.wSourceType = tor.wSourceType
+		
+
+			--SELECT 'Insert eRollingCentre',tor.wType,tor.wTranType,tor.wCompNo,tor.wCageCodeIn,tor.wSourceType,tor.wCurrCode,tor.wAmount, tor.RowID, tor.wRefNo,
+			--fmr.wCompNo AS wCompNo_Org,fmr.wCageCodeIn AS wCageCodeIn_Org,fmr.wSourceType AS wChipStoreType_Org,fmr.wCurrCode AS wCurrCode_Org,fmr.wAmount AS wAmount_Org,fmr.wFxRate
+			--FROM cteToRecord tor
+			--LEFT JOIN cteFmRecord fmr
+			--ON fmr.wSourceType = tor.wSourceType	
+
+			
+		END		
+			
 		-------------------------------- Run Result ---------------------------------
 
 		---Special Handle 還罰息需要顯示記錄, 實際會係SETIOUTRAN 到做
@@ -7579,6 +7974,7 @@ BEGIN
 				,wCustomerCName = ''
 				,'N' AS wNeedGroupTran
 				,0 AS wPrtPage
+				,wIsOffline
 			FROM #sSPIOUIntPreview spp
 			INNER JOIN dbo.eSpecialIOUTran spiou
 			ON spp.wRefNo = spiou.wRefNo        
@@ -7958,6 +8354,19 @@ BEGIN
 			-- transaction created within this sp
             ROLLBACK;
 		END
+		
+		IF	@sKeepLockLog = 'Y'
+		BEGIN
+			INSERT INTO eTransferCentre_Lock_log
+			SELECT wAgentCodeIn = @pLockAgentCodeIn
+			,wGuid = @pGUID
+			,wBlockByGuid = tcl.wGuid
+			,wStartDt = @pStartTime
+			,wEndDt = @pEndTime
+			FROM eTransferCentre_lock tcl 
+			WHERE tcl.wAgentCodeIn = @pLockAgentCodeIn
+			AND ISNULL(@pLockAgentCodeIn,'') != ''
+		END
         
         -- Write Log
   		EXEC spa.WriteErrorLog @pMainCompNo, @pCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
@@ -7975,6 +8384,8 @@ BEGIN
 		DROP TABLE #sTransferModel	
 	IF object_id('tempdb..#sTransferModelDtl') IS NOT NULL
 		DROP TABLE #sTransferModelDtl	
+	IF object_id('tempdb..#sRollingDtl') IS NOT NULL
+		DROP TABLE #sRollingDtl
 	IF object_id('tempdb..#sChipTranDtl') IS NOT NULL
 		DROP TABLE #sChipTranDtl	
 	IF object_id('tempdb..#sChipTranMapping') IS NOT NULL
@@ -8050,4 +8461,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sDataSet_OfflineRIDMapping') IS NOT NULL
 		DROP TABLE #sDataSet_OfflineRIDMapping
 END
+
 GO

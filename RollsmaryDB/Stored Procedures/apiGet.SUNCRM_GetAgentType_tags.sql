@@ -9,7 +9,8 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentType_tags] (
 
 		EXEC [apiGet].[SUNCRM_GetAgentType_tags] '1000010180'
 	*/
-    @pAgentCodeIn AS VARCHAR(14) 
+    @pAgentCodeIn AS VARCHAR(14),
+	@pType varchar(10) = 'ALL'
 )
 AS
 BEGIN
@@ -44,15 +45,28 @@ BEGIN
 	   wTextColor VARCHAR(20)
     );
 
-    INSERT INTO @sAgentTypeLable (	  wLabel,
-							  wSeq,
-							  wColorA,
-							  wColorB,
-							  wTitle,
-							  wTextColor
-						   )
-    EXEC [spq].[GetAgentLabel_MD] @pAgentCodeIn, 'CRMBAR_AGENTTYPE', 'zh-TW';
-
+	IF (@pType = 'ALL') 
+	BEGIN
+		INSERT INTO @sAgentTypeLable (	  wLabel,
+								  wSeq,
+								  wColorA,
+								  wColorB,
+								  wTitle,
+								  wTextColor
+							   )
+		EXEC [spq].[GetAgentLabel_MD] @pAgentCodeIn, 'CRMBAR_AGENTTYPE', 'zh-TW';
+	END
+	ELSE
+	BEGIN
+		INSERT INTO @sAgentTypeLable (	  wLabel,
+								  wSeq,
+								  wColorA,
+								  wColorB,
+								  wTitle,
+								  wTextColor
+							   )
+		EXEC [spq].[GetAgentLabel_MD] @pAgentCodeIn, 'AGENT_TOP_CRM_BAR', 'zh-TW';
+	END
 	;WITH cteAgentIdentityRemark AS (
 		SELECT ai.wType AS wLabel, ai.wRemark  FROM 
 			dbo.mAgentIdentity AS ai WHERE	 ai.wAgentCodeIn = @pAgentCodeIn  AND ai.wValue = 'Y' AND  ISNULL(ai.wRemark,'') <> ''

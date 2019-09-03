@@ -201,9 +201,11 @@ namespace RollsMary.UnitTest {
                 // Insert to DB
                 int _sErrCode;
                 string _sErrMsg;
-                XElement pXML = null;
-                string _pXMLStr = Transform.ToXML<TestResultDtlModel>(listTestResult).InnerXml;
-                pXML = XElement.Parse(_pXMLStr);
+               // XElement pXML = null;
+                //string _pXMLStr = Transform.ToXML<TestResultDtlModel>(listTestResult).InnerXml;
+                string _pXMLStr = Newtonsoft.Json.JsonConvert.SerializeObject(listTestResult);
+                //pXML = _pXMLStr;
+                //pXML = XElement.Parse(_pXMLStr);
 
                 TestInfoDtlModel _testInfoDtlRec;
                 _testInfoDtlRec = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Where(q => q.ClassName == TestContext.CurrentContext.Test.ClassName).FirstOrDefault();
@@ -213,7 +215,7 @@ namespace RollsMary.UnitTest {
                 SqlCommand _sqlCmd = new SqlCommand("qaSpa.UnitTest_AddTestResult", _sqlConn);
                 _sqlCmd.CommandType = CommandType.StoredProcedure;
                 _sqlCmd.Parameters.Clear();
-                _sqlCmd.Parameters.Add("@pXML", SqlDbType.Xml).Value = pXML.ToString();
+                _sqlCmd.Parameters.Add("@pJson", SqlDbType.NVarChar, -1).Value = _pXMLStr;
                 _sqlCmd.Parameters.Add("@pTestProcessID", SqlDbType.VarChar).Value = RollsMary.UnitTest.Global.TestInfo.Info().TestProcessID;
                 _sqlCmd.Parameters.Add("@pTestBatchID", SqlDbType.VarChar).Value = _testInfoDtlRec.TestBatchID;
                 _sqlCmd.Parameters.Add("@pTestEnvironment", SqlDbType.VarChar).Value = UnitTest.Data.Repository.GetTestEnvironment;

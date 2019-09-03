@@ -690,7 +690,7 @@ namespace RollsMary.Data.Infos.Poker {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPokerReserveLst("", pRt.pPokerTranRID, pRt.pAgentCodeIn, pRt.pCompNo, pRt.pCageCodeIn, pRt.pGameType).ToList();
+                    _rtnList = _dc.GetPokerReserveLst("", pRt.pPokerTranRID, pRt.pAgentCodeIn, pRt.pCompNo, pRt.pCageCodeIn, pRt.pGameType, null, pRt.pPokerTranRecStage, pRt.pTableCodeIn).ToList();
                 }
                 return _rtnList;
             } catch (Exception _ex) {
@@ -699,14 +699,14 @@ namespace RollsMary.Data.Infos.Poker {
             }
         }
 
-        public string SetPokerReserve(SetPokerReserveRt pRt, ref int? pErrCode, ref string pMsg) {
+        public string SetPokerReserveWithPokerNickName(SetPokerReserveWithPokerNickNameRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<PokerReserveItem>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetPokerReserve(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _dc.SetPokerReserveWithPokerNickName(pXML, pRt.PokerAgentCodeIn, pRt.PokerNickName, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -975,10 +975,168 @@ namespace RollsMary.Data.Infos.Poker {
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPokerAgentRollDtl_ByAgentCodeIn", _ex);
+                AcsUtils.WriteEvtLog("GetPokerLevel", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetPokerNewsResult> GetPokerNews(GetPokerNewsRt pRt, ref string pMsg) {
+            List<GetPokerNewsResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPokerNews(pRt.pPokerNewsRID, pRt.pPokerTranRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerNews", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPokerNewsByRowIDResult> GetPokerNewsByRowID(GetPokerNewsByRowIDRt pRt, ref string pMsg) {
+            List<GetPokerNewsByRowIDResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPokerNewsByRowID(pRt.pPokerNewsRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerNewsByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPokerNewsContentResult> GetPokerNewsContent(GetPokerNewsContentRt pRt, ref string pMsg) {
+            List<GetPokerNewsContentResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPokerNewsContent(pRt.pPokerNewsContentRID, pRt.pPokerNewsRID, pRt.pLang).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerNewsContent", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPokerNewsContentByRowIDResult> GetPokerNewsContentByRowID(GetPokerNewsContentByRowIDRt pRt, ref string pMsg) {
+            List<GetPokerNewsContentByRowIDResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPokerNewsContentByRowID(pRt.pPokerNewsContentRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerNewsContentByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPokerNewsGroupResult> GetPokerNewsGroup(GetPokerNewsGroupRt pRt, ref string pMsg) {
+            List<GetPokerNewsGroupResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPokerNewsGroup(pRt.pPokerNewsRID, pRt.pGroup).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerNewsGroup", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public SetProcessPokerNewsResult SetProcessPokerNews(SetProcessPokerNewsRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                SetProcessPokerNewsResult _rtnList = new SetProcessPokerNewsResult();
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pPokerNewsXML = null;
+                    if (pRt.pPokerNewsInfoData != null) {
+                        string _pPokerNewsXMLStr = Transform.ToXML<GetPokerNewsResult>(pRt.pPokerNewsInfoData).InnerXml;
+                        pPokerNewsXML = XElement.Parse(_pPokerNewsXMLStr);
+                    }
+
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pPokerNewsContentXML = null;
+                    if (pRt.pPokerNewsContentInfoData != null) {
+                        string _pPokerNewsContentXMLStr = Transform.ToXML<GetPokerNewsContentResult>(pRt.pPokerNewsContentInfoData).InnerXml;
+                        pPokerNewsContentXML = XElement.Parse(_pPokerNewsContentXMLStr);
+                    }
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pPokerNewsGroupXML = null;
+                    if (pRt.pPokerNewsGroupInfoData != null) {
+                        string _pPokerNewsGroupXMLStr = Transform.ToXML<GetPokerNewsGroupResult>(pRt.pPokerNewsGroupInfoData).InnerXml;
+                        pPokerNewsGroupXML = XElement.Parse(_pPokerNewsGroupXMLStr);
+                    }
+
+                    _rtnList = _dc.SetProcessPokerNews(pPokerNewsXML, pPokerNewsContentXML, pPokerNewsGroupXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessPokerNews", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPokerAgentResult> GetPokerAgent(GetPokerAgentRt pRt, ref string pMsg) {
+            List<GetPokerAgentResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPokerAgent(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPokerAgentGroup", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public string SetPokerAgent(SetPokerAgentRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<PokerAgentItem>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetPokerAgent(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerAgent", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

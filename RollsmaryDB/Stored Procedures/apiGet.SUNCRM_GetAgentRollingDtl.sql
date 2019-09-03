@@ -23,6 +23,10 @@ BEGIN
 	   wTelAPlayCNY	DECIMAL(18, 4),
 	   wTelBPlayHKD	DECIMAL(18, 4),
 	   wTelBPlayCNY	DECIMAL(18, 4),
+	   wEasyBetSettledAPlayHKD	DECIMAL(18, 4),
+	   wEasyBetSettledAPlayCNY	DECIMAL(18, 4),
+	   wEasyBetSettledBPlayHKD	DECIMAL(18, 4),
+	   wEasyBetSettledBPlayCNY	DECIMAL(18, 4),
 	   wOperateAPlayHKD DECIMAL(18, 4),
 	   wOperateAPlayCNY DECIMAL(18, 4),
 	   wOperateBPlayHKD DECIMAL(18, 4),
@@ -119,6 +123,7 @@ BEGIN
     ON #sTmpLevelList
     (
 	   wAgentCodeIn ASC,
+	   wLvlAgentCodeIn ASC,
 	   wYearMonth ASC
     );
     WITH cteMonthRate AS
@@ -160,21 +165,56 @@ BEGIN
     LEFT JOIN cteMonthRate cmr ON cdr.wCurrCode = cmr.wCurrCode
 						    AND cdr.wYearMth = cmr.wYearMth;
 
-    SELECT
+ CREATE NONCLUSTERED INDEX #sCurrFxRate_idx
+    ON #sCurrFxRate
+    (
+	  wCurrCode ASC,	
+	  wYearMth ASC
+    );
+
+    /*SELECT
 	   rd.wAgentCodeIn,
 	   rd.wYearMth,
 	   rd.wCompNo,
 	   rd.wCurrCode,
-	   (rd.wRollingAPlayHKD - rd.wTelAPlayHKD) AS wRollingAPlayHKD,
-	   (rd.wRollingAPlay - rd.wTelAPlay) AS wRollingAPlay,
-	   (rd.wRollingBPlayHKD - rd.wTelBPlayHKD) AS wRollingBPlayHKD,
-	   (rd.wRollingBPlay - rd.wTelBPlay) AS wRollingBPlay,
+	   (rd.wRollingAPlayHKD - rd.wTelAPlayHKD - rd.wEasyBetSettledAPlayHKD) AS wRollingAPlayHKD,
+	   (rd.wRollingAPlay - rd.wTelAPlay - rd.wEasyBetSettledAPlay) AS wRollingAPlay,
+	   (rd.wRollingBPlayHKD - rd.wTelBPlayHKD - rd.wEasyBetSettledBPlayHKD) AS wRollingBPlayHKD,
+	   (rd.wRollingBPlay - rd.wTelBPlay - rd.wEasyBetSettledBPlay) AS wRollingBPlay,
 	   rd.wForeignTranHKD,
 	   rd.wForeignTran,
 	   rd.wTelAPlay,
 	   rd.wTelBPlay,
 	   rd.wTelAPlayHKD,
-	   rd.wTelBPlayHKD
+	   rd.wTelBPlayHKD,
+	   rd.wEasyBetSettledAPlay,
+	   rd.wEasyBetSettledAPlayHKD,
+	   rd.wEasyBetSettledBPlay,
+	   rd.wEasyBetSettledBPlayHKD
+    INTO #tmpAgentBalRollingDay
+    FROM dbo.mAgentBalRollingDay rd
+    INNER JOIN #sTmpLevelList v ON v.wAgentCodeIn = rd.wAgentCodeIn
+							AND rd.wYearMth = v.wYearMonth;*/
+
+	 SELECT
+	   rd.wAgentCodeIn,
+	   rd.wYearMth,
+	   rd.wCompNo,
+	   rd.wCurrCode,
+	   (rd.wRollingAPlayHKD_WithoutInstant - rd.wTelAPlayHKD_WithoutInstant - rd.wEasyBetSettledAPlayHKD_WithoutInstant) AS wRollingAPlayHKD,
+	   (rd.wRollingAPlay_WithoutInstant - rd.wTelAPlay_WithoutInstant - rd.wEasyBetSettledAPlay_WithoutInstant) AS wRollingAPlay,
+	   (rd.wRollingBPlayHKD_WithoutInstant - rd.wTelBPlayHKD_WithoutInstant - rd.wEasyBetSettledBPlayHKD_WithoutInstant) AS wRollingBPlayHKD,
+	   (rd.wRollingBPlay_WithoutInstant - rd.wTelBPlay_WithoutInstant - rd.wEasyBetSettledBPlay_WithoutInstant) AS wRollingBPlay,
+	   rd.wForeignTranHKD,
+	   rd.wForeignTran,
+	   rd.wTelAPlay_WithoutInstant AS wTelAPlay,
+	   rd.wTelBPlay_WithoutInstant AS wTelBPlay,
+	   rd.wTelAPlayHKD_WithoutInstant AS wTelAPlayHKD,
+	   rd.wTelBPlayHKD_WithoutInstant AS wTelBPlayHKD,
+	   rd.wEasyBetSettledAPlay_WithoutInstant AS wEasyBetSettledAPlay,
+	   rd.wEasyBetSettledAPlayHKD_WithoutInstant AS wEasyBetSettledAPlayHKD,
+	   rd.wEasyBetSettledBPlay_WithoutInstant AS wEasyBetSettledBPlay,
+	   rd.wEasyBetSettledBPlayHKD_WithoutInstant AS wEasyBetSettledBPlayHKD
     INTO #tmpAgentBalRollingDay
     FROM dbo.mAgentBalRollingDay rd
     INNER JOIN #sTmpLevelList v ON v.wAgentCodeIn = rd.wAgentCodeIn
@@ -184,7 +224,9 @@ BEGIN
     ON #tmpAgentBalRollingDay
     (
 	   wAgentCodeIn ASC,
-	   wYearMth ASC
+	   wYearMth ASC,	
+	   wCompNo ASC,
+	   wCurrCode ASC	  
     );
 
     --SELECT * FROM #tmpAgentBalRollingDay AS tabrd WHERE tabrd.wYearMth = '201707' AND tabrd.wCompNo = 51;
@@ -221,6 +263,14 @@ BEGIN
 		AND rd.wStatusOperate = 11
     GROUP BY v.wYearMonth,
 		   (CASE WHEN mc.wLocation = 'philippines' THEN 'manila' ELSE mc.wLocation END);
+
+
+ CREATE NONCLUSTERED INDEX #tmpOperateTran_idx
+    ON #tmpOperateTran
+    (
+	  wYearMonth ASC,	
+	  wLocation ASC
+    );
 
     SELECT *
     INTO #sTempGroupedOpt
@@ -265,6 +315,10 @@ BEGIN
 		  (ISNULL(SUM(CASE WHEN rd.wCurrCode = 'CNY' THEN (rd.wTelAPlay) ELSE 0 END), 0)) AS wTelAPlayCNY,
 		  ISNULL(SUM(rd.wTelBPlayHKD), 0) AS wTelBPlayHKD,
 		  (ISNULL(SUM(CASE WHEN rd.wCurrCode = 'CNY' THEN (rd.wTelBPlay) ELSE 0 END), 0)) AS wTelBPlayCNY,
+		  ISNULL(SUM(rd.wEasyBetSettledAPlayHKD), 0) AS wEasyBetSettledAPlayHKD,
+		  (ISNULL(SUM(CASE WHEN rd.wCurrCode = 'CNY' THEN (rd.wEasyBetSettledAPlay) ELSE 0 END), 0)) AS wEasyBetSettledAPlayCNY,
+		  ISNULL(SUM(rd.wEasyBetSettledBPlayHKD), 0) AS wEasyBetSettledBPlayHKD,
+		  (ISNULL(SUM(CASE WHEN rd.wCurrCode = 'CNY' THEN (rd.wEasyBetSettledBPlay) ELSE 0 END), 0)) AS wEasyBetSettledBPlayCNY,
 		  0 AS wOperateAPlayHKD,
 		  0 AS wOperateAPlayCNY,
 		  0 AS wOperateBPlayHKD,
@@ -284,6 +338,10 @@ BEGIN
 		  0 AS wTelAPlayVNY,
 		  0 AS wTelBPlayHKD,
 		  0 AS wTelBPlayCNY,
+		  0 AS wEasyBetSettledAPlayHKD,
+		  0 AS wEasyBetSettledAPlayCNY,
+		  0 AS wEasyBetSettledBPlayHKD,
+		  0 AS wEasyBetSettledBPlayCNY,
 		  0 AS wOperateAPlayHKD,
 		  0 AS wOperateAPlayCNY,
 		  0 AS wOperateBPlayHKD,
@@ -303,6 +361,10 @@ BEGIN
 		  (ISNULL(SUM(CASE WHEN rd.wCurrCode = 'CNY' THEN (rd.wTelAPlay) ELSE 0 END), 0)) AS wTelAPlayCNY,
 		  ISNULL(SUM(rd.wTelBPlayHKD), 0) AS wTelBPlayHKD,
 		  (ISNULL(SUM(CASE WHEN rd.wCurrCode = 'CNY' THEN (rd.wTelBPlay) ELSE 0 END), 0)) AS wTelBPlayCNY,
+		  ISNULL(SUM(rd.wEasyBetSettledAPlayHKD), 0) AS wEasyBetSettledAPlayHKD,
+		  (ISNULL(SUM(CASE WHEN rd.wCurrCode = 'CNY' THEN (rd.wEasyBetSettledAPlay) ELSE 0 END), 0)) AS wEasyBetSettledAPlayCNY,
+		  ISNULL(SUM(rd.wEasyBetSettledBPlayHKD), 0) AS wEasyBetSettledBPlayHKD,
+		  (ISNULL(SUM(CASE WHEN rd.wCurrCode = 'CNY' THEN (rd.wEasyBetSettledBPlay) ELSE 0 END), 0)) AS wEasyBetSettledBPlayCNY,
 		  0 AS wOperateAPlayHKD,
 		  0 AS wOperateAPlayCNY,
 		  0 AS wOperateBPlayHKD,
@@ -322,9 +384,13 @@ BEGIN
 		  0 AS wRollingBPlayHKD,
 		  0 AS wRollingBPlayCNY,
 		  0 AS wTelAPlayHKD,
-		  0 AS wTelAPlayVNY,
+		  0 AS wTelAPlayCNY,
 		  0 AS wTelBPlayHKD,
 		  0 AS wTelBPlayCNY,
+		  0 AS wEasyBetSettledAPlayHKD,
+		  0 AS wEasyBetSettledAPlayCNY,
+		  0 AS wEasyBetSettledBPlayHKD,
+		  0 AS wEasyBetSettledBPlayCNY,
 		  0 AS wOperateAPlayHKD,
 		  0 AS wOperateAPlayCNY,
 		  0 AS wOperateBPlayHKD,
@@ -342,9 +408,9 @@ BEGIN
 
     WITH cteLocationLst AS
     (
-	   SELECT DISTINCT mc.wLocation FROM dbo.mCompany mc WHERE mc.wStatus = 'A' AND mc.wLocation <> 'philippines'
+	   SELECT DISTINCT (CASE WHEN mc.wLocation = 'philippines' THEN 'manila' ELSE mc.wLocation END) AS wLocation FROM dbo.mCompany mc WHERE mc.wStatus = 'A' --AND mc.wLocation <> 'philippines'
 	   UNION
-	   SELECT 'foreign'
+	   SELECT 'FOREIGN'
     ),
 	    cteLastSixMth AS
     (
@@ -364,6 +430,10 @@ BEGIN
 					   wTelAPlayCNY,
 					   wTelBPlayHKD,
 					   wTelBPlayCNY,
+					   wEasyBetSettledAPlayHKD,
+					   wEasyBetSettledAPlayCNY,
+					   wEasyBetSettledBPlayHKD,
+					   wEasyBetSettledBPlayCNY,
 					   wOperateAPlayHKD,
 					   wOperateAPlayCNY,
 					   wOperateBPlayHKD,
@@ -382,6 +452,10 @@ BEGIN
 	   ISNULL(st.wTelAPlayCNY, 0),
 	   ISNULL(st.wTelBPlayHKD, 0),
 	   ISNULL(st.wTelBPlayCNY, 0),
+	   ISNULL(st.wEasyBetSettledAPlayHKD, 0),
+	   ISNULL(st.wEasyBetSettledAPlayCNY, 0),
+	   ISNULL(st.wEasyBetSettledBPlayHKD, 0),
+	   ISNULL(st.wEasyBetSettledBPlayCNY, 0),
 	   ISNULL(opt.wRollingAPlayHKD, 0),
 	   ISNULL(opt.wRollingAPlayCNY, 0),
 	   ISNULL(opt.wRollingBPlayHKD, 0),
@@ -409,13 +483,14 @@ BEGIN
 			  CASE
 				  WHEN (ISNULL(st.wRollingAPlayHKD, 0) + ISNULL(st.wRollingAPlayCNY, 0) + ISNULL(st.wRollingBPlayHKD, 0) + ISNULL(st.wRollingBPlayCNY, 0) + ISNULL(st.wTelAPlayHKD, 0)
 					   + ISNULL(st.wTelAPlayCNY, 0) + ISNULL(st.wTelBPlayHKD, 0) + ISNULL(st.wTelBPlayCNY, 0) + ISNULL(st.wOperateAPlayHKD, 0) + ISNULL(st.wOperateAPlayCNY, 0)
+					   + ISNULL(st.wEasyBetSettledAPlayHKD, 0) + ISNULL(st.wEasyBetSettledAPlayCNY, 0) + ISNULL(st.wEasyBetSettledBPlayHKD, 0) + ISNULL(st.wEasyBetSettledBPlayCNY, 0)
 					   + ISNULL(st.wOperateBPlayHKD, 0) + ISNULL(st.wOperateBPlayCNY, 0)
 					  ) <> 0 THEN 'Y'
 				  ELSE 'N'
 			  END AS wHasRolling,
 			  CASE
 				  WHEN (ISNULL(st.wRollingAPlayCNY, 0) + ISNULL(st.wRollingBPlayCNY, 0) + ISNULL(st.wTelAPlayCNY, 0) + ISNULL(st.wTelBPlayCNY, 0) + ISNULL(st.wOperateAPlayCNY, 0)
-					   + ISNULL(st.wOperateBPlayCNY, 0)
+					   + ISNULL(st.wOperateBPlayCNY, 0) + ISNULL(st.wEasyBetSettledAPlayCNY, 0) + ISNULL(st.wEasyBetSettledBPlayCNY, 0)
 					  ) <> 0 THEN 'Y'
 				  ELSE 'N'
 			  END AS wHasCNY,
@@ -448,6 +523,7 @@ BEGIN
 	   DROP TABLE #tmpOperateTran;
 
 END;
+
 
 
 

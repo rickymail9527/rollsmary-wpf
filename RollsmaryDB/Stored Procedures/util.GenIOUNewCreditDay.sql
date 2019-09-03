@@ -51,31 +51,28 @@ BEGIN
 
     SELECT * INTO #sCurrList FROM dbo.fnGetCurrListByDate('', 'HKD', @pDate) AS fgclbd;
 
+	-- 股東 & 直接授信戶口 (不包含二線股東)
     WITH cteShareDirectCreditAgent AS
-    (
-	   SELECT
-		  ma.wAgentCodeIn,
-		  CASE ISNULL(ma.wIsDirectCreditAcc, 'N')WHEN 'Y' THEN 'D' ELSE 'S' END AS wType
-	   FROM dbo.mAgent AS ma
-	   LEFT JOIN dbo.mAgentBal AS mab ON ma.wAgentCodeIn = mab.wAgentCodeIn
-	   GROUP BY CASE ISNULL(ma.wIsDirectCreditAcc, 'N')WHEN 'Y' THEN 'D' ELSE 'S' END,
-			  ma.wAgentCodeIn,
-			  ma.wIsDirectCreditAcc,
-			  ma.wShareLevel
-	   HAVING (SUM(mab.wCapitalAmt + mab.wForeignCapitalAmt) > 0 AND ma.wShareLevel = 1)
-			OR ISNULL(ma.wIsDirectCreditAcc, 'N') = 'Y'
-    ),
-	    cteSecondLvShareAgent AS
-    (
-	   SELECT ma.wAgentCodeIn FROM dbo.mAgent AS ma WHERE ma.wIsShareGrp = 'Y' AND ma.wShareLevel = 2
-    )
-    SELECT
-	   sdca.wAgentCodeIn,
-	   sdca.wType
-    INTO #sAgentLst
-    FROM cteShareDirectCreditAgent AS sdca;
-    --LEFT JOIN cteSecondLvShareAgent AS slsa ON slsa.wAgentCodeIn = sdca.wAgentCodeIn
-    --WHERE slsa.wAgentCodeIn IS NULL;
+	(
+		SELECT mab.wAgentCodeIn,
+			   'S' AS wType
+		FROM dbo.mAgentBal AS mab
+		INNER JOIN dbo.mAgent AS ma
+			ON ma.wAgentCodeIn = mab.wAgentCodeIn
+		WHERE ma.wShareLevel = 1
+		GROUP BY mab.wAgentCodeIn
+		HAVING SUM(ISNULL(mab.wCapitalAmt, 0) + mab.wForeignCapitalAmt) > 0
+		UNION ALL
+		SELECT ma.wAgentCodeIn,
+			   'D' AS wType
+		FROM dbo.mAgent AS ma
+		WHERE ISNULL(ma.wIsDirectCreditAcc, 'N') = 'Y'
+	)
+	SELECT rtn.wAgentCodeIn,
+		   MAX(rtn.wType) AS wType -- S > D
+	INTO #sAgentLst
+	FROM cteShareDirectCreditAgent AS rtn
+	GROUP BY rtn.wAgentCodeIn;
 
     ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -88,7 +85,8 @@ BEGIN
 		  'eIOUTran' AS wIOURefTable
 	   FROM dbo.eRollTran AS ert
 	   INNER JOIN dbo.eRollTranDtl AS ertd ON ertd.wTranNo = ert.wTranNo
-	   INNER JOIN dbo.eIOUTran AS eit ON eit.wRefNo = ertd.wIOURefNo
+	   INNER JOIN dbo.eRollTranDtlIOU AS ertdi ON ertd.RowID = ertdi.wReferRID
+	   INNER JOIN dbo.eIOUTran AS eit ON eit.wRefNo = ertdi.wIOURefNo
 	   WHERE (   ISNULL(@pAgentCodeIn, '') = ''
 			   OR ert.wAgentCodeIn = @pAgentCodeIn
 		    )
@@ -97,7 +95,7 @@ BEGIN
 			   )
 		    AND CONVERT(DATE, ert.wOutDateTime) = @pDate
 		    AND ert.wStatus = 'C'
-		    AND eit.wTranType IN ('CIO', 'IO', 'SO')
+		    AND eit.wTranType IN ('CIO', 'IO', 'SO','PO')
 		    AND eit.wCurDateTime >= '2018-01-01' --由2018年1月1日所開MARKER而乎合下列要求計算優惠天期
 	   GROUP BY eit.RowID,
 			  eit.wRefNo
@@ -130,7 +128,8 @@ BEGIN
 	   fir.wIOURefTable
     INTO #sFirstIOURoll
     FROM cteFirstIOURoll AS fir
-    LEFT JOIN dbo.eRollTranDtl AS ertd2 ON ertd2.wIOURefNo = fir.wIOURefNo
+	LEFT JOIN dbo.eRollTranDtlIOU AS ertdi ON ertdi.wIOURefNo = fir.wIOURefNo
+    LEFT JOIN dbo.eRollTranDtl AS ertd2 ON ertd2.RowID = ertdi.wReferRID
 								   AND fir.wIOURefTable = 'eIOUTran'
     LEFT JOIN dbo.eRollTran AS ert2 ON ert2.wTranNo = ertd2.wTranNo
 							    AND ert2.wStatus = 'O'
@@ -158,7 +157,8 @@ BEGIN
 		  (eit.wAmount - ISNULL(eit.wTotSetAmt, 0)) AS wPendingAmount
 	   FROM dbo.eRollTran AS ert
 	   INNER JOIN dbo.eRollTranDtl AS ertd ON ertd.wTranNo = ert.wTranNo
-	   INNER JOIN dbo.eIOUTran AS eit ON eit.wRefNo = ertd.wIOURefNo
+	   INNER JOIN dbo.eRollTranDtlIOU AS ertdi ON ertd.RowID = ertdi.wReferRID
+	   INNER JOIN dbo.eIOUTran AS eit ON eit.wRefNo = ertdi.wIOURefNo
 	   INNER JOIN #sFirstIOURoll AS fir ON fir.wInDateTime = ert.wInDateTime
 								    AND fir.wIOURefRid = eit.RowID
 								    AND fir.wIOURefTable = 'eIOUTran'
@@ -170,7 +170,7 @@ BEGIN
 			   )
 		    AND CONVERT(DATE, ert.wOutDateTime) = @pDate
 		    AND ert.wStatus = 'C'
-		    AND eit.wTranType IN ('CIO', 'IO', 'SO')
+		    AND eit.wTranType IN ('CIO', 'IO', 'SO','PO')
 	   UNION
 	   SELECT
 		  esit.wCompNo,

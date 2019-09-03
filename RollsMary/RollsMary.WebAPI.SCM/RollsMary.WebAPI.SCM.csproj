@@ -169,6 +169,7 @@
     <Compile Include="Models\RequestModels\SetTelebetRollingRequestRt.cs" />
     <Compile Include="Models\RequestModels\CustPlayExitRt.cs" />
     <Compile Include="Models\RequestModels\V3\ChangeZoneRt.cs" />
+    <Compile Include="Models\RequestModels\V3\CheckAgentSiteLoginRt.cs" />
     <Compile Include="Models\RequestModels\V3\GameOperatorFundInOutRt.cs" />
     <Compile Include="Models\RequestModels\V3\GameOperatorLoginRt.cs" />
     <Compile Include="Models\RequestModels\V3\GetCageDetailsRt.cs" />
@@ -176,6 +177,7 @@
     <Compile Include="Models\RequestModels\V3\GetTelebetCreditTranRt.cs" />
     <Compile Include="Models\RequestModels\V3\GetTelebetWalletTranRt.cs" />
     <Compile Include="Models\RequestModels\V3\GetUserInfoByActionCodeRt.cs" />
+    <Compile Include="Models\RequestModels\V3\IntCheckTelebetCustomerRt.cs" />
     <Compile Include="Models\RequestModels\V3\OpTelebetMonitoringSMSRt.cs" />
     <Compile Include="Models\RequestModels\V3\ResetPasswordRt.cs" />
     <Compile Include="Models\RequestModels\V3\SendTelebetSMSRt.cs" />
@@ -185,6 +187,7 @@
     <Compile Include="Models\RequestModels\V3\EasybetFundInRequestRt.cs" />
     <Compile Include="Models\RequestModels\V3\SetPitGamingInfoRt.cs" />
     <Compile Include="Models\RequestModels\V3\ResendPasswordRt.cs" />
+    <Compile Include="Models\RequestModels\V3\SetTelebetPropsChipTranRt.cs" />
     <Compile Include="Models\RequestModels\V3\StartTeleBettingSMSRt.cs" />
     <Compile Include="Models\RequestModels\V3\TelebetMonitoringSMSRt.cs" />
     <Compile Include="Models\RequestModels\V3\TelebetPremiumAssignPointRt.cs" />
@@ -225,6 +228,7 @@
     <Compile Include="Models\ResponseModels\GetTelebetTranInfoRp.cs" />
     <Compile Include="Models\ResponseModels\GetTelebet_Agent_WalletBalRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetRollingRequestRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\CheckAgentSiteLoginRp.cs" />
     <Compile Include="Models\ResponseModels\V3\GetCageDetailsRp.cs" />
     <Compile Include="Models\ResponseModels\V3\GetAgentDetailsRp.cs" />
     <Compile Include="Models\ResponseModels\V3\GameOperatorFundInOutRp.cs" />
@@ -234,11 +238,13 @@
     <Compile Include="Models\ResponseModels\V3\GetUserInfoByActionCodeRp.cs" />
     <Compile Include="Models\ResponseModels\V3\ChangeZoneRp.cs" />
     <Compile Include="Models\ResponseModels\V3\EasybetFundInRequestRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\IntCheckTelebetCustomerRp.cs" />
     <Compile Include="Models\ResponseModels\V3\OpTelebetMonitoringSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V3\ResetPasswordRp.cs" />
     <Compile Include="Models\ResponseModels\V3\SendTelebetSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V3\SetPitGamingInfoRp.cs" />
     <Compile Include="Models\ResponseModels\V3\ResendPasswordRp.cs" />
+    <Compile Include="Models\ResponseModels\V3\SetTelebetPropsChipTranRp.cs" />
     <Compile Include="Models\ResponseModels\V3\StartTeleBettingSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V3\TelebetMonitoringSMSRp.cs" />
     <Compile Include="Models\ResponseModels\V3\TelebetPremiumAssignPointRp.cs" />

@@ -44,7 +44,7 @@ BEGIN
 	DECLARE @stRtn TABLE (RowID BIGINT);
 
 	--For VS DBML/EDMX
-   -- SELECT TOP 1 RowID FROM @sRtn; RETURN;
+    --SELECT TOP 1 RowID FROM @sRtn; RETURN;
 
     SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
@@ -65,6 +65,7 @@ BEGIN
 			wRefNo VARCHAR(30), 
 			wLocation NVARCHAR(50), 
 			wCategoryCd VARCHAR(30), 
+            wSubCategoryCd VARCHAR(30), 
 			wDeptCd VARCHAR(30), 
 			wExpAmount NUMERIC(18,4), 
 			wExpAmountCurrCode VARCHAR(3), 
@@ -167,6 +168,7 @@ BEGIN
 						wRefNo = CASE WHEN @sActionType = 'I' THEN '' ELSE ac.wRefNo END,
 						ssad.wLocation,
 						ssad.wCategoryCd,
+                        ssad.wSubCategoryCd,
 						ssad.wDeptCd,
 						ssad.wExpAmount,
 						ssad.wExpAmountCurrCode,

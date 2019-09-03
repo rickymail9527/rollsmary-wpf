@@ -47,7 +47,9 @@ BEGIN
 		wPrice = eet.wPrice,
 		wUnit = eet.wUnit,
 		wAmount = eet.wAmount,
-		wExpDesc = CASE WHEN eet.wExpGroup = 'UO' THEN N'外' ELSE ISNULL(wExpDesc,'') END,
+		--R#54985  糧單戶口消費總結Display問題卡消費(內) 會變成(外)  2019-01-29
+		wExpDesc = CASE WHEN eet.wExpGroup = 'UO' THEN (CASE WHEN eet.wExpType = 'I' THEN N'内' ELSE N'外' END) ELSE ISNULL(wExpDesc,'') END,
+		--wExpDesc = CASE WHEN eet.wExpGroup = 'UO' THEN N'外' ELSE ISNULL(wExpDesc,'') END,
 		wRemark = CASE WHEN eet.wExpGroup = 'UO' THEN eet.wShopName ELSE eet.wRemark END,
 		mc.wLocationGrp 
 	FROM mSettlePeriod msp 

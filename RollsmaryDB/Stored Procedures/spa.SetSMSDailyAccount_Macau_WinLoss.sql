@@ -26,6 +26,7 @@ AS --DECLARE @pDate DATE ='2018-05-08',
  --     @pErrCode INT = 0  ,
  --     @pErrMsg NVARCHAR(200)
 
+
     SET NOCOUNT ON;
    
     DECLARE @sBeginTranCount INT = 0;   
@@ -37,12 +38,16 @@ AS --DECLARE @pDate DATE ='2018-05-08',
     DECLARE @sEarlyMthEndCompLst TABLE ( wCompNo INT );
     DECLARE @sLastCompWinLoss NUMERIC(18, 4);
     DECLARE @sCurCompWinLoss NUMERIC(18, 4);
-    DECLARE @sCurCustWinLossB NUMERIC(18, 4);
+	
+    
     DECLARE @sBuyChipAmt NUMERIC(18, 4);
     DECLARE @sLastBuyChipAmt NUMERIC(18, 4);
     DECLARE @sTotARolling NUMERIC(18, 4);
-    
-	
+    DECLARE @sCurCompWinLoss_Disc NUMERIC(18, 4);    
+    DECLARE @sCurCustWinLossB_Disc NUMERIC(18, 4);
+    DECLARE @sCurCompWinLossB_Ext_Disc NUMERIC(18, 4);
+
+
     DECLARE @sLastMthDate DATE;	
     DECLARE @sLastMthYearMth VARCHAR(6);
     DECLARE @sLastMthStartDate DATE;
@@ -296,16 +301,21 @@ AS --DECLARE @pDate DATE ='2018-05-08',
                             cwl.wCurrCode ,
                             ( CASE WHEN ISNULL(rt.wShowType, '') NOT IN ( '', 'E' ) THEN cwl.wWinLoss
                                    ELSE 0
-                              END ) AS wWinLossB
+                              END ) AS wWinLossB ,
+                            ISNULL(wlra.wRatio, 100) AS wRatio
                    FROM     dbo.eCustWinLossTran cwl WITH ( NOLOCK )
                             INNER JOIN #sSettlePeriod s ON s.wCompNo = cwl.wCompNo
                             INNER JOIN dbo.eRollTran rt WITH ( NOLOCK ) ON rt.wTranNo = cwl.wRollTranNo
+                            LEFT JOIN dbo.eCompWinLossTranRatio wlra ON wlra.wCode = s.wCompNo
+                                                                        AND wlra.wYearMth = s.wYearMth
+                                                                        AND wlra.wStatus = 'A'
+                                                                        AND wlra.wType = 'COMP'
                    WHERE    cwl.wDate >= s.wStartDate
                             AND cwl.wDate <= @pDate
                  )
-        SELECT  @sCurCustWinLossB = CAST(SUM(cwl.wWinLossB * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
-                                                                    ELSE 1 / mc.wFxRateDivide
-                                                               END )) AS NUMERIC(18, 6)) / 10000 * -1
+        SELECT  @sCurCustWinLossB_Disc = CAST(SUM(cwl.wWinLossB * ( cwl.wRatio / 100 ) * ( CASE WHEN mc.wCurrCode = 'USD' THEN mc.wFxRate
+                                                                                                ELSE 1 / mc.wFxRateDivide
+                                                                                           END )) AS NUMERIC(18, 6)) / 10000 * -1
         FROM    cteWinLoss cwl
                 INNER JOIN #sCompanyLstWithRate mc ON mc.wCompNo = cwl.wCompNo
                                                       AND mc.wCurrCode = cwl.wCurrCode;               
@@ -319,9 +329,38 @@ AS --DECLARE @pDate DATE ='2018-05-08',
     WHERE   cwlt.wDate >= sp.wStartDate
             AND cwlt.wDate < @pDate;
        
+    DECLARE @sTest DECIMAL(18, 6);
    
-    SELECT  @sCurCompWinLoss = SUM(cwltd.wCasinoWinLossAmt) / 10000 ,
+    WITH    cteWinLoss
+              AS ( SELECT   sp.wYearMth ,
+                            cwlt.wCompNo ,
+                            cwltd.wCasinoWinLossAmt ,
+                            cwltd.wCasinoWinLossAmt * ISNULL(wlra.wRatio, 100) / 100 AS wCasinoWinLossAmt_Disc ,
+                            ( CASE WHEN cwltd.wChipType = 'B'
+                                        AND cwltd.wCompName != 'SUNCITY' THEN cwltd.wWinLossAmt
+                                   ELSE 0
+                              END ) * ISNULL(wlra.wRatio, 100) / 100 AS wCasinoWinLossB_Disc
+                   FROM     dbo.eCompWinLossTran cwlt WITH ( NOLOCK )
+                            INNER JOIN dbo.eCompWinLossTranDtl cwltd WITH ( NOLOCK ) ON cwltd.wCompWLTranRowID = cwlt.RowID
+                            INNER JOIN #sSettlePeriod sp ON sp.wCompNo = cwlt.wCompNo
+                            LEFT JOIN dbo.eCompWinLossTranRatio wlra ON wlra.wCode = sp.wCompNo
+                                                                        AND wlra.wYearMth = sp.wYearMth
+                                                                        AND wlra.wStatus = 'A'
+                                                                        AND wlra.wType = 'COMP'
+                   WHERE    cwlt.wDate >= sp.wStartDate
+                            AND cwlt.wDate <= @pDate
+                 )
+        SELECT  @sCurCompWinLoss_Disc = SUM(wCasinoWinLossAmt_Disc) / 10000 ,
+                @sCurCompWinLossB_Ext_Disc = SUM(wCasinoWinLossB_Disc) / 10000
+        FROM    cteWinLoss;
+
+		
+
+
+    SELECT -- @sTest=  SUM(CASE WHEN cwltd.wChipType='A' THEN cwltd.wWinLossAmt ELSE 0 END ) / 10000,
+            @sCurCompWinLoss = SUM(cwltd.wCasinoWinLossAmt) / 10000 ,
             @sBuyChipAmt = SUM(cwltd.wBuyChipAmt) / 10000
+			--@sCurCompWinLossB_Ext = SUM(CASE WHEN cwltd.wChipType='B' AND cwltd.wCompName!='SUNCITY' THEN cwltd.wWinLossAmt ELSE 0 END)/10000
     FROM    dbo.eCompWinLossTran cwlt WITH ( NOLOCK )
             INNER JOIN dbo.eCompWinLossTranDtl cwltd WITH ( NOLOCK ) ON cwltd.wCompWLTranRowID = cwlt.RowID
             INNER JOIN #sSettlePeriod sp ON sp.wCompNo = cwlt.wCompNo
@@ -365,7 +404,19 @@ AS --DECLARE @pDate DATE ='2018-05-08',
 
     --SELECT  @sTotARolling;
    
-   
+   -------------------------------------------------------------------------------------------------------------------------
+   -- OP#21219 每月1號SPECIAL HANDLE: 
+   --	貴賓廳總數日上下數	= replace by  全月上下數
+   --			 日總買碼	= replace by  全月總買碼
+
+   IF ( DAY(@pDate) = 1 )
+    BEGIN
+        SET @sLastCompWinLoss = 0;
+        SET @sLastBuyChipAmt = 0;
+    END;  
+	------------------------------------------------------------------------------------------------------------------------
+
+
 
    /**************************************************************************************Begin of Message*****************************************************************************************/ 
 
@@ -397,13 +448,17 @@ AS --DECLARE @pDate DATE ='2018-05-08',
                         END;                 
     SET @sMessage = @sMessage + N'澳門貴賓廳實際殺數比例為' + dbo.FormatNumber(@sActualRatio, 2, 0) + N'%;';
 				                
+    /*SET @sActualARatio = CASE WHEN @sTotARolling = 0 THEN 0
+                              ELSE ( ( ( ( ROUND(@sCurCompWinLoss, 0, 1) ) - (@sCurCustWinLossB + @sCurCompWinLossB_Ext) ) * ( @sActualRatio / 100 ) ) / @sTotARolling ) * 100
+                         END;                */
+  
     SET @sActualARatio = CASE WHEN @sTotARolling = 0 THEN 0
-                              ELSE ( ( ( ( ROUND(@sCurCompWinLoss, 0, 1) ) - @sCurCustWinLossB ) * ( @sActualRatio / 100 ) ) / @sTotARolling ) * 100
+                              ELSE ( ( ( ( ROUND(@sCurCompWinLoss_Disc, 0, 1) ) - ( @sCurCustWinLossB_Disc + @sCurCompWinLossB_Ext_Disc ) ) ) / @sTotARolling ) * 100
                          END;                
+
     SET @sMessage = @sMessage + N'(佔成後所得殺數比例為' + dbo.FormatNumber(@sActualARatio, 2, 0) + N'%)' + CHAR(13);
 
-    SET @sMessage = @sMessage + N'(以上數據均以港幣結算)…會計' + @sUpdbyID;
-	    
+    SET @sMessage = @sMessage + N'(以上數據均以港幣結算)…會計' + @sUpdbyID;    
 
     /**************************************************************************************End of Message*****************************************************************************************/
 

@@ -261,7 +261,7 @@ BEGIN
 
 	EXEC spa.SetAgent @sAgentXml,'U',@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT
 
-	EXEC spa.SetAgentExt @sAgentExtXml,'U',@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT
+	EXEC spa.SetAgentExt @sAgentExtXml,'U',@pMainCompNo, 'Y','',@pErrCode output,@pErrMsg OUTPUT
 	
 	--EXEC spa.SetTranLog @sTranLogXml,'I',@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT
 	

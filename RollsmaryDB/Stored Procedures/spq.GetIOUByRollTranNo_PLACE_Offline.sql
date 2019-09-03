@@ -11,13 +11,17 @@ BEGIN
 
 	WITH cteAllRollTranDtl AS
 	(
-		SELECT RowID, wTranNo, wIOURefNo FROM RollsMary_Offline.arch.vwRollTranDtl WITH (NOLOCK)
+		SELECT vrtd.RowID, vrtd.wTranNo, ertdi.wIOURefNo FROM RollsMary_Offline.arch.vwRollTranDtl vrtd WITH (NOLOCK)
+		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=vrtd.RowID      
 		UNION ALL
-		SELECT RowID, wTranNo, wIOURefNo FROM RollsMary_Offline.dbo.eRollTranDtl WITH (NOLOCK)
+		SELECT ertd.RowID, ertd.wTranNo, ertdi.wIOURefNo FROM RollsMary_Offline.dbo.eRollTranDtl ertd WITH (NOLOCK)
+				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID      
 		UNION ALL
-		SELECT RowID, wTranNo, wIOURefNo FROM RollsMary.arch.vwRollTranDtl WITH (NOLOCK)
+		SELECT ertd.RowID, ertd.wTranNo, ertdi.wIOURefNo FROM RollsMary.arch.vwRollTranDtl ertd WITH (NOLOCK)
+				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID      
 		UNION ALL
-		SELECT RowID, wTranNo, wIOURefNo FROM RollsMary.dbo.eRollTranDtl WITH (NOLOCK)
+		SELECT ertd.RowID, ertd.wTranNo, ertdi.wIOURefNo FROM RollsMary.dbo.eRollTranDtl ertd WITH (NOLOCK)
+		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID      
 	), cteAllIOUTran AS (
 	     SELECT
 		    wRefNo, wDate, wShift, wCurDateTime, wCurrCode, wAmount, wTotSetAmt, wUpdBy, wTranType
@@ -50,6 +54,8 @@ BEGIN
 		ON ei.wRefNo = cinl.wIOURefNo
 	WHERE ei.wTranType LIKE '%O'
 END
+
+
 
 
 GO

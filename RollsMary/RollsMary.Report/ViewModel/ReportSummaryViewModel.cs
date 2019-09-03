@@ -1094,6 +1094,7 @@ namespace RollsMary.Report.ViewModel {
                         if (_rp.mLst != null && _rp.mLst.Any()) {
                             __paramList = _rp.mLst.ToList();
                             SetDICJ(pFunctionCd, __paramList);
+                            SetTelB(pFunctionCd, __paramList);
                             IsSelected = true;
                             foreach (var _item in __paramList) {
                                 ParamType _tmpType = Utils.ParseEnum<ParamType>(_item.wParamType);
@@ -1578,15 +1579,32 @@ namespace RollsMary.Report.ViewModel {
                     foreach (var _item in __paramList) {
                         if (_item.wParamName == "pShowSettle={0}") {
                             InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
-                            pShowSettleValue = _listBox.wSelectOption.Key;
+                            if (_listBox != null) {
+                                pShowSettleValue = _listBox.wSelectOption.Key;
+                            }
+                        
                         }
                         if (_item.wParamName == "pPenaltyType={0}") {
-                            InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
-                            pPenaltyType = _listBox.wSelectOption.Key;
+                            if (SysInfo.IsTelB) {
+                                pPenaltyType = "IOU";//2019-08-15 11:50:34 UE系統去掉pPenaltyType, pPenaltyType改爲IOU,否則報表出來會顯示營運的類型
+                            } else {
+                                InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
+                                if (_listBox != null) {
+                                    pPenaltyType = _listBox.wSelectOption.Key;
+                                }
+                            }
+                           
+                     
                         }
                     }
                     if (pShowSettleValue == "P") {
-                        __crtFunCd = pPenaltyType == "IOU" ? "rIOUPenaltyPreview" : "rSpecialIOUPenaltyPreview";
+                        //2019-08-15 11:50:34 UE系統去掉pPenaltyType, pPenaltyType會爲NULL, 導致出不是rIOUPenaltyPreview
+                        if (SysInfo.IsTelB) {
+                            __crtFunCd = "rIOUPenaltyPreview";
+                        } else {
+                            __crtFunCd = pPenaltyType == "IOU" ? "rIOUPenaltyPreview" : "rSpecialIOUPenaltyPreview";
+                        }
+        
                     } else {
                         __crtFunCd = "RIOUPENALTYSTARPT";
                     }
@@ -1646,7 +1664,6 @@ namespace RollsMary.Report.ViewModel {
                             if (_comboBox != null && _comboBox.wSelectOption != null) _value = string.Format(_item.wParamName, _comboBox.wSelectOption.Key);
 
                             // int _compNo = SysInfo.UcCompany.Where(x => x.wCageCodeIn == _comboBox.wSelectOption.Key).Select(s => s.wCompNo).FirstOrDefault();
-
                             break;
                         case ParamType.LISTBOX:
                             InsertListBox _listBox = InsertListBoxs.FirstOrDefault(p => p.wParamName == _item.wParamName);
@@ -1816,7 +1833,6 @@ namespace RollsMary.Report.ViewModel {
                                 _toTime = _toTime.AddHours(23).AddMinutes(59).AddSeconds(59);
 
                                 _value = string.Format(_item.wParamName, Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime, ConstantString.STR_DATE), Utils.DateTimeToString(_toTime));
-
                             }
                             break;
                         case ParamType.UC_DATE:
@@ -1932,6 +1948,15 @@ namespace RollsMary.Report.ViewModel {
                         default:
                             break;
                     }
+                    //2019-08-15 12:11:55 UE系統去掉pPenaltyType, pPenaltyType改爲IOU,否則報表出來會顯示營運的類型
+                    if (SysInfo.IsTelB && string.IsNullOrEmpty(_value)) {
+                        if (_item.wParamName == "pPenaltyType={0}") {
+                            _value = string.Format(_item.wParamName, "IOU");
+                        } else if (_item.wParamName == "pMType={0}") {
+                            _value = string.Format(_item.wParamName, "IOU");
+                        }
+                    }
+
                     if (!string.IsNullOrWhiteSpace(_value)) {
                         _strExtend += @"&" + _value;
                         //2019-08-02 19:45 Fix 頁面有些控件沒顯示出來, 取參數時有Bug
@@ -1970,7 +1995,6 @@ namespace RollsMary.Report.ViewModel {
                     UcMthEndFxRateVM.SaveMthEndFxRate();
                 ReportRepository _repository = new ReportRepository();
                 GetExcelExportRp _grp = new GetExcelExportRp();
-
                 string _taskKey = Variable.Get_IncrementTaskKey("Report");
                 bool _isNoData = false;
                 try {
@@ -1979,8 +2003,9 @@ namespace RollsMary.Report.ViewModel {
                     if (_rp.msg == ConstantString.STR_OK) {
                         this.IsBusy = true;
                         SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
-
+                        
                         _grp = await _repository.GetExcelExport(_rp.bToken);
+
                         if (_grp.msg == "OK") {
                             if (_grp.pData == null || _grp.pData.Length == 0) {
                                 _isNoData = true;
@@ -2089,6 +2114,24 @@ namespace RollsMary.Report.ViewModel {
                 }
             }
         }
+
+        /// <summary>
+        /// 處理UE時不顯示某些條件
+        /// </summary>
+        /// <param name="pFunctionCd"></param>
+        /// <param name="pLst"></param>
+        private void SetTelB(string pFunctionCd, List<GetParamListResult> pLst) {
+            if (SysInfo.IsTelB) {
+                switch (pFunctionCd) {
+                    case "ROLLING1RPT":
+                    case "ROLLING2RPT":
+                        if (pLst != null) {
+                            pLst.RemoveAll(q => q.wLabelName == "txtShowInterCompanyInfo");
+                        }
+                        break;
+                }
+            }
+        }
         #endregion private functions
 
         #region "publi override function"
@@ -2106,7 +2149,6 @@ namespace RollsMary.Report.ViewModel {
                 string pFunctionCd = ParamIn.bFunctionCd;
                 LoadParamData(pFunctionCd);
             }
-
             base.Preload();
         }
 

@@ -29,7 +29,7 @@ BEGIN TRY
 		ebt.wCageCodeIn,
 		cg.wCName As wCageCName,
 		ebt.wPointType,
-		CASE WHEN (mc.wDrinkGrp = 0) THEN N'共用' ELSE N'不共用' END AS wDrinkGrpStr,
+		CASE WHEN ebt.wPointType = 'WYNN_POINT' THEN N'永利(通用)' WHEN ebt.wPointType = 'WYNN_NONSHARE_POINT' THEN N'永利(不通用)' ELSE N'通用' END AS wDrinkGrpStr,
 		ebt.wCurrCode,
 		SUM(ebt.wInAmt - ebt.wTotSetAmt) AS wOutstandingBFPointAmt
 	FROM cteAllBFTran ebt
@@ -50,7 +50,7 @@ BEGIN TRY
 		ebt.wCageCodeIn,
 		cg.wCName,
 		ebt.wPointType,
-		CASE WHEN (mc.wDrinkGrp = 0) THEN N'共用' ELSE N'不共用' END,
+	   CASE WHEN ebt.wPointType = 'WYNN_POINT' THEN N'永利(通用)' WHEN ebt.wPointType = 'WYNN_NONSHARE_POINT' THEN N'永利(不通用)' ELSE N'通用'  END,
 		ebt.wCurrCode
 	ORDER BY ebt.wCurrCode,
 		ebt.wCompNo,

@@ -35,7 +35,8 @@ BEGIN
 		wRollSum				numeric(18, 4) default 0,
 		wStatus					nvarchar(3),
 		wSettleCommission		numeric(18, 4) default 0,
-		wSettleInstantAgentCode	nvarchar(30)
+		wSettleInstantAgentCode	nvarchar(30),
+		wWinLossSum				numeric(18, 4) default 0
 	);
 	Select * from @rtnList
 
@@ -95,7 +96,8 @@ BEGIN
 		wMIRoll numeric(18, 4) default 0,
 		wRollSum numeric(18, 4) default 0,
 		wAgentCode_Display NVARCHAR(30),
-		wStatus CHAR(1)
+		wStatus CHAR(1),
+		wWinLossSum numeric(18, 4) default 0,
 	)
 
 	CREATE TABLE #settleInstantTranAgent
@@ -299,33 +301,47 @@ BEGIN
 			WHERE 
 				ttd.wType = 'FUND_IN'
 			Group By ttd.wTelebetTranRid, ttd.wBPlayRefNo
+		),
+		cteTelebetTranInfo_EasyBet AS( --OP#23086, 好e投轉碼月結報表加入上下數
+			SELECT ettieb.wSessionID, ettieb.wType, ettieb.wWinLoss, ettieb.wYearMth, ettieb.wCageCodeIn FROM dbo.eTelebetTranInfo_EasyBet ettieb 
+			UNION ALL
+			SELECT vttieb.wSessionID, vttieb.wType, vttieb.wWinLoss, vttieb.wYearMth, vttieb.wCageCodeIn FROM arch.vwTelebetTranInfo_EasyBet vttieb
+		),
+		cteWinLoss_EasyBet AS(
+			SELECT wleb.wSessionID, wleb.wCageCodeIn, SUM(wleb.wWinLoss) AS wWinLossSum 
+			FROM cteTelebetTranInfo_EasyBet wleb
+			WHERE wleb.wType = 'DAY_END_SETTLE' AND
+				  wleb.wYearMth = @pYearMth
+			Group By wleb.wSessionID, wleb.wCageCodeIn
 		)
 		INSERT INTO #rollingSum
 				( wTelebetTranRid, wCurrCode, wCageCodeIn, wBPlayRefNo, wCashRoll, wCIOURoll, wIOURoll, wMCashRoll, wCapitalRoll,
-					wMIRoll, wRollSum, wAgentCode_Display, wStatus )
+					wMIRoll, wRollSum, wAgentCode_Display, wStatus, wWinLossSum )
 		SELECT 
 			ttd.wTelebetTranRid,
-			rtd.wCurrCode,
-			rtd.wCageCodeIn,
+			tt.wCurrCode,
+			wleb.wCageCodeIn,
 			brn.wBPlayRefNo,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'C' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCashRoll,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'CI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCIOURoll,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'I' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wIOURoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'C' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCashRoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'CI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCIOURoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'I' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wIOURoll,
 			ISNULL(SUM(CASE WHEN ISNULL(mcal.wAgentCodeIn, '') != '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMCashRoll,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'S' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCapitalRoll,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'MI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMIRoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'S' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCapitalRoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'MI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMIRoll,
 			ISNULL(SUM(rtdr.wRollRatio),0) AS wRollSum,
 			sti.wAgentCode_Display,
-			(CASE WHEN RIGHT(ttd.wGuid, 3) = 'TRT' THEN 'C' ELSE 'A' END) AS wStatus
-		FROM cteRollTranDtl rtd
-		INNER JOIN cteRollTran crt 
-			ON crt.wTranNo = rtd.wTranNo
-		INNER JOIN cteRollTranDtlRatio rtdr 
-			ON rtd.RowID = rtdr.wReferRID
-		INNER JOIN cteAllTelebetTranDtl ttd 
-			ON ttd.wGuid = rtd.wGuid
-		INNER JOIN cteAllTelebetTran tt
+			--(CASE WHEN RIGHT(ttd.wGuid, 3) = 'TRT' THEN 'C' ELSE 'A' END) AS wStatus, --改為用tt.wStatus去判斷
+			tt.wStatus, 
+			ISNULL(wleb.wWinLossSum,0) AS wWinLossSum --OP#23086, 好e投轉碼月結報表加入上下數, 因為有重複的wSessionID，所以用Max
+		FROM cteWinLoss_EasyBet wleb
+		INNER JOIN cteAllTelebetTran tt 
+			ON wleb.wSessionID = tt.wSessionID
+		INNER JOIN cteAllTelebetTranDtl ttd	
 			ON tt.RowID = ttd.wTelebetTranRid
+		LEFT JOIN cteRollTranDtl rtd 
+			ON rtd.wGuid = ttd.wGuid AND rtd.wCageCodeIn = wleb.wCageCodeIn AND (rtd.wYear + rtd.wMonth) = @pYearMth
+		LEFT JOIN cteRollTranDtlRatio rtdr 
+			ON rtd.RowID = rtdr.wReferRID
 		LEFT JOIN cteBPlayRefNo brn
 			ON brn.wTelebetTranRid = ttd.wTelebetTranRid
 		LEFT JOIN #settleInstantTranAgent sti 
@@ -336,16 +352,17 @@ BEGIN
 			ON eal.wAgentCodeIn = rtd.wAgentCodeIn
 		WHERE 
 			(@pAgentCodeIn = '' OR rtd.wAgentCodeIn = @pAgentCodeIn)
-			AND (rtd.wYear + rtd.wMonth) = @pYearMth
 			AND ttd.wType in ('Rolling','MTH_END_SETTLE')
 			AND eal.wAgentCodeIn IS NULL
 		Group by 
 			ttd.wTelebetTranRid, 
-			rtd.wCurrCode, 
-			rtd.wCageCodeIn, 
+			tt.wCurrCode, 
+			wleb.wCageCodeIn, 
 			brn.wBPlayRefNo, 
 			sti.wAgentCode_Display, 
-			CASE WHEN RIGHT(ttd.wGuid, 3) = 'TRT' THEN 'C' ELSE 'A' END
+			--CASE WHEN RIGHT(ttd.wGuid, 3) = 'TRT' THEN 'C' ELSE 'A' END
+			tt.wStatus, --改為用tt.wStatus去判斷
+			ISNULL(wleb.wWinLossSum,0)
 
 	END
 
@@ -367,6 +384,7 @@ BEGIN
 			WHERE ISNULL(rtd.wSettleInstantTranNo,'') != ''
 			AND (@pAgentCodeIn = '' OR rtd.wAgentCodeIn = @pAgentCodeIn)
 			AND (rtd.wYear + rtd.wMonth) = @pYearMth
+			AND esti.wType = 'NORMAL'
 		)
 		INSERT INTO #settleInstantTranAgent
 		        ( wAgentCode_Display, wSessionID )
@@ -405,31 +423,47 @@ BEGIN
 			WHERE 
 				ttd.wType = 'FUND_IN'
 			Group By ttd.wTelebetTranRid, ttd.wBPlayRefNo
+		),
+		cteTelebetTranInfo_EasyBet AS( --OP#23086, 好e投轉碼月結報表加入上下數
+			SELECT ettieb.wSessionID, ettieb.wType, ettieb.wWinLoss, ettieb.wYearMth, ettieb.wCageCodeIn FROM dbo.eTelebetTranInfo_EasyBet ettieb 
+			UNION ALL
+			SELECT vttieb.wSessionID, vttieb.wType, vttieb.wWinLoss, vttieb.wYearMth, vttieb.wCageCodeIn FROM arch.vwTelebetTranInfo_EasyBet vttieb
+		),
+		cteWinLoss_EasyBet AS(
+			SELECT wleb.wSessionID, wleb.wCageCodeIn, SUM(wleb.wWinLoss) AS wWinLossSum 
+			FROM cteTelebetTranInfo_EasyBet wleb
+			WHERE wleb.wType = 'DAY_END_SETTLE' AND
+			      wleb.wYearMth = @pYearMth
+			Group By wleb.wSessionID, wleb.wCageCodeIn
 		)
 		INSERT INTO #rollingSum
 				( wTelebetTranRid, wCurrCode, wCageCodeIn, wBPlayRefNo, wCashRoll, wCIOURoll, wIOURoll, wMCashRoll, wCapitalRoll,
-					wMIRoll, wRollSum, wAgentCode_Display, wStatus )
+					wMIRoll, wRollSum, wAgentCode_Display, wStatus, wWinLossSum )
 		SELECT 
 			ttd.wTelebetTranRid,
-			rtd.wCurrCode,
-			rtd.wCageCodeIn,
+			tt.wCurrCode,
+			wleb.wCageCodeIn,
 			brn.wBPlayRefNo,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'C' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCashRoll,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'CI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCIOURoll,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'I' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wIOURoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'C' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCashRoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'CI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCIOURoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'I' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wIOURoll,
 			ISNULL(SUM(CASE WHEN ISNULL(mcal.wAgentCodeIn, '') != '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMCashRoll,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'S' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCapitalRoll,
-			ISNULL(SUM(CASE WHEN wRollTypeCode = 'MI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMIRoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'S' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCapitalRoll,
+			ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'MI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMIRoll,
 			ISNULL(SUM(rtdr.wRollRatio),0) AS wRollSum,
 			sti.wAgentCode_Display,
-			(CASE WHEN RIGHT(ttd.wGuid, 3) = 'TRT' THEN 'C' ELSE 'A' END) AS wStatus
-		FROM cteRollTranDtl rtd
-		INNER JOIN cteRollTranDtlRatio rtdr 
+			--(CASE WHEN RIGHT(ttd.wGuid, 3) = 'TRT' THEN 'C' ELSE 'A' END) AS wStatus, --改為用tt.wStatus去判斷
+			tt.wStatus,
+			ISNULL(wleb.wWinLossSum,0) AS wWinLossSum --OP#23086, 好e投轉碼月結報表加入上下數, 因為有重複的wSessionID，所以用Max
+		FROM cteWinLoss_EasyBet wleb 
+		INNER JOIN cteAllTelebetTran tt 
+			ON wleb.wSessionID = tt.wSessionID
+		INNER JOIN cteAllTelebetTranDtl ttd	
+			ON tt.RowID = ttd.wTelebetTranRid
+		LEFT JOIN cteRollTranDtl rtd 
+			ON rtd.wGuid = ttd.wGuid AND rtd.wCageCodeIn = wleb.wCageCodeIn AND (rtd.wYear + rtd.wMonth) = @pYearMth
+		LEFT JOIN cteRollTranDtlRatio rtdr 
 			ON rtd.RowID = rtdr.wReferRID
-		INNER JOIN cteAllTelebetTranDtl ttd 
-			ON ttd.wGuid = rtd.wGuid
-		INNER JOIN cteAllTelebetTran tt
-			ON ttd.wTelebetTranRid = tt.RowID
 		LEFT JOIN cteBPlayRefNo brn
 			ON brn.wTelebetTranRid = ttd.wTelebetTranRid
 		LEFT JOIN #settleInstantTranAgent sti 
@@ -440,10 +474,9 @@ BEGIN
 			ON eal.wAgentCodeIn = rtd.wAgentCodeIn
 		WHERE 
 			(@pAgentCodeIn = '' OR rtd.wAgentCodeIn = @pAgentCodeIn)
-			AND (rtd.wYear + rtd.wMonth) = @pYearMth
 			AND ttd.wType in ('Rolling','MTH_END_SETTLE')
 			AND eal.wAgentCodeIn IS NULL
-		Group by ttd.wTelebetTranRid, rtd.wCurrCode, rtd.wCageCodeIn, brn.wBPlayRefNo, sti.wAgentCode_Display, CASE WHEN RIGHT(ttd.wGuid, 3) = 'TRT' THEN 'C' ELSE 'A' END
+		Group by ttd.wTelebetTranRid, tt.wCurrCode, wleb.wCageCodeIn, brn.wBPlayRefNo, sti.wAgentCode_Display, tt.wStatus, ISNULL(wleb.wWinLossSum,0)
 	END
 	
 	;WITH cteAllTelebetTran AS (
@@ -514,7 +547,8 @@ BEGIN
 		   rtd.wRollSum,
 		   CASE WHEN rtd.wStatus = 'C' THEN N'已離場' ELSE N'已入場' END AS wStatus,
 		   ISNULL(bsc.wSettleCommission,tts.wSettleCommission) AS wSettleCommission,
-		   rtd.wAgentCode_Display AS wSettleInstantAgentCode
+		   rtd.wAgentCode_Display AS wSettleInstantAgentCode,
+		   rtd.wWinLossSum
 	FROM #rollingSum rtd
 	INNER JOIN cteAllTelebetTran tt ON rtd.wTelebetTranRid = tt.RowID 
 	INNER JOIN dbo.mCustomer c ON c.RowID = tt.wCustomerRid AND c.wIsTelbet = 'Y'

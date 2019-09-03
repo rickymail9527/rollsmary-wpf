@@ -133,65 +133,65 @@ GO
 			/******* Sync to CRM API                         */
 			/************************************************/
 			-------------------------------------------------------------------------------------------------------------------------------------
-			declare @dAgentCodeIn varchar(14), @dCardGroup varchar(10)
-			declare @dSyncCRMUrl nvarchar(3000)
-			declare @dSyncUrl nvarchar(3000)		
-			declare @dXmlRowId bigint
-			declare @dErrCode int
-			declare @dErrMsg  nvarchar(200)						
-			declare @dCRMLicKey				AS varchar(40) = '',
-					@dApiName				AS varchar(50) = 'CRM_API_',
-					@dDataXml				AS xml,								
-					@dDataStr				AS nvarchar(max) = ''
+			--declare @dAgentCodeIn varchar(14), @dCardGroup varchar(10)
+			--declare @dSyncCRMUrl nvarchar(3000)
+			--declare @dSyncUrl nvarchar(3000)		
+			--declare @dXmlRowId bigint
+			--declare @dErrCode int
+			--declare @dErrMsg  nvarchar(200)						
+			--declare @dCRMLicKey				AS varchar(40) = '',
+			--		@dApiName				AS varchar(50) = 'CRM_API_',
+			--		@dDataXml				AS xml,								
+			--		@dDataStr				AS nvarchar(max) = ''
 					
-			set @dXmlRowId=null
-			set @dSyncCRMUrl =null
-			set @dErrCode =0
-			set @dErrMsg =''			
-			set @dSyncCRMUrl =null
-			set @dCRMLicKey  =null			
+			--set @dXmlRowId=null
+			--set @dSyncCRMUrl =null
+			--set @dErrCode =0
+			--set @dErrMsg =''			
+			--set @dSyncCRMUrl =null
+			--set @dCRMLicKey  =null			
 
-			SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
-			SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
-			SET @dApiName = @dApiName + 'Agent'
+			--SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
+			--SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
+			--SET @dApiName = @dApiName + 'Agent'
 
-			IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
-			BEGIN					
-				-- 要是主卡, 才Sync
-				Select Top 1 
-					@dAgentCodeIn=m.wAgentCodeIn, @dXmlRowId=m.RowID ,@dCardGroup= c.wCardGroup
-				from 
-					mAgent m with (nolock)
-				inner join 
-					#sDataSet c on c.wAgentCodeIn=m.wAgentCodeIn
-				where 
-					m.wType='AGENT'
-					and isnull(c.wMainCardCodeIn,'')=''
+			--IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
+			--BEGIN					
+			--	-- 要是主卡, 才Sync
+			--	Select Top 1 
+			--		@dAgentCodeIn=m.wAgentCodeIn, @dXmlRowId=m.RowID ,@dCardGroup= c.wCardGroup
+			--	from 
+			--		mAgent m with (nolock)
+			--	inner join 
+			--		#sDataSet c on c.wAgentCodeIn=m.wAgentCodeIn
+			--	where 
+			--		m.wType='AGENT'
+			--		and isnull(c.wMainCardCodeIn,'')=''
 			  
-			   if isnull(@dAgentCodeIn,'')<>'' AND ISNULL(@dCardGroup,'UO') = 'UO'
-			   BEGIN
-					SET @dSyncUrl = @dSyncCRMUrl + '/api/updateAgent'+'?key='+@dCRMLicKey	
+			--   if isnull(@dAgentCodeIn,'')<>'' AND ISNULL(@dCardGroup,'UO') = 'UO'
+			--   BEGIN
+			--		SET @dSyncUrl = @dSyncCRMUrl + '/api/updateAgent'+'?key='+@dCRMLicKey	
 					
-					--SET @dDataStr = 'AgentId='+@dAgentCodeIn
-					SET @dDataStr = '{"AgentId":"'+@dAgentCodeIn+'"}'
+			--		--SET @dDataStr = 'AgentId='+@dAgentCodeIn
+			--		SET @dDataStr = '{"AgentId":"'+@dAgentCodeIn+'"}'
 
-					EXEC [spa].[WriteApiLog] 
-						@pCompNo = @pMainCompNo,
-						@pApiName = @dApiName,
-						@pQueryStr = @dSyncUrl,
-						@pPostData = @dDataStr,
-						@pTranType = 'O',
-						@pSrc = 'MARY',
-						@pResponse = '',
-						@pFailCnt = 0,
-						@pReferRID = @dXmlRowId,
-						@pStatus = 'O',
-						@pActionDt = NULL,
-						@pType = 'SYNC',
-						@pRtnCode = @dErrCode OUTPUT,
-						@pErrMsg = @dErrMsg OUTPUT
-				end
-			END
+			--		EXEC [spa].[WriteApiLog] 
+			--			@pCompNo = @pMainCompNo,
+			--			@pApiName = @dApiName,
+			--			@pQueryStr = @dSyncUrl,
+			--			@pPostData = @dDataStr,
+			--			@pTranType = 'O',
+			--			@pSrc = 'MARY',
+			--			@pResponse = '',
+			--			@pFailCnt = 0,
+			--			@pReferRID = @dXmlRowId,
+			--			@pStatus = 'O',
+			--			@pActionDt = NULL,
+			--			@pType = 'SYNC',
+			--			@pRtnCode = @dErrCode OUTPUT,
+			--			@pErrMsg = @dErrMsg OUTPUT
+			--	end
+			--END
 			--------------------------------------------------------------------------------------------------------------
 			
 	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
@@ -253,4 +253,5 @@ GO
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
+
 GO

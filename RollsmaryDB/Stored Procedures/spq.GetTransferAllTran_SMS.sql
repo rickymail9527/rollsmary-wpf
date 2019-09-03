@@ -73,7 +73,7 @@ BEGIN
 	,wTranType = ct.wTranType
 	,wAmount = ct.wCashChip
 	,wPenalty = 0 
-	,ct.wCurrCode
+	,wCurrCode = (CASE WHEN ct.wCurrCode = 'VND' THEN 'DONG' ELSE ct.wCurrCode END)
 	,wSubType = ct.wStoreType
 	,ct.wRefNo
 	,ct.wType
@@ -135,7 +135,7 @@ BEGIN
 	,wTranType = ct.wTranType
 	,wAmount = ct.wAmount
 	,wPenalty = 0
-	,ct.wCurrCode
+	,wCurrCode = (CASE WHEN ct.wCurrCode = 'VND' THEN 'DONG' ELSE ct.wCurrCode END)
 	,wSubType = ''
 	,ct.wRefNo
 	,ct.wType
@@ -195,7 +195,7 @@ BEGIN
 	,iou.wTranType
 	,iou.wAmount AS wAmount
 	,iou.wPenaltyRtnAmount AS wPenalty
-	,iou.wCurrCode
+	,wCurrCode = (CASE WHEN iou.wCurrCode = 'VND' THEN 'DONG' ELSE iou.wCurrCode END)
 	,iou.wReturnType AS wSubType
 	,iou.wRefNo
 	,iou.wIOUType AS wType
@@ -255,7 +255,7 @@ BEGIN
 	,iou.wTranType
 	,wAmount = iou.wAmount
 	,wPenalty = iou.wPenaltyRtnAmount
-	,iou.wCurrCode
+	,wCurrCode = (CASE WHEN iou.wCurrCode = 'VND' THEN 'DONG' ELSE iou.wCurrCode END)
 	,wSubType = iou.wReturnType
 	,iou.wRefNo
 	,wType = iou.wIOUType

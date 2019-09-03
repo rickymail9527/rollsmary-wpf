@@ -4,8 +4,8 @@ CREATE TABLE [dbo].[mCompanyCoverage]
 [wCompNo] [int] NOT NULL,
 [wName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRadius] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mCompanyCoverage_wRadius] DEFAULT ((0)),
-[wLatitude] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mCompanyCoverage_wLatitude] DEFAULT ((0)),
-[wLongitude] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mCompanyCoverage_wLongitude] DEFAULT ((0)),
+[wLatitude] [numeric] (11, 6) NOT NULL CONSTRAINT [DF_mCompanyCoverage_wLatitude] DEFAULT ((0)),
+[wLongitude] [numeric] (11, 6) NOT NULL CONSTRAINT [DF_mCompanyCoverage_wLongitude] DEFAULT ((0)),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL

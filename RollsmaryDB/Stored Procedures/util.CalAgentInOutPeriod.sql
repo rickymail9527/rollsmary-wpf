@@ -81,9 +81,18 @@ BEGIN
 
     --PRINT '@sOrgCutOff: ' + CAST(ISNULL(@sOrgCutOff, '') AS VARCHAR(10)) + ' | @sOrgCutOffType: ' + CAST(@sOrgCutOffType AS VARCHAR(10));
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sOrgCutOff)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sOrgCutOff)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
 
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sOrgCutOff;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
     ;WITH cteAllRollTran AS
     (
 	   SELECT
@@ -105,7 +114,7 @@ BEGIN
 		  vrt.wStatus,
 		  vrt.wUpdDt
 	   FROM arch.vwRollTran AS vrt WITH (NOLOCK)
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArchRollTran = 'Y'
 			AND vrt.wAgentCodeIn = @pAgentCodeIn
 		    AND (	  ISNULL(CAST(vrt.wOutDateTime AS DATE), @sToday) > @sOrgCutOff
 				  OR ISNULL(@sOrgCutOff, '') = ''

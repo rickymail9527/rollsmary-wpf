@@ -23,7 +23,7 @@ AS
 			wLocation	nvarchar(100) ,
 			wCode	varchar(30) ,
 			wDeptCName	nvarchar(50) ,
-			wCategoryCd	varchar(30) ,
+			wCategoryCd	varchar(100) ,
 			wDateFrom	datetime2 ,
 			wDateTo	datetime2 ,
 			wContactStatus	varchar(20) ,

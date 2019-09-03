@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spa].[SetFloorPlan] (
 	@pXML XML,
 	@pMainCompNo INT,
@@ -37,7 +36,7 @@ BEGIN
 			ORDER BY RowID
 			),
 		*
-	INTO #sDataSet
+	INTO #sDataSet_SetFloorPlan
 	FROM OPENXML(@sDocHandle, 'DataSet/Record', 1) WITH (
 			RowID BIGINT,
 			wRefRID BIGINT,
@@ -74,13 +73,13 @@ BEGIN
 		WHILE (
 				@sLoopStart <= (
 					SELECT COUNT(*)
-					FROM #sDataSet
+					FROM #sDataSet_SetFloorPlan
 					)
 				)
 		BEGIN
 			IF (
 					SELECT RecordState
-					FROM #sDataSet
+					FROM #sDataSet_SetFloorPlan
 					WHERE wRowNum = @sLoopStart
 					) = 'I'
 			BEGIN
@@ -88,46 +87,78 @@ BEGIN
 					@sThisTableName,
 					@sRowID OUTPUT
 
-				IF(SELECT wType FROM #sDataSet WHERE wRowNum = @sLoopStart) = 'PLACE_TABLE'
+				IF(SELECT wType FROM #sDataSet_SetFloorPlan WHERE wRowNum = @sLoopStart) = 'PLACE_TABLE'
 				BEGIN
-					INSERT INTO dbo.mFloorPlan (
-						--RowID,
-						wRefRID,
-						wCompNo,
-						wCageCodeIn,
-						wType,
-						wName,
-						wLeft,
-						wTop,
-						wRotation,
-						wStatus,
-						wWidth,
-						wHeight,
-						wUpdBy,
-						wUpdDt,
-						wObjectId
-					)
-					SELECT wRefRID,
-						wCompNo,
-						wCageCodeIn,
-						wType,
-						wName,
-						wLeft,
-						wTop,
-						wRotation,
-						wStatus,
-						wWidth,
-						wHeight,
-						wUpdBy,
-						@sUpdDt,
-						NULL
-					FROM #sDataSet
-					WHERE wRowNum = @sLoopStart
+					--2018-07-12 OP#20487,保存不了的bug是因為出現重複數據，
+					IF(SELECT COUNT(1) FROM [dbo].[mFloorPlan] mfp INNER JOIN #sDataSet_SetFloorPlan tmp ON tmp.wRowNum = @sLoopStart AND mfp.wRefRID = tmp.wRefRID AND mfp.wType = tmp.wType) = 0
+					BEGIN
+						INSERT INTO dbo.mFloorPlan (
+							--RowID,
+							wRefRID,
+							wCompNo,
+							wCageCodeIn,
+							wType,
+							wName,
+							wLeft,
+							wTop,
+							wRotation,
+							wStatus,
+							wWidth,
+							wHeight,
+							wUpdBy,
+							wUpdDt,
+							wObjectId
+						)
+						SELECT wRefRID,
+							wCompNo,
+							wCageCodeIn,
+							wType,
+							wName,
+							wLeft,
+							wTop,
+							wRotation,
+							wStatus,
+							wWidth,
+							wHeight,
+							wUpdBy,
+							@sUpdDt,
+							NULL
+						FROM #sDataSet_SetFloorPlan
+						WHERE wRowNum = @sLoopStart
+					END
+					ELSE
+					BEGIN
+						UPDATE mfp
+						SET
+							-- Can use select dbo.fnGetAllFieldNameInTable('mFloorPlan','','N','N','Y','tmp') to get below string
+							--RowID = tmp.RowID,
+							wRefRID = tmp.wRefRID,
+							wCompNo = tmp.wCompNo,
+							wCageCodeIn = tmp.wCageCodeIn,
+							wType = tmp.wType,
+							wName = tmp.wName,
+							wLeft = tmp.wLeft,
+							wTop = tmp.wTop,
+							wRotation = tmp.wRotation,
+							wStatus = tmp.wStatus,
+							wWidth = tmp.wWidth,
+							wHeight = tmp.wHeight,
+							wUpdBy = tmp.wUpdBy,
+							wUpdDt = @sUpdDt,
+							wObjectId = NULL
+						FROM [dbo].[mFloorPlan] mfp
+						INNER JOIN #sDataSet_SetFloorPlan tmp
+							ON tmp.wRowNum = @sLoopStart
+								AND mfp.wRefRID = tmp.wRefRID
+								AND mfp.wType = tmp.wType
+						WHERE mfp.wType = 'PLACE_TABLE'
+					END
+					
 				END
 
-				IF(SELECT wType FROM #sDataSet WHERE wRowNum = @sLoopStart) = 'PLACE_SEAT'
+				IF(SELECT wType FROM #sDataSet_SetFloorPlan WHERE wRowNum = @sLoopStart) = 'PLACE_SEAT'
 				BEGIN
-					IF(SELECT COUNT(1) FROM [dbo].[mFloorPlan] mfp INNER JOIN #sDataSet tmp ON tmp.wRowNum = @sLoopStart AND mfp.wRefRID = tmp.wRefRID AND mfp.wObjectId = tmp.wSeatID) = 0
+					IF(SELECT COUNT(1) FROM [dbo].[mFloorPlan] mfp INNER JOIN #sDataSet_SetFloorPlan tmp ON tmp.wRowNum = @sLoopStart AND mfp.wRefRID = tmp.wRefRID AND mfp.wObjectId = tmp.wSeatID AND mfp.wType = tmp.wType) = 0
 					BEGIN
 						INSERT INTO dbo.mFloorPlan (
 							--RowID,
@@ -160,21 +191,49 @@ BEGIN
 							wUpdBy,
 							@sUpdDt,
 							wSeatID
-						FROM #sDataSet
+						FROM #sDataSet_SetFloorPlan
 						WHERE wRowNum = @sLoopStart
+					END
+					ELSE
+					BEGIN
+						UPDATE mfp
+						SET
+							-- Can use select dbo.fnGetAllFieldNameInTable('mFloorPlan','','N','N','Y','tmp') to get below string
+							--RowID = tmp.RowID,
+							wRefRID = tmp.wRefRID,
+							wCompNo = tmp.wCompNo,
+							wCageCodeIn = tmp.wCageCodeIn,
+							wType = tmp.wType,
+							wName = tmp.wName,
+							wLeft = tmp.wSeatLeft,
+							wTop = tmp.wSeatTop,
+							wRotation = tmp.wRotation,
+							wStatus = tmp.wStatus,
+							wWidth = tmp.wWidth,
+							wHeight = tmp.wHeight,
+							wUpdBy = tmp.wUpdBy,
+							wUpdDt = @sUpdDt,
+							wObjectId = wSeatID
+						FROM [dbo].[mFloorPlan] mfp
+						INNER JOIN #sDataSet_SetFloorPlan tmp
+							ON tmp.wRowNum = @sLoopStart
+								AND mfp.wRefRID = tmp.wRefRID
+								AND mfp.wObjectId = tmp.wSeatID
+								AND mfp.wType = tmp.wType
+						WHERE mfp.wType = 'PLACE_SEAT'
 					END
 				END
 			END
 			ELSE IF (
 					SELECT RecordState
-					FROM #sDataSet
+					FROM #sDataSet_SetFloorPlan
 					WHERE wRowNum = @sLoopStart
 					) = 'U'
 			BEGIN
 				-- Comment field(s) not allow to update
 				-- For exmaple Here, wCashChip & wNNChip is not allowed to update
 				
-				IF(SELECT wType FROM #sDataSet WHERE wRowNum = @sLoopStart) = 'PLACE_TABLE'
+				IF(SELECT wType FROM #sDataSet_SetFloorPlan WHERE wRowNum = @sLoopStart) = 'PLACE_TABLE'
 				BEGIN
 					UPDATE mfp
 					SET
@@ -195,14 +254,14 @@ BEGIN
 						wUpdDt = @sUpdDt,
 						wObjectId = NULL
 					FROM [dbo].[mFloorPlan] mfp
-					INNER JOIN #sDataSet tmp
+					INNER JOIN #sDataSet_SetFloorPlan tmp
 						ON tmp.wRowNum = @sLoopStart
 							AND mfp.RowID = tmp.RowID
 				END
 
-				IF(SELECT wType FROM #sDataSet WHERE wRowNum = @sLoopStart) = 'PLACE_SEAT'
+				IF(SELECT wType FROM #sDataSet_SetFloorPlan WHERE wRowNum = @sLoopStart) = 'PLACE_SEAT'
 				BEGIN
-					IF(SELECT COUNT(1) FROM [dbo].[mFloorPlan] mfp INNER JOIN #sDataSet tmp ON tmp.wRowNum = @sLoopStart AND mfp.wRefRID = tmp.wRefRID AND mfp.wObjectId = tmp.wSeatID) > 0
+					IF(SELECT COUNT(1) FROM [dbo].[mFloorPlan] mfp INNER JOIN #sDataSet_SetFloorPlan tmp ON tmp.wRowNum = @sLoopStart AND mfp.wRefRID = tmp.wRefRID AND mfp.wObjectId = tmp.wSeatID AND mfp.wType = tmp.wType) > 0
 						UPDATE mfp
 						SET
 							-- Can use select dbo.fnGetAllFieldNameInTable('mFloorPlan','','N','N','Y','tmp') to get below string
@@ -222,7 +281,7 @@ BEGIN
 							wUpdDt = @sUpdDt,
 							wObjectId = wSeatID
 						FROM [dbo].[mFloorPlan] mfp
-						INNER JOIN #sDataSet tmp
+						INNER JOIN #sDataSet_SetFloorPlan tmp
 							ON tmp.wRowNum = @sLoopStart
 								AND mfp.wRefRID = tmp.wRefRID
 								AND mfp.wObjectId = tmp.wSeatID
@@ -261,7 +320,7 @@ BEGIN
 							wUpdBy,
 							@sUpdDt,
 							wSeatID
-						FROM #sDataSet
+						FROM #sDataSet_SetFloorPlan
 						WHERE wRowNum = @sLoopStart
                     END
 						
@@ -269,24 +328,24 @@ BEGIN
 			END
 			ELSE IF (
 					SELECT RecordState
-					FROM #sDataSet
+					FROM #sDataSet_SetFloorPlan
 					WHERE wRowNum = @sLoopStart
 					) = 'D'
 			BEGIN
 				DELETE mfp
 				FROM [dbo].[mFloorPlan] mfp
-				INNER JOIN #sDataSet tmp
+				INNER JOIN #sDataSet_SetFloorPlan tmp
 					ON tmp.wRowNum = @sLoopStart
 						AND mfp.RowID = tmp.RowID
 
-				IF(SELECT wType FROM #sDataSet WHERE wRowNum = @sLoopStart) = 'PLACE_TABLE'
+				IF(SELECT wType FROM #sDataSet_SetFloorPlan WHERE wRowNum = @sLoopStart) = 'PLACE_TABLE'
 				BEGIN
 					DELETE mfp
 					FROM [dbo].[mFloorPlan] mfp
-					INNER JOIN #sDataSet tmp
+					INNER JOIN #sDataSet_SetFloorPlan tmp
 						ON tmp.wRowNum = @sLoopStart
 							AND mfp.wRefRID = tmp.wRefRID
-							AND mfp.wObjectId = tmp.wSeatID
+							--AND mfp.wObjectId = tmp.wSeatID  --2018-07-12 刪了PLACE_TABLE的話，所有相同wRefRID的PLACE_SEAT都要刪
 					WHERE mfp.wType = 'PLACE_SEAT'
 				END
 			END
@@ -296,7 +355,7 @@ BEGIN
 
 		-- Return RowID affected
 		SELECT RowID = RowID
-		FROM #sDataSet
+		FROM #sDataSet_SetFloorPlan
 
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0
