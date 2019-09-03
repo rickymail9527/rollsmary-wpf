@@ -1421,6 +1421,40 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public CallPropsChipCompleteRp CallPropsChipComplete(CallPropsChipCompleteRt pRt) {
+            CallPropsChipCompleteRp _rp = new CallPropsChipCompleteRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _info.CallPropsChipComplete(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public CallRetryTelebetPropsChipApprovalCallOutCompleteRp CallRetryTelebetPropsChipApprovalCallOutComplete(CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt) {
+            CallRetryTelebetPropsChipApprovalCallOutCompleteRp _rp = new CallRetryTelebetPropsChipApprovalCallOutCompleteRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _info.CallRetryTelebetPropsChipApprovalCallOutComplete(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
         public GetTelebetTranFundInRequestByRowIDRp GetTelebetTranFundInRequestByRowID(GetTelebetTranFundInRequestByRowIDRt pRt) {
             GetTelebetTranFundInRequestByRowIDRp _rp = new GetTelebetTranFundInRequestByRowIDRp();
 
@@ -1429,6 +1463,25 @@ namespace RollsMary.Wcf.Services {
             try {
                 TelebetInfo _info = new TelebetInfo();
                 _rp.wLst = _info.GetTelebetTranFundInRequestByRowID(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTelebetPropsChipTranListByRowIDRp GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt) {
+            GetTelebetPropsChipTranListByRowIDRp _rp = new GetTelebetPropsChipTranListByRowIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetPropsChipTranListByRowID(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
 
@@ -1501,6 +1554,44 @@ namespace RollsMary.Wcf.Services {
             try {
                 TelebetInfo _info = new TelebetInfo();
                 _rp.wLst = _info.GetTelebetTranList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTelebetPropsChipTranListRp GetTelebetPropsChipTranList(GetTelebetPropsChipTranListRt pRt) {
+            GetTelebetPropsChipTranListRp _rp = new GetTelebetPropsChipTranListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetPropsChipTranList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTelebetPropsChipTranListRequestRp GetTelebetPropsChipTranListRequest(GetTelebetPropsChipTranListRequestRt pRt) {
+            GetTelebetPropsChipTranListRequestRp _rp = new GetTelebetPropsChipTranListRequestRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetPropsChipTranListRequest(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
 

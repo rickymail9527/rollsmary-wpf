@@ -298,8 +298,18 @@ BEGIN
 	--------------------------------------------------------------------------------------------------------------------------------
 	-- Get IOU (Expire eg. 8月7日, 15天, 到期日是8月21日, 如到22日就是過期)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteIOU AS
 	(
@@ -319,7 +329,7 @@ BEGIN
         WHERE
 			e.wAgentCodeIn = @sAgentCodeIn
         AND
-        	wTranType IN ('SO','IO','CIO')
+        	wTranType IN ('SO','IO','CIO','PO')
         AND Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate
 		AND (
 			(
@@ -588,13 +598,13 @@ BEGIN
 
 	cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCustWinLoss, wCurrCode, wPeriodCodeIn, wStatus_Place from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCustWinLoss, wCurrCode, wPeriodCodeIn, wStatus_Place from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCustWinLoss, wCurrCode, wPeriodCodeIn, wStatus_Place from dbo.eRollTran WITH (nolock)
 	), 
 	cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wRolling, wCurrCode, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wRolling, wCurrCode, wPeriodCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wRolling, wCurrCode, wPeriodCodeIn from dbo.eRollTranDtl WITH (nolock)
 	),
@@ -1217,6 +1227,8 @@ END
   --  	mAgent WITH (NOLOCK)
   --  WHERE
   --  	wAgentCodeIn = @sAgentCodeIn
+
+
 
 
 

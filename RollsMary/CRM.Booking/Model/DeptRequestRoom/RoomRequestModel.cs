@@ -768,23 +768,20 @@ namespace CRM.Booking.Model {
 
         private void SetEvent() {
             if (this.IsEdit) {
-                var applyStaffDept = DeptRoomStaffLst.GetUsrDept(this.ApplyStaffRid.GetValueOrDefault());
-                if (applyStaffDept == "HOUSEKEEPER" && (RequestNo == null || !RequestNo.StartsWith("T"))) {
-                    if (this.__eventLst?.Length > 0) {
-                        this.EventRid = (this.__eventLst.FirstOrDefault(@event =>
-                            (@event.wStartDate <= this.CheckInDate && this.CheckInDate <= @event.wEndDate) // 
-                         || (@event.wStartDate < this.CheckOutDate && this.CheckOutDate <= @event.wEndDate)
-                         || (this.CheckInDate <= @event.wStartDate && @event.wStartDate < this.CheckOutDate)
-                         || (this.CheckInDate <= @event.wEndDate && @event.wEndDate <= this.CheckOutDate)
-                        )?.RowID).GetValueOrDefault();
-                    } else {
-                        this.EventRid = 0;
-                    }
-                } else {
-                    this.EventRid = 0;
+                var _event = default(GetEventCalendarSummaryResult);
+                if ((RequestNo == null || !RequestNo.StartsWith("T"))) {
+                    _event = this.__eventLst.FirstOrDefault(@event =>
+                           (@event.wStartDate <= this.CheckInDate && this.CheckInDate <= @event.wEndDate)
+                        || (@event.wStartDate < this.CheckOutDate && this.CheckOutDate <= @event.wEndDate)
+                        || (this.CheckInDate <= @event.wStartDate && @event.wStartDate < this.CheckOutDate)
+                        || (this.CheckInDate <= @event.wEndDate && @event.wEndDate <= this.CheckOutDate)
+                    );
                 }
 
-                this.IsTestMode = this.EventRid > 0;
+                this.EventRid = _event?.RowID ?? 0;
+                var applyStaffDept = DeptRoomStaffLst.GetUsrDept(this.ApplyStaffRid.GetValueOrDefault());
+                // default模擬為Tick: 優先 = VIP部門 + 在特別事件預訂日期
+                this.IsTestMode = applyStaffDept == "HOUSEKEEPER" && this.EventRid > 0 && (_event.wBookingEndDate == null || _event.wBookingEndDate.Value.Date >= DateTime.Today);
             }
         }
 

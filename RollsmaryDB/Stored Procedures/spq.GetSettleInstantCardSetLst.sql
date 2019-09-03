@@ -14,40 +14,40 @@ CREATE PROCEDURE [spq].[GetSettleInstantCardSetLst]
 		EXEC [spq].[GetSettleInstantCardSetLst] '',''
 	*/
 
-	@pAgentCodeIn			AS varchar(14),
-	@pType					AS varchar(20)
+	@pAgentCodeIn			AS VARCHAR(14),
+	@pType					AS VARCHAR(20)
 AS
 BEGIN
 	SET NOCOUNT ON;
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 
 	--dbml
-
-	 -- DECLARE @rtn TABLE (
-		--RowID BIGINT, 
-		--wCompNo INT, 
-		--wCompanyCName NVARCHAR(30),
-		--wCageCodeIn VARCHAR(14), 
-		--wCageCName NVARCHAR(30),
-		--wType VARCHAR(20), 
-		--wLevel INT, 
-		--wInstantCodeIn VARCHAR(14), 
-		--wInstantAgentCode_Display NVARCHAR(30),
-		--wDesc NVARCHAR(300), 
-		--wLineGrp NVARCHAR(10), 
-		--wLvlAgentCodeIn VARCHAR(14), 
-		--wLvlAgentCode_Display NVARCHAR(30),
-		--wCustomerRID BIGINT, 
-		--wCustomerCName NVARCHAR(30),
-		--wValue VARCHAR(20), 
-		--wStatus VARCHAR(1), 
-		--wUpdBy BIGINT, 
-		--wUpdByCName NVARCHAR(30),
-		--wUpdDt DATETIME2
-	 -- );
-	 -- SELECT * FROM @rtn;
-	 -- RETURN;
-
+	/*
+	DECLARE @rtn TABLE (
+		RowID BIGINT, 
+		wCompNo INT, 
+		wCompanyCName NVARCHAR(30),
+		wCageCodeIn VARCHAR(14), 
+		wCageCName NVARCHAR(30),
+		wType VARCHAR(20), 
+		wLevel INT, 
+		wInstantCodeIn VARCHAR(14), 
+		wInstantAgentCode_Display NVARCHAR(30),
+		wDesc NVARCHAR(300), 
+		wLineGrp NVARCHAR(10), 
+		wLvlAgentCodeIn VARCHAR(14), 
+		wLvlAgentCode_Display NVARCHAR(30),
+		wCustomerRID BIGINT, 
+		wCustomerCName NVARCHAR(30),
+		wValue VARCHAR(100), 
+		wStatus VARCHAR(1), 
+		wUpdBy BIGINT, 
+		wUpdByCName NVARCHAR(30),
+		wUpdDt DATETIME2
+	);
+	SELECT * FROM @rtn;
+	RETURN;
+	--*/
 	CREATE TABLE #tmpAgentLvl(
 		wAgentCodeIn VARCHAR(14)
 		,wLvlAgentCodeIn VARCHAR(14)
@@ -110,10 +110,10 @@ BEGIN
 		(@pType = '' OR @pType = sics.wType) AND
 		(@pAgentCodeIn = '' OR (sics.wLevel = 0 OR (sics.wLineGrp = ma.wLineGrp AND ISNULL(sics.wLvlAgentCodeIn,'') = '') OR (sics.wLineGrp = ma.wLineGrp AND sics.wLvlAgentCodeIn = tal.wLvlAgentCodeIn))) AND
 		sics.wStatus = 'O' AND
-		sics.wType != 'MIN_ROLL'
+		sics.wType  NOT IN ('MIN_ROLL', 'ROLLGRP')
 	ORDER BY sics.wLevel,sics.wType, sics.wInstantCodeIn
 
-	IF object_id('tempdb..#tmpAgentLvl') IS NOT NULL
+	IF OBJECT_ID('tempdb..#tmpAgentLvl') IS NOT NULL
 		DROP TABLE #tmpAgentLvl 
 END
 GO

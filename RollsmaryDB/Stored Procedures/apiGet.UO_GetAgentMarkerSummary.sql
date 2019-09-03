@@ -182,7 +182,7 @@ BEGIN
         WHERE
 			e.wAgentCodeIn = @sAgentCodeIn
         AND
-        	wTranType IN ('SO','IO','CIO')
+        	wTranType IN ('SO','IO','CIO','PO')
         --AND
         --	e.wStatus = 'O'
 		AND Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate
@@ -245,7 +245,7 @@ BEGIN
         WHERE
 			e.wAgentCodeIn <> @sAgentCodeIn  
         AND
-        	wTranType IN ('SO','IO','CIO')
+        	wTranType IN ('SO','IO','CIO','PO')
         --AND
         --	e.wStatus = 'O'
 		AND Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate

@@ -94,5 +94,7 @@ END
 GO
 ALTER TABLE [dbo].[eIOUWarn] ADD CONSTRAINT [PK__eIOUWarn__FFEE7451560B1E0D] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eIOUWarn01] ON [dbo].[eIOUWarn] ([wReportType], [wNeedNotSend], [wMType]) INCLUDE ([wAgentCodeIn], [wDate], [wUpdDt]) ON [OLTP_IFG]
+GO
 EXEC sp_addextendedproperty N'MS_Description', N'O = 待指示, I = 待發送, C = 已發送', 'SCHEMA', N'dbo', 'TABLE', N'eIOUWarn', 'COLUMN', N'wStatus'
 GO

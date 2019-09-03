@@ -48,6 +48,10 @@ AS
 			wBirthDate	DATE, 
 			wIDType	VARCHAR (10), 
 			wIDNo	VARCHAR (30), 
+			wIsDICJBlackList VARCHAR(1),   --DICJ黑名單
+			wIsCompBlackList VARCHAR(1),   --賭場黑名單
+			wCompBlackList VARCHAR(200),   --多選不同賭場
+			wIsGroupBlackList VARCHAR(1),  --集團黑名單
 			wRemark	NVARCHAR (200), 
 			wStatus	CHAR (1), 
 			wCurDateTime	DATETIME2 (7), 
@@ -97,6 +101,10 @@ AS
                               [wBirthDate],
                               [wIDType],
                               [wIDNo],
+							  [wIsDICJBlackList],
+							  [wIsCompBlackList],
+							  [wCompBlackList],
+							  [wIsGroupBlackList],
                               [wRemark],
                               [wStatus],
                               [wCurDateTime],
@@ -113,6 +121,10 @@ AS
                                     [wBirthDate],
                                     [wIDType],
                                     [wIDNo],
+									[wIsDICJBlackList],
+									[wIsCompBlackList],
+									[wCompBlackList],
+									[wIsGroupBlackList],
                                     [wRemark],
                                     [wStatus],
                                     [wCurDateTime],
@@ -134,6 +146,10 @@ AS
                                 [wBirthDate] = tmp.[wBirthDate],
                                 [wIDType] = tmp.[wIDType],
                                 [wIDNo] = tmp.[wIDNo],
+								[wIsDICJBlackList] = tmp.[wIsDICJBlackList],
+							    [wIsCompBlackList] = tmp.[wIsCompBlackList],
+								[wCompBlackList] = tmp.[wCompBlackList],
+								[wIsGroupBlackList] = tmp.[wIsGroupBlackList],
                                 [wRemark] = tmp.[wRemark],
                                 [wStatus] = tmp.[wStatus],
                                 [wUpdBy] = tmp.[wUpdBy],

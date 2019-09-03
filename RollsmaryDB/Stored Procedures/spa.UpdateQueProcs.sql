@@ -18,7 +18,7 @@ BEGIN
 			@sError	   NVARCHAR(100);
 	SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 	BEGIN TRANSACTION;
-	SELECT @sRowID = RowID, @sStatus = wStatus FROM [dbo].[eQueProcs] WHERE RowID = @pQueRowId;
+	SELECT @sRowID = RowID, @sStatus = wStatus FROM [dbo].[eQueProcs] WITH (ROWLOCK,UPDLOCK) WHERE RowID = @pQueRowId; --加上ROWLOCK和UPDLOCK防止死鎖
 
 	IF (@sRowID IS NULL)
 	BEGIN

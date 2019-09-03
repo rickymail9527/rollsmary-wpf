@@ -2,13 +2,23 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 /****1- mAgentBal(
         RowID bigint IDENTITY(1,1) NOT NULL, ****/
 CREATE PROCEDURE [spa].[SetAgentExt]
 	(
+	/*
+	  --2019-06-21 如果接收下線SMS設定和個人化set定不同，同時更新個人化設定
+	  --2019-06-26 Fix Call [spa].[SetProcessAgentProfileConditionSet] 傳Param有Error,拋異常
+	  --2019-07-12 Fix 同步SMS設定bug
+	  --2019-07-15 fix bug,同步SMS設定
+	  2019-07-26 10:45:49 OP#31878  批額修改爲多貨幣,用AgentProfileCreditSet DB, 去掉AgentProfileConditionSet的批額信息
+	 v2019-08-14 16:22:09 AUTH不用Sync Data到  Call [spa].[SetProcessAgentProfileConditionSet  ****s**
+	 */
 	  @pXML XML,
 	  @pActionType CHAR(1), -- I/U/D
 	  @pMainCompNo INT,
+	  @pRtnTable		CHAR(1),		-- Y | N
 	  @pNonceToken VARCHAR(64),
 	  @pErrCode INT = 0 OUTPUT,
 	  @pErrMsg NVARCHAR(200) OUTPUT
@@ -24,12 +34,13 @@ AS
 			@sRowID BIGINT = 0,
 			@sDocHandle INT,
 			@sAgentExtNewXML XML,  --TranLog
-			@sAgentExtOrgXML XML;
-	        
+			@sAgentExtOrgXML XML,
+	        @sBindingTelXML XML;
 		DECLARE	@sReturnRowID TABLE
 			(
 			  wAgentCodeIn VARCHAR(14)
 			);
+		--SELECT * FROM @sReturnRowID srri RETURN
 	        
 		CREATE TABLE #sTmpSettleItemSetLevel (
 			wAgentCodeIn VARCHAR(14),
@@ -44,6 +55,12 @@ AS
 
 		--For VS DBML/EDMX
 		--SELECT * FROM @sReturnRowID; RETURN;
+
+		
+		DECLARE @sBindingTel TABLE (
+			wAgentCodeIn VARCHAR(14),
+			wBindingSunAppTel NVARCHAR(300)
+		)
 
 		SET @sBeginTranCount = @@trancount;
 		SELECT
@@ -69,12 +86,19 @@ AS
 			wIsMDCount CHAR(1), wMDAdjust NUMERIC(12,6), wIsNewsSubscripted char(1), wIsIntroSunChat char(1), wIsOnDontDisturbList char(1), wAgentTypeRemark nvarchar(500),
 			wExtGrpProfitRate NUMERIC(12,6), wIsExtGrp CHAR(1), wLabelCashSecretPlay CHAR(1), wLabelCreditSecretPlay CHAR(1),wLabelIsFreeMargin CHAR(1), wIsFamous CHAR(1), wSunAppTransferLimit NUMERIC(18, 4), wIsSpecApprovedCredit CHAR(1)
 			,wAgentType varchar(15), wMDBossAgentCodeIn VARCHAR(14), wMDBossCName NVARCHAR(30), wMDBossNickName NVARCHAR(30), wMDBossSex char(1), wProvinceCode varchar(14), wCityCode varchar(14), wCountyCode varchar(14), wStreetCode varchar(14), wIsCompRelate CHAR(1), wAgentCodeIn_CompRelate VARCHAR(14),
-			wNationality varchar(3)
+			wNationality varchar(3), wFollowByUsrID varchar(15), wAuRemark CHAR(1), wAuRemarkValue NVARCHAR(100), wIsSpecialCreateAcct VARCHAR(1), wSpecialCreateDept VARCHAR(15), wSpecialCreateContent VARCHAR(15), wIsSpecialCreateQualified VARCHAR(1),
+			wMDBossBirthDate DATETIME2,wMDBossProvinceCode varchar(14), wMDBossCityCode varchar(14), wMDBossCountyCode varchar(14), wMDBossStreetCode varchar(14),wMDBossNationality varchar(3),
+			wOtherLineGrpStoreNegative CHAR(1), wOtherLineGrpStoreNegativeAmt NUMERIC(18,4)
 	    );
-	    
+
 	    -- better don't put everything within try, for example
 	    -- getting mSysTable value
 	    -- getting currency, period, mCompany ...
+	
+		DECLARE @pokerShareGrp nvarchar(10)=(SELECT wValue FROM dbo.mSysTable WHERE wItemCode='POKER_SHARE_GRP')
+
+		                                                                                                                                                                                                    
+	    
 	    
 		DECLARE @sUpdToManualAgentType char(1), @sUpdAgentTypeRemark char(1)
 		DECLARE @sCreateYearMth VARCHAR(6), @sCreateCompNo INT, @sCreateCageCodeIn VARCHAR(14)
@@ -85,10 +109,29 @@ AS
 				BEGIN
 					BEGIN TRAN;
 				END;
+				
+				DECLARE @curRow INT=1,@wBindingSunAppTel NVARCHAR(300)='',@wAgentCodeIn VARCHAR(14)='',@ROWCOUNT int =0;
 
-			IF (SELECT TOP 1 sdssae.wSunAppTransferLimit FROM #sDataSet_SetAgentExt sdssae ORDER BY sdssae.wSunAppTransferLimit ASC) > 1000000 BEGIN
+				WHILE @curRow <= (SELECT MAX(wRowNum) FROM #sDataSet_SetAgentExt)
+				BEGIN  
+				            
+
+
+
+					SELECT @wBindingSunAppTel=sdssae.wBindingSunAppTel,@wAgentCodeIn=sdssae.wAgentCodeIn FROM #sDataSet_SetAgentExt sdssae WHERE wRowNum=@curRow
+		
+						INSERT INTO @sBindingTel
+						SELECT @wAgentCodeIn,item FROM dbo.fnSplit(@wBindingSunAppTel,',')
+
+						SET @curRow=@curRow+1;
+				END
+				
+			  SET @sBindingTelXML= (SELECT * FROM @sBindingTel FOR XML PATH('Record'),ROOT('DataSet'))
+		
+
+			IF (SELECT TOP 1 sdssae.wSunAppTransferLimit FROM #sDataSet_SetAgentExt sdssae ORDER BY sdssae.wSunAppTransferLimit ASC) > 5000000 BEGIN
 				SET @pErrCode = 1;
-				RAISERROR (N'每日轉賬上限為100萬', 16, 1);
+				RAISERROR (N'每日轉賬上限為500萬', 16, 1);
 			END 
 
 			IF(SELECT TOP 1 (CASE WHEN (ISNULL(sdssae.wNationality ,ma.wNationality) = 'CHN' AND ISNULL(mae.wProvinceCode,'') <> '' AND ISNULL(sdssae.wProvinceCode,'') = '') THEN 'N' ELSE 'Y' END) FROM #sDataSet_SetAgentExt sdssae 
@@ -99,9 +142,8 @@ AS
 				RAISERROR (N'省份不正確', 16, 1);
 			END
 
-			IF @pActionType = 'I'
-				BEGIN
-
+		IF @pActionType = 'I'
+			BEGIN	
 				-- MAIN Logic here, example here is inserting dataset to mAgentExt
 					INSERT INTO [dbo].[mAgentExt]
 							( wAgentCodeIn,
@@ -154,7 +196,17 @@ AS
 							  wCountyCode,
 							  wStreetCode,
 							  wIsCompRelate,
-							  wAgentCodeIn_CompRelate)
+							  wAgentCodeIn_CompRelate,
+							  wFollowByUsrID,
+							  wAuRemark,
+							  wAuRemarkValue,
+							  wIsSpecialCreateAcct,
+							  wSpecialCreateDept,
+							  wSpecialCreateContent,
+							  wIsSpecialCreateQualified,
+							  wOtherLineGrpStoreNegative,
+							  wOtherLineGrpStoreNegativeAmt
+							)
 					SELECT
 	            		-- Can use dbo.fnGetAllFieldNameInTable('mAgentBal','','N','N','N','') to get below string
 						ds.wAgentCodeIn,
@@ -229,7 +281,16 @@ AS
 							--ELSE 
 							--	ISNULL(upLvlExt.wAgentCodeIn_CompRelate, '')
 							--END
-						END AS wAgentCodeIn_CompRelate
+						END AS wAgentCodeIn_CompRelate,
+						ISNULL(ds.wFollowByUsrID,''),
+						ISNULL(ds.wAuRemark,'N'),
+						ISNULL(ds.wAuRemarkValue,''),
+						ISNULL(ds.wIsSpecialCreateAcct,'N'),
+						ISNULL(ds.wSpecialCreateDept,''),
+						ISNULL(ds.wSpecialCreateContent,''),
+						ISNULL(ds.wIsSpecialCreateQualified,'I'),
+						ISNULL(ds.wOtherLineGrpStoreNegative,'N'),
+						ISNULL(ds.wOtherLineGrpStoreNegativeAmt,0)
 					FROM
 						#sDataSet_SetAgentExt ds
 					INNER JOIN dbo.mAgent ma
@@ -307,7 +368,8 @@ AS
 				END;
 			ELSE
 				IF @pActionType = 'U'
-					BEGIN
+					BEGIN	
+											
 						SELECT
 							@sAgentExtOrgXML = (
 												 SELECT
@@ -405,7 +467,16 @@ AS
 							wCountyCode = ISNULL(tmp.wCountyCode,''),
 							wStreetCode = ISNULL(tmp.wStreetCode,''),
 							wIsCompRelate = t.wIsCompRelate,
-							wAgentCodeIn_CompRelate = t.wAgentCodeIn_CompRelate
+							wAgentCodeIn_CompRelate = t.wAgentCodeIn_CompRelate,
+							wFollowByUsrID = ISNULL(tmp.wFollowByUsrID,''),
+							t.wAuRemark = ISNULL(tmp.wAuRemark,'N'),
+							t.wAuRemarkValue = ISNULL(tmp.wAuRemarkValue,''),
+							t.wIsSpecialCreateAcct = ISNULL(tmp.wIsSpecialCreateAcct,'N'),
+							t.wSpecialCreateDept = ISNULL(tmp.wSpecialCreateDept,''),
+							t.wSpecialCreateContent = ISNULL(tmp.wSpecialCreateContent,''),
+							t.wIsSpecialCreateQualified = ISNULL(tmp.wIsSpecialCreateQualified,'I'),
+							t.wOtherLineGrpStoreNegative = ISNULL(tmp.wOtherLineGrpStoreNegative,'N'),
+							t.wOtherLineGrpStoreNegativeAmt =ISNULL(tmp.wOtherLineGrpStoreNegativeAmt,0)																		
 						FROM
 							[dbo].[mAgentExt] t
 						INNER JOIN #sDataSet_SetAgentExt tmp
@@ -422,7 +493,8 @@ AS
 							SELECT TOP 1 @sMDBossAgentXML = (SELECT 0 AS RowID, @pMainCompNo AS wCompNo, @sDefaltMainCageCodeIn AS wCageCodeIn, 'AUTH' as wType, ma.wGroupNo AS wGroupNo,
 								ma.wAgentNo AS wAgentNo, ma.wAgentCode AS wAgentCode, '0' AS wAgentCodeIn, ma.wAgentCode_Src AS wAgentCode_Src, ma.wAgentCode_Old AS wAgentCode_Old, ma.wAgentCode_Display AS wAgentCode_Display,
 								ma.wAgentCodeIn as wUpLvlAgentCodeIn, ma.wAgentLevel AS wAgentLevel, 'N' AS wStoreLock, 'N' AS wStoreNegative, @sMDBossCName AS wCName, wMDBossNickName AS wNickName, wMDBossSex AS wSex,  tmp.wUpdDt AS wCreateDate, 
-								'A' AS wStatus, 'N' AS wStoreNoInt, 'MDBOSS' AS wAuthIdentity, tmp.wUpdBy AS wUpdBy, tmp.wUpdDt AS wUpdDt, ma.wShareGrp AS wShareGrp
+								'A' AS wStatus, 'N' AS wStoreNoInt, 'MDBOSS' AS wAuthIdentity, tmp.wUpdBy AS wUpdBy, tmp.wUpdDt AS wUpdDt, ma.wShareGrp AS wShareGrp,
+								tmp.wMDBossBirthDate AS wBirthDate,tmp.wMDBossNationality AS wNationality
 							FROM #sDataSet_SetAgentExt tmp
 							INNER JOIN dbo.mAgent ma ON tmp.wAgentCodeIn = ma.wAgentCodeIn
 							FOR XML RAW('Record'), ROOT('DataSet'));
@@ -441,6 +513,15 @@ AS
 							--AgentDtlResult.wAgentLevel = UpLvAgent.wAgentLevel;
 							--AgentDtlResult.wStoreLock = 'N';
 							--AgentDtlResult.wStoreNegative = 'N';
+							UPDATE mae SET
+								mae.wProvinceCode=tmp.wMDBossProvinceCode,
+								mae.wCityCode=tmp.wMDBossCityCode,
+								mae.wCountyCode=tmp.wMDBossCountyCode,
+								mae.wStreetCode=tmp.wMDBossStreetCode
+							FROM #sDataSet_SetAgentExt tmp
+							INNER JOIN dbo.mAgentExt mae ON tmp.wMDBossAgentCodeIn = mae.wAgentCodeIn
+							WHERE 
+								mae.wAgentCodeIn = @sMDBossAgentCodeIn
 
 						END
 						ELSE IF @sIsPatron = 'Y' AND ISNULL(@sMDBossCName,'') <> '' AND ISNULL(@sMDBossAgentCodeIn,'') <> '' BEGIN
@@ -449,11 +530,24 @@ AS
 								wSex = @sMDBossSex,
 								wNickName = @sMDBossNickName,
 								ma.wUpdDt = tmp.wUpdDt,
-								ma.wUpdBy = tmp.wUpdBy
+								ma.wUpdBy = tmp.wUpdBy,
+								ma.wBirthDate=tmp.wMDBossBirthDate,
+								ma.wNationality=tmp.wMDBossNationality
 							FROM #sDataSet_SetAgentExt tmp
-							inner JOIN dbo.mAgent ma ON tmp.wMDBossAgentCodeIn = ma.wAgentCodeIn
+							inner JOIN dbo.mAgent ma ON tmp.wMDBossAgentCodeIn = ma.wAgentCodeIn							
 							WHERE 
-								ma.wAgentCodeIn = @sMDBossAgentCodeIn
+								ma.wAgentCodeIn = @sMDBossAgentCodeIn;
+
+							UPDATE mae SET
+								mae.wProvinceCode=tmp.wMDBossProvinceCode,
+								mae.wCityCode=tmp.wMDBossCityCode,
+								mae.wCountyCode=tmp.wMDBossCountyCode,
+								mae.wStreetCode=tmp.wMDBossStreetCode
+							FROM #sDataSet_SetAgentExt tmp
+							INNER JOIN dbo.mAgentExt mae ON tmp.wMDBossAgentCodeIn = mae.wAgentCodeIn
+							WHERE 
+								mae.wAgentCodeIn = @sMDBossAgentCodeIn;
+															
 						END
 						ELSE IF @sIsPatron = 'N' AND ISNULL(@sMDBossAgentCodeIn,'') <> '' BEGIN
 							UPDATE ma SET
@@ -509,8 +603,85 @@ AS
 							RAISERROR ('Deleted operation is not allowed', 16, 1);
 						END;
 
-			IF ( @pActionType IN ( 'I', 'U' ) )
-				BEGIN
+		IF ( @pActionType IN ( 'I', 'U' ) )
+			BEGIN
+			
+			--2019-07-12 同步推廣信息設定到app個人化設定
+			IF (SUNERP.[dbo].[fnGetAgentIsShare](@wAgentCodeIn,'Y') = 'Y') OR  (SUNERP.[dbo].[fnGetAgentIsShare](@wAgentCodeIn,'N') = 'Y' )  BEGIN
+				;WITH cteDownSet AS (
+					SELECT ISNULL(ap.RowID,0) AS RowID,ma.wAgentCodeIn AS AgentCodeIn, 
+						IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsReceivePromoSMS,'N'),ISNULL(ap.IsReceivePromoSMS,'N')) AS IsReceivePromoSMS, 
+						ISNULL(ap.IsDefaultSetting,'Y') AS IsDefaultSetting,
+						ISNULL(ap.IsBeforeMarkerNotify,'N') AS IsBeforeMarkerNotify,
+						--ISNULL(ap.CreditAmt,0) AS CreditAmt, ISNULL(ap.CreditAmtTemp,0) AS CreditAmtTemp, 
+						--ISNULL(ap.CreditStatus,'O') AS CreditStatus, ISNULL(ap.CurrCode,'HKD') AS CurrCode, 
+						ISNULL(ap.IsHoldCredit,'N') AS IsHoldCredit, 
+						IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.MarkerReturnDay,0),ISNULL(ap.MarkerReturnDay,0))  AS MarkerReturnDay, 
+						IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsMappingAssistantContact,'N'),ISNULL(ap.IsMappingAssistantContact,'N')) AS IsMappingAssistantContact, 
+						ISNULL(ap.IsChipIOrCashNotify,'N') AS IsChipIOrCashNotify,
+						IIF(ISNULL(ap.IsDefaultSetting,'Y') = 'Y',ISNULL(aplvl.IsReceiveCashCheckInSMS,'N'),ISNULL(ap.IsReceiveCashCheckInSMS,'N')) AS IsReceiveCashCheckInSMS
+					FROM RollsMary.dbo.mAgent ma WITH(NOLOCK)
+					LEFT JOIN SUNERP.dbo.AgentProfileConditionSet ap WITH(NOLOCK)
+								ON ap.AgentCodeIn = ma.wAgentCodeIn
+								AND ap.RecStatus = 'A'  
+								AND ap.ProfileTranType = 'I'
+					LEFT JOIN SUNERP.dbo.AgentProfileConditionSet aplvl WITH(NOLOCK)
+								ON aplvl.AgentCodeIn = ma.wUpLvlAgentCodeIn
+								AND aplvl.RecStatus = 'A'
+								AND aplvl.ProfileTranType = 'D'
+					WHERE ma.wAgentCodeIn = @wAgentCodeIn AND ma.wType = 'AGENT'
+				)
+				SELECT  ds.RowID, ds.AgentCodeIn, ProfileTranType = 'I', IsDefaultSetting = 'N', 
+						ds.IsBeforeMarkerNotify, --ds.CreditAmt, ds.CreditAmtTemp, 
+						--ds.CreditStatus,ds.CurrCode,
+						ds.IsHoldCredit,  
+						ds.MarkerReturnDay, 
+						ds.IsMappingAssistantContact, 
+						ds.IsChipIOrCashNotify, 
+						IsReceiveCashCheckInSMS = ISNULL(ae.wRollSMSUnderAgent,'N'), 
+						ds.IsReceivePromoSMS, 
+						RecStatus = 'A', UpdBy = ae.wUpdBy,RecordState = CASE WHEN ds.RowID = 0 THEN 'I' ELSE 'U' END
+				INTO #SetAgentExt_AgentProfileConditionSetTemp
+				FROM cteDownSet ds
+				INNER JOIN [dbo].[mAgentExt] ae ON ae.wAgentCodeIn  = ds.AgentCodeIn
+				WHERE ds.IsReceiveCashCheckInSMS <> ISNULL(ae.wRollSMSUnderAgent,'N')
+
+				IF EXISTS(SELECT 1 FROM #SetAgentExt_AgentProfileConditionSetTemp) BEGIN
+					DECLARE @sProcessJson NVARCHAR(MAX),
+							@sBaseJson NVARCHAR(MAX) = N'{
+												"TestMode": "0",
+												"NonceToken": "",
+												"LastUpdDT": ""
+												}';
+					SELECT @sProcessJson = (SELECT *,CreditAction = 'SYNC' FROM #SetAgentExt_AgentProfileConditionSetTemp FOR JSON PATH);
+
+					EXEC SUNERP.[spa].[SetProcessAgentProfileConditionSet] @sBaseJson,@sProcessJson, 0 ,'N',@pErrCode OUTPUT,@pErrMsg OUTPUT;
+
+					IF @pErrCode <> 0 BEGIN
+						RAISERROR(@pErrMsg,16,1);
+					END
+				END
+			END	
+			
+					 --- Insert wBindingSunAppTel to eUsrSMSTel
+				--IF @pActionType = 'I' BEGIN
+				--	EXEC spq.SetUsrSMSTelbyBindingTel @pXML = @sBindingTelXML,      -- xml
+				--	                                  @pActionType = 'I',           -- char(1)
+				--	                                  @pMainCompNo = @pMainCompNo,             -- int
+				--	                                  @pUpdBy = 0,                  -- bigint
+				--	                                  @pErrCode = @pErrCode OUTPUT, -- int
+				--	                                  @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+				--END
+
+				 --- UPDATE eUsrSMSTel wSunBinding
+				--EXEC spq.SetUsrSMSTelbyBindingTel @pXML = @sBindingTelXML,      -- xml
+				--                                  @pActionType = 'U',           -- char(1)
+				--                                  @pMainCompNo = @pMainCompNo,             -- int
+				--                                  @pUpdBy = 0,                  -- bigint
+				--                                  @pErrCode = @pErrCode OUTPUT, -- int
+				--                                  @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)				
+             
+
 				--TranLog
 					SELECT
 						@sAgentExtNewXML = (
@@ -524,13 +695,54 @@ AS
 										   );
 
 					EXEC [spa].[ProcessTranLog] 'mAgentExt', NULL, @pActionType, @sAgentExtNewXML, @sAgentExtOrgXML, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-				END;
-	
+			END;
+			--add record status to AgentLabelIdentityHist
+			DECLARE @sLabelIdentityHistStopMXml XML
+			DECLARE @sLabelIdentityHistBlackListXml XML
+
+			SELECT @sLabelIdentityHistStopMXml = (SELECT 
+				mae.wAgentCodeIn AS wAgentCodeIn, 
+				'SYSTEM' AS wDepartmentCD,
+				dbo.fnGetNowPeriodYearMonth(@pMainCompNo) AS wYearMth,
+				'STOPM' AS wType,
+				mae.wStopM AS wValue,
+				mae.wUpdBy AS wUpdBy,
+				mae.wUpdDt AS wUpdDt
+			FROM #sDataSet_SetAgentExt tmp
+				INNER JOIN dbo.mAgentExt mae ON tmp.wAgentCodeIn = mae.wAgentCodeIn
+			FOR XML RAW('Record'), ROOT('DataSet'));
+
+			EXEC [spa].[SetAgentLabelIdentityHist] @sLabelIdentityHistStopMXml,@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT;
+
+			IF (@pErrCode <> 0) BEGIN
+				RAISERROR (@pErrMsg, 16, 1);
+			END
+
+			SELECT @sLabelIdentityHistBlackListXml = (SELECT 
+				mae.wAgentCodeIn AS wAgentCodeIn, 
+				'CENTRALCREDIT' AS wDepartmentCD,
+				dbo.fnGetNowPeriodYearMonth(@pMainCompNo) AS wYearMth,
+				'BLACKLIST' AS wType,
+				mae.wCreditBlackList AS wValue,
+				mae.wUpdBy AS wUpdBy,
+				mae.wUpdDt AS wUpdDt
+			FROM #sDataSet_SetAgentExt tmp
+				INNER JOIN dbo.mAgentExt mae ON tmp.wAgentCodeIn = mae.wAgentCodeIn
+			FOR XML RAW('Record'), ROOT('DataSet'));
+
+			EXEC [spa].[SetAgentLabelIdentityHist] @sLabelIdentityHistBlackListXml,@pMainCompNo,'',@pErrCode output,@pErrMsg OUTPUT;
+
+			IF (@pErrCode <> 0) BEGIN
+				RAISERROR (@pErrMsg, 16, 1);
+			END
+
 			-- Return RowID affected
-			SELECT
-				wAgentCodeIn = wAgentCodeIn
-			FROM
-				#sDataSet_SetAgentExt;
+			IF @pRtnTable = 'Y' BEGIN
+				SELECT
+					wAgentCodeIn = wAgentCodeIn
+				FROM
+					#sDataSet_SetAgentExt;
+			END
 	
 			IF @sBeginTranCount = 0
 				AND @@trancount > 0
@@ -577,7 +789,20 @@ AS
 		IF OBJECT_ID('tempdb..#sTmpSettleItemSetLevel') IS NOT NULL
 			DROP TABLE #sTmpSettleItemSetLevel 
 		IF OBJECT_ID('tempdb..#sSetAgentExt_RoveIdentity') IS NOT NULL
-			DROP TABLE #sSetAgentExt_RoveIdentity 
+			DROP TABLE #sSetAgentExt_RoveIdentity 	
+		IF OBJECT_ID('tempdb..#SetAgentExt_AgentProfileConditionSetTemp') IS NOT NULL
+			DROP TABLE #SetAgentExt_AgentProfileConditionSetTemp 					
 	END;
+
+
+
+
+
+
+
+
+
+
+
 
 GO

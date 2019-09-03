@@ -11,6 +11,8 @@ GO
 CREATE PROCEDURE [apiGet].[LIMO_GetCustomerProfileByAgentCodeIn]
     @pAgentCodeIn varchar(14),
     @pAgentCode NVARCHAR(20)
+-- Sample Call:
+-- Exec apiGet.[LIMO_GetCustomerProfileByAgentCodeIn] @pAgentCodeIn = '1000010180', @pAgentCode = ''
 AS
     BEGIN
          -- SET NOCOUNT ON added to prevent extra result sets from
@@ -44,9 +46,10 @@ AS
                 ma.wAgentCode_Display AS AgentCode,
                 ma.wAgentCode_Src AS AgentCodeSrc,
 				ma.wLineGrp As LineGrp,
+				ma.wSex AS Sex,
                 ISNULL(ma.wCName,ma.wAgentCode_Display) AS AgentName,
                 ma.wAgentLevel AS AgentLevel,
-                ISNULL(mae.wMarketLevelType,'EMPTY') AS MarketLevelType,
+                (CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) AS MarketLevelType,
                 CASE WHEN ( cap.wAgentCodeIn IS NOT NULL ) THEN 'Y'
                      ELSE 'N'
                 END AS IsShareholder,
@@ -80,6 +83,7 @@ AS
                 dbo.mAgent ma
                 LEFT JOIN dbo.mAgentRemarkHis marh ON marh.wAgentCodeIn = ma.wAgentCodeIn
                 LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
+				LEFT JOIN dbo.mAgentIdentity mi ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
                 LEFT JOIN dbo.mUsr mu ON mu.RowID = marh.wUpdBy
                 LEFT JOIN cteCaptial cap ON cap.wAgentCodeIn = ma.wAgentCodeIn
 				LEFT JOIN dbo.mCountryDtl mcp ON mcp.wCountryDtlCode = mae.wProvinceCode
@@ -97,5 +101,6 @@ AS
                 ma.wAgentCodeIn,
                 marh.wCurDateTime;
     END;
+
 
 GO

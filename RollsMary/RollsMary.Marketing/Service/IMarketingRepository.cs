@@ -108,6 +108,8 @@ namespace RollsMary.Marketing.Service {
 
         Task<GetDocumentByRefRidRp> GetDocumentByRefRid(GetDocumentByRefRidRt pRt);
 
+        Task<GetDocumentByCategoryType_MarketingRp> GetDocumentByCategoryType_MarketingAsync(GetDocumentByCategoryType_MarketingRt pGetDocumentByCategoryTypeRt);
+
         Task<SetDocument_MarketingRp> SetDocumentAsync(SetDocument_MarketingRt pSetDocumentRt);
 
         Task<GetMD_AgentDataAnalysis_V2_Manage_ContactRp> GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt);
@@ -146,7 +148,5 @@ namespace RollsMary.Marketing.Service {
         Task<SetBaseRp> SetProcessMDAgentFollowMovementDtlV2(SetProcessMDAgentFollowMovementDtlRt pRt);
 
         Task<GetEAgentMDCompInfoByRowIDRp> GetEAgentMDCompInfo_ByRowIDAsync(long RowID);
-
-
     }
 }

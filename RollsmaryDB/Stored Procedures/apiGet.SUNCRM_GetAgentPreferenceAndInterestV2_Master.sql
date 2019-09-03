@@ -16,10 +16,11 @@ AS
 
         SELECT  po.wPreferenceCd ,
                 po.wParentCd ,
-                po.wCName ,
+                CASE WHEN po.wPreferenceCd IN ('030201', '050201') THEN (SELECT pt.wCName FROM dbo.mPreferenceOptions AS pt WHERE pt.wPreferenceCd = po.wParentCd) ELSE po.wCName END AS wCName,
                 po.wIsOthers ,
                 po.wIsNegative
         FROM    dbo.mPreferenceOptions po
         ORDER BY po.wPreferenceCd;
     END;
+
 GO

@@ -38,7 +38,8 @@ BEGIN
     CREATE TABLE #sDataSet_OfflineRIDMapping
     (
         RowID BIGINT,
-        wTranDtlRID BIGINT,
+		wHeadTranDtlRID BIGINT,
+		wTailTranDtlRID BIGINT,
         wTableName VARCHAR(50),
         wOfflineRID BIGINT,
         wMappingStr VARCHAR(50),
@@ -126,7 +127,8 @@ BEGIN
                 INSERT INTO #sDataSet_OfflineRIDMapping
                 (
                     RowID,
-                    wTranDtlRID,
+			        wHeadTranDtlRID,
+					wTailTranDtlRID,
                     wTableName,
                     wOfflineRID,
                     wMappingStr,
@@ -135,6 +137,7 @@ BEGIN
                 )
                 SELECT 0,
                        0,
+					   0,
                        'ePlaceShift',
                        eps.RowID,
                        CAST(eps.RowID AS VARCHAR(50)) + 'U',
@@ -216,7 +219,8 @@ BEGIN
             INSERT INTO #sDataSet_OfflineRIDMapping
             (
                 RowID,
-                wTranDtlRID,
+			    wHeadTranDtlRID,
+				wTailTranDtlRID,
                 wTableName,
                 wOfflineRID,
                 wMappingStr,
@@ -224,7 +228,8 @@ BEGIN
                 wIsDeleted
             )
             SELECT RowID,
-                   wTranDtlRID,
+				   wHeadTranDtlRID ,
+				   wTailTranDtlRID ,
                    wTableName,
                    wOfflineRID,
                    wMappingStr,
@@ -235,7 +240,8 @@ BEGIN
                 WITH
                 (
                     RowID BIGINT,
-                    wTranDtlRID BIGINT,
+					wHeadTranDtlRID BIGINT ,
+					wTailTranDtlRID BIGINT ,
                     wTableName VARCHAR(50),
                     wOfflineRID BIGINT,
                     wMappingStr VARCHAR(50),
@@ -291,6 +297,8 @@ BEGIN
                    ecwlt.wMDAgentType,
                    ecwlt.wOpenSMSStatus,
                    ecwlt.wGuid,
+				   ecwlt.wAgentCodeIn,
+				   ecwlt.wAgentStaffName,
                    'Y' AS wIsOfflineData
             FROM RollsMary_Offline.dbo.eCustWinLossTran ecwlt),
              cteAllReadCustWinLossTran
@@ -339,6 +347,8 @@ BEGIN
                    ecwlt.wMDAgentType,
                    ecwlt.wOpenSMSStatus,
                    ecwlt.wGuid,
+				   ecwlt.wAgentCodeIn,
+				   ecwlt.wAgentStaffName,
                    'N' AS wIsOfflineData
             FROM RollsMary.dbo.eCustWinLossTran ecwlt
                 LEFT JOIN cteAllWriteCustWinLossTran wcwlt
@@ -390,6 +400,8 @@ BEGIN
                    wcwlt.wMDAgentType,
                    wcwlt.wOpenSMSStatus,
                    wcwlt.wGuid,
+				   wcwlt.wAgentCodeIn,
+				   wcwlt.wAgentStaffName,
                    wcwlt.wIsOfflineData
             FROM cteAllWriteCustWinLossTran wcwlt
             UNION ALL
@@ -438,6 +450,8 @@ BEGIN
                    rcwlt.wMDAgentType,
                    rcwlt.wOpenSMSStatus,
                    rcwlt.wGuid,
+				   rcwlt.wAgentCodeIn,
+				   rcwlt.wAgentStaffName,
                    rcwlt.wIsOfflineData
             FROM cteAllReadCustWinLossTran rcwlt),
              cteAllWriteRollTran
@@ -725,7 +739,9 @@ BEGIN
             wShowSMSRemark,
             wMDAgentType,
             wOpenSMSStatus,
-            wGuid
+            wGuid,
+            wAgentCodeIn,
+            wAgentStaffName
         )
         SELECT ecwlt.RowID,
                ecwlt.wCompNo,
@@ -771,7 +787,9 @@ BEGIN
                ecwlt.wShowSMSRemark,
                ecwlt.wMDAgentType,
                ecwlt.wOpenSMSStatus,
-               ecwlt.wGuid
+               ecwlt.wGuid,
+               ecwlt.wAgentCodeIn,
+               ecwlt.wAgentStaffName
         FROM RollsMary.dbo.eCustWinLossTran ecwlt
             INNER JOIN #sCustWinLossRID scwlr
                 ON scwlr.RowID = ecwlt.RowID
@@ -781,7 +799,8 @@ BEGIN
         INSERT INTO #sDataSet_OfflineRIDMapping
         (
             RowID,
-            wTranDtlRID,
+			wHeadTranDtlRID ,
+			wTailTranDtlRID ,
             wTableName,
             wOfflineRID,
             wMappingStr,
@@ -790,6 +809,7 @@ BEGIN
         )
         SELECT 0,
                0,
+			   0,
                'eCustWinLossTran',
                ecwlt.RowID,
                CAST(ecwlt.RowID AS VARCHAR(50)) + 'U',
@@ -866,7 +886,9 @@ BEGIN
                    ecwlt.wShowSMSRemark,
                    ecwlt.wMDAgentType,
                    ecwlt.wOpenSMSStatus,
-                   ecwlt.wGuid
+                   ecwlt.wGuid,
+                   ecwlt.wAgentCodeIn,
+                   ecwlt.wAgentStaffName
             FROM RollsMary_Offline.dbo.eCustWinLossTran ecwlt),
              cteAllReadCustWinLossTran
         AS (SELECT ecwlt.RowID,
@@ -913,7 +935,9 @@ BEGIN
                    ecwlt.wShowSMSRemark,
                    ecwlt.wMDAgentType,
                    ecwlt.wOpenSMSStatus,
-                   ecwlt.wGuid
+                   ecwlt.wGuid,
+                   ecwlt.wAgentCodeIn,
+                   ecwlt.wAgentStaffName
             FROM RollsMary.dbo.eCustWinLossTran ecwlt
                 LEFT JOIN cteAllWriteCustWinLossTran wcwlt
                     ON wcwlt.RowID = ecwlt.RowID
@@ -963,7 +987,9 @@ BEGIN
                    wcwlt.wShowSMSRemark,
                    wcwlt.wMDAgentType,
                    wcwlt.wOpenSMSStatus,
-                   wcwlt.wGuid
+                   wcwlt.wGuid,
+                   wcwlt.wAgentCodeIn,
+                   wcwlt.wAgentStaffName
             FROM cteAllWriteCustWinLossTran wcwlt
             UNION ALL
             SELECT rcwlt.RowID,
@@ -1010,7 +1036,9 @@ BEGIN
                    rcwlt.wShowSMSRemark,
                    rcwlt.wMDAgentType,
                    rcwlt.wOpenSMSStatus,
-                   rcwlt.wGuid
+                   rcwlt.wGuid,
+                   rcwlt.wAgentCodeIn,
+                   rcwlt.wAgentStaffName
             FROM cteAllReadCustWinLossTran rcwlt),
              cteAllCustWinLossDtl
         AS (SELECT ecwld.RowID,
@@ -1072,7 +1100,7 @@ BEGIN
                        ecwlt.wLeaveRemark AS wLeaveRemark,                                   -- nvarchar
                        ecwlt.wCustRemark AS wCustRemark,                                     -- nvarchar
                        ecwlt.wLikeRemark AS wLikeRemark,                                     -- nvarchar
-                       DATEADD(ms, 1, @sUTCTime) AS wStartTime,                              -- datetime2
+                       DATEADD(mi, 1, @sUTCTime) AS wStartTime,                              -- datetime2
                        NULL AS wEndTime,                                                     -- datetime2
                        ecwlt.wWinLoss AS wWinLoss,                                           -- numeric
                        ecwlt.wTableCodeIn AS wTableCodeIn,                                   -- varchar
@@ -1109,11 +1137,13 @@ BEGIN
                        ecwldd.wStatus AS wIpadStatus,
                        ecwldd.wEndTime AS wIpadEndTime,
                        ecwldd.wRemark AS wIpadRemark,
-                       ecwldd.wCapitalRemark_IPad AS wIpadCapitalRemark,
+                       '<' + ecwldd.wCapitalRemark_IPad + '>' AS wIpadCapitalRemark,
                        ecwldd.wLeaveRemark_IPad AS wIpadLeaveRemark,
                        ecwlt.wMDAgentType,
                        ecwlt.wOpenSMSStatus,
-                       ecwlt.wGuid
+                       ecwlt.wGuid,
+					   ecwlt.wAgentCodeIn,
+					   ecwlt.wAgentStaffName
                 FROM cteAllCustWinLossTran AS ecwlt
                     INNER JOIN #sCustWinLossRID AS scwlr
                         ON ecwlt.RowID = scwlr.RowID
@@ -1138,7 +1168,8 @@ BEGIN
         INSERT INTO #sDataSet_OfflineRIDMapping
         (
             RowID,
-            wTranDtlRID,
+			wHeadTranDtlRID ,
+			wTailTranDtlRID ,
             wTableName,
             wOfflineRID,
             wMappingStr,
@@ -1146,7 +1177,8 @@ BEGIN
 			wIsDeleted
         )
         SELECT RowID,
-               wTranDtlRID,
+			   wHeadTranDtlRID ,
+			   wTailTranDtlRID ,
                wTableName,
                wOfflineRID,
                wMappingStr,
@@ -1157,7 +1189,8 @@ BEGIN
             WITH
             (
                 RowID BIGINT,
-                wTranDtlRID BIGINT,
+				wHeadTranDtlRID BIGINT ,
+				wTailTranDtlRID BIGINT ,
                 wTableName VARCHAR(50),
                 wOfflineRID BIGINT,
                 wMappingStr VARCHAR(50),
@@ -1165,6 +1198,45 @@ BEGIN
 				wIsDeleted CHAR(1)
             );
 		--End Offline Tran Dtl Row Mapping
+
+
+        SET @sXMLStr =
+        (
+            SELECT *
+            FROM
+            (
+                SELECT
+                    --0, -- RowID - bigint
+                    scwlr.NewRowID AS wCustWinLossTranRID,                    -- wCustWinLossTranRID - bigint
+                    ecwlr.wRemarkType AS wRemarkType,                         -- wRemarkType - varchar
+                    ecwlr.wAction AS wAction,                                 -- wAction - varchar
+                    ecwlr.wAmt AS wAmt,                                       -- wAmt - numeric
+                    ecwlr.wAmtType AS wAmtType,                               -- wAmtType - varchar
+                    ecwlr.wSeqNo AS wSeqNo,                                   -- wSeqNo - smallint
+                    @sUTCTime AS wUpdDt,                                      -- wUpdDt - datetime2
+                    ISNULL(ecwlr.wDate, CONVERT(DATE, @sShiftDate)) AS wDate, -- wDate - date
+                    ecwlr.wIsAddCapital AS wIsAddCapital,                     -- wIsAddCapital - char
+                    'I' AS RecordState,
+                    ecwlr.wInputType
+                FROM RollsMary_Offline.dbo.eCustWinLossRemark AS ecwlr
+                    INNER JOIN dbo.#sCustWinLossRID AS scwlr
+                        ON ecwlr.wCustWinLossTranRID = scwlr.RowID
+            ) AS tempXML
+            FOR XML RAW('Record'), ROOT('DataSet')
+        );
+
+        IF ISNULL(@sXMLStr, '') <> ''
+        BEGIN
+            EXEC spa.SetCustWinLossRemark_Offline @sXMLStr,
+                                                  @pCompNo,
+                                                  @pNonceToken,
+												  @sRtnXML OUTPUT,
+                                                  @pErrCode OUTPUT,
+                                                  @pErrMsg OUTPUT;
+
+			--Offline Tran Dtl Row Mapping
+            EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @sRtnXML;
+
 
         /*Switch Shift update Follow Staff*/
         DECLARE @sFollowStaffXMLStr XML;
@@ -1203,7 +1275,8 @@ BEGIN
         INSERT INTO #sDataSet_OfflineRIDMapping
         (
             RowID,
-            wTranDtlRID,
+			wHeadTranDtlRID ,
+			wTailTranDtlRID ,
             wTableName,
             wOfflineRID,
             wMappingStr,
@@ -1212,6 +1285,7 @@ BEGIN
         )
         SELECT 0,
                0,
+			   0,
                'eCustWinLossStaff',
                ecwls.RowID,
                CAST(ecwls.RowID AS VARCHAR(50)) + 'U',
@@ -1310,7 +1384,8 @@ BEGIN
         INSERT INTO #sDataSet_OfflineRIDMapping
         (
             RowID,
-            wTranDtlRID,
+			wHeadTranDtlRID ,
+			wTailTranDtlRID ,
             wTableName,
             wOfflineRID,
             wMappingStr,
@@ -1319,6 +1394,7 @@ BEGIN
         )
         SELECT 0,
                0,
+			   0,
                'eTableTran',
                ett.RowID,
                CAST(ett.RowID AS VARCHAR(50)) + 'U',
@@ -1344,49 +1420,11 @@ BEGIN
                 ON ett.wTableCodeIn = scwlr.wTableCodeIn
                    AND ett.wStatus = 'O'
                    AND ett.wAgentCodeIn = scwlr.wAgentCodeIn
-                   AND ett.wCustName = scwlr.wCustName;
-
-        SET @sXMLStr =
-        (
-            SELECT *
-            FROM
-            (
-                SELECT
-                    --0, -- RowID - bigint
-                    scwlr.NewRowID AS wCustWinLossTranRID,                    -- wCustWinLossTranRID - bigint
-                    ecwlr.wRemarkType AS wRemarkType,                         -- wRemarkType - varchar
-                    ecwlr.wAction AS wAction,                                 -- wAction - varchar
-                    ecwlr.wAmt AS wAmt,                                       -- wAmt - numeric
-                    ecwlr.wAmtType AS wAmtType,                               -- wAmtType - varchar
-                    ecwlr.wSeqNo AS wSeqNo,                                   -- wSeqNo - smallint
-                    @sUTCTime AS wUpdDt,                                      -- wUpdDt - datetime2
-                    ISNULL(ecwlr.wDate, CONVERT(DATE, @sShiftDate)) AS wDate, -- wDate - date
-                    ecwlr.wIsAddCapital AS wIsAddCapital,                     -- wIsAddCapital - char
-                    'I' AS RecordState,
-                    ecwlr.wInputType
-                FROM RollsMary_Offline.dbo.eCustWinLossRemark AS ecwlr
-                    INNER JOIN dbo.#sCustWinLossRID AS scwlr
-                        ON ecwlr.wCustWinLossTranRID = scwlr.RowID
-            ) AS tempXML
-            FOR XML RAW('Record'), ROOT('DataSet')
-        );
-
-        IF ISNULL(@sXMLStr, '') <> ''
-        BEGIN
-            EXEC spa.SetCustWinLossRemark_Offline @sXMLStr,
-                                                  @pCompNo,
-                                                  @pNonceToken,
-												  @sRtnXML OUTPUT,
-                                                  @pErrCode OUTPUT,
-                                                  @pErrMsg OUTPUT;
-
-			--Offline Tran Dtl Row Mapping
-            EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @sRtnXML;
-
-            INSERT INTO #sDataSet_OfflineRIDMapping
+                   AND ett.wCustName = scwlr.wCustName;            INSERT INTO #sDataSet_OfflineRIDMapping
             (
                 RowID,
-                wTranDtlRID,
+			    wHeadTranDtlRID ,
+				wTailTranDtlRID ,
                 wTableName,
                 wOfflineRID,
                 wMappingStr,
@@ -1394,7 +1432,8 @@ BEGIN
 				wIsDeleted
             )
             SELECT RowID,
-                   wTranDtlRID,
+				   wHeadTranDtlRID ,
+				   wTailTranDtlRID ,
                    wTableName,
                    wOfflineRID,
                    wMappingStr,
@@ -1405,7 +1444,8 @@ BEGIN
                 WITH
                 (
                     RowID BIGINT,
-                    wTranDtlRID BIGINT,
+					wHeadTranDtlRID BIGINT ,
+					wTailTranDtlRID BIGINT ,
                     wTableName VARCHAR(50),
                     wOfflineRID BIGINT,
                     wMappingStr VARCHAR(50),
@@ -1476,7 +1516,8 @@ BEGIN
         SET @pOfflineRIDMappingXML =
         (
             SELECT sdsorm.RowID,
-                    sdsorm.wTranDtlRID,
+                    sdsorm.wHeadTranDtlRID,
+					sdsorm.wTailTranDtlRID,
                     sdsorm.wTableName,
                     sdsorm.wOfflineRID,
                     sdsorm.wMappingStr,

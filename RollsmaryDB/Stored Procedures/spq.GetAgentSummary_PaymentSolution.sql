@@ -28,7 +28,7 @@ BEGIN
 	--	wSolution nvarchar(1000),
 	--	wDate DATE,
 	--	wAgentCode_Display nvarchar(30),
-	--	wAgentCName nvarchar(30),
+	--	wAgentCName nvarchar(50),
 	--	wRecordCount int
 	--)
 	--select * from @RESULT

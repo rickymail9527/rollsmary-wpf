@@ -37,7 +37,7 @@ BEGIN
 		wCompCName nvarchar(30),
 		wCageCName nvarchar(30),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wUserName nvarchar(30)
     )
 	Select * from @sChipTran;return;
@@ -64,7 +64,7 @@ BEGIN
 		wCompCName nvarchar(30),
 		wCageCName nvarchar(30),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wUserName nvarchar(30)
     )
 	CREATE TABLE #TmpExcludeLineGrp(
@@ -94,15 +94,29 @@ BEGIN
 	-------------------------------------------------------------------------------------------------
 	--- 存卡
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1),
+			@sUseArcheCapitalTran VARCHAR(1)
 
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT; 	
+
+	SET @sTable = 'eCapitalTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCapitalTran OUTPUT; 	
 	;WITH cteAllChipTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wCashChip, wNNChip, wType, wRemark, wUpdBy, wCustomerRid 
 		FROM dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wCashChip, wNNChip, wType, wRemark, wUpdBy, wCustomerRid 
-		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
 	)
 	Insert into #sChipTran (wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wDepositor, wCustomerRowID, wCashChip, wNNChip, wType, 
 							wTypeDesc, wRemark, wCompCName, wCageCName, wAgentCode_Display, wAgentCName, wUserName)
@@ -136,7 +150,7 @@ BEGIN
 			FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID,wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn,wAmount, wType, wRemark, wUpdBy, wCustomerRid
-			FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArcheCapitalTran = 'Y'
 		)
 		Insert into #sChipTran (wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wDepositor, wCustomerRowID, wCashChip, wNNChip, wType, 
 								wTypeDesc, wRemark, wCompCName, wCageCName, wAgentCode_Display, wAgentCName, wUserName)

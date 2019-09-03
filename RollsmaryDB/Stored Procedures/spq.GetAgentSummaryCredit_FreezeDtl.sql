@@ -5,7 +5,7 @@ GO
 
 CREATE PROCEDURE  [spq].[GetAgentSummaryCredit_FreezeDtl] (
 	--版面：查數易-->信貸額概況V2-->凍結 金額 popup
-	--EXEC [spq].[GetAgentSummaryCredit_FreezeDtl] '1000010180','N','TWD'
+	--EXEC [spq].[GetAgentSummaryCredit_FreezeDtl] '1000010181','N','TWD'
 
 	@pAgentCodeIn VARCHAR(14) = '',
 	@pIsUpAgent CHAR(1) = 'N',

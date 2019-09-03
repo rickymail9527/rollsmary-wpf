@@ -28,8 +28,8 @@ GO
 		@pCurrCode = '', -- varchar(3)
 		@pPlayType = '', -- varchar(10)
 		@pCustType = '', -- varchar(1)
-		@pLang = 'en-GB' -- varchar(10)
-
+		@pLang = 'en-GB', -- varchar(10)
+		@pIncludeInactiveAccount = 'N' --varchar(1)
 */
 CREATE PROCEDURE [spq].[GetRptRollingLstDtl]
 (
@@ -56,7 +56,9 @@ CREATE PROCEDURE [spq].[GetRptRollingLstDtl]
 	@pPlayType			VARCHAR(10) = '',
 	@pCustType			VARCHAR(1) = '',
 	@pAgentCodeIn_CompRelate AS VARCHAR(14) = '',
-	@pLang				VARCHAR(10)
+	@pLang				VARCHAR(10),
+	@pIncludeInactiveAccount AS			VARCHAR(1),
+	@pIsExcludePropsChipAcctRolling AS VARCHAR(1) = 'N' --2019-04-10 R#57369,OP#56821,轉碼報表 5 份,加上一個CHECKBOX 叫 "不包括柴戶口轉碼",意思不顯示JJ88889, JJ88888 的轉碼數
 )
 AS
 BEGIN
@@ -103,13 +105,40 @@ BEGIN
 		wPlayType VARCHAR(10),
 		wChipCode VARCHAR(10),
 		wRefNoBPlay varchar(200),
-		wRemark nvarchar(100)
+		wRemark nvarchar(100),
+		wShowType VARCHAR(3)
 	)
 
+	CREATE TABLE #sPropsChipAcct
+	(
+		wAgentCodeIn VARCHAR(14)
+	)
+
+	CREATE TABLE #sTelebetTranAPlayBEX
+	(
+		AdmissionID BIGINT
+	)
 
 	Declare @sYear varchar(4), @sMonth varchar(2)
     Set @sYear = left(@pYearMth,4);
     Set @sMonth = substring(@pYearMth,5,2);
+
+	SET @pIsExcludePropsChipAcctRolling = (CASE WHEN ISNULL(@pIsExcludePropsChipAcctRolling,'')='' THEN 'N' ELSE @pIsExcludePropsChipAcctRolling END)
+
+	INSERT INTO #sPropsChipAcct(wAgentCodeIn)
+	SELECT wValue
+	FROM dbo.mSysTable 
+	WHERE wItemCode IN ('PROPS_CHIP_ACCT','PROPS_CHIP_ACCT_SCMV3') --JJ88888 和 JJ88889
+
+	--2019-04-15 E城碼特別Handle BE 的B數偷食算A數
+	INSERT INTO #sTelebetTranAPlayBEX(AdmissionID)
+	SELECT tt.AdmissionID
+	FROM SUNERP.dbo.TelebetTran tt WITH(NOLOCK)
+	INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti WITH(NOLOCK) ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = 'BPLAY'
+	INNER JOIN dbo.eBPlayTran ebpt WITH(NOLOCK) ON ebpt.wRefNo = ttpti.RefNo
+	INNER JOIN dbo.eBPlayTranAgent ebpta WITH(NOLOCK) ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+	WHERE ebpta.wRatio = 0
+	GROUP BY tt.AdmissionID;
 
 	-- DBML
 	/*
@@ -135,11 +164,12 @@ BEGIN
 		wUpdateUser nvarchar(30),
 		wUsrId varchar(15),
 		wCurrCode varchar(3),
+		wSettleCurrCode VARCHAR(3),
 		wPlayType VARCHAR(10),
 		wChipCode VARCHAR(10),
 		wRefNoBPlay varchar(200),
 		wRemark varchar(100),
-		wSettleCurrCode VARCHAR(3)
+		wShowType VARCHAR(3)
     );
 	SELECT * from @sRtnLst; return
 	--*/
@@ -236,14 +266,25 @@ BEGIN
 			(@pShowSubLevel ='Y'))
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
 
 	-- All RollTran
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wCompNo, wCageCodeIn, wDate, wRolling, wShift, wRollDateTime, wYear, wMonth, wFxRate, wFxRateChip, wUpdBy, wRemark
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wCageCodeIn, wDate, wRolling, wShift, wRollDateTime, wYear, wMonth, wFxRate, wFxRateChip, wUpdBy, wRemark
 		from dbo.eRollTranDtl WITH (nolock)
@@ -258,24 +299,25 @@ BEGIN
 
 	;WITH cteAllRollTran AS
 	(
-		Select RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode, wTelbSessionID
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode
+		Select RowID, wCompNo, wCageCodeIn, wRefNoBPlay, wCardCode, wAgentCodeIn, wTranNo, wShowType, wPlayType, wCustType, wChipCode, wCurrCode, wSettleCurrCode, wTelbSessionID
 		from dbo.eRollTran WITH (nolock)
 	),
 	cteAllRollTranDtlForeign AS (
 	   SELECT wTranNo FROM dbo.eRollTranDtlForeign AS ertdf
 	   UNION ALL
-	   SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+	   SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 	)
 	SELECT DISTINCT rt.* INTO #sAllRollTran
 	FROM #sAllRollTranDtl rtd WITH (nolock)
 	INNER JOIN cteAllRollTran rt ON rt.wTranNo = rtd.wTranNo
 	inner join #sTmpLevelList as v on v.wAgentCodeIn=rt.wAgentCodeIn
+	LEFT JOIN #sTelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID
 	WHERE (@pChipType = '' OR 
-	(@pChipType = 'A' AND ISNULL(rt.wShowType,'') in ('','BX','E')) OR
-	(@pChipType = 'B' AND ISNULL(rt.wShowType,'') in ('B','BG','BE')))
+	(@pChipType = 'A' AND (ISNULL(rt.wShowType,'') in ('','BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL))) OR
+	(@pChipType = 'B' AND (ISNULL(rt.wShowType,'') in ('B','BG') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NULL))))
 	AND (@pPlayType = '' or @pPlayType = rt.wPlayType)
 	AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 	AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
@@ -289,12 +331,12 @@ BEGIN
 		;with cteAllRollTranDtlForeign AS (
 			 SELECT wTranNo FROM dbo.eRollTranDtlForeign AS ertdf
 			 UNION ALL
-			 SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+			 SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 		),
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     ),
 		RollRatioSum as (
 			select wReferRID, 
@@ -307,17 +349,19 @@ BEGIN
 				rt.wSettleCurrCode,
 				wCustType = ISNULL(rt.wCustType,''),
 				wPlayType = ISNULL(rt.wPlayType,''),
-				wChipCode = ISNULL(rt.wChipCode,'')
+				wChipCode = ISNULL(rt.wChipCode,''),
+				wShowType = IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')) --2019-04-15 E城碼特別Handle BE 的B數偷食算A數,顯示為BEX
 			From #sAllRollTranDtl rd 
 				inner Join cteAllRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 				INNER JOIN #sAllRollTran rt ON rd.wTranNo = rt.wTranNo
 				inner join #sTmpLevelList as v on v.wAgentCodeIn=rt.wAgentCodeIn
 				INNER JOIN @sCompList c ON c.wCompNo = rd.wCompNo
 				INNER JOIN @sCageList ca ON ca.wCageCodeIn = rd.wCageCodeIn
+				LEFT JOIN #sTelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID --2019-04-15 E城碼特別Handle BE 的B數偷食算A數
 			WHERE 	
 				(@pChipType = '' OR 
-					(@pChipType = 'A' AND ISNULL(rt.wShowType,'') in ('','BX','E')) OR
-					(@pChipType = 'B' AND ISNULL(rt.wShowType,'') in ('B','BG','BE')))
+					(@pChipType = 'A' AND (ISNULL(rt.wShowType,'') in ('','BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL))) OR --2019-04-15 E城碼特別Handle BE 的B數偷食算A數,顯示為BEX
+					(@pChipType = 'B' AND (ISNULL(rt.wShowType,'') in ('B','BG') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NULL)))) --2019-04-15 E城碼特別Handle BE 的B數偷食算A數,顯示為BEX
 				AND (@pPlayType = '' or @pPlayType = rt.wPlayType)
 				AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 				AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
@@ -333,11 +377,11 @@ BEGIN
 				And (@pShowTour ='' or 
 					(@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from cteAllRollTranDtlForeign)) or
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
-			group by wReferRID , rt.wCurrCode, rt.wCustType, rt.wPlayType, rt.wChipCode, rt.wSettleCurrCode
+			group by wReferRID , rt.wCurrCode, rt.wCustType, rt.wPlayType, rt.wChipCode, rt.wSettleCurrCode, IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,''))
 			)
 		INSERT INTO #sTmpRollingList
 				( wCompNo, wAgentCodeIn, wCageCodeIn, wCardCode, wDate, wShift, wRollDateTime, wRolling, wCashAmt, wCapitalAmt, wIOUAmt,
-					wCIOUAmt, wMIOUAmt, wUpdBy, wCurrCode, wPlayType, wChipCode, wRefNoBPlay, wRemark, wSettleCurrCode )
+					wCIOUAmt, wMIOUAmt, wUpdBy, wCurrCode, wPlayType, wChipCode, wRefNoBPlay, wRemark, wSettleCurrCode, wShowType)
 		select 
 			rt.wCompNo, 
 			rt.wAgentCodeIn,
@@ -358,7 +402,8 @@ BEGIN
 			rs.wChipCode,
 			rt.wRefNoBPlay,
 			rd.wRemark,
-			rs.wSettleCurrCode
+			rs.wSettleCurrCode,
+			rs.wShowType
 		from #sAllRollTran rt  
 			inner join #sAllRollTranDtl rd  on rt.wTranNo = rd.wTranNo 
 			inner join RollRatioSum rs on rs.wReferRID = rd.RowID 
@@ -374,12 +419,12 @@ BEGIN
 		with cteAllRollTranDtlForeign AS (
 			 SELECT wTranNo FROM dbo.eRollTranDtlForeign AS ertdf
 			 UNION ALL
-			 SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+			 SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 		),
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     ),
 		RollRatioSum as (
 			select wReferRID, 
@@ -392,17 +437,19 @@ BEGIN
 				rt.wSettleCurrCode,
 				wCustType = ISNULL(rt.wCustType,''),
 				wPlayType = ISNULL(rt.wPlayType,''),
-				wChipCode = ISNULL(rt.wChipCode,'')
+				wChipCode = ISNULL(rt.wChipCode,''),
+				wShowType = IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')) --2019-04-15 E城碼特別Handle BE 的B數偷食算A數,顯示為BEX
 			From #sAllRollTranDtl rd 
 				inner Join cteAllRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 				INNER JOIN #sAllRollTran rt ON rd.wTranNo = rt.wTranNo
 				inner join #sTmpLevelList as v on v.wAgentCodeIn=rt.wAgentCodeIn
 				INNER JOIN @sCompList c ON c.wCompNo = rd.wCompNo
 				INNER JOIN @sCageList ca ON ca.wCageCodeIn = rd.wCageCodeIn
+				LEFT JOIN #sTelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID --2019-04-15 E城碼特別Handle BE 的B數偷食算A數
 			WHERE 	
 				(@pChipType = '' OR 
-					(@pChipType = 'A' AND ISNULL(rt.wShowType,'') in ('','BX','E')) OR
-					(@pChipType = 'B' AND ISNULL(rt.wShowType,'') in ('B','BG','BE')))
+					(@pChipType = 'A' AND (ISNULL(rt.wShowType,'') in ('','BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL))) OR --2019-04-15 E城碼特別Handle BE 的B數偷食算A數,顯示為BEX
+					(@pChipType = 'B' AND (ISNULL(rt.wShowType,'') in ('B','BG') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NULL)))) --2019-04-15 E城碼特別Handle BE 的B數偷食算A數,顯示為BEX
 				AND (@pPlayType = '' or @pPlayType = rt.wPlayType)
 				AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 				AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
@@ -419,10 +466,10 @@ BEGIN
 					(@pShowTour ='' or 
 					(@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from cteAllRollTranDtlForeign)) or
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
-			group by wReferRID, rt.wCurrCode, rt.wCustType, rt.wPlayType, rt.wChipCode, rt.wSettleCurrCode)
+			group by wReferRID, rt.wCurrCode, rt.wCustType, rt.wPlayType, rt.wChipCode, rt.wSettleCurrCode,IIF(rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL,'BEX',ISNULL(rt.wShowType,'')))
 		INSERT INTO #sTmpRollingList
 				( wCompNo, wAgentCodeIn, wCageCodeIn, wCardCode, wDate, wShift, wRollDateTime, wRolling, wCashAmt, wCapitalAmt, wIOUAmt,
-					wCIOUAmt, wMIOUAmt, wUpdBy, wCurrCode, wPlayType, wChipCode, wRefNoBPlay, wRemark, wSettleCurrCode)
+					wCIOUAmt, wMIOUAmt, wUpdBy, wCurrCode, wPlayType, wChipCode, wRefNoBPlay, wRemark, wSettleCurrCode, wShowType)
 		select 
 			rt.wCompNo,
 			rt.wAgentCodeIn, 
@@ -443,7 +490,8 @@ BEGIN
 			rs.wChipCode,
 			rt.wRefNoBPlay,
 			'' AS wRemark,
-			rs.wSettleCurrCode
+			rs.wSettleCurrCode,
+			rs.wShowType
 		from #sAllRollTran rt  
 			inner join #sAllRollTranDtl rd  on rt.wTranNo = rd.wTranNo 
 			inner join RollRatioSum rs on rs.wReferRID = rd.RowID 
@@ -466,7 +514,8 @@ BEGIN
 			rs.wChipCode, 
 			rs.wCurrCode,
 			rt.wRefNoBPlay,
-			rs.wSettleCurrCode
+			rs.wSettleCurrCode,
+			rs.wShowType
 	END
 
 
@@ -495,7 +544,8 @@ BEGIN
 		strl.wPlayType, 
 		strl.wChipCode, 
 		strl.wRefNoBPlay, 
-		strl.wRemark
+		strl.wRemark,
+		strl.wShowType
 	FROM #sTmpRollingList strl
 	inner join mAgent ag  
 		ON ag.wAgentCodeIn = strl.wAgentCodeIn
@@ -509,6 +559,10 @@ BEGIN
 		ON comp.wType = 'TT_COMPANY' AND comp.wCode = strl.wCompNo AND comp.wLang = @pLang
 	LEFT JOIN dbo.mLookUpLang cage 
 		ON cage.wType = 'TT_CAGE' AND cage.wCode = strl.wCageCodeIn AND cage.wLang = @pLang
+	LEFT JOIN #sPropsChipAcct pca 
+		ON pca.wAgentCodeIn = strl.wAgentCodeIn
+	WHERE (ag.wStatus='A' OR @pIncludeInactiveAccount='Y') AND
+		  (pca.wAgentCodeIn IS NULL OR @pIsExcludePropsChipAcctRolling = 'N')
 	ORDER BY 
 		strl.wRollDateTime desc, 
 		ag.wAgentCode
@@ -529,6 +583,13 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sAllRollTranDtl') IS NOT NULL
 		DROP TABLE #sAllRollTranDtl
+
+	IF OBJECT_ID('tempdb..#sPropsChipAcct') IS NOT NULL
+		DROP TABLE #sPropsChipAcct
+
+	IF OBJECT_ID('tempdb..#sTelebetTranAPlayBEX') IS NOT NULL
+		DROP TABLE #sTelebetTranAPlayBEX
+
 	EXEC sp_xml_removedocument @sDocHandle
 END
 

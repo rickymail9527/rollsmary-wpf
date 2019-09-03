@@ -399,6 +399,7 @@
     <Parameter Name="pIncludeLineGrpType" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pSettleCurrCode" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pExcludePropsChipAcct" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeDownAgent" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRollEnqResult">
       <Column Name="wRowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
@@ -441,6 +442,7 @@
     <Parameter Name="pIncludeLineGrpType" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pSettleCurrCode" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pExcludePropsChipAcct" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeDownAgent" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRollEnq_GrpResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />

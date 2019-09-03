@@ -42,7 +42,11 @@ AS
             @sCurMonthStartDateTime DATETIME2(7) ,
             @sCurMonthEndDateTime DATETIME2(7) ,
             @sIsCurrent VARCHAR(1) = 'Y' ,
-            @sUseArch VARCHAR(1) ,
+            --@sUseArch VARCHAR(1) ,
+			@sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentContact VARCHAR(1),
+			@sUseArcheCustWinLossTran VARCHAR(1),
             @sDefaultMainCompNo INT = 95 , --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
             @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001';
 
@@ -53,6 +57,17 @@ AS
                 @sIsCurrent = wIsCurrent
         FROM    [dbo].[fnGetMD_MthPeriod](@pYearMth)
 
+	SET @sTable = 'eAgentContact';
+	SET @sDateTime = @sCurMonthStartDateTime;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
+
+	SET @sTable = 'eCustWinLossTran';
+	SET @sDateTime = DATEADD(DAY, -90, @sCurDateTime);
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheAgentContact OUTPUT;
 	    --返回的table
 	    ;       	           
         CREATE TABLE #sRtnTable
@@ -78,7 +93,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -203,7 +218,7 @@ AS
                 GROUP BY sa.wAgentCodeIn;
 
 	--------------------------------------------------------------------------------------------------------------------------------------------
-        SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+        --SELECT  @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
 	--------------------------------------------------------------------------------------------------------------------------------------------
 
         WITH    cteAgentContactCurrentMonth
@@ -218,7 +233,7 @@ AS
                        SELECT   ac.wAgentCodeIn
                        FROM     arch.vwAgentContact ac
                                 INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheAgentContact = 'Y'
                                 AND ac.wContactDateTime BETWEEN @sCurMonthStartDateTime
                                                         AND   @sCurMonthEndDateTime
                                 AND ac.wStatus = 'A'
@@ -235,7 +250,7 @@ AS
 	/* Return value */
 	/****************/
 
-        SELECT  @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime));
+        --SELECT  @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime));
 
 	--MANAGE_AgentChangeV2-->現有戶口
 	--UNION ALL	   
@@ -256,7 +271,7 @@ AS
                                 wRollTranNo ,
                                 wStartTime
                        FROM     arch.vwCustWinLossTran AS vcwlt WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheCustWinLossTran = 'Y'
                                 AND vcwlt.wStartTime BETWEEN DATEADD(DAY, -90,
                                                               @sCurDateTime)
                                                      AND     @sCurDateTime

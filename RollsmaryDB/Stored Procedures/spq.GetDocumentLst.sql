@@ -4,9 +4,13 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetDocumentLst]
 (
+/*
+ EXEC [spq].[GetDocumentLst] 10,1,20
+*/
 	@pCompNo	INT,
 	@pPageNum	INT = 1,
 	@pPageSize	INT = 20
+
 )
 AS
 BEGIN
@@ -19,27 +23,40 @@ BEGIN
 
 	SELECT @sDbName = db_name();
 
+	    
+	SET @sSql = '
+	DECLARE
+		@pSysRemark		VARCHAR(20) = '''+ CAST(ISNULL(@pCompNo,0) AS VARCHAR(100)) + '''; ' 
+
 	SET @sWhere = ' WHERE doc.wType = ''RollingMonitor'' AND doc.wRefTable = ''eDocument'' AND doc.wStatus = ''A''';
 	IF ISNULL(@pCompNo,0) <> 0
-		SET @sWhere = @sWhere + ' AND doc.wSysRemark LIKE ''%'+ CAST(ISNULL(@pCompNo,0) AS VARCHAR(100)) + '%''';
+		SET @sWhere = @sWhere + ' AND doc.wSysRemark LIKE ''%''+ @pSysRemark + ''%''';
 
 	--查找record Count
-	SET @sSql = 'SELECT @sRowCount = COUNT(1) FROM ' + @sDbName + '_Doc.dbo.eDocument doc ' + @sWhere;
+	SET @sSql = @sSql + 'SELECT @sRowCount = COUNT(1) FROM ' + @sDbName + '_Doc.dbo.eDocument doc ' + @sWhere;
 	exec sp_executesql @sSql, N'@sRowCount AS INT OUTPUT',@sRowCount = @sRowCount OUTPUT
 
-	SET @sSql = 'SELECT 
+	SET @sSql = '
+	DECLARE
+		@sRowCount    INT = ' + CAST(ISNULL(@sRowCount,0) AS VARCHAR(100)) + ',' + '
+		@pSysRemark		VARCHAR(20) = '''+ CAST(ISNULL(@pCompNo,0) AS VARCHAR(100)) + ''',
+		@offsetRow int = '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' * ('+ CAST (ISNULL(@pPageNum,0) AS VARCHAR(100))+' - 1),
+		@pageSize int =  '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+'; ' + '
+
+	  SELECT 
     	doc.*,
 		wCName = m.wCName, 
-        wUpdByCName = s.wCName,'+ CAST(@sRowCount AS VARCHAR(20)) +' AS wCnt
+        wUpdByCName = s.wCName, @sRowCount  AS wCnt
     FROM ' + @sDbName + '_Doc.dbo.eDocument doc
     LEFT JOIN
     	dbo.mUsr s ON doc.wUpdBy = s.RowID
 	LEFT JOIN
 		dbo.mCompany m ON doc.wCompNo = m.wCompNo'+ @sWhere +'   
 	ORDER BY
-    	doc.wUpdDt DESC OFFSET '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' * ('+ CAST (ISNULL(@pPageNum,0) AS VARCHAR(100))+' - 1) ROWS 
-	FETCH NEXT '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' ROWS ONLY'; 
+    	doc.wUpdDt DESC OFFSET @offsetRow ROWS 
+	FETCH NEXT @pageSize ROWS ONLY'; 
 
+	--PRINT(@sSql)
 	exec sp_executeSql @sSql
 	/*
 	WITH cteData

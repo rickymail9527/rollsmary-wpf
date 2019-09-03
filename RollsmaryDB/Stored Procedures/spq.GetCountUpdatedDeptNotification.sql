@@ -9,8 +9,18 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
-    DECLARE @sUseArch VARCHAR(1);
-    SELECT @sUseArch = dbo.fnGetUseArch(@pLatestUpdateTime);
+    --DECLARE @sUseArch VARCHAR(1);
+    --SELECT @sUseArch = dbo.fnGetUseArch(@pLatestUpdateTime);
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheDeptNotification VARCHAR(1);
+
+	SET @sTable = 'eDeptNotification';
+	SET @sDateTime = @pLatestUpdateTime ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheDeptNotification OUTPUT;
+
     WITH cteAllDeptNotification
     AS (SELECT RowID,
                wCompNo,
@@ -21,7 +31,7 @@ BEGIN
                wCompNo,
                wUpdDt
         FROM arch.vwDeptNotification AS vdn WITH (NOLOCK)
-        WHERE @sUseArch = 'Y')
+        WHERE @sUseArcheDeptNotification = 'Y')
     SELECT COUNT(*) AS wCount,
            edn.wCompNo,
            MAX(edn.wUpdDt) AS wUpdDt

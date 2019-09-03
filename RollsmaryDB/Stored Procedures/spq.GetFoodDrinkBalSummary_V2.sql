@@ -77,20 +77,29 @@ BEGIN
 	----------------------------------------------------------------------
 	-- Transform and insert point data in temp table
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran_TryRun VARCHAR(1);
+
+	SET @sTable = 'eSettleTran_TryRun';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
+							
 	;WITH cteAllSettleTranDtlSum_TryRun AS (
 		SELECT RowID, wAgentCodeIn, wProcessType, wCurrCode, wDrinkGrp, wPoint, wGuid, wSettleTranNo, wTranType
 		FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wProcessType, wCurrCode, wDrinkGrp, wPoint, wGuid, wSettleTranNo, wTranType 
-		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	),
 	cteAllSettleTran_TryRun AS (
 	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM dbo.eSettleTran_TryRun AS esttr WITH (NOLOCK)
 	   UNION ALL
-	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	)
 	INSERT INTO #sRtnList
 	(
@@ -155,12 +164,12 @@ BEGIN
 		FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wProcessType, wCurrCode, wDrinkGrp, wPoint, wExpense, wGuid, wSettleTranNo, wTranType 
-		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	),
 	cteAllSettleTran_TryRun AS (
 	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM dbo.eSettleTran_TryRun AS esttr WITH (NOLOCK)
 	   UNION ALL
-	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	)
 	INSERT INTO #sRtnList
 	(
@@ -261,12 +270,12 @@ BEGIN
 		FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wProcessType, wDrinkGrp, wCurrCode, wExpense, wGuid, wSettleTranNo, wTranType, wRelateSettleTranNo 
-		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	),
 	cteAllSettleTran_TryRun AS (
 	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM dbo.eSettleTran_TryRun AS esttr WITH (NOLOCK)
 	   UNION ALL
-	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	), cteBeforeDeduceExp AS (
 		SELECT estds.wAgentCodeIn,
 			esttr.wLocationGrp,
@@ -372,11 +381,11 @@ BEGIN
 		FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wProcessType, wDrinkGrp, wCurrCode, wPoint, wGuid, wSettleTranNo, wTranType, wRelateSettleTranNo 
-		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	), cteAllSettleTran_TryRun AS (
 	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM dbo.eSettleTran_TryRun AS esttr WITH (NOLOCK)
 	   UNION ALL
-	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	), cteBeforeDeduceExp AS (
 		SELECT estds.wAgentCodeIn,
 			esttr.wLocationGrp,

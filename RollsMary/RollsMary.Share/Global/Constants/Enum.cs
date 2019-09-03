@@ -310,7 +310,7 @@ namespace RollsMary.Share.Global.Constants {
 
     //SMS類型 停用enum,轉用Class SMSTemplateType
     //   public enum SMSTemplateType {
-    //	NULL,
+    //  NULL,
     //       SMS_IOU,
     //       SMS_IOURTN,
     //       SMS_IOU_OPERATE,
@@ -322,7 +322,7 @@ namespace RollsMary.Share.Global.Constants {
     //       SMS_CHIPI,
     //       SMS_MANUAL,
     //       SMS_MANUAL_OPERATE,
-    //	SMS_RESEND_OPERATE,
+    //  SMS_RESEND_OPERATE,
     //       SMS_ROLLDAILY,
     //       SMS_ROLLDAILYSHARE,
     //       SMS_WELCOME,
@@ -371,8 +371,8 @@ namespace RollsMary.Share.Global.Constants {
     //       SMS_OPERATE_SETTLE_CU,
     //       SMS_OPERATE_SETTLEPROCESS,
     //       SMS_OPERATE_DAILY,
-    //	//RollsMary Operate
-    //	/*因為SMS_OPERATE_xxx舊版有用到，為了舊版可以正常運行，所以RollsMary改為SMS_OPERATE_RM_xxxx
+    //  //RollsMary Operate
+    //  /*因為SMS_OPERATE_xxx舊版有用到，為了舊版可以正常運行，所以RollsMary改為SMS_OPERATE_RM_xxxx
     //        舊版的SMS_OPERATE_xxx的Data要保留
     //        */
     //       SMS_OPERATE_RM_OPEN,
@@ -383,10 +383,10 @@ namespace RollsMary.Share.Global.Constants {
     //       SMS_OPERATE_RM_SETTLE_CU,
     //       SMS_OPERATE_RM_SETTLEPROCESS,
     //       SMS_OPERATE_RM_DAILY,
-    //	//修改佔成時候發SMS
+    //  //修改佔成時候發SMS
     //       SMS_OPERATE_RM_UPRATIO,
 
-    //	//Foreign
+    //  //Foreign
     //       SMS_FOREIGN_OPEN,
 
     //       SMS_FOREIGN_OPENCONT,
@@ -396,7 +396,7 @@ namespace RollsMary.Share.Global.Constants {
     //       SMS_FOREIGN_SETTLE_CU,
     //       SMS_FOREIGN_SETTLEPROCESS,
 
-    //	//BP Play
+    //  //BP Play
     //       SMS_BPLAY_OPEN,
 
     //       SMS_BPLAY_OPENCONT,
@@ -410,7 +410,7 @@ namespace RollsMary.Share.Global.Constants {
     //       SMS_BPLAY_IOURTN,
     //       SMS_BPLAY_ROLLING_CASH,
     //       SMS_BPLAY_ROLLING_CASH_RTN,
-    //	//--FB Play--
+    //  //--FB Play--
     //       SMS_FBPLAY_OPEN,
 
     //       SMS_FBPLAY_OPENCONT,
@@ -420,7 +420,7 @@ namespace RollsMary.Share.Global.Constants {
     //       SMS_FBPLAY_SETTLE_CU,
     //       SMS_FBPLAY_SETTLEPROCESS,
 
-    //	//Telb
+    //  //Telb
     //       SMS_TELB_NEWCUSTOMER,
     //       SMS_TELB_RESETPW,
     //       SMS_TELB_RESENDPW,
@@ -454,7 +454,7 @@ namespace RollsMary.Share.Global.Constants {
     //       SMS_PLACE_POTENTIAL_GAMBLERS,
     //       SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS,
 
-    //	// CRM
+    //  // CRM
     //       SMS_CRM_RESTAURANTBOOKING,
     //       SMS_CRM_RESTAURANTBOOKING_CANCEL,
     //       SMS_CRM_FERRYBOOKING,
@@ -498,15 +498,15 @@ namespace RollsMary.Share.Global.Constants {
     //       SMS_CRM_LEADINGBOOKING_REMINDER,
     //       SMS_CRM_PICKUPDROPOFFBOOKING_REMINDER,
 
-    //	// 會計每天集團SMS
+    //  // 會計每天集團SMS
     //       SMS_DAILY_ACCOUNT,
     //       SMS_PLACE_POTENTIAL_FOREIGN_TEL,
 
-    //	//場面玩家追蹤
+    //  //場面玩家追蹤
     //       SMS_GAMBLERS_FOLLOW,
-    //	//場面追蹤
+    //  //場面追蹤
     //       SMS_PLACE_LOCATION,
-    //	//首次入場/回流客人自動分配跟進人功能
+    //  //首次入場/回流客人自動分配跟進人功能
     //       SMS_FIRST_ROLL_FOLLOW
     //}
 
@@ -539,7 +539,8 @@ namespace RollsMary.Share.Global.Constants {
         Reject,
         RejectReserveRolling,
         Reserve,
-        GroupMarker
+        GroupMarker,
+        ATELEBETPROPSCHIP
     }
 
     /// <summary>
@@ -958,7 +959,8 @@ namespace RollsMary.Share.Global.Constants {
         FLOOR_PLAN,
         IOU,
         ROVE,
-        AgentMD
+        AgentMD,
+        POKERNEWS
     }
 
     [Flags]
@@ -979,6 +981,12 @@ namespace RollsMary.Share.Global.Constants {
         SALARY = 1 << 13,
         SALARY_COPY = 1 << 14,
         SALARY_PREVIEW = 1 << 15,
+        MD_AGENT_DOC = 1 << 16,
+        MD_CONTRACT = 1 << 17,
+        MD_PROMISSORY = 1 << 18,
+        MD_PROMISSORY_DOC = 1 << 19,
+        MD_CHEQUE = 1 << 20,
+        MD_CHEQUE_DOC = 1 << 21,
     }
 
     public enum StatusType {

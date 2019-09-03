@@ -12,17 +12,25 @@ RollingAmountCI numeric(22,4)
 )
 as
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@StartDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@StartDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @StartDate;
+		SELECT  @sUseArchRollTran = dbo.fnGetUseArchTable(@sTable, @sDateTime, @sUseArchRollTran)
 
 	;With cteAllRollTran AS
 	(
-		Select wTranNo, wDate, wCompNo, wRefNoBPlay, wTelbSessionID, wRefNoOperate from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select wTranNo, wDate, wCompNo, wRefNoBPlay, wTelbSessionID, wRefNoOperate from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select wTranNo, wDate, wCompNo, wRefNoBPlay, wTelbSessionID, wRefNoOperate from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select wFxRateChip, wFxRate, wTranNo, RowID from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select wFxRateChip, wFxRate, wTranNo, RowID from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select wFxRateChip, wFxRate, wTranNo, RowID from dbo.eRollTranDtl WITH (nolock)
 	)

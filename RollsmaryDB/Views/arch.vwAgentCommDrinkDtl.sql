@@ -10,6 +10,7 @@ GO
 
 
 
+
 CREATE VIEW [arch].[vwAgentCommDrinkDtl]
 AS
 SELECT
@@ -51,9 +52,12 @@ SELECT
     eacdd.wIsTelbRolling,
     eacdd.wIsSCGunner,
     eacdd.wPointSettleType,
-    eacdd.wCageCodeIn
+    eacdd.wCageCodeIn,
+	eacdd.wCommSettleCurrCode,
+	eacdd.wCommSettle
 FROM [RollsMary].[dbo].eAgentCommDrinkDtl AS eacdd
 WHERE 1 = 0;
+
 
 
 

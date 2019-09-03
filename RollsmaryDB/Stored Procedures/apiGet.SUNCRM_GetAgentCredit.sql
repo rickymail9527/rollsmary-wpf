@@ -26,6 +26,9 @@ BEGIN
 	--SELECT * FROM @sTemp
 	--RETURN;
 
+	SET NOCOUNT ON;
+	SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
     DECLARE
 	   @sTtlRealOutStanding	  DECIMAL(18, 4) = 0,
 	   @sTtlRealOutStanding_OD DECIMAL(18, 4) = 0,
@@ -110,6 +113,7 @@ BEGIN
 	   wTTLEXPCreditAmt			NUMERIC(18, 4) NOT NULL,
 	   wCreditAmtYellow			NUMERIC(18, 4) NOT NULL,
 	   wCreditAmtForeign		NUMERIC(18, 4) NOT NULL,
+	   wPokerCreditAmt			NUMERIC(18, 4) NOT NULL,
 	   wFreezeAmt				NUMERIC(18, 4) NOT NULL,
 	   wTTLFreezeAmt			NUMERIC(18, 4) NOT NULL,
 	   --凍M(自己)
@@ -134,18 +138,20 @@ BEGIN
 	   wOutstanding_F_loan		NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_F_Store		NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_F_NSettle	NUMERIC(18, 4) NOT NULL,
+	   wOutstanding_POKER		NUMERIC(18, 4) NOT NULL,
 	   --個人 未扣凍M 借貸 -- 未過期
 	   wOutstanding_CAP_N		NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_MTH_N		NUMERIC(18, 4) NOT NULL,
-	   wOutstanding_MASTER_N		NUMERIC(18, 4) NOT NULL,
-	   wOutstanding_CREDIT_N		NUMERIC(18, 4) NOT NULL,
+	   wOutstanding_MASTER_N	NUMERIC(18, 4) NOT NULL,
+	   wOutstanding_CREDIT_N	NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_IOU_N		NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_CIO_N		NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_CH_N		NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_Y_N			NUMERIC(18, 4) NOT NULL,
-	   wOutstanding_Y_N_loan		NUMERIC(18, 4) NOT NULL,
+	   wOutstanding_Y_N_loan	NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_F_N			NUMERIC(18, 4) NOT NULL,
-	   wOutstanding_F_N_loan		NUMERIC(18, 4) NOT NULL,
+	   wOutstanding_F_N_loan	NUMERIC(18, 4) NOT NULL,
+	   wOutstanding_POKER_N		NUMERIC(18, 4) NOT NULL,
 	   --個人 未扣凍M 借貸 -- 已過期
 	   wOutstanding_CAP_OD		NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_MTH_OD		NUMERIC(18, 4) NOT NULL,
@@ -158,6 +164,7 @@ BEGIN
 	   wOutstanding_Y_OD_loan	NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_F_OD		NUMERIC(18, 4) NOT NULL,
 	   wOutstanding_F_OD_loan	NUMERIC(18, 4) NOT NULL,
+	   wOutstanding_POKER_OD	NUMERIC(18, 4) NOT NULL,
 	   --------------------------------------------	--------------------------
 
 	   --連下線 總 借貸
@@ -176,6 +183,7 @@ BEGIN
 	   wTTLOutstanding_F_loan	NUMERIC(18, 4) NOT NULL,
 	   wTTLOutstanding_F_Store	NUMERIC(18, 4) NOT NULL,
 	   wTTLOutstanding_F_NSettle	NUMERIC(18, 4) NOT NULL,
+	   wTTLOutstanding_POKER		NUMERIC(18, 4) NOT NULL,
 	   --連下線 總 借貸 -- 未過期
 	   wTTLOutstanding_CAP_N		NUMERIC(18, 4) NOT NULL,
 	   wTTLOutstanding_MTH_N		NUMERIC(18, 4) NOT NULL,
@@ -188,6 +196,7 @@ BEGIN
 	   wTTLOutstanding_Y_N_loan	NUMERIC(18, 4) NOT NULL,
 	   wTTLOutstanding_F_N		NUMERIC(18, 4) NOT NULL,
 	   wTTLOutstanding_F_N_loan	NUMERIC(18, 4) NOT NULL,
+	   wTTLOutstanding_POKER_N		NUMERIC(18, 4) NOT NULL,
 	   --連下線 總 借貸 -- 已過期
 	   wTTLOutstanding_CAP_OD	NUMERIC(18, 4) NOT NULL,
 	   wTTLOutstanding_MTH_OD	NUMERIC(18, 4) NOT NULL,
@@ -200,6 +209,7 @@ BEGIN
 	   wTTLOutstanding_Y_OD_loan	NUMERIC(18, 4) NOT NULL,
 	   wTTLOutstanding_F_OD		NUMERIC(18, 4) NOT NULL,
 	   wTTLOutstanding_F_OD_loan	NUMERIC(18, 4) NOT NULL,
+	   wTTLOutstanding_POKER_OD		NUMERIC(18, 4) NOT NULL,
 	   ----------------------------------------------------------------------
 
 	   --連下線 已扣凍M 借貸
@@ -212,6 +222,7 @@ BEGIN
 	   wRealOutstanding_CH		NUMERIC(18, 4) NOT NULL,
 	   wRealOutstanding_Y		NUMERIC(18, 4) NOT NULL,
 	   wRealOutstanding_F		NUMERIC(18, 4) NOT NULL,
+	   wRealOutstanding_POKER		NUMERIC(18, 4) NOT NULL,
 	   --連下線 已扣凍M 借貸 -- 未過期
 	   wRealOutstanding_CAP_N	NUMERIC(18, 4) NOT NULL,
 	   wRealOutstanding_MTH_N	NUMERIC(18, 4) NOT NULL,
@@ -222,6 +233,7 @@ BEGIN
 	   wRealOutstanding_CH_N		NUMERIC(18, 4) NOT NULL,
 	   wRealOutstanding_Y_N		NUMERIC(18, 4) NOT NULL,
 	   wRealOutstanding_F_N		NUMERIC(18, 4) NOT NULL,
+	   wRealOutstanding_POKER_N		NUMERIC(18, 4) NOT NULL,
 	   --連下線 已扣凍M 借貸 -- 已過期
 	   wRealOutstanding_CAP_OD	NUMERIC(18, 4) NOT NULL,
 	   wRealOutstanding_MTH_OD	NUMERIC(18, 4) NOT NULL,
@@ -232,6 +244,7 @@ BEGIN
 	   wRealOutstanding_CH_OD	NUMERIC(18, 4) NOT NULL,
 	   wRealOutstanding_Y_OD		NUMERIC(18, 4) NOT NULL,
 	   wRealOutstanding_F_OD		NUMERIC(18, 4) NOT NULL,
+	   wRealOutstanding_POKER_OD		NUMERIC(18, 4) NOT NULL,
 	   --------------------------------------------------------------------
 
 	   --罰息
@@ -244,22 +257,22 @@ BEGIN
 	   wDnLvlAgentCodeIn		VARCHAR(14)
     );
 
-    INSERT INTO @ResultData EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn, 'N', 'A';
+    INSERT INTO @ResultData EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn, 'N', 'A','HKD';
 
     SELECT
 	   @sTtlRealOutStanding
 	   = (
 	  -- wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT + wRealOutstanding_IOU + wRealOutstanding_CIO + wOutstanding_CH + wRealOutstanding_Y
 		 --+ wRealOutstanding_F
-		 wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow
+		 wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow + wPokerCreditAmt
 		),
 	   @sTtlRealOutStanding_OD
 		  = (wRealOutstanding_CAP_OD + wRealOutstanding_MTH_OD + wRealOutstanding_MASTER_OD + wRealOutstanding_CREDIT_OD + wRealOutstanding_IOU_OD + wRealOutstanding_CIO_OD + wOutstanding_CH_OD
-			+ wRealOutstanding_Y_OD + wRealOutstanding_F_OD
+			+ wRealOutstanding_Y_OD + wRealOutstanding_F_OD + wRealOutstanding_POKER_OD
 		    ),
 	   @sTtlRealOutStanding_N
 		  = (wRealOutstanding_CAP_N + wRealOutstanding_MTH_N + wRealOutstanding_MASTER_N + wRealOutstanding_CREDIT_N + wRealOutstanding_IOU_N + wRealOutstanding_CIO_N + wOutstanding_CH_N
-			+ wRealOutstanding_Y_N + wRealOutstanding_F_N
+			+ wRealOutstanding_Y_N + wRealOutstanding_F_N + wRealOutstanding_POKER_N
 		    )
     FROM @ResultData;
 
@@ -275,5 +288,7 @@ BEGIN
 	   @sTtlRealOutStanding_N AS wTtlRealOutStanding_N,
 	   @wCreditCapitalAmt AS wCreditCapitalAmt;
 END;
+
+
 
 GO

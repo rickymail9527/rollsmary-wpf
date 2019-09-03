@@ -61,7 +61,8 @@ BEGIN
 	--	wIsNormalM				NVARCHAR(1),
 	--	wIsCheckOut				NVARCHAR(1),
 	--	wIsFreeze				NVARCHAR(1),
-	--	wUpdBy					NVARCHAR(30)
+	--	wUpdBy					NVARCHAR(30),
+	--  wCageCName				NVARCHAR(30)
 	--);
 	--SELECT * FROM @Rtn
 	
@@ -87,7 +88,7 @@ BEGIN
 	--	wIsCheckOut				NVARCHAR(1),
 	--	wIsFreeze				NVARCHAR(1),
 	--	wUpdBy					NVARCHAR(30)
-
+	--	wCageCName				NVARCHAR(30)
 	--);
     ---------------------------------------------------------------------
     
@@ -179,7 +180,8 @@ BEGIN
 				wIsNormalM = 'Y',
 				wIsCheckOut = 'Y',
 				wIsFreeze = 'N',
-				iou.wUpdBy
+				iou.wUpdBy,
+				mcg.wCName AS wCageCName
 			FROM
 					eIOUTran iou		
 				INNER JOIN 
@@ -188,6 +190,8 @@ BEGIN
 					mAgent ag on ag.wAgentCodeIn = v.wAgentCodeIn and ag.wType='AGENT'
 				LEFT JOIN 
 					mCompany mc on iou.wCompNo = mc.wCompNo
+				LEFT JOIN
+					dbo.mCage mcg ON mcg.wCageCodeIn = iou.wCageCodeIn
 			WHERE		
 				RIGHT(iou.wTranType, 1) = 'O'
 			AND
@@ -227,7 +231,8 @@ BEGIN
 				wIsNormalM = 'N',
 				wIsCheckOut = CASE WHEN wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END ,
 				wIsFreeze = 'N',
-				iou.wUpdBy
+				iou.wUpdBy,
+				mcg.wCName AS wCageCName
 			FROM
 					eSpecialIOUTran iou		
 				INNER JOIN 
@@ -238,6 +243,8 @@ BEGIN
 					mCompany mc on iou.wCompNo =mc.wCompNo
 				LEFT JOIN
 					 mLookup lk on lk.wCode=iou.wSite  and lk.wType ='IOUSITE'
+				LEFT JOIN 
+					dbo.mCage mcg ON mcg.wCageCodeIn = iou.wCageCodeIn
 
 			WHERE		
 				RIGHT(iou.wTranType, 1) = 'O'
@@ -276,7 +283,8 @@ BEGIN
 				wIsNormalM = 'N',
 				wIsCheckOut = 'Y',
 				wIsFreeze = 'Y',
-				wUpdBy = -1
+				wUpdBy = -1,
+				wCageCName = ''
 			FROM
 					eCapitalTranFreezeDtl  ecf
 				INNER JOIN 
@@ -319,8 +327,8 @@ BEGIN
 			wIsNormalM,
 			wIsCheckOut,
 			wIsFreeze,
-			wUpdBy = mu.wCName
-		
+			wUpdBy = mu.wCName,
+			iou.wCageCName
 	 FROM 
 		cteIOU iou
 	LEFT JOIN 

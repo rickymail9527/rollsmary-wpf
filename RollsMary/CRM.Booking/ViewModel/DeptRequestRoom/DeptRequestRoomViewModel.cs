@@ -279,9 +279,12 @@ namespace CRM.Booking.ViewModels {
         private void OnRecievedDeptRoomMessage(string message) {
             switch (message) {
                 case "Saved_Command":
-                    this.CalendarVM.LoadData();
-                    this.WeekCalendarVM.LoadData();
-                    this.RoomRequestSummaryVM.LoadData();
+                    // 如果SignalR連接上，由SignalR推送Update數據
+                    if (!SysInfo.SignalRConnected) {
+                        this.CalendarVM.LoadData();
+                        this.WeekCalendarVM.LoadData();
+                        this.RoomRequestSummaryVM.LoadData();
+                    }
                     break;
                 default:
                     break;
@@ -289,8 +292,11 @@ namespace CRM.Booking.ViewModels {
         }
 
         private void OnRecievedRoomResponseMessage(long roomReqRid) {
-            this.RoomRequestVM.LoadData(roomReqRid, false);
-            this.RoomRequestVM.LoadDeptReqRoomSummary();
+            // 如果SignalR連接上，由SignalR推送Update數據
+            if (!SysInfo.SignalRConnected) {
+                this.RoomRequestVM.LoadData(roomReqRid, false);
+                this.RoomRequestVM.LoadDeptReqRoomSummary();
+            }
         }
 
         private void OnRecievedDeptRoomLogMessage(string rquestNo) {
@@ -323,12 +329,12 @@ namespace CRM.Booking.ViewModels {
                                     this.UpdateRoomRequest(_repLst.Select(item => item.wDeptReqRoomRid).ToArray());
                                 }
                                 break;
-                            case "DeptReqRoom": {
-                                    var _repLst = JsonConvert.DeserializeObject<List<GetDeptRequestRoomLstResult>>(_changedData);
-                                    this.UpdateCalendarAndSummary();
-                                    this.UpdateRoomRequest(_repLst.Select(item => item.RowID).ToArray());
-                                }
-                                break;
+                            //case "DeptReqRoom": {
+                            //        var _repLst = JsonConvert.DeserializeObject<List<GetDeptRequestRoomLstResult>>(_changedData);
+                            //        this.UpdateCalendarAndSummary();
+                            //        this.UpdateRoomRequest(_repLst.Select(item => item.RowID).ToArray());
+                            //    }
+                            //    break;
                             default:
                                 break;
                         }

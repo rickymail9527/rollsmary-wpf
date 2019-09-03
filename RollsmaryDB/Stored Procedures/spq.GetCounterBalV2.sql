@@ -384,13 +384,22 @@ BEGIN
 		AND isnull(wShowType,'')=@pShowType
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sStartDate)
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sStartDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sStartDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 
+							
 	-- All Roll Tran Data
 	;With cteAllRollTranDtl AS
 	(
-		Select RowID, wDate, wShift, wTranNo, wRolling, wCompNo, wCageCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wDate, wShift, wTranNo, wRolling, wCompNo, wCageCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wDate, wShift, wTranNo, wRolling, wCompNo, wCageCodeIn from dbo.eRollTranDtl WITH (nolock)
 	)
@@ -401,7 +410,7 @@ BEGIN
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wAgentCodeIn, wChipCode, wShowType, wCompNo, wCageCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wAgentCodeIn, wChipCode, wShowType, wCompNo, wCageCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wChipCode, wShowType, wCompNo, wCageCodeIn from dbo.eRollTran WITH (nolock)
 	)
@@ -485,9 +494,9 @@ BEGIN
 				SELECT RowID, wTranType, wAmount, wAgentCodeIn, wDate, wShift, wCompNo, wCageCodeIn, wCurrCode  
 				FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 		     )
-			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
+			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
 					FROM cteAllIOUTran iou inner join mAgent ag on iou.wAgentCodeIn = ag.wAgentCodeIn 
-					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
+					WHERE (wTranType in ('SO', 'SR', 'IO','PO','IR', 'CIO', 'CIR','PR'))
 					And (wDate<@pDate Or 
 						(wDate=@pDate And wShift<=@pShift))
 					And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp Or ag.wViewGrp=@sLineGrp) 
@@ -598,9 +607,9 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wTranType, wAmount, wAgentCodeIn, wDate, wShift, wCompNo, wCageCodeIn, wCurrCode FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 		     )
-			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
+			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
 					FROM cteAllIOUTran iou inner join mAgent ag WITH (NOLOCK) on iou.wAgentCodeIn = ag.wAgentCodeIn 
-					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
+					WHERE (wTranType in ('SO', 'SR', 'IO', 'PO','IR', 'CIO', 'CIR','PR'))
 					And (wDate<@pDate Or 
 						(wDate=@pDate And wShift<=@pShift))
 					And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp OR ag.wViewGrp=@sLineGrp) AND iou.wCompNo=@pCompNo AND iou.wCageCodeIn =@pCageCodeIn 

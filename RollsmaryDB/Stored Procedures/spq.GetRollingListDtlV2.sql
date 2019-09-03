@@ -2,14 +2,19 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-/*
-	轉碼細數列表
-*/
+
 CREATE PROCEDURE [spq].[GetRollingListDtlV2]
 (
+/*
+	轉碼細數列表
+  2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE (Save到eCounterBal.wShowType='BE')
+  2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+*/
 	@pAgentCodeIn 		AS varchar(14) = '',
 	@pShowSubLevel		as varchar(1),  -- Y = 下線 / N = 單一
-    @pCompNo			AS VARCHAR(200) = '',
+	@pCompNoXML				XML,
+    --@pCompNo			AS VARCHAR(200) = '',
+	@pCageXML			AS	XML,
     @pShiftDate			AS DATETIME = NULL,
 	@pShift	            AS varchar(1) ,
 	@pFDate				as datetime = null,
@@ -22,7 +27,7 @@ CREATE PROCEDURE [spq].[GetRollingListDtlV2]
 	@pRtnCur	  		AS VARCHAR(3) = 'HKD',
 	@pLocationGrp		AS 	varchar(15) = 'mac01',
 	@pCounterChipCode	AS	VARCHAR(10) = '',
-	@pShowType			AS	VARCHAR(3)=''			-- ''=正常, 'B'=B數	
+	@pShowType			AS	VARCHAR(3)=''			-- ''=正常, B=B數, EAB/TAB=好E投(但Save到eCounterBal.wShowType='BE')  
 )
 AS
 BEGIN
@@ -51,8 +56,22 @@ BEGIN
 
 	--SELECT * FROM @result
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+	DECLARE	@sDocHandle INT;
 
 	SELECT 
 	wLocationGrp
@@ -73,6 +92,11 @@ BEGIN
         wCompNo int primary key
     );
     
+	DECLARE @sCageList TABLE
+    (
+		wCageCodeIn VARCHAR(14) PRIMARY KEY
+	);
+
    	Create table #TmpExcludeAgentLst
 	(
 		rCompNo			INT,
@@ -107,12 +131,52 @@ BEGIN
     ---------------------------------------------------------------------
     --Declare @sAgentCount int, @sEndDateTime as datetime
     IF (@pIncludeOthLineGrp = 'N') begin
+		--INSERT INTO #TmpExcludeAgentLst(rAgentCodeIn,rCompNo)
+		--	SELECT rAgentCodeIn,rCompNo FROM dbo.fnCounterExcludeLineGrpByStr(@pCompNo)
 		INSERT INTO #TmpExcludeAgentLst(rAgentCodeIn,rCompNo)
-			SELECT rAgentCodeIn,rCompNo FROM dbo.fnCounterExcludeLineGrpByStr(@pCompNo)
+			SELECT rAgentCodeIn,rCompNo FROM dbo.fnCounterExcludeLineGrpByStr((SELECT stuff( (SELECT ','+ CONVERT(varchar(15),c.wCompNo)
+				   FROM @sCompList c
+				   FOR XML PATH(''), TYPE).value('.', 'varchar(200)'),1,1,'')))
 	END
 	--
-    Insert into @sCompList Select distinct item from dbo.fnSplit(@pCompNo, ',');
-    Delete from @sCompList Where wCompNo is null;
+    --Insert into @sCompList Select distinct item from dbo.fnSplit(@pCompNo, ',');
+    --Delete from @sCompList Where wCompNo is null;
+
+	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pCompNoXML;
+	    
+	INSERT INTO
+		@sCompList
+	SELECT distinct
+		*	
+	FROM
+		OPENXML (@sDocHandle, 'DataSet/Record', 1)
+		WITH (
+			wCompNo INT
+	    );
+
+	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pCageXML;
+	    
+	INSERT INTO
+		@sCageList
+	SELECT distinct
+		*	
+	FROM
+		OPENXML (@sDocHandle, 'DataSet/Record', 1)
+		WITH (
+			wCageCodeIn VARCHAR(14)
+	    );
+
+	delete from @sCompList where wCompNo = '';
+	delete from @sCageList where wCageCodeIn = '';
+
+	--Handle No Cage Input 
+	IF NOT EXISTS (SELECT 1 from @sCageList) 
+	BEGIN
+		INSERT INTO @sCageList
+		SELECT distinct ca.wCageCodeIn
+		from dbo.mCage ca
+		inner join @sCompList sc ON sc.wCompNo = ca.wCompNo
+	END
     ---------------------------------------------------------------------
 
 	-- SHR_MODE ----------------------------------------------------------------
@@ -216,29 +280,32 @@ BEGIN
 	-- All Roll Tran
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wChipCode, wCardCode, wCurrCode, wFxRate from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo,wCageCodeIn, wChipCode, wCardCode, wCurrCode, wFxRate from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wChipCode, wCardCode, wCurrCode, wFxRate from dbo.eRollTran WITH (nolock)
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo,wCageCodeIn, wChipCode, wCardCode, wCurrCode, wFxRate from dbo.eRollTran WITH (nolock)
 	),
 	cteAllRollTranDtlForeign AS (
 		SELECT wTranNo FROM dbo.eRollTranDtlForeign AS ertdf
 		UNION ALL
-		SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+		SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
      )
 	SELECT rt.* INTO #sAllRollTran
 	FROM #sTmpLevelList v
 	INNER JOIN cteAllRollTran rt  on v.wAgentCodeIn = rt.wAgentCodeIn
-	INNER JOIn @sCompList c ON c.wCompNo = rt.wCompNo
+	INNER JOIN @sCompList c ON c.wCompNo = rt.wCompNo
+	INNER JOIN @sCageList ca ON ca.wCageCodeIn = rt.wCageCodeIn
 	WHERE (@pShowTour ='' or 
 					(@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from cteAllRollTranDtlForeign)) or
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
-	AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
-		OR (@pShowType<>'' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+	-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+	AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
+		    OR ((@pShowType = 'EAB' OR @pShowType = 'TAB')  and  rt.wShowType IN ('BE', 'E') ) -- 2018-08-13 OP#20985 好E投櫃數表
+		OR (@pShowType<>'' AND @pShowType <> 'EAB'  AND @pShowType <> 'TAB' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
 
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wYear, wMonth, wDate, wRollDateTime, wShift, wCurrCode, wCompNo, wUpdBy, wRolling 
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran= 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wYear, wMonth, wDate, wRollDateTime, wShift, wCurrCode, wCompNo, wUpdBy, wRolling 
 		from dbo.eRollTranDtl WITH (nolock)
@@ -258,12 +325,12 @@ BEGIN
 		;with cteAllRollTranDtlForeign AS (
 		    SELECT wTranNo FROM dbo.eRollTranDtlForeign AS ertdf
 		    UNION ALL
-		    SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+		    SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 	     ),
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     ),
 		RollRatioSum as (
 			select wReferRID, 
@@ -282,8 +349,10 @@ BEGIN
 				INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mc.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
 			WHERE 
 			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-			AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
-				OR (@pShowType<>'' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+			-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+			AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='')  
+				OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType   IN ('BE', 'E') ) ----2018-08-13 OP#20985 好E投櫃數表
+				OR (@pShowType<>''  AND @pShowType <> 'EAB' AND @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
 			group by wReferRID ,rd.wCurrCode
 			)
 		select c.wCName as wCompName, ag.wAgentCode, ag.wAgentCode_Display, rt.wCardCode, ag.wCName as wAgentName, rd.wDate, rd.wShift, 
@@ -297,9 +366,11 @@ BEGIN
 			inner join #sTmpLevelList as v on v.wAgentCodeIn=rt.wAgentCodeIn
 			inner join mCompany mc on rd.wCompNo = mc.wCompNo
 			INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mc.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
+			INNER JOIN @sCompList cp ON cp.wCompNo = rt.wCompNo
+			INNER JOIN @sCageList ca ON ca.wCageCodeIn = rt.wCageCodeIn
 		where
 			ag.wType = 'agent'
-		AND	(ISNULL(@pCompNo,'') = '' OR rt.wCompNo In (Select wCompNo From @sCompList))
+		--AND	(ISNULL(@pCompNo,'') = '' OR rt.wCompNo In (Select wCompNo From @sCompList))
 		AND	(@pShiftDate is null or (rd.wDate = @pShiftDate and rd.wShift = @pShift))
 		AND rd.wYear = (case when @sYear = '' then rd.wYear else @sYear end)
 		AND rd.wMonth = (case when @sMonth = '' then rd.wMonth else @sMonth end)
@@ -312,8 +383,11 @@ BEGIN
 					(@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from cteAllRollTranDtlForeign)) or
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
 		AND (rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-		AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
-			OR (@pShowType<>'' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+		-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+		AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
+			OR ((@pShowType = 'EAB' OR @pShowType = 'TAB')  and rt.wShowType IN ('BE', 'E') ) --2018-08-13 OP#20985 好E投櫃數表
+			OR (@pShowType<>''  AND @pShowType <> 'EAB' AND  @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+
 		ORDER BY rd.wRollDateTime desc, ag.wAgentCode 
 	END
 	ELSE BEGIN  
@@ -321,12 +395,12 @@ BEGIN
 		;with cteAllRollTranDtlForeign AS (
 		    SELECT wTranNo FROM dbo.eRollTranDtlForeign AS ertdf
 		    UNION ALL
-		    SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+		    SELECT wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 	     ),
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     ),
 		RollRatioSum as (
 			select wReferRID, 
@@ -343,9 +417,11 @@ BEGIN
 				inner join mCompany mc on rd.wCompNo = mc.wCompNo
 				INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mc.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
 			WHERE 
-			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-			AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
-				OR (@pShowType<>'' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')	
+			-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+			AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
+				OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType   IN ('BE', 'E') )--2018-08-13 OP#20985 好E投櫃數表
+				OR (@pShowType<>''  AND @pShowType <> 'EAB' AND  @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
 			group by wReferRID,rd.wCurrCode)
 		SELECT c.wCName AS wCompName
 			,ag.wAgentCode
@@ -372,10 +448,12 @@ BEGIN
 			INNER JOIN #sRollCombo rc ON rc.wLocationGrp = c.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
 
 			left join mUsr usr  on usr.RowID = rd.wUpdBy  
-			inner join #sTmpLevelList as v on v.wAgentCodeIn=rt.wAgentCodeIn			
+			inner join #sTmpLevelList as v on v.wAgentCodeIn=rt.wAgentCodeIn	
+			INNER JOIN @sCompList cp ON cp.wCompNo = rt.wCompNo
+			INNER JOIN @sCageList ca ON ca.wCageCodeIn = rt.wCageCodeIn		
 		where
 			ag.wType = 'agent'
-		AND	(ISNULL(@pCompNo,'') = '' OR rt.wCompNo In (Select wCompNo From @sCompList))
+		--AND	(ISNULL(@pCompNo,'') = '' OR rt.wCompNo In (Select wCompNo From @sCompList))
 		AND	(@pShiftDate is null or (rd.wDate = @pShiftDate and rd.wShift = @pShift))
 		AND rd.wYear = (case when @sYear = '' then rd.wYear else @sYear end)
 		AND rd.wMonth = (case when @sMonth = '' then rd.wMonth else @sMonth end)
@@ -388,8 +466,10 @@ BEGIN
 					(@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from cteAllRollTranDtlForeign)) or
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
 		AND (rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-		AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
-			OR (@pShowType<>'' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+		-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+		AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
+			OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType  IN ('BE', 'E') ) --2018-08-13 OP#20985 好E投櫃數表
+			OR (@pShowType<>''  AND @pShowType <> 'EAB' AND @pShowType <> 'TAB' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
 		GROUP BY c.wCName, ag.wAgentCode_Display, ag.wAgentCode, ag.wCName, rd.wDate, rd.wShift, 
 			rd.wRollDateTime, 
 			usr.wCName,rs.wCurrCode

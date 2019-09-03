@@ -262,6 +262,58 @@
         </Style.Triggers>
     </Style>
 
+    <Style
+        x:Key="ButtonStyle_ListView_Edit_V3"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnEdit}" />
+        <Setter Property="MinWidth" Value="30" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock
+                        Foreground="{StaticResource Brush_PathForeground}"
+                        Style="{StaticResource FontAwesome}"
+                        Text="&#xf040;" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <TextBlock
+                                Foreground="SkyBlue"
+                                Style="{StaticResource FontAwesome}"
+                                Text="&#xf040;" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <TextBlock
+                                Foreground="Gray"
+                                Style="{StaticResource FontAwesome}"
+                                Text="&#xf040;" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <!--  Grid Assign Button  -->
     <Style
         x:Key="ButtonStyle_ListView_Assign"
@@ -4117,10 +4169,16 @@
         <Setter Property="ContentTemplate">
             <Setter.Value>
                 <DataTemplate>
-                    <TextBlock
+                    <!--<TextBlock
                         Foreground="{StaticResource Brush_PathForeground}"
                         Style="{StaticResource FontAwesome}"
-                        Text="&#xf0f5;" />
+                        Text="&#xf0f5;" />-->
+                    <TextBlock>
+                        <Image
+                            Width="20"
+                            Height="20"
+                            Source="/RollsMary.Share;Component/Resources/images/group-10.png" />
+                    </TextBlock>
                 </DataTemplate>
             </Setter.Value>
         </Setter>
@@ -4131,10 +4189,16 @@
                 <Setter Property="ContentTemplate">
                     <Setter.Value>
                         <DataTemplate>
-                            <TextBlock
+                            <!--<TextBlock
                                 Foreground="SkyBlue"
                                 Style="{StaticResource FontAwesome}"
-                                Text="&#xf0f5;" />
+                                Text="&#xf0f5;" />-->
+                            <TextBlock Foreground="SkyBlue">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Source="/RollsMary.Share;Component/Resources/images/group-10.png" />
+                            </TextBlock>
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -4144,10 +4208,16 @@
                 <Setter Property="ContentTemplate">
                     <Setter.Value>
                         <DataTemplate>
-                            <TextBlock
+                            <!--<TextBlock
                                 Foreground="Gray"
                                 Style="{StaticResource FontAwesome}"
-                                Text="&#xf0f5;" />
+                                Text="&#xf0f5;" />-->
+                            <TextBlock Foreground="Gray">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Source="/RollsMary.Share;Component/Resources/images/group-10.png" />
+                            </TextBlock>
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>

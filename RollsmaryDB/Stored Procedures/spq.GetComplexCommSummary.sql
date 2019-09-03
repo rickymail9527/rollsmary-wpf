@@ -30,7 +30,7 @@ BEGIN
 	/* For edmx*/
 	/*
 	DECLARE @rtn TABLE (
-		wType VARCHAR(10),
+		wType VARCHAR(25),
 		wStatus CHAR(1),
 		wLocation varchar(50),
 		wLocationName NVARCHAR(50),
@@ -49,7 +49,7 @@ BEGIN
 		)
 
 	CREATE TABLE #rtn (
-		wType VARCHAR(10),
+		wType VARCHAR(25),
 		wStatus CHAR(1),
 		wLocation VARCHAR(50),
 		wLocationName NVARCHAR(50),
@@ -229,6 +229,46 @@ BEGIN
 			estds.wSettleCurrCode,
 			mc2.wCName
 
+		--OP#23106, 綜合出糧管理加入特批佣金差資料
+		;WITH cteTempAgentCodeIn AS(
+			SELECT cstds.wAgentCodeIn
+			FROM #sTemp cstds
+			GROUP BY cstds.wAgentCodeIn
+		)
+		INSERT INTO #rtn (
+			wType,
+			wStatus,
+			wLocation,
+			wLocationName,
+			wCurrCode,
+			wCurrCodeCName,
+			wPaidComm
+			)
+		SELECT CASE WHEN (estisc.wRecType = 'HOLD_COMM') THEN 'HOLD_SPECCOMM_ALL' ELSE 'EXPIRE_SPECCOMM_ALL' END,
+			   'C',
+			   mc.wLocation,
+			   mlu.wTitle,
+			   estisc.wCurrCode,
+			   mc2.wCName,
+			   SUM(estisc.wSpecialComm)
+		FROM dbo.eSettleTranIOUSpecialComm estisc
+		INNER JOIN cteTempAgentCodeIn ta
+			ON ta.wAgentCodeIn = estisc.wAgentCodeIn
+		INNER JOIN dbo.mCompany mc
+			ON mc.wCompNo = estisc.wSettleCompNo
+		LEFT JOIN dbo.mLookUp mlu
+			ON mlu.wType = 'COUNTRY'
+				AND mc.wLocation = mlu.wCode
+		LEFT JOIN dbo.mCurrency mc2
+			ON mc2.wCurrCode = estisc.wCurrCode
+		WHERE estisc.wRecType IN ('HOLD_COMM','EXPIRE_COMM')
+		GROUP BY estisc.wRecType,
+			mc.wLocation,
+			mlu.wTitle,
+			estisc.wCurrCode,
+			mc2.wCName
+
+
 		----------------------------------------------------------------
 		-- Add positive commission 
 		;WITH cteAllSettleTran AS (
@@ -295,6 +335,47 @@ BEGIN
 			a.wCurrCode,
 			a.wCurrCodeCName
 
+		--OP#23106, 綜合出糧管理加入特批佣金差資料
+		;WITH cteTempAgentCodeIn AS(
+			SELECT cstds.wAgentCodeIn
+			FROM #sTemp cstds
+			GROUP BY cstds.wAgentCodeIn
+		)
+		INSERT INTO #rtn (
+			wType,
+			wStatus,
+			wLocation,
+			wLocationName,
+			wCurrCode,
+			wCurrCodeCName,
+			wPaidComm
+			)
+		SELECT CASE WHEN (estisc.wRecType = 'HOLD_COMM') THEN 'HOLD_SPECCOMM_POSITIVE' ELSE 'EXPIRE_SPECCOMM_POSITIVE' END,
+			   'C',
+			   mc.wLocation,
+			   mlu.wTitle,
+			   estisc.wCurrCode,
+			   mc2.wCName,
+			   SUM(estisc.wSpecialComm)
+		FROM dbo.eSettleTranIOUSpecialComm estisc
+		INNER JOIN cteTempAgentCodeIn ta
+			ON ta.wAgentCodeIn = estisc.wAgentCodeIn
+		INNER JOIN dbo.mCompany mc
+			ON mc.wCompNo = estisc.wSettleCompNo
+		LEFT JOIN dbo.mLookUp mlu
+			ON mlu.wType = 'COUNTRY'
+				AND mc.wLocation = mlu.wCode
+		LEFT JOIN dbo.mCurrency mc2
+			ON mc2.wCurrCode = estisc.wCurrCode
+		WHERE estisc.wRecType IN ('HOLD_COMM','EXPIRE_COMM')
+		GROUP BY estisc.wRecType,
+			mc.wLocation,
+			mlu.wTitle,
+			estisc.wCurrCode,
+			mc2.wCName
+		HAVING SUM(estisc.wSpecialComm) > 0
+
+
 		----------------------------------------------------------------
 		-- Add negative commission 
 		;WITH cteAllSettleTran AS (
@@ -360,6 +441,46 @@ BEGIN
 			a.wLocationName,
 			a.wCurrCode,
 			a.wCurrCodeCName
+
+		--OP#23106, 綜合出糧管理加入特批佣金差資料
+		;WITH cteTempAgentCodeIn AS(
+			SELECT cstds.wAgentCodeIn
+			FROM #sTemp cstds
+			GROUP BY cstds.wAgentCodeIn
+		)
+		INSERT INTO #rtn (
+			wType,
+			wStatus,
+			wLocation,
+			wLocationName,
+			wCurrCode,
+			wCurrCodeCName,
+			wPaidComm
+			)
+		SELECT CASE WHEN (estisc.wRecType = 'HOLD_COMM') THEN 'HOLD_SPECCOMM_NEGATIVE' ELSE 'EXPIRE_SPECCOMM_NEGATIVE' END ,
+			   'C',
+			   mc.wLocation,
+			   mlu.wTitle,
+			   estisc.wCurrCode,
+			   mc2.wCName,
+			   SUM(estisc.wSpecialComm)
+		FROM dbo.eSettleTranIOUSpecialComm estisc
+		INNER JOIN cteTempAgentCodeIn ta
+			ON ta.wAgentCodeIn = estisc.wAgentCodeIn
+		INNER JOIN dbo.mCompany mc
+			ON mc.wCompNo = estisc.wSettleCompNo
+		LEFT JOIN dbo.mLookUp mlu
+			ON mlu.wType = 'COUNTRY'
+				AND mc.wLocation = mlu.wCode
+		LEFT JOIN dbo.mCurrency mc2
+			ON mc2.wCurrCode = estisc.wCurrCode
+		WHERE estisc.wRecType IN ('HOLD_COMM','EXPIRE_COMM')
+		GROUP BY estisc.wRecType,
+			mc.wLocation,
+			mlu.wTitle,
+			estisc.wCurrCode,
+			mc2.wCName
+		HAVING SUM(estisc.wSpecialComm) < 0
 	END
 	ELSE IF (@pIsTryRun = 'Y')
 	BEGIN
@@ -508,6 +629,45 @@ BEGIN
 			estds.wSettleCurrCode,
 			mc2.wCName
 
+		--OP#23106, 綜合出糧管理加入特批佣金差資料
+		;WITH cteTempAgentCodeIn AS(
+			SELECT cstds.wAgentCodeIn
+			FROM #sTemp cstds
+			GROUP BY cstds.wAgentCodeIn
+		)
+		INSERT INTO #rtn (
+			wType,
+			wStatus,
+			wLocation,
+			wLocationName,
+			wCurrCode,
+			wCurrCodeCName,
+			wPaidComm
+			)
+		SELECT CASE WHEN (estisctr.wRecType = 'HOLD_COMM') THEN 'HOLD_SPECCOMM_ALL' ELSE 'EXPIRE_SPECCOMM_ALL' END,
+			   'C',
+			   mc.wLocation,
+			   mlu.wTitle,
+			   estisctr.wCurrCode,
+			   mc2.wCName,
+			   SUM(estisctr.wSpecialComm)
+		FROM dbo.eSettleTranIOUSpecialComm_TryRun estisctr
+		INNER JOIN cteTempAgentCodeIn ta
+			ON ta.wAgentCodeIn = estisctr.wAgentCodeIn
+		INNER JOIN dbo.mCompany mc
+			ON mc.wCompNo = estisctr.wSettleCompNo
+		LEFT JOIN dbo.mLookUp mlu
+			ON mlu.wType = 'COUNTRY'
+				AND mc.wLocation = mlu.wCode
+		LEFT JOIN dbo.mCurrency mc2
+			ON mc2.wCurrCode = estisctr.wCurrCode
+		WHERE estisctr.wRecType IN ('HOLD_COMM','EXPIRE_COMM')
+		GROUP BY estisctr.wRecType,
+			mc.wLocation,
+			mlu.wTitle,
+			estisctr.wCurrCode,
+			mc2.wCName
+
 		----------------------------------------------------------------
 		-- Add positive commission 
 		;WITH cteAllSettleTranDtlSum_TryRun AS (
@@ -575,6 +735,46 @@ BEGIN
 			a.wCurrCode,
 			a.wCurrCodeCName
 
+		--OP#23106, 綜合出糧管理加入特批佣金差資料
+		;WITH cteTempAgentCodeIn AS(
+			SELECT cstds.wAgentCodeIn
+			FROM #sTemp cstds
+			GROUP BY cstds.wAgentCodeIn
+		)
+		INSERT INTO #rtn (
+			wType,
+			wStatus,
+			wLocation,
+			wLocationName,
+			wCurrCode,
+			wCurrCodeCName,
+			wPaidComm
+			)
+		SELECT CASE WHEN (estisctr.wRecType = 'HOLD_COMM') THEN 'HOLD_SPECCOMM_POSITIVE' ELSE 'EXPIRE_SPECCOMM_POSITIVE' END,
+			   'C',
+			   mc.wLocation,
+			   mlu.wTitle,
+			   estisctr.wCurrCode,
+			   mc2.wCName,
+			   SUM(estisctr.wSpecialComm)
+		FROM dbo.eSettleTranIOUSpecialComm_TryRun estisctr
+		INNER JOIN cteTempAgentCodeIn ta
+			ON ta.wAgentCodeIn = estisctr.wAgentCodeIn
+		INNER JOIN dbo.mCompany mc
+			ON mc.wCompNo = estisctr.wSettleCompNo
+		LEFT JOIN dbo.mLookUp mlu
+			ON mlu.wType = 'COUNTRY'
+				AND mc.wLocation = mlu.wCode
+		LEFT JOIN dbo.mCurrency mc2
+			ON mc2.wCurrCode = estisctr.wCurrCode
+		WHERE estisctr.wRecType IN ('HOLD_COMM','EXPIRE_COMM')
+		GROUP BY estisctr.wRecType,
+			mc.wLocation,
+			mlu.wTitle,
+			estisctr.wCurrCode,
+			mc2.wCName
+		HAVING SUM(estisctr.wSpecialComm) > 0
+
 		----------------------------------------------------------------
 		-- Add negative commission 
 		;WITH cteAllSettleTranDtlSum_TryRun AS (
@@ -641,6 +841,46 @@ BEGIN
 			a.wLocationName,
 			a.wCurrCode,
 			a.wCurrCodeCName
+
+		--OP#23106, 綜合出糧管理加入特批佣金差資料
+		;WITH cteTempAgentCodeIn AS(
+			SELECT cstds.wAgentCodeIn
+			FROM #sTemp cstds
+			GROUP BY cstds.wAgentCodeIn
+		)
+		INSERT INTO #rtn (
+			wType,
+			wStatus,
+			wLocation,
+			wLocationName,
+			wCurrCode,
+			wCurrCodeCName,
+			wPaidComm
+			)
+		SELECT CASE WHEN (estisctr.wRecType = 'HOLD_COMM') THEN 'HOLD_SPECCOMM_NEGATIVE' ELSE 'EXPIRE_SPECCOMM_NEGATIVE' END,
+			   'C',
+			   mc.wLocation,
+			   mlu.wTitle,
+			   estisctr.wCurrCode,
+			   mc2.wCName,
+			   SUM(estisctr.wSpecialComm)
+		FROM dbo.eSettleTranIOUSpecialComm_TryRun estisctr
+		INNER JOIN cteTempAgentCodeIn ta
+			ON ta.wAgentCodeIn = estisctr.wAgentCodeIn
+		INNER JOIN dbo.mCompany mc
+			ON mc.wCompNo = estisctr.wSettleCompNo
+		LEFT JOIN dbo.mLookUp mlu
+			ON mlu.wType = 'COUNTRY'
+				AND mc.wLocation = mlu.wCode
+		LEFT JOIN dbo.mCurrency mc2
+			ON mc2.wCurrCode = estisctr.wCurrCode
+		WHERE estisctr.wRecType IN ('HOLD_COMM','EXPIRE_COMM')
+		GROUP BY estisctr.wRecType,
+			mc.wLocation,
+			mlu.wTitle,
+			estisctr.wCurrCode,
+			mc2.wCName
+		HAVING SUM(estisctr.wSpecialComm) < 0
 	END;
 	----------------------------------------------
 	--Return Result

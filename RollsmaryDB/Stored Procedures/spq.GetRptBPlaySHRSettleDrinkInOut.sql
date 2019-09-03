@@ -12,7 +12,8 @@ CREATE PROCEDURE [spq].[GetRptBPlaySHRSettleDrinkInOut]
 			@pAgentCodeIn = '', -- varchar(14)
 			@pLocationGrp = '', -- varchar(15)
 			@pIsTryMonthEnd = 'Y', -- varchar(1)
-			@pLineGrp=''
+			@pLineGrp='',
+			@pIncludeInactiveAccount = 'N'
 	*/
 
 
@@ -20,17 +21,18 @@ CREATE PROCEDURE [spq].[GetRptBPlaySHRSettleDrinkInOut]
     @pAgentCodeIn	VARCHAR(14) = '',
     @pLocationGrp	VARCHAR(15) = '',
     @pIsTryMonthEnd VARCHAR(1)  = 'Y',
-    @pLineGrp		VARCHAR(10) --20170516 R#30577 加上wLineGrp處理
+    @pLineGrp		VARCHAR(10), --20170516 R#30577 加上wLineGrp處理
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
 
 AS
 BEGIN
 
     -- dbml
-    /*
-	DECLARE @sResult TABLE (
+    
+/*	DECLARE @sResult TABLE (
 		wAgentCodeIn VARCHAR(14),
 		wAgentCode_Display NVARCHAR(30),
-		wCName NVARCHAR(30),
+		wCName NVARCHAR(50),
 		wCurrCode VARCHAR(3),
 		wCurrCName NVARCHAR(20),
 		wBPlayPoint NUMERIC(18,4), -- 本月B分
@@ -42,8 +44,33 @@ BEGIN
 	SELECT * FROM @sResult sr RETURN
 	--*/
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchBPlayTran VARCHAR(1),
+				@sUseArchSettleTranBPointPay VARCHAR(1),
+				@sUseArchSettleTranBPointPay_TryRun VARCHAR(1);
+
+		SET @sTable = 'eBPlayTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchBPlayTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTranBPointPay';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTranBPointPay OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTranBPointPay_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTranBPointPay_TryRun OUTPUT;	--varchar(1)
 
     CREATE TABLE #sBPoint (
 	   wAgentCodeIn VARCHAR(14),
@@ -69,7 +96,7 @@ BEGIN
     WITH cteAllBPlayTranSettle AS (
 	   SELECT wBPlayAgentCodeIn, wSettleCurrCode, wCompNo, wSettleDrink, wRollTranYearMth, wType FROM dbo.eBPlayTranSettle AS ebpts
 	   UNION ALL
-	   SELECT wBPlayAgentCodeIn, wSettleCurrCode, wCompNo, wSettleDrink, wRollTranYearMth, wType FROM arch.vwBPlayTranSettle AS vfpts WHERE @sUseArch = 'Y'
+	   SELECT wBPlayAgentCodeIn, wSettleCurrCode, wCompNo, wSettleDrink, wRollTranYearMth, wType FROM arch.vwBPlayTranSettle AS vfpts WHERE @sUseArchBPlayTran = 'Y'
     )
     INSERT INTO #sBPoint (   wAgentCodeIn,
 					    wCurrCode,
@@ -102,7 +129,7 @@ BEGIN
 		  FROM dbo.eSettleTranBPointPay_TryRun AS estbpptr
 		  UNION ALL
 		  SELECT vstbpptr.wToAgentCodeIn, vstbpptr.wCurrCode, vstbpptr.wAmount, vstbpptr.wSettleTranNo, vstbpptr.wYearMth, vstbpptr.wIsVoid 
-		  FROM arch.vwSettleTranBPointPay_TryRun AS vstbpptr WHERE @sUseArch = 'Y'
+		  FROM arch.vwSettleTranBPointPay_TryRun AS vstbpptr WHERE @sUseArchSettleTranBPointPay_TryRun = 'Y'
 	   )
 	   INSERT INTO #sMthEndBPoint (   wAgentCodeIn,
 							    wCurrCode,
@@ -145,7 +172,7 @@ BEGIN
 			    vstbpp.wCurrCode,
 			    vstbpp.wAmount,
 			    vstbpp.wIsVoid,
-			    vstbpp.wSettleTranNo FROM arch.vwSettleTranBPointPay AS vstbpp WHERE @sUseArch = 'Y'
+			    vstbpp.wSettleTranNo FROM arch.vwSettleTranBPointPay AS vstbpp WHERE @sUseArchSettleTranBPointPay = 'Y'
 	   )
 	   INSERT INTO #sMthEndBPoint (   wAgentCodeIn,
 							    wCurrCode,
@@ -177,7 +204,7 @@ BEGIN
     WITH cteAllBPlayTranSettle AS (
 	   SELECT wBPlayAgentCodeIn, wSettleCurrCode, wSettleDrink, wCompNo, wRollTranYearMth, wType, wSettleInstantTranNo FROM dbo.eBPlayTranSettle AS ebpts
 	   UNION ALL
-	   SELECT wBPlayAgentCodeIn, wSettleCurrCode, wSettleDrink, wCompNo, wRollTranYearMth, wType, wSettleInstantTranNo FROM arch.vwBPlayTranSettle AS vfpts WHERE @sUseArch = 'Y'
+	   SELECT wBPlayAgentCodeIn, wSettleCurrCode, wSettleDrink, wCompNo, wRollTranYearMth, wType, wSettleInstantTranNo FROM arch.vwBPlayTranSettle AS vfpts WHERE @sUseArchBPlayTran= 'Y'
     )
     INSERT INTO #sInstantBPoint (	 wAgentCodeIn,
 							 wCurrCode,
@@ -231,7 +258,9 @@ BEGIN
 		AND (   @pLineGrp = ''
 			   OR ma.wLineGrp = @pLineGrp
 			   OR ma.wViewGrp = @pLineGrp
-		    ); --20170516 R#30577 加上wLineGrp處理
+		    ) --20170516 R#30577 加上wLineGrp處理
+		AND (ma.wStatus='A' OR @pIncludeInactiveAccount='Y')	
+			; 
 
 
     IF OBJECT_ID('tempdb..#sBPoint') IS NOT NULL

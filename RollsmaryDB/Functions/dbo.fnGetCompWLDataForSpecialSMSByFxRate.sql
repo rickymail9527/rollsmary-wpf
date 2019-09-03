@@ -232,14 +232,23 @@ AS
               wMonthlyRolling DECIMAL(18, 4)
             );
 
-        DECLARE @sUseArch VARCHAR(1);
-        SELECT  @sUseArch = dbo.fnGetUseArch(@sFirstDate);
+        --DECLARE @sUseArch VARCHAR(1);
+        --SELECT  @sUseArch = dbo.fnGetUseArch(@sFirstDate);
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sFirstDate;
+		SELECT  @sUseArchRollTran = dbo.fnGetUseArchTable(@sTable, @sDateTime, @sUseArchRollTran);
+
         WITH    cteAllRollTran
                   AS ( SELECT   wShowType ,
                                 wTranNo ,
                                 wCurrCode
                        FROM     arch.vwRollTran WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArchRollTran = 'Y'
                        UNION ALL
                        SELECT   wShowType ,
                                 wTranNo ,
@@ -253,7 +262,7 @@ AS
                                 wTranNo ,
                                 wCurrCode
                        FROM     arch.vwRollTranDtl WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArchRollTran = 'Y'
                        UNION ALL
                        SELECT   wCompNo ,
                                 wDate ,

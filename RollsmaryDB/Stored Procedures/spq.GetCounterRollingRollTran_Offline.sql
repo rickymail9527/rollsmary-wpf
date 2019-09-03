@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 /*
-	exec spq.GetCounterRollingRollTran 26 ,'', '26000000010014'
+	exec spq.GetCounterRollingRollTran 10 ,'', '-1'
 	exec [spqGetCounterRollingRollTran] 10 ,'', '-1'
 */
 CREATE PROCEDURE [spq].[GetCounterRollingRollTran_Offline]
@@ -65,6 +65,8 @@ BEGIN
 		wWinLoss			numeric(18,4),
 		wIsSkipNation		CHAR(1),
 		wSettleCurrCode		VARCHAR(3),
+		wBatchGuid			VARCHAR(30),
+		wATARefNo			VARCHAR(30),
 		wIsOfflineData		CHAR(1)
 	)
 	SELECT * FROM @sRtn sr RETURN
@@ -178,6 +180,8 @@ BEGIN
 			SELECT RowID, wSessionID, wCustomerRid FROM RollsMary.dbo.eTelebetTran AS ett WITH (nolock)
 			UNION ALL
 			SELECT RowID, wSessionID, wCustomerRid FROM RollsMary.arch.vwTelebetTran AS vtt WITH (nolock)
+		), cteRollingDtl AS (
+			SELECT DISTINCT wBatchGuid, wRefNo FROM dbo.eRollingCentreDtl ercd WHERE ercd.wStatus = 'O' AND ercd.wType = 'ROLLING' AND (ercd.wCompNo = @pCompNo OR ISNULL(@pCompNo,0) = 0)
 		)
 		SELECT
 			rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn, 
@@ -202,13 +206,16 @@ BEGIN
 			*/
 			rt.wTableType, 
 			rt.wShowType,
-			wPlayType,
+			rt.wPlayType,
 			(CASE WHEN ((rt.wTelbSessionID = 0 OR rt.wTelbSessionID = 9999999999) OR (mc.wCustCName IS NOT NULL)) THEN -1 ELSE rt.wTelbSessionID END) AS wTelbSessionID,
 			(CASE WHEN (mctl.wCustomerID IS NOT NULL) THEN mctl.wCustomerID WHEN (mc.wCustCName IS NOT NULL) THEN mc.wTelbCustomerID ELSE '' END) AS wTelebetCustID,
 			(CASE WHEN (olgal.wAgentCodeIn IS NOT NULL) THEN 'Y' ELSE 'N' END) AS wIsOtherLineGrpAcc,
 			(CASE WHEN (mctl.wCustomerID IS null) THEN ' ' ELSE rt.wIsSCGunner END) AS wIsSCGunner,
             wIsLocalCapital = ISNULL(rtd.wIsLocalCapital, 'N'),
-			rt.wTableCheckOutAmt,rt.wTips,rt.wWinLoss, rt.wIsSkipNation, rt.wSettleCurrCode, rt.wIsOfflineData
+			rt.wTableCheckOutAmt,rt.wTips,rt.wWinLoss, rt.wIsSkipNation, rt.wSettleCurrCode,
+			ISNULL(ercd.wBatchGuid, '') AS wBatchGuid,
+			ISNULL(erc.wRefNo, '') AS wATARefNo, 
+			rt.wIsOfflineData
 		FROM
 			#sAllRollTran rt (nolock)
 		INNER JOIN
@@ -225,6 +232,10 @@ BEGIN
 			cteAllTelebetTran ett ON ett.wSessionID = rt.wTelbSessionID AND ett.wSessionID <> 0
 		LEFT JOIN 
 			RollsMary.dbo.mCustomer mc ON ett.wCustomerRid = mc.RowID
+		LEFT JOIN 
+			cteRollingDtl AS ercd ON rt.wTranNo = ercd.wRefNo 
+		LEFT JOIN
+			RollsMary.dbo.eRollingCentre erc ON erc.wBatchGuid = ercd.wBatchGuid
 	/*
 		LEFT JOIN
 			cteTempOperateRefNo opRefNo ON rt.wTranNo = opRefNo.wTranNo
@@ -268,13 +279,16 @@ BEGIN
 			wBPlayRefNo = rt.wRefNoBPlay,
 			rt.wTableType, 
 			rt.wShowType,
-			wPlayType,
+			rt.wPlayType,
 			(CASE WHEN ((rt.wTelbSessionID = 0 OR rt.wTelbSessionID = 9999999999) OR (mc.wCustCName IS NOT NULL)) THEN -1 ELSE rt.wTelbSessionID END) AS wTelbSessionID,
 			(CASE WHEN (mctl.wCustomerID IS NOT NULL) THEN mctl.wCustomerID WHEN (mc.wCustCName IS NOT NULL) THEN mc.wTelbCustomerID ELSE '' END) AS wTelebetCustID,
 			(CASE WHEN (olgal.wAgentCodeIn IS NOT NULL) THEN 'Y' ELSE 'N' END) AS wIsOtherLineGrpAcc,
 			(CASE WHEN (mctl.wCustomerID IS null) THEN ' ' ELSE rt.wIsSCGunner END) AS wIsSCGunner,
             wIsLocalCapital = ISNULL(rtd.wIsLocalCapital, 'N'),
-			rt.wTableCheckOutAmt,rt.wTips,rt.wWinLoss, rt.wIsSkipNation, rt.wSettleCurrCode, rt.wIsOfflineData
+			rt.wTableCheckOutAmt,rt.wTips,rt.wWinLoss, rt.wIsSkipNation, rt.wSettleCurrCode,
+			IIF(ISNULL(ercd.wBatchGuid, '') = '' AND ISNULL(rt.wShowType, '') IN ('', 'BX'), '', ercd.wBatchGuid) AS wBatchGuid,
+			IIF(ISNULL(erc.wRefNo, '') = '' AND ISNULL(rt.wShowType, '') IN ('', 'BX'), '', erc.wRefNo) AS wATARefNo, 
+			rt.wIsOfflineData
 		FROM
 			#sAllRollTran rt (nolock)
 		INNER JOIN
@@ -291,6 +305,8 @@ BEGIN
 			cteAllTelebetTran ett ON ett.wSessionID = rt.wTelbSessionID AND ett.wSessionID <> 0
 		LEFT JOIN 
 			RollsMary.dbo.mCustomer mc ON ett.wCustomerRid = mc.RowID
+		  LEFT JOIN RollsMary.dbo.eRollingCentreDtl AS ercd ON rt.wTranNo = ercd.wRefNo AND ercd.wType = 'ROLLING'
+		  LEFT JOIN RollsMary.dbo.eRollingCentre erc ON erc.wBatchGuid = ercd.wBatchGuid
 		WHERE
     		rt.wTranNo = @pTranNo
 		ORDER BY (CASE WHEN (olgal.wAgentCodeIn IS NOT NULL) THEN 'Y' ELSE 'N' END), wCustWinLoss, wSort1,wSort2
@@ -299,4 +315,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sExAgentList') IS NOT NULL
 		DROP TABLE #sExAgentList
 END
+
 GO

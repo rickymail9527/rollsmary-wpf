@@ -266,6 +266,9 @@
     <None Include="Service References\MarkerService\MarkerService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarkerService\MarkerService103.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarkerService\MarkerService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -288,6 +291,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarkerService\MarkerService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService91.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService92.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.BoolRp.datasource">

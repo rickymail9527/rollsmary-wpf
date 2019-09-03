@@ -443,7 +443,7 @@ namespace CRM.Master.ViewModel {
                 __hotelENameKey = SearchPanelVM.wText2;
                 __codeKey = SearchPanelVM.wText3;
                 __nameKey = SearchPanelVM.wText4;
-                __statusKey = char.Parse(SearchPanelVM.UcList2VM.Key);
+                __statusKey = SearchPanelVM.UcList2VM?.Key?[0];
             }
         }
 

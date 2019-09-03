@@ -18,7 +18,7 @@ CREATE PROCEDURE [spq].[GetMD_AgentList_DataAnalysisDtl]
     )
 AS
     BEGIN
-        DECLARE @sUseArch VARCHAR(1)
+        --DECLARE @sUseArch VARCHAR(1)
 
         DECLARE @sCurYearMth VARCHAR(6) ,
             @sCurDateTime DATETIME2(7) ,
@@ -31,7 +31,13 @@ AS
             @sTotalRollingHKD NUMERIC(18, 4) ,
             @sDefaultMainCompNo INT = 95 , --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
             @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001' ,
-            @sCurYearMthBeforeSixMth VARCHAR(6);
+            @sCurYearMthBeforeSixMth VARCHAR(6),
+			@sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentContact VARCHAR(1),
+			@sUseArcheCustWinLossTran VARCHAR(1),
+			@sUseArcheIOUTran VARCHAR(1),
+			@sUseArcheTeamMembers VARCHAR(1);
 
         CREATE TABLE #sTmpAgentList
             (
@@ -148,7 +154,30 @@ AS
                 WHERE   sp.wCompNo = @sDefaultMainCompNo
                         AND sp.wCageCodeIn = @sDefaultMainCageCodeIn
                         AND sp.wYear = LEFT(@sCurYearMth, 4);
+		
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheTeamMembers OUTPUT;
 
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;							
 
 	--當前所有貨幣換成港幣的匯率
         INSERT  INTO #sTmpCurrRate
@@ -161,7 +190,7 @@ AS
 
 	--獲取User跟進的戶口   (如果是Leader的話，要同時獲取Member的跟進戶口)
 
-        SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+        --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
 
 	; WITH    cteAllTeamMembers
                   AS ( SELECT   wUsrRID ,
@@ -187,7 +216,7 @@ AS
                                 wStatus ,
                                 wYearMth
                        FROM     arch.vwTeamMembers AS vtm WITH ( NOLOCK )
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheTeamMembers = 'Y'
                                 AND @sIsCurrent = 'N'
                                 AND vtm.wYearMth = @sCurYearMth
                                 AND vtm.wStatus = 'A'
@@ -426,7 +455,7 @@ AS
 	--接觸和借貸才需要判斷是否過期(wIsOverdue,wIsOverdue = ''表示沒借貸, 'Y'表示過期', 'N'表示沒過期) 和 和過期天數(wDayPassed)這個兩個字段 
 	--判斷是否過期
 	
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01'))
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01'))
 	
 	;
         WITH    ctemAgentIOU
@@ -445,7 +474,7 @@ AS
                                 INNER JOIN dbo.eIOUTran iou WITH ( NOLOCK ) ON tala.wAgentCodeIn = iou.wAgentCodeIn
                                                               AND iou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO' ,'PO')
                                                               AND ( iou.wLastSettleDate > @sCurMonthEndDate
                                                               OR iou.wStatus = 'O'
                                                               )
@@ -464,11 +493,11 @@ AS
                                            @sCurMonthEndDate)
                                   - ISNULL(aiou.wCreditDay, 0) + 1 ) AS wDayPassed
                        FROM     #sTmpAgentListAmt tala
-                                INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON @sUseArch = 'Y'
+                                INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON @sUseArcheIOUTran = 'Y'
 														      AND tala.wAgentCodeIn = aiou.wAgentCodeIn
                                                               AND aiou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO' ,'PO')
                                                               AND ( aiou.wLastSettleDate > @sCurMonthEndDate
                                                               OR aiou.wStatus = 'O'
                                                               )
@@ -602,7 +631,7 @@ AS
 	--Top和接觸才需要判斷是否 聯絡（接觸） 過,wIsContact = 'Y'表示有接觸過，否則沒接觸過
 	--判斷Agent是否接觸過
 
-	SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime)
 
 	;WITH    cteAgentContactCurrentMonth
                   AS ( SELECT   ac.wAgentCodeIn
@@ -618,7 +647,7 @@ AS
                        SELECT   ac.wAgentCodeIn
                        FROM     arch.vwAgentContact ac
                                 INNER JOIN #sTmpAgentList tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-                       WHERE    @sUseArch = 'Y'
+                       WHERE    @sUseArcheAgentContact = 'Y'
                                 AND ac.wContactDateTime BETWEEN @sCurMonthStartDateTime AND @sCurMonthEndDateTime
                                 AND ac.wStatus = 'A'
                        GROUP BY ac.wAgentCodeIn
@@ -1391,7 +1420,7 @@ AS
         IF @pGroupCode LIKE 'PlaceInRecord_%'
             BEGIN
 
-	        SELECT @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime))
+	        --SELECT @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -90, @sCurDateTime))
                 
                 ;WITH    cteAllCustWinLossTran
                           AS ( SELECT   RowID ,
@@ -1407,7 +1436,7 @@ AS
                                         wRollTranNo ,
                                         wStartTime
                                FROM     arch.vwCustWinLossTran AS vcwlt WITH ( NOLOCK )
-                               WHERE    @sUseArch = 'Y' AND vcwlt.wStartTime BETWEEN DATEADD(DAY,
+                               WHERE    @sUseArcheCustWinLossTran = 'Y' AND vcwlt.wStartTime BETWEEN DATEADD(DAY,
                                                               -90,
                                                               @sCurDateTime)
                                                          AND  @sCurDateTime
@@ -2148,7 +2177,8 @@ AS
                                                    + wRealOutstanding_CIO_OD
                                                    + wOutstanding_CH_OD
                                                    + wRealOutstanding_Y_OD
-                                                   + wRealOutstanding_F_OD), 0) AS wTTLOutstanding_OD　-- 總過期
+                                                   + wRealOutstanding_F_OD
+												   + wRealOutstanding_POKER_OD), 0) AS wTTLOutstanding_OD　-- 總過期
                                FROM     dbo.mAgentCredit mac
                                WHERE    ( ( @sIsCurrent = 'Y'
                                             AND mac.wType = 'LIVE'
@@ -2344,6 +2374,8 @@ AS
         IF OBJECT_ID('tempdb..#sSettlePeriod') IS NOT NULL
             DROP TABLE #sSettlePeriod;
     END;
+
+
 
 
 

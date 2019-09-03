@@ -31,6 +31,7 @@ BEGIN
 	    [wActionType] [varchar](20) NOT NULL,
 	    [wType] [varchar](20) NOT NULL,
 	    [wCurrCode] [varchar](3) NOT NULL,
+		[wRatio] [numeric](18, 4) NOT NULL,
 	    [wAmount] [numeric](18, 4) NOT NULL,
 	    [wAmount_C] [numeric](18, 4) NOT NULL,
 	    [wAmount_S] [numeric](18, 4) NOT NULL,
@@ -48,24 +49,42 @@ BEGIN
 	    [wStatus] [varchar](2) NOT NULL
     );
 
-
+	--CASH_IN
     ;WITH cteTelebetTranDtl AS(
-    	    SELECT  0 AS RowID,ett.wCompNo, ett.wCageCodeIn, ett.wDate, ett.wShift,ett.wCurDateTime,ett.wAgentCodeIn,'CS' AS  wTranType, 'CASH_IN' AS wActionType,
+    	    SELECT  0 AS RowID,ett.wCompNo, ett.wCageCodeIn, ett.wDate, ett.wShift,ettd.wCurDateTime,ett.wAgentCodeIn,'CS' AS  wTranType, 'CASH_IN' AS wActionType,
 		   'CAPITAL' AS wType,  ett.wCurrCode, 
 		    wRatio = ett.wRatio,--2018-05-09 加了wRatio 處理,所以wAmount = ettd.wAmount
 			wAmount = ettd.wAmount, wAmount_C =  ettd.wAmount_C, wAmount_S = ettd.wAmount_S,
 			wAmount_I =  ettd.wAmount_I, wAmount_CI =  ettd.wAmount_CI,  wAmount_MI =  ettd.wAmount_MI,
 			ettd.wGuid,CASE WHEN  ISNULL(ettd.wIOUGuid,'') = '' AND ettd.wAmount_C > 0 THEN ettd.wGuid ELSE '' END AS wChipGuid, --wChipGuid要加Record試, 看如何找出來
 				ettd.wIOUGuid,ett.wUpdBy, ett.wUpdDt, N'Data Integration Customer fund_in import to wallet fund_in:'+ CAST(ettd.RowID AS varchar) AS wRemark,ett.wUpdBy AS wAuthBy ,
-				wCapitalType = (CASE WHEN ISNULL(ettd.wIOUGuid,'') <> '' THEN 'MARK' ELSE 'CHIPB' END),
-				wStatus = 'O' 
+				wCapitalType = (CASE WHEN ISNULL(ettd.wIOUGuid,'') <> '' THEN 'MARKER' ELSE 'CHIPB' END),
+				wStatus = 'C' 
 				 --'MARK'/''
 		  FROM dbo.eTelebetTranDtl ettd  INNER JOIN
 			  dbo.eTelebetTran ett ON ettd.wTelebetTranRid = ett.RowID
 		  WHERE ettd.wType = 'FUND_IN' AND ett.wSysStage IN('202','203')
     )
-    INSERT INTO #sWalletTran
-    select *  from cteTelebetTranDtl;
+    INSERT INTO #sWalletTran    
+		SELECT  * FROM cteTelebetTranDtl;
+
+	--ASSIGN_POINT
+	 ;WITH cteTelebetTranDtl AS(
+    	    SELECT  0 AS RowID,ett.wCompNo, ett.wCageCodeIn, ett.wDate, ett.wShift,ettd.wCurDateTime,ett.wAgentCodeIn,'CR' AS  wTranType, 'ASSIGN_POINT' AS wActionType,
+		   'CAPITAL' AS wType,  ett.wCurrCode, 
+		    wRatio = ett.wRatio,--2018-05-09 加了wRatio 處理,所以wAmount = ettd.wAmount
+			wAmount = ettd.wAmount, wAmount_C =  ettd.wAmount_C, wAmount_S = ettd.wAmount_S,
+			wAmount_I =  ettd.wAmount_I, wAmount_CI =  ettd.wAmount_CI,  wAmount_MI =  ettd.wAmount_MI,
+			ettd.wGuid,''  AS wChipGuid, 
+			'' AS  wIOUGuid,ett.wUpdBy, ett.wUpdDt, N'Data Integration Customer fund_in import to wallet fund_in(ASSIGN_POINT):'+ CAST(ettd.RowID AS varchar) AS wRemark,ett.wUpdBy AS wAuthBy ,
+			wCapitalType = '',
+			wStatus = 'C' 
+		  FROM dbo.eTelebetTranDtl ettd  INNER JOIN
+			  dbo.eTelebetTran ett ON ettd.wTelebetTranRid = ett.RowID
+		  WHERE ettd.wType = 'FUND_IN' AND ett.wSysStage IN('202','203')
+    )
+    INSERT INTO #sWalletTran   
+	 SELECT * FROM cteTelebetTranDtl;
 
     SELECT @pXML = (SELECT *,'I' AS RecordState  FROM #sWalletTran	FOR XML RAW('Record'), ROOT('DataSet'));
 

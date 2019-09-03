@@ -126,3 +126,5 @@ ALTER TABLE [dbo].[mAgentIdentity] ADD CONSTRAINT [PK_mAgentIdentity] PRIMARY KE
 GO
 ALTER TABLE [dbo].[mAgentIdentity] ADD CONSTRAINT [IX_mAgentIdentity] UNIQUE NONCLUSTERED  ([wAgentCodeIn], [wDeptRid], [wType]) ON [OLTP_DFG]
 GO
+CREATE NONCLUSTERED INDEX [PI_mAgentIdentity_01] ON [dbo].[mAgentIdentity] ([wType], [wValue]) INCLUDE ([wAgentCodeIn], [wDeptRid]) ON [OLTP_DFG]
+GO

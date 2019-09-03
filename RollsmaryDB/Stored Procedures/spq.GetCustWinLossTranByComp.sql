@@ -21,29 +21,56 @@ CREATE PROCEDURE [spq].[GetCustWinLossTranByComp] (
 AS
 BEGIN
 	SET NOCOUNT ON;
+	DECLARE @sExcludeLineGrp TABLE (
+		RowID Bigint,
+		wItem NVARCHAR(4000)
+	)
+	INSERT INTO @sExcludeLineGrp
+	(
+		RowID,
+		wItem
+	)
+	SELECT RowId,
+		   item 
+	FROM dbo.fnSplit(@pPlaceExcludeLineGrp, 1);
 
 	DECLARE @sOpNewDbFlow  VARCHAR(1);
 	SET @sOpNewDbFlow =  [dbo].[fnGetIsOpNewDbFlow]();
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheBPlayTran VARCHAR(1),
+			@sUseArcheCustWinLossTran VARCHAR(1);
+
+	SET @sTable = 'eBPlayTran';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheBPlayTran OUTPUT;
+
+	SET @sTable = 'eCustWinLossTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;						
 
 	;WITH cteAllBplayTran AS
 	(
 	    SELECT RowID, wCapLimitAmt, wAgentCodeIn, wRefNo FROM dbo.eBPlayTran AS ebpt WITH (nolock)
 	    UNION ALL
-	    SELECT RowID, wCapLimitAmt, wAgentCodeIn, wRefNo FROM arch.vwBPlayTran AS vbpt WITH (nolock) WHERE @sUseArch = 'Y'
+	    SELECT RowID, wCapLimitAmt, wAgentCodeIn, wRefNo FROM arch.vwBPlayTran AS vbpt WITH (nolock) WHERE @sUseArcheBPlayTran = 'Y'
 	),
 	cteAllBplayTranDtl AS
 	(
 	    SELECT RowID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd WITH (nolock)
 	    UNION ALL
-	    SELECT RowID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WITH (nolock) WHERE @sUseArch = 'Y'
+	    SELECT RowID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WITH (nolock) WHERE @sUseArcheBPlayTran = 'Y'
 	),
 	cteAllBPlayTranAgent AS (
 	   SELECT RowID, wRatio, wBPlayTranRID, wAgentCodeIn FROM dbo.eBPlayTranAgent AS ebpta WITH (nolock)
 	   UNION ALL
-	   SELECT RowID, wRatio, wBPlayTranRID, wAgentCodeIn FROM arch.vwBPlayTranAgent AS vbpta WITH (nolock) WHERE @sUseArch = 'Y'
+	   SELECT RowID, wRatio, wBPlayTranRID, wAgentCodeIn FROM arch.vwBPlayTranAgent AS vbpta WITH (nolock) WHERE @sUseArcheBPlayTran = 'Y'
 	),
 	cteAllRollTran AS
 	(
@@ -64,13 +91,13 @@ BEGIN
 	cteAllCustWinLossTran AS (
 		SELECT RowID, wRollTranNo, wCurrCode, wCompNo, wCageCodeIn, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wCustRemark,
 		wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wOperateType, wPlayType,
-		wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wAgentType, wSeatType, wRouteSessionID, wRouteUsrID, wMDAgentType,wOpenSMSStatus
+		wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wAgentType, wSeatType, wRouteSessionID, wRouteUsrID, wMDAgentType,wOpenSMSStatus, wAdmissionID
 		FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
 		SELECT RowID, wRollTranNo, wCurrCode, wCompNo, wCageCodeIn, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wCustRemark,
 		wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wOperateType, wPlayType,
-		wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wAgentType, wSeatType, wRouteSessionID, wRouteUsrID, wMDAgentType,wOpenSMSStatus
-		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wAgentType, wSeatType, wRouteSessionID, wRouteUsrID, wMDAgentType,wOpenSMSStatus, wAdmissionID
+		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCustWinLossTran = 'Y'
 	),
 	cteAllOperateTranDtl AS (
 			 SELECT eotd.RowID, eotd.wStatusOperate, eotd.wStatusPlace, eotd.wAmount, eotd.wRolling, eotd.wWinLoss, eotd.wRollTranNo FROM dbo.eOperateTranDtl AS eotd
@@ -128,7 +155,7 @@ BEGIN
 				OR ecwlt.wRollTranNo = ''
 				)
 			)
-		AND (CHARINDEX(a.wLineGrp, @pPlaceExcludeLineGrp) <= 0)
+		AND (a.wLineGrp NOT IN (SELECT selg.wItem FROM @sExcludeLineGrp selg))
 		AND (
 			@pLocation = ''
 			OR c.wLocation = @pLocation
@@ -148,6 +175,12 @@ BEGIN
 		INNER JOIN dbo.mTable mt
 			ON mt.RowID = ecwlts.wTableRID
 		WHERE  ecwlts.wStatus = 'O'
+	),
+	ctePitGamingInfo AS (
+		SELECT pgi.AdmissionID AS wAdmissionID, COUNT(1) AS wCapitalCnt
+		FROM SUNERP.dbo.PitGamingInfo pgi WITH(NOLOCK)
+		WHERE pgi.RecType = 'CAPITAL'
+		GROUP BY pgi.AdmissionID
 	)
 	SELECT cwt.RowID,
 		c.wLocation AS wCompLocation,
@@ -222,7 +255,7 @@ BEGIN
 		rt.wChipCode,
 		CASE WHEN ecwld.wSeatID IS NOT NULL THEN cwt.wSeatType ELSE '' END AS wSeatType,
 		ecwld.wSeatID,
-		ISNULL(mae.wMarketLevelType, 'EMPTY') AS wMarketLevelType,
+		CASE WHEN ISNULL(mi.wValue,'N') = 'Y' then 'STAR' else 'EMPTY' end  AS wMarketLevelType,
 		--(SELECT game.wCName FROM dbo.mGame game WHERE game.RowID = d.wGameRid AND game.wStatus = 'A') AS wGameCName,
 		--(SELECT game.wName FROM dbo.mGame game WHERE game.RowID = d.wGameRid AND game.wStatus = 'A') AS wGameName,
 		ISNULL(mlu.wTitle,'')  AS wGameCName,
@@ -248,7 +281,9 @@ BEGIN
 		draft.wEndTime AS wIpadEndTime,
 		ma.wCName AS wMDBossCName,
 		ma.wNickName AS wMDBossNickName,
-		cwt.wOpenSMSStatus
+		cwt.wOpenSMSStatus,
+		cwt.wAdmissionID,
+		IIF(ISNULL(pgi.wCapitalCnt,0) > 0, 'Y', 'N') AS wIsUsedRouteMachine --OP#25261，場面管理加使用路址機, 自動按IPAD 有沒有輸入本金,如有為[是]，否則為[否]
 	FROM cteWinLossTran AS cwt
 	LEFT OUTER JOIN dbo.eCustWinLossDtl AS ecwld
 		ON cwt.RowID = ecwld.wCustWinLossTranRID
@@ -258,6 +293,9 @@ BEGIN
 		ON rt.wAgentCodeIn = a.wAgentCodeIn
 	LEFT OUTER JOIN dbo.mAgentExt AS mae
 		ON a.wAgentCodeIn = mae.wAgentCodeIn
+	LEFT OUTER JOIN dbo.mAgentIdentity AS mi
+		ON a.wAgentCodeIn = mi.wAgentCodeIn
+		AND mi.wType = 'STAR'
 	LEFT OUTER JOIN (
 		SELECT wAgentCodeIn,
 			SUM(CASE WHEN wCurrCode = 'HKD' THEN wCapitalAmt ELSE 0 END) + SUM(CASE WHEN wCurrCode <> 'HKD' THEN 
@@ -299,6 +337,7 @@ BEGIN
 		ON draft.wCustWinLossTranRID = cwt.RowID
 	LEFT JOIN dbo.mAgent ma
 		ON a.wAgentCodeIn = ma.wUpLvlAgentCodeIn AND ma.wAuthIdentity = 'MDBOSS' AND ma.wType = 'AUTH' AND ma.wStatus = 'A'
+	LEFT JOIN ctePitGamingInfo pgi ON pgi.wAdmissionID = cwt.wAdmissionID 
 	WHERE (
 			@pCompNo = 0
 			OR cwt.wCompNo = @pCompNo
@@ -318,7 +357,7 @@ BEGIN
 				OR cwt.wRollTranNo = ''
 				)
 			)
-		AND (CHARINDEX(a.wLineGrp, @pPlaceExcludeLineGrp) <= 0)
+		AND (a.wLineGrp NOT IN (SELECT selg.wItem FROM @sExcludeLineGrp selg))
 		AND (
 			@pLocation = ''
 			OR c.wLocation = @pLocation

@@ -248,6 +248,20 @@ namespace RollsMary.Share.Global.Constants {
         /// This is default status of the passenger booking status.
         /// </summary>
         public const string PASSENGER_BOOKING_DEFAULT_STATUS = "P";
+
+        public const int MOBILE_MAIN_COMPNO = 99;
+        public const int MOBILE_DOC_MAIN_COMPNO = 95;
+
+        public const string AGENT_TABLE_NAME = "mAgent";
+        public const string DOCUMENT_CAT_AGENT = "AGENT";
+        public const string DOCUMENT_CAT_AGENTMD = "AgentMD";
+
+        public const int NATIONALITY_LEVEL = 0;
+        public const int PROVINCE_LEVEL = 1;
+        public const int CITY_LEVEL = 2;
+        public const int COUNTY_LEVEL = 3;
+
+        public const string OTHER_COMP_OTHERS = "OTHER";
     }
 
     public class PRIVATE_PLANE_STATUS {
@@ -295,4 +309,5 @@ namespace RollsMary.Share.Global.Constants {
         public const string MARKETNG = "MARKETNG";
         public const string DIRECTOR = "DIRECTOR";
     }
+
 }

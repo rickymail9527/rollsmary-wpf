@@ -165,7 +165,8 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         //wUpdBy = null,
                         //wUpdDt = null,
                         wCountryCode = "",
-                        wStatus = 'A'
+                        wStatus = 'A',
+                        wUpdDt = DateTime.UtcNow.AddHours(8)
                     };
                 return _GetEAgentMDCompInfoRst;
             }
@@ -189,6 +190,15 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                 return _CompDialCode;
             }
             set { Set(() => CompDialCode, ref _CompDialCode, value); }
+        }
+
+        private string _UpdDt;
+        public string UpdDt {
+            get {
+
+                return _UpdDt;
+            }
+            set { Set(() => UpdDt, ref _UpdDt, value); }
         }
 
 
@@ -312,6 +322,11 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         //GetEAgentMDCompInfoRst.wUpdDt = null;
                         GetEAgentMDCompInfoRst.wCountryCode = _model.wCountryCode;
                         GetEAgentMDCompInfoRst.wStatus = _model.wStatus;
+                        GetEAgentMDCompInfoRst.wRemark = _model.wRemark;
+                        GetEAgentMDCompInfoRst.wRegisteredFund = _model.wRegisteredFund;
+                        GetEAgentMDCompInfoRst.UpdCName = _model.UpdCName;
+                        GetEAgentMDCompInfoRst.wUpdDt = _model.wUpdDt;
+                        UpdDt = _model.wUpdDt.ToString("yyyy-MM-dd hh:mm:ss");
 
                         this.CompDialCode = GetEAgentMDCompInfoRst.wCountryCode + "," + GetEAgentMDCompInfoRst.wDialCode;
 
@@ -353,8 +368,10 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                             //wUpdBy = null,
                             //wUpdDt = null,
                             wCountryCode = "",
-                            wStatus = 'A'
+                            wStatus = 'A',
+                            wUpdDt = DateTime.UtcNow.AddHours(8)
                         };
+                        UpdDt = "";
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError);
@@ -373,6 +390,11 @@ namespace RollsMary.Marketing.ViewModel.Popup {
             try {
                 IsBusy = true;
                 if (ParamIn != null) {
+                    if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusinessType)) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtJobType);
+                        return;
+                    }
+
                     //  List<GetEAgentMDCompInfoResult> _CompLst = new List<GetEAgentMDCompInfoResult>();
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         GetEAgentMDCompInfoRst.wRefRID = ParamIn.bRowID;
@@ -410,7 +432,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         wCompNationality = !string.IsNullOrEmpty(UcNationCompVM.EnteredCountry.wCountryCode) ? UcNationCompVM.EnteredCountry.wCountryCode : "",
                         wCompScale = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompScale) ? GetEAgentMDCompInfoRst.wCompScale : "",
                         wCompType = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompType) ? GetEAgentMDCompInfoRst.wCompType : "",
-                        wCountyCode = !string.IsNullOrEmpty(UcNationCompVM.EnteredCountry.wCountryCode) ? UcNationCompVM.EnteredCountry.wCountryCode : "",
+                        wCountyCode = !string.IsNullOrEmpty(UcNationCompVM.EnteredCounty.wCountryCode) ? UcNationCompVM.EnteredCounty.wCountryCode : "",
                         wEstablishment = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wEstablishment) ? GetEAgentMDCompInfoRst.wEstablishment : "",
                         wFloor = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wFloor) ? GetEAgentMDCompInfoRst.wFloor : "",
                         wHasAssetCert = GetEAgentMDCompInfoRst.wHasAssetCert,
@@ -427,8 +449,10 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         wBusinessCategory = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusinessCategory) ? GetEAgentMDCompInfoRst.wBusinessCategory : "",
                         wDialCode = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wDialCode) ? GetEAgentMDCompInfoRst.wDialCode : "",
                         wTel = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wTel) ? GetEAgentMDCompInfoRst.wTel : "",
+                        wRemark = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wRemark) ? GetEAgentMDCompInfoRst.wRemark : "",
+                        wRegisteredFund = GetEAgentMDCompInfoRst.wRegisteredFund,
                         //wUpdBy = ParamIn.bUpdBy,
-                        //wUpdDt = DateTime.Now,
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
                         wCountryCode = !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCountryCode) ? GetEAgentMDCompInfoRst.wCountryCode : "",
                         wStatus = 'A'
                     };

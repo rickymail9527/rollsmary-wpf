@@ -11,7 +11,7 @@ CREATE	PROCEDURE [spq].[GetAccountingMisc]
 		
 		exec spq.GetAccountingMisc '', 'MISC',  '201802','A'
 		exec spq.GetAccountingMisc 'mac01', 'MISC',  '201802','A'
-		exec spq.GetAccountingMisc 'philip02', 'MISC',  '201802','A'
+		exec spq.GetAccountingMisc 'philip02', 'MISC',  '201804','A'
 		exec spq.GetAccountingMisc 'aust01', 'MISC', '201802','A'
 		exec spq.GetAccountingMisc 'kor01', 'MISC',  '201802','A'
 		exec spq.GetAccountingMisc 'philip02', 'STAFF_SALARY', '201803','A'
@@ -62,17 +62,16 @@ AS
                        FROM     dbo.mCompany mc
                        WHERE    mc.wLocationGrp = @pLocationGrp
                                 AND mc.wStatus = 'A'
+                                AND mc.wCompNo NOT IN ( 15, 62, 24 )
                        UNION
                        SELECT   'philip02' AS wLocationGrp ,
                                 m.wCompNo ,
                                 m.wCName AS wCompName ,
-                                400 AS wSortSeq ,
+                                230 AS wSortSeq ,
                                 m.wCurrCode ,
                                 '' AS wRollType
                        FROM     dbo.mCompany m
-                       WHERE    m.wLocationGrp = 'philip01'
-                                AND @pLocationGrp = 'philip02'
-                                AND m.wStatus = 'A'
+                       WHERE    m.wStatus = 'A'
                                 AND m.wCompNo = 30
                        UNION
                        SELECT TOP 1
@@ -344,7 +343,17 @@ AS
                     wLocationGrp ,
                     wCompNo ,
                     wCompName ,
-                    wSortSeq ,
+                    CASE WHEN @pGroup = 'MISC'
+                              AND wCompNo = 30
+                              AND wCurrCode = 'PHP' THEN 400
+                         WHEN @pGroup = 'MISC'
+                              AND wCompNo = 30
+                              AND wCurrCode = 'CNY' THEN 401
+                         WHEN @pGroup = 'MISC'
+                              AND wCompNo = 30
+                              AND wCurrCode = 'HKD' THEN 402
+                         ELSE wSortSeq
+                    END AS wSortSeq ,
                     wAccountingMiscItemRid ,
                     wAccountingMiscItemCd ,
                     wAccountingMiscItemCName ,

@@ -43,7 +43,7 @@ BEGIN
     	RowID, 
 		--wAgentCode, 
 		wAgentCode_Old as wAgentCode,  
-		wBorrower,wAmount, isnull(wAmount - wTotSetAmt, 0) AS wOutstanding , wDate,
+		wBorrower, wCurrCode, wAmount, isnull(wAmount - wTotSetAmt, 0) AS wOutstanding , wDate,
 		wCurDateTime, wRefNo, 
         Case when wStatus = 'O' then DATEDIFF(day,wCurDateTime,Dateadd(HOUR, 8, getutcdate())) - wCreditDay else 0 end AS wDayPassed,  
         wCreditDay,wIOUType, wStatus ,tCount.wRecordCount

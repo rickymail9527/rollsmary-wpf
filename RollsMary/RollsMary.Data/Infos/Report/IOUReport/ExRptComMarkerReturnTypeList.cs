@@ -121,6 +121,12 @@ namespace RollsMary.Data.Infos.Report {
                 __excel = ExcelFile.Load(_templatePath);
 
                 string[] MarkerTypeLst = new string[] { "O", "Y", "F" };   //2019-03-26 OP#26372,將N改為O狀態,O狀態不包括營運和海外
+
+                //2019-08-19 IsTelB時隱藏營運和海外
+                if (base.__IsTelB) {
+                    MarkerTypeLst = new string[] { "O" };
+                }
+
                 foreach (var pMarkerType in MarkerTypeLst) {
                     ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
@@ -289,6 +295,13 @@ namespace RollsMary.Data.Infos.Report {
                         __excel.Worksheets[0].Delete();
                     }
                 }
+
+                //2019-08-19 IsTelB時隱藏營運和海外
+                if (base.__IsTelB) {
+                    __excel.Worksheets[0].Delete();
+                    __excel.Worksheets[0].Delete();
+                }
+
                 return ExportExcelStream(__excel);
             } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);

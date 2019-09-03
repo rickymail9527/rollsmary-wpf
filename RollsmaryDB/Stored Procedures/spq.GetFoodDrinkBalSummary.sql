@@ -25,7 +25,7 @@ BEGIN
 			cast('' as varchar(14)) as wAgentCodeIn,
 			cast('' as nvarchar(18)) as wShareGrp,
 			cast('' as nvarchar(20)) as wAgentCode,
-			cast('' as nvarchar(30)) as wAgentCName,
+			cast('' as nvarchar(50)) as wAgentCName,
 			cast('' as varchar(14)) as wSettleTranNo,
 			cast('' as varchar(10)) as wSortID,
 			cast('' as varchar(20)) as wType,
@@ -66,7 +66,7 @@ BEGIN
 		wAgentCodeIn VARCHAR(14),
 		wShareGrp NVARCHAR(18),
 		wAgentCode NVARCHAR(20),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wSettleTranNo VARCHAR(14),
 		wSortID VARCHAR(10),
 		wType VARCHAR(20),
@@ -107,13 +107,22 @@ BEGIN
 		SELECT @pLineGrp
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran_TryRun VARCHAR(1);
+
+	SET @sTable = 'eSettleTran_TryRun';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
 
 	;WITH cteAllSettleTran_TryRun AS (
 	   SELECT wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus, wSettleTranNo FROM dbo.eSettleTran_TryRun AS esttr WITH (NOLOCK)
 	   UNION ALL
-	   SELECT wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus, wSettleTranNo FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wAgentCodeIn, wYearMth, wSettleLineGrp, wStatus, wSettleTranNo FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	)
 	INSERT INTO #sSettleTranNoLst (wSettleTranNo)
 	SELECT e.wSettleTranNo
@@ -478,7 +487,7 @@ BEGIN
 	;WITH cteAllSettleTran_TryRun AS (
 	   SELECT wLocationGrp, wCurrCode, wYearMth, wAgentCodeIn, wStatus, wDrinkToCash FROM dbo.eSettleTran_TryRun AS esttr WITH (NOLOCK)
 	   UNION ALL
-	   SELECT wLocationGrp, wCurrCode, wYearMth, wAgentCodeIn, wStatus, wDrinkToCash FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wLocationGrp, wCurrCode, wYearMth, wAgentCodeIn, wStatus, wDrinkToCash FROM arch.vwSettleTran_TryRun AS vsttr WITH (NOLOCK) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	)
 	INSERT INTO #TmpResultSet (
 		wSettleTranNo,

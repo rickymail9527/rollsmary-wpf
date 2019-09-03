@@ -155,12 +155,22 @@ BEGIN
 	ON al.wAgentCodeIn = fd.wAgentCodeIn
 	GROUP BY al.wAgentCodeIn
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTranDtl AS
 	(
-		Select RowID, wDate, wAgentCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wDate, wAgentCodeIn from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wDate, wAgentCodeIn from dbo.eRollTranDtl WITH (nolock)
 	)
@@ -186,8 +196,7 @@ BEGIN
 	SELECT al.wReportType, al.wAgentCodeIn, 
 		   ISNULL(ae.wMDAdjust, 0) AS wMDAdjust, ag.wAgentCode_Display, ag.wAgentCode, ag.wAgentCode_Old, ag.wCName,
 		   ISNULL(mc.wCName, '') + (CASE WHEN (ag.wNationality = 'CHN') THEN ISNULL(province.wCName + province.wCSuffix + city.wCName + city.wCSuffix + county.wCName + county.wCSuffix, '') ELSE '' END) AS wProvince, CONVERT(VARCHAR(10), ag.wCreateDate, 103) AS wCreateDate, 
-		   Case When ISNULL(ae.wMarketLevelType, '') = 'STAR' THEN '-'
-		   ELSE '-'END AS wMarketLevelType,
+		   CASE WHEN ISNULL(mi.wValue,'N') = 'Y' then 'STAR' ELSE '-' END AS wMarketLevelType,
 		   Case When agt.wAgentType = 'AGENT' THEN N'代理'
 		   ELSE N'玩家' END AS wAgentType, 
 		   ISNULL(idi.wFirstCreditDate, '') AS wFirstCreditDate, ISNULL(idi.wFinalCreditDate, '') AS wFinalCreditDate,
@@ -204,6 +213,8 @@ BEGIN
 	ON ag.wAgentCodeIn = agt.wAgentCodeIn
 	LEFT JOIN dbo.mAgentExt ae
 	ON al.wAgentCodeIn = ae.wAgentCodeIn
+	LEFT JOIN mAgentIdentity mi
+	ON al.wAgentCodeIn = mi.wAgentCodeIn and mi.wType = 'STAR'
 	LEFT JOIN dbo.mCountry mc
 	ON mc.wCountryCode = ag.wNationality
 	LEFT JOIN dbo.mCountryDtl province

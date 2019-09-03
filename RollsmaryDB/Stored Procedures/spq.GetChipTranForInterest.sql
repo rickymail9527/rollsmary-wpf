@@ -11,16 +11,31 @@ BEGIN
 	DECLARE @sentChipTranRID TABLE( RowID BIGINT);
 	--SET @excludeLineGrp = (SELECT DISTINCT ''+wLineGrp FROM mCompanyLineGrp WHERE wExpireYearMth = '' AND wLineGrp != '' FOR XML PATH(''))
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1),
+			@sUseArcheSMS VARCHAR(1);
 
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT; 
+
+	SET @sTable = 'eSMS';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSMS OUTPUT; 
+						
 	--//For resume sms, skip those already gen and sent
 	;WITH cteAllChipTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wUpdBy, wAuthBy, wCustomerRid, wCurrCode, wIsInterest, wInterestYearMth 
 		FROM dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wUpdBy, wAuthBy, wCustomerRid, wCurrCode, wIsInterest, wInterestYearMth  
-		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
 	)
 	INSERT INTO @chipTranRID
 	SELECT
@@ -57,7 +72,7 @@ BEGIN
 	(
 		Select wReferRid , wType from eSMS WITH (nolock)
 		UNION ALL
-		Select wReferRid , wType from arch.vwSMS WITH (nolock) WHERE @sUseArch = 'Y'
+		Select wReferRid , wType from arch.vwSMS WITH (nolock) WHERE @sUseArcheSMS = 'Y'
 	)
 	INSERT INTO @sentChipTranRID
 	SELECT wReferRid

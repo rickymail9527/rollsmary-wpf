@@ -27,7 +27,7 @@ BEGIN
 	)
 
 	CREATE TABLE #tmpCustWinLossSammary(
-		wCustWLRowID bigint,
+		PitTranRID bigint,
 		wAgentCodeIn varchar(14),
 		wCustomerRID bigint,
 		wCapitalAmount numeric(18,4),
@@ -37,11 +37,12 @@ BEGIN
 		wYear varchar(4),
 		wMonth varchar(2),
 		wCompNo int,
+		wCageCodeIn VARCHAR(14),
 		wMaxDate date
 	)
 
 	CREATE TABLE #tmpCustWinLossCapital(
-		wCustWLRowID bigint,
+		PitTranRID bigint,
 		wCapitalAmount numeric(18,4),
 		wAgentType varchar(15),
 		wYear varchar(4),
@@ -51,61 +52,44 @@ BEGIN
 	DECLARE @sRecordCount int
 	declare @sCTRowNo bigint = 0
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	BEGIN TRY
-		;WITH cteAllCustWinLossTran AS (
-			 SELECT RowID, wRelateCustWLTranRID, wDate, wCustomerRid, wCurrCode, wFxRate, wAgentType, wCompNo, wRollTranNo FROM dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
-			 UNION ALL
-			 SELECT RowID, wRelateCustWLTranRID, wDate, wCustomerRid, wCurrCode, wFxRate, wAgentType, wCompNo, wRollTranNo FROM arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK)
-		),
-		cteAllRollTran AS (
-			 SELECT wAgentCodeIn, wTranNo FROM dbo.eRollTran AS ert
-			 UNION ALL
-			 SELECT wAgentCodeIn, wTranNo FROM arch.vwRollTran AS vrt WHERE @sUseArch = 'Y'
-		),
-		cteCustWinLossTran AS (
-			SELECT ecwlt.RowID, (CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0) = 0 THEN ecwlt.RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, ecwlt.wDate
-			FROM cteAllCustWinLossTran ecwlt WITH (NOLOCK)
-		)
-		,tmpCustWinLossTran AS (
-			SELECT Max(cte.wDate) AS wMaxDate, cte.wRelateCustWLTranRID
-			FROM cteCustWinLossTran cte WITH (NOLOCK)
-			GROUP BY cte.wRelateCustWLTranRID
-		)
 		INSERT INTO #tmpCustWinLossSammary
-			(
-				wCustWLRowID, wAgentCodeIn, wCustomerRID, wCapitalAmount, wCurrCode, wFxRate,wAgentType, wYear, wMonth, wCompNo, wMaxDate
-			)
-		SELECT ecwlt.RowID AS wCustWLRowID, ert.wAgentCodeIn, ecwlt.wCustomerRid, 0 AS wCapitalAmount, ecwlt.wCurrCode, ecwlt.wFxRate, ISNULL(ecwlt.wAgentType,'AGENT'),
-			   p.wYear, p.wMonth, ecwlt.wCompNo, tcwlt.wMaxDate
-		FROM tmpCustWinLossTran tcwlt
-			INNER JOIN cteAllCustWinLossTran ecwlt WITH (NOLOCK) ON ecwlt.wDate = tcwlt.wMaxDate 
-				AND (tcwlt.wRelateCustWLTranRID = ecwlt.wRelateCustWLTranRID OR tcwlt.wRelateCustWLTranRID = ecwlt.RowID)
-			INNER JOIN cteAllRollTran ert WITH (NOLOCK) ON ert.wTranNo = ecwlt.wRollTranNo
-			INNER JOIN dbo.mSettlePeriod p WITH (NOLOCK) on p.wCompNo=ecwlt.wCompNo AND isnull(ecwlt.wDate,tcwlt.wMaxDate) BETWEEN  p.wStartDate AND p.wEndDate 
+		(
+		    PitTranRID, wAgentCodeIn, wCustomerRID, wCapitalAmount, wCurrCode, wFxRate,wAgentType, wYear, wMonth, wCompNo, wCageCodeIn, wMaxDate
+		)
+		SELECT pt.RowID AS PitTranRID, pt.AgentCodeIn, 0 AS wCustomerRid, 0 AS wCapitalAmount, pt.CurrCode AS wCurrCode, pt.FxRate AS wFxRate, ISNULL(pt.AgentType,'AGENT') AS wAgentType,
+			   pt.PitYear, pt.PitMonth, pt.CompNo AS wCompNo, pt.CageCodeIn AS wCageCodeIn, pt.PitDate
+		FROM SUNERP.dbo.PitTran pt WITH (NOLOCK)
+		INNER JOIN RollsMary.dbo.mSettlePeriod p WITH (NOLOCK) on p.wCompNo = pt.CompNo AND p.wCageCodeIn = pt.CageCodeIn AND pt.PitDate BETWEEN  p.wStartDate AND p.wEndDate 
 		WHERE 
-			(@pAgentCodeIn = ert.wAgentCodeIn OR @pAgentCodeIn = '')
+			(@pAgentCodeIn = pt.AgentCodeIn OR @pAgentCodeIn = '')
 		AND 
 			(@pYear = p.wYear OR @pYear = '')
 		AND 
 			(@pMonth = p.wMonth OR @pMonth = '')
 
 		-----------------------------------------------
-		;WITH cteAllCustWinLossRemark AS (
-			 SELECT wCustWinLossTranRID, wAmt, wRemarkType, wIsAddCapital, wDate, wInputType FROM dbo.eCustWinLossRemark AS ecwlr WITH (NOLOCK)
-			 UNION ALL
-			 SELECT wCustWinLossTranRID, wAmt, wRemarkType, wIsAddCapital, wDate, wInputType FROM arch.vwCustWinLossRemark AS vcwlr WITH (NOLOCK)
-		)
 		INSERT INTO #tmpCustWinLossCapital 
-			( wCustWLRowID, wCapitalAmount,wAgentType, wYear, wMonth)
-		SELECT ecwlr.wCustWinLossTranRID, SUM(ecwlr.wAmt * stcwls.wFxRate), stcwls.wAgentType, p.wYear, p.wMonth
+		( PitTranRID, wCapitalAmount,wAgentType, wYear, wMonth)
+		SELECT ptc.PitTranRID AS wCustWinLossTranRID, SUM(ptc.Amt * stcwls.wFxRate), stcwls.wAgentType, p.wYear, p.wMonth
 		FROM #tmpCustWinLossSammary stcwls
-			INNER JOIN cteAllCustWinLossRemark ecwlr WITH (NOLOCK) ON stcwls.wCustWLRowID = ecwlr.wCustWinLossTranRID AND ecwlr.wRemarkType = 'CAPITAL' AND ecwlr.wIsAddCapital = 'Y' AND ecwlr.wInputType = ''
-			INNER JOIN dbo.mSettlePeriod p WITH (NOLOCK) on p.wCompNo=stcwls.wCompNo AND isnull(ecwlr.wDate,stcwls.wMaxDate) BETWEEN  p.wStartDate AND p.wEndDate 
-		WHERE ecwlr.wRemarkType = 'CAPITAL' AND ecwlr.wIsAddCapital = 'Y'
-		GROUP BY ecwlr.wCustWinLossTranRID, stcwls.wAgentType, p.wYear, p.wMonth
+		INNER JOIN SUNERP.dbo.PitTranCapital ptc WITH (NOLOCK) ON ptc.PitTranRID=stcwls.PitTranRID AND ptc.RecType = 'CAPITAL' AND ptc.IsAddCapital = 'Y' AND ptc.RecStatus = 'A'
+	--	INNER JOIN RollsMary.dbo.eCustWinLossRemark ecwlr WITH (NOLOCK) ON stcwls.wCustWLRowID = ecwlr.wCustWinLossTranRID AND ecwlr.wRemarkType = 'CAPITAL' AND ecwlr.wIsAddCapital = 'Y'
+		INNER JOIN RollsMary.dbo.mSettlePeriod p WITH (NOLOCK) on p.wCompNo = stcwls.wCompNo AND p.wCageCodeIn = stcwls.wCageCodeIn AND isnull(ptc.PitDate,stcwls.wMaxDate) BETWEEN  p.wStartDate AND p.wEndDate 
+		GROUP BY ptc.PitTranRID, stcwls.wAgentType, p.wYear, p.wMonth
 
 		-----------------------------------------------
 		INSERT INTO #tmpRtn
@@ -119,7 +103,7 @@ BEGIN
 			ISNULL(SUM(CASE WHEN tcwlc.wAgentType = 'GAMBLERS' THEN tcwlc.wCapitalAmount ELSE 0 END),0) AS wGamblersCapital,
 			tcwls.wYear + tcwls.wMonth AS wYearMonth
 		FROM #tmpCustWinLossSammary tcwls
-			LEFT JOIN #tmpCustWinLossCapital tcwlc ON tcwls.wCustWLRowID = tcwlc.wCustWLRowID
+			LEFT JOIN #tmpCustWinLossCapital tcwlc ON tcwls.PitTranRID = tcwlc.PitTranRID
 		WHERE 
 			(@pAgentCodeIn = tcwls.wAgentCodeIn OR @pAgentCodeIn = '')
 		AND 

@@ -82,19 +82,31 @@ BEGIN
 	--  p.wInAmt AS wPenaltyAmt, p.wShift, p.wCurDateTime,
 	--  p.wRemark AS wRemark, s.wSettleRID AS wSettleID, p.wDate as wSettleDate, s.wAmount AS wSettleAmount
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUPenalty VARCHAR(1);
+
+
+		SET @sTable = 'eIOUPenalty';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchIOUPenalty OUTPUT;	--varchar(1)
+
 
 	;WITH cteAllIOUPenalty AS 
      (
 		SELECT RowID, wRefNo, wYearMth, wDate, wShift, wCurDateTime, wOutAmt, wRemark, wCurrCode, wAgentCodeIn, wActionType, wMType, wCompNo FROM dbo.eIOUPenalty AS eip
 		UNION ALL
-		SELECT RowID, wRefNo, wYearMth, wDate, wShift, wCurDateTime, wOutAmt, wRemark, wCurrCode, wAgentCodeIn, wActionType, wMType, wCompNo FROM arch.vwIOUPenalty AS vip WHERE @sUseArch = 'Y'
+		SELECT RowID, wRefNo, wYearMth, wDate, wShift, wCurDateTime, wOutAmt, wRemark, wCurrCode, wAgentCodeIn, wActionType, wMType, wCompNo FROM arch.vwIOUPenalty AS vip WHERE @sUseArchIOUPenalty = 'Y'
      ),
 	cteAllIOUPenaltySettle AS (
 	  SELECT wAmount, wSettleRID, wPenaltyRID, wCompNo, wUpdBy FROM dbo.eIOUPenaltySettle AS eips
 	  UNION ALL
-	  SELECT wAmount, wSettleRID, wPenaltyRID, wCompNo, wUpdBy FROM arch.vwIOUPenaltySettle AS vips WHERE @sUseArch = 'Y'
+	  SELECT wAmount, wSettleRID, wPenaltyRID, wCompNo, wUpdBy FROM arch.vwIOUPenaltySettle AS vips WHERE @sUseArchIOUPenalty = 'Y'
      )
 	SELECT p.RowID as wSettleRID, c.wCName AS wCompanyCName, p.wDate AS wDate, p.wShift, p.wCurDateTime, a.wAgentCode AS wAgentCode, a.wCName AS wAgentCName, p.wOutAmt as wOutAmt, p.wRemark,
 		   p2.wRefNo, p2.wYearMth, s.wAmount as wAmtDtl, s.wSettleRID AS wSettleID, u.wCName as wUpdUser, a.wAgentCode_Display AS wAgentCode_Display, p.wCurrCode

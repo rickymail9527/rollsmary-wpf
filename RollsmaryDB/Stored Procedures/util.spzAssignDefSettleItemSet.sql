@@ -17,8 +17,18 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
 
 	CREATE TABLE #sShareList
     (
@@ -68,7 +78,7 @@ BEGIN
 			 SELECT vsis.wCompNo, vsis.wRollTypeCode, vsis.wAgentCodeIn, vsis.wCompCommRate, vsis.wCompDrinkRate, vsis.wCommRate01, vsis.wDrinkRate01, vsis.wCommRate02,
 			 vsis.wCommRate03, vsis.wCommRate04, vsis.wCommRate05, vsis.wCommRate06, vsis.wCommRate07, vsis.wCommRate08, vsis.wCommRate09, vsis.wCommRate10, vsis.wDrinkRate02,
 			 vsis.wDrinkRate03, vsis.wDrinkRate04, vsis.wDrinkRate05, vsis.wDrinkRate06, vsis.wDrinkRate07, vsis.wDrinkRate08, vsis.wDrinkRate09, vsis.wDrinkRate10,
-			 vsis.wType, vsis.wLineGrp, vsis.wEffectYearMth, vsis.wExpireYearMth, vsis.wStatus FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 vsis.wType, vsis.wLineGrp, vsis.wEffectYearMth, vsis.wExpireYearMth, vsis.wStatus FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		)
 		Select v.wAgentCode, v.wAgentLevel, s.wCompNo, s.wRollTypeCode, 
 			   d.wCompCommRate, d.wCompDrinkRate, 
@@ -102,7 +112,7 @@ BEGIN
 			 SELECT vsis.wCompNo, vsis.wRollTypeCode, vsis.wAgentCodeIn, vsis.wCompCommRate, vsis.wCompDrinkRate, vsis.wCommRate01, vsis.wDrinkRate01, vsis.wCommRate02,
 			 vsis.wCommRate03, vsis.wCommRate04, vsis.wCommRate05, vsis.wCommRate06, vsis.wCommRate07, vsis.wCommRate08, vsis.wCommRate09, vsis.wCommRate10, vsis.wDrinkRate02,
 			 vsis.wDrinkRate03, vsis.wDrinkRate04, vsis.wDrinkRate05, vsis.wDrinkRate06, vsis.wDrinkRate07, vsis.wDrinkRate08, vsis.wDrinkRate09, vsis.wDrinkRate10,
-			 vsis.wType, vsis.wLineGrp, vsis.wEffectYearMth, vsis.wExpireYearMth, vsis.wStatus FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 vsis.wType, vsis.wLineGrp, vsis.wEffectYearMth, vsis.wExpireYearMth, vsis.wStatus FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		)
 		Select v.wAgentCode, v.wAgentLevel, s.wCompNo, s.wRollTypeCode, 
 			   d.wCompCommRate, d.wCompDrinkRate, 
@@ -143,7 +153,7 @@ BEGIN
 			 SELECT vsis.wCompNo, vsis.wRollTypeCode, vsis.wAgentCodeIn, vsis.wCompCommRate, vsis.wCompDrinkRate, vsis.wCommRate01, vsis.wDrinkRate01, vsis.wCommRate02,
 			 vsis.wCommRate03, vsis.wCommRate04, vsis.wCommRate05, vsis.wCommRate06, vsis.wCommRate07, vsis.wCommRate08, vsis.wCommRate09, vsis.wCommRate10, vsis.wDrinkRate02,
 			 vsis.wDrinkRate03, vsis.wDrinkRate04, vsis.wDrinkRate05, vsis.wDrinkRate06, vsis.wDrinkRate07, vsis.wDrinkRate08, vsis.wDrinkRate09, vsis.wDrinkRate10,
-			 vsis.wType, vsis.wLineGrp, vsis.wEffectYearMth, vsis.wExpireYearMth, vsis.wStatus FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 vsis.wType, vsis.wLineGrp, vsis.wEffectYearMth, vsis.wExpireYearMth, vsis.wStatus FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		)
 		Update s Set s.wCompCommRate=d.wCompCommRate, s.wCompDrinkRate=d.wCompDrinkRate,
 				s.wCommRate01=d.wCommRate01, s.wDrinkRate01=d.wDrinkRate01,
@@ -177,7 +187,7 @@ BEGIN
 			 SELECT vsis.wCompNo, vsis.wRollTypeCode, vsis.wAgentCodeIn, vsis.wCompCommRate, vsis.wCompDrinkRate, vsis.wCommRate01, vsis.wDrinkRate01, vsis.wCommRate02,
 			 vsis.wCommRate03, vsis.wCommRate04, vsis.wCommRate05, vsis.wCommRate06, vsis.wCommRate07, vsis.wCommRate08, vsis.wCommRate09, vsis.wCommRate10, vsis.wDrinkRate02,
 			 vsis.wDrinkRate03, vsis.wDrinkRate04, vsis.wDrinkRate05, vsis.wDrinkRate06, vsis.wDrinkRate07, vsis.wDrinkRate08, vsis.wDrinkRate09, vsis.wDrinkRate10,
-			 vsis.wType, vsis.wLineGrp, vsis.wEffectYearMth, vsis.wExpireYearMth, vsis.wStatus, wUpdBy, wUpdDt FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 vsis.wType, vsis.wLineGrp, vsis.wEffectYearMth, vsis.wExpireYearMth, vsis.wStatus, wUpdBy, wUpdDt FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		)
 		Update s Set s.wCompCommRate=d.wCompCommRate, s.wCompDrinkRate=d.wCompDrinkRate,
 				s.wCommRate01=d.wCommRate01, s.wDrinkRate01=d.wDrinkRate01,

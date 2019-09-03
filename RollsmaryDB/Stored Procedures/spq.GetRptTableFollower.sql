@@ -29,8 +29,18 @@ AS
 BEGIN
 			SET NOCOUNT ON;
 
-			DECLARE @sUseArch VARCHAR(1)
-			SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+			--DECLARE @sUseArch VARCHAR(1)
+			--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+
+			DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 			
 			DECLARE		@sIndex			INT = 1,
 						@sCount			INT ,
@@ -50,7 +60,7 @@ BEGIN
 			CREATE TABLE #sAgentLst (
 				wAgentCodeIn VARCHAR(14),
 				wAgentCode_Display NVARCHAR(30),
-				wCName NVARCHAR(30),
+				wCName NVARCHAR(50),
 				wNickName NVARCHAR(80),
 				wAccountType VARCHAR(10),
 				wAgentType VARCHAR(15),
@@ -118,7 +128,7 @@ BEGIN
 				wUpdEName NVARCHAR (40),
 				wAgentCodeIn VARCHAR (14),
 				wAgentCode NVARCHAR (30),
-				wCName NVARCHAR (30),
+				wCName NVARCHAR (50),
 				wNickName NVARCHAR(80),
 				 wAccountType VARCHAR (10),
 				-- wAgentType VARCHAR (15),
@@ -274,7 +284,7 @@ BEGIN
 			(
 				Select RowID, wAgentCodeIn, wTranNo, wCardCode, wShowType, wAgentStaffName, wRefNoBPlay, wStatus_SMS, wStatus_Place,
 				wCompNo, wCageCodeIn
-				from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wTranNo, wCardCode, wShowType, wAgentStaffName, wRefNoBPlay, wStatus_SMS, wStatus_Place,
 				wCompNo, wCageCodeIn 
@@ -335,7 +345,7 @@ BEGIN
 				sum(ISNULL(ab.wStoreCashChip, 0)) AS wStoreCashChip,
 				sum(ISNULL(ab.wCapitalAmt, 0)) AS wCapitalAmt,
 				sum(ISNULL(ab.wMthInterestAmt, 0)) AS wMthInterestAmt,
-				ISNULL(mae.wMarketLevelType, 'EMPTY') AS wMarketLevelType --ipad需要用來判斷市場星級	
+				(CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END)  AS wMarketLevelType --ipad需要用來判斷市場星級	
 			FROM #sAgentRollLst sarl
 			INNER join dbo.mAgent a WITH (NOLOCK)
 				ON a.wAgentCodeIn = sarl.wAgentCodeIn
@@ -343,6 +353,8 @@ BEGIN
 				ON a.wAgentCodeIn = ab.wAgentCodeIn
 			LEFT JOIN dbo.mAgentExt mae WITH (NOLOCK)
 				ON a.wAgentCodeIn = mae.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi WITH (NOLOCK)
+				ON a.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 			WHERE @pLineGrp = '' OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp		--20170516 R#30577 加上wLineGrp處理
 			GROUP BY 
 				a.wAgentCodeIn,
@@ -356,7 +368,7 @@ BEGIN
 				a.wStoreLock,
 				a.wLineGrp,
 				a.wType,
-				mae.wMarketLevelType
+				(CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END)
 			
 			
 			--參考[spq].[GetCustWinLossTranByComp]

@@ -25,11 +25,11 @@ BEGIN
 	)
 	SELECT usgs.* , usg.wSeq
 	FROM cteAllUsrSMSGroupSet usgs
-	INNER JOIN (SELECT DISTINCT wSMSGrp, wSeq FROM dbo.mUsrSMSGroup) usg
+	INNER JOIN (SELECT wSMSGrp, MAX(wSeq) AS wSeq FROM dbo.mUsrSMSGroup WHERE wType = 'AGENT' GROUP BY wSMSGrp) usg
 	ON usgs.wSMSGrp = usg.wSMSGrp
-	WHERE (wAgentCodeIn = @pAgentCodeIn AND ISNULL(@pCustomerRid,'') = '')
-	OR (wCustomerRid = @pCustomerRid AND ISNULL(@pAgentCodeIn,'') = '')
-	ORDER BY usg.wSeq
+	WHERE (usgs.wAgentCodeIn = @pAgentCodeIn AND ISNULL(@pCustomerRid,'') = '')
+	OR (usgs.wCustomerRid = @pCustomerRid AND ISNULL(@pAgentCodeIn,'') = '')
+	ORDER BY usg.wSeq, usg.wSMSGrp
 	
 END
 

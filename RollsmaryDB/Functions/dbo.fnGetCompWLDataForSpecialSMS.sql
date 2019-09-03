@@ -97,7 +97,23 @@ BEGIN
     INSERT INTO @sCompWLCompLst (	 wRowNum,
 							 wCompWLCompCode
 						  )
-    SELECT fs.RowId, fs.item FROM dbo.fnSplit(@pCompWLComp, ',') AS fs;
+    SELECT  fs.RowId ,
+            fs.item
+    FROM    dbo.fnSplit(@pCompWLComp, ',') AS fs
+            INNER JOIN dbo.mLookUp ml ON ml.wCode = fs.item
+                                         AND ml.wType = 'ACCT_WL_COMP'
+                                         AND wActive = 'Y';
+
+	WITH  cteCompLst
+          AS ( SELECT   wRowNum ,
+                        ROW_NUMBER() OVER ( ORDER BY wRowNum ) AS wTempID
+               FROM     @sCompWLCompLst
+             )
+    UPDATE  l
+    SET     l.wRowNum = c.wTempID
+    FROM    @sCompWLCompLst l
+            INNER JOIN cteCompLst c ON c.wRowNum = l.wRowNum;
+	
 
     DECLARE @sFirstDate DATETIME;
     DECLARE @sLastDate DATETIME;
@@ -145,18 +161,26 @@ BEGIN
 	   wMonthlyRolling	DECIMAL(18, 4)
     );
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sFirstDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sFirstDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sFirstDate;
+		SELECT @sUseArchRollTran = dbo.fnGetUseArchTable(@sTable, @sDateTime, @sUseArchRollTran)
 
     ;WITH cteAllRollTran AS
     (
-	   SELECT wShowType, wTranNo, wCurrCode FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wShowType, wTranNo, wCurrCode FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	   UNION ALL
 	   SELECT wShowType, wTranNo, wCurrCode FROM dbo.eRollTran WITH (NOLOCK)
     ),
 	    cteAllRollTranDtl AS
     (
-	   SELECT wCompNo, wDate, wRolling, wTranNo, wCurrCode FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT wCompNo, wDate, wRolling, wTranNo, wCurrCode FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	   UNION ALL
 	   SELECT wCompNo, wDate, wRolling, wTranNo, wCurrCode FROM dbo.eRollTranDtl WITH (NOLOCK)
     )

@@ -50,7 +50,8 @@ namespace RollsMary.Others.ViewModel.Popup {
                     pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).SubList.ToArray(), 
                     pUpdBy = ((EditRemittanceTranMessage)ParamIn).pUpdBy,
                     pAuthBy = 0,
-                    pTryRun = 'Y'
+                    pTryRun = 'Y',
+                    pIsCancel = 'N'
                 });
 
             if (_u.ErrCode == 0) {
@@ -154,7 +155,8 @@ namespace RollsMary.Others.ViewModel.Popup {
                     pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).SubList.ToArray(),
                     pUpdBy = UpdateUserRid ?? 0,
                     pAuthBy = UpdateAuthRid ?? 0,
-                    pTryRun = 'N'
+                    pTryRun = 'N',
+                    pIsCancel = 'N'
                 });
 
                 if (_u.ErrCode == 0) {

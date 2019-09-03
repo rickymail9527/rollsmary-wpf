@@ -69,17 +69,27 @@ BEGIN
 		 
 	-------------------------------------------------------------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sYearMth + '01')
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType from arch.vwRollTran With (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran With (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType from dbo.eRollTran With (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wCurrCode, wPeriodCodeIn from arch.vwRollTranDtl With (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wCurrCode, wPeriodCodeIn from arch.vwRollTranDtl With (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wRolling, wCurrCode, wPeriodCodeIn from dbo.eRollTranDtl With (nolock)
 	)
@@ -188,6 +198,7 @@ BEGIN
 END
 
 SET ANSI_NULLS ON
+
 
 
 GO

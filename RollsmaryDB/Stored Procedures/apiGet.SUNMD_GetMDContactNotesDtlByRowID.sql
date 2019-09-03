@@ -44,12 +44,13 @@ BEGIN
 		)
 		SELECT mdtl.RowID,mdtl.wMDContactNotesRid, mdtl.wCategory,mdtl.wOption, ml.wTitle,mdtl.wValue
 		FROM dbo.eMDContactNotes emcn
-		INNER JOIN cteAllMDContactNotesDtl AS mdtl
+		LEFT JOIN cteAllMDContactNotesDtl AS mdtl
 			ON mdtl.wMDContactNotesRid = emcn.RowID
 		LEFT JOIN cteOptionList AS ml ON ml.wCode = mdtl.wOption AND ml.wType = mdtl.wCategory
 		WHERE emcn.wRollTranNo = @pRollTranNo
 	END	
 END
+
 
 
 

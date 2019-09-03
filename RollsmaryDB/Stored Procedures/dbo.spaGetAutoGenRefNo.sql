@@ -31,7 +31,10 @@ BEGIN
 		@sPrefix NVARCHAR(5) = '',
 		@sSeqNo BIGINT = 0,
 		@sSuffix NVARCHAR(5) = '',
-		@sLocationCode NVARCHAR(5)
+		@sLocationCode NVARCHAR(5),
+		@sYear VARCHAR(4) = '',
+		@sMth VARCHAR(2) = '',
+		@sDay VARCHAR(2) = ''
 
 	SET @sLocationCode = isnull((
 				SELECT TOP 1 wLocationCode
@@ -54,9 +57,12 @@ BEGIN
 							WHEN 'Y_TRAN' THEN 'AUTOGEN_YTRAN_REFNOLEN' 
 							WHEN 'F_TRAN' THEN 'AUTOGEN_FTRAN_REFNOLEN' 
 							WHEN 'B_TRAN' THEN 'AUTOGEN_BTRAN_REFNOLEN' 
+							WHEN 'A_TRAN' THEN 'AUTOGEN_ATRAN_REFNOLEN' 
 							WHEN 'FB_TRAN' THEN 'AUTOGEN_FBTRAN_REFNOLEN'
 							WHEN 'ROVE' THEN 'AUTOGEN_ROVE_REFNOLEN' 
-							WHEN 'OA' THEN 'AUTOGEN_OA_REFNOLEN' END,
+							WHEN 'OA' THEN 'AUTOGEN_OA_REFNOLEN'
+							WHEN 'POKER' THEN 'AUTOGEN_POKER_REFNOLEN'
+							WHEN 'P_TRAN' THEN 'AUTOGEN_PTRAN_REFNOLEN' END,
 		@sTableName = CASE @pType 
 							WHEN 'IOU' THEN 'IOUREFNO' 
 							WHEN 'CHIPI' THEN 'ChipIRefNo' 
@@ -71,9 +77,12 @@ BEGIN
 							WHEN 'Y_TRAN' THEN 'eOperateTranRefNo' 
 							WHEN 'F_TRAN' THEN 'eForeignTranRefNo' 
 							WHEN 'B_TRAN' THEN 'eBPlayTranRefNo'
+							WHEN 'A_TRAN' THEN 'eAPlayTranRefNo' 
 							WHEN 'FB_TRAN' THEN 'eFBPlayTranRefNo'
 							WHEN 'ROVE' THEN 'ROVEREFNO'
-							WHEN 'OA' THEN 'OAREFNO' END,
+							WHEN 'OA' THEN 'OAREFNO' 
+							WHEN 'POKER' THEN 'POKERREFNO'
+							WHEN 'P_TRAN' THEN 'ePPlayTranRefNo' END,
 		@sSuffix = CASE @pType 
 							WHEN 'IOU' THEN '' 
 							WHEN 'CHIPI' THEN '' 
@@ -88,9 +97,24 @@ BEGIN
 							WHEN 'Y_TRAN' THEN '' 
 							WHEN 'F_TRAN' THEN '' 
 							WHEN 'B_TRAN' THEN ''
+							WHEN 'A_TRAN' THEN ''
 							WHEN 'FB_TRAN' THEN ''
 							WHEN 'ROVE' THEN ''
-							WHEN 'OA' THEN '' END
+							WHEN 'OA' THEN ''
+							WHEN 'POKER' THEN ''
+							WHEN 'P_TRAN' THEN '' END,
+		@sYear = CASE @pType
+					WHEN 'A_TRAN' THEN Convert(VARCHAR(4), FORMAT(GetDate(), 'yyyy'))
+					WHEN 'P_TRAN' THEN Convert(VARCHAR(4), FORMAT(GetDate(), 'yyyy'))
+					ELSE '' END,
+		@sMth = CASE @pType
+					WHEN 'A_TRAN' THEN Convert(VARCHAR(4), FORMAT(GetDate(), 'MM'))
+					WHEN 'P_TRAN' THEN Convert(VARCHAR(4), FORMAT(GetDate(), 'MM'))
+					ELSE '' END,
+		@sDay = CASE @pType
+					WHEN 'A_TRAN' THEN Convert(VARCHAR(4), FORMAT(GetDate(), 'dd'))
+					WHEN 'P_TRAN' THEN Convert(VARCHAR(4), FORMAT(GetDate(), 'dd'))
+					ELSE '' end
 
 	-- Get RefNo Length
 	SELECT @sRefNoLen = CAST(wValue AS INT)
@@ -101,6 +125,7 @@ BEGIN
 	BEGIN
 		SET @sRefNoLen = 5;
 	END
+	
 
 	-- Create Record if not found
 	BEGIN TRAN
@@ -129,30 +154,53 @@ BEGIN
 									WHEN 'Y_TRAN' THEN 'YTA' 
 									WHEN 'F_TRAN' THEN 'FTA' 
 									WHEN 'B_TRAN' THEN 'BTA'
+									WHEN 'A_TRAN' THEN ''
 									WHEN 'FB_TRAN' THEN 'FBP'
 									WHEN 'ROVE' THEN ''
-									WHEN 'OA' THEN 'OA' END
+									WHEN 'OA' THEN 'OA'
+									WHEN 'POKER' THEN 'PTA'
+									WHEN 'P_TRAN' THEN 'PATA' END
 
 		-------------------------------------------------------------------------
+
 		INSERT INTO mSeqNo (
 			wCompNo,
 			wTableCode,
 			wSeqNo,
-			wPrefix
+			wPrefix,
+			wYear,
+			wMth,
+			wDay
 			)
 		SELECT @pCompNo,
 			@sTableName,
 			(CAST(@pCompNo AS BIGINT) * 1),
-			@sPrefix
+			@sPrefix,
+			@sYear,
+			@sMth,
+			@sDay
 	END
 
 	---------------------------------------------------------------------------------------------
 	-- Check Refer No Duplicate
+	DECLARE @sYear_tmp VARCHAR(4), @sMth_tmp VARCHAR(2), @sDay_tmp VARCHAR(2)
+
 	SELECT @sSeqNo = wSeqNo,
-		@sPrefix = wPrefix
+		@sPrefix = wPrefix,
+		@sYear_tmp = wYear,
+		@sMth_tmp = wMth,
+		@sDay_tmp = wDay
 	FROM [dbo].[mSeqNo] with (index(PI_mSeqNo01), xlock) 
 	WHERE wCompNo = @pCompNo
 		AND wTableCode = @sTableName;
+
+	--A Tran need reset seqno every Day
+	IF(@pType IN ('A_TRAN', 'P_TRAN') AND 
+	(@sYear_tmp != @sYear OR @sMth_tmp != @sMth OR @sDay_tmp != @sDay))
+	BEGIN
+		SET @sSeqNo = 0
+	END
+	---------------------------------------------------------------------------------------------
 
 
 	IF (
@@ -255,6 +303,43 @@ BEGIN
 			SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
 		END
 	END
+	----Add on 26-6-2018 by Derrick
+	ELSE IF (@pType = 'A_TRAN')
+	BEGIN
+		SET @sRefNoLen = 4
+
+		--SET @sPrefix = ''
+		SET @rtn = 'ATA' + @sPrefix + RIGHT(@sYear,2) + @sMth + @sDay + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord)
+		
+		WHILE (
+				SELECT COUNT(*)
+				FROM eRollingCentre
+				WHERE wRefNo = @rtn
+				) != 0
+		BEGIN
+			SET @sNoOfRecord = @sNoOfRecord + 1;
+			SET @rtn = 'ATA' + @sPrefix + RIGHT(@sYear,2) + @sMth + @sDay + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord)
+		END
+	END
+	ELSE IF (@pType = 'P_TRAN')
+	BEGIN
+
+		SET @sRefNoLen = 4
+
+		--SET @sPrefix = ''
+		SET @rtn = @sPrefix + RIGHT(@sYear,2) + @sMth + @sDay + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord)
+		
+		WHILE (
+				SELECT COUNT(*)
+				FROM eRollingCentre
+				WHERE wRefNo = @rtn
+				) != 0
+		BEGIN
+			SET @sNoOfRecord = @sNoOfRecord + 1;
+			SET @rtn = @sPrefix + RIGHT(@sYear,2) + @sMth + @sDay + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord)
+		END
+	END
+	---------------------------------------
 	ELSE IF (@pType = 'FB_TRAN')
 	BEGIN
 
@@ -319,6 +404,20 @@ BEGIN
 			 SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(CONVERT(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + CONVERT(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
 		END
 	END
+	ELSE IF (@pType = 'POKER')
+	BEGIN
+		SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
+		PRINT @rtn;
+		WHILE (
+				SELECT COUNT(*)
+				FROM SUNERP.dbo.PokerTran AS ert
+				WHERE ert.RefNo = @rtn AND ert.CompNo = @pCompNo
+				) != 0
+		BEGIN
+			SET @sNoOfRecord = @sNoOfRecord + 1;
+			SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
+		END
+	END
 
 	--select @rtn    
 	IF (@pType = 'CHIPI_D')
@@ -341,6 +440,34 @@ BEGIN
 		WHERE wCompNo = @pCompNo
 			AND wTableCode = @sTableName;
 	END
+	ELSE IF (@pType = 'A_TRAN')
+	BEGIN
+
+		SET @sRefNoLen = 4
+
+		UPDATE mSeqNo
+		SET wSeqNo = @sSeqNo + @sNoOfRecord,
+			wYear = @sYear,
+			wMth = @sMth,
+			wDay = @sDay,
+			@rtn = 'ATA' + @sPrefix + RIGHT(@sYear,2) + @sMth + @sDay + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord)
+		WHERE wCompNo = @pCompNo
+			AND wTableCode = @sTableName;
+	END
+	ELSE IF (@pType = 'P_TRAN')
+	BEGIN
+
+		SET @sRefNoLen = 4
+
+		UPDATE mSeqNo
+		SET wSeqNo = @sSeqNo + @sNoOfRecord,
+			wYear = @sYear,
+			wMth = @sMth,
+			wDay = @sDay,
+			@rtn = @sPrefix + RIGHT(@sYear,2) + @sMth + @sDay + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord)
+		WHERE wCompNo = @pCompNo
+			AND wTableCode = @sTableName;
+	END
 	ELSE
 	BEGIN
 		-- the minimum len of number is @sRefNoLen, eg. 000013
@@ -353,6 +480,8 @@ BEGIN
 
 	COMMIT;
 END
+
+
 
 
 

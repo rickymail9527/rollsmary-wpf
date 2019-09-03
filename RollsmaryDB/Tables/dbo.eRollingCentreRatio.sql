@@ -4,7 +4,8 @@ CREATE TABLE [dbo].[eRollingCentreRatio]
 [wBatchGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRollTypeCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRollKey] [numeric] (18, 4) NOT NULL,
-[wRatio] [numeric] (18, 4) NOT NULL
+[wRatio] [numeric] (18, 4) NOT NULL,
+[wRollKeyReal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eRollingCentreRatio_wRollKeyReal] DEFAULT ((0))
 ) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eRollingCentreRatio] ADD CONSTRAINT [eRollingCentreRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]

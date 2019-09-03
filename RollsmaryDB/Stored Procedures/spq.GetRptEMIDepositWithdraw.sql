@@ -20,15 +20,31 @@ AS
 	BEGIN
 		SET NOCOUNT ON;
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
 
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchUsrChipTran VARCHAR(1),
+				@sUseArchCapitalTran VARCHAR(1);
+
+		SET @sTable = 'eUsrChipTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchUsrChipTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eCapitalTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchCapitalTran OUTPUT;	--varchar(1)
 		;WITH	cteAllUsrChipTran AS (
 						SELECT RowID, wUsrRid, wTranType, wCashChip, wDate, wRemark, wCompNo, wType 
 						FROM dbo.eUsrChipTran AS euct WITH (nolock)
 						UNION ALL
 						SELECT RowID, wUsrRid, wTranType, wCashChip, wDate, wRemark, wCompNo, wType  
-						FROM arch.vwUsrChipTran AS vuct WITH (nolock) WHERE @sUseArch = 'Y'
+						FROM arch.vwUsrChipTran AS vuct WITH (nolock) WHERE @sUseArchUsrChipTran = 'Y'
 					), 
 				cteChipTran
 				  AS (
@@ -55,7 +71,7 @@ AS
 				AS (
 						SELECT RowID, wTranType, wAmount, wDate, wRemark, wCompNo, wRefNo FROM dbo.eCapitalTran AS ect WITH (nolock)
 						UNION ALL
-						SELECT RowID, wTranType, wAmount, wDate, wRemark, wCompNo, wRefNo FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+						SELECT RowID, wTranType, wAmount, wDate, wRemark, wCompNo, wRefNo FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 					),
 				cteCapitalTran
 				  AS (

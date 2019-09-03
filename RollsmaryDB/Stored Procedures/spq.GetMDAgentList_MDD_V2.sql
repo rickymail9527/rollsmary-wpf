@@ -49,72 +49,211 @@ AS
 
 
 	--DBML
-	--DECLARE @rtn TABLE (
-	--	wContactDate				DATE,
-	--	wReason						VARCHAR(5),
-	--	wReasonStr					NVARCHAR(200),
-	--	wAgentCodeIn				VARCHAR(14),
-	--	wAgentCode_Display			NVARCHAR(30),
-	--	wAgentCode_Old				NVARCHAR(20),
-	--	wUplvlAgentCodeIn			VARCHAR(14),
-	--	wCName						NVARCHAR(30),
-	--	wNickName					NVARCHAR(30),
-	--	wAgentType					VARCHAR(15),
-	--	wPlace						NVARCHAR(500),		
-	--	wLang1						VARCHAR(50),
-	--	wSex						CHAR(1),
-	--	wInOutPeriod				BIGINT,
-	--	wCreateDate					DATETIME2,
-	--	wBirthDate					DATETIME2,
-	--	wAge						INT,
-	--	wCurrTtlRolling				NUMERIC(22, 4),
-	--	wTtlRolling_last			NUMERIC(22, 4),
-	--	wTtlRolling_last2			NUMERIC(22, 4),
-	--	wTtlRolling_last3			NUMERIC(22, 4),
-	--	wCreditRollingRatio			NUMERIC(12, 6),
-	--	wCurrTtlRolling_C			NUMERIC(22, 4),
-	--	wCurrTtlRolling_M			NUMERIC(22, 4),
-	--	wCurrTtlRolling_CNY			NUMERIC(22, 4),
-	--	wRolling_OP					NUMERIC(22, 4),
-	--	wCurrTtlRolling_NonMac		NUMERIC(22, 4),
-	--	wCurrForeign				NUMERIC(22, 4),
-	--	wCurrTtlRollingTel			NUMERIC(22, 4),
-	--	wCurrTtlWinLoss				NUMERIC(22, 4),
-	--	wTtlWinLoss_last			NUMERIC(22, 4),
-	--	wTtlWinLoss_last2			NUMERIC(22, 4),
-	--	wTtlWinLoss_last3			NUMERIC(22, 4),
-	--	wHighRollingKey				NUMERIC(22, 4),
-	--	wCreditAmt					NUMERIC(22, 4),
-	--	wCapitalAmt					NUMERIC(22, 4),
-	--	wForeignCapitalAmt			NUMERIC(22, 4),
-	--	wMthInterestAmt				NUMERIC(22, 4),
-	--	wMasterCasinoCreditAmt		NUMERIC(22, 4),
-	--	wCreditDate					DATETIME2,
-	--	wTTLOutstanding				NUMERIC(22, 4),
-	--	wTTLOutstanding_M			NUMERIC(22, 4),
-	--	wTTLOutstanding_F			NUMERIC(22, 4),
-	--	wTTLOutstanding_Y			NUMERIC(22, 4),
-	--	wStoreCashChip				NUMERIC(22, 4),
-	--	wHoldChipAmt				NUMERIC(22, 4),
-	--	wPaidAmt					NUMERIC(22, 4),
-	--	wTTLOutstanding_OD			NUMERIC(22, 4),
-	--	wTTLOutstanding_M_OD		NUMERIC(22, 4),
-	--	wTTLOutstanding_F_OD		NUMERIC(22, 4),
-	--	wTTLOutstanding_Y_OD		NUMERIC(22, 4),
-	--	wTTLFreezeAmt				NUMERIC(22, 4),
-	--	wIOUPenalty					NUMERIC(22, 4),
-	--	wPhoto						varbinary(MAX),
-	--	wCnt						int,
-	--	wMDAgentCodeIn				NVARCHAR(14),
-	--	wMDBossCName				NVARCHAR(30),
-	--	wMDBossNickName				NVARCHAR(40),
-	--	wPhotoGuid				VARCHAR(30),
-	--	wPhotoSizeType				CHAR(1),
-	--	wIsMDCount CHAR(1),
-	--	wMDAdjust numeric(12,6),
-	--	wOutstandingComm NUMERIC(22, 4)
-	--)
-	--SELECT * FROM @rtn r RETURN   
+	/*
+	DECLARE @rtn TABLE (
+		wContactDate				DATE,
+		wReason						VARCHAR(5),
+		wReasonStr					NVARCHAR(200),
+		wAgentCodeIn				VARCHAR(14),
+		wAgentCode_Display			NVARCHAR(30),
+		wAgentCode_Old				NVARCHAR(20),
+		wUplvlAgentCodeIn			VARCHAR(14),
+		wCName						NVARCHAR(50),
+		wNickName					NVARCHAR(30),
+		wAgentType					VARCHAR(15),
+		wPlace						NVARCHAR(500),		
+		wLang1						VARCHAR(50),
+		wSex						CHAR(1),
+		wInOutPeriod				BIGINT,
+		wCreateDate					DATETIME2,
+		wBirthDate					DATETIME2,
+		wAge						INT,
+		wCurrTtlRolling				NUMERIC(22, 4),
+		wTtlRolling_last			NUMERIC(22, 4),
+		wTtlRolling_last2			NUMERIC(22, 4),
+		wTtlRolling_last3			NUMERIC(22, 4),
+		wCreditRollingRatio			NUMERIC(12, 6),
+		wCurrTtlRolling_C			NUMERIC(22, 4),
+		wCurrTtlRolling_M			NUMERIC(22, 4),
+		wCurrTtlRolling_CNY			NUMERIC(22, 4),
+		wRolling_OP					NUMERIC(22, 4),
+		wCurrTtlRolling_NonMac		NUMERIC(22, 4),
+		wCurrForeign				NUMERIC(22, 4),
+		wCurrTtlRollingTel			NUMERIC(22, 4),
+		wCurrTtlWinLoss				NUMERIC(22, 4),
+		wTtlWinLoss_last			NUMERIC(22, 4),
+		wTtlWinLoss_last2			NUMERIC(22, 4),
+		wTtlWinLoss_last3			NUMERIC(22, 4),
+		wHighRollingKey				NUMERIC(22, 4),
+		wCreditAmt					NUMERIC(22, 4),
+		wCapitalAmt					NUMERIC(22, 4),
+		wForeignCapitalAmt			NUMERIC(22, 4),
+		wMthInterestAmt				NUMERIC(22, 4),
+		wMasterCasinoCreditAmt		NUMERIC(22, 4),
+		wCreditDate					DATETIME2,
+		wTTLOutstanding				NUMERIC(22, 4),
+		wTTLOutstanding_M			NUMERIC(22, 4),
+		wTTLOutstanding_F			NUMERIC(22, 4),
+		wTTLOutstanding_Y			NUMERIC(22, 4),
+		wStoreCashChip				NUMERIC(22, 4),
+		wHoldChipAmt				NUMERIC(22, 4),
+		wPaidAmt					NUMERIC(22, 4),
+		wTTLOutstanding_OD			NUMERIC(22, 4),
+		wTTLOutstanding_M_OD		NUMERIC(22, 4),
+		wTTLOutstanding_F_OD		NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD		NUMERIC(22, 4),
+		wTTLFreezeAmt				NUMERIC(22, 4),
+		wIOUPenalty					NUMERIC(22, 4),
+		wPhoto						varbinary(MAX),
+		wCnt						int,
+		wMDAgentCodeIn				NVARCHAR(14),
+		wMDBossCName				NVARCHAR(50),
+		wMDBossNickName				NVARCHAR(40),
+		wPhotoGuid				VARCHAR(30),
+		wPhotoSizeType				CHAR(1),
+		wIsMDCount CHAR(1),
+		wMDAdjust numeric(12,6),
+		wOutstandingComm NUMERIC(22, 4)
+	)
+	SELECT * FROM @rtn r RETURN
+	*/
+
+	--NEW DBML FOR REPORT
+	/*
+	DECLARE @rtn TABLE
+	(
+		wPhoto                     VARBINARY(MAX),
+		wPhotoGuid                 VARCHAR(30),
+		wPhotoSizeType             CHAR(1),
+		wIOUPenalty                NUMERIC(22, 4),
+		wTTLFreezeAmt_last6        NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD_last6 NUMERIC(22, 4),
+		wTTLOutstanding_F_OD_last6 NUMERIC(22, 4),
+		wTTLOutstanding_M_OD_last6 NUMERIC(22, 4),
+		wTTLOutstanding_OD_last6   NUMERIC(22, 4),
+		wTTLFreezeAmt_last5        NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD_last5 NUMERIC(22, 4),
+		wTTLOutstanding_F_OD_last5 NUMERIC(22, 4),
+		wTTLOutstanding_M_OD_last5 NUMERIC(22, 4),
+		wTTLOutstanding_OD_last5   NUMERIC(22, 4),
+		wTTLFreezeAmt_last4        NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD_last4 NUMERIC(22, 4),
+		wTTLOutstanding_F_OD_last4 NUMERIC(22, 4),
+		wTTLOutstanding_M_OD_last4 NUMERIC(22, 4),
+		wTTLOutstanding_OD_last4   NUMERIC(22, 4),
+		wTTLFreezeAmt_last3        NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD_last3 NUMERIC(22, 4),
+		wTTLOutstanding_F_OD_last3 NUMERIC(22, 4),
+		wTTLOutstanding_M_OD_last3 NUMERIC(22, 4),
+		wTTLOutstanding_OD_last3   NUMERIC(22, 4),
+		wTTLFreezeAmt_last2        NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD_last2 NUMERIC(22, 4),
+		wTTLOutstanding_F_OD_last2 NUMERIC(22, 4),
+		wTTLOutstanding_M_OD_last2 NUMERIC(22, 4),
+		wTTLOutstanding_OD_last2   NUMERIC(22, 4),
+		wTTLFreezeAmt_last         NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD_last  NUMERIC(22, 4),
+		wTTLOutstanding_F_OD_last  NUMERIC(22, 4),
+		wTTLOutstanding_M_OD_last  NUMERIC(22, 4),
+		wTTLOutstanding_OD_last    NUMERIC(22, 4),
+		wTTLFreezeAmt              NUMERIC(22, 4),
+		wTTLOutstanding_Y_OD       NUMERIC(22, 4),
+		wTTLOutstanding_F_OD       NUMERIC(22, 4),
+		wTTLOutstanding_M_OD       NUMERIC(22, 4),
+		wTTLOutstanding_OD         NUMERIC(22, 4),
+		wPaidAmt                   NUMERIC(22, 4),
+		wHoldChipAmt               NUMERIC(22, 4),
+		wStoreCashChip             NUMERIC(22, 4),
+		wTTLOutstanding_Y_last6    NUMERIC(22, 4),
+		wTTLOutstanding_F_last6    NUMERIC(22, 4),
+		wTTLOutstanding_M_last6    NUMERIC(22, 4),
+		wTTLOutstanding_last6      NUMERIC(22, 4),
+		wTTLOutstanding_Y_last5    NUMERIC(22, 4),
+		wTTLOutstanding_F_last5    NUMERIC(22, 4),
+		wTTLOutstanding_M_last5    NUMERIC(22, 4),
+		wTTLOutstanding_last5      NUMERIC(22, 4),
+		wTTLOutstanding_Y_last4    NUMERIC(22, 4),
+		wTTLOutstanding_F_last4    NUMERIC(22, 4),
+		wTTLOutstanding_M_last4    NUMERIC(22, 4),
+		wTTLOutstanding_last4      NUMERIC(22, 4),
+		wTTLOutstanding_Y_last3    NUMERIC(22, 4),
+		wTTLOutstanding_F_last3    NUMERIC(22, 4),
+		wTTLOutstanding_M_last3    NUMERIC(22, 4),
+		wTTLOutstanding_last3      NUMERIC(22, 4),
+		wTTLOutstanding_Y_last2    NUMERIC(22, 4),
+		wTTLOutstanding_F_last2    NUMERIC(22, 4),
+		wTTLOutstanding_M_last2    NUMERIC(22, 4),
+		wTTLOutstanding_last2      NUMERIC(22, 4),
+		wTTLOutstanding_Y_last     NUMERIC(22, 4),
+		wTTLOutstanding_F_last     NUMERIC(22, 4),
+		wTTLOutstanding_M_last     NUMERIC(22, 4),
+		wTTLOutstanding_last       NUMERIC(22, 4),
+		wTTLOutstanding_Y          NUMERIC(22, 4),
+		wTTLOutstanding_F          NUMERIC(22, 4),
+		wTTLOutstanding_M          NUMERIC(22, 4),
+		wTTLOutstanding            NUMERIC(22, 4),
+		wCreditDate                DATETIME2(7),
+		wMasterCasinoCreditAmt     NUMERIC(22, 4),
+		wMthInterestAmt            NUMERIC(22, 4),
+		wForeignCapitalAmt         NUMERIC(22, 4),
+		wCapitalAmt                NUMERIC(22, 4),
+		wCreditAmt                 NUMERIC(22, 4),
+		wHighRollingKey            NUMERIC(22, 4),
+		wTtlWinLoss_last6          NUMERIC(22, 4),
+		wTtlWinLoss_last5          NUMERIC(22, 4),
+		wTtlWinLoss_last4          NUMERIC(22, 4),
+		wTtlWinLoss_last3          NUMERIC(22, 4),
+		wTtlWinLoss_last2          NUMERIC(22, 4),
+		wTtlWinLoss_last           NUMERIC(22, 4),
+		wCurrTtlWinLoss            NUMERIC(22, 4),
+		wCurrTtlRollingTel         NUMERIC(22, 4),
+		wCurrForeign               NUMERIC(22, 4),
+		wCurrTtlRolling_NonMac     NUMERIC(22, 4),
+		wRolling_OP                NUMERIC(22, 4),
+		wCurrTtlRolling_CNY        NUMERIC(22, 4),
+		wCurrTtlRolling_M          NUMERIC(22, 4),
+		wCurrTtlRolling_C          NUMERIC(22, 4),
+		wCreditRollingRatio        NUMERIC(12, 6),
+		wTtlRolling_last6          NUMERIC(22, 4),
+		wTtlRolling_last5          NUMERIC(22, 4),
+		wTtlRolling_last4          NUMERIC(22, 4),
+		wTtlRolling_last3          NUMERIC(22, 4),
+		wTtlRolling_last2          NUMERIC(22, 4),
+		wTtlRolling_last           NUMERIC(22, 4),
+		wCurrTtlRolling            NUMERIC(22, 4),
+		wAge                       INT,
+		wBirthDate                 DATE,
+		wCreateDate                DATETIME2(7),
+		wInOutPeriod               BIGINT,
+		wSex                       CHAR(1),
+		wLang1                     VARCHAR(50),
+		wPlace                     NVARCHAR(580),
+		wAgentType                 VARCHAR(15),
+		wCName                     NVARCHAR(50),
+		wNickName                  NVARCHAR(40),
+		wUplvlAgentCodeIn          VARCHAR(14),
+		wAgentCode_Old             NVARCHAR(20),
+		wAgentCode_Display         NVARCHAR(30),
+		wAgentCodeIn               VARCHAR(14),
+		wReasonStr                 NVARCHAR(3000),
+		wReason                    VARCHAR(1),
+		wContactDate               DATE,
+		wMDAgentCodeIn             VARCHAR(14),
+		wMDBossCName               NVARCHAR(50),
+		wMDBossNickName            NVARCHAR(40),
+		wCnt                       INT,
+		wIsMDCount                 CHAR(1),
+		wMDAdjust                  NUMERIC(12, 6),
+		wOutstandingComm           NUMERIC(22, 4),
+		wStopM                     CHAR(1),
+		wIsBossSpecial             VARCHAR(50),
+		wFollowedByTeamName        NVARCHAR(40),
+		wFollowedByUsrCName        NVARCHAR(30),
+		wFollowedDateTime		   DATETIME2(7)
+	);
+
+	SELECT * FROM @rtn RETURN   
+	--*/
 
 	--跟進戶口連下線
         CREATE TABLE #sTmpAgentFollow
@@ -122,7 +261,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -141,7 +280,7 @@ AS
               wAgentCode_Display NVARCHAR(30) ,
               wAgentCode_Old NVARCHAR(20) ,
               wUplvlAgentCodeIn VARCHAR(14) ,
-              wCName NVARCHAR(30) ,
+              wCName NVARCHAR(50) ,
               wNickName NVARCHAR(40) ,
               wAgentType VARCHAR(15) ,
               wCreateDate DATETIME2(7) ,
@@ -155,7 +294,7 @@ AS
               wCountyCode VARCHAR(14) ,
               wStreetCode VARCHAR(14) ,
               wMDAgentCodeIn VARCHAR(14) ,
-              wMDBossCName NVARCHAR(30) ,
+              wMDBossCName NVARCHAR(50) ,
               wMDBossNickName NVARCHAR(40),
 			  wIsMDCount CHAR(1),
 			  wMDAdjust numeric(12,6)
@@ -199,9 +338,15 @@ AS
               wTtlRolling_last NUMERIC(22, 4) ,
               wTtlRolling_last2 NUMERIC(22, 4) ,
               wTtlRolling_last3 NUMERIC(22, 4) ,
+			  wTtlRolling_last4 NUMERIC(22, 4) ,
+			  wTtlRolling_last5 NUMERIC(22, 4) ,
+			  wTtlRolling_last6 NUMERIC(22, 4) ,
               wTtlWinLoss_last NUMERIC(22, 4) ,
               wTtlWinLoss_last2 NUMERIC(22, 4) ,
-              wTtlWinLoss_last3 NUMERIC(22, 4)
+              wTtlWinLoss_last3 NUMERIC(22, 4) ,
+			  wTtlWinLoss_last4 NUMERIC(22, 4) ,
+			  wTtlWinLoss_last5 NUMERIC(22, 4) ,
+			  wTtlWinLoss_last6 NUMERIC(22, 4) ,
             );
 
         CREATE TABLE #sFxRateLst
@@ -238,7 +383,55 @@ AS
               wTTLOutstanding_M_OD NUMERIC(22, 4) ,
               wTTLOutstanding_F_OD NUMERIC(22, 4) ,
               wTTLOutstanding_Y_OD NUMERIC(22, 4) ,
-              wTTLFreezeAmt NUMERIC(22, 4)
+              wTTLFreezeAmt NUMERIC(22, 4),
+
+			  wTTLOutstanding_M_last NUMERIC(22, 4) ,
+              wTTLOutstanding_F_last NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_last NUMERIC(22, 4) ,
+              wTTLOutstanding_M_OD_last NUMERIC(22, 4) ,
+              wTTLOutstanding_F_OD_last NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_OD_last NUMERIC(22, 4) ,
+              wTTLFreezeAmt_last NUMERIC(22, 4),
+
+			  wTTLOutstanding_M_last2 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_last2 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_last2 NUMERIC(22, 4) ,
+              wTTLOutstanding_M_OD_last2 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_OD_last2 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_OD_last2 NUMERIC(22, 4) ,
+              wTTLFreezeAmt_last2 NUMERIC(22, 4),
+
+			  wTTLOutstanding_M_last3 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_last3 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_last3 NUMERIC(22, 4) ,
+              wTTLOutstanding_M_OD_last3 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_OD_last3 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_OD_last3 NUMERIC(22, 4) ,
+              wTTLFreezeAmt_last3 NUMERIC(22, 4),
+
+			  wTTLOutstanding_M_last4 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_last4 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_last4 NUMERIC(22, 4) ,
+              wTTLOutstanding_M_OD_last4 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_OD_last4 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_OD_last4 NUMERIC(22, 4) ,
+              wTTLFreezeAmt_last4 NUMERIC(22, 4),
+
+			  wTTLOutstanding_M_last5 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_last5 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_last5 NUMERIC(22, 4) ,
+              wTTLOutstanding_M_OD_last5 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_OD_last5 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_OD_last5 NUMERIC(22, 4) ,
+              wTTLFreezeAmt_last5 NUMERIC(22, 4),
+
+			  wTTLOutstanding_M_last6 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_last6 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_last6 NUMERIC(22, 4) ,
+              wTTLOutstanding_M_OD_last6 NUMERIC(22, 4) ,
+              wTTLOutstanding_F_OD_last6 NUMERIC(22, 4) ,
+              wTTLOutstanding_Y_OD_last6 NUMERIC(22, 4) ,
+              wTTLFreezeAmt_last6 NUMERIC(22, 4)
             );
 
         CREATE TABLE #sAgentStore
@@ -342,11 +535,14 @@ AS
             @sLastMth VARCHAR(6) ,
             @sLast2Mth VARCHAR(6) ,
             @sLast3Mth VARCHAR(6) ,
+			@sLast4Mth VARCHAR(6) ,
+			@sLast5Mth VARCHAR(6) ,
+			@sLast6Mth VARCHAR(6) ,
             @sCurDateTime DATETIME2(7) ,
 			@sCurStartDate DATE,
 			@sCurEndDate DATE,
             @pSpGroupCode VARCHAR(50) ,
-            @pSpLineGrp NVARCHAR(10) ,
+            @pSpLineGrp NVARCHAR(10) = '',
             @sMDAgentListCount INT ,
             @sYearMth VARCHAR(6) ,
             @sIsCurrent VARCHAR(1) = 'Y' ,
@@ -377,6 +573,9 @@ AS
         SET @sLastMth = FORMAT(DATEADD(MONTH, -1, @sCurEndDate), 'yyyyMM');
         SET @sLast2Mth = FORMAT(DATEADD(MONTH, -2, @sCurEndDate), 'yyyyMM');
         SET @sLast3Mth = FORMAT(DATEADD(MONTH, -3, @sCurEndDate), 'yyyyMM');
+		SET @sLast4Mth = FORMAT(DATEADD(MONTH, -4, @sCurEndDate), 'yyyyMM');
+		SET @sLast5Mth = FORMAT(DATEADD(MONTH, -5, @sCurEndDate), 'yyyyMM');
+		SET @sLast6Mth = FORMAT(DATEADD(MONTH, -6, @sCurEndDate), 'yyyyMM');
 
 	   --------------------------------------------------------------------------------------------------------------------------------------------	
 
@@ -428,8 +627,12 @@ AS
 	   FROM dbo.mSettlePeriod sp WITH (NOLOCK)
 	   WHERE sp.wCompNo = @sDefaultMainCompNo
 		    AND sp.wCageCodeIn = @sDefaultMainCageCodeIn
-		    --AND (sp.wYear + sp.wMonth) <= @sCurYearMth
+		    AND (sp.wYear + sp.wMonth) <= @sCurYearMth
 	   ORDER BY sp.wYear + sp.wMonth DESC;
+
+	   --SELECT * FROM #sSettlePeriod AS ssp;
+
+	   --SELECT @sCurDateTime;
 
 	   SELECT
 		  etm.wTeamRID,
@@ -607,6 +810,10 @@ AS
                 SELECT  'O' ,
                         34 ,
                         'Top10List';
+	   INSERT  INTO #ShowLabel
+                SELECT  'O' ,
+                        35 ,
+                        'APPOINTDINNER';
 
 	/***********************************Search Condition***********************************/
         SELECT  *
@@ -617,7 +824,7 @@ AS
         DECLARE @cLastContactDate DATETIME2 ,
             @cLastContactDateTo DATETIME2 ,
             @cAgentCodeIn VARCHAR(14) ,
-            @cCName NVARCHAR(30) ,
+            @cCName NVARCHAR(50) ,
             @cAgentType VARCHAR(15) ,
             @cAgentCreateDate DATETIME2 ,
             @cAgentCreateDateTo DATETIME2 ,
@@ -762,8 +969,8 @@ AS
 
 	--獲取User跟進的戶口   (如果是Leader的話，要同時獲取Member的跟進戶口)
 
-        DECLARE @sUseArch VARCHAR(1);
-        SELECT  @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
+        --DECLARE @sUseArch VARCHAR(1);
+        --SELECT  @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
 
         INSERT  INTO #sAgentList
                 ( wAgentCodeIn ,
@@ -912,31 +1119,31 @@ AS
                         )
                         SELECT  sal.wUpLvlAgentCodeIn ,
                                 '' AS wYearMth ,
-                                SUM(mabrd.wRollingAPlayHKD
-                                    + mabrd.wRollingBPlayHKD
+                                SUM(mabrd.wRollingAPlayHKD_WithoutInstant
+                                    + mabrd.wRollingBPlayHKD_WithoutInstant
                                     + mabrd.wForeignTranHKD) AS wCurrTtlRolling ,
                                 SUM(mabrd.wWinLossAPlayHKD
                                     + mabrd.wWinLossBPlayHKD
                                     + mabrd.wWinLossForeignHKD) AS wCurrTtlWinLoss ,
-                                SUM(mabrd.wRollingAPlayTypeCHKD
-                                    + mabrd.wRollingBPlayTypeCHKD) AS wCurrTtlRolling_C ,
-                                SUM(mabrd.wRollingAPlayTypeIHKD
-                                    + mabrd.wRollingBPlayTypeIHKD
-                                    + mabrd.wRollingAPlayTypeSHKD
-                                    + mabrd.wRollingBPlayTypeSHKD
-                                    + mabrd.wRollingAPlayTypeCIHKD
-                                    + mabrd.wRollingBPlayTypeCIHKD
-                                    + mabrd.wRollingAPlayTypeMIHKD
-                                    + mabrd.wRollingBPlayTypeMIHKD) AS wCurrTtlRolling_M ,
+                                SUM(mabrd.wRollingAPlayTypeCHKD_WithoutInstant
+                                    + mabrd.wRollingBPlayTypeCHKD_WithoutInstant) AS wCurrTtlRolling_C ,
+                                SUM(mabrd.wRollingAPlayTypeIHKD_WithoutInstant
+                                    + mabrd.wRollingBPlayTypeIHKD_WithoutInstant
+                                    + mabrd.wRollingAPlayTypeSHKD_WithoutInstant
+                                    + mabrd.wRollingBPlayTypeSHKD_WithoutInstant
+                                    + mabrd.wRollingAPlayTypeCIHKD_WithoutInstant
+                                    + mabrd.wRollingBPlayTypeCIHKD_WithoutInstant
+                                    + mabrd.wRollingAPlayTypeMIHKD_WithoutInstant
+                                    + mabrd.wRollingBPlayTypeMIHKD_WithoutInstant) AS wCurrTtlRolling_M ,
                                 SUM(CASE WHEN mabrd.wCurrCode = 'CNY'
-                                         THEN ( mabrd.wRollingAPlayHKD
-                                                + mabrd.wRollingBPlayHKD
+                                         THEN ( mabrd.wRollingAPlayHKD_WithoutInstant
+                                                + mabrd.wRollingBPlayHKD_WithoutInstant
                                                 + mabrd.wForeignTranHKD )
                                          ELSE 0
                                     END) AS wCurrTtlRolling_CNY ,
                                 SUM(CASE WHEN mc.wLocationGrp != 'mac01'
-                                         THEN ( mabrd.wRollingAPlayHKD
-                                                + mabrd.wRollingBPlayHKD
+                                         THEN ( mabrd.wRollingAPlayHKD_WithoutInstant
+                                                + mabrd.wRollingBPlayHKD_WithoutInstant
                                                 + mabrd.wForeignTranHKD )
                                          ELSE 0
                                     END) AS wCurrTtlRolling_NonMac ,
@@ -949,35 +1156,60 @@ AS
                         GROUP BY sal.wUpLvlAgentCodeIn;
                                 --mabrd.wYearMth;
 
-		-- 上1月, 上2月, 上3月
-                INSERT  INTO #sLastBal
-                        ( wAgentCodeIn ,
-                          wTtlRolling_last ,
-                          wTtlRolling_last2 ,
-                          wTtlRolling_last3 ,
-                          wTtlWinLoss_last ,
-                          wTtlWinLoss_last2 ,
-                          wTtlWinLoss_last3
-                        )
+						-- 上1月, 上2月, 上3月, 上4月, 上5月, 上6月
+						INSERT  INTO #sLastBal
+						(
+							wAgentCodeIn,
+							wTtlRolling_last,
+							wTtlRolling_last2,
+							wTtlRolling_last3,
+							wTtlRolling_last4,
+							wTtlRolling_last5,
+							wTtlRolling_last6,
+							wTtlWinLoss_last,
+							wTtlWinLoss_last2,
+							wTtlWinLoss_last3,
+							wTtlWinLoss_last4,
+							wTtlWinLoss_last5,
+							wTtlWinLoss_last6
+						)
                         SELECT  sal.wUpLvlAgentCodeIn ,
                                 SUM(CASE WHEN mabrd.wYearMth = @sLastMth
-                                         THEN ( mabrd.wRollingAPlayHKD
-                                                + mabrd.wRollingBPlayHKD
+                                         THEN ( mabrd.wRollingAPlayHKD_WithoutInstant
+                                                + mabrd.wRollingBPlayHKD_WithoutInstant
                                                 + mabrd.wForeignTranHKD )
                                          ELSE 0
                                     END) AS wTtlRolling_last ,
                                 SUM(CASE WHEN mabrd.wYearMth = @sLast2Mth
-                                         THEN ( mabrd.wRollingAPlayHKD
-                                                + mabrd.wRollingBPlayHKD
+                                         THEN ( mabrd.wRollingAPlayHKD_WithoutInstant
+                                                + mabrd.wRollingBPlayHKD_WithoutInstant
                                                 + mabrd.wForeignTranHKD )
                                          ELSE 0
                                     END) AS wTtlRolling_last2 ,
                                 SUM(CASE WHEN mabrd.wYearMth = @sLast3Mth
-                                         THEN ( mabrd.wRollingAPlayHKD
-                                                + mabrd.wRollingBPlayHKD
+                                         THEN ( mabrd.wRollingAPlayHKD_WithoutInstant
+                                                + mabrd.wRollingBPlayHKD_WithoutInstant
                                                 + mabrd.wForeignTranHKD )
                                          ELSE 0
                                     END) AS wTtlRolling_last3 ,
+								SUM(CASE WHEN mabrd.wYearMth = @sLast4Mth
+                                         THEN ( mabrd.wRollingAPlayHKD_WithoutInstant
+                                                + mabrd.wRollingBPlayHKD_WithoutInstant
+                                                + mabrd.wForeignTranHKD )
+                                         ELSE 0
+                                    END) AS wTtlRolling_last4 ,
+								SUM(CASE WHEN mabrd.wYearMth = @sLast5Mth
+                                         THEN ( mabrd.wRollingAPlayHKD_WithoutInstant
+                                                + mabrd.wRollingBPlayHKD_WithoutInstant
+                                                + mabrd.wForeignTranHKD )
+                                         ELSE 0
+                                    END) AS wTtlRolling_last5 ,
+								SUM(CASE WHEN mabrd.wYearMth = @sLast6Mth
+                                         THEN ( mabrd.wRollingAPlayHKD_WithoutInstant
+                                                + mabrd.wRollingBPlayHKD_WithoutInstant
+                                                + mabrd.wForeignTranHKD )
+                                         ELSE 0
+                                    END) AS wTtlRolling_last6 ,
                                 SUM(CASE WHEN mabrd.wYearMth = @sLastMth
                                          THEN ( mabrd.wWinLossAPlayHKD
                                                 + mabrd.wWinLossBPlayHKD
@@ -995,11 +1227,28 @@ AS
                                                 + mabrd.wWinLossBPlayHKD
                                                 + mabrd.wWinLossForeignHKD )
                                          ELSE 0
-                                    END) AS wTtlWinLoss_last3
+                                    END) AS wTtlWinLoss_last3 ,
+								SUM(CASE WHEN mabrd.wYearMth = @sLast4Mth
+                                         THEN ( mabrd.wWinLossAPlayHKD
+                                                + mabrd.wWinLossBPlayHKD
+                                                + mabrd.wWinLossForeignHKD )
+                                         ELSE 0
+                                    END) AS wTtlWinLoss_last4 ,
+								SUM(CASE WHEN mabrd.wYearMth = @sLast5Mth
+                                         THEN ( mabrd.wWinLossAPlayHKD
+                                                + mabrd.wWinLossBPlayHKD
+                                                + mabrd.wWinLossForeignHKD )
+                                         ELSE 0
+                                    END) AS wTtlWinLoss_last5 ,
+								SUM(CASE WHEN mabrd.wYearMth = @sLast6Mth
+                                         THEN ( mabrd.wWinLossAPlayHKD
+                                                + mabrd.wWinLossBPlayHKD
+                                                + mabrd.wWinLossForeignHKD )
+                                         ELSE 0
+                                    END) AS wTtlWinLoss_last6
                         FROM    dbo.mAgentBalRollingDay mabrd
                                 INNER JOIN #sUpAgentList sal ON sal.wAgentCodeIn = mabrd.wAgentCodeIn
-                        WHERE   mabrd.wYearMth IN ( @sLastMth, @sLast2Mth,
-                                                    @sLast3Mth )
+                        WHERE   mabrd.wYearMth IN ( @sLastMth, @sLast2Mth, @sLast3Mth, @sLast4Mth, @sLast5Mth, @sLast6Mth )
                         GROUP BY sal.wUpLvlAgentCodeIn
 
 
@@ -1059,7 +1308,7 @@ AS
                                         ect.wAgentCodeIn ,
                                         ect.wCurDateTime ,
 										ect.wCreateDate,
-                                        (ect.wCreditAmt + ect.wCreditCapitalAmt) AS wCreditAmt,
+                                         (ect.wCreditAmt -wCreditPresetAmt+ ect.wCreditCapitalAmt+wMasterCasinoCreditAmt+wCashLoanAmt+wCreditAmtForeign+wCreditAmtYellow) AS wCreditAmt,
 										--(wCreditAmt + ect.wCreditCapitalAmt + ect.wCreditAmtYellow + ect.wCreditAmtForeign + ect.wCapitalAmt + ect.wForeignCapitalAmt + ect.wMthInterestAmt + ect.wMasterCasinoCreditAmt) AS wCreditRollingAmt,
                                         (ect.wCreditAmt + ect.wCreditCapitalAmt + ect.wCapitalAmt + ect.wMasterCasinoCreditAmt) AS wCreditRollingAmt,
 										ect.wCapitalAmt ,
@@ -1097,52 +1346,200 @@ AS
                             )
                             SELECT  sal.wAgentCodeIn ,
                                     MIN(ect.wCreateDate) AS wCurDate ,
-                                    SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wCreditAmt ELSE 0 END)/ sfr.wFxRate) AS wCreditAmt ,
-									SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wCreditRollingAmt ELSE 0 END)/ sfr.wFxRate) AS wCreditRollingAmt,
-                                    SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wCapitalAmt ELSE 0 END)/ sfr.wFxRate) AS wCapitalAmt ,
-                                    SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wForeignCapitalAmt ELSE 0 END)/ sfr.wFxRate) AS wForeignCapitalAmt ,
-                                    SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wMthInterestAmt ELSE 0 END)/ sfr.wFxRate) AS wMthInterestAmt ,
+                                    SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wCreditAmt ELSE 0 END)* sfr.wFxRate) AS wCreditAmt ,
+									SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wCreditRollingAmt ELSE 0 END)* sfr.wFxRate) AS wCreditRollingAmt,
+                                    SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wCapitalAmt ELSE 0 END)* sfr.wFxRate) AS wCapitalAmt ,
+                                    SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wForeignCapitalAmt ELSE 0 END)* sfr.wFxRate) AS wForeignCapitalAmt ,
+                                    SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wMthInterestAmt ELSE 0 END)* sfr.wFxRate) AS wMthInterestAmt ,
                                     SUM((CASE WHEN ect.wStatus = 'O' THEN ect.wMasterCasinoCreditAmt ELSE 0 END)
                                         / sfr.wFxRate) AS wMasterCasinoCreditAmt
                             FROM    cteAllCreditTran ect
                                     INNER JOIN #sUpAgentList sal ON sal.wAgentCodeIn = ect.wAgentCodeIn
-                                    INNER JOIN #sMarkerFxRateLst sfr ON sfr.wToCurrCode = ect.wCurrCode
+                                    INNER JOIN dbo.fnGetCurrList_All('', 'HKD', '', '')  sfr ON sfr.wToCurrCode = ect.wCurrCode
                             --WHERE   ect.wStatus = 'O'
                             GROUP BY sal.wAgentCodeIn;
 
-		-- 拎唱M數
-                INSERT  INTO #sAgentSummyCredit
-                        ( wAgentCodeIn ,
-                          wTTLOutstanding_M ,
-                          wTTLOutstanding_F ,
-                          wTTLOutstanding_Y ,
-                          wTTLOutstanding_M_OD ,
-                          wTTLOutstanding_F_OD ,
-                          wTTLOutstanding_Y_OD ,
-                          wTTLFreezeAmt
-                        )
-                        SELECT  mac.wAgentCodeIn ,
-                                SUM(mac.wRealOutstanding_CAP
-                                    + mac.wRealOutstanding_IOU
-                                    + mac.wRealOutstanding_CIO
-                                    + mac.wOutstanding_CH) AS wTTLOutstanding_M , -- 已簽M
-                                SUM(mac.wRealOutstanding_F) AS wTTLOutstanding_F , -- 已簽海外
-                                SUM(mac.wRealOutstanding_Y) AS wTTLOutstanding_Y , -- 已簽營運	
-                                SUM(mac.wRealOutstanding_CAP_OD
-                                    + mac.wRealOutstanding_MTH_OD
-                                    + mac.wRealOutstanding_MASTER_OD
-                                    + mac.wRealOutstanding_CREDIT_OD
-                                    + mac.wRealOutstanding_IOU_OD
-                                    + mac.wRealOutstanding_CIO_OD
-                                    + mac.wOutstanding_CH_OD) AS wTTLOutstanding_M_OD , -- 過期M
-                                SUM(mac.wRealOutstanding_F_OD) AS wTTLOutstanding_F_OD , -- 過期海外
-                                SUM(mac.wRealOutstanding_Y_OD) AS wTTLOutstanding_Y_OD , -- 過期營運
-                                SUM(mac.wTTLFreezeAmt) AS wTTLFreezeAmt -- 凍M
-                        FROM    dbo.mAgentCredit mac
-                                INNER JOIN #sAgentList sal ON sal.wAgentCodeIn = mac.wAgentCodeIn
-                        WHERE   mac.wType = 'DATE'
-                                AND mac.wDate = CAST(@sCurDateTime AS DATE)
-                        GROUP BY mac.wAgentCodeIn;
+				-- 拎唱M數
+				WITH cteData AS
+				(
+					SELECT ISNULL(ssp.RowNum, 0) AS RowNum,
+						   ISNULL(ssp.wYearMth, @sCurYearMth) AS wYearMth,
+						   mac.wAgentCodeIn,
+						   SUM(mac.wRealOutstanding_CAP + mac.wRealOutstanding_IOU + mac.wRealOutstanding_CIO + mac.wOutstanding_CH
+						    + mac.wRealOutstanding_MTH + mac.wRealOutstanding_MASTER + mac.wRealOutstanding_CREDIT + mac.wRealOutstanding_POKER) AS wTTLOutstanding_M, -- 已簽M
+						   SUM(mac.wRealOutstanding_F) AS wTTLOutstanding_F,                                                                               -- 已簽海外
+						   SUM(mac.wRealOutstanding_Y) AS wTTLOutstanding_Y,                                                                               -- 已簽營運	
+						   SUM(mac.wRealOutstanding_POKER) AS wTTLOutstanding_POKER,																	   -- 已簽POKER
+						   SUM(mac.wRealOutstanding_CAP_OD + mac.wRealOutstanding_MTH_OD + mac.wRealOutstanding_MASTER_OD + mac.wRealOutstanding_CREDIT_OD
+							   + mac.wRealOutstanding_IOU_OD + mac.wRealOutstanding_CIO_OD + mac.wOutstanding_CH_OD
+							  ) AS wTTLOutstanding_M_OD,                                                                                                   -- 過期M
+						   SUM(mac.wRealOutstanding_F_OD) AS wTTLOutstanding_F_OD,                                                                         -- 過期海外
+						   SUM(mac.wRealOutstanding_Y_OD) AS wTTLOutstanding_Y_OD,                                                                         -- 過期營運
+						   SUM(mac.wRealOutstanding_POKER_OD) AS wTTLOutstanding_POKER_OD,                                                                 -- 過期POKER
+						   SUM(mac.wTTLFreezeAmt) AS wTTLFreezeAmt                                                                                         -- 凍M
+					FROM dbo.mAgentCredit AS mac
+					INNER JOIN #sAgentList AS sal
+						ON sal.wAgentCodeIn = mac.wAgentCodeIn
+					INNER JOIN #sSettlePeriod AS ssp
+						ON (
+							   (
+								   ssp.RowNum
+						   BETWEEN 0 AND 6
+								   AND IIF(RowNum = 0, CAST(@sCurDateTime AS DATE), ssp.wEndDate) = mac.wDate
+							   )
+						   )
+						   --AND mac.wType = 'DATE'
+					GROUP BY ISNULL(ssp.RowNum, 0),
+							 ISNULL(ssp.wYearMth, @sCurYearMth),
+							 mac.wAgentCodeIn
+				)
+				INSERT  INTO #sAgentSummyCredit
+				(
+				    wAgentCodeIn,
+				    wTTLOutstanding_M,
+				    wTTLOutstanding_F,
+				    wTTLOutstanding_Y,
+				    wTTLOutstanding_M_OD,
+				    wTTLOutstanding_F_OD,
+				    wTTLOutstanding_Y_OD,
+				    wTTLFreezeAmt,
+				    wTTLOutstanding_M_last,
+				    wTTLOutstanding_F_last,
+				    wTTLOutstanding_Y_last,
+				    wTTLOutstanding_M_OD_last,
+				    wTTLOutstanding_F_OD_last,
+				    wTTLOutstanding_Y_OD_last,
+				    wTTLFreezeAmt_last,
+				    wTTLOutstanding_M_last2,
+				    wTTLOutstanding_F_last2,
+				    wTTLOutstanding_Y_last2,
+				    wTTLOutstanding_M_OD_last2,
+				    wTTLOutstanding_F_OD_last2,
+				    wTTLOutstanding_Y_OD_last2,
+				    wTTLFreezeAmt_last2,
+				    wTTLOutstanding_M_last3,
+				    wTTLOutstanding_F_last3,
+				    wTTLOutstanding_Y_last3,
+				    wTTLOutstanding_M_OD_last3,
+				    wTTLOutstanding_F_OD_last3,
+				    wTTLOutstanding_Y_OD_last3,
+				    wTTLFreezeAmt_last3,
+				    wTTLOutstanding_M_last4,
+				    wTTLOutstanding_F_last4,
+				    wTTLOutstanding_Y_last4,
+				    wTTLOutstanding_M_OD_last4,
+				    wTTLOutstanding_F_OD_last4,
+				    wTTLOutstanding_Y_OD_last4,
+				    wTTLFreezeAmt_last4,
+				    wTTLOutstanding_M_last5,
+				    wTTLOutstanding_F_last5,
+				    wTTLOutstanding_Y_last5,
+				    wTTLOutstanding_M_OD_last5,
+				    wTTLOutstanding_F_OD_last5,
+				    wTTLOutstanding_Y_OD_last5,
+				    wTTLFreezeAmt_last5,
+				    wTTLOutstanding_M_last6,
+				    wTTLOutstanding_F_last6,
+				    wTTLOutstanding_Y_last6,
+				    wTTLOutstanding_M_OD_last6,
+				    wTTLOutstanding_F_OD_last6,
+				    wTTLOutstanding_Y_OD_last6,
+				    wTTLFreezeAmt_last6
+				)
+				SELECT d.wAgentCodeIn,
+					   SUM(IIF(d.RowNum = 0, d.wTTLOutstanding_M, 0)) AS wTTLOutstanding_M,
+					   SUM(IIF(d.RowNum = 0, d.wTTLOutstanding_F, 0)) AS wTTLOutstanding_F,
+					   SUM(IIF(d.RowNum = 0, d.wTTLOutstanding_Y, 0)) AS wTTLOutstanding_Y,
+					   SUM(IIF(d.RowNum = 0, d.wTTLOutstanding_M_OD, 0)) AS wTTLOutstanding_M_OD,
+					   SUM(IIF(d.RowNum = 0, d.wTTLOutstanding_F_OD, 0)) AS wTTLOutstanding_F_OD,
+					   SUM(IIF(d.RowNum = 0, d.wTTLOutstanding_Y_OD, 0)) AS wTTLOutstanding_Y_OD,
+					   SUM(IIF(d.RowNum = 0, d.wTTLFreezeAmt, 0)) AS wTTLFreezeAmt,
+
+					   SUM(IIF(d.RowNum = 1, d.wTTLOutstanding_M, 0)) AS wTTLOutstanding_M_last,
+					   SUM(IIF(d.RowNum = 1, d.wTTLOutstanding_F, 0)) AS wTTLOutstanding_F_last,
+					   SUM(IIF(d.RowNum = 1, d.wTTLOutstanding_Y, 0)) AS wTTLOutstanding_Y_last,
+					   SUM(IIF(d.RowNum = 1, d.wTTLOutstanding_M_OD, 0)) AS wTTLOutstanding_M_OD_last,
+					   SUM(IIF(d.RowNum = 1, d.wTTLOutstanding_F_OD, 0)) AS wTTLOutstanding_F_OD_last,
+					   SUM(IIF(d.RowNum = 1, d.wTTLOutstanding_Y_OD, 0)) AS wTTLOutstanding_Y_OD_last,
+					   SUM(IIF(d.RowNum = 1, d.wTTLFreezeAmt, 0)) AS wTTLFreezeAmt_last,
+
+					   SUM(IIF(d.RowNum = 2, d.wTTLOutstanding_M, 0)) AS wTTLOutstanding_M_last2,
+					   SUM(IIF(d.RowNum = 2, d.wTTLOutstanding_F, 0)) AS wTTLOutstanding_F_last2,
+					   SUM(IIF(d.RowNum = 2, d.wTTLOutstanding_Y, 0)) AS wTTLOutstanding_Y_last2,
+					   SUM(IIF(d.RowNum = 2, d.wTTLOutstanding_M_OD, 0)) AS wTTLOutstanding_M_OD_last2,
+					   SUM(IIF(d.RowNum = 2, d.wTTLOutstanding_F_OD, 0)) AS wTTLOutstanding_F_OD_last2,
+					   SUM(IIF(d.RowNum = 2, d.wTTLOutstanding_Y_OD, 0)) AS wTTLOutstanding_Y_OD_last2,
+					   SUM(IIF(d.RowNum = 2, d.wTTLFreezeAmt, 0)) AS wTTLFreezeAmt_last2,
+
+					   SUM(IIF(d.RowNum = 3, d.wTTLOutstanding_M, 0)) AS wTTLOutstanding_M_last3,
+					   SUM(IIF(d.RowNum = 3, d.wTTLOutstanding_F, 0)) AS wTTLOutstanding_F_last3,
+					   SUM(IIF(d.RowNum = 3, d.wTTLOutstanding_Y, 0)) AS wTTLOutstanding_Y_last3,
+					   SUM(IIF(d.RowNum = 3, d.wTTLOutstanding_M_OD, 0)) AS wTTLOutstanding_M_OD_last3,
+					   SUM(IIF(d.RowNum = 3, d.wTTLOutstanding_F_OD, 0)) AS wTTLOutstanding_F_OD_last3,
+					   SUM(IIF(d.RowNum = 3, d.wTTLOutstanding_Y_OD, 0)) AS wTTLOutstanding_Y_OD_last3,
+					   SUM(IIF(d.RowNum = 3, d.wTTLFreezeAmt, 0)) AS wTTLFreezeAmt_last3,
+
+					   SUM(IIF(d.RowNum = 4, d.wTTLOutstanding_M, 0)) AS wTTLOutstanding_M_last4,
+					   SUM(IIF(d.RowNum = 4, d.wTTLOutstanding_F, 0)) AS wTTLOutstanding_F_last4,
+					   SUM(IIF(d.RowNum = 4, d.wTTLOutstanding_Y, 0)) AS wTTLOutstanding_Y_last4,
+					   SUM(IIF(d.RowNum = 4, d.wTTLOutstanding_M_OD, 0)) AS wTTLOutstanding_M_OD_last4,
+					   SUM(IIF(d.RowNum = 4, d.wTTLOutstanding_F_OD, 0)) AS wTTLOutstanding_F_OD_last4,
+					   SUM(IIF(d.RowNum = 4, d.wTTLOutstanding_Y_OD, 0)) AS wTTLOutstanding_Y_OD_last4,
+					   SUM(IIF(d.RowNum = 4, d.wTTLFreezeAmt, 0)) AS wTTLFreezeAmt_last4,
+
+					   SUM(IIF(d.RowNum = 5, d.wTTLOutstanding_M, 0)) AS wTTLOutstanding_M_last5,
+					   SUM(IIF(d.RowNum = 5, d.wTTLOutstanding_F, 0)) AS wTTLOutstanding_F_last5,
+					   SUM(IIF(d.RowNum = 5, d.wTTLOutstanding_Y, 0)) AS wTTLOutstanding_Y_last5,
+					   SUM(IIF(d.RowNum = 5, d.wTTLOutstanding_M_OD, 0)) AS wTTLOutstanding_M_OD_last5,
+					   SUM(IIF(d.RowNum = 5, d.wTTLOutstanding_F_OD, 0)) AS wTTLOutstanding_F_OD_last5,
+					   SUM(IIF(d.RowNum = 5, d.wTTLOutstanding_Y_OD, 0)) AS wTTLOutstanding_Y_OD_last5,
+					   SUM(IIF(d.RowNum = 5, d.wTTLFreezeAmt, 0)) AS wTTLFreezeAmt_last5,
+
+					   SUM(IIF(d.RowNum = 6, d.wTTLOutstanding_M, 0)) AS wTTLOutstanding_M_last6,
+					   SUM(IIF(d.RowNum = 6, d.wTTLOutstanding_F, 0)) AS wTTLOutstanding_F_last6,
+					   SUM(IIF(d.RowNum = 6, d.wTTLOutstanding_Y, 0)) AS wTTLOutstanding_Y_last6,
+					   SUM(IIF(d.RowNum = 6, d.wTTLOutstanding_M_OD, 0)) AS wTTLOutstanding_M_OD_last6,
+					   SUM(IIF(d.RowNum = 6, d.wTTLOutstanding_F_OD, 0)) AS wTTLOutstanding_F_OD_last6,
+					   SUM(IIF(d.RowNum = 6, d.wTTLOutstanding_Y_OD, 0)) AS wTTLOutstanding_Y_OD_last6,
+					   SUM(IIF(d.RowNum = 6, d.wTTLFreezeAmt, 0)) AS wTTLFreezeAmt_last6
+				FROM cteData AS d
+				GROUP BY d.wAgentCodeIn;
+
+		
+                --INSERT  INTO #sAgentSummyCredit
+                --        ( wAgentCodeIn ,
+                --          wTTLOutstanding_M ,
+                --          wTTLOutstanding_F ,
+                --          wTTLOutstanding_Y ,
+                --          wTTLOutstanding_M_OD ,
+                --          wTTLOutstanding_F_OD ,
+                --          wTTLOutstanding_Y_OD ,
+                --          wTTLFreezeAmt
+                --        )
+                --        SELECT  mac.wAgentCodeIn ,
+                --                SUM(mac.wRealOutstanding_CAP
+                --                    + mac.wRealOutstanding_IOU
+                --                    + mac.wRealOutstanding_CIO
+                --                    + mac.wOutstanding_CH) AS wTTLOutstanding_M , -- 已簽M
+                --                SUM(mac.wRealOutstanding_F) AS wTTLOutstanding_F , -- 已簽海外
+                --                SUM(mac.wRealOutstanding_Y) AS wTTLOutstanding_Y , -- 已簽營運	
+                --                SUM(mac.wRealOutstanding_CAP_OD
+                --                    + mac.wRealOutstanding_MTH_OD
+                --                    + mac.wRealOutstanding_MASTER_OD
+                --                    + mac.wRealOutstanding_CREDIT_OD
+                --                    + mac.wRealOutstanding_IOU_OD
+                --                    + mac.wRealOutstanding_CIO_OD
+                --                    + mac.wOutstanding_CH_OD) AS wTTLOutstanding_M_OD , -- 過期M
+                --                SUM(mac.wRealOutstanding_F_OD) AS wTTLOutstanding_F_OD , -- 過期海外
+                --                SUM(mac.wRealOutstanding_Y_OD) AS wTTLOutstanding_Y_OD , -- 過期營運
+                --                SUM(mac.wTTLFreezeAmt) AS wTTLFreezeAmt -- 凍M
+                --        FROM    dbo.mAgentCredit mac
+                --                INNER JOIN #sAgentList sal ON sal.wAgentCodeIn = mac.wAgentCodeIn
+                --        WHERE   /*
+                --                	mac.wType = 'DATE'
+                --                	                                AND
+                --                */ mac.wDate = CAST(@sCurDateTime AS DATE)
+                --        GROUP BY mac.wAgentCodeIn;
 
 		-- 戶口存卡, 凍結存卡
                 INSERT  INTO #sAgentStore
@@ -1485,12 +1882,22 @@ AS
                         ( wAgentCodeIn ,
                           wContactDate
                         )
-                        SELECT  ac.wAgentCodeIn ,
-                                MAX(ac.wContactDateTime)
-                        FROM    dbo.eAgentContact ac
-                                INNER JOIN #sAgentList sal ON sal.wAgentCodeIn = ac.wAgentCodeIn
-                        WHERE   ac.wStatus = 'A'
-                        GROUP BY ac.wAgentCodeIn;		  
+                        --SELECT  ac.wAgentCodeIn ,
+                        --        MAX(ac.wContactDateTime)
+                        --FROM    dbo.eAgentContact ac
+                        --        INNER JOIN #sAgentList sal ON sal.wAgentCodeIn = ac.wAgentCodeIn
+                        --WHERE   ac.wStatus = 'A'
+                        --GROUP BY ac.wAgentCodeIn;		
+
+						SELECT  ctp.wAgentCodeIn ,
+                                MAX(ct.wDateFrom)
+                        FROM    CRM.dbo.eContactTran   ct
+								LEFT JOIN CRM.dbo.eContactTranParticipant ctp ON ct.RowID = ctp.wContactTranRid
+                                INNER JOIN #sAgentList sal ON sal.wAgentCodeIn = ctp.wAgentCodeIn
+                        WHERE   ct.wStatus = 'A'
+                        GROUP BY ctp.wAgentCodeIn;	
+						
+						
 
 		-- Get Agent Label
 		-- Credit Label
@@ -1501,6 +1908,45 @@ AS
 		--INSERT INTO #sAgentLabel ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )		
 		--EXEC [spq].[GetAgentMDLabel] ''
 
+                --指定飯局
+			 WITH cteData AS
+			 (
+				SELECT
+				    ROW_NUMBER() OVER (PARTITION BY esd.RowID ORDER BY ect.wDateFrom) AS RN,
+				    esd.RowID,
+				    esd.wTheme,
+				    esd.wRemark,
+				    tala.wAgentCodeIn,
+				    ect.wContactStatus,
+				    ect.RowID AS wRefRID,
+				    ect.wUpdBy,
+				    ect.wUpdDt
+				FROM #sAgentList tala
+				INNER JOIN dbo.eSpecifyDinner AS esd ON esd.wAgentCodeIn = tala.wAgentCodeIn
+				LEFT JOIN CRM.dbo.eContactTran AS ect ON ect.wCategoryCd LIKE '%13%'
+												 AND esd.wCurDateTime <= ect.wDateFrom
+				LEFT JOIN CRM.dbo.eContactTranParticipant AS ectp ON ectp.wContactTranRid = ect.RowID
+														   AND ectp.wAgentCodeIn = esd.wAgentCodeIn
+				WHERE (   esd.wCurDateTime
+					 BETWEEN @sCurStartDate AND @sCurEndDate
+						OR ISNULL(ect.wContactStatus, '') IN ('', 'INPROGRESS', 'PENDING')
+					 )
+			 ),
+				 cteTmpResult AS
+			 (
+				SELECT
+				    d.RN,
+				    d.RowID,
+				    d.wTheme,
+				    d.wRemark,
+				    d.wAgentCodeIn,
+				    d.wContactStatus,
+				    d.wRefRID,
+				    d.wUpdBy,
+				    d.wUpdDt
+				FROM cteData AS d
+				WHERE RN = 1
+			 )
                 INSERT  INTO #sAgentLabel
                         ( wAgentCodeIn ,
                           wLabel ,
@@ -1516,7 +1962,15 @@ AS
                                 mald.wBGColor ,
                                 mald.wTitle
                         FROM    dbo.mAgentLabel_TryRun mald
-                                INNER JOIN #sAgentList sal ON sal.wAgentCodeIn = mald.wAgentCodeIn;
+                                INNER JOIN #sAgentList sal ON sal.wAgentCodeIn = mald.wAgentCodeIn
+				    UNION ALL
+				    SELECT r.wAgentCodeIn,
+						  'APPOINTDINNER',
+						  0,
+						  '#000000',
+						  '#FFFFFF',
+						  N'指定飯局 - 主題: ' + r.wTheme
+				    FROM cteTmpResult AS r
 
                 INSERT  INTO #sReasonLabelLst
                         ( wAgentCodeIn ,
@@ -1554,7 +2008,7 @@ AS
 				stgll.wAgentCodeIn,
 				symism.wYearMth,
 				SUM(CAST((iou.wOutstanding * iou.wFxRate) AS NUMERIC(18, 4))) AS wOutstandingHKD,
-				ISNULL(ermcs.wCommRate, 0) AS wCommRate
+				IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0)) AS wCommRate
 			 FROM dbo.mAgentIOU AS iou
 			 INNER JOIN #sUpAgentList AS stgll ON stgll.wAgentCodeIn = iou.wAgentCodeIn
 			 INNER JOIN #sSettlePeriod AS symism ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism.wStartDateTime
@@ -1562,8 +2016,11 @@ AS
 			 LEFT JOIN dbo.eReturnMCommSet AS ermcs ON ermcs.wYearMth = symism.wYearMth
 											   AND ermcs.wStatus = 'A'
 											   AND ermcs.wRole = @sRole
-			 WHERE iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
-			 GROUP BY ISNULL(ermcs.wCommRate, 0),
+			 LEFT JOIN dbo.eReturnMCommSet_Usr AS ermcsu ON ermcsu.wYearMth = symism.wYearMth
+											    AND ermcsu.wStatus = 'A'
+											    AND ermcsu.wUsrRid = @pUsrID
+			 WHERE iou.wRollSource IN ('IOU', 'CIOU', 'CIO') AND iou.wMType <> 'Y'
+			 GROUP BY IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0)),
 					stgll.wAgentCodeIn,
 					symism.wYearMth
 		  ),
@@ -1593,7 +2050,13 @@ AS
 
                 SELECT  @sDbName = DB_NAME();
 
-                SET @sSql = ';WITH cteDocLst AS (
+                SET @sSql = '
+				DECLARE @wSizeType CHAR(1) = ''' + ISNULL(@pSizeType, 'O') + ''',
+				        @RowSort  INT = 1 , 
+						@wCategory VARCHAR(20) =  ''AGENT'',
+						@wType  VARCHAR(20) =  ''PHOTO'',
+						@wStatus CHAR(1) = ''A'';
+				;WITH cteDocLst AS (
 			SELECT 
 				ROW_NUMBER()  OVER (Partition By ed.wRefRID ORDER BY ed.wUpdDt desc) AS RowSort, 
 				ed.RowID, 
@@ -1602,11 +2065,10 @@ AS
 			inner join #sAgentList sal
 				ON sal.wAgentCodeIn = ed.wRefRID
 			WHERE 
-			ed.wCategory = ''AGENT''
-			AND ed.wType = ''PHOTO''
-			AND ed.wStatus = ''A''
-			AND (''' + ISNULL(@pSizeType, 'O')
-                    + ''' = ed.wSizeType)
+			ed.wCategory = @wCategory
+			AND ed.wType = @wType
+			AND ed.wStatus = @wStatus
+			AND (@wSizeType = ed.wSizeType)
 			)
 			SELECT 
 				ed.wRefRID,
@@ -1629,11 +2091,53 @@ AS
                                ); 
 				--*/
 	--END
-            END;
+            END;	   
 
-	   
-
-        WITH    cteData
+        WITH    cteAgentFollow AS (
+			SELECT smal.wAgentCodeIn,
+				   mu.wCName AS wFollowedByUsrCName,
+				   mt.wName AS wFollowedByTeamName,
+				   afd.wCurDateTime
+			FROM #sMDAgentList AS smal			
+			INNER JOIN dbo.mUsr AS mu
+				ON mu.RowID = smal.wUsrRiD
+			INNER JOIN dbo.mTeam AS mt
+				ON mt.wOrgRID = smal.wTeamRID
+				   AND
+				   (
+					   (
+						   mt.wYearMth = @sCurYearMth
+						   AND @sIsCurrent = 'N'
+					   )
+					   OR
+					   (
+						   mt.wYearMth = ''
+						   AND @sIsCurrent = 'Y'
+					   )
+				   )
+			INNER JOIN dbo.mAgentFollow AS af
+				ON af.wAgentCodeIn = smal.wAgentCodeIn
+				   AND
+				   (
+					   (
+						   af.wYearMth = @sCurYearMth
+						   AND @sIsCurrent = 'N'
+					   )
+					   OR
+					   (
+						   af.wYearMth = ''
+						   AND @sIsCurrent = 'Y'
+					   )
+				   )
+				   AND af.wTeamRid = smal.wTeamRID
+				   AND af.wStatus = 'A'
+			INNER JOIN dbo.mAgentFollowDtl AS afd
+				ON afd.wAgentFollowRid = af.wOrgRID
+				   AND af.wYearMth = afd.wYearMth
+				   AND afd.wUsrRid = smal.wUsrRiD
+				   AND afd.wStatus = 'A'
+		),
+		cteData
                   AS ( SELECT   sact.wContactDate , -- 上次聯絡			
                                 CASE WHEN ISNULL(srll.wLevel, -1) = -1
                                      THEN 'N'
@@ -1665,6 +2169,9 @@ AS
                                 ISNULL(slb.wTtlRolling_last, 0) AS wTtlRolling_last , -- 轉碼 (上1月)
                                 ISNULL(slb.wTtlRolling_last2, 0) AS wTtlRolling_last2 , -- 轉碼 (上2月)
                                 ISNULL(slb.wTtlRolling_last3, 0) AS wTtlRolling_last3 , -- 轉碼 (上3月)
+								ISNULL(slb.wTtlRolling_last4, 0) AS wTtlRolling_last4 , -- 轉碼 (上4月)
+								ISNULL(slb.wTtlRolling_last5, 0) AS wTtlRolling_last5 , -- 轉碼 (上5月)
+								ISNULL(slb.wTtlRolling_last6, 0) AS wTtlRolling_last6 , -- 轉碼 (上6月)
                                 --CASE WHEN ISNULL(sac.wCreditAmt, 0) <> 0 AND ISNULL(sac.wCreditRollingAmt, 0) <> 0
                                 --     THEN ISNULL(scb.wCurrTtlRolling, 0)
                                 --          / sac.wCreditRollingAmt
@@ -1687,6 +2194,9 @@ AS
                                 ISNULL(slb.wTtlWinLoss_last, 0) AS wTtlWinLoss_last , -- 上下數 (上1月)
                                 ISNULL(slb.wTtlWinLoss_last2, 0) AS wTtlWinLoss_last2 , -- 上下數 (上2月)
                                 ISNULL(slb.wTtlWinLoss_last3, 0) AS wTtlWinLoss_last3 , -- 上下數 (上3月)
+								ISNULL(slb.wTtlWinLoss_last4, 0) AS wTtlWinLoss_last4 , -- 上下數 (上4月)
+								ISNULL(slb.wTtlWinLoss_last5, 0) AS wTtlWinLoss_last5 , -- 上下數 (上5月)
+								ISNULL(slb.wTtlWinLoss_last6, 0) AS wTtlWinLoss_last6 , -- 上下數 (上6月)
                                 --ISNULL(shrka.wRolling, 0) AS wHighRollingKey , -- 最高本金
 								CAST(0 AS numeric(22,4)) AS wHighRollingKey,
                                 ISNULL(sac.wCreditAmt, 0) AS wCreditAmt , -- 批額
@@ -1701,6 +2211,49 @@ AS
                                 ISNULL(sasc.wTTLOutstanding_M, 0) AS wTTLOutstanding_M , -- 已簽M
                                 ISNULL(sasc.wTTLOutstanding_F, 0) AS wTTLOutstanding_F , -- 已簽海外
                                 ISNULL(sasc.wTTLOutstanding_Y, 0) AS wTTLOutstanding_Y , -- 已簽營運
+
+								( ISNULL(sasc.wTTLOutstanding_M_last, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_last, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_last, 0) ) AS wTTLOutstanding_last , -- 己簽額(上1月)
+                                ISNULL(sasc.wTTLOutstanding_M_last, 0) AS wTTLOutstanding_M_last , -- 已簽M	  (上1月)
+                                ISNULL(sasc.wTTLOutstanding_F_last, 0) AS wTTLOutstanding_F_last , -- 已簽海外	(上1月)
+                                ISNULL(sasc.wTTLOutstanding_Y_last, 0) AS wTTLOutstanding_Y_last , -- 已簽營運	(上1月)
+
+								( ISNULL(sasc.wTTLOutstanding_M_last2, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_last2, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_last2, 0) ) AS wTTLOutstanding_last2 , -- 己簽額(上2月)
+                                ISNULL(sasc.wTTLOutstanding_M_last2, 0) AS wTTLOutstanding_M_last2 , -- 已簽M		(上2月)
+                                ISNULL(sasc.wTTLOutstanding_F_last2, 0) AS wTTLOutstanding_F_last2 , -- 已簽海外  (上2月)
+                                ISNULL(sasc.wTTLOutstanding_Y_last2, 0) AS wTTLOutstanding_Y_last2 , -- 已簽營運  (上2月)
+
+								( ISNULL(sasc.wTTLOutstanding_M_last3, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_last3, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_last3, 0) ) AS wTTLOutstanding_last3 , -- 己簽額(上3月)
+                                ISNULL(sasc.wTTLOutstanding_M_last3, 0) AS wTTLOutstanding_M_last3 , -- 已簽M		(上3月)
+                                ISNULL(sasc.wTTLOutstanding_F_last3, 0) AS wTTLOutstanding_F_last3 , -- 已簽海外  (上3月)
+                                ISNULL(sasc.wTTLOutstanding_Y_last3, 0) AS wTTLOutstanding_Y_last3 , -- 已簽營運  (上3月)
+
+								( ISNULL(sasc.wTTLOutstanding_M_last4, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_last4, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_last4, 0) ) AS wTTLOutstanding_last4 , -- 己簽額(上4月)
+                                ISNULL(sasc.wTTLOutstanding_M_last4, 0) AS wTTLOutstanding_M_last4 , -- 已簽M		(上4月)
+                                ISNULL(sasc.wTTLOutstanding_F_last4, 0) AS wTTLOutstanding_F_last4 , -- 已簽海外  (上4月)
+                                ISNULL(sasc.wTTLOutstanding_Y_last4, 0) AS wTTLOutstanding_Y_last4 , -- 已簽營運  (上4月)
+
+								( ISNULL(sasc.wTTLOutstanding_M_last5, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_last5, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_last5, 0) ) AS wTTLOutstanding_last5 , -- 己簽額(上5月)
+                                ISNULL(sasc.wTTLOutstanding_M_last5, 0) AS wTTLOutstanding_M_last5 , -- 已簽M		(上5月)
+                                ISNULL(sasc.wTTLOutstanding_F_last5, 0) AS wTTLOutstanding_F_last5 , -- 已簽海外  (上5月)
+                                ISNULL(sasc.wTTLOutstanding_Y_last5, 0) AS wTTLOutstanding_Y_last5 , -- 已簽營運  (上5月)
+
+								( ISNULL(sasc.wTTLOutstanding_M_last6, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_last6, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_last6, 0) ) AS wTTLOutstanding_last6 , -- 己簽額(上6月)
+                                ISNULL(sasc.wTTLOutstanding_M_last6, 0) AS wTTLOutstanding_M_last6 , -- 已簽M		(上6月)
+                                ISNULL(sasc.wTTLOutstanding_F_last6, 0) AS wTTLOutstanding_F_last6 , -- 已簽海外  (上6月)
+                                ISNULL(sasc.wTTLOutstanding_Y_last6, 0) AS wTTLOutstanding_Y_last6 , -- 已簽營運  (上6月)
+
                                 ISNULL(sas.wStoreCashChip, 0) AS wStoreCashChip , -- 戶口存卡
                                 ISNULL(sas.wHoldChipAmt, 0) AS wHoldChipAmt , -- 凍結存卡
                                 ISNULL(sipa.wPaidAmt, 0) AS wPaidAmt , -- 現金回M
@@ -1711,6 +2264,55 @@ AS
                                 ISNULL(sasc.wTTLOutstanding_F_OD, 0) AS wTTLOutstanding_F_OD , -- 過期海外
                                 ISNULL(sasc.wTTLOutstanding_Y_OD, 0) AS wTTLOutstanding_Y_OD , -- 過期營運
                                 ISNULL(sasc.wTTLFreezeAmt, 0) AS wTTLFreezeAmt , -- 凍M
+
+								( ISNULL(sasc.wTTLOutstanding_M_OD_last, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_OD_last, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_OD_last, 0) ) AS wTTLOutstanding_OD_last , -- 總過期 (上1月)
+                                ISNULL(sasc.wTTLOutstanding_M_OD_last, 0) AS wTTLOutstanding_M_OD_last , -- 過期M	   (上1月)
+                                ISNULL(sasc.wTTLOutstanding_F_OD_last, 0) AS wTTLOutstanding_F_OD_last , -- 過期海外   (上1月)
+                                ISNULL(sasc.wTTLOutstanding_Y_OD_last, 0) AS wTTLOutstanding_Y_OD_last , -- 過期營運   (上1月)
+                                ISNULL(sasc.wTTLFreezeAmt_last, 0) AS wTTLFreezeAmt_last , -- 凍M
+
+								( ISNULL(sasc.wTTLOutstanding_M_OD_last2, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_OD_last2, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_OD_last2, 0) ) AS wTTLOutstanding_OD_last2 , -- 總過期 (上2月)
+                                ISNULL(sasc.wTTLOutstanding_M_OD_last2, 0) AS wTTLOutstanding_M_OD_last2 , -- 過期M	    ( 上2月)
+                                ISNULL(sasc.wTTLOutstanding_F_OD_last2, 0) AS wTTLOutstanding_F_OD_last2 , -- 過期海外	 (上2月)
+                                ISNULL(sasc.wTTLOutstanding_Y_OD_last2, 0) AS wTTLOutstanding_Y_OD_last2 , -- 過期營運	 (上2月)
+                                ISNULL(sasc.wTTLFreezeAmt_last2, 0) AS wTTLFreezeAmt_last2 , -- 凍M
+
+								( ISNULL(sasc.wTTLOutstanding_M_OD_last3, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_OD_last3, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_OD_last3, 0) ) AS wTTLOutstanding_OD_last3 , -- 總過期 (上3月)
+                                ISNULL(sasc.wTTLOutstanding_M_OD_last3, 0) AS wTTLOutstanding_M_OD_last3 , -- 過期M	     (上3月)
+                                ISNULL(sasc.wTTLOutstanding_F_OD_last3, 0) AS wTTLOutstanding_F_OD_last3 , -- 過期海外	 (上3月)
+                                ISNULL(sasc.wTTLOutstanding_Y_OD_last3, 0) AS wTTLOutstanding_Y_OD_last3 , -- 過期營運	 (上3月)
+                                ISNULL(sasc.wTTLFreezeAmt_last3, 0) AS wTTLFreezeAmt_last3 , -- 凍M
+
+								( ISNULL(sasc.wTTLOutstanding_M_OD_last4, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_OD_last4, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_OD_last4, 0) ) AS wTTLOutstanding_OD_last4 , -- 總過期 (上4月)
+                                ISNULL(sasc.wTTLOutstanding_M_OD_last4, 0) AS wTTLOutstanding_M_OD_last4 , -- 過期M	     (上4月)
+                                ISNULL(sasc.wTTLOutstanding_F_OD_last4, 0) AS wTTLOutstanding_F_OD_last4 , -- 過期海外	 (上4月)
+                                ISNULL(sasc.wTTLOutstanding_Y_OD_last4, 0) AS wTTLOutstanding_Y_OD_last4 , -- 過期營運	 (上4月)
+                                ISNULL(sasc.wTTLFreezeAmt_last4, 0) AS wTTLFreezeAmt_last4 , -- 凍M
+
+								( ISNULL(sasc.wTTLOutstanding_M_OD_last5, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_OD_last5, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_OD_last5, 0) ) AS wTTLOutstanding_OD_last5 , -- 總過期 (上5月)
+                                ISNULL(sasc.wTTLOutstanding_M_OD_last5, 0) AS wTTLOutstanding_M_OD_last5 , -- 過期M	     (上5月)
+                                ISNULL(sasc.wTTLOutstanding_F_OD_last5, 0) AS wTTLOutstanding_F_OD_last5 , -- 過期海外	 (上5月)
+                                ISNULL(sasc.wTTLOutstanding_Y_OD_last5, 0) AS wTTLOutstanding_Y_OD_last5 , -- 過期營運	 (上5月)
+                                ISNULL(sasc.wTTLFreezeAmt_last5, 0) AS wTTLFreezeAmt_last5 , -- 凍M
+
+								( ISNULL(sasc.wTTLOutstanding_M_OD_last6, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_F_OD_last6, 0)
+                                  + ISNULL(sasc.wTTLOutstanding_Y_OD_last6, 0) ) AS wTTLOutstanding_OD_last6 , -- 總過期 (上6月)
+                                ISNULL(sasc.wTTLOutstanding_M_OD_last6, 0) AS wTTLOutstanding_M_OD_last6 , -- 過期M	     (上6月)
+                                ISNULL(sasc.wTTLOutstanding_F_OD_last6, 0) AS wTTLOutstanding_F_OD_last6 , -- 過期海外	 (上6月)
+                                ISNULL(sasc.wTTLOutstanding_Y_OD_last6, 0) AS wTTLOutstanding_Y_OD_last6 , -- 過期營運	 (上6月)
+                                ISNULL(sasc.wTTLFreezeAmt_last6, 0) AS wTTLFreezeAmt_last6 , -- 凍M
+
                                 ISNULL(sap.wIOUPenaltyHKD, 0) AS wIOUPenalty , -- 總利息,
                                 sal.wMDAgentCodeIn ,
                                 sal.wMDBossCName ,
@@ -1720,8 +2322,14 @@ AS
                                 sapl.wSizeType AS wPhotoSizeType,
 								sal.wIsMDCount,
 								sal.wMDAdjust,
-								ISNULL(soc.wOutstandingComm, 0) AS wOutstandingComm
+								ISNULL(soc.wOutstandingComm, 0) AS wOutstandingComm,
+								mae.wStopM,
+								ISNULL(mai.wValue, 'N') AS wIsBossSpecial,
+								ISNULL(af.wFollowedByUsrCName, '') AS wFollowedByUsrCName,
+								ISNULL(af.wFollowedByTeamName, '') AS wFollowedByTeamName,
+								af.wCurDateTime As wFollowedDateTime
                        FROM     #sAgentList sal
+								INNER JOIN dbo.mAgentExt AS mae ON mae.wAgentCodeIn = sal.wAgentCodeIn
                                 LEFT JOIN dbo.mCountry mc ON mc.wCountryCode = sal.wNationality
                                 LEFT JOIN dbo.mCountryDtl mcp ON mcp.wCountryDtlCode = sal.wProvinceCode
                                 LEFT JOIN dbo.mCountryDtl mcc ON mcc.wCountryDtlCode = sal.wCityCode
@@ -1740,7 +2348,9 @@ AS
                                 LEFT JOIN #sAgentContact sact ON sact.wAgentCodeIn = sal.wAgentCodeIn
                                 LEFT JOIN #sReasonLabelLst srll ON srll.wAgentCodeIn = sal.wAgentCodeIn
                                 LEFT JOIN #sAgentPhotoLst sapl ON sapl.wAgentCodeIn = sal.wAgentCodeIn
-						  LEFT JOIN #sOutstandingComm AS soc ON soc.wAgentCodeIn = sal.wAgentCodeIn
+								LEFT JOIN #sOutstandingComm AS soc ON soc.wAgentCodeIn = sal.wAgentCodeIn
+								LEFT JOIN dbo.mAgentIdentity AS mai ON mai.wAgentCodeIn = sal.wAgentCodeIn AND mai.wType = 'BOSS_SPECIAL' AND mai.wValue = 'Y'
+								LEFT JOIN cteAgentFollow af ON af.wAgentCodeIn = sal.wAgentCodeIn
                        WHERE    ( @cLastContactDate IS NULL
                                   OR ( sact.wContactDate > @cLastContactDate )
                                 )
@@ -1776,6 +2386,42 @@ AS
                     cd.wPhotoGuid ,
                     cd.wPhotoSizeType ,
                     cd.wIOUPenalty ,
+					cd.wTTLFreezeAmt_last6 ,
+                    cd.wTTLOutstanding_Y_OD_last6 ,
+                    cd.wTTLOutstanding_F_OD_last6 ,
+                    cd.wTTLOutstanding_M_OD_last6 ,
+                    cd.wTTLOutstanding_OD_last6 ,
+
+					cd.wTTLFreezeAmt_last5 ,
+                    cd.wTTLOutstanding_Y_OD_last5 ,
+                    cd.wTTLOutstanding_F_OD_last5 ,
+                    cd.wTTLOutstanding_M_OD_last5 ,
+                    cd.wTTLOutstanding_OD_last5 ,
+
+					cd.wTTLFreezeAmt_last4 ,
+                    cd.wTTLOutstanding_Y_OD_last4 ,
+                    cd.wTTLOutstanding_F_OD_last4 ,
+                    cd.wTTLOutstanding_M_OD_last4 ,
+                    cd.wTTLOutstanding_OD_last4 ,
+
+					cd.wTTLFreezeAmt_last3 ,
+                    cd.wTTLOutstanding_Y_OD_last3 ,
+                    cd.wTTLOutstanding_F_OD_last3 ,
+                    cd.wTTLOutstanding_M_OD_last3 ,
+                    cd.wTTLOutstanding_OD_last3 ,
+
+					cd.wTTLFreezeAmt_last2 ,
+                    cd.wTTLOutstanding_Y_OD_last2 ,
+                    cd.wTTLOutstanding_F_OD_last2 ,
+                    cd.wTTLOutstanding_M_OD_last2 ,
+                    cd.wTTLOutstanding_OD_last2 ,
+
+					cd.wTTLFreezeAmt_last ,
+                    cd.wTTLOutstanding_Y_OD_last ,
+                    cd.wTTLOutstanding_F_OD_last ,
+                    cd.wTTLOutstanding_M_OD_last ,
+                    cd.wTTLOutstanding_OD_last ,
+
                     cd.wTTLFreezeAmt ,
                     cd.wTTLOutstanding_Y_OD ,
                     cd.wTTLOutstanding_F_OD ,
@@ -1784,6 +2430,36 @@ AS
                     cd.wPaidAmt ,
                     cd.wHoldChipAmt ,
                     cd.wStoreCashChip ,
+					cd.wTTLOutstanding_Y_last6 ,
+                    cd.wTTLOutstanding_F_last6 ,
+                    cd.wTTLOutstanding_M_last6 ,
+                    cd.wTTLOutstanding_last6 ,
+
+					cd.wTTLOutstanding_Y_last5 ,
+                    cd.wTTLOutstanding_F_last5 ,
+                    cd.wTTLOutstanding_M_last5 ,
+                    cd.wTTLOutstanding_last5 ,
+
+					cd.wTTLOutstanding_Y_last4 ,
+                    cd.wTTLOutstanding_F_last4 ,
+                    cd.wTTLOutstanding_M_last4 ,
+                    cd.wTTLOutstanding_last4 ,
+
+					cd.wTTLOutstanding_Y_last3 ,
+                    cd.wTTLOutstanding_F_last3 ,
+                    cd.wTTLOutstanding_M_last3 ,
+                    cd.wTTLOutstanding_last3 ,
+
+					cd.wTTLOutstanding_Y_last2 ,
+                    cd.wTTLOutstanding_F_last2 ,
+                    cd.wTTLOutstanding_M_last2 ,
+                    cd.wTTLOutstanding_last2 ,
+
+					cd.wTTLOutstanding_Y_last ,
+                    cd.wTTLOutstanding_F_last ,
+                    cd.wTTLOutstanding_M_last ,
+                    cd.wTTLOutstanding_last ,
+
                     cd.wTTLOutstanding_Y ,
                     cd.wTTLOutstanding_F ,
                     cd.wTTLOutstanding_M ,
@@ -1795,6 +2471,9 @@ AS
                     cd.wCapitalAmt ,
                     cd.wCreditAmt ,
                     cd.wHighRollingKey ,
+					cd.wTtlWinLoss_last6 ,
+					cd.wTtlWinLoss_last5 ,
+					cd.wTtlWinLoss_last4 ,
                     cd.wTtlWinLoss_last3 ,
                     cd.wTtlWinLoss_last2 ,
                     cd.wTtlWinLoss_last ,
@@ -1807,6 +2486,9 @@ AS
                     cd.wCurrTtlRolling_M ,
                     cd.wCurrTtlRolling_C ,
                     cd.wCreditRollingRatio ,
+					cd.wTtlRolling_last6 ,
+					cd.wTtlRolling_last5 ,
+					cd.wTtlRolling_last4 ,
                     cd.wTtlRolling_last3 ,
                     cd.wTtlRolling_last2 ,
                     cd.wTtlRolling_last ,
@@ -1834,7 +2516,12 @@ AS
                     cc.wCnt,
 					cd.wIsMDCount,
 					cd.wMDAdjust,
-					cd.wOutstandingComm
+					cd.wOutstandingComm,
+					cd.wStopM,
+					cd.wIsBossSpecial,
+					cd.wFollowedByTeamName,
+					cd.wFollowedByUsrCName,
+					cd.wFollowedDateTime
             FROM    cteData cd ,
                     cteCnt cc
             ORDER BY  -- Sort More than one, First Sort = 1, Next Sort > 1   
@@ -2464,6 +3151,15 @@ AS
     END;
 
     SET ANSI_NULLS ON;
+
+
+
+
+
+
+
+
+
 
 
 

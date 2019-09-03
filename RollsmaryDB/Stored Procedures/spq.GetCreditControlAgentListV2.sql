@@ -6,8 +6,7 @@ CREATE  PROCEDURE  [spq].[GetCreditControlAgentListV2] (
 	/*
 		版面: 信貸監控V2 (左面Main Panel)
 
-	*/						
-	 
+	*/							 
 	@pType						VARCHAR(10) = 'ALL',		-- ALL/NEW/FOLLOW/BLACKLIST/BOOKMARK
     @pShowSubsidiary			CHAR(1) = '',				-- 	A = 代理 / S = 股東線  /L 全部
 	@pShowType					CHAR(1)='',				-- N = 單一 / Y = 包括下線 (顯示下線名) / D = 直接信貸 (單一 但數字包括下線)
@@ -62,8 +61,10 @@ CREATE  PROCEDURE  [spq].[GetCreditControlAgentListV2] (
 	@pDayMissingContactTo		INT = 0,					-- 失聯天數 To
 	@pSuccessFm					INT	= -1,					-- 約見逹標次數	Fm 
 	@pSuccessTo					INT	= -1,					-- 約見逹標次數	To
-	@pLineGrp                   NVARCHAR(10)                -- 線組 --2017-05-18 R#30577 加上wLineGrp處理
-
+	@pLineGrp                   NVARCHAR(10),                -- 線組 --2017-05-18 R#30577 加上wLineGrp處理
+	@pArrearage                 CHAR(1) = 'N',             --欠消費 2018-07-12 OP#18519, 信用監控V2及報表加顯示消費數
+	@pTeamRid					BIGINT	=0,					--跟進組別	
+	@pUsrRID					BIGINT	=0					--跟進人  0=所有跟進人  1=沒有跟進人	>1=UsrRID
     ----------------------------------------------------------------------------
     -- Sample Call
     ----------------------------------------------------------------------------
@@ -117,7 +118,7 @@ BEGIN
 	/*-  
 	-- dbml	
 	DECLARE  @RtnResult TABLE  (
-		wAgentCName nvarchar(30)
+		wAgentCName nvarchar(50)
 		,wAgentCode_Display nvarchar(60)
 		,wAgentCode nvarchar(20)
 		,wLineGrp nvarchar(10)
@@ -164,7 +165,7 @@ BEGIN
 		,wHasPlan CHAR(1)
 		,wShowSubsidiary CHAR(1)
 		,wShowType CHAR(1)
-
+		,wArrearageAmount  NUMERIC(18,4)    --欠消費数 2018-07-12 OP#18519, 信用監控V2及報表加顯示消費數
 	)
 
 	SELECT * FROM @RtnResult
@@ -173,7 +174,7 @@ BEGIN
   
 
 	CREATE TABLE #RtnTable (
-		wAgentCName nvarchar(30)
+		wAgentCName nvarchar(50)
 		,wAgentCode_Display nvarchar(60)
 		,wAgentCode nvarchar(20)
 		,wLineGrp nvarchar(10)
@@ -220,6 +221,7 @@ BEGIN
 		,wStatus  varchar(1)
 		,wAppointmentStatus varchar(10)
 		,wHasPlan CHAR(1)
+		,wArrearageAmount  NUMERIC(18,4)    --欠消費数 2018-07-12 OP#18519, 信用監控V2及報表加顯示消費數
 	)
 
 
@@ -241,9 +243,11 @@ BEGIN
 
     DECLARE 
     	@sNow		DATETIME2
-        
+    DECLARE @sCurYearMth VARCHAR(6)='';
+	    
     SET @sNow = dbo.fnUTC8Now()
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn,'')
+	SET @sCurYearMth = CONVERT(VARCHAR(6), @sNow, 112);
 
 	--2018-05-21 OP#18507, 信貸監控V2匯率問題，Marker和Credit 都要用HKD兌其他貨幣的匯率
 	--SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrListByDate('','HKD', dbo.fnUTC8Now())
@@ -336,6 +340,7 @@ BEGIN
 			ON ca.wAgentCodeIn = mal.wLvlAgentCodeIn
 		WHERE 
 			ca.wAgentCodeIn IS NOT NULL
+			AND (mal.wExpireYearMth='' OR mal.wExpireYearMth>=@sCurYearMth)
 		)	
 	INSERT INTO
 		@sCapitalAgentView
@@ -725,7 +730,7 @@ BEGIN
 		LEFT JOIN
 			@sExcludeLineGrp filLineGrp ON ma.wLineGrp = filLineGrp.wLineGrp
 		LEFT JOIN mAgentIOU miou
-			ON miou.wAgentCodeIn = ma.wAgentCodeIn
+			ON miou.wAgentCodeIn = ma.wAgentCodeIn		
 		INNER JOIN cteAgentGrouping fil 
 			ON ma.wAgentCodeIn = fil.wAgentCodeIn 
 		LEFT JOIN #sCurrRate scr 
@@ -749,6 +754,7 @@ BEGIN
 						)
 					OR (filLineGrp.wLineGrp IS NULL And ma.wLineGrp Not In ('Q','R'))
 					)
+		   AND miou.wMType <> 'CH'
 	),
 	cteIOUALL AS (			
 		SELECT 
@@ -959,8 +965,24 @@ BEGIN
 		,wTextColor VARCHAR(20)
 	)
 
+    --DECLARE @sAgentFilterList XML;
+
+    --SET @sAgentFilterList = ( SELECT    wAgentCodeIn
+    --                          FROM      #sAgentFilter
+    --                        FOR
+    --                          XML RAW('Record') ,
+    --                              ROOT('DataSet')
+    --                        );
+	
+    --INSERT  INTO #sLabel
+            --EXEC [spq].[GetAgentLabelByAgentFilter] '', 'ALL', 'zh-TW', @sAgentFilterList
+
+
+
+
+
 	INSERT INTO #sLabel
-	EXEC [spq].[GetAgentLabel] '', 'ALL', 'zh-TW'
+		EXEC [spq].[GetAgentLabel] '', 'ALL', 'zh-TW'
 
 
 	-- 轉換LABEL 用作 FILTER
@@ -1202,6 +1224,7 @@ BEGIN
 			(stgll.wLvlAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
 			AND (miou.wOutstanding - ISNULL(ectfd.wFreezeAmt, 0)) > 0
 			AND (ISNULL(ectfd.wFreezeAmt, 0) > 0 OR ectfd.wFreezeAmt IS NULL)
+			AND miou.wMType <> 'CH'
 	),
 	cteDayPassedWithFreeze AS (
 		-- 扣除凍結數後的最長天期
@@ -1212,8 +1235,30 @@ BEGIN
 		SELECT RowID, wType, wActive, wBookmarkTeam, wAgentCodeIn FROM dbo.eCreditControlBookmark AS ecb WITH (nolock)
 		UNION ALL
 		SELECT RowID, wType, wActive, wBookmarkTeam, wAgentCodeIn FROM arch.vwCreditControlBookmark AS vcb WITH (nolock)
+	),cteAllBFTran AS ( 
+				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmtHKD, wTotSetAmtHKD, wPeriodCodeIn_Process,
+					       wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,wUpdBy
+					FROM dbo.eBFTran AS ebt WITH (nolock)
+				    UNION ALL
+				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmtHKD, wTotSetAmtHKD, wPeriodCodeIn_Process,
+                           wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,wUpdBy 
+					FROM arch.vwBFTran AS vbt WITH (nolock)
+	),cteAllBFTranSum AS (  --欠消費數  OP#18519, 信用監控V2及報表加顯示消費數
+	   SELECT wAgentCodeIn,SUM(ISNULL(wInAmtHKD,0) - ISNULL(wTotSetAmtHKD,0)) AS wOutstandAmt
+	   FROM cteAllBFTran 
+	   WHERE wItemGrp = 'BFEXP' AND wActionType = ''
+	   GROUP BY wAgentCodeIn
+	), cteAgentFollow AS (
+		SELECT DISTINCT af.AgentCodeIn FROM SUNERP.dbo.AgentFollow af 
+		INNER JOIN sunerp.dbo.AgentFollowDtl afd ON afd.AgentFollowRid=af.OrgRID AND (afd.UsrRid=ISNULL(@pUsrRID,0) OR ISNULL(@pUsrRID,0)=0 OR ISNULL(@pUsrRID,0) = 1) AND afd.[Status] = 'A' AND afd.YearMth = ''
+		INNER JOIN dbo.mDepartment dp ON dp.wCode='CENTRALCREDIT' AND dp.RowID=af.DeptRid
+		WHERE (af.TeamRid=ISNULL(@pTeamRid,0) OR ISNULL(@pTeamRid,0)=0)
+		 AND( af.AgentCodeIn=ISNULL(@pAgentCodeIn,'') OR ISNULL(@pAgentCodeIn,'')='') AND af.[Status] = 'A' AND af.YearMth = ''
+	), cteAgentFollowLevel AS (
+		SELECT DISTINCT(mal.wAgentCodeIn) AS AgentCodeIn
+		FROM cteAgentFollow caf
+		INNER JOIN dbo.mAgentLevel AS mal ON mal.wLvlAgentCodeIn = caf.AgentCodeIn AND mal.wExpireYearMth = ''
 	)
-
 	INSERT INTO #RtnTable (
 		wAgentCName
 		,wAgentCode_Display
@@ -1260,7 +1305,8 @@ BEGIN
 		,wIsExprie
 		,wStatus
 		,wAppointmentStatus
-		,wHasPlan)
+		,wHasPlan
+		,wArrearageAmount)
     SELECT
     	wAgentCName = a.wCName, 
 		a.wAgentCode_Display,
@@ -1326,7 +1372,8 @@ BEGIN
 		wStatus = CASE WHEN DATEDIFF(DAY,@sNow,c.wStatusCheckTime) > 0
 		THEN 'T' ELSE 'A' END,
 		c.wAppointmentStatus ,
-		c.wHasPlan		
+		c.wHasPlan	,
+		wArrearageAmount = ISNULL(abf.wOutstandAmt,0)
     FROM
     	#sResult_IOU iou
     INNER JOIN
@@ -1355,6 +1402,12 @@ BEGIN
 		#sTmpLstFirstCreditMarkerExpireAgent cma ON iou.wAgentCodeIn = cma.wAgentCodeIn
 	LEFT JOIN 
 		cteDayPassedWithFreeze cdwf ON cdwf.wAgentCodeIn = iou.wAgentCodeIn
+	LEFT JOIN 
+	    cteAllBFTranSum  abf ON abf.wAgentCodeIn = iou.wAgentCodeIn
+	LEFT JOIN
+		 cteAgentFollow agf ON agf.AgentCodeIn=iou.wAgentCodeIn
+	LEFT JOIN
+		 cteAgentFollowLevel agfl ON agfl.AgentCodeIn=iou.wAgentCodeIn
     WHERE
     	iou.wIsDisplay = 'Y'
     AND
@@ -1386,7 +1439,24 @@ BEGIN
 		a.wAgentLevel > 2	
 	AND
 		ISNULL(c.wBlackList,'N') = 'N'  
-
+	AND --欠消費 
+	    (ISNULL(@pArrearage,'N')='N' OR (ISNULL(@pArrearage,'N')='Y' AND ISNULL(abf.wOutstandAmt,0) <> 0))
+	--AND --跟進人
+	--	((agfl.AgentCodeIn IS NOT NULL AND @pUsrRID>1) 
+	--	OR	(@pShowType='Y' AND @pUsrRID>1 AND agf.AgentCodeIn IS NULL AND @pAgentCodeIn !='') 
+	--	OR	(@pShowType='D' AND @pUsrRID>1 AND agf.AgentCodeIn IS NULL AND @pAgentCodeIn !='')   
+	--	OR  (@pUsrRID=1 AND agfl.AgentCodeIn IS NULL) 
+	--	OR (ISNULL(@pUsrRID,0)=0 ))
+	AND (
+		(@pShowType = 'N' AND ((@pUsrRID = 1 AND agf.AgentCodeIn IS NULL) OR (@pUsrRID > 1 AND agf.AgentCodeIn IS NOT NULL)))
+		OR
+		(@pShowType = 'Y' AND ((@pUsrRID = 1 AND agfl.AgentCodeIn IS NULL) OR (@pUsrRID > 1 AND agfl.AgentCodeIn IS NOT NULL)))
+		OR
+		(@pShowType = 'D' AND ((@pUsrRID = 1 AND agf.AgentCodeIn IS NULL) OR (@pUsrRID > 1 AND agf.AgentCodeIn IS NOT NULL)))
+		OR 
+		(ISNULL(@pUsrRID,0)=0 )
+	)
+	
 	ORDER BY
     	CASE WHEN DATEDIFF(DAY,@sNow,c.wStatusCheckTime) > 0
 		THEN 'T' ELSE 'A' END,
@@ -1509,7 +1579,8 @@ BEGIN
         rtn.wStatus,
         rtn.wAppointmentStatus,
         rtn.wHasPlan, 
-		@pShowSubsidiary AS wShowSubsidiary,@pShowType AS wShowType
+		@pShowSubsidiary AS wShowSubsidiary,@pShowType AS wShowType,
+		rtn.wArrearageAmount
 	FROM 
     	#RtnTable rtn
 	--LEFT JOIN
@@ -1619,4 +1690,11 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sFinalAgentFilter') IS NOT NULL
 		DROP TABLE #sFinalAgentFilter
 END
+
+
+
+
+
+
+
 GO

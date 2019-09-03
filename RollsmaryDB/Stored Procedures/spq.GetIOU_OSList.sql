@@ -38,7 +38,7 @@ BEGIN
  --   	RowID			BIGINT identity(1,1) primary key,
 	--	wCompShortName		NVARCHAR(20),
 	--	wAgentCode		NVARCHAR(20),
-	--	wAgentCName		NVARCHAR(30),
+	--	wAgentCName		NVARCHAR(50),
 	--	wAgentCode_Display NVARCHAR(30),
 	--	wCurDateTime	datetime,
 	--	wBorrower		NVARCHAR(30),
@@ -67,7 +67,7 @@ BEGIN
     	RowID			BIGINT identity(1,1) primary key,
 		wCompShortName		NVARCHAR(20),
 		wAgentCode		NVARCHAR(20),
-		wAgentCName		NVARCHAR(30),
+		wAgentCName		NVARCHAR(50),
 		wAgentCode_Display NVARCHAR(30),
 		wCurDateTime	datetime,
 		wBorrower		NVARCHAR(30),
@@ -214,7 +214,7 @@ BEGIN
         	inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn		
 			INNER JOIN dbo.mCage AS mc ON mc.wCageCodeIn = e.wCageCodeIn	
 		WHERE
-			e.wTranType In ('IO','CIO','SO')  
+			e.wTranType In ('IO','CIO','SO','PO')  
 			And (e.wStatus = 'O' Or 
 					e.RowId In (Select wIOURid from cteAllCapitalTranFreezeDtl Where wIOUType ='IOU'))
 			And (@pCompNo = 0 Or e.wCompNo = @pCompNo)

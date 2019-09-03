@@ -117,7 +117,58 @@ CREATE TABLE [dbo].[eSettleTranDtl_TryRun]
 [wS_CommSettle] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommSettle] DEFAULT ((0)),
 [wI_CommSettle] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommSettle] DEFAULT ((0)),
 [wCI_CommSettle] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommSettle] DEFAULT ((0)),
-[wMI_CommSettle] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wMI_CommSettle] DEFAULT ((0))
+[wMI_CommSettle] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wMI_CommSettle] DEFAULT ((0)),
+[wI_CommRateIOUSpecial] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommRateIOUSpecial] DEFAULT ((0)),
+[wI_RollOrgIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_RollOrgIOUSpecial] DEFAULT ((0)),
+[wI_RollOrgHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_RollOrgHoldIOUSpecial] DEFAULT ((0)),
+[wI_RollIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_RollIOUSpecial] DEFAULT ((0)),
+[wI_RollHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_RollHoldIOUSpecial] DEFAULT ((0)),
+[wI_CommOrgIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommOrgIOUSpecial] DEFAULT ((0)),
+[wI_CommOrgHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommOrgHoldIOUSpecial] DEFAULT ((0)),
+[wI_CommIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommIOUSpecial] DEFAULT ((0)),
+[wI_CommHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommHoldIOUSpecial] DEFAULT ((0)),
+[wCI_CommRateIOUSpecial] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommRateIOUSpecial] DEFAULT ((0)),
+[wCI_RollOrgIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_RollOrgIOUSpecial] DEFAULT ((0)),
+[wCI_RollOrgHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_RollOrgHoldIOUSpecial] DEFAULT ((0)),
+[wCI_RollIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_RollIOUSpecial] DEFAULT ((0)),
+[wCI_RollHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_RollHoldIOUSpecial] DEFAULT ((0)),
+[wCI_CommOrgIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommOrgIOUSpecial] DEFAULT ((0)),
+[wCI_CommOrgHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommOrgHoldIOUSpecial] DEFAULT ((0)),
+[wCI_CommIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommIOUSpecial] DEFAULT ((0)),
+[wCI_CommHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommHoldIOUSpecial] DEFAULT ((0)),
+[wS_CommRateIOUSpecial] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommRateIOUSpecial1] DEFAULT ((0)),
+[wS_RollOrgIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_RollOrgIOUSpecial1] DEFAULT ((0)),
+[wS_RollOrgHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_RollOrgHoldIOUSpecial1] DEFAULT ((0)),
+[wS_RollIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_RollIOUSpecial1] DEFAULT ((0)),
+[wS_RollHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_RollHoldIOUSpecial1] DEFAULT ((0)),
+[wS_CommOrgIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommOrgIOUSpecial1] DEFAULT ((0)),
+[wS_CommOrgHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommOrgHoldIOUSpecial1] DEFAULT ((0)),
+[wS_CommIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommIOUSpecial1] DEFAULT ((0)),
+[wS_CommHoldIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommHoldIOUSpecial1] DEFAULT ((0)),
+[wI_RollOrgExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_RollOrgExpireIOUSpecial] DEFAULT ((0)),
+[wI_RollExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_RollExpireIOUSpecial] DEFAULT ((0)),
+[wI_CommOrgExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommOrgExpireIOUSpecial] DEFAULT ((0)),
+[wI_CommExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommExpireIOUSpecial] DEFAULT ((0)),
+[wCI_RollOrgExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_RollOrgExpireIOUSpecial] DEFAULT ((0)),
+[wCI_RollExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_RollExpireIOUSpecial] DEFAULT ((0)),
+[wCI_CommOrgExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommOrgExpireIOUSpecial] DEFAULT ((0)),
+[wCI_CommExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommExpireIOUSpecial] DEFAULT ((0)),
+[wS_RollOrgExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_RollOrgExpireIOUSpecial] DEFAULT ((0)),
+[wS_RollExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_RollExpireIOUSpecial] DEFAULT ((0)),
+[wS_CommOrgExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommOrgExpireIOUSpecial] DEFAULT ((0)),
+[wS_CommExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommExpireIOUSpecial] DEFAULT ((0)),
+[wI_CommOrgBFIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommOrgBFIOUSpecial] DEFAULT ((0)),
+[wI_CommOrgBFExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommOrgBFExpireIOUSpecial] DEFAULT ((0)),
+[wI_CommBFIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommBFIOUSpecial] DEFAULT ((0)),
+[wI_CommBFExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wI_CommBFExpireIOUSpecial] DEFAULT ((0)),
+[wCI_CommOrgBFIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommOrgBFIOUSpecial] DEFAULT ((0)),
+[wCI_CommOrgBFExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommOrgBFExpireIOUSpecial] DEFAULT ((0)),
+[wCI_CommBFIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommBFIOUSpecial] DEFAULT ((0)),
+[wCI_CommBFExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wCI_CommBFExpireIOUSpecial] DEFAULT ((0)),
+[wS_CommOrgBFIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommOrgBFIOUSpecial] DEFAULT ((0)),
+[wS_CommOrgBFExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommOrgBFExpireIOUSpecial] DEFAULT ((0)),
+[wS_CommBFIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommBFIOUSpecial] DEFAULT ((0)),
+[wS_CommBFExpireIOUSpecial] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranDtl_TryRun_wS_CommBFExpireIOUSpecial] DEFAULT ((0))
 ) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eSettleTranDtl_TryRun] ADD CONSTRAINT [PK__eSettleT__FFEE7451E315B516] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
@@ -126,9 +177,9 @@ CREATE NONCLUSTERED INDEX [PI_eSettleTranDtl_TryRun_01] ON [dbo].[eSettleTranDtl
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTran_TryRun_03] ON [dbo].[eSettleTranDtl_TryRun] ([wTranType]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTranDtl_TryRun_04] ON [dbo].[eSettleTranDtl_TryRun] ([wTranType]) INCLUDE ([wAgentCodeIn], [wC_RollOrg], [wCI_RollOrg], [wCurrCode], [wI_RollOrg], [wS_RollOrg], [wSettleTranNo]) ON [PRIMARY]
-GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTranTryRun01] ON [dbo].[eSettleTranDtl_TryRun] ([wTranType]) INCLUDE ([wAgentCodeIn], [wLocationGrp], [wSettleTranNo]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eSettleTranDtl_TryRun_04] ON [dbo].[eSettleTranDtl_TryRun] ([wTranType]) INCLUDE ([wAgentCodeIn], [wC_RollOrg], [wCI_RollOrg], [wCurrCode], [wI_RollOrg], [wS_RollOrg], [wSettleTranNo]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTranTryRun02] ON [dbo].[eSettleTranDtl_TryRun] ([wYearMth], [wAgentCodeIn], [wTranType]) INCLUDE ([wCurTotDrinkRemain], [wLocationGrp], [wSettleCompNo]) ON [PRIMARY]
 GO

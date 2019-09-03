@@ -180,6 +180,7 @@
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
     <Compile Include="ViewModel\KPIRoleCommissionSettingViewModel.cs" />
+    <Compile Include="ViewModel\PupUp\PopUpMDAgentOtherInfoViewModel.cs" />
     <Compile Include="ViewModel\PupUp\PopUpMDAgentCompInfoViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
@@ -219,6 +220,9 @@
     </Compile>
     <Compile Include="View\MDVIPAgentFollowActionView.xaml.cs">
       <DependentUpon>MDVIPAgentFollowActionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PopUp\PopUpMDAgentOtherInfoView.xaml.cs">
+      <DependentUpon>PopUpMDAgentOtherInfoView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PopUp\PopUpMDAgentCompInfoView.xaml.cs">
       <DependentUpon>PopUpMDAgentCompInfoView.xaml</DependentUpon>
@@ -407,6 +411,7 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="packages.config" />
+    <None Include="Properties\DataSources\RollsMary.Master.MasterService.SetBaseRp.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -426,6 +431,18 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService131.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService132.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService133.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
@@ -464,6 +481,18 @@
     <None Include="Service References\MarketingService\MarketingService94.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService95.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService96.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService97.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService98.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -495,6 +524,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCRMContactTranLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetDocumentByCategoryType_MarketingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetDocumentByRefRidRp.datasource">
@@ -761,9 +793,6 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetDocument_MarketingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEAgentMDCompInfoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -842,6 +871,10 @@
     <Page Include="View\MDVIPAgentFollowActionView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PopUp\PopUpMDAgentOtherInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\PopUp\PopUpMDAgentCompInfoView.xaml">
       <Generator>MSBuild:Compile</Generator>

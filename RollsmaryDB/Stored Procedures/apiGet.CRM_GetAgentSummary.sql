@@ -226,7 +226,7 @@ BEGIN
 			,e.wCurrCode AS wCurrCode
 			,sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount
 		FROM dbo.eIOUTran e with (nolock)
-		WHERE e.wTranType IN ('SO', 'IO', 'CIO')
+		WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
 			AND @sShowIOU = 'Y'
 			AND e.wStatus = 'O'
 			AND e.wAgentCodeIn = @pAgentCodeIn

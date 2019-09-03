@@ -31,8 +31,8 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
 
 	-- Jay: Clone for VS get DataStructure ------
 	/*
@@ -307,17 +307,32 @@ BEGIN
 		--- Check Month End Exist 
 		-- (if Previous Month End haven't Run, don't show BF Drink of Next Month, Prevent confuse of using Remain BF Drink at Day 1-6)
 		SET @sPrvYearMth = Convert(VARCHAR(6), DATEADD(month, - 1, CONVERT(DATETIME, Left(@sYearMth, 4) + '/' + Right(@sYearMth, 2) + '/01')), 112)
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),				
+				@sUseArcheSettleTran VARCHAR(1),
+				@sUseArcheExpTran VARCHAR(1);
 
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@sPrvYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSettleTran OUTPUT;
+
+		SET @sTable = 'eExpTran';
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheExpTran OUTPUT;
+							
 		IF (@sYearMth <= '201206')
 			SET @sPrvMthEndExist = 'Y'
 		ELSE
 		BEGIN
-			SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
+			--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
 
 			;WITH cteAllSettleTran AS (
 				SELECT wYearMth, wSettleLineGrp FROM dbo.eSettleTran AS est
 				UNION ALL
-				SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+				SELECT wYearMth, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 		     )
 			SELECT @sPrvMthEndExist = (CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END)
 			FROM cteAllSettleTran
@@ -374,7 +389,7 @@ BEGIN
 				,sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount
 				,sum((CASE WHEN DateAdd(d, e.wCreditDay - 1, Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0) ELSE 0 END)) AS wIOUExpireAmount
 			FROM cteAllIOUTran e
-			WHERE e.wTranType IN ('SO', 'IO', 'CIO')
+			WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
 				AND @sShowIOU = 'Y'
 				AND e.wStatus = 'O'
 				AND e.wAgentCodeIn IN (
@@ -476,7 +491,7 @@ BEGIN
 			cteAllExpTran AS (
 				SELECT wCompNo, wAmount, wCageCodeIn, wCurCode, wExpGroup, wPeriodCodeIn, wAgentCodeIn FROM dbo.eExpTran AS eet
 				UNION ALL
-				SELECT wCompNo, wAmount, wCageCodeIn,  wCurCode, wExpGroup, wPeriodCodeIn, wAgentCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+				SELECT wCompNo, wAmount, wCageCodeIn,  wCurCode, wExpGroup, wPeriodCodeIn, wAgentCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 			)
 		INSERT INTO #RtnList
 		SELECT ROW_NUMBER() OVER (

@@ -7,6 +7,7 @@ CREATE PROCEDURE [spq].[GetCounterBal]
 	/*
 		exec spqCounterBal 'GET', 10, '1000000001', '2013/12/20', '2', '1', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ''
 	*/
+
 	@pType 		NVARCHAR(3),
 	@pCompNo	INT,
 	@pCageCodeIn NVARCHAR(10),
@@ -126,6 +127,38 @@ BEGIN
 		SET @sIsCounterExcludeLineGrp = 0
 		SET @sLineGrp = ''
 	END
+--	DECLARE @Result AS TABLE
+--(
+--    [RowID] NVARCHAR(20),
+--    [rCompCapital] DECIMAL(26, 11),
+--    [rCompCapital_Lend] DECIMAL(26, 11),
+--    [rNNChip_Cur] DECIMAL(26, 11),
+--    [rNNChip_Safes] DECIMAL(20, 5),
+--    [rNNChip_BF] DECIMAL(26, 11),
+--    [rNNChip_Buy] DECIMAL(20, 5),
+--    [rCChip_Cur] DECIMAL(26, 11),
+--    [rCChip_Safes] DECIMAL(20, 5),
+--    [rCash] DECIMAL(26, 11),
+--    [rCheque] DECIMAL(26, 11),
+--    [rRolling_Cur] DECIMAL(20, 5),
+--    [rIOU] DECIMAL(20, 5),
+--    [rStoreChip_CC] DECIMAL(20, 5),
+--    [rStoreChip_NN] DECIMAL(20, 5),
+--    [rStoreChip_Lend] DECIMAL(26, 11),
+--    [rRollingBalAmt] DECIMAL(20, 5),
+--    [rCounterBalAmt] DECIMAL(22, 5),
+--    [rCounterBalNoIOU] DECIMAL(20, 5),
+--    [rCanUsedCompCapital] DECIMAL(20, 5),
+--    [rMthBuyChipTot] DECIMAL(20, 5),
+--    [rMthRollingTot] DECIMAL(20, 5),
+--    [rRollingShift] DECIMAL(20, 5),
+--    [rLineGrp] NVARCHAR(10),
+--    [rTranNo] VARCHAR(20),
+--    [rRollingDaily] DECIMAL(20, 5),
+--    [rNNChipMth_BF] DECIMAL(26, 11)
+--);
+--SELECT * FROM @Result; RETURN;
+
 	--DECLARE @tmpRollSum TABLE
 	CREATE TABLE #tmpRollSum (
 		RowID			INT identity(1,1) not null,
@@ -304,19 +337,28 @@ BEGIN
 		AND wShift = @sPrvShift AND wDate =@sPrvDate AND wLineGrp=@sLineGrp  AND wCurrCode = @sCurrCode  and isnull(wShowType,'')IN ('', 'E')
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sStartDate)
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sStartDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sStartDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
+							
 	IF @sIsCounterExcludeLineGrp > 0 
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wRolling, wDate, wShift from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wRolling, wDate, wShift from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wRolling, wDate, wShift from dbo.eRollTranDtl WITH (nolock)
 		)
@@ -359,9 +401,9 @@ BEGIN
 				SELECT RowID, wTranType, wAmount, wAgentCodeIn, wDate, wShift, wCompNo, wCageCodeIn, wCurrCode  
 				FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 		     )
-			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
+			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
 					FROM cteAllIOUTran iou inner join mAgent ag on iou.wAgentCodeIn = ag.wAgentCodeIn 
-					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
+					WHERE (wTranType in ('SO', 'SR', 'IO','PO','IR', 'CIO', 'CIR','PR'))
 					And (wDate<@pDate Or 
 						(wDate=@pDate And wShift<=@pShift))
 					And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp) AND iou.wCompNo=@pCompNo AND iou.wCageCodeIn =@pCageCodeIn 				
@@ -388,12 +430,12 @@ BEGIN
 	BEGIN
 		;With cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wTranNo, wRolling, wDate, wShift from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wRolling, wDate, wShift from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wRolling, wDate, wShift from dbo.eRollTranDtl WITH (nolock)
 		)
@@ -447,9 +489,9 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wTranType, wAmount, wAgentCodeIn, wDate, wCompNo, wCageCodeIn, wShift FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 		      )
-			 SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
+			 SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
 					FROM cteAllIOUTran iou inner join mAgent ag WITH (NOLOCK) on iou.wAgentCodeIn = ag.wAgentCodeIn 
-					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
+					WHERE (wTranType in ('SO', 'SR', 'IO','PO', 'IR', 'CIO', 'CIR','PR'))
 					And (wDate<@pDate Or 
 						(wDate=@pDate And wShift<=@pShift))
 					And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp) AND iou.wCompNo=@pCompNo AND iou.wCageCodeIn =@pCageCodeIn 
@@ -609,6 +651,8 @@ ExitGet:
 		DROP TABLE #TmpAgentLineGrp
 	IF OBJECT_ID('tempdb..#sAllCounterBal') IS NOT NULL 
 		DROP TABLE #sAllCounterBal
+
+	
 END
 
 

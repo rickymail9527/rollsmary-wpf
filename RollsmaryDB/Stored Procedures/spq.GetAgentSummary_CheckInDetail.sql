@@ -299,7 +299,7 @@ BEGIN
 	    '#FFFFFF' AS wText,
 	    '#50c1c9' AS wBG
 	FROM cteAllIOUTran AS eit
-	WHERE eit.wTranType IN ('IO', 'CIO', 'SO')
+	WHERE eit.wTranType IN ('IO', 'CIO', 'SO','PO')
 		 AND eit.wAgentCodeIn = @pAgentCodeIn
 	UNION
 	SELECT
@@ -347,13 +347,22 @@ BEGIN
 		   ccl.wFxRate,
 		   ert.wRolling;
 
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sLastYear)
-	
+    --DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sLastYear)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1);
+
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = @sLastYear;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT;
+							
 	;WITH cteAllChipTran AS (
 		SELECT RowID, wAgentCodeIn, wCurDateTime, wIsInternal, wPeriodCodeIn, wDate FROM dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCurDateTime, wIsInternal, wPeriodCodeIn, wDate  FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wCurDateTime, wIsInternal, wPeriodCodeIn, wDate  FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
     )
     SELECT @sDWTimesLastYear = COUNT(*)
     FROM cteAllChipTran AS ect
@@ -783,6 +792,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sInCnt') IS NOT NULL
 		DROP TABLE #sInCnt
 END;
+
 
 
 

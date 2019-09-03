@@ -9,11 +9,13 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentSummary]
 	1.2   Get Agent Summary
 	列出戶口概況
 	 exec [apiGet].[SUN_GetAgentSummary] '1000010180'
-	 exec [apiGet].[SUN_GetAgentSummary] '1000010180','201510'	
+	 exec [apiGet].[SUN_GetAgentSummary] '1000010180','201510',''	
 	 exec [test].[SUN_GetAgentSummary] '1000010180','201609'	
 	*/
 	@pAgentCodeIn varchar(14),
-	@pYearMth varchar(6)=''
+	@pYearMth varchar(6)='',
+	@pType varchar(3)=''   --2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+	                         -- 2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)	
 	--@pLocationGrp varchar(15),
 	--@pLocation	  AS VARCHAR(50) = 'macau'	
 )
@@ -22,9 +24,7 @@ BEGIN
 
 	SET NOCOUNT ON
 
-	--FOR DBML
-	/*
-	declare  @sRtnLst as TABLE
+	DECLARE  @sRtnLst as TABLE
 	(
     	wAgentCodeIn			VARCHAR(14),						-- 戶口
 		wCurrCode				VARCHAR(3),							-- 貨幣
@@ -43,8 +43,13 @@ BEGIN
 		wHoldChipAmt			NUMERIC(18,4) default 0,			-- 凍結存款				
 		wFreezeAmt				NUMERIC(18,4) default 0,			-- 凍結貸款(自己)				
 		wRoll_Instant			NUMERIC(22,4) default 0,			-- 即出轉碼(自己)
-		wRollDnLvl_Instant		NUMERIC(22,4) default 0				-- 下線即出轉碼(不包括自己)
+		wRollDnLvl_Instant		NUMERIC(22,4) default 0,				-- 下線即出轉碼(不包括自己),
+		wType					VARCHAR(3) --  2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 	);
+
+	--FOR DBML
+	/*
+
 	select * from @sRtnLst
 	return
 	*/
@@ -55,6 +60,30 @@ BEGIN
 	DECLARE @sCurrLst AS TABLE
 	(
 		wCurrCode VARCHAR(3)
+	);
+
+	
+	CREATE TABLE #sRtnList 
+	(
+		wAgentCodeIn		varchar(14),
+		wCurrCode				VARCHAR(3),							-- 貨幣
+		wCurrCode_TT			VARCHAR(50),						-- wCurrCode Translate Type
+        wIOU					NUMERIC(18,4) ,			-- IOU
+		wIOUOverdue				NUMERIC(18,4),			-- 過期IOU
+        wIOUPenalty				NUMERIC(18,4),			-- 罰息
+		wChipB					NUMERIC(18,4),			-- 存卡
+		wChipI					NUMERIC(18,4),			-- 存單
+		wMthInterestAmt			NUMERIC(18,4),			-- 月息單
+		wCapitalAmt				NUMERIC(18,4),			-- 股本存款
+		wRoll					NUMERIC(22,4),			-- 轉碼(自己)
+		wRollDnLvl				NUMERIC(22,4),			-- 下線轉碼(不包括自己)	
+		wWinLoss				NUMERIC(22,4),			-- 上下數(自己)
+		wWinLossDnLvl			NUMERIC(22,4),			-- 下線上下數(不包括自己)	
+		wHoldChipAmt			NUMERIC(18,4),			-- 凍結存款				
+		wFreezeAmt				NUMERIC(18,4),			-- 凍結貸款(自己)				
+		wRoll_Instant			NUMERIC(22,4),			-- 即出轉碼(自己)
+		wRollDnLvl_Instant		NUMERIC(22,4),				-- 下線即出轉碼(不包括自己),
+		wType					VARCHAR(3) --  2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 	)
 	/*
 	CREATE TABLE #CommList 
@@ -71,28 +100,7 @@ BEGIN
     	wExpenseC NUMERIC(18,4) default 0
     );
 	*/
-	declare @sRtnList as TABLE
-	(
-		wAgentCodeIn		varchar(14),
-		wCurrCode			varchar(3),
-		wIOU				numeric(18,4),
-		wIOUOverdue			numeric(18,4),
-		wIOUPenalty			numeric(18,4),
-		wChipB				numeric(18,4),
-		wChipI				numeric(18,4),
-		wMthInterestAmt		numeric(18,4),
-		wCapitalAmt			numeric(18,4),
-		wRoll				numeric(22,4),
-		wRollDnLvl			numeric(22,4),
-		wDrinkShare			numeric(18,4),
-		wDrinkNonShare		numeric(18,4),
-		wBonusPoint			numeric(18,4),
-		wWinLoss			numeric(18,4),
-		wWinLossDnLvl		numeric(18,4),
-		wExp				numeric(18,4),
-		wRoll_Instant		numeric(22,4),
-		wRollDnLvl_Instant	numeric(22,4)
-	)
+
 	/*
 	CREATE TABLE #sDrinkList 
     (	
@@ -155,10 +163,17 @@ BEGIN
 		Set @sCutOffDate = CONVERT(date, Getdate())
 	end
 
-	SET @sYearMth = convert(varchar(4),Year(@sCutOffDate)) + right('0' + cast(month(@sCutOffDate) as varchar(2)),2);
+	--2018-10-09 OP#22408 改成用mSettlePeriod的中央賬房拿數據
+	SELECT @sYearMth = msp.wYear + msp.wMonth, @pYear = msp.wYear, @pMonth = msp.wMonth
+	FROM dbo.mSettlePeriod msp WITH(NOLOCK)
+	WHERE msp.wCompNo = 95 AND @sCutOffDate BETWEEN msp.wStartDateTime AND msp.wEndDateTime
+
+	--SET @sYearMth = convert(varchar(4),Year(@sCutOffDate)) + right('0' + cast(month(@sCutOffDate) as varchar(2)),2);
 	
-	set @pYear = convert(varchar(4),Year(@sCutOffDate))
-	set @pMonth = right('0' + cast(month(@sCutOffDate) as varchar(2)),2)
+	--set @pYear = convert(varchar(4),Year(@sCutOffDate))
+	--set @pMonth = right('0' + cast(month(@sCutOffDate) as varchar(2)),2)
+	
+
 	--######Testing purpose
 	
 	--SET @sYearMth = '201509';
@@ -174,7 +189,7 @@ BEGIN
 
 	if isnull(@sAgentCode,'')=''		-- Return No Record
 	begin
-		SELECT * FROM @sRtnList		
+		SELECT * FROM @sRtnLst		
 		return 
 	end
 
@@ -377,19 +392,27 @@ BEGIN
 	)
 	CREATE table #sRolling (		
 		wCurrCode			varchar(3),
-		wRoll				numeric(18,4)		
+		wRoll				numeric(18,4),
+		wRollA             numeric(18,4),  --2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type	
+		wRollB             numeric(18,4)  -- 2018-05-29 OP#19300 	
 	)
 	CREATE table #sRollDnLvl (			
 		wCurrCode			varchar(3),
-		wRollDnLvl			numeric(18,4)		
+		wRollDnLvl			numeric(18,4),
+		wRollDnLvlA			numeric(18,4), -- 2018-05-29 OP#19300 
+		wRollDnLvlB			numeric(18,4) --  2018-05-29 OP#19300 
 	)
 	CREATE table #sWinLoss (				
 		wCurrCode			varchar(3),
-		wWinLoss			numeric(18,4)		
+		wWinLoss			numeric(18,4),
+		wWinLossA			numeric(18,4), -- 2018-05-29 OP#19300 
+		wWinLossB			numeric(18,4) --  2018-05-29 OP#19300 
 	)		
 	CREATE table #sWinLossDnLvl (				
 		wCurrCode			varchar(3),
-		wWinLossDnLvl		numeric(18,4)		
+		wWinLossDnLvl		numeric(18,4),
+		wWinLossDnLvlA		numeric(18,4), -- 2018-05-29 OP#19300 
+		wWinLossDnLvlB		numeric(18,4)  -- 2018-05-29 OP#19300 
 	)
 	--Create table #sExp (
 	--	wCurrCode	varchar(3),
@@ -403,11 +426,15 @@ BEGIN
 	
 	Create table #sRolling_Instant (
 		wCurrCode varchar(3),
-		wRoll		numeric(18,4)
+		wRoll		numeric(18,4),
+		wRollA		numeric(18,4),--2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+		wRollB		numeric(18,4) --2018-05-29  OP#19300 
 	)
 	Create table #sRollDnLvl_Instant (
 		wCurrCode	varchar(3),
-		wRollDnLvl  numeric(18,4)
+		wRollDnLvl  numeric(18,4),
+		wRollDnLvlA  numeric(18,4), --2018-05-29  OP#19300 
+		wRollDnLvlB  numeric(18,4)  --2018-05-29 OP#19300 
 	)
 	
 	--print '1' + cast(sysdatetime() as varchar)
@@ -596,11 +623,13 @@ BEGIN
 
 	--print '8' + cast(sysdatetime() as varchar)
 	-------------------------------------------------------------
-		insert into #sRolling ( wCurrCode, wRoll)
+		insert into #sRolling ( wCurrCode, wRoll, wRollA, wRollB)  --2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 		SELECT 			
 			rtd.wCurrCode,
-			sum(rtd.wRolling) AS wRoll
-    	--FROM
+			sum(rtd.wRolling) AS wRoll,
+			SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E')  THEN rtd.wRolling ELSE 0 END) AS wRollA ,  -- 2018-05-29 OP#19300
+			SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('B','BE','BG')  THEN rtd.wRolling ELSE 0 END) AS wRollB  -- 2018-05-29 OP#19300
+		--FROM
         --	mSettlePeriod s WITH (NOLOCK) 
 		FROM
         	#sAllRollTranDtl rtd WITH (NOLOCK)
@@ -615,14 +644,16 @@ BEGIN
 		AND 
 			rtd.wSettleInstantTranNo =''
 		GROUP BY
-			rtd.wCurrCode
+			rtd.wCurrCode--, CASE WHEN ISNULL(rt.wShowType,'') IN ('', 'BX', 'E') THEN  'A' WHEN ISNULL(rt.wShowType,'') IN ('BG','B','BE') THEN 'B' END
 
 	--print '9' + cast(sysdatetime() as varchar)
 	---------------------------------------------------------------------
-	insert into #sRollDnLvl (wCurrCode, wRollDnLvl)
+	insert into #sRollDnLvl (wCurrCode, wRollDnLvl, wRollDnLvlA, wRollDnLvlB) -- 2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 		SELECT 			
 			rtd.wCurrCode,
-			sum(rtd.wRolling) AS wRollDnLvl
+			sum(rtd.wRolling) AS wRollDnLvl,
+			SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E')  THEN rtd.wRolling ELSE 0 END) AS wRollDnLvlA ,  -- 2018-05-29 OP#19300
+			SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('B','BE','BG')  THEN rtd.wRolling ELSE 0 END) AS wRollDnLvlB  -- 2018-05-29 OP#19300
     	--FROM
         ---	mSettlePeriod s WITH (NOLOCK) 
 		FROM
@@ -667,8 +698,10 @@ BEGIN
 		GROUP BY 
 			winloss.wCurrCode
 	*/
-	INSERT INTO #sWinLoss ( wCurrCode, wWinLoss)  --2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據 
-	SELECT abrm.wCurrCode, SUM(abrm.wWinLossAPlay + abrm.wWinLossBPlay)
+	INSERT INTO #sWinLoss ( wCurrCode, wWinLoss, --2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據  
+								wWinLossA, wWinLossB)  -- 2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	SELECT abrm.wCurrCode, SUM(abrm.wWinLossAPlay + abrm.wWinLossBPlay),
+				SUM(abrm.wWinLossAPlay),SUM(abrm.wWinLossBPlay) -- 2018-05-29 OP#19300 
 	FROM dbo.mAgentBalRollingMonth abrm WITH(NOLOCK)
 	WHERE abrm.wAgentCodeIn = @sAgentCodeIn AND
 		  abrm.wYearMth = @sYearMth
@@ -720,8 +753,10 @@ BEGIN
 		GROUP BY 
 			winloss.wCurrCode
 	*/
-	INSERT INTO #sWinLossDnLvl (wCurrCode, wWinLossDnLvl)  --2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據  
-	SELECT abrm.wCurrCode, SUM(abrm.wWinLossAPlay + abrm.wWinLossBPlay)
+	INSERT INTO #sWinLossDnLvl (wCurrCode, wWinLossDnLvl,  --2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據  
+								wWinLossDnLvlA, wWinLossDnLvlB) --2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	SELECT abrm.wCurrCode, SUM(abrm.wWinLossAPlay + abrm.wWinLossBPlay),
+			 SUM(abrm.wWinLossAPlay), SUM(abrm.wWinLossBPlay)  --2018-05-29 OP#19300
 	FROM dbo.mAgentBalRollingMonth abrm WITH(NOLOCK)
 	INNER JOIN #subAgentCodeInRolling al ON abrm.wAgentCodeIn = al.wAgentCodeIn	
 	WHERE abrm.wYearMth = @sYearMth
@@ -783,16 +818,26 @@ BEGIN
 	--print '14' + cast(sysdatetime() as varchar)
 	-- Instatnt Rollling
 	---------------------------------------------------------------------
-	insert into #sRolling_Instant (wCurrCode, wRoll)
+	;WITH cteSettleTranInstant AS ( --2018-08-24  eSettleTranInstant有重復的Record, 所以加上Group BY
+			SELECT wType,wYearMth,wAgentCodeIn,wSettleTranNo 
+				 FROM  dbo.eSettleTranInstant ins with (nolock)  
+				WHERE ins.wType='NORMAL' AND wYearMth = @sYearMth	
+				GROUP BY wType,	wYearMth, wAgentCodeIn,wSettleTranNo
+		)
+	insert into #sRolling_Instant (wCurrCode, wRoll,
+										wRollA,wRollB) --2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 		SELECT 			
 			rtd.wCurrCode,
-			sum(rtd.wRolling) AS wRoll
+			sum(rtd.wRolling) AS wRoll,
+			SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E')  THEN rtd.wRolling ELSE 0 END) AS wRollA ,  -- 2018-05-29 OP#19300
+			SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('B','BE','BG')  THEN rtd.wRolling ELSE 0 END) AS wRollB  -- 2018-05-29 OP#19300
     	--FROM
         --	mSettlePeriod s WITH (NOLOCK) 
 		FROM 
         	#sAllRollTranDtl rtd WITH (NOLOCK)
 		INNER JOIN 
-			dbo.eSettleTranInstant ins with (nolock) on ins.wAgentCodeIn=rtd.wAgentCodeIn and ins.wSettleTranNo=rtd.wSettleInstantTranNo
+		    cteSettleTranInstant ins on ins.wAgentCodeIn=rtd.wAgentCodeIn and ins.wSettleTranNo=rtd.wSettleInstantTranNo  ----2018-08-24  eSettleTranInstant有重復的Record, 所以加上Group BY
+			--dbo.eSettleTranInstant ins with (nolock) on ins.wAgentCodeIn=rtd.wAgentCodeIn and ins.wSettleTranNo=rtd.wSettleInstantTranNo
 		INNER JOIN
         	#sAllRollTran rt WITH (NOLOCK) ON rt.wTranNo=rtd.wTranNo
 		WHERE 
@@ -804,23 +849,33 @@ BEGIN
 		AND 
 			ins.wType='NORMAL'
 		AND
-			ins.wYearMth=@pYearMth		 
+			ins.wYearMth=@sYearMth		 
 		GROUP BY
 			rtd.wCurrCode
 	
 	--print '15' + cast(sysdatetime() as varchar)
 	-- Instant Roll Down Line
 	----------------------------------------------------
-	insert into #sRollDnLvl_Instant (wCurrCode, wRollDnLvl)
+	;WITH cteSettleTranInstant AS ( --2018-08-24  eSettleTranInstant有重復的Record, 所以加上Group BY
+			SELECT wType,wYearMth,wAgentCodeIn,wSettleTranNo, wToAgentCodeIn
+				 FROM  dbo.eSettleTranInstant ins with (nolock)  
+				WHERE ins.wType='NORMAL' AND wYearMth = @sYearMth	
+				GROUP BY wType,	wYearMth, wAgentCodeIn,wSettleTranNo, wToAgentCodeIn
+		)
+	insert into #sRollDnLvl_Instant (wCurrCode, wRollDnLvl,
+									wRollDnLvlA,wRollDnLvlB) --2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 		SELECT 
 			rtd.wCurrCode,
-			sum(rtd.wRolling) AS wRollDnLvl
+			sum(rtd.wRolling) AS wRollDnLvl,
+			SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('','BX','E')  THEN rtd.wRolling ELSE 0 END) AS wRollDnLvlA ,  -- 2018-05-29 OP#19300
+			SUM(CASE WHEN ISNULL(rt.wShowType,'') in ('B','BE','BG')  THEN rtd.wRolling ELSE 0 END) AS wRwRollDnLvlBollB  -- 2018-05-29 OP#19300
     	--FROM
         --	mSettlePeriod s WITH (NOLOCK) 
 		FROM
         	#sAllRollTranDtl rtd WITH (NOLOCK)
-		INNER JOIN 
-			dbo.eSettleTranInstant ins with (nolock) on ins.wAgentCodeIn=rtd.wAgentCodeIn and ins.wSettleTranNo=rtd.wSettleInstantTranNo
+		INNER JOIN
+			 cteSettleTranInstant ins on ins.wAgentCodeIn=rtd.wAgentCodeIn and ins.wSettleTranNo=rtd.wSettleInstantTranNo  ----2018-08-24  eSettleTranInstant有重復的Record, 所以加上Group BY
+			--dbo.eSettleTranInstant ins with (nolock) on ins.wAgentCodeIn=rtd.wAgentCodeIn and ins.wSettleTranNo=rtd.wSettleInstantTranNo
 		INNER JOIN
         	#sAllRollTran rt WITH (NOLOCK) ON rt.wTranNo=rtd.wTranNo
         INNER JOIN
@@ -834,14 +889,34 @@ BEGIN
 		AND 
 			ins.wType='NORMAL'
 		AND
-			ins.wYearMth=@pYearMth
+			ins.wYearMth=@sYearMth
 		AND 
 			al2.wAgentCodeIn IS NULL AND ins.wToAgentCodeIn != @sAgentCodeIn
 		GROUP BY
 			rtd.wCurrCode
 
 	--print '16' + cast(sysdatetime() as varchar)
-
+	----2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	--All
+	INSERT INTO #sRtnList ( wAgentCodeIn,
+	                        wCurrCode,
+	                        wCurrCode_TT,
+	                        wIOU,
+	                        wIOUOverdue,
+	                        wIOUPenalty,
+	                        wChipB,
+	                        wChipI,
+	                        wMthInterestAmt,
+	                        wCapitalAmt,
+	                        wRoll,
+	                        wRollDnLvl,
+	                        wWinLoss,
+	                        wWinLossDnLvl,
+	                        wHoldChipAmt,
+	                        wFreezeAmt,
+	                        wRoll_Instant,
+	                        wRollDnLvl_Instant,
+	                        wType )
 	SELECT  @pAgentCodeIn AS wAgentCodeIn,
 			rn.wCurrCode,
 			'TT_CURRENCY' AS wCurrCode_TT,
@@ -865,7 +940,8 @@ BEGIN
 			ISNULL(wFreezeAmt,0) AS wFreezeAmt,
 			--ISNULL(wFreezeAmtUnderLine,0) AS wFreezeAmtUnderLine,
 			ISNULL(wRoll_Ins * -1,0) AS wRoll_Instant,
-			ISNULL(wRollDnLvl_Ins *-1, 0) AS wRollDnLvl_Instant
+			ISNULL(wRollDnLvl_Ins *-1, 0) AS wRollDnLvl_Instant,
+			'All' AS wType  --2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
 	FROM
 		(
 		SELECT  cl.wCurrCode, i.wIOU, i.wIOUOverdue, ip.wIOUPenalty, chipB.wChipB, chipI.wChipI, mab.wMthInterestAmt, mab.wCapitalAmt, 
@@ -894,8 +970,169 @@ BEGIN
 			LEFT JOIN #sFreeze as Freeze on Freeze.wCurrCode=cl.wCurrCode
 			LEFT JOIN #sRolling_Instant AS rIns ON  cl.wCurrCode = rIns.wCurrCode	
 			LEFT JOIN #sRollDnLvl_Instant AS rdlIns ON cl.wCurrCode = rdlIns.wCurrCode
-			
-	) rn
+		WHERE ISNULL(@pType,'') = 'All' OR ISNULL(@pType,'') = ''		
+	) rn;
+
+	--2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	--A 數
+	INSERT INTO #sRtnList  ( wAgentCodeIn,
+	                        wCurrCode,
+	                        wCurrCode_TT,
+	                        wIOU,
+	                        wIOUOverdue,
+	                        wIOUPenalty,
+	                        wChipB,
+	                        wChipI,
+	                        wMthInterestAmt,
+	                        wCapitalAmt,
+	                        wRoll,
+	                        wRollDnLvl,
+	                        wWinLoss,
+	                        wWinLossDnLvl,
+	                        wHoldChipAmt,
+	                        wFreezeAmt,
+	                        wRoll_Instant,
+	                        wRollDnLvl_Instant,
+	                        wType )
+	SELECT  @pAgentCodeIn AS wAgentCodeIn,
+			rn.wCurrCode,
+			'TT_CURRENCY' AS wCurrCode_TT,
+			ISNULL(wIOU, 0) AS wIOU,
+			ISNULL(wIOUOverdue, 0) AS wIOUOverdue,
+			ISNULL(wIOUPenalty, 0) AS wIOUPenalty,
+			ISNULL(wChipB, 0) AS wChipB,
+			ISNULL(wChipI, 0) AS wChipI,
+			ISNULL(wMthInterestAmt, 0) AS wMthInterestAmt,
+			ISNULL(wCapitalAmt, 0) AS wCapitalAmt,
+			ISNULL(wRollA,0) AS wRoll,
+			ISNULL(wRollDnLvlA, 0) AS wRollDnLvl,
+			--ISNULL(wDrinkShare,0) AS wDrinkShare,
+			--ISNULL(wDrinkNonShare,0) AS wDrinkNonShare,
+			--ISNULL(wBonusPoint, 0) AS wBonusPoint,
+			ISNULL(wWinLossA, 0) AS wWinLoss,
+			ISNULL(wWinLossDnLvlA, 0) AS wWinLossDnLvl,
+			--ISNULL(wExp, 0) As wExp,
+			ISNULL(wHoldChipAmt, 0) AS wHoldChipAmt,		
+			--(ISNULL(wFreezeAmt,0) +  ISNULL(wFreezeAmtUnderLine,0)) AS wFreezeAmtTotal,			
+			ISNULL(wFreezeAmt,0) AS wFreezeAmt,
+			--ISNULL(wFreezeAmtUnderLine,0) AS wFreezeAmtUnderLine,
+			ISNULL(wRoll_InsA * -1,0) AS wRoll_Instant,
+			ISNULL(wRollDnLvl_InsA *-1, 0) AS wRollDnLvl_Instant,
+			'A' AS wType  --A數  2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	FROM
+		(
+		SELECT  cl.wCurrCode, i.wIOU, i.wIOUOverdue, ip.wIOUPenalty, chipB.wChipB, chipI.wChipI, mab.wMthInterestAmt, mab.wCapitalAmt, 
+				r.wRollA, rdlv.wRollDnLvlA, wl.wWinLossA, wldlv.wWinLossDnLvlA, 
+				--cast(0 as numeric(18,4)) as wExp, 
+				--cast(0 as numeric(18,4)) as wDrinkShare,  
+				--cast(0 as numeric(18,4)) as wDrinkNonShare, 
+				--cast(0 as numeric(18,4)) as wBonusPoint, 
+				mab.wHoldChipAmt,			
+				Freeze.wFreezeAmt,
+				--Freeze.wFreezeAmtUnderLine,			
+				rIns.wRollA as wRoll_InsA, rdlIns.wRollDnLvlA as wRollDnLvl_InsA
+		FROM 
+			@sCurrLst cl 
+			LEFT JOIN #sIOU AS i ON i.wCurrCode=cl.wCurrCode 
+			LEFT JOIN #sIOUPenalty AS ip ON cl.wCurrCode = ip.wCurrCode
+			LEFT JOIN #sAgentBal as mab ON  cl.wCurrCode = mab.wCurrCode
+			LEFT JOIN #sRolling AS r ON  cl.wCurrCode = r.wCurrCode
+			LEFT JOIN #sRollDnLvl AS rdlv ON cl.wCurrCode = rdlv.wCurrCode			
+			LEFT JOIN #sWinLoss AS wl ON cl.wCurrCode = wl.wCurrCode
+			LEFT JOIN #sWinLossDnLvl AS wldlv ON cl.wCurrCode = wldlv.wCurrCode			
+			--LEFT JOIN #sExp AS e ON cl.wCurrCode = e.wCurrCode
+			--LEFT JOIN #sDrink AS d ON cl.wCurrCode = d.wCurrCode
+			LEFT JOIN #sChipB as chipB on chipB.wCurrCode=cl.wCurrCode
+			LEFT JOIN #sChipI as chipI on chipI.wCurrCode=cl.wCurrCode
+			LEFT JOIN #sFreeze as Freeze on Freeze.wCurrCode=cl.wCurrCode
+			LEFT JOIN #sRolling_Instant AS rIns ON  cl.wCurrCode = rIns.wCurrCode	
+			LEFT JOIN #sRollDnLvl_Instant AS rdlIns ON cl.wCurrCode = rdlIns.wCurrCode
+		WHERE ISNULL(@pType,'') = 'A' OR (@pType IS NOT NULL AND @pType = '') --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)	
+	) rn;
+
+
+	--2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	--B 數 Type
+	INSERT INTO #sRtnList  ( wAgentCodeIn,
+	                        wCurrCode,
+	                        wCurrCode_TT,
+	                        wIOU,
+	                        wIOUOverdue,
+	                        wIOUPenalty,
+	                        wChipB,
+	                        wChipI,
+	                        wMthInterestAmt,
+	                        wCapitalAmt,
+	                        wRoll,
+	                        wRollDnLvl,
+	                        wWinLoss,
+	                        wWinLossDnLvl,
+	                        wHoldChipAmt,
+	                        wFreezeAmt,
+	                        wRoll_Instant,
+	                        wRollDnLvl_Instant,
+	                        wType )
+	SELECT  @pAgentCodeIn AS wAgentCodeIn,
+			rn.wCurrCode,
+			'TT_CURRENCY' AS wCurrCode_TT,
+			ISNULL(wIOU, 0) AS wIOU,
+			ISNULL(wIOUOverdue, 0) AS wIOUOverdue,
+			ISNULL(wIOUPenalty, 0) AS wIOUPenalty,
+			ISNULL(wChipB, 0) AS wChipB,
+			ISNULL(wChipI, 0) AS wChipI,
+			ISNULL(wMthInterestAmt, 0) AS wMthInterestAmt,
+			ISNULL(wCapitalAmt, 0) AS wCapitalAmt,
+			ISNULL(wRollB,0) AS wRoll,
+			ISNULL(wRollDnLvlB, 0) AS wRollDnLvl,
+			--ISNULL(wDrinkShare,0) AS wDrinkShare,
+			--ISNULL(wDrinkNonShare,0) AS wDrinkNonShare,
+			--ISNULL(wBonusPoint, 0) AS wBonusPoint,
+			ISNULL(wWinLossB, 0) AS wWinLoss,
+			ISNULL(wWinLossDnLvlB, 0) AS wWinLossDnLvl,
+			--ISNULL(wExp, 0) As wExp,
+			ISNULL(wHoldChipAmt, 0) AS wHoldChipAmt,		
+			--(ISNULL(wFreezeAmt,0) +  ISNULL(wFreezeAmtUnderLine,0)) AS wFreezeAmtTotal,			
+			ISNULL(wFreezeAmt,0) AS wFreezeAmt,
+			--ISNULL(wFreezeAmtUnderLine,0) AS wFreezeAmtUnderLine,
+			ISNULL(wRoll_InsB * -1,0) AS wRoll_Instant,
+			ISNULL(wRollDnLvl_InsB *-1, 0) AS wRollDnLvl_Instant,
+			'B' AS wType  --2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	FROM
+		(
+		SELECT  cl.wCurrCode, i.wIOU, i.wIOUOverdue, ip.wIOUPenalty, chipB.wChipB, chipI.wChipI, mab.wMthInterestAmt, mab.wCapitalAmt, 
+				r.wRollB, rdlv.wRollDnLvlB, wl.wWinLossB, wldlv.wWinLossDnLvlB, 
+				--cast(0 as numeric(18,4)) as wExp, 
+				--cast(0 as numeric(18,4)) as wDrinkShare,  
+				--cast(0 as numeric(18,4)) as wDrinkNonShare, 
+				--cast(0 as numeric(18,4)) as wBonusPoint, 
+				mab.wHoldChipAmt,			
+				Freeze.wFreezeAmt,
+				--Freeze.wFreezeAmtUnderLine,			
+				rIns.wRollB as wRoll_InsB, rdlIns.wRollDnLvlB as wRollDnLvl_InsB
+		FROM 
+			@sCurrLst cl 
+			LEFT JOIN #sIOU AS i ON i.wCurrCode=cl.wCurrCode 
+			LEFT JOIN #sIOUPenalty AS ip ON cl.wCurrCode = ip.wCurrCode
+			LEFT JOIN #sAgentBal as mab ON  cl.wCurrCode = mab.wCurrCode
+			LEFT JOIN #sRolling AS r ON  cl.wCurrCode = r.wCurrCode
+			LEFT JOIN #sRollDnLvl AS rdlv ON cl.wCurrCode = rdlv.wCurrCode			
+			LEFT JOIN #sWinLoss AS wl ON cl.wCurrCode = wl.wCurrCode
+			LEFT JOIN #sWinLossDnLvl AS wldlv ON cl.wCurrCode = wldlv.wCurrCode			
+			--LEFT JOIN #sExp AS e ON cl.wCurrCode = e.wCurrCode
+			--LEFT JOIN #sDrink AS d ON cl.wCurrCode = d.wCurrCode
+			LEFT JOIN #sChipB as chipB on chipB.wCurrCode=cl.wCurrCode
+			LEFT JOIN #sChipI as chipI on chipI.wCurrCode=cl.wCurrCode
+			LEFT JOIN #sFreeze as Freeze on Freeze.wCurrCode=cl.wCurrCode
+			LEFT JOIN #sRolling_Instant AS rIns ON  cl.wCurrCode = rIns.wCurrCode	
+			LEFT JOIN #sRollDnLvl_Instant AS rdlIns ON cl.wCurrCode = rdlIns.wCurrCode
+		 WHERE ISNULL(@pType,'') = 'B' OR  (@pType IS NOT NULL AND @pType = '')	 --2018-06-25  @pType 1.沒Pass:  只出All  2.Pass"":  出All, A,  B 3.Pass什么出什么:  All,  出All,   A出A,  B出B)			
+	) rn;
+
+
+	SELECT *  FROM #sRtnList ;
+
+	
+
 
 	--print '17' + cast(sysdatetime() as varchar)
 
@@ -941,6 +1178,9 @@ BEGIN
 		DROP TABLE #sAllRollTranDtl
 	IF OBJECT_ID('tempdb..#sAllWinLossTran') IS NOT NULL
 		DROP TABLE #sAllWinLossTran
+	IF OBJECT_ID('tempdb..#sRtnList') IS NOT NULL
+		DROP TABLE  #sRtnList;
 END
+
 
 GO

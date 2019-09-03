@@ -180,7 +180,7 @@ BEGIN
 						ecwlt.wLeaveRemark AS wLeaveRemark, -- nvarchar
 						ecwlt.wCustRemark AS wCustRemark, -- nvarchar
 						ecwlt.wLikeRemark AS wLikeRemark, -- nvarchar
-						DATEADD(ms, 1, @sUTCTime) AS wStartTime, -- datetime2
+						DATEADD(mi, 1, @sUTCTime) AS wStartTime, -- datetime2
 						NULL AS wEndTime, -- datetime2
 						ecwlt.wWinLoss AS wWinLoss, -- numeric
 						ecwlt.wTableCodeIn AS wTableCodeIn, -- varchar
@@ -212,10 +212,13 @@ BEGIN
 						ecwldd.wStatus AS wIpadStatus,
 						ecwldd.wEndTime AS wIpadEndTime,
 						ecwldd.wRemark AS wIpadRemark,
-						ecwldd.wCapitalRemark_IPad AS wIpadCapitalRemark,
+						'<' + ecwldd.wCapitalRemark_IPad + '>' AS wIpadCapitalRemark,
 						ecwldd.wLeaveRemark_IPad AS wIpadLeaveRemark,
 						ecwlt.wMDAgentType,
-						ecwlt.wOpenSMSStatus
+						ecwlt.wOpenSMSStatus,
+						ecwlt.wAgentCodeIn,
+						wAgentStaffName = ISNULL(ecwlt.wAgentStaffName, ''),
+						ecwlt.wAdmissionID
 					FROM dbo.eCustWinLossTran AS ecwlt
 					INNER JOIN #sCustWinLossRID AS scwlr
 						ON ecwlt.RowID = scwlr.RowID

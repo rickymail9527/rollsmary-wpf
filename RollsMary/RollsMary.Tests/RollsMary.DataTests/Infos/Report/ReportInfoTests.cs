@@ -10774,7 +10774,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptCalAgentType(rt.pAgentCodeIn, rt.pYear, rt.pMonth, rt.pNumOfMonth).ToList();
+                            _rtnList = __info.GetRptCalAgentType(rt.pAgentCodeIn, rt.pFromYear, rt.pFromMth, rt.pToYear, rt.pToMth, rt.pIncludeInactiveAccount).ToList();
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptCalAgentTypeResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -19046,6 +19046,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
             }
         }
 
+        /*
         [Test()]
         public void GetPitTranReportTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetPitTranReport")) {
@@ -19088,6 +19089,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
         [Test()]
         public void GetRptMDV5EAgentMDCompInfoTest() {
@@ -19218,6 +19220,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
             }
         }
 
+        /*
         [Test()]
         public void GetPitContactReportTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetPitContactReport")) {
@@ -19260,6 +19263,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
         [Test()]
         public void GetRptPokerAgentRollAndWinLossTest() {

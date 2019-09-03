@@ -24,7 +24,7 @@ BEGIN
 		--wType = 'CREDIT'
 		wAgentCodeIn VARCHAR(14), --戶口編號
 		wAgentCodeIn_Display NVARCHAR(30), --戶口顯示
-		wCName NVARCHAR(30), --戶口中文姓名
+		wCName NVARCHAR(50), --戶口中文姓名
 		wNickName NVARCHAR(40), --戶口暱稱
 		wMDBOSS_CName NVARCHAR(30), --幕後老闆中文姓名
 		wMDBOSS_NickName NVARCHAR(40), --幕後老闆暱稱
@@ -40,7 +40,7 @@ BEGIN
 		wMarkerPersonalinHKD NUMERIC(18,4), --個人已簽
 		wMarkerOperationinHKD NUMERIC(18,4), --營運已簽
 		wMarkerOverseainHKD NUMERIC(18,4), --海外已簽
-
+		wMarkerPokerinHKD NUMERIC(18,4), --POKER已簽
 		--wType = 'SAVING'
 		wTotalSavingAmount NUMERIC(18,4), -- 結餘
 		wTotalSavingAmountHKD NUMERIC(18,4), -- 折算港币結餘   --2018-03-07 R#45166,OP#17039 apisuncrm/V1/GetAgentListForSMS return 加入折算港幣結餘, 汇率参考[spq].[GetAgentSummary_AmountByCurrCode]
@@ -51,7 +51,7 @@ BEGIN
 	--SELECT *  FROM @sRtnData; 
 	--RETURN;
 
-	DECLARE @sAgentLst TABLE ([wIndex] BIGINT IDENTITY(1,1), [wAgentCodeIn] varchar(14), [wAgentCode_Display] nvarchar(30), [wCName] nvarchar(30), [wMDBOSS_CName] nvarchar(30), [wIsResponsibleAgent] CHAR(1) )
+	DECLARE @sAgentLst TABLE ([wIndex] BIGINT IDENTITY(1,1), [wAgentCodeIn] varchar(14), [wAgentCode_Display] nvarchar(30), [wCName] nvarchar(50), [wMDBOSS_CName] nvarchar(30), [wIsResponsibleAgent] CHAR(1) )
 
 	
 
@@ -61,6 +61,14 @@ BEGIN
 
 	INSERT INTO @sAgentLst
 	EXEC apiGet.SUNCRM_GetAgentCodeIn @pSearchParam = @pSearchKeyword, @pUsrId = @pUsrId,@pIsAllowWildcardSearch = @pIsAllowWildcardSearch -- nvarchar(20)
+
+	-- Exclude V line Agent by Luis 2018-07-05
+	DELETE sal
+	--SELECT * 
+	FROM @sAgentLst sal
+	INNER JOIN dbo.mAgent ma
+		ON ma.wAgentCodeIn = sal.wAgentCodeIn
+	WHERE ma.wLineGrp = 'V'
 
 	IF @pType = 'CREDIT'
 	BEGIN
@@ -89,6 +97,7 @@ BEGIN
 			,wTTLEXPCreditAmt NUMERIC(18,4)
 			,wCreditAmtYellow NUMERIC(18,4)
 			,wCreditAmtForeign NUMERIC(18,4)
+			,wPokerCreditAmt NUMERIC(18,4)
 
 			,wFreezeAmt NUMERIC(18,4)
 			,wTTLFreezeAmt NUMERIC(18,4)
@@ -117,6 +126,7 @@ BEGIN
 			,wOutstanding_F_loan NUMERIC(18,4)
 			,wOutstanding_F_Store NUMERIC(18,4)
 			,wOutstanding_F_NSettle NUMERIC(18,4)
+			,wOutstanding_POKER NUMERIC(18,4)
 
 			--個人 未扣凍M 借貸 -- 未過期
 			,wOutstanding_CAP_N NUMERIC(18,4)
@@ -130,6 +140,7 @@ BEGIN
 			,wOutstanding_Y_N_loan NUMERIC(18,4)
 			,wOutstanding_F_N NUMERIC(18,4)
 			,wOutstanding_F_N_loan NUMERIC(18,4)
+			,wOutstanding_POKER_N NUMERIC(18,4)
 
 			--個人 未扣凍M 借貸 -- 已過期
 			,wOutstanding_CAP_OD NUMERIC(18,4)
@@ -143,6 +154,7 @@ BEGIN
 			,wOutstanding_Y_OD_loan NUMERIC(18,4)
 			,wOutstanding_F_OD NUMERIC(18,4)
 			,wOutstanding_F_OD_loan NUMERIC(18,4)
+			,wOutstanding_POKER_OD NUMERIC(18,4)
 
 		----------------------------------------------------------------------
 
@@ -162,6 +174,7 @@ BEGIN
 			,wTTLOutstanding_F_loan NUMERIC(18,4)
 			,wTTLOutstanding_F_Store NUMERIC(18,4)
 			,wTTLOutstanding_F_NSettle NUMERIC(18,4)
+			,wTTLOutstanding_POKER NUMERIC(18,4)
 	
 			--連下線 總 借貸 -- 未過期
 			,wTTLOutstanding_CAP_N NUMERIC(18,4)
@@ -175,6 +188,7 @@ BEGIN
 			,wTTLOutstanding_Y_N_loan NUMERIC(18,4)
 			,wTTLOutstanding_F_N NUMERIC(18,4)
 			,wTTLOutstanding_F_N_loan NUMERIC(18,4)
+			,wTTLOutstanding_POKER_N NUMERIC(18,4)
 
 			--連下線 總 借貸 -- 已過期
 			,wTTLOutstanding_CAP_OD NUMERIC(18,4)
@@ -188,6 +202,7 @@ BEGIN
 			,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)
 			,wTTLOutstanding_F_OD NUMERIC(18,4)
 			,wTTLOutstanding_F_OD_loan NUMERIC(18,4)
+			,wTTLOutstanding_POKER_OD NUMERIC(18,4)
 
 		----------------------------------------------------------------------
 
@@ -201,6 +216,7 @@ BEGIN
 			,wRealOutstanding_CH NUMERIC(18,4)
 			,wRealOutstanding_Y NUMERIC(18,4)
 			,wRealOutstanding_F NUMERIC(18,4)
+			,wRealOutstanding_POKER NUMERIC(18,4)
 	
 			--連下線 已扣凍M 借貸 -- 未過期
 			,wRealOutstanding_CAP_N NUMERIC(18,4)
@@ -212,6 +228,7 @@ BEGIN
 			,wRealOutstanding_CH_N NUMERIC(18,4)
 			,wRealOutstanding_Y_N NUMERIC(18,4)
 			,wRealOutstanding_F_N NUMERIC(18,4)
+			,wRealOutstanding_POKER_N NUMERIC(18,4)
 
 			--連下線 已扣凍M 借貸 -- 已過期
 			,wRealOutstanding_CAP_OD NUMERIC(18,4)
@@ -223,6 +240,7 @@ BEGIN
 			,wRealOutstanding_CH_OD NUMERIC(18,4)
 			,wRealOutstanding_Y_OD NUMERIC(18,4)
 			,wRealOutstanding_F_OD NUMERIC(18,4)
+			,wRealOutstanding_POKER_OD NUMERIC(18,4)
 
 			----------------------------------------------------------------------
 
@@ -249,7 +267,7 @@ BEGIN
 			WHERE a.wIndex = @sIndex
 
 			INSERT INTO #GetAgentSummaryCredit_UpLvl_V3_ResultData
-			EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @sAgentCodeIn,'N','A'
+			EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @sAgentCodeIn,'N','A','HKD'
 
 			SET @sIndex = @sIndex + 1
 		END
@@ -274,6 +292,7 @@ BEGIN
 	             wMarkerPersonalinHKD ,
 	             wMarkerOperationinHKD ,
 	             wMarkerOverseainHKD ,
+				 wMarkerPokerinHKD ,
 	             wTotalSavingAmount ,
 				 wTotalSavingAmountHKD ,
 	             wCurrCode
@@ -290,14 +309,14 @@ BEGIN
 				 ISNULL(ac.wCapitalAmt,0) + ISNULL(ac.wMthInterestAmt,0) + ISNULL(ac.wCreditAmt,0) + ISNULL(ac.wCreditCapitalAmt,0) + ISNULL(ac.wMasterCasinoCreditAmt,0), -- 已簽額
 
 				 ISNULL(ac.wRealOutstanding_CAP,0) + ISNULL(ac.wRealOutstanding_MTH,0) + ISNULL(ac.wRealOutstanding_MASTER,0) + ISNULL(ac.wRealOutstanding_CREDIT,0) + ISNULL(ac.wRealOutstanding_IOU_OD,0) + 
-				 ISNULL(ac.wRealOutstanding_CIO_OD,0) + ISNULL(ac.wOutstanding_CH,0) + ISNULL(ac.wRealOutstanding_F,0) + ISNULL(ac.wRealOutstanding_Y,0), -- 已簽額
+				 ISNULL(ac.wRealOutstanding_CIO_OD,0) + ISNULL(ac.wOutstanding_CH,0) + ISNULL(ac.wRealOutstanding_F,0) + ISNULL(ac.wRealOutstanding_Y,0) + ISNULL(ac.wRealOutstanding_POKER,0), -- 已簽額
 
 				(ISNULL(ac.wCapitalAmt,0) + ISNULL(ac.wMthInterestAmt,0) + ISNULL(ac.wCreditAmt,0) + ISNULL(ac.wCreditCapitalAmt,0) + ISNULL(ac.wMasterCasinoCreditAmt,0)) -
 				(ISNULL(ac.wRealOutstanding_CAP,0) + ISNULL(ac.wRealOutstanding_MTH,0) + ISNULL(ac.wRealOutstanding_MASTER,0) + ISNULL(ac.wRealOutstanding_CREDIT,0) + ISNULL(ac.wRealOutstanding_IOU_OD,0) + 
-				 ISNULL(ac.wRealOutstanding_CIO_OD,0) + ISNULL(ac.wOutstanding_CH,0) + ISNULL(ac.wRealOutstanding_F,0) + ISNULL(ac.wRealOutstanding_Y,0)) , -- 信貸餘額
+				 ISNULL(ac.wRealOutstanding_CIO_OD,0) + ISNULL(ac.wOutstanding_CH,0) + ISNULL(ac.wRealOutstanding_F,0) + ISNULL(ac.wRealOutstanding_Y,0) + ISNULL(ac.wRealOutstanding_POKER,0)) , -- 信貸餘額
 
 				ISNULL(ac.wRealOutstanding_CAP_OD,0) + ISNULL(ac.wRealOutstanding_MTH_OD,0) + ISNULL(ac.wRealOutstanding_MASTER_OD,0) + ISNULL(ac.wRealOutstanding_CREDIT_OD,0) + ISNULL(ac.wRealOutstanding_IOU_OD,0) + 
-				ISNULL(ac.wRealOutstanding_CIO_OD,0) + ISNULL(ac.wOutstanding_CH_OD,0) + ISNULL(ac.wRealOutstanding_F_OD,0) + ISNULL(ac.wRealOutstanding_Y_OD,0), -- 過期額
+				ISNULL(ac.wRealOutstanding_CIO_OD,0) + ISNULL(ac.wOutstanding_CH_OD,0) + ISNULL(ac.wRealOutstanding_F_OD,0) + ISNULL(ac.wRealOutstanding_Y_OD,0) + ISNULL(ac.wRealOutstanding_POKER_OD,0) , -- 過期額
 
 				ISNULL(ac.wTTLOutstanding_F_NSettle,0) + ISNULL(ac.wTTLOutstanding_Y_NSettle,0) , -- 未結算
 
@@ -308,6 +327,7 @@ BEGIN
 				ISNULL(ac.wTTLOutstanding_CH,0), -- 個人已簽
 				ISNULL(ac.wTTLOutstanding_Y,0) , -- 營運已簽
 				ISNULL(ac.wTTLOutstanding_F,0),  -- 海外已簽
+				ISNULL(ac.wTTLOutstanding_POKER,0),  -- POKER已簽
 				0,
 				0, 
 				0
@@ -384,6 +404,7 @@ BEGIN
 	             wMarkerPersonalinHKD ,
 	             wMarkerOperationinHKD ,
 	             wMarkerOverseainHKD ,
+				 wMarkerPokerinHKD,
 	             wTotalSavingAmount ,
 				 wTotalSavingAmountHKD ,
 	             wCurrCode
@@ -407,6 +428,7 @@ BEGIN
 	            0 , -- wMarkerPersonalinHKD - numeric
 	            0 , -- wMarkerOperationinHKD - numeric
 	            0 , -- wMarkerOverseainHKD - numeric
+				0 , -- wMarkePokerinHKD - numeric
 	            ct.wTotalSavingAmount , -- wTotalSavingAmount - numeric    結餘
 				(ct.wTotalSavingAmount * ISNULL(curr.wFxRate,curr.wFxRateDefault)) , -- wTotalSavingAmountHKD - numeric    折算港币結餘  --2018-03-07 R#45166,OP#17039 apisuncrm/V1/GetAgentListForSMS return 加入折算港幣結餘, 汇率参考[spq].[GetAgentSummary_AmountByCurrCode]
 	            ct.wCurrCode  -- wCurrCode - varchar(3)  貨幣
@@ -424,4 +446,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
 		DROP TABLE #sCurrRate
 END
+
 GO

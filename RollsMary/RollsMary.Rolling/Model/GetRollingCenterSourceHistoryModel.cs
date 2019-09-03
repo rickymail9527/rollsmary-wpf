@@ -4,6 +4,17 @@ using System.ComponentModel;
 namespace RollsMary.Rolling.Model {
     public class GetRollingCenterSourceHistoryModel : INotifyPropertyChanged {
 
+        private string _wRowId;
+        public string wRowId {
+            get { return _wRowId; }
+            set {
+                _wRowId = value;
+                OnPropertyChanged("wRowId");
+            }
+        }
+
+        
+
         private string _wAgentCodeIn;
         public string wAgentCodeIn {
             get { return _wAgentCodeIn; }

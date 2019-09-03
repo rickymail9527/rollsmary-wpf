@@ -16,9 +16,26 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
 
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTranInstant VARCHAR(1),
+				@sUseArchMthEndFxRate VARCHAR(1);
+
+		SET @sTable = 'eSettleTranInstant';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTranInstant OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eMthEndFxRate';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchMthEndFxRate OUTPUT;	--varchar(1)
 	---------------
 	DECLARE @sMthEndFxRate TABLE (
 		wCurrCode VARCHAR(3),
@@ -52,7 +69,7 @@ BEGIN
 		  wYearMth,
 		  wLineGrp,
 		  wType
-	   FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch = 'Y'
+	   FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArchMthEndFxRate = 'Y'
      )
 	INSERT INTO @sMthEndFxRate (
 		wCurrCode,
@@ -76,7 +93,7 @@ BEGIN
      WITH cteAllMthEndFxRate AS (
 	   SELECT wCurrCode, wYearMth, wLineGrp, wType FROM dbo.eMthEndFxRate AS emefr
 	   UNION ALL
-	   SELECT wCurrCode, wYearMth, wLineGrp, wType FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch = 'Y'
+	   SELECT wCurrCode, wYearMth, wLineGrp, wType FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArchMthEndFxRate = 'Y'
      )
 	INSERT INTO @sMthEndFxRate (
 		wCurrCode,
@@ -106,11 +123,11 @@ BEGIN
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wCurrCode, wSettleCompNo, wSettleCageCodeIn, wRollType, wRolling, wComm, wExpDeduct, wBFExpDeduct,
 		wSettleTranNo, wTranType  
-		FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock) WHERE @sUseArchSettleTranInstant = 'Y'
 	), cteAllSettleTranInstant AS (
 		SELECT RowID, wAgentCodeIn, wSettleTranNo, wType, wYearMth FROM dbo.eSettleTranInstant AS esti WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wSettleTranNo, wType, wYearMth FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wSettleTranNo, wType, wYearMth FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArchSettleTranInstant = 'Y'
 	)
 	SELECT estids.wAgentCodeIn,
 		estids.wCurrCode,

@@ -44,7 +44,7 @@ BEGIN
 	CREATE TABLE #sPointTable (
 		wAgentCodeIn	  VARCHAR(14),
 	   wAgentCode_Display NVARCHAR(30),
-	   wCName			  NVARCHAR(30),
+	   wCName			  NVARCHAR(50),
 	   wType			  VARCHAR(20),
 	   wLocationGrp	  VARCHAR(15),
 	   wCurrCode		  VARCHAR(3),

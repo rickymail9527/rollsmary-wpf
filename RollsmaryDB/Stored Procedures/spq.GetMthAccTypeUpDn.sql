@@ -6,14 +6,15 @@ CREATE PROCEDURE [spq].[GetMthAccTypeUpDn]
 (
  /*copy from Rollex [dbo].[spqGetMthAccTypeUpDn]*/
  /*
- exec [spq].[GetMthAccTypeUpDn] @pFmAgCode=N'',@pToAgCode=N'',@pFmDate='2015-06-22 00:00:00',@pToDate='2015-06-23 00:00:00',@pStatus='',@pLineGrp=N''
+ exec [spq].[GetMthAccTypeUpDn] @pFmAgCode=N'',@pToAgCode=N'',@pFmDate='2015-06-22 00:00:00',@pToDate='2015-06-23 00:00:00',@pStatus='',@pLineGrp=N'',@pIncludeInactiveAccount = 'N'
  */
 @pFmAgCode		NVARCHAR(20),
 @pToAgCode		NVARCHAR(20),
 @pFmDate		DATETIME,
 @pToDate		DATETIME,
 @pStatus		VARCHAR(3), --Status: U=Update, D=Down, E=Extent
-@pLineGrp		NVARCHAR(10)
+@pLineGrp		NVARCHAR(10),
+@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -103,6 +104,7 @@ BEGIN
 		AND (@pFmAgCode = '' OR m.wAgentCode >= @pFmAgCode)
 		AND (@pToAgCode = '' OR m.wAgentCode <= @pToAgCode)
 		AND (ISNULL(@pLineGrp,'') = '' OR  m.wLineGrp = @pLineGrp OR m.wViewGrp = @pLineGrp) --20170502 R#30577 加上wLineGrp處理 (注意: 舊版[dbo].[spqGetMthAccTypeUpDn]沒有通過mAgent過濾wLineGrp)
+	    AND (m.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	ORDER BY m.wSort1, m.wSort2, m.wSort3, tra.wDate
 END
 GO

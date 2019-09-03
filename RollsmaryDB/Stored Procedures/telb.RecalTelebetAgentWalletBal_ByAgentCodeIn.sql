@@ -3,6 +3,12 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [telb].[RecalTelebetAgentWalletBal_ByAgentCodeIn](
+/*
+	 版面: 重新算TelebetAgentWalletBal
+	 EXEC  [telb].[RecalTelebetAgentWalletBal_ByAgentCodeIn] '1000010233',  '',0
+	 EXEC  [telb].[RecalTelebetAgentWalletBal_ByAgentCodeIn] '1000010233',  'ASSIGN_POINT',0
+	 
+*/
   @pAgentCodeIn VARCHAR(14),
   @pActionType VARCHAR(20) = '',
   @pTestMode INT = 0 -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
@@ -24,6 +30,14 @@ BEGIN
 	   BEGIN
 		  BEGIN TRAN;
 	   END;
+
+	   --delete
+	  DELETE tawb
+			 FROM telb.eTelebetAgentWalletBal AS tawb  LEFT JOIN
+				telb.eTelebetAgentWalletTran AS taw ON taw.wAgentCodeIn = tawb.wAgentCodeIn  AND taw.wActionType = tawb.wActionType AND taw.wCompNo = tawb.wCompNo AND taw.wCageCodeIn = tawb.wCageCodeIn AND taw.wCurrCode = tawb.wCurrCode AND taw.wRatio = tawb.wRatio AND taw.wType = tawb.wType
+				 AND taw.wStatus = 'C'
+			 WHERE  taw.RowID IS NULL AND
+				  tawb.wAgentCodeIn = @pAgentCodeIn AND (@pActionType = '' OR tawb.wActionType = @pActionType) ;
 
 
 	   --Update 

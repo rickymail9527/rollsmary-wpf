@@ -11,7 +11,7 @@ CREATE PROCEDURE [spq].[GetRptBusinessRollingSum] (
 		set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 		declare @sCageXML xml
 		set @sCageXML=convert(xml,N'<DataSet><Record wCageCodeIn="1000000001"/><Record wCageCodeIn="1000000002"/><Record wCageCodeIn="6200000001"/><Record wCageCodeIn="1800000001"/><Record wCageCodeIn="6100000001"/><Record wCageCodeIn="7000000001"/></DataSet>')
-		exec [spq].[GetRptBusinessRollingSum] '1000034023', '', '',@sCompNoXML,@sCageXML , 0, '201506', 1, 1, 1, 1, 1, 1, '', ''
+		exec [spq].[GetRptBusinessRollingSum] '', '', '',@sCompNoXML,@sCageXML , 0, '201510', 1, 1, 1, 1, 1, 1, '', '', ''
 	*/
 	@pAgentCodeIn AS VARCHAR(14),
 	@pLocationGrp AS VARCHAR(15),
@@ -28,8 +28,9 @@ CREATE PROCEDURE [spq].[GetRptBusinessRollingSum] (
 	@pHolder int = 0,
 	@pRollingOperate int = 0,
 	@pRollingForeign int = 0, 
-	@pMarketLevelType VARCHAR(20),
-	@pRtnCur VARCHAR(3)
+	@pMarketLevelType VARCHAR(20) = 'EMPTY',
+	@pRtnCur VARCHAR(3),
+	@pAccountType VARCHAR(100)
 	
 	)
 AS
@@ -188,6 +189,8 @@ BEGIN
 	)
 	SELECT * FROM @rtn RETURN
 	--*/
+
+	SET @pMarketLevelType = IIF(ISNULL(@pMarketLevelType, '') = '', 'EMPTY', @pMarketLevelType);
 	
 	CREATE TABLE #sRollingDetails (
 		wAgentCodeIn VARCHAR(14),
@@ -320,6 +323,13 @@ BEGIN
 	GROUP BY mab.wAgentCodeIn
 	HAVING SUM(mab.wCapitalAmt) > 0
 		OR SUM(mab.wForeignCapitalAmt) > 0
+
+	----------------------------------------------------------------------------
+
+	SELECT fs.RowId,
+           fs.item
+	INTO #sAccountTypeLst
+	FROM dbo.fnSplit(@pAccountType, ',') AS fs
 	
 	----------------------------------------------------------------------------
 	--Add the period range in temp table
@@ -327,8 +337,19 @@ BEGIN
 	BEGIN 
 		SET @sCurYearMth = ( CONVERT(NVARCHAR(6), DATEADD(MONTH, - @sCount, convert(DATETIME, @pYearMth + '01')), 112) )
 					
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@sCurYearMth)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@sCurYearMth)
+
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchForeignTran VARCHAR(1);
+
+		SET @sTable = 'eForeignTran';
+		SET @sDateTime = @sCurYearMth;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchForeignTran OUTPUT;	--varchar(1)
 
 		INSERT INTO #sYearMthList ( wYearMth, wSeq )
 		VALUES ( @sCurYearMth, @sCount+1)
@@ -377,6 +398,8 @@ BEGIN
 			ON ma.wAgentCodeIn = mabrm.wAgentCodeIn
 		LEFT JOIN dbo.mAgentExt mae
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
+		LEFT JOIN mAgentIdentity mi 
+			ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 		WHERE mabrm.wYearMth = @sCurYearMth
 			AND (mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1)) <> 0
 			AND (mabrm.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
@@ -392,9 +415,10 @@ BEGIN
 				(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 				OR
 				(@pAgentCodeIn <> '')
+				OR (ma.wAccountType IN (SELECT satl.item FROM #sAccountTypeLst AS satl))
 				)
-			AND (ISNULL(mae.wMarketLevelType, 'EMPTY') = @pMarketLevelType OR 
-				@pMarketLevelType = 'EMPTY')  
+			AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR 
+				@pMarketLevelType = 'EMPTY')
 		GROUP BY mabrm.wAgentCodeIn,
 			mabrm.wYearMth,
 			mabrm.wCurrCode
@@ -419,6 +443,8 @@ BEGIN
 				ON ma.wAgentCodeIn = mabrm.wAgentCodeIn
 			LEFT JOIN dbo.mAgentExt mae
 				ON mae.wAgentCodeIn = ma.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi 
+				ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 			WHERE mabrm.wYearMth = @sCurYearMth
 				AND (mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1)) <> 0
 				AND (mc.wLocationGrp = @pLocationGrp OR @pLocationGrp = '')
@@ -433,9 +459,10 @@ BEGIN
 					(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 					OR
 					(@pAgentCodeIn <> '')
+					OR (ma.wAccountType IN (SELECT satl.item FROM #sAccountTypeLst AS satl))
 					)
-				AND (ISNULL(mae.wMarketLevelType, 'EMPTY') = @pMarketLevelType OR 
-					@pMarketLevelType = 'EMPTY') 
+				AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR 
+					@pMarketLevelType = 'EMPTY')
 			GROUP BY mabrm.wAgentCodeIn,
 				mabrm.wYearMth,
 				mabrm.wCurrCode
@@ -492,6 +519,8 @@ BEGIN
 			ON ma.wAgentCodeIn = mabrm.wAgentCodeIn
 		LEFT JOIN dbo.mAgentExt mae
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
+		LEFT JOIN mAgentIdentity mi 
+			ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 		WHERE mabrm.wYearMth = @sCurYearMth
 			AND (mabrm.wRollingBPlay) <> 0
 			AND (mabrm.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
@@ -507,8 +536,9 @@ BEGIN
 				(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 				OR
 				(@pAgentCodeIn <> '')
+				OR (ma.wAccountType IN (SELECT satl.item FROM #sAccountTypeLst AS satl))
 				)
-			AND (ISNULL(mae.wMarketLevelType, 'EMPTY') = @pMarketLevelType OR 
+			AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END)  = @pMarketLevelType OR 
 				@pMarketLevelType = 'EMPTY') 
 		GROUP BY mabrm.wAgentCodeIn,
 			mabrm.wYearMth,
@@ -534,6 +564,8 @@ BEGIN
 				ON ma.wAgentCodeIn = mabrm.wAgentCodeIn
 			LEFT JOIN dbo.mAgentExt mae
 				ON mae.wAgentCodeIn = ma.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi 
+				ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 			WHERE mabrm.wYearMth = @sCurYearMth
 				AND (mabrm.wRollingBPlay) <> 0
 				AND (mc.wLocationGrp = @pLocationGrp OR @pLocationGrp = '')
@@ -548,8 +580,9 @@ BEGIN
 					(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 					OR
 					(@pAgentCodeIn <> '')
+					OR (ma.wAccountType IN (SELECT satl.item FROM #sAccountTypeLst AS satl))
 					)
-				AND (ISNULL(mae.wMarketLevelType, 'EMPTY') = @pMarketLevelType OR 
+				AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR 
 					@pMarketLevelType = 'EMPTY')  
 			GROUP BY mabrm.wAgentCodeIn,
 				mabrm.wYearMth,
@@ -613,6 +646,8 @@ BEGIN
 				ON ma.wAgentCodeIn = eotd.wAgentCodeIn
 			LEFT JOIN dbo.mAgentExt mae
 				ON mae.wAgentCodeIn = ma.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi 
+				ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 			LEFT JOIN #tmpCurrRate curr
 				ON eotd.wCustCurrCode = curr.wCurrCode
 			WHERE eotd.wStatusOperate NOT IN ('4', '9')
@@ -632,8 +667,9 @@ BEGIN
 					(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 					OR
 					(@pAgentCodeIn <> '')
+					OR (ma.wAccountType IN (SELECT satl.item FROM #sAccountTypeLst AS satl))
 					)
-				AND (ISNULL(mae.wMarketLevelType, 'EMPTY') = @pMarketLevelType OR 
+				AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR 
 					@pMarketLevelType = 'EMPTY')   
 			GROUP BY eotd.wAgentCodeIn,
 				(msp.wYear + msp.wMonth),
@@ -662,6 +698,8 @@ BEGIN
 					ON ma.wAgentCodeIn = eotd.wAgentCodeIn
 				LEFT JOIN dbo.mAgentExt mae
 					ON mae.wAgentCodeIn = ma.wAgentCodeIn
+				LEFT JOIN mAgentIdentity mi 
+					ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 				LEFT JOIN #tmpCurrRate curr
 					ON eotd.wCustCurrCode = curr.wCurrCode
 				WHERE eotd.wStatusOperate NOT IN ('4', '9')
@@ -680,9 +718,10 @@ BEGIN
 						(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 						OR
 						(@pAgentCodeIn <> '')
+						OR (ma.wAccountType IN (SELECT satl.item FROM #sAccountTypeLst AS satl))
 						)
-					AND (ISNULL(mae.wMarketLevelType, 'EMPTY') = @pMarketLevelType OR 
-						@pMarketLevelType = 'EMPTY')    
+					AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR 
+						@pMarketLevelType = 'EMPTY')  
 				GROUP BY eotd.wAgentCodeIn,
 					(msp.wYear + msp.wMonth),
 					eotd.wCustCurrCode
@@ -716,9 +755,9 @@ BEGIN
 		BEGIN
 			--Insert F(Foreign) Rolling individual in return table
 			WITH cteAllForeignTranDtl AS (
-				SELECT wAgentCodeIn, wCapitalCurrCode, wRolling, wGameSite, wPeriodCodeIn, wCageCodeIn, wCompNo, wStatusForeign, wCustCurrCode FROM dbo.eForeignTranDtl AS eftd
+				SELECT wAgentCodeIn, wCapitalCurrCode, wRolling, wGameSite, wPeriodCodeIn, wCageCodeIn, wCompNo, wStatusForeign, wCustCurrCode, wCapitalFxRate, wCapitalFxRateDiv FROM dbo.eForeignTranDtl AS eftd
 				UNION ALL
-				SELECT wAgentCodeIn, wCapitalCurrCode, wRolling, wGameSite, wPeriodCodeIn, wCageCodeIn, wCompNo, wStatusForeign, wCustCurrCode FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArch = 'Y'
+				SELECT wAgentCodeIn, wCapitalCurrCode, wRolling, wGameSite, wPeriodCodeIn, wCageCodeIn, wCompNo, wStatusForeign, wCustCurrCode, wCapitalFxRate, wCapitalFxRateDiv FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArchForeignTran = 'Y'
 			)
 			INSERT INTO #sRollingDetails (
 				wAgentCodeIn,
@@ -735,7 +774,7 @@ BEGIN
 				IIF(curr.wFxRate_Mth IS NOT NULL, eotd.wCustCurrCode, mfgs.wCurrCode),
 				'I',
 				SUM(eotd.wRolling),
-				SUM(eotd.wRolling * ISNULL(curr.wFxRate_Mth,mfgs.wCustFxRate / mfgs.wCustFxRateDiv)) --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
+				SUM(eotd.wRolling * (eotd.wCapitalFxRate / eotd.wCapitalFxRateDiv) * ISNULL(curr.wFxRate_Mth,mfgs.wCustFxRate / mfgs.wCustFxRateDiv)) --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
 			FROM cteAllForeignTranDtl eotd
 			INNER JOIN dbo.mForeignGameSite mfgs
 				ON eotd.wGameSite = mfgs.wGameSiteCode
@@ -752,6 +791,8 @@ BEGIN
 				ON ma.wAgentCodeIn = eotd.wAgentCodeIn
 			LEFT JOIN dbo.mAgentExt mae
 				ON mae.wAgentCodeIn = ma.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi 
+				ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 			LEFT JOIN #tmpCurrRate curr
 				ON curr.wCurrCode = eotd.wCustCurrCode
 			WHERE eotd.wStatusForeign NOT IN ('4', '9')
@@ -771,8 +812,9 @@ BEGIN
 					(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 					OR
 					(@pAgentCodeIn <> '')
+					OR (ma.wAccountType IN (SELECT satl.item FROM #sAccountTypeLst AS satl))
 					)
-				AND (ISNULL(mae.wMarketLevelType, 'EMPTY') = @pMarketLevelType OR 
+				AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR 
 					@pMarketLevelType = 'EMPTY')  
 			GROUP BY eotd.wAgentCodeIn,
 				(msp.wYear + msp.wMonth),
@@ -781,16 +823,16 @@ BEGIN
 			----------------------------------------------------------------------------
 			--Insert F(Foreign) Rolling individual with down line in return table
 			;WITH cteAllForeignTranDtl AS (
-				SELECT wAgentCodeIn, wCapitalCurrCode, wRolling, wGameSite, wPeriodCodeIn, wCageCodeIn, wCompNo, wStatusForeign, wCustCurrCode FROM dbo.eForeignTranDtl AS eftd
+				SELECT wAgentCodeIn, wCapitalCurrCode, wRolling, wGameSite, wPeriodCodeIn, wCageCodeIn, wCompNo, wStatusForeign, wCustCurrCode, wCapitalFxRate, wCapitalFxRateDiv FROM dbo.eForeignTranDtl AS eftd
 				UNION ALL
-				SELECT wAgentCodeIn, wCapitalCurrCode, wRolling, wGameSite, wPeriodCodeIn, wCageCodeIn, wCompNo, wStatusForeign, wCustCurrCode FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArch = 'Y'
+				SELECT wAgentCodeIn, wCapitalCurrCode, wRolling, wGameSite, wPeriodCodeIn, wCageCodeIn, wCompNo, wStatusForeign, wCustCurrCode, wCapitalFxRate, wCapitalFxRateDiv FROM arch.vwForeignTranDtl AS vftd WHERE @sUseArchForeignTran = 'Y'
 			),
 			cteYRolling AS (
 				SELECT eotd.wAgentCodeIn,
 					(msp.wYear + msp.wMonth) AS wYearMth,
 					IIF(curr.wFxRate_Mth IS NOT NULL, eotd.wCustCurrCode, mfgs.wCurrCode) AS wCurrCode,--海外點用wCustCurrCode
 					SUM(eotd.wRolling) AS wRolling,
-					SUM(eotd.wRolling * ISNULL(curr.wFxRate_Mth,mfgs.wCustFxRate / mfgs.wCustFxRateDiv)) AS wRollingHKD --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
+					SUM(eotd.wRolling * (eotd.wCapitalFxRate / eotd.wCapitalFxRateDiv) * ISNULL(curr.wFxRate_Mth,mfgs.wCustFxRate / mfgs.wCustFxRateDiv)) AS wRollingHKD --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
 				FROM cteAllForeignTranDtl eotd
 				INNER JOIN dbo.mForeignGameSite mfgs
 					ON eotd.wGameSite = mfgs.wGameSiteCode
@@ -807,6 +849,8 @@ BEGIN
 					ON ma.wAgentCodeIn = eotd.wAgentCodeIn
 				LEFT JOIN dbo.mAgentExt mae
 					ON mae.wAgentCodeIn = ma.wAgentCodeIn
+				LEFT JOIN mAgentIdentity mi 
+					ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 				LEFT JOIN #tmpCurrRate curr
 					ON curr.wCurrCode = eotd.wCustCurrCode --海外點用wCustCurrCode
 				WHERE eotd.wStatusForeign NOT IN ('4', '9')
@@ -825,9 +869,10 @@ BEGIN
 						(ma.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sShareHolderList) AND @pHolder = 1)
 						OR
 						(@pAgentCodeIn <> '')
+						OR (ma.wAccountType IN (SELECT satl.item FROM #sAccountTypeLst AS satl))
 						)
-					AND (ISNULL(mae.wMarketLevelType, 'EMPTY') = @pMarketLevelType OR 
-						@pMarketLevelType = 'EMPTY')   
+					AND ((CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) = @pMarketLevelType OR 
+						@pMarketLevelType = 'EMPTY')  
 				GROUP BY eotd.wAgentCodeIn,
 					(msp.wYear + msp.wMonth),
 					IIF(curr.wFxRate_Mth IS NOT NULL, eotd.wCustCurrCode, mfgs.wCurrCode)
@@ -1138,4 +1183,7 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
+
+
+
 GO

@@ -117,7 +117,7 @@ BEGIN
 		[wCommRateTot] NUMERIC(18,4) NULL,
 		[wDrinkRateTot] NUMERIC(18,4) NULL,
 		[wAgentCode] [nvarchar](20)  NULL,
-		[wAgentCName] [nvarchar](30)  NULL,
+		[wAgentCName] [nvarchar](50)  NULL,
 		[wAgentCode00] [nvarchar](20)  NULL,
 		[wAgentCode01] [nvarchar](20)  NULL,
 		[wAgentCode02] [nvarchar](20)  NULL,
@@ -257,7 +257,7 @@ BEGIN
 		[wCommRateTot] NUMERIC(18,4) NULL,
 		[wDrinkRateTot] NUMERIC(18,4) NULL,
 		[wAgentCode] [nvarchar](20)  NULL,
-		[wAgentCName] [nvarchar](30)  NULL,
+		[wAgentCName] [nvarchar](50)  NULL,
 		[wAgentCode00] [nvarchar](20)  NULL,
 		[wAgentCode01] [nvarchar](20)  NULL,
 		[wAgentCode02] [nvarchar](20)  NULL,
@@ -333,30 +333,39 @@ BEGIN
 	--------------------------------------------------------------------------------------
 	-- Get Rolling Agent Only
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);			
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
 
 	IF (@pType = 'I' And @pRollingOnly = 'Y')
 	BEGIN
 		-- Get Rolling Agent
 		;With cteAllRollTran AS
 		(
-			Select wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select wTranNo, wAgentCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select wTranNo, wAgentCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID,wTranNo, wAgentCodeIn, wCompNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID,wTranNo, wAgentCodeIn, wCompNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID,wTranNo, wAgentCodeIn, wCompNo, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteAllRollTranDtlBPlay AS (
 			 SELECT wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID FROM dbo.eRollTranDtlBPlay AS ertdbp WITH (NOLOCK)
 			 UNION ALL
-			 SELECT wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			 SELECT wReferRID, wBPlayTranRefNo, wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 		), cteAllRollTranDtlRatio AS (
 			 SELECT wRollTypeCode, wRollRatio, wReferRID FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
 			 UNION ALL
-			 SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			 SELECT wRollTypeCode, wRollRatio, wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 		)
 		Insert into #sAgentLstTemp
 			SELECT

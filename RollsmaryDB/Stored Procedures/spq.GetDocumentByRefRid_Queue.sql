@@ -35,7 +35,9 @@ BEGIN
 	DECLARE
 		@pRefRID			BIGINT = ' + CAST(ISNULL(@pRefRID,0) AS VARCHAR(100)) + ', ' + '
 		@pCategory			VARCHAR(20) = '''+ CAST(ISNULL(@pCategory,0) AS VARCHAR(100)) + ''', ' + '
-		@pSizeType VARCHAR(1) = '''+ ISNULL(@pSizeType, 'O') + '''; ' + '
+		@pSizeType VARCHAR(1) = '''+ ISNULL(@pSizeType, 'O') + ''',
+		@wStatus varchar(1) = ''A'',
+		@empty varchar(1) = '''';
 
 	SELECT doc.RowID,doc.wCompNo,doc.wCageCodeIn,doc.wRefTable,doc.wRefRID,doc.wFileDataStreamID,doc.wFileData,doc.wDocName,
 		doc.wDocExt,doc.wType,doc.wCategory,doc.wDesc,doc.wStatus,doc.wUpdBy,doc.wUpdDt,doc.wSysRemark,doc.wGuid,doc.wSizeType, wUpdByCName = s.wCName 
@@ -47,8 +49,8 @@ BEGIN
     AND 
 		doc.wCategory = @pCategory
 	AND
-    	doc.wStatus = ''A''
-	AND (doc.wSizeType = @pSizeType OR ISNULL(doc.wGuid,'''') = '''')
+    	doc.wStatus = @wStatus
+	AND (doc.wSizeType = @pSizeType OR doc.wGuid is null OR doc.wGuid = @empty)
     ORDER BY
     	doc.wUpdDt DESC'
 

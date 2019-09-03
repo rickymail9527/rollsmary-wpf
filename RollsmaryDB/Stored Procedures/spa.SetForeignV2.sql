@@ -1138,10 +1138,11 @@ BEGIN
 		@sForeignTranSPIOURefNo = iou.wSPIOURefNo 
 	FROM 
 		eRollTranDtl rtd WITH (NOLOCK)
+	INNER JOIN dbo.eRollTranDtlIOU rtdi WITH (NOLOCK) ON rtd.RowID = rtdi.wReferRID
 	INNER JOIN
 		#sForeignTranDtl tmp ON rtd.wTranNo = tmp.wRollTranNo
 	INNER JOIN
-		eIOUTran iou WITH (NOLOCK) ON rtd.wIOURefNo = iou.wRefNo
+		eIOUTran iou WITH (NOLOCK) ON rtdi.wIOURefNo = iou.wRefNo
 	WHERE 
 		rtd.wSetType = 'KEY'
 		AND 

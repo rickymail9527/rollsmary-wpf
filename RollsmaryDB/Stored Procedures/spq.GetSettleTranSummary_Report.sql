@@ -4,7 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetSettleTranSummary_Report] (
 	/*	
-		exec [spq].[GetSettleTranSummary_Report] '201510', '1000010180'
+	版面:糧單->第一部分
+		exec [spq].[GetSettleTranSummary_Report] '201808', '2300029879','N'
 		exec [spq].[GetSettleTranSummary_Report] '201601', '4000029818'
 	*/
 	@pYearMth VARCHAR(6),
@@ -44,8 +45,33 @@ BEGIN
 		wFxRateDivideDaily NUMERIC(12,6)
 	);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchMthEndFxRate VARCHAR(1),
+				@sUseArchSettleTran_TryRun VARCHAR(1),
+				@sUseArchSettleTran VARCHAR(1);
+
+		SET @sTable = 'eMthEndFxRate';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchMthEndFxRate OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran_TryRun OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllMthEndFxRate AS (
 	   SELECT
@@ -70,7 +96,7 @@ BEGIN
 		  wYearMth,
 		  wLineGrp,
 		  wType
-	   FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch = 'Y'
+	   FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArchMthEndFxRate = 'Y'
      )
 	INSERT INTO @sMthEndFxRate
 	        ( wCurrCode ,
@@ -94,7 +120,7 @@ BEGIN
      WITH cteAllMthEndFxRate AS (
 	    SELECT wCurrCode, wYearMth, wLineGrp, wType FROM dbo.eMthEndFxRate AS emefr
 	    UNION ALL
-	    SELECT wCurrCode, wYearMth, wLineGrp, wType FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch = 'Y'
+	    SELECT wCurrCode, wYearMth, wLineGrp, wType FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArchMthEndFxRate = 'Y'
      ) 
 	INSERT INTO @sMthEndFxRate
 	        ( wCurrCode ,
@@ -116,8 +142,10 @@ BEGIN
 		RowID BIGINT IDENTITY(1, 1) NOT NULL,
 		wAgentCodeIn VARCHAR(14),
 		wMacau_HKD_Share NUMERIC(22, 4) DEFAULT(0),
+		wMacau_HKD_WynnShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_HKD_NonShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_CNY_Share NUMERIC(22, 4) DEFAULT(0),
+		wMacau_CNY_WynnShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_CNY_NonShare NUMERIC(22, 4) DEFAULT(0),
 		wPhilips_PHP NUMERIC(22, 4) DEFAULT(0),
 		wPhilips_HKD NUMERIC(22, 4) DEFAULT(0),
@@ -142,8 +170,10 @@ BEGIN
 		wProcessType VARCHAR(20),
 		wDataType VARCHAR(20),
 		wMacau_HKD_Share NUMERIC(22, 4) DEFAULT(0),
+		wMacau_HKD_WynnShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_HKD_NonShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_CNY_Share NUMERIC(22, 4) DEFAULT(0),
+		wMacau_CNY_WynnShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_CNY_NonShare NUMERIC(22, 4) DEFAULT(0),
 		wPhilips_PHP NUMERIC(22, 4) DEFAULT(0),
 		wPhilips_HKD NUMERIC(22, 4) DEFAULT(0),
@@ -171,8 +201,10 @@ BEGIN
 		wFxRate NUMERIC(12, 6),
 		wIsCardExp CHAR(1),
 		wMacau_HKD_Share NUMERIC(22, 4) DEFAULT(0),
+		wMacau_HKD_WynnShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_HKD_NonShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_CNY_Share NUMERIC(22, 4) DEFAULT(0),
+		wMacau_CNY_WynnShare NUMERIC(22, 4) DEFAULT(0),
 		wMacau_CNY_NonShare NUMERIC(22, 4) DEFAULT(0),
 		wPhilips_PHP NUMERIC(22, 4) DEFAULT(0),
 		wPhilips_HKD NUMERIC(22, 4) DEFAULT(0),
@@ -200,11 +232,11 @@ BEGIN
 		;WITH cteAllSettleTranDtlSum_TryRun AS (
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		), cteAllSettleTran_TryRun AS (
 		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     ), cteComm AS (
 			SELECT estds.wSettleCurrCode AS wCurrCode, SUM(ISNULL(estds.wComm, 0)) AS wComm
 			FROM cteAllSettleTran_TryRun est
@@ -234,11 +266,11 @@ BEGIN
 		;WITH cteAllSettleTranDtlSum_TryRun AS (
 			SELECT RowID, wCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		), cteAllSettleTran_TryRun AS (
 		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     ), cteDrinkToCash AS (
 			SELECT estds.wCurrCode, SUM(ISNULL(estds.wComm, 0)) AS wComm
 			FROM cteAllSettleTran_TryRun est
@@ -266,13 +298,13 @@ BEGIN
 
 		--------------------
 		;WITH cteAllSettleTranDtlSum_TryRun AS (
-			SELECT RowID, wCurrCode, wExpense, wAgentCodeIn, wSettleTranNo, wGuid, wProcessType FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
+			SELECT RowID, wCurrCode, wExpense, wAgentCodeIn, wSettleTranNo, wGuid, wProcessType, wRelateKey FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wCurrCode, wExpense, wAgentCodeIn, wSettleTranNo, wGuid, wProcessType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wCurrCode, wExpense, wAgentCodeIn, wSettleTranNo, wGuid, wProcessType, wRelateKey FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		), cteAllSettleTran_TryRun AS (
 		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     ), ctePenalty AS (
 			SELECT estds.wCurrCode, SUM(ISNULL(estds.wExpense, 0)) AS wPenatly
 			FROM cteAllSettleTran_TryRun est
@@ -280,10 +312,14 @@ BEGIN
 				ON estds.wAgentCodeIn = est.wAgentCodeIn
 					AND estds.wSettleTranNo = est.wSettleTranNo
 					AND estds.wGuid = est.wGuid
+			LEFT JOIN cteAllSettleTranDtlSum_TryRun castds
+				ON castds.wRelateKey = estds.wRelateKey
 			WHERE est.wAgentCodeIn = @pAgentCodeIn
 			AND est.wYearMth = @pYearMth
 			AND est.wStatus <> 'X'
 			AND estds.wProcessType = 'PENALTY'
+			AND castds.wProcessType <> 'CUR_COMM_REWARDS'
+			AND castds.RowID <> estds.RowID
 			GROUP BY estds.wCurrCode 
 		)
 		INSERT INTO @sRtn
@@ -302,11 +338,11 @@ BEGIN
 		;WITH cteAllSettleTranDtlSum_TryRun AS (
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArchSettleTran_TryRun = 'Y'
 		), cteAllSettleTran_TryRun AS (
 		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     ), ctePaidComm AS (
 			SELECT estds.wSettleCurrCode AS wCurrCode, SUM(ISNULL(estds.wComm, 0)) AS wPaidComm
 			FROM cteAllSettleTran_TryRun est
@@ -327,7 +363,7 @@ BEGIN
 		          wAmount ,
 		          wAmountHKD
 		        )
-		SELECT 'PAIDCOMM', cccd.wCurrCode, smefr.wFxRateDivide, ISNULL(cpc.wPaidComm, 0), ISNULL(cpc.wPaidComm, 0) / smefr.wFxRateDivide
+		SELECT 'PAIDCOMM', cccd.wCurrCode, IIF(cpc.wCurrCode IN ('AUD','KRW') AND ISNULL(cpc.wPaidComm,0) < 0,smefr.wFxRateDivideDaily,smefr.wFxRateDivide), ISNULL(cpc.wPaidComm, 0), ISNULL(cpc.wPaidComm, 0) / (IIF(cpc.wCurrCode IN ('AUD','KRW') AND ISNULL(cpc.wPaidComm,0) < 0,smefr.wFxRateDivideDaily,smefr.wFxRateDivide)) --OP#24462, AUD和KRW 是正數用月Rate,負數用日Rate
 		FROM @sCurrCodeDedault cccd
 		LEFT JOIN ctePaidComm cpc ON cpc.wCurrCode = cccd.wCurrCode
 		LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
@@ -336,7 +372,7 @@ BEGIN
 		;WITH cteAllSettleTran_TryRun AS (
 		  SELECT wCurrCode, wDrinkToNextMonth, wAgentCodeIn, wYearMth, wStatus FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wCurrCode, wDrinkToNextMonth, wAgentCodeIn, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wCurrCode, wDrinkToNextMonth, wAgentCodeIn, wYearMth, wStatus FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArchSettleTran_TryRun = 'Y'
 	     ), cteDrinkRemain AS (
 			SELECT est.wCurrCode, SUM(ISNULL(est.wDrinkToNextMonth, 0)) AS wDrinkRemain
 			FROM cteAllSettleTran_TryRun est
@@ -364,11 +400,11 @@ BEGIN
 		;WITH cteAllSettleTran AS (
 			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	     ), cteAllSettleTranDtlSum AS (
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		),  cteComm AS (
 			SELECT estds.wSettleCurrCode AS wCurrCode, SUM(ISNULL(estds.wComm, 0)) AS wComm
 			FROM cteAllSettleTran est
@@ -398,11 +434,11 @@ BEGIN
 		;WITH cteAllSettleTran AS (
 			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	     ), cteAllSettleTranDtlSum AS (
 			SELECT RowID, wCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		), cteDrinkToCash AS (
 			SELECT estds.wCurrCode, SUM(ISNULL(estds.wComm, 0)) AS wComm
 			FROM cteAllSettleTran est
@@ -432,11 +468,11 @@ BEGIN
 		;WITH cteAllSettleTran AS (
 			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	     ), cteAllSettleTranDtlSum AS (
-			SELECT RowID, wProcessType, wCurrCode, wExpense, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
+			SELECT RowID, wProcessType, wCurrCode, wExpense, wAgentCodeIn, wSettleTranNo, wGuid, wTranType, wRelatekey FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wProcessType, wCurrCode, wExpense, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wProcessType, wCurrCode, wExpense, wAgentCodeIn, wSettleTranNo, wGuid, wTranType, wRelatekey FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		), ctePenalty AS (
 			SELECT estds.wCurrCode, SUM(ISNULL(estds.wExpense, 0)) AS wPenatly
 			FROM cteAllSettleTran est
@@ -444,10 +480,14 @@ BEGIN
 				ON estds.wAgentCodeIn = est.wAgentCodeIn
 					AND estds.wSettleTranNo = est.wSettleTranNo
 					AND estds.wGuid = est.wGuid
+			LEFT JOIN cteAllSettleTranDtlSum castds
+				ON castds.wRelateKey = estds.wRelateKey
 			WHERE est.wAgentCodeIn = @pAgentCodeIn
 			AND est.wYearMth = @pYearMth
 			AND est.wStatus <> 'X'
 			AND estds.wProcessType = 'PENALTY'
+			AND castds.wProcessType <> 'CUR_COMM_REWARDS'
+			AND castds.RowID <> estds.RowID
 			GROUP BY estds.wCurrCode 
 		)
 		INSERT INTO @sRtn
@@ -466,11 +506,11 @@ BEGIN
 		;WITH cteAllSettleTran AS (
 			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	     ), cteAllSettleTranDtlSum AS (
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 		), ctePaidComm AS (
 			SELECT estds.wSettleCurrCode AS wCurrCode, SUM(ISNULL(estds.wComm, 0)) AS wPaidComm
 			FROM cteAllSettleTran est
@@ -491,7 +531,7 @@ BEGIN
 		          wAmount ,
 		          wAmountHKD
 		        )
-		SELECT 'PAIDCOMM', cccd.wCurrCode, smefr.wFxRateDivide, ISNULL(cpc.wPaidComm, 0), ISNULL(cpc.wPaidComm, 0) / smefr.wFxRateDivide
+		SELECT 'PAIDCOMM', cccd.wCurrCode, IIF(cpc.wCurrCode IN ('AUD','KRW') AND ISNULL(cpc.wPaidComm,0) < 0,smefr.wFxRateDivideDaily,smefr.wFxRateDivide), ISNULL(cpc.wPaidComm, 0), ISNULL(cpc.wPaidComm, 0) / (IIF(cpc.wCurrCode IN ('AUD','KRW') AND ISNULL(cpc.wPaidComm,0) < 0,smefr.wFxRateDivideDaily,smefr.wFxRateDivide)) --OP#24462, AUD和KRW 是正數用月Rate,負數用日Rate
 		FROM @sCurrCodeDedault cccd
 		LEFT JOIN ctePaidComm cpc ON cpc.wCurrCode = cccd.wCurrCode
 		LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
@@ -500,7 +540,7 @@ BEGIN
 		;WITH cteAllSettleTran AS (
 			SELECT wYearMth, wAgentCodeIn, wStatus, wCurrCode, wDrinkToNextMonth FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wYearMth, wAgentCodeIn, wStatus, wCurrCode, wDrinkToNextMonth FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wYearMth, wAgentCodeIn, wStatus, wCurrCode, wDrinkToNextMonth FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	     ), cteDrinkRemain AS (
 			SELECT est.wCurrCode, SUM(ISNULL(est.wDrinkToNextMonth, 0)) AS wDrinkRemain
 			FROM cteAllSettleTran est
@@ -535,8 +575,10 @@ BEGIN
 	AS (
 		SELECT wAgentCodeIn,
 			wMacau_HKD_Share,
+			wMacau_HKD_WynnShare,
 			wMacau_HKD_NonShare,
 			wMacau_CNY_Share,
+			wMacau_CNY_WynnShare,
 			wMacau_CNY_NonShare,
 			wPhilips_PHP,
 			wPhilips_HKD,
@@ -559,8 +601,10 @@ BEGIN
 	
 		SELECT wAgentCodeIn,
 			wMacau_HKD_Share,
+			wMacau_HKD_WynnShare,
 			wMacau_HKD_NonShare,
 			wMacau_CNY_Share,
+			wMacau_CNY_WynnShare,
 			wMacau_CNY_NonShare,
 			wPhilips_PHP,
 			wPhilips_HKD,
@@ -584,8 +628,10 @@ BEGIN
 	(
 		wAgentCodeIn,
 		wMacau_HKD_Share,
+		wMacau_HKD_WynnShare,
 		wMacau_HKD_NonShare,
 		wMacau_CNY_Share,
+		wMacau_CNY_WynnShare,
 		wMacau_CNY_NonShare,
 		wPhilips_PHP,
 		wPhilips_HKD,
@@ -604,8 +650,10 @@ BEGIN
 	)
 	SELECT cpgts.wAgentCodeIn ,
 		SUM(cpgts.wMacau_HKD_Share) AS wMacau_HKD_Share,
+		SUM(cpgts.wMacau_HKD_WynnShare) AS wMacau_HKD_WynnShare,
 		SUM(cpgts.wMacau_HKD_NonShare) AS wMacau_HKD_NonShare,
 		SUM(cpgts.wMacau_CNY_Share) AS wMacau_CNY_Share,
+		SUM(cpgts.wMacau_CNY_WynnShare) AS wMacau_CNY_WynnShare,
 		SUM(cpgts.wMacau_CNY_NonShare)AS wMacau_CNY_NonShare ,
 		SUM(cpgts.wPhilips_PHP) AS wPhilips_PHP,
 		SUM(cpgts.wPhilips_HKD) AS wPhilips_HKD,
@@ -1350,6 +1398,7 @@ BEGIN
 	--Expense amount
 	;WITH cteExp AS (
 		SELECT 'HKD' AS wCurrCode, SUM(CASE WHEN wMacau_HKD_Share < 0 THEN wMacau_HKD_Share ELSE 0 END
+										 + CASE WHEN wMacau_HKD_WynnShare < 0 THEN wMacau_HKD_WynnShare ELSE 0 END
 										 + CASE WHEN wMacau_HKD_NonShare < 0 THEN wMacau_HKD_NonShare ELSE 0 END
 										 + CASE WHEN wPhilips_HKD < 0 THEN wPhilips_HKD ELSE 0 END
 										 + CASE WHEN wAust_HKD < 0 THEN wAust_HKD ELSE 0 END
@@ -1358,6 +1407,7 @@ BEGIN
 										 ) AS wExpense  FROM #sTempRecordList strl
 		UNION ALL
 		SELECT 'CNY' AS wCurrCode, SUM(CASE WHEN wMacau_CNY_Share < 0 THEN wMacau_CNY_Share ELSE 0 END
+										 + CASE WHEN wMacau_CNY_WynnShare < 0 THEN wMacau_CNY_WynnShare ELSE 0 END
 										 + CASE WHEN wMacau_CNY_NonShare < 0 THEN wMacau_CNY_NonShare ELSE 0 END
 										 + CASE WHEN wPhilips_CNY < 0 THEN wPhilips_CNY ELSE 0 END
 										 + CASE WHEN wAust_CNY < 0 THEN wAust_CNY ELSE 0 END
@@ -1386,8 +1436,275 @@ BEGIN
 	SELECT 'EXP', cccd.wCurrCode, smefr.wFxRateDivideDaily, ISNULL(cpc.wExpense, 0) * -1, (ISNULL(cpc.wExpense, 0) * -1) / smefr.wFxRateDivideDaily
 	FROM @sCurrCodeDedault cccd
 	LEFT JOIN cteExp cpc ON cpc.wCurrCode = cccd.wCurrCode
-	LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
+	LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD';
     
+	-- M特批佣金 ----------------------------
+	--2018-10-22 OP#22639 Feature 優化糧單特批佣金顯示->第一部份分拆[本月] & [上月] 金應收特批佣金差
+	DECLARE @sLastMonDay DATE,--
+			@sLastMonYearMth VARCHAR(6);---上月
+	--取得上月的月份
+	SET @sLastMonDay = DATEADD( DAY,-1,@pYearMth + '01');
+	SET @sLastMonYearMth = CONVERT(VARCHAR(6),DATEPART(YEAR,@sLastMonDay)) + RIGHT('0'+CONVERT(VARCHAR(2),DATEPART(MONTH,@sLastMonDay)),2);
+	--2018-10-25 增加到4個Column: 1.所有單總數 /2.今月保留 /3.本月扣減 /4.本月實得
+	IF @pTryRunMode = 'Y'
+	BEGIN
+		/*
+		1.所有單的總數: 上月加本月的所有佣差的總額
+		2.今個月保留Hold_Comm
+		3.過期(包本月和上月)BF_EXPIRE_COMM & EXPIRE_COMM
+		4.本月實得(本月加上月 ) CUR_COMM + BF_COMM
+
+		dbo.eSettleTranIOUSpecialComm wRecType:		BF_COMM/BF_EXPIRE_COMM/CUR_COMM/EXPIRE_COMM/HOLD_COMM
+		*/
+
+	 	  --2.今月保留 
+		  ;WITH cteLastMonHold AS (
+				SELECT 
+						 esti.wCurrCode,
+						 SUM(esti.wSpecialComm) AS wSpecialComm
+					FROM  dbo.eSettleTranIOUSpecialComm_TryRun esti WITH(NOLOCK) 
+					WHERE 	
+						esti.wAgentCodeIn = @pAgentCodeIn
+					AND 
+						esti.wYearMth = @pYearMth
+					AND 
+						esti.wRecType = 'HOLD_COMM'
+					GROUP BY esti.wAgentCodeIn,esti.wRecType,esti.wCurrCode	
+			)
+		  INSERT  INTO @sRtn
+					( wDataType ,
+					  wCurrCode ,
+					  wFxRate ,
+					  wAmount ,
+					  wAmountHKD
+					)
+			SELECT 'EXTRACOMM_CUR_HOLD' AS wDateType,
+				  cccd.wCurrCode,
+				   MAX(smefr.wFxRateDivideDaily) AS wFxRate ,
+				  ISNULL(SUM(estig.wSpecialComm),0) AS wAmount,
+				  SUM((estig.wSpecialComm) / ISNULL(smefr.wFxRateDivideDaily,0)) AS wAmountHKD
+				 FROM @sCurrCodeDedault cccd 
+				 LEFT JOIN cteLastMonHold estig  on cccd.wCurrCode = estig.wCurrCode  
+				 LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = estig.wCurrCode AND smefr.wToCurrCode = 'HKD'
+				GROUP BY cccd.wCurrCode
+		
+		    --3.過期(包本月和上月)_BF_EXPIRE_COMM & EXPIRE_COMM
+		    ;WITH cteLastMonHold AS (
+				SELECT 
+						 esti.wCurrCode,
+						 SUM(esti.wSpecialComm) AS wSpecialComm
+					FROM  dbo.eSettleTranIOUSpecialComm_TryRun esti WITH(NOLOCK) 
+					WHERE 	
+						esti.wAgentCodeIn = @pAgentCodeIn
+					AND 
+						esti.wYearMth = @pYearMth
+					AND 
+						esti.wRecType IN('BF_EXPIRE_COMM', 'EXPIRE_COMM')
+					GROUP BY esti.wAgentCodeIn,esti.wRecType,esti.wCurrCode	
+			)
+		  INSERT  INTO @sRtn
+					( wDataType ,
+					  wCurrCode ,
+					  wFxRate ,
+					  wAmount ,
+					  wAmountHKD
+					)
+			SELECT 'EXTRACOMM_EXPIRE' AS wDateType,
+				  cccd.wCurrCode,
+				   MAX(smefr.wFxRateDivideDaily) AS wFxRate ,
+				  ISNULL(SUM(estig.wSpecialComm),0) AS wAmount,
+				  SUM((estig.wSpecialComm) / ISNULL(smefr.wFxRateDivideDaily,0)) AS wAmountHKD
+				 FROM @sCurrCodeDedault cccd 
+				 LEFT JOIN cteLastMonHold estig  on cccd.wCurrCode = estig.wCurrCode  
+				 LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = estig.wCurrCode AND smefr.wToCurrCode = 'HKD'
+				GROUP BY cccd.wCurrCode
+
+			--4.本月實得(本月加上月 ) CUR_COMM + BF_COMM
+			;WITH cteEsti AS (
+				SELECT 
+					 esti.wCurrCode,
+					 SUM(esti.wSpecialComm) AS wSpecialComm
+				FROM  dbo.eSettleTranIOUSpecialComm_TryRun esti WITH(NOLOCK) 
+				WHERE 	
+					esti.wAgentCodeIn = @pAgentCodeIn
+				AND 
+					esti.wYearMth = @pYearMth
+				AND esti.wRecType IN('CUR_COMM', 'BF_COMM')
+				GROUP BY  esti.wCurrCode	
+			)
+		  INSERT  INTO @sRtn
+					( wDataType ,
+					  wCurrCode ,
+					  wFxRate ,
+					  wAmount ,
+					  wAmountHKD
+					)
+			SELECT 'EXTRACOMM_COMM' AS wDateType,
+				  cccd.wCurrCode,
+				   MAX(smefr.wFxRateDivideDaily) AS wFxRate ,
+				  ISNULL(SUM(estig.wSpecialComm),0) AS wAmount,
+				  SUM((estig.wSpecialComm) / ISNULL(smefr.wFxRateDivideDaily,0)) AS wAmountHKD
+				 FROM @sCurrCodeDedault cccd  
+				 LEFT JOIN cteEsti estig ON cccd.wCurrCode = estig.wCurrCode
+				 LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = estig.wCurrCode AND smefr.wToCurrCode = 'HKD'
+				GROUP BY cccd.wCurrCode
+	END
+	ELSE
+	BEGIN
+		 	  --2.今月保留 
+		  ;WITH cteLastMonHold AS (
+				SELECT 
+						 esti.wCurrCode,
+						 SUM(esti.wSpecialComm) AS wSpecialComm
+					FROM  dbo.eSettleTranIOUSpecialComm esti WITH(NOLOCK) 
+					WHERE 	
+						esti.wAgentCodeIn = @pAgentCodeIn
+					AND 
+						esti.wYearMth = @pYearMth
+					AND 
+						esti.wRecType = 'HOLD_COMM'
+					GROUP BY esti.wAgentCodeIn,esti.wRecType,esti.wCurrCode	
+			)
+		  INSERT  INTO @sRtn
+					( wDataType ,
+					  wCurrCode ,
+					  wFxRate ,
+					  wAmount ,
+					  wAmountHKD
+					)
+			SELECT 'EXTRACOMM_CUR_HOLD' AS wDateType,
+				  cccd.wCurrCode,
+				   MAX(smefr.wFxRateDivideDaily) AS wFxRate ,
+				  ISNULL(SUM(estig.wSpecialComm),0) AS wAmount,
+				  SUM((estig.wSpecialComm) / ISNULL(smefr.wFxRateDivideDaily,0)) AS wAmountHKD
+				 FROM @sCurrCodeDedault cccd 
+				 LEFT JOIN cteLastMonHold estig  on cccd.wCurrCode = estig.wCurrCode  
+				 LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = estig.wCurrCode AND smefr.wToCurrCode = 'HKD'
+				GROUP BY cccd.wCurrCode
+		
+		    --3.過期(包本月和上月)_BF_EXPIRE_COMM & EXPIRE_COMM
+		    ;WITH cteLastMonHold AS (
+				SELECT 
+						 esti.wCurrCode,
+						 SUM(esti.wSpecialComm) AS wSpecialComm
+					FROM  dbo.eSettleTranIOUSpecialComm esti WITH(NOLOCK) 
+					WHERE 	
+						esti.wAgentCodeIn = @pAgentCodeIn
+					AND 
+						esti.wYearMth = @pYearMth
+					AND 
+						esti.wRecType IN('BF_EXPIRE_COMM', 'EXPIRE_COMM')
+					GROUP BY esti.wAgentCodeIn,esti.wRecType,esti.wCurrCode	
+			)
+		  INSERT  INTO @sRtn
+					( wDataType ,
+					  wCurrCode ,
+					  wFxRate ,
+					  wAmount ,
+					  wAmountHKD
+					)
+			SELECT 'EXTRACOMM_EXPIRE' AS wDateType,
+				  cccd.wCurrCode,
+				   MAX(smefr.wFxRateDivideDaily) AS wFxRate ,
+				  ISNULL(SUM(estig.wSpecialComm),0) AS wAmount,
+				  SUM((estig.wSpecialComm) / ISNULL(smefr.wFxRateDivideDaily,0)) AS wAmountHKD
+				 FROM @sCurrCodeDedault cccd 
+				 LEFT JOIN cteLastMonHold estig  on cccd.wCurrCode = estig.wCurrCode  
+				 LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = estig.wCurrCode AND smefr.wToCurrCode = 'HKD'
+				GROUP BY cccd.wCurrCode
+
+			--4.本月實得(本月加上月 ) CUR_COMM + BF_COMM
+			;WITH cteEsti AS (
+				SELECT 
+					 esti.wCurrCode,
+					 SUM(esti.wSpecialComm) AS wSpecialComm
+				FROM  dbo.eSettleTranIOUSpecialComm esti WITH(NOLOCK) 
+				WHERE 	
+					esti.wAgentCodeIn = @pAgentCodeIn
+				AND 
+					esti.wYearMth = @pYearMth
+				AND esti.wRecType IN('CUR_COMM', 'BF_COMM')
+				GROUP BY  esti.wCurrCode	
+			)
+		  INSERT  INTO @sRtn
+					( wDataType ,
+					  wCurrCode ,
+					  wFxRate ,
+					  wAmount ,
+					  wAmountHKD
+					)
+			SELECT 'EXTRACOMM_COMM' AS wDateType,
+				  cccd.wCurrCode,
+				   MAX(smefr.wFxRateDivideDaily) AS wFxRate ,
+				  ISNULL(SUM(estig.wSpecialComm),0) AS wAmount,
+				  SUM((estig.wSpecialComm) / ISNULL(smefr.wFxRateDivideDaily,0)) AS wAmountHKD
+				 FROM @sCurrCodeDedault cccd  
+				 LEFT JOIN cteEsti estig ON cccd.wCurrCode = estig.wCurrCode
+				 LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = estig.wCurrCode AND smefr.wToCurrCode = 'HKD'
+				GROUP BY cccd.wCurrCode
+
+	END
+
+	--1.所有單的總數: 上月加本月的所有佣差的總額
+	;WITH cteAllExtraComm AS (
+		SELECT  
+               r.wCurrCode,
+               MAX(ISNULL(r.wFxRate, 0)) AS wFxRate,
+               SUM(ISNULL(r.wAmount, 0)) AS wAmount,
+               SUM(ISNULL(r.wAmountHKD, 0)) AS wAmountHKD
+			FROM @sRtn AS r
+			WHERE r.wDataType IN ('EXTRACOMM_CUR_HOLD', 'EXTRACOMM_EXPIRE', 'EXTRACOMM_COMM')
+			GROUP BY r.wCurrCode
+	)
+	INSERT INTO @sRtn ( wDataType,
+	                    wCurrCode,
+	                    wFxRate,
+	                    wAmount,
+	                    wAmountHKD )
+		SELECT  'EXTRACOMM_ALL_TOTAL' wDataType,
+				a.wCurrCode, 
+				a.wFxRate, 
+				a.wAmount, 
+				a.wAmountHKD
+			FROM cteAllExtraComm AS	a
+
+	
+	/*
+	WITH cteAllSettleTranDtl AS (
+			SELECT wAgentCodeIn, wDnAgentCodeIn, wCurrCode, wI_CommOrgIOUSpecial, wCI_CommOrgIOUSpecial, wS_CommOrgIOUSpecial
+			FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
+			WHERE @pTryRunMode ='Y' AND estd.wYearMth=@pYearMth AND estd.wAgentCodeIn=@pAgentCodeIn AND estd.wDnAgentCodeIn <> ''
+			UNION ALL
+			SELECT wAgentCodeIn, wDnAgentCodeIn, wCurrCode, wI_CommOrgIOUSpecial, wCI_CommOrgIOUSpecial, wS_CommOrgIOUSpecial
+			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock)
+			WHERE @pTryRunMode ='Y' AND vstd.wYearMth=@pYearMth AND vstd.wAgentCodeIn=@pAgentCodeIn AND vstd.wDnAgentCodeIn <> ''
+			UNION ALL 
+			SELECT wAgentCodeIn, wDnAgentCodeIn, wCurrCode, wI_CommOrgIOUSpecial, wCI_CommOrgIOUSpecial, wS_CommOrgIOUSpecial
+			FROM dbo.eSettleTranDtl AS estd WITH (nolock)
+			WHERE @pTryRunMode !='Y' AND estd.wYearMth=@pYearMth AND estd.wAgentCodeIn=@pAgentCodeIn AND estd.wDnAgentCodeIn <> ''
+			UNION ALL
+			SELECT wAgentCodeIn, wDnAgentCodeIn, wCurrCode, wI_CommOrgIOUSpecial, wCI_CommOrgIOUSpecial, wS_CommOrgIOUSpecial
+			FROM arch.vwSettleTranDtl AS vstd WITH (nolock)
+			WHERE @pTryRunMode !='Y' AND vstd.wYearMth=@pYearMth AND vstd.wAgentCodeIn=@pAgentCodeIn AND vstd.wDnAgentCodeIn <> ''
+		)
+    INSERT  INTO @sRtn
+            ( wDataType ,
+              wCurrCode ,
+              wFxRate ,
+              wAmount ,
+              wAmountHKD
+	        )
+            SELECT  'EXTRACOMM' AS wDateType ,
+                    d.wCurrCode AS wCurrCode ,
+                    MAX(ISNULL(smefr.wFxRateDivideDaily,0)) AS wFxRate ,
+                    SUM(d.wI_CommOrgIOUSpecial + d.wCI_CommOrgIOUSpecial + d.wS_CommOrgIOUSpecial) AS wAmount ,
+                    SUM((d.wI_CommOrgIOUSpecial + d.wCI_CommOrgIOUSpecial + d.wS_CommOrgIOUSpecial) / ISNULL(smefr.wFxRateDivideDaily,0)) AS wAmountHKD
+			FROM cteAllSettleTranDtl d
+            LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = d.wCurrCode AND smefr.wToCurrCode = 'HKD'
+			GROUP BY d.wCurrCode
+		*/
+	-------------------------
+
 
 	SELECT * FROM @sRtn sr
 

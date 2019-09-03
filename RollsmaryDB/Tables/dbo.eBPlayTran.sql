@@ -52,7 +52,9 @@ wIsSecretPlay] DEFAULT ('N'),
 [wRollSource] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayTra__wIOUS__5A9D75B1] DEFAULT (''),
 [wIsDiffRate] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBPlayTran_wIsDiffRate] DEFAULT ('N'),
 [wRateType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBPlayTran_wRateType] DEFAULT ('D'),
-[wSourceCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBPlayTran_wSourceCurrCode] DEFAULT ('HKD')
+[wSourceCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBPlayTran_wSourceCurrCode] DEFAULT ('HKD'),
+[wRewardCommRate] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eBPlayTran_wRewardCommRate] DEFAULT ('0'),
+[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBPlayTran_wGuid] DEFAULT ('')
 ) ON [PRIMARY]
 GO
 SET QUOTED_IDENTIFIER ON

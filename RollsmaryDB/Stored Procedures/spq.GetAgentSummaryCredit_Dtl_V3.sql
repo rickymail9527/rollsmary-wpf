@@ -70,7 +70,7 @@ BEGIN
 	--	,wTTLEXPCreditAmt NUMERIC(18,4)				NOT NULL
 	--	,wCreditAmtYellow NUMERIC(18,4)				NOT NULL
 	--	,wCreditAmtForeign NUMERIC(18,4)			NOT NULL
-
+	--	,wPokerCreditAmt NUMERIC(18,4)				NOT NULL
 	--	,wFreezeAmt NUMERIC(18,4)					NOT NULL
 	--	,wTTLFreezeAmt NUMERIC(18,4)				NOT NULL
 
@@ -98,6 +98,7 @@ BEGIN
 	--	,wOutstanding_F_loan NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_F_Store NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_F_NSettle NUMERIC(18,4)		NOT NULL
+	--	,wOutstanding_POKER NUMERIC(18,4)			NOT NULL
 
 	--	--個人 未扣凍M 借貸 -- 未過期
 	--	,wOutstanding_CAP_N NUMERIC(18,4)			NOT NULL
@@ -111,6 +112,7 @@ BEGIN
 	--	,wOutstanding_Y_N_loan NUMERIC(18,4)		NOT NULL
 	--	,wOutstanding_F_N NUMERIC(18,4)				NOT NULL
 	--	,wOutstanding_F_N_loan NUMERIC(18,4)		NOT NULL
+	--	,wOutstanding_POKER_N NUMERIC(18,4)			NOT NULL
 
 	--	--個人 未扣凍M 借貸 -- 已過期
 	--	,wOutstanding_CAP_OD NUMERIC(18,4)			NOT NULL
@@ -124,6 +126,7 @@ BEGIN
 	--	,wOutstanding_Y_OD_loan NUMERIC(18,4)		NOT NULL
 	--	,wOutstanding_F_OD NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_F_OD_loan NUMERIC(18,4)		NOT NULL
+	--	,wOutstanding_POKER_OD NUMERIC(18,4)		NOT NULL
 
 	----------------------------------------------	--------------------------
 
@@ -143,6 +146,7 @@ BEGIN
 	--	,wTTLOutstanding_F_loan NUMERIC(18,4)		NOT NULL
 	--	,wTTLOutstanding_F_Store NUMERIC(18,4)		NOT NULL
 	--	,wTTLOutstanding_F_NSettle NUMERIC(18,4)	NOT NULL
+	--	,wTTLOutstanding_POKER NUMERIC(18,4)		NOT NULL
 	
 	--	--連下線 總 借貸 -- 未過期
 	--	,wTTLOutstanding_CAP_N NUMERIC(18,4)		NOT NULL
@@ -156,6 +160,7 @@ BEGIN
 	--	,wTTLOutstanding_Y_N_loan NUMERIC(18,4)		NOT NULL
 	--	,wTTLOutstanding_F_N NUMERIC(18,4)			NOT NULL
 	--	,wTTLOutstanding_F_N_loan NUMERIC(18,4)		NOT NULL
+	--	,wTTLOutstanding_POKER_N NUMERIC(18,4)		NOT NULL
 
 	--	--連下線 總 借貸 -- 已過期
 	--	,wTTLOutstanding_CAP_OD NUMERIC(18,4)		NOT NULL
@@ -169,6 +174,7 @@ BEGIN
 	--	,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)	NOT NULL
 	--	,wTTLOutstanding_F_OD NUMERIC(18,4)			NOT NULL
 	--	,wTTLOutstanding_F_OD_loan NUMERIC(18,4)	NOT NULL
+	--	,wTTLOutstanding_POKER_OD NUMERIC(18,4)	NOT NULL
 
 	------------------------------------------------------------------------
 
@@ -182,7 +188,8 @@ BEGIN
 	--	,wRealOutstanding_CH NUMERIC(18,4)			NOT NULL
 	--	,wRealOutstanding_Y NUMERIC(18,4)			NOT NULL
 	--	,wRealOutstanding_F NUMERIC(18,4)			NOT NULL
-	
+	--	,wRealOutstanding_POKER NUMERIC(18,4)		NOT NULL
+
 	--	--連下線 已扣凍M 借貸 -- 未過期
 	--	,wRealOutstanding_CAP_N NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_MTH_N NUMERIC(18,4)		NOT NULL
@@ -193,6 +200,7 @@ BEGIN
 	--	,wRealOutstanding_CH_N NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_Y_N NUMERIC(18,4)			NOT NULL
 	--	,wRealOutstanding_F_N NUMERIC(18,4)			NOT NULL
+	--	,wRealOutstanding_POKER_N NUMERIC(18,4)		NOT NULL
 
 	--	--連下線 已扣凍M 借貸 -- 已過期
 	--	,wRealOutstanding_CAP_OD NUMERIC(18,4)		NOT NULL
@@ -204,6 +212,7 @@ BEGIN
 	--	,wRealOutstanding_CH_OD NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_Y_OD NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_F_OD NUMERIC(18,4)		NOT NULL
+	--	,wRealOutstanding_POKER_OD NUMERIC(18,4)	NOT NULL
 
 	--)
 
@@ -233,7 +242,7 @@ BEGIN
 		,wTTLEXPCreditAmt NUMERIC(18,4)				
 		,wCreditAmtYellow NUMERIC(18,4)				
 		,wCreditAmtForeign NUMERIC(18,4)			
-
+		,wPokerCreditAmt NUMERIC(18,4)	
 		,wFreezeAmt NUMERIC(18,4)					
 		,wTTLFreezeAmt NUMERIC(18,4)				
 
@@ -261,6 +270,7 @@ BEGIN
 		,wOutstanding_F_loan NUMERIC(18,4)			
 		,wOutstanding_F_Store NUMERIC(18,4)			
 		,wOutstanding_F_NSettle NUMERIC(18,4)		
+		,wOutstanding_POKER NUMERIC(18,4)		
 
 		--個人 未扣凍M 借貸 -- 未過期
 		,wOutstanding_CAP_N NUMERIC(18,4)			
@@ -273,7 +283,8 @@ BEGIN
 		,wOutstanding_Y_N NUMERIC(18,4)				
 		,wOutstanding_Y_N_loan NUMERIC(18,4)		
 		,wOutstanding_F_N NUMERIC(18,4)				
-		,wOutstanding_F_N_loan NUMERIC(18,4)		
+		,wOutstanding_F_N_loan NUMERIC(18,4)	
+		,wOutstanding_POKER_N NUMERIC(18,4)			
 
 		--個人 未扣凍M 借貸 -- 已過期
 		,wOutstanding_CAP_OD NUMERIC(18,4)			
@@ -287,6 +298,8 @@ BEGIN
 		,wOutstanding_Y_OD_loan NUMERIC(18,4)		
 		,wOutstanding_F_OD NUMERIC(18,4)			
 		,wOutstanding_F_OD_loan NUMERIC(18,4)		
+		,wOutstanding_POKER_OD NUMERIC(18,4)	
+
 
 	--------------------------------------------	
 
@@ -306,7 +319,8 @@ BEGIN
 		,wTTLOutstanding_F_loan NUMERIC(18,4)		
 		,wTTLOutstanding_F_Store NUMERIC(18,4)		
 		,wTTLOutstanding_F_NSettle NUMERIC(18,4)	
-	
+		,wTTLOutstanding_POKER NUMERIC(18,4)	
+
 		--連下線 總 借貸 -- 未過期
 		,wTTLOutstanding_CAP_N NUMERIC(18,4)		
 		,wTTLOutstanding_MTH_N NUMERIC(18,4)		
@@ -318,7 +332,8 @@ BEGIN
 		,wTTLOutstanding_Y_N NUMERIC(18,4)			
 		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)		
 		,wTTLOutstanding_F_N NUMERIC(18,4)			
-		,wTTLOutstanding_F_N_loan NUMERIC(18,4)		
+		,wTTLOutstanding_F_N_loan NUMERIC(18,4)	
+		,wTTLOutstanding_POKER_N NUMERIC(18,4)		
 
 		--連下線 總 借貸 -- 已過期
 		,wTTLOutstanding_CAP_OD NUMERIC(18,4)		
@@ -332,6 +347,7 @@ BEGIN
 		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)	
 		,wTTLOutstanding_F_OD NUMERIC(18,4)			
 		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)	
+		,wTTLOutstanding_POKER_OD NUMERIC(18,4)		
 
 	------------------------------------------------
 
@@ -344,7 +360,8 @@ BEGIN
 		,wRealOutstanding_CIO NUMERIC(18,4)			
 		,wRealOutstanding_CH NUMERIC(18,4)			
 		,wRealOutstanding_Y NUMERIC(18,4)			
-		,wRealOutstanding_F NUMERIC(18,4)			
+		,wRealOutstanding_F NUMERIC(18,4)	
+		,wRealOutstanding_POKER NUMERIC(18,4)		
 	
 		--連下線 已扣凍M 借貸 -- 未過期
 		,wRealOutstanding_CAP_N NUMERIC(18,4)		
@@ -356,6 +373,7 @@ BEGIN
 		,wRealOutstanding_CH_N NUMERIC(18,4)		
 		,wRealOutstanding_Y_N NUMERIC(18,4)			
 		,wRealOutstanding_F_N NUMERIC(18,4)			
+		,wRealOutstanding_POKER_N NUMERIC(18,4)	
 
 		--連下線 已扣凍M 借貸 -- 已過期
 		,wRealOutstanding_CAP_OD NUMERIC(18,4)		
@@ -366,7 +384,8 @@ BEGIN
 		,wRealOutstanding_CIO_OD NUMERIC(18,4)		
 		,wRealOutstanding_CH_OD NUMERIC(18,4)		
 		,wRealOutstanding_Y_OD NUMERIC(18,4)		
-		,wRealOutstanding_F_OD NUMERIC(18,4)		
+		,wRealOutstanding_F_OD NUMERIC(18,4)	
+		,wRealOutstanding_POKER_OD NUMERIC(18,4)			
 	)
 	CREATE INDEX ResultData_idx ON #GetAgentSummaryCredit_Dtl_V2_ResultData (wAgentCodeIn ASC,wAgentLevel ASC)
 
@@ -455,219 +474,7 @@ BEGIN
 	select wLvlAgentCodeIn, wAgentCodeIn, wAgentLevel From dbo.fnGetDirectCreditAccAgentList(@pAgentCodeIn, 'Y') 
 
 	--SELECT * FROM #tmpDownLineAgent_ASCV2	
-	---------------------------------------------------------------------------------------------------------------------
-	--Get Agent Freeze Amt with Convert to HKD (自己凍自己下線Ｍ)
-
-	CREATE TABLE #tmpAgentFreeze_Source (
-		wAgentCodeIn VARCHAR(14)
-		,wAgentLevel INT
-		,wIOUAgentCodeIn VARCHAR(14)
-		,wIOUAgentLevel INT
-		,wIOURid BIGINT
-		,wIOURefNo VARCHAR(15)
-		,wFreezeAmt NUMERIC(18,4)
-		,wSettleAmt NUMERIC(18,4)
-		,wCurrCode VARCHAR(3)
-		,wFxRate NUMERIC(18,6)
-		,wIsDirect CHAR(1)
-		,wSourceCurrCode VARCHAR(3)
-		,wSourceFxRate NUMERIC(12,6)
-	)
-
-	CREATE INDEX tmpAgentFreeze_Source_idx ON #tmpAgentFreeze_Source (wAgentCodeIn ASC, wIOUAgentCodeIn ASC)
-
-	CREATE TABLE #tmpAgentFreeze(
-		wAgentCodeIn VARCHAR(14)
-		, wAgentLevel int
-		, wMType VARCHAR(5)
-		, wRollSource VARCHAR(15)
-		, wIOUFreezeAmt NUMERIC(18,4)
-		, wIOUFreezeAmt_OD NUMERIC(18,4)		
-		, wIOUFreezeAmt_Direct NUMERIC(18,4)
-		, wIOUFreezeAmt_OD_Direct NUMERIC(18,4)
-	)
-
-	CREATE INDEX tmpAgentFreeze_idx ON #tmpAgentFreeze (wAgentCodeIn ASC)
-
-	CREATE TABLE #tmpAgentFreeze_Other(
-		wAgentCodeIn VARCHAR(14)
-		, wAgentLevel int
-		, wMType VARCHAR(5)
-		, wRollSource VARCHAR(15)
-		, wIOUFreezeAmt NUMERIC(18,4)
-		, wIOUFreezeAmt_OD NUMERIC(18,4)		
-		, wIOUFreezeAmt_Direct NUMERIC(18,4)
-		, wIOUFreezeAmt_OD_Direct NUMERIC(18,4)
-	)
-
-	CREATE INDEX tmpAgentFreeze_Other_idx ON #tmpAgentFreeze_Other (wAgentCodeIn ASC)
-
-	INSERT INTO #tmpAgentFreeze_Source
-	SELECT ctf.wAgentCodeIn
-	,al.wAgentLevel
-	,ctf.wIOUAgentCodeIn
-	,ald.wAgentLevel AS wIOUAgentLevel
-	,ctf.wIOURid
-	,ctf.wIOURefNo
-	,ctf.wFreezeAmt
-	,ctf.wSettleAmt
-	,ctf.wCurrCode
-	,ctf.wFxRate
-	,CASE WHEN al.wAgentLevel >= dla.wlvlAgentLevel THEN 'Y' ELSE 'N' END AS wIsDirect
-	,miou.wSourceCurrCode
-	,miou.wSourceFxRate
-
-	FROM dbo.eCapitalTranFreezeDtl ctf
-
-	INNER JOIN dbo.mAgentIOU miou
-	ON miou.wAgentCodeIn = ctf.wIOUAgentCodeIn
-        
-	INNER JOIN #tmpAgentLvl_ASCV2 al
-	ON al.wAgentCodeIn = ctf.wAgentCodeIn
-	AND ctf.wEndDate IS null
-
-	INNER JOIN #tmpAgentLvl_ASCV2 ald
-	ON ald.wAgentCodeIn = ctf.wIOUAgentCodeIn
-	AND ctf.wEndDate IS NULL
-
-	INNER JOIN #tmpDownLineAgent_ASCV2 dla
-	ON ctf.wIOUAgentCodeIn = dla.wAgentCodeIn
-	
-	WHERE @pCreditType = 'A'
-	OR (@pCreditType = 'I' AND ctf.wIOUType IN ('IOU','CH'))
-	OR (@pCreditType = 'Y' AND ctf.wIOUType IN ('IOU','Y','CH'))
-	OR (@pCreditType = 'F' AND ctf.wIOUType IN ('IOU','F','CH'))
-	----------------------------------------------------------------------------------------------------------------------------------------
-
-	;WITH cteAgentFreeze AS (
-		SELECT ctf.wAgentCodeIn
-		,ctf.wAgentLevel
-		,ISNULL(iou.wIOUType,spiou.wType) AS wMType
-		,CASE WHEN ISNULL(ISNULL(iou.wRollSource,spiou.wRollSource),'') = '' THEN 
-			CASE 
-				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'SO' THEN 'CAPITAL'
-				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'IO' THEN 'IOU'
-				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
-			END
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL'
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
-			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
-
-		,SUM((ctf.wFreezeAmt - ctf.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType,spiou.wRateType) = 'D' THEN (1/curr.wFxRate) ELSE (ctf.wSourceFxRate * (1 / currSrc.wFxRate)) END) AS wIOUFreezeAmt
-
-		,SUM((ctf.wFreezeAmt - ctf.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType,spiou.wRateType) = 'D' THEN (1/curr.wFxRate) ELSE (ctf.wSourceFxRate * (1 / currSrc.wFxRate)) END 
-		* CASE WHEN DATEADD(DAY, ISNULL(iou.wCreditDay,spiou.wCreditDay), CAST(ISNULL(iou.wCheckOutDateTime,spiou.wCheckOutDateTime) AS DATE)) < dbo.fnUTC8Now() THEN 1 ELSE 0 END
-		) AS wIOUFreezeAmt_OD
-		, ctf.wIsDirect
-		FROM #tmpAgentFreeze_Source ctf
-		INNER JOIN #tmpCurrRate curr
-		ON curr.wCurrCode = @pCurrCode
-		AND curr.wToCurrCode = ctf.wCurrCode
-		INNER JOIN #tmpCurrRate currSrc
-		ON currSrc.wCurrCode = @pCurrCode
-		AND currSrc.wToCurrCode = ctf.wSourceCurrCode
-
-		INNER JOIN dbo.mAgentLevel lv
-		ON ctf.wAgentCodeIn = lv.wLvlAgentCodeIn
-		AND ctf.wIOUAgentCodeIn = lv.wAgentCodeIn
-		AND lv.wExpireYearMth = ''
-
-		LEFT JOIN dbo.eIOUTran iou
-		ON ctf.wIOURid = iou.RowID
-		AND ctf.wIOURefNo = iou.wRefNo
-
-		LEFT JOIN dbo.eSpecialIOUTran spiou
-		ON ctf.wIOURid = spiou.RowID
-		AND ctf.wIOURefNo = spiou.wRefNo
-
-		WHERE ctf.wSettleAmt < ctf.wFreezeAmt
-
-		GROUP BY ctf.wAgentCodeIn,ctf.wAgentLevel,iou.wRollSource,spiou.wRollSource,iou.wTranType,spiou.wTranType,iou.wIOUType,spiou.wType,ctf.wIsDirect
-	)
-
-	INSERT INTO #tmpAgentFreeze
-	SELECT af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource, 
-	SUM(af.wIOUFreezeAmt) AS wIOUFreezeAmt, SUM(af.wIOUFreezeAmt_OD) AS wIOUFreezeAmt_OD ,
-	SUM(CASE WHEN af.wIsDirect = 'Y' THEN af.wIOUFreezeAmt ELSE 0 END) AS wIOUFreezeAmt_Direct, SUM(CASE WHEN af.wIsDirect = 'Y' THEN af.wIOUFreezeAmt_OD ELSE 0 END) AS wIOUFreezeAmt_OD_Direct
-	FROM cteAgentFreeze af 
-	GROUP BY af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource
-
-	--SELECT * FROM #tmpAgentFreeze
-	---------------------------------------------------------------------------------------------------------------------
-	--同線同層凍結 
-	--即....下線..凍結同線但非自己下線戶口
-	--解凍額向上推
-
-	;WITH cteAgentFreeze AS (
-		SELECT ctf.wAgentCodeIn
-		,ctf.wAgentLevel
-		,ISNULL(iou.wIOUType,spiou.wType) AS wMType
-		,CASE WHEN ISNULL(ISNULL(iou.wRollSource,spiou.wRollSource),'') = '' THEN 
-			CASE 
-				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'SO' THEN 'CAPITAL'
-				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'IO' THEN 'IOU'
-				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
-			END
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
-			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
-			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
-
-		,SUM((ctf.wFreezeAmt - ctf.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType,spiou.wRateType) = 'D' THEN (1/curr.wFxRate) ELSE (ctf.wSourceFxRate * (1 / currSrc.wFxRate)) END) AS wIOUFreezeAmt
-
-		,SUM((ctf.wFreezeAmt - ctf.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType,spiou.wRateType) = 'D' THEN (1/curr.wFxRate) ELSE (ctf.wSourceFxRate * (1 / currSrc.wFxRate)) END
-		* CASE WHEN DATEADD(DAY, ISNULL(iou.wCreditDay,spiou.wCreditDay), CAST(ISNULL(iou.wCheckOutDateTime,spiou.wCheckOutDateTime) AS DATE)) < dbo.fnUTC8Now() THEN 1 ELSE 0 END
-		) AS wIOUFreezeAmt_OD
-		,ctf.wIsDirect
-		FROM #tmpAgentFreeze_Source ctf
-		INNER JOIN #tmpCurrRate curr
-		ON curr.wCurrCode = @pCurrCode
-		AND curr.wToCurrCode = ctf.wCurrCode
-		INNER JOIN #tmpCurrRate currSrc
-		ON currSrc.wCurrCode = @pCurrCode
-		AND currSrc.wToCurrCode = ctf.wSourceCurrCode
-		
-		LEFT JOIN dbo.mAgentLevel lv
-		ON ctf.wAgentCodeIn = lv.wLvlAgentCodeIn
-		AND ctf.wIOUAgentCodeIn = lv.wAgentCodeIn
-		AND lv.wExpireYearMth = ''
-
-		LEFT JOIN dbo.eIOUTran iou
-		ON ctf.wIOURid = iou.RowID
-		AND ctf.wIOURefNo = iou.wRefNo
-
-		LEFT JOIN dbo.eSpecialIOUTran spiou
-		ON ctf.wIOURid = spiou.RowID
-		AND ctf.wIOURefNo = spiou.wRefNo
-
-		WHERE ctf.wSettleAmt < ctf.wFreezeAmt
-		AND lv.wAgentCodeIn IS NULL
-
-		GROUP BY ctf.wAgentCodeIn,ctf.wAgentLevel,iou.wRollSource,spiou.wRollSource,iou.wTranType,spiou.wTranType,iou.wIOUType,spiou.wType,ctf.wIsDirect
-	), cteAgentFreeze_Grp AS (
-		SELECT af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource, SUM(af.wIOUFreezeAmt) AS wIOUFreezeAmt, SUM(af.wIOUFreezeAmt_OD) AS wIOUFreezeAmt_OD,af.wIsDirect 
-		FROM cteAgentFreeze af 
-		GROUP BY af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource,af.wIsDirect
-	), cteAgentFreeze_UpAgent AS (
-		SELECT lv.wLvlAgentCodeIn AS wAgentCodeIn,grp.wAgentLevel -1 AS wAgentLevel,grp.wMType,grp.wRollSource, grp.wIOUFreezeAmt , grp.wIOUFreezeAmt_OD , grp.wIsDirect
-		FROM cteAgentFreeze_Grp grp
-		INNER JOIN dbo.mAgentLevel lv
-		ON grp.wAgentCodeIn = lv.wAgentCodeIn
-		AND lv.wAgentLevel = grp.wAgentLevel -1
-		AND ISNULL(lv.wExpireYearMth,'') = ''
-	), cteAgentFreeze_UpAgentGrp AS (
-		SELECT af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource, 
-		SUM(af.wIOUFreezeAmt) AS wIOUFreezeAmt, SUM(af.wIOUFreezeAmt_OD) AS wIOUFreezeAmt_OD, 
-		SUM(CASE WHEN af.wIsDirect = 'Y' THEN af.wIOUFreezeAmt ELSE 0 END) AS wIOUFreezeAmt_Direct, SUM(CASE WHEN af.wIsDirect = 'Y' THEN af.wIOUFreezeAmt_OD ELSE 0 END) AS wIOUFreezeAmt_OD_Direct
-		FROM cteAgentFreeze_UpAgent af 
-		GROUP BY af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource
-	)
-		
-	INSERT INTO #tmpAgentFreeze_Other
-	SELECT * FROM cteAgentFreeze_UpAgentGrp
-
-	--SELECT * FROM #tmpAgentFreeze_Other	
-
-	------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	---------------------------------------------------------------------------------------------------------------------	
 	--Get AgentIOU with Convert to HKD
 	CREATE TABLE #tmpAgentIOU(
 		wAgentCodeIn VARCHAR(14)
@@ -795,50 +602,166 @@ BEGIN
 	OR (@pCreditType = 'F' AND iou.wMType IN ('IOU','F','CH'))
 	
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	--凍結數
+
+	CREATE TABLE #tmpAgentFreeze_Source (
+		wAgentCodeIn VARCHAR(14)
+		,wAgentLevel INT
+		,wIOUAgentCodeIn VARCHAR(14)
+		,wIOUAgentLevel INT
+		,wIOURid BIGINT
+		,wIOURefNo VARCHAR(15)
+		,wFreezeAmt NUMERIC(18,4)
+		,wSettleAmt NUMERIC(18,4)
+		,wCurrCode VARCHAR(3)
+		,wFxRate NUMERIC(18,6)
+		,wIsDirect CHAR(1)
+		,wSourceCurrCode VARCHAR(3)
+		,wSourceFxRate NUMERIC(12,6)
+	)
+
+	CREATE INDEX tmpAgentFreeze_Source_idx ON #tmpAgentFreeze_Source (wAgentCodeIn ASC, wIOUAgentCodeIn ASC)
+
+	CREATE TABLE #tmpAgentFreeze(
+		wAgentCodeIn VARCHAR(14)
+		, wAgentLevel int
+		, wMType VARCHAR(5)
+		, wRollSource VARCHAR(15)
+		, wIOUFreezeAmt NUMERIC(18,4)
+		, wIOUFreezeAmt_OD NUMERIC(18,4)		
+		, wIOUFreezeAmt_Direct NUMERIC(18,4)
+		, wIOUFreezeAmt_OD_Direct NUMERIC(18,4)
+	)
+
+	CREATE INDEX tmpAgentFreeze_idx ON #tmpAgentFreeze (wAgentCodeIn ASC)
+
+	CREATE TABLE #tmpAgentFreeze_Other(
+		wAgentCodeIn VARCHAR(14)
+		, wAgentLevel int
+		, wMType VARCHAR(5)
+		, wRollSource VARCHAR(15)
+		, wIOUFreezeAmt NUMERIC(18,4)
+		, wIOUFreezeAmt_OD NUMERIC(18,4)		
+		, wIOUFreezeAmt_Direct NUMERIC(18,4)
+		, wIOUFreezeAmt_OD_Direct NUMERIC(18,4)
+	)
+
+	CREATE INDEX tmpAgentFreeze_Other_idx ON #tmpAgentFreeze_Other (wAgentCodeIn ASC)
+
+	;WITH cteAllCapitalTranFreezeDtl AS (
+		SELECT ectfd.RowID, ectfd.wAgentCodeIn, ectfd.wIOUAgentCodeIn, ectfd.wIOURid, ectfd.wIOURefNo, ectfd.wFreezeAmt, ectfd.wSettleAmt, ectfd.wCurrCode, ectfd.wFxRate, ectfd.wEndDate, ectfd.wIOUType
+				,miou.wSourceCurrCode, miou.wSourceFxRate
+				,al.wAgentLevel as wAgentLvl_ASCV2_AgentLevel, ald.wAgentLevel as wAgentLvl_ASCV2_IOUAgentLevel
+				,CASE WHEN al.wAgentLevel >= dla.wlvlAgentLevel THEN 'Y' ELSE 'N' END AS wIsDirect
+		FROM 
+			#tmpAgentLvl_ASCV2 al
+			INNER JOIN dbo.eCapitalTranFreezeDtl AS ectfd WITH (nolock) ON ectfd.wAgentCodeIn = al.wAgentCodeIn
+			INNER JOIN dbo.mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo
+			INNER JOIN #tmpAgentLvl_ASCV2 ald ON ectfd.wIOUAgentCodeIn = ald.wAgentCodeIn
+			INNER JOIN	#tmpDownLineAgent_ASCV2 dla ON ectfd.wIOUAgentCodeIn = dla.wAgentCodeIn		
+		WHERE wEndDate is NULL	-- outstanding ?
+			AND (@pCreditType = 'A'
+					OR (@pCreditType = 'I' AND ectfd.wIOUType IN ('IOU','CH'))
+					OR (@pCreditType = 'Y' AND ectfd.wIOUType IN ('IOU','Y','CH'))
+					OR (@pCreditType = 'F' AND ectfd.wIOUType IN ('IOU','F','CH'))
+				)				
+		--UNION ALL
+		--SELECT RowID, wAgentCodeIn, wIOUAgentCodeIn, wIOURid, wIOURefNo, wFreezeAmt, wSettleAmt, wCurrCode, wFxRate, wEndDate, wIOUType 
+		--FROM arch.vwCapitalTranFreezeDtl AS vctfd WITH (nolock) 
+	)
+	INSERT INTO #tmpAgentFreeze_Source (wAgentCodeIn, wAgentLevel, wIOUAgentCodeIn, wIOUAgentLevel, wIOURid, wIOURefNo, wFreezeAmt, wSettleAmt, wCurrCode, wFxRate, wIsDirect, wSourceCurrCode, wSourceFxRate)
+	SELECT ctf.wAgentCodeIn
+	,ctf.wAgentLvl_ASCV2_AgentLevel
+	,ctf.wIOUAgentCodeIn
+	,ctf.wAgentLvl_ASCV2_IOUAgentLevel AS wIOUAgentLevel
+	,ctf.wIOURid
+	,ctf.wIOURefNo
+	,SUM(ctf.wFreezeAmt) AS wFreezeAmt
+	,SUM(ctf.wSettleAmt) AS wSettleAmt
+	,ctf.wCurrCode
+	,ctf.wFxRate
+	,ctf.wIsDirect
+	,ctf.wSourceCurrCode
+	,ctf.wSourceFxRate
+	FROM cteAllCapitalTranFreezeDtl ctf
+	GROUP BY ctf.wAgentCodeIn
+	,ctf.wAgentLvl_ASCV2_AgentLevel
+	,ctf.wIOUAgentCodeIn
+	,ctf.wAgentLvl_ASCV2_IOUAgentLevel 
+	,ctf.wIOURid
+	,ctf.wIOURefNo
+	,ctf.wCurrCode
+	,ctf.wFxRate
+	,ctf.wIsDirect
+	,ctf.wSourceCurrCode
+	,ctf.wSourceFxRate
+
+	--SELECT * FROM #tmpAgentFreeze_Source
+	----------------------------------------------------------------------------------------------------------------------------------------
 	--Cal 凍柴
 
-	;WITH cteMaxIOUHold_u AS (
-		SELECT 
-		ROW_NUMBER() OVER (ORDER BY u.wGuid) AS tmpID
-		,al.wAgentCodeIn
-		,u.wGuid AS wGuid
-		,SUM(u.wMaxIOUHoldAmt) AS wMaxIOUHoldAmt
-		,SUM(u.wAmount) AS wTTLAmount
-		,SUM(u.wTotSetAmt) AS wTTLTotSetAmt
-		,CASE WHEN SUM(u.wMaxIOUHoldAmt) <= SUM(u.wAmount-u.wTotSetAmt) THEN SUM(u.wMaxIOUHoldAmt) ELSE SUM(u.wAmount-u.wTotSetAmt) END AS wOutStandingHoldAmt
-		FROM #tmpAgentLvl_ASCV2 al
-		LEFT JOIN dbo.eIOUTran u
-		ON al.wAgentCodeIn = u.wAgentCodeIn
-		AND RIGHT(u.wTranType,1) = 'O'
-		GROUP BY al.wAgentCodeIn,u.wGuid
-		HAVING SUM(u.wMaxIOUHoldAmt) > 0
-		AND SUM(u.wAmount-u.wTotSetAmt) > 0
+	CREATE TABLE #sMaxIOUHold ( [tmpID] bigint, [wAgentCodeIn] varchar(14), [wGuid] varchar(30), [wMaxIOUHoldAmt] decimal(38,4), [wTTLAmount] decimal(38,4), [wTTLTotSetAmt] decimal(38,4), [wOutStandingHoldAmt] decimal(38,4), [wTTLFreezeAmt] decimal(38,4) )
 
-
-	), cteMaxIOUHold AS (
+	;WITH cteAllIOUTran AS (
+		  SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus FROM dbo.eIOUTran AS eit WITH (NOLOCK)
+		  --UNION ALL
+		  --SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus FROM arch.vwIOUTran AS vit WITH (NOLOCK)
+	)	
 	
-		SELECT * FROM cteMaxIOUHold_u
+	INSERT INTO #sMaxIOUHold([tmpID], [wAgentCodeIn], [wGuid], [wMaxIOUHoldAmt], [wTTLAmount], [wTTLTotSetAmt], [wOutStandingHoldAmt], [wTTLFreezeAmt])
+	SELECT 
+	ROW_NUMBER() OVER (ORDER BY u.wGuid) AS tmpID
+	,al.wAgentCodeIn
+	,u.wGuid AS wGuid
+	,SUM(u.wMaxIOUHoldAmt) AS wMaxIOUHoldAmt
+	,SUM(u.wAmount) AS wTTLAmount
+	,SUM(u.wTotSetAmt) AS wTTLTotSetAmt
+	,CASE WHEN SUM(u.wMaxIOUHoldAmt) <= SUM(u.wAmount-u.wTotSetAmt) THEN SUM(u.wMaxIOUHoldAmt) ELSE SUM(u.wAmount-u.wTotSetAmt) END AS wOutStandingHoldAmt
+	,SUM(ISNULL(tafs.wFreezeAmt,0)) AS wTTLFreezeAmt
+	FROM #tmpAgentLvl_ASCV2 al
+	LEFT JOIN cteAllIOUTran u
+	ON al.wAgentCodeIn = u.wAgentCodeIn		
+	AND u.wTranType IN ('CIO','IO','SO','PO')
+	LEFT JOIN #tmpAgentFreeze_Source tafs
+	ON u.wAgentCodeIn = tafs.wIOUAgentCodeIn
+	AND u.wRefNo = tafs.wIOURefNo
+	AND u.RowID = tafs.wIOURid
+	GROUP BY al.wAgentCodeIn,u.wGuid
+	HAVING SUM(u.wMaxIOUHoldAmt) > 0
+	AND SUM(u.wAmount-u.wTotSetAmt) > 0
 
-		UNION
+	DECLARE @vCntIOUHold BIGINT = 0;
+	SELECT @vCntIOUHold = COUNT(*) FROM #sMaxIOUHold;
+	
+	INSERT INTO #sMaxIOUHold([tmpID], [wAgentCodeIn], [wGuid], [wMaxIOUHoldAmt], [wTTLAmount], [wTTLTotSetAmt], [wOutStandingHoldAmt], [wTTLFreezeAmt])
+	SELECT 
+	ROW_NUMBER() OVER (ORDER BY u.wGuid) + @vCntIOUHold AS tmpID
+	,al.wAgentCodeIn
+	,u.wGuid AS wGuid
+	,SUM(u.wMaxIOUHoldAmt) AS wMaxIOUHoldAmt
+	,SUM(u.wAmount) AS wTTLAmount
+	,SUM(u.wTotSetAmt) AS wTTLTotSetAmt
+	,CASE WHEN SUM(u.wMaxIOUHoldAmt) <= SUM(u.wAmount-u.wTotSetAmt) THEN SUM(u.wMaxIOUHoldAmt) ELSE SUM(u.wAmount-u.wTotSetAmt) END AS wOutStandingHoldAmt
+	,SUM(ISNULL(tafs.wFreezeAmt,0)) AS wTTLFreezeAmt
+	FROM #tmpAgentLvl_ASCV2 al
+	LEFT JOIN dbo.eSpecialIOUTran u
+	ON al.wAgentCodeIn = u.wAgentCodeIn
+	AND u.wTranType IN ('CIO','CWO','IO','SO','TSO')
+	LEFT JOIN #tmpAgentFreeze_Source tafs
+	ON u.wAgentCodeIn = tafs.wIOUAgentCodeIn
+	AND u.wRefNo = tafs.wIOURefNo
+	AND u.RowID = tafs.wIOURid
+	GROUP BY al.wAgentCodeIn,u.wGuid
+	HAVING SUM(u.wMaxIOUHoldAmt) > 0
+	AND SUM(u.wAmount-u.wTotSetAmt) > 0	
 
-		SELECT 
-		ROW_NUMBER() OVER (ORDER BY u.wGuid) + (SELECT COUNT(*) FROM cteMaxIOUHold_u) AS tmpID
-		,al.wAgentCodeIn
-		,u.wGuid AS wGuid
-		,SUM(u.wMaxIOUHoldAmt) AS wMaxIOUHoldAmt
-		,SUM(u.wAmount) AS wTTLAmount
-		,SUM(u.wTotSetAmt) AS wTTLTotSetAmt
-		,CASE WHEN SUM(u.wMaxIOUHoldAmt) <= SUM(u.wAmount-u.wTotSetAmt) THEN SUM(u.wMaxIOUHoldAmt) ELSE SUM(u.wAmount-u.wTotSetAmt) END AS wOutStandingHoldAmt
-		FROM #tmpAgentLvl_ASCV2 al
-		LEFT JOIN dbo.eSpecialIOUTran u
-		ON al.wAgentCodeIn = u.wAgentCodeIn
-		AND RIGHT(u.wTranType,1) = 'O'
-		GROUP BY al.wAgentCodeIn,u.wGuid
-		HAVING SUM(u.wMaxIOUHoldAmt) > 0
-		AND SUM(u.wAmount-u.wTotSetAmt) > 0
 
+	;WITH cteAllIOUTran AS (
+		  SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus FROM dbo.eIOUTran AS eit WITH (NOLOCK)
+		  --UNION ALL
+		  --SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 	)
-	
+
 	SELECT 
 		mih.*,
 		ISNULL(u.wRefNo, spu.wRefNo) AS wRefNo,
@@ -846,10 +769,11 @@ BEGIN
 		ISNULL(u.wAmount, spu.wAmount) AS wAmount,
 		ISNULL(u.wTotSetAmt, u.wTotSetAmt) AS wTotSetAmt,
 		ISNULL(u.wMaxIOUHoldAmt, spu.wMaxIOUHoldAmt) AS wIOUHoldAmt,
-		0 AS wRealMaxIOUHoldAmt
+		0 AS wRealMaxIOUHoldAmt,		
+		0 AS wRealFreezeAmt
 	INTO #tmpMaxIOUHold
-	FROM cteMaxIOUHold mih
-	LEFT JOIN dbo.eIOUTran u
+	FROM #sMaxIOUHold mih
+	LEFT JOIN cteAllIOUTran u
 	ON mih.wAgentCodeIn = u.wAgentCodeIn
 	AND mih.wGuid = u.wGuid
 	AND u.wStatus = 'O'
@@ -860,12 +784,16 @@ BEGIN
 
 	DECLARE @smhLoopIndex INT = 1 ,
 			@smhLoopCount INT = (SELECT ISNULL(MAX(tmpID),0) FROM #tmpMaxIOUHold),
-			@stmpOutStandingHoldAmt DECIMAL(18,6),@stmpOutStandingHoldAmt_Org DECIMAL(18,6)
+			@stmpOutStandingHoldAmt DECIMAL(18,6),@stmpOutStandingHoldAmt_Org DECIMAL(18,6),
+			@stmpTTLFreezeAmt DECIMAL(18,6),@stmpTTLFreezeAmt_Org DECIMAL(18,6)
+
 
 	WHILE	@smhLoopIndex <= @smhLoopCount
 	BEGIN
 		SELECT TOP 1 @stmpOutStandingHoldAmt = tmih.wOutStandingHoldAmt,
-		@stmpOutStandingHoldAmt_Org = tmih.wOutStandingHoldAmt 
+		@stmpOutStandingHoldAmt_Org = tmih.wOutStandingHoldAmt,
+		@stmpTTLFreezeAmt = tmih.wTTLFreezeAmt,
+		@stmpTTLFreezeAmt_Org = tmih.wTTLFreezeAmt 
 		FROM #tmpMaxIOUHold tmih WHERE tmih.tmpID = @smhLoopIndex
 	
 		;WITH cteOrder AS (
@@ -876,7 +804,10 @@ BEGIN
 		UPDATE tmih SET 
 		tmih.wRealMaxIOUHoldAmt = @stmpOutStandingHoldAmt_Org - @stmpOutStandingHoldAmt 
 		,@stmpOutStandingHoldAmt_Org = CASE WHEN @stmpOutStandingHoldAmt_Org != @stmpOutStandingHoldAmt THEN @stmpOutStandingHoldAmt ELSE @stmpOutStandingHoldAmt_Org END
-		,@stmpOutStandingHoldAmt = CASE WHEN  @stmpOutStandingHoldAmt - wIOUHoldAmt < 0 THEN 0 ELSE @stmpOutStandingHoldAmt - wIOUHoldAmt END 
+		,@stmpOutStandingHoldAmt = CASE WHEN  @stmpOutStandingHoldAmt - wIOUHoldAmt < 0 THEN 0 ELSE @stmpOutStandingHoldAmt - wIOUHoldAmt END 		
+		--,tmih.wRealFreezeAmt = @stmpTTLFreezeAmt_Org - @stmpTTLFreezeAmt
+		--,@stmpTTLFreezeAmt_Org = CASE WHEN @stmpTTLFreezeAmt_Org != @stmpTTLFreezeAmt THEN @stmpTTLFreezeAmt ELSE @stmpTTLFreezeAmt_Org END
+		--,@stmpTTLFreezeAmt = CASE WHEN  @stmpTTLFreezeAmt - @stmpOutStandingHoldAmt_Org - @stmpOutStandingHoldAmt < 0 THEN 0 ELSE @stmpTTLFreezeAmt - @stmpOutStandingHoldAmt_Org - @stmpOutStandingHoldAmt END 
 		FROM cteOrder tmih
 
 		IF	(@stmpOutStandingHoldAmt > 0 )
@@ -891,12 +822,166 @@ BEGIN
 			FROM cteOrder tmih
 		END
 
+		;WITH cteOrder AS (
+			SELECT TOP 10000 *
+			FROM #tmpMaxIOUHold tmih WHERE tmih.tmpID = @smhLoopIndex ORDER BY tmih.wTotSetAmt 
+		)
+		
+		UPDATE tmih SET 
+		tmih.wRealFreezeAmt = @stmpTTLFreezeAmt_Org - @stmpTTLFreezeAmt 
+		,@stmpTTLFreezeAmt_Org = CASE WHEN @stmpTTLFreezeAmt_Org != @stmpTTLFreezeAmt THEN @stmpTTLFreezeAmt ELSE @stmpTTLFreezeAmt_Org END
+		,@stmpTTLFreezeAmt = CASE WHEN  @stmpTTLFreezeAmt - wRealMaxIOUHoldAmt < 0 THEN 0 ELSE @stmpTTLFreezeAmt - wRealMaxIOUHoldAmt END 
+		FROM cteOrder tmih
+
 		SET @smhLoopIndex = @smhLoopIndex + 1
 	END
 
+	--PRINT 'P9 ' + FORMAT(getdate(),'mm:ss:ffffff')
 	--SELECT * FROM #tmpMaxIOUHold
-	
-	--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+		----------------------------------------------------------------------------------------------------------------------------------------
+	--修正凍M卡+凍柴數字
+
+	UPDATE fs SET fs.wFreezeAmt = ih.wRealFreezeAmt
+	FROM #tmpAgentFreeze_Source fs
+	INNER JOIN #tmpMaxIOUHold ih
+	ON fs.wIOUAgentCodeIn = ih.wAgentCodeIn
+	AND fs.wIOURid = ih.RowID
+	AND fs.wIOURefNo = ih.wRefNo
+
+	--PRINT 'P10 ' + FORMAT(getdate(),'mm:ss:ffffff')
+	----------------------------------------------------------------------------------------------------------------------------------------
+	--Get Agent Freeze Amt with Convert to HKD (自己凍自己下線Ｍ)
+	;WITH cteAgentFreeze AS (
+		SELECT ctf.wAgentCodeIn
+		,ctf.wAgentLevel
+		,ISNULL(iou.wIOUType,spiou.wType) AS wMType
+		,CASE WHEN ISNULL(ISNULL(iou.wRollSource,spiou.wRollSource),'') = '' THEN 
+			CASE 
+				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'SO' THEN 'CAPITAL'
+				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'IO' THEN 'IOU'
+				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
+				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'PO' THEN 'POKER'
+			END
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL'
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
+			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
+
+		,SUM((ctf.wFreezeAmt - ctf.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType,spiou.wRateType) = 'D' THEN (1/curr.wFxRate) ELSE (ctf.wSourceFxRate * (1 / currSrc.wFxRate)) END) AS wIOUFreezeAmt
+
+		,SUM((ctf.wFreezeAmt - ctf.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType,spiou.wRateType) = 'D' THEN (1/curr.wFxRate) ELSE (ctf.wSourceFxRate * (1 / currSrc.wFxRate)) END 
+		* CASE WHEN DATEADD(DAY, ISNULL(iou.wCreditDay,spiou.wCreditDay), CAST(ISNULL(iou.wCheckOutDateTime,spiou.wCheckOutDateTime) AS DATE)) < dbo.fnUTC8Now() THEN 1 ELSE 0 END
+		) AS wIOUFreezeAmt_OD
+		, ctf.wIsDirect
+		FROM #tmpAgentFreeze_Source ctf
+		INNER JOIN #tmpCurrRate curr
+		ON curr.wCurrCode = @pCurrCode
+		AND curr.wToCurrCode = ctf.wCurrCode
+		INNER JOIN #tmpCurrRate currSrc
+		ON currSrc.wCurrCode = @pCurrCode
+		AND currSrc.wToCurrCode = ctf.wSourceCurrCode
+
+		INNER JOIN dbo.mAgentLevel lv
+		ON ctf.wAgentCodeIn = lv.wLvlAgentCodeIn
+		AND ctf.wIOUAgentCodeIn = lv.wAgentCodeIn
+		AND lv.wExpireYearMth = ''
+
+		LEFT JOIN dbo.eIOUTran iou
+		ON ctf.wIOURid = iou.RowID
+		AND ctf.wIOURefNo = iou.wRefNo
+
+		LEFT JOIN dbo.eSpecialIOUTran spiou
+		ON ctf.wIOURid = spiou.RowID
+		AND ctf.wIOURefNo = spiou.wRefNo
+
+		WHERE ctf.wSettleAmt < ctf.wFreezeAmt
+
+		GROUP BY ctf.wAgentCodeIn,ctf.wAgentLevel,iou.wRollSource,spiou.wRollSource,iou.wTranType,spiou.wTranType,iou.wIOUType,spiou.wType,ctf.wIsDirect
+	)
+
+	INSERT INTO #tmpAgentFreeze
+	SELECT af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource, 
+	SUM(af.wIOUFreezeAmt) AS wIOUFreezeAmt, SUM(af.wIOUFreezeAmt_OD) AS wIOUFreezeAmt_OD ,
+	SUM(CASE WHEN af.wIsDirect = 'Y' THEN af.wIOUFreezeAmt ELSE 0 END) AS wIOUFreezeAmt_Direct, SUM(CASE WHEN af.wIsDirect = 'Y' THEN af.wIOUFreezeAmt_OD ELSE 0 END) AS wIOUFreezeAmt_OD_Direct
+	FROM cteAgentFreeze af 
+	GROUP BY af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource
+
+	--SELECT * FROM #tmpAgentFreeze
+	---------------------------------------------------------------------------------------------------------------------
+	--同線同層凍結 
+	--即....下線..凍結同線但非自己下線戶口
+	--解凍額向上推
+
+	;WITH cteAgentFreeze AS (
+		SELECT ctf.wAgentCodeIn
+		,ctf.wAgentLevel
+		,ISNULL(iou.wIOUType,spiou.wType) AS wMType
+		,CASE WHEN ISNULL(ISNULL(iou.wRollSource,spiou.wRollSource),'') = '' THEN 
+			CASE 
+				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'SO' THEN 'CAPITAL'
+				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'IO' THEN 'IOU'
+				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'CIO' THEN 'CIO'
+				WHEN ISNULL(iou.wTranType,spiou.wTranType) = 'PO' THEN 'POKER'
+			END
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
+			WHEN ISNULL(iou.wRollSource,spiou.wRollSource) IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
+			ELSE ISNULL(iou.wRollSource,spiou.wRollSource) END AS wRollSource
+
+		,SUM((ctf.wFreezeAmt - ctf.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType,spiou.wRateType) = 'D' THEN (1/curr.wFxRate) ELSE (ctf.wSourceFxRate * (1 / currSrc.wFxRate)) END) AS wIOUFreezeAmt
+
+		,SUM((ctf.wFreezeAmt - ctf.wSettleAmt) * CASE WHEN ISNULL(iou.wRateType,spiou.wRateType) = 'D' THEN (1/curr.wFxRate) ELSE (ctf.wSourceFxRate * (1 / currSrc.wFxRate)) END
+		* CASE WHEN DATEADD(DAY, ISNULL(iou.wCreditDay,spiou.wCreditDay), CAST(ISNULL(iou.wCheckOutDateTime,spiou.wCheckOutDateTime) AS DATE)) < dbo.fnUTC8Now() THEN 1 ELSE 0 END
+		) AS wIOUFreezeAmt_OD
+		,ctf.wIsDirect
+		FROM #tmpAgentFreeze_Source ctf
+		INNER JOIN #tmpCurrRate curr
+		ON curr.wCurrCode = @pCurrCode
+		AND curr.wToCurrCode = ctf.wCurrCode
+		INNER JOIN #tmpCurrRate currSrc
+		ON currSrc.wCurrCode = @pCurrCode
+		AND currSrc.wToCurrCode = ctf.wSourceCurrCode
+		
+		LEFT JOIN dbo.mAgentLevel lv
+		ON ctf.wAgentCodeIn = lv.wLvlAgentCodeIn
+		AND ctf.wIOUAgentCodeIn = lv.wAgentCodeIn
+		AND lv.wExpireYearMth = ''
+
+		LEFT JOIN dbo.eIOUTran iou
+		ON ctf.wIOURid = iou.RowID
+		AND ctf.wIOURefNo = iou.wRefNo
+
+		LEFT JOIN dbo.eSpecialIOUTran spiou
+		ON ctf.wIOURid = spiou.RowID
+		AND ctf.wIOURefNo = spiou.wRefNo
+
+		WHERE ctf.wSettleAmt < ctf.wFreezeAmt
+		AND lv.wAgentCodeIn IS NULL
+
+		GROUP BY ctf.wAgentCodeIn,ctf.wAgentLevel,iou.wRollSource,spiou.wRollSource,iou.wTranType,spiou.wTranType,iou.wIOUType,spiou.wType,ctf.wIsDirect
+	), cteAgentFreeze_Grp AS (
+		SELECT af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource, SUM(af.wIOUFreezeAmt) AS wIOUFreezeAmt, SUM(af.wIOUFreezeAmt_OD) AS wIOUFreezeAmt_OD,af.wIsDirect 
+		FROM cteAgentFreeze af 
+		GROUP BY af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource,af.wIsDirect
+	), cteAgentFreeze_UpAgent AS (
+		SELECT lv.wLvlAgentCodeIn AS wAgentCodeIn,grp.wAgentLevel -1 AS wAgentLevel,grp.wMType,grp.wRollSource, grp.wIOUFreezeAmt , grp.wIOUFreezeAmt_OD , grp.wIsDirect
+		FROM cteAgentFreeze_Grp grp
+		INNER JOIN dbo.mAgentLevel lv
+		ON grp.wAgentCodeIn = lv.wAgentCodeIn
+		AND lv.wAgentLevel = grp.wAgentLevel -1
+		AND ISNULL(lv.wExpireYearMth,'') = ''
+	), cteAgentFreeze_UpAgentGrp AS (
+		SELECT af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource, 
+		SUM(af.wIOUFreezeAmt) AS wIOUFreezeAmt, SUM(af.wIOUFreezeAmt_OD) AS wIOUFreezeAmt_OD, 
+		SUM(CASE WHEN af.wIsDirect = 'Y' THEN af.wIOUFreezeAmt ELSE 0 END) AS wIOUFreezeAmt_Direct, SUM(CASE WHEN af.wIsDirect = 'Y' THEN af.wIOUFreezeAmt_OD ELSE 0 END) AS wIOUFreezeAmt_OD_Direct
+		FROM cteAgentFreeze_UpAgent af 
+		GROUP BY af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource
+	)
+		
+	INSERT INTO #tmpAgentFreeze_Other
+	SELECT * FROM cteAgentFreeze_UpAgentGrp
+
+	--SELECT * FROM #tmpAgentFreeze_Other	
+
+	------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
 	
 	--Convert TranType to IOUSource when IOUSource is null or empty
 	;WITH cte_AgentIOU AS (
@@ -929,6 +1014,7 @@ BEGIN
 			WHEN iou.wTranType = 'SO' THEN 'CAPITAL'
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
+			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
 		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
@@ -981,6 +1067,7 @@ BEGIN
 			WHEN iou.wTranType = 'SO' THEN 'CAPITAL'
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
+			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
 		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','HOLD_COMM','HOLD_STORE') THEN 'CAPITAL' 
 		 WHEN iou.wRollSource IN ('MTHINT','MTHINT_M') THEN 'MTHINT' 
@@ -1027,6 +1114,7 @@ BEGIN
 			WHEN iou.wTranType = 'SO' THEN 'CAPITAL'
 			WHEN iou.wTranType = 'IO' THEN 'IOU'
 			WHEN iou.wTranType = 'CIO' THEN 'CIO'
+			WHEN iou.wTranType = 'PO' THEN 'POKER'
 		 END
 		 WHEN iou.wRollSource IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','HOLD_STORE','MTHINT','MTHINT_M') THEN 'CAPITAL' 
 		 ELSE iou.wRollSource END AS wRollSource
@@ -1076,7 +1164,7 @@ BEGIN
 	,SUM(iou.wOutstanding * CASE WHEN iou.wRateType = 'D' THEN (1/curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END) AS wOutstanding
 	,SUM(iou.wOutstanding 
 	* CASE WHEN iou.wRateType = 'D' THEN (1/curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END
-	* CASE WHEN iou.wIsSettle = 'Y' OR IOU.wMType = 'F' THEN 1 ELSE 0 END
+	* CASE WHEN iou.wIsSettle = 'Y' THEN 1 ELSE 0 END
 	* CASE WHEN iou.wTranType NOT IN ('CWO','TSO') THEN 1 ELSE 0 END) AS wRealOutstanding
 
 	,SUM(iou.wOutstanding 
@@ -1086,7 +1174,7 @@ BEGIN
 	,SUM(iou.wOutstanding 
 	* CASE WHEN iou.wOverdue = 'N' THEN 1 ELSE 0 END 
 	* CASE WHEN iou.wRateType = 'D' THEN (1/curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END
-	* CASE WHEN iou.wIsSettle = 'Y' OR IOU.wMType = 'F' THEN 1 ELSE 0 END
+	* CASE WHEN iou.wIsSettle = 'Y' THEN 1 ELSE 0 END
 	* CASE WHEN iou.wTranType NOT IN ('CWO','TSO') THEN 1 ELSE 0 END) AS wRealOutstanding_N
 	
 	,SUM(iou.wOutstanding 
@@ -1096,7 +1184,7 @@ BEGIN
 	,SUM(iou.wOutstanding 
 	* CASE WHEN iou.wOverdue = 'Y' THEN 1 ELSE 0 END 
 	* CASE WHEN iou.wRateType = 'D' THEN (1/curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END
-	* CASE WHEN iou.wIsSettle = 'Y' OR IOU.wMType = 'F' THEN 1 ELSE 0 END
+	* CASE WHEN iou.wIsSettle = 'Y' THEN 1 ELSE 0 END
 	* CASE WHEN iou.wTranType NOT IN ('CWO','TSO') THEN 1 ELSE 0 END) AS wRealOutstanding_OD
 
 	,SUM(iou.wOutstanding 
@@ -1316,6 +1404,7 @@ BEGIN
 		,wCreditAmtYellow NUMERIC(18,4)
 		,wCreditYellow_Type VARCHAR(2)
 		,wCreditAmtForeign NUMERIC(18,4)
+		,wPokerCreditAmt NUMERIC(18,4)
 		,wFreezeAmt NUMERIC(18,4)
 		,wIsDisplay	CHAR(1)
 	)
@@ -1350,6 +1439,7 @@ BEGIN
 		, ISNULL(SUM(ct.wCreditAmtYellow * (1/curr.wFxRate)),0) AS wCreditAmtYellow
 		, CASE WHEN ISNULL(ct.wCreditYellow_Type,'') = '' THEN 1 ELSE ISNULL(ct.wCreditYellow_Type,'') END AS wCreditYellow_Type
 		, ISNULL(SUM(ct.wCreditAmtForeign * (1/curr.wFxRate)),0) AS wCreditAmtForeign
+		, ISNULL(SUM(ct.wPokerCreditAmt * (1/curr.wFxRate)),0) AS wPokerCreditAmt
 		, MAX(ct.wCurrCode) AS wCurrCode
 		FROM #tmpAgentLvl_ASCV2 al
 		LEFT JOIN cte_AgentCreditFilter ct
@@ -1393,6 +1483,7 @@ BEGIN
 	, ac.wCreditAmtYellow
 	, ac.wCreditYellow_Type
 	, ac.wCreditAmtForeign
+	, ac.wPokerCreditAmt
 	, ISNULL(ab.wFreezeAmt,0) AS wFreezeAmt
 	, CASE WHEN ac.wIsDirectCreditAcc = 'Y' AND NOT(@sTopAgentLevel = 1 AND @pAddToTop = 'N') THEN 'N' ELSE 'Y' END AS wIsDisplay
 	--, CASE WHEN ac.wIsDirectCreditAcc = 'Y' THEN 'N' ELSE 'Y' END AS wIsDisplay
@@ -1406,6 +1497,8 @@ BEGIN
 	LEFT JOIN #tmpCurrRate curr
 		ON curr.wCurrCode = @pCurrCode
 		AND curr.wToCurrCode = ac.wCurrCode
+
+	
 
 	--SELECT N'股本,批額,月息,etc',* FROM #tmpAgentCredit 
 
@@ -1426,7 +1519,7 @@ BEGIN
 		,wCreditAmtYellow NUMERIC(18,4)
 		,wCreditYellow_Type VARCHAR(2)
 		,wCreditAmtForeign NUMERIC(18,4)
-
+		,wPokerCredit NUMERIC(18,4)
 		,wFreezeAmt NUMERIC(18,4)
 		,wTTLFreezeAmt NUMERIC(18,4)
 
@@ -1451,6 +1544,7 @@ BEGIN
 		,wIOUFreezeAmt_CH NUMERIC(18,4)
 		,wIOUFreezeAmt_Y NUMERIC(18,4)
 		,wIOUFreezeAmt_F NUMERIC(18,4)
+		,wIOUFreezeAmt_POKER NUMERIC(18,4)
 
 		--未過期
 		,wIOUFreezeAmt_CAP_N NUMERIC(18,4)
@@ -1462,6 +1556,7 @@ BEGIN
 		,wIOUFreezeAmt_CH_N NUMERIC(18,4)
 		,wIOUFreezeAmt_Y_N NUMERIC(18,4)
 		,wIOUFreezeAmt_F_N NUMERIC(18,4)
+		,wIOUFreezeAmt_POKER_N NUMERIC(18,4)
 
 		--已過期
 		,wIOUFreezeAmt_CAP_OD NUMERIC(18,4)
@@ -1473,6 +1568,7 @@ BEGIN
 		,wIOUFreezeAmt_CH_OD NUMERIC(18,4)
 		,wIOUFreezeAmt_Y_OD NUMERIC(18,4)
 		,wIOUFreezeAmt_F_OD NUMERIC(18,4)
+		,wIOUFreezeAmt_POKER_OD NUMERIC(18,4)
 
 		---------------------------------------------
 		--Freeze Other
@@ -1485,6 +1581,7 @@ BEGIN
 		,wOtherIOUFreezeAmt_CH NUMERIC(18,4)
 		,wOtherIOUFreezeAmt_Y NUMERIC(18,4)
 		,wOtherIOUFreezeAmt_F NUMERIC(18,4)
+		,wOtherIOUFreezeAmt_POKER NUMERIC(18,4)
 
 		--未過期
 		,wOtherIOUFreezeAmt_CAP_N NUMERIC(18,4)
@@ -1496,6 +1593,7 @@ BEGIN
 		,wOtherIOUFreezeAmt_CH_N NUMERIC(18,4)
 		,wOtherIOUFreezeAmt_Y_N NUMERIC(18,4)
 		,wOtherIOUFreezeAmt_F_N NUMERIC(18,4)
+		,wOtherIOUFreezeAmt_POKER_N NUMERIC(18,4)
 
 		--已過期
 		,wOtherIOUFreezeAmt_CAP_OD NUMERIC(18,4)
@@ -1507,6 +1605,7 @@ BEGIN
 		,wOtherIOUFreezeAmt_CH_OD NUMERIC(18,4)
 		,wOtherIOUFreezeAmt_Y_OD NUMERIC(18,4)
 		,wOtherIOUFreezeAmt_F_OD NUMERIC(18,4)
+		,wOtherIOUFreezeAmt_POKER_OD NUMERIC(18,4)
 
 		---------------------------------------------
 
@@ -1526,6 +1625,7 @@ BEGIN
 		,wOutstanding_F_loan NUMERIC(18,4)
 		,wOutstanding_F_Store NUMERIC(18,4)
 		,wOutstanding_F_NSettle NUMERIC(18,4)
+		,wOutstanding_POKER NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 未過期
 		,wOutstanding_CAP_N NUMERIC(18,4)
@@ -1539,6 +1639,7 @@ BEGIN
 		,wOutstanding_Y_N_loan NUMERIC(18,4)
 		,wOutstanding_F_N NUMERIC(18,4)
 		,wOutstanding_F_N_loan NUMERIC(18,4)
+		,wOutstanding_POKER_N NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 已過期
 		,wOutstanding_CAP_OD NUMERIC(18,4)
@@ -1552,6 +1653,7 @@ BEGIN
 		,wOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wOutstanding_F_OD NUMERIC(18,4)
 		,wOutstanding_F_OD_loan NUMERIC(18,4)
+		,wOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -1571,6 +1673,7 @@ BEGIN
 		,wTTLOutstanding_F_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_Store NUMERIC(18,4)
 		,wTTLOutstanding_F_NSettle NUMERIC(18,4)
+		,wTTLOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 總 借貸 -- 未過期
 		,wTTLOutstanding_CAP_N NUMERIC(18,4)
@@ -1584,6 +1687,7 @@ BEGIN
 		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_N NUMERIC(18,4)
 		,wTTLOutstanding_F_N_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 總 借貸 -- 已過期
 		,wTTLOutstanding_CAP_OD NUMERIC(18,4)
@@ -1597,6 +1701,7 @@ BEGIN
 		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_OD NUMERIC(18,4)
 		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -1610,6 +1715,7 @@ BEGIN
 		,wRealOutstanding_CH NUMERIC(18,4)
 		,wRealOutstanding_Y NUMERIC(18,4)
 		,wRealOutstanding_F NUMERIC(18,4)
+		,wRealOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 已扣凍M 借貸 -- 未過期
 		,wRealOutstanding_CAP_N NUMERIC(18,4)
@@ -1621,6 +1727,7 @@ BEGIN
 		,wRealOutstanding_CH_N NUMERIC(18,4)
 		,wRealOutstanding_Y_N NUMERIC(18,4)
 		,wRealOutstanding_F_N NUMERIC(18,4)
+		,wRealOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 已扣凍M 借貸 -- 已過期
 		,wRealOutstanding_CAP_OD NUMERIC(18,4)
@@ -1632,6 +1739,7 @@ BEGIN
 		,wRealOutstanding_CH_OD NUMERIC(18,4)
 		,wRealOutstanding_Y_OD NUMERIC(18,4)
 		,wRealOutstanding_F_OD NUMERIC(18,4)
+		,wRealOutstanding_POKER_OD NUMERIC(18,4)
 	)
 	CREATE INDEX tmpAgentCredit_Dtl_idx ON #tmpAgentCredit_Dtl (wAgentCodeIn ASC,wAgentLevel ASC)
 	CREATE INDEX tmpAgentCredit_Dtl_idx2 ON #tmpAgentCredit_Dtl (wAgentLevel ASC)
@@ -1650,7 +1758,7 @@ BEGIN
 		,ac.wCreditAmtYellow
 		,ac.wCreditYellow_Type
 		,ac.wCreditAmtForeign
-
+		,ac.wPokerCreditAmt
 		,ac.wFreezeAmt
 		,ac.wFreezeAmt AS wTTLFreezeAmt
 
@@ -1671,8 +1779,10 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wIOUFreezeAmt_Direct ELSE 0 END AS wIOUFreezeAmt_CH
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wIOUFreezeAmt_Direct ELSE 0 END AS wIOUFreezeAmt_Y
 		,CASE WHEN iou.wMType = 'F' THEN iou.wIOUFreezeAmt_Direct ELSE 0 END AS wIOUFreezeAmt_F
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wIOUFreezeAmt_Direct ELSE 0 END AS wIOUFreezeAmt_IOU
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wIOUFreezeAmt_Direct ELSE 0 END AS wIOUFreezeAmt_POKER
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wIOUFreezeAmt_Direct ELSE 0 END AS wIOUFreezeAmt_IOU
 		
+
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_CAP_N
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_MTH_N
 		,CASE WHEN iou.wRollSource = 'MASTER' AND iou.wMType = 'IOU' THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_MASTER_N
@@ -1681,7 +1791,9 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_CH_N
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_Y_N
 		,CASE WHEN iou.wMType = 'F' THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_F_N
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_IOU_N
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_POKER_N
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wIOUFreezeAmt_N_Direct ELSE 0 END AS wIOUFreezeAmt_IOU_N
+		
 
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wIOUFreezeAmt_OD_Direct ELSE 0 END AS wIOUFreezeAmt_CAP_OD
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wIOUFreezeAmt_OD_Direct ELSE 0 END AS wIOUFreezeAmt_MTH_OD
@@ -1691,7 +1803,9 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wIOUFreezeAmt_OD_Direct ELSE 0 END AS wIOUFreezeAmt_CH_OD
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wIOUFreezeAmt_OD_Direct ELSE 0 END AS wIOUFreezeAmt_Y_OD
 		,CASE WHEN iou.wMType = 'F' THEN iou.wIOUFreezeAmt_OD_Direct ELSE 0 END AS wIOUFreezeAmt_F_OD
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wIOUFreezeAmt_OD_Direct ELSE 0 END AS wIOUFreezeAmt_IOU_OD
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wIOUFreezeAmt_OD_Direct ELSE 0 END AS wIOUFreezeAmt_POKER_OD
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wIOUFreezeAmt_OD_Direct ELSE 0 END AS wIOUFreezeAmt_IOU_OD
+		
 		------------------------------------------------------------------------------------
 		--Freeze Other
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wOtherIOUFreezeAmt_Direct ELSE 0 END AS wOtherIOUFreezeAmt_CAP
@@ -1702,7 +1816,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOtherIOUFreezeAmt_Direct ELSE 0 END AS wOtherIOUFreezeAmt_CH
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOtherIOUFreezeAmt_Direct ELSE 0 END AS wOtherIOUFreezeAmt_Y
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOtherIOUFreezeAmt_Direct ELSE 0 END AS wOtherIOUFreezeAmt_F
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOtherIOUFreezeAmt_Direct ELSE 0 END AS wOtherIOUFreezeAmt_IOU
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOtherIOUFreezeAmt_Direct ELSE 0 END AS wOtherIOUFreezeAmt_POKER
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOtherIOUFreezeAmt_Direct ELSE 0 END AS wOtherIOUFreezeAmt_IOU
 		
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wOtherIOUFreezeAmt_N_Direct ELSE 0 END AS wOtherIOUFreezeAmt_CAP_N
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wOtherIOUFreezeAmt_N_Direct ELSE 0 END AS wOtherIOUFreezeAmt_MTH_N
@@ -1712,7 +1827,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOtherIOUFreezeAmt_N_Direct ELSE 0 END AS wOtherIOUFreezeAmt_CH_N
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOtherIOUFreezeAmt_N_Direct ELSE 0 END AS wOtherIOUFreezeAmt_Y_N
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOtherIOUFreezeAmt_N_Direct ELSE 0 END AS wOtherIOUFreezeAmt_F_N
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOtherIOUFreezeAmt_N_Direct ELSE 0 END AS wOtherIOUFreezeAmt_IOU_N
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOtherIOUFreezeAmt_N_Direct ELSE 0 END AS wOtherIOUFreezeAmt_POKER_N
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOtherIOUFreezeAmt_N_Direct ELSE 0 END AS wOtherIOUFreezeAmt_IOU_N
 
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wOtherIOUFreezeAmt_OD_Direct ELSE 0 END AS wOtherIOUFreezeAmt_CAP_OD
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wOtherIOUFreezeAmt_OD_Direct ELSE 0 END AS wOtherIOUFreezeAmt_MTH_OD
@@ -1722,7 +1838,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOtherIOUFreezeAmt_OD_Direct ELSE 0 END AS wOtherIOUFreezeAmt_CH_OD
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOtherIOUFreezeAmt_OD_Direct ELSE 0 END AS wOtherIOUFreezeAmt_Y_OD
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOtherIOUFreezeAmt_OD_Direct ELSE 0 END AS wOtherIOUFreezeAmt_F_OD
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOtherIOUFreezeAmt_OD_Direct ELSE 0 END AS wOtherIOUFreezeAmt_IOU_OD
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOtherIOUFreezeAmt_OD_Direct ELSE 0 END AS wOtherIOUFreezeAmt_POKER_OD
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOtherIOUFreezeAmt_OD_Direct ELSE 0 END AS wOtherIOUFreezeAmt_IOU_OD
 		
 		------------------------------------------------------------------------------------
 
@@ -1734,7 +1851,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOutstanding ELSE 0 END AS wOutstanding_CH
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding ELSE 0 END AS wOutstanding_Y
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding ELSE 0 END AS wOutstanding_F
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOutstanding ELSE 0 END AS wOutstanding_IOU
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOutstanding ELSE 0 END AS wOutstanding_POKER
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOutstanding ELSE 0 END AS wOutstanding_IOU		
 
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wOutstanding_N ELSE 0 END AS wOutstanding_CAP_N
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wOutstanding_N ELSE 0 END AS wOutstanding_MTH_N
@@ -1744,7 +1862,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOutstanding_N ELSE 0 END AS wOutstanding_CH_N
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding_N ELSE 0 END AS wOutstanding_Y_N
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding_N ELSE 0 END AS wOutstanding_F_N
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOutstanding_N ELSE 0 END AS wOutstanding_IOU_N
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOutstanding_N ELSE 0 END AS wOutstanding_POKER_N
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOutstanding_N ELSE 0 END AS wOutstanding_IOU_N	
 
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wOutstanding_OD ELSE 0 END AS wOutstanding_CAP_OD
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wOutstanding_OD ELSE 0 END AS wOutstanding_MTH_OD
@@ -1754,7 +1873,9 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOutstanding_OD ELSE 0 END AS wOutstanding_CH_OD
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding_OD ELSE 0 END AS wOutstanding_Y_OD
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding_OD ELSE 0 END AS wOutstanding_F_OD
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOutstanding_OD ELSE 0 END AS wOutstanding_IOU_OD
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOutstanding_OD ELSE 0 END AS wOutstanding_POKER_OD
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOutstanding_OD ELSE 0 END AS wOutstanding_IOU_OD
+		
 
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding_loan ELSE 0 END AS wOutstanding_Y_loan
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding_N_loan ELSE 0 END AS wOutstanding_Y_N_loan
@@ -1767,6 +1888,7 @@ BEGIN
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding_OD_loan ELSE 0 END AS wOutstanding_F_OD_loan
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding_Store ELSE 0 END AS wOutstanding_F_Store
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding_NSettle ELSE 0 END AS wOutstanding_F_NSettle
+
 		
 		------------------------------------------------------------------------------
 
@@ -1778,7 +1900,9 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOutstanding ELSE 0 END AS wTTLOutstanding_CH
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding ELSE 0 END AS wTTLOutstanding_Y
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding ELSE 0 END AS wTTLOutstanding_F
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOutstanding ELSE 0 END AS wTTLOutstanding_IOU
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOutstanding ELSE 0 END AS wTTLOutstanding_POKER
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOutstanding ELSE 0 END AS wTTLOutstanding_IOU
+		
 
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wOutstanding_N ELSE 0 END AS wTTLOutstanding_CAP_N
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wOutstanding_N ELSE 0 END AS wTTLOutstanding_MTH_N
@@ -1788,7 +1912,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOutstanding_N ELSE 0 END AS wTTLOutstanding_CH_N
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding_N ELSE 0 END AS wTTLOutstanding_Y_N
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding_N ELSE 0 END AS wTTLOutstanding_F_N
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOutstanding_N ELSE 0 END AS wTTLOutstanding_IOU_N
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOutstanding_N ELSE 0 END AS wTTLOutstanding_POKER_N
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOutstanding_N ELSE 0 END AS wTTLOutstanding_IOU_N
 
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wOutstanding_OD ELSE 0 END AS wTTLOutstanding_CAP_OD
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wOutstanding_OD ELSE 0 END AS wTTLOutstanding_MTH_OD
@@ -1798,7 +1923,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wOutstanding_OD ELSE 0 END AS wTTLOutstanding_CH_OD
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding_OD ELSE 0 END AS wTTLOutstanding_Y_OD
 		,CASE WHEN iou.wMType = 'F' THEN iou.wOutstanding_OD ELSE 0 END AS wTTLOutstanding_F_OD
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wOutstanding_OD ELSE 0 END AS wTTLOutstanding_IOU_OD
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wOutstanding_OD ELSE 0 END AS wTTLOutstanding_POKER_OD
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wOutstanding_OD ELSE 0 END AS wTTLOutstanding_IOU_OD
 
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding_loan ELSE 0 END AS wTTLOutstanding_Y_loan
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wOutstanding_N_loan ELSE 0 END AS wTTLOutstanding_Y_N_loan
@@ -1822,7 +1948,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wRealOutstanding ELSE 0 END AS wRealOutstanding_CH
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wRealOutstanding ELSE 0 END AS wRealOutstanding_Y
 		,CASE WHEN iou.wMType = 'F' THEN iou.wRealOutstanding ELSE 0 END AS wRealOutstanding_F
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wRealOutstanding ELSE 0 END AS wRealOutstanding_IOU
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wRealOutstanding ELSE 0 END AS wRealOutstanding_POKER
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wRealOutstanding ELSE 0 END AS wRealOutstanding_IOU
 
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wRealOutstanding_N ELSE 0 END AS wRealOutstanding_CAP_N
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wRealOutstanding_N ELSE 0 END AS wRealOutstanding_MTH_N
@@ -1832,7 +1959,8 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wRealOutstanding_N ELSE 0 END AS wRealOutstanding_CH_N
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wRealOutstanding_N ELSE 0 END AS wRealOutstanding_Y_N
 		,CASE WHEN iou.wMType = 'F' THEN iou.wRealOutstanding_N ELSE 0 END AS wRealOutstanding_F_N
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wRealOutstanding_N ELSE 0 END AS wRealOutstanding_IOU_N
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wRealOutstanding_N ELSE 0 END AS wRealOutstanding_POKER_N
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wRealOutstanding_N ELSE 0 END AS wRealOutstanding_IOU_N
 
 		,CASE WHEN iou.wRollSource = 'CAPITAL' AND iou.wMType = 'IOU' THEN iou.wRealOutstanding_OD ELSE 0 END AS wRealOutstanding_CAP_OD
 		,CASE WHEN iou.wRollSource = 'MTHINT' AND iou.wMType = 'IOU' THEN iou.wRealOutstanding_OD ELSE 0 END AS wRealOutstanding_MTH_OD
@@ -1842,8 +1970,9 @@ BEGIN
 		,CASE WHEN iou.wMType = 'CH' THEN iou.wRealOutstanding_OD ELSE 0 END AS wRealOutstanding_CH_OD
 		,CASE WHEN iou.wMType = 'Y' THEN iou.wRealOutstanding_OD ELSE 0 END AS wRealOutstanding_Y_OD
 		,CASE WHEN iou.wMType = 'F' THEN iou.wRealOutstanding_OD ELSE 0 END AS wRealOutstanding_F_OD
-		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO') THEN iou.wRealOutstanding_OD ELSE 0 END AS wRealOutstanding_IOU_OD
-	
+		,CASE WHEN iou.wRollSource = 'POKER' AND iou.wMType = 'IOU' THEN iou.wRealOutstanding_OD ELSE 0 END AS wRealOutstanding_POKER_OD
+		,CASE WHEN iou.wMType = 'IOU' AND iou.wRollSource NOT IN ('CAPITAL','MTHINT','MASTER','CREDIT','CIO','POKER') THEN iou.wRealOutstanding_OD ELSE 0 END AS wRealOutstanding_IOU_OD
+
 		FROM #tmpAgentCredit ac
 		LEFT JOIN #tmpAgentIOU iou
 		ON ac.wAgentCodeIn = iou.wAgentCodeIn
@@ -1864,7 +1993,7 @@ BEGIN
 		,ISNULL(ac.wCreditAmtYellow,0) AS wCreditAmtYellow
 		,ISNULL(ac.wCreditYellow_Type,1) AS wCreditYellow_Type
 		,ISNULL(ac.wCreditAmtForeign,0) AS wCreditAmtForeign
-
+		,ISNULL(ac.wPokerCreditAmt,0) AS wPokerCreditAmt
 		,ISNULL(ac.wFreezeAmt,0) AS wFreezeAmt
 		,ISNULL(ac.wFreezeAmt,0) AS wTTLFreezeAmt
 
@@ -1890,6 +2019,7 @@ BEGIN
 		,SUM(wIOUFreezeAmt_CH) AS wIOUFreezeAmt_CH
 		,SUM(wIOUFreezeAmt_Y) AS wIOUFreezeAmt_Y 
 		,SUM(wIOUFreezeAmt_F) AS wIOUFreezeAmt_F 
+		,SUM(wIOUFreezeAmt_POKER) AS wIOUFreezeAmt_POKER 
 
 		,SUM(wIOUFreezeAmt_CAP_N) AS wIOUFreezeAmt_CAP_N 
 		,SUM(wIOUFreezeAmt_MTH_N) AS wIOUFreezeAmt_MTH_N
@@ -1900,6 +2030,7 @@ BEGIN
 		,SUM(wIOUFreezeAmt_CH_N) AS wIOUFreezeAmt_CH_N
 		,SUM(wIOUFreezeAmt_Y_N) AS wIOUFreezeAmt_Y_N 
 		,SUM(wIOUFreezeAmt_F_N) AS wIOUFreezeAmt_F_N 
+		,SUM(wIOUFreezeAmt_POKER_N) AS wIOUFreezeAmt_POKER_N 
 
 		,SUM(wIOUFreezeAmt_CAP_OD) AS wIOUFreezeAmt_CAP_OD
 		,SUM(wIOUFreezeAmt_MTH_OD) AS wIOUFreezeAmt_MTH_OD
@@ -1910,7 +2041,7 @@ BEGIN
 		,SUM(wIOUFreezeAmt_CH_OD) AS wIOUFreezeAmt_CH_OD
 		,SUM(wIOUFreezeAmt_Y_OD) AS wIOUFreezeAmt_Y_OD 
 		,SUM(wIOUFreezeAmt_F_OD) AS wIOUFreezeAmt_F_OD 
-
+		,SUM(wIOUFreezeAmt_POKER_OD) AS wIOUFreezeAmt_POKER_OD 
 		-------------------------------------------------------------------
 		-- Freeze Other
 		,SUM(wOtherIOUFreezeAmt_CAP) AS wOtherIOUFreezeAmt_CAP
@@ -1922,6 +2053,7 @@ BEGIN
 		,SUM(wOtherIOUFreezeAmt_CH) AS wOtherIOUFreezeAmt_CH
 		,SUM(wOtherIOUFreezeAmt_Y) AS wOtherIOUFreezeAmt_Y 
 		,SUM(wOtherIOUFreezeAmt_F) AS wOtherIOUFreezeAmt_F 
+		,SUM(ac.wOtherIOUFreezeAmt_POKER) AS wOtherIOUFreezeAmt_POKER
 
 		,SUM(wOtherIOUFreezeAmt_CAP_N) AS wOtherIOUFreezeAmt_CAP_N
 		,SUM(wOtherIOUFreezeAmt_CAP_N) AS wOtherIOUFreezeAmt_MTH_N
@@ -1932,6 +2064,7 @@ BEGIN
 		,SUM(wOtherIOUFreezeAmt_CH_N) AS wOtherIOUFreezeAmt_CH_N
 		,SUM(wOtherIOUFreezeAmt_Y_N) AS wOtherIOUFreezeAmt_Y_N 
 		,SUM(wOtherIOUFreezeAmt_F_N) AS wOtherIOUFreezeAmt_F_N 
+		,SUM(wOtherIOUFreezeAmt_POKER_N) AS wOtherIOUFreezeAmt_POKER_N 
 
 		,SUM(wOtherIOUFreezeAmt_CAP_OD) AS wOtherIOUFreezeAmt_CAP_OD
 		,SUM(wOtherIOUFreezeAmt_MTH_OD) AS wOtherIOUFreezeAmt_MTH_OD
@@ -1942,6 +2075,7 @@ BEGIN
 		,SUM(wOtherIOUFreezeAmt_CH_OD) AS wOtherIOUFreezeAmt_CH_OD
 		,SUM(wOtherIOUFreezeAmt_Y_OD) AS wOtherIOUFreezeAmt_Y_OD 
 		,SUM(wOtherIOUFreezeAmt_F_OD) AS wOtherIOUFreezeAmt_F_OD 
+		,SUM(wOtherIOUFreezeAmt_POKER_OD) AS wOtherIOUFreezeAmt_POKER_OD 
 
 		-------------------------------------------------------------------
 
@@ -1960,6 +2094,7 @@ BEGIN
 		,SUM(wOutstanding_F_loan) AS wOutstanding_F_loan		
 		,SUM(wOutstanding_F_Store) AS wOutstanding_F_Store
 		,SUM(wOutstanding_F_NSettle) AS wOutstanding_F_NSettle	
+		,SUM(wOutstanding_POKER) AS wOutstanding_POKER	
 	
 		,SUM(wOutstanding_CAP_N) AS wOutstanding_CAP_N
 		,SUM(wOutstanding_MTH_N) AS wOutstanding_MTH_N
@@ -1972,6 +2107,7 @@ BEGIN
 		,SUM(wOutstanding_Y_N_loan) AS wOutstanding_Y_N_loan
 		,SUM(wOutstanding_F_N) AS wOutstanding_F_N
 		,SUM(wOutstanding_F_N_loan) AS wOutstanding_F_N_loan
+		,SUM(wOutstanding_POKER_N) AS wOutstanding_POKER_N
 	
 		,SUM(wOutstanding_CAP_OD) AS wOutstanding_CAP_OD
 		,SUM(wOutstanding_MTH_OD) AS wOutstanding_MTH_OD
@@ -1984,6 +2120,7 @@ BEGIN
 		,SUM(wOutstanding_Y_OD_loan) AS wOutstanding_Y_OD_loan
 		,SUM(wOutstanding_F_OD) AS wOutstanding_F_OD
 		,SUM(wOutstanding_F_OD_loan) AS wOutstanding_F_OD_loan
+		,SUM(ac.wOutstanding_POKER_OD) AS wOutstanding_POKER_OD
 					
 		--------------------------------------------------------------------------------------
 
@@ -2002,6 +2139,7 @@ BEGIN
 		,SUM(wTTLOutstanding_F_loan) AS wTTLOutstanding_F_loan
 		,SUM(wTTLOutstanding_F_Store) AS wTTLOutstanding_F_Store
 		,SUM(wTTLOutstanding_F_NSettle) AS wTTLOutstanding_F_NSettle
+		,SUM(wTTLOutstanding_POKER) AS wTTLOutstanding_POKER
 
 		,SUM(wTTLOutstanding_CAP_N) AS wTTLOutstanding_CAP_N
 		,SUM(wTTLOutstanding_MTH_N) AS wTTLOutstanding_MTH_N
@@ -2014,6 +2152,7 @@ BEGIN
 		,SUM(wTTLOutstanding_Y_N_loan) AS wTTLOutstanding_Y_N_loan
 		,SUM(wTTLOutstanding_F_N) AS wTTLOutstanding_F_N
 		,SUM(wTTLOutstanding_F_N_loan) AS wTTLOutstanding_F_N_loan
+		,SUM(wTTLOutstanding_POKER_N) AS wTTLOutstanding_POKER_N
 
 		,SUM(wTTLOutstanding_CAP_OD) AS wTTLOutstanding_CAP_OD
 		,SUM(wTTLOutstanding_MTH_OD) AS wTTLOutstanding_MTH_OD
@@ -2026,6 +2165,7 @@ BEGIN
 		,SUM(wTTLOutstanding_Y_OD_loan) AS wTTLOutstanding_Y_OD_loan
 		,SUM(wTTLOutstanding_F_OD) AS wTTLOutstanding_F_OD
 		,SUM(wTTLOutstanding_F_OD_loan) AS wTTLOutstanding_F_OD_loan
+		,SUM(wTTLOutstanding_POKER_OD) AS wTTLOutstanding_POKER_OD
 		
 		--------------------------------------------------------------------------------------
 	
@@ -2038,6 +2178,7 @@ BEGIN
 		,SUM(wRealOutstanding_CH) AS wRealOutstanding_CH
 		,SUM(wRealOutstanding_Y) AS wRealOutstanding_Y
 		,SUM(wRealOutstanding_F) AS wOutstanding_F
+		,SUM(wRealOutstanding_POKER) AS wRealOutstanding_POKER
 
 		,SUM(wRealOutstanding_CAP_N) AS wRealOutstanding_CAP_N
 		,SUM(wRealOutstanding_MTH_N) AS wRealOutstanding_MTH_N
@@ -2048,6 +2189,7 @@ BEGIN
 		,SUM(wRealOutstanding_CH_N) AS wRealOutstanding_CH_N
 		,SUM(wRealOutstanding_Y_N) AS wRealOutstanding_Y_N
 		,SUM(wRealOutstanding_F_N) AS wOutstanding_F_N
+		,SUM(wRealOutstanding_POKER_N) AS wRealOutstanding_POKER_N
 
 		,SUM(wRealOutstanding_CAP_OD) AS wRealOutstanding_CAP_OD
 		,SUM(wRealOutstanding_MTH_OD) AS wRealOutstanding_MTH_OD
@@ -2058,6 +2200,7 @@ BEGIN
 		,SUM(wRealOutstanding_CH_OD) AS wRealOutstanding_CH_OD
 		,SUM(wRealOutstanding_Y_OD) AS wRealOutstanding_Y_OD
 		,SUM(wRealOutstanding_F_OD) AS wOutstanding_F_OD
+		,SUM(wRealOutstanding_POKER_OD) AS wRealOutstanding_POKER_OD
 
 		--------------------------------------------------------------------------------------
 	
@@ -2075,6 +2218,7 @@ BEGIN
 		,ac.wCreditAmtYellow
 		,ac.wCreditYellow_Type
 		,ac.wCreditAmtForeign
+		,ac.wPokerCreditAmt
 		,ac.wFreezeAmt
 
 
@@ -2108,6 +2252,7 @@ BEGIN
 			,cd.wRealOutstanding_F = wRealOutstanding_F - wIOUFreezeAmt_F 
 			,cd.wRealOutstanding_Y = wRealOutstanding_Y - wIOUFreezeAmt_Y 
 			,cd.wRealOutstanding_CH = wRealOutstanding_CH - wIOUFreezeAmt_CH 
+			,cd.wRealOutstanding_POKER = wRealOutstanding_POKER - wIOUFreezeAmt_POKER
 
 			,cd.wRealOutstanding_CAP_OD = wRealOutstanding_CAP_OD - wIOUFreezeAmt_CAP_OD 
 			,cd.wRealOutstanding_MTH_OD = wRealOutstanding_MTH_OD - wIOUFreezeAmt_MTH_OD 
@@ -2118,7 +2263,7 @@ BEGIN
 			,cd.wRealOutstanding_F_OD = wRealOutstanding_F_OD - wIOUFreezeAmt_F_OD 
 			,cd.wRealOutstanding_Y_OD = wRealOutstanding_Y_OD - wIOUFreezeAmt_Y_OD 
 			,cd.wRealOutstanding_CH_OD = wRealOutstanding_CH_OD - wIOUFreezeAmt_CH_OD
-
+			,cd.wIOUFreezeAmt_POKER_OD = wIOUFreezeAmt_POKER_OD - wIOUFreezeAmt_POKER_OD
 			FROM #tmpAgentCredit_Dtl cd 
 			WHERE wAgentLevel = @sLoopCount
 			AND (cd.wRealOutstanding_CAP > 0 
@@ -2130,6 +2275,7 @@ BEGIN
 			OR cd.wRealOutstanding_Y > 0 
 			OR cd.wRealOutstanding_F > 0 
 			OR cd.wRealOutstanding_CH > 0
+			OR cd.wRealOutstanding_POKER > 0
 
 			OR cd.wRealOutstanding_CAP_OD > 0 
 			OR cd.wRealOutstanding_MTH_OD > 0
@@ -2139,7 +2285,8 @@ BEGIN
 			OR cd.wRealOutstanding_CIO_OD > 0 
 			OR cd.wRealOutstanding_Y_OD > 0 
 			OR cd.wRealOutstanding_F_OD > 0 
-			OR cd.wRealOutstanding_CH_OD > 0)
+			OR cd.wRealOutstanding_CH_OD > 0
+			OR cd.wRealOutstanding_POKER_OD > 0)
 			
 			------------------------------------------------------------------------------------------------------------------
 
@@ -2185,7 +2332,8 @@ BEGIN
 			+ wRealOutstanding_IOU
 			+ wRealOutstanding_CIO 
 			+ wRealOutstanding_F 
-			+ CASE WHEN wCreditYellow_Type = 2 THEN 0 ELSE wRealOutstanding_Y END) 
+			+ CASE WHEN wCreditYellow_Type = 2 THEN 0 ELSE wRealOutstanding_Y END
+			+ wRealOutstanding_POKER) 
 			THEN wCapitalAmt - 
 			(wRealOutstanding_CAP
 			+ wRealOutstanding_MTH 
@@ -2194,7 +2342,8 @@ BEGIN
 			+ wRealOutstanding_IOU
 			+ wRealOutstanding_CIO 
 			+ wRealOutstanding_F 
-			+ CASE WHEN wCreditYellow_Type = 2 THEN 0 ELSE wRealOutstanding_Y END) ELSE 0 END 
+			+ CASE WHEN wCreditYellow_Type = 2 THEN 0 ELSE wRealOutstanding_Y END
+			+ wRealOutstanding_POKER) ELSE 0 END 
 			,cd.wCapitalAmt = @tmpAmt
 		
 			--股本
@@ -2235,6 +2384,12 @@ BEGIN
 				WHEN wCapitalAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F >= wRealOutstanding_Y THEN 0 
 				WHEN wCapitalAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F < 0 THEN wRealOutstanding_Y
 				ELSE wRealOutstanding_Y - (wCapitalAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F) END
+			--POKER
+			,cd.wRealOutstanding_POKER = CASE 
+				WHEN wCapitalAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F - wRealOutstanding_Y >= wRealOutstanding_POKER THEN 0 
+				WHEN wCapitalAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F - wRealOutstanding_Y < 0 THEN wRealOutstanding_POKER
+				ELSE wRealOutstanding_POKER - (wCapitalAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F - wRealOutstanding_Y) END
+			
 			FROM #tmpAgentCredit_Dtl cd 
 			WHERE wAgentLevel = @sLoopCount
 			AND (cd.wRealOutstanding_CAP > 0 
@@ -2244,7 +2399,8 @@ BEGIN
 			OR cd.wRealOutstanding_IOU > 0
 			OR cd.wRealOutstanding_CIO > 0 
 			OR cd.wRealOutstanding_F > 0 
-			OR cd.wRealOutstanding_Y > 0) 
+			OR cd.wRealOutstanding_Y > 0
+			OR cd.wRealOutstanding_POKER > 0) 
 			AND wCapitalAmt > 0
 
 			SET @tmpAmt = 0
@@ -2259,7 +2415,8 @@ BEGIN
 			+ wRealOutstanding_IOU
 			+ wRealOutstanding_CIO 
 			+ wRealOutstanding_F 
-			+ CASE WHEN wCreditYellow_Type = 2 THEN 0 ELSE wRealOutstanding_Y END) 
+			+ CASE WHEN wCreditYellow_Type = 2 THEN 0 ELSE wRealOutstanding_Y END
+			+ wRealOutstanding_POKER) 
 			THEN wMthInterestAmt - 
 			(wRealOutstanding_CAP 
 			+ wRealOutstanding_MTH 
@@ -2268,7 +2425,8 @@ BEGIN
 			+ wRealOutstanding_IOU
 			+ wRealOutstanding_CIO 
 			+ wRealOutstanding_F 
-			+ CASE WHEN wCreditYellow_Type = 2 THEN 0 ELSE wRealOutstanding_Y END) ELSE 0 END 
+			+ CASE WHEN wCreditYellow_Type = 2 THEN 0 ELSE wRealOutstanding_Y END
+			+ wRealOutstanding_POKER) ELSE 0 END 
 			,cd.wMthInterestAmt = @tmpAmt
 		
 			--股本
@@ -2309,6 +2467,11 @@ BEGIN
 				WHEN wMthInterestAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F >= wRealOutstanding_Y THEN 0 
 				WHEN wMthInterestAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F < 0 THEN wRealOutstanding_Y
 				ELSE wRealOutstanding_Y - (wMthInterestAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F) END
+			--POKER
+			,cd.wRealOutstanding_POKER = CASE 
+				WHEN wMthInterestAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F - wRealOutstanding_Y>= wRealOutstanding_POKER THEN 0 
+				WHEN wMthInterestAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F - wRealOutstanding_Y < 0 THEN wRealOutstanding_POKER
+				ELSE wRealOutstanding_POKER - (wMthInterestAmt - wRealOutstanding_CAP - wRealOutstanding_MTH - wRealOutstanding_MASTER - wRealOutstanding_CREDIT - wRealOutstanding_IOU - wRealOutstanding_CIO - wRealOutstanding_F - wRealOutstanding_Y) END
 			FROM #tmpAgentCredit_Dtl cd 
 			WHERE wAgentLevel = @sLoopCount
 			AND (cd.wRealOutstanding_CAP > 0 
@@ -2318,7 +2481,8 @@ BEGIN
 			OR cd.wRealOutstanding_IOU > 0
 			OR cd.wRealOutstanding_CIO > 0 
 			OR cd.wRealOutstanding_F > 0 
-			OR cd.wRealOutstanding_Y > 0) 
+			OR cd.wRealOutstanding_Y > 0
+			OR cd.wRealOutstanding_POKER > 0) 
 			AND wMthInterestAmt > 0
 
 		
@@ -2354,6 +2518,7 @@ BEGIN
 			,cd.wRealOutstanding_CH_OD = CASE WHEN cd.wRealOutstanding_CH >= cd.wRealOutstanding_CH_OD THEN cd.wRealOutstanding_CH_OD ELSE cd.wRealOutstanding_CH END
 			,cd.wRealOutstanding_Y_OD = CASE WHEN cd.wRealOutstanding_Y >= cd.wRealOutstanding_Y_OD THEN cd.wRealOutstanding_Y_OD ELSE cd.wRealOutstanding_Y END
 			,cd.wRealOutstanding_F_OD = CASE WHEN cd.wRealOutstanding_F >= cd.wRealOutstanding_F_OD THEN cd.wRealOutstanding_F_OD ELSE cd.wRealOutstanding_F END
+			,cd.wRealOutstanding_POKER_OD = CASE WHEN cd.wRealOutstanding_POKER >= cd.wRealOutstanding_POKER_OD THEN cd.wRealOutstanding_POKER_OD ELSE cd.wRealOutstanding_POKER END
 
 			,cd.wRealOutstanding_CAP_N = CASE WHEN cd.wRealOutstanding_CAP - cd.wRealOutstanding_CAP_OD > 0 THEN cd.wRealOutstanding_CAP - cd.wRealOutstanding_CAP_OD ELSE 0 END 
 			,cd.wRealOutstanding_MTH_N = CASE WHEN cd.wRealOutstanding_MTH - cd.wRealOutstanding_MTH_OD > 0 THEN cd.wRealOutstanding_MTH - cd.wRealOutstanding_MTH_OD ELSE 0 END 
@@ -2364,6 +2529,7 @@ BEGIN
 			,cd.wRealOutstanding_CH_N = CASE WHEN cd.wRealOutstanding_CH - cd.wRealOutstanding_CH_OD > 0 THEN cd.wRealOutstanding_CH - cd.wRealOutstanding_CH_OD ELSE 0 END
 			,cd.wRealOutstanding_Y_N = CASE WHEN cd.wRealOutstanding_Y - cd.wRealOutstanding_Y_OD > 0 THEN cd.wRealOutstanding_Y - cd.wRealOutstanding_Y_OD ELSE 0 END
 			,cd.wRealOutstanding_F_N = CASE WHEN cd.wRealOutstanding_F - cd.wRealOutstanding_F_OD > 0 THEN cd.wRealOutstanding_F - cd.wRealOutstanding_F_OD ELSE 0 END
+			,cd.wRealOutstanding_POKER_N = CASE WHEN cd.wRealOutstanding_POKER - cd.wRealOutstanding_POKER_OD > 0 THEN cd.wRealOutstanding_POKER - cd.wRealOutstanding_POKER_OD ELSE 0 END
 
 			FROM #tmpAgentCredit_Dtl cd 
 			WHERE wAgentLevel = @sLoopCount
@@ -2385,6 +2551,7 @@ BEGIN
 				OR cd.wRealOutstanding_CIO > 0 
 				OR cd.wRealOutstanding_Y > 0 
 				OR cd.wRealOutstanding_F > 0
+				OR cd.wRealOutstanding_POKER > 0
 				OR cd.wTTLOutstanding_CAP > 0 
 				OR cd.wTTLOutstanding_MTH > 0 
 				OR cd.wTTLOutstanding_MASTER > 0 
@@ -2393,6 +2560,7 @@ BEGIN
 				OR cd.wTTLOutstanding_CIO > 0 
 				OR cd.wTTLOutstanding_Y > 0 
 				OR cd.wTTLOutstanding_F > 0 
+				OR cd.wTTLOutstanding_POKER > 0 
 				OR cd.wTTLFreezeAmt > 0 
 				OR cd.wTTLIOUFreezeAmt > 0 
 				OR cd.wTTLIOUFreezeAmt_OD > 0)
@@ -2415,6 +2583,7 @@ BEGIN
 				, SUM(wOtherIOUFreezeAmt_CH) AS wOtherIOUFreezeAmt_CH 
 				, SUM(wOtherIOUFreezeAmt_Y) AS wOtherIOUFreezeAmt_Y
 				, SUM(wOtherIOUFreezeAmt_F) AS wOtherIOUFreezeAmt_F
+				, SUM(wOtherIOUFreezeAmt_POKER) AS wOtherIOUFreezeAmt_POKER
 
 				, SUM(wOtherIOUFreezeAmt_CAP_N) AS wOtherIOUFreezeAmt_CAP_N
 				, SUM(wOtherIOUFreezeAmt_MTH_N) AS wOtherIOUFreezeAmt_MTH_N
@@ -2425,6 +2594,7 @@ BEGIN
 				, SUM(wOtherIOUFreezeAmt_CH_N) AS wOtherIOUFreezeAmt_CH_N
 				, SUM(wOtherIOUFreezeAmt_Y_N) AS wOtherIOUFreezeAmt_Y_N
 				, SUM(wOtherIOUFreezeAmt_F_N) AS wOtherIOUFreezeAmt_F_N
+				, SUM(wOtherIOUFreezeAmt_POKER_N) AS wOtherIOUFreezeAmt_POKER_N
 
 				, SUM(wOtherIOUFreezeAmt_CAP_OD) AS wOtherIOUFreezeAmt_CAP_OD
 				, SUM(wOtherIOUFreezeAmt_MTH_OD) AS wOtherIOUFreezeAmt_MTH_OD
@@ -2435,6 +2605,7 @@ BEGIN
 				, SUM(wOtherIOUFreezeAmt_CH_OD) AS wOtherIOUFreezeAmt_CH_OD
 				, SUM(wOtherIOUFreezeAmt_Y_OD) AS wOtherIOUFreezeAmt_Y_OD
 				, SUM(wOtherIOUFreezeAmt_F_OD) AS wOtherIOUFreezeAmt_F_OD
+				, SUM(wOtherIOUFreezeAmt_POKER_OD) AS wOtherIOUFreezeAmt_POKER_OD
 
 				------------------------------------------------------------
 
@@ -2446,6 +2617,7 @@ BEGIN
 				, SUM(wTTLOutstanding_CIO) AS wTTLOutstanding_CIO
 				, SUM(wTTLOutstanding_Y) AS wTTLOutstanding_Y
 				, SUM(wTTLOutstanding_F) AS wTTLOutstanding_F
+				, SUM(wTTLOutstanding_POKER) AS wTTLOutstanding_POKER
 					   
 				, SUM(wTTLOutstanding_CAP_N) AS wTTLOutstanding_CAP_N
 				, SUM(wTTLOutstanding_MTH_N) AS wTTLOutstanding_MTH_N 
@@ -2455,6 +2627,7 @@ BEGIN
 				, SUM(wTTLOutstanding_CIO_N) AS wTTLOutstanding_CIO_N
 				, SUM(wTTLOutstanding_Y_N) AS wTTLOutstanding_Y_N
 				, SUM(wTTLOutstanding_F_N) AS wTTLOutstanding_F_N
+				, SUM(wTTLOutstanding_POKER_N) AS wTTLOutstanding_POKER_N
 					   
 				, SUM(wTTLOutstanding_CAP_OD) AS wTTLOutstanding_CAP_OD
 				, SUM(wTTLOutstanding_MTH_OD) AS wTTLOutstanding_MTH_OD 
@@ -2464,6 +2637,7 @@ BEGIN
 				, SUM(wTTLOutstanding_CIO_OD) AS wTTLOutstanding_CIO_OD
 				, SUM(wTTLOutstanding_Y_OD) AS wTTLOutstanding_Y_OD
 				, SUM(wTTLOutstanding_F_OD) AS wTTLOutstanding_F_OD
+				, SUM(wTTLOutstanding_POKER_OD) AS wTTLOutstanding_POKER_OD
 
 				, SUM(wTTLOutstanding_Y_loan) AS wTTLOutstanding_Y_loan
 				, SUM(wTTLOutstanding_Y_N_loan) AS wTTLOutstanding_Y_N_loan
@@ -2486,6 +2660,7 @@ BEGIN
 				, SUM(wRealOutstanding_CIO) AS wRealOutstanding_CIO
 				, SUM(wRealOutstanding_Y) AS wRealOutstanding_Y
 				, SUM(wRealOutstanding_F) AS wRealOutstanding_F
+				, SUM(wRealOutstanding_POKER) AS wRealOutstanding_POKER
 
 				, SUM(wRealOutstanding_CAP_N) AS wRealOutstanding_CAP_N
 				, SUM(wRealOutstanding_MTH_N) AS wRealOutstanding_MTH_N
@@ -2495,6 +2670,7 @@ BEGIN
 				, SUM(wRealOutstanding_CIO_N) AS wRealOutstanding_CIO_N
 				, SUM(wRealOutstanding_Y_N) AS wRealOutstanding_Y_N
 				, SUM(wRealOutstanding_F_N) AS wRealOutstanding_F_N
+				, SUM(wRealOutstanding_POKER_N) AS wRealOutstanding_POKER_N
 
 				, SUM(wRealOutstanding_CAP_OD) AS wRealOutstanding_CAP_OD
 				, SUM(wRealOutstanding_MTH_OD) AS wRealOutstanding_MTH_OD
@@ -2504,6 +2680,7 @@ BEGIN
 				, SUM(wRealOutstanding_CIO_OD) AS wRealOutstanding_CIO_OD
 				, SUM(wRealOutstanding_Y_OD) AS wRealOutstanding_Y_OD
 				, SUM(wRealOutstanding_F_OD) AS wRealOutstanding_F_OD
+				, SUM(wRealOutstanding_POKER_OD) AS wRealOutstanding_POKER_OD
 				FROM cte_downAgent
 				GROUP BY wUpLvlAgentCodeIn
 			)
@@ -2523,6 +2700,7 @@ BEGIN
 			,cd.wOtherIOUFreezeAmt_CH = cd.wOtherIOUFreezeAmt_CH + da.wOtherIOUFreezeAmt_CH
 			,cd.wOtherIOUFreezeAmt_Y = cd.wOtherIOUFreezeAmt_Y + da.wOtherIOUFreezeAmt_Y
 			,cd.wOtherIOUFreezeAmt_F = cd.wOtherIOUFreezeAmt_F + da.wOtherIOUFreezeAmt_F
+			,cd.wOtherIOUFreezeAmt_POKER = cd.wOtherIOUFreezeAmt_POKER + da.wOtherIOUFreezeAmt_POKER
 
 			,cd.wOtherIOUFreezeAmt_CAP_N = cd.wOtherIOUFreezeAmt_CAP_N + da.wOtherIOUFreezeAmt_CAP_N
 			,cd.wOtherIOUFreezeAmt_MTH_N = cd.wOtherIOUFreezeAmt_MTH_N + da.wOtherIOUFreezeAmt_MTH_N
@@ -2533,6 +2711,7 @@ BEGIN
 			,cd.wOtherIOUFreezeAmt_CH_N = cd.wOtherIOUFreezeAmt_CH_N + da.wOtherIOUFreezeAmt_CH_N
 			,cd.wOtherIOUFreezeAmt_Y_N = cd.wOtherIOUFreezeAmt_Y_N + da.wOtherIOUFreezeAmt_Y_N
 			,cd.wOtherIOUFreezeAmt_F_N = cd.wOtherIOUFreezeAmt_F_N + da.wOtherIOUFreezeAmt_F_N
+			,cd.wOtherIOUFreezeAmt_POKER_N = cd.wOtherIOUFreezeAmt_POKER_N + da.wOtherIOUFreezeAmt_POKER_N
 
 			,cd.wOtherIOUFreezeAmt_CAP_OD = cd.wOtherIOUFreezeAmt_CAP_OD + da.wOtherIOUFreezeAmt_CAP_OD
 			,cd.wOtherIOUFreezeAmt_MTH_OD = cd.wOtherIOUFreezeAmt_MTH_OD + da.wOtherIOUFreezeAmt_MTH_OD
@@ -2543,6 +2722,7 @@ BEGIN
 			,cd.wOtherIOUFreezeAmt_CH_OD = cd.wOtherIOUFreezeAmt_CH_OD + da.wOtherIOUFreezeAmt_CH_OD
 			,cd.wOtherIOUFreezeAmt_Y_OD = cd.wOtherIOUFreezeAmt_Y_OD + da.wOtherIOUFreezeAmt_Y_OD
 			,cd.wOtherIOUFreezeAmt_F_OD = cd.wOtherIOUFreezeAmt_F_OD + da.wOtherIOUFreezeAmt_F_OD
+			,cd.wOtherIOUFreezeAmt_POKER_OD = cd.wOtherIOUFreezeAmt_POKER_OD + da.wOtherIOUFreezeAmt_POKER_OD
 
 			------------------------------------------------------------
 
@@ -2554,6 +2734,7 @@ BEGIN
 			,cd.wTTLOutstanding_CIO = cd.wTTLOutstanding_CIO + da.wTTLOutstanding_CIO
 			,cd.wTTLOutstanding_Y = cd.wTTLOutstanding_Y + da.wTTLOutstanding_Y
 			,cd.wTTLOutstanding_F = cd.wTTLOutstanding_F + da.wTTLOutstanding_F
+			,cd.wTTLOutstanding_POKER = cd.wTTLOutstanding_POKER + da.wTTLOutstanding_POKER
 		
 			,cd.wTTLOutstanding_CAP_N = cd.wTTLOutstanding_CAP_N + da.wTTLOutstanding_CAP_N
 			,cd.wTTLOutstanding_MTH_N = cd.wTTLOutstanding_MTH_N + da.wTTLOutstanding_MTH_N
@@ -2563,6 +2744,7 @@ BEGIN
 			,cd.wTTLOutstanding_CIO_N = cd.wTTLOutstanding_CIO_N + da.wTTLOutstanding_CIO_N
 			,cd.wTTLOutstanding_Y_N = cd.wTTLOutstanding_Y_N + da.wTTLOutstanding_Y_N
 			,cd.wTTLOutstanding_F_N = cd.wTTLOutstanding_F_N + da.wTTLOutstanding_F_N
+			,cd.wTTLOutstanding_POKER_N = cd.wTTLOutstanding_POKER_N + da.wTTLOutstanding_POKER_N
 
 			,cd.wTTLOutstanding_CAP_OD = cd.wTTLOutstanding_CAP_OD + da.wTTLOutstanding_CAP_OD
 			,cd.wTTLOutstanding_MTH_OD = cd.wTTLOutstanding_MTH_OD + da.wTTLOutstanding_MTH_OD
@@ -2572,6 +2754,7 @@ BEGIN
 			,cd.wTTLOutstanding_CIO_OD = cd.wTTLOutstanding_CIO_OD + da.wTTLOutstanding_CIO_OD
 			,cd.wTTLOutstanding_Y_OD = cd.wTTLOutstanding_Y_OD + da.wTTLOutstanding_Y_OD
 			,cd.wTTLOutstanding_F_OD = cd.wTTLOutstanding_F_OD + da.wTTLOutstanding_F_OD
+			,cd.wTTLOutstanding_POKER_OD = cd.wTTLOutstanding_POKER_OD + da.wTTLOutstanding_POKER_OD
 
 			,cd.wTTLOutstanding_Y_loan = cd.wTTLOutstanding_Y_loan + da.wTTLOutstanding_Y_loan
 			,cd.wTTLOutstanding_Y_N_loan = cd.wTTLOutstanding_Y_N_loan + da.wTTLOutstanding_Y_N_loan
@@ -2593,6 +2776,7 @@ BEGIN
 			,cd.wRealOutstanding_CIO = cd.wRealOutstanding_CIO + da.wRealOutstanding_CIO
 			,cd.wRealOutstanding_Y = cd.wRealOutstanding_Y + da.wRealOutstanding_Y
 			,cd.wRealOutstanding_F = cd.wRealOutstanding_F + da.wRealOutstanding_F
+			,cd.wRealOutstanding_POKER = cd.wRealOutstanding_POKER + da.wRealOutstanding_POKER
 
 			,cd.wRealOutstanding_CAP_N = cd.wRealOutstanding_CAP_N + da.wRealOutstanding_CAP_N
 			,cd.wRealOutstanding_MTH_N = cd.wRealOutstanding_MTH_N + da.wRealOutstanding_MTH_N
@@ -2602,6 +2786,7 @@ BEGIN
 			,cd.wRealOutstanding_CIO_N = cd.wRealOutstanding_CIO_N + da.wRealOutstanding_CIO_N
 			,cd.wRealOutstanding_Y_N = cd.wRealOutstanding_Y_N + da.wRealOutstanding_Y_N
 			,cd.wRealOutstanding_F_N = cd.wRealOutstanding_F_N + da.wRealOutstanding_F_N
+			,cd.wRealOutstanding_POKER_N = cd.wRealOutstanding_POKER_N + da.wRealOutstanding_POKER_N
 
 			,cd.wRealOutstanding_CAP_OD = cd.wRealOutstanding_CAP_OD + da.wRealOutstanding_CAP_OD
 			,cd.wRealOutstanding_MTH_OD = cd.wRealOutstanding_MTH_OD + da.wRealOutstanding_MTH_OD
@@ -2611,6 +2796,7 @@ BEGIN
 			,cd.wRealOutstanding_CIO_OD = cd.wRealOutstanding_CIO_OD + da.wRealOutstanding_CIO_OD
 			,cd.wRealOutstanding_Y_OD = cd.wRealOutstanding_Y_OD + da.wRealOutstanding_Y_OD
 			,cd.wRealOutstanding_F_OD = cd.wRealOutstanding_F_OD + da.wRealOutstanding_F_OD
+			,cd.wRealOutstanding_POKER_OD = cd.wRealOutstanding_POKER_OD + da.wRealOutstanding_POKER_OD
 			FROM cte_downAgent_Sum da
 			INNER JOIN #tmpAgentCredit_Dtl cd
 			ON da.wUpLvlAgentCodeIn = cd.wAgentCodeIn
@@ -2638,6 +2824,7 @@ BEGIN
 						wTTLEXPCreditAmt ,
 						wCreditAmtYellow ,
 						wCreditAmtForeign ,
+						wPokerCreditAmt,
 						  
 						wFreezeAmt ,
 						wTTLFreezeAmt,
@@ -2663,6 +2850,7 @@ BEGIN
 						wOutstanding_F_loan ,
 						wOutstanding_F_Store ,
 						wOutstanding_F_NSettle ,
+						wOutstanding_POKER,
 
 						wOutstanding_CAP_N ,
 						wOutstanding_MTH_N ,
@@ -2675,6 +2863,7 @@ BEGIN
 						wOutstanding_Y_N_loan ,
 						wOutstanding_F_N ,
 						wOutstanding_F_N_loan ,
+						wOutstanding_POKER_N ,
 
 						wOutstanding_CAP_OD ,
 						wOutstanding_MTH_OD ,
@@ -2687,6 +2876,7 @@ BEGIN
 						wOutstanding_Y_OD_loan ,
 						wOutstanding_F_OD ,
 						wOutstanding_F_OD_loan ,
+						wOutstanding_POKER_OD ,
 
 						----------------------------------
 
@@ -2705,6 +2895,7 @@ BEGIN
 						wTTLOutstanding_F_loan ,
 						wTTLOutstanding_F_Store ,
 						wTTLOutstanding_F_NSettle ,
+						wTTLOutstanding_POKER ,
 
 						wTTLOutstanding_CAP_N ,
 						wTTLOutstanding_MTH_N ,
@@ -2717,6 +2908,7 @@ BEGIN
 						wTTLOutstanding_Y_N_loan ,
 						wTTLOutstanding_F_N ,
 						wTTLOutstanding_F_N_loan ,
+						wTTLOutstanding_POKER_N ,
 
 						wTTLOutstanding_CAP_OD ,
 						wTTLOutstanding_MTH_OD ,
@@ -2729,6 +2921,7 @@ BEGIN
 						wTTLOutstanding_Y_OD_loan ,
 						wTTLOutstanding_F_OD ,
 						wTTLOutstanding_F_OD_loan ,
+						wTTLOutstanding_POKER_OD ,
 
 						----------------------------------
 
@@ -2741,6 +2934,7 @@ BEGIN
 						wRealOutstanding_CH ,
 						wRealOutstanding_Y ,
 						wRealOutstanding_F ,
+						wRealOutstanding_POKER ,
 
 						wRealOutstanding_CAP_N ,
 						wRealOutstanding_MTH_N ,
@@ -2751,6 +2945,7 @@ BEGIN
 						wRealOutstanding_CH_N ,
 						wRealOutstanding_Y_N ,
 						wRealOutstanding_F_N ,
+						wRealOutstanding_POKER_N ,
 
 						wRealOutstanding_CAP_OD ,
 						wRealOutstanding_MTH_OD ,
@@ -2760,7 +2955,8 @@ BEGIN
 						wRealOutstanding_CIO_OD ,
 						wRealOutstanding_CH_OD ,
 						wRealOutstanding_Y_OD ,
-						wRealOutstanding_F_OD
+						wRealOutstanding_F_OD ,
+						wRealOutstanding_POKER_OD 
 					)
 			
 			SELECT 
@@ -2784,6 +2980,7 @@ BEGIN
 			,cd.wTTLEXPCreditAmt
 			,cd.wCreditAmtYellow 
 			,cd.wCreditAmtForeign  	
+			,cd.wPokerCredit
 
 			,cd.wFreezeAmt
 			,cd.wTTLFreezeAmt
@@ -2809,6 +3006,7 @@ BEGIN
 			,cd.wOutstanding_F_loan 
 			,cd.wOutstanding_F_Store 
 			,cd.wOutstanding_F_NSettle
+			,cd.wOutstanding_POKER
 
 			,cd.wOutstanding_CAP_N 
 			,cd.wOutstanding_MTH_N 
@@ -2821,6 +3019,7 @@ BEGIN
 			,cd.wOutstanding_Y_N_loan 
 			,cd.wOutstanding_F_N 
 			,cd.wOutstanding_F_N_loan 
+			,cd.wOutstanding_POKER_N 
 				
 			,cd.wOutstanding_CAP_OD
 			,cd.wOutstanding_MTH_OD 
@@ -2833,6 +3032,7 @@ BEGIN
 			,cd.wOutstanding_Y_OD_loan 
 			,cd.wOutstanding_F_OD 
 			,cd.wOutstanding_F_OD_loan
+			,cd.wOutstanding_POKER_OD
 
 			------------------------------------
 
@@ -2851,6 +3051,7 @@ BEGIN
 			,cd.wTTLOutstanding_F_loan 
 			,cd.wTTLOutstanding_F_Store 
 			,cd.wTTLOutstanding_F_NSettle 
+			,cd.wTTLOutstanding_POKER
 
 			,cd.wTTLOutstanding_CAP_N 
 			,cd.wTTLOutstanding_MTH_N
@@ -2863,6 +3064,7 @@ BEGIN
 			,cd.wTTLOutstanding_Y_N_loan 
 			,cd.wTTLOutstanding_F_N 
 			,cd.wTTLOutstanding_F_N_loan 
+			,cd.wTTLOutstanding_POKER_N
 				
 			,cd.wTTLOutstanding_CAP_OD
 			,cd.wTTLOutstanding_MTH_OD
@@ -2875,6 +3077,7 @@ BEGIN
 			,cd.wTTLOutstanding_Y_OD_loan 
 			,cd.wTTLOutstanding_F_OD 
 			,cd.wTTLOutstanding_F_OD_loan
+			,cd.wTTLOutstanding_POKER_OD
 
 			------------------------------------
 			
@@ -2886,7 +3089,8 @@ BEGIN
 			,cd.wRealOutstanding_CIO		
 			,cd.wRealOutstanding_CH			
 			,cd.wRealOutstanding_Y			
-			,cd.wRealOutstanding_F			
+			,cd.wRealOutstanding_F		
+			,cd.wRealOutstanding_POKER
 			,cd.wRealOutstanding_CAP_N		
 			,cd.wRealOutstanding_MTH_N		
 			,cd.wRealOutstanding_MASTER_N	
@@ -2895,7 +3099,8 @@ BEGIN
 			,cd.wRealOutstanding_CIO_N		
 			,cd.wRealOutstanding_CH_N		
 			,cd.wRealOutstanding_Y_N		
-			,cd.wRealOutstanding_F_N		
+			,cd.wRealOutstanding_F_N	
+			,cd.wRealOutstanding_POKER_N	
 			,cd.wRealOutstanding_CAP_OD		
 			,cd.wRealOutstanding_MTH_OD		
 			,cd.wRealOutstanding_MASTER_OD	
@@ -2905,6 +3110,7 @@ BEGIN
 			,cd.wRealOutstanding_CH_OD		
 			,cd.wRealOutstanding_Y_OD		
 			,cd.wRealOutstanding_F_OD
+			,cd.wRealOutstanding_POKER_OD
 
 			FROM #tmpAgentCredit_Dtl cd 
 			INNER JOIN dbo.mAgent ag
@@ -2936,6 +3142,7 @@ BEGIN
 						wTTLEXPCreditAmt ,
 						wCreditAmtYellow ,
 						wCreditAmtForeign ,
+						wPokerCreditAmt,
 						  
 						wFreezeAmt ,
 						wTTLFreezeAmt,
@@ -2961,6 +3168,7 @@ BEGIN
 						wOutstanding_F_loan ,
 						wOutstanding_F_Store ,
 						wOutstanding_F_NSettle ,
+						wOutstanding_POKER ,
 
 						wOutstanding_CAP_N ,
 						wOutstanding_MTH_N ,
@@ -2973,6 +3181,7 @@ BEGIN
 						wOutstanding_Y_N_loan ,
 						wOutstanding_F_N ,
 						wOutstanding_F_N_loan ,
+						wOutstanding_POKER_N ,
 
 						wOutstanding_CAP_OD ,
 						wOutstanding_MTH_OD ,
@@ -2985,6 +3194,7 @@ BEGIN
 						wOutstanding_Y_OD_loan ,
 						wOutstanding_F_OD ,
 						wOutstanding_F_OD_loan ,
+						wOutstanding_POKER_OD ,
 
 						----------------------------------
 
@@ -3003,6 +3213,7 @@ BEGIN
 						wTTLOutstanding_F_loan ,
 						wTTLOutstanding_F_Store ,
 						wTTLOutstanding_F_NSettle ,
+						wTTLOutstanding_POKER ,
 
 						wTTLOutstanding_CAP_N ,
 						wTTLOutstanding_MTH_N ,
@@ -3015,6 +3226,7 @@ BEGIN
 						wTTLOutstanding_Y_N_loan ,
 						wTTLOutstanding_F_N ,
 						wTTLOutstanding_F_N_loan ,
+						wTTLOutstanding_POKER_N ,
 
 						wTTLOutstanding_CAP_OD ,
 						wTTLOutstanding_MTH_OD ,
@@ -3027,6 +3239,7 @@ BEGIN
 						wTTLOutstanding_Y_OD_loan ,
 						wTTLOutstanding_F_OD ,
 						wTTLOutstanding_F_OD_loan ,
+						wTTLOutstanding_POKER_OD ,
 
 						----------------------------------
 
@@ -3039,6 +3252,7 @@ BEGIN
 						wRealOutstanding_CH ,
 						wRealOutstanding_Y ,
 						wRealOutstanding_F ,
+						wRealOutstanding_POKER ,
 
 						wRealOutstanding_CAP_N ,
 						wRealOutstanding_MTH_N ,
@@ -3049,6 +3263,7 @@ BEGIN
 						wRealOutstanding_CH_N ,
 						wRealOutstanding_Y_N ,
 						wRealOutstanding_F_N ,
+						wRealOutstanding_POKER_N ,
 
 						wRealOutstanding_CAP_OD ,
 						wRealOutstanding_MTH_OD ,
@@ -3058,7 +3273,8 @@ BEGIN
 						wRealOutstanding_CIO_OD ,
 						wRealOutstanding_CH_OD ,
 						wRealOutstanding_Y_OD ,
-						wRealOutstanding_F_OD
+						wRealOutstanding_F_OD,
+						wRealOutstanding_POKER_OD 
 					)
 			
 			SELECT 
@@ -3082,6 +3298,7 @@ BEGIN
 			,cd.wTTLEXPCreditAmt
 			,cd.wCreditAmtYellow 
 			,cd.wCreditAmtForeign  	
+			,cd.wPokerCredit
 
 			,cd.wFreezeAmt
 			,cd.wTTLFreezeAmt
@@ -3107,6 +3324,7 @@ BEGIN
 			,cd.wOutstanding_F_loan 
 			,cd.wOutstanding_F_Store 
 			,cd.wOutstanding_F_NSettle
+			,cd.wOutstanding_POKER
 
 			,cd.wOutstanding_CAP_N 
 			,cd.wOutstanding_MTH_N 
@@ -3119,6 +3337,7 @@ BEGIN
 			,cd.wOutstanding_Y_N_loan 
 			,cd.wOutstanding_F_N 
 			,cd.wOutstanding_F_N_loan 
+			,cd.wOutstanding_POKER_N
 				
 			,cd.wOutstanding_CAP_OD
 			,cd.wOutstanding_MTH_OD 
@@ -3131,6 +3350,7 @@ BEGIN
 			,cd.wOutstanding_Y_OD_loan 
 			,cd.wOutstanding_F_OD 
 			,cd.wOutstanding_F_OD_loan
+			,cd.wOutstanding_POKER_OD
 
 			------------------------------------
 
@@ -3149,6 +3369,7 @@ BEGIN
 			,cd.wTTLOutstanding_F_loan 
 			,cd.wTTLOutstanding_F_Store 
 			,cd.wTTLOutstanding_F_NSettle 
+			,cd.wTTLOutstanding_POKER
 
 			,cd.wTTLOutstanding_CAP_N 
 			,cd.wTTLOutstanding_MTH_N
@@ -3160,7 +3381,8 @@ BEGIN
 			,cd.wTTLOutstanding_Y_N 
 			,cd.wTTLOutstanding_Y_N_loan 
 			,cd.wTTLOutstanding_F_N 
-			,cd.wTTLOutstanding_F_N_loan 
+			,cd.wTTLOutstanding_F_N_loan
+			,cd.wTTLOutstanding_POKER_N 
 				
 			,cd.wTTLOutstanding_CAP_OD
 			,cd.wTTLOutstanding_MTH_OD
@@ -3173,6 +3395,7 @@ BEGIN
 			,cd.wTTLOutstanding_Y_OD_loan 
 			,cd.wTTLOutstanding_F_OD 
 			,cd.wTTLOutstanding_F_OD_loan
+			,cd.wTTLOutstanding_POKER_OD
 
 			------------------------------------
 			
@@ -3185,6 +3408,7 @@ BEGIN
 			,cd.wRealOutstanding_CH			- cd.wIOUFreezeAmt_CH 			- cd.wOtherIOUFreezeAmt_CH 
 			,cd.wRealOutstanding_Y			- cd.wIOUFreezeAmt_Y			- cd.wOtherIOUFreezeAmt_Y
 			,cd.wRealOutstanding_F			- cd.wIOUFreezeAmt_F			- cd.wOtherIOUFreezeAmt_F
+			,cd.wRealOutstanding_POKER		- cd.wIOUFreezeAmt_POKER		- cd.wOtherIOUFreezeAmt_POKER
 			,cd.wRealOutstanding_CAP_N		- cd.wIOUFreezeAmt_CAP_N 		- cd.wOtherIOUFreezeAmt_CAP_N 
 			,cd.wRealOutstanding_MTH_N		- cd.wIOUFreezeAmt_MTH_N		- cd.wOtherIOUFreezeAmt_MTH_N
 			,cd.wRealOutstanding_MASTER_N	- cd.wIOUFreezeAmt_MASTER_N		- cd.wOtherIOUFreezeAmt_MASTER_N
@@ -3194,6 +3418,7 @@ BEGIN
 			,cd.wRealOutstanding_CH_N		- cd.wIOUFreezeAmt_CH_N			- cd.wOtherIOUFreezeAmt_CH_N
 			,cd.wRealOutstanding_Y_N		- cd.wIOUFreezeAmt_Y_N			- cd.wOtherIOUFreezeAmt_Y_N
 			,cd.wRealOutstanding_F_N		- cd.wIOUFreezeAmt_F_N			- cd.wOtherIOUFreezeAmt_F_N
+			,cd.wRealOutstanding_POKER_N	- cd.wIOUFreezeAmt_POKER_N		- cd.wOtherIOUFreezeAmt_POKER_N
 			,cd.wRealOutstanding_CAP_OD		- cd.wIOUFreezeAmt_CAP_OD		- cd.wOtherIOUFreezeAmt_CAP_OD
 			,cd.wRealOutstanding_MTH_OD		- cd.wIOUFreezeAmt_MTH_OD		- cd.wOtherIOUFreezeAmt_MTH_OD
 			,cd.wRealOutstanding_MASTER_OD	- cd.wIOUFreezeAmt_MASTER_OD	- cd.wOtherIOUFreezeAmt_MASTER_OD
@@ -3203,6 +3428,7 @@ BEGIN
 			,cd.wRealOutstanding_CH_OD		- cd.wIOUFreezeAmt_CH_OD		- cd.wOtherIOUFreezeAmt_CH_OD
 			,cd.wRealOutstanding_Y_OD		- cd.wIOUFreezeAmt_Y_OD			- cd.wOtherIOUFreezeAmt_Y_OD
 			,cd.wRealOutstanding_F_OD		- cd.wIOUFreezeAmt_F_OD			- cd.wOtherIOUFreezeAmt_F_OD
+			,cd.wRealOutstanding_POKER_OD	- cd.wIOUFreezeAmt_POKER_OD		- cd.wOtherIOUFreezeAmt_POKER_OD
 
 			FROM #tmpAgentCredit_Dtl cd 
 			INNER JOIN dbo.mAgent ag
@@ -3287,6 +3513,7 @@ BEGIN
            rd.wTTLEXPCreditAmt ,
            ac.wCreditAmtYellow ,
            ac.wCreditAmtForeign ,
+		   ac.wPokerCreditAmt,
            rd.wFreezeAmt ,
            rd.wTTLFreezeAmt ,
            rd.wIOUFreezeAmt ,
@@ -3308,6 +3535,7 @@ BEGIN
            rd.wOutstanding_F_loan ,
            rd.wOutstanding_F_Store ,
            rd.wOutstanding_F_NSettle ,
+		   rd.wOutstanding_POKER ,
            rd.wOutstanding_CAP_N ,
 		   rd.wOutstanding_MTH_N ,
 		   rd.wOutstanding_MASTER_N ,
@@ -3319,6 +3547,7 @@ BEGIN
            rd.wOutstanding_Y_N_loan ,
            rd.wOutstanding_F_N ,
            rd.wOutstanding_F_N_loan ,
+		   rd.wOutstanding_POKER_N ,
            rd.wOutstanding_CAP_OD ,
 		   rd.wOutstanding_MTH_OD ,
 		   rd.wOutstanding_MASTER_OD ,
@@ -3330,6 +3559,7 @@ BEGIN
            rd.wOutstanding_Y_OD_loan ,
            rd.wOutstanding_F_OD ,
            rd.wOutstanding_F_OD_loan ,
+		   rd.wOutstanding_POKER_OD ,
            rd.wTTLOutstanding_CAP ,
 		   rd.wTTLOutstanding_MTH ,
 		   rd.wTTLOutstanding_MASTER ,
@@ -3345,6 +3575,7 @@ BEGIN
            rd.wTTLOutstanding_F_loan ,
            rd.wTTLOutstanding_F_Store ,
            rd.wTTLOutstanding_F_NSettle ,
+		   rd.wTTLOutstanding_POKER ,
            rd.wTTLOutstanding_CAP_N ,
 		   rd.wTTLOutstanding_MTH_N ,
 		   rd.wTTLOutstanding_MASTER_N ,
@@ -3356,6 +3587,7 @@ BEGIN
            rd.wTTLOutstanding_Y_N_loan ,
            rd.wTTLOutstanding_F_N ,
            rd.wTTLOutstanding_F_N_loan ,
+		   rd.wTTLOutstanding_POKER_N ,
            rd.wTTLOutstanding_CAP_OD ,
 		   rd.wTTLOutstanding_MTH_OD ,
 		   rd.wTTLOutstanding_MASTER_OD ,
@@ -3367,6 +3599,7 @@ BEGIN
            rd.wTTLOutstanding_Y_OD_loan ,
            rd.wTTLOutstanding_F_OD ,
            rd.wTTLOutstanding_F_OD_loan ,
+		   rd.wTTLOutstanding_POKER_OD ,
            rd.wRealOutstanding_CAP ,
 		   rd.wRealOutstanding_MTH ,
 		   rd.wRealOutstanding_MASTER ,
@@ -3376,6 +3609,7 @@ BEGIN
            rd.wRealOutstanding_CH ,
            rd.wRealOutstanding_Y ,
            rd.wRealOutstanding_F ,
+		   rd.wRealOutstanding_POKER ,
            rd.wRealOutstanding_CAP_N ,
 		   rd.wRealOutstanding_MTH_N ,
 		   rd.wRealOutstanding_MASTER_N ,
@@ -3385,6 +3619,7 @@ BEGIN
            rd.wRealOutstanding_CH_N ,
            rd.wRealOutstanding_Y_N ,
            rd.wRealOutstanding_F_N ,
+		   rd.wRealOutstanding_POKER_N ,
            rd.wRealOutstanding_CAP_OD ,
 		   rd.wRealOutstanding_MTH_OD ,
 		   rd.wRealOutstanding_MASTER_OD ,
@@ -3393,7 +3628,8 @@ BEGIN
 		   rd.wRealOutstanding_CIO_OD ,
            rd.wRealOutstanding_CH_OD ,
            rd.wRealOutstanding_Y_OD ,
-           rd.wRealOutstanding_F_OD
+           rd.wRealOutstanding_F_OD,
+		   rd.wRealOutstanding_POKER_OD 
 	FROM #GetAgentSummaryCredit_Dtl_V2_ResultData rd 
 	INNER JOIN #tmpAgentCredit ac
 		ON ac.wAgentCodeIn = rd.wAgentCodeIn
@@ -3405,6 +3641,7 @@ BEGIN
 		OR rd.wRealOutstanding_CIO > 0 
 		OR rd.wRealOutstanding_Y > 0 
 		OR rd.wRealOutstanding_F > 0
+		OR rd.wRealOutstanding_POKER > 0
 		OR rd.wTTLOutstanding_CAP > 0 
 		OR rd.wTTLOutstanding_MTH > 0 
 		OR rd.wTTLOutstanding_MASTER > 0 
@@ -3413,6 +3650,7 @@ BEGIN
 		OR rd.wTTLOutstanding_CIO > 0 
 		OR rd.wTTLOutstanding_Y > 0 
 		OR rd.wTTLOutstanding_F > 0 
+		OR rd.wTTLOutstanding_POKER > 0 
 		OR rd.wTTLFreezeAmt > 0 
 		OR rd.wTTLIOUFreezeAmt > 0 
 		OR rd.wTTLIOUFreezeAmt_OD > 0
@@ -3439,6 +3677,7 @@ BEGIN
            rd.wTTLEXPCreditAmt ,
            ac.wCreditAmtYellow ,
            ac.wCreditAmtForeign ,
+		   ac.wPokerCreditAmt,
            rd.wFreezeAmt ,
            rd.wTTLFreezeAmt ,
            rd.wIOUFreezeAmt ,
@@ -3460,6 +3699,7 @@ BEGIN
            rd.wOutstanding_F_loan ,
            rd.wOutstanding_F_Store ,
            rd.wOutstanding_F_NSettle ,
+		   rd.wOutstanding_POKER ,
            rd.wOutstanding_CAP_N ,
 		   rd.wOutstanding_MTH_N ,
 		   rd.wOutstanding_MASTER_N ,
@@ -3471,6 +3711,7 @@ BEGIN
            rd.wOutstanding_Y_N_loan ,
            rd.wOutstanding_F_N ,
            rd.wOutstanding_F_N_loan ,
+		   rd.wOutstanding_POKER_N ,
            rd.wOutstanding_CAP_OD ,
 		   rd.wOutstanding_MTH_OD ,
 		   rd.wOutstanding_MASTER_OD ,
@@ -3482,6 +3723,7 @@ BEGIN
            rd.wOutstanding_Y_OD_loan ,
            rd.wOutstanding_F_OD ,
            rd.wOutstanding_F_OD_loan ,
+		   rd.wOutstanding_POKER_OD ,
            rd.wTTLOutstanding_CAP ,
 		   rd.wTTLOutstanding_MTH ,
 		   rd.wTTLOutstanding_MASTER ,
@@ -3497,6 +3739,7 @@ BEGIN
            rd.wTTLOutstanding_F_loan ,
            rd.wTTLOutstanding_F_Store ,
            rd.wTTLOutstanding_F_NSettle ,
+		   rd.wTTLOutstanding_POKER ,
            rd.wTTLOutstanding_CAP_N ,
 		   rd.wTTLOutstanding_MTH_N ,
 		   rd.wTTLOutstanding_MASTER_N ,
@@ -3508,6 +3751,7 @@ BEGIN
            rd.wTTLOutstanding_Y_N_loan ,
            rd.wTTLOutstanding_F_N ,
            rd.wTTLOutstanding_F_N_loan ,
+		   rd.wTTLOutstanding_POKER_N ,
            rd.wTTLOutstanding_CAP_OD ,
 		   rd.wTTLOutstanding_MTH_OD ,
 		   rd.wTTLOutstanding_MASTER_OD ,
@@ -3519,6 +3763,7 @@ BEGIN
            rd.wTTLOutstanding_Y_OD_loan ,
            rd.wTTLOutstanding_F_OD ,
            rd.wTTLOutstanding_F_OD_loan ,
+		   rd.wTTLOutstanding_POKER_OD ,
            rd.wRealOutstanding_CAP ,
 		   rd.wRealOutstanding_MTH ,
 		   rd.wRealOutstanding_MASTER ,
@@ -3528,6 +3773,7 @@ BEGIN
            rd.wRealOutstanding_CH ,
            rd.wRealOutstanding_Y ,
            rd.wRealOutstanding_F ,
+		   rd.wRealOutstanding_POKER ,
            rd.wRealOutstanding_CAP_N ,
 		   rd.wRealOutstanding_MTH_N ,
 		   rd.wRealOutstanding_MASTER_N ,
@@ -3537,6 +3783,7 @@ BEGIN
            rd.wRealOutstanding_CH_N ,
            rd.wRealOutstanding_Y_N ,
            rd.wRealOutstanding_F_N ,
+		   rd.wRealOutstanding_POKER_N ,
            rd.wRealOutstanding_CAP_OD ,
 		   rd.wRealOutstanding_MTH_OD ,
 		   rd.wRealOutstanding_MASTER_OD ,
@@ -3545,7 +3792,8 @@ BEGIN
 		   rd.wRealOutstanding_CIO_OD ,
            rd.wRealOutstanding_CH_OD ,
            rd.wRealOutstanding_Y_OD ,
-           rd.wRealOutstanding_F_OD
+           rd.wRealOutstanding_F_OD,
+		   rd.wRealOutstanding_POKER_OD 
 	FROM #GetAgentSummaryCredit_Dtl_V2_ResultData rd 
 	INNER JOIN #tmpAgentCredit ac
 		ON ac.wAgentCodeIn = rd.wAgentCodeIn
@@ -3557,6 +3805,7 @@ BEGIN
 		OR rd.wRealOutstanding_CIO > 0 
 		OR rd.wRealOutstanding_Y > 0 
 		OR rd.wRealOutstanding_F > 0
+		OR rd.wRealOutstanding_POKER > 0
 		OR rd.wTTLOutstanding_CAP > 0 
 		OR rd.wTTLOutstanding_MTH > 0 
 		OR rd.wTTLOutstanding_MASTER > 0 
@@ -3565,6 +3814,7 @@ BEGIN
 		OR rd.wTTLOutstanding_CIO > 0 
 		OR rd.wTTLOutstanding_Y > 0 
 		OR rd.wTTLOutstanding_F > 0 
+		OR rd.wTTLOutstanding_POKER > 0 
 		OR rd.wTTLFreezeAmt > 0 
 		OR rd.wTTLIOUFreezeAmt > 0 
 		OR rd.wTTLIOUFreezeAmt_OD > 0
@@ -3593,6 +3843,7 @@ BEGIN
            rd.wTTLEXPCreditAmt ,
            ac.wCreditAmtYellow ,
            ac.wCreditAmtForeign ,
+		   ac.wPokerCreditAmt,
            rd.wFreezeAmt ,
            rd.wTTLFreezeAmt ,
            rd.wIOUFreezeAmt ,
@@ -3614,6 +3865,7 @@ BEGIN
            rd.wOutstanding_F_loan ,
            rd.wOutstanding_F_Store ,
            rd.wOutstanding_F_NSettle ,
+		   rd.wOutstanding_POKER ,
            rd.wOutstanding_CAP_N ,
 		   rd.wOutstanding_MTH_N ,
 		   rd.wOutstanding_MASTER_N ,
@@ -3625,6 +3877,7 @@ BEGIN
            rd.wOutstanding_Y_N_loan ,
            rd.wOutstanding_F_N ,
            rd.wOutstanding_F_N_loan ,
+		   rd.wOutstanding_POKER_N ,
            rd.wOutstanding_CAP_OD ,
 		   rd.wOutstanding_MTH_OD ,
 		   rd.wOutstanding_MASTER_OD ,
@@ -3636,6 +3889,7 @@ BEGIN
            rd.wOutstanding_Y_OD_loan ,
            rd.wOutstanding_F_OD ,
            rd.wOutstanding_F_OD_loan ,
+		   rd.wOutstanding_POKER_OD ,
            rd.wTTLOutstanding_CAP ,
 		   rd.wTTLOutstanding_MTH ,
 		   rd.wTTLOutstanding_MASTER ,
@@ -3651,6 +3905,7 @@ BEGIN
            rd.wTTLOutstanding_F_loan ,
            rd.wTTLOutstanding_F_Store ,
            rd.wTTLOutstanding_F_NSettle ,
+		   rd.wTTLOutstanding_POKER ,
            rd.wTTLOutstanding_CAP_N ,
 		   rd.wTTLOutstanding_MTH_N ,
 		   rd.wTTLOutstanding_MASTER_N ,
@@ -3662,6 +3917,7 @@ BEGIN
            rd.wTTLOutstanding_Y_N_loan ,
            rd.wTTLOutstanding_F_N ,
            rd.wTTLOutstanding_F_N_loan ,
+		   rd.wTTLOutstanding_POKER_N ,
            rd.wTTLOutstanding_CAP_OD ,
 		   rd.wTTLOutstanding_MTH_OD ,
 		   rd.wTTLOutstanding_MASTER_OD ,
@@ -3673,6 +3929,7 @@ BEGIN
            rd.wTTLOutstanding_Y_OD_loan ,
            rd.wTTLOutstanding_F_OD ,
            rd.wTTLOutstanding_F_OD_loan ,
+		   rd.wTTLOutstanding_POKER_OD ,
            rd.wRealOutstanding_CAP ,
 		   rd.wRealOutstanding_MTH ,
 		   rd.wRealOutstanding_MASTER ,
@@ -3682,6 +3939,7 @@ BEGIN
            rd.wRealOutstanding_CH ,
            rd.wRealOutstanding_Y ,
            rd.wRealOutstanding_F ,
+		   rd.wRealOutstanding_POKER ,
            rd.wRealOutstanding_CAP_N ,
 		   rd.wRealOutstanding_MTH_N ,
 		   rd.wRealOutstanding_MASTER_N ,
@@ -3691,6 +3949,7 @@ BEGIN
            rd.wRealOutstanding_CH_N ,
            rd.wRealOutstanding_Y_N ,
            rd.wRealOutstanding_F_N ,
+		   rd.wRealOutstanding_POKER_N ,
            rd.wRealOutstanding_CAP_OD ,
 		   rd.wRealOutstanding_MTH_OD ,
 		   rd.wRealOutstanding_MASTER_OD ,
@@ -3699,7 +3958,8 @@ BEGIN
 		   rd.wRealOutstanding_CIO_OD ,
            rd.wRealOutstanding_CH_OD ,
            rd.wRealOutstanding_Y_OD ,
-           rd.wRealOutstanding_F_OD
+           rd.wRealOutstanding_F_OD,
+		   rd.wRealOutstanding_POKER_OD 
 	FROM #GetAgentSummaryCredit_Dtl_V2_ResultData_After rd 
 	INNER JOIN #tmpAgentCredit ac
 		ON ac.wAgentCodeIn = rd.wAgentCodeIn
@@ -3711,6 +3971,7 @@ BEGIN
 		OR rd.wRealOutstanding_CIO > 0 
 		OR rd.wRealOutstanding_Y > 0 
 		OR rd.wRealOutstanding_F > 0
+		OR rd.wRealOutstanding_POKER > 0
 		OR rd.wTTLOutstanding_CAP > 0 
 		OR rd.wTTLOutstanding_MTH > 0 
 		OR rd.wTTLOutstanding_MASTER > 0 
@@ -3719,6 +3980,7 @@ BEGIN
 		OR rd.wTTLOutstanding_CIO > 0 
 		OR rd.wTTLOutstanding_Y > 0 
 		OR rd.wTTLOutstanding_F > 0 
+		OR rd.wTTLOutstanding_POKER > 0 
 		OR rd.wTTLFreezeAmt > 0 
 		OR rd.wTTLIOUFreezeAmt > 0 
 		OR rd.wTTLIOUFreezeAmt_OD > 0
@@ -3922,7 +4184,18 @@ BEGIN
     
 	IF object_id('tempdb..#tmpMaxIOUHold') IS NOT NULL
 		DROP TABLE #tmpMaxIOUHold
+
+	IF object_id('tempdb..#sMaxIOUHold') IS NOT NULL
+		DROP TABLE #sMaxIOUHold
 END
+
+
+
+
+
+
+
+
 
 
 

@@ -44,15 +44,24 @@ AS
 			SET @sSpecialEndDate  = DATEADD(DAY,-1 , DATEADD(DAY, -1, DATEADD(MONTH, 1, CONVERT(date, FORMAT(@pDate,'yyyyMM')+'01', 112))))
 		END 
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@sFirstDate)
-		
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@sFirstDate)
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheCompWinLossTran VARCHAR(1);
+
+		SET @sTable = 'eCompWinLossTran';
+		SET @sDateTime = @sFirstDate;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheCompWinLossTran OUTPUT; 	
+								
 		;WITH cteAllCompWinLossTran AS (
 			SELECT RowID, wCompNo, wDate, wCageCodeIn, wUpdBy
 			FROM dbo.eCompWinLossTran AS ecwlt WITH (nolock)
 			UNION ALL
 			SELECT RowID, wCompNo, wDate, wCageCodeIn, wUpdBy
-			FROM arch.vwCompWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCompWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCompWinLossTran = 'Y'
 		), cteAllCompWinLossTranDtl AS (
 			SELECT RowID, wCompName, wCurrCode, wChipType, wWinLossAmt, wBuyChipAmt, wCasinoWinLossAmt, wCompWLTranRowID, 
 			wCurDateTime, wRollingAmt, wUpdBy, wUpdDt
@@ -60,7 +69,7 @@ AS
 			UNION ALL
 			SELECT RowID, wCompName, wCurrCode, wChipType, wWinLossAmt, wBuyChipAmt, wCasinoWinLossAmt, wCompWLTranRowID, 
 			wCurDateTime, wRollingAmt, wUpdBy, wUpdDt
-			FROM arch.vwCompWinLossTranDtl AS vcwltd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwCompWinLossTranDtl AS vcwltd WITH (nolock) WHERE @sUseArcheCompWinLossTran = 'Y'
 		),cteCompWinLossTran AS (
 			SELECT cwlt.wCompNo, cwlt.wDate, cwlt.wCageCodeIn,cwltd.wCompName, cwltd.wCurrCode, cwltd.wChipType,
 					SUM(CASE WHEN cwlt.wDate = @pDate THEN 0 ELSE cwltd.wWinLossAmt END) AS wWinLossAmt, 

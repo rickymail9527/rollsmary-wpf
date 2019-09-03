@@ -63,7 +63,7 @@ namespace RollsMary.Core.ViewModel {
             __updateClientFolder = App.GetWebConfigValue("UpdateClientFolder");
 
             string _appLang = string.IsNullOrEmpty(App.GetWebConfigValue("AppLang")) ? "zh-TW" : App.GetWebConfigValue("AppLang");
-            
+
             Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
             Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
 
@@ -461,8 +461,8 @@ namespace RollsMary.Core.ViewModel {
                     } else {
                         LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString()).ToString();
                     }
-                    
-                   
+
+
                 }
             }
         }
@@ -651,7 +651,8 @@ namespace RollsMary.Core.ViewModel {
                 __registryFixCurrCodeValue = _setting.MainCurrCode;
                 __registryIsCounterValue = _setting.IsCounter;
 
-                if (!string.IsNullOrEmpty(__registryCageValue) || !string.IsNullOrEmpty(__registryFixCurrCodeValue) || _wServiceCounterRid == -1) {
+                // Check has first login setting or not
+                if (!string.IsNullOrEmpty(__registryCageValue) || !string.IsNullOrEmpty(__registryFixCurrCodeValue)) {
                     VisRegistry = Visibility.Collapsed;
 
                     if (__registryIsCounterValue == "Y")
@@ -996,7 +997,6 @@ namespace RollsMary.Core.ViewModel {
             GetLookUpRp _u = __repository.GetLookUp();
 
             List<Share.Models.mLookupModel> _convertList = new List<Share.Models.mLookupModel>();
-
             if (_u.msg == "OK") {
                 if (_u.mLst != null)
                     _u.mLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<Share.Models.mLookupModel>()));
@@ -1323,9 +1323,9 @@ namespace RollsMary.Core.ViewModel {
                 } else {
                     _setting.TelExtNo = int.Parse(CiscoTelExtOut).ToString();
                 }
-                
+
             }
-                
+
 
             Utils.SetClientSetting(_setting);
 

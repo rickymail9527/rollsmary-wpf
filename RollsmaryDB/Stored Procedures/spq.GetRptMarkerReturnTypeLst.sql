@@ -20,17 +20,20 @@ CREATE PROCEDURE [spq].[GetRptMarkerReturnTypeLst]
 			@pShowSubLevel = 'N', -- varchar(1)
 			@pCompNoXML = @sCompNoXML,
 			@pCageXML = @sCageXML,
-			@pFDate = '2015-09-14 00:00:00', -- datetime
-			@pTDate = '2015-11-15 00:00:00', -- datetime
+			@pFDate = '2015-1-1 00:00:00', -- datetime
+			@pTDate = '2016-11-15 00:00:00', -- datetime
 			@pRefNo = '', -- varchar(15)
 			@pReturnType = '', -- varchar(10)
 			@pUseCurDateTimeFilter = 'N', -- varchar(1)
 			@pLineGrp = N'', -- nvarchar(10)
 			@pType = '', -- varchar(5)
-			@pMarkerType = 'Y', -- varchar(1)
-			@pCutOffDate = '2015-11-15 00:00:00', -- datetime
+			@pMarkerType = 'F', -- varchar(1)
+			@pCutOffDate = '2015-10-11 00:00:00', -- datetime
 			@pRollSource = '', -- varchar(10)
-			@pLang = 'en-GB'
+			@pLang = 'en-GB',
+			@pIncludeNonSettle = 'Y',
+			@pIncludeInactiveAccoun = 'N'
+
 
 	*/
 	@pAgentCodeIn				VARCHAR(14) = NULL,
@@ -46,10 +49,12 @@ CREATE PROCEDURE [spq].[GetRptMarkerReturnTypeLst]
 	@pUseCurDateTimeFilter		VARCHAR(1) = 'Y',	-- use account date (Y - wDate, N - wCurDateTime)
 	@pLineGrp					NVARCHAR(10),
 	@pType						VARCHAR(5), -- CH 現金借貸, IOU 借貸 CC 現金碼 '' 全部
-	@pMarkerType				VARCHAR(1) = 'N', --N Normal, F 海外, Y 營運
+	@pMarkerType				VARCHAR(1) = 'N', --N Normal, F 海外, Y 營運 ,  O Normal(不包括營運和海外)
 	@pCutOffDate				DATETIME = NULL,
 	@pRollSource				VARCHAR(10),
-	@pLang						VARCHAR(10)
+	@pLang						VARCHAR(10),
+	@pIncludeNonSettle          VARCHAR(1),  --Y 包括未結算
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -102,6 +107,7 @@ BEGIN
 		wCashChip_toM NUMERIC(18,4),
 		wWinCash_toM NUMERIC(18,4),
 		wComm_toM NUMERIC(18,4),
+		wRemittance_toM NUMERIC(18,4),
 		wRtnDate datetime,
 		wUpdBy bigint,
 		wUpdByName nvarchar(30),
@@ -130,7 +136,8 @@ BEGIN
 	
 	-- for dbml edmx
 	
-	/* Declare  @MarkerReturnTypeList table (		
+  /*
+  Declare  @MarkerReturnTypeList table (		
 		wCompNo int,
 		wCompanyName nvarchar(30),
 		wCompCName_TT NVARCHAR(100),
@@ -158,6 +165,7 @@ BEGIN
 		wCashChip_toM NUMERIC(18,4),
 		wWinCash_toM NUMERIC(18,4),
 		wComm_toM NUMERIC(18,4),
+		wRemittance_toM NUMERIC(18,4),
 		wRtnDate datetime,
 		wUpdBy bigint,
 		wUpdByName nvarchar(30),
@@ -170,8 +178,9 @@ BEGIN
 		wNoOfOverDue	int default(0),
 		wRealCustName NVARCHAR(30)
 	)
-	SELECT * FROM @MarkerReturnTypeList; return;
+	SELECT * FROM @MarkerReturnTypeList; return; 
 	--*/
+	
 	---SHR Mode-------------------------------------------------------------------------------------------------	
     Declare @sAgentCount int, @sEndDateTime as datetime
 	declare @sYearMth varchar(6), @sDefaultMainCompNo int, @sDefaultMainCage VARCHAR(14)	
@@ -311,20 +320,37 @@ BEGIN
 	---------------------------------------------------------------------------------------------------	
 	--- Normal Marker
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUTran VARCHAR(1),
+				@sUseArchSpecialIOUTran VARCHAR(1);
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchIOUTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSpecialIOUTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 	
-	if( @pMarkerType = 'N') 
+	IF(@pMarkerType = 'N' OR @pMarkerType = 'O')  --2019-03-26 OP#26372,加O狀態,不包括營運和海外
 	BEGIN
 		WITH cteAllIOUTran AS (
 		     SELECT wCompNo, wCageCodeIn, wRefNo, wRollSource, wCurDateTime, wCheckOutDateTime, wAgentCodeIn, wTranType, wAmount,
 			wAmountHKD, wReturnType, wUpdBy, wCurrCode, wCreditDay, RowID, wCustomerRid, wIOUType, wRateType, wSourceFxRate, wSourceCurrCode FROM dbo.eIOUTran AS eit
 		     UNION ALL
 		     SELECT wCompNo, wCageCodeIn, wRefNo, wRollSource, wCurDateTime, wCheckOutDateTime, wAgentCodeIn, wTranType, wAmount,
-			wAmountHKD, wReturnType, wUpdBy, wCurrCode, wCreditDay, RowID, wCustomerRid, wIOUType, wRateType, wSourceFxRate, wSourceCurrCode FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+			wAmountHKD, wReturnType, wUpdBy, wCurrCode, wCreditDay, RowID, wCustomerRid, wIOUType, wRateType, wSourceFxRate, wSourceCurrCode FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 		)
 		Insert into #MarkerReturnTypeList (wCompNo,	wCompanyName, wCageCodeIn, wCageCName, wAgentCode, wAgentCode_Display, wAgentCode_Old, wAgentCodeIn, wAgentName,	wBorrower, wRefNo, wRollSource, wIOUDate, wCheckOutDateTime,
-											wTranType, wTranTypeName, wIOUAmount, wIOUAmountHKD, wRtnAmt, wRtnAmtHKD, wDeposit_toM, wReturnM_toM, wCashChip_toM, wWinCash_toM, wComm_toM,
+											wTranType, wTranTypeName, wIOUAmount, wIOUAmountHKD, wRtnAmt, wRtnAmtHKD, wDeposit_toM, wReturnM_toM, wCashChip_toM, wWinCash_toM, wComm_toM, wRemittance_toM,
 											wRtnDate, wUpdBy, wUpdByName, wUsrId, wCurrCode, wPassDays, wCreditDay,	wOverDueDays, wRtnDays, wRefTable, wRID, wNoOfOverDue, wRealCustName)
 		select rtn.wCompNo, comp.wCName as wCompanyName, rtn.wCageCodeIn, mc2.wCName AS wCageCName, ag.wAgentCode, ag.wAgentCode_Display, ag.wAgentCode_Old, rtn.wAgentCodeIn, ag.wCName as wAgentName, isnull(mc.wCustCName,'') as wBorrower, 
 			rtn.wRefNo,rtn.wRollSource, iou.wCurDateTime as wIOUDate, iou.wCheckOutDateTime, iou.wTranType, 
@@ -332,6 +358,7 @@ BEGIN
 				when 'IO' then N'IOU'
 				when 'SO' then N'股本'
 				when 'CIO' then N'公司IOU'
+				WHEN 'PO' THEN N'Poker Marker'
 				else iou.wTranType 
 				end) as wTranTypeName,
 			iou.wAmount as wIOUAmount, 
@@ -349,6 +376,7 @@ BEGIN
 			(case when rtn.wReturnType='C' then 1 else 0 end) * rtn.wAmount as wCashChip_toM,
 			(case when rtn.wReturnType='W' then 1 else 0 end) * rtn.wAmount as wWinCash_toM,
 			(case when rtn.wReturnType='S' then 1 else 0 end) * rtn.wAmount as wComm_toM,
+			(case when rtn.wReturnType='T' then 1 else 0 end) * rtn.wAmount as wRemittance_toM,
 			rtn.wCurDateTime as wRtnDate, rtn.wUpdBy, usr.wCName as wUpdByName, usr.wUsrId,
 			rtn.wCurrCode,
 			datediff(day, CONVERT(date, ISNULL(rtn.wCheckOutDateTime, iou.wCurDateTime)), @sCurrentDate) + 1 as wPassDays, 
@@ -361,7 +389,7 @@ BEGIN
 			0 as wNoOfOverDue,
 			CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName
 		from cteAllIOUTran rtn 
-			inner join cteAllIOUTran iou on rtn.wRefNo = iou.wRefNo and iou.wTranType in ('SO','IO','CIO')
+			inner join cteAllIOUTran iou on rtn.wRefNo = iou.wRefNo and iou.wTranType in ('SO','IO','CIO','PO')
 			inner join #sTmpLevelList v on v.wAgentCodeIn=rtn.wAgentCodeIn
 			inner join mAgent ag on rtn.wAgentCodeIn = ag.wAgentCodeIn 			
 			inner join mCompany comp on comp.wCompNo=rtn.wCompNo 
@@ -380,7 +408,7 @@ BEGIN
 				ON currSrc.wCurrCode = 'HKD'
 				AND currSrc.wToCurrCode = iou.wSourceCurrCode
 		where 
-			rtn.wTranType in ('SR', 'IR', 'CIR')
+			rtn.wTranType in ('SR', 'IR', 'CIR','PR')
 		AND
 			rtn.wCurDateTime between @pFDate and @pTDate
 			--Convert(date, (CASE WHEN @pUseCurDateTimeFilter='Y' THEN iou.wCurDateTime ELSE rtn.wDate END)) between Convert(date, @pFDate) and Convert(date, @pTDate  )
@@ -401,9 +429,11 @@ BEGIN
 		
 		AND 
 				(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+	    AND
+		     (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	END
 	--- Special Marker
-	IF (@sSHRInterfaceOn = 'Y' OR @pMarkerType != 'N') BEGIN
+	IF ((@sSHRInterfaceOn = 'Y' AND @pMarkerType != 'O') OR @pMarkerType = 'Y' OR @pMarkerType = 'F') BEGIN   --2019-03-26 OP#26372,加O狀態,不包括營運和海外
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wCompNo, wCageCodeIn, wRefNo, wRollSource, wLoanDateTime, wCheckOutDateTime, wTranType, wAmount, wAmountHKD,
 			wReturnType, wCurDateTime, wUpdBy, wCurrCode, wCreditDay, wType, wAgentCodeIn, wCustomerRid, wRateType, wSourceFxRate, wSourceCurrCode
@@ -411,10 +441,10 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wCompNo, wCageCodeIn, wRefNo, wRollSource, wLoanDateTime, wCheckOutDateTime, wTranType, wAmount, wAmountHKD,
 			wReturnType, wCurDateTime, wUpdBy, wCurrCode, wCreditDay, wType, wAgentCodeIn, wCustomerRid, wRateType, wSourceFxRate, wSourceCurrCode
-			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #MarkerReturnTypeList (wCompNo,	wCompanyName, wCageCodeIn, wCageCName, wAgentCode, wAgentCode_Display, wAgentCode_Old, wAgentCodeIn, wAgentName,	wBorrower, wRefNo, wRollSource, wIOUDate, wCheckOutDateTime,
-											wTranType, wTranTypeName, wIOUAmount, wIOUAmountHKD, wRtnAmt, wRtnAmtHKD, wDeposit_toM, wReturnM_toM, wCashChip_toM, wWinCash_toM, wComm_toM,
+											wTranType, wTranTypeName, wIOUAmount, wIOUAmountHKD, wRtnAmt, wRtnAmtHKD, wDeposit_toM, wReturnM_toM, wCashChip_toM, wWinCash_toM, wComm_toM, wRemittance_toM,
 											wRtnDate, wUpdBy, wUpdByName, wUsrId, wCurrCode, wPassDays, wCreditDay,	wOverDueDays, wRtnDays, wRefTable, wRID, wNoOfOverDue, wRealCustName)
 		select rtn.wCompNo, comp.wCName as wCompanyName, rtn.wCageCodeIn, mc2.wCName AS wCageCName, ag.wAgentCode, ag.wAgentCode_Display, ag.wAgentCode_Old, rtn.wAgentCodeIn, ag.wCName as wAgentName, isnull(mc.wCustCName,'') as wBorrower, 
 				rtn.wRefNo,rtn.wRollSource, iou.wLoanDateTime as wIOUDate, iou.wCheckOutDateTime, iou.wTranType, 
@@ -439,6 +469,7 @@ BEGIN
 				(case when rtn.wReturnType='C' then 1 else 0 end) * rtn.wAmountHKD as wCashChip_toM,
 				(case when rtn.wReturnType='W' then 1 else 0 end) * rtn.wAmountHKD as wWinCash_toM,
 				(case when rtn.wReturnType='S' then 1 else 0 end) * rtn.wAmountHKD as wComm_toM,
+				(case when rtn.wReturnType='T' then 1 else 0 end) * rtn.wAmount as wRemittance_toM,
 				rtn.wCurDateTime as wRtnDate, rtn.wUpdBy, usr.wCName as wUpdByName, usr.wUsrId,
 				rtn.wCurrCode,
 				datediff(day, CONVERT(date, ISNULL(rtn.wCheckOutDateTime, iou.wCurDateTime)), @sCurrentDate) + 1 as wPassDays, 
@@ -494,6 +525,8 @@ BEGIN
 		
 		AND 
 				(@pRollSource = '' OR iou.wRollSource = @pRollSource)	
+		   AND (rtn.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y' OR @pMarkerType != 'F')
+		   AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	END
 
 	--- 借貸單過期次數: 借貸單還款日數>限期, 計 +1 次過 期
@@ -517,11 +550,11 @@ BEGIN
 		from 
 			cteAllIOUTran rtn	
 		inner join 
-			cteAllIOUTran iou on iou.wRefNo =rtn.wRefNo  and iou.wTranType in ('SO','IO','CIO')
+			cteAllIOUTran iou on iou.wRefNo =rtn.wRefNo  and iou.wTranType in ('SO','IO','CIO','PO')
 		inner join 
 			#MarkerReturnTypeList lst on lst.wRefNo=rtn.wRefNo and lst.wRefTable='N'
 		where 
-			rtn.wTranType in ('SR', 'IR', 'CIR')
+			rtn.wTranType in ('SR', 'IR', 'CIR','PR')
 		union all
 		select
 			lst.wRefTable, 		
@@ -594,6 +627,7 @@ BEGIN
 		m.wReturnM_toM, 
 		m.wCashChip_toM, 
 		m.wWinCash_toM, 
+		m.wRemittance_toM,
 		m.wComm_toM,
 		m.wRtnDate, 
 		m.wUpdBy, 
@@ -628,6 +662,7 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
+
 
 
 

@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetQueProcsTelebetExit]
 	/*
-		版面: 存款回贈 (加Queue Process gen回贈)
+		版面: 回贈 (加Queue Process gen回贈)
 	*/
 	@pMainCompNo		INT,
 	@pMainCageCodeIn	VARCHAR(14),

@@ -31,7 +31,7 @@ BEGIN
 	--	[wRefNo] VARCHAR(200),
 	--	[wAgentCode] NVARCHAR(20),
 	--	[wAgentCode_Display] NVARCHAR(20),
-	--	[wAgentCName] NVARCHAR(30),
+	--	[wAgentCName] NVARCHAR(50),
 	--	[wAgentStaff] NVARCHAR(100),
 	--	[wSunCityline] VARCHAR(1),
 	--	[wPenaltyRtnAmount] NUMERIC(18, 4),

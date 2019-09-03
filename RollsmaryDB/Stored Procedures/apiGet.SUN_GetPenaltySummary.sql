@@ -228,7 +228,7 @@ BEGIN
 	INSERT INTO #sBF_BackDayOutstanding (wRefNo)
 	SELECT iou.wRefNo
 	FROM #sIOUTran iou WITH (INDEX (IDX_IOUTran))
-	WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
+	WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 		AND iou.wCurDateTime <= @sPrevDateTime
 		AND (iou.wStatus = 'O' OR (iou.wStatus = 'C' AND iou.wLastSettleDate >= @sPrevDateTime))
 		AND (@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
@@ -249,7 +249,7 @@ BEGIN
 	SELECT
 		iou.wRefNo, SUM(wAmount) AS wAmount
 	FROM #sIOUTran iou WITH (INDEX (IDX_IOUTran))
-	WHERE iou.wTranType IN ('SR','IR','CIR')
+	WHERE iou.wTranType IN ('SR','IR','CIR','PR')
 		AND iou.wCurDateTime <=@sPrevDateTime	
 		AND (@pCurrCode='' or iou.wCurrCode =@pCurrCode)	
     GROUP BY iou.wRefNo 
@@ -355,7 +355,7 @@ BEGIN
 		ON iou.wRefNo = bdIOU.wRefNo
 	LEFT JOIN dbo.mCustomer cust WITH (NOLOCK)
 		ON cust.RowID = iou.wCustomerRid
-	WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
+	WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 		AND
 		(ISNULL(iouP.wPenaltyAmt, 0) - ISNULL(iouPR.wPenaltySettleAmt, 0)) > 0
 		AND (
@@ -398,7 +398,7 @@ BEGIN
 	INSERT INTO #sCurr_BackDayOutstanding (wRefNo)
 	SELECT iou.wRefNo
 	FROM #sIOUTran iou WITH (INDEX (IDX_IOUTran) NOLOCK)
-	WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
+	WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 		AND iou.wCurDateTime BETWEEN @sStartDateTime AND @sEndDateTime
 		AND (
 			iou.wStatus = 'O'
@@ -439,7 +439,7 @@ BEGIN
 	SELECT iou.wRefNo,
 		SUM(wAmount) AS wAmount
 	FROM #sIOUTran iou WITH (INDEX (IDX_IOUTran) NOLOCK)
-	WHERE iou.wTranType IN ('SR', 'IR', 'CIR')
+	WHERE iou.wTranType IN ('SR', 'IR', 'CIR','PR')
 		AND wCurDateTime BETWEEN '1900-01-01' AND @sEndDateTime
 		AND (
 			@pCurrCode = ''
@@ -540,7 +540,7 @@ BEGIN
 		ON iou.wRefNo = bdIOU.wRefNo
 	LEFT JOIN dbo.mCustomer cust WITH (INDEX (PK_mCustomer) NOLOCK)
 		ON cust.RowID = iou.wCustomerRid
-	WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
+	WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 		AND (ISNULL(iouP.wPenaltyAmt, 0) - ISNULL(iouPR.wPenaltySettleAmt, 0)) > 0
 		AND (
 			@pCurrCode = ''
@@ -625,4 +625,5 @@ BEGIN
 		DROP TABLE #sCurr_BackDayPenaltyReturn
 
 END
+
 GO

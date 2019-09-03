@@ -58,7 +58,8 @@ BEGIN
 		wCageCodeIn			VARCHAR(14),		
 		wRollTypeCode		varchar(5),
 		wPeriodCodeIn		NVARCHAR(20),
-		wIsUseLocalCurr		CHAR(1)
+		wIsUseLocalCurr		CHAR(1),
+		wGenStatus			CHAR(1)
     );
 
 	DECLARE 
@@ -127,6 +128,7 @@ BEGIN
 		@wSettleCurrCode	VARCHAR(3), 
 		@wRollTypeCode		VARCHAR(5), 
 		@wIsUseLocalCurr	CHAR(1),
+		@wRecStatus			CHAR(1),
 		@wCompNo			INT,
 		@wCageCodeIn		VARCHAR(14),
 		@wPeriodCodeIn		VARCHAR(14),
@@ -297,7 +299,19 @@ BEGIN
 		,wRewardsDrinkRate01	NUMERIC(18,4)
 	);
 
-	DECLARE @sLocationGrp varchar(15), @sStatus char(1), @sIsExternalLineGrp CHAR(1), @sIsExternalShareGrp CHAR(1), @sLineGrp NVARCHAR(20), @sShareGrp NVARCHAR(20)
+	DECLARE 
+		@sLocationGrp			VARCHAR(15), 
+		@sStatus				CHAR(1), 
+		@sIsExternalLineGrp		CHAR(1), 
+		@sIsExternalShareGrp	CHAR(1), 
+		@sLineGrp				NVARCHAR(20), 
+		@sShareGrp				NVARCHAR(20),
+		@sIsGenBXSetting		CHAR(1) = 'N',
+		@sBXChipCode			VARCHAR(10),
+		@sIsDefaultStatus		CHAR(1) = 'Y',
+		@sCompLineAgentCount	INT = 0
+
+
 	SELECT @sLocationGrp = mc.wLocationGrp FROM dbo.mCompany mc WHERE mc.wCompNo = @pCompNo
 	SELECT @sLineGrp = ma.wLineGrp, @sShareGrp = ma.wShareGrp FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn
 	SET @sIsExternalLineGrp = CASE WHEN EXISTS(SELECT 1
@@ -319,6 +333,35 @@ BEGIN
 	set @sStatus = 'O';
 	SET @pPlayType = ISNULL(@pPlayType,'')
 
+	
+	;WITH cteCompLine AS (
+		SELECT ma.wAgentCodeIn FROM dbo.mAgent ma
+		WHERE ma.wAgentCode_Old IN ('AA', 'EE', 'EO', 'EEO', 'JJ', 'XX', 'ZZ', 'ZZS')
+	)
+	SELECT @sCompLineAgentCount = COUNT(ma.wAgentCodeIn) FROM dbo.mAgent ma
+	INNER JOIN dbo.mAgentExt mae
+		ON mae.wAgentCodeIn = ma.wAgentCodeIn
+	INNER JOIN cteCompLine cl
+		ON cl.wAgentCodeIn = ma.wUpLvlAgentCodeIn
+	WHERE 
+		ma.wAgentCodeIn = @pAgentCodeIn
+		AND ma.wAgentLevel = 3
+		AND mae.wIsCompRelate = 'Y'
+		AND mae.wAgentCodeIn_CompRelate <> ''
+
+	IF (@sCompLineAgentCount > 0) BEGIN
+		SET @sIsDefaultStatus = 'N'
+	END
+
+	-- 如果係BX的話, 睇下ChipCode有無唔同, 如果唔同就拎返A數ChipCode出黎, Gen多1 Set A數Setting
+	IF (@pShowType = 'BX') BEGIN
+		-- 因為宜家同CurrCode會有多過1條, 所以要轉方法
+		--SELECT @sBXChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @pPlayType AND mrc.wCurrCode = @pCurrCode AND mrc.wShowType = ''
+		SELECT @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wCageCodeIn = @pCageCodeIn AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
+		SET @sIsGenBXSetting = CASE WHEN @sBXChipCode = @pChipCode THEN 'N' ELSE 'Y' END;
+		SET @sIsDefaultStatus = 'Y'
+	END
+
 	-- Update Setting
 	/*
 		--mac01
@@ -336,15 +379,30 @@ BEGIN
 		-- philip02
 		跟RollCombo
 	*/
+
 	SET @pChipCode = CASE WHEN @sLocationGrp IN ('mac01', 'kor01', 'aust01') THEN 'HKD' ELSE @pChipCode END;
 	SET @pCurrCode = CASE WHEN @sLocationGrp IN ('kor01', 'aust01') THEN 'HKD' ELSE @pCurrCode END;
-
-	-- BX時用回A數碼
-	IF (@pShowType = 'BX') BEGIN
-		SELECT @pChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @pPlayType AND mrc.wCurrCode = @pCurrCode AND mrc.wShowType = ''
-	END
-
 	SELECT @sLocationGrp = CASE WHEN wLocationGrp = 'philip01' THEN 'philip02' ELSE mc.wLocationGrp END FROM dbo.mCompany mc WHERE mc.wCompNo = @pCompNo
+
+	IF @sIsGenBXSetting = 'Y' BEGIN
+		DECLARE @vXML XML;
+		SELECT @vXML=
+			(SELECT 
+					@pCompNo as pCompNo,
+					@pCageCodeIn AS pCageCodeIn,
+					@pAgentCodeIn AS pAgentCodeIn,
+					@pYearMth AS pYearMth,
+					@pCurrCode AS pCurrCode,
+					@pFxRate AS pFxRate,
+					@sBXChipCode AS pChipCode,
+					@pPlayType AS pPlayType,
+					'' AS pShowType,
+					@pUpdBy AS pUpdBy,
+					@pUpdDt AS pUpdDt
+			FOR XML RAW('Record'), ROOT('DataSet'))
+
+		EXEC [spa].[SetQueProcs] 'SETSETTLEITEMSET', @vXML, 0, ''
+	END
 
 	INSERT INTO #sCompList ( wCompNo, wCageCodeIn, wLocationGrp, wSortSeq )
 	SELECT m.wCompNo, mc.wCageCodeIn, m.wLocationGrp, m.wSortSeq FROM dbo.mCompany m
@@ -468,7 +526,7 @@ BEGIN
 			set @vCompCodeIn='1000000000';
 		END
 
-		INSERT INTO #sCompRollTypeList ( RowID, wCompNo, wCageCodeIn, wRollTypeCode, wPeriodCodeIn, wIsUseLocalCurr )
+		INSERT INTO #sCompRollTypeList ( RowID, wCompNo, wCageCodeIn, wRollTypeCode, wPeriodCodeIn, wIsUseLocalCurr, wGenStatus )
 		SELECT 
 			ROW_NUMBER() OVER (order by wSortSeq),
 			mc.wCompNo, 
@@ -479,7 +537,8 @@ BEGIN
 				(isnull(ms.wValue, '') != '' And
 				(Select count(*) from mAgentLevel Where wAgentCodeIn = @pAgentCodeIn And wLvlAgentCodeIn In 
 				(SELECT item as wUpperAgentCodeIn FROM dbo.fnSplit(ms.wValue,',') Where item!='')) > 0) 
-			THEN 'Y' else 'N' END) as wIsUseLocalCurr
+			THEN 'Y' else 'N' END) as wIsUseLocalCurr,
+			CASE WHEN @sIsDefaultStatus = 'Y' OR (@sIsDefaultStatus <> 'Y' AND mr.wRollTypeCode NOT IN ('C', 'CI')) THEN @sStatus ELSE 'C' END
 		FROM dbo.mRollType mr
 		INNER JOIN #sCompList mc 
 			ON mc.wCompNo = mr.wCompNo
@@ -573,7 +632,8 @@ BEGIN
 				@wCageCodeIn = wCageCodeIn,
 				@wRollTypeCode = wRollTypeCode, 
 				@wPeriodCodeIn = wPeriodCodeIn, 
-				@wIsUseLocalCurr = wIsUseLocalCurr 
+				@wIsUseLocalCurr = wIsUseLocalCurr,
+				@wRecStatus = wGenStatus
 			FROM #sCompRollTypeList
 			where RowID = @sLoopStart+1;
 
@@ -709,7 +769,7 @@ BEGIN
 					,@wCommRate01, @wCommRate02, @wCommRate03, @wCommRate04, @wCommRate05, @wCommRate06, @wCommRate07, @wCommRate08, @wCommRate09, @wCommRate10  
 					,@wIntroCommRate01, @wIntroCommRate02, @wCompDrinkRate 
 					,@wDrinkRate01, @wDrinkRate02, @wDrinkRate03, @wDrinkRate04, @wDrinkRate05, @wDrinkRate06, @wDrinkRate07, @wDrinkRate08, @wDrinkRate09, @wDrinkRate10 
-					,@wIntroDrinkRate01, @wIntroDrinkRate02, @sStatus, @pUpdBy, @pUpdDt 
+					,@wIntroDrinkRate01, @wIntroDrinkRate02, @wRecStatus, 1000000000, @pUpdDt 
 					,0, 0, 'O', 1000000000, @pUpdDt 
 					,@pYearMth, '', 0, '', @vAgentLevel01, @vAgentLevel02, @vAgentLevel03, @vAgentLevel04
 					,@vAgentLevel05, @vAgentLevel06, @vAgentLevel07,@vAgentLevel08, @vAgentLevel09, @vAgentLevel10, null,@pPlayType, @wCageCodeIn
@@ -733,7 +793,7 @@ BEGIN
 	BEGIN
 		IF ((SELECT COUNT(1) FROM #sCompRollTypeList scrtl) = 0)
 		BEGIN
-			INSERT INTO #sCompRollTypeList ( RowID, wCompNo, wCageCodeIn, wRollTypeCode, wPeriodCodeIn, wIsUseLocalCurr )
+			INSERT INTO #sCompRollTypeList ( RowID, wCompNo, wCageCodeIn, wRollTypeCode, wPeriodCodeIn, wIsUseLocalCurr, wGenStatus )
 			SELECT 
 				ROW_NUMBER() OVER (order by wSortSeq),
 				mc.wCompNo, 
@@ -744,7 +804,8 @@ BEGIN
 					(isnull(ms.wValue, '') != '' And
 					(Select count(*) from mAgentLevel Where wAgentCodeIn = @pAgentCodeIn And wLvlAgentCodeIn In 
 					(SELECT item as wUpperAgentCodeIn FROM dbo.fnSplit(ms.wValue,',') Where item!='')) > 0) 
-				THEN 'Y' else 'N' END) as wIsUseLocalCurr
+				THEN 'Y' else 'N' END) as wIsUseLocalCurr,
+				@sStatus
 			FROM dbo.mRollType mr
 			INNER JOIN #sCompList mc 
 				ON mc.wCompNo = mr.wCompNo
@@ -843,7 +904,8 @@ BEGIN
 				@wCageCodeIn = wCageCodeIn,
 				@wRollTypeCode = wRollTypeCode, 
 				@wPeriodCodeIn = wPeriodCodeIn, 
-				@wIsUseLocalCurr = wIsUseLocalCurr 
+				@wIsUseLocalCurr = wIsUseLocalCurr,
+				@wRecStatus = wGenStatus
 			FROM #sCompRollTypeList
 			where RowID = @sODLoopStart+1;
 
@@ -969,7 +1031,7 @@ BEGIN
 					,@wCommRate01, @wCommRate02, @wCommRate03, @wCommRate04, @wCommRate05, @wCommRate06, @wCommRate07, @wCommRate08, @wCommRate09, @wCommRate10  
 					,@wIntroCommRate01, @wIntroCommRate02, @wCompDrinkRate 
 					,@wDrinkRate01, @wDrinkRate02, @wDrinkRate03, @wDrinkRate04, @wDrinkRate05, @wDrinkRate06, @wDrinkRate07, @wDrinkRate08, @wDrinkRate09, @wDrinkRate10 
-					,@wIntroDrinkRate01, @wIntroDrinkRate02, @sStatus, @pUpdBy, @pUpdDt 
+					,@wIntroDrinkRate01, @wIntroDrinkRate02, @wRecStatus, 1000000000, @pUpdDt 
 					,0, 0, 'O', 1000000000, @pUpdDt 
 					,@pYearMth, '', 0, @sLineGrp, @vAgentLevel01, @vAgentLevel02, @vAgentLevel03, @vAgentLevel04
 					,@vAgentLevel05, @vAgentLevel06, @vAgentLevel07,@vAgentLevel08, @vAgentLevel09, @vAgentLevel10, null,@pPlayType, @wCageCodeIn
@@ -993,7 +1055,7 @@ BEGIN
 	BEGIN
 		IF ((SELECT COUNT(1) FROM #sCompRollTypeList scrtl) = 0)
 		BEGIN
-			INSERT INTO #sCompRollTypeList ( RowID, wCompNo, wCageCodeIn, wRollTypeCode, wPeriodCodeIn, wIsUseLocalCurr )
+			INSERT INTO #sCompRollTypeList ( RowID, wCompNo, wCageCodeIn, wRollTypeCode, wPeriodCodeIn, wIsUseLocalCurr, wGenStatus )
 			SELECT 
 				ROW_NUMBER() OVER (order by wSortSeq),
 				mc.wCompNo, 
@@ -1004,7 +1066,8 @@ BEGIN
 					(isnull(ms.wValue, '') != '' And
 					(Select count(*) from mAgentLevel Where wAgentCodeIn = @pAgentCodeIn And wLvlAgentCodeIn In 
 					(SELECT item as wUpperAgentCodeIn FROM dbo.fnSplit(ms.wValue,',') Where item!='')) > 0) 
-				THEN 'Y' else 'N' END) as wIsUseLocalCurr
+				THEN 'Y' else 'N' END) as wIsUseLocalCurr,
+				@sStatus
 			FROM dbo.mRollType mr
 			INNER JOIN #sCompList mc 
 				ON mc.wCompNo = mr.wCompNo
@@ -1103,7 +1166,8 @@ BEGIN
 				@wCageCodeIn = wCageCodeIn,
 				@wRollTypeCode = wRollTypeCode, 
 				@wPeriodCodeIn = wPeriodCodeIn, 
-				@wIsUseLocalCurr = wIsUseLocalCurr 
+				@wIsUseLocalCurr = wIsUseLocalCurr,
+				@wRecStatus = wGenStatus
 			FROM #sCompRollTypeList
 			where RowID = @sODSLoopStart+1;
 
@@ -1229,7 +1293,7 @@ BEGIN
 					,@wCommRate01, @wCommRate02, @wCommRate03, @wCommRate04, @wCommRate05, @wCommRate06, @wCommRate07, @wCommRate08, @wCommRate09, @wCommRate10  
 					,@wIntroCommRate01, @wIntroCommRate02, @wCompDrinkRate 
 					,@wDrinkRate01, @wDrinkRate02, @wDrinkRate03, @wDrinkRate04, @wDrinkRate05, @wDrinkRate06, @wDrinkRate07, @wDrinkRate08, @wDrinkRate09, @wDrinkRate10 
-					,@wIntroDrinkRate01, @wIntroDrinkRate02, @sStatus, @pUpdBy, @pUpdDt 
+					,@wIntroDrinkRate01, @wIntroDrinkRate02, @wRecStatus, 1000000000, @pUpdDt 
 					,0, 0, 'O', 1000000000, @pUpdDt 
 					,@pYearMth, '', 0, @sShareGrp, @vAgentLevel01, @vAgentLevel02, @vAgentLevel03, @vAgentLevel04
 					,@vAgentLevel05, @vAgentLevel06, @vAgentLevel07,@vAgentLevel08, @vAgentLevel09, @vAgentLevel10, null,@pPlayType, @wCageCodeIn

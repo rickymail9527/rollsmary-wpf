@@ -11,23 +11,47 @@ AS
 BEGIN
 	SET NOCOUNT ON	
     /****** Script for SelectTopNRows command from SSMS  ******/
-	SELECT m.RowID, wCompNo, wCageCodeIn, wAgentCode, wSubCode, wAgentCodeIn, m.wCName, m.wEName, wNickName, wSex, wBirthDate, wAddress, wTel, wTelSMS, wTelSMS_Roll, wIDType, wIDNo, wNationality
+	
+	;WITH cteAuthAccess AS (
+		SELECT maaa.wAgentCodeIn,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_ROOM') THEN maaa.wValue END), 'N') AS wAuRoom,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_SHOPPING') THEN maaa.wValue END), 'N') AS wAuShopping
+		FROM dbo.mLookUp mlu
+		LEFT JOIN dbo.mAgentAuthAccess maaa
+			ON maaa.wAuTypeCode = mlu.wCode
+		WHERE mlu.wType = 'AG_AUTH_ACCESS'
+			AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_ROOM', 'AU_STORE', 'AU_SHOPPING')
+			AND (
+				wAgentCodeIn = ISNULL(@pAgentCodeIn, wAgentCodeIn)
+				OR @pAgentCodeIn = ''
+				)
+		GROUP BY maaa.wAgentCodeIn
+	)
+	SELECT m.RowID, wCompNo, wCageCodeIn, wAgentCode, wSubCode, m.wAgentCodeIn, m.wCName, m.wEName, wNickName, wSex, wBirthDate, wAddress, wTel, wTelSMS, wTelSMS_Roll, wIDType, wIDNo, wNationality
 			,wProvince, wLang1, wLang2, wEmail, wRemark, wGroupRemark, wWebPassword, wAgentLevel, wUpLvlAgentCodeIn, wIntroducerCodeIn, wIntroducerCodeIn2, wIntroducerRemark
-			,wAllLevelAgentCodeIn, wMemberCardNo, wAuComm, wAuStore, wAuIOU, wAuRoom, wAuTicket, wAuExp, wAuStoreBook, wAuOther, wAuOtherRemark, wRelateAgentCodeIn, wAccountType
+			,wAllLevelAgentCodeIn, wMemberCardNo, ISNULL(caa.wAuComm, 'N') AS wAuComm,
+			ISNULL(caa.wAuStore, 'N') AS wAuStore,
+			ISNULL(caa.wAuIOU, 'N') AS wAuIOU,
+			ISNULL(caa.wAuRoom, 'N') AS wAuRoom, wAuTicket, wAuExp, wAuStoreBook, wAuOther, wAuOtherRemark, wRelateAgentCodeIn, wAccountType
 			,wAccountType1, wCreateDate, wTerminateDate, wLineGrp, wStatus, wCurAgentCodeIn, wCurAgentCode, wType, wUpdBy, wUpdDt, wTelSMS_IOU, wStoreLock, wStoreNegative, wSort1, wSort2
 			,wSort3, wShareJoinDate, wIsShareGrp, wShareLevel, wStoreAmt, wStoreNoInt, wTelSMS_Exp, wSmsSingleRoom, wTelOther, wIntroducerStaff, wAuthIdentity, wCity, wAuthBy, wInternalRemark
 			,wGroupNo, wAgentNo, wAgentCode_Src, wAgentCode_Old, wShareGrp, wAgentCode_Display, wInternalUse, wAcctType, wAppliedBy, wTitle, wTitleOther, wLastName, wFirstName, wPinyin
 			,wPhoneOthers, wPhoneSameAsSms, wSmsTested, wWeibo, wQQ, wFacebook, wOtherSocialMedia, wPostalCode, wStaffReferral, wSpokenLang, wSpokenOther, wWrittenLang, wContactMethod
 			,wHasNameCard, wDtCrt, wDtApproved, wCountry, wTempAppId, wPassptExpiry, wApprovedby, wCrtby, wCanBeElite, wIsInterestedInGoft, wIsBindingMobileSunApps, wIsNameCardProvided
 			,wOverseasVIPExp, wOverseasVIPExpDtl, wAgentType, wLevelType, wHoldStoreCashChip, wOperateAppsPwd, wFailCnt, wOperateAppsDeviceID, wTelSMS_OpIntroducer, wStoreNegativeAmt, wIVRPwd
-			,wOccupation, wAssetsReport, wOverseasTimes, wOverseasArea, wOverseasFrequency, wOtherCageCredit, wOtherCage, wOtherCageType, wPost, wAuShopping, wTelSMS_Foreign, wCounty
+			,wOccupation, wAssetsReport, wOverseasTimes, wOverseasArea, wOverseasFrequency, wOtherCageCredit, wOtherCage, wOtherCageType, wPost, ISNULL(caa.wAuShopping, 'N') AS wAuShopping, wTelSMS_Foreign, wCounty
 			,wIOUContractNo, wCashIOUContractNo, wRelation, wRelativeName, wRelativeDepartment, wAgentCreateAmt, wOperateBidPwd, wPercentAgent, wPercentPlayer, wIsDirectCreditAcc, wNoIVR
 			,wImportRid, wFormNumber, wViewGrp, wWeChat, wIDExpireDate, wExpTerminate, wExpAutoTransfer, wSMS_Remark, wWhatsapp, wLine, wExpireDatetime, wEliteMember, wOthersIDType
 			,wTelebetCurrCode, wIsSysTelbPw, wTelbCashType, wLvl2CreditContractNo, ISNULL(mc.wCName,'') AS wNationalityDesc, ISNULL(mcd.wCName,'')  + isnull(mcd.wCSuffix,'') AS wProvinceDesc
-			--,m.wGroupID
-	  FROM [dbo].[mAgent] m
+			,m.wGroupID
+	FROM [dbo].[mAgent] m
+	LEFT JOIN cteAuthAccess caa
+		ON caa.wAgentCodeIn = m.wAgentCodeIn
 	  LEFT JOIN mCountry mc ON mc.wCountryCode =  m.wNationality
 	  LEFT JOIN mCountryDtl mcd ON m.wProvince = mcd.wCountryDtlCode
-	  WHERE (wAgentCodeIn = ISNULL(@pAgentCodeIn,wAgentCodeIn) OR @pAgentCodeIn = '');
+	  WHERE (m.wAgentCodeIn = ISNULL(@pAgentCodeIn,m.wAgentCodeIn) OR @pAgentCodeIn = '');
 END
 GO

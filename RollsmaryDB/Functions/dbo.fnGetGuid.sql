@@ -24,6 +24,8 @@ SetTelebetRolling				'TRT'
 SetTelebetRolling_Settlement	'TRM'
 eSettleInstantLog				'INS'
 
+SCMv3電投入場					'TBT'
+
 即出								'INS'
 eTelebetAgentWalletTran			'TBW'
 
@@ -40,7 +42,17 @@ eTelebetAgentWalletTran			'TBW'
 API TG Transfer					'TGT'
 EMI								'EMI'
 SUN Transfer 一熊				'SUN'
-Agent Type Import Batch No			'ATI'
+Agent Type Import Batch No		'ATI'
+
+一條龍交易						'RCO'
+一條龍貨幣還原					'RCC'
+一條龍轉碼						'RCL'
+一條龍提單						'RCW'
+一條龍存單						'RCI'
+一條龍退上月碼					'RCR'
+一條龍退回POKER					'RCP'
+
+場面V3 - PitTran					'PIT'
 */
 RETURNS varchar(30)
 AS
@@ -61,6 +73,12 @@ BEGIN
 	
 	RETURN @sGuid;
 END
+
+
+
+
+
+
 
 
 GO

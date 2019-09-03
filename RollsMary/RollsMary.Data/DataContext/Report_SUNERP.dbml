@@ -1,10 +1,33 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="Report_SUNERPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Function Name="spq.GetPitTranReport" Method="GetPitTranReport">
+  <Function Name="spq.GetRptPitContact" Method="GetRptPitContact">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="GetPitTranReportResult">
+    <ElementType Name="GetRptPitContactResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CheckInDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CheckOutDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CustName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CapitalDisplay" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="ContactCodeDisplay" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ContactDetail" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="LabelName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptPitFollower" Method="GetRptPitFollower">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetRptPitFollowerResult">
       <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="Step" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
@@ -21,11 +44,11 @@
       <Column Name="CapitalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="LeaveRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
       <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="RollingAmt" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="TableAmt" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="TmpTableAmt" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="TableUpAmt" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TableAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TmpTableAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TableUpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="CustName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="AuthName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="HandOverRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
@@ -35,24 +58,6 @@
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="StartDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="EndDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetPitContactReport" Method="GetPitContactReport">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetPitContactReportResult">
-      <Column Name="PitContactRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="Step" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="ContactCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="ContactDetail" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="CreateBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

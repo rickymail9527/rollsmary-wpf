@@ -12,8 +12,18 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchServiceLog VARCHAR(1);
+
+		SET @sTable = 'eServiceLog';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchServiceLog OUTPUT;	--varchar(1)
 
 	;WITH cteAllServiceLog AS (
 	   SELECT esl.RowID,
@@ -36,7 +46,7 @@ BEGIN
 			vsl.wStartDateTime,
 			vsl.wEndDateTime,
 			vsl.wUpdBy,
-			vsl.wAgentCodeIn FROM arch.vwServiceLog AS vsl WHERE @sUseArch = 'Y'
+			vsl.wAgentCodeIn FROM arch.vwServiceLog AS vsl WHERE @sUseArchServiceLog = 'Y'
 	)
 	SELECT esl.RowID,
 		esl.wProcessName,

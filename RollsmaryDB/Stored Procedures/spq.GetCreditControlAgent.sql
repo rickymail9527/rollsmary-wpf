@@ -20,7 +20,7 @@ AS
     DECLARE @sRtnLst TABLE
     (
 		wAgentCodeIn			VARCHAR(14),
-    	wAgentCName				NVARCHAR(30),
+    	wAgentCName				NVARCHAR(50),
 		wBossCName				NVARCHAR(30),
 		wNationality			NVARCHAR(30),
 		wBirthDate				DATE,
@@ -87,7 +87,7 @@ AS
     INTO #sCurrRate
     FROM dbo.fnGetCurrListByDate('', 'HKD', dbo.fnUTC8Now())
 		
-    SELECT @sLstSixYearMth = CONVERT(VARCHAR(6), DATEADD(MONTH, -6, CONVERT(DATETIME, LEFT(@sYearMth, 4) + '/' + RIGHT(@sYearMth, 2) + '/01')), 112)
+    SELECT @sLstSixYearMth = dbo.fnAddYearMth(@sYearMth, -6);
 
 
     SELECT 
@@ -99,49 +99,60 @@ AS
         AND wStatus != 'T'
 		AND wUpLvlAgentCodeIn = @pAgentCodeIn
 
-    DECLARE @sRatioGambler NUMERIC(18, 4);
-    DECLARE @sTableRatio TABLE
-    (
-        wRowID INT,
-        wYearMth VARCHAR(6),
-        wCntGambler INT,
-        wCntAgent INT
-    )
+	-- AgentType Ratio
 
-    INSERT INTO @sTableRatio
-	EXEC spq.GetAgentSummaryCustRatio '', '', @pAgentCodeIn, 0, '', 'macau', @sYearMth
+    DECLARE @sRatioGambler NUMERIC(18, 4);
+
+	CREATE TABLE #sTableRatio (
+	    wAgentCodeIn		VARCHAR(14),
+		wAgentCount			INT,
+		wGamblersCount		INT,
+		wAgentCapital		NUMERIC(18, 4),
+		wGamblersCapital	NUMERIC(18, 4),	 
+		wYearMonth			VARCHAR(6)
+	)
+	
+	INSERT INTO #sTableRatio (wAgentCodeIn, wAgentCount, wGamblersCount, wAgentCapital, wGamblersCapital, wYearMonth)
+	EXEC [spq].[GetAgentTypeRatio] @pAgentCodeIn
 
     SELECT
-		@sRatioGambler = CAST(SUM(wCntGambler) AS NUMERIC(18, 4)) / CAST(SUM(wCntGambler + wCntAgent) AS NUMERIC(18, 4))
-    FROM @sTableRatio
-    WHERE 
-		wCntGambler + wCntAgent > 0
-
+    	@sRatioGambler = SUM(wGamblersCount) / SUM(wGamblersCount + wAgentCount)
+    FROM
+    	#sTableRatio
+    WHERE
+    	wGamblersCount + wAgentCount > 0
+	
     SET @sRatioGambler = ISNULL(@sRatioGambler * 100, 0)
+	---------------------------
 
 	;WITH cteAllCreditControlBookmark AS (
-		SELECT RowID, wType, wActive, wBookmarkTeam, wAgentCodeIn FROM dbo.eCreditControlBookmark AS ecb WITH (nolock)
+		SELECT 
+			RowID, wType, wActive, wBookmarkTeam, wAgentCodeIn FROM dbo.eCreditControlBookmark AS ecb WITH (nolock)
+		WHERE 
+			wType = 'AGENT'
+        AND wActive = 'A'
+        AND wBookmarkTeam IN ('A','B','G')
+        AND wAgentCodeIn = @pAgentCodeIn
 		UNION ALL
 		SELECT RowID, wType, wActive, wBookmarkTeam, wAgentCodeIn FROM arch.vwCreditControlBookmark AS vcb WITH (nolock)
+		WHERE 
+			wType = 'AGENT'
+        AND wActive = 'A'
+        AND wBookmarkTeam IN ('A','B','G')
+        AND wAgentCodeIn = @pAgentCodeIn
 	)
 	SELECT * INTO #sAllCreditControlBookmark
 	FROM cteAllCreditControlBookmark bk WITH (nolock)
-	WHERE 
-		bk.wType = 'AGENT'
-        AND bk.wActive = 'A'
-        AND bk.wBookmarkTeam IN ('A','B','G')
-        AND bk.wAgentCodeIn = @pAgentCodeIn
 
 	;WITH cteAllCreditTran AS (
 		SELECT RowID, wAgentCodeIn, wShareDate, wCreditExpiryDate, wCurDateTime, wStatus, wCreateDate, wUpdDt 
-		FROM dbo.eCreditTran AS ect WITH (nolock)
+		FROM dbo.eCreditTran AS ect WITH (nolock) WHERE wAgentCodeIn = @pAgentCodeIn
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wShareDate, wCreditExpiryDate, wCurDateTime, wStatus, wCreateDate, wUpdDt  
-		FROM arch.vwCreditTran AS vct WITH (nolock)
+		FROM arch.vwCreditTran AS vct WITH (nolock) WHERE wAgentCodeIn = @pAgentCodeIn
 	)
 	SELECT * INTO #sAllCreditTran
 	FROM cteAllCreditTran WITH (nolock)
-	WHERE wAgentCodeIn = @pAgentCodeIn
 	--------------------------------------------------------------------	
     SELECT 
 		TOP 1
@@ -149,8 +160,7 @@ AS
 		@sCreditExpiryDate = ISNULL(ec.wCreditExpiryDate, CONVERT(DATE, DATEADD(DAY, @sCreditExpiryDay, MAX(ec.wCurDateTime))))
     FROM #sAllCreditTran ec
     WHERE 
-		wAgentCodeIn = @pAgentCodeIn
-        AND wStatus = 'O'
+		wStatus = 'O'
 	GROUP BY ec.wAgentCodeIn,
 		ec.wCreditExpiryDate
 
@@ -159,8 +169,6 @@ AS
 		TOP 1
         @sCreditDate = ec.wCreateDate
     FROM #sAllCreditTran ec
-    WHERE 
-		wAgentCodeIn = @pAgentCodeIn
 	ORDER BY ec.wUpdDt
 
 	SELECT 
@@ -168,8 +176,7 @@ AS
 		@sCreditExpiryDate = ISNULL(ec.wCreditExpiryDate, CONVERT(DATE, DATEADD(DAY, @sCreditExpiryDay, ec.wCurDateTime)))
     FROM #sAllCreditTran ec
     WHERE 
-		wAgentCodeIn = @pAgentCodeIn
-        AND wStatus = 'O'
+		wStatus = 'O'
 	ORDER BY ec.wUpdDt desc
 	
     SELECT 
@@ -197,34 +204,59 @@ AS
         AND wStatus = 'O'
         AND wType = 'I'
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran_TryRun VARCHAR(1),
+			@sUseArcheSettleTran VARCHAR(1);
+
+	SET @sTable = 'eSettleTran_TryRun';
+	SET @sDateTime = CONCAT(@sYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
+							
 	;WITH cteAllSettleTranDtlSum_TryRun AS (
 		SELECT RowID, wComm, wTranType, wSettleCurrCode, wAgentCodeIn, wSettleTranNo FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
+	    WHERE
+			wTranType = 'H_Paid'
+        AND 
+			wAgentCodeIn = @pAgentCodeIn
+        AND 
+			wSettleTranNo LIKE '%' + @sYearMth + '%'
 		UNION ALL
-		SELECT RowID, wComm, wTranType, wSettleCurrCode, wAgentCodeIn, wSettleTranNo FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wComm, wTranType, wSettleCurrCode, wAgentCodeIn, wSettleTranNo FROM arch.vwSettleTranDtlSum_TryRun AS vstds WITH (nolock) 
+		WHERE 
+			@sUseArcheSettleTran_TryRun = 'Y'
+		AND
+			wTranType = 'H_Paid'
+        AND 
+			wAgentCodeIn = @pAgentCodeIn
+        AND 
+			wSettleTranNo LIKE '%' + @sYearMth + '%'
 	)
     SELECT 
 		@wComm = SUM(ISNULL(wComm, 0) * er.wFxRate)
     FROM cteAllSettleTranDtlSum_TryRun sds
 	INNER JOIN #sCurrRate er ON sds.wSettleCurrCode = er.wCurrCode
-    WHERE
-		wTranType = 'H_Paid'
-        AND wAgentCodeIn = @pAgentCodeIn
-        AND wSettleTranNo LIKE '%' + @sYearMth + '%'
     GROUP BY wAgentCodeIn
 
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sLstSixYearMth, '01'))
-		
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sLstSixYearMth, '01'))
+	SET @sTable = 'eSettleTran';
+	SET @sDateTime = CONCAT(@sLstSixYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT;
+								
     ;WITH cteAllSettleTran AS (
 	   SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM dbo.eSettleTran AS est
 	   UNION ALL
-	   SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+	   SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
     ), cteAllSettleTranDtlSum AS (
 		SELECT RowID, wComm, wTranType, wSettleCurrCode, wAgentCodeIn, wSettleTranNo FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 		UNION ALL
-		SELECT RowID, wComm, wTranType, wSettleCurrCode, wAgentCodeIn, wSettleTranNo FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wComm, wTranType, wSettleCurrCode, wAgentCodeIn, wSettleTranNo FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArcheSettleTran = 'Y'
 	)
     SELECT 
 		@wComm = @wComm + SUM(ISNULL(wComm, 0) * er.wFxRate)

@@ -73,7 +73,7 @@ BEGIN
 				#sAgentLst a on a.wAgentCodeIn=iou.wAgentCodeIn
             WHERE 
             	--RIGHT(wTranType, 1) = 'O' 
-				wTranType in ('CIO','IO','SIO','SO')
+				wTranType in ('CIO','IO','SIO','SO','PO')
 				AND wStatus = 'O'
 			--AND
 			--	iou.wAgentCodeIn = @pAgentCodeIn
@@ -134,7 +134,7 @@ BEGIN
     LEFT JOIN
     	dbo.eCreditTran ct with ( nolock) ON a.wAgentCodeIn = ct.wAgentCodeIn AND ct.wStatus = 'O' 
 	LEFT JOIN
-		cteIOUDtl iou ON ct.wAgentCodeIn = iou.wAgentCodeIn AND ct.wCurrCode = iou.wCurrCode
+		cteIOUDtl iou ON a.wAgentCodeIn = iou.wAgentCodeIn --AND ct.wCurrCode = iou.wCurrCode
     WHERE
     	--al.wAgentCodeIn != @pAgentCodeIn
 		--al.wAgentCodeIn = @pAgentCodeIn
@@ -145,8 +145,8 @@ BEGIN
 		a.wStatus = 'A' 
   --  AND
    -- 	ISNULL(a.wSort3,'') = ''
-	AND
-		(ct.wCreditAmt + ct.wCreditCapitalAmt) > 0
+	--AND
+	--	(ct.wCreditAmt + ct.wCreditCapitalAmt) > 0
 	AND
 		(@pCurrCode = '' OR ct.wCurrCode = @pCurrCode)
 	ORDER BY

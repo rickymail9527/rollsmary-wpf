@@ -76,17 +76,26 @@ BEGIN
 			  t.wStatus = 'O'
 	END
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sStartDateTime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sStartDateTime)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sStartDateTime;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
 
 	;WITH cteAllRollTran AS
 	(
-		SELECT RowID,wTranNo, wCardCode, wInDateTime, wOutDateTime FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT RowID,wTranNo, wCardCode, wInDateTime, wOutDateTime FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		SELECT RowID,wTranNo, wCardCode, wInDateTime, wOutDateTime FROM dbo.eRollTran WITH (NOLOCK)
 	), cteAllRollTranDtl AS
 	(
-		SELECT RowID, wAgentCodeIn, wSeqNo, wYear, wMonth FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wSeqNo, wYear, wMonth FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		SELECT RowID, wAgentCodeIn, wSeqNo, wYear, wMonth FROM dbo.eRollTranDtl WITH (NOLOCK)
 	),
@@ -94,19 +103,19 @@ BEGIN
 		  SELECT emcn.RowID, emcn.wRollTranNo,emcn.wOnSiteRemark,
 		  --emcn.wTravelPeriodFromDt, emcn.wTravelPeriodToDt,  emcn.wPlaceNotifyTranRid, --#38855 場面V2 - 客戶接觸版面 删除,不需要了 20171031
 		   emcn.wContactRemark, emcn.wUpdDt, emcn.wFieldIdentity, emcn.wAgentType, emcn.wOnSiteContactBy, emcn.wFollowBy, 
-		 emcn.wUpdBy, emcn.wAuthIdentity,emcn.wIsValid FROM dbo.eMDContactNotes AS emcn
+		 emcn.wUpdBy, emcn.wAuthIdentity,emcn.wIsValid, emcn.wMDAgentType  FROM dbo.eMDContactNotes AS emcn
 		  UNION ALL
 		  SELECT vmcn.RowID, vmcn.wRollTranNo,vmcn.wOnSiteRemark,
 		   --vmcn.wTravelPeriodFromDt, vmcn.wTravelPeriodToDt, vmcn.wPlaceNotifyTranRid,--#38855 場面V2 - 客戶接觸版面 删除,不需要了 20171031
 		   vmcn.wContactRemark, vmcn.wUpdDt, vmcn.wFieldIdentity, vmcn.wAgentType, vmcn.wOnSiteContactBy, vmcn.wFollowBy, 
-		   vmcn.wUpdBy, vmcn.wAuthIdentity,vmcn.wIsValid FROM arch.vwMDContactNotes AS vmcn WHERE @sUseArch = 'Y'
+		   vmcn.wUpdBy, vmcn.wAuthIdentity,vmcn.wIsValid, vmcn.wMDAgentType FROM arch.vwMDContactNotes AS vmcn WHERE @sUseArcheRollTran = 'Y'
 	),
 	cteAllPlaceNotifyTran AS (
 		  SELECT epnt.wAgentCodeIn, epnt.RowID, epnt.wCurDateTime, epnt.wRollTranRID, epnt.wCompNo, epnt.wType, epnt.wUpdDt, 
 		  epnt.wConfirmBy, epnt.wConfirmDt, epnt.wCreateBy, epnt.wDescrption, epnt.wAmount FROM dbo.ePlaceNotifyTran AS epnt
 		  UNION ALL
 		  SELECT vpnt.wAgentCodeIn, vpnt.RowID, vpnt.wCurDateTime, vpnt.wRollTranRID, vpnt.wCompNo, vpnt.wType, vpnt.wUpdDt, 
-		  vpnt.wConfirmBy, vpnt.wConfirmDt, vpnt.wCreateBy, vpnt.wDescrption, vpnt.wAmount FROM arch.vwPlaceNotifyTran AS vpnt WHERE @sUseArch = 'Y'
+		  vpnt.wConfirmBy, vpnt.wConfirmDt, vpnt.wCreateBy, vpnt.wDescrption, vpnt.wAmount FROM arch.vwPlaceNotifyTran AS vpnt WHERE @sUseArcheRollTran = 'Y'
      ),
 	cteInDateTimeCount AS (		--本月入場次數
 		SELECT rd.wAgentCodeIn,COUNT(0) AS InDateTimeCount
@@ -152,7 +161,8 @@ BEGIN
 		@sTripTitle AS wTripTitle,
 		@sTripRemark AS wTripRemark,
 		ISNULL(md.wAuthIdentity, '') AS wAuthIdentity,
-		md.wIsValid
+		md.wIsValid,
+		md.wMDAgentType
 		FROM cteAllPlaceNotifyTran epnt
 		INNER JOIN cteAllRollTran ert ON epnt.wRollTranRID = ert.RowID
 		INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = epnt.wAgentCodeIn

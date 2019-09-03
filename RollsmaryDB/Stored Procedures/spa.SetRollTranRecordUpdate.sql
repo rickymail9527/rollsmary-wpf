@@ -561,25 +561,27 @@ BEGIN TRY
 			END
 		END
             
-		UPDATE eRollTranDtlRatio 
-			SET wRollRatio = case when @cSetType = 'KEY' then @wCashAmt ELSE @sRollRatioCash END, wRatio = @wCashRatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
-			WHERE wReferRID = @cRowId AND wRollTypeCode='C'
+		--IF @cSetType = 'KEY' BEGIN
+		--	UPDATE eRollTranDtlRatio 
+		--		SET wRollRatio = case when @cSetType = 'KEY' then @wCashAmt ELSE @sRollRatioCash END, wRatio = @wCashRatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
+		--		WHERE wReferRID = @cRowId AND wRollTypeCode='C'
 
-		UPDATE eRollTranDtlRatio 
-			SET wRollRatio = case when @cSetType = 'KEY' then @wCapitalAmt ELSE @sRollRatioCapital END, wRatio = @wCapitalRatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
-			WHERE wReferRID = @cRowId AND wRollTypeCode='S'
+		--	UPDATE eRollTranDtlRatio 
+		--		SET wRollRatio = case when @cSetType = 'KEY' then @wCapitalAmt ELSE @sRollRatioCapital END, wRatio = @wCapitalRatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
+		--		WHERE wReferRID = @cRowId AND wRollTypeCode='S'
 
-		UPDATE eRollTranDtlRatio 
-			SET wRollRatio = case when @cSetType = 'KEY' then @wIOUAmt ELSE @sRollRatioIOU END, wRatio = @wIOURatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
-			WHERE wReferRID = @cRowId AND wRollTypeCode='I'
+		--	UPDATE eRollTranDtlRatio 
+		--		SET wRollRatio = case when @cSetType = 'KEY' then @wIOUAmt ELSE @sRollRatioIOU END, wRatio = @wIOURatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
+		--		WHERE wReferRID = @cRowId AND wRollTypeCode='I'
 
-		UPDATE eRollTranDtlRatio 
-			SET wRollRatio = case when @cSetType = 'KEY' then @wCIOUAmt ELSE @sRollRatioCIOU END, wRatio = @wCIOURatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
-			WHERE wReferRID = @cRowId AND wRollTypeCode='CI'
+		--	UPDATE eRollTranDtlRatio 
+		--		SET wRollRatio = case when @cSetType = 'KEY' then @wCIOUAmt ELSE @sRollRatioCIOU END, wRatio = @wCIOURatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
+		--		WHERE wReferRID = @cRowId AND wRollTypeCode='CI'
 
-		UPDATE eRollTranDtlRatio 
-			SET wRollRatio = case when @cSetType = 'KEY' then @wMIOAmt ELSE ISNULL(@sRollRatioMIO,0) END, wRatio = ISNULL(@wMIORatio,0), wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
-			WHERE wReferRID = @cRowId AND wRollTypeCode='MI'
+		--	UPDATE eRollTranDtlRatio 
+		--		SET wRollRatio = case when @cSetType = 'KEY' then @wMIOAmt ELSE ISNULL(@sRollRatioMIO,0) END, wRatio = ISNULL(@wMIORatio,0), wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
+		--		WHERE wReferRID = @cRowId AND wRollTypeCode='MI'
+		--END
 		/*
 		UPDATE eRollTranDtlRatio 
 			SET wRollRatio = case when @cSetType = 'KEY' then (case when wReferRID = @cRowId then @wRollInputCash ELSE wRollRatio END) ELSE @sRollRatioCash END, wRatio = @wCashRatio, wUpdBy = @wUpdBy, wUpdDt = @wUpdDt 
@@ -717,6 +719,43 @@ BEGIN TRY
 	CLOSE cuRollTranDtl
 	DEALLOCATE cuRollTranDtl
 
+	----------------------------------------------------------------------------------------------------------------------
+
+	--2018-08-29 OP#21412,月結特批Marker佣金顯示，更新 RollTranDtlIOURatio記錄
+	DECLARE @sRollTranDtlIOURatioXML XML
+
+	DECLARE @sTempRollTranNo TABLE(
+		wTranNo VARCHAR(14)
+	)
+
+	--需要有IOU單的轉碼才需要計算
+	INSERT INTO @sTempRollTranNo (wTranNo)
+	SELECT ertdi.wTranNo
+	FROM dbo.eRollTranDtlIOU ertdi WITH(NOLOCK)
+	WHERE ertdi.wTranNo = @wTranNo
+	GROUP BY ertdi.wTranNo
+
+	IF EXISTS(SELECT 1 FROM @sTempRollTranNo)
+	BEGIN
+		--插入新的記錄
+		SELECT @sRollTranDtlIOURatioXML = (SELECT wTranNo
+											FROM @sTempRollTranNo
+											FOR XML RAW('Record'), ROOT('DataSet'));
+
+		EXEC spa.SetProcessRollTranDtlIOURatio @pTranNoXML = @sRollTranDtlIOURatioXML, -- xml
+			@pRollTranDtlRIDXML = NULL,
+			@pMainCompNo = @pRowCompNo, -- int
+			@pErrCode = @pRtnCode OUTPUT, -- int
+			@pErrMsg = @pErrMessage OUTPUT -- nvarchar(200)
+
+		IF @pRtnCode <> 0
+		BEGIN
+			RAISERROR (@pErrMessage, 11, 1)
+		END
+	END
+	
+	----------------------------------------------------------------------------------------------------------------------
+
 	--DECLARE @vXML XML, @dYearMth varchar(6);
 	--set @dYearMth = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'N', 'N');
 	----EXEC spa.SetSettleTranGenUpdate
@@ -783,7 +822,8 @@ BEGIN CATCH
     RETURN -1;
 END CATCH
 
-	IF object_id('tempdb..#tmpRollTranDtlSourceRatio') IS NOT NULL
-		DROP TABLE #tmpRollTranDtlSourceRatio	
+IF object_id('tempdb..#tmpRollTranDtlSourceRatio') IS NOT NULL
+	DROP TABLE #tmpRollTranDtlSourceRatio	
+
 
 GO

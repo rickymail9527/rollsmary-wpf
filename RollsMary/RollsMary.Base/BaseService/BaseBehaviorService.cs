@@ -264,6 +264,11 @@ namespace RollsMary.Base {
         }
     }
 
+
+
+   
+
+
     public sealed class AutoFitBehavior : Behavior<ListView> {
 
         protected override void OnAttached() {

@@ -23,7 +23,7 @@ CREATE PROCEDURE [dbo].[spqGetAgentSummary_SpecialIOUStatusDtl]
 AS
 BEGIN
 	SET NOCOUNT ON
-    -- Clone for VS get DataStructure ------
+ --    Clone for VS get DataStructure ------
  --   DECLARE @sRtnLst TABLE
  --   (
  --   	RowID			BIGINT,
@@ -42,7 +42,8 @@ BEGIN
 	--	wCreditDay		int DEFAULT 0,
 	--	wDaysPassed		int DEFAULT 0,
 	--	wTranType		NVARCHAR(5),
-	--	wUserName		NVARCHAR(30)
+	--	wUserName		NVARCHAR(30),
+	--	wCageCName		NVARCHAR(30)
 	--);
 	--Select * from @sRtnLst; return;
     -- End ---------------------------------------
@@ -93,7 +94,7 @@ BEGIN
 		Select e.wSite, e.wCompNo, e.wAgentCodeIn, e.wRefNo, e.wCurDateTime, e.wCustomerRid, convert(NUMERIC(18,4), e.wAmountHKD) as wAmount, 
 			convert(NUMERIC(18,4), (e.wAmountHKD - e.wTotSetAmtHKD)) as wPendingAmount,
 			e.wRemark, e.wCreditDay, e.wOrgDate, e.wTranType as wCheckTranType, e.wTranType, e.wUpdBy, va.wLvlAgentCodeIn,
-			(datediff(day, CONVERT(date, isnull(e.wCheckOutDateTime,GETDATE())), @sCutOffDate)+1-e.wCreditDay) as wExpireDay,wCheckOutDateTime
+			(datediff(day, CONVERT(date, isnull(e.wCheckOutDateTime,GETDATE())), @sCutOffDate)+1-e.wCreditDay) as wExpireDay,wCheckOutDateTime,e.wCageCodeIn
 			From eSpecialIOUTran e
         	inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn			
 		WHERE
@@ -123,7 +124,8 @@ BEGIN
 	SELECT ROW_NUMBER() OVER (ORDER BY ag.wAgentCode, e.wCheckOutDateTime) AS RowID,isNull(ML.wTitle ,'') as wSiteName,
 			c.wShortName as wCompShortName, 
 			ag.wAgentCode, ag.wCName AS wAgentCName, e.wCheckOutDateTime, isnull(mc.wCustCName,'') as  wBorrower, e.wRefNo, e.wAmount, e.wPendingAmount,
-			e.wRemark, e.wCreditDay, (datediff(day, Convert(date, isnull(e.wCheckOutDateTime,GETDATE())),getdate())+1) as wDaysPassed, e.wTranType, u.wCName AS wUserName,e.wCurDateTime
+			e.wRemark, e.wCreditDay, (datediff(day, Convert(date, isnull(e.wCheckOutDateTime,GETDATE())),getdate())+1) as wDaysPassed, e.wTranType, u.wCName AS wUserName,e.wCurDateTime,
+			mcg.wCName AS wCageCName
         FROM
 			TmpAllIOUTran e
 			inner join mAgent ag WITH (NOLOCK) on ag.wAgentCodeIn =e.wAgentCodeIn
@@ -133,6 +135,7 @@ BEGIN
 			Left Join mCustomer mc WITH (NOLOCK)  on mc.RowID = e.wCustomerRid
 			Left Join mUsr AS u WITH (NOLOCK) ON u.RowID = e.wUpdBy
 			LEFT Join mLookUp as ML on e.wSite=ml.wCode and ML.wType='IOUSITE'
+			LEFT JOIN dbo.mCage mcg WITH (NOLOCK) ON mcg.wCageCodeIn = e.wCageCodeIn
 		WHERE
 			(@pIsExpire = '' Or (@pIsExpire ='Y' And wExpireDay >0) Or (@pIsExpire ='N' And wExpireDay <=0))	
 			And (@pTranType = '' Or e.wCheckTranType = @pTranType)

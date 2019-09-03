@@ -1335,6 +1335,7 @@ namespace RollsMary.Agent.ViewModel {
             get { return __highlyValuedRemark; }
             set { Set(() => HighlyValuedRemark, ref __highlyValuedRemark, value); }
         }
+
         //IsBusy
 
         private bool __IsCompAllStatusBusy = false;
@@ -1642,7 +1643,11 @@ namespace RollsMary.Agent.ViewModel {
         public ObservableCollection<GetDocumentByRefRidResult> AgentDocList {
             get {
                 ObservableCollection<GetDocumentByRefRidResult> _lst;
-                _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentDocList.Where(e => (String.IsNullOrEmpty(FilterDocRemark) || e.wDesc.ToLower().Contains(FilterDocRemark.ToLower())) && (String.IsNullOrEmpty(FilterDocFileType)) || e.wType == FilterDocFileType));
+                if (FilterDocFileType == FileType.MD_AGENT_DOC.ToString()) {
+                    _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentDocList.Where(e => e.wType.Contains("MD_")));
+                } else {
+                    _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentDocList.Where(e => (String.IsNullOrEmpty(FilterDocRemark) || e.wDesc.ToLower().Contains(FilterDocRemark.ToLower())) && (String.IsNullOrEmpty(FilterDocFileType)) || e.wType == FilterDocFileType));
+                }
                 return _lst;
             }
             private set {
@@ -2522,7 +2527,6 @@ namespace RollsMary.Agent.ViewModel {
                                     auth.wExpAuthDataStr = "‧ " + Lang.txtRemarkTitle + "(" + auth.wAuRemarkValue + ")";
                                 }
                             }
-
                         }
 
                         //Update IVR User
@@ -7299,10 +7303,22 @@ namespace RollsMary.Agent.ViewModel {
                         _GridView.Columns.Add(_Col_wBAmountHKD);
                     if (_PopBAmountByCurrCodeRp.msg == "OK") {
                         if (_PopBAmountByCurrCodeRp.wRecordCount > 0) {
-                            CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
+                            CreatePopup(typeof(View.Popup.PopupAgentSummaryListViewV2), "",
                             new PopupAgentSummaryListModel() {
                                 pView = _GridView,
                                 pDataSet = new List<object>(_PopBAmountByCurrCodeRp.wLst),
+                                pHeaderSet = new List<object>(_PopBAmountByCurrCodeRp.wLst.GroupBy(x => new {
+                                    x.wLocation, x.wCurrCName
+                                }).Select(a => new GetAgentSummary_BAmountByCurrCodeResult {
+                                    wLocation = a.Key.wLocation,
+                                    wCurrCName = a.Key.wCurrCName,
+                                    wBChip_Win = a.Sum(b => b.wBChip_Win),
+                                    wBChip_Store = a.Sum(b => b.wBChip_Store),
+                                    wBAmountHKD = a.Sum(b => b.wBAmountHKD),
+                                    wIsSelected = false,
+                                    wSubList = _PopBAmountByCurrCodeRp.wLst.Where(x => (x.wLocation == a.Key.wLocation) && (x.wCurrCName == a.Key.wCurrCName)).ToList()
+
+                                })),
                                 pTitle = Lang.txtDetailInfo,
                                 pAgentCodeIn = AgentCodeIn,
                                 pYear = UcTopDateVM.wYear,

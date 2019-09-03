@@ -29,21 +29,25 @@ CREATE PROCEDURE [spa].[SetTelebetRolling_Settlement] (
 AS
 BEGIN
 	SET NOCOUNT ON;
-
+	
 	DECLARE @sChipCodeExchangeList TABLE (
-		wLocationGrp VARCHAR(30),
+		wCompNo int,
 		wChipCode varchar(10),
 		wFinalChipCode VARCHAR(10)
 	)
-	INSERT INTO @sChipCodeExchangeList ( wLocationGrp , wChipCode , wFinalChipCode )
-	VALUES  ( 'philip02', 'HKDCNYA', 'HKDCNYA' ),
-			( 'philip02', 'HKDCNYB', 'HKDCNYB' ),
-			( 'philip02', 'CNYA', 'HKDCNYA' ),
-			( 'philip02', 'CNYB', 'HKDCNYB' ),
-			( 'philip01', 'HKDCNYA', 'CNYA' ),
-			( 'philip01', 'HKDCNYB', 'CNYB' ),
-			( 'philip01', 'CNYA', 'CNYA' ),
-			( 'philip01', 'CNYB', 'CNYB' )
+	INSERT INTO @sChipCodeExchangeList ( wCompNo , wChipCode , wFinalChipCode )
+	VALUES  ( 34, 'HKDCNYA', 'HKDCNYA' ),
+			( 34, 'HKDCNYB', 'HKDCNYB' ),
+			( 34, 'CNYA', 'HKDCNYA' ),
+			( 34, 'CNYB', 'HKDCNYB' ),
+			( 30, 'HKDCNYA', 'CNYA' ),
+			( 30, 'HKDCNYB', 'CNYB' ),
+			( 30, 'CNYA', 'CNYA' ),
+			( 30, 'CNYB', 'CNYB' ),
+			( 30, 'EB', 'EB' ),
+			( 33, 'EB', 'EB' ),
+			( 34, 'EB', 'EB' ),
+			( 43, 'EB', 'EB' )
 
 	DECLARE @rtn TABLE (
 		wRollTranDtlRid BIGINT
@@ -118,7 +122,20 @@ BEGIN
 		wCardCode NVARCHAR(10),
 		wIsNewCode char(1)		
 	)
-	
+
+	CREATE TABLE #tmpCardCodeLst (
+		RowID INT IDENTITY,
+		wCardCode NVARCHAR(10),
+		wIsNewCode char(1)		
+	)
+
+	DECLARE @sCompCardCodeLst TABLE (
+		wSeqNo INT,
+		wAgentCodeIn VARCHAR(14),
+		wCompNo INT,
+		wChipCode VARCHAR(10),
+		wCardCode NVARCHAR(10)
+	)
 	-------------------------------------------------------
 	DECLARE @sThisTableName VARCHAR(50) = 'eTelebetTran', -- For RowID
 		@sBeginTranCount INT = 0,
@@ -151,6 +168,7 @@ BEGIN
 		@curCardCode VARCHAR(5),
 		@curRollTranRid BIGINT,
 		@curAgentCodeIn VARCHAR(14),
+		@sCount INT,
 
 		@sRecCount INT = 0,
 		@sRuningIndex INT = 1,
@@ -159,7 +177,7 @@ BEGIN
 		@sBPlayCompNo INT,
 		@sShowType VARCHAR(5),
 		@sTelebetTranRatio NUMERIC(18,4),
-		@sSessionIDRemark NVARCHAR(30) = N' [入場編號:' + CAST(@pSessionID AS NVARCHAR(10)) + ']',
+		@sSessionIDRemark NVARCHAR(60) = N' [入場編號:' + CAST(@pSessionID AS NVARCHAR(10)) + ']',
 		@sTelebetCustID VARCHAR(30)
 
 	DECLARE @sIsNewFlow VARCHAR(1) = 'N'
@@ -289,7 +307,7 @@ BEGIN
 			ettco.wRolling, 0, 0, N'[好E投] ' + ISNULL(@sBPlayRefNo, '') + @sSessionIDRemark, 'NORM',
 			1000000000, dbo.fnUTC8Now(), 0, 0, msp.wYear,
 			msp.wMonth, '', '', msp.wPeriodCodeIn, ett.wCurrCode,
-			curr.wFxRate_Mth, sccel.wFinalChipCode, '1', '', NULL,
+			curr.wFxRate_Mth, CASE WHEN (ert.wChipCode = 'EB') THEN 'EB' ELSE sccel.wFinalChipCode END, '1', '', NULL,
 			ett.wAgentCodeIn, '', '' ,'', '',
 			'', '', '', '', '',
 			'', 
@@ -321,13 +339,92 @@ BEGIN
 			ON mc.wCompNo = ettco.wCompNo
 		LEFT JOIN @sChipCodeExchangeList sccel
 			ON sccel.wChipCode = ett.wChipCode
-			AND sccel.wLocationGrp = mc.wLocationGrp
+				AND sccel.wCompNo = ettco.wCompNo
+		LEFT JOIN dbo.eRollTran ert
+			ON ettco.wPropsChipRollTranRid = ert.RowID
 		WHERE ettco.wSessionID = @pSessionID
 			AND ecs.wComplete = 0
 			AND ettco.wCapital <> 0
 			AND ettco.wType = 'MTH_END_SETTLE'
 			AND ettco.wYearMth = @pYearMth
 
+		------------------------------------------------------------------------------------------------
+		-- Update CardCode 
+		IF (@sIsNewFlow = 'Y') 
+		BEGIN
+			INSERT INTO @sCompCardCodeLst (
+				wSeqNo,
+				wAgentCodeIn,
+				wCompNo,
+				wChipCode,
+				wCardCode
+				)
+			SELECT ROW_NUMBER() OVER (
+					PARTITION BY ds.wCompNo ORDER BY ds.wChipCode
+					),
+				ds.wAgentCodeIn,
+				ds.wCompNo,
+				ds.wChipCode,
+				''
+			FROM #sDataSet_RolltranDtl ds
+			GROUP BY ds.wAgentCodeIn,
+				ds.wCompNo,
+				ds.wChipCode
+
+			DECLARE @merge_cursor CURSOR
+			SET @merge_cursor = CURSOR FAST_FORWARD FOR SELECT wAgentCodeIn, wCompNo, COUNT(1) AS wCount FROM @sCompCardCodeLst GROUP BY wAgentCodeIn, wCompNo
+				
+			OPEN @merge_cursor
+				
+			FETCH NEXT FROM @merge_cursor INTO @curCageCodeIn, @curCompNo, @sCount
+				
+			WHILE @@FETCH_STATUS = 0
+			BEGIN
+				IF (@sTelebetTranRatio = 0)
+				BEGIN
+					INSERT INTO #tmpCardCodeLst ( wCardCode, wIsNewCode )
+					EXEC spq.GetCardCode_EasyBet 
+						@pCompNo = @curCompNo, -- int
+						@pAgentCodeIn = @curCageCodeIn, -- varchar(14)
+						@pType = '', -- varchar(10)
+						@pRefNo = '', -- varchar(20)
+						@pCount = @sCount
+				END
+				ELSE
+				BEGIN
+					INSERT INTO #tmpCardCodeLst ( wCardCode, wIsNewCode )
+					EXEC spq.GetCardCode_EasyBet 
+						@pCompNo = @curCompNo, -- int
+						@pAgentCodeIn = @curCageCodeIn, -- varchar(14)
+						@pType = 'BPLAY', -- varchar(10)
+						@pRefNo = '', -- varchar(20)
+						@pCount = @sCount
+				END
+
+				UPDATE scccl
+				SET scccl.wCardCode = c.wCardCode
+				FROM @sCompCardCodeLst scccl
+				INNER JOIN #tmpCardCodeLst c
+					ON c.RowID = scccl.wSeqNo
+				WHERE wCompNo = @curCompNo
+
+				TRUNCATE TABLE #tmpCardCodeLst
+
+				FETCH NEXT FROM @merge_cursor INTO @curCageCodeIn, @curCompNo, @sCount
+			END
+				
+			CLOSE @merge_cursor 
+			DEALLOCATE @merge_cursor 
+
+			UPDATE sdsrd
+			SET sdsrd.wCardCode = scccl.wCardCode
+			--SELECT * 
+			FROM #sDataSet_RolltranDtl sdsrd
+			LEFT JOIN @sCompCardCodeLst scccl
+				ON scccl.wCompNo = sdsrd.wCompNo
+					AND scccl.wChipCode = sdsrd.wChipCode
+		END
+		------------------------------------------------------------------------------------------------
 		SELECT @sRecCount = COUNT(*)
 		FROM #sDataSet_RolltranDtl
 
@@ -344,7 +441,38 @@ BEGIN
 			FROM #sDataSet_RolltranDtl sdsrd
 			WHERE wRowNum = @sRuningIndex
 
-			IF (@sIsNewFlow = 'Y')
+			IF (@sIsNewFlow <> 'Y')
+			BEGIN
+				IF (ISNULL(@sBPlayRefNo, '') = '')
+				BEGIN
+					INSERT INTO @sCardCodeLst
+							( wCardCode, wIsNewCode )
+					EXEC spq.GetCardCode 
+						@pCompNo = @curCompNo, -- int
+						@pAgentCodeIn = @curAgentCodeIn, -- varchar(14)
+						@pType = '', -- varchar(10)
+						@pRefNo = '' -- varchar(20)
+				END
+				ELSE
+				BEGIN
+					INSERT INTO @sCardCodeLst
+							( wCardCode, wIsNewCode )
+					EXEC spq.GetCardCode 
+						@pCompNo = @curCompNo, -- int
+						@pAgentCodeIn = @curAgentCodeIn, -- varchar(14)
+						@pType = 'BPLAY', -- varchar(10)
+						@pRefNo = @sBPlayRefNo -- varchar(20)
+				END
+
+				UPDATE sdsrd
+				SET sdsrd.wCardCode = ccl.wCardCode
+				FROM #sDataSet_RolltranDtl sdsrd, @sCardCodeLst ccl
+				WHERE wRowNum = @sRuningIndex
+
+			END
+
+			/*
+			IF (@sIsNewFlow = 'Y') 
 			BEGIN
 				IF (@sTelebetTranRatio = 0)
 				BEGIN
@@ -395,6 +523,7 @@ BEGIN
 			SET sdsrd.wCardCode = ccl.wCardCode
 			FROM #sDataSet_RolltranDtl sdsrd, @sCardCodeLst ccl
 			WHERE wRowNum = @sRuningIndex
+			--*/
 
 			--Get PropChip account for rolling transfer
 			SELECT 
@@ -413,17 +542,17 @@ BEGIN
 			ELSE
             BEGIN
 				-- Get PropsChipRollingCard last rolling datetime to backday insert
-				SELECT TOP 1
-					@sDate = ertd.wDate,
-					@sShift = ertd.wShift,
-					@sRollDateTime = ertd.wRollDateTime,
-					@sPeriodCodeIn = ertd.wPeriodCodeIn
-				FROM dbo.eRollTran ert WITH (NOLOCK)
-				INNER JOIN dbo.eRollTranDtl ertd WITH (NOLOCK)
-					ON ertd.wTranNo = ert.wTranNo
-				WHERE ert.RowID = @curRollTranRid
-					AND ertd.wYear + ertd.wMonth = @pYearMth
-				ORDER BY ertd.wSeqNo DESC 
+				--SELECT TOP 1
+				--	@sDate = ertd.wDate,
+				--	@sShift = ertd.wShift,
+				--	@sRollDateTime = ertd.wRollDateTime,
+				--	@sPeriodCodeIn = ertd.wPeriodCodeIn
+				--FROM dbo.eRollTran ert WITH (NOLOCK)
+				--INNER JOIN dbo.eRollTranDtl ertd WITH (NOLOCK)
+				--	ON ertd.wTranNo = ert.wTranNo
+				--WHERE ert.RowID = @curRollTranRid
+				--	AND ertd.wYear + ertd.wMonth = @pYearMth
+				--ORDER BY ertd.wSeqNo DESC 
 
 				INSERT INTO #sDataSet_RolltranDtl
 					( wRowNum,
@@ -446,10 +575,10 @@ BEGIN
 					)
 				SELECT @sRecCount + @sRuningIndex,
 					  @curRollTranRid , RowID , wCompNo , wCageCodeIn , CAST(@curRollTranRid AS VARCHAR(14)) ,
-					  wSeqNo , @sDate , @sShift , @sRollDateTime, wCashType ,
+					  wSeqNo , wDate , wShift , wRollDateTime, wCashType ,
 					  wRolling * -1 , wDailyBal , wMthBal , wRemark , wSetType ,
 					  wUpdBy , wUpdDt , wPrtPage , wPrtRow , wYear ,
-					  wMonth , wIOURefNo , @curCardCode , @sPeriodCodeIn , @curCurrCode ,
+					  wMonth , wIOURefNo , @curCardCode , wPeriodCodeIn , @curCurrCode ,
 					  wFxRate , wChipCode , wCounter , wAgentStaffName , wRollTranRolling ,
 					  @curPropsChipAcctAgentCodeIn , wAgentCode , wAgentCode_Old , wAgentCode_Src , wCName ,
 					  wAgentCode_Display , wLineGrp , wSort1 , wSort2 , wSort3 ,
@@ -796,7 +925,33 @@ BEGIN
 							set @sRolling_MI = @sRolling - (@sRolling_C + @sRolling_S + @sRolling_I + @sRolling_CI)
 						end
 					END
-	
+
+					;WITH cteMaxRatio AS (
+						SELECT mbps.wCapitalType,
+							MAX(mbps.wAgentRatio) AS wRatio
+						FROM dbo.mBPlaySet mbps
+						WHERE mbps.wCompNo = @sCompNo
+							AND mbps.wPlayType = 'TEL'
+							AND mbps.wCurrCode = @sCurrCode
+							AND mbps.wExpireDate IS NULL
+							AND (
+								(
+									mbps.wAgentRatio > 50
+									AND (
+										@sRatio = 80
+										OR @sRatio = 86
+										OR @sRatio = 85
+										OR @sRatio = 88
+										)
+									)
+								OR (
+									mbps.wAgentRatio = @sRatio
+									AND @sRatio <= 50
+									)
+								)
+						GROUP BY mbps.wCompNo,
+							mbps.wCapitalType
+					)
 					SELECT 
 						@sCommRate_C = SUM(CASE WHEN (mbps.wCapitalType = 'C') THEN mbps.wCommRate / 100 ELSE 0 END),
 						@sCommRate_S = SUM(CASE WHEN (mbps.wCapitalType = 'S') THEN mbps.wCommRate / 100 ELSE 0 END),
@@ -804,13 +959,14 @@ BEGIN
 						@sCommRate_CI =SUM(CASE WHEN (mbps.wCapitalType = 'I') THEN mbps.wCommRate / 100 ELSE 0 END),
 						@sCommRate_MI =SUM(CASE WHEN (mbps.wCapitalType = 'M') THEN mbps.wCommRate / 100 ELSE 0 END)
 					FROM dbo.mBPlaySet mbps
+					INNER JOIN cteMaxRatio cmr
+						ON cmr.wCapitalType = mbps.wCapitalType
+							AND cmr.wRatio = mbps.wAgentRatio
 					WHERE mbps.wCompNo = @sCompNo
 						AND mbps.wPlayType = 'TEL'
 						AND mbps.wCurrCode = @sCurrCode
 						AND mbps.wExpireDate IS NULL
-						AND mbps.wAgentRatio = @sRatio
-					GROUP BY mbps.wCompNo
-		
+
 					SET @sCommRate_C = ISNULL(@sCommRate_C, 0)
 					SET @sCommRate_S  = ISNULL(@sCommRate_S , 0)
 					SET @sCommRate_I  = ISNULL(@sCommRate_I , 0)
@@ -1195,6 +1351,10 @@ BEGIN
 	DROP TABLE #sDataSet_RolltranDtl
 	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
 	DROP TABLE #tmpCurrRate
+	IF OBJECT_ID('tempdb..#tmpCardCodeLst') IS NOT NULL
+	DROP TABLE #tmpCardCodeLst
 
 END
+
+
 GO

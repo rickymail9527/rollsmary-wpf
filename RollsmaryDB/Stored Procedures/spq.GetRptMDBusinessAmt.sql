@@ -216,13 +216,23 @@ BEGIN
 
 	   --SELECT * FROM #Result AS r;
 
-	   DECLARE @sUseArch VARCHAR(1)
-	   SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+	   --DECLARE @sUseArch VARCHAR(1)
+	   --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+
+	   DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	   --入場平均本金
 	   ;WITH cteAllRollTran AS
 		(
-			Select RowID, wPeriodCodeIn, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wPeriodCodeIn, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wPeriodCodeIn, wAgentCodeIn from dbo.eRollTran WITH (nolock)
 		), cteRollTranCount AS
@@ -251,7 +261,7 @@ BEGIN
 	   --入場次數
 	   ;WITH cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wSeqNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wSeqNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wSeqNo, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		)

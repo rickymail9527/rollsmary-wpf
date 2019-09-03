@@ -86,7 +86,7 @@ BEGIN
 	--	wAgentCodeIn varchar(14) , 
 	--	wAgentCode nvarchar(20) , 
 	--	wAgentCode_Display nvarchar(40) , 
-	--	wAgentCName nvarchar(30) , 
+	--	wAgentCName nvarchar(50) , 
 	--	wDnAgentCode nvarchar(20) , 		
 	--	wDnAgentCName nvarchar(30) ,
 	--	wDnAgentCode_Display nvarchar(40) , 
@@ -125,7 +125,7 @@ BEGIN
 		wIOUType varchar(10) , 
 		wAgentCodeIn varchar(14) , 
 		wAgentCode nvarchar(20) ,  
-		wAgentCName nvarchar(30) ,
+		wAgentCName nvarchar(50) ,
 		wAgentCode_Display nvarchar(40) , 
 		wDnAgentCode nvarchar(20) , 		
 		wDnAgentCName nvarchar(30) ,
@@ -167,7 +167,7 @@ BEGIN
 		wAgentCodeIn varchar(14) , 
 		wAgentCode nvarchar(20) , 
 		wAgentCode_Display nvarchar(40) , 
-		wAgentCName nvarchar(30) , 
+		wAgentCName nvarchar(50) , 
 		wDnAgentCode nvarchar(20) , 		
 		wDnAgentCName nvarchar(30) ,
 		wDnAgentCode_Display nvarchar(40) , 
@@ -207,7 +207,7 @@ BEGIN
 	--	wIOUType varchar(10) , 
 	--	wAgentCodeIn varchar(14) , 
 	--	wAgentCode nvarchar(20) ,  
-	--	wAgentCName nvarchar(30) ,
+	--	wAgentCName nvarchar(50) ,
 	--	wAgentCode_Display nvarchar(40) , 
 	--	wDnAgentCode nvarchar(20) , 		
 	--	wDnAgentCName nvarchar(30) ,
@@ -296,13 +296,28 @@ BEGIN
 	-- Get Return IOU List after the cutoffDate
 	-- Normal Marker
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSpecialIOUTran VARCHAR(1),
+			@sUseArcheIOUTran VARCHAR(1);
+			
+	SET @sTable = 'eSpecialIOUTran';
+	SET @sDateTime = @pDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSpecialIOUTran OUTPUT;
+
+	SET @sTable = 'eIOUTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
     ;WITH cteAllIOUTran AS (
 		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurDateTime, wIOUType FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurDateTime, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wTranType, wRefNo, wAgentCodeIn, wAmount, wCurDateTime, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
     )
     Insert into #sAfterRtnList
 		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmount) From cteAllIOUTran e
@@ -310,7 +325,7 @@ BEGIN
 		Where 
 			--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 			Convert(date, e.wCurDateTime) > @pDate
-			And e.wTranType IN ('SR','IR','CIR') 
+			And e.wTranType IN ('SR','IR','CIR','PR') 
 			And (@pType = '' Or e.wIOUType = @pType)
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn
@@ -320,7 +335,7 @@ BEGIN
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArcheSpecialIOUTran = 'Y'
 		)
 		Insert into #sAfterSpecialRtnList
 			Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD) From cteAllSpecialIOUTran e
@@ -350,7 +365,7 @@ BEGIN
 		  wCheckOutDateTime, wRemark, wAgentCodeInRoll, wOrgDate, wCompNo, wUpdBy, wCustomerRid, wCageCodeIn, wStatus, wLastSettleDate FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wDate, wCurDateTime, wRefNo, wTranType, wIOUType, wAgentCodeIn, wCreditDay, wCurrCode, wAmount, wTotSetAmt, 
-		  wCheckOutDateTime, wRemark, wAgentCodeInRoll, wOrgDate, wCompNo, wUpdBy, wCustomerRid, wCageCodeIn, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  wCheckOutDateTime, wRemark, wAgentCodeInRoll, wOrgDate, wCompNo, wUpdBy, wCustomerRid, wCageCodeIn, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #MarkerReport
 			SELECT
@@ -389,7 +404,7 @@ BEGIN
 				(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
 			AND
 				(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
 			AND
@@ -534,7 +549,7 @@ BEGIN
 		  wRemark, wAgentCodeInRoll, wOrgDate, wCompNo, wUpdBy, wCustomerRid, wCageCodeIn, wStatus, wLastSettleDate FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wDate, wCurDateTime, wRefNo, wTranType, wIOUType, wAgentCodeIn, wCurrCode, wAmount, wTotSetAmt, wCreditDay, wCheckOutDateTime,
-		  wRemark, wAgentCodeInRoll, wOrgDate, wCompNo, wUpdBy, wCustomerRid, wCageCodeIn, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  wRemark, wAgentCodeInRoll, wOrgDate, wCompNo, wUpdBy, wCustomerRid, wCageCodeIn, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #MarkerReport
 			SELECT
@@ -575,7 +590,7 @@ BEGIN
 				(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
 			AND
 				(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
 			AND

@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[eTripSMSTrace]
 [wInfoType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPriority] [int] NOT NULL,
 [wIsNew] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wMsg] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wMsg] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdDt] [datetime] NULL,
 [wUpdBy] [bigint] NULL
 ) ON [OLTP_DFG]
@@ -15,7 +15,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[treTripSMSTraceLog] ON [dbo].[eTripSMSTrace]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -82,10 +81,10 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
-
 GO
 ALTER TABLE [dbo].[eTripSMSTrace] ADD CONSTRAINT [PK_eTripSMSTrace] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eTripSMSTrace02] ON [dbo].[eTripSMSTrace] ([wIsNew]) INCLUDE ([wTripRid], [wUpdDt]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eTripSMSTrace01] ON [dbo].[eTripSMSTrace] ([wTripRid], [wInfoType]) ON [OLTP_DFG]
 GO

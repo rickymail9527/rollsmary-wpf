@@ -60,9 +60,17 @@ SELECT
     ect.wShareDate,
     ect.wCreditExpiryDate,
     ect.wExtGrpCreditAmt,
-    ect.wExtGrpCreditAmtDiff
+    ect.wExtGrpCreditAmtDiff,
+    ect.wCentralCreditUpdBy,
+    ect.wCentralCreditUpdDt,
+	ect.wCreditPresetAmt,
+	ect.wPokerCreditAmt, 
+	ect.wPokerCreditAmtDiff
 FROM [RollsMary].[dbo].eCreditTran AS ect
 WHERE 1 = 0;
+
+
+
 
 
 

@@ -9,6 +9,7 @@ using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Web;
+using System.Windows;
 
 namespace RollsMary.Data.Infos {
 
@@ -461,6 +462,10 @@ namespace RollsMary.Data.Infos {
                 case "CALAGENTTYPERPT":
                     _rpt = new ExRptCalAgentType(__valCollect);
                     break;
+                // 客戶備註報表
+                case "AGENTREMARKHIS":
+                    _rpt = new ExRptAgentRemarkHis(__valCollect);
+                    break;
 
                 #endregion
 
@@ -539,6 +544,17 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
                     break;
 
+                    #endregion "GrpReport_OperateExternalReport"
+
+                #region 私營報表V2(ROPERATEEXTERNALRPT)
+                    
+                //私營報表                  --ok
+                case "ROPERATEEXTERNALV2RPT":
+                    _rpt = new ExRptOperateExternalV2(__valCollect);
+                    //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
+                    break;
+                    
+                    
                 #endregion "GrpReport_OperateExternalReport"
 
                 #region 即出報表(RSETTTRANINSLSTRPT)
@@ -641,6 +657,10 @@ namespace RollsMary.Data.Infos {
                 //匯款報表                  --ok
                 case "RREMITTANCERPT":
                     _rpt = new ExRptRemittanceReport(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
+                case "RREMITTANCERPTV2":
+                    _rpt = new ExRptRemittanceReportV2(__valCollect);
                     //_rtnArr = ExportRptRemittance(pIsReturnStream);
                     break;
 

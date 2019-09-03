@@ -73,8 +73,12 @@ namespace RollsMary.QueryNotification {
                     if (!string.IsNullOrEmpty(_dbConnStr)) {
                         // Update RollsMary.dbo.mQueryNotification's wLastestUpdateTime
                         if (_qn.wLastestUpdateTime == null) {
-                            var _latestUpdateTime = SignalR.Func.GetLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
-
+                            DateTime _latestUpdateTime;
+                            if (_qn.wDBName == "SUNERP") {
+                                _latestUpdateTime = SignalR.Func.GetSUNERPLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
+                            } else {
+                                _latestUpdateTime = SignalR.Func.GetLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
+                            }
                             if (_latestUpdateTime != null) {
                                 _qn.wLastestUpdateTime = _latestUpdateTime;
                                 SignalR.Func.SetLatestUpdateTime(_qn.wQueryName, _qn.wLastestUpdateTime, __connectionStr);
