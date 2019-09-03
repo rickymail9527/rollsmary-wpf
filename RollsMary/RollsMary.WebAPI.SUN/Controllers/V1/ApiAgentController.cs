@@ -1,7 +1,6 @@
 ﻿using RollsMary.WebAPI.SUN.DomainService.Agent;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
-using RollsMary.WebAPI.SUN.Models.FileDownload;
 using System;
 using System.IO;
 using System.Threading.Tasks;

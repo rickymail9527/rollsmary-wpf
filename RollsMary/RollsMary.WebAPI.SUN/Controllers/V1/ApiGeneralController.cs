@@ -58,14 +58,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            var result = _documentService.GetDocumentFileDataBy(pDownloadDocumentRt.RowID, pDownloadDocumentRt.RefRID);
-            if (result == null)
-                return ReplyFileNotExistMsg();
-            else
+            Func<SUNCRMApiResponseBase, GetDocumentByRowIDRp> logic = pRp =>
             {
-                var dataStream = new MemoryStream(result.wFileData.ToArray());
-                return new FileDownloadResult(dataStream, Request, result.wDocName);
-            }
+                return _documentService.GetDocumentFileDataBy(pDownloadDocumentRt.RowID, pDownloadDocumentRt.RefRID);
+            };
+            return Json(Execute(null, logic));
         }
         #endregion
     }

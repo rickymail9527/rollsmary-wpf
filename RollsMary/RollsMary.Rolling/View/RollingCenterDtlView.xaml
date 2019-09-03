@@ -22,7 +22,7 @@
         <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
         <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
-        
+
 
         <uc:UcBusyCtrl x:Key="UcBusy1" />
         <uc:UcBusyCtrl x:Key="UcBusy2" />
@@ -32,17 +32,18 @@
         <uc:UcBusyCtrl x:Key="UcBusy6" />
 
 
-        <Button x:Key="ManualProcessingButton"
+        <!--<Button x:Key="ManualProcessingButton"
                 Command="{Binding SourceProcessCommand}"
                 Content="{x:Static lang:Lang.txtUse}"
-                Visibility="{Binding EnableManualProcessing, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
-        
+                Visibility="{Binding EnableManualProcessing, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />-->
 
-        <Button x:Key="PrintButton"
-                Command="{Binding PrintRollDtlLstCommand}"
-                CommandParameter="{Binding ElementName=RollingDtlList, Mode=OneWay}"
-                Content="{x:Static lang:Lang.global_btnPrint}" />
-            <Style x:Key="TitleLabel_Style" TargetType="TextBlock">
+
+        <Button
+            x:Key="PrintButton"
+            Command="{Binding PrintRollDtlLstCommand}"
+            CommandParameter="{Binding ElementName=RollingDtlList, Mode=OneWay}"
+            Content="{x:Static lang:Lang.global_btnPrint}" />
+        <Style x:Key="TitleLabel_Style" TargetType="TextBlock">
 
             <Setter Property="FontSize" Value="16" />
             <Setter Property="Foreground" Value="#000000" />
@@ -82,7 +83,7 @@
             </Style.Triggers>
         </Style>
 
-    
+
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource UcBusy1}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
@@ -116,14 +117,13 @@
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.txtBeforeMarkerNotify}"
-                                    Visibility="{Binding IsBeforeMarkerNotify,Converter={StaticResource BoolToVisibilityConverter}}"
-                                    />
+                                    Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <TextBlock
-                                        Margin="110,10,0,0"
-                                        Foreground="Red"
-                                        Style="{StaticResource TextStyle_Data}"
-                                        Text="{x:Static lang:Lang.txtCashInRolling}"
-                                        Visibility="{Binding IsCashInRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Margin="110,10,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtCashInRolling}"
+                                    Visibility="{Binding IsCashInRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <Grid Margin="0,0,0,3">
 
                                     <Grid.ColumnDefinitions>
@@ -1286,8 +1286,8 @@
                                             </Grid.RowDefinitions>
 
                                             <!--  Header  -->
-                                            
-                                            
+
+
                                             <Border
                                                 Grid.Row="0"
                                                 Grid.Column="1"
@@ -1344,7 +1344,7 @@
 
                                             <!--  Header  -->
 
-                                           
+
                                             <Border
                                                 Grid.Row="1"
                                                 Grid.Column="0"
@@ -2234,7 +2234,7 @@
 
                                     <Border Style="{StaticResource BorderStyle_Header}">
                                         <StackPanel Orientation="Horizontal">
-                                            
+
                                             <TextBlock
                                                 Margin="10,0,0,0"
                                                 HorizontalAlignment="Left"

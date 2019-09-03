@@ -18,5 +18,11 @@ namespace RollsMary.Data.RequestModels.Poker {
 
         [DataMember]
         public string pGameType { get; set; }
+
+        [DataMember]
+        public string pPokerTranRecStage { get; set; }
+
+        [DataMember]
+        public string pTableCodeIn { get; set; }
     }
 }

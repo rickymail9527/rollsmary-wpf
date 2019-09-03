@@ -20,14 +20,12 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
     public class AgentMDService : IAgentMDService
     {
         private IAgentMDRepository _agentMDRepository;
-        private IAutoMapper _autoMapper;
         private ICountryOptionRepository _countryOptionRepository;
         
         
-        public AgentMDService(IAgentMDRepository pAgentMDRepository, IAutoMapper pAutoMapper, ICountryOptionRepository pCountryOptionRepository)
+        public AgentMDService(IAgentMDRepository pAgentMDRepository, ICountryOptionRepository pCountryOptionRepository)
         {
             _agentMDRepository = pAgentMDRepository;
-            _autoMapper = pAutoMapper;
             _countryOptionRepository = pCountryOptionRepository;
         }
         public GetEAgentMDResult RetrieveEAgentMD(string pAgentCodeIn)

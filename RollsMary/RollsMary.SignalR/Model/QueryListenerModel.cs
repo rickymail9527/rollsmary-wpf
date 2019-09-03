@@ -511,7 +511,7 @@ namespace RollsMary.SignalR.Model {
                                     }
                                 }
 
-                                if(_latestUpdateTime == null)
+                                if (_latestUpdateTime == null)
                                     _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
 
                                 Func.SetLatestUpdateTime(__queryName, null, __connectionStr);

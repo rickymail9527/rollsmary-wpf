@@ -1,6 +1,8 @@
 ﻿using FluentValidation;
 using RollsMary.Share.Global.Constants;
+using RollsMary.WebAPI.SUN.DomainService.OptionList;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,8 +12,10 @@ namespace RollsMary.WebAPI.SUN.Validator.Agent
 {
     public class GetAgentDocumentListRtValidator : AbstractValidator<GetAgentDocumentListRt>
     {
-        public GetAgentDocumentListRtValidator()
+        private IOptionListService _optionListService;
+        public GetAgentDocumentListRtValidator(IOptionListService pOptionListService)
         {
+            _optionListService = pOptionListService;
             RuleFor(r => r.AgentRowID).NotEmpty();
             RuleFor(r => r.TypeList).Must(CheckTypeList).WithMessage("There are any invalid types.");
             RuleFor(r => r.Page).GreaterThan(0);
@@ -20,7 +24,10 @@ namespace RollsMary.WebAPI.SUN.Validator.Agent
 
         private bool CheckTypeList(string[] typeList)
         {
-            return typeList == null || typeList.All(r => CreditApplicationDocumentType.TYPE_LIST.Any(t => t.Equals(r)));
+            if (typeList == null)
+                return true;
+            var optionList = _optionListService.GetOptionListBy<string>(OptionListKey.DOC_TYPE_AGENTMD);
+            return typeList.Distinct().All(r => optionList.Any(opt => opt.Key.Equals(r)));
         }
     }
 }

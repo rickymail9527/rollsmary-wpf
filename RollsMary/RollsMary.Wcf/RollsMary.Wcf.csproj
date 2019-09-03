@@ -438,6 +438,8 @@
     <Content Include="ExcelTemplate\RptPitFollower.xlsx" />
     <Content Include="ExcelTemplate\RptRemittanceV2.xlsx" />
     <Content Include="ExcelTemplate\RptOperateExternalV2Report.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentProfileLog.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateTemp.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -911,7 +913,7 @@
     <Compile Include="ResponseModels\Poker\GetPokerTranAgentCapitalLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetTableRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerAgentRollRp.cs" />
-    <Compile Include="ResponseModels\Poker\SetPokerReserveRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerReserveWithPokerNickNameRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerAgentRollRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerTranAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerInsuranceTranDtlRp.cs" />
