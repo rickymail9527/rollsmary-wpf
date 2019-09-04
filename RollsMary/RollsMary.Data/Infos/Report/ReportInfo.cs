@@ -2576,5 +2576,34 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
+                                                                char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {
+            try {
+                List<GetRollingCenterLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
+                                                      pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pSort).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public Dictionary<string, List<GetRollingCenterDetailsLstResult>> GetRollingCenterDetailsLst(List<RollingCentreGuidModel> pGuidBatchList) {
+            try {
+                Dictionary<string, List<GetRollingCenterDetailsLstResult>> _return = null;
+                XElement pXML = null;
+                string _pXMLStr = Transform.ToXML<RollingCentreGuidModel>(pGuidBatchList).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRollingCenterDetailsLst(pXML).GroupBy(r => r.wBatchGuid).ToDictionary(r => r.Key, r => r.ToList());
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

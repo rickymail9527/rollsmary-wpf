@@ -9,7 +9,6 @@ using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Web;
-using System.Windows;
 
 namespace RollsMary.Data.Infos {
 
@@ -544,17 +543,17 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
                     break;
 
-                    #endregion "GrpReport_OperateExternalReport"
+                #endregion "GrpReport_OperateExternalReport"
 
                 #region 私營報表V2(ROPERATEEXTERNALRPT)
-                    
+
                 //私營報表                  --ok
                 case "ROPERATEEXTERNALV2RPT":
                     _rpt = new ExRptOperateExternalV2(__valCollect);
                     //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
                     break;
-                    
-                    
+
+
                 #endregion "GrpReport_OperateExternalReport"
 
                 #region 即出報表(RSETTTRANINSLSTRPT)
@@ -1591,6 +1590,12 @@ namespace RollsMary.Data.Infos {
                 #region 
                 case "POKERCOUNTERBAL":
                     _rpt = new ExRptRptPokerCounterBal(__valCollect);
+                    break;
+                #endregion
+
+                #region 一條龍服務管理
+                case "rRollingCenterListReport":
+                    _rpt = new ExRptRollingCenterListReport(__valCollect);
                     break;
                 #endregion
 

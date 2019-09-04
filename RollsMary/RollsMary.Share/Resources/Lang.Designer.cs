@@ -53489,6 +53489,114 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口號碼.
+        /// </summary>
+        public static string txtRollingCenterList_AgentCodeDisplay {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_AgentCodeDisplay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 中文名字.
+        /// </summary>
+        public static string txtRollingCenterList_CName {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_CName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公司.
+        /// </summary>
+        public static string txtRollingCenterList_CompName {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_CompName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貨幣.
+        /// </summary>
+        public static string txtRollingCenterList_CurrName {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_CurrName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入場時間.
+        /// </summary>
+        public static string txtRollingCenterList_InTime {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_InTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 單號.
+        /// </summary>
+        public static string txtRollingCenterList_RefNo {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_RefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼數(萬).
+        /// </summary>
+        public static string txtRollingCenterList_Rolling {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_Rolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本金(萬).
+        /// </summary>
+        public static string txtRollingCenterList_RollingKey {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_RollingKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 結算貨幣.
+        /// </summary>
+        public static string txtRollingCenterList_SettleCurrName {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_SettleCurrName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 狀態.
+        /// </summary>
+        public static string txtRollingCenterList_Status {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本金種類.
+        /// </summary>
+        public static string txtRollingCenterList_Type {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_Type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 最後修改時間.
+        /// </summary>
+        public static string txtRollingCenterList_UpdDt {
+            get {
+                return ResourceManager.GetString("txtRollingCenterList_UpdDt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 詳情(一條龍).
         /// </summary>
         public static string txtRollingCentreDetail {
