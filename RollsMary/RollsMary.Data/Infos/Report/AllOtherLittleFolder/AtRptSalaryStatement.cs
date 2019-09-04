@@ -1119,7 +1119,7 @@ namespace RollsMary.Data.Infos.Report {
 
             // New Salary statement active report template
             AtRptSalaryStatement_UE_Summary rptSalaryStatementSummary = new AtRptSalaryStatement_UE_Summary();
-            AtRptSalaryStatement_UE_Summary rptSalaryStatementSummary_ExtraComm = new AtRptSalaryStatement_UE_Summary();
+            AtRptSalaryStatement_UE_Summary_ExtraComm rptSalaryStatementSummary_ExtraComm = new AtRptSalaryStatement_UE_Summary_ExtraComm();
 
             #region  佣金單 - 業績概況
             List<GetSettleTranSummary_ReportResult> _settleTranSummary = __info.GetSettleTranSummary_Report(pYearMth, pAgentCodeIns, pTryRunMode);

@@ -1214,9 +1214,9 @@
             this.line38.LineWeight = 1F;
             this.line38.Name = "line38";
             this.line38.Top = 0.6440001F;
-            this.line38.Width = 0.006000042F;
+            this.line38.Width = 0F;
             this.line38.X1 = 6.754F;
-            this.line38.X2 = 6.76F;
+            this.line38.X2 = 6.754F;
             this.line38.Y1 = 2.085F;
             this.line38.Y2 = 0.6440001F;
             // 
