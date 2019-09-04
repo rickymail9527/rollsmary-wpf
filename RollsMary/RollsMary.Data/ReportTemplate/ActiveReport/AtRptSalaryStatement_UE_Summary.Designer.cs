@@ -703,7 +703,7 @@
             this.line11.LineWeight = 1F;
             this.line11.Name = "line11";
             this.line11.Top = 0.4370002F;
-            this.line11.Width = 1.563999F;
+            this.line11.Width = 1.564F;
             this.line11.X1 = 7.673001F;
             this.line11.X2 = 9.237F;
             this.line11.Y1 = 0.4370002F;
@@ -716,7 +716,7 @@
             this.line12.LineWeight = 1F;
             this.line12.Name = "line12";
             this.line12.Top = 0.8800002F;
-            this.line12.Width = 1.563999F;
+            this.line12.Width = 1.564F;
             this.line12.X1 = 7.673001F;
             this.line12.X2 = 9.237F;
             this.line12.Y1 = 0.8800002F;
@@ -729,7 +729,7 @@
             this.line14.LineWeight = 1F;
             this.line14.Name = "line14";
             this.line14.Top = 2.085F;
-            this.line14.Width = 1.563999F;
+            this.line14.Width = 1.564F;
             this.line14.X1 = 7.673001F;
             this.line14.X2 = 9.237F;
             this.line14.Y1 = 2.085F;
@@ -742,7 +742,7 @@
             this.line16.LineWeight = 1F;
             this.line16.Name = "line16";
             this.line16.Top = 0.4370002F;
-            this.line16.Width = 1.563999F;
+            this.line16.Width = 1.564F;
             this.line16.X1 = 10.965F;
             this.line16.X2 = 12.529F;
             this.line16.Y1 = 0.4370002F;
@@ -755,7 +755,7 @@
             this.line19.LineWeight = 1F;
             this.line19.Name = "line19";
             this.line19.Top = 0.8800002F;
-            this.line19.Width = 1.563999F;
+            this.line19.Width = 1.564F;
             this.line19.X1 = 10.965F;
             this.line19.X2 = 12.529F;
             this.line19.Y1 = 0.8800002F;
@@ -768,7 +768,7 @@
             this.line21.LineWeight = 1F;
             this.line21.Name = "line21";
             this.line21.Top = 2.085F;
-            this.line21.Width = 1.563999F;
+            this.line21.Width = 1.564F;
             this.line21.X1 = 10.965F;
             this.line21.X2 = 12.529F;
             this.line21.Y1 = 2.085F;
@@ -904,9 +904,9 @@
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
     "gn: left; vertical-align: middle; ddo-char-set: 136";
-            this.txtTitle.Text = "佣金單 - 業績概況";
+            this.txtTitle.Text = "環球帝國佣金單 - 業績概況";
             this.txtTitle.Top = 2.384186E-07F;
-            this.txtTitle.Width = 2.877F;
+            this.txtTitle.Width = 4.302F;
             // 
             // textBox8
             // 

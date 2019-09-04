@@ -56,7 +56,6 @@
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.txtTitle = new DataDynamics.ActiveReports.Label();
-            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.label17 = new DataDynamics.ActiveReports.Label();
             this.label18 = new DataDynamics.ActiveReports.Label();
             this.textBox3 = new DataDynamics.ActiveReports.TextBox();
@@ -65,6 +64,7 @@
             this.label5 = new DataDynamics.ActiveReports.Label();
             this.label6 = new DataDynamics.ActiveReports.Label();
             this.textBox4 = new DataDynamics.ActiveReports.TextBox();
+            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             ((System.ComponentModel.ISupportInitialize)(this.wCurDateTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wRefNo)).BeginInit();
@@ -350,8 +350,8 @@
             this.txtTotIOURateDiff.HyperLink = null;
             this.txtTotIOURateDiff.Left = 11.768F;
             this.txtTotIOURateDiff.Name = "txtTotIOURateDiff";
-            this.txtTotIOURateDiff.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtTotIOURateDiff.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtTotIOURateDiff.Text = "特批差佣";
             this.txtTotIOURateDiff.Top = 0.26F;
             this.txtTotIOURateDiff.Width = 0.6979996F;
@@ -365,8 +365,8 @@
             this.txtInterest.Left = 8.914001F;
             this.txtInterest.Name = "txtInterest";
             this.txtInterest.Padding = new DataDynamics.ActiveReports.PaddingEx(3, 0, 0, 0);
-            this.txtInterest.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtInterest.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtInterest.Text = "利息";
             this.txtInterest.Top = 0.26F;
             this.txtInterest.Width = 1F;
@@ -379,8 +379,8 @@
             this.txtOrderNumber.HyperLink = null;
             this.txtOrderNumber.Left = 2.614F;
             this.txtOrderNumber.Name = "txtOrderNumber";
-            this.txtOrderNumber.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtOrderNumber.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtOrderNumber.Text = "單號";
             this.txtOrderNumber.Top = 0.26F;
             this.txtOrderNumber.Width = 0.9F;
@@ -393,8 +393,8 @@
             this.txtClub.HyperLink = null;
             this.txtClub.Left = 4.214F;
             this.txtClub.Name = "txtClub";
-            this.txtClub.Style = "color: #494529;font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtClub.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtClub.Text = "場館";
             this.txtClub.Top = 0.26F;
             this.txtClub.Width = 0.7F;
@@ -407,8 +407,8 @@
             this.txtBorrower.HyperLink = null;
             this.txtBorrower.Left = 4.914F;
             this.txtBorrower.Name = "txtBorrower";
-            this.txtBorrower.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtBorrower.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtBorrower.Text = "借款人";
             this.txtBorrower.Top = 0.26F;
             this.txtBorrower.Width = 1.4F;
@@ -421,8 +421,8 @@
             this.txtExpirationDate.HyperLink = null;
             this.txtExpirationDate.Left = 6.314F;
             this.txtExpirationDate.Name = "txtExpirationDate";
-            this.txtExpirationDate.Style = "color: #494529;font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtExpirationDate.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtExpirationDate.Text = "到期日";
             this.txtExpirationDate.Top = 0.26F;
             this.txtExpirationDate.Width = 1F;
@@ -435,8 +435,8 @@
             this.txtLoanAmount.HyperLink = null;
             this.txtLoanAmount.Left = 9.914001F;
             this.txtLoanAmount.Name = "txtLoanAmount";
-            this.txtLoanAmount.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtLoanAmount.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtLoanAmount.Text = "借貸額";
             this.txtLoanAmount.Top = 0.26F;
             this.txtLoanAmount.Width = 1F;
@@ -449,8 +449,8 @@
             this.txtAmountNotYetReturn.HyperLink = null;
             this.txtAmountNotYetReturn.Left = 10.914F;
             this.txtAmountNotYetReturn.Name = "txtAmountNotYetReturn";
-            this.txtAmountNotYetReturn.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtAmountNotYetReturn.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtAmountNotYetReturn.Text = "未歸還額";
             this.txtAmountNotYetReturn.Top = 0.26F;
             this.txtAmountNotYetReturn.Width = 0.854001F;
@@ -463,8 +463,8 @@
             this.txtDate.HyperLink = null;
             this.txtDate.Left = 0.5990002F;
             this.txtDate.Name = "txtDate";
-            this.txtDate.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtDate.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtDate.Text = "日期";
             this.txtDate.Top = 0.26F;
             this.txtDate.Width = 1F;
@@ -477,8 +477,8 @@
             this.txtDays.HyperLink = null;
             this.txtDays.Left = 7.314001F;
             this.txtDays.Name = "txtDays";
-            this.txtDays.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtDays.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtDays.Text = "天數";
             this.txtDays.Top = 0.26F;
             this.txtDays.Width = 0.8F;
@@ -491,8 +491,8 @@
             this.txtAgentName.HyperLink = null;
             this.txtAgentName.Left = 1.599F;
             this.txtAgentName.Name = "txtAgentName";
-            this.txtAgentName.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtAgentName.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtAgentName.Text = "代理名稱";
             this.txtAgentName.Top = 0.26F;
             this.txtAgentName.Width = 1F;
@@ -505,8 +505,8 @@
             this.txtCurrency.HyperLink = null;
             this.txtCurrency.Left = 8.114F;
             this.txtCurrency.Name = "txtCurrency";
-            this.txtCurrency.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtCurrency.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtCurrency.Text = "貨幣";
             this.txtCurrency.Top = 0.26F;
             this.txtCurrency.Width = 0.8F;
@@ -519,8 +519,8 @@
             this.txtArea.HyperLink = null;
             this.txtArea.Left = 3.514F;
             this.txtArea.Name = "txtArea";
-            this.txtArea.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtArea.Style = "color: #494529; font-family: PMingLiU; font-size: 9pt; font-weight: bold; text-al" +
+    "ign: center; vertical-align: middle; ddo-char-set: 136";
             this.txtArea.Text = "地區";
             this.txtArea.Top = 0.26F;
             this.txtArea.Width = 0.7F;
@@ -556,16 +556,9 @@
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "color: #494529; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-a" +
     "lign: left; vertical-align: middle";
-            this.txtTitle.Text = "佣金單 - 借款概況";
+            this.txtTitle.Text = "環球帝國佣金單 - 借款概況";
             this.txtTitle.Top = 0F;
-            this.txtTitle.Width = 3.836F;
-            // 
-            // reportFooter1
-            // 
-            this.reportFooter1.Height = 0F;
-            this.reportFooter1.KeepTogether = true;
-            this.reportFooter1.Name = "reportFooter1";
-            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
+            this.txtTitle.Width = 5.194001F;
             // 
             // label17
             // 
@@ -667,6 +660,13 @@
             this.textBox4.Text = " @pPrintTime";
             this.textBox4.Top = 1.098F;
             this.textBox4.Width = 1.217F;
+            // 
+            // reportFooter1
+            // 
+            this.reportFooter1.Height = 0F;
+            this.reportFooter1.KeepTogether = true;
+            this.reportFooter1.Name = "reportFooter1";
+            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
             // AtRptSalaryStatement_UE_MarkerDtl
             // 

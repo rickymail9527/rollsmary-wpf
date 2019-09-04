@@ -159,7 +159,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbEXTRACOMM_CUR_HOLD_PHP.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
             //tbEXTRACOMM_CUR_HOLD_AUD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
            // tbEXTRACOMM_CUR_HOLD_KRW.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
-           // tbEXTRACOMM_CUR_HOLD_TWD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbEXTRACOMM_CUR_HOLD_TWD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
            // tbEXTRACOMM_CUR_HOLD_USD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_CUR_HOLD" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
             tbEXTRACOMM_EXPIRE_HKD.Value = __DataList.Where(w => w.wDataType == "EXTRACOMM_EXPIRE" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();

@@ -325,9 +325,9 @@
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
     "gn: left; vertical-align: middle";
-            this.txtTitle.Text = "佣金單 - 借款概況";
+            this.txtTitle.Text = "環球帝國佣金單 - 借款概況";
             this.txtTitle.Top = 0F;
-            this.txtTitle.Width = 3.38F;
+            this.txtTitle.Width = 5.297F;
             // 
             // subReport1
             // 

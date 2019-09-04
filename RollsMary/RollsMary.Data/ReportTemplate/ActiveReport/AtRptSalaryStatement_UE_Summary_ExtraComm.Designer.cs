@@ -92,7 +92,6 @@
             this.label4 = new DataDynamics.ActiveReports.Label();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.textBox6 = new DataDynamics.ActiveReports.TextBox();
             this.textBox4 = new DataDynamics.ActiveReports.TextBox();
             this.textBox54 = new DataDynamics.ActiveReports.TextBox();
             this.tbEXTRACOMM_ALL_TOTAL_HKD = new DataDynamics.ActiveReports.TextBox();
@@ -162,7 +161,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox54)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_ALL_TOTAL_HKD)).BeginInit();
@@ -251,7 +249,6 @@
             this.line13,
             this.line17,
             this.line18,
-            this.textBox6,
             this.textBox4,
             this.textBox54,
             this.tbEXTRACOMM_ALL_TOTAL_HKD,
@@ -991,9 +988,9 @@
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
     "gn: left; vertical-align: middle; ddo-char-set: 136";
-            this.txtTitle.Text = "佣金單 - 業績概況";
+            this.txtTitle.Text = "環球帝國佣金單 - 業績概況";
             this.txtTitle.Top = 2.384186E-07F;
-            this.txtTitle.Width = 2.877F;
+            this.txtTitle.Width = 5.044001F;
             // 
             // textBox8
             // 
@@ -1103,17 +1100,6 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // textBox6
-            // 
-            this.textBox6.Height = 1.602F;
-            this.textBox6.Left = 2.82F;
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Style = "font-size: 20.25pt; font-weight: bold; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 0";
-            this.textBox6.Text = "+";
-            this.textBox6.Top = 0.461F;
-            this.textBox6.Width = 0.4290004F;
-            // 
             // textBox4
             // 
             this.textBox4.Height = 1.602F;
@@ -1139,7 +1125,7 @@
             // tbEXTRACOMM_ALL_TOTAL_HKD
             // 
             this.tbEXTRACOMM_ALL_TOTAL_HKD.Height = 0.286F;
-            this.tbEXTRACOMM_ALL_TOTAL_HKD.Left = 5.642F;
+            this.tbEXTRACOMM_ALL_TOTAL_HKD.Left = 5.618F;
             this.tbEXTRACOMM_ALL_TOTAL_HKD.Name = "tbEXTRACOMM_ALL_TOTAL_HKD";
             this.tbEXTRACOMM_ALL_TOTAL_HKD.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_ALL_TOTAL_HKD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1151,7 +1137,7 @@
             // tbEXTRACOMM_ALL_TOTAL_CNY
             // 
             this.tbEXTRACOMM_ALL_TOTAL_CNY.Height = 0.26F;
-            this.tbEXTRACOMM_ALL_TOTAL_CNY.Left = 5.632F;
+            this.tbEXTRACOMM_ALL_TOTAL_CNY.Left = 5.624001F;
             this.tbEXTRACOMM_ALL_TOTAL_CNY.Name = "tbEXTRACOMM_ALL_TOTAL_CNY";
             this.tbEXTRACOMM_ALL_TOTAL_CNY.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_ALL_TOTAL_CNY.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1163,7 +1149,7 @@
             // tbEXTRACOMM_ALL_TOTAL_PHP
             // 
             this.tbEXTRACOMM_ALL_TOTAL_PHP.Height = 0.291F;
-            this.tbEXTRACOMM_ALL_TOTAL_PHP.Left = 5.642F;
+            this.tbEXTRACOMM_ALL_TOTAL_PHP.Left = 5.624001F;
             this.tbEXTRACOMM_ALL_TOTAL_PHP.Name = "tbEXTRACOMM_ALL_TOTAL_PHP";
             this.tbEXTRACOMM_ALL_TOTAL_PHP.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_ALL_TOTAL_PHP.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1175,7 +1161,7 @@
             // tbEXTRACOMM_ALL_TOTAL_TWD
             // 
             this.tbEXTRACOMM_ALL_TOTAL_TWD.Height = 0.262F;
-            this.tbEXTRACOMM_ALL_TOTAL_TWD.Left = 5.64F;
+            this.tbEXTRACOMM_ALL_TOTAL_TWD.Left = 5.658F;
             this.tbEXTRACOMM_ALL_TOTAL_TWD.Name = "tbEXTRACOMM_ALL_TOTAL_TWD";
             this.tbEXTRACOMM_ALL_TOTAL_TWD.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_ALL_TOTAL_TWD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1223,7 +1209,7 @@
             // tbEXTRACOMM_CUR_HOLD_HKD
             // 
             this.tbEXTRACOMM_CUR_HOLD_HKD.Height = 0.286F;
-            this.tbEXTRACOMM_CUR_HOLD_HKD.Left = 6.786F;
+            this.tbEXTRACOMM_CUR_HOLD_HKD.Left = 6.77F;
             this.tbEXTRACOMM_CUR_HOLD_HKD.Name = "tbEXTRACOMM_CUR_HOLD_HKD";
             this.tbEXTRACOMM_CUR_HOLD_HKD.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_CUR_HOLD_HKD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1235,7 +1221,7 @@
             // tbEXTRACOMM_CUR_HOLD_PHP
             // 
             this.tbEXTRACOMM_CUR_HOLD_PHP.Height = 0.291F;
-            this.tbEXTRACOMM_CUR_HOLD_PHP.Left = 6.776F;
+            this.tbEXTRACOMM_CUR_HOLD_PHP.Left = 6.760001F;
             this.tbEXTRACOMM_CUR_HOLD_PHP.Name = "tbEXTRACOMM_CUR_HOLD_PHP";
             this.tbEXTRACOMM_CUR_HOLD_PHP.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_CUR_HOLD_PHP.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1247,7 +1233,7 @@
             // tbEXTRACOMM_CUR_HOLD_CNY
             // 
             this.tbEXTRACOMM_CUR_HOLD_CNY.Height = 0.26F;
-            this.tbEXTRACOMM_CUR_HOLD_CNY.Left = 6.786F;
+            this.tbEXTRACOMM_CUR_HOLD_CNY.Left = 6.77F;
             this.tbEXTRACOMM_CUR_HOLD_CNY.Name = "tbEXTRACOMM_CUR_HOLD_CNY";
             this.tbEXTRACOMM_CUR_HOLD_CNY.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_CUR_HOLD_CNY.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1259,7 +1245,7 @@
             // tbEXTRACOMM_CUR_HOLD_TWD
             // 
             this.tbEXTRACOMM_CUR_HOLD_TWD.Height = 0.262F;
-            this.tbEXTRACOMM_CUR_HOLD_TWD.Left = 6.778F;
+            this.tbEXTRACOMM_CUR_HOLD_TWD.Left = 6.77F;
             this.tbEXTRACOMM_CUR_HOLD_TWD.Name = "tbEXTRACOMM_CUR_HOLD_TWD";
             this.tbEXTRACOMM_CUR_HOLD_TWD.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_CUR_HOLD_TWD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1319,7 +1305,7 @@
             // tbEXTRACOMM_EXPIRE_HKD
             // 
             this.tbEXTRACOMM_EXPIRE_HKD.Height = 0.286F;
-            this.tbEXTRACOMM_EXPIRE_HKD.Left = 7.924F;
+            this.tbEXTRACOMM_EXPIRE_HKD.Left = 7.908F;
             this.tbEXTRACOMM_EXPIRE_HKD.Name = "tbEXTRACOMM_EXPIRE_HKD";
             this.tbEXTRACOMM_EXPIRE_HKD.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_EXPIRE_HKD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1331,7 +1317,7 @@
             // tbEXTRACOMM_EXPIRE_CNY
             // 
             this.tbEXTRACOMM_EXPIRE_CNY.Height = 0.26F;
-            this.tbEXTRACOMM_EXPIRE_CNY.Left = 7.924F;
+            this.tbEXTRACOMM_EXPIRE_CNY.Left = 7.908001F;
             this.tbEXTRACOMM_EXPIRE_CNY.Name = "tbEXTRACOMM_EXPIRE_CNY";
             this.tbEXTRACOMM_EXPIRE_CNY.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_EXPIRE_CNY.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1343,7 +1329,7 @@
             // tbEXTRACOMM_EXPIRE_PHP
             // 
             this.tbEXTRACOMM_EXPIRE_PHP.Height = 0.291F;
-            this.tbEXTRACOMM_EXPIRE_PHP.Left = 7.924F;
+            this.tbEXTRACOMM_EXPIRE_PHP.Left = 7.928F;
             this.tbEXTRACOMM_EXPIRE_PHP.Name = "tbEXTRACOMM_EXPIRE_PHP";
             this.tbEXTRACOMM_EXPIRE_PHP.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_EXPIRE_PHP.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1355,7 +1341,7 @@
             // tbEXTRACOMM_EXPIRE_TWD
             // 
             this.tbEXTRACOMM_EXPIRE_TWD.Height = 0.262F;
-            this.tbEXTRACOMM_EXPIRE_TWD.Left = 7.924F;
+            this.tbEXTRACOMM_EXPIRE_TWD.Left = 7.928F;
             this.tbEXTRACOMM_EXPIRE_TWD.Name = "tbEXTRACOMM_EXPIRE_TWD";
             this.tbEXTRACOMM_EXPIRE_TWD.OutputFormat = "#,##0;-#,##0";
             this.tbEXTRACOMM_EXPIRE_TWD.Style = "font-family: 微軟正黑體; font-size: 9.75pt; text-align: right; vertical-align: bottom;" +
@@ -1548,7 +1534,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox54)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbEXTRACOMM_ALL_TOTAL_HKD)).EndInit();
@@ -1642,7 +1627,6 @@
         private DataDynamics.ActiveReports.Label label3;
         private DataDynamics.ActiveReports.Label label4;
         private DataDynamics.ActiveReports.TextBox textBox2;
-        private DataDynamics.ActiveReports.TextBox textBox6;
         private DataDynamics.ActiveReports.TextBox textBox4;
         private DataDynamics.ActiveReports.TextBox textBox54;
         private DataDynamics.ActiveReports.TextBox tbEXTRACOMM_ALL_TOTAL_HKD;

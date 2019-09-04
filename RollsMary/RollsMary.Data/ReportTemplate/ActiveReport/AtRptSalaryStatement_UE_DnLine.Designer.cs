@@ -1285,9 +1285,9 @@
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "color: Black; font-family: 微軟正黑體; font-size: 20.25pt; font-weight: bold; text-ali" +
     "gn: left; vertical-align: middle; ddo-char-set: 0";
-            this.txtTitle.Text = "佣金單 - 下線收益";
+            this.txtTitle.Text = "環球帝國佣金單 - 下線收益";
             this.txtTitle.Top = 0F;
-            this.txtTitle.Width = 2.715001F;
+            this.txtTitle.Width = 5.715001F;
             // 
             // label2
             // 
