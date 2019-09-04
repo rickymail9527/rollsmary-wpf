@@ -1077,6 +1077,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationGrpDtl"] is string) pLocationGrpDtl = __valCollect["pLocationGrpDtl"].ToString();
             if (__valCollect["pIsExtraComm"] is string) pIsExtraComm = __valCollect["pIsExtraComm"].ToString();
 
+
             Bitmap _watermark = new Bitmap(1000, 800);
             Graphics _g = Graphics.FromImage(_watermark);
             StringFormat _strFormat = new StringFormat();
@@ -1313,7 +1314,34 @@ namespace RollsMary.Data.Infos.Report {
             #endregion
 
 
+            #region OP#21076, M特批佣金明細
+            if (pIsExtraComm == "Y") {
+                var specialCommlst = __info.GetRptSettleTranIOUSpecialComm(pYearMth, pAgentCodeIns, pTryRunMode);
+                if (specialCommlst != null && specialCommlst.Count > 0) {
+                    AtRptSalaryStatement_UE_MSpecDiffComm rptSalaryStatement_MSpecDiffComm = new AtRptSalaryStatement_UE_MSpecDiffComm();
+                    __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_MSpecDiffComm");
 
+                    rptSalaryStatement_MSpecDiffComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+                    rptSalaryStatement_MSpecDiffComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+                    rptSalaryStatement_MSpecDiffComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+                    rptSalaryStatement_MSpecDiffComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
+                    rptSalaryStatement_MSpecDiffComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+
+                    foreach (var item in specialCommlst) {
+                        item.wRolling = item.wRolling == 0 ? null : item.wRolling / 10000;
+                        item.wMarkerAmt = item.wMarkerAmt == 0 ? null : item.wMarkerAmt / 10000;
+                        item.wSpecialComm = item.wSpecialComm == 0 ? null : item.wSpecialComm / 10000;
+                    }
+
+                    rptSalaryStatement_MSpecDiffComm.SetParam(__langList, __langCode);
+                    rptSalaryStatement_MSpecDiffComm.DataSource = specialCommlst;
+                    if (!string.IsNullOrEmpty(pWatermark)) rptSalaryStatement_MSpecDiffComm.Watermark = _watermark;
+                    rptSalaryStatement_MSpecDiffComm.Run(false);
+                    rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_MSpecDiffComm.Document.Pages);
+                    //rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_MSpecDiffComm.Document.Pages);
+                }
+            }
+            #endregion
 
 
             if (pIsExtraComm == "Y") {
