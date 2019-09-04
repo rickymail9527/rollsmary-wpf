@@ -1072,25 +1072,25 @@
             // 
             this.label4.Height = 0.4F;
             this.label4.HyperLink = null;
-            this.label4.Left = 10.626F;
+            this.label4.Left = 12.831F;
             this.label4.Name = "label4";
             this.label4.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: right; vertical-al" +
     "ign: middle; ddo-char-set: 0";
             this.label4.Text = "列印日期:";
-            this.label4.Top = 0.8620002F;
+            this.label4.Top = 0.862F;
             this.label4.Width = 0.8700004F;
             // 
             // textBox2
             // 
             this.textBox2.DataField = "=param: pPrintTime";
             this.textBox2.Height = 0.3999999F;
-            this.textBox2.Left = 11.496F;
+            this.textBox2.Left = 13.701F;
             this.textBox2.MultiLine = false;
             this.textBox2.Name = "textBox2";
             this.textBox2.Style = "color: Black; font-family: 微軟正黑體; font-size: 13pt; text-align: left; vertical-ali" +
     "gn: middle; ddo-char-set: 0";
             this.textBox2.Text = " @pPrintTime";
-            this.textBox2.Top = 0.8620002F;
+            this.textBox2.Top = 0.862F;
             this.textBox2.Width = 1.217F;
             // 
             // reportFooter1
