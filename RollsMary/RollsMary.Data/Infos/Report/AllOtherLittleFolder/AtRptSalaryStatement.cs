@@ -1326,6 +1326,7 @@ namespace RollsMary.Data.Infos.Report {
                     rptSalaryStatement_MSpecDiffComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
                     rptSalaryStatement_MSpecDiffComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
                     rptSalaryStatement_MSpecDiffComm.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+                    rptSalarySummaryDownDtl_UE.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrintTime", Value = __rptPrintTime, PromptUser = false });
 
                     foreach (var item in specialCommlst) {
                         item.wRolling = item.wRolling == 0 ? null : item.wRolling / 10000;
