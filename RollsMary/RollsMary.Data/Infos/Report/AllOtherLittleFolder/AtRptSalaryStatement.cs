@@ -51,10 +51,11 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pUseOldFormat"] is string) _useOldFormat = __valCollect["pUseOldFormat"].ToString();
             if (__valCollect["pLocationGrp"] is string) _LocationGrp = __valCollect["pLocationGrp"].ToString();
             //2019-08-13 OP#32688 UE糧單 
-            if (__IsTelB)
+            if (__IsTelB) {
                 return ExportAtRptSalaryStatement_UE();
-            else
+            } else {
                 return ExportAtRptSalaryStatement();
+            }
         }
 
         private byte[] ExportAtRptSalaryStatement() {

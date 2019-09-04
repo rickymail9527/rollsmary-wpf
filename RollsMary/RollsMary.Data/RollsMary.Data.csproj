@@ -1677,6 +1677,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_Summary.Designer.cs">
       <DependentUpon>AtRptSalaryStatement_UE_Summary.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_Summary_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_Summary_ExtraComm.Designer.cs">
+      <DependentUpon>AtRptSalaryStatement_UE_Summary_ExtraComm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalarySummary.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -5271,6 +5277,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_Summary.resx">
       <DependentUpon>AtRptSalaryStatement_UE_Summary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_UE_Summary_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_UE_Summary_ExtraComm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalarySummary.resx">
       <DependentUpon>AtRptSalarySummary.cs</DependentUpon>
