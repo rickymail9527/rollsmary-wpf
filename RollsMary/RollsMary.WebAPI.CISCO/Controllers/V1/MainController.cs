@@ -35,8 +35,6 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
         }
 
-
-
         [ActionName("device_notice")]
         [HttpPost]
         public JsonResult<PushDataResultModel> ActionPushDeviceNotice([FromBody] PushDataModel model) {
@@ -193,7 +191,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 } catch (Exception) {
 
                                 }
-            
+
                             } else {
                                 model.status = "0006";
                                 _rslt.result = "6";
@@ -606,6 +604,8 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 wStaffDept = _resultStaff.Department,
                                 wLang = _resultStaff.Language,
                                 wSex = _resultStaff.Gender,
+                                wAccountType = string.Empty,
+                                wAccountTypeName = string.Empty,
                                 wRecordCount = 1
                             });
 
@@ -632,13 +632,15 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                     wStaffDept = "",
                                     wLang = _result.wLang,
                                     wSex = _result.wSex.ToString(),
+                                    wAccountType = _result.wAccountType,
+                                    wAccountTypeName = _result.wAccountTypeName,
                                     wRecordCount = 1
                                 });
 
                                 //result
                                 _rtn.GetCallerInfoDataLst = rtnLst;
                             }
-  
+
                         }
 
                         if (_rtn.GetCallerInfoDataLst != null) {
