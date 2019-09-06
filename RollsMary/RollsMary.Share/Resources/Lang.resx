@@ -32589,4 +32589,10 @@
   <data name="global_msgInfoBlackListCompNo" xml:space="preserve">
     <value>必須輸入場館</value>
   </data>
+  <data name="txtBlackListLogCondition" xml:space="preserve">
+    <value>條件</value>
+  </data>
+  <data name="txtBlackListTransliterate" xml:space="preserve">
+    <value>譯音</value>
+  </data>
 </root>

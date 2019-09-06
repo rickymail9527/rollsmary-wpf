@@ -22428,6 +22428,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 條件.
+        /// </summary>
+        public static string txtBlackListLogCondition {
+            get {
+                return ResourceManager.GetString("txtBlackListLogCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 黑名單.
         /// </summary>
         public static string txtBlackListLst {
@@ -22442,6 +22451,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBlackListRemark {
             get {
                 return ResourceManager.GetString("txtBlackListRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 譯音.
+        /// </summary>
+        public static string txtBlackListTransliterate {
+            get {
+                return ResourceManager.GetString("txtBlackListTransliterate", resourceCulture);
             }
         }
         
