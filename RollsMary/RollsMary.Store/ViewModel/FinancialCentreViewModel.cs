@@ -91,7 +91,7 @@ namespace RollsMary.Store.ViewModel {
                 Capital_Store_Data.CollectionChanged -= Capital_Store_Data_CollectionChanged;
                 Capital_Store_Data = null;
             }
-
+            _bwForCheckBlackList.Dispose();
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<FinancialCentreViewModel>(TypeKey);
@@ -119,6 +119,7 @@ namespace RollsMary.Store.ViewModel {
         private long _BPlayRefRowID;
         private bool IsShowBPlayChip_I = false;
         private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
+        private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -130,6 +131,7 @@ namespace RollsMary.Store.ViewModel {
         }
 
         public override void Preload() {
+            _bwForCheckBlackList.DoWork += Bw_DoWork;
             IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
 
             GenTransferGuid();
@@ -729,15 +731,24 @@ namespace RollsMary.Store.ViewModel {
                     UcPhotoVM.wRefRID = UcCustomerVM.wRefRID;
                     break;
                 case "IsFocusText":
-                case "wCustCName":
-                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName)) {
-                        LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                case "IsPopupList":
+                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                        if (!_bwForCheckBlackList.IsBusy) {
+                            _bwForCheckBlackList.RunWorkerAsync();
+                        }
+                        //LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
                     }
                     break;
 
             }
         }
 
+        private void Bw_DoWork(object sender, DoWorkEventArgs e) {
+            System.Threading.Thread.Sleep(500);
+            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+            }
+        }
 
         private UcPhotoViewModel _ucPhotoVM;
         public UcPhotoViewModel UcPhotoVM {
@@ -4854,7 +4865,7 @@ namespace RollsMary.Store.ViewModel {
 
                             break;
                         case "SCMv3_PropsChip":
-                            UpdateTelebetPropsChipTran(((FinancialCentreModel)ParamIn).wPropsChipRowID,pTCM.pGUID,(base.UpdateUserRid ?? 0));
+                            UpdateTelebetPropsChipTran(((FinancialCentreModel)ParamIn).wPropsChipRowID, pTCM.pGUID, (base.UpdateUserRid ?? 0));
 
                             break;
                         case "Telebet_V2":
@@ -4923,7 +4934,7 @@ namespace RollsMary.Store.ViewModel {
                             pTelebetTranDtlRowID = wTelebetTranDtlRowID
                         }, !(PageActionType == ActionType.INSERT));
                     }
-                    
+
                     //check [mFlowSet]-FunctionCD - SCMv3_PropsChip
                     if (ParamIn.bFlowCd == "SCMv3_PropsChip") {
                         GetTelebetPropsChipTranListByRowID_SysStatus(((FinancialCentreModel)ParamIn).wPropsChipRowID);
@@ -6784,7 +6795,7 @@ namespace RollsMary.Store.ViewModel {
             await __repository.SetPropsChipTran(pData, 'U');
         }
 
-        private async void UpdateTelebetPropsChipTran(long telebetPropsChipRowId,string inputGuid,long pUpdBy) {
+        private async void UpdateTelebetPropsChipTran(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {
             await __repository.SetTelebetPropsChipTranByRowIdAsync(telebetPropsChipRowId, inputGuid, pUpdBy);
         }
 
