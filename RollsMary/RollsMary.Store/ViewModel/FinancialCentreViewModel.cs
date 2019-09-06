@@ -7039,7 +7039,7 @@ namespace RollsMary.Store.ViewModel {
                         }
                         _blackListInfo += string.Format("{0}: {1}, {2}: {3}, {4}: {5}, [{7}]\n",
                                                _blackCName, item.BlackListName,
-                                               Lang.txtBlackListBirthDate, ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE),
+                                               Lang.txtBlackListBirthDate, _blackBirthDate,
                                                Lang.txtBlackListIDNo, item.IDNo,
                                                Lang.txtBlackListType, _BlackListType);
                         // _blackListInfo = _blackListInfo + _blackCName + item.BlackListName + "，" + Lang.txtBlackListBirthDate + "：" + _blackBirthDate + " " + Lang.txtBlackListIDNo + "：" + item.IDNo + " " + Lang.txtBlackListType + "：" + _BlackListType + "\n";
