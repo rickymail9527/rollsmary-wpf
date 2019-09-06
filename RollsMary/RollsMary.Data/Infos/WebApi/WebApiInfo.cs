@@ -4740,7 +4740,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<UO_GetAgentSummaryResult> UO_GetAgentSummary(UO_AgentSummaryRt pRt, ref string pMsg, bool pIsUnitTestMode = false) {
             List<UO_GetAgentSummaryResult> _rtnList = new List<UO_GetAgentSummaryResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_sunerp_api)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     int? ErrCode = 0;
                     //string _yearMth = "";
                     if (string.IsNullOrEmpty(pRt.yearmth)) {
@@ -5805,6 +5805,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return string.IsNullOrEmpty(_errorMessage);
         }
 
+        //已經沒用了
         //public List<IPAD_GetSysTableResult> GetSysTable(ref string pMsg) {
         //    List<IPAD_GetSysTableResult> _rtnList = null;
         //    try {
@@ -5820,6 +5821,7 @@ namespace RollsMary.Data.Infos.WebApi {
         //    }
         //}
 
+        //已經沒用了
         //public List<IPAD_GetLookUpResult> GetLookUp(ref string pMsg) {
         //    List<IPAD_GetLookUpResult> _rtnList = null;
         //    try {
@@ -5835,23 +5837,24 @@ namespace RollsMary.Data.Infos.WebApi {
         //    }
         //}
 
-        public List<IPAD_GetFloorPlanResult> GetFloorPlan(GetFloorPlanRt pRt, ref string pMsg) {
-            List<IPAD_GetFloorPlanResult> _rtnList = null;
+        //已經沒用了
+        //public List<IPAD_GetFloorPlanResult> GetFloorPlan(GetFloorPlanRt pRt, ref string pMsg) {
+        //    List<IPAD_GetFloorPlanResult> _rtnList = null;
 
-            try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+        //    try {
+        //        using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
-                    _rtnList = _dc.IPAD_GetFloorPlan(pRt.pCompNo, pRt.pType, pRt.bPageSize, pRt.bPageNum).ToList();
-                }
-                pMsg = "";
-                return _rtnList;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("WebApiInfo.GetFloorPlan", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //            _rtnList = _dc.IPAD_GetFloorPlan(pRt.pCompNo, pRt.pType, pRt.bPageSize, pRt.bPageNum).ToList();
+        //        }
+        //        pMsg = "";
+        //        return _rtnList;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("WebApiInfo.GetFloorPlan", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public long SetCustWinLoss(SetCustWinLossRt pRt, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowId = null;
