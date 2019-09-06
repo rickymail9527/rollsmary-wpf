@@ -18,7 +18,7 @@ using WebAPITestModel = RollsMary.Data.RequestModels.WebApi.WebAPITestModel;
 
 namespace RollsMary.WebAPI.SUN.Info.Tests {
     [TestFixture()]
-    public class SUMCRMv1Tests {
+    public class SUNCRMv1Tests {
         private List<TestCaseModel> __testCaseList = null;
         private ApiSUNCRMController __info = null;
         private List<TestResultDtlModel> __testresultlist = null;

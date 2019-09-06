@@ -19952,12 +19952,15 @@ namespace RollsMary.Data.Infos.Report.Tests {
                 string TestResult = "";
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
+                    List<OpTableCodeKeyModel> _rt = new List<OpTableCodeKeyModel>();
+                    _rt.Add(JsonConvert.DeserializeObject<OpTableCodeKeyModel>(_t.wInputJson));
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<OP_GetValue_RptOperateResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.OP_GetValue_RptOperate(JsonConvert.DeserializeObject<List<OpTableCodeKeyModel>>(_t.wInputJson), ref _rtnMsg);
+
+                            _rtnList = __info.OP_GetValue_RptOperate(_rt, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(OP_GetValue_RptOperateResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
