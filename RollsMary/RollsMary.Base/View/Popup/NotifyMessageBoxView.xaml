@@ -13,7 +13,7 @@
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         SizeToContent="WidthAndHeight"
-        MaxWidth="800"
+        MaxWidth="1500"
         MinWidth="350"
         MinHeight="150"
         WindowStyle="None" 
