@@ -16,6 +16,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -81,7 +82,7 @@ namespace RollsMary.Marker.ViewModel {
             }
 
 
-
+            _bwForCheckBlackList.Dispose();
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<MarkerDtlV2ViewModel>(TypeKey);
@@ -110,7 +111,7 @@ namespace RollsMary.Marker.ViewModel {
 
         private long __IVRActionVerifyRequestDtlRid; //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
         private bool __isFromIVRAction = false;
-
+        private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         #endregion "private properties"
 
         public override void Set_ViewModel() {
@@ -775,15 +776,24 @@ namespace RollsMary.Marker.ViewModel {
                     UcPhotoVM.wRefRID = UcCustomerVM.wRefRID;
                     wIDNo = UcCustomerVM.wIDNo;
                     break;
+
                 case "IsFocusText":
-                case "wCustCName":
-                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName)) {
-                        LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                case "IsPopupList":
+                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                        if (!_bwForCheckBlackList.IsBusy) {
+                            _bwForCheckBlackList.RunWorkerAsync();
+                        }
                     }
                     break;
             }
         }
 
+        private void Bw_DoWork(object sender, DoWorkEventArgs e) {
+            System.Threading.Thread.Sleep(500);
+            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+            }
+        }
 
         private string __wLabelDate;
         public string wLabelDate { get { return __wLabelDate ?? Share.Utils.DateTimeToString(UcDateVM.wDate); } set { Set(() => wLabelDate, ref __wLabelDate, value); } }
@@ -1335,6 +1345,7 @@ namespace RollsMary.Marker.ViewModel {
         #region public functions
 
         public override void Preload() {
+            _bwForCheckBlackList.DoWork += Bw_DoWork;
             GenTransferGuid();
 
             if (ParamIn is MarkerModel) {
