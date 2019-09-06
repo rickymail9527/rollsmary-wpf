@@ -144,7 +144,7 @@ namespace RollsMary.Store.ViewModel {
                         UcAgentVM.wIsEnabled = false;
                     }
                 }
-
+                
 
                 wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
                 wRollingCentreRefNo = ((FinancialCentreModel)ParamIn).wRollingCentreRefNo;
@@ -7014,27 +7014,35 @@ namespace RollsMary.Store.ViewModel {
             if (!string.IsNullOrEmpty(pCustName) || !string.IsNullOrEmpty(pAgentCodeIn)) {
                 var _rp = await __repository.GetBlackListInfoByMatchKey(new GetBlackListInfoByMatchKeyRt { pCompNo = pCompNo, pLogType = pLogType, pAgentCodeIn = pAgentCodeIn, pCustFromDB = pCustFromDB, pCustomerRID = pCustomerRID, pCustName = pCustName, pCustIDNo = pCustIDNo, pCustBirthDate = pCustBirthDate });
                 if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
-                    var _blackListInfo = "";
-                    var _blackCName = "";
+                   string _blackListInfo = "";
+                    string  _blackCName = "";
                     if (pLogType == "AGENT") {
-                        _blackCName = Lang.txtAgentBlackCName;
+                        _blackCName = Lang.txtAgentBlackCName;                       
                     }
                     if (pLogType == "CUST") {
                         _blackCName = Lang.txtCustBlackCName;
                     }
                     foreach (var item in _rp.wLst) {
-                        var _BlackListType = "";
-                        if (item.BlackListType == "DICJ")
+                        string _BlackListType = "";
+                        if (item.BlackListType == "DICJ") {
                             _BlackListType = Lang.wIsDICJBlackList;
-                        if (item.BlackListType == "COMP")
+                        }
+                        if (item.BlackListType == "COMP") {
                             _BlackListType = Lang.wIsCompBlackList;
-                        if (item.BlackListType == "GROUP")
+                        }
+                        if (item.BlackListType == "GROUP") {
                             _BlackListType = Lang.wIsGroupBlackList;
-                        var _blackBirthDate = "";
+                        }
+                        string _blackBirthDate = "";
                         if (item.BirthDate != null) {
                             _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
                         }
-                        _blackListInfo = _blackListInfo + _blackCName + item.BlackListName + "，" + Lang.txtBlackListBirthDate + "：" + _blackBirthDate + " " + Lang.txtBlackListIDNo + "：" + item.IDNo + " " + Lang.txtBlackListType + "：" + _BlackListType + "\n";
+                        _blackListInfo += string.Format("{0}: {1}, {2}: {3}, {4}: {5}, [{7}]\n",
+                                               _blackCName, item.BlackListName,
+                                               Lang.txtBlackListBirthDate, ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE),
+                                               Lang.txtBlackListIDNo, item.IDNo,
+                                               Lang.txtBlackListType, _BlackListType);
+                        // _blackListInfo = _blackListInfo + _blackCName + item.BlackListName + "，" + Lang.txtBlackListBirthDate + "：" + _blackBirthDate + " " + Lang.txtBlackListIDNo + "：" + item.IDNo + " " + Lang.txtBlackListType + "：" + _BlackListType + "\n";
 
                     }
                     ShowMessage(DialogType.PopupInfo, _blackListInfo, 6, false, Lang.msgBlackNotice);
