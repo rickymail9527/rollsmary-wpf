@@ -1,0 +1,26 @@
+﻿修改借貸提示訊息(OP#966 多貨幣簽帳訊息)
+
+顯示番不同貨幣, 與其金額, 不使用折港幣的數值 例如: 您好,截到7月17日閣下今天到期簽賬提示： 001組387 簽賬共 披索 200 萬 敬請關注！若有疑問,歡迎致電太陽城中央信貸部：+85388911282 辦公時間：早上10:00至晚上7:30
+------------------------------------
+IOUWarn
+Step:
+1.將[spq].[GetIOUWarnList]去掉Gen sms部分，修改為GetSMSIOUWarnList，並且加多一個Field: wLineGrp
+2.SMSInfo.cs-->SetTransferSMS裏面加入IOUWarn部分
+3.根據sp去掉的Gen sms部分，寫mSMSLexL1, mSMSLexL2,mSMSLexL3的初始數據.
+(注意顯示番不同貨幣, 與其金額, 不使用折港幣的數值)
+4.ViewModel Call部分修改.
+5. [spa].[SetProcessSMS]加上Update w set wStatus = 'X' From eIOUWarn ...部分.
+要修改傳入的參數，最好可以從外面傳eIOUWarn.RowID
+
+
+--------------------------------------------
+SpecialIOU
+Step:
+1.將[spq].[GetSpecialIOUWarnList]去掉Gen sms部分，修改為GetSMSSpecialIOUWarnList.
+2.SMSInfo.cs-->SetTransferSMS裏面加入SpecialIOUWarn部分
+3.根據sp去掉的Gen sms部分，寫mSMSLexL1, mSMSLexL2,mSMSLexL3的初始數據.
+(注意顯示番不同貨幣, 與其金額, 不使用折港幣的數值)
+4.ViewModel Call部分修改.
+5. [spa].[SetProcessSMS]加上Update w set wStatus = 'X' From eXXXXX ...部分.
+要修改傳入的參數，最好可以從外面傳eXXXXX.RowID
+(注：發現Update的是eIOUWarn，要確認一下是否應該Update eSpecialIOUTran)
