@@ -5245,6 +5245,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 必須輸入場館.
+        /// </summary>
+        public static string global_msgInfoBlackListCompNo {
+            get {
+                return ResourceManager.GetString("global_msgInfoBlackListCompNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 必須輸入黑名單名稱/譯音/證件號碼其中一項.
         /// </summary>
         public static string global_msgInfoBlackListNameOrTransliterateOrIDNo {

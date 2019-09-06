@@ -113,9 +113,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public override bool Before_SaveCommand() {
             BlackListResult.BlackListType = IsCompBlackList;
-            if (IsCompBlackList == "COMP") {
-                BlackListResult.BlackListCompNo = BlackListResult.BlackListCompNo;
-            } else {
+            if (IsCompBlackList != "COMP") {
                 BlackListResult.BlackListCompNo = 0;
             }
             if ((String.IsNullOrEmpty(BlackListResult.BlackListName) && String.IsNullOrEmpty(BlackListResult.BlackListTransliterate) && String.IsNullOrEmpty(BlackListResult.IDNo))) {
@@ -123,6 +121,9 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             } else if (String.IsNullOrEmpty(BlackListResult.BlackListType)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgInfoBlackListType);
+                return false;
+            } else if (BlackListResult.BlackListType == "COMP" && BlackListResult.BlackListCompNo == 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoBlackListCompNo);
                 return false;
             }
 

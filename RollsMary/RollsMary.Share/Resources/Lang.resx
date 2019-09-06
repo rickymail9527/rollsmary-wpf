@@ -32586,4 +32586,7 @@
   <data name="typeROPERATEEXTERNALV2RPT_Report" xml:space="preserve">
     <value>私營報表V2</value>
   </data>
+  <data name="global_msgInfoBlackListCompNo" xml:space="preserve">
+    <value>必須輸入場館</value>
+  </data>
 </root>
