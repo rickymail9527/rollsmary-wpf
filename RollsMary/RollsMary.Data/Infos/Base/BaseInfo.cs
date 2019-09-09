@@ -517,11 +517,11 @@ namespace RollsMary.Data.Infos.Base {
                             CustFromDB = "Rollsmary",
                             CustomerRID = _rtn[0].wCustomerRID,
                             LogTransferType = (pRt.pTransferModel.wFuncCd == "FINANCIAL_CENTRE" && pRt.pTransferModelExtend.ActionType == "REPAYMENT") ? "MARKERDTLV2" : pRt.pTransferModel.wFuncCd,
-                            LogTranType = _rtn.First().wTranType,
+                            LogTranType = _rtn[0].wTranType,
                             LogFinancialTranType = pRt.pTransferModelExtend.FinancialTranType,
                             LogActionType = pRt.pTransferModelExtend.ActionType,
                             UUID = pRt.pGUID,
-                            TranNo = pRt.pTransferModel.wIDNo,
+                            TranNo = _rtn[0].wRefNo,
                             AuthBy = pRt.pTransferModel.wAuthBy,
                             UpdBy = pRt.pTransferModel.wUpdBy
                         });
