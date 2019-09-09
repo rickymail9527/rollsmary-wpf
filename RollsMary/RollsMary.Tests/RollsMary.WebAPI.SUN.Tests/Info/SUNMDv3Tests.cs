@@ -101,6 +101,11 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             }
         }
 
+        [Test()]
+        public void GetVersionTest() {
+            //Get version
+        }
+
         [OneTimeTearDown]
         public void AfterAllTest() {
             //Save result to DB.
