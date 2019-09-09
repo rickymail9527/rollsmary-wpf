@@ -1,0 +1,73 @@
+﻿<local:BaseCore x:Class="RollsMary.Agent.View.CustBlackListLstView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        mc:Ignorable="d">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <!--戶口資料->巨额报表交易记录-->
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtCustBlackListLst}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        <StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+        </StackPanel>
+        <AdornerDecorator>
+            <b:ListViewEx x:Name="lvCustBlackList" ItemsSource="{Binding CustBlackListLstResult}"
+                              SelectionMode="Single" 
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvCustBlackList}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" 
+                                                    Header="{x:Static lang:Lang.global_txtCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCustEName}" 
+                                                    Header="{x:Static lang:Lang.global_txtEName}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                                                    Header="{x:Static lang:Lang.wSex}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat='dd/MM/yyyy'}" 
+                                                    Header="{x:Static lang:Lang.wBirthDate}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentStatusLst.OptionsAll}}" 
+                                                    Header="{x:Static lang:Lang.wStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wIDType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:IDTypeOptionLst.OptionsAll}}" 
+                                                    Header="{x:Static lang:Lang.wIDType}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" 
+                                                    Header="{x:Static lang:Lang.wIDNo}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
+                                                    Header="{x:Static lang:Lang.wUpdByCName}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

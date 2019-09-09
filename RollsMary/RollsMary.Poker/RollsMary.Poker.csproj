@@ -1,0 +1,705 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{701585FB-C92B-4B24-8C0C-F47E4617E2D6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>RollsMary.Poker</RootNamespace>
+    <AssemblyName>RollsMary.Poker</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Data.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Mvvm.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Mvvm.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Printing.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Controls.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Controls.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2.Extensions, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2.Extensions, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight, Version=5.2.0.37222, Culture=neutral, PublicKeyToken=e7570ab207bcb616, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=5.2.0.37222, Culture=neutral, PublicKeyToken=669f0b5e8f868abf, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform, Version=5.2.0.37226, Culture=neutral, PublicKeyToken=5f873c45e98af8a1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Windows.Design.Interaction, Version=4.3.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=x86" />
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Model\PokerEventCalendarModel.cs" />
+    <Compile Include="Model\Extend\GetPokerTranCentreRequestResult.cs" />
+    <Compile Include="Model\Extend\GetPokerTranCentreResponse_ByRowIDResult.cs" />
+    <Compile Include="Model\Extend\GetPokerAgentRollManagementLstResult.cs" />
+    <Compile Include="Model\PokerCentreConfirmModel.cs" />
+    <Compile Include="Model\RemarkDataModel.cs" />
+    <Compile Include="Service References\PokerService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IPokerRepository.cs" />
+    <Compile Include="Service\PokerRepository.cs" />
+    <Compile Include="ViewModel\PokerEventViewModel.cs" />
+    <Compile Include="ViewModel\PokerEventCalendarViewModel.cs" />
+    <Compile Include="ViewModel\PokerAgentLstViewModel.cs" />
+    <Compile Include="ViewModel\PokerAgentDtlViewModel.cs" />
+    <Compile Include="ViewModel\PokerNewsLstViewModel.cs" />
+    <Compile Include="ViewModel\PokerNewsDtlViewModel.cs" />
+    <Compile Include="ViewModel\PokerDtlV2ViewModel.cs" />
+    <Compile Include="ViewModel\PokerLevelViewModel.cs" />
+    <Compile Include="ViewModel\PokerLstV2ViewModel.cs" />
+    <Compile Include="ViewModel\PokerAgentRollManagementViewModel.cs" />
+    <Compile Include="ViewModel\PokerQueueLstManagementViewModel.cs" />
+    <Compile Include="ViewModel\PokerAgentRollLstViewModel .cs" />
+    <Compile Include="ViewModel\PokerDtlViewModel.cs" />
+    <Compile Include="ViewModel\PokerCommRateSetViewModel.cs" />
+    <Compile Include="ViewModel\PokerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerTranViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerEventDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerNewsContentDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerSendSMSViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PokerRemarkViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PokerAmtTypeViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PokerQueueDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PokerRatioViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PokerCentreDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerCentreConfirmViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerAgentAddCapitalViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerInsuranceAddCapitalViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerEndViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerInsuranceBettingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerInsuranceTranDetailViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerInsuranceTranEditViewModel.cs" />
+    <Compile Include="ViewModel\PokerApproveLstViewModel.cs" />
+    <Compile Include="ViewModel\PokerSettleItemSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\PokerSettleItemSetLstViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\PokerEventCalendarView.xaml.cs">
+      <DependentUpon>PokerEventCalendarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerEventView.xaml.cs">
+      <DependentUpon>PokerEventView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerAgentDtlView.xaml.cs">
+      <DependentUpon>PokerAgentDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerAgentLstView.xaml.cs">
+      <DependentUpon>PokerAgentLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerNewsLstView.xaml.cs">
+      <DependentUpon>PokerNewsLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerNewsDtlView.xaml.cs">
+      <DependentUpon>PokerNewsDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerDtlV2View.xaml.cs">
+      <DependentUpon>PokerDtlV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerLevel.xaml.cs">
+      <DependentUpon>PokerLevel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerLstV2View.xaml.cs">
+      <DependentUpon>PokerLstV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerAgentRollLstView.xaml.cs">
+      <DependentUpon>PokerAgentRollLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerAgentRollManagementView.xaml.cs">
+      <DependentUpon>PokerAgentRollManagementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerApproveLstView.xaml.cs">
+      <DependentUpon>PokerApproveLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerQueueLstManagementView.xaml.cs">
+      <DependentUpon>PokerQueueLstManagementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerDtlView.xaml.cs">
+      <DependentUpon>PokerDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerCommRateSetView.xaml.cs">
+      <DependentUpon>PokerCommRateSetView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerLstView.xaml.cs">
+      <DependentUpon>PokerLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerEventDtlView.xaml.cs">
+      <DependentUpon>PopupPokerEventDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerNewsContentDtlView.xaml.cs">
+      <DependentUpon>PopupPokerNewsContentDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerTran.xaml.cs">
+      <DependentUpon>PopupPokerTran.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerSendSMSView.xaml.cs">
+      <DependentUpon>PopupPokerSendSMSView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PokerRemarkView.xaml.cs">
+      <DependentUpon>PokerRemarkView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PokerAmtTypeView.xaml.cs">
+      <DependentUpon>PokerAmtTypeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PokerQueueDtlView.xaml.cs">
+      <DependentUpon>PokerQueueDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerInsuranceTranDetailView.xaml.cs">
+      <DependentUpon>PopupPokerInsuranceTranDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PokerRatioView.xaml.cs">
+      <DependentUpon>PokerRatioView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PokerCentreDtlView.xaml.cs">
+      <DependentUpon>PokerCentreDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerCentreConfirmView.xaml.cs">
+      <DependentUpon>PopupPokerCentreConfirmView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerAgentAddCapitalView.xaml.cs">
+      <DependentUpon>PopupPokerAgentAddCapitalView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerInsuranceAddCapitalView.xaml.cs">
+      <DependentUpon>PopupPokerInsuranceAddCapitalView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerEndView.xaml.cs">
+      <DependentUpon>PopupPokerEndView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerInsuranceBettingView.xaml.cs">
+      <DependentUpon>PopupPokerInsuranceBettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerInsuranceTranEditView.xaml.cs">
+      <DependentUpon>PopupPokerInsuranceTranEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerSettleItemSetDtlView.xaml.cs">
+      <DependentUpon>PokerSettleItemSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PokerSettleItemSetLstView.xaml.cs">
+      <DependentUpon>PokerSettleItemSetLstView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\PokerService\PokerService.wsdl" />
+    <None Include="Service References\PokerService\PokerService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\PokerService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\PokerService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\PokerService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\PokerService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\PokerService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\PokerService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\PokerService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\PokerService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GenPokerCommRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GenPokerInsuranceRatioLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetAgentByCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollDtl_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollManagementLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollSendSMSResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRollSMSPreviewRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerBetLimitSetByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerCommRateByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerCompanyLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceRatioRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTranDtl_byInsRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerInsuranceTran_ByInsTranRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerLevelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsContentByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsContentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsGroupRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerNewsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerReserveLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerSettleItemSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerSettlementTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranAgentCapitalLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranAgentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranAgentLstWithProvisionalbyFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranCentreRequestByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranCentreRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranCentreResponse_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranLstWithProvisionalRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTran_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetTableRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.OnlyMsgRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerAgentRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerCommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceRatioRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerInsuranceTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerProvisionalAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerReserveWithPokerNickNameRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerSettleItemSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerTranCentreApprovalRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetPokerTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerAddCapitalRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerAgentRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerNewsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerSettlementRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerTranAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.SetProcessPokerTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Skins\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share.IM\RollsMary.Share.IM.csproj">
+      <Project>{8f469513-5e76-4723-922c-ff6b47d853d7}</Project>
+      <Name>RollsMary.Share.IM</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
+      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
+      <Name>RollsMary.SMS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\PokerEventCalendarView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerEventView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerAgentDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerAgentLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerNewsLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerNewsDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerDtlV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerLevel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerLstV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerAgentRollLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerAgentRollManagementView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerApproveLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerQueueLstManagementView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PokerCommRateSetView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupPokerEventDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerNewsContentDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerTran.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerSendSMSView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PokerRemarkView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PokerAmtTypeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PokerQueueDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerInsuranceTranDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PokerRatioView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PokerCentreDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerCentreConfirmView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerAgentAddCapitalView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerInsuranceAddCapitalView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerEndView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerInsuranceBettingView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerInsuranceTranEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerSettleItemSetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PokerSettleItemSetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\PokerService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\PokerService\PokerService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\PokerService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\PokerService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\PokerService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
