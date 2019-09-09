@@ -885,4 +885,10 @@
       <Column Name="CanClickRejectButton" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SCMv3_CheckAvailCredit" Method="SCMv3_CheckAvailCredit">
+    <Parameter Name="pTelebetTranDtlRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

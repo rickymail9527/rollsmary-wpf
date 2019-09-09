@@ -1236,6 +1236,18 @@ namespace RollsMary.TeleBet.Service {
                 }
             }
             return _rtn;
-        }                     
+        }
+
+        public async Task<SCMv3_CheckAvailCreditRp> SCMv3_CheckAvailCreditAsync(SCMv3_CheckAvailCreditRt pRt) {
+            SCMv3_CheckAvailCreditRp _rtn = new SCMv3_CheckAvailCreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SCMv3_CheckAvailCreditAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

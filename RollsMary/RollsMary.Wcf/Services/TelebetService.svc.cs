@@ -1850,6 +1850,22 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public SCMv3_CheckAvailCreditRp SCMv3_CheckAvailCredit(SCMv3_CheckAvailCreditRt pRt) {
+            SCMv3_CheckAvailCreditRp _rp = new SCMv3_CheckAvailCreditRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _info.SCMv3_CheckAvailCredit(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
     }
 
 

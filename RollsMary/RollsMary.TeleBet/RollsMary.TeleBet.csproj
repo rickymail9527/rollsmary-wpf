@@ -637,6 +637,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SCMv3_ActionTelebetExchangeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SCMv3_SetTelebetTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

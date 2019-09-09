@@ -1811,6 +1811,7 @@
     <Compile Include="ResponseModels\Telebet\RetryTelebetPropsChipApprovalCallOutCompleteRp.cs" />
     <Compile Include="ResponseModels\Telebet\SCMv3_ActionExtGrpConfirmRp.cs" />
     <Compile Include="ResponseModels\Telebet\SCMv3_ActionTelebetExchangeRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SCMv3_CheckAvailCreditRp.cs" />
     <Compile Include="ResponseModels\Telebet\SCMv3_SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Telebet\SendTelebetSMSRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetCustomerChipMovementCentreRp.cs" />

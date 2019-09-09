@@ -492,6 +492,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetTranDtlExt")]
         SetTelebetTranDtlExtRp SetTelebetTranDtlExt(SetTelebetTranDtlExtRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SCMv3_CheckAvailCredit")]
+        SCMv3_CheckAvailCreditRp SCMv3_CheckAvailCredit(SCMv3_CheckAvailCreditRt pRt);
+
 
     }
 }

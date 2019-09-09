@@ -12500,6 +12500,51 @@ namespace RollsMary.TeleBet.TelebetService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SCMv3_CheckAvailCreditRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class SCMv3_CheckAvailCreditRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTelebetTranDtlRIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTelebetTranDtlRID {
+            get {
+                return this.pTelebetTranDtlRIDField;
+            }
+            set {
+                if ((this.pTelebetTranDtlRIDField.Equals(value) != true)) {
+                    this.pTelebetTranDtlRIDField = value;
+                    this.RaisePropertyChanged("pTelebetTranDtlRID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetRollingRequestResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.TelebetContext" +
         "")]
     [System.SerializableAttribute()]
@@ -18377,6 +18422,13 @@ namespace RollsMary.TeleBet.TelebetService {
                 this.wDataField = value;
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SCMv3_CheckAvailCreditRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class SCMv3_CheckAvailCreditRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -34928,6 +34980,12 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SetTelebetTranDtlExt", ReplyAction="http://tempuri.org/ITelebetService/SetTelebetTranDtlExtResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SCMv3_CheckAvailCredit", ReplyAction="http://tempuri.org/ITelebetService/SCMv3_CheckAvailCreditResponse")]
+        RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRp SCMv3_CheckAvailCredit(RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/SCMv3_CheckAvailCredit", ReplyAction="http://tempuri.org/ITelebetService/SCMv3_CheckAvailCreditResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRp> SCMv3_CheckAvailCreditAsync(RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -35723,6 +35781,14 @@ namespace RollsMary.TeleBet.TelebetService {
         
         public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(RollsMary.TeleBet.TelebetService.SetTelebetTranDtlExtRt pRt) {
             return base.Channel.SetTelebetTranDtlExtAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRp SCMv3_CheckAvailCredit(RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRt pRt) {
+            return base.Channel.SCMv3_CheckAvailCredit(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRp> SCMv3_CheckAvailCreditAsync(RollsMary.TeleBet.TelebetService.SCMv3_CheckAvailCreditRt pRt) {
+            return base.Channel.SCMv3_CheckAvailCreditAsync(pRt);
         }
     }
 }

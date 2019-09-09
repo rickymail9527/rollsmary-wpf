@@ -3236,6 +3236,23 @@ namespace RollsMary.Data.Infos.Telebet {
 
         }
 
+        public void SCMv3_CheckAvailCredit(SCMv3_CheckAvailCreditRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.TelebetContext.TelebetDataContext _dc = new DataContext.SUNERP.TelebetContext.TelebetDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SCMv3_CheckAvailCredit(pRt.pTelebetTranDtlRID, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SCMv3_CheckAvailCredit", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
         #endregion "SUNERP"
 
 

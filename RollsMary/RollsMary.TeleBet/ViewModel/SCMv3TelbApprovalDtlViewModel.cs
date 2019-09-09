@@ -520,6 +520,18 @@ namespace RollsMary.TeleBet.ViewModel {
             } else if (pParam.bData is GetTelebetTranFundInRequestResult) {
                 GetTelebetTranFundInRequestResult _fundInRequestResult = pParam.bData as GetTelebetTranFundInRequestResult;
 
+                //R#62237,OP#33464，[UE] 確認出碼時再對一次如果不夠可用上限,不能確認
+                if (__TelbOption == TelbOption.APlayBuyChip || __TelbOption == TelbOption.BPlayBuyChip || __TelbOption == TelbOption.GroupMarker) {
+                    SCMv3_CheckAvailCreditRp _SCMv3_CheckAvailCreditRp = await _repository.SCMv3_CheckAvailCreditAsync(new SCMv3_CheckAvailCreditRt {
+                        pTelebetTranDtlRID = _fundInRequestResult.RowID,
+                    });
+
+                    if (_SCMv3_CheckAvailCreditRp.msg != "OK") {
+                        ShowMessage(DialogType.Error, _SCMv3_CheckAvailCreditRp.msg);
+                        return;
+                    }
+                }
+
                 if (_fundInRequestResult.ReservedBy > 0 && _fundInRequestResult.ReservedBy != (base.UpdateUserRid ?? 0)) {
                     ShowMessage(DialogType.Error, Lang.msgDifferentUpdBy);
                     return;
