@@ -321,7 +321,7 @@
       <Column Name="BlackListIDNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="BlackListBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="LogType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="LogCondition" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="LogCondition" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>

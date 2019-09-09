@@ -3989,7 +3989,7 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogCondition", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogCondition", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string LogCondition
 		{
 			get
