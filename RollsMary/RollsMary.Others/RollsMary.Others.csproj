@@ -120,6 +120,7 @@
     <Compile Include="ViewModel\MDDashboardViewModel.cs" />
     <Compile Include="ViewModel\GiftTranRedemViewModel.cs" />
     <Compile Include="ViewModel\GiftTranLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\RemittanceExchangeCancelViewModel.cs" />
     <Compile Include="ViewModel\RemittanceCefViewModel.cs" />
     <Compile Include="ViewModel\RemittanceTranExchangeViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
@@ -127,6 +128,9 @@
     <Compile Include="ViewModel\TargetRollingLstViewModel.cs" />
     <Compile Include="View\ApprovalCefView.xaml.cs">
       <DependentUpon>ApprovalCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\RemittanceExchangeCancelView.xaml.cs">
+      <DependentUpon>RemittanceExchangeCancelView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\RemittanceCefView.xaml.cs">
       <DependentUpon>RemittanceCefView.xaml</DependentUpon>
@@ -203,6 +207,10 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\ApprovalCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\RemittanceExchangeCancelView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

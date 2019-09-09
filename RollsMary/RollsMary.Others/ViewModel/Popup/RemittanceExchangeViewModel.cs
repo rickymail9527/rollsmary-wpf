@@ -51,7 +51,8 @@ namespace RollsMary.Others.ViewModel.Popup {
                     pUpdBy = ((EditRemittanceTranMessage)ParamIn).pUpdBy,
                     pAuthBy = 0,
                     pTryRun = 'Y',
-                    pIsCancel = 'N'
+                    pIsCancel = 'N',
+                    pIsReserved = 'N'
                 });
 
             if (_u.ErrCode == 0) {

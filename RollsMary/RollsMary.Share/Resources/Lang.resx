@@ -32453,4 +32453,16 @@
   <data name="typeROPERATEEXTERNALV2RPT_Report" xml:space="preserve">
     <value>私營報表V2</value>
   </data>
+  <data name="txtReservedBy" xml:space="preserve">
+    <value>處理中人員</value>
+  </data>
+  <data name="typeRESERVEDBY_Core" xml:space="preserve">
+    <value>處理中</value>
+  </data>
+  <data name="txtRemittanceCancel" xml:space="preserve">
+    <value>匯款取消</value>
+  </data>
+  <data name="txtCancelRemark" xml:space="preserve">
+    <value>取消備註</value>
+  </data>
 </root>

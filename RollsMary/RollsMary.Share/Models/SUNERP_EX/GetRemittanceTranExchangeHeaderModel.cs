@@ -35,14 +35,20 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string UpdByExchangeCName { get; set; }
         public string AuthByExchangeCName { get; set; }
 
+        public string ReservedByCName { get; set; }
+
         public string ResponseStatus { get; set; }
         public string RecStatusExchange { get; set; }
+
+        public string CancelRemark { get; set; }
 
         private bool __wIsSelected = true;
         public bool wIsSelected { get { return __wIsSelected; } set { __wIsSelected = value; RaisePropertyChanged("wIsSelected"); } }
         public List<GetRemittanceTranExchangeModel> SubList { get; set; }
 
-        public bool VisExchangeBtn { get { return RecStatusExchange == "A"; } }
+
+        public bool VisReservBtn { get { return RecStatusExchange == "A"; } }
+        public bool VisExchangeBtn { get { return RecStatusExchange == "R"; } }
         public bool VisExchangeDtlBtn { get { return RecStatusExchange == "T"; } }
 
         private void RaisePropertyChanged(string propertyName) {

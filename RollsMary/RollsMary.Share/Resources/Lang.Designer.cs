@@ -23446,6 +23446,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 取消備註.
+        /// </summary>
+        public static string txtCancelRemark {
+            get {
+                return ResourceManager.GetString("txtCancelRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 取消需求.
         /// </summary>
         public static string txtCancelRequirement {
@@ -52328,6 +52337,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款取消.
+        /// </summary>
+        public static string txtRemittanceCancel {
+            get {
+                return ResourceManager.GetString("txtRemittanceCancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款概況.
         /// </summary>
         public static string txtRemittanceSummary {
@@ -52549,6 +52567,15 @@ namespace RollsMary.Share.Resources {
         public static string txtResendPwd {
             get {
                 return ResourceManager.GetString("txtResendPwd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 處理中人員.
+        /// </summary>
+        public static string txtReservedBy {
+            get {
+                return ResourceManager.GetString("txtReservedBy", resourceCulture);
             }
         }
         
@@ -75314,6 +75341,15 @@ namespace RollsMary.Share.Resources {
         public static string typeREQBOOKINGMANAGEMENT_Core {
             get {
                 return ResourceManager.GetString("typeREQBOOKINGMANAGEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 處理中.
+        /// </summary>
+        public static string typeRESERVEDBY_Core {
+            get {
+                return ResourceManager.GetString("typeRESERVEDBY_Core", resourceCulture);
             }
         }
         
