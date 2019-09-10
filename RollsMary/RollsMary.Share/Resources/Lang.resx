@@ -32201,4 +32201,10 @@
   <data name="wTelExt_Incoming" xml:space="preserve">
     <value>來電內線</value>
   </data>
+  <data name="typeSUNERP_CEFCREDITCONTRLV4_CORE" xml:space="preserve">
+    <value>CreditControlV4</value>
+  </data>
+  <data name="typeSUNERP_CEFCREDITTEAM_CORE" xml:space="preserve">
+    <value>信貸小組</value>
+  </data>
 </root>

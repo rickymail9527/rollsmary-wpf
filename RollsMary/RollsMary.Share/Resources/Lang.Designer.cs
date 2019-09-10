@@ -16693,6 +16693,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string String1 {
+            get {
+                return ResourceManager.GetString("String1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已預訂.
         /// </summary>
         public static string TableBookingStatus_Booked {
@@ -77537,6 +77546,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSUGTRANSTATRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeSUGTRANSTATRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CreditControlV4.
+        /// </summary>
+        public static string typeSUNERP_CEFCREDITCONTRLV4_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CEFCREDITCONTRLV4_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 信貸小組.
+        /// </summary>
+        public static string typeSUNERP_CEFCREDITTEAM_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CEFCREDITTEAM_CORE", resourceCulture);
             }
         }
         

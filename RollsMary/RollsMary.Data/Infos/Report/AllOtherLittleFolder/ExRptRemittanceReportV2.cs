@@ -1,12 +1,9 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.CoreContext;
-using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.Helpers;
 using RollsMary.Data.RequestModels.Others;
 using RollsMary.Share;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models.SUNERP_EX;
 using RollsMary.Share.Resources;
 using System;
@@ -14,7 +11,6 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
-using System.Windows;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -43,12 +39,12 @@ namespace RollsMary.Data.Infos.Report {
                 ReportInfo rpt = new ReportInfo();
                 SUNERP_EXUtils utilInfo = new SUNERP_EXUtils();
                 Core.CoreInfo coreInfo = new Core.CoreInfo();
-                
+
                 int? errCode = 0;
                 string errMsg = "";
                 string _msg = "";
                 List<GetLookUpResult> _storeLst = coreInfo.GetLookUp(ref _msg);
-                
+
                 GetRptRemittanceTranRt pRt = new GetRptRemittanceTranRt {
                     CageCodeIn = "",
                     AgentCodeIn = pAgentCodeIn,
@@ -59,7 +55,7 @@ namespace RollsMary.Data.Infos.Report {
                     RecStatus = 0,
                     IncludeInactiveAccount = pIncludeInactiveAccount
                 };
-                
+
                 List<GetRptRemittanceTranModel> _lst = utilInfo.SUNERP_EX_GetRptRemittanceTran(pRt, ref errCode, ref errMsg);
                 if (!__isMacauTime && _lst.Count() > 0) {
                     foreach (var _rec in _lst) {
@@ -77,7 +73,7 @@ namespace RollsMary.Data.Infos.Report {
                         pCompaniesStr = _pCompaniesStr;
                     }
                 }
-                
+
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
                 //匯款報表
@@ -95,98 +91,98 @@ namespace RollsMary.Data.Infos.Report {
                     string currentType = "";
                     DateTime currentDate = new DateTime();
                     foreach (var item in _lst) {
-                        _ws.Cells["S" + _rowNumStr].Value = item.Mc;
-                        _ws.Cells["S" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
-                        _ws.Cells["S" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        //_ws.Cells["T" + _rowNumStr].Value = ((item.McAmt == 0) ? 0 : item.McAmt / _sBase * (item.TranType == "CS" ? 1 : -1)).ToString().Replace(',', '.');
-                        _ws.Cells["T" + _rowNumStr].Value = (item.McAmt / _sBase).ToString().Replace(',', '.');
-                        _ws.Cells["T" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
-                        _ws.Cells["T" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["U" + _rowNumStr].Value = item.McType;
-                        _ws.Cells["U" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
-                        _ws.Cells["U" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["V" + _rowNumStr].Value = item.Bank;
+                        _ws.Cells["V" + _rowNumStr].Value = item.Mc;
                         _ws.Cells["V" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["V" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["W" + _rowNumStr].Value = item.Branch;
+                        //_ws.Cells["T" + _rowNumStr].Value = ((item.McAmt == 0) ? 0 : item.McAmt / _sBase * (item.TranType == "CS" ? 1 : -1)).ToString().Replace(',', '.');
+                        _ws.Cells["W" + _rowNumStr].Value = (item.McAmt / _sBase).ToString().Replace(',', '.');
                         _ws.Cells["W" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["W" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["X" + _rowNumStr].Value = item.CardNo;
+                        _ws.Cells["X" + _rowNumStr].Value = item.McType;
                         _ws.Cells["X" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["X" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["Y" + _rowNumStr].Value = item.CardName;
+                        _ws.Cells["Y" + _rowNumStr].Value = item.Bank;
                         _ws.Cells["Y" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["Y" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["Z" + _rowNumStr].Value = item.AgentCode_Display;
+                        _ws.Cells["Z" + _rowNumStr].Value = item.Branch;
                         _ws.Cells["Z" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["Z" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["AA" + _rowNumStr].Value = item.McCName;
+                        _ws.Cells["AA" + _rowNumStr].Value = item.CardNo;
                         _ws.Cells["AA" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["AA" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        
+                        _ws.Cells["AB" + _rowNumStr].Value = item.CardName;
+                        _ws.Cells["AB" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
+                        _ws.Cells["AB" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _ws.Cells["AC" + _rowNumStr].Value = item.AgentCode_Display;
+                        _ws.Cells["AC" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
+                        _ws.Cells["AC" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _ws.Cells["AD" + _rowNumStr].Value = item.McCName;
+                        _ws.Cells["AD" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
+                        _ws.Cells["AD" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+
                         if (item.RefNo != currentRefNo || item.TranType != currentType || currentDate != item.CrtTimestamp) {
                             _ws.Cells["A" + _rowNumStr].Value = item.TranType == "CS" ? DbLang.wRemittanceDeposit : DbLang.wRemittanceWithdraw;
                             _ws.Cells["A" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["A" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["B" + _rowNumStr].Value = item.RefNo;
-                            _ws.Cells["B" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
-                            _ws.Cells["B" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["C" + _rowNumStr].Value = item.CrtTimestamp.ToString("dd/MM/yyyy HH:mm ");
+                            _ws.Cells["C" + _rowNumStr].Value = item.RefNo;
                             _ws.Cells["C" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["C" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["D" + _rowNumStr].Value = item.AgentCode_Display;
-                            _ws.Cells["D" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
-                            _ws.Cells["D" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["E" + _rowNumStr].Value = item.CName;
-                            _ws.Cells["E" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
-                            _ws.Cells["E" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            if (_storeLst.Where(x => (x.wCode == item.Store) && (x.wType == "REMIT_STORE")).Count() > 0)
-                                _ws.Cells["F" + _rowNumStr].Value = _storeLst.Where(x => (x.wCode == item.Store) && (x.wType == "REMIT_STORE")).First().wTitle;
-                            else
-                                _ws.Cells["F" + _rowNumStr].Value = "Internal Card not exists";
+                            _ws.Cells["F" + _rowNumStr].Value = item.CrtTimestamp.ToString("dd/MM/yyyy HH:mm ");
                             _ws.Cells["F" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["F" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["G" + _rowNumStr].Value = item.FromCurrCode;
+                            _ws.Cells["G" + _rowNumStr].Value = item.AgentCode_Display;
                             _ws.Cells["G" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["G" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["H" + _rowNumStr].Value = item.TranType != "CS" ? "(" + (item.Amt == 0 ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.') + ")" : ((item.Amt == 0) ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.');
+                            _ws.Cells["H" + _rowNumStr].Value = item.CName;
                             _ws.Cells["H" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["H" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["H" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
-                            _ws.Cells["I" + _rowNumStr].Value = (item.FxRate == 0) ? 0 : item.FxRate;
+                            if (_storeLst.Where(x => (x.wCode == item.Store) && (x.wType == "REMIT_STORE")).Count() > 0)
+                                _ws.Cells["I" + _rowNumStr].Value = _storeLst.Where(x => (x.wCode == item.Store) && (x.wType == "REMIT_STORE")).First().wTitle;
+                            else
+                                _ws.Cells["I" + _rowNumStr].Value = "Internal Card not exists";
                             _ws.Cells["I" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["I" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["J" + _rowNumStr].Value = (item.FxRateDiv == 0) ? 0 : item.FxRateDiv;
+                            _ws.Cells["J" + _rowNumStr].Value = item.FromCurrCode;
                             _ws.Cells["J" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["J" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["K" + _rowNumStr].Value = item.ToCurrCode;
+                            _ws.Cells["K" + _rowNumStr].Value = item.TranType != "CS" ? "(" + (item.Amt == 0 ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.') + ")" : ((item.Amt == 0) ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.');
                             _ws.Cells["K" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["K" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["L" + _rowNumStr].Value = ((item.HandlingAmt == 0) ? 0 : (item.HandlingAmt / _sBase)).ToString().Replace(',', '.');
+                            _ws.Cells["K" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
+                            _ws.Cells["L" + _rowNumStr].Value = (item.FxRate == 0) ? 0 : item.FxRate;
                             _ws.Cells["L" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["L" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["M" + _rowNumStr].Value = (item.TranType != "CS" ? "(" + ((item.TransferredAmt == 0) ? 0 : item.TransferredAmt / _sBase) + ")" : ((item.TransferredAmt == 0) ? 0 : (item.TransferredAmt / _sBase)).ToString()).ToString().Replace(',', '.');
+                            _ws.Cells["M" + _rowNumStr].Value = (item.FxRateDiv == 0) ? 0 : item.FxRateDiv;
                             _ws.Cells["M" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["M" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["M" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
-                            _ws.Cells["N" + _rowNumStr].Value = (item.RefundedAmt == 0) ? "" : "(" + item.RefundedAmt.ToString() + ")";
+                            _ws.Cells["N" + _rowNumStr].Value = item.ToCurrCode;
                             _ws.Cells["N" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["N" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["N" + _rowNumStr].Style.Font.Color = Color.Red;
-                            _ws.Cells["O" + _rowNumStr].Value = (item.TranType != "CS" ? "(" + (item.TransferredAmt - item.RefundedAmt == 0 ? "0" : ((item.TransferredAmt - item.RefundedAmt) / _sBase).ToString()) + ")" : (((item.TransferredAmt - item.RefundedAmt) == 0) ? 0 : ((item.TransferredAmt - item.RefundedAmt) / _sBase)).ToString()).ToString().Replace(',', '.');
+                            _ws.Cells["O" + _rowNumStr].Value = ((item.HandlingAmt == 0) ? 0 : (item.HandlingAmt / _sBase)).ToString().Replace(',', '.');
                             _ws.Cells["O" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["O" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["O" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
-                            _ws.Cells["P" + _rowNumStr].Value = item.Remark;
-                            _ws.Cells["P" + _rowNumStr].Style.WrapText = true;
+                            _ws.Cells["P" + _rowNumStr].Value = (item.TranType != "CS" ? "(" + ((item.TransferredAmt == 0) ? 0 : item.TransferredAmt / _sBase) + ")" : ((item.TransferredAmt == 0) ? 0 : (item.TransferredAmt / _sBase)).ToString()).ToString().Replace(',', '.');
                             _ws.Cells["P" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["P" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["Q" + _rowNumStr].Value = item.UpdByCName;
+                            _ws.Cells["P" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
+                            _ws.Cells["Q" + _rowNumStr].Value = (item.RefundedAmt == 0) ? "" : "(" + item.RefundedAmt.ToString() + ")";
                             _ws.Cells["Q" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["Q" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells["R" + _rowNumStr].Value = item.AuthByCName;
+                            _ws.Cells["Q" + _rowNumStr].Style.Font.Color = Color.Red;
+                            _ws.Cells["R" + _rowNumStr].Value = (item.TranType != "CS" ? "(" + (item.TransferredAmt - item.RefundedAmt == 0 ? "0" : ((item.TransferredAmt - item.RefundedAmt) / _sBase).ToString()) + ")" : (((item.TransferredAmt - item.RefundedAmt) == 0) ? 0 : ((item.TransferredAmt - item.RefundedAmt) / _sBase)).ToString()).ToString().Replace(',', '.');
                             _ws.Cells["R" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                             _ws.Cells["R" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _ws.Cells["R" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
+                            _ws.Cells["S" + _rowNumStr].Value = item.Remark;
+                            _ws.Cells["S" + _rowNumStr].Style.WrapText = true;
+                            _ws.Cells["S" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
+                            _ws.Cells["S" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _ws.Cells["T" + _rowNumStr].Value = item.UpdByCName;
+                            _ws.Cells["T" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
+                            _ws.Cells["T" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _ws.Cells["U" + _rowNumStr].Value = item.AuthByCName;
+                            _ws.Cells["U" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
+                            _ws.Cells["U" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                             _ws.Rows[_rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, SpreadsheetColor.FromName(ColorName.Black), LineStyle.Thin);
                         }
                         currentRefNo = item.RefNo;

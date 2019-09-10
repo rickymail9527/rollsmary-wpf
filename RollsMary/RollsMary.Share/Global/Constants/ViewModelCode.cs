@@ -79,7 +79,8 @@
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
-
+        public const string SUNERPCEFCREDITCONTRLV4 = "SUNERP_CEFCREDITCONTRLV4";
+        public const string SUNERPCEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";
         public const string AGENTLST = "AGENTLST";
