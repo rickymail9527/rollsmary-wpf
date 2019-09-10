@@ -310,6 +310,13 @@ namespace RollsMary.Poker.ViewModel {
             try {
                 GetPokerTranAgentLstForPlaceV2Rt AgentLstRt = new GetPokerTranAgentLstForPlaceV2Rt() { };
                 AgentLstRt.pPokerTranRID = 0;
+                AgentLstRt.pCompNo = UcCompanyVM.wCompNo;
+                AgentLstRt.pPokerDate = UcDateVM.wDate;
+
+
+
+
+
 
                 GetPokerTranAgentLstForPlaceV2Rp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstForPlaceV2Async(AgentLstRt);
                 if (GetPokerTranAgentLst.wRecordCount > 0) {
@@ -319,11 +326,7 @@ namespace RollsMary.Poker.ViewModel {
                     allPokerTranPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
                 }
                 if (search) {
-                    if (UcCompanyVM.wCompNo != 0) {
-                        PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>(allPokerTranPlayerList.Where(q => q.CompNo == UcCompanyVM.wCompNo));
-                    } else {
-                        PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>(allPokerTranPlayerList);
-                    }
+                    PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>(allPokerTranPlayerList);
                 }
 
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);

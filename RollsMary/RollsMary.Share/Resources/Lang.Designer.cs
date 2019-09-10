@@ -47673,6 +47673,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 場面接觸.
+        /// </summary>
+        public static string txtPokerContact {
+            get {
+                return ResourceManager.GetString("txtPokerContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賭局日期.
         /// </summary>
         public static string txtPokerDate {

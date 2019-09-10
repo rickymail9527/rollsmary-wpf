@@ -396,16 +396,6 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-
-
-
-
-
-
-
-
-
-
                                         <DataGridTemplateColumn MinWidth="50" Header="{x:Static lang:Lang.mAgentCode}">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
@@ -531,14 +521,14 @@
                                                     <Button Style="{StaticResource ButtonStyle_ListView_EditPokerPlayer}" Tag="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
                                                         <Button.ContextMenu>
                                                             <ContextMenu>
-                                                                <MenuItem Header="新增客人" Visibility="{Binding HasPokerTranAgentRollRecord, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                                                                <MenuItem Header="{x:Static lang:Lang.global_btnNewWinLossTran}" Visibility="{Binding HasPokerTranAgentRollRecord, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                                                                     <i:Interaction.Triggers>
                                                                         <i:EventTrigger EventName="Click">
                                                                             <i:InvokeCommandAction Command="{Binding PlacementTarget.Tag.DataContext.AddNewPokerPlayerCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
                                                                         </i:EventTrigger>
                                                                     </i:Interaction.Triggers>
                                                                 </MenuItem>
-                                                                <MenuItem Header="編輯" Visibility="{Binding HasPokerTranAgentRollRecord, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                <MenuItem Header="{x:Static lang:Lang.wCanEdit1}" Visibility="{Binding HasPokerTranAgentRollRecord, Converter={StaticResource BoolToVisibilityConverter}}">
                                                                     <i:Interaction.Triggers>
                                                                         <i:EventTrigger EventName="Click">
                                                                             <i:InvokeCommandAction Command="{Binding PlacementTarget.Tag.DataContext.editGrid, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
@@ -546,7 +536,7 @@
                                                                     </i:Interaction.Triggers>
                                                                 </MenuItem>
                                                                 <MenuItem
-                                                                    Header="場面接觸"
+                                                                    Header="{x:Static lang:Lang.txtPokerContact}"
                                                                     IsEnabled="{Binding HasCapitalAmt}"
                                                                     Visibility="{Binding HasPokerTranAgentRollRecord, Converter={StaticResource BoolToVisibilityConverter}}">
                                                                     <i:Interaction.Triggers>
@@ -556,7 +546,7 @@
                                                                     </i:Interaction.Triggers>
                                                                 </MenuItem>
                                                                 <MenuItem
-                                                                    Header="發送短訊"
+                                                                    Header="{x:Static lang:Lang.txtBtnSendSms}"
                                                                     IsEnabled="{Binding IsEnableSendSMS}"
                                                                     Visibility="{Binding HasPokerTranAgentRollRecord, Converter={StaticResource BoolToVisibilityConverter}}">
                                                                     <i:Interaction.Triggers>

@@ -1223,7 +1223,7 @@ namespace RollsMary.Data.Infos.Poker {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
-                    _rtnList = _dc.GetPokerTranAgentLstForPlaceV2(pRt.pPokerTranRID, 0, 0, "").ToList();
+                    _rtnList = _dc.GetPokerTranAgentLstForPlaceV2(pRt.pPokerTranRID, pRt.pTableRID, pRt.pCompNo, pRt.pCageCodeIn, pRt.pPokerDate).ToList();
 
                 }
                 pMsg = "OK";

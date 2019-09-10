@@ -1274,7 +1274,7 @@ namespace RollsMary.Poker.ViewModel {
 
             List<GetPokerTranAgentCapitalLstResult> __TempPokerTranAgentCapitalLst = new List<GetPokerTranAgentCapitalLstResult>();
 
-            if (__AgentData != null) {
+            if (__AgentData != null && __AgentData.PokerTranAgentRollStatus != 'N') {
                 __AgentListItem.Add(new SetProcessPokerTranAgentItem {
                     PokerTranAgentRollRID = __AgentData.PokerTranAgentRollRID,
                     PokerAgentRollRID = __AgentData.PokerAgentRollRID,
@@ -1289,9 +1289,29 @@ namespace RollsMary.Poker.ViewModel {
                     UpdDT = __AgentData.UpdDT,
                     SeatID = wSeatID,
                     SeatType = "SIT",
-                    PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus ?? 'A').ToString()
+                    PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus).ToString()
                 }
                );
+            } else if (__AgentData != null && __AgentData.PokerTranAgentRollStatus == 'N') {
+                __AgentListItem.Add(new SetProcessPokerTranAgentItem {
+                    PokerTranAgentRollRID = 0,
+                    PokerAgentRollRID = __AgentData.PokerAgentRollRID,
+                    AgentCodeIn = UcAgentVM.wAgentCodeIn,
+                    AuthAgentCodeIn = "",
+                    SysRemark = wSysRemark,
+                    SMSRemark = wSMSRemark,
+                    StartDT = StartUcDateVM.wDateTime,
+                    EndDT = EndUcDateVM.wDateTime,
+                    RecStage = __AgentData.RecStage,
+                    UpdBy = base.UpdateUserRid,
+                    UpdDT = DateTime.UtcNow.AddHours(8),
+                    SeatID = wSeatID,
+                    SeatType = "SIT",
+                    PokerTranAgentRollStatus = "A",
+                    CompNo = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CompNo,
+                    CageCodeIn = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CageCodeIn,
+                }
+             );
             } else {
                 __AgentListItem.Add(new SetProcessPokerTranAgentItem {
                     PokerTranAgentRollRID = 0,
@@ -1349,10 +1369,15 @@ namespace RollsMary.Poker.ViewModel {
                     });
                 }
             }
-            if (__AgentData != null) {
+            if (__AgentData != null && __AgentData.PokerTranAgentRollStatus != 'N') {
                 _pRt.PokerTranRID = __AgentData.PokerTranRID;
                 _pRt.PokaiAppRID = __AgentData.PokaiAppRID ?? "";
                 _pRt.pTableRID = __AgentData.TableRID;
+                _pRt.pRecStage = __AgentData.RecStage ?? "";
+            } else if (__AgentData != null && __AgentData.PokerTranAgentRollStatus == 'N') {
+                _pRt.PokerTranRID = PokerTranRID ?? 0;
+                _pRt.PokaiAppRID = "";
+                _pRt.pTableRID = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().TableRID;
                 _pRt.pRecStage = __AgentData.RecStage ?? "";
             } else {
                 _pRt.PokerTranRID = PokerTranRID ?? 0;
@@ -1748,11 +1773,11 @@ namespace RollsMary.Poker.ViewModel {
                         tmpGameLst.Add(new Option { KeyID = 0, Title = "" });
                         if (ParamIn.bActionType == ActionType.EDIT) {
                             foreach (GetPokerTranLstResult item in _rp.wLst) {
-                                tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.RefNo + "-" + item.TableCName });
+                                tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.TableCName });
                             }
                         } else if (ParamIn.bActionType == ActionType.INSERT) {
                             foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => ((x.RecStage == "OPEN"))).ToList()) {
-                                tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.RefNo + "-" + item.TableCName });
+                                tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.TableCName });
                             }
                         } else {
 

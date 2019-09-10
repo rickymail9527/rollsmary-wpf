@@ -481,9 +481,9 @@ namespace RollsMary.Data.DataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerTranAgentLstForPlaceV2")]
-		public ISingleResult<GetPokerTranAgentLstForPlaceV2Result> GetPokerTranAgentLstForPlaceV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn)
+		public ISingleResult<GetPokerTranAgentLstForPlaceV2Result> GetPokerTranAgentLstForPlaceV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pPokerDate)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pTableRID, pCompNo, pCageCodeIn);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pTableRID, pCompNo, pCageCodeIn, pPokerDate);
 			return ((ISingleResult<GetPokerTranAgentLstForPlaceV2Result>)(result.ReturnValue));
 		}
 	}
@@ -14289,7 +14289,7 @@ namespace RollsMary.Data.DataContext
 		
 		private System.Nullable<System.DateTime> _EndDT;
 		
-		private System.Nullable<char> _PokerTranAgentRollStatus;
+		private char _PokerTranAgentRollStatus;
 		
 		private string _RecStage;
 		
@@ -14849,8 +14849,8 @@ namespace RollsMary.Data.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerTranAgentRollStatus", DbType="Char(1)")]
-		public System.Nullable<char> PokerTranAgentRollStatus
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerTranAgentRollStatus", DbType="Char(1) NOT NULL")]
+		public char PokerTranAgentRollStatus
 		{
 			get
 			{

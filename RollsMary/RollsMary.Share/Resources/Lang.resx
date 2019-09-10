@@ -32492,4 +32492,7 @@
   <data name="txtPokerAgentStage_Pending" xml:space="preserve">
     <value>未入場</value>
   </data>
+  <data name="txtPokerContact" xml:space="preserve">
+    <value>場面接觸</value>
+  </data>
 </root>
