@@ -871,6 +871,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 處理中.
+        /// </summary>
+        public static string action_RESERVE_type {
+            get {
+                return ResourceManager.GetString("action_RESERVE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 重置密碼.
         /// </summary>
         public static string action_RESET_PWD_type {
@@ -23442,6 +23451,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCancelRefundReason {
             get {
                 return ResourceManager.GetString("txtCancelRefundReason", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取消備註.
+        /// </summary>
+        public static string txtCancelRemark {
+            get {
+                return ResourceManager.GetString("txtCancelRemark", resourceCulture);
             }
         }
         
@@ -52328,6 +52346,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款取消.
+        /// </summary>
+        public static string txtRemittanceCancel {
+            get {
+                return ResourceManager.GetString("txtRemittanceCancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款概況.
         /// </summary>
         public static string txtRemittanceSummary {
@@ -52549,6 +52576,15 @@ namespace RollsMary.Share.Resources {
         public static string txtResendPwd {
             get {
                 return ResourceManager.GetString("txtResendPwd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 處理中人員.
+        /// </summary>
+        public static string txtReservedBy {
+            get {
+                return ResourceManager.GetString("txtReservedBy", resourceCulture);
             }
         }
         
@@ -75318,6 +75354,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 處理中.
+        /// </summary>
+        public static string typeRESERVEDBY_Core {
+            get {
+                return ResourceManager.GetString("typeRESERVEDBY_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 餐廳管理.
         /// </summary>
         public static string typeRESTAURANT_Core {
@@ -78279,6 +78324,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款交易-取消.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_CANCEL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_CANCEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款管理V2.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_Core {
@@ -78297,11 +78351,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款交易-確認.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_EXCHANGE_CONFIRM_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHANGE_CONFIRM_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款交易.
         /// </summary>
-        public static string typeSUNERP_REMITTANCE_EXCHNAGE_Core {
+        public static string typeSUNERP_REMITTANCE_EXCHANGE_Core {
             get {
-                return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHNAGE_Core", resourceCulture);
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHANGE_Core", resourceCulture);
             }
         }
         
