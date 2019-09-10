@@ -22,6 +22,7 @@ namespace RollsMary.Poker.View {
             this.DataContext = ViewModel.ViewModelLocator.PokerLstV2(null);
         }
 
+
         private void Button_MouseRightButtonUp(object sender, MouseButtonEventArgs e) {
             e.Handled = true;
         }
@@ -31,12 +32,17 @@ namespace RollsMary.Poker.View {
             if (button != null) {
 
 
-                button.ContextMenu.PlacementTarget = this;
+                button.ContextMenu.PlacementTarget = button;
                 button.ContextMenu.IsOpen = true;
             }
 
 
         }
+
+
+
+
+
 
 
     }
