@@ -501,10 +501,6 @@ namespace RollsMary.Data.Infos.Base {
                     int? _ErrCode = 0;
                     string _ErrMsg = "";
                     using (DataContext.SUNERP.BaseContext.BaseDataContext _dcs = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
-                        //2019-08-27 check客人名稱中是否存在客人黑名單,如果存在則save Hit Log
-                        //List<DataContext.SUNERP.BaseContext.GetBlackListInfoByMatchKeyResult> _list = null;
-                        //_list = _dcs.GetBlackListInfoByMatchKey(pRt.pTransferModel.wCompNo, "", pRt.pTransferModel.wAgentCodeIn, "RollsMary", _rtn[0].wCustomerRID, pRt.pTransferModel.wDepositor, pRt.pTransferModel.wIDNo, null).ToList();
-                        //if (_list.Any()) {
                         BaseJsonModel _baseJsonModel = new BaseJsonModel() {
                             TestMode = "",
                             NonceToken = ""
@@ -529,7 +525,6 @@ namespace RollsMary.Data.Infos.Base {
                         _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                         _pJson = JsonConvert.SerializeObject(_Json);
                         _dcs.SetProcessBlackListTranLog(_pBaseJson, _pJson, ref _ErrCode, ref _ErrMsg);
-                        // }
                     }
 
                 }

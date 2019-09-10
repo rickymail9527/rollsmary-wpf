@@ -187,33 +187,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetBlackListInfoByMatchKey" Method="GetBlackListInfoByMatchKey">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLogType" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustFromDB" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pCustomerRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pCustIDNo" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pCustBirthDate" Type="System.DateTime" DbType="Date" />
-    <ElementType Name="GetBlackListInfoByMatchKeyResult">
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="LogType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CustFromDB" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="CustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="BlackListRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="LogCondition" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="BlackListName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="BlackListTransliterate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Nationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="BirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="IDTypeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="IDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="BlackListType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="BlackListCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetProcessBlackListTranLog" Method="SetProcessBlackListTranLog">
     <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />

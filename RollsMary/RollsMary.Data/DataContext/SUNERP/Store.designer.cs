@@ -1158,7 +1158,7 @@ namespace RollsMary.Data.DataContext.SUNERP.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogCondition", DbType="VarChar(15)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogCondition", DbType="VarChar(30)")]
 		public string LogCondition
 		{
 			get

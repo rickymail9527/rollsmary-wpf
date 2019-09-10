@@ -77,7 +77,7 @@
       <Column Name="CustFromDB" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="CustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="BlackListRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="LogCondition" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="LogCondition" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="BlackListName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="BlackListTransliterate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="Nationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
