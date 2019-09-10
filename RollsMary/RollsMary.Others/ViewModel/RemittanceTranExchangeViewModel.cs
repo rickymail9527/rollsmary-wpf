@@ -40,7 +40,7 @@ namespace RollsMary.Others.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            Run_SearchCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -183,12 +183,13 @@ namespace RollsMary.Others.ViewModel {
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
 
-
             return base.Before_SearchCommand();
         }
         public override void Run_SearchCommand() {
+
             SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
+   
             base.Run_SearchCommand();
         }
 
@@ -210,7 +211,7 @@ namespace RollsMary.Others.ViewModel {
             ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
             switch (pActionType) {
                 case "UPDATE":
-                    CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, false);
+                    CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, true);
                     break;
                
                 case "RESERVE":

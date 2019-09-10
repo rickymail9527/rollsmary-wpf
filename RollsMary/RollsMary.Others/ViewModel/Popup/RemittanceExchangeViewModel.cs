@@ -142,8 +142,8 @@ namespace RollsMary.Others.ViewModel.Popup {
 
 
         public override bool Before_SaveCommand() {
-
-            Set_FunctionEvent("TranType", ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).TranType, typeof(string));
+            __PageAgentCodeIn = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).AgentCodeIn;
+            Set_FunctionEvent("TranTypeRecStatus", ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).TranTypeRecStatus, typeof(string));
 
             return base.Before_SaveCommand();
         }
