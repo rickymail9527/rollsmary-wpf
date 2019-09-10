@@ -172,7 +172,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
             string sNew = AgentDtlResult.wAccountType.Substring(0, 1);
             string sOld = string.IsNullOrWhiteSpace(wAccountType_Org) ? "" : wAccountType_Org.Substring(0, 1);
             string sUpLvl = string.IsNullOrWhiteSpace(wAccountType_UpLvl) ? "" : wAccountType_UpLvl.Substring(0, 1);
-            //2019-09-10 10:18:05 OP#33491, LEVEL3的尊悅戶口可以更改到任何級別（尊悅標準，尊悅星級，尊悅王者），尊華會可以改到尊悅層級 (N 尊華,G 尊悅, A 尊盈,S 尊皇)
+            //2019-09-10 10:18:05 OP#33491, LEVEL3的尊悅戶口可以更改到任何級別（尊悅標準，尊悅星級，尊悅王者），尊華會可以改到尊悅層級 
+            //級別說明:N 尊華,G 尊悅, A 尊盈,S 尊皇
             if (AgentDtlResult.wAgentLevel < 3) {
                 if (sOld == "A" && sNew == "N") {
                     ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3ErrA);
