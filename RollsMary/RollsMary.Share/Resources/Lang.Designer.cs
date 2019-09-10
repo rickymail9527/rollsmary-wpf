@@ -871,6 +871,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 處理中.
+        /// </summary>
+        public static string action_RESERVE_type {
+            get {
+                return ResourceManager.GetString("action_RESERVE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 重置密碼.
         /// </summary>
         public static string action_RESET_PWD_type {
@@ -78344,9 +78353,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 匯款交易-確認.
         /// </summary>
-        public static string typeSUNERP_REMITTANCE_EXCHANGE_CANCEL_Core {
+        public static string typeSUNERP_REMITTANCE_EXCHANGE_CONFIRM_Core {
             get {
-                return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHANGE_CANCEL_Core", resourceCulture);
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHANGE_CONFIRM_Core", resourceCulture);
             }
         }
         

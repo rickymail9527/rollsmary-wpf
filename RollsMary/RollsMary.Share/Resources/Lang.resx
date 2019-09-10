@@ -32468,7 +32468,10 @@
   <data name="typeSUNERP_REMITTANCE_CANCEL_Core" xml:space="preserve">
     <value>匯款交易-取消</value>
   </data>
-  <data name="typeSUNERP_REMITTANCE_EXCHANGE_CANCEL_Core" xml:space="preserve">
+  <data name="typeSUNERP_REMITTANCE_EXCHANGE_CONFIRM_Core" xml:space="preserve">
     <value>匯款交易-確認</value>
+  </data>
+  <data name="action_RESERVE_type" xml:space="preserve">
+    <value>處理中</value>
   </data>
 </root>
