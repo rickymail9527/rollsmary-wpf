@@ -31,7 +31,7 @@ namespace RollsMary.Others.ViewModel.Popup {
 
         public override void Set_ViewModel() {
 
-            FunctionCd = ViewModelCode.REMITTANCETRAN_EXCHANGE;
+            FunctionCd = ViewModelCode.SUNERP_REMITTANCE_EXCHANGE_CONFIRM;
             ModuleTitle = Lang.typeRemittanceTran_EXLst_Core;
             TitleName = Lang.typeRemittanceTran_EXLst_Core;
 
@@ -141,6 +141,12 @@ namespace RollsMary.Others.ViewModel.Popup {
         public Visibility VisShowInternalTran { get { return _VisShowInternalTran; } set { Set(() => VisShowInternalTran, ref _VisShowInternalTran, value); } }
 
 
+        public override bool Before_SaveCommand() {
+
+            Set_FunctionEvent("TranType", ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).TranType, typeof(string));
+
+            return base.Before_SaveCommand();
+        }
 
         public override void Run_SaveCommand() {
             try {

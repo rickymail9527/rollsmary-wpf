@@ -31,7 +31,7 @@ namespace RollsMary.Others.ViewModel.Popup {
 
         public override void Set_ViewModel() {
 
-            FunctionCd = ViewModelCode.REMITTANCETRAN_EXCHANGE;
+            FunctionCd = ViewModelCode.SUNERP_REMITTANCE_CANCEL;
             ModuleTitle = Lang.txtRemittanceCancel;
             TitleName = Lang.txtRemittanceCancel;
 

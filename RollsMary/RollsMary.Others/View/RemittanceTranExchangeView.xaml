@@ -55,7 +55,7 @@
             <TextBlock
                 DockPanel.Dock="Top"
                 Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeSUNERP_REMITTANCE_EXCHNAGE_Core}" />
+                Text="{x:Static lang:Lang.typeSUNERP_REMITTANCE_EXCHANGE_Core}" />
         </StackPanel>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
             <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />

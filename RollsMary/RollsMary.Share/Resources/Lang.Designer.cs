@@ -78315,6 +78315,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款交易-取消.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_CANCEL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_CANCEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款管理V2.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_Core {
@@ -78333,11 +78342,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款交易-確認.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_EXCHANGE_CANCEL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHANGE_CANCEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款交易.
         /// </summary>
-        public static string typeSUNERP_REMITTANCE_EXCHNAGE_Core {
+        public static string typeSUNERP_REMITTANCE_EXCHANGE_Core {
             get {
-                return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHNAGE_Core", resourceCulture);
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHANGE_Core", resourceCulture);
             }
         }
         
