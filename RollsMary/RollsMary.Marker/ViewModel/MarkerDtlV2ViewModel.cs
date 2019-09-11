@@ -794,7 +794,7 @@ namespace RollsMary.Marker.ViewModel {
         private void Bw_DoWork(object sender, DoWorkEventArgs e) {
             System.Threading.Thread.Sleep(500);
             if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcAgentVM.wIsEnabled) {
-                //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
+                //2019-09-11 填寫借款人當存款人為黑名單時需要彈出提示並顯示
                 LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
             }
         }

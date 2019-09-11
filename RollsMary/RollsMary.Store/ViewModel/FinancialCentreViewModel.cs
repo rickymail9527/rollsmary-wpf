@@ -134,10 +134,13 @@ namespace RollsMary.Store.ViewModel {
         public override void Preload() {
             _bwForCheckBlackList.DoWork += Bw_DoWork;
             IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
-
+            if (PageActionType != ActionType.INSERT) {
+                UcAgentVM.wIsEnabled = false;
+            }
             GenTransferGuid();
             if (ParamIn != null && ParamIn is FinancialCentreModel) {
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
+
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
                     if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
                         UcAgentVM.wIsEnabled = true;
@@ -736,7 +739,7 @@ namespace RollsMary.Store.ViewModel {
                     break;
                 case "IsFocusText":
                 case "IsPopupList":
-                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcAgentVM.wIsEnabled) {
+                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcCustomerVM.wIsEnabled) {
                         if (!_bwForCheckBlackList.IsBusy) {
                             _bwForCheckBlackList.RunWorkerAsync();
                         }
@@ -749,7 +752,7 @@ namespace RollsMary.Store.ViewModel {
 
         private void Bw_DoWork(object sender, DoWorkEventArgs e) {
             System.Threading.Thread.Sleep(500);
-            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcAgentVM.wIsEnabled) {
+            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcCustomerVM.wIsEnabled) {
                 //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
                 LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
             }
