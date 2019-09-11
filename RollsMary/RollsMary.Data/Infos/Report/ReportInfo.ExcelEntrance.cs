@@ -9,7 +9,6 @@ using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Web;
-using System.Windows;
 
 namespace RollsMary.Data.Infos {
 
@@ -646,6 +645,10 @@ namespace RollsMary.Data.Infos {
                     break;
                 case "RREMITTANCERPTV2":
                     _rpt = new ExRptRemittanceReportV2(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
+                case "RREMITTANCERPTV2Cage":
+                    _rpt = new ExRptRemittanceReportV2_Cage(__valCollect);
                     //_rtnArr = ExportRptRemittance(pIsReturnStream);
                     break;
 

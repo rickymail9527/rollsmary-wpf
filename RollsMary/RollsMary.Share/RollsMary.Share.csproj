@@ -226,6 +226,7 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\RemittanceTransTypeLst.cs" />
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -642,7 +643,6 @@
     <Compile Include="Global\OptionLst\ProvinceOptLst.cs" />
     <Compile Include="Global\OptionLst\ReadCardOrActCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\RemarkImportanceLst.cs" />
-    <Compile Include="Global\OptionLst\RemittanceTransTypeLst.cs" />
     <Compile Include="Global\OptionLst\ReturnedMarkerTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleOptLst.cs" />
     <Compile Include="Global\OptionLst\RollChipOptLst.cs" />

@@ -16693,15 +16693,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .
-        /// </summary>
-        public static string String1 {
-            get {
-                return ResourceManager.GetString("String1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 已預訂.
         /// </summary>
         public static string TableBookingStatus_Booked {
@@ -75962,6 +75953,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRREMITTANCERPTV2_Report {
             get {
                 return ResourceManager.GetString("typeRREMITTANCERPTV2_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款報表V2帳房用.
+        /// </summary>
+        public static string typeRREMITTANCERPTV2Cage_Report {
+            get {
+                return ResourceManager.GetString("typeRREMITTANCERPTV2Cage_Report", resourceCulture);
             }
         }
         

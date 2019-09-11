@@ -32207,4 +32207,7 @@
   <data name="typeSUNERP_CEFCREDITTEAM_CORE" xml:space="preserve">
     <value>信貸小組</value>
   </data>
+  <data name="typeRREMITTANCERPTV2Cage_Report" xml:space="preserve">
+    <value>匯款報表V2帳房用</value>
+  </data>
 </root>
