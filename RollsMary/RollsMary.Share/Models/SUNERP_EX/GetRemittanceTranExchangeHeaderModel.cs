@@ -14,6 +14,14 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public double Amt_CR { get; set; }
         public double Amt_CS { get; set; }
 
+        public string TranType { get; set; }
+
+        public string TranTypeRecStatus {
+            get {
+                return TranType + RecStatus;
+            }
+        }
+
         public DateTime CrtTimestampSync { get; set; }
         public string BatchUUID { get; set; }
         public string UUID { get; set; }

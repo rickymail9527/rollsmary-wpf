@@ -31,7 +31,7 @@ namespace RollsMary.Others.ViewModel {
         #endregion private properties
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.SUNERP_REMITTANCE_EXCHNAGE;
+            FunctionCd = ViewModelCode.SUNERP_REMITTANCE_EXCHANGE;
             ModuleTitle = Lang.typeREMITTANCETRANLST_Core;
             TitleName = Lang.typeREMITTANCETRANLST_Core;
 
@@ -40,7 +40,7 @@ namespace RollsMary.Others.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            Run_SearchCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -79,7 +79,7 @@ namespace RollsMary.Others.ViewModel {
                     });
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusExchangeOptLst.Options, pUcList_ItemListName = Lang.wTradingStatus });
+                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusExchangeOptLst.Options.Where(q => q.Key != "R").ToList(), pUcList_ItemListName = Lang.wTradingStatus });
 
                     _spvm.UcList1VM.SelectedValue = "0";
                     _spvm.UcList2VM.SelectedValue = "A";
@@ -183,12 +183,13 @@ namespace RollsMary.Others.ViewModel {
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
 
-
             return base.Before_SearchCommand();
         }
         public override void Run_SearchCommand() {
+
             SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
+   
             base.Run_SearchCommand();
         }
 
@@ -210,12 +211,9 @@ namespace RollsMary.Others.ViewModel {
             ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
             switch (pActionType) {
                 case "UPDATE":
-                    CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, false);
+                    CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, true);
                     break;
-                case "DELETE":
-                    CreatePopup(typeof(View.Popup.RemittanceExchangeCancelView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, true, pParam.bActionType, true, false);           
-
-                    break;
+               
                 case "RESERVE":
 
                     SetRemittanceExchangeRp _ur = _repository.SetRemittanceExchange(
@@ -281,7 +279,7 @@ namespace RollsMary.Others.ViewModel {
                             BatchUUID = s.First().BatchUUID,
                             IsPriority = s.Max(c => c.IsPriority),
                             RecStatus = s.First().RecStatus,
-                            
+                            TranType = s.First().TranType,
                             UUID = s.First().UUID,
                             UpdBy = s.First().UpdBy,
                             AuthBy = s.First().AuthBy,
@@ -327,13 +325,19 @@ namespace RollsMary.Others.ViewModel {
         private void OnExchange(object pData) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
             __PageAgentCodeIn = selectedItem.AgentCodeIn;
+            
+
             Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
 
         }
         private void OnCancel(object pData) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
             if (ShowDialogMessage(Lang.msgConfirmCancel, DialogType.WarningConfirm)) {
-                Check_ActionCodeProcess("DELETE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
+
+                CreatePopup(typeof(View.Popup.RemittanceExchangeCancelView), ViewModelCode.SUNERP_REMITTANCE_CANCEL
+                    , new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE }
+                    , true, ActionType.UPDATE, true, false);
+
             }
         }
         private void OnReserve(object pData) {
