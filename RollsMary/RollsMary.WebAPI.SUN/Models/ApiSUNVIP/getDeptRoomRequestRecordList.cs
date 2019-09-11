@@ -368,6 +368,36 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         public long RowID { get; set; }
     }
 
+    [JsonObject]
+    [Serializable]
+    [XmlRoot("Filter")]
+    public class getDeptRoomSummaryReportRt {
+        [XmlAttribute]
+        [JsonProperty("adAccount")]
+        public string pADAccount { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("region")]
+        public string pRegion { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("hotelRID")]
+        public long pHotelRID { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("startDate")]
+        public string pStartDate { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("endDate")]
+        public string pEndDate { get; set; }
+    }
+
+    public class getDeptRoomSummaryReportRp : SUNVIPApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
+    }
+
     public class DateTimeConverter : IsoDateTimeConverter {
         private IsoDateTimeConverter dtConverter;
 

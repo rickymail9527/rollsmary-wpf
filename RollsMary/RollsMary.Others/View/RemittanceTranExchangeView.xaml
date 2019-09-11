@@ -438,7 +438,7 @@
                                                 <GridView>
                                                     <GridViewColumn CellTemplate="{StaticResource Template_DataGrid_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
 
-                                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wTranType}">
+                                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtRemark}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
 

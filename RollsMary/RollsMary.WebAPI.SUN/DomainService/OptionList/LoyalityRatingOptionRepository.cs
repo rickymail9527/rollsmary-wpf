@@ -20,12 +20,14 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
                 }
                 string pXMLStr = Transform.ToXML<GetAgentTypeIdentityRtModel>(actualParam).InnerXml;
                 var agentIdentityList = dc.GetAgentTypeIdentityLst(pXMLStr == null ? null : XElement.Parse(pXMLStr)).Select(r => r.wAgentIdentity).Distinct().ToList();
-                if (agentIdentityList.Any(identity => string.Compare(identity, "agent", true) == 0)) {
+                //if (agentIdentityList.Any(identity => string.Compare(identity, "agent", true) == 0)) {
+                if (agentIdentityList.Any(identity => identity.ToLower().Contains("agent"))) {
                     return LoyaltyRatingOptLst.AgentOptions.Select(opt => new OptionView() { Key = opt.Key, Title = opt.Title }).ToList();
-                } else if (agentIdentityList.Any(identity => string.Compare(identity, "share", true) == 0)) {
+                    //} else if (agentIdentityList.Any(identity => string.Compare(identity, "share", true) == 0)) {
+                } else if (agentIdentityList.Any(identity => identity.ToLower().Contains("share"))) {
                     return LoyaltyRatingOptLst.ShareOptions.Select(opt => new OptionView() { Key = opt.Key, Title = opt.Title }).ToList();
                 } else
-                    return null;
+                    return  new List<OptionView>() { new OptionView { Key = "", Title = "" } };
             };
             return RetrieveData(logic);
         }
