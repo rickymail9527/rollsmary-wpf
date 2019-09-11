@@ -52355,6 +52355,96 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 排隊中.
+        /// </summary>
+        public static string txtRemittanceRecStatus_1 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已取消(退款).
+        /// </summary>
+        public static string txtRemittanceRecStatus_10 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已取消.
+        /// </summary>
+        public static string txtRemittanceRecStatus_2 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待賬房處理.
+        /// </summary>
+        public static string txtRemittanceRecStatus_3 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賬房取消.
+        /// </summary>
+        public static string txtRemittanceRecStatus_4 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已完成(匯款).
+        /// </summary>
+        public static string txtRemittanceRecStatus_5 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待退款.
+        /// </summary>
+        public static string txtRemittanceRecStatus_6 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待賬房退款.
+        /// </summary>
+        public static string txtRemittanceRecStatus_7 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賬房取消退款.
+        /// </summary>
+        public static string txtRemittanceRecStatus_8 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已完成(退款).
+        /// </summary>
+        public static string txtRemittanceRecStatus_9 {
+            get {
+                return ResourceManager.GetString("txtRemittanceRecStatus_9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款概況.
         /// </summary>
         public static string txtRemittanceSummary {
@@ -76718,6 +76808,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRREMITTANCERPTV2_Report {
             get {
                 return ResourceManager.GetString("typeRREMITTANCERPTV2_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款報表V2帳房用.
+        /// </summary>
+        public static string typeRREMITTANCERPTV2Cage_Report {
+            get {
+                return ResourceManager.GetString("typeRREMITTANCERPTV2Cage_Report", resourceCulture);
             }
         }
         

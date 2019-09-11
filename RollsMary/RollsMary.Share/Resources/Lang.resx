@@ -32474,4 +32474,38 @@
   <data name="action_RESERVE_type" xml:space="preserve">
     <value>處理中</value>
   </data>
+  <data name="typeRREMITTANCERPTV2Cage_Report" xml:space="preserve">
+    <value>匯款報表V2帳房用</value>
+  </data>
+
+  <data name="txtRemittanceRecStatus_1" xml:space="preserve">
+    <value>排隊中</value>
+  </data>
+  <data name="txtRemittanceRecStatus_2" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="txtRemittanceRecStatus_3" xml:space="preserve">
+    <value>待賬房處理</value>
+  </data>
+  <data name="txtRemittanceRecStatus_4" xml:space="preserve">
+    <value>賬房取消</value>
+  </data>
+  <data name="txtRemittanceRecStatus_5" xml:space="preserve">
+    <value>已完成(匯款)</value>
+  </data>
+  <data name="txtRemittanceRecStatus_6" xml:space="preserve">
+    <value>待退款</value>
+  </data>
+  <data name="txtRemittanceRecStatus_7" xml:space="preserve">
+    <value>待賬房退款</value>
+  </data>
+  <data name="txtRemittanceRecStatus_8" xml:space="preserve">
+    <value>賬房取消退款</value>
+  </data>
+  <data name="txtRemittanceRecStatus_9" xml:space="preserve">
+    <value>已完成(退款)</value>
+  </data>
+  <data name="txtRemittanceRecStatus_10" xml:space="preserve">
+    <value>已取消(退款)</value>
+  </data>
 </root>
