@@ -704,7 +704,10 @@ namespace RollsMary.Store.ViewModel {
                     }
                     LoadAuth();
                     LoadAgentOverdueMarkerSummaryByAgentCodeIn(UcAgentVM.wAgentCodeIn);
-                    LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcCustomerVM.wAgentCodeIn, "", null, null, null, null);
+                    //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+                    if (UcAgentVM.wIsEnabled) {
+                        LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
+                    }
                     break;
                 case "AgentData":
                     if (UcAgentVM.AgentData != null) {
@@ -733,7 +736,7 @@ namespace RollsMary.Store.ViewModel {
                     break;
                 case "IsFocusText":
                 case "IsPopupList":
-                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcAgentVM.wIsEnabled) {
                         if (!_bwForCheckBlackList.IsBusy) {
                             _bwForCheckBlackList.RunWorkerAsync();
                         }
@@ -746,7 +749,8 @@ namespace RollsMary.Store.ViewModel {
 
         private void Bw_DoWork(object sender, DoWorkEventArgs e) {
             System.Threading.Thread.Sleep(500);
-            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcAgentVM.wIsEnabled) {
+                //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
                 LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
             }
         }

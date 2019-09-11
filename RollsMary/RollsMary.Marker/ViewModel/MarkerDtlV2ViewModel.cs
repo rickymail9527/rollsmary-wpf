@@ -536,7 +536,10 @@ namespace RollsMary.Marker.ViewModel {
 
                 //2019-07-09 R#60046，OP#30229 股東下線設定 附屬功能 --> 出M提示
                 LoadAgentOverdueMarkerSummaryByAgentCodeIn(__UcAgentVM.AgentData == null ? null : __UcAgentVM.AgentData.wAgentCodeIn);
-                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "AGENT", UcCustomerVM.wAgentCodeIn, "", null, null, null, null);
+                //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+                if (UcAgentVM.wIsEnabled) {
+                    LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "AGENT", __UcAgentVM.AgentData.wAgentCodeIn, "", null, null, null, null);
+                }
             }
         }
 
@@ -779,7 +782,7 @@ namespace RollsMary.Marker.ViewModel {
 
                 case "IsFocusText":
                 case "IsPopupList":
-                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcAgentVM.wIsEnabled) {
                         if (!_bwForCheckBlackList.IsBusy) {
                             _bwForCheckBlackList.RunWorkerAsync();
                         }
@@ -790,7 +793,8 @@ namespace RollsMary.Marker.ViewModel {
 
         private void Bw_DoWork(object sender, DoWorkEventArgs e) {
             System.Threading.Thread.Sleep(500);
-            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcAgentVM.wIsEnabled) {
+                //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
                 LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
             }
         }
