@@ -32495,4 +32495,7 @@
   <data name="txtPokerContact" xml:space="preserve">
     <value>場面接觸</value>
   </data>
+  <data name="txtPokerErrorMsg_CannotAddPlayer" xml:space="preserve">
+    <value>賭局非進行中，不能加入</value>
+  </data>
 </root>

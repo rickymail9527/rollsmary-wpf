@@ -47817,6 +47817,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賭局非進行中，不能加入.
+        /// </summary>
+        public static string txtPokerErrorMsg_CannotAddPlayer {
+            get {
+                return ResourceManager.GetString("txtPokerErrorMsg_CannotAddPlayer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 修改預約日期.
         /// </summary>
         public static string txtPokerEventChangeDate {

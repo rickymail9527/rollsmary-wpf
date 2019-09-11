@@ -297,6 +297,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrAmountSmallerThanZero);
                 return false;
             }
+
+            if (ParamIn.bData != null) {
+                GetPokerTran_ByRowIDResult __PokerTranData = ParamIn.bData as GetPokerTran_ByRowIDResult;
+                if (__PokerTranData.RecStage == "FINISHED" || __PokerTranData.RecStage == "PENDING") {
+                    ShowMessage(DialogType.Caution, Lang.txtPokerErrorMsg_CannotAddPlayer);
+                    return false;
+                }
+            }
             //if (wPokerPlayerStatus == "ACTIVE" && wPokerAddedCapitalAmt_ByCard == 0 && wPokerAddedCapitalAmt_IOU == 0 && wPokerAddedCapitalAmt_Cash == 0) {
             //    ShowMessage(DialogType.Caution, Lang.global_msgErrCannotBeZero);
             //    return false;
