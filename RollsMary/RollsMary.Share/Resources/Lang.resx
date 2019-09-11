@@ -32595,4 +32595,10 @@
   <data name="txtBlackListTransliterate" xml:space="preserve">
     <value>譯音</value>
   </data>
+  <data name="txtACounterBal" xml:space="preserve">
+    <value>A數櫃</value>
+  </data>
+  <data name="txtBCounterBal" xml:space="preserve">
+    <value>B數櫃</value>
+  </data>
 </root>

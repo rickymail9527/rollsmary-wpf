@@ -18313,6 +18313,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A數櫃.
+        /// </summary>
+        public static string txtACounterBal {
+            get {
+                return ResourceManager.GetString("txtACounterBal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 功能鍵.
         /// </summary>
         public static string txtAction {
@@ -21819,6 +21828,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBComp {
             get {
                 return ResourceManager.GetString("txtBComp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to B數櫃.
+        /// </summary>
+        public static string txtBCounterBal {
+            get {
+                return ResourceManager.GetString("txtBCounterBal", resourceCulture);
             }
         }
         

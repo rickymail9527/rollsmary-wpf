@@ -45,10 +45,30 @@
         <converter:InverseVisibilityConverter x:Key="InverseVisibilityConverter" />
     </local:BaseCore.Resources>
     <DockPanel VerticalAlignment="Stretch">
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{Binding TitleName}" />
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}"/>
+            <b:ListBoxEx
+            Margin="20,5"
+            ItemsSource="{Binding CounterBalList}"
+            SelectedIndex="{Binding SelectCounterBalIndex}"
+            SelectedItem="{Binding SelectCounterBal}"
+            Visibility="{Binding CounterBalListVis, Converter={StaticResource BoolToVisibilityConverter}}" 
+            Style="{StaticResource SingleOptionListStyle_StackPanel}">
+                <b:ListBoxEx.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </b:ListBoxEx.ItemsPanel>
+                <b:ListBoxEx.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="3,0" Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Center" Text="{Binding Title}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </b:ListBoxEx.ItemTemplate>
+            </b:ListBoxEx>
+        </StackPanel>
+        
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
             <local:SearchPanelView
                 Margin="7,0,0,0"

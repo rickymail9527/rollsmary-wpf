@@ -190,7 +190,12 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// CustChipTranBShiftCommand操作，For 本更電投存卡數 Popup
         /// </summary>
-        CustChipTranBShift
+        CustChipTranBShift,
+
+        /// <summary>
+        /// 切換櫃數表
+        /// </summary>
+        SwitchCounterBal,
     }
 
     /// <summary>
