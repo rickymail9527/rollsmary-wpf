@@ -255,6 +255,13 @@ namespace CRM.Master.ViewModel {
             set { Set(() => IsAgentEnabled, ref __isAgentEnabled, value); }
         }
 
+        // 非授權人
+        private bool __isNotAuth = true;
+        public bool IsNotAuth {
+            get { return __isNotAuth; }
+            set { Set(() => IsNotAuth, ref __isNotAuth, value); }
+        }
+
         public PersonDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
@@ -329,6 +336,8 @@ namespace CRM.Master.ViewModel {
                         this.IsAgentEnabled = false;
                         Set_CommandEnable(CommandLst.ResetCommand, false);
                     }
+
+                    this.IsNotAuth = _personResult.wIsAuth != "Y";
 
                     PersonResultData.RowID = _personResult.RowID;
                     //can edit or not
