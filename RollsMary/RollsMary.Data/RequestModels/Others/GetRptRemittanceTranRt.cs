@@ -35,6 +35,5 @@ namespace RollsMary.Data.RequestModels.Others {
         public string LineGrp { get; set; }
 
 
-
     }
 }

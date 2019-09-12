@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.25420.1
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.572
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RollsMary.Service", "RollsMary.Service", "{7CCA2C00-D0C4-419D-86F4-3C9759A9C517}"
 EndProject
@@ -446,6 +446,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebAPI.SUNKitchen.Tests", "RollsMary.Tests\RollsMary.WebAPI.SUNKitchen.Tests\RollsMary.WebAPI.SUNKitchen.Tests.csproj", "{EF88B622-41E5-466F-B399-08EBCEBFEB29}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebAPI.UE", "RollsMary.WebAPI.UE\RollsMary.WebAPI.UE.csproj", "{8BEBD58D-AF26-4146-8C94-957F094D8014}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebAPI.UE.Tests", "RollsMary.Tests\RollsMary.WebAPI.UE.Tests\RollsMary.WebAPI.UE.Tests.csproj", "{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -1775,6 +1777,18 @@ Global
 		{8BEBD58D-AF26-4146-8C94-957F094D8014}.Release|x64.Build.0 = Release|Any CPU
 		{8BEBD58D-AF26-4146-8C94-957F094D8014}.Release|x86.ActiveCfg = Release|Any CPU
 		{8BEBD58D-AF26-4146-8C94-957F094D8014}.Release|x86.Build.0 = Release|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Debug|x64.Build.0 = Debug|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Debug|x86.Build.0 = Debug|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Release|x64.ActiveCfg = Release|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Release|x64.Build.0 = Release|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Release|x86.ActiveCfg = Release|Any CPU
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1911,6 +1925,7 @@ Global
 		{E60E8CD4-3764-4ECD-B1CE-C094A3D1C115} = {AB8AEB87-99F9-48C5-B00B-83B4E5FD0A7E}
 		{EF88B622-41E5-466F-B399-08EBCEBFEB29} = {AB8AEB87-99F9-48C5-B00B-83B4E5FD0A7E}
 		{8BEBD58D-AF26-4146-8C94-957F094D8014} = {C526FC3A-BD93-4DFE-8A65-330EAB231658}
+		{536EB423-DFCF-42AF-92E9-FD5298EF0FB8} = {AB8AEB87-99F9-48C5-B00B-83B4E5FD0A7E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A80B28C9-1010-4081-91F0-5C07A6C8264F}

@@ -242,7 +242,9 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\McTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Remittance\RecStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\RemittanceTransTypeLst.cs" />
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -661,7 +663,6 @@
     <Compile Include="Global\OptionLst\ProvinceOptLst.cs" />
     <Compile Include="Global\OptionLst\ReadCardOrActCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\RemarkImportanceLst.cs" />
-    <Compile Include="Global\OptionLst\RemittanceTransTypeLst.cs" />
     <Compile Include="Global\OptionLst\ReturnedMarkerTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleOptLst.cs" />
     <Compile Include="Global\OptionLst\RollChipOptLst.cs" />
@@ -1112,6 +1113,7 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeHeaderModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranCageModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
