@@ -32508,4 +32508,10 @@
   <data name="txtRemittanceRecStatus_10" xml:space="preserve">
     <value>已取消(退款)</value>
   </data>
+ <data name="txtPokerTranCheckIn" xml:space="preserve">
+    <value>POKER開場(管理層)</value>
+  </data>
+  <data name="txtPokerTranCheckOut" xml:space="preserve">
+    <value>POKER離場(管理層)</value>
+  </data>
 </root>
