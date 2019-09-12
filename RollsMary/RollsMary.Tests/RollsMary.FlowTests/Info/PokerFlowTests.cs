@@ -9,6 +9,8 @@ using System.Diagnostics;
 //using RollsMaryPokerWebApiInfo = RollsMary.WebAPI.POKER.Info.DataAccessObject;
 using RollsMaryPokerInfo = RollsMary.Data.Infos.Poker.PokerInfo;
 using RollsMaryRollingInfo = RollsMary.Data.Infos.Rolling.RollingInfo;
+using RollsMarySMSInfo = RollsMary.Data.Infos.SMS.SMSInfo;
+
 using RollsMary.Data.RequestModels.Poker;
 //using RollsMary.WebAPI.POKER.Models.RequestModels;
 //using RollsMary.WebAPI.POKER.Models.ResponseModels;
@@ -18,6 +20,9 @@ using RollsMary.Data.DataContext;
 using RollsMary.Data.RequestModels.Rolling;
 using RollsMary.Data.DataContext.RollingContext;
 using System.Xml.Linq;
+using RollsMary.Data.RequestModels.SMS;
+using RollsMary.Data.DataContext.SMSContext;
+
 
 namespace RollsMary.Data.FlowTests {
     [TestFixture()]
@@ -26,6 +31,7 @@ namespace RollsMary.Data.FlowTests {
         //  private DataAccessObject __webapiInfo = null;
         private RollsMaryPokerInfo __pokerInfo = new RollsMaryPokerInfo();
         private RollsMaryRollingInfo __rollingInfo = new RollsMaryRollingInfo();
+        private RollsMarySMSInfo __smsInfo = new RollsMarySMSInfo();
         private string __testLogConnection = "";
         private string __projectName = "RollsMary";
 
@@ -86,7 +92,8 @@ namespace RollsMary.Data.FlowTests {
                     RollTranNo = "",
                     RollingCentreBatchGuid = "",
                     RollingCentreRefNo = "",
-                    RollingGuid = ""
+                    RollingGuid = "",
+                    RollingRID = 0
                 };
 
                 SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
@@ -153,13 +160,17 @@ namespace RollsMary.Data.FlowTests {
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessPokerTranAgent" && _setKey.PokerTranRID > 0 && _isContinue) {
                             SetProcessPokerTranAgentRt _rt = JsonConvert.DeserializeObject<SetProcessPokerTranAgentRt>(_t.wParams);
                             _rt.PokerTranRID = _setKey.PokerTranRID;
-                            if (_rt.PokaiAppRID != "") {
+                        
+                            if (_rt.pTableRID == 0) {
                                 _rt.PokaiAppRID = _setKey.PokaiAppRID;
                                 _rt.pTableRID = _setKey.TableRID;                                
                             }
                             _rt.pAgentList.ForEach(fe => fe.PokerTranAgentRollRID = _setKey.PokerTranAgentRollRID);
+                            _rt.pAgentList.ForEach(fe => fe.PokerAgentRollRID = _setKey.PokerAgentRollRID);
                             _rt.pAgentList.ForEach(fe => fe.AgentCodeIn = _setKey.AgentCodeIn);
                             _rt.pAgentList.ForEach(fe => fe.AuthAgentCodeIn = _setKey.AgentCodeIn);
+                            _rt.pAgentList.ForEach(fe => fe.StartDT = DateTime.Now);
+                            _rt.pAgentList.ForEach(fe => fe.UpdDT = DateTime.Now);
                             SetProcessPokerTranAgent(_t, _rt, ref _rtnList, ref _rtnMsg);
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetRollingV2" && _setKey.PokerTranRID > 0 && _isContinue) {
@@ -170,12 +181,11 @@ namespace RollsMary.Data.FlowTests {
                             _rt.pRollingModel.RollingHdr.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
                             _rt.pRollingModel.RollingHdr.ForEach(fe => fe.wBatchGuid = _setKey.RollingCentreBatchGuid);
                             _rt.pRollingModel.RollingDtl.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
-                            if (string.IsNullOrEmpty(_setKey.RollingGuid)) {
-                                _setKey.RollingGuid = _rt.pRollingModel.RollingDtl.Select(s => s.wGuid).FirstOrDefault();
-                            }
+                          
                             if (!string.IsNullOrEmpty(_setKey.RollTranNo)) {
                                 _rt.pRollingModel.RollingDtl.ForEach(fe => fe.wTranRowID = Convert.ToInt64(_setKey.RollTranNo));
                                 _rt.pRollingModel.RollingDtl.ForEach(fe => fe.wTranNo = _setKey.RollTranNo);
+                                //_setKey.RollTranNo = "";
                             }
                             
                             SetRollingV2(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
@@ -183,20 +193,47 @@ namespace RollsMary.Data.FlowTests {
                         } else if (_t.wAction == "Get" && _t.wMethod == "GetRollTranDtl_ByGuid" && _setKey.AgentCodeIn != "" && _isContinue) {
                             GetRollTranDtl_ByGuidRt _rt = JsonConvert.DeserializeObject<GetRollTranDtl_ByGuidRt>(_t.wParams);
                             List<GetRollTranDtl_ByGuidResult> _rp = new List<GetRollTranDtl_ByGuidResult>();
-                            _rt.pGuid = _setKey.RollingGuid;
+                            if (string.IsNullOrEmpty(_rt.pGuid) && !string.IsNullOrEmpty(_setKey.RollingGuid)) {
+                                _rt.pGuid = _setKey.RollingGuid;
+                                _setKey.RollingGuid = "";
+                            }
                             GetRollTranDtl_ByGuid(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
-                            if (_rp != null && _rp.Count > 0) {
+                            if (_rp != null && _rp.Count > 0 && string.IsNullOrEmpty(_setKey.RollTranNo)) {
                                 GetRollTranDtl_ByGuidResult _rc = _rp.FirstOrDefault();
                                 _setKey.RollTranNo = _rc.wTranNo;
+                            }
+                            if (_rp != null && _rp.Count > 0) {
+                                GetRollTranDtl_ByGuidResult _rc = _rp.FirstOrDefault();
+                                _setKey.RollingRID = _rc.RowID;
                             }
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetRollingCentrePoker" && _setKey.RollTranNo != "" && _isContinue) {
                             SetRollingCentrePokerRt _rt = JsonConvert.DeserializeObject<SetRollingCentrePokerRt>(_t.wParams);
-                            List<SetRollingCentrePokerResult> _rp = new List<SetRollingCentrePokerResult>();
+                            List<SetRollingCentrePokerResult> _rp = new List<SetRollingCentrePokerResult>();                            
                             _rt.pRollingXML.ForEach(fe => fe.wBatchGuid = _setKey.RollingCentreBatchGuid);
                             _rt.pRollingXML.ForEach(fe => fe.wRollTranNo = _setKey.RollTranNo);
                             _rt.pRollingXML.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
-                            SetRollingCentrePoker(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
+                            string _guid = "";
+                            SetRollingCentrePoker(_t, _rt, ref _rp, ref _guid, ref _rtnList, ref _rtnMsg);
+                            if (_rtnMsg == "OK" && _rp != null && _rp.Count > 0 && _guid !="") {
+                                _setKey.RollingGuid = _guid;
+                            } else {
+                                _setKey.RollingGuid = "";
+                            }
+
+                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferSMS" && _isContinue) {
+                            SetTransferSMSRt _rt = JsonConvert.DeserializeObject<SetTransferSMSRt>(_t.wParams);
+                            List<Share.Models.SMS.SMSResultModel> _rp = new List<Share.Models.SMS.SMSResultModel>();
+                            if (_setKey.RollingRID > 0) {
+                                _rt.pRowID = _setKey.RollingRID;                                
+                                SetTransferSMS(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
+                            } else {                                
+                                _rtnMsg = "Missing RowID";
+                                _rtnList = _rtnMsg;
+                                _t.wRtnErrCode = 999;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                            _setKey.RollingRID = 0;
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetRollingCentreExchange" && _setKey.RollTranNo != "" && _isContinue) {
                             SetRollingCentreExchangeRt _rt = JsonConvert.DeserializeObject<SetRollingCentreExchangeRt>(_t.wParams);
@@ -205,6 +242,11 @@ namespace RollsMary.Data.FlowTests {
                             _rt.pRollingXML.ForEach(fe => fe.wRollTranNo = _setKey.RollTranNo);
                             _rt.pRollingXML.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
                             SetRollingCentreExchange(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
+                            if (_rtnMsg =="OK" && _rp != null && _rp.Count > 0) {
+                                _setKey.RollingGuid = _rp.Select(s => s.wGUID).FirstOrDefault();
+                            } else {
+                                _setKey.RollingGuid = "";
+                            }
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
                             Func.DataCompare(__sGUIDForTestBatchNo, _t, JsonConvert.SerializeObject(_setKey), _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
@@ -328,11 +370,10 @@ namespace RollsMary.Data.FlowTests {
             }
             pRtnMsg = pTestCase.wRtnMsg;
         }
-        private void SetRollingCentrePoker(TestFlowCaseModel pTestCase, SetRollingCentrePokerRt pRt, ref List<SetRollingCentrePokerResult> pRp, ref object pRtnList, ref string pRtnMsg) {
+        private void SetRollingCentrePoker(TestFlowCaseModel pTestCase, SetRollingCentrePokerRt pRt, ref List<SetRollingCentrePokerResult> pRp, ref string pGuid, ref object pRtnList, ref string pRtnMsg) {
             int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            string _guid = "";
-            pRp = __rollingInfo.SetRollingCentrePoker(pRt, ref _guid, ref _rtnErrorCode, ref _rtnMsg);
+            string _rtnMsg = "";        
+            pRp = __rollingInfo.SetRollingCentrePoker(pRt, ref pGuid, ref _rtnErrorCode, ref _rtnMsg);
 
             if (_rtnErrorCode == 0) {
                 pRtnList = pRp;
@@ -340,6 +381,22 @@ namespace RollsMary.Data.FlowTests {
                 pTestCase.wRtnMsg = "OK";
             } else {
                 pTestCase.wRtnErrCode = _rtnErrorCode;
+                pTestCase.wRtnMsg = _rtnMsg;
+            }
+            pRtnMsg = pTestCase.wRtnMsg;
+        }
+
+        private void SetTransferSMS(TestFlowCaseModel pTestCase, SetTransferSMSRt pRt, ref List<Share.Models.SMS.SMSResultModel> pRp, ref object pRtnList, ref string pRtnMsg) {
+            //int? _rtnErrorCode = 0;
+            string _rtnMsg = "";            
+            pRp = __smsInfo.SetTransferSMS(pRt, ref _rtnMsg);
+
+            if (_rtnMsg == "") {
+                pRtnList = pRp;
+                pTestCase.wRtnErrCode = 0;
+                pTestCase.wRtnMsg = "OK";
+            } else {
+                pTestCase.wRtnErrCode = 9999;
                 pTestCase.wRtnMsg = _rtnMsg;
             }
             pRtnMsg = pTestCase.wRtnMsg;
