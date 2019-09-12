@@ -14,6 +14,7 @@ namespace RollsMary.UnitTest.Models
         public string RollTranNo { get; set; }
         public string RollingCentreBatchGuid { get; set; }
         public string RollingCentreRefNo { get; set; }
-        public string RollingGuid { get; set; }   
+        public string RollingGuid { get; set; }
+        public long RollingRID { get; set; }
     }
 }
