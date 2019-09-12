@@ -32508,4 +32508,13 @@
   <data name="txtRemittanceRecStatus_10" xml:space="preserve">
     <value>已取消(退款)</value>
   </data>
+  <data name="txtRemittanceMcType_A" xml:space="preserve">
+    <value>對沖</value>
+  </data>
+  <data name="txtRemittanceMcType_M" xml:space="preserve">
+    <value>MC</value>
+  </data>
+  <data name="txtRemittanceMcType_P" xml:space="preserve">
+    <value>資金池</value>
+  </data>
 </root>

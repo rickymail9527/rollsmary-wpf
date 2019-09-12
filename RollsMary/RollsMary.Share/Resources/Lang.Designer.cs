@@ -52355,6 +52355,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 對沖.
+        /// </summary>
+        public static string txtRemittanceMcType_A {
+            get {
+                return ResourceManager.GetString("txtRemittanceMcType_A", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MC.
+        /// </summary>
+        public static string txtRemittanceMcType_M {
+            get {
+                return ResourceManager.GetString("txtRemittanceMcType_M", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 資金池.
+        /// </summary>
+        public static string txtRemittanceMcType_P {
+            get {
+                return ResourceManager.GetString("txtRemittanceMcType_P", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 排隊中.
         /// </summary>
         public static string txtRemittanceRecStatus_1 {
