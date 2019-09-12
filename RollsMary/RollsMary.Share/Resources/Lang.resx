@@ -31949,7 +31949,7 @@
   <data name="msgBookingHotelOfSunTrip" xml:space="preserve">
     <value>請選擇酒店訂單</value>
   </data>
-  <data name="typeSUNERP_REMITTANCE_EXCHNAGE_Core" xml:space="preserve">
+  <data name="typeSUNERP_REMITTANCE_EXCHANGE_Core" xml:space="preserve">
     <value>匯款交易</value>
   </data>
   <data name="typeRPITCONTACTRPT_Report" xml:space="preserve">
@@ -32452,5 +32452,75 @@
   </data>
   <data name="typeROPERATEEXTERNALV2RPT_Report" xml:space="preserve">
     <value>私營報表V2</value>
+  </data>
+  <data name="txtReservedBy" xml:space="preserve">
+    <value>處理中人員</value>
+  </data>
+  <data name="typeRESERVEDBY_Core" xml:space="preserve">
+    <value>處理中</value>
+  </data>
+  <data name="txtRemittanceCancel" xml:space="preserve">
+    <value>匯款取消</value>
+  </data>
+  <data name="txtCancelRemark" xml:space="preserve">
+    <value>取消備註</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_CANCEL_Core" xml:space="preserve">
+    <value>匯款交易-取消</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_EXCHANGE_CONFIRM_Core" xml:space="preserve">
+    <value>匯款交易-確認</value>
+  </data>
+  <data name="action_RESERVE_type" xml:space="preserve">
+    <value>處理中</value>
+  </data>
+  <data name="typeRREMITTANCERPTV2Cage_Report" xml:space="preserve">
+    <value>匯款報表V2帳房用</value>
+  </data>
+
+  <data name="txtRemittanceRecStatus_1" xml:space="preserve">
+    <value>排隊中</value>
+  </data>
+  <data name="txtRemittanceRecStatus_2" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="txtRemittanceRecStatus_3" xml:space="preserve">
+    <value>待賬房處理</value>
+  </data>
+  <data name="txtRemittanceRecStatus_4" xml:space="preserve">
+    <value>賬房取消</value>
+  </data>
+  <data name="txtRemittanceRecStatus_5" xml:space="preserve">
+    <value>已完成(匯款)</value>
+  </data>
+  <data name="txtRemittanceRecStatus_6" xml:space="preserve">
+    <value>待退款</value>
+  </data>
+  <data name="txtRemittanceRecStatus_7" xml:space="preserve">
+    <value>待賬房退款</value>
+  </data>
+  <data name="txtRemittanceRecStatus_8" xml:space="preserve">
+    <value>賬房取消退款</value>
+  </data>
+  <data name="txtRemittanceRecStatus_9" xml:space="preserve">
+    <value>已完成(退款)</value>
+  </data>
+  <data name="txtRemittanceRecStatus_10" xml:space="preserve">
+    <value>已取消(退款)</value>
+  </data>
+  <data name="txtRemittanceMcType_A" xml:space="preserve">
+    <value>對沖</value>
+  </data>
+  <data name="txtRemittanceMcType_M" xml:space="preserve">
+    <value>MC</value>
+  </data>
+  <data name="txtRemittanceMcType_P" xml:space="preserve">
+    <value>資金池</value>
+  </data>
+ <data name="txtPokerTranCheckIn" xml:space="preserve">
+    <value>POKER開場(管理層)</value>
+  </data>
+  <data name="txtPokerTranCheckOut" xml:space="preserve">
+    <value>POKER離場(管理層)</value>
   </data>
 </root>
