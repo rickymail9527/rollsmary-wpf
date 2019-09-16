@@ -39,9 +39,9 @@
 
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="160" />
-                        <ColumnDefinition MinWidth="125" MaxWidth="650" />
+                        <ColumnDefinition MinWidth="125" />
                         <ColumnDefinition Width="180" />
-                        <ColumnDefinition MinWidth="125" MaxWidth="550" />
+                        <ColumnDefinition MinWidth="125" />
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -263,6 +263,11 @@
                                     Margin="0"
                                     Style="{StaticResource TitleLabel_Style}"
                                     Text="{x:Static lang:Lang.txtJobCategory}" />
+                                <TextBlock
+                                    Margin="0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="*" />
                             </StackPanel>
                         </Border>
                     </Border>
@@ -276,6 +281,7 @@
                                 ItemsSource="{x:Static opt:MDAgentJobCategory.OptionAll}"
                                 SelectedValue="{Binding GetEAgentMDCompInfoRst.wBusinessCategory}"
                                 SelectedValuePath="Key" />
+
                         </Border>
                     </Border>
 
@@ -473,7 +479,7 @@
                         <StackPanel>
                             <!--  備註  -->
                             <StackPanel Orientation="Horizontal">
-                                <TextBox
+                                <!--<TextBox
                                     Height="150"
                                     MinWidth="770"
                                     AcceptsReturn="True"
@@ -483,8 +489,30 @@
                                     SpellCheck.IsEnabled="True"
                                     Text="{Binding GetEAgentMDCompInfoRst.wRemark, Mode=TwoWay}"
                                     TextWrapping="Wrap"
-                                    VerticalScrollBarVisibility="Auto" />
+                                    VerticalScrollBarVisibility="Auto" />-->
+
+
+                                <TextBox
+                                    Width="750"
+                                    Height="150"
+                                    Margin="0,2,0,0"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Left"
+                                    VerticalContentAlignment="Top"
+                                    AcceptsReturn="True"
+                                    BorderBrush="LightGray"
+                                    Style="{Binding TextContentStyle}"
+                                    Text="{Binding GetEAgentMDCompInfoRst.wRemark, Mode=TwoWay}"
+                                    TextWrapping="Wrap" />
+
+
                             </StackPanel>
+
+
+
+
+
+
                         </StackPanel>
                     </Border>
 

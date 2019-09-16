@@ -38778,7 +38778,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 沒有在其他機關入股或有批額及有轉碼.
+        ///   Looks up a localized string similar to 在其他機關沒有入股, 批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_AGENT_A {
             get {
@@ -38787,7 +38787,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 有在其他機關有批額及有轉碼.
+        ///   Looks up a localized string similar to 在其他機關有批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_AGENT_B {
             get {
@@ -38805,7 +38805,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 有在其他機關有批額及有轉碼.
+        ///   Looks up a localized string similar to 在其他機關有批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_SHARE_A {
             get {
@@ -38814,7 +38814,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 有在其他機關入股.
+        ///   Looks up a localized string similar to 在其他機關有入股, 批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_SHARE_B {
             get {
@@ -38832,7 +38832,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 沒有在其他機關入股或有批額及有轉碼.
+        ///   Looks up a localized string similar to 在其他機關沒有入股, 批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_SHARE_S {
             get {

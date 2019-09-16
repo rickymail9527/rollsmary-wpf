@@ -2154,7 +2154,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wFromMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
                         wToYear = DateTime.Now.Year.ToString(),
                         wToMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
-                        wOtherComp = "SUNCITY",
+                        wOtherComp = "",
                         wCurrCode = "HKD",
                         RecordState = "I",
                         wRollingMonthAmt = 0,
