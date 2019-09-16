@@ -422,5 +422,17 @@ namespace RollsMary.Data.RequestModels.WebApi {
         public string pPageName { get; set; }
         public string pActionType { get; set; }
         public string pActionDesc { get; set; }
+        public string pLogGroup { get; set; }
+        public string pGameSite { get; set; }
+        public long pTelebetTranDtlRowID { get; set; }
+        public long pTelebetTranRowID { get; set; }
+        public string pReportName { get; set; }
+        public string pRptName { get; set; }
+        public string pDatev2 { get; set; }
+        public string pDialCode { get; set; }
+        public string pOneTimePassword { get; set; }
+
+        public long pRefRID { get; set; }
+
     }
 }

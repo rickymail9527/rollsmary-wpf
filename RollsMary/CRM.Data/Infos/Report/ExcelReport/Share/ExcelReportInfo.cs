@@ -342,6 +342,33 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             return list;
         }
 
+        /// <summary>
+        /// OP#32072，部门酒店房額報表
+        /// </summary>
+        /// <param name="pFilterXML"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pErrMsg"></param>
+        /// <returns></returns>
+        public SUNCRM_GetRptDeptRoomSummaryResult[] SUNCRM_GetRptDeptRoomSummary(string pFilterXML, string pLangCd, ref string pErrMsg) {
+            SUNCRM_GetRptDeptRoomSummaryResult[] _lst = null;
+
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.SUNCRM_GetRptDeptRoomSummary(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+            } catch (Exception e) {
+                pErrMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.SUNCRM_GetRptDeptRoomSummary", e);
+            }
+
+            return _lst;
+        }
+
         public GetRptPurchaseResult[] GetRptPurchase(string pXMLFilter, string pLangCd, ref string pMsg) {
             GetRptPurchaseResult[] list = null;
             try {

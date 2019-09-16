@@ -115,7 +115,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString(), Title = Lang.txtSMSAgentProfileConditionSet_MarkerReturnDay });
             _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
             _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
-
+            _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
+            _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
 
 
 

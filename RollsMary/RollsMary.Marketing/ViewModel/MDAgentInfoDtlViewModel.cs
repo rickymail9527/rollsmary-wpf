@@ -2001,11 +2001,13 @@ namespace RollsMary.Marketing.ViewModel {
         private async void Load_AgentDoc(string pAgentCodeIn) {
             try {
                 //IsAgentDocBusy = true;
-                GetDocumentByCategoryType_MarketingRp _docRp = await _repository.GetDocumentByCategoryType_MarketingAsync(new GetDocumentByCategoryType_MarketingRt() {
-                    pRefRID = Int32.Parse(pAgentCodeIn),
+                GetDocumentByCategoryType_MarketingRt _rt = new GetDocumentByCategoryType_MarketingRt() {
+                    pRefRID = Int64.Parse(pAgentCodeIn),
                     pCategory = FileCategory.AgentMD.ToString(), pSizeType = "O",
                     pType = ""
-                });
+                };
+
+                GetDocumentByCategoryType_MarketingRp _docRp = await _repository.GetDocumentByCategoryType_MarketingAsync(_rt);
 
                 //GetDocumentByRefRidRp _docRp = await _repository.GetDocumentByRefRid(new GetDocumentByRefRidRt() {
                 //    pRefRID = Int32.Parse(pAgentCodeIn),

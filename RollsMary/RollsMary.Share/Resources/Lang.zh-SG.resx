@@ -31889,7 +31889,7 @@
   <data name="msgBookingHotelOfSunTrip" xml:space="preserve">
     <value>請選擇酒店訂單</value>
   </data>
-  <data name="typeSUNERP_REMITTANCE_EXCHNAGE_Core" xml:space="preserve">
+  <data name="typeSUNERP_REMITTANCE_EXCHANGE_Core" xml:space="preserve">
     <value>匯款交易</value>
   </data>
   <data name="typeRPITCONTACTRPT_Report" xml:space="preserve">
@@ -31978,5 +31978,8 @@
   </data>
   <data name="txtRollingCallRtnSMS" xml:space="preserve">
     <value>現金退碼</value>
+  </data>
+   <data name="action_UPDATE_CI_COMM_Core" xml:space="preserve">
+    <value>更新公司IOU額外權限</value>
   </data>
 </root>

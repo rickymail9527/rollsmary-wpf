@@ -662,6 +662,10 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptRemittanceReportV2(__valCollect);
                     //_rtnArr = ExportRptRemittance(pIsReturnStream);
                     break;
+                case "RREMITTANCERPTV2Cage":
+                    _rpt = new ExRptRemittanceReportV2_Cage(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
 
                 #endregion GrpReport_Remittance
 
