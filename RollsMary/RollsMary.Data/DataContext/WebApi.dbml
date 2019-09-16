@@ -12024,7 +12024,7 @@
     <Parameter Name="pTxMonth" Type="System.String" DbType="Char(2)" />
     <Parameter Name="pTotalPrice" Type="System.Decimal" DbType="Decimal(18,4)" />
     <Parameter Name="pCompsumptionType" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(20)" />
     <Parameter Name="pCurrCode" Type="System.String" DbType="Char(3)" />
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(200)" />

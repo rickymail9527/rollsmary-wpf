@@ -135,6 +135,7 @@
     <Compile Include="Helpers\RptOptionLst\OperateGameSiteOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PokerChipCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PokerCurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RemittanceTransTypeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelebCurrCodeLst.cs" />

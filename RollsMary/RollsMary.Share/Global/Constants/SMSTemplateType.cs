@@ -413,6 +413,9 @@
         public const string TABLEROLL = "TABLEROLL";
         public const string POKER_CHECKIN = "POKER_CHECKIN";
         public const string POKER_CHECKOUT = "POKER_CHECKOUT";
+        public const string POKERTRAN_CHECKIN = "POKERTRAN_CHECKIN";
+        public const string POKERTRAN_CHECKOUT = "POKERTRAN_CHECKOUT";
+
 
         //OP#30626 卡消費管理增加發送信息功能
         public const string SMS_EXPENSE = "SMS_EXPENSE";

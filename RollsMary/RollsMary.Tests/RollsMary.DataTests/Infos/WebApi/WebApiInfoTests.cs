@@ -7687,7 +7687,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     WebAPITestModel rt = JsonConvert.DeserializeObject<WebAPITestModel>(_t.wInputJson);
                     string _rtnMsg = "";
-                    string pPreiodCodeIn = "18-201808_001";
+                    string pPreiodCodeIn = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     int _rtnList = 0;
                     try {

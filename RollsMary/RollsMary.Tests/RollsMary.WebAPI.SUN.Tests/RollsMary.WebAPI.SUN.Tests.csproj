@@ -46,10 +46,16 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Info\AgentMDv1Tests.cs" />
+    <Compile Include="Info\Agentv1Tests.cs" />
+    <Compile Include="Info\CreditAppv1Tests.cs" />
+    <Compile Include="Info\Generalv1Tests.cs" />
     <Compile Include="Info\SUNCRMv1Tests.cs" />
     <Compile Include="Info\SUNMDKPIv1Tests.cs" />
     <Compile Include="Info\SUNMDv1Tests.cs" />
     <Compile Include="Info\SUNMDv2Tests.cs" />
+    <Compile Include="Info\SUNMDv3Tests.cs" />
+    <Compile Include="Info\SUNTripv1Tests.cs" />
     <Compile Include="Info\SUNv1Tests.cs" />
     <Compile Include="Info\SUNv2Tests.cs" />
     <Compile Include="Info\SUNVIPv1Tests.cs" />

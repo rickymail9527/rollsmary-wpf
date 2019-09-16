@@ -441,6 +441,7 @@
     <Content Include="ExcelTemplate\RptOperateExternalV2Report.xlsx" />
     <Content Include="ExcelTemplate\RptAgentProfileLog.xlsx" />
     <Content Include="ExcelTemplate\RptOperateTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptRemittanceV2_Cage.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

@@ -1325,7 +1325,9 @@
         //--V4---------------------------------------------------------------------------------------------
         public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
         public const string SUNERP_APPROVAL = "SUNERP_APPROVAL";
-        public const string SUNERP_REMITTANCE_EXCHNAGE = "SUNERP_REMITTANCE_EXCHNAGE";
+        public const string SUNERP_REMITTANCE_EXCHANGE = "SUNERP_REMITTANCE_EXCHANGE";
+        public const string SUNERP_REMITTANCE_CANCEL = "SUNERP_REMITTANCE_CANCEL";
+        public const string SUNERP_REMITTANCE_EXCHANGE_CONFIRM = "SUNERP_REMITTANCE_EXCHANGE_CONFIRM";
 
 
     }
