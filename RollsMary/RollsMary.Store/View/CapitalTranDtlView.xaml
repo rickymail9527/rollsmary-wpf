@@ -73,7 +73,7 @@
                                     <TextBlock Text="{x:Static lang:Lang.txtIssueInterestDate}" Style="{StaticResource LabelStyle}" />
                                     <TextBox Text="{Binding wDayIssueInterest}" Style="{StaticResource TextBoxStyle}" DataContext="{Binding CapitalTranResult}"/>
                                 </StackPanel>
-                                <StackPanel Orientation="Vertical" Margin="0,0,0,5" Visibility="{Binding VisCapitalM}" >
+                                <StackPanel Orientation="Vertical" Margin="0,5,0,0" Visibility="{Binding VisCapitalM}" >
                                     <CheckBox Content="{x:Static lang:Lang.txtwMIType}" IsChecked="{Binding IswMIType}"  IsEnabled="{Binding IsInsertMode}" />
                                 </StackPanel>
                             </StackPanel>
