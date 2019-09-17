@@ -880,6 +880,19 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => VisAddEditAgentSMSMessageSet, ref __VisAddEditAgentSMSMessageSet, value); }
         }
 
+        //btnAgentSMSMessageWithTelSet
+        private Visibility __VisAddEditAgentSMSMessageWithTelSet = Visibility.Collapsed;
+        public Visibility VisAddEditAgentSMSMessageWithTelSet {
+            get {
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "AGENTSMSMESSAGEWITHTEL" && q.wActionType != "MENU").Any()) {
+                    __VisAddEditAgentSMSMessageWithTelSet = Visibility.Visible;
+                }
+                return __VisAddEditAgentSMSMessageWithTelSet;
+            }
+            set { Set(() => VisAddEditAgentSMSMessageWithTelSet, ref __VisAddEditAgentSMSMessageWithTelSet, value); }
+        }
+
+
         //rbYes,rbNo
         private bool __HasRelation;
 
@@ -2275,6 +2288,7 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand __AddEditAgentExtMembershipCommand = null;
         public RelayCommand<object> __ChangeAddressCommand = null;
         public RelayCommand __AddEditAgentSMSMessageSetCommand = null;
+        public RelayCommand __AddEditAgentSMSMessageSetWithTelCommand = null;
 
         public RelayCommand ChangeIVRPwdCommand {
             get {
@@ -2366,6 +2380,15 @@ namespace RollsMary.Agent.ViewModel {
                     __AddEditAgentSMSMessageSetCommand = new RelayCommand(() => this.OnAddEditAgentSMSMessageSetCommand());
                 }
                 return __AddEditAgentSMSMessageSetCommand;
+            }
+        }
+
+        public RelayCommand AddEditAgentSMSMessageWithTelSetCommand {
+            get {
+                if (__AddEditAgentSMSMessageSetWithTelCommand == null) {
+                    __AddEditAgentSMSMessageSetWithTelCommand = new RelayCommand(() => this.OnAddEditAgentSMSMessageWithTelSetCommand());
+                }
+                return __AddEditAgentSMSMessageSetWithTelCommand;
             }
         }
         #endregion ICommand
@@ -2970,6 +2993,11 @@ namespace RollsMary.Agent.ViewModel {
             CreatePopup(typeof(AgentSMSMessageView), "", _param, true, ActionType.UPDATE);
         }
 
+        private void OnAddEditAgentSMSMessageWithTelSetCommand() {
+            GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
+            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGEWITHTEL, bRowID = _oldAgent.RowID };
+            CreatePopup(typeof(AgentSMSMessageWithTelView), "", _param, true, ActionType.UPDATE);
+        }
 
         private void OnChangeAddressCommand(string pAddressType) {
             if (pAddressType == null)

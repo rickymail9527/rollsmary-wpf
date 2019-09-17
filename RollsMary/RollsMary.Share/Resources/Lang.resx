@@ -32453,4 +32453,7 @@
   <data name="typeROPERATEEXTERNALV2RPT_Report" xml:space="preserve">
     <value>私營報表V2</value>
   </data>
+  <data name="txtAGENTSMSMESSAGEWITHTEL_Core" xml:space="preserve">
+    <value>訊息及電話設定</value>
+  </data>
 </root>

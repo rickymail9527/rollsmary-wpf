@@ -19834,6 +19834,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 訊息及電話設定.
+        /// </summary>
+        public static string txtAGENTSMSMESSAGEWITHTEL_Core {
+            get {
+                return ResourceManager.GetString("txtAGENTSMSMESSAGEWITHTEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 特別會員類型設定.
         /// </summary>
         public static string txtAgentSpecialAccountTypeLabel {
