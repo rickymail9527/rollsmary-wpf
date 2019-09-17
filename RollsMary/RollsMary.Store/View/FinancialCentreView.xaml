@@ -1607,7 +1607,7 @@
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_MIType, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Vertical">
+                                <StackPanel Orientation="Vertical" Margin="0,5,0,0">
                                     <CheckBox Content="{x:Static lang:Lang.txtwMIType}" IsChecked="{Binding IswMIType}" />
                                 </StackPanel>
                             </Border>
