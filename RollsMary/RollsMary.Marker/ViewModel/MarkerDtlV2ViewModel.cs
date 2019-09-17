@@ -112,6 +112,7 @@ namespace RollsMary.Marker.ViewModel {
         private long __IVRActionVerifyRequestDtlRid; //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
         private bool __isFromIVRAction = false;
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
+        private string _CheckedCustomer = "";//當前已check黑名單客戶
         #endregion "private properties"
 
         public override void Set_ViewModel() {
@@ -796,6 +797,7 @@ namespace RollsMary.Marker.ViewModel {
             if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcAgentVM.wIsEnabled) {
                 //2019-09-11 填寫借款人當存款人為黑名單時需要彈出提示並顯示
                 LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                _CheckedCustomer = UcCustomerVM.wCustCName;
             }
         }
 
@@ -1900,6 +1902,12 @@ namespace RollsMary.Marker.ViewModel {
             }
 
             if (!Validation()) return false;
+
+            if (_CheckedCustomer != UcCustomerVM.wCustCName) {
+                //2019-09-17 如果沒有check過，這裡check一次
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                _CheckedCustomer = UcCustomerVM.wCustCName;
+            }
 
             if (IsReturnIOUNotify) {
                 return MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;

@@ -121,6 +121,7 @@ namespace RollsMary.Store.ViewModel {
         private bool IsShowBPlayChip_I = false;
         private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
+        private string _CheckedCustomer = "";//當前已check黑名單客戶
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -755,6 +756,7 @@ namespace RollsMary.Store.ViewModel {
             if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcCustomerVM.wIsEnabled) {
                 //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
                 LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                _CheckedCustomer = UcCustomerVM.wCustCName;
             }
         }
 
@@ -2999,12 +3001,20 @@ namespace RollsMary.Store.ViewModel {
                 }
             }
 
+            if (_CheckedCustomer != UcCustomerVM.wCustCName) {
+                //2019-09-17 如果沒有check過，這裡check一次
+                LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                _CheckedCustomer = UcCustomerVM.wCustCName;
+            }
+
+            Set_FunctionEvent("wAmountHKD", UcAmountVM.wAmountHKD + UcAmountVM.wAmountHKD_Win, typeof(decimal));
+
             //OP#24155,取款/轉賬提示 2019-01-04
             if ((FinancialServiceType == "TRANSFER" || FinancialServiceType == "WITHDRAWAL" || FinancialServiceType == "DEPOSIT") && IsChipBNotify) {
                 return MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) == MessageBoxResult.OK;
             }
 
-            Set_FunctionEvent("wAmountHKD", UcAmountVM.wAmountHKD + UcAmountVM.wAmountHKD_Win, typeof(decimal));
+
 
             return true;
         }
