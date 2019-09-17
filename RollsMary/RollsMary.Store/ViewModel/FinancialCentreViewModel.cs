@@ -2258,6 +2258,15 @@ namespace RollsMary.Store.ViewModel {
             set { Set(() => wInterestRate, ref __wInterestRate, value); }
         }
 
+        private string __wMIType;
+        public string wMIType {
+            get { return __wMIType; }
+            set { Set(() => wMIType, ref __wMIType, value); }
+        }
+
+        private bool __iswMIType = false;
+        public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
+
         private string __wOperateRefNo;
         public string wOperateRefNo {
             get { return __wOperateRefNo; }
@@ -4037,6 +4046,8 @@ namespace RollsMary.Store.ViewModel {
                                         ,
                                         wRate = wInterestRate
                                         ,
+                                        wMIType = IswMIType ? "PHP_XIGANG" : ""
+                                        ,
                                         wDayIssueInterest = wDayIssueInterest
                                         ,
                                         wInsertDate = UcDateVM_Insert.wDate
@@ -4489,6 +4500,8 @@ namespace RollsMary.Store.ViewModel {
                                         DtlID = _tmpDtlCount
                                         ,
                                         wRate = wInterestRate
+                                        ,
+                                        wMIType = IswMIType ? "PHP_XIGANG" : ""
                                         ,
                                         wDayIssueInterest = wDayIssueInterest
                                         ,
@@ -6614,6 +6627,7 @@ namespace RollsMary.Store.ViewModel {
             RaisePropertyChanged("Vis_Date_Insert");
             RaisePropertyChanged("Vis_DayIssueInterest");
             RaisePropertyChanged("Vis_InterestRate");
+            RaisePropertyChanged("Vis_MIType");
             RaisePropertyChanged("Vis_OperateRefNo");
             RaisePropertyChanged("Vis_ForeignRefNo");
             RaisePropertyChanged("Vis_BPlayRefNo");
@@ -7187,6 +7201,8 @@ namespace RollsMary.Store.ViewModel {
         }
 
         public bool Vis_InterestRate { get { return (FinancialTranType == "MTHINTEREST") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
+        //2019-09-16  月息單管理 ->新增（綜合理財）UI ADD 新月息
+        public bool Vis_MIType { get { return (FinancialTranType == "MTHINTEREST") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 
         public bool Vis_OperateRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 

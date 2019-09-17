@@ -65058,6 +65058,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新月息.
+        /// </summary>
+        public static string txtwMIType {
+            get {
+                return ResourceManager.GetString("txtwMIType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 贏錢還M.
         /// </summary>
         public static string txtWMRM {

@@ -1600,6 +1600,19 @@
 
 
 
+                        <!--2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息-->
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="1"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_MIType, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <StackPanel Orientation="Vertical">
+                                    <CheckBox Content="{x:Static lang:Lang.txtwMIType}" IsChecked="{Binding IswMIType}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <!--2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END-->
                         <!--  Row 10 單號碼 | 存入日期  -->
                         <Border
                             Grid.Row="10"
