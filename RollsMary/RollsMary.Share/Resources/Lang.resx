@@ -32456,4 +32456,10 @@
   <data name="txtAGENTSMSMESSAGEWITHTEL_Core" xml:space="preserve">
     <value>訊息及電話設定</value>
   </data>
+  <data name="typeINACTIVEAGENTWHITELISTDTL_Core" xml:space="preserve">
+    <value>不活躍白名單戶口記錄</value>
+  </data>
+  <data name="typeINACTIVEAGENTWHITELISTLST_Core" xml:space="preserve">
+    <value>不活躍白名單戶口管理</value>
+  </data>
 </root>

@@ -5511,6 +5511,10 @@ namespace RollsMary.Agent.ViewModel {
                 } else if (pFunctionCd == ViewModelCode.AGENTSMSMESSAGE) {
                     LoadUsrSMSGeoupSet(AgentDtlResult.wAgentCodeIn);
                     LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
+                } else if (pFunctionCd == ViewModelCode.AGENTSMSMESSAGEWITHTEL) {
+                    LoadUsrSMSGeoupSet(AgentDtlResult.wAgentCodeIn);
+                    LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
+                    LoadUsrSMSTel_ByAgentCodeIn(AgentDtlResult.wAgentCodeIn);
                 }
             } else {
                 if (FunctionCd == "PopupIVR") {

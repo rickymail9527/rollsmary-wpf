@@ -71556,6 +71556,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不活躍白名單戶口記錄.
+        /// </summary>
+        public static string typeINACTIVEAGENTWHITELISTDTL_Core {
+            get {
+                return ResourceManager.GetString("typeINACTIVEAGENTWHITELISTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不活躍白名單戶口管理.
+        /// </summary>
+        public static string typeINACTIVEAGENTWHITELISTLST_Core {
+            get {
+                return ResourceManager.GetString("typeINACTIVEAGENTWHITELISTLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 業績分紅記錄.
         /// </summary>
         public static string typeINCOMEDIVIDENDDTL_Core {

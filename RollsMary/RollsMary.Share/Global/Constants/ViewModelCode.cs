@@ -280,6 +280,9 @@
         public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
         public const string SYSSUPPORTTOOLS = "SYSSUPPORTTOOLS";
         public const string COMPLAINTNOTIFICATIONSETTING = "COMPLAINTNOTIFICATIONSETTING";
+        public const string INACTIVEAGENTLST = "INACTIVEAGENTWHITELISTLST";
+        public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
+
 
         //User Control
         public const string USRDTL = "USRDTL";
