@@ -68,6 +68,7 @@ namespace RollsMary.Queue {
                         if (_smsDtl != null) {
                             _smsDtl.wStatus = "T";
                             __info.SetSMSDtl(_smsDtl.RowID, _smsDtl.wTranID, _smsDtl.wStatus);
+                            _apiLog.wStatus = "C";
                             //pDb.SaveChanges();
                         }
 
