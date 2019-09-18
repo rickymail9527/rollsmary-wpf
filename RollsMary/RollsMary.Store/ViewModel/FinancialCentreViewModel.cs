@@ -7402,16 +7402,5 @@ namespace RollsMary.Store.ViewModel {
         }
     }
 
-
-    /// <summary>
-    /// 用於記錄Hit中的黑名單 
-    /// </summary>
-    public class BlackListMatchModel {
-        /*string pLogType, string pAgentCodeIn,  long? pCustomerRID, string pCustName*/
-        public string pLogType { get; set; }
-        public string pAgentCodeIn { get; set; }
-        public long? pCustomerRID { get; set; }
-        public string pCustName { get; set; }
-        public bool IsMatch { get; set; }
-    }
+    
 }
