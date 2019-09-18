@@ -190,7 +190,12 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// CustChipTranBShiftCommand操作，For 本更電投存卡數 Popup
         /// </summary>
-        CustChipTranBShift
+        CustChipTranBShift,
+
+        /// <summary>
+        /// 切換櫃數表
+        /// </summary>
+        SwitchCounterBal,
     }
 
     /// <summary>
@@ -1259,7 +1264,14 @@ namespace RollsMary.Share.Global.Constants {
 
         Confirm,
 
-        WarningConfirm
+        WarningConfirm,
+
+        /// <summary>
+        /// Poup信息
+        /// <para>黑</para>
+        /// </summary>
+        PopupInfo
+
     }
 
     public enum TransferTranType {

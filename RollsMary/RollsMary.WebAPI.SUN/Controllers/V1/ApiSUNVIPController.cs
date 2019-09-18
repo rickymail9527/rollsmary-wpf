@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using RollsMary.Share;
+using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -9,12 +10,14 @@ using RollsMary.WebAPI.SUN.Helper;
 using RollsMary.WebAPI.SUN.IMService;
 using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
-using RollsMary.WebAPI.SUN.Service;
+using RollsMary.WebAPI.SUN.Service.CRMReport;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
@@ -2117,8 +2120,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         // 5.5 酒店房间报表
         [HttpPost]
-        public JsonResult<getDeptRoomSummaryReportRp> getDeptRoomSummaryReport([FromBody]getDeptRoomSummaryReportRt pRt) {
-            var _rp = new getDeptRoomSummaryReportRp() {
+        public JsonResult<GetDeptRoomSummaryReportRp> GetDeptRoomSummaryReport([FromBody]GetDeptRoomSummaryReportRt pRt) {
+            var _rp = new GetDeptRoomSummaryReportRp() {
                 wCode = 0,
                 wSuccess = true,
                 wMessage = string.Empty
@@ -2156,6 +2159,48 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.wCode = _token.ErrCode ?? 999;
                         _rp.wSuccess = false;
                         _rp.wMessage = _token.msg;
+                    }
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 5.6 OP#33064，特別日子對比SMS
+        [HttpPost]
+        public JsonResult<GetAgentRollingRoomCntSMSRp> GetAgentRollingRoomCntSMS([FromBody]GetAgentRollingRoomCntSMSRt pRt) {
+            var _rp = new GetAgentRollingRoomCntSMSRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _errCode = default(int?);
+                var _errMsg = default(string);
+                SUNCRM_GetAgentRollingRoomCntSMSResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNCRM_GetAgentRollingRoomCntSMS(pRt == null ? null : XElement.Parse(Xml.Serializer(pRt)), ref _errCode, ref _errMsg).ToArray();
+                }
+
+                if (!string.IsNullOrWhiteSpace(_errMsg)) {
+                    _rp.wCode = _errCode ?? 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _errMsg;
+                } else {
+                    if (_lst?.Length > 0 && !string.IsNullOrWhiteSpace(_lst[0].wValue)) {
+                        var _sb = new StringBuilder(_lst[0].wValue);
+                        var _solarDates = Regex.Matches(_lst[0].wValue, @"\d{4}-\d{2}-\d{2}");
+                        foreach (var date in _solarDates) {
+                            _sb.Replace(date.ToString(), ChineseCalendar.GetLunarDay(DateTime.Parse(date.ToString())));
+                        }
+
+                        _rp.wResult = _sb.ToString();
                     }
                 }
             } catch (Exception e) {

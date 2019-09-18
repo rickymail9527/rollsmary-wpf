@@ -76,7 +76,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
                     //_UcAgentVM.isUseCardCode = true;
-                    _UcAgentVM.IsShowAgentRemark = false;
+                    //_UcAgentVM.IsShowAgentRemark = false; //2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
                     _UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
                 return _UcAgentVM;
@@ -3149,9 +3149,9 @@ namespace RollsMary.Rolling.ViewModel {
             wCashAmt = ChipTranLst.Select(x => x.wAmount).Sum() + IOULst.Where(x => x.wSourceType == "HOLD_STORE").Select(x => x.wAmount).Sum();
             wCashAmt = wCashAmt + wDrawAmount;
 
-            wCapitalAmt = IOULst.Where(x => (x.wSourceType == "CAPITAL" || x.wSourceType == "CAPITAL_M" || x.wSourceType == "CREDIT" || x.wSourceType == "HOLD_COMM" || x.wSourceType == "MTHINT_M")).Select(x => x.wAmount).Sum();
+            wCapitalAmt = IOULst.Where(x => new string[] { "CAPITAL", "CAPITAL_M", "CREDIT", "HOLD_COMM", "MTHINT_M" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
-            wIOUAmt = IOULst.Where(x => x.wSourceType == "IOU").Select(x => x.wAmount).Sum();
+            wIOUAmt = IOULst.Where(x => new string[] { "IOU", "POKER" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
             wCIOUAmt = IOULst.Where(x => x.wSourceType == "CIO").Select(x => x.wAmount).Sum();
 

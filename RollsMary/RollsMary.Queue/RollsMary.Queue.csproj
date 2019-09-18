@@ -246,6 +246,7 @@
     <Compile Include="Process\API_SCSMS_Process.cs" />
     <Compile Include="Process\API_SUNERP_SCMv3_Process.cs" />
     <Compile Include="Process\API_SunFace_Process.cs" />
+    <Compile Include="Process\API_NotifyUrl_Process.cs" />
     <Compile Include="Process\API_SUN_POKER_Process.cs" />
     <Compile Include="Process\API_SUNPBX_Process.cs" />
     <Compile Include="Process\API_Lucky_Draw_Process.cs" />

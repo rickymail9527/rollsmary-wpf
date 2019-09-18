@@ -178,9 +178,17 @@
     <Compile Include="Global\Constants\LookupType.cs" />
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />
+    <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
+    <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
     <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
+    <Compile Include="Global\OptionLst\LogConditionOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogTransferTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogBlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogTypeBlackListOptLst.cs" />
+    <Compile Include="Global\OptionLst\NationalityOptionLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
@@ -919,6 +927,7 @@
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\APICallLoggingModel.cs" />
+    <Compile Include="Models\BlackListMatchModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />
@@ -951,6 +960,7 @@
     <Compile Include="Models\CRM\SC_LookUpByTypeModel.cs" />
     <Compile Include="Models\CRM\SC_TaskSheetModel.cs" />
     <Compile Include="Models\CRM\MultipleSelection.cs" />
+    <Compile Include="Models\CustBlackHitTranModel.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
     <Compile Include="Models\GetAgentIsCreateQualifiedCashChipModel.cs" />

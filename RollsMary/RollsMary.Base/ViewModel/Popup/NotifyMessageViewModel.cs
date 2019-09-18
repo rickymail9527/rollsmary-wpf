@@ -34,7 +34,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         public NotifyMessageViewModel() {
             Messenger.Default.Register<DialogMessage>(this, message => {
                 //OP#24422,2019-01-23 ,"所有UI" 加入保存失敗提示確認
-                if (message.dialogType == DialogType.Error || message.dialogType == DialogType.Warning) {
+                if (message.dialogType == DialogType.Error || message.dialogType == DialogType.Warning || message.dialogType == DialogType.PopupInfo) {
                     if (Thread.CurrentThread == Dispatcher.CurrentDispatcher.Thread) {
                         System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, (ThreadStart)delegate () {
                             OnDialogMessageBox(message);
@@ -55,7 +55,15 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void OnDialogMessageBox(DialogMessage pMessage) {
-            var msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel() { Title = Lang.msgErrorNotice, Message = pMessage.Message });
+            if (pMessage.Title == "") {
+                pMessage.Title = Lang.msgErrorNotice;
+            }
+            var msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel());
+            if (pMessage.dialogType == DialogType.Error || pMessage.dialogType == DialogType.Warning) {
+                msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel() { Title = pMessage.Title, Message = pMessage.Message, Backcolor = "Red" });
+            } else {
+                msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel() { Title = pMessage.Title, Message = pMessage.Message, Backcolor = "Black" });
+            }
             ((NotifyMessageBoxViewModel)msgBox.DataContext).ParentWindow = msgBox;
             msgBox.ShowDialog();
         }

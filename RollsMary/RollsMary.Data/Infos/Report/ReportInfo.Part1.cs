@@ -349,13 +349,13 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetSpecialIOUPenalty_DtlResult> GetSpecialIOUPenalty_Dtl(int pCompMainNo, int pCompNo, string pAgentCodeIn, string pRefNo, DateTime? pGenerateDate,
+        public List<GetSpecialIOUPenalty_DtlResult> GetSpecialIOUPenalty_Dtl(int pCompMainNo, int pCompNo, string pMainCageCodeIn, string pCageCodeIn, string pAgentCodeIn, string pRefNo, DateTime? pGenerateDate,
                             string pYearMth, DateTime? pStartDate, DateTime? pCutOffDate, string pLineGrp, string pShowDisable, string pShowRemainPenalty, string pShowLineGrp,
                             string pPreview, long? pUpdBy, string pPenaltyType) {
             try {
                 List<GetSpecialIOUPenalty_DtlResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetSpecialIOUPenalty_Dtl(pCompMainNo, pCompNo, pAgentCodeIn, pRefNo, pGenerateDate, pYearMth,
+                    _return = _spDbCtx.GetSpecialIOUPenalty_Dtl(pCompMainNo, pCompNo, pMainCageCodeIn, pCageCodeIn, pAgentCodeIn, pRefNo, pGenerateDate, pYearMth,
                                                         pStartDate, pCutOffDate, pLineGrp, pShowDisable, pShowRemainPenalty, pShowLineGrp, pPreview, pUpdBy, pPenaltyType).ToList();
                 }
                 return _return;
