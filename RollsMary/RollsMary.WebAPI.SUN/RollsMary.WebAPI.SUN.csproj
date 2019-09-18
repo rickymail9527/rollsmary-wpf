@@ -592,8 +592,8 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
-    <Compile Include="Service\CRMReportRepository.cs" />
-    <Compile Include="Service\ICRMReportRepository.cs" />
+    <Compile Include="Service\CRMReport\CRMReportRepository.cs" />
+    <Compile Include="Service\CRMReport\ICRMReportRepository.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
     <Compile Include="Validator\AgentMD\GetEAgentMDInfoRtValidator.cs" />
     <Compile Include="Validator\AgentMD\GetEAgentMDRelatedInfoRtValidator.cs" />
