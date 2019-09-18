@@ -3487,7 +3487,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCustBlackListList(pRt.pCName, pRt.pEName, pRt.pBeginBirthDate, pRt.pEndBirthDate, pRt.pIDType, pRt.pIDNo, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetCustBlackListList(pRt.pCName, pRt.pEName, pRt.pBeginBirthDate, pRt.pEndBirthDate, pRt.pIDType, pRt.pIDNo, pRt.pwIsDICJBlackList, pRt.pwIsCompBlackList, pRt.pwIsGroupBlackList, pRt.bPageSize, pRt.bPageNum).ToList();
 
                     pMsg = "OK";
                     return _rtnList;
@@ -5099,6 +5099,67 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
 
+        }
+
+        public List<DataContext.SUNERP.AgentContext.GetBlackListListResult> GetBlackListList(GetBlackListListRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetBlackListListResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetBlackListList(pRt.pBlackListName, pRt.pBlackListTransliterate, pRt.pNationality, pRt.pBeginBirthDate, pRt.pEndBirthDate, pRt.pIDTypeName, pRt.pIDNo, pRt.pBlackListType, pRt.pProhibitBeginDate, pRt.pProhibitEndDate, pRt.bPageSize, pRt.bPageNum).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public DataContext.SUNERP.AgentContext.GetBlackList_ByRowIDResult GetBlackList_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            DataContext.SUNERP.AgentContext.GetBlackList_ByRowIDResult _rtn = null;
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetBlackList_ByRowID(pRt.RowID).FirstOrDefault();
+
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetBlackList(SetBlackListRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = -1;
+            string _pBaseJson = string.Empty;
+            string _pJson = string.Empty;
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "",
+                        NonceToken = ""
+                    };
+                    _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    _pJson = JsonConvert.SerializeObject(pRt.pBlackListData);
+                    _dc.SetProcessBlackList(_pBaseJson, _pJson, pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg);
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowId ?? -1;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
 
         #endregion

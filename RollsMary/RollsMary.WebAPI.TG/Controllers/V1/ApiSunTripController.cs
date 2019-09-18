@@ -542,7 +542,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
 
 
                         //Update Auth Right
-                        if (pRt.pLst.Count > 0 && !string.IsNullOrEmpty(agentCodeIn)) {
+                        if (pRt.pLst != null && pRt.pLst.Count > 0 && !string.IsNullOrEmpty(agentCodeIn)) {
                             List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
                             string _agentCodeIn = agentCodeIn;
                             long _updBy = 1000000000;

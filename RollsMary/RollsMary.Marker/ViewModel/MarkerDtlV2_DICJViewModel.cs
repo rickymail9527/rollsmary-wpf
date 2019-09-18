@@ -16,6 +16,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -81,7 +82,7 @@ namespace RollsMary.Marker.ViewModel {
             }
 
 
-
+            _bwForCheckBlackList.Dispose();
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<MarkerDtlV2_DICJViewModel>(TypeKey);
@@ -107,7 +108,7 @@ namespace RollsMary.Marker.ViewModel {
         private bool AmountTrigger { get { return !__SkipAmountTrigger && __AmountTrigger; } set { Set(() => AmountTrigger, ref __AmountTrigger, value); } }
         private bool __SkipAmountTrigger = false; //for Flow call and skip AmountTrigger
         private bool __LoadDataTrigger = true;
-
+        private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         #endregion "private properties"
 
         public override void Set_ViewModel() {
@@ -508,6 +509,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     Create_IOUSplitLst();
                 }
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "AGENT", UcCustomerVM.wAgentCodeIn, "", null, null, null, null);
             }
         }
 
@@ -751,9 +753,24 @@ namespace RollsMary.Marker.ViewModel {
                 case "CustomerData":
 
                     break;
+
+                case "IsFocusText":
+                case "IsPopupList":
+                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                        if (!_bwForCheckBlackList.IsBusy) {
+                            _bwForCheckBlackList.RunWorkerAsync();
+                        }
+                    }
+                    break;
             }
         }
 
+        private void Bw_DoWork(object sender, DoWorkEventArgs e) {
+            System.Threading.Thread.Sleep(500);
+            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+            }
+        }
 
         private string __wLabelDate;
         public string wLabelDate { get { return __wLabelDate ?? Share.Utils.DateTimeToString(UcDateVM.wDate); } set { Set(() => wLabelDate, ref __wLabelDate, value); } }
@@ -1259,6 +1276,7 @@ namespace RollsMary.Marker.ViewModel {
         #region public functions
 
         public override void Preload() {
+            _bwForCheckBlackList.DoWork += Bw_DoWork;
             GenTransferGuid();
 
             if (ParamIn is MarkerModel) {
@@ -1744,6 +1762,10 @@ namespace RollsMary.Marker.ViewModel {
             pTM.wIDNo = wIDNo;
             pTM.wFuncCd = FunctionCd;
             pTM.TransferDtl = new System.Collections.Generic.List<TransferModelDtl>();
+
+            TransferModelExtend TCME = new TransferModelExtend();
+            TCME.FinancialTranType = "";
+            TCME.ActionType = MarkerActionType;
             int _TranID = 1;
             int _tmpDtlCount = 1;
 
@@ -1959,6 +1981,7 @@ namespace RollsMary.Marker.ViewModel {
             #endregion "Update"
 
             pTCM.pTM = pTM;
+            pTCM.pTME = TCME;
             if (__isOnlyUpdatePhoto && IsPageActionNew) {
                 Save_Image(IOUTranResult.wCustomerRowID.ToString(), isPrint);
                 Run_CloseCommand();
@@ -1992,7 +2015,7 @@ namespace RollsMary.Marker.ViewModel {
                 }
 
                 if (IsFlow) {
-                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet" 
+                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet"
                         || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3") {
                         string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
@@ -4184,9 +4207,43 @@ namespace RollsMary.Marker.ViewModel {
             }
 
         }
+        //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, string pLogType, string pAgentCodeIn, string pCustFromDB, long? pCustomerRID, string pCustName, string pCustIDNo, DateTime? pCustBirthDate) {
+            if (!string.IsNullOrEmpty(pCustName) || !string.IsNullOrEmpty(pAgentCodeIn)) {
+                var _rp = await __repository.GetBlackListInfoByMatchKey(new GetBlackListInfoByMatchKeyRt { pCompNo = pCompNo, pLogType = pLogType, pAgentCodeIn = pAgentCodeIn, pCustFromDB = pCustFromDB, pCustomerRID = pCustomerRID, pCustName = pCustName, pCustIDNo = pCustIDNo, pCustBirthDate = pCustBirthDate });
+                if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
+                    string _blackListInfo = "";
+                    string _blackCName = "";
+                    if (pLogType == "AGENT") {
+                        _blackCName = Lang.txtAgentBlackCName;
+                    }
+                    if (pLogType == "CUST") {
+                        _blackCName = Lang.txtCustBlackCName;
+                    }
+                    foreach (var item in _rp.wLst) {
+                        string _blackBirthDate = "";
+                        if (item.BirthDate != null) {
+                            _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
+                        }
+                        string _blackListLogCondition = "";
+                        _blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
+                        string _blackListType = "";
+                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
 
+                        _blackListInfo += string.Format("{0}: {1}, {2}: {3}, {4}: {5}, {6}: {7}, {8}: {9}, [{11}]\n",
+                                               _blackCName, item.BlackListName,
+                                               Lang.txtBlackListTransliterate, item.BlackListTransliterate,
+                                               Lang.txtBlackListBirthDate, _blackBirthDate,
+                                               Lang.txtBlackListIDNo, item.IDNo,
+                                               Lang.txtBlackListLogCondition, _blackListLogCondition,
+                                               Lang.txtBlackListType, _blackListType);
+                        // _blackListInfo = _blackListInfo + _blackCName + item.BlackListName + "，" + Lang.txtBlackListBirthDate + "：" + _blackBirthDate + " " + Lang.txtBlackListIDNo + "：" + item.IDNo + " " + Lang.txtBlackListType + "：" + _BlackListType + "\n";
 
-
+                    }
+                    ShowMessage(DialogType.PopupInfo, _blackListInfo, 6, false, Lang.msgBlackNotice);
+                }
+            }
+        }
 
     }
 

@@ -7298,7 +7298,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetSpecialIOUPenalty_Dtl(rt.pCompMainNo, (int)rt.pCompNo, rt.pAgentCodeIn, rt.pRefNo, rt.pGenerateDate,
+                            _rtnList = __info.GetSpecialIOUPenalty_Dtl(rt.pCompMainNo, (int)rt.pCompNo, rt.pMainCageCodeIn, rt.pCageCodeIn, rt.pAgentCodeIn, rt.pRefNo, rt.pGenerateDate,
                                                                          rt.pYearMth, rt.pStartDate, rt.pCutOffDate, rt.pLineGrp, rt.pShowDisable, rt.pShowRemainPenalty, rt.pShowLineGrp,
                                                                          rt.pPreview, rt.pUpdBy, rt.pPenaltyType).ToList();
 

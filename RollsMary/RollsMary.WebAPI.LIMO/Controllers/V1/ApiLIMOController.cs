@@ -403,6 +403,7 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 Period = _item.wPeriod,
                                 RollHeadCount_Current = _item.wRollHeadCnt_Curr ?? 0,
                                 RollHeadCount_LastMth = _item.wRollHeadCnt_LastMth ?? 0,
+                                HKDRollingMth = _item.wHKDRollingMth,
                                 RollList = new List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling>()
                             };
                             if (_item.wDate != null) {
