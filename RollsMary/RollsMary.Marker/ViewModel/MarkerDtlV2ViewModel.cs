@@ -1906,7 +1906,7 @@ namespace RollsMary.Marker.ViewModel {
 
             if (!Validation()) return false;
 
-            if (_CheckedCustomer != UcCustomerVM.wCustCName) {
+            if (_CheckedCustomer != UcCustomerVM.wCustCName && ParamIn.bActionType == ActionType.INSERT) {
                 //2019-09-17 如果沒有check過，這裡check一次
                 LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
                 _CheckedCustomer = UcCustomerVM.wCustCName;

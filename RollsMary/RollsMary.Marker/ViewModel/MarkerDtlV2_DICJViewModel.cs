@@ -109,6 +109,8 @@ namespace RollsMary.Marker.ViewModel {
         private bool __SkipAmountTrigger = false; //for Flow call and skip AmountTrigger
         private bool __LoadDataTrigger = true;
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
+        private string _CheckedCustomer = "";//當前已check黑名單客戶
+
         //用於記錄Hit中的黑名單
         private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
         #endregion "private properties"
@@ -511,7 +513,11 @@ namespace RollsMary.Marker.ViewModel {
 
                     Create_IOUSplitLst();
                 }
-                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "AGENT", UcCustomerVM.wAgentCodeIn, "", null, null, null, null);
+                //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+                if (UcAgentVM.wIsEnabled) {
+                    LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "AGENT", UcCustomerVM.wAgentCodeIn, "", null, null, null, null);
+                }
+
             }
         }
 
@@ -758,7 +764,7 @@ namespace RollsMary.Marker.ViewModel {
 
                 case "IsFocusText":
                 case "IsPopupList":
-                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+                    if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && ParamIn.bActionType == ActionType.INSERT) {
                         if (!_bwForCheckBlackList.IsBusy) {
                             _bwForCheckBlackList.RunWorkerAsync();
                         }
@@ -769,8 +775,9 @@ namespace RollsMary.Marker.ViewModel {
 
         private void Bw_DoWork(object sender, DoWorkEventArgs e) {
             System.Threading.Thread.Sleep(500);
-            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList) {
+            if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && ParamIn.bActionType == ActionType.INSERT) {
                 LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                _CheckedCustomer = UcCustomerVM.wCustCName;
             }
         }
 
@@ -1716,6 +1723,12 @@ namespace RollsMary.Marker.ViewModel {
                 }
             }
             if (!Validation()) return false;
+
+            if (_CheckedCustomer != UcCustomerVM.wCustCName && ParamIn.bActionType == ActionType.INSERT) {
+                //2019-09-17 如果沒有check過，這裡check一次
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                _CheckedCustomer = UcCustomerVM.wCustCName;
+            }
 
             return true;
         }
