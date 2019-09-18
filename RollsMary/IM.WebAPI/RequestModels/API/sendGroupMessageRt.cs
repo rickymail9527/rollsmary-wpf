@@ -31,7 +31,7 @@ namespace IM.WebAPI.RequestModels.API {
 
         [JsonProperty("message")]
         [DisplayName("message")]
-        [Required]
+        [Required(AllowEmptyStrings = true)]
         public string pMessage { get; set; }
 
         [JsonProperty("imageData")]
