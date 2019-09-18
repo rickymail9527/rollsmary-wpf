@@ -21,7 +21,7 @@ namespace RollsMary.WebAPI.SC.Models.RequestModel {
         public decimal amount { get; set; }
         [JsonProperty("tx_type")]
         [JsonConverter(typeof(StringEnumConverter))]
-        public EXP_TYPE tx_type { get; set; }
+        public string tx_type { get; set; }
         [JsonProperty("pos_position")]
         public string pos_position { get; set; }
         [JsonProperty("exp_remarks")]
