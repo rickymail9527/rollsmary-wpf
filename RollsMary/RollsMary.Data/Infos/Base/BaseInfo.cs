@@ -495,7 +495,8 @@ namespace RollsMary.Data.Infos.Base {
                     pMsg = "OK";
                 }
                 //2019-08-20 綜合理財 客人名稱中存在客人黑名單時記錄及當時SAVE 經手人及授權人
-                if (pMsg == "OK" && pRt.pTryRun == 'N') {
+                //2019-09-18 11:03:17 Client中了黑名單才Log
+                if (pMsg == "OK" && pRt.pTryRun == 'N' && pRt.pTransferModel!=null && pRt.pTransferModel.wIsBlackListTran) {
                     using (DataContext.SUNERP.BaseContext.BaseDataContext _dcs = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
                         SetTransferCentreResult _transfer = null;
                         _transfer = _rtn.Where(s => s.wIsInternalTran == 'N').FirstOrDefault() != null ? _rtn.Where(s => s.wIsInternalTran == 'N').FirstOrDefault() : _rtn.FirstOrDefault();
