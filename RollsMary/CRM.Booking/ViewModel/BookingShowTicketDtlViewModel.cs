@@ -2741,6 +2741,9 @@ namespace CRM.Booking.ViewModel {
                 } else if (UcDebitDateVM.wDebitDate == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.txtDebitDate)));
                     return false;
+                } else if (string.IsNullOrWhiteSpace(PaymentMethod)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
+                    return false;
                 }
 
                 //If clicked on ticket collection

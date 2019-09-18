@@ -372,6 +372,15 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<SUNVIP_ActionReqBookingResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentRollingRoomCntSMS")]
+		public ISingleResult<SUNCRM_GetAgentRollingRoomCntSMSResult> SUNCRM_GetAgentRollingRoomCntSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLFilter, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLFilter, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<SUNCRM_GetAgentRollingRoomCntSMSResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNVIP_GetTipsOptionLstResult
@@ -7653,6 +7662,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentRollingRoomCntSMSResult
+	{
+		
+		private string _wValue;
+		
+		public SUNCRM_GetAgentRollingRoomCntSMSResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(MAX)")]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
 				}
 			}
 		}
