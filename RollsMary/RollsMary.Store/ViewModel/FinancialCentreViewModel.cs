@@ -3004,7 +3004,7 @@ namespace RollsMary.Store.ViewModel {
                 }
             }
 
-            if (_CheckedCustomer != UcCustomerVM.wCustCName) {
+            if (_CheckedCustomer != UcCustomerVM.wCustCName && UcCustomerVM.wIsEnabled) {
                 //2019-09-17 如果沒有check過，這裡check一次
                 LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
                 _CheckedCustomer = UcCustomerVM.wCustCName;
@@ -7110,7 +7110,7 @@ namespace RollsMary.Store.ViewModel {
                     return true;
                 }
             } else {
-                if (__blackListMatchList.Where(s => s.pLogType == "CUST"&&!string.IsNullOrEmpty(s.pCustName) && s.pCustName == pCustName && s.IsMatch == true).Count() > 0) {
+                if (__blackListMatchList.Where(s => s.pLogType == "CUST" && !string.IsNullOrEmpty(s.pCustName) && s.pCustName == pCustName && s.IsMatch == true).Count() > 0) {
                     return true;
                 }
             }
