@@ -110,6 +110,7 @@ namespace RollsMary.Marker.ViewModel {
         private bool __LoadDataTrigger = true;
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         private string _CheckedCustomer = "";//當前已check黑名單客戶
+
         //用於記錄Hit中的黑名單
         private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
         #endregion "private properties"
@@ -512,7 +513,11 @@ namespace RollsMary.Marker.ViewModel {
 
                     Create_IOUSplitLst();
                 }
-                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "AGENT", UcCustomerVM.wAgentCodeIn, "", null, null, null, null);
+                //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+                if (UcAgentVM.wIsEnabled) {
+                    LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, "AGENT", UcCustomerVM.wAgentCodeIn, "", null, null, null, null);
+                }
+
             }
         }
 
