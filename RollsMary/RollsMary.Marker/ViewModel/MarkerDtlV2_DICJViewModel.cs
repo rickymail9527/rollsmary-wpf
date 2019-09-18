@@ -109,6 +109,8 @@ namespace RollsMary.Marker.ViewModel {
         private bool __SkipAmountTrigger = false; //for Flow call and skip AmountTrigger
         private bool __LoadDataTrigger = true;
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
+        //用於記錄Hit中的黑名單
+        private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
         #endregion "private properties"
 
         public override void Set_ViewModel() {
