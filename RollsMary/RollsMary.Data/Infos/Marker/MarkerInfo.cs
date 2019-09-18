@@ -1549,6 +1549,26 @@ namespace RollsMary.Data.Infos.Marker {
             }
         }
 
+
+        //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示
+        public List<DataContext.SUNERP.MarkerContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MarkerContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKey", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         // "SUNERP db"
         #region "SUNERP db"
         public List<DataContext.SUNERP.MarkerContext.GetTelebetWalletTranByRowIDResult> GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt, ref string pMsg) {

@@ -240,7 +240,16 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentOverdueMarkerSummaryByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileAppsSettingRp2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileHoldChipTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileOthers_ByAgentCodeInRp2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBPlayTranDtl_StoreRp.datasource">
@@ -301,6 +310,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCreditTranCapitalAmtRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCustBlackInfoByIDNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetExcelExportRp.datasource">

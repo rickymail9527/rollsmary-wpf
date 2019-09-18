@@ -199,6 +199,8 @@
     </Compile>
     <Compile Include="Service\AgentRepository.cs" />
     <Compile Include="Service\IAgentRepository.cs" />
+    <Compile Include="ViewModel\BlackListDtlViewModel.cs" />
+    <Compile Include="ViewModel\BlackListLstViewModel.cs" />
     <Compile Include="ViewModel\AgentContactLstViewModel.cs" />
     <Compile Include="ViewModel\AgentDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentExpCreditLstViewModel.cs" />
@@ -271,6 +273,12 @@
     <Compile Include="ViewModel\UserControls\UcPopUpControlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelInputViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\BlackListDtlView.xaml.cs">
+      <DependentUpon>BlackListDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BlackListLstView.xaml.cs">
+      <DependentUpon>BlackListLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AgentContactDtlView.xaml.cs">
       <DependentUpon>AgentContactDtlView.xaml</DependentUpon>
     </Compile>
@@ -494,6 +502,14 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\BlackListDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BlackListLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\AgentDtlV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -816,33 +832,6 @@
     <None Include="Service References\AgentService\AgentService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\AgentService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1117.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1118.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1119.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1120.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1123.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\AgentService\AgentService12.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -865,9 +854,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AgentService\AgentService19.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService191.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AgentService\AgentService2.xsd">
@@ -1210,6 +1196,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBFExpenseWithCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackList_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBTM_Api_EmptyCardRp.datasource">

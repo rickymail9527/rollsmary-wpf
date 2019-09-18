@@ -75,6 +75,9 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDatePeriod_txtDatePeriod = Lang.global_txtDateOfBirth });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.IDTypeOptionLst.OptionsAll, pUcList_ItemListName = Lang.wIDType });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtIDNo });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.CheckBox1, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCheckBox_Text = Lang.wIsDICJBlackList });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.CheckBox2, pSeq = 7, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCheckBox_Text = Lang.wIsCompBlackList });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.CheckBox3, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCheckBox_Text = Lang.wIsGroupBlackList });
 
                     _spvm.UcDateTimePeriodVM.IsShowDateShift = _spvm.UcDateTimePeriodVM.IsShowTime = false;
                     _spvm.UcDateTimePeriodVM.wFmDate = _spvm.UcDateTimePeriodVM.wToDate = null;
@@ -138,6 +141,9 @@ namespace RollsMary.Agent.ViewModel {
                 pRt.pEndBirthDate = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wToDate : null;
                 pRt.pIDType = _spvm.UcList1VM.SelectedValue;
                 pRt.pIDNo = _spvm.wText3;
+                pRt.pwIsDICJBlackList = (_spvm.wCheckBox1 == "Y") ? "Y" : "";
+                pRt.pwIsCompBlackList = (_spvm.wCheckBox2 == "Y") ? "Y" : "";
+                pRt.pwIsGroupBlackList = (_spvm.wCheckBox3 == "Y") ? "Y" : "";
                 pRt.bPageNum = UcPagerVM.PageNum;
                 pRt.bPageSize = UcPagerVM.PageSize;
                 //pRt.pCompNo = null;
