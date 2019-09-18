@@ -1,8 +1,7 @@
 ﻿using RollsMary.Data.DataContext.ReportContext;
-using System;
-using System.Xml.Linq;
-using System.Collections.Generic;
 using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
 
 namespace RollsMary.Data.RequestModels.Report {
     public class ReportTestModel {
@@ -434,5 +433,6 @@ namespace RollsMary.Data.RequestModels.Report {
         public char pStatus_char { get; set; }
         public string pShowSCMv3BOnly { get; set; }
         public string pAccountType { get; set; }
+        public string pMainCageCodeIn { get; set; }
     }
 }

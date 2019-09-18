@@ -1,12 +1,16 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Windows;
+using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel {
     /// <summary>
@@ -28,8 +32,14 @@ namespace RollsMary.Agent.ViewModel {
         #region Constructor
         public CustBlackListDtlViewModel(IAgentRepository repository) {
             _repository = repository;
+            ChkCompBlackLstSettingCommand = new RelayCommand<bool>(ChkCompBlackLstSetting);
         }
         #endregion
+
+        #region ICommand
+        public ICommand ChkCompBlackLstSettingCommand { get; set; }
+        #endregion
+
 
         #region getters and setters
         private GetCustBlackList_ByRowIDResult _CustBlackListResult;
@@ -72,6 +82,58 @@ namespace RollsMary.Agent.ViewModel {
                 return _UcCompanyVM;
             }
         }
+
+        //2019-08-23 黑名單類型為賭場黑名單時顯示多選不同賭場
+        private List<Option> _CompBlackLst = Share.Global.OptionLst.CompBlackOptionLst.Options;
+        public List<Option> CompBlackLst {
+            get { return _CompBlackLst; }
+            set {
+
+                Set(() => CompBlackLst, ref _CompBlackLst, value);
+            }
+        }
+
+        private ICommand _selectAllCommand;
+        public ICommand SelectAllCommand {
+            get {
+                if (_selectAllCommand == null) {
+                    _selectAllCommand = new RelayCommand(OnSelectAllCommand);
+                }
+                return _selectAllCommand;
+            }
+        }
+
+        private ICommand _unSelectAllCommand;
+        public ICommand UnSelectAllCommand {
+            get {
+                if (_unSelectAllCommand == null) {
+                    _unSelectAllCommand = new RelayCommand(OnUnSelectAllCommand);
+                }
+                return _unSelectAllCommand;
+            }
+        }
+
+        private void OnSelectAllCommand() {
+            if (CompBlackLst != null) {
+                foreach (var _item in CompBlackLst) {
+                    _item.IsSelected = true;
+                }
+            }
+
+        }
+        private void OnUnSelectAllCommand() {
+            if (CompBlackLst != null) {
+                foreach (var _item in CompBlackLst) {
+                    _item.IsSelected = false;
+                }
+            }
+
+        }
+        //2019-08-24 賭場黑名單 多選不同賭場可見性
+        private Visibility _VisCompBlackLst;
+        public Visibility VisCompBlackLst { get { return _VisCompBlackLst; } set { Set(() => VisCompBlackLst, ref _VisCompBlackLst, value); } }
+        private bool _wIsChecked;
+        public bool wIsChecked { get { return _wIsChecked; } set { Set(() => wIsChecked, ref _wIsChecked, value); } }
         #endregion
 
         #region public Function
@@ -95,7 +157,15 @@ namespace RollsMary.Agent.ViewModel {
             //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
             //    return false;
             //}
-            if (String.IsNullOrEmpty(CustBlackListResult.wCustCName) || String.IsNullOrEmpty(CustBlackListResult.wCustEName) || String.IsNullOrEmpty(CustBlackListResult.wIDNo)) {
+            CustBlackListResult.wCompBlackList = "";
+            if (CustBlackListResult.wIsCompBlackList == "Y") {
+                foreach (Option CompBlackListOpt in CompBlackLst) {
+                    if (CompBlackListOpt.IsSelected) {
+                        CustBlackListResult.wCompBlackList = CustBlackListResult.wCompBlackList + CompBlackListOpt.Key + ",";
+                    }
+                }
+            }
+            if (String.IsNullOrEmpty(CustBlackListResult.wCustCName) || String.IsNullOrEmpty(CustBlackListResult.wCustEName) || String.IsNullOrEmpty(CustBlackListResult.wIDNo) || (CustBlackListResult.wIsDICJBlackList == "N" && CustBlackListResult.wIsCompBlackList == "N" && CustBlackListResult.wIsGroupBlackList == "N") || (CustBlackListResult.wIsCompBlackList == "Y" && CustBlackListResult.wCompBlackList == "")) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
@@ -120,12 +190,32 @@ namespace RollsMary.Agent.ViewModel {
         #region private Function        
 
         private async void LoadData() {
+            foreach (var i in CompBlackLst) {
+                i.IsSelected = false;
+            }
+            wIsChecked = false;
+            ChkCompBlackLstSetting(wIsChecked);
             UcCompanyVM.wCompNo = LoginInfo.wCompNo;
-
             GetCustBlackList_ByRowIDRp _c = await _repository.GetCustBlackList_ByRowId((ParamIn == null) ? -1 : ((EditAgentMessage)ParamIn).RowId);
             CustBlackListResult = _c.wLst;
             if (CustBlackListResult != null) {
+                if (CustBlackListResult.wIsCompBlackList == "Y") {
+                    wIsChecked = true;
+                    ChkCompBlackLstSetting(wIsChecked);
+                    if (!string.IsNullOrEmpty(CustBlackListResult.wCompBlackList)) {
+                        foreach (string _to in CustBlackListResult.wCompBlackList.Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries)) {
+                            if (_to != "")
+                                foreach (var i in CompBlackLst) {
+                                    if (i.Key == _to) {
+                                        i.IsSelected = true;
+                                        break;
+                                    }
+                                }
+                        }
+                    }
+                }
                 IsEnable = false;
+
             } else {
                 IsEnable = true;
                 CustBlackListResult = new GetCustBlackList_ByRowIDResult() {
@@ -137,6 +227,10 @@ namespace RollsMary.Agent.ViewModel {
                     wSex = 'M',
                     wIDType = "ID",
                     wIDNo = "",
+                    wIsDICJBlackList = "N",
+                    wIsCompBlackList = "N",
+                    wIsGroupBlackList = "N",
+                    wCompBlackList = "",
                     wRemark = ""
                 };
                 Set_CommandEnable(CommandLst.DelCommand, false);
@@ -158,6 +252,13 @@ namespace RollsMary.Agent.ViewModel {
                 base.Run_CloseCommand();
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+            }
+        }
+
+        private void ChkCompBlackLstSetting(bool flag) {
+            VisCompBlackLst = Visibility.Collapsed;
+            if (flag) {
+                VisCompBlackLst = Visibility.Visible;
             }
         }
         #endregion

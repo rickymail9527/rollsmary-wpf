@@ -42,6 +42,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 if (pShareGrpStr.Contains("JJ")) {
                     _companiesStr += "JJ" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "36,43", StatusType.ALL) + "], ";
                 }
+                if (pShareGrpStr.Contains("EO")) {
+                    _companiesStr += "EO" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "54", StatusType.ALL) + "], ";
+                }
                 if (_companiesStr != "") {
                     pCompaniesStr = _companiesStr.Substring(0, _companiesStr.Length - 2);
                 }

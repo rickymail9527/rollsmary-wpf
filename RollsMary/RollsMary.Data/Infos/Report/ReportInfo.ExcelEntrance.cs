@@ -1603,6 +1603,13 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 黑名單報表 
+                //OP#26107,2019-08-26 黑名單報表
+                case "RCUSTBLACKLISTTRANLOGRPT":
+                    _rpt = new ExRptBlackListTranLog(__valCollect);
+                    break;
+                #endregion
+				
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

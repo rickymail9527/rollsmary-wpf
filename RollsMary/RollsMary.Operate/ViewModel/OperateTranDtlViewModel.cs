@@ -3148,7 +3148,7 @@ namespace RollsMary.Operate.ViewModel {
                 IsEnableNumDrag = false;
             }
 
-            if (__origPageActionType == ActionType.CONTINUE) {//續場的時候場地要可以修改
+            if (__origPageActionType == ActionType.CONTINUE || (OperateTranDtl.wSeqNo > 1 && OperateTranDtl.wLastSectionNo == 1 && OperateTranDtl.wStatusOperate == "1")) {//續場的時候場地要可以修改, 2019-09-03,R#61966,OP#27926,營運新增及修改問題,續場的時候設定中要可以修改場地
                 UcGameSiteVM.wIsEnabled = true;
             }
         }

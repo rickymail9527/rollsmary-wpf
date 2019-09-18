@@ -1584,7 +1584,7 @@ namespace RollsMary.Data.Infos.Rolling {
                     //Update PropsChipTran Status and rollTranRid
                     List<GetPropsChipTranResult> _lst = new List<GetPropsChipTranResult>();
                     GetPropsChipTranResult _data = new GetPropsChipTranResult();
-                    _data = _dc.GetPropsChipTran(pRt.pCompNo, pRt.pCageCodeIn, null, null, pRt.pChipCode, pRt.pCurrCode).Where(w => w.RowID == pRt.pFundInTranRid).FirstOrDefault();
+                    _data = _dc.GetPropsChipTran(pRt.pCompNo, pRt.pCageCodeIn, null, null, pRt.pChipCode, pRt.pCurrCode, null, null, 1, int.MaxValue).Where(w => w.RowID == pRt.pFundInTranRid).FirstOrDefault();
                     _data.wRollTranRid = pRt.pRollTranRid;
 
                     if (_scmAPIModel.errCd == 0) {

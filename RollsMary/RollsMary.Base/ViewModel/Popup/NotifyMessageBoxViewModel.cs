@@ -24,6 +24,15 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private string _backcolor_;
+        public string Backcolor {
+            get { return _backcolor_; }
+            set {
+                Set(() => Backcolor, ref _backcolor_, value);
+            }
+        }
+
+
         private System.Windows.TextAlignment _MsgAlignment = System.Windows.TextAlignment.Center;
         public System.Windows.TextAlignment MsgAlignment {
             get { return _MsgAlignment; }

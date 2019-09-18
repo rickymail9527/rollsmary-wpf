@@ -93,6 +93,8 @@ namespace RollsMary.Queue {
                 CallApi_SMS_SC(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SUNFACE) {
                 CallApi_SunFace(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.NOTIFYURL) {
+                CallApi_NotifyUrl(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -1543,7 +1545,7 @@ namespace RollsMary.Queue {
                                     _pTranType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
-                            ProcessSCMv3MoreThanEightMillionDailySMS(pDate,_pTranType);
+                            ProcessSCMv3MoreThanEightMillionDailySMS(pDate, _pTranType);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
@@ -1612,7 +1614,7 @@ namespace RollsMary.Queue {
                                     pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
                                 } else if (spParam.StartsWith("@pFromMarkerReturnDay")) {
                                     _pFromMarkerReturnDay = int.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                                } else if(spParam.StartsWith("@pToMarkerReturnDay")) {
+                                } else if (spParam.StartsWith("@pToMarkerReturnDay")) {
                                     _pToMarkerReturnDay = int.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
                                 } else if (spParam.StartsWith("@pYearMth")) {
                                     _pYearMth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
@@ -1865,6 +1867,13 @@ namespace RollsMary.Queue {
             if (pData.wApiName.StartsWith("SUNPBX")) {
                 pIsFind = true;
                 ProcessSUNPBX(pData);
+            }
+        }
+
+        private void CallApi_NotifyUrl(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wApiName.StartsWith("NotifyUrl")) {
+                pIsFind = true;
+                ProcessNotifyUrl(pData);
             }
         }
 

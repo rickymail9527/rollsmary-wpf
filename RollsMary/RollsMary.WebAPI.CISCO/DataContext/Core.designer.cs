@@ -3958,6 +3958,8 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 		
 		private string _wAccountTypeName;
 		
+		private string _wIsHighlyValued;
+		
 		public SC_GetCallerInfoResult()
 		{
 		}
@@ -4166,6 +4168,22 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 				if ((this._wAccountTypeName != value))
 				{
 					this._wAccountTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHighlyValued", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsHighlyValued
+		{
+			get
+			{
+				return this._wIsHighlyValued;
+			}
+			set
+			{
+				if ((this._wIsHighlyValued != value))
+				{
+					this._wIsHighlyValued = value;
 				}
 			}
 		}

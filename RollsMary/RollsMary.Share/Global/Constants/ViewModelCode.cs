@@ -94,6 +94,8 @@
         public const string AGENTREMARKHISLST = "AGENTREMARKHISLST";
         public const string AGENTRECENTREMARKHIS = "AGENTRECENTREMARKHIS";
         public const string GROUPMARKERSET = "GROUPMARKERSET";
+        public const string BLACKLISTLST = "BLACKLISTLST";
+        public const string BLACKLISTDTL = "BLACKLISTDTL";
         //public const string AGENTROVEDTL = "AGENTROVEDTL";
         //public const string AGENTROVELST = "AGENTROVELST";
         //public const string AGENTROVETRANLST = "AGENTROVETRANLST";

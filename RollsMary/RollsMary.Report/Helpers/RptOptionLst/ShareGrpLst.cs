@@ -9,6 +9,7 @@ namespace RollsMary.Report.Helpers.RptOptionLst {
                 Options.Add(new Option() { Key = "XX", Title = "XX" });
                 Options.Add(new Option() { Key = "ZZ", Title = "ZZ" });
                 Options.Add(new Option() { Key = "JJ", Title = "JJ" });
+                Options.Add(new Option() { Key = "EO", Title = "EO" });
             }
         }
 
