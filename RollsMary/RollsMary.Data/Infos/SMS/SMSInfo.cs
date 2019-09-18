@@ -3879,18 +3879,14 @@ namespace RollsMary.Data.Infos.SMS {
 
                                         #region OP#33678
                                         if (_smsTypeToIOURelatedAgentLst.Contains(pRt.pSMSType)) {
-                                            var _creditlabelLsts = _dc.GetAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                            var _thisAgentCreditlabel = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
 
-                                            if (_creditlabelLsts.Count > 0) {
-                                                _IsSendToRelatedAgentFollower = true;
-                                            } else {
-                                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
-                                                    _creditlabelLsts = _dc.GetAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
+                                            foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                                var _creditlabelLsts = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
 
-                                                    if (_creditlabelLsts.Count > 0) {
-                                                        _IsSendToRelatedAgentFollower = true;
-                                                        break;
-                                                    }
+                                                if (_creditlabelLsts.Count > 0 || _thisAgentCreditlabel.Count > 0) {
+                                                    _IsSendToRelatedAgentFollower = true;
+                                                    break;
                                                 }
                                             }
 

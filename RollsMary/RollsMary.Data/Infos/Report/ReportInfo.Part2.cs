@@ -62,7 +62,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptOutstandingCommResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptOutstandingComm(pFmYearMth, pToYearMth, pAgentCodeIn, pLineGrp, pLocationGrp, pIncludeInactiveAccount).ToList();
+                    _return = _db.GetRptOutstandingComm(pFmYearMth, pToYearMth, pAgentCodeIn, pLineGrp, pLocationGrp).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -647,7 +647,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRptRollingSumResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFromDate, pToDate, pYearMth, pRollingAmt, pIncludeOthLineGrp, pLineGrp,
-                        pGroupByCardCode, pGroupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pAgentCodeIn_CompRelate, pIsSpecialCashAcc, 
+                        pGroupByCardCode, pGroupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pAgentCodeIn_CompRelate, pIsSpecialCashAcc,
                         pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet, pLang, pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling)
                         .Where(q => pLineGrp == "" || q.wLineGrp == pLineGrp || q.wViewGrp == pLineGrp).ToList();
                 }

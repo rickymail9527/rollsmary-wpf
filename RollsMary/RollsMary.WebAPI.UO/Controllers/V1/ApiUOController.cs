@@ -2524,7 +2524,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
             }
             if (_isValid) {
                 _resultLst = _webApiInfo.UO_GetAgentPhotoByAgentCodeInWithType(_rp.agent_codein, "ID", ref __errMsg);
-                if (_resultLst.wFileData != null)
+                if (_resultLst != null && _resultLst.wFileData != null)
                     _rtnArr = _resultLst.wFileData.ToArray();
 
             }

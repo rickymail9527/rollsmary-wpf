@@ -131,6 +131,7 @@
     <Compile Include="Helpers\RptOptionLst\ContactTranStatusLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranSubCategoryLst.cs" />
     <Compile Include="Helpers\RptOptionLst\LogGroupTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\LogTransferTypeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\OperateGameSiteOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PokerChipCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PokerCurrCodeLst.cs" />

@@ -5,7 +5,7 @@ using System;
 using System.Configuration;
 using System.ServiceModel;
 
-namespace RollsMary.WebAPI.SUN.Service {
+namespace RollsMary.WebAPI.SUN.Service.CRMReport {
     public class CRMReportRepository : ICRMReportRepository {
         private static readonly EndpointAddress CRM_ReportEndpointAddress = new EndpointAddress(ConfigurationManager.AppSettings["CRM_EndPointAddress"] + "ReportService.svc");
 
