@@ -1761,6 +1761,8 @@ namespace RollsMary.Marker.ViewModel {
             pTM.wDepositor = UcCustomerVM.wCustCName;
             pTM.wIDNo = wIDNo;
             pTM.wFuncCd = FunctionCd;
+            //是否中了黑名單
+            pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
             pTM.TransferDtl = new System.Collections.Generic.List<TransferModelDtl>();
 
             TransferModelExtend TCME = new TransferModelExtend();
@@ -4211,38 +4213,88 @@ namespace RollsMary.Marker.ViewModel {
         private async void LoadBlackListInfoByMatchKey(int pCompNo, string pLogType, string pAgentCodeIn, string pCustFromDB, long? pCustomerRID, string pCustName, string pCustIDNo, DateTime? pCustBirthDate) {
             if (!string.IsNullOrEmpty(pCustName) || !string.IsNullOrEmpty(pAgentCodeIn)) {
                 var _rp = await __repository.GetBlackListInfoByMatchKey(new GetBlackListInfoByMatchKeyRt { pCompNo = pCompNo, pLogType = pLogType, pAgentCodeIn = pAgentCodeIn, pCustFromDB = pCustFromDB, pCustomerRID = pCustomerRID, pCustName = pCustName, pCustIDNo = pCustIDNo, pCustBirthDate = pCustBirthDate });
-                if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
-                    string _blackListInfo = "";
-                    string _blackCName = "";
-                    if (pLogType == "AGENT") {
-                        _blackCName = Lang.txtAgentBlackCName;
-                    }
-                    if (pLogType == "CUST") {
-                        _blackCName = Lang.txtCustBlackCName;
-                    }
-                    foreach (var item in _rp.wLst) {
-                        string _blackBirthDate = "";
-                        if (item.BirthDate != null) {
-                            _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
+                if (_rp.msg == "OK") {
+                    //記錄有提示的黑名單
+                    bool _isMatch = (_rp.wLst != null && _rp.wLst.Count() > 0);
+                    AddBlackListMatch(pLogType, pAgentCodeIn, pCustomerRID, pCustName, _isMatch);
+                    if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                        string _blackListInfo = "";
+                        string _blackCName = "";
+                        if (pLogType == "AGENT") {
+                            _blackCName = Lang.txtAgentBlackCName;
                         }
-                        string _blackListLogCondition = "";
-                        _blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
-                        string _blackListType = "";
-                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+                        if (pLogType == "CUST") {
+                            _blackCName = Lang.txtCustBlackCName;
+                        }
+                        foreach (var item in _rp.wLst) {
+                            string _blackBirthDate = "";
+                            if (item.BirthDate != null) {
+                                _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
+                            }
+                            string _blackListLogCondition = "";
+                            _blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
+                            string _blackListType = "";
+                            _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
 
-                        _blackListInfo += string.Format("{0}: {1}, {2}: {3}, {4}: {5}, {6}: {7}, {8}: {9}, [{11}]\n",
-                                               _blackCName, item.BlackListName,
-                                               Lang.txtBlackListTransliterate, item.BlackListTransliterate,
-                                               Lang.txtBlackListBirthDate, _blackBirthDate,
-                                               Lang.txtBlackListIDNo, item.IDNo,
-                                               Lang.txtBlackListLogCondition, _blackListLogCondition,
-                                               Lang.txtBlackListType, _blackListType);
-                        // _blackListInfo = _blackListInfo + _blackCName + item.BlackListName + "，" + Lang.txtBlackListBirthDate + "：" + _blackBirthDate + " " + Lang.txtBlackListIDNo + "：" + item.IDNo + " " + Lang.txtBlackListType + "：" + _BlackListType + "\n";
+                            _blackListInfo += string.Format("{0}: {1}, {2}: {3}, {4}: {5}, {6}: {7}, {8}: {9}, [{11}]\n",
+                                                   _blackCName, item.BlackListName,
+                                                   Lang.txtBlackListTransliterate, item.BlackListTransliterate,
+                                                   Lang.txtBlackListBirthDate, _blackBirthDate,
+                                                   Lang.txtBlackListIDNo, item.IDNo,
+                                                   Lang.txtBlackListLogCondition, _blackListLogCondition,
+                                                   Lang.txtBlackListType, _blackListType);
+                            // _blackListInfo = _blackListInfo + _blackCName + item.BlackListName + "，" + Lang.txtBlackListBirthDate + "：" + _blackBirthDate + " " + Lang.txtBlackListIDNo + "：" + item.IDNo + " " + Lang.txtBlackListType + "：" + _BlackListType + "\n";
 
+                        }
+                        ShowMessage(DialogType.PopupInfo, _blackListInfo, 6, false, Lang.msgBlackNotice);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
-                    ShowMessage(DialogType.PopupInfo, _blackListInfo, 6, false, Lang.msgBlackNotice);
                 }
             }
+        }
+
+
+        /// <summary>
+        /// 記錄現時的戶口或客人是否中了黑名單
+        /// </summary>
+        private void AddBlackListMatch(string pLogType, string pAgentCodeIn, long? pCustomerRID, string pCustName, bool pIsMatch) {
+            BlackListMatchModel _item = __blackListMatchList.Where(s => s.pLogType == pLogType && s.pAgentCodeIn == pAgentCodeIn && s.pCustomerRID == pCustomerRID && s.pCustName == pCustName).FirstOrDefault();
+            if (_item != null) {
+                __blackListMatchList.Remove(_item);
+            }
+            __blackListMatchList.Add(new BlackListMatchModel() {
+                pLogType = pLogType,
+                pAgentCodeIn = pAgentCodeIn,
+                pCustomerRID = pCustomerRID,
+                pCustName = pCustName,
+                IsMatch = pIsMatch
+            });
+        }
+
+        /// <summary>
+        /// Check是否黑名單記錄
+        /// </summary>
+        /// <param name="pAgentCodeIn"></param>
+        /// <param name="pCustomerRID"></param>
+        /// <param name="pCustName"></param>
+        /// <returns></returns>
+        private bool CheckIsBlackListTran(string pAgentCodeIn, long? pCustomerRID, string pCustName) {
+            if (__blackListMatchList.Where(s => s.pLogType == "AGENT" && s.pAgentCodeIn == pAgentCodeIn && s.IsMatch == true).Count() > 0) {
+                return true;
+            }
+            if (pCustomerRID != null) {
+                if (__blackListMatchList.Where(s => s.pLogType == "CUST" && s.pCustomerRID == pCustomerRID && s.IsMatch == true).Count() > 0) {
+                    return true;
+                }
+            } else {
+                if (__blackListMatchList.Where(s => s.pLogType == "CUST" && !string.IsNullOrEmpty(s.pCustName) && s.pCustName == pCustName && s.IsMatch == true).Count() > 0) {
+                    return true;
+                }
+            }
+
+
+            return false;
         }
 
     }
