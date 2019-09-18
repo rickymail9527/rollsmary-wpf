@@ -623,6 +623,11 @@ namespace RollsMary.Agent.ViewModel {
                                 }
                             }
                         }
+                        if (_rtn.wResult != null) {
+                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                            Run_CloseCommand(PopupResultType.Success);
+                        }
+
 
                         //    if (_rtn.wResult != null && LoginInfo.wLineGrp == "" && AgentDtlResult.wAuthIdentity != "MDBOSS") {
                         //        string _contentChangeStr = "";
