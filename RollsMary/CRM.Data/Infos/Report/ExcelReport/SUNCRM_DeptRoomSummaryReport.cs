@@ -18,6 +18,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             var _filter = new Dictionary<string, string>();
             _filter.Add("pADAccount", @params["pADAccount"]);
             _filter.Add("pRegion", @params["pRegion"]);
+            _filter.Add("pIncludeLongRoom", @params["pLongRoom"]);
             _filter.Add("pHotelRID", @params["pHotelRID"]);
             _filter.Add("pStartDate", @params["pStartDate"]);
             _filter.Add("pEndDate", @params["pEndDate"]);

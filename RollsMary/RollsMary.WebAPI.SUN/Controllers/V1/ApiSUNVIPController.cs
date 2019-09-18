@@ -2133,6 +2133,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _params += "pReport=SUNCRM_GETDEPTROOMSUMMARYRPT&";
                     _params += $"{nameof(pRt.pADAccount)}={pRt.pADAccount}&";
                     _params += $"{nameof(pRt.pRegion)}={pRt.pRegion}&";
+                    _params += $"{nameof(pRt.pLongRoom)}={pRt.pLongRoom}&";
                     _params += $"{nameof(pRt.pHotelRID)}={pRt.pHotelRID}&";
                     _params += $"{nameof(pRt.pStartDate)}={pRt.pStartDate}&";
                     _params += $"{nameof(pRt.pEndDate)}={pRt.pEndDate}";

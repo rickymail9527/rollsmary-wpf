@@ -381,6 +381,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         public string pRegion { get; set; }
 
         [XmlAttribute]
+        [JsonProperty("longRoom")]
+        public string pLongRoom { get; set; }
+
+        [XmlAttribute]
         [JsonProperty("hotelRID")]
         public long pHotelRID { get; set; }
 
