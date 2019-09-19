@@ -1471,7 +1471,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
 
                                 // OP#33709
-                                _agentCodeDisplay = string.Format("[{0}](rollsmary://{1})", _agent.wAgentCode_Display, _agent.wAgentCodeIn);
+                                _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", _agent.wAgentCode_Display, _agent.wAgentCodeIn, _agent.wCName);
 
                                 // 本戶標籤:
                                 _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
@@ -1482,7 +1482,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
                                 foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
-                                    _agentCodeDisplay = string.Format("[{0}](rollsmary://{1})", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn);
+                                    _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn, agentRelation.wCName);
                                     // 相關戶口:
                                     _SMSIOUResult.wAgentRelateStr += (string.IsNullOrEmpty(_SMSIOUResult.wAgentRelateStr) ? "" : ", ") + _agentCodeDisplay;
 
@@ -1571,7 +1571,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
 
                                 // OP#33709
-                                _agentCodeDisplay = string.Format("[{0}](rollsmary://{1})", _agent.wAgentCode_Display, _agent.wAgentCodeIn);
+                                _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", _agent.wAgentCode_Display, _agent.wAgentCodeIn, _agent.wCName);
 
                                 // 本戶標籤:
                                 _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
@@ -1582,7 +1582,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
                                 foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
-                                    _agentCodeDisplay = string.Format("[{0}](rollsmary://{1})", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn);
+                                    _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn, agentRelation.wCName);
                                     // 相關戶口:
                                     _SMSIOUResult.wAgentRelateStr += (string.IsNullOrEmpty(_SMSIOUResult.wAgentRelateStr) ? "" : ", ") + _agentCodeDisplay;
 
