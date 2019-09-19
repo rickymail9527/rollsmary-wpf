@@ -108,7 +108,7 @@
                                 </StackPanel>
 
                                 <!--  Poker Nick Name  -->
-                                <StackPanel
+                                <!--<StackPanel
                                     Grid.Row="1"
                                     Grid.Column="0"
                                     Orientation="Vertical">
@@ -126,7 +126,7 @@
                                         IsEnabled="{Binding IsEditMode}"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding PokerReserveData.PokerNickName, Mode=TwoWay}" />
-                                </StackPanel>
+                                </StackPanel>-->
 
                                 <!--  賭局類型/活動組ID  -->
                                 <StackPanel

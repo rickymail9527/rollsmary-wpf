@@ -79,7 +79,7 @@ namespace RollsMary.Others.ViewModel {
                     });
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusExchangeOptLst.Options, pUcList_ItemListName = Lang.wTradingStatus });
+                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusExchangeOptLst.Options.Where(q => q.Key != "R").ToList(), pUcList_ItemListName = Lang.wTradingStatus });
 
                     _spvm.UcList1VM.SelectedValue = "0";
                     _spvm.UcList2VM.SelectedValue = "A";

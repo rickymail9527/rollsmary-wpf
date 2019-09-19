@@ -350,6 +350,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         public string wCode { get; set; }
 
         [XmlAttribute]
+        [JsonProperty("region")]
+        public string wRegion { get; set; }
+
+        [XmlAttribute]
         [JsonProperty("cname")]
         public string wCName { get; set; }
 

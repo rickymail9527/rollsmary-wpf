@@ -9,6 +9,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string Location { get; set; }
         public int CompNo { get; set; }
         public string CageCodeIn { get; set; }
+        public string CageCName { get; set; }
         public DateTime RemittanceDate { get; set; }
         public DateTime CrtTimestamp { get; set; }
         public string AgentCodeIn { get; set; }
