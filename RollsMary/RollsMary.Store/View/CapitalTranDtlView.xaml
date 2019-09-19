@@ -69,13 +69,18 @@
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                <StackPanel Orientation="Horizontal" MinWidth="250" Visibility="{Binding VisCapitalM}" IsEnabled="{Binding IsInsertMode}">
+                                <StackPanel Orientation="Horizontal" MinWidth="220" Visibility="{Binding VisCapitalM}" IsEnabled="{Binding IsInsertMode}">
                                     <TextBlock Text="{x:Static lang:Lang.txtIssueInterestDate}" Style="{StaticResource LabelStyle}" />
                                     <TextBox Text="{Binding wDayIssueInterest}" Style="{StaticResource TextBoxStyle}" DataContext="{Binding CapitalTranResult}"/>
                                 </StackPanel>
-                                <StackPanel Orientation="Vertical" Margin="0,5,0,0" Visibility="{Binding VisCapitalM}" >
-                                    <CheckBox Content="{x:Static lang:Lang.txtwMIType}" IsChecked="{Binding IswMIType}"  IsEnabled="{Binding IsInsertMode}" />
+                                <!--2019-09-16 月息單管理 ->修改（綜合理財）UI ADD 新月息-->
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisCapitalM}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtwMIType}" Style="{StaticResource LabelStyle}"></TextBlock>
+                                    <CheckBox Content="" VerticalAlignment="Center" HorizontalAlignment="Center" 
+                                      IsEnabled="{Binding IsInsertMode}"
+                                      IsChecked="{Binding IswMIType,Mode=TwoWay}" />
                                 </StackPanel>
+                                <!--2019-09-16 月息單管理 ->修改（綜合理財）UI ADD 新月息 END-->
                             </StackPanel>
                             
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding IsInsertMode}">
