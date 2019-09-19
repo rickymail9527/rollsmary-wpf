@@ -9,7 +9,6 @@ using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Web;
-using System.Windows;
 
 namespace RollsMary.Data.Infos {
 
@@ -661,6 +660,10 @@ namespace RollsMary.Data.Infos {
                     break;
                 case "RREMITTANCERPTV2":
                     _rpt = new ExRptRemittanceReportV2(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
+                case "RREMITTANCERPTV2Cage":
+                    _rpt = new ExRptRemittanceReportV2_Cage(__valCollect);
                     //_rtnArr = ExportRptRemittance(pIsReturnStream);
                     break;
 
@@ -1591,6 +1594,13 @@ namespace RollsMary.Data.Infos {
                 #region 
                 case "POKERCOUNTERBAL":
                     _rpt = new ExRptRptPokerCounterBal(__valCollect);
+                    break;
+                #endregion
+
+                #region 黑名單報表 
+                //OP#26107,2019-08-26 黑名單報表
+                case "RCUSTBLACKLISTTRANLOGRPT":
+                    _rpt = new ExRptBlackListTranLog(__valCollect);
                     break;
                 #endregion
 

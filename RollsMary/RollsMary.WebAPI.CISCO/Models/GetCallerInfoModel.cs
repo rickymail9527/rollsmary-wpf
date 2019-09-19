@@ -60,6 +60,9 @@ namespace RollsMary.WebAPI.CISCO.Models {
         [JsonProperty(PropertyName = "agent_vipLevel_remark")]
         public string wAccountTypeName { get; set; }
 
+        [JsonProperty(PropertyName = "is_highly_valued")]
+        public string wIsHighlyValued { get; set; }
+
         [JsonProperty(PropertyName = "record_count")]
         public int wRecordCount { get; set; }
 

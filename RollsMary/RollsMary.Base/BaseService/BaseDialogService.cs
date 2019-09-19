@@ -11,12 +11,13 @@ namespace RollsMary.Base.ViewModel {
         /// <summary>
         /// Function for show message
         /// </summary>
-        public void ShowMessage(DialogType pDialogType, string pMessage, int pTimeOutSec = 6, bool pPopupCloseMsg = false) {
+        public void ShowMessage(DialogType pDialogType, string pMessage, int pTimeOutSec = 6, bool pPopupCloseMsg = false, string pTitle = "") {
 
             if (!pMessage.Contains("SecurityNegotiationException")) {
                 Messenger.Default.Send(new DialogMessage {
                     dialogType = pDialogType,
                     Message = pMessage,
+                    Title = pTitle,
                     timeoutInMilliseconds = pTimeOutSec * 1000,
                     PopupCloseMsg = pPopupCloseMsg
                 });

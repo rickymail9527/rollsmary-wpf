@@ -20,5 +20,9 @@ namespace RollsMary.Agent.View {
             base.ResetViewModel();
             this.DataContext = ViewModel.ViewModelLocator.CustBlackListDtl(null);
         }
+
+        private void BaseCore_Loaded(object sender, System.Windows.RoutedEventArgs e) {
+
+        }
     }
 }

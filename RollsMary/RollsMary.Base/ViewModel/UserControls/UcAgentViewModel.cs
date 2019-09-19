@@ -878,6 +878,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 case "SETTLETRANINSTANTLST":
                     return "B,COMM";
                 case "BPLAY_DTL":
+                    return "B,STORE,IOU"; //2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
                 case "BPLAY_EXCHANGE":
                 case "BPLAY_LST":
                 //case "BPLAY_SETTING":
@@ -1008,6 +1009,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 case "TABLETRANDTL":
                 case "TABLETRANLST":
                     return "WINLOSS";
+                case "ROLLCENTERDTL":
+                    return "STORE,IOU";//2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
                 default:
                     return "";
             }
