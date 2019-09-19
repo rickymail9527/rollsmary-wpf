@@ -285,6 +285,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         [XmlAttribute]
         [JsonProperty("content")]
         public string wMessage { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("file")]
+        public string wFile { get; set; }
     }
 
     public class getDeptRoomOptionSetRp : SUNVIPApiResponseBase {
@@ -428,6 +432,17 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     }
 
     public class GetAgentRollingRoomCntSMSRp : SUNVIPApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
+    }
+
+    [JsonObject]
+    public class GetDeptRoomRequestChatImageRt {
+        [JsonProperty("file")]
+        public string pFileStreamID { get; set; }
+    }
+
+    public class GetDeptRoomRequestChatImageRp : SUNVIPApiResponseBase {
         [JsonProperty("result")]
         public string wResult { get; set; }
     }
