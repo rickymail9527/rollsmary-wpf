@@ -32,6 +32,12 @@ namespace IM.WebAPI.Controllers.V1 {
                 }
             }
 
+            var data = Convert.FromBase64String(pRt.pImageData);
+            if (data.Length > 1024 * 1024) {
+                _rp.wSuccess = false;
+                _rp.wMessage = "Image data is too large! please use less than 1MB image file";
+            }
+
             if (_rp.wSuccess) {
                 SendMessage(pRt.pRequestNo, pRt.pDeptCd_CRM, pRt.pUserId, pRt.pUserName, pRt.pMessage, pRt.pImageData, pRt.pImageExt, pRt.pImageName);
 
@@ -52,6 +58,7 @@ namespace IM.WebAPI.Controllers.V1 {
                 await xmpp.EnterRoom(nickname, XMPPHelper.RoomId_Prefix + requestNo);
                 if (!String.IsNullOrWhiteSpace(imageData)) {
                     var data = Convert.FromBase64String(imageData);
+
                     isSuccess = await xmpp.SendGroupChatMessageWithFile(message, new[] { new eFile() {
                         wFileDataStreamID = Guid.NewGuid(),
                         wFileData = data,
