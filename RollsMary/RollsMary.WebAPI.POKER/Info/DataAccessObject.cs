@@ -423,7 +423,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
                                     PokerAgentRollRID = item.PokerAgentRollRID,
                                     RoomCName = item.RoomCName,
-                                    RoomEName = item.wRoomEName,
+                                    RoomEName = item.RoomEName,
                                     TableCName = item.TableCName,
                                     TableEName = item.TableEName,
                                     TableRID = item.TableRID,

@@ -5368,7 +5368,7 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		
 		private string _RoomCName;
 		
-		private string _wRoomEName;
+		private string _RoomEName;
 		
 		private string _TableCName;
 		
@@ -5590,18 +5590,18 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRoomEName", DbType="NVarChar(50)")]
-		public string wRoomEName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RoomEName", DbType="NVarChar(50)")]
+		public string RoomEName
 		{
 			get
 			{
-				return this._wRoomEName;
+				return this._RoomEName;
 			}
 			set
 			{
-				if ((this._wRoomEName != value))
+				if ((this._RoomEName != value))
 				{
-					this._wRoomEName = value;
+					this._RoomEName = value;
 				}
 			}
 		}

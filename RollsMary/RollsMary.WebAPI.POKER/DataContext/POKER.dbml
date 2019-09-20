@@ -560,7 +560,7 @@
       <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="RoomCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRoomEName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RoomEName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="TableCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="TableEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="PokerTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
