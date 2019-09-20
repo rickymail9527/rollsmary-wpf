@@ -3,11 +3,13 @@ using RollsMary.Share;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SUN.CRMReportService;
 using RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext;
 using RollsMary.WebAPI.SUN.Helper;
 using RollsMary.WebAPI.SUN.IMService;
 using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
+using RollsMary.WebAPI.SUN.Service;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -2103,6 +2105,58 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wResponeStatusLst = _fiterLst(_lst, "ResponeStatus");
                     _rp.wRequestStatusLst = _fiterLst(_lst, "RequestStatus");
                     _rp.wAgentLevelLst = _fiterLst(_lst, "AgentLevel");
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 5.5 酒店房间报表
+        [HttpPost]
+        public JsonResult<getDeptRoomSummaryReportRp> getDeptRoomSummaryReport([FromBody]getDeptRoomSummaryReportRt pRt) {
+            var _rp = new getDeptRoomSummaryReportRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _params = string.Empty;
+                if (pRt != null) {
+                    _params += "pReport=SUNCRM_GETDEPTROOMSUMMARYRPT&";
+                    _params += $"{nameof(pRt.pADAccount)}={pRt.pADAccount}&";
+                    _params += $"{nameof(pRt.pRegion)}={pRt.pRegion}&";
+                    _params += $"{nameof(pRt.pHotelRID)}={pRt.pHotelRID}&";
+                    _params += $"{nameof(pRt.pStartDate)}={pRt.pStartDate}&";
+                    _params += $"{nameof(pRt.pEndDate)}={pRt.pEndDate}";
+                }
+
+                var _repository = new CRMReportRepository();
+                var _token = _repository.GetAccessToken(new GetAccessTokenRt { pParam = _params });
+                if (_token?.msg == "OK") {
+                    var _rpt = _repository.GetExcelReport(new GetExcelReportRt { wReportToken = _token.bToken });
+
+                    if (_rpt?.msg == "OK") {
+                        if (_rpt.pData?.Length > 0) {
+                            _rp.wResult = Convert.ToBase64String(_rpt.pData);
+                        }
+                    } else {
+                        if (_rpt != null) {
+                            _rp.wCode = _rpt.ErrCode ?? 999;
+                            _rp.wSuccess = false;
+                            _rp.wMessage = _rpt.msg;
+                        }
+                    }
+                } else {
+                    if (_token != null) {
+                        _rp.wCode = _token.ErrCode ?? 999;
+                        _rp.wSuccess = false;
+                        _rp.wMessage = _token.msg;
+                    }
                 }
             } catch (Exception e) {
                 _rp.wCode = 999;
