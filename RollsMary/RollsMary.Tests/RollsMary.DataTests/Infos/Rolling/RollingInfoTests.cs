@@ -3314,35 +3314,28 @@ namespace RollsMary.Data.Infos.Rolling.Tests {
         }
 
         [Test()]
-        public void GetRollingCenterPitLstTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRollingCenterPitLst"))
-            {
+        public void GetRollingCenterPitLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetRollingCenterPitLst")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRollingCenterPitLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<RollsMary.Data.DataContext.RollingContext.GetRollingCenterPitLstResult> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetRollingCenterPitLst(JsonConvert.DeserializeObject<GetRollingCenterPitLstRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(RollsMary.Data.DataContext.RollingContext.GetRollingCenterPitLstResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -3350,24 +3343,19 @@ namespace RollsMary.Data.Infos.Rolling.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
- 
+
         [Test()]
         public void SetActionRemoteOperationTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SetActionRemoteOperation")) {

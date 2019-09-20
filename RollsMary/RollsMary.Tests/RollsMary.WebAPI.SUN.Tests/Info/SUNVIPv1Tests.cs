@@ -1550,18 +1550,15 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         }
 
         [Test()]
-        public void GetAgentRollingRoomCntSMSTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentRollingRoomCntSMS"))
-            {
+        public void GetAgentRollingRoomCntSMSTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentRollingRoomCntSMS")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentRollingRoomCntSMS").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string msg = ". Msg => ";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
@@ -1569,32 +1566,25 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
                     msg += "J: " + _t.wInputJson + "; ";
 
-                    try
-                    {
-                        if (Func.IsUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.GetAgentRollingRoomCntSMS(JsonConvert.DeserializeObject<GetAgentRollingRoomCntSMSRt>(_t.wInputJson));
                                 msg += "Called; ";
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
-                        } else
-                        {
+                        } else {
                             msg += "F@T; ";
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             msg += "F@A; ";
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         msg += "F@B; ";
@@ -1603,17 +1593,12 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg + msg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -1623,18 +1608,15 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
 
         [Test()]
-        public void GetDeptRoomSummaryReportTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetDeptRoomSummaryReport"))
-            {
+        public void GetDeptRoomSummaryReportTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetDeptRoomSummaryReport")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDeptRoomSummaryReport").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string msg = ". Msg => ";
                 string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
@@ -1642,33 +1624,25 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
                     msg += "J: " + _t.wInputJson + "; ";
 
-                    try
-                    {
-                        if (Func.IsUnitTestCase(_t.wType))
-                        {
-                            using (TransactionScope scope = new TransactionScope())
-                            {
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.GetDeptRoomSummaryReport(JsonConvert.DeserializeObject<GetDeptRoomSummaryReportRt>(_t.wInputJson));
                                 msg += "Called; ";
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
-                        }
-                        else
-                        {
+                        } else {
                             msg += "F@T; ";
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             msg += "F@A; ";
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         msg += "F@B; ";
@@ -1677,17 +1651,12 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg + msg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));

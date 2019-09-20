@@ -110,43 +110,33 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
         }
 
         [Test()]
-        public void GetCodeDictTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetCodeDict"))
-            {
+        public void GetCodeDictTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetCodeDict")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCodeDict").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     LookUpLangLst _result = null;
                     List<LookUpLangLst> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCodeDict(_t.wInputJson);
                         _rtnList = new List<LookUpLangLst>();
-                        if (_result != null)
-                        {
-                            if (_result.wSuccess == true)
-                            {
+                        if (_result != null) {
+                            if (_result.wSuccess == true) {
                                 _result = new LookUpLangLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
-                            }
-                            else if (_result.wMsg != null)
-                            {
+                            } else if (_result.wMsg != null) {
                                 _t.wRtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
-                            }
-                            else
-                            {
+                            } else {
                                 _t.wRtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
@@ -154,31 +144,23 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentInfoLst), __testresultlist);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
                         errMsg = _testResultDtlModel.wTestResultMessage;
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -187,75 +169,57 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
         }
 
         [Test()]
-        public void GetAgentSMSByPhoneNoBySequenceTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentSMSByPhoneNoBySequence"))
-            {/*AgentSMSByPhoneNoBySequenceLst*/
+        public void GetAgentSMSByPhoneNoBySequenceTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentSMSByPhoneNoBySequence")) {/*AgentSMSByPhoneNoBySequenceLst*/
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSMSByPhoneNoBySequence").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     AgentSMSByPhoneNoBySequenceLst _result = null;
                     List<AgentSMSByPhoneNoBySequenceLst> _rtnList = null;
-                    try
-                    {
+                    try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentSMSByPhoneNoBySequence(_t.wInputJson);
                         _rtnList = new List<AgentSMSByPhoneNoBySequenceLst>();
-                        if (_result != null)
-                        {
-                            if (_result.wSuccess == true)
-                            {
+                        if (_result != null) {
+                            if (_result.wSuccess == true) {
                                 _result = new AgentSMSByPhoneNoBySequenceLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
-                            }
-                            else if (_result.wMsg != null)
-                            {
+                            } else if (_result.wMsg != null) {
                                 _t.wRtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                                 _rtnList = null;
-                            }
-                            else
-                            {
+                            } else {
                                 _t.wRtnMsg = "Wrong parameter.";
                                 _rtnMsg = "Wrong parameter.";
                                 _rtnList = null;
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentInfoLst), __testresultlist);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUN_GetAgentSMSByPhoneNoBySequenceResult), __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
                         errMsg = _testResultDtlModel.wTestResultMessage;
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
