@@ -1977,6 +1977,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			pMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<GetAgentExistsResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.CheckAgentIsCategoryInActiveWhiteList")]
+		public ISingleResult<CheckAgentIsCategoryInActiveWhiteListResult> CheckAgentIsCategoryInActiveWhiteList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<CheckAgentIsCategoryInActiveWhiteListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -93346,6 +93353,68 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class CheckAgentIsCategoryInActiveWhiteListResult
+	{
+		
+		private long _RowID;
+		
+		private string _wType;
+		
+		private string _wValue;
+		
+		public CheckAgentIsCategoryInActiveWhiteListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
 				}
 			}
 		}
