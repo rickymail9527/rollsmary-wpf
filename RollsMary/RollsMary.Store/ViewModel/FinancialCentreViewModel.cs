@@ -181,6 +181,7 @@ namespace RollsMary.Store.ViewModel {
                     FinancialServiceType = null;
                     AreaType = null;
                     UcAmountVM.wCurrCode = "";
+                    UcAmount_DepositTypeVM.wCurrCode = "";
                 } else {
                     if (ParamIn is FinancialCentreModel) {
                         UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
