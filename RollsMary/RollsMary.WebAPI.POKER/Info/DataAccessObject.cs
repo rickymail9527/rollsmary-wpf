@@ -423,7 +423,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
                                     PokerAgentRollRID = item.PokerAgentRollRID,
                                     RoomCName = item.RoomCName,
-                                    RoomEName = item.RoomEName,
+                                    RoomEName = item.wRoomEName,
                                     TableCName = item.TableCName,
                                     TableEName = item.TableEName,
                                     TableRID = item.TableRID,
@@ -465,8 +465,14 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     CrtByCName = item.CrtByCName,
                                     HaveIVR = "N",
                                     AccountType = item.AccountType,
-                                    isReservePlayer = item.isReservePlayer,
-                                    PokerReserveRID = item.PokerReserveRID
+                                    isReservePlayer = item.isReservePlayer.ToString(),
+                                    PokerReserveRID = item.PokerReserveRID ?? 0,
+                                    CardCode = item.CardCode,
+                                    PlayType = item.PlayType,
+                                    CustType = item.CustType,
+                                    CustRid = item.CustRid ?? 0,
+                                    CustCName = item.CustCName,
+                                    CustNickName = item.CustNickName
                                 });
                             }
                         }
@@ -563,8 +569,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     IsOwner = Convert.ToChar(__mapping.ReturnToPokerOption("IsOwner", item.IsOwner.ToString(), "PokerTranAgent")),
                                     CrtTimestamp = item.CrtTimestamp,
                                     CrtByCName = item.CrtByCName,
-                                    isReservePlayer = item.isReservePlayer,
-                                    PokerReserveRID = item.PokerReserveRID,
+                                    isReservePlayer = item.isReservePlayer.ToString(),
+                                    PokerReserveRID = item.PokerReserveRID ?? 0,
                                     PokerTranAgentRollStatus = item.PokerTranAgentRollStatus
                                 });
                             }
