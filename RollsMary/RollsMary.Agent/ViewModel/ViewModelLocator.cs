@@ -41,6 +41,8 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<AgentSummaryMainViewModel>();
                 SimpleIoc.Default.Register<CRMDashboardViewModel>();
                 SimpleIoc.Default.Register<AgentExtMembershipViewModel>();
+                SimpleIoc.Default.Register<BlackListLstViewModel>();
+                SimpleIoc.Default.Register<BlackListDtlViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAgentSummaryListV2ViewModel>();
                 SimpleIoc.Default.Register<CustomerMergerDtlViewModel>();
                 SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
@@ -118,6 +120,8 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<AgentSummaryMainViewModel>();
                 SimpleIoc.Default.Register<CRMDashboardViewModel>();
                 SimpleIoc.Default.Register<AgentExtMembershipViewModel>();
+                SimpleIoc.Default.Register<BlackListLstViewModel>();
+                SimpleIoc.Default.Register<BlackListDtlViewModel>();
 
                 SimpleIoc.Default.Register<CustomerMergerDtlViewModel>();
                 SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
@@ -347,6 +351,21 @@ namespace RollsMary.Agent.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static BlackListLstViewModel BlackListLst(string pKey) {
+            string _key = Func.Get_RealKey<BlackListLstViewModel>(pKey);
+            BlackListLstViewModel _vm = ServiceLocator.Current.GetInstance<BlackListLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static BlackListDtlViewModel BlackListDtl(string pKey) {
+            string _key = Func.Get_RealKey<BlackListDtlViewModel>(pKey);
+            BlackListDtlViewModel _vm = ServiceLocator.Current.GetInstance<BlackListDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static NewMemberCardLstViewModel NewMemberCardLst(string pKey) {
             string _key = Func.Get_RealKey<NewMemberCardLstViewModel>(pKey);
             NewMemberCardLstViewModel _vm = ServiceLocator.Current.GetInstance<NewMemberCardLstViewModel>(_key);
@@ -567,6 +586,8 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<AgentSummaryMainViewModel>();
             SimpleIoc.Default.Unregister<CRMDashboardViewModel>();
             SimpleIoc.Default.Unregister<AgentExtMembershipViewModel>();
+            SimpleIoc.Default.Unregister<BlackListLstViewModel>();
+            SimpleIoc.Default.Unregister<BlackListDtlViewModel>();
 
             SimpleIoc.Default.Unregister<CustomerMergerDtlViewModel>();
             SimpleIoc.Default.Unregister<NewAgentCodeLstViewModel>();

@@ -177,6 +177,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string Period { get; set; }
             public int RollHeadCount_Current { get; set; }
             public int RollHeadCount_LastMth { get; set; }
+            public decimal HKDRollingMth { get; set; }
             public List<Rolling> RollList { get; set; }
 
             public class Rolling {

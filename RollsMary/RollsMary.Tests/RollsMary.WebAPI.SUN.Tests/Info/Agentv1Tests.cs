@@ -1,26 +1,22 @@
 ﻿using Newtonsoft.Json;
 using NUnit.Framework;
-using RollsMary.Share.Models;
-using RollsMary.Share.Global.Constants;
+using RollsMary.Data.Infos.Base;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using RollsMary.WebAPI.SUN.Controllers.V1;
+using RollsMary.WebAPI.SUN.DomainService.Agent;
+using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
-using RollsMary.WebAPI.SUN.DomainService.Agent;
-using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
-using RollsMary.Data.Infos.Base;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Transactions;
 using System.Threading.Tasks;
-using System.Web.Http.Results;
+using System.Transactions;
 using System.Web.Http;
-
-using WebAPITestModel = RollsMary.Data.RequestModels.WebApi.WebAPITestModel;
+using System.Web.Http.Results;
 
 namespace RollsMary.WebAPI.SUN.Info.Tests {
     [TestFixture()]
@@ -118,7 +114,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
-        
+
         [Test()]
         public void GetAgentCreditSummaryTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetAgentCreditSummary")) {
@@ -243,7 +239,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 string rtnMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
-                    int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
                     Task<IHttpActionResult> _rtnList = null;
 
@@ -251,8 +246,21 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetDocuments(JsonConvert.DeserializeObject<SetDocumentsRt>(_t.wInputJson));
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+                            }
+
+                            if (_rtnList != null) {
+                                if (_rtnList.Id != 0) {
+                                    _t.wRtnMsg = "OK";
+                                    _rtnMsg = "OK";
+                                } else if (_rtnList.Exception.Message != null) {
+                                    _t.wRtnMsg = _rtnList.Exception.Message;
+                                    _rtnMsg = _rtnList.Exception.Message;
+                                    _rtnList = null;
+                                } else {
+                                    _t.wRtnMsg = "Wrong Parameter";
+                                    _rtnMsg = "Wrong Parameter";
+                                    _rtnList = null;
+                                }
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);

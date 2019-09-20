@@ -4296,6 +4296,58 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        #region "BlackList"
+
+        public GetBlackListListRp GetBlackListList(GetBlackListListRt pRt) {
+            GetBlackListListRp _rp = new GetBlackListListRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetBlackListList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetBlackList_ByRowIDRp GetBlackList_ByRowID(GetByRowIdRt pRt) {
+            GetBlackList_ByRowIDRp _rp = new GetBlackList_ByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetBlackList_ByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public SetBaseRp SetBlackList(SetBlackListRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rtn.ReturnRowID = _info.SetBlackList(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            Util.UpdateSetBaseRpReturn(_rtn);
+            return _rtn;
+        }
+        #endregion
+
         public GetAgentTypeLabelEliteRp GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt) {
             GetAgentTypeLabelEliteRp _rp = new GetAgentTypeLabelEliteRp();
 
@@ -4331,5 +4383,5 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-    }
+   }
 }

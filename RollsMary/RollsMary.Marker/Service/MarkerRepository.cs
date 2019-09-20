@@ -1087,6 +1087,17 @@ namespace RollsMary.Marker.Service {
             }
             return _rtn;
         }
+        public async Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListInfoByMatchKeyAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         #region "SUNERP"
         public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {

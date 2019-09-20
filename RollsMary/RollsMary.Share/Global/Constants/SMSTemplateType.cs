@@ -425,5 +425,8 @@
 
         //R#61423,OP#32467，股東下線設定 - 個人設天期 SMS
         public const string SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY = "SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY";
+
+        //OP#33678, 相關聯欠M戶口訊息
+        public const string SMS_IOU_RELATED_AGENT = "SMS_IOU_RELATED_AGENT";
     }
 }
