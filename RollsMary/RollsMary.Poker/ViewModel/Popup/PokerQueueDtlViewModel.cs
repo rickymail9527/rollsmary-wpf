@@ -360,19 +360,19 @@ namespace RollsMary.Poker.ViewModel {
                 return false;
             }
 
-            if (PokerDate == "") {
-                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
-                return false;
-            }
+            //if (PokerDate == "") {
+            //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+            //    return false;
+            //}
 
-            if (PokerReserveData.PokerNickName == "") {
-                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
-                return false;
-            }
+            //if (PokerReserveData.PokerNickName == "") {
+            //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+            //    return false;
+            //}
 
-            if (wPokerGameType == "open_area") {
-                PokerTranRID = PokerTranLst.Where(q => q.CageCodeIn == CageCodeIn && q.PokerDate == DateTime.Parse(PokerDate) && q.GameType == "open_area").FirstOrDefault().PokerTranRID;
-            }
+            //if (wPokerGameType == "open_area") {
+            //    PokerTranRID = PokerTranLst.Where(q => q.CageCodeIn == CageCodeIn && q.PokerDate == DateTime.Parse(PokerDate) && q.GameType == "open_area").FirstOrDefault().PokerTranRID;
+            //}
 
             if (PokerReserveDataLst != null && ParamIn.bActionType == ActionType.INSERT && PokerReserveDataLst.Where(x => x.AgentCodeIn == UcAgentCodeVM.wAgentCodeIn && x.PokerTranRID == PokerTranRID).Any()) {
                 ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);

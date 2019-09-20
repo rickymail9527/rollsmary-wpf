@@ -1248,6 +1248,16 @@ namespace RollsMary.WebAPI.POKER.Info {
                             __PokerTranAgent.SMSRemark = pRt.SMSRemark;
                             __PokerTranAgent.StartDT = pRt.StartDT;
 
+                            __PokerTranAgent.PlayType = pRt.PlayType;
+                            __PokerTranAgent.CustType = pRt.CustType;
+                            __PokerTranAgent.CustRid = pRt.CustRid;
+                            __PokerTranAgent.CustCName = pRt.CustCName;
+                            __PokerTranAgent.CustNickName = pRt.CustNickName;
+                            __PokerTranAgent.CustIDType = pRt.CustIDType;
+                            __PokerTranAgent.CustIDNo = pRt.CustIDNo;
+                            __PokerTranAgent.CustRemark = pRt.CustRemark;
+                            __PokerTranAgent.SMSStage = pRt.SMSStage;
+
                             __PokerTranAgent.EndDT = pRt.EndDT;
                             //  __PokerTranAgent.RecStage = pRt.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
                             __PokerTranAgent.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));

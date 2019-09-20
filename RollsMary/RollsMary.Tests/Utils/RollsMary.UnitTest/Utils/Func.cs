@@ -311,6 +311,49 @@ namespace RollsMary.UnitTest {
             return _rtn;
         }
 
+        //public static bool GetPokerTranInfo(TestPokerAgentInfoRt pRt,  string sConnectionString, ref TestPokerAgentInfoRp pRtnJson, ref string pErrMsg) {           
+        //    bool _rtn = false;
+        //    string _rtnJson = "";
+        //    int _errCode = 0;
+        //    try {
+        //        sConnectionString = ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+
+        //        string _pStr = JsonConvert.SerializeObject(pRt);
+        //        SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+        //        SqlCommand _sqlCmd = new SqlCommand("RollsmarySpq.Poker_GetAgentInfo", _sqlConn);
+        //        _sqlCmd.CommandType = CommandType.StoredProcedure;
+        //        _sqlCmd.Parameters.Clear();
+        //        _sqlCmd.Parameters.Add("@pJson", SqlDbType.NVarChar, -1).Value = _pStr;
+        //        _sqlCmd.Parameters.Add("@pRtnJson", SqlDbType.NVarChar, -1);
+        //        _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+        //        _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);
+        //        _sqlCmd.Parameters["@pRtnJson"].Direction = ParameterDirection.Output;
+        //        _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+        //        _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+        //        _sqlConn.Open();
+        //        _sqlCmd.ExecuteNonQuery();
+        //        _sqlConn.Close();
+
+        //        _rtnJson = _sqlCmd.Parameters["@pRtnJson"].Value.ToString();
+        //        _errCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+        //        pErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+        //        if (_errCode == 0) { 
+        //            _rtn = true;
+        //            pErrMsg = "OK";
+        //            pRtnJson = JsonConvert.DeserializeObject<TestPokerAgentInfoRp>(_rtnJson);                  
+        //        } else {
+        //            pErrMsg = _errCode.ToString() + ":"  + pErrMsg ;
+        //        }
+                
+        //    } catch (Exception) {
+        //        _rtn = false;
+        //        throw;
+        //    }
+        //    return _rtn;
+        //}
+
         /*
         public static bool SaveTestFlowTran(string pBatchID, long pFlowRID, TestFlowTranModel pTestFlowTran, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
             bool _rtn = false;
@@ -1088,6 +1131,35 @@ namespace RollsMary.UnitTest {
                 _rtn = ActionType.DELETE;
             }
             return _rtn;
+        }
+
+        public static void DataCompare(string pGuid, TestFlowCaseModel pTestCaseModel, string pApplyKey, bool pIsContinueDataCompare, string pTestLogConnection, string pProjectName, ref string pRtnMsg) {
+            bool rtnStatus = false;
+            int _rtnErrCode = 0;
+            string _rtnErrMsg = "";
+            //string _applyKey = JsonConvert.SerializeObject(pSetKey);
+
+            rtnStatus = SetKeyFlowTran(pGuid, pTestCaseModel.RowID, pTestCaseModel, pApplyKey, pProjectName, pTestLogConnection, ref _rtnErrCode, ref _rtnErrMsg);
+            if (rtnStatus && pIsContinueDataCompare) {
+                TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(pTestCaseModel.wParams);
+                string _rtn = "";
+                rtnStatus = SetKeyAndCompareTran(pGuid, pTestCaseModel, "", _rt.pDelayTime, pTestLogConnection, ref _rtn, ref _rtnErrCode, ref _rtnErrMsg);
+                if (rtnStatus) {
+                    pTestCaseModel.wRtnErrCode = 0;
+                    pTestCaseModel.wRtnMsg = "OK";
+                } else {
+                    pTestCaseModel.wRtnErrCode = _rtnErrCode;
+                    pTestCaseModel.wRtnMsg = _rtnErrMsg;
+                }
+                pRtnMsg = pTestCaseModel.wRtnMsg;
+
+            } else if (!pIsContinueDataCompare) {
+                rtnStatus = false;
+                pTestCaseModel.wRtnErrCode = 990;
+                pTestCaseModel.wRtnMsg = "Not to be Continue";
+                pRtnMsg = pTestCaseModel.wRtnMsg;
+            }
+            //return rtnStatus;
         }
     }
 }

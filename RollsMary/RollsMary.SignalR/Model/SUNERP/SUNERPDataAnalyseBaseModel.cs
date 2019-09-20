@@ -14,6 +14,8 @@ namespace RollsMary.SignalR.Model.SUNERP {
         /// </summary>
         public int CompNo { get; set; }
 
+        public string CageCodeIn { get; set; }
+
         /// <summary>
         /// Line Group return from Analyse Query
         /// </summary>

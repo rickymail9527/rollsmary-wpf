@@ -171,6 +171,10 @@
       <Project>{892a51b2-6415-4a38-8393-7173a8b6575e}</Project>
       <Name>RollsMary.WebAPI.TG</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.UE\RollsMary.WebAPI.UE.csproj">
+      <Project>{8bebd58d-af26-4146-8c94-957f094d8014}</Project>
+      <Name>RollsMary.WebAPI.UE</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\RollsMary.WebAPI.UO\RollsMary.WebAPI.UO.csproj">
       <Project>{f6fa0690-f82b-4ff0-98e4-c95cd4717915}</Project>
       <Name>RollsMary.WebAPI.UO</Name>
@@ -266,6 +270,10 @@
     <ProjectReference Include="..\..\RollsMary.WebAPI.TG.Tests\RollsMary.WebAPI.TG.Tests.csproj">
       <Project>{885cceb7-bad3-4b6b-bd49-bb320bdea240}</Project>
       <Name>RollsMary.WebAPI.TG.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.UE.Tests\RollsMary.WebAPI.UE.Tests.csproj">
+      <Project>{536eb423-dfcf-42af-92e9-fd5298ef0fb8}</Project>
+      <Name>RollsMary.WebAPI.UE.Tests</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\RollsMary.WebAPI.UO.Tests\RollsMary.WebAPI.UO.Tests.csproj">
       <Project>{3df16458-82fb-4f41-ac89-a5e8df929408}</Project>

@@ -76,8 +76,8 @@
                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
                     </StackPanel>
                     <DockPanel>
-                        <StackPanel Margin="10,0,0,10" Orientation="Vertical">
-                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                        <StackPanel IsEnabled="{Binding IsActive}" Margin="10,0,0,10" Orientation="Vertical">
+                            <StackPanel IsEnabled="{Binding IsNotAuth}" Orientation="Horizontal">
                                 <TextBlock Width="170" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wCName}" />
                                     <Run Foreground="Red" Text="*" />
@@ -94,7 +94,7 @@
                                     Style="{StaticResource TextBoxDerivedStyle}"
                                     Text="{Binding PersonResultData.wEName,StringFormat='#,#'.}" />
                             </StackPanel>
-                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                            <StackPanel IsEnabled="{Binding IsNotAuth}" Orientation="Horizontal">
                                 <TextBlock Width="170" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wNickName}" />
                                 </TextBlock>
@@ -115,7 +115,7 @@
                                     SelectedValue="{Binding PersonResultData.wRole, Mode=TwoWay}"
                                     SelectedValuePath="Key" />
                             </StackPanel>
-                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal">
                                 <TextBlock Width="170" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wSpeakLangCd}" />
                                 </TextBlock>
@@ -139,7 +139,7 @@
                                     SelectedValue="{Binding PersonResultData.wWritenLangCd, Mode=TwoWay}"
                                     SelectedValuePath="Key" />
                             </StackPanel>
-                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                            <StackPanel IsEnabled="{Binding IsNotAuth}" Orientation="Horizontal">
                                 <TextBlock Width="170" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wGender}" />
                                     <Run Foreground="Red" Text="*" />
@@ -166,7 +166,7 @@
                                     </i:Interaction.Behaviors>
                                 </TextBox>
                             </StackPanel>
-                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                            <StackPanel IsEnabled="{Binding IsNotAuth}" Orientation="Horizontal">
                                 <TextBlock Width="170" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wNationality}" />
                                 </TextBlock>
@@ -201,11 +201,11 @@
                                     Style="{StaticResource TextBoxDerivedStyle}"
                                     Text="{Binding PersonResultData.wProvince,StringFormat='#,#'.}" />
                             </StackPanel>
-                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal">
                                 <TextBlock Width="170" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wAddress}" />
                                 </TextBlock>
-                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding PersonResultData.wAddress,StringFormat='#,#'.}" />
+                                <TextBox IsEnabled="{Binding IsNotAuth}" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding PersonResultData.wAddress,StringFormat='#,#'.}" />
                                 <TextBlock
                                     Width="170"
                                     Margin="10,0,0,0"
