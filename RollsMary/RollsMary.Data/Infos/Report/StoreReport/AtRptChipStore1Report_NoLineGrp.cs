@@ -35,19 +35,21 @@ namespace RollsMary.Data.Infos.Report {
             bool pShowUsrId = true;
             string pIsSysTran = "";
             string pIncludeInactiveAccount = "";
-            if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
+            if (__valCollect["pIsInternal"] is string) _pIsInternal = __valCollect["pIsInternal"].ToString();
+            if (__valCollect["bCageCodeIn"] is string) bCageCodeIn = __valCollect["bCageCodeIn"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
-            if (__valCollect["pIBType"] is string) pIBType = __valCollect["pIBType"].ToString();
+            if (__valCollect["pSearchType"] is string) pSearchType = __valCollect["pSearchType"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
-            if (__valCollect["pRefNo"] is string) pRefNo = __valCollect["pRefNo"].ToString();
-            if (__valCollect["pIsInternal"] is string) _pIsInternal = __valCollect["pIsInternal"].ToString();
+            if (__valCollect["pVoucherNo"] is string) pRefNo = __valCollect["pVoucherNo"].ToString();
+            if (__valCollect["pKioskType"] is string) pKioskType = __valCollect["pKioskType"].ToString();
             if (__valCollect["pLocation"] is string) pLocation = __valCollect["pLocation"].ToString();
+            if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
+            if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
-            if (__valCollect["pLang"] is string) pLang = __valCollect["pLang"].ToString();
+            if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
-            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             var _info = new ReportInfo();
             string _langType = "rChipStore1";
@@ -108,7 +110,9 @@ namespace RollsMary.Data.Infos.Report {
             foreach (GetRptChipTranDtl_WithoutLineGrpResult _r in _TranDataLstMain) {
                 _r.wUpUserName = (_r.wRptType == "D" ? _r.wUpUserName : Lang.txtSystem);
 
+                //新SP沒提供wTranTypeDesc
                 // _r.wTranTypeDesc = (_r.wRptType == "B") ? Lang.txtBFAmount + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? Lang.global_txtBalance + ":" : "";
+
                 /* Disabled for OP#21374 Bug: 存卡細數報表顯示
                 if (_prevAgentCode == _r.wAgentCode)
                     _r.wAgentCode = "";
@@ -120,6 +124,7 @@ namespace RollsMary.Data.Infos.Report {
                 else
                     _prevAgentName = _r.wAgentName;
 				*/
+
                 if (!__isMacauTime) {
                     if (_r.wTranDate != null) {
                         _r.wTranDate = ((DateTime)_r.wTranDate).AddHours(-8).AddHours(__timeZoneDiff);

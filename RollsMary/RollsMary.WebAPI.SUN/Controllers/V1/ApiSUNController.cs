@@ -9,7 +9,6 @@ using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
 using RollsMary.WebAPI.SUN.Models;
-using RollsMary.WebAPI.SUN.Models.ApiSUN;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
 using System;
 using System.Collections.Generic;
@@ -2105,11 +2104,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 string _startDate = (_rp.date_from == null) ? "" : ((DateTime)_rp.date_from).ToString("yyyy-MM-dd");
                 string _endDate = (_rp.date_to == null) ? "" : ((DateTime)_rp.date_to).ToString("yyyy-MM-dd");
 
-                string strExtend = string.Format("pReport={0}&pCompNo={1}&pAgentCodeIn={2}&pFDate={3}&pTDate={4}&pIBType={5}&pLineGrp={6}&pRefNo={7}&pIsInternal={8}&pLocation={9}&" +
-                                          "pCustomerRID={10}&pLang={11}&pIsSysTran={12}&pIncludeInactiveAccount={13}",
-                                   "CHIPSTORE1RPT_NOLINEGRP", _rp.company_no.ToString(), _rp.agent_codein, _startDate,
-                                   _endDate, "B", "", "", "N", "macau", 0, String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language, "Y", "N");
-
+                string strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pAgentCodeIn={3}&pTAgentCode={4}&pFDate={5}&pTDate={6}&pType={7}&pSearchType={8}&pLineGrp={9}&" +
+                                          "pCompanies={10}&pVoucherNo={11}&pIsInternal={12}&pKioskType={13}&pLangCode={14}",
+                                   "CHIPSTORE1RPT_NOLINEGRP", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
+                                   _endDate, "DTL", _rp.return_type, "", "", "", "N", "Y",
+                                   String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language);
                 if (strExtend != "") {
                     __valCollect = HttpUtility.ParseQueryString(strExtend);
                 }
