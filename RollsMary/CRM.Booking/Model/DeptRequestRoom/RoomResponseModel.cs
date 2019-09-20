@@ -310,6 +310,9 @@ namespace CRM.Booking.Model {
                         case "CS_RJ": // 部門狀態 --> “CS拒絕”，需求狀態 --> “已拒絕”
                             this.ResponseStatus = "RJ";
                             break;
+                        default:
+                            this.ResponseStatus = this.OldResponseStatus;
+                            break;
                     }
 
                     // 此句要放到最後，否則會因為修改了ResponseStatus導致狀態不對

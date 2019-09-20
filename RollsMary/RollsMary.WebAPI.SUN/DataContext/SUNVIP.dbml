@@ -667,4 +667,12 @@
       <Column Name="wValue" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetDeptRoomRequestChatImage" Method="GetDeptRoomRequestChatImage">
+    <Parameter Name="pFileStreamID" Type="System.String" DbType="VarChar(4000)" />
+    <ElementType Name="GetDeptRoomRequestChatImageResult">
+      <Column Name="wID" Type="System.String" DbType="VarChar(32) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
