@@ -32601,7 +32601,42 @@
   <data name="txtBCounterBal" xml:space="preserve">
     <value>B數櫃</value>
   </data>
-
+  <data name="txtRollingCenterList_AgentCodeDisplay" xml:space="preserve">
+    <value>戶口號碼</value>
+  </data>
+  <data name="txtRollingCenterList_CName" xml:space="preserve">
+    <value>中文名字</value>
+  </data>
+  <data name="txtRollingCenterList_CompName" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="txtRollingCenterList_CurrName" xml:space="preserve">
+    <value>貨幣</value>
+  </data>
+  <data name="txtRollingCenterList_InTime" xml:space="preserve">
+    <value>入場時間</value>
+  </data>
+  <data name="txtRollingCenterList_RefNo" xml:space="preserve">
+    <value>單號</value>
+  </data>
+  <data name="txtRollingCenterList_Rolling" xml:space="preserve">
+    <value>轉碼數(萬)</value>
+  </data>
+  <data name="txtRollingCenterList_RollingKey" xml:space="preserve">
+    <value>本金(萬)</value>
+  </data>
+  <data name="txtRollingCenterList_SettleCurrName" xml:space="preserve">
+    <value>結算貨幣</value>
+  </data>
+  <data name="txtRollingCenterList_Status" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="txtRollingCenterList_Type" xml:space="preserve">
+    <value>本金種類</value>
+  </data>
+  <data name="txtRollingCenterList_UpdDt" xml:space="preserve">
+    <value>最後修改時間</value>
+  </data>
   <data name="txtReservedBy" xml:space="preserve">
     <value>處理中人員</value>
   </data>
