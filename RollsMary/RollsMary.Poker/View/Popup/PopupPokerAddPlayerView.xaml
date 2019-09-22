@@ -218,7 +218,15 @@
                             DockPanel.Dock="Top"
                             ToolTipService.ToolTip="{x:Static lang:Lang.action_INSERT_type}">
                             <StackPanel Orientation="Horizontal">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/icoRefresh.png" Stretch="Fill" />
+                                <Image
+                                    Width="15"
+                                    Height="15"
+                                    Margin="0,-3,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    RenderOptions.BitmapScalingMode="Fant"
+                                    Source="/RollsMary.Share;Component/Resources/images/icoRefresh.png"
+                                    Stretch="Fill" />
                                 <TextBlock Margin="3,0,0,0" />
                             </StackPanel>
                         </Button>
