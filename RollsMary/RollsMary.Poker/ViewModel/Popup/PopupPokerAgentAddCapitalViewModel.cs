@@ -58,6 +58,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     GetPokerAgentRoll(avm.wAgentCodeIn);
                     GetPitTranCustList(avm.wAgentCodeIn);
                     GetPitTranCustListLst("OWNER");
+                } else {
+                    PokerAgentRollLstByAgentCodeIn = __PokerAgentRollLst;
                 }
             }
         }
@@ -116,6 +118,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
             set {
                 Set(() => PokerAgentRollData, ref __PokerAgentRollData, value);
+                UcAgentCodeVM.wAgentCodeIn = PokerAgentRollData.AgentCodeIn;
             }
 
         }
