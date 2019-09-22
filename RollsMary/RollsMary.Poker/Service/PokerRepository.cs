@@ -927,12 +927,22 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
-
-        public async Task<GetPitTranCustListRp> GetPitTranCustListAsync(GetPitTranCustListRt pRt) {
-            GetPitTranCustListRp _rtn = new GetPitTranCustListRp();
+        public async Task<GetPokerCardCodeRp> GetPokerCardCodeAsync(GetPokerCardCodeRt pRt) {
+            GetPokerCardCodeRp _rtn = new GetPokerCardCodeRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetPitTranCustListAsync(pRt);
+                    _rtn = await _client.GetPokerCardCodeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt) {
+            GetPokerCardCodeRp _rtn = new GetPokerCardCodeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerCardCode(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -941,16 +951,5 @@ namespace RollsMary.Poker.Service {
         }
 
 
-        public GetPitTranCustListRp GetPitTranCustList(GetPitTranCustListRt pRt) {
-            GetPitTranCustListRp _rtn = new GetPitTranCustListRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPitTranCustList(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
     }
 }

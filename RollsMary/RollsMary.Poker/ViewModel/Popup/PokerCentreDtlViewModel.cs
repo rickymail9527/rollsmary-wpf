@@ -307,7 +307,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 bFunctionCd = ViewModelCode.POKERCENTREDTL,
                 bActionType = ActionType.INSERT,
                 bAgentCodeIn = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCodeIn,
-                bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).CurrCode + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqIOUAmt.ToString() + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
+                bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).CurrCode + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqIOUAmt.ToString() + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).CardCode,
                 //bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
                 bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = "EIOU" },
                 wRollingBatchGuid = __batchGuid,
@@ -371,7 +371,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
         private async void LoadData() {
             IsBusy = true;
             try {
-                GetPokerTranCentreRequestByRowIDRp _rpPoker = await _repository.GetPokerTranCentreRequestByRowIDAsync(new GetPokerTranCentreRequestByRowIDRt { pRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value });
+                GetPokerTranCentreRequestByRowIDRp _rpPoker = await _repository.GetPokerTranCentreRequestByRowIDAsync(
+                    new GetPokerTranCentreRequestByRowIDRt { pRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value });
                 if (string.IsNullOrWhiteSpace(_rpPoker.msg) || _rpPoker.msg == "OK") {
                     if (_rpPoker.wRecordCount > 0) {
                         PokerTranCentreRequestResult = _rpPoker.wLst.FirstOrDefault();
