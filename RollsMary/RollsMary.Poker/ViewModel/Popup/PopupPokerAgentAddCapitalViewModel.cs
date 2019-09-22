@@ -56,8 +56,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 UcAgentViewModel avm = sender as UcAgentViewModel;
                 if (!string.IsNullOrEmpty(avm.wAgentCodeIn)) {
                     GetPokerAgentRoll(avm.wAgentCodeIn);
-                    GetPitTranCustList(avm.wAgentCodeIn);
-                    GetPitTranCustListLst("OWNER");
+                    GetPitTranCustList_Poker(avm.wAgentCodeIn);
+                    GetPitTranCustList_PokerLst("OWNER");
                 } else {
                     PokerAgentRollLstByAgentCodeIn = __PokerAgentRollLst;
                 }
@@ -125,9 +125,9 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
 
 
-        private GetPitTranCustListResult __PitTranAgentData;
+        private GetPitTranCustList_PokerResult __PitTranAgentData;
 
-        public GetPitTranCustListResult PitTranAgentData {
+        public GetPitTranCustList_PokerResult PitTranAgentData {
             get {
                 return __PitTranAgentData;
             }
@@ -138,9 +138,9 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
 
-        private DataList<GetPitTranCustListResult> __PitTranAgentLst;
+        private DataList<GetPitTranCustList_PokerResult> __PitTranAgentLst;
 
-        public DataList<GetPitTranCustListResult> PitTranAgentLst {
+        public DataList<GetPitTranCustList_PokerResult> PitTranAgentLst {
             get {
                 return __PitTranAgentLst;
             }
@@ -151,9 +151,9 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
 
-        private DataList<GetPitTranCustListResult> __PitTranAgentLstByOperatorType;
+        private DataList<GetPitTranCustList_PokerResult> __PitTranAgentLstByOperatorType;
 
-        public DataList<GetPitTranCustListResult> PitTranAgentLstByOperatorType {
+        public DataList<GetPitTranCustList_PokerResult> PitTranAgentLstByOperatorType {
             get {
                 return __PitTranAgentLstByOperatorType;
             }
@@ -164,9 +164,9 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
 
-        private DataList<GetPitTranCustListResult> __PitTranPlayerLst;
+        private DataList<GetPitTranCustList_PokerResult> __PitTranPlayerLst;
 
-        public DataList<GetPitTranCustListResult> PitTranPlayerLst {
+        public DataList<GetPitTranCustList_PokerResult> PitTranPlayerLst {
             get {
                 return __PitTranPlayerLst;
             }
@@ -175,8 +175,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
         }
 
-        private GetPitTranCustListResult __PitTranPlayerData;
-        public GetPitTranCustListResult PitTranPlayerData {
+        private GetPitTranCustList_PokerResult __PitTranPlayerData;
+        public GetPitTranCustList_PokerResult PitTranPlayerData {
             get {
                 return __PitTranPlayerData;
             }
@@ -184,7 +184,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
             set {
                 Set(() => PitTranAgentData, ref __PitTranAgentData, value);
                 CustType = PitTranAgentData.CustType;
-                CustIDType = "";
+                CustIDType = PitTranAgentData.IDType;
                 CustIDNo = PitTranAgentData.IDNo;
                 CustCName = PitTranAgentData.CName;
                 CustNickName = PitTranAgentData.NickName;
@@ -215,7 +215,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
             set {
                 Set(() => Operator, ref __Operator, value);
-                GetPitTranCustListLst(Operator);
+                GetPitTranCustList_PokerLst(Operator);
             }
         }
 
@@ -692,10 +692,10 @@ namespace RollsMary.Poker.ViewModel.Popup {
         }
 
 
-        private void GetPitTranCustListLst(string CustType) {
+        private void GetPitTranCustList_PokerLst(string CustType) {
             if (PitTranAgentLst != null && PitTranAgentLst.Count() > 0) {
-                PitTranAgentLstByOperatorType = new DataList<GetPitTranCustListResult>();
-                PitTranAgentLstByOperatorType = new DataList<GetPitTranCustListResult>(PitTranAgentLst.Where(q => q.CustType == CustType).ToList());
+                PitTranAgentLstByOperatorType = new DataList<GetPitTranCustList_PokerResult>();
+                PitTranAgentLstByOperatorType = new DataList<GetPitTranCustList_PokerResult>(PitTranAgentLst.Where(q => q.CustType == CustType).ToList());
             }
         }
 
@@ -707,14 +707,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
         }
 
-        private void GetPitTranCustList(string AgentCodeIn) {
+        private void GetPitTranCustList_Poker(string AgentCodeIn) {
 
-            GetPitTranCustListRp _rtn2 = __repositoryDb.GetPitTranCustList(new GetPitTranCustListRt() {
+            GetPitTranCustList_PokerRp _rtn2 = __repositoryDb.GetPitTranCustList_Poker(new GetPitTranCustList_PokerRt() {
                 pAgentCodeIn = AgentCodeIn
             });
 
-            PitTranAgentLst = new DataList<GetPitTranCustListResult>(_rtn2.wLst.ToList().Where(q => q.CustType == "BOSS" || q.CustType == "AUTH" || q.CustType == "OWNER"));
-            PitTranPlayerLst = new DataList<GetPitTranCustListResult>(_rtn2.wLst.ToList().Where(q => q.CustType == "CUST" || q.CustType == "WALKIN"));
+            PitTranAgentLst = new DataList<GetPitTranCustList_PokerResult>(_rtn2.wLst.ToList().Where(q => q.CustType == "BOSS" || q.CustType == "AUTH" || q.CustType == "OWNER"));
+            PitTranPlayerLst = new DataList<GetPitTranCustList_PokerResult>(_rtn2.wLst.ToList().Where(q => q.CustType == "CUST" || q.CustType == "WALKIN"));
         }
 
 
@@ -727,7 +727,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
             CustNickName = "";
             CustRemark = "";
             CustRID = 0;
-            PitTranPlayerData = new GetPitTranCustListResult();
+            PitTranPlayerData = new GetPitTranCustList_PokerResult();
         }
 
         private async void SaveData() {

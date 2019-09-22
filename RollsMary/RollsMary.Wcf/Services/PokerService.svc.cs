@@ -1025,12 +1025,12 @@ namespace RollsMary.Wcf.Services {
 
 
 
-        public GetPitTranCustListRp GetPitTranCustList(GetPitTranCustListRt pRt) {
-            GetPitTranCustListRp _rp = new GetPitTranCustListRp();
+        public GetPitTranCustList_PokerRp GetPitTranCustList_Poker(GetPitTranCustList_PokerRt pRt) {
+            GetPitTranCustList_PokerRp _rp = new GetPitTranCustList_PokerRp();
             string _msg = string.Empty;
             try {
                 PokerInfo _info = new PokerInfo();
-                _rp.wLst = _info.GetPitTranCustList(pRt, ref _msg);
+                _rp.wLst = _info.GetPitTranCustList_Poker(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count();
                 _rp.msg = _msg;
             } catch (Exception _ex) {

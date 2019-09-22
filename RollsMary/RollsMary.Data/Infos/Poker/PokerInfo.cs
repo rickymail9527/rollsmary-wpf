@@ -1263,12 +1263,12 @@ namespace RollsMary.Data.Infos.Poker {
         }
 
 
-        public List<GetPitTranCustListResult> GetPitTranCustList(GetPitTranCustListRt pRt, ref string pMsg) {
-            List<GetPitTranCustListResult> _rtnList = null;
+        public List<GetPitTranCustList_PokerResult> GetPitTranCustList_Poker(GetPitTranCustList_PokerRt pRt, ref string pMsg) {
+            List<GetPitTranCustList_PokerResult> _rtnList = null;
             try {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPitTranCustList(0, "", "", pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetPitTranCustList_Poker(0, "", "", pRt.pAgentCodeIn).ToList();
                 }
                 return _rtnList;
             } catch (Exception _ex) {

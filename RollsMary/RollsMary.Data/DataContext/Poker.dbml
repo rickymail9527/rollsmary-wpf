@@ -1293,18 +1293,19 @@
       <Column Name="RollingCentreRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetPitTranCustList" Method="GetPitTranCustList">
+  <Function Name="spq.GetPitTranCustList_Poker" Method="GetPitTranCustList_Poker">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCustType" Type="System.String" DbType="NVarChar(10)" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetPitTranCustListResult">
+    <ElementType Name="GetPitTranCustList_PokerResult">
       <Column Name="ReferRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="CustomerID" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="CName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="NickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="NameDisplay" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="CustRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="IDType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="IDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="MemberClubNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="Lang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />

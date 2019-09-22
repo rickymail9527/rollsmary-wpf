@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Poker {
     [DataContract]
-    public class GetPitTranCustListRp : BaseListRp {
+    public class GetPitTranCustList_PokerRp : BaseListRp {
         [DataMember]
-        public List<GetPitTranCustListResult> wLst { get; set; }
+        public List<GetPitTranCustList_PokerResult> wLst { get; set; }
     }
 }

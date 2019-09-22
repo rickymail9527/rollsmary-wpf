@@ -494,11 +494,11 @@ namespace RollsMary.Data.DataContext
 			return ((ISingleResult<GetPokerTranCentreRequestByRowIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitTranCustList")]
-		public ISingleResult<GetPitTranCustListResult> GetPitTranCustList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pCustType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitTranCustList_Poker")]
+		public ISingleResult<GetPitTranCustList_PokerResult> GetPitTranCustList_Poker([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pCustType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pCustType, pAgentCodeIn);
-			return ((ISingleResult<GetPitTranCustListResult>)(result.ReturnValue));
+			return ((ISingleResult<GetPitTranCustList_PokerResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -15460,7 +15460,7 @@ namespace RollsMary.Data.DataContext
 		}
 	}
 	
-	public partial class GetPitTranCustListResult
+	public partial class GetPitTranCustList_PokerResult
 	{
 		
 		private System.Nullable<long> _ReferRID;
@@ -15474,6 +15474,8 @@ namespace RollsMary.Data.DataContext
 		private string _NameDisplay;
 		
 		private string _CustRemark;
+		
+		private string _IDType;
 		
 		private string _IDNo;
 		
@@ -15489,7 +15491,7 @@ namespace RollsMary.Data.DataContext
 		
 		private System.Data.Linq.Binary _Photo;
 		
-		public GetPitTranCustListResult()
+		public GetPitTranCustList_PokerResult()
 		{
 		}
 		
@@ -15585,6 +15587,22 @@ namespace RollsMary.Data.DataContext
 				if ((this._CustRemark != value))
 				{
 					this._CustRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IDType", DbType="VarChar(10)")]
+		public string IDType
+		{
+			get
+			{
+				return this._IDType;
+			}
+			set
+			{
+				if ((this._IDType != value))
+				{
+					this._IDType = value;
 				}
 			}
 		}

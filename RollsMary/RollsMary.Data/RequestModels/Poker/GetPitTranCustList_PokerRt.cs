@@ -3,7 +3,7 @@
 
 namespace RollsMary.Data.RequestModels.Poker {
     [DataContract]
-    public class GetPitTranCustListRt : BaseListRt {
+    public class GetPitTranCustList_PokerRt : BaseListRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
     }
