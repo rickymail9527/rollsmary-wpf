@@ -575,7 +575,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
 
 
-            if (CustRID == 0 && (CustIDType == "" || CustIDNo == "" || CustCName == "")) {
+            if (CustRID == 0 && (CustIDType == "" || CustIDNo == "" || CustCName == "") && IsAgent == "N") {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
