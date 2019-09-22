@@ -1005,5 +1005,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+
+
+        public GetPitTranCustListRp GetPitTranCustList(GetPitTranCustListRt pRt) {
+            GetPitTranCustListRp _rp = new GetPitTranCustListRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.wLst = _info.GetPitTranCustList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

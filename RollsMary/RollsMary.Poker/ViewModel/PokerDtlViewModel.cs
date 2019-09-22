@@ -1043,16 +1043,14 @@ namespace RollsMary.Poker.ViewModel {
         private void Call_AddPokerPlayer() {
 
             ModelBase _param = new ModelBase() {
+                bData = PokerTranData,
                 bActionType = ActionType.EDIT,
                 bFunctionCd = ViewModelCode.POPUPPOKERPLAYERDTL,
-                bData = PokerTranData,
-                bRowID = pPokerTranRid,
-                bRowID2 = pPokerInsTranRid,
-                bAgentCodeIn = ""
+                bType = "NewPlayer",
             };
 
 
-            CreatePopup(typeof(PopupPokerAgentAddCapitalView), _param.bFunctionCd, _param, true);
+            CreatePopup(typeof(PopupPokerAddPlayerView), _param.bFunctionCd, _param, true);
 
         }
 

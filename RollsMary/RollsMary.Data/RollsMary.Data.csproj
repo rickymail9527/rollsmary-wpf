@@ -2074,6 +2074,7 @@
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPitTranCustListRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerNewsContentByRowIDRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerNewsContentRt.cs" />

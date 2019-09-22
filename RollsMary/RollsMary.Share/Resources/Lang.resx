@@ -32562,10 +32562,34 @@
   <data name="txtRemittanceMcType_P" xml:space="preserve">
     <value>資金池</value>
   </data>
- <data name="txtPokerTranCheckIn" xml:space="preserve">
+  <data name="txtPokerTranCheckIn" xml:space="preserve">
     <value>POKER開場(管理層)</value>
   </data>
   <data name="txtPokerTranCheckOut" xml:space="preserve">
     <value>POKER離場(管理層)</value>
+  </data>
+  <data name="txtPokerAgentNickName" xml:space="preserve">
+    <value>客人暱稱</value>
+  </data>
+  <data name="txtPokerCustNickName" xml:space="preserve">
+    <value>客人暱稱</value>
+  </data>
+  <data name="txtPokerCustType" xml:space="preserve">
+    <value>客人類型</value>
+  </data>
+  <data name="txtPokerCust" xml:space="preserve">
+    <value>實名客人</value>
+  </data>
+  <data name="txtPokerWalkIn" xml:space="preserve">
+    <value>街客</value>
+  </data>
+  <data name="txtPokerOwnerOrMDBOSSPlaySelf" xml:space="preserve">
+    <value>戶主/幕佬自賭</value>
+  </data>
+  <data name="txtOperatorInfo" xml:space="preserve">
+    <value>操作人資訊</value>
+  </data>
+  <data name="txtPlsChoosePokerAgentRoll" xml:space="preserve">
+    <value>請選擇轉碼卡</value>
   </data>
 </root>
