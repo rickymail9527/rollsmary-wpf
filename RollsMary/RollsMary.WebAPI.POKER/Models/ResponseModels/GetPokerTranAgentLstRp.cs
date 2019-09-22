@@ -10,6 +10,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
     }
 
     public class PokerTranAgentByTableRidItem {
+        [JsonProperty(PropertyName = "row_num")]
+        public long? RowNum { get; set; }
+
         [JsonProperty(PropertyName = "poker_tran_agent_roll_rid")]
         public long? PokerTranAgentRollRID { get; set; }
 

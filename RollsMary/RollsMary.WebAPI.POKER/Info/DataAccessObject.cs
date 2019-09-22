@@ -420,6 +420,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 }
 
                                 _pokerTranAgentList.Add(new PokerTranAgentByTableRidItem {
+                                    RowNum = item.RowNum,
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
                                     PokerAgentRollRID = item.PokerAgentRollRID,
                                     RoomCName = item.RoomCName,
