@@ -218,6 +218,7 @@ namespace RollsMary.Poker.ViewModel {
 
                         UcAgentVM.wAgentCodeIn = value.AgentCodeIn;
                         wCardCode = value.CardCode;
+                        FactChipAmt = 0;
                         GetPokerTranCentreByAgentCodeIn(wAgentCodeIn, wCardCode, FundActionType);
 
                         __IsSelectFromList = false;
@@ -492,7 +493,7 @@ namespace RollsMary.Poker.ViewModel {
                     __IsSelectFromUC = false;
                 }
 
-           
+
                 /*
          if (!__IsSelectFromList) {
              __IsSelectFromUC = true;
