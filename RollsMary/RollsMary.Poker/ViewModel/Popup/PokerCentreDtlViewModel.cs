@@ -337,7 +337,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     wCurrCode = ((GetPokerTranCentreRequestResult)ParamIn.bData).CurrCode,
                     wAmount = IsFoundIn ? ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqChipBAmt.Value : 0,
                     wFinancialServiceType = IsFoundIn ? "WITHDRAWAL" : "DEPOSIT",
-                    bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
+                    bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).CardCode,
                     //bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
                     bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = ((string)param == "HOLD" ? "HOLD_STORE" : "ECHIP_B") },
                     wRollingBatchGuid = __batchGuid,
