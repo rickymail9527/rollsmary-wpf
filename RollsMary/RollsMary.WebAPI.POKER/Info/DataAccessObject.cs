@@ -420,6 +420,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 }
 
                                 _pokerTranAgentList.Add(new PokerTranAgentByTableRidItem {
+                                    RowNum = item.RowNum,
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
                                     PokerAgentRollRID = item.PokerAgentRollRID,
                                     RoomCName = item.RoomCName,
@@ -431,11 +432,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     PokaiAppRID = item.PokaiAppRID,
                                     AgentCodeIn = item.AgentCodeIn,
                                     IVRAgentCodeIn = item.AuthAgentCodeIn,
-                                    AgentCode_Display = item.AgentCode_Display,
-                                    AgentCodeDisplay = item.AgentCode_Display,
+                                    AgentCode_Display = item.AgentCode_Display + item.CardCode,
+                                    AgentCodeDisplay = item.AgentCode_Display + item.CardCode,
                                     Agent_CName = item.Agent_CName,
                                     AgentCName = item.Agent_CName,
-                                    CustNameDisplay = item.Agent_CName,
+                                    CustNameDisplay = item.PlayType == "AGENT" ? (item.CustCName + (string.IsNullOrEmpty(item.CustNickName) ? "" : " (" + item.CustNickName + ")")) :
+                                                                                item.Agent_CName + (string.IsNullOrEmpty(item.Agent_NickName) ? "" : " (" + item.Agent_NickName + ")"),
                                     Agent_NickName = item.Agent_NickName,
                                     AgentNickName = item.Agent_NickName,
                                     PokerNickName = item.PokerNickName,
