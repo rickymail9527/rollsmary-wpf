@@ -221,7 +221,9 @@ namespace RollsMary.Store.ViewModel {
                 FinancialTranType = "CHIPB";
                 AreaType = "L";
 
-                UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).bMsg;
+                string[] _amt = ParamIn.bMsg.Split(';');
+
+                UcCustomerVM.wCustCName = _amt[0];
                 wRemark = ParamIn.bRefNo;
             } else if (ParamIn.bFunctionCd == "AGENTPROFILEHOLDCHIPTRANLST") {
                 //FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
@@ -4725,6 +4727,8 @@ namespace RollsMary.Store.ViewModel {
                     if (pTCM.pTME == null) {
                         pTCM.pTME = new TransferModelExtend();
                     }
+                    string[] _amt = ParamIn.bMsg.Split(';');
+                    pTCM.pTME.CardCode = _amt[1];
                     pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
                     pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                     pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
@@ -4734,6 +4738,8 @@ namespace RollsMary.Store.ViewModel {
                     if (pTCM.pTME == null) {
                         pTCM.pTME = new TransferModelExtend();
                     }
+                    string[] _amt = ParamIn.bMsg.Split(';');
+                    pTCM.pTME.CardCode = _amt[1];
                     pTCM.pTME.FlowCd = ViewModelCode.POKERAGENTROLLLST;
                     pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                     pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
@@ -4844,7 +4850,7 @@ namespace RollsMary.Store.ViewModel {
 
                             break;
                         case "SCMv3_PropsChip":
-                            UpdateTelebetPropsChipTran(((FinancialCentreModel)ParamIn).wPropsChipRowID,pTCM.pGUID,(base.UpdateUserRid ?? 0));
+                            UpdateTelebetPropsChipTran(((FinancialCentreModel)ParamIn).wPropsChipRowID, pTCM.pGUID, (base.UpdateUserRid ?? 0));
 
                             break;
                         case "Telebet_V2":
@@ -4913,7 +4919,7 @@ namespace RollsMary.Store.ViewModel {
                             pTelebetTranDtlRowID = wTelebetTranDtlRowID
                         }, !(PageActionType == ActionType.INSERT));
                     }
-                    
+
                     //check [mFlowSet]-FunctionCD - SCMv3_PropsChip
                     if (ParamIn.bFlowCd == "SCMv3_PropsChip") {
                         GetTelebetPropsChipTranListByRowID_SysStatus(((FinancialCentreModel)ParamIn).wPropsChipRowID);
@@ -6774,7 +6780,7 @@ namespace RollsMary.Store.ViewModel {
             await __repository.SetPropsChipTran(pData, 'U');
         }
 
-        private async void UpdateTelebetPropsChipTran(long telebetPropsChipRowId,string inputGuid,long pUpdBy) {
+        private async void UpdateTelebetPropsChipTran(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {
             await __repository.SetTelebetPropsChipTranByRowIdAsync(telebetPropsChipRowId, inputGuid, pUpdBy);
         }
 
