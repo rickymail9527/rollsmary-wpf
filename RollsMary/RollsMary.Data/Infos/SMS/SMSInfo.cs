@@ -431,6 +431,8 @@ namespace RollsMary.Data.Infos.SMS {
                         SMSChangePwdModel __changePwdModel = new SMSChangePwdModel();
 
                         bool _IsSendToRelatedAgentFollower = false;
+                        string _agentCodeDisplay = string.Empty;
+                        string _tmpLabelStr = string.Empty;
 
                         bool isSendBD = true;
                         List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
@@ -1465,14 +1467,31 @@ namespace RollsMary.Data.Infos.SMS {
                                     } else
                                         return _rtnSMSList;
                                 }
-                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
-                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
-                                    _SMSIOUResult.wAgentRelateStr += (string.IsNullOrEmpty(_SMSIOUResult.wAgentRelateStr) ? "" : ", ") + string.Format("[{0}](rollsmary://{1})", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn);
+
+                                _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
+
+                                // OP#33709
+                                _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", _agent.wAgentCode_Display, _agent.wAgentCodeIn, _agent.wCName);
+
+                                // 本戶標籤:
+                                _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                if (_agentCreditLabelLst.Count > 0) {
+                                    _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
+                                    _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
                                 }
 
-                                _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
-                                foreach (GetSMSAgentCreditLabelResult agentCreditLabel in _agentCreditLabelLst) {
-                                    _SMSIOUResult.wCreditLabelStr += "<" + agentCreditLabel.wTitle + "> ";
+                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N', _SMSIOUResult.wBorrower).ToList();
+                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                    _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn, agentRelation.wCName);
+                                    // 相關戶口:
+                                    _SMSIOUResult.wAgentRelateStr += "\r\n" + _agentCodeDisplay;
+
+                                    // 相關戶口標籤:
+                                    _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
+                                    if (_agentCreditLabelLst.Count > 0) {
+                                        _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
+                                        _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
+                                    }
                                 }
 
                                 _SMSIOUResult.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, _SMSIOUResult.wAgentCodeIn, "", "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
@@ -1486,7 +1505,6 @@ namespace RollsMary.Data.Infos.SMS {
                                     _SMSIOUResult = SetSMSIOUV2(_SMSIOUResult, _V2Result);
                                 }
 
-                                _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
 
                                 _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
@@ -1549,14 +1567,31 @@ namespace RollsMary.Data.Infos.SMS {
                                     _SMSIOUResult.wIsVoid = "Y";
 
                                 }
-                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
-                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
-                                    _SMSIOUResult.wAgentRelateStr += (string.IsNullOrEmpty(_SMSIOUResult.wAgentRelateStr) ? "" : ", ") + string.Format("[{0}](rollsmary://{1})", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn);
+
+                                _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
+
+                                // OP#33709
+                                _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", _agent.wAgentCode_Display, _agent.wAgentCodeIn, _agent.wCName);
+
+                                // 本戶標籤:
+                                _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                if (_agentCreditLabelLst.Count > 0) {
+                                    _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
+                                    _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
                                 }
 
-                                _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
-                                foreach (GetSMSAgentCreditLabelResult agentCreditLabel in _agentCreditLabelLst) {
-                                    _SMSIOUResult.wCreditLabelStr += "<" + agentCreditLabel.wTitle + "> ";
+                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N', _SMSIOUResult.wBorrower).ToList();
+                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                    _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn, agentRelation.wCName);
+                                    // 相關戶口:
+                                    _SMSIOUResult.wAgentRelateStr += "\r\n" + _agentCodeDisplay;
+
+                                    // 相關戶口標籤:
+                                    _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
+                                    if (_agentCreditLabelLst.Count > 0) {
+                                        _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
+                                        _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
+                                    }
                                 }
 
                                 _SMSIOUResult.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, _SMSIOUResult.wAgentCodeIn, "", "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
@@ -1565,7 +1600,6 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark, "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
 
-                                _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
 
                                 _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
@@ -3879,22 +3913,20 @@ namespace RollsMary.Data.Infos.SMS {
 
                                         #region OP#33678
                                         if (_smsTypeToIOURelatedAgentLst.Contains(pRt.pSMSType)) {
-                                            var _creditlabelLsts = _dc.GetAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                            var _thisAgentCreditlabel = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
 
-                                            if (_creditlabelLsts.Count > 0) {
-                                                _IsSendToRelatedAgentFollower = true;
-                                            } else {
-                                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
-                                                    _creditlabelLsts = _dc.GetAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
+                                            foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                                var _creditlabelLsts = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
 
-                                                    if (_creditlabelLsts.Count > 0) {
-                                                        _IsSendToRelatedAgentFollower = true;
-                                                        break;
-                                                    }
+                                                if (_creditlabelLsts.Count > 0 || _thisAgentCreditlabel.Count > 0) {
+                                                    _IsSendToRelatedAgentFollower = true;
+                                                    break;
                                                 }
                                             }
 
-                                            if (_IsSendToRelatedAgentFollower) {
+                                            // OP#33781
+                                            if (_IsSendToRelatedAgentFollower && _thisAgentCreditlabel.Count == 0 &&
+                                                (_smsType == SMSTemplateType.SMS_IOU || _smsType == SMSTemplateType.SMS_IOU_FOREIGN || _smsType == SMSTemplateType.SMS_IOU_OPERATE)) {
                                                 ManageSMSTypeList.Add(SMSTemplateType.SMS_IOU_RELATED_AGENT);
                                             }
                                         }
