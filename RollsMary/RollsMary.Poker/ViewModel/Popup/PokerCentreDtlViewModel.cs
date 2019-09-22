@@ -307,7 +307,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 bFunctionCd = ViewModelCode.POKERCENTREDTL,
                 bActionType = ActionType.INSERT,
                 bAgentCodeIn = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCodeIn,
-                bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).CurrCode + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqIOUAmt.ToString() + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
+                bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).CurrCode + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).ReqIOUAmt.ToString() + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName + ";" + ((GetPokerTranCentreRequestResult)ParamIn.bData).CardCode,
                 //bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
                 bData = new ModelBase { bRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value, bType = "EIOU" },
                 wRollingBatchGuid = __batchGuid,
