@@ -1293,4 +1293,25 @@
       <Column Name="RollingCentreRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetPitTranCustList" Method="GetPitTranCustList">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustType" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetPitTranCustListResult">
+      <Column Name="ReferRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CustomerID" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="NameDisplay" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CustRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="IDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="MemberClubNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Lang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="LangCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CustType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="HaveIVR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="Photo" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

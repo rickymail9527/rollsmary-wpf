@@ -493,6 +493,13 @@ namespace RollsMary.Data.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetPokerTranCentreRequestByRowIDResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitTranCustList")]
+		public ISingleResult<GetPitTranCustListResult> GetPitTranCustList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pCustType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pCustType, pAgentCodeIn);
+			return ((ISingleResult<GetPitTranCustListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetPokerTran_ByRowIDResult
@@ -15448,6 +15455,248 @@ namespace RollsMary.Data.DataContext
 				if ((this._RollingCentreRefNo != value))
 				{
 					this._RollingCentreRefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPitTranCustListResult
+	{
+		
+		private System.Nullable<long> _ReferRID;
+		
+		private string _CustomerID;
+		
+		private string _CName;
+		
+		private string _NickName;
+		
+		private string _NameDisplay;
+		
+		private string _CustRemark;
+		
+		private string _IDNo;
+		
+		private string _MemberClubNo;
+		
+		private string _Lang;
+		
+		private string _LangCName;
+		
+		private string _CustType;
+		
+		private System.Nullable<char> _HaveIVR;
+		
+		private System.Data.Linq.Binary _Photo;
+		
+		public GetPitTranCustListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferRID", DbType="BigInt")]
+		public System.Nullable<long> ReferRID
+		{
+			get
+			{
+				return this._ReferRID;
+			}
+			set
+			{
+				if ((this._ReferRID != value))
+				{
+					this._ReferRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustomerID", DbType="VarChar(14)")]
+		public string CustomerID
+		{
+			get
+			{
+				return this._CustomerID;
+			}
+			set
+			{
+				if ((this._CustomerID != value))
+				{
+					this._CustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CName", DbType="NVarChar(50)")]
+		public string CName
+		{
+			get
+			{
+				return this._CName;
+			}
+			set
+			{
+				if ((this._CName != value))
+				{
+					this._CName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NickName", DbType="NVarChar(40)")]
+		public string NickName
+		{
+			get
+			{
+				return this._NickName;
+			}
+			set
+			{
+				if ((this._NickName != value))
+				{
+					this._NickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NameDisplay", DbType="NVarChar(100)")]
+		public string NameDisplay
+		{
+			get
+			{
+				return this._NameDisplay;
+			}
+			set
+			{
+				if ((this._NameDisplay != value))
+				{
+					this._NameDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustRemark", DbType="NVarChar(500)")]
+		public string CustRemark
+		{
+			get
+			{
+				return this._CustRemark;
+			}
+			set
+			{
+				if ((this._CustRemark != value))
+				{
+					this._CustRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IDNo", DbType="VarChar(30)")]
+		public string IDNo
+		{
+			get
+			{
+				return this._IDNo;
+			}
+			set
+			{
+				if ((this._IDNo != value))
+				{
+					this._IDNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberClubNo", DbType="VarChar(50)")]
+		public string MemberClubNo
+		{
+			get
+			{
+				return this._MemberClubNo;
+			}
+			set
+			{
+				if ((this._MemberClubNo != value))
+				{
+					this._MemberClubNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Lang", DbType="VarChar(10)")]
+		public string Lang
+		{
+			get
+			{
+				return this._Lang;
+			}
+			set
+			{
+				if ((this._Lang != value))
+				{
+					this._Lang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LangCName", DbType="NVarChar(20)")]
+		public string LangCName
+		{
+			get
+			{
+				return this._LangCName;
+			}
+			set
+			{
+				if ((this._LangCName != value))
+				{
+					this._LangCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustType", DbType="VarChar(20)")]
+		public string CustType
+		{
+			get
+			{
+				return this._CustType;
+			}
+			set
+			{
+				if ((this._CustType != value))
+				{
+					this._CustType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HaveIVR", DbType="Char(1)")]
+		public System.Nullable<char> HaveIVR
+		{
+			get
+			{
+				return this._HaveIVR;
+			}
+			set
+			{
+				if ((this._HaveIVR != value))
+				{
+					this._HaveIVR = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Photo", DbType="VarBinary(MAX)")]
+		public System.Data.Linq.Binary Photo
+		{
+			get
+			{
+				return this._Photo;
+			}
+			set
+			{
+				if ((this._Photo != value))
+				{
+					this._Photo = value;
 				}
 			}
 		}
