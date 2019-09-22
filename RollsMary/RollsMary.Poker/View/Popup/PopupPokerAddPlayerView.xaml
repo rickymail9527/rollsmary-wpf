@@ -42,7 +42,7 @@
                         <TextBlock
                             HorizontalAlignment="Left"
                             FontWeight="Bold"
-                            Text="{x:Static lang:Lang.txt_customer_info}" />
+                            Text="{x:Static lang:Lang.txtPokerCustLst}" />
                         <Button
                             Width="50"
                             Margin="90,-13,0,0"
@@ -115,7 +115,7 @@
                         <TextBlock
                             HorizontalAlignment="Left"
                             FontWeight="Bold"
-                            Text="{x:Static lang:Lang.txt_customer_info}" />
+                            Text="{x:Static lang:Lang.txtPokerAgentRollLst}" />
                     </StackPanel>
                     <StackPanel>
                         <AdornerDecorator>
@@ -153,7 +153,7 @@
                         <TextBlock
                             HorizontalAlignment="Left"
                             FontWeight="Bold"
-                            Text="{x:Static lang:Lang.txtPokerGameLst}" />
+                            Text="{x:Static lang:Lang.txt_customer_info}" />
                     </StackPanel>
 
 

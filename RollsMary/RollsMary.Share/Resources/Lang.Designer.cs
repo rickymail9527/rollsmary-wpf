@@ -45394,7 +45394,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 操作人資訊.
+        ///   Looks up a localized string similar to 操作人列表.
         /// </summary>
         public static string txtOperatorInfo {
             get {
@@ -47475,6 +47475,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼卡列表.
+        /// </summary>
+        public static string txtPokerAgentRollLst {
+            get {
+                return ResourceManager.GetString("txtPokerAgentRollLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 在場.
         /// </summary>
         public static string txtPokerAgentStage_ACTIVE {
@@ -47732,6 +47741,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerCust {
             get {
                 return ResourceManager.GetString("txtPokerCust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人列表.
+        /// </summary>
+        public static string txtPokerCustLst {
+            get {
+                return ResourceManager.GetString("txtPokerCustLst", resourceCulture);
             }
         }
         

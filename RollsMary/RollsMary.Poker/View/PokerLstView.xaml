@@ -62,31 +62,6 @@
                 </b:ListViewEx>
             </DockPanel>
 
-            <DockPanel Margin="10,0" DockPanel.Dock="Right">
-
-                <StackPanel DockPanel.Dock="Top">
-                    <TextBlock
-                        HorizontalAlignment="Left"
-                        FontWeight="Bold"
-                        Text="{x:Static lang:Lang.txtPokerPlayerLst}" />
-                </StackPanel>
-                <b:ListViewEx
-                    VerticalAlignment="Stretch"
-                    base:ListViewBehavior.HideColumns="{Binding HideColumns}"
-                    ItemsSource="{Binding PokerPlayerList}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible">
-                    <b:ListViewEx.View>
-
-                        <GridView>
-                            <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentStageOptLst.Options}}" Header="{x:Static lang:Lang.txtStatus}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-
 
             <DockPanel DockPanel.Dock="Left">
                 <StackPanel DockPanel.Dock="Top">

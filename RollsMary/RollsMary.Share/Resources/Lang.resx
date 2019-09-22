@@ -32587,9 +32587,15 @@
     <value>戶主/幕佬自賭</value>
   </data>
   <data name="txtOperatorInfo" xml:space="preserve">
-    <value>操作人資訊</value>
+    <value>操作人列表</value>
   </data>
   <data name="txtPlsChoosePokerAgentRoll" xml:space="preserve">
     <value>請選擇轉碼卡</value>
+  </data>
+  <data name="txtPokerAgentRollLst" xml:space="preserve">
+    <value>轉碼卡列表</value>
+  </data>
+  <data name="txtPokerCustLst" xml:space="preserve">
+    <value>客人列表</value>
   </data>
 </root>
