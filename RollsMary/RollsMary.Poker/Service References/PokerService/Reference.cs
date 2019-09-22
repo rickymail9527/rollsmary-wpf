@@ -12199,6 +12199,9 @@ namespace RollsMary.Poker.PokerService {
         private string CageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> ChipAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12347,6 +12350,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
                     this.CageCodeInField = value;
                     this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardCode {
+            get {
+                return this.CardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardCodeField, value) != true)) {
+                    this.CardCodeField = value;
+                    this.RaisePropertyChanged("CardCode");
                 }
             }
         }
@@ -12724,6 +12740,9 @@ namespace RollsMary.Poker.PokerService {
         private string CageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> ChipAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12866,6 +12885,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
                     this.CageCodeInField = value;
                     this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardCode {
+            get {
+                return this.CardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardCodeField, value) != true)) {
+                    this.CardCodeField = value;
+                    this.RaisePropertyChanged("CardCode");
                 }
             }
         }

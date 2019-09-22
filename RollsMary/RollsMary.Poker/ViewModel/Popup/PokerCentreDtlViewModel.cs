@@ -371,7 +371,8 @@ namespace RollsMary.Poker.ViewModel.Popup {
         private async void LoadData() {
             IsBusy = true;
             try {
-                GetPokerTranCentreRequestByRowIDRp _rpPoker = await _repository.GetPokerTranCentreRequestByRowIDAsync(new GetPokerTranCentreRequestByRowIDRt { pRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value });
+                GetPokerTranCentreRequestByRowIDRp _rpPoker = await _repository.GetPokerTranCentreRequestByRowIDAsync(
+                    new GetPokerTranCentreRequestByRowIDRt { pRowID = ((GetPokerTranCentreRequestResult)ParamIn.bData).RowID.Value });
                 if (string.IsNullOrWhiteSpace(_rpPoker.msg) || _rpPoker.msg == "OK") {
                     if (_rpPoker.wRecordCount > 0) {
                         PokerTranCentreRequestResult = _rpPoker.wLst.FirstOrDefault();
