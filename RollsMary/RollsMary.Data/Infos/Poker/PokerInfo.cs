@@ -423,7 +423,7 @@ namespace RollsMary.Data.Infos.Poker {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
-                    _rtnList = _dc.GetPokerTranAgentLst("", pRt.pPokerTranRID, 0, 0, "", false, false).ToList();
+                    _rtnList = _dc.GetPokerTranAgentLst("", pRt.pPokerTranRID, 0, 0, "", true, false).ToList();
 
                 }
                 pMsg = "OK";
