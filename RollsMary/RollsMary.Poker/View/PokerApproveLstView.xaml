@@ -118,6 +118,7 @@
                             </GridViewColumn>
                             <!--<GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtActivityID}" />-->
                             <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding CardCode}" Header="{x:Static lang:Lang.wCardCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding AgentCName}" Header="{x:Static lang:Lang.txtTelbCName}" />
                             <!-- <GridViewColumn DisplayMemberBinding="{Binding RecType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerRecTypeOptLst.Options}}" Header="{x:Static lang:Lang.global_GroupBy}" />-->
                             <GridViewColumn DisplayMemberBinding="{Binding CrtTimestamp, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtRequestTime}" />
