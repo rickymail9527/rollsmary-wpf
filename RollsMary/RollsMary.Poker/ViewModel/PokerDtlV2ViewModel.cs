@@ -598,7 +598,7 @@ namespace RollsMary.Poker.ViewModel {
                     CompNo = selectedAgentRollTran.CompNo,
                     CageCodeIn = selectedAgentRollTran.CageCodeIn,
                     RoomCName = selectedAgentRollTran.RoomCName,
-                    wRoomEName = selectedAgentRollTran.RoomEName,
+                    RoomEName = selectedAgentRollTran.RoomEName,
                     TableCName = selectedAgentRollTran.TableCName,
                     TableEName = selectedAgentRollTran.TableEName,
                     PokerTranRID = selectedAgentRollTran.PokerTranRID,

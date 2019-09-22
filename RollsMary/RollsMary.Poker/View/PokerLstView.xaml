@@ -52,11 +52,11 @@
                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                     ScrollViewer.VerticalScrollBarVisibility="Visible">
                     <b:ListViewEx.View>
-
                         <GridView>
                             <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentStageOptLst.Options}}" Header="{x:Static lang:Lang.txtStatus}" />
                             <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding CustCName}" Header="{x:Static lang:Lang.global_txtCustName}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

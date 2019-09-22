@@ -569,7 +569,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 return false;
             }
 
-            if (PokerAgentRollData == null) {
+            if (PokerAgentRollData == null && ParamIn.bType == "NewPlayer") {
                 ShowMessage(DialogType.Caution, Lang.txtPlsChoosePokerAgentRoll);
                 return false;
             }
@@ -580,7 +580,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 return false;
             }
 
-            if (ParamIn.bData != null) {
+            if (ParamIn.bData != null && ParamIn.bType == "NewPlayer") {
                 GetPokerTran_ByRowIDResult __PokerTranData = ParamIn.bData as GetPokerTran_ByRowIDResult;
                 if (__PokerTranData.RecStage == "FINISHED" || __PokerTranData.RecStage == "PENDING") {
                     ShowMessage(DialogType.Caution, Lang.txtPokerErrorMsg_CannotAddPlayer);

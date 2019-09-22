@@ -36,46 +36,7 @@
                                 TextAlignment="Left" />
                         </StackPanel>
                         <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
-                            <sc:ListViewEx
-                                VerticalAlignment="Stretch"
-                                base:ListViewBehavior.HideColumns="{Binding HideColumns}"
-                                ItemsSource="{Binding PokerTranAgentLst}"
-                                ScrollViewer.HorizontalScrollBarVisibility="Visible"
-                                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                SelectedItem="{Binding selectedAgentRollTran}">
-                                <sc:ListViewEx.View>
-                                    <GridView>
-                                        <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding Agent_NickName}" Header="{x:Static lang:Lang.txtNickName}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding PokerNickName}" Header="{x:Static lang:Lang.txtPlayerNickName}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding CapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtCapital10k}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding PendingAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerPendingCapital}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtPokerBalance}">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <TextBlock Text="{Binding ChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtOperate_TableAmt}">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <TextBlock Text="{Binding TableChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn DisplayMemberBinding="{Binding WinLossAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtWinLoss10k}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding PokerTranAgentRollStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt1:AgentStageOptLst.Options_PokerTranAgentRollStatus}}" Header="{x:Static lang:Lang.txtStatus}" />
-                                    </GridView>
-                                </sc:ListViewEx.View>
-                            </sc:ListViewEx>
 
-                        </StackPanel>
-
-
-
-                        <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
                             <TextBlock
                                 Width="130"
                                 Style="{StaticResource LabelStyle}"
@@ -192,26 +153,6 @@
                         </StackPanel>
 
 
-                        <StackPanel
-                            Margin="0,5,0,5"
-                            Orientation="Horizontal"
-                            Visibility="{Binding IsShowPlayerEndGameType}">
-                            <TextBlock
-                                Width="50"
-                                Style="{StaticResource LabelStyle}"
-                                TextAlignment="Left">
-                                <Run Text="{x:Static lang:Lang.txtPokerPlayerEndGameType}" />
-                                <Run Foreground="Red" Text="*" />
-                            </TextBlock>
-                            <ComboBox
-                                Width="50"
-                                Margin="-50,0,0,0"
-                                HorizontalAlignment="Right"
-                                DisplayMemberPath="Title"
-                                ItemsSource="{x:Static optPoker:PokerPlayerEndGameTypeLst.Options}"
-                                SelectedValue="{Binding wPokerPlayerEndGameType}"
-                                SelectedValuePath="Key" />
-                        </StackPanel>
 
 
 

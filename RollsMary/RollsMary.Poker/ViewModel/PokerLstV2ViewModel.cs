@@ -222,7 +222,7 @@ namespace RollsMary.Poker.ViewModel {
                     CompNo = SelectedPokerTranPlayerList.CompNo,
                     CageCodeIn = SelectedPokerTranPlayerList.CageCodeIn,
                     RoomCName = SelectedPokerTranPlayerList.RoomCName,
-                    wRoomEName = SelectedPokerTranPlayerList.RoomEName,
+                    RoomEName = SelectedPokerTranPlayerList.RoomEName,
                     TableCName = SelectedPokerTranPlayerList.TableCName,
                     TableEName = SelectedPokerTranPlayerList.TableEName,
                     PokerTranRID = SelectedPokerTranPlayerList.PokerTranRID,

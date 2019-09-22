@@ -393,6 +393,34 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private string _wCardCode = string.Empty;
+        public string wCardCode {
+
+
+            get { return _wCardCode; }
+            set {
+                Set(() => wCardCode, ref _wCardCode, value);
+                //if (selectedAgentRollTran != null && wSeatID != 0 && wSeatID != selectedAgentRollTran.SeatID) {
+                //    IsPlayerInfoChanged = true;
+                //    RaisePropertyChanged("IsPlayerInfoChanged");
+                //}
+            }
+        }
+
+        private string _wCustCName = string.Empty;
+        public string wCustCName {
+
+
+            get { return _wCustCName; }
+            set {
+                Set(() => wCustCName, ref _wCustCName, value);
+                //if (selectedAgentRollTran != null && wSeatID != 0 && wSeatID != selectedAgentRollTran.SeatID) {
+                //    IsPlayerInfoChanged = true;
+                //    RaisePropertyChanged("IsPlayerInfoChanged");
+                //}
+            }
+        }
+
         private bool _IsEnableSendSMSButton = false;
         public bool IsEnableSendSMSButton {
 
@@ -451,6 +479,8 @@ namespace RollsMary.Poker.ViewModel {
                     EndUcDateVM.wIsEnabled = false;
                     wSeatType = _selectedAgentRollTran.SeatType;
                     wSeatID = _selectedAgentRollTran.SeatID;
+                    wCardCode = _selectedAgentRollTran.CardCode;
+                    wCustCName = _selectedAgentRollTran.CustCName;
                     __capitalRemarkChangeList.Clear();
                     __leaveRemarkChangeList.Clear();
                     //IsPlayerInfoChanged = false;
@@ -1112,6 +1142,10 @@ namespace RollsMary.Poker.ViewModel {
                             UpdDT = __AgentData.UpdDT,
                             SeatID = wSeatID,
                             SeatType = "SIT",
+                            CustCName = __AgentData.CustCName,
+                            CustType = __AgentData.CustType,
+                            CustRid = __AgentData.CustRid ?? 0,
+                            CustNickName = __AgentData.CustNickName,
                             PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus ?? 'A').ToString()
 
                         }
