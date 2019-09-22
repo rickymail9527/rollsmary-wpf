@@ -21,6 +21,8 @@ namespace RollsMary.Data.RequestModels.Poker {
         [DataMember]
         public string AgentCodeIn { get; set; }
         [DataMember]
+        public string CardCode { get; set; }
+        [DataMember]
         public long PokerAgentRollRID { get; set; }
         [DataMember]
         public int CompNo { get; set; }

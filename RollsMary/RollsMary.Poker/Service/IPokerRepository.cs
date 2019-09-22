@@ -77,5 +77,7 @@ namespace RollsMary.Poker.Service {
         GetPokerTranAgentLstWithProvisionalbyFilterRp GetPokerTranAgentLstWithProvisionalbyFilter(GetPokerTranAgentLstWithProvisionalbyFilterRt pRt);
         Task<SetPokerProvisionalAgentRp> SetPokerProvisionalAgentAsync(SetPokerProvisionalAgentRt pRt);
         Task<GetPokerTranAgentLstForPlaceV2Rp> GetPokerTranAgentLstForPlaceV2Async(GetPokerTranAgentLstForPlaceV2Rt pRt);
+        Task<GetPokerCardCodeRp> GetPokerCardCodeAsync(GetPokerCardCodeRt pRt);
+        GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt);
     }
 }

@@ -318,5 +318,13 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerTranAgentLstForPlaceV2")]
         GetPokerTranAgentLstForPlaceV2Rp GetPokerTranAgentLstForPlaceV2(GetPokerTranAgentLstForPlaceV2Rt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPokerCardCode")]
+        GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt);
+
+
     }
 }

@@ -50,6 +50,23 @@ namespace RollsMary.Wcf.Services {
 
 
 
+        public GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt) {
+            GetPokerCardCodeRp _rp = new GetPokerCardCodeRp();
+            string _msg = string.Empty;
+            try {
+                PokerInfo _info = new PokerInfo();
+                _rp.Result = _info.GetPokerCardCode(pRt, ref _msg);
+
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.Result = null;
+            }
+
+            return _rp;
+        }
+
+
         //public GetPokerInsuranceTranDtl_byInsRIDRp GetPokerInsuranceTranDtl_byInsRID(GetPokerInsuranceTranDtl_byInsRIDRt pRt) {
         //    GetPokerInsuranceTranDtl_byInsRIDRp _rp = new GetPokerInsuranceTranDtl_byInsRIDRp();
         //    string _msg = string.Empty;

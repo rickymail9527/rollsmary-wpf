@@ -2188,6 +2188,8 @@ namespace RollsMary.Marker.ViewModel {
                 pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
                 pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                 pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
+                string[] _amt = ParamIn.bMsg.Split(';');
+                pTCM.pTME.CardCode = _amt[3];
             }
 
             if (ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
@@ -2197,6 +2199,10 @@ namespace RollsMary.Marker.ViewModel {
                 pTCM.pTME.FlowCd = ViewModelCode.POKERAGENTROLLLST;
                 pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                 pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
+                string[] _amt = ParamIn.bMsg.Split(';');
+                pTCM.pTME.CardCode = _amt[3];
+
+
             }
 
             bool _RtnResult = Set_Transfer(ref pTCM, true);
@@ -4051,7 +4057,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     foreach (var item in IOUSplitLst_IOUSource) {
                         //2019-07-22 15:15:29 Fix Options_RollSource_All沒有對應的Record時, 會有Error
-                        item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).Select(s=>s.wTranType).FirstOrDefault();
+                        item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).Select(s => s.wTranType).FirstOrDefault();
                         ///item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wIOUSource).FirstOrDefault().wTranType;
                         item.wMaxIOUHoldAmt = wTTLMaxIOUHoldAmt * item.wPendingAmount / UcAmountVM.wAmount;
                     }

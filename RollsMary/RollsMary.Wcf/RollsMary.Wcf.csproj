@@ -891,6 +891,7 @@
     <Compile Include="ResponseModels\Poker\GetAgentByCodeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollSendSMSResultRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollSMSPreviewRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerCardCodeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerCommRateByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Others\GetRemittanceTranExchangeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerCompanyLstRp.cs" />

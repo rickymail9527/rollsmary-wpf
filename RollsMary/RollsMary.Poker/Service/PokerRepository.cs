@@ -927,5 +927,29 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public async Task<GetPokerCardCodeRp> GetPokerCardCodeAsync(GetPokerCardCodeRt pRt) {
+            GetPokerCardCodeRp _rtn = new GetPokerCardCodeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerCardCodeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt) {
+            GetPokerCardCodeRp _rtn = new GetPokerCardCodeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerCardCode(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }
