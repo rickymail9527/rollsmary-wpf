@@ -43,23 +43,7 @@
                             HorizontalAlignment="Left"
                             FontWeight="Bold"
                             Text="{x:Static lang:Lang.txtPokerCustLst}" />
-                        <Button
-                            Width="50"
-                            Margin="90,-13,0,0"
-                            Command="{Binding Call_AddPokerCustomerCommand}"
-                            CommandParameter="{Binding}"
-                            Content="{x:Static lang:Lang.action_INSERT_type}">
-                            <Button.Style>
-                                <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding orgPokerTranData.RecStage}" Value="FINISHED">
-                                            <Setter Property="IsEnabled" Value="False" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
 
-                        </Button>
                     </StackPanel>
 
 
@@ -219,8 +203,37 @@
                         </b:ListBoxEx>
                     </StackPanel>
 
+
+                    <StackPanel
+                        Margin="-10,5,0,5"
+                        Orientation="Horizontal"
+                        Visibility="{Binding IsVisCustInfo, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Button
+                            x:Name="btnRefershOperateRec"
+                            Width="30"
+                            Height="24"
+                            Margin="54,0,0,5"
+                            HorizontalAlignment="Left"
+                            Command="{Binding Call_AddPokerCustomerCommand}"
+                            DockPanel.Dock="Top"
+                            ToolTipService.ToolTip="{x:Static lang:Lang.action_INSERT_type}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image
+                                    Width="15"
+                                    Height="15"
+                                    Margin="0,-3,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    RenderOptions.BitmapScalingMode="Fant"
+                                    Source="/RollsMary.Share;Component/Resources/images/icoRefresh.png"
+                                    Stretch="Fill" />
+                                <TextBlock Margin="3,0,0,0" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
                     <StackPanel Visibility="{Binding IsVisCustInfo, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <StackPanel Margin="-10,5,0,5" Orientation="Horizontal">
+                        <StackPanel Margin="-10,-15,0,5" Orientation="Horizontal">
                             <TextBlock
                                 Width="130"
                                 Style="{StaticResource LabelStyle}"
