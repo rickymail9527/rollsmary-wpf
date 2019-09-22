@@ -1263,5 +1263,20 @@ namespace RollsMary.Data.Infos.Poker {
         }
 
 
+        public List<GetPitTranCustListResult> GetPitTranCustList(GetPitTranCustListRt pRt, ref string pMsg) {
+            List<GetPitTranCustListResult> _rtnList = null;
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPitTranCustList(0, "", "", pRt.pAgentCodeIn).ToList();
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GenPokerCommRate", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
     }
 }

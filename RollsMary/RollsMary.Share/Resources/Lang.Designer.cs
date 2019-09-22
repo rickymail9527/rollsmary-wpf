@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -45394,6 +45394,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 操作人資訊.
+        /// </summary>
+        public static string txtOperatorInfo {
+            get {
+                return ResourceManager.GetString("txtOperatorInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 操作人類別.
         /// </summary>
         public static string txtOperatorType {
@@ -47196,6 +47205,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請選擇轉碼卡.
+        /// </summary>
+        public static string txtPlsChoosePokerAgentRoll {
+            get {
+                return ResourceManager.GetString("txtPlsChoosePokerAgentRoll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請選擇枱號.
         /// </summary>
         public static string txtPlsChoosePokerTable {
@@ -47417,6 +47435,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerAgentNewAdd {
             get {
                 return ResourceManager.GetString("txtPokerAgentNewAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人暱稱.
+        /// </summary>
+        public static string txtPokerAgentNickName {
+            get {
+                return ResourceManager.GetString("txtPokerAgentNickName", resourceCulture);
             }
         }
         
@@ -47696,6 +47723,33 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerContact {
             get {
                 return ResourceManager.GetString("txtPokerContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 實名客人.
+        /// </summary>
+        public static string txtPokerCust {
+            get {
+                return ResourceManager.GetString("txtPokerCust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人暱稱.
+        /// </summary>
+        public static string txtPokerCustNickName {
+            get {
+                return ResourceManager.GetString("txtPokerCustNickName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人類型.
+        /// </summary>
+        public static string txtPokerCustType {
+            get {
+                return ResourceManager.GetString("txtPokerCustType", resourceCulture);
             }
         }
         
@@ -48164,6 +48218,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerNNChipMth_BF {
             get {
                 return ResourceManager.GetString("txtPokerNNChipMth_BF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶主/幕佬自賭.
+        /// </summary>
+        public static string txtPokerOwnerOrMDBOSSPlaySelf {
+            get {
+                return ResourceManager.GetString("txtPokerOwnerOrMDBOSSPlaySelf", resourceCulture);
             }
         }
         
@@ -48659,6 +48722,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerTranRefNoCanNotBeNull {
             get {
                 return ResourceManager.GetString("txtPokerTranRefNoCanNotBeNull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 街客.
+        /// </summary>
+        public static string txtPokerWalkIn {
+            get {
+                return ResourceManager.GetString("txtPokerWalkIn", resourceCulture);
             }
         }
         
