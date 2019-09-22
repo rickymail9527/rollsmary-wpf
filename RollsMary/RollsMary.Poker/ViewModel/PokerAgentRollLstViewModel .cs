@@ -1140,7 +1140,7 @@ namespace RollsMary.Poker.ViewModel {
                     wAmount = 0,
                     wFinancialServiceType = IsFoundIn ? "WITHDRAWAL" : "DEPOSIT",
                     //bMsg = selectedAgentRollTran.AgentCName,
-                    bMsg = wAgentCName,
+                    bMsg = wAgentCName + ";" + wCardCode,
                     bData = new ModelBase { bRowID = 0, bType = "ECHIP_B" },
                     //bMsg = ((GetPokerTranCentreRequestResult)ParamIn.bData).AgentCName,
                     //bRefNo = ((GetPokerTranCentreRequestResult)ParamIn.bData).RefNo,
