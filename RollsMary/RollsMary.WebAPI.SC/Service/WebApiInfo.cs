@@ -1395,6 +1395,19 @@ namespace RollsMary.WebAPI.SC.Service {
             }
         }
 
+        public BTM_GetCheckExpenseResult BTM_GetCheckExpense(long pRequestID) {
+            BTM_GetCheckExpenseResult _rtn = new BTM_GetCheckExpenseResult();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
+                    _rtn = _dc.BTM_GetCheckExpense(pRequestID).FirstOrDefault();
+                }
 
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("BTM_GetCheckExpense", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtn;
+        }
     }
 }

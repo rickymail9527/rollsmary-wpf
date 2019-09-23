@@ -35,6 +35,5 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public string pRefTranNo { get; set; }
-
     }
 }

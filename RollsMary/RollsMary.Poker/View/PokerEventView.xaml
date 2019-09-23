@@ -1,13 +1,15 @@
-﻿<base:BaseCore
+﻿<local1:BaseCore
     x:Class="RollsMary.Poker.View.PokerEventView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Poker.View"
+    xmlns:local1="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
     Background="White"
     FontSize="14"
@@ -40,30 +42,24 @@
                         Margin="6,0,26,0"
                         LastChildFill="False">
                         <TextBlock
+                            DockPanel.Dock="Top"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                            Text="{x:Static lang:Lang.typePOKEREVENT_Core}" />
+
+
+
+
+
+
+                        <TextBlock
                             VerticalAlignment="Center"
                             FontSize="16"
                             FontWeight="Bold"
                             Foreground="{StaticResource Faded_Blue_FF347BCC}"
                             Text="" />
-                        <Button
-                            Width="90"
-                            Height="26"
-                            Background="{StaticResource Faded_Blue_FF00448B}"
-                            DockPanel.Dock="Right"
-                            Style="{StaticResource StandardButtonStyle}">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="Click">
-                                    <ei:CallMethodAction MethodName="RefreshDataButton_Click" TargetObject="{Binding}" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                            <TextBlock Padding="0,0,0,2">
-                                <Run
-                                    FontFamily="{IconFontFamily}"
-                                    FontSize="16"
-                                    Text="&#xF005;" />
-                                <Run Text="{x:Static lang:Lang.txtUpdateTitle}" />
-                            </TextBlock>
-                        </Button>
+
                     </DockPanel>
                     <Rectangle
                         Height="2"
@@ -76,17 +72,13 @@
                     HorizontalScrollBarVisibility="Disabled"
                     ScrollViewerProxy.CanScroll="True">
                     <DockPanel>
+                        <local1:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
                         <local:PokerEventCalendarView DataContext="{Binding CalendarVM, Mode=OneTime}" DockPanel.Dock="Top" />
+
                     </DockPanel>
                 </ScrollViewer>
-                <ScrollBar
-                    Grid.Row="1"
-                    Maximum="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.ScrollableWidth), Mode=OneWay}"
-                    Minimum="0"
-                    Orientation="Horizontal"
-                    ViewportSize="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.ViewportWidth), Mode=OneWay}"
-                    Value="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}" />
+
             </Grid>
         </Grid>
     </AdornerDecorator>
-</base:BaseCore>
+</local1:BaseCore>

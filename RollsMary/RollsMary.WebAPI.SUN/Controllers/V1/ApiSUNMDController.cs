@@ -2275,7 +2275,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _lst = _dc.SUNMD_GetComplaintRequestList(pRt.pADAccount, ref _errCode, ref _errMsg).ToArray();
                 }
 
-                if (_lst?.Length > 0) {
+                if (_lst?.Length > 0 && _lst[0].wValue != null) {
                     var _result = $"<{nameof(GetComplaintRequestListRp)}>{_lst[0].wValue.ToString()}</{nameof(GetComplaintRequestListRp)}>";
 
                     var _serializer = new XmlSerializer(typeof(GetComplaintRequestListRp));

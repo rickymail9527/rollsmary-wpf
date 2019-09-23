@@ -23,6 +23,12 @@ namespace RollsMary.Rolling.RollingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BaseJsonStringField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char ReturnResultSetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string jsonStringField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -32,6 +38,32 @@ namespace RollsMary.Rolling.RollingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BaseJsonString {
+            get {
+                return this.BaseJsonStringField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BaseJsonStringField, value) != true)) {
+                    this.BaseJsonStringField = value;
+                    this.RaisePropertyChanged("BaseJsonString");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char ReturnResultSet {
+            get {
+                return this.ReturnResultSetField;
+            }
+            set {
+                if ((this.ReturnResultSetField.Equals(value) != true)) {
+                    this.ReturnResultSetField = value;
+                    this.RaisePropertyChanged("ReturnResultSet");
+                }
             }
         }
         
@@ -37396,7 +37428,7 @@ namespace RollsMary.Rolling.RollingService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
@@ -37414,7 +37446,7 @@ namespace RollsMary.Rolling.RollingService {
         private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wRollingField;
+        private System.Nullable<decimal> wRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRollingKeyField;
@@ -37429,7 +37461,7 @@ namespace RollsMary.Rolling.RollingService {
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
+        private System.Nullable<System.DateTime> wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUsrIdField;
@@ -37497,7 +37529,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -37575,7 +37607,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wRolling {
+        public System.Nullable<decimal> wRolling {
             get {
                 return this.wRollingField;
             }
@@ -37640,7 +37672,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
+        public System.Nullable<System.DateTime> wUpdDt {
             get {
                 return this.wUpdDtField;
             }

@@ -998,11 +998,11 @@ namespace RollsMary.Share {
             return request;
         }
 
-        public static string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {
+        public static string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values, bool bValueContent = true) {
             var paramterBuilder = new StringBuilder();
             var counter = 0;
             foreach (var value in values) {
-                paramterBuilder.AppendFormat("{0}={1}", value.Key, HttpUtility.UrlEncode(value.Value, Encoding.UTF8));
+                paramterBuilder.AppendFormat("{0}={1}", value.Key, bValueContent ? HttpUtility.UrlEncode(value.Value, Encoding.UTF8) : value.Value);
 
                 if (counter != values.Count - 1) {
                     paramterBuilder.Append("&");

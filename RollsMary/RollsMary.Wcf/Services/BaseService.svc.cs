@@ -250,6 +250,7 @@ namespace RollsMary.Wcf.Services {
                             pRecType = pRt.pTransferModelExtend.RecType,
                             pUUID = pGUID,
                             pAgentCodeIn = pRt.pTransferModel.wAgentCodeIn,
+                            pCardCode = pRt.pTransferModelExtend.CardCode,
                             pUpdBy = pRt.pTransferModel.wUpdBy ?? 0,
                             bMainCompNo = pRt.pTransferModel.wCompNo
                         };
