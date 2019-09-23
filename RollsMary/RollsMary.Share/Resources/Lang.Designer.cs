@@ -66606,6 +66606,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 訊息及電話設定.
+        /// </summary>
+        public static string typeAGENTSMSMESSAGEWITHTEL_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTSMSMESSAGEWITHTEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 特別設定.
         /// </summary>
         public static string typeAGENTSPECIAL_Core {
