@@ -62130,6 +62130,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 給帳房備註.
+        /// </summary>
+        public static string txtToCageRemark {
+            get {
+                return ResourceManager.GetString("txtToCageRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 收訊部門.
         /// </summary>
         public static string txtToDept {
