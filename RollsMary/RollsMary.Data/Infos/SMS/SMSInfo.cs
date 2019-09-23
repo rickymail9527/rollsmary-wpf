@@ -472,9 +472,9 @@ namespace RollsMary.Data.Infos.SMS {
 
                         string[] _FollowNoUpLevelLst = { SMSTemplateType.SMS_ROLLING_CASH.ToString() };
 
-                        string[] _smsTypeToIOURelatedAgentLst = { SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
-                                                SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
-                                                SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString()};
+                        //string[] _smsTypeToIOURelatedAgentLst = { SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
+                        //                        SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
+                        //                        SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString()};
 
                         string _SpecialEnquiryTel = "";
 
@@ -3911,26 +3911,26 @@ namespace RollsMary.Data.Infos.SMS {
                                         _rtnStrList = new List<string>();
                                         _rtnStrList.Add(_ReturnSMSEbola.DebugStageList.Last().Content);
 
-                                        #region OP#33678
-                                        if (_smsTypeToIOURelatedAgentLst.Contains(pRt.pSMSType)) {
-                                            var _thisAgentCreditlabel = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                        //#region OP#33678
+                                        //if (_smsTypeToIOURelatedAgentLst.Contains(pRt.pSMSType)) {
+                                        //    var _thisAgentCreditlabel = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
 
-                                            foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
-                                                var _creditlabelLsts = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
+                                        //    foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                        //        var _creditlabelLsts = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
 
-                                                if (_creditlabelLsts.Count > 0 || _thisAgentCreditlabel.Count > 0) {
-                                                    _IsSendToRelatedAgentFollower = true;
-                                                    break;
-                                                }
-                                            }
+                                        //        if (_creditlabelLsts.Count > 0 || _thisAgentCreditlabel.Count > 0) {
+                                        //            _IsSendToRelatedAgentFollower = true;
+                                        //            break;
+                                        //        }
+                                        //    }
 
-                                            // OP#33781
-                                            if (_IsSendToRelatedAgentFollower && _thisAgentCreditlabel.Count == 0 &&
-                                                (_smsType == SMSTemplateType.SMS_IOU || _smsType == SMSTemplateType.SMS_IOU_FOREIGN || _smsType == SMSTemplateType.SMS_IOU_OPERATE)) {
-                                                ManageSMSTypeList.Add(SMSTemplateType.SMS_IOU_RELATED_AGENT);
-                                            }
-                                        }
-                                        #endregion
+                                        //    // OP#33781
+                                        //    if (_IsSendToRelatedAgentFollower && _thisAgentCreditlabel.Count == 0 &&
+                                        //        (_smsType == SMSTemplateType.SMS_IOU || _smsType == SMSTemplateType.SMS_IOU_FOREIGN || _smsType == SMSTemplateType.SMS_IOU_OPERATE)) {
+                                        //        ManageSMSTypeList.Add(SMSTemplateType.SMS_IOU_RELATED_AGENT);
+                                        //    }
+                                        //}
+                                        //#endregion
 
                                         #endregion 管理層 Template
                                         foreach (string _manageSMSType in ManageSMSTypeList) {
@@ -4008,21 +4008,21 @@ namespace RollsMary.Data.Infos.SMS {
                                             else
                                                 _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "", "N").ToList();
 
-                                            #region OP#33678
-                                            if (_smsTypeToIOURelatedAgentLst.Contains(pRt.pSMSType)) {
-                                                _SMSAgentFollow.AddRange(_dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "CENTRALCREDIT", "Y").ToList());
+                                            //#region OP#33678
+                                            //if (_smsTypeToIOURelatedAgentLst.Contains(pRt.pSMSType)) {
+                                            //    _SMSAgentFollow.AddRange(_dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "CENTRALCREDIT", "Y").ToList());
 
-                                                if (_IsSendToRelatedAgentFollower) {
-                                                    var _tmpFollowLst = new List<GetSMSAgentFollowResult>();
+                                            //    if (_IsSendToRelatedAgentFollower) {
+                                            //        var _tmpFollowLst = new List<GetSMSAgentFollowResult>();
 
-                                                    foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
-                                                        _tmpFollowLst = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, agentRelation.wAgentCodeIn, "", "Y").ToList();
+                                            //        foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                            //            _tmpFollowLst = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, agentRelation.wAgentCodeIn, "", "Y").ToList();
 
-                                                        _SMSAgentFollow.AddRange(_tmpFollowLst.Where(m => !_SMSAgentFollow.Select(s => s.wADAccount).Contains(m.wADAccount) && (m.wDeptCode == "DEVELOP" || m.wDeptCode == "CENTRALCREDIT")).ToList());
-                                                    }
-                                                }
-                                            }
-                                            #endregion
+                                            //            _SMSAgentFollow.AddRange(_tmpFollowLst.Where(m => !_SMSAgentFollow.Select(s => s.wADAccount).Contains(m.wADAccount) && (m.wDeptCode == "DEVELOP" || m.wDeptCode == "CENTRALCREDIT")).ToList());
+                                            //        }
+                                            //    }
+                                            //}
+                                            //#endregion
 
                                             AgentFollowLst = _SMSAgentFollow;
                                             TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
