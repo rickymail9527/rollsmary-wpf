@@ -2952,6 +2952,8 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wRemark = _data.wRemark;
                             _oldData.wUpdDt = _data.wUpdDt;
                             _oldData.wUpdCName = _data.wUpdCName;
+                            _oldData.wStartDateTime = new DateTime(Convert.ToInt32(_data.wFromYear), Convert.ToInt32(_data.wFromMonth), ((DateTime)_data.wStartDateTime).Day);
+                            _oldData.wEndDateTime = new DateTime(Convert.ToInt32(_data.wToYear), Convert.ToInt32(_data.wToMonth), ((DateTime)_data.wEndDateTime).Day);
                         }
                         RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
                     }
@@ -3005,10 +3007,10 @@ namespace RollsMary.Marketing.ViewModel {
                             AgentTypeIdentityLstResult = new GetAgentTypeIdentityLstResult();
                             AgentTypeIdentityLstResult = _rp.wLst.FirstOrDefault();
                             if (AgentTypeIdentityLstResult.wAgentIdentity.ToLower().Contains("agent")) {
-                                LoyaltyRatingLst = Share.Global.OptionLst.LoyaltyRatingOptLst.AgentOptions;
+                                LoyaltyRatingLst = LoyaltyRatingOptLst.AgentOptions;
                                 ShowLoyaltyRating = Visibility.Visible;
                             } else if (AgentTypeIdentityLstResult.wAgentIdentity.ToLower().Contains("share")) {
-                                LoyaltyRatingLst = Share.Global.OptionLst.LoyaltyRatingOptLst.ShareOptions;
+                                LoyaltyRatingLst = LoyaltyRatingOptLst.ShareOptions;
                                 ShowLoyaltyRating = Visibility.Visible;
                             } else {
                                 ShowLoyaltyRating = Visibility.Collapsed;

@@ -423,6 +423,8 @@
                                     VerticalContentAlignment="Top"
                                     AcceptsReturn="True"
                                     BorderBrush="LightGray"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
                                     Style="{Binding TextContentStyle}"
                                     Text="{Binding GetEAgentMDOtherInfoRst.wRemark, Mode=TwoWay}"
                                     TextWrapping="Wrap" />
