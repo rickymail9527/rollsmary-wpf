@@ -48,6 +48,10 @@ namespace RollsMary.Store.ViewModel {
             set { Set(() => CapitalTranLstResult, ref __CapitalTranLstResult, value); }
         }
         public ObservableCollection<GetIOU_OSListResult> IOU_OSListResult { get { return __IOU_OSListResult; } set { Set(() => IOU_OSListResult, ref __IOU_OSListResult, value); } }
+
+        private bool __iswMIType = false;
+        public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
+
         private struct CapitalAction {
             public const string WITHDRAWAL = "WITHDRAWAL";
             public const string DEPOSIT = "DEPOSIT";
@@ -581,6 +585,7 @@ namespace RollsMary.Store.ViewModel {
                                 wMType = wMType,
                                 wRate = (decimal)CapitalTranResult.wRate,
                                 wDayIssueInterest = (short)CapitalTranResult.wDayIssueInterest,
+                                wMIType = IswMIType ? "PHP_XIGANG" : "",
                                 wTelbSessionID = CapitalTranResult.wTelbSessionID,
                                 wTelebetRid = CapitalTranResult.wTelebetRid,
                                 wTelebetSessionID = CapitalTranResult.wTelebetSessionID,
@@ -696,6 +701,7 @@ namespace RollsMary.Store.ViewModel {
                                 wMType = wMType,
                                 wRate = (decimal)CapitalTranResult.wRate,
                                 wDayIssueInterest = (short)DateTime.UtcNow.AddHours(8).Day,
+                                wMIType = IswMIType ? "PHP_XIGANG" : "",
                                 wTelbSessionID = CapitalTranResult.wTelbSessionID,
                                 wTelebetRid = CapitalTranResult.wTelebetRid,
                                 wTelebetSessionID = CapitalTranResult.wTelebetSessionID,
@@ -729,6 +735,7 @@ namespace RollsMary.Store.ViewModel {
                                 wForeignRefNo = CapitalTranResult.wForeignRefNo,
                                 wOperateRefNo = CapitalTranResult.wOperateRefNo,
                                 wDayIssueInterest = (short)CapitalTranResult.wDayIssueInterest,
+                                wMIType = IswMIType ? "PHP_XIGANG" : "",
                                 wRate = (decimal)CapitalTranResult.wRate,
                                 wMType = wMType,
                                 wIOURefNo = CapitalTranResult.wIOURefNo,
@@ -940,6 +947,7 @@ namespace RollsMary.Store.ViewModel {
                     UcCompanyVM.wCompNo = _u.wLst.wCompNo;
                     UcCompanyVM.wCageCodeIn = _u.wLst.wCageCodeIn;
 
+                    IswMIType = (_u.wLst.wMIType == "PHP_XIGANG") ? true : false;
                     if (capitalType == 'H' && !string.IsNullOrEmpty(_u.wLst.wIOURefNo)) {
                         IsEnableBtnWithdraw = false;
                     }

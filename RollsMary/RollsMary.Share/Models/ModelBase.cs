@@ -44,5 +44,7 @@ namespace RollsMary.Share.Models {
 
         public string bCurrCode { get; set; }
 
+        public string bRefTable { get; set; }
+
     }
 }

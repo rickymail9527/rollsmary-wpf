@@ -164,6 +164,7 @@
   <Function Name="spa.SetPokerTranCentreResponse" Method="SetPokerTranCentreResponse">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCardCode" Type="System.String" DbType="NVarChar(5)" />
     <Parameter Name="pUUID" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pRecType" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />

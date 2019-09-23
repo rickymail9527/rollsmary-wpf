@@ -60,6 +60,30 @@ namespace RollsMary.Data.RequestModels.Poker {
         public long? UpdBy { get; set; }
         [DataMember]
         public DateTime? UpdDT { get; set; }
+
+        [DataMember]
+        public string PlayType { get; set; }
+
+        [DataMember]
+        public string CustType { get; set; }
+
+        [DataMember]
+        public long CustRid { get; set; }
+
+        [DataMember]
+        public string CustCName { get; set; }
+
+        [DataMember]
+        public string CustNickName { get; set; }
+
+        [DataMember]
+        public string CustIDType { get; set; }
+
+        [DataMember]
+        public string CustIDNo { get; set; }
+
+        [DataMember]
+        public string CustRemark { get; set; }
     }
 
     public class AmtItem {

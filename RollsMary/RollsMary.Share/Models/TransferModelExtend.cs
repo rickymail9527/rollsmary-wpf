@@ -22,6 +22,7 @@
         public string IsFundInComplete { get; set; }
         public long RowID { get; set; }
         public string RefNo { get; set; }
+        public string CardCode { get; set; }
     }
 
     public class EasybetDataModel {
