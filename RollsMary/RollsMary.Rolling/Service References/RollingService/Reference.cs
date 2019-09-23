@@ -23,6 +23,12 @@ namespace RollsMary.Rolling.RollingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BaseJsonStringField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char ReturnResultSetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string jsonStringField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -32,6 +38,32 @@ namespace RollsMary.Rolling.RollingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BaseJsonString {
+            get {
+                return this.BaseJsonStringField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BaseJsonStringField, value) != true)) {
+                    this.BaseJsonStringField = value;
+                    this.RaisePropertyChanged("BaseJsonString");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char ReturnResultSet {
+            get {
+                return this.ReturnResultSetField;
+            }
+            set {
+                if ((this.ReturnResultSetField.Equals(value) != true)) {
+                    this.ReturnResultSetField = value;
+                    this.RaisePropertyChanged("ReturnResultSet");
+                }
             }
         }
         
