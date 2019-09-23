@@ -25,29 +25,25 @@ namespace RollsMary.Wcf.Services {
             try {
                 RollingInfo _info = new RollingInfo();
                 _msg = _info.SetRollingCentreSourceStatus(pRt, ref _msg);
-                
+
             } catch (Exception _ex) {
                 _msg = (_ex.Message ?? "") + (_msg ?? "");
-               
+
             }
 
             return _msg;
         }
-        public GetRollingCenterPitLstRp GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt)
-        {
+        public GetRollingCenterPitLstRp GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt) {
             GetRollingCenterPitLstRp _rp = new GetRollingCenterPitLstRp();
 
             string _msg = String.Empty;
 
-            try
-            {
+            try {
                 RollingInfo _info = new RollingInfo();
                 _rp.wLst = _info.GetRollingCenterPitLst(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -1167,6 +1163,28 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetProcessRollingCentreFundProcessingRp SetProcessRollingCentreFundProcessing(SetProcessRollingCentreFundProcessingRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _GUID = pRt.pGUID;
+            XElement _TansferCentreXML = null;
+
+            SetProcessRollingCentreFundProcessingRp _rp = new SetProcessRollingCentreFundProcessingRp();
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.SetProcessRollingCentreFundProcessing(pRt, ref _TansferCentreXML, ref _GUID, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+                _rp.wGUID = _GUID;
+                _rp.wTransferCentreXML = _TansferCentreXML;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
         public SetRollingCentreRtnLastMthRollingRp SetRollingCentreRtnLastMthRolling(SetRollingCentreRtnLastMthRollingRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
@@ -1801,7 +1819,7 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-        
+
         public SetTelebetPropsChipTranByRowIdRp SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt) {
             SetTelebetPropsChipTranByRowIdRp _rp = new SetTelebetPropsChipTranByRowIdRp();
             int? _errCode = 0;
@@ -1833,7 +1851,7 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-		
+
         public GetPokerAgentRollInfoRp GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
             GetPokerAgentRollInfoRp _rp = new GetPokerAgentRollInfoRp();
             string _msg = string.Empty;

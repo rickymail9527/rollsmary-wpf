@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -34052,6 +34052,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資金處理.
+        /// </summary>
+        public static string txtFundProcessing {
+            get {
+                return ResourceManager.GetString("txtFundProcessing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 斤斤計較.
         /// </summary>
         public static string txtFuss {
@@ -61914,6 +61923,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 給帳房備註.
+        /// </summary>
+        public static string txtToCageRemark {
+            get {
+                return ResourceManager.GetString("txtToCageRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 收訊部門.
         /// </summary>
         public static string txtToDept {
@@ -82552,6 +82570,15 @@ namespace RollsMary.Share.Resources {
         public static string wCashLoanAmt {
             get {
                 return ResourceManager.GetString("wCashLoanAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to K錢(萬).
+        /// </summary>
+        public static string wCashOut_M {
+            get {
+                return ResourceManager.GetString("wCashOut_M", resourceCulture);
             }
         }
         

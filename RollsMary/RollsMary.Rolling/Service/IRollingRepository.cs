@@ -7,7 +7,7 @@ namespace RollsMary.Rolling.Service {
     public interface IRollingRepository {
         Task<GetRollTranForUpdateByCageRp> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt);
         Task<string> SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt);
-       
+
         Task<GetRollTranDtlForUpdateRp> GetRollTranDtlForUpdate(long pRollTranTranNo);
         Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt);
         Task<GetRollTranDtlRatioRp> GetRollTranDtlRatio(long pReferRID);
@@ -159,10 +159,15 @@ namespace RollsMary.Rolling.Service {
         Task<SetRollingCentreChipIRp> SetRollingCentreChipIAsync(SetRollingCentreChipIRt pRt);
 
         Task<GetRollingCenterSourceHistoryICR_RollingCardRp> GetRollingCenterSourceHistoryICR_RollingCardAsync(GetRollingCenterSourceHistoryICR_RollingCardRt pRt);
+
         GetRollingCenterSourceHistoryICR_RollingCardRp GetRollingCenterSourceHistoryICR_RollingCard(GetRollingCenterSourceHistoryICR_RollingCardRt pRt);
 
         Task<SetRollingCentreChipI_WithdrawRp> SetRollingCentreChipI_WithdrawAsync(SetRollingCentreChipI_WithdrawRt pRt);
+
         SetRollingCentreExchangeRp SetRollingCentreExchange(SetRollingCentreExchangeRt pRt);
+
+        SetProcessRollingCentreFundProcessingRp SetProcessRollingCentreFundProcessing(SetProcessRollingCentreFundProcessingRt pRt);
+
         Task<GetIOUOutstandingByAgentRp> GetIOUOutstandingByAgentAsync(GetIOUOutstandingByAgentRt pRt);
 
         Task<GetCardCodeV2Rp> GetCardCodeV2Async(GetCardCodeV2Rt pRt);
@@ -204,9 +209,9 @@ namespace RollsMary.Rolling.Service {
         SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt);
 
         Task<SetRollingCentrePokerRp> SetRollingCentrePokerAsync(SetRollingCentrePokerRt pRt);
-		
+
         Task<GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt);
-		
-		Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
+
+        Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
     }
 }

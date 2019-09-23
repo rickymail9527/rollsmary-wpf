@@ -335,6 +335,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessRollingCentreFundProcessing")]
+        SetProcessRollingCentreFundProcessingRp SetProcessRollingCentreFundProcessing(SetProcessRollingCentreFundProcessingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetRollingV2")]
         SetRollingBatchRp SetRollingV2(SetRollingBatchRt pRt);
 

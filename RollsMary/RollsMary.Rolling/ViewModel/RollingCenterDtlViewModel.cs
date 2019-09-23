@@ -1872,6 +1872,18 @@ namespace RollsMary.Rolling.ViewModel {
                 return _ReturnPokerChip;
             }
         }
+
+        private ICommand _FundProcessingCommand;
+        public ICommand FundProcessingCommand {
+            get {
+                if (_FundProcessingCommand == null)
+
+                    _FundProcessingCommand = new RelayCommand<Object>((param) => OnFundProcessingCommand(param));
+
+                return _FundProcessingCommand;
+            }
+        }
+
         private ICommand _SourceProcessCommand;
         public ICommand SourceProcessCommand {
             get {
@@ -3954,6 +3966,32 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private void OnFundProcessingCommand(object pObject) {
+            string pRtnToken = "CounterRollOutSide";
+            GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
+
+            string[] RefNoLst = GetRollingCenterLst_IOU.Select(x => x.wRefNo).ToArray();
+
+            CreatePopup(typeof(PopupRollingCentreFundProcessingView), pRtnToken, new RollingTranModel() {
+                wAgentCodeIn = pRecord.wAgentCodeIn,
+                wTranNo = pRecord.wTranNo,
+                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAgentCode_Display = pRecord.wAgentCode_Display,
+                wAgentCode = pRecord.wAgentCode,
+                wRollingKey = pRecord.wRollingKey,
+                wRolling = pRecord.wRolling,
+                wCurrCode = pRecord.wCurrCode,
+                wCName = pRecord.wAgentCName,
+                wRateType = Convert.ToChar(RateType),
+                wUsedIOU = RefNoLst,
+                wBatchGuid = curBatchGuid,
+                wExchangeType = "CHECKOUT",
+                wChipCode = wChipCode,
+                wAPlayRefNo = wRefNo
+
+            }, true);
+
+        }
 
         private void OnShowBtn(object pData) {
             var selectedItem = ((GetRollingCenterSourceHistoryModel)pData);

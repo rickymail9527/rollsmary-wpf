@@ -32038,7 +32038,7 @@
   </data>
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
-    </data>
+  </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
     <value>POKER玩家出碼及上下數報表</value>
   </data>
@@ -32179,14 +32179,13 @@
   </data>
   <data name="txtPokerWinLoss" xml:space="preserve">
     <value>Poker輸贏數(萬)</value>
-  </data>  
-   <data name="txtPokerIOUCommRate" xml:space="preserve">
+  </data>
+  <data name="txtPokerIOUCommRate" xml:space="preserve">
     <value>IOU佣金率(%)</value>
   </data>
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
-  
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
@@ -32484,9 +32483,9 @@
   <data name="global_msgInfoBlackListType" xml:space="preserve">
     <value>必須輸入黑名單類型</value>
   </data>
- <data name="txtUpdateAccountType" xml:space="preserve">
+  <data name="txtUpdateAccountType" xml:space="preserve">
     <value>計算會籍</value>
-  </data>  
+  </data>
   <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
     <value>重置部門狀態</value>
   </data>
@@ -32661,7 +32660,6 @@
   <data name="typeRREMITTANCERPTV2Cage_Report" xml:space="preserve">
     <value>匯款報表V2帳房用</value>
   </data>
-
   <data name="txtRemittanceRecStatus_1" xml:space="preserve">
     <value>排隊中</value>
   </data>
@@ -32701,10 +32699,19 @@
   <data name="txtRemittanceMcType_P" xml:space="preserve">
     <value>資金池</value>
   </data>
- <data name="txtPokerTranCheckIn" xml:space="preserve">
+  <data name="txtPokerTranCheckIn" xml:space="preserve">
     <value>POKER開場(管理層)</value>
   </data>
   <data name="txtPokerTranCheckOut" xml:space="preserve">
     <value>POKER離場(管理層)</value>
   </data>
+  <data name="txtToCageRemark" xml:space="preserve">
+    <value>給帳房備註</value>
+  </data>
+  <data name="wCashOut_M" xml:space="preserve">
+    <value>K錢(萬)</value>
+  </data>
+  <data name="txtFundProcessing" xml:space="preserve">
+    <value>資金處理</value>
+  </data>  
 </root>

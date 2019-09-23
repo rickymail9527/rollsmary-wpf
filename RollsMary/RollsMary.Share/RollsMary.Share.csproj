@@ -1019,6 +1019,8 @@
     <Compile Include="Models\NationModel.cs" />
     <Compile Include="Models\RollingCardCodeModel.cs" />
     <Compile Include="Models\RollingCentreCheckOutModel.cs" />
+    <Compile Include="Models\RollingCentreCheckOut_TransferV2Model.cs" />
+    <Compile Include="Models\RollingCentreExchangeV2Model.cs" />
     <Compile Include="Models\RollingCentrePokerModel.cs" />
     <Compile Include="Models\RollingCentreRtnCurr_TransferModel.cs" />
     <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />
