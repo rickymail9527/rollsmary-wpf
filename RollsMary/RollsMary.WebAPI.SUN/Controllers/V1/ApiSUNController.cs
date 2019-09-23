@@ -9,7 +9,6 @@ using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
 using RollsMary.WebAPI.SUN.Models;
-using RollsMary.WebAPI.SUN.Models.ApiSUN;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
 using System;
 using System.Collections.Generic;
@@ -2107,10 +2106,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 string strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pAgentCodeIn={3}&pTAgentCode={4}&pFDate={5}&pTDate={6}&pType={7}&pSearchType={8}&pLineGrp={9}&" +
                                           "pCompanies={10}&pVoucherNo={11}&pIsInternal={12}&pKioskType={13}&pLangCode={14}",
-                                   "CHIPSTORE1RPT", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
+                                   "CHIPSTORE1RPT_NOLINEGRP", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
                                    _endDate, "DTL", _rp.return_type, "", "", "", "N", "Y",
                                    String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language);
-
                 if (strExtend != "") {
                     __valCollect = HttpUtility.ParseQueryString(strExtend);
                 }
