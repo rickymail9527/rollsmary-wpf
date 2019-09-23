@@ -58,6 +58,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public string Remark { get; set; }
         public string DtlRemark { get; set; }
+        public string ToCageRemark { get; set; }
         public string Store { get; set; }
         public string IsPriority { get; set; }
         public int RecStatus { get; set; }
