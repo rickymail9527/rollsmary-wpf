@@ -106,7 +106,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentUpLvlAccountTypeByAgentCodeInResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this
                             _rtnList = __info.GetAgentUpLvlAccountTypeByAgentCodeIn(JsonConvert.DeserializeObject<GetByAgentCodeIn>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentUpLvlAccountTypeByAgentCodeInResult), __testresultlist);
@@ -9778,7 +9778,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentAccountTypeLabelResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this
                             _rtnList = __info.GetAgentAccountTypeLabel(JsonConvert.DeserializeObject<GetAgentAccountTypeLabelRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentAccountTypeLabelResult), __testresultlist);
@@ -9821,7 +9821,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetPokerCustWinLossTranListResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this
                             GetPokerCustWinLossTranListRt _rt = JsonConvert.DeserializeObject<GetPokerCustWinLossTranListRt>(_t.wInputJson);
                             _rtnList = __info.GetPokerCustWinLossTranList(_rt.pAgentCodeIn, _rt.pLineGrp, _rt.pStartDate, _rt.pEndDate, _rt.bSort, _rt.bPageSize, _rt.bPageNum, ref _rtnMsg);
                         }
@@ -9866,7 +9866,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<DataContext.SUNERP.AgentContext.GetAgentSummaryProfileNotifyByAgentCodeInResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this
                             _rtnList = __info.GetAgentSummaryProfileNotifyByAgentCodeIn(JsonConvert.DeserializeObject<GetAgentSummaryProfileNotifyByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.AgentContext.GetAgentSummaryProfileNotifyByAgentCodeInResult), __testresultlist);
@@ -9897,35 +9897,28 @@ namespace RollsMary.Data.Infos.Agent.Tests {
         }
 
         [Test()]
-        public void GetAgentTypeLabelEliteTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentTypeLabelElite"))
-            {
+        public void GetAgentTypeLabelEliteTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentTypeLabelElite")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentTypeLabelElite").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentTypeLabelEliteResult> _rtnList = null;
-                    try
-                    {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this
                             _rtnList = __info.GetAgentTypeLabelElite(JsonConvert.DeserializeObject<GetAgentTypeLabelEliteRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentTypeLabelEliteResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -9933,17 +9926,12 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -9952,29 +9940,23 @@ namespace RollsMary.Data.Infos.Agent.Tests {
         }
 
         [Test()]
-        public void GetBlackList_ByRowIDTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBlackList_ByRowID"))
-            {
+        public void GetBlackList_ByRowIDTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetBlackList_ByRowID")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBlackList_ByRowID").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
 
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     DataContext.SUNERP.AgentContext.GetBlackList_ByRowIDResult _result = null;
                     List<DataContext.SUNERP.AgentContext.GetBlackList_ByRowIDResult> _rtnList = null;
-                    try
-                    {
-                        if (Func.IsUnitTestCase(_t.wType))
-                        { // when wType = [STRUCTURE] skip this
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this
                             _result = __info.GetBlackList_ByRowID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
-                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null))
-                            {
+                            if (_result != null || (_rtnMsg.ToUpper() == "OK" && _result == null)) {
                                 _rtnList = new List<DataContext.SUNERP.AgentContext.GetBlackList_ByRowIDResult>();
                                 _rtnList.Add(_result);
                             }
@@ -9982,14 +9964,11 @@ namespace RollsMary.Data.Infos.Agent.Tests {
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.AgentContext.GetBlackList_ByRowIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -9997,17 +9976,12 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -10016,35 +9990,28 @@ namespace RollsMary.Data.Infos.Agent.Tests {
         }
 
         [Test()]
-        public void GetBlackListListTest()
-        {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetBlackListList"))
-            {
+        public void GetBlackListListTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetBlackListList")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBlackListList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
                 string errMsg = "";
-                foreach (TestCaseModel _t in _tcl)
-                {
+                foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<DataContext.SUNERP.AgentContext.GetBlackListListResult> _rtnList = null;
-                    try
-                    {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this
                             _rtnList = __info.GetBlackListList(JsonConvert.DeserializeObject<GetBlackListListRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.AgentContext.GetBlackListListResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail")
-                        {
+                        if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex)
-                    {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -10052,17 +10019,12 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     }
                     iTestCaseSeqNo++;
                 }
-                if (TestResult == "Fail")
-                {
+                if (TestResult == "Fail") {
                     Assert.Fail(errMsg);
-                }
-                else
-                {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            }
-            else
-            {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
@@ -11586,6 +11548,55 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetStaffAgentFollow(JsonConvert.DeserializeObject<SetStaffFollowInfoRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void SetBlackListTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetBlackList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetBlackList").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    long _rtnList = 0;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetBlackList(JsonConvert.DeserializeObject<SetBlackListRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
