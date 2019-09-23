@@ -86,6 +86,7 @@ namespace RollsMary.Poker.ViewModel {
                 //Load when using control
                 if (_UcAgentCodeVM == null) {
                     _UcAgentCodeVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentCodeVM.isUseCardCode = true;
                     _UcAgentCodeVM.VisAgentCodeText = Visibility.Collapsed;
                     _UcAgentCodeVM.IsShowAgentRemark = false;
                     _UcAgentCodeVM.PropertyChanged += _UcAgentCodeVM_PropertyChanged;
@@ -513,11 +514,17 @@ namespace RollsMary.Poker.ViewModel {
                 GetPokerTranLstRp _rp = _repository.GetPokerTranLst(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        PokerTranLst = new DataList<GetPokerTranLstResult>(_rp.wLst.Where(x => ((x.RecStage == "OPEN" || x.RecStage == "PENDING"))));
+                        PokerTranLst = new DataList<GetPokerTranLstResult>(_rp.wLst);
                         DataList<Option> tmpGameLst = new DataList<Option>();
                         tmpGameLst.Add(new Option { Key = "", Title = "" });
-                        foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => ((x.RecStage == "OPEN" || x.RecStage == "PENDING") && x.CompNo == _UcCompanyVM.wCompNo) && x.GameType == GameType).ToList()) {
-                            tmpGameLst.Add(new Option { Key = item.CageCodeIn, Title = item.TableCName });
+                        if (ParamIn.bActionType == ActionType.INSERT) {
+                            foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => (x.RecStage == "OPEN" || x.RecStage == "PENDING"))) {
+                                tmpGameLst.Add(new Option { Key = item.CageCodeIn, Title = item.TableCName });
+                            }
+                        } else {
+                            foreach (GetPokerTranLstResult item in _rp.wLst.ToList()) {
+                                tmpGameLst.Add(new Option { Key = item.CageCodeIn, Title = item.TableCName });
+                            }
                         }
                         GameLst.Clear();
                         GameLst = new DataList<Option>(tmpGameLst.Distinct());

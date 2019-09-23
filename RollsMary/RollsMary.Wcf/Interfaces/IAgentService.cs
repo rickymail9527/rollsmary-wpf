@@ -1278,5 +1278,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/DailyAgentAccountTypeUpDownV3")]
         DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckAgentIsCategoryInActiveWhiteList")]
+        CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt);
+
     }
 }

@@ -18,6 +18,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             var _filter = new Dictionary<string, string>();
             _filter.Add("pADAccount", @params["pADAccount"]);
             _filter.Add("pRegion", @params["pRegion"]);
+            _filter.Add("pIncludeLongRoom", @params["pLongRoom"]);
             _filter.Add("pHotelRID", @params["pHotelRID"]);
             _filter.Add("pStartDate", @params["pStartDate"]);
             _filter.Add("pEndDate", @params["pEndDate"]);
@@ -34,8 +35,24 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             var _info = new ExcelReportInfo();
             var _lst = _info.SUNCRM_GetRptDeptRoomSummary(pFilterXML, pLangCd, ref pMsg);
 
-            if (pMsg == "OK" && _lst?.Length > 0) {
-                return this.Export(_lst, ref pMsg);
+            if (pMsg == "OK") {
+                return _lst?.Length > 0 ? this.Export(_lst, ref pMsg) : this.Export(ref pMsg);
+            }
+
+            return null;
+        }
+
+        private byte[] Export(ref string msg) {
+            string templateXlsx = "SUNCRM_DeptRoomSummaryRpt.xlsx";
+            string tempPath = Path.Combine(currDirectory, "ExcelTemplate", templateXlsx);
+            var excel = ExcelFile.Load(tempPath);
+            if (excel == null) {
+                msg = $"The template file {{{templateXlsx}}} doesn't find.";
+            } else {
+                excel.Worksheets.Remove(0);
+                excel.Worksheets.Remove(0);
+
+                return this.ExportPdfStream(excel);
             }
 
             return null;
@@ -76,6 +93,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells["AF1"].StringValue
                 };
 
+                excel.Worksheets.Remove(1);
                 excel.Worksheets.Remove(1);
 
                 ws = excel.Worksheets[0];
@@ -138,8 +156,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Rows[_row + 1].Cells[_column + 3].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
                     ws.Rows[_row + 1].Cells[_column + 3].Style.FillPattern.SetSolid(_color);
 
-                    ws.Rows[_row + 1].Cells[_column + 4].Value = _pendingQtyTitle;
-                    ws.Rows[_row + 1].Cells[_column + 4].Column.Width = _cellWidth;
+                    ws.Rows[_row + 1].Cells[_column + 4].Value = _unCompletedQtyTitle;
+                    ws.Rows[_row + 1].Cells[_column + 4].Column.Width = (int)Math.Ceiling(_cellWidth * 1.2);
                     ws.Rows[_row + 1].Cells[_column + 4].Row.Height = _cellHeight;
                     ws.Rows[_row + 1].Cells[_column + 4].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     ws.Rows[_row + 1].Cells[_column + 4].Style.VerticalAlignment = VerticalAlignmentStyle.Center;

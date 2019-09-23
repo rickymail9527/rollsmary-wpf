@@ -184,7 +184,16 @@ namespace RollsMary.Poker.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pUcList_ItemList = Share.Global.OptionLst.Poker.AgentStageOptLst.Options_all,
-                        pUcList_ItemListName = Lang.txtPokerActivityNo
+                        pUcList_ItemListName = Lang.wTableCName
+                    });
+
+                    //Poker Date
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.Date,
+                        pSeq = 7,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pDateIsShowDate = true
                     });
                     LoadTableLst();
 
@@ -313,6 +322,8 @@ namespace RollsMary.Poker.ViewModel {
                     rt.pGameType = _spvm.UcList2VM.SelectedValue;
                     rt.pPokerTranRecStage = _spvm.UcList3VM.SelectedValue;
                     rt.pTableCodeIn = _spvm.UcList4VM.SelectedItem == null ? "" : _spvm.UcList4VM.SelectedItem.Key;
+                    rt.pPokerDate = _spvm.UcDateVM.wDate;
+
                 }
 
                 if (SearchPanelVM != null)
@@ -325,8 +336,6 @@ namespace RollsMary.Poker.ViewModel {
                     //PokerReserveLst = new DataList<GetPokerReserveLstResult>(_rtn.wLst);
                     EReturnPokerReserveLst = new DataList<GetPokerReserveLstResult>(_rtn.wLst.Skip(pageNum * pageSize).Take(pageSize));
                     //  EReturnPokerReserveLst = new DataList<GetPokerReserveLstResult>(EReturnPokerReserveLst.GroupBy(p => new { p.CompCName }).Select(g => g.).ToList());
-
-
 
                     _UcPagerVM.RecordCount = _rtn.wLst.Count();
 
@@ -371,7 +380,7 @@ namespace RollsMary.Poker.ViewModel {
                 if (_rp.msg == "OK") {
                     _opLst.Add(new Option { KeyID = 0, Title = "" });
                     if (_rp.wRecordCount > 0) {
-                        foreach (GetTableResult item in _rp.wLst) {
+                        foreach (GetTableResult item in _rp.wLst.Where(q => q.wGameRid == 5 && q.wStatus == 'O')) {
                             _opLst.Add(new Option { Key = item.wTableCodeIn.ToString(), Title = item.wTableCName });
                         }
 

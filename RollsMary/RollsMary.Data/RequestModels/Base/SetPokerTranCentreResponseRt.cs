@@ -13,6 +13,8 @@ namespace RollsMary.Data.RequestModels.Base {
         [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]
+        public string pCardCode { get; set; }
+        [DataMember]
         public long pUpdBy { get; set; }
     }
 }

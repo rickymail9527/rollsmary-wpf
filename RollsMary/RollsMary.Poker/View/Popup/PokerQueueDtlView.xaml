@@ -48,8 +48,35 @@
                 <AdornerDecorator>
 
 
+
                     <StackPanel Orientation="Vertical">
-                        <Border>
+
+                        <!--  戶口名稱  -->
+                        <!--
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode_Display}" Margin="1000,0,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical">
+                            <uc:UcAgentView
+                                Margin="500,0,0,0"
+                                DataContext="{Binding UcAgentCodeVM}"
+                                DockPanel.Dock="Top" />
+                        </StackPanel>-->
+                        <StackPanel Margin="20,0,0,0" Orientation="Horizontal">
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode_Display}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Vertical">
+                                <uc:UcAgentView
+                                    Margin="0,0,0,0"
+                                    DataContext="{Binding UcAgentCodeVM}"
+                                    DockPanel.Dock="Top" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Margin="0,-20,0,0">
                             <Grid Margin="20">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="35" />
@@ -60,16 +87,16 @@
                                 </Grid.RowDefinitions>
 
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100" />
                                     <ColumnDefinition Width="200" />
-                                    <ColumnDefinition Width="200" />
-                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="100" />
                                     <ColumnDefinition Width="300" />
 
                                 </Grid.ColumnDefinitions>
 
 
                                 <!--  戶口名稱  -->
-                                <StackPanel
+                                <!--<StackPanel
                                     Grid.Row="0"
                                     Grid.Column="0"
                                     Orientation="Vertical">
@@ -80,13 +107,11 @@
                                     Grid.Row="0"
                                     Grid.Column="1"
                                     Orientation="Vertical">
-
-                                    <!-- <uc:UcCompanyView DataContext="{Binding UcLocationVM}" IsEnabled="False" />-->
                                     <uc:UcAgentView
                                         Margin="0,0,0,0"
                                         DataContext="{Binding UcAgentCodeVM}"
                                         DockPanel.Dock="Top" />
-                                </StackPanel>
+                                </StackPanel>-->
 
                                 <!--  公司  -->
                                 <StackPanel
@@ -108,8 +133,8 @@
                                 </StackPanel>
 
                                 <!--  Poker Nick Name  -->
-                                <!--<StackPanel
-                                    Grid.Row="1"
+                                <StackPanel
+                                    Grid.Row="0"
                                     Grid.Column="0"
                                     Orientation="Vertical">
 
@@ -117,16 +142,15 @@
 
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="1"
+                                    Grid.Row="0"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBox
                                         Width="100"
                                         HorizontalAlignment="Left"
-                                        IsEnabled="{Binding IsEditMode}"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding PokerReserveData.PokerNickName, Mode=TwoWay}" />
-                                </StackPanel>-->
+                                </StackPanel>
 
                                 <!--  賭局類型/活動組ID  -->
                                 <StackPanel
@@ -177,13 +201,13 @@
 
                                 <!--  預定時間  -->
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="1"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerReservedDT}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="1"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding UcDateVM_ReservedDT}" />
@@ -264,14 +288,14 @@
 
                                 <!--  預定人數  -->
                                 <StackPanel
-                                    Grid.Row="3"
+                                    Grid.Row="2"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerReservedCount}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="3"
+                                    Grid.Row="2"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBox
@@ -283,14 +307,14 @@
                                 </StackPanel>
                                 <!--  狀態  -->
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="3"
                                     Grid.Column="0"
                                     Orientation="Vertical">
 
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStatus}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="3"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <ComboBox

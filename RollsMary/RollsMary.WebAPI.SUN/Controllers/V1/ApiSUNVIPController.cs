@@ -2133,6 +2133,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _params += "pReport=SUNCRM_GETDEPTROOMSUMMARYRPT&";
                     _params += $"{nameof(pRt.pADAccount)}={pRt.pADAccount}&";
                     _params += $"{nameof(pRt.pRegion)}={pRt.pRegion}&";
+                    _params += $"{nameof(pRt.pLongRoom)}={pRt.pLongRoom}&";
                     _params += $"{nameof(pRt.pHotelRID)}={pRt.pHotelRID}&";
                     _params += $"{nameof(pRt.pStartDate)}={pRt.pStartDate}&";
                     _params += $"{nameof(pRt.pEndDate)}={pRt.pEndDate}";
@@ -2211,6 +2212,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
+
+        // 5.7 ChatBox Image
+        [HttpPost]
+        public JsonResult<GetDeptRoomRequestChatImageRp> GetDeptRoomRequestChatImage([FromBody]GetDeptRoomRequestChatImageRt pRt) {
+            var _rp = new GetDeptRoomRequestChatImageRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                GetDeptRoomRequestChatImageResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_IM_API)) {
+                    _lst = _dc.GetDeptRoomRequestChatImage(pRt?.pFileStreamID).ToArray();
+                }
+
+                if (_lst?.Length > 0)
+                    _rp.wResult = Convert.ToBase64String(_lst[0].wFileData.ToArray());
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
         #endregion
 
         #region 訂務需求

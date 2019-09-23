@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
     #endregion
 		
 		public ApiSCDataContext() : 
-				base(global::RollsMary.WebAPI.SC.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString1"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -417,6 +417,13 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<SetApiAuthLogResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.BTM_GetCheckExpense")]
+		public ISingleResult<BTM_GetCheckExpenseResult> BTM_GetCheckExpense([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
+			return ((ISingleResult<BTM_GetCheckExpenseResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -11949,6 +11956,50 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._Column1 != value))
 				{
 					this._Column1 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class BTM_GetCheckExpenseResult
+	{
+		
+		private string _wProcessID;
+		
+		private string _wQueryStr;
+		
+		public BTM_GetCheckExpenseResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProcessID", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wProcessID
+		{
+			get
+			{
+				return this._wProcessID;
+			}
+			set
+			{
+				if ((this._wProcessID != value))
+				{
+					this._wProcessID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryStr", DbType="NVarChar(MAX)")]
+		public string wQueryStr
+		{
+			get
+			{
+				return this._wQueryStr;
+			}
+			set
+			{
+				if ((this._wQueryStr != value))
+				{
+					this._wQueryStr = value;
 				}
 			}
 		}

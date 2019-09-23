@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.UE.DataContext;
+using RollsMary.WebAPI.UE.Models;
 using RollsMary.WebAPI.UE.Models.RequestModels;
 using System;
 using System.Collections.Generic;
@@ -14,6 +14,11 @@ namespace RollsMary.WebAPI.UE.Controllers.V1 {
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
         public UEDataContext _dc_api = new UEDataContext(__cs_api);
+
+        [HttpPost]
+        public string GetVersion() {
+            return "v1";
+        }
 
         //1. Get Agent(一熊戶口同步后獲取戶口資料)
         [HttpPost]
@@ -163,6 +168,7 @@ namespace RollsMary.WebAPI.UE.Controllers.V1 {
             return _rtn;
         }
 
+        [ActionName("GetCodeDict")]
         [HttpPost]
         //3   Get Code Dict(API for code 語言)
         public LookUpLangLst GetCodeDict(string pData) {
