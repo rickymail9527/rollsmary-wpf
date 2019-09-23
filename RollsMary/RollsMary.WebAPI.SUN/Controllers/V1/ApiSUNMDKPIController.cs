@@ -224,6 +224,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<DataMissAgentModel> _DataMissAgentLst = new List<DataMissAgentModel>();
                     List<DataReturnMRatioModel> _DataReturnMRatioModel = new List<DataReturnMRatioModel>();
 
+                    if (_headerData == null) {
+                        _rp.wCode = 999;
+                        _rp.wSuccess = false;
+                        _rp.wMessage = "No Data";
+                        return Json(_rp);
+                    }
+
                     foreach (SetProcessMDKPICommResult rollType in _DetailData_RollType) {
                         CommByDataModel RollTypeData = new CommByDataModel() {
                             wHeader = rollType.wDetailTitle,
@@ -288,9 +295,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wCurrReturnMAmt = 0,
                             //wRate_CurrReturnM = 0,
                             wTtlReturnMAmt = ReturnMData.wSettleMarkerAmt.GetValueOrDefault(),
-                            wRate_TtlReturnM = ReturnMData.wSettleMarkerAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
+                            wRate_TtlReturnM = ReturnMData.wMarkerAmtHKD == null || ReturnMData.wMarkerAmtHKD == 0 ? 0 : ReturnMData.wSettleMarkerAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
                             wOutstadingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
-                            wRate_OutsadingM = ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
+                            wRate_OutsadingM = ReturnMData.wMarkerAmtHKD == null || ReturnMData.wMarkerAmtHKD == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
                             wTotalMAmt = ReturnMData.wMarkerAmtHKD.GetValueOrDefault(),
                         };
                         _DataReturnMRatioModel.Add(ReturnMRatioData);
@@ -557,6 +564,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<HistoricalMarkerSumbyYearModel> _HistoricalMarkerSumbyYearList = new List<HistoricalMarkerSumbyYearModel>();
                     List<HistoricalMarkerSumbyAgentnYearModel> _HistoricalMarkerSumbyAgentnYearList = new List<HistoricalMarkerSumbyAgentnYearModel>();
 
+                    if (_headerData == null) {
+                        _rp.wCode = 999;
+                        _rp.wSuccess = false;
+                        _rp.wMessage = "No Data";
+                        return Json(_rp);
+                    }
 
                     foreach (SetProcessMDKPICommResult rollType in _DetailData_RollType) {
                         CommByDataModel RollTypeData = new CommByDataModel() {
