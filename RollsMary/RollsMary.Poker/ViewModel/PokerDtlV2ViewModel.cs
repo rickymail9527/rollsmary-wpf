@@ -65,21 +65,21 @@ namespace RollsMary.Poker.ViewModel {
                 switch (ParamIn.bActionType) {
                     case ActionType.EDIT:
                         wTitleName = Lang.txtPokerAgentRollInfo_Edit;
-                        selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstResult;
+                        selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstForPlaceV2Result;
                         if (_selectedAgentRollTran != null) {
                             UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
                             wRecstatus = _selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
-                            wCapitalAmt = _selectedAgentRollTran.CapitalAmt ?? 0;
+                            wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
                             wPendingAmount = _selectedAgentRollTran.PendingAmount ?? 0;
-                            wWinLossAmt = _selectedAgentRollTran.WinLossAmt ?? 0;
+                            wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
                             pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
-                            LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID, "CAPITAL");
+                            LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
                             CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                             LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
-                            StartUcDateVM.wDate = _selectedAgentRollTran.PlaceStartDT;
-                            StartUcDateVM.wTime = _selectedAgentRollTran.PlaceStartDT;
-                            EndUcDateVM.wDate = _selectedAgentRollTran.PlaceEndDT;
-                            EndUcDateVM.wTime = _selectedAgentRollTran.PlaceEndDT;
+                            StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
+                            StartUcDateVM.wTime = _selectedAgentRollTran.StartDT;
+                            EndUcDateVM.wDate = _selectedAgentRollTran.EndDT;
+                            EndUcDateVM.wTime = _selectedAgentRollTran.EndDT;
                             EndUcDateVM.wIsEnabled = false;
                             wSeatType = _selectedAgentRollTran.SeatType;
                             wSeatID = _selectedAgentRollTran.SeatID;
@@ -103,11 +103,16 @@ namespace RollsMary.Poker.ViewModel {
                         VisPokerAgentRollDtl = true;
                         break;
                     case ActionType.INSERT:
+                        if (ParamIn.bData != null) {
+                            selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstForPlaceV2Result;
+                            UcAgentVM.wAgentCodeIn = selectedAgentRollTran.AgentCodeIn;
+                        }
                         wTitleName = Lang.txtPokerAgentRollInfo_AddNew;
                         IsEditPlayer = false;
                         UcAgentVM.wIsEnabled = true;
                         LoadPokerTranLst();
                         wRecStage = "ACTIVE";
+
                         StartUcDateVM.wIsEnabled = true;
                         EndUcDateVM.wIsEnabled = false;
                         StartUcDateVM.wDate = DateTime.UtcNow.AddHours(8);
@@ -279,8 +284,8 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
-        private DataList<GetPokerTranAgentLstResult> _PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>();
-        public DataList<GetPokerTranAgentLstResult> PokerTranAgentLst {
+        private DataList<GetPokerTranAgentLstForPlaceV2Result> _PokerTranAgentLst = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
+        public DataList<GetPokerTranAgentLstForPlaceV2Result> PokerTranAgentLst {
             get { return _PokerTranAgentLst; }
             set {
                 Set(() => PokerTranAgentLst, ref _PokerTranAgentLst, value);
@@ -368,8 +373,8 @@ namespace RollsMary.Poker.ViewModel {
 
 
 
-        private DataList<GetPokerTranAgentLstResult> _PokerPlayerList = new DataList<GetPokerTranAgentLstResult>();
-        public DataList<GetPokerTranAgentLstResult> PokerPlayerList {
+        private DataList<GetPokerTranAgentLstForPlaceV2Result> _PokerPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
+        public DataList<GetPokerTranAgentLstForPlaceV2Result> PokerPlayerList {
             get { return _PokerPlayerList; }
             set {
                 Set(() => PokerPlayerList, ref _PokerPlayerList, value);
@@ -571,12 +576,84 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private GetPokerTranAgentLstResult _selectedAgentRollTran;
-        public GetPokerTranAgentLstResult selectedAgentRollTran {
+        private GetPokerTranAgentLstResult _selectedPokerAgentLst;
+        public GetPokerTranAgentLstResult selectedPokerAgentLst {
+            get { return _selectedPokerAgentLst; }
+            set {
+                Set(() => selectedPokerAgentLst, ref _selectedPokerAgentLst, value);
+
+            }
+        }
+
+
+        private GetPokerTranAgentLstForPlaceV2Result _selectedAgentRollTran;
+        public GetPokerTranAgentLstForPlaceV2Result selectedAgentRollTran {
             get { return _selectedAgentRollTran; }
             set {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
-
+                selectedPokerAgentLst = new GetPokerTranAgentLstResult() {
+                    PokerTranAgentRollRID = selectedAgentRollTran.PokerTranAgentRollRID,
+                    PokerAgentRollRID = selectedAgentRollTran.PokerAgentRollRID,
+                    TableRID = selectedAgentRollTran.TableRID,
+                    CompNo = selectedAgentRollTran.CompNo,
+                    CageCodeIn = selectedAgentRollTran.CageCodeIn,
+                    RoomCName = selectedAgentRollTran.RoomCName,
+                    RoomEName = selectedAgentRollTran.RoomEName,
+                    TableCName = selectedAgentRollTran.TableCName,
+                    TableEName = selectedAgentRollTran.TableEName,
+                    PokerTranRID = selectedAgentRollTran.PokerTranRID,
+                    PokaiAppRID = selectedAgentRollTran.PokaiAppRID,
+                    AgentCodeIn = selectedAgentRollTran.AgentCodeIn,
+                    SeatID = selectedAgentRollTran.SeatID,
+                    SeatType = selectedAgentRollTran.SeatType,
+                    AgentCode_Display = selectedAgentRollTran.AgentCode_Display,
+                    Agent_CName = selectedAgentRollTran.Agent_CName,
+                    Agent_NickName = selectedAgentRollTran.Agent_NickName,
+                    PokerNickName = selectedAgentRollTran.PokerNickName,
+                    AuthAgentCodeIn = selectedAgentRollTran.AuthAgentCodeIn,
+                    AuthAgentCode_Display = selectedAgentRollTran.AuthAgentCode_Display,
+                    AuthAgent_CName = selectedAgentRollTran.AuthAgent_CName,
+                    AuthAgent_NickName = selectedAgentRollTran.AuthAgent_NickName,
+                    CapitalAmt = selectedAgentRollTran.CapitalAmt,
+                    ChipAmt = selectedAgentRollTran.ChipAmt,
+                    PendingAmount = selectedAgentRollTran.PendingAmount,
+                    TableChipAmt = selectedAgentRollTran.TableChipAmt,
+                    WinLossAmt = selectedAgentRollTran.WinLossAmt,
+                    SysRemark = selectedAgentRollTran.SysRemark,
+                    SMSRemark = selectedAgentRollTran.SMSRemark,
+                    StartDT = selectedAgentRollTran.StartDT,
+                    EndDT = selectedAgentRollTran.EndDT,
+                    PokerTranAgentRollStatus = selectedAgentRollTran.PokerTranAgentRollStatus,
+                    RecStage = selectedAgentRollTran.RecStage,
+                    UpdBy = selectedAgentRollTran.UpdBy,
+                    UpdByCName = selectedAgentRollTran.UpdByCName,
+                    UpdDT = selectedAgentRollTran.UpdDT,
+                    CompCommRate = selectedAgentRollTran.CompCommRate,
+                    AgentCommRate = selectedAgentRollTran.AgentCommRate,
+                    IsOwner = selectedAgentRollTran.IsOwner,
+                    CrtTimestamp = selectedAgentRollTran.CrtTimestamp,
+                    CrtBy = selectedAgentRollTran.CrtBy,
+                    HasSendSMS = selectedAgentRollTran.HasSendSMS,
+                    CurrCode = selectedAgentRollTran.CurrCode,
+                    ChipCode = selectedAgentRollTran.ChipCode,
+                    FxRate = selectedAgentRollTran.FxRate,
+                    RollingCentreBatchGuid = selectedAgentRollTran.RollingCentreBatchGuid,
+                    RollingCentreRefNo = selectedAgentRollTran.RollingCentreRefNo,
+                    CrtByCName = selectedAgentRollTran.CrtByCName,
+                    AccountType = selectedAgentRollTran.AccountType,
+                    isReservePlayer = Convert.ToChar(selectedAgentRollTran.isReservePlayer),
+                    PokerReserveRID = selectedAgentRollTran.PokerReserveRID,
+                    IsHighly_Valued = selectedAgentRollTran.IsHighly_Valued,
+                    MthInterestAmt = selectedAgentRollTran.MthInterestAmt,
+                    StoreCashChip = selectedAgentRollTran.StoreCashChip,
+                    AgentIdentity = selectedAgentRollTran.AgentIdentity,
+                    CreateDate = selectedAgentRollTran.CreateDate,
+                    MarketLevelType = selectedAgentRollTran.MarketLevelType,
+                    MDContactsRefRID = selectedAgentRollTran.MDContactsRefRID,
+                    MDContactsRefTable = selectedAgentRollTran.MDContactsRefTable,
+                    MDOnSiteContactBy = selectedAgentRollTran.MDOnSiteContactBy,
+                    MDFollowBy = selectedAgentRollTran.MDFollowBy
+                };
             }
         }
 
@@ -856,7 +933,7 @@ namespace RollsMary.Poker.ViewModel {
             string _pPage = (pValue as object[])[0].ToString();
             string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
             object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
-            GetPokerTranAgentLstResult GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstResult;
+            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstForPlaceV2Result;
             switch (_pPage) {
                 case "PopChipAmtPage":
                     CreatePopup(typeof(View.Popup.PokerAmtTypeView), ViewModelCode.POKERAMTTYPEVIEW, new ModelBase() { bData = GetPokerTranAgentLstData, bType = "ChipAmtType" }, true);
@@ -870,7 +947,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_PokerAgentAddCapital(object pRecord) {
 
-            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
+            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstForPlaceV2Result;
             ModelBase _param = new ModelBase() {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
@@ -885,7 +962,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_PokerAgentAddCapitalV2() {
 
-            GetPokerTranAgentLstResult GetPokerTranAgentLstData = selectedAgentRollTran;
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = selectedPokerAgentLst;
             ModelBase _param = new ModelBase() {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
@@ -939,7 +1016,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_PokerEnd(object pRecord) {
 
-            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
+            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstForPlaceV2Result;
             ModelBase _param = new ModelBase() {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
@@ -955,15 +1032,15 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_PokerEndV2() {
 
-            GetPokerTranAgentLstResult GetPokerTranAgentLstData = selectedAgentRollTran;
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = selectedPokerAgentLst;
             ModelBase _param = new ModelBase() {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
                 bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
-                bRowID = selectedAgentRollTran.PokerTranRID ?? 0,
-                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID
+                bRowID = selectedAgentRollTran.PokerTranRID,
+                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID ?? 0
             };
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
 
@@ -972,7 +1049,7 @@ namespace RollsMary.Poker.ViewModel {
         private void Call_PokerSendSMSMessage() {
 
             ModelBase _param = new ModelBase() {
-                bData = selectedAgentRollTran,
+                bData = selectedPokerAgentLst,
                 bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
             };
 
@@ -993,7 +1070,7 @@ namespace RollsMary.Poker.ViewModel {
 
         /*     private void Call_PokerGameEnd() {
 
-                 //   GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
+                 //   GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstForPlaceV2Result;
                  ModelBase _param = new ModelBase() {
                      bData = PokerTranAgentLst,
                      bActionType = ActionType.EDIT,
@@ -1269,7 +1346,7 @@ namespace RollsMary.Poker.ViewModel {
 
             List<GetPokerTranAgentCapitalLstResult> __TempPokerTranAgentCapitalLst = new List<GetPokerTranAgentCapitalLstResult>();
 
-            if (__AgentData != null) {
+            if (__AgentData != null && __AgentData.PokerTranAgentRollStatus != 'N') {
                 __AgentListItem.Add(new SetProcessPokerTranAgentItem {
                     PokerTranAgentRollRID = __AgentData.PokerTranAgentRollRID,
                     PokerAgentRollRID = __AgentData.PokerAgentRollRID,
@@ -1284,9 +1361,29 @@ namespace RollsMary.Poker.ViewModel {
                     UpdDT = __AgentData.UpdDT,
                     SeatID = wSeatID,
                     SeatType = "SIT",
-                    PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus ?? 'A').ToString()
+                    PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus).ToString()
                 }
                );
+            } else if (__AgentData != null && __AgentData.PokerTranAgentRollStatus == 'N') {
+                __AgentListItem.Add(new SetProcessPokerTranAgentItem {
+                    PokerTranAgentRollRID = 0,
+                    PokerAgentRollRID = __AgentData.PokerAgentRollRID,
+                    AgentCodeIn = UcAgentVM.wAgentCodeIn,
+                    AuthAgentCodeIn = "",
+                    SysRemark = wSysRemark,
+                    SMSRemark = wSMSRemark,
+                    StartDT = StartUcDateVM.wDateTime,
+                    EndDT = EndUcDateVM.wDateTime,
+                    RecStage = __AgentData.RecStage,
+                    UpdBy = base.UpdateUserRid,
+                    UpdDT = DateTime.UtcNow.AddHours(8),
+                    SeatID = wSeatID,
+                    SeatType = "SIT",
+                    PokerTranAgentRollStatus = "A",
+                    CompNo = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CompNo,
+                    CageCodeIn = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CageCodeIn,
+                }
+             );
             } else {
                 __AgentListItem.Add(new SetProcessPokerTranAgentItem {
                     PokerTranAgentRollRID = 0,
@@ -1344,10 +1441,15 @@ namespace RollsMary.Poker.ViewModel {
                     });
                 }
             }
-            if (__AgentData != null) {
-                _pRt.PokerTranRID = __AgentData.PokerTranRID ?? 0;
+            if (__AgentData != null && __AgentData.PokerTranAgentRollStatus != 'N') {
+                _pRt.PokerTranRID = __AgentData.PokerTranRID;
                 _pRt.PokaiAppRID = __AgentData.PokaiAppRID ?? "";
-                _pRt.pTableRID = __AgentData.TableRID ?? 0;
+                _pRt.pTableRID = __AgentData.TableRID;
+                _pRt.pRecStage = __AgentData.RecStage ?? "";
+            } else if (__AgentData != null && __AgentData.PokerTranAgentRollStatus == 'N') {
+                _pRt.PokerTranRID = PokerTranRID ?? 0;
+                _pRt.PokaiAppRID = "";
+                _pRt.pTableRID = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().TableRID;
                 _pRt.pRecStage = __AgentData.RecStage ?? "";
             } else {
                 _pRt.PokerTranRID = PokerTranRID ?? 0;
@@ -1379,7 +1481,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_EditPokerPlayer(Object pRecord) {
 
-            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
+            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstForPlaceV2Result;
             ModelBase _param = new ModelBase() {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
@@ -1543,16 +1645,16 @@ namespace RollsMary.Poker.ViewModel {
         private async void LoadData(bool search = false) {
             try {
                 IsBusy = true;
-                GetPokerTranAgentLstRp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt { pPokerTranRID = selectedAgentRollTran.PokerTranRID });
+                GetPokerTranAgentLstForPlaceV2Rp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstForPlaceV2Async(new GetPokerTranAgentLstForPlaceV2Rt { pPokerTranRID = selectedAgentRollTran.PokerTranRID });
                 _selectedAgentRollTran = GetPokerTranAgentLst.wLst.Where(q => q.PokerAgentRollRID == _selectedAgentRollTran.PokerAgentRollRID).FirstOrDefault();
                 if (_selectedAgentRollTran != null) {
                     UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
                     wRecstatus = _selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
-                    wCapitalAmt = _selectedAgentRollTran.CapitalAmt ?? 0;
+                    wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
                     wPendingAmount = _selectedAgentRollTran.PendingAmount ?? 0;
-                    wWinLossAmt = _selectedAgentRollTran.WinLossAmt ?? 0;
+                    wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
                     pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
-                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID, "CAPITAL");
+                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
                     CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                     LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
                     StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
@@ -1743,11 +1845,11 @@ namespace RollsMary.Poker.ViewModel {
                         tmpGameLst.Add(new Option { KeyID = 0, Title = "" });
                         if (ParamIn.bActionType == ActionType.EDIT) {
                             foreach (GetPokerTranLstResult item in _rp.wLst) {
-                                tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.RefNo + "-" + item.TableCName });
+                                tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.TableCName });
                             }
                         } else if (ParamIn.bActionType == ActionType.INSERT) {
                             foreach (GetPokerTranLstResult item in _rp.wLst.Where(x => ((x.RecStage == "OPEN"))).ToList()) {
-                                tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.RefNo + "-" + item.TableCName });
+                                tmpGameLst.Add(new Option { KeyID = item.PokerTranRID, Title = item.TableCName });
                             }
                         } else {
 

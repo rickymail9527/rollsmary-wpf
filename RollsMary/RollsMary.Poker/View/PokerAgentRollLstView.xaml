@@ -117,6 +117,10 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn
+                                    Width="50"
+                                    DisplayMemberBinding="{Binding CardCode}"
+                                    Header="{x:Static lang:Lang.wCardCode}" />
+                                <GridViewColumn
                                     Width="200"
                                     DisplayMemberBinding="{Binding AgentCName}"
                                     Header="{x:Static lang:Lang.txtChinsesName}" />
@@ -157,7 +161,7 @@
                     Grid.Row="1"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch" />
-                <!--  轉碼明細  -->
+                <!--  出碼明細  -->
                 <DockPanel
                     Grid.Row="2"
                     Margin="0,5,0,0"
@@ -219,6 +223,7 @@
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="70" />
+                    <RowDefinition Height="70" />
                     <RowDefinition Height="50" />
                     <RowDefinition Height="50" />
                     <RowDefinition Height="68" />
@@ -236,6 +241,33 @@
                     <uc:UcAgentView HorizontalAlignment="Left" DataContext="{Binding UcAgentVM}" />
                 </DockPanel>
 
+                <DockPanel Grid.Row="1">
+
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCardCode}" />
+                    <TextBox
+                        Width="120"
+                        Margin="0,0,0,20"
+                        HorizontalAlignment="Left"
+                        IsEnabled="False"
+                        Text="{Binding wCardCode}">
+                        <TextBox.Style>
+                            <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding wPokerAgentRollRID}" Value="{x:Null}">
+                                        <Setter Property="IsEnabled" Value="True" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding wPokerAgentRollRID}" Value="0">
+                                        <Setter Property="IsEnabled" Value="True" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+
+                </DockPanel>
+
+
+
                 <!--<DockPanel Grid.Row="1" Visibility="Collapsed">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAction}" />
                     <sc:ListBoxEx
@@ -246,7 +278,7 @@
                         SelectedValuePath="Key" />
                 </DockPanel>-->
 
-                <DockPanel Grid.Row="1">
+                <DockPanel Grid.Row="2">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
                     <ComboBox
                         Width="120"
@@ -259,7 +291,7 @@
                         SelectedValuePath="wCurrCode" />
                 </DockPanel>
 
-                <DockPanel Grid.Row="2">
+                <DockPanel Grid.Row="3">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding FactChipAmtTitle}" />
                     <TextBox
                         Width="120"
@@ -269,7 +301,7 @@
                         Text="{Binding FactChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </DockPanel>
 
-                <DockPanel Grid.Row="3">
+                <DockPanel Grid.Row="4">
 
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <!--  已出本金  -->
@@ -357,14 +389,14 @@
                     </StackPanel>
                 </DockPanel>
 
-                <DockPanel Grid.Row="4">
+                <DockPanel Grid.Row="5">
                     <Separator
                         Name="Separator1"
                         Width="Auto"
                         Height="5" />
                 </DockPanel>
 
-                <DockPanel Grid.Row="5">
+                <DockPanel Grid.Row="6">
                     <TextBlock
                         Style="{StaticResource LabelStyle}"
                         Text="{x:Static lang:Lang.txtCashAmtFoundIn}"
@@ -383,7 +415,7 @@
                     </TextBox>
                 </DockPanel>
 
-                <DockPanel Grid.Row="7">
+                <DockPanel Grid.Row="8">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock
                             VerticalAlignment="Bottom"
@@ -457,7 +489,7 @@
                     </StackPanel>
                 </DockPanel>
 
-                <DockPanel Grid.Row="8">
+                <DockPanel Grid.Row="9">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock
                             VerticalAlignment="Bottom"

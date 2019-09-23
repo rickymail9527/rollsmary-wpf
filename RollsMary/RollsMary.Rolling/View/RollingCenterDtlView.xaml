@@ -32,10 +32,11 @@
         <uc:UcBusyCtrl x:Key="UcBusy6" />
 
 
-        <!--<Button x:Key="ManualProcessingButton"
-                Command="{Binding SourceProcessCommand}"
-                Content="{x:Static lang:Lang.txtUse}"
-                Visibility="{Binding EnableManualProcessing, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />-->
+        <Button
+            x:Key="ManualProcessingButton"
+            Command="{Binding SourceProcessCommand}"
+            Content="{x:Static lang:Lang.txtUse}"
+            Visibility="{Binding EnableManualProcessing, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
 
 
         <Button

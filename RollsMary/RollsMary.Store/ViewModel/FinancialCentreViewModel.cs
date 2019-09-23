@@ -181,6 +181,7 @@ namespace RollsMary.Store.ViewModel {
                     FinancialServiceType = null;
                     AreaType = null;
                     UcAmountVM.wCurrCode = "";
+                    UcAmount_DepositTypeVM.wCurrCode = "";
                 } else {
                     if (ParamIn is FinancialCentreModel) {
                         UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
@@ -231,7 +232,9 @@ namespace RollsMary.Store.ViewModel {
                 FinancialTranType = "CHIPB";
                 AreaType = "L";
 
-                UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).bMsg;
+                string[] _amt = ParamIn.bMsg.Split(';');
+
+                UcCustomerVM.wCustCName = _amt[0];
                 wRemark = ParamIn.bRefNo;
             } else if (ParamIn.bFunctionCd == "AGENTPROFILEHOLDCHIPTRANLST") {
                 //FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
@@ -2290,6 +2293,15 @@ namespace RollsMary.Store.ViewModel {
             set { Set(() => wInterestRate, ref __wInterestRate, value); }
         }
 
+        private string __wMIType;
+        public string wMIType {
+            get { return __wMIType; }
+            set { Set(() => wMIType, ref __wMIType, value); }
+        }
+
+        private bool __iswMIType = false;
+        public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
+
         private string __wOperateRefNo;
         public string wOperateRefNo {
             get { return __wOperateRefNo; }
@@ -3004,7 +3016,7 @@ namespace RollsMary.Store.ViewModel {
                 }
             }
 
-            if (_CheckedCustomer != UcCustomerVM.wCustCName) {
+            if (_CheckedCustomer != UcCustomerVM.wCustCName && UcCustomerVM.wIsEnabled) {
                 //2019-09-17 如果沒有check過，這裡check一次
                 LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
                 _CheckedCustomer = UcCustomerVM.wCustCName;
@@ -4080,6 +4092,8 @@ namespace RollsMary.Store.ViewModel {
                                         ,
                                         wRate = wInterestRate
                                         ,
+                                        wMIType = IswMIType ? "PHP_XIGANG" : ""
+                                        ,
                                         wDayIssueInterest = wDayIssueInterest
                                         ,
                                         wInsertDate = UcDateVM_Insert.wDate
@@ -4533,6 +4547,8 @@ namespace RollsMary.Store.ViewModel {
                                         ,
                                         wRate = wInterestRate
                                         ,
+                                        wMIType = IswMIType ? "PHP_XIGANG" : ""
+                                        ,
                                         wDayIssueInterest = wDayIssueInterest
                                         ,
                                         wInsertDate = UcDateVM_Insert.wDate
@@ -4769,6 +4785,8 @@ namespace RollsMary.Store.ViewModel {
                     if (pTCM.pTME == null) {
                         pTCM.pTME = new TransferModelExtend();
                     }
+                    string[] _amt = ParamIn.bMsg.Split(';');
+                    pTCM.pTME.CardCode = _amt[1];
                     pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
                     pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                     pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
@@ -4778,6 +4796,8 @@ namespace RollsMary.Store.ViewModel {
                     if (pTCM.pTME == null) {
                         pTCM.pTME = new TransferModelExtend();
                     }
+                    string[] _amt = ParamIn.bMsg.Split(';');
+                    pTCM.pTME.CardCode = _amt[1];
                     pTCM.pTME.FlowCd = ViewModelCode.POKERAGENTROLLLST;
                     pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                     pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
@@ -6658,6 +6678,7 @@ namespace RollsMary.Store.ViewModel {
             RaisePropertyChanged("Vis_Date_Insert");
             RaisePropertyChanged("Vis_DayIssueInterest");
             RaisePropertyChanged("Vis_InterestRate");
+            RaisePropertyChanged("Vis_MIType");
             RaisePropertyChanged("Vis_OperateRefNo");
             RaisePropertyChanged("Vis_ForeignRefNo");
             RaisePropertyChanged("Vis_BPlayRefNo");
@@ -7110,7 +7131,7 @@ namespace RollsMary.Store.ViewModel {
                     return true;
                 }
             } else {
-                if (__blackListMatchList.Where(s => s.pLogType == "CUST"&&!string.IsNullOrEmpty(s.pCustName) && s.pCustName == pCustName && s.IsMatch == true).Count() > 0) {
+                if (__blackListMatchList.Where(s => s.pLogType == "CUST" && !string.IsNullOrEmpty(s.pCustName) && s.pCustName == pCustName && s.IsMatch == true).Count() > 0) {
                     return true;
                 }
             }
@@ -7318,6 +7339,8 @@ namespace RollsMary.Store.ViewModel {
         }
 
         public bool Vis_InterestRate { get { return (FinancialTranType == "MTHINTEREST") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
+        //2019-09-16  月息單管理 ->新增（綜合理財）UI ADD 新月息
+        public bool Vis_MIType { get { return (FinancialTranType == "MTHINTEREST") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 
         public bool Vis_OperateRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 
@@ -7402,16 +7425,5 @@ namespace RollsMary.Store.ViewModel {
         }
     }
 
-
-    /// <summary>
-    /// 用於記錄Hit中的黑名單 
-    /// </summary>
-    public class BlackListMatchModel {
-        /*string pLogType, string pAgentCodeIn,  long? pCustomerRID, string pCustName*/
-        public string pLogType { get; set; }
-        public string pAgentCodeIn { get; set; }
-        public long? pCustomerRID { get; set; }
-        public string pCustName { get; set; }
-        public bool IsMatch { get; set; }
-    }
+    
 }

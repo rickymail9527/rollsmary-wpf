@@ -3,11 +3,14 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Poker.View"
+    xmlns:local1="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
     xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     x:Name="PokerEventCalendar"
@@ -17,9 +20,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
             <BindingProxy x:Key="ExpandProxy" Value="{x:True}" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
         </ResourceDictionary>
@@ -27,12 +28,14 @@
 
     <AdornerDecorator>
         <DockPanel>
+
             <StackPanel
                 Height="50"
                 Background="{StaticResource Faded_LightBlue_FFB6C7DA}"
                 DockPanel.Dock="Top"
                 Orientation="Horizontal"
                 Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=OneWay, Converter={ValueToVisibility}, ConverterParameter={x:False}}">
+
                 <ToggleButton
                     Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
                     IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}"
@@ -48,6 +51,8 @@
                     <Run Text="{Binding SelectedRegion.Title}" />
                 </TextBlock>
             </StackPanel>
+
+
             <!--  收起時不顯示BusyCtrl  -->
             <Grid b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=OneWay, Converter={ValueToVisibility}, ConverterParameter={x:True}}">
                 <Grid.Style>
@@ -68,6 +73,10 @@
                     <ColumnDefinition Width="16" />
                     <ColumnDefinition Width="2*" />
                 </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
                 <DockPanel
                     Height="50"
                     VerticalAlignment="Top"
@@ -136,207 +145,23 @@
                                                                 DataContext="{Binding Schedule, Mode=OneWay}"
                                                                 Orientation="Horizontal">
                                                                 <Label
-                                                                    Background="#74AD31"
-                                                                    Content="進行"
+                                                                    Background="{Binding LabelColor_1, Mode=OneWay}"
+                                                                    Content="{Binding PlayerRecStage_1, Mode=OneWay}"
                                                                     Style="{StaticResource CounterLabelStyle}"
-                                                                    Tag="">
-                                                                    <i:Interaction.Triggers>
-                                                                        <i:EventTrigger EventName="MouseLeftButtonDown">
-                                                                            <i:Interaction.Behaviors>
-                                                                                <ei:ConditionBehavior>
-                                                                                    <ei:ConditionalExpression>
-                                                                                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" RightOperand="{x:True}" />
-                                                                                    </ei:ConditionalExpression>
-                                                                                </ei:ConditionBehavior>
-                                                                            </i:Interaction.Behaviors>
-                                                                            <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                                                <i:CallMethodAction.Parameter>
-                                                                                    <i:ParameterCollection>
-                                                                                        <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                                                                        <i:Parameter Key="ApprovedStatus" Value="{x:Null}" />
-                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}" />
-                                                                                        <i:Parameter Key="TargetType" Value="{x:Type local:PokerDtlView}" />
-                                                                                        <i:Parameter Key="Parent" Value="{Binding Source={StaticResource RootGridProxy}, Path=Value}" />
-                                                                                    </i:ParameterCollection>
-                                                                                </i:CallMethodAction.Parameter>
-                                                                            </i:CallMethodAction>
-                                                                        </i:EventTrigger>
-                                                                    </i:Interaction.Triggers>
-                                                                    <Label.ToolTip>
-                                                                        <Label
-                                                                            HorizontalContentAlignment="Center"
-                                                                            VerticalContentAlignment="Center"
-                                                                            Background="White"
-                                                                            BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
-                                                                            FontSize="14"
-                                                                            Style="{StaticResource PopupLabelStyle}">
-                                                                            <TextBlock>
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding GiftTitle_002, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding TotalCount_002, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                                <LineBreak />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding GiftTitle_003, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding TotalCount_003, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                                <LineBreak />
-                                                                                <Run Foreground="{Binding GiftColor_001, Mode=OneWay}" Text="{Binding GiftTitle_001, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_001, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_001, Mode=OneWay}" Text="{Binding TotalCount_001, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_001, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                            </TextBlock>
-                                                                        </Label>
-                                                                    </Label.ToolTip>
-                                                                </Label>
+                                                                    Tag="{Binding TotalPlayer_1, Mode=OneWay}"
+                                                                    Visibility="{Binding VisLabel_1}" />
                                                                 <Label
-                                                                    Background="#009BE5"
-                                                                    Content="設定"
+                                                                    Background="{Binding LabelColor_2, Mode=OneWay}"
+                                                                    Content="{Binding PlayerRecStage_2, Mode=OneWay}"
                                                                     Style="{StaticResource CounterLabelStyle}"
-                                                                    Tag="">
-                                                                    <i:Interaction.Triggers>
-                                                                        <i:EventTrigger EventName="MouseLeftButtonDown">
-                                                                            <i:Interaction.Behaviors>
-                                                                                <ei:ConditionBehavior>
-                                                                                    <ei:ConditionalExpression>
-                                                                                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" RightOperand="{x:True}" />
-                                                                                    </ei:ConditionalExpression>
-                                                                                </ei:ConditionBehavior>
-                                                                            </i:Interaction.Behaviors>
-                                                                            <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                                                <i:CallMethodAction.Parameter>
-                                                                                    <i:ParameterCollection>
-                                                                                        <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y" />
-                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}" />
-                                                                                        <i:Parameter Key="TargetType" Value="{x:Type local:PokerDtlView}" />
-                                                                                        <i:Parameter Key="Parent" Value="{Binding Source={StaticResource RootGridProxy}, Path=Value}" />
-                                                                                    </i:ParameterCollection>
-                                                                                </i:CallMethodAction.Parameter>
-                                                                            </i:CallMethodAction>
-                                                                        </i:EventTrigger>
-                                                                    </i:Interaction.Triggers>
-                                                                    <Label.ToolTip>
-                                                                        <Label
-                                                                            HorizontalContentAlignment="Center"
-                                                                            VerticalContentAlignment="Center"
-                                                                            Background="White"
-                                                                            BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
-                                                                            FontSize="14"
-                                                                            Style="{StaticResource PopupLabelStyle}">
-                                                                            <TextBlock>
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding GiftTitle_002, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding ApprovedCount_002, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                                <LineBreak />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding GiftTitle_003, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding ApprovedCount_003, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                            </TextBlock>
-                                                                        </Label>
-                                                                    </Label.ToolTip>
-                                                                </Label>
+                                                                    Tag="{Binding TotalPlayer_2, Mode=OneWay}"
+                                                                    Visibility="{Binding VisLabel_2}" />
                                                                 <Label
-                                                                    Background="#CCCCCC"
-                                                                    Content="需求"
+                                                                    Background="{Binding LabelColor_3, Mode=OneWay}"
+                                                                    Content="{Binding PlayerRecStage_3, Mode=OneWay}"
                                                                     Style="{StaticResource CounterLabelStyle}"
-                                                                    Tag="">
-                                                                    <i:Interaction.Triggers>
-                                                                        <i:EventTrigger EventName="MouseLeftButtonDown">
-                                                                            <i:Interaction.Behaviors>
-                                                                                <ei:ConditionBehavior>
-                                                                                    <ei:ConditionalExpression>
-                                                                                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" RightOperand="{x:True}" />
-                                                                                    </ei:ConditionalExpression>
-                                                                                </ei:ConditionBehavior>
-                                                                            </i:Interaction.Behaviors>
-                                                                            <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                                                <i:CallMethodAction.Parameter>
-                                                                                    <i:ParameterCollection>
-                                                                                        <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y" />
-                                                                                        <i:Parameter Key="GiftStatus" Value="N" />
-                                                                                        <i:Parameter Key="TargetType" Value="{x:Type local:PokerDtlView}" />
-                                                                                        <i:Parameter Key="Parent" Value="{Binding Source={StaticResource RootGridProxy}, Path=Value}" />
-                                                                                    </i:ParameterCollection>
-                                                                                </i:CallMethodAction.Parameter>
-                                                                            </i:CallMethodAction>
-                                                                        </i:EventTrigger>
-                                                                    </i:Interaction.Triggers>
-                                                                    <Label.ToolTip>
-                                                                        <Label
-                                                                            HorizontalContentAlignment="Center"
-                                                                            VerticalContentAlignment="Center"
-                                                                            Background="White"
-                                                                            BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
-                                                                            FontSize="14"
-                                                                            Style="{StaticResource PopupLabelStyle}">
-                                                                            <TextBlock>
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding GiftTitle_002, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding UnSendCount_002, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                                <LineBreak />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding GiftTitle_003, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding UnSendCount_003, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                            </TextBlock>
-                                                                        </Label>
-                                                                    </Label.ToolTip>
-                                                                </Label>
-
-                                                                <Label
-                                                                    Background="#666666"
-                                                                    Content="完結"
-                                                                    Style="{StaticResource CounterLabelStyle}"
-                                                                    Tag="">
-                                                                    <i:Interaction.Triggers>
-                                                                        <i:EventTrigger EventName="MouseLeftButtonDown">
-                                                                            <i:Interaction.Behaviors>
-                                                                                <ei:ConditionBehavior>
-                                                                                    <ei:ConditionalExpression>
-                                                                                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" RightOperand="{x:True}" />
-                                                                                    </ei:ConditionalExpression>
-                                                                                </ei:ConditionBehavior>
-                                                                            </i:Interaction.Behaviors>
-                                                                            <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                                                <i:CallMethodAction.Parameter>
-                                                                                    <i:ParameterCollection>
-                                                                                        <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y" />
-                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}" />
-                                                                                        <i:Parameter Key="TargetType" Value="{x:Type local:PokerDtlView}" />
-                                                                                        <i:Parameter Key="Parent" Value="{Binding Source={StaticResource RootGridProxy}, Path=Value}" />
-                                                                                    </i:ParameterCollection>
-                                                                                </i:CallMethodAction.Parameter>
-                                                                            </i:CallMethodAction>
-                                                                        </i:EventTrigger>
-                                                                    </i:Interaction.Triggers>
-                                                                    <Label.ToolTip>
-                                                                        <Label
-                                                                            HorizontalContentAlignment="Center"
-                                                                            VerticalContentAlignment="Center"
-                                                                            Background="White"
-                                                                            BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
-                                                                            FontSize="14"
-                                                                            Style="{StaticResource PopupLabelStyle}">
-                                                                            <TextBlock>
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding GiftTitle_002, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding ApprovedCount_002, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                                <LineBreak />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding GiftTitle_003, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text=":" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding ApprovedCount_003, Mode=OneWay}" />
-                                                                                <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
-                                                                            </TextBlock>
-                                                                        </Label>
-                                                                    </Label.ToolTip>
-                                                                </Label>
+                                                                    Tag="{Binding TotalPlayer_3, Mode=OneWay}"
+                                                                    Visibility="{Binding VisLabel_3}" />
                                                             </StackPanel>
                                                         </DockPanel>
                                                     </Border>
@@ -363,182 +188,281 @@
                         </Style>
                     </sdk:Calendar.Resources>
                 </sdk:Calendar>
-                <DockPanel Grid.Column="2" Background="{StaticResource Faded_LightBlue_FFEFF9FF}">
-                    <!--<DockPanel
-                        Height="50"
-                        Background="{StaticResource Faded_LightBlue_FFB6C7DA}"
-                        DockPanel.Dock="Top">
-                        <ToggleButton
-                            Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-                            IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}"
-                            Style="{StaticResource DropDownToggleButtonStyle}">
-                            <Path Style="{StaticResource DropdownPathStyle}" />
-                        </ToggleButton>
+
+
+
+
+                <DockPanel Grid.Column="2">
+
+                    <StackPanel Margin="0,0,0,0" DockPanel.Dock="Top">
                         <TextBlock
-                            VerticalAlignment="Center"
-                            FontSize="16"
+                            HorizontalAlignment="Left"
                             FontWeight="Bold"
-                            Foreground="{StaticResource Faded_Black_FF3A3F4B}">
-                            <Run Text="{Binding Year}" /><Run Text="{x:Static lang:Lang.txtYear}" /><Run Text="{Binding Month}" /><Run Text="{x:Static lang:Lang.txtMonth}" />
-                        </TextBlock>
-                        <ComboBox
-                            Width="150"
-                            Height="32"
-                            Margin="0,0,10,0"
-                            HorizontalAlignment="Right"
-                            Background="White"
-                            DisplayMemberPath="Title"
-                            DockPanel.Dock="Right"
-                            ItemsSource="{Binding RegionLst, Mode=OneWay}"
-                            SelectedItem="{Binding SelectedRegion, Mode=TwoWay}">
-                            <ComboBox.Resources>
-                                <Style BasedOn="{StaticResource {x:Type ComboBox}}" TargetType="{x:Type ComboBox}">
-                                    <Style.Resources>
-                                        <Style TargetType="{x:Type ToggleButton}">
-                                            <Setter Property="Background" Value="Transparent" />
-                                            <Setter Property="BorderThickness" Value="0" />
-                                            <Setter Property="RenderTransformOrigin" Value=".5,.5" />
-                                            <Setter Property="HorizontalContentAlignment" Value="Left" />
-                                            <Setter Property="VerticalContentAlignment" Value="Center" />
-                                            <Setter Property="Template">
-                                                <Setter.Value>
-                                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
-                                                        <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
-                                                            <DockPanel>
-                                                                <Path
-                                                                    x:Name="PART_DropDown"
-                                                                    Margin="2"
-                                                                    DockPanel.Dock="Right"
-                                                                    Fill="{StaticResource Faded_Blue_FF347BCC}"
-                                                                    Style="{StaticResource FilterPathStyle}" />
-                                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                                            </DockPanel>
-                                                        </Border>
-                                                    </ControlTemplate>
-                                                </Setter.Value>
-                                            </Setter>
-                                        </Style>
-                                    </Style.Resources>
-                                </Style>
-                            </ComboBox.Resources>
-                        </ComboBox>
-                    </DockPanel>
-                    <Grid TextBlock.FontSize="18" TextBlock.Foreground="{StaticResource Faded_Blue_FF347BCC}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition />
-                            <RowDefinition />
-                            <RowDefinition />
-                            <RowDefinition />
-                            <RowDefinition />
-                            <RowDefinition />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" MaxWidth="60" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="50" />
-                            <ColumnDefinition Width="*" MaxWidth="60" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock
-                            Grid.Row="0"
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{x:Static lang:Lang.txtGiftTotalCountOfMonth}" />
-                        <TextBlock
-                            Grid.Row="0"
-                            Grid.Column="3"
-                            VerticalAlignment="Center"
-                            Text="{Binding TotalCount, Mode=OneWay}" />
+                            Text="{x:Static lang:Lang.txtPokerGameLst}" />
+                    </StackPanel>
+                    <b:ListViewEx
+                        VerticalAlignment="Stretch"
+                        ItemsSource="{Binding PokerTranLstWithProvisionalFilterByDate}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        SelectedItem="{Binding PokerTranData}">
+                        <b:ListViewEx.ItemContainerStyle>
+                            <Style TargetType="{x:Type ListViewItem}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding RecStage}" Value="OPEN">
+                                        <Setter Property="Background" Value="#74AD31" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding RecStage}" Value="PENDING">
+                                        <Setter Property="Background" Value="#009BE5" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding RecStage}" Value="FINISHED">
+                                        <Setter Property="Background" Value="#666666" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding RecStage}" Value="DEMAND">
+                                        <Setter Property="Background" Value="#CCCCCC" />
+                                    </DataTrigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#C3C3C3" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </b:ListViewEx.ItemContainerStyle>
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}">
+                                                <Button.Style>
 
-                        <TextBlock
-                            Grid.Row="1"
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{x:Static lang:Lang.txtGiftApprovedCountOfMonth}" />
-                        <TextBlock
-                            Grid.Row="1"
-                            Grid.Column="3"
-                            VerticalAlignment="Center"
-                            Text="{Binding ApprovedCount, Mode=OneWay}" />
+                                                    <Style BasedOn="{StaticResource ButtonStyle_ListView_Edit}" TargetType="Button">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding RecStage}" Value="DEMAND">
+                                                                <Setter Property="IsEnabled" Value="False" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding RecStage}" Value="FINISHED">
+                                                                <Setter Property="IsEnabled" Value="True" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding RecStage}" Value="OPEN">
+                                                                <Setter Property="IsEnabled" Value="True" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding RecStage}" Value="PENDING">
+                                                                <Setter Property="IsEnabled" Value="True" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
 
-                        <TextBlock
-                            Grid.Row="2"
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{x:Static lang:Lang.txtGiftUnSendCountOfMonth}" />
-                        <TextBlock
-                            Grid.Row="2"
-                            Grid.Column="3"
-                            VerticalAlignment="Center"
-                            Text="{Binding UnSendCount, Mode=OneWay}" />
+                                            </Button>
 
-                        <TextBlock
-                            Grid.Row="3"
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{x:Static lang:Lang.txtTotalBudgetAmtOfMonth}" />
-                        <TextBlock
-                            Grid.Row="3"
-                            Grid.Column="3"
-                            VerticalAlignment="Center"
-                            Text="{Binding TotalBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
 
-                        <TextBlock
-                            Grid.Row="4"
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{x:Static lang:Lang.txtApprovedBudgetAmtOfMonth}" />
-                        <TextBlock
-                            Grid.Row="4"
-                            Grid.Column="3"
-                            VerticalAlignment="Center"
-                            Text="{Binding ApprovedBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
-                        <TextBlock
-                            Grid.Row="4"
-                            Grid.Column="4"
-                            VerticalAlignment="Center"
-                            FontFamily="{IconFontFamily}"
-                            FontSize="22"
-                            Foreground="{StaticResource Faded_Red_FFD0021B}"
-                            Text="&#xF70F;"
-                            TextAlignment="Center"
-                            Visibility="{Binding UnApprovedCount, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter='0'}">
-                            <TextBlock.ToolTip>
-                                <Label
-                                    HorizontalContentAlignment="Center"
-                                    VerticalContentAlignment="Center"
-                                    Background="White"
-                                    BorderBrush="{StaticResource Faded_Red_FFD0021B}"
-                                    FontSize="14"
-                                    Foreground="{StaticResource Faded_Red_FFD0021B}"
-                                    Style="{StaticResource PopupLabelStyle}">
-                                    <TextBlock>
-                                        <TextBlock.Text>
-                                            <MultiBinding StringFormat="{}{0} {1}{2}">
-                                                <Binding Mode="OneWay" Path="UnApprovedCount" />
-                                                <Binding Mode="OneWay" Source="{x:Static lang:Lang.txtUnitTitle}" />
-                                                <Binding Mode="OneWay" Source="{x:Static lang:Lang.txtNotApprove}" />
-                                            </MultiBinding>
-                                        </TextBlock.Text>
-                                    </TextBlock>
-                                </Label>
-                            </TextBlock.ToolTip>
-                        </TextBlock>
 
-                        <TextBlock
-                            Grid.Row="5"
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{x:Static lang:Lang.txtBalanceBudgetAmtOfMonth}" />
-                        <TextBlock
-                            Grid.Row="5"
-                            Grid.Column="3"
-                            VerticalAlignment="Center"
-                            Text="{Binding BalanceBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
-                    </Grid>-->
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding CompCName}" Header="{x:Static lang:Lang.txtCompany}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding SmallBlind, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerSmallblind}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding BigBlind, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerBigblind}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding TotalPlayer}" Header="參與人數" />
+                                <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameStageOptLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
+
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
                 </DockPanel>
+
+                <DockPanel Grid.Row="1">
+
+                    <StackPanel
+                        Margin="-170,10,0,0"
+                        HorizontalAlignment="Center"
+                        DockPanel.Dock="Top"
+                        Orientation="Horizontal">
+                        <StackPanel>
+                            <Button
+                                Width="100"
+                                Margin="0,0,0,0"
+                                Command="{Binding AddToExistedEventCommand}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static lang:Lang.txtAddToExistedPokerEven}">
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="DEMAND">
+                                                <Setter Property="IsEnabled" Value="True" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="OPEN">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="PENDING">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel>
+                            <Button
+                                Width="100"
+                                Margin="2,0,0,0"
+                                Command="{Binding AddToNewEventCommand}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static lang:Lang.txtAddToNewPokerEvent}">
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="DEMAND">
+                                                <Setter Property="IsEnabled" Value="True" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="OPEN">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="PENDING">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+
+                            </Button>
+                        </StackPanel>
+                        <StackPanel>
+                            <Button
+                                Width="100"
+                                Margin="2,0,0,0"
+                                Command="{Binding ChangeDateCommand}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static lang:Lang.txtPokerEventChangeDate}">
+                                <Button.Style>
+
+                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="DEMAND">
+                                                <Setter Property="IsEnabled" Value="True" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="FINISHED">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="OPEN">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PokerTranData.RecStage}" Value="PENDING">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+
+                            </Button>
+                        </StackPanel>
+
+
+
+
+                    </StackPanel>
+
+
+
+
+                    <StackPanel Margin="0,-20,0,0" DockPanel.Dock="Top">
+                        <TextBlock
+                            HorizontalAlignment="Left"
+                            FontWeight="Bold"
+                            Text="{x:Static lang:Lang.txtPokerPlayerLst}" />
+                    </StackPanel>
+                    <b:ListViewEx
+                        Width="800"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        ItemsSource="{Binding PokerPlayerList}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                        <b:ListViewEx.View>
+
+                            <GridView>
+                                <GridViewColumn>
+                                    <GridViewColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <CheckBox
+                                                x:Name="cbCheckAll"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Content="">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="Click">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.ChkAllCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding IsChecked, ElementName=cbCheckAll}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </CheckBox>
+                                        </DataTemplate>
+                                    </GridViewColumn.HeaderTemplate>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox
+                                                x:Name="cbCheck"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding Confirm, Mode=TwoWay}"
+                                                IsEnabled="true">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="Click">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.ChkCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </CheckBox>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding PokerGameType}" Header="{x:Static lang:Lang.txtPokerAppGameType}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wNickName}" Header="{x:Static lang:Lang.txtNickName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding PokerNickName}" Header="{x:Static lang:Lang.txtPlayerNickName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentStageOptLst.Options_all}}" Header="{x:Static lang:Lang.global_txtStatus}" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </DockPanel>
+
+
+
+
+
+
+
+
+
+
+
+
+                <!--    -->
+
+
+
+                <!--    -->
+
+
+
+
             </Grid>
         </DockPanel>
+
+
     </AdornerDecorator>
+
+
+
+
+
 </UserControl>

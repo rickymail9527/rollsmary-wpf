@@ -21,7 +21,10 @@ namespace RollsMary.Data.RequestModels.Poker {
     public class SetProcessPokerTranPokerItem {
 
         [DataMember]
-        public long PokerTranRID { get; set; }
+        public long? PokerTranRID { get; set; }
+
+        [DataMember]
+        public string PokaiAppRID { get; set; }
 
         [DataMember]
         public string GameType { get; set; }
@@ -34,31 +37,31 @@ namespace RollsMary.Data.RequestModels.Poker {
         public string CageCodeIn { get; set; }
 
         [DataMember]
-        public long TableRID { get; set; }
+        public long? TableRID { get; set; }
 
         [DataMember]
         public string CurrCode { get; set; }
 
         [DataMember]
-        public DateTime PokerDate { get; set; }
+        public DateTime? PokerDate { get; set; }
 
         [DataMember]
-        public DateTime StartDT { get; set; }
+        public DateTime? StartDT { get; set; }
 
         [DataMember]
-        public System.Nullable<System.DateTime> EndDT { get; set; }
+        public DateTime? EndDT { get; set; }
 
         [DataMember]
-        public decimal BigBlind { get; set; }
+        public decimal? BigBlind { get; set; }
 
         [DataMember]
-        public decimal SmallBlind { get; set; }
+        public decimal? SmallBlind { get; set; }
 
         [DataMember]
-        public decimal MinCapital { get; set; }
+        public decimal? MinCapital { get; set; }
 
         [DataMember]
-        public decimal EntryFee { get; set; }
+        public decimal? EntryFee { get; set; }
 
         [DataMember]
         public string RecStatus { get; set; }
@@ -67,10 +70,10 @@ namespace RollsMary.Data.RequestModels.Poker {
         public string RecStage { get; set; }
 
         [DataMember]
-        public int MinPlayer { get; set; }
+        public int? MinPlayer { get; set; }
 
         [DataMember]
-        public int MaxPlayer { get; set; }
+        public int? MaxPlayer { get; set; }
 
         [DataMember]
         public string PrivacyJoin { get; set; }
@@ -79,10 +82,10 @@ namespace RollsMary.Data.RequestModels.Poker {
         public string PrivacyView { get; set; }
 
         [DataMember]
-        public DateTime CrtTimestamp { get; set; }
+        public DateTime? CrtTimestamp { get; set; }
 
         [DataMember]
-        public DateTime UpdDT { get; set; }
+        public DateTime? UpdDT { get; set; }
 
 
     }
@@ -90,17 +93,19 @@ namespace RollsMary.Data.RequestModels.Poker {
     public class SetProcessPokerTranPlayerItem {
 
         [DataMember]
-        public long PokerTranRID { get; set; }
+        public long? PokerTranRID { get; set; }
+
+
 
 
         [DataMember]
         public string AgentCodeIn { get; set; }
 
 
-        public DateTime StartDT { get; set; }
+        public DateTime? StartDT { get; set; }
 
         [DataMember]
-        public DateTime EndDT { get; set; }
+        public DateTime? EndDT { get; set; }
 
         [DataMember]
         public string RecStatus { get; set; }
@@ -112,10 +117,10 @@ namespace RollsMary.Data.RequestModels.Poker {
         public string IsOwner { get; set; }
 
         [DataMember]
-        public DateTime CrtTimestamp { get; set; }
+        public DateTime? CrtTimestamp { get; set; }
 
         [DataMember]
-        public DateTime UpdDT { get; set; }
+        public DateTime? UpdDT { get; set; }
 
 
     }
