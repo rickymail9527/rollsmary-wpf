@@ -32465,4 +32465,7 @@
   <data name="typeAGENTSMSMESSAGEWITHTEL_Core" xml:space="preserve">
     <value>訊息及電話設定</value>
   </data>
+  <data name="wIsBossCustomer" xml:space="preserve">
+    <value>老闆客</value>
+  </data>
 </root>

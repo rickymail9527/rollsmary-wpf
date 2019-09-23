@@ -87650,6 +87650,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 老闆客.
+        /// </summary>
+        public static string wIsBossCustomer {
+            get {
+                return ResourceManager.GetString("wIsBossCustomer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to BTM.
         /// </summary>
         public static string wIsBTM {
