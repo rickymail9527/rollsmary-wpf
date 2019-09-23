@@ -543,17 +543,17 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
                     break;
 
-                    #endregion "GrpReport_OperateExternalReport"
+                #endregion "GrpReport_OperateExternalReport"
 
                 #region 私營報表V2(ROPERATEEXTERNALRPT)
-                    
+
                 //私營報表                  --ok
                 case "ROPERATEEXTERNALV2RPT":
                     _rpt = new ExRptOperateExternalV2(__valCollect);
                     //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
                     break;
-                    
-                    
+
+
                 #endregion "GrpReport_OperateExternalReport"
 
                 #region 即出報表(RSETTTRANINSLSTRPT)
@@ -1597,6 +1597,19 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 一條龍服務管理
+                case "rRollingCenterListReport":
+                    _rpt = new ExRptRollingCenterListReport(__valCollect);
+                    break;
+                #endregion
+
+                #region 黑名單報表 
+                //OP#26107,2019-08-26 黑名單報表
+                case "RCUSTBLACKLISTTRANLOGRPT":
+                    _rpt = new ExRptBlackListTranLog(__valCollect);
+                    break;
+                #endregion
+				
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

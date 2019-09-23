@@ -3204,6 +3204,51 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+
+        #region BlackListLst
+
+        public async Task<GetBlackListListRp> GetBlackListLst(GetBlackListListRt pRt) {
+            GetBlackListListRp _rtn = new GetBlackListListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetBlackListListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetBlackList_ByRowIDRp> GetBlackList_ByRowID(long RowID) {
+            GetBlackList_ByRowIDRp _rtn = new GetBlackList_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackList_ByRowIDAsync(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetBlackList(System.Collections.Generic.List<GetBlackList_ByRowIDResult> pBlackListData, char pActionType) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetBlackListAsync(new SetBlackListRt() { pBlackListData = pBlackListData.ToArray(), bActionType = pActionType, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        #endregion BlackListLst
+
         #region SUNERP
 
         public async Task<GetAgentSummaryProfileNotifyByAgentCodeInRp> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt) {
@@ -3320,6 +3365,18 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.DailyAgentAccountTypeUpDownV3(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt) {
+            CheckAgentIsCategoryInActiveWhiteListRp _rtn = new CheckAgentIsCategoryInActiveWhiteListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CheckAgentIsCategoryInActiveWhiteList(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

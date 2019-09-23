@@ -1400,7 +1400,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetAgentSummary_AllIOUTraceResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetAgentSummary_AllIOUTrace(pAgentCodeIn, "", "Y", null, "|IOU||CIOU||F||Y|", 1, int.MaxValue).ToList();
+                    _return = _db.GetAgentSummary_AllIOUTrace(pAgentCodeIn, "", "Y", null, "|IOU||CIOU||F||Y|", "", 1, int.MaxValue).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1458,7 +1458,7 @@ namespace RollsMary.Data.Infos {
                         null,
                         'N',
                         'N',
-                        'Y'
+                        'Y', 'A', "", ""
                         ).ToList();
                 }
                 return _rtnList;
@@ -2573,6 +2573,49 @@ namespace RollsMary.Data.Infos {
                 return _return;
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetLookUpByTypeByActive", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptBlackListTranLogResult> GetRptBlackListTranLog(DateTime? pFDate, DateTime? pToDate, string pAgentCodeIn, int pCompNo, string pLogTransferType) {
+            List<DataContext.SUNERP.ReportContext.GetRptBlackListTranLogResult> _rtnList = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtnList = _dc.GetRptBlackListTranLog(pFDate, pToDate, pAgentCodeIn, pCompNo, pLogTransferType).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentProfileLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+		
+		
+        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
+                                                                char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {
+            try {
+                List<GetRollingCenterLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
+                                                      pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pSort).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public Dictionary<string, List<GetRollingCenterDetailsLstResult>> GetRollingCenterDetailsLst(List<RollingCentreGuidModel> pGuidBatchList) {
+            try {
+                Dictionary<string, List<GetRollingCenterDetailsLstResult>> _return = null;
+                XElement pXML = null;
+                string _pXMLStr = Transform.ToXML<RollingCentreGuidModel>(pGuidBatchList).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRollingCenterDetailsLst(pXML).GroupBy(r => r.wBatchGuid).ToDictionary(r => r.Key, r => r.ToList());
+                }
+                return _return;
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }

@@ -606,6 +606,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 wSex = _resultStaff.Gender,
                                 wAccountType = string.Empty,
                                 wAccountTypeName = string.Empty,
+                                wIsHighlyValued = "Y",
                                 wRecordCount = 1
                             });
 
@@ -634,6 +635,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                     wSex = _result.wSex.ToString(),
                                     wAccountType = _result.wAccountType,
                                     wAccountTypeName = _result.wAccountTypeName,
+                                    wIsHighlyValued = _result.wIsHighlyValued,
                                     wRecordCount = 1
                                 });
 

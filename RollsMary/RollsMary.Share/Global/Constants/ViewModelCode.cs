@@ -94,6 +94,8 @@
         public const string AGENTREMARKHISLST = "AGENTREMARKHISLST";
         public const string AGENTRECENTREMARKHIS = "AGENTRECENTREMARKHIS";
         public const string GROUPMARKERSET = "GROUPMARKERSET";
+        public const string BLACKLISTLST = "BLACKLISTLST";
+        public const string BLACKLISTDTL = "BLACKLISTDTL";
         //public const string AGENTROVEDTL = "AGENTROVEDTL";
         //public const string AGENTROVELST = "AGENTROVELST";
         //public const string AGENTROVETRANLST = "AGENTROVETRANLST";
@@ -1265,6 +1267,11 @@
         public const string POKERNEWSCONTENTDTL = "POKERNEWSCONTENTDTL";
         public const string POKERAGENTLST = "POKERAGENTLST";
         public const string POKERAGENTDTL = "POKERAGENTDTL";
+        public const string POKEREVENT = "POKEREVENT";
+        public const string POKEREVENTDTL = "POKEREVENTDTL";
+        public const string POPUPPOKERTRAN = "POPUPPOKERTRAN";
+
+
 
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
@@ -1289,7 +1296,7 @@
         //SCMv3
         public const string SCMV3TELBAPPROVALDTL = "SCMV3TELBAPPROVALDTL";
         public const string SCMV3TELBAPPROVALINFO = "SCMV3TELBAPPROVALINFO";
-        
+
         //E城道具碼管理
         public const string SCMV3TELEBETPROPSCHIPTRANLST = "SCMV3TELEBETPROPSCHIPTRANLST";
         public const string SCMV3TELEBETPROPSCHIPTRANDTL = "SCMV3TELEBETPROPSCHIPTRANDTL";

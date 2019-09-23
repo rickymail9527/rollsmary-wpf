@@ -46,6 +46,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string ReservedByCName { get; set; }
 
         public string ResponseStatus { get; set; }
+        public bool WithStore { get; set; }
         public string RecStatusExchange { get; set; }
 
         public string CancelRemark { get; set; }

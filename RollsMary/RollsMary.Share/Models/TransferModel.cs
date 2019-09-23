@@ -199,6 +199,12 @@ namespace RollsMary.Share.Models {
         private char _wRequestSkipIVR = 'N';
         public char wRequestSkipIVR { get { return _wRequestSkipIVR; } set { _wRequestSkipIVR = value; } }
 
+        private bool _wIsBlackListTran = false;
+        /// <summary>
+        /// 戶口或客人中了黑名單的, 要Log下來, 這個是用於記錄Client是有中了,並提示過
+        /// </summary>
+        public bool wIsBlackListTran { get {return _wIsBlackListTran; } set { _wIsBlackListTran = value; } }
+
         /// <summary>
         /// Transfer Detail
         /// </summary>

@@ -109,6 +109,7 @@ namespace RollsMary.Agent.ViewModel {
         private string AgentNation = string.Empty;
         private bool _sendSMS = true;
         private string _adminActionCode = "123";
+        private bool __isCategoryInActiveWhiteList = false;//OP#33146-->2.加入"不活躍戶口" whitelist功能 (不會變不活躍的list),即是WhiteList不需要check
 
         private ObservableCollection<SMSTelModel> __TelData = new ObservableCollection<SMSTelModel>();
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
@@ -267,17 +268,19 @@ namespace RollsMary.Agent.ViewModel {
 
                 //}
 
-                //2018-11-20 OP#23707,沒有電話號碼自動变不活躍，填入電話變為活躍
-                if (AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
-                    if (MessageBox.Show(Lang.msgDiaOrSmsNumEmpty, "", MessageBoxButton.YesNo) == MessageBoxResult.No) {
-                        return false;
-                    } else {
-                        AgentDtlResult.wStatus = 'I';
+                if (!__isCategoryInActiveWhiteList) {//OP#33146-->2.加入"不活躍戶口" whitelist功能 (不會變不活躍的list),即是WhiteList不需要check
+                    //2018-11-20 OP#23707,沒有電話號碼自動变不活躍，填入電話變為活躍
+                    if (AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                        if (MessageBox.Show(Lang.msgDiaOrSmsNumEmpty, "", MessageBoxButton.YesNo) == MessageBoxResult.No) {
+                            return false;
+                        } else {
+                            AgentDtlResult.wStatus = 'I';
+                        }
                     }
+                    //else if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'I' && (UcTelVM.TelData.Count() > 0 && UcTelInputVM.InputDataList != null && UcTelInputVM.InputDataList.Count > 0)) {
+                    //    AgentDtlResult.wStatus = 'A';
+                    //}
                 }
-                //else if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'I' && (UcTelVM.TelData.Count() > 0 && UcTelInputVM.InputDataList != null && UcTelInputVM.InputDataList.Count > 0)) {
-                //    AgentDtlResult.wStatus = 'A';
-                //}
             }
 
 
@@ -3534,6 +3537,7 @@ namespace RollsMary.Agent.ViewModel {
                         Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent2);
                         this.CheckAgentAppForm(AgentDtlResult.wAgentCodeIn);
                         this.CheckAgentQueForm(AgentDtlResult.wAgentCodeIn);
+                        this.CheckAgentIsCategoryInActiveWhiteList(AgentDtlResult.wAgentCodeIn);
                         this.ChangeDetailAddressVisibility = AgentDtlResult.wNationality == "CHN" ? Visibility.Visible : Visibility.Collapsed;
 
                         AgentNation = AgentDtlResult.wNationality;
@@ -3821,6 +3825,22 @@ namespace RollsMary.Agent.ViewModel {
                 GetQuestByAgentCodeInRp _questRp = _repository.GetQuestByAgentCodeIn(new GetQuestByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn });
                 if (_questRp.wLst.Count() > 0) {
                     ChangePrintAccQueFormVisibility = Visibility.Visible;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void CheckAgentIsCategoryInActiveWhiteList(string pAgentCodeIn) {
+            __isCategoryInActiveWhiteList = false;
+            if (string.IsNullOrEmpty(pAgentCodeIn)) {
+                return;
+            }
+
+            try {
+                CheckAgentIsCategoryInActiveWhiteListRp _checkRp = _repository.CheckAgentIsCategoryInActiveWhiteList(new CheckAgentIsCategoryInActiveWhiteListRt() { pAgentCodeIn = pAgentCodeIn });
+                if (_checkRp.wLst.Count() > 0) {
+                    __isCategoryInActiveWhiteList = true;
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);

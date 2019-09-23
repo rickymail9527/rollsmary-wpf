@@ -420,6 +420,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranDtl_Marker")]
         GetBPlayTranDtl_MarkerRp GetBPlayTranDtl_Marker(GetBPlayTranDtl_MarkerRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKey")]
+        GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+
         #region "SUNERP"
         [OperationInspectorBehavior]
         [OperationContract]

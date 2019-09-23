@@ -24,5 +24,14 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public string pIDNo { get; set; }
 
+        [DataMember]
+        public string pwIsDICJBlackList { get; set; }
+
+        [DataMember]
+        public string pwIsCompBlackList { get; set; }
+
+        [DataMember]
+        public string pwIsGroupBlackList { get; set; }
+
     }
 }

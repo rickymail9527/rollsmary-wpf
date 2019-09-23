@@ -31,8 +31,11 @@ namespace RollsMary.Data.Infos.Report {
             string pShowRemainPenalty = "Y";
             string pPenaltyType = "";
             DateTime? pGenerateDate = null;
+            string pMainCageCodeIn = "";
             //if (__valCollect["pCompMainNo"] is string) if (!Int32.TryParse(__valCollect["pCompMainNo"].ToString(), out pCompMainNo)) pCompMainNo = -1;
             if (__valCollect["pCompNo"] is string) if (!Int32.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo)) pCompNo = -1;
+            if (__valCollect["pMainCageCodeIn"] is string) pMainCageCodeIn = __valCollect["pMainCageCodeIn"].ToString();
+            if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pGenerateDate"] is string) pGenerateDate = Utils.StringToDateTime(__valCollect["pGenerateDate"].ToString());
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
@@ -58,7 +61,7 @@ namespace RollsMary.Data.Infos.Report {
                 string _month = pYearMth.Substring(4, 2);
                 Int64 _pUpdBy = 0;
                 Int64.TryParse(pUpdBy, out _pUpdBy);
-                _tmplst = rpt.GetSpecialIOUPenalty_Dtl(pCompMainNo, pCompNo, pAgentCodeIn, "", pGenerateDate, pYearMth, null, null, pLineGrp, pShowDisable, pShowRemainPenalty,
+                _tmplst = rpt.GetSpecialIOUPenalty_Dtl(pCompMainNo, pCompNo, pMainCageCodeIn, pCageCodeIn, pAgentCodeIn, "", pGenerateDate, pYearMth, null, null, pLineGrp, pShowDisable, pShowRemainPenalty,
                                               pShowLineGrp, pPreview, _pUpdBy, pPenaltyType);
 
                 __excel = ExcelFile.Load(_templatePath);

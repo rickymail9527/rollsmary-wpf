@@ -52,6 +52,8 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerNewsContentDtlViewModel>();
                 SimpleIoc.Default.Register<PokerAgentLstViewModel>();
                 SimpleIoc.Default.Register<PokerAgentDtlViewModel>();
+                SimpleIoc.Default.Register<PopupPokerEventDtlViewModel>();
+                SimpleIoc.Default.Register<PopupPokerTranViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 //  SimpleIoc.Default.Register<Service.IVIPRepository, Service.VIPRepository>();
@@ -87,6 +89,9 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PopupPokerNewsContentDtlViewModel>();
                 SimpleIoc.Default.Register<PokerAgentLstViewModel>();
                 SimpleIoc.Default.Register<PokerAgentDtlViewModel>();
+                SimpleIoc.Default.Register<PopupPokerEventDtlViewModel>();
+                SimpleIoc.Default.Register<PopupPokerTranViewModel>();
+
             }
 
         }
@@ -319,6 +324,20 @@ namespace RollsMary.Poker.ViewModel {
             return _vm;
         }
 
+        public static PopupPokerEventDtlViewModel PopupPokerEventDtl(string pKey) {
+            string _key = Func.Get_RealKey<PopupPokerEventDtlViewModel>(pKey);
+            PopupPokerEventDtlViewModel _vm = ServiceLocator.Current.GetInstance<PopupPokerEventDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        public static PopupPokerTranViewModel PopupPokerTran(string pKey) {
+            string _key = Func.Get_RealKey<PopupPokerTranViewModel>(pKey);
+            PopupPokerTranViewModel _vm = ServiceLocator.Current.GetInstance<PopupPokerTranViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -355,6 +374,10 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Unregister<PopupPokerNewsContentDtlViewModel>();
             SimpleIoc.Default.Unregister<PokerAgentLstViewModel>();
             SimpleIoc.Default.Unregister<PokerAgentDtlViewModel>();
+            SimpleIoc.Default.Unregister<PopupPokerEventDtlViewModel>();
+            SimpleIoc.Default.Unregister<PopupPokerTranViewModel>();
+
+
         }
     }
 }

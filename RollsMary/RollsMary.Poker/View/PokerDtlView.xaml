@@ -608,7 +608,6 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="55" />
                                     <RowDefinition Height="35" />
-
                                     <RowDefinition Height="35" />
                                     <RowDefinition Height="35" />
                                     <RowDefinition Height="35" />
@@ -676,10 +675,56 @@
                                     <TextBlock
                                         HorizontalAlignment="right"
                                         Style="{StaticResource LabelStyle}"
-                                        Text="{x:Static lang:Lang.txtSeat}" />
+                                        Text="{x:Static lang:Lang.wCardCode}" />
                                 </StackPanel>
                                 <StackPanel
                                     Grid.Row="1"
+                                    Grid.Column="1"
+                                    Orientation="Vertical">
+                                    <TextBox
+                                        Width="100"
+                                        Height="auto"
+                                        MinHeight="28"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="False"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding wCardCode}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Orientation="Vertical">
+                                    <TextBlock
+                                        HorizontalAlignment="right"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.global_txtCustName}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Orientation="Vertical">
+                                    <TextBox
+                                        Width="100"
+                                        Height="auto"
+                                        MinHeight="28"
+                                        HorizontalAlignment="Left"
+                                        IsEnabled="False"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding wCustCName}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Orientation="Vertical">
+                                    <TextBlock
+                                        HorizontalAlignment="right"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtSeat}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Row="3"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <sc:ListBoxEx
@@ -692,14 +737,15 @@
 
 
 
+
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="4"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapital10k}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="4"
                                     Grid.Column="1"
                                     Margin="-295,0,0,0"
                                     Orientation="Vertical">
@@ -716,13 +762,13 @@
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="3"
+                                    Grid.Row="5"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerPendingCapital}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="3"
+                                    Grid.Row="5"
                                     Grid.Column="1"
                                     Margin="-295,0,0,0"
                                     Orientation="Vertical">
@@ -741,13 +787,13 @@
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="6"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtWinLoss10k}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="6"
                                     Grid.Column="1"
                                     Margin="-295,0,0,0"
                                     Orientation="Vertical">
@@ -765,7 +811,7 @@
 
 
                                 <StackPanel
-                                    Grid.Row="5"
+                                    Grid.Row="7"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapitalRemark}" />
@@ -784,7 +830,7 @@
                                         TextWrapping="Wrap" />
                                 </StackPanel>-->
                                 <StackPanel
-                                    Grid.Row="5"
+                                    Grid.Row="7"
                                     Grid.Column="1"
                                     Margin="-145,0,0,0"
                                     Orientation="Vertical">
@@ -805,7 +851,7 @@
 
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="5"
+                                    Grid.Row="7"
                                     Grid.Column="2"
                                     Orientation="Vertical">
                                     <Button
@@ -827,13 +873,13 @@
                                     </Button>
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="6"
+                                    Grid.Row="8"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtLeaveRemark}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="6"
+                                    Grid.Row="8"
                                     Grid.Column="1"
                                     Margin="-145,0,0,0"
                                     Orientation="Vertical">
@@ -851,7 +897,7 @@
                                     </TextBox>
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="6"
+                                    Grid.Row="8"
                                     Grid.Column="2"
                                     Orientation="Vertical">
                                     <Button
@@ -875,13 +921,13 @@
 
 
                                 <StackPanel
-                                    Grid.Row="7"
+                                    Grid.Row="9"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStatus}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="7"
+                                    Grid.Row="9"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <sc:ListBoxEx
@@ -904,40 +950,40 @@
 
 
                                 <StackPanel
-                                    Grid.Row="8"
+                                    Grid.Row="10"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStartTime}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="8"
+                                    Grid.Row="10"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding StartUcDateVM}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="9"
+                                    Grid.Row="11"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtEndTime}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="9"
+                                    Grid.Row="11"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding EndUcDateVM}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="10"
+                                    Grid.Row="12"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.typePOKERPLAYERADDCAPITAL_Core}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="10"
+                                    Grid.Row="12"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <Button
@@ -961,13 +1007,13 @@
                                     </Button>
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="11"
+                                    Grid.Row="13"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.typePOKERPLAYEREND_Core}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="11"
+                                    Grid.Row="13"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <Button
@@ -992,13 +1038,13 @@
                                     </Button>
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="12"
+                                    Grid.Row="14"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.btnSendSMS}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="12"
+                                    Grid.Row="14"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <Button
@@ -1029,7 +1075,7 @@
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.btnSendSMS}" />
                                 </StackPanel>-->
                                 <StackPanel
-                                    Grid.Row="13"
+                                    Grid.Row="15"
                                     Grid.Column="3"
                                     Orientation="Vertical">
                                     <Button
@@ -1177,9 +1223,11 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>-->
                                 <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding CardCode}" Header="{x:Static lang:Lang.wCardCode}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding Agent_CName}" Header="{x:Static lang:Lang.txtAgentCName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding Agent_NickName}" Header="{x:Static lang:Lang.txtNickName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding PokerNickName}" Header="{x:Static lang:Lang.txtPlayerNickName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding CustCName}" Header="{x:Static lang:Lang.global_txtCustName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding CapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtCapital10k}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding PendingAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerPendingCapital}" />
                                 <!--   <GridViewColumn DisplayMemberBinding="{Binding ChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerBalance}" /> -->

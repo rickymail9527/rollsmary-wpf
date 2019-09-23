@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace RollsMary.Share.Models.SUNERP_EX {
@@ -93,5 +92,6 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public int RecordCount { get; set; }
 
+        public char WithStore { get; set; }
     }
 }
