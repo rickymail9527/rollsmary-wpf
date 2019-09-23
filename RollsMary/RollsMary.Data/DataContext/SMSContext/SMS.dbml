@@ -2814,12 +2814,13 @@
   <Function Name="spq.GetSMSAgentRelation_Display" Method="GetSMSAgentRelation_Display">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pOtherAgent" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pBorrower" Type="System.String" DbType="NVarChar(100)" />
     <ElementType Name="GetSMSAgentRelation_DisplayResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRelation" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wRelation" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

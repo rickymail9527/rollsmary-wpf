@@ -783,9 +783,9 @@ namespace RollsMary.Data.DataContext.SMSContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSAgentRelation_Display")]
-		public ISingleResult<GetSMSAgentRelation_DisplayResult> GetSMSAgentRelation_Display([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pOtherAgent)
+		public ISingleResult<GetSMSAgentRelation_DisplayResult> GetSMSAgentRelation_Display([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pOtherAgent, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pBorrower)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pOtherAgent);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pOtherAgent, pBorrower);
 			return ((ISingleResult<GetSMSAgentRelation_DisplayResult>)(result.ReturnValue));
 		}
 	}
@@ -40787,7 +40787,7 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
 		public string wAgentCode
 		{
 			get
@@ -40835,7 +40835,7 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelation", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelation", DbType="VarChar(30)")]
 		public string wRelation
 		{
 			get

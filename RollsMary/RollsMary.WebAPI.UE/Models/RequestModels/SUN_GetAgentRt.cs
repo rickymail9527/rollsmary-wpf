@@ -6,7 +6,6 @@ namespace RollsMary.WebAPI.UE.Models.RequestModels {
     public class SUN_GetAgentRt {
         [DataMember]
         public string agentcodein { get; set; }
-
         [DataMember]
         public string agentcode { get; set; }
 

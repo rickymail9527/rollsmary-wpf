@@ -15,12 +15,14 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lst.Add(new Option() { Key = "OPEN", Title = Lang.txtPokerStage_OPEN });
             __lst.Add(new Option() { Key = "FINISHED", Title = Lang.txtPokerStage_FINISHED });
             __lst.Add(new Option() { Key = "TERM", Title = Lang.txtPokerStage_TERM });
+            __lst.Add(new Option() { Key = "DEMAND", Title = Lang.txtPokerStage_DEMAND });
 
             __lstall.Add(new Option() { Key = "", Title = Lang.All });
             __lstall.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerStage_PENDING });
             __lstall.Add(new Option() { Key = "OPEN", Title = Lang.txtPokerStage_OPEN });
             __lstall.Add(new Option() { Key = "FINISHED", Title = Lang.txtPokerStage_FINISHED });
             __lstall.Add(new Option() { Key = "TERM", Title = Lang.txtPokerStage_TERM });
+            __lst.Add(new Option() { Key = "DEMAND", Title = Lang.txtPokerStage_DEMAND });
         }
 
         public static List<Option> Options { get { return __lst; } }

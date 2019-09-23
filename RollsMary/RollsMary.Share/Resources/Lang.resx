@@ -32707,4 +32707,79 @@
   <data name="txtPokerTranCheckOut" xml:space="preserve">
     <value>POKER離場(管理層)</value>
   </data>
+  <data name="typePOKEREVENT_Core" xml:space="preserve">
+    <value>Poker 活動管理</value>
+  </data>
+  <data name="txtEditPokerEvent" xml:space="preserve">
+    <value>編輯Poker 活動</value>
+  </data>
+  <data name="txtAddToExistedPokerEven" xml:space="preserve">
+    <value>加入已有活動</value>
+  </data>
+  <data name="txtAddToNewPokerEvent" xml:space="preserve">
+    <value>新增為活動</value>
+  </data>
+  <data name="txtPokerEventChangeDate" xml:space="preserve">
+    <value>修改預約日期</value>
+  </data>
+  <data name="txtPokerStage_DEMAND" xml:space="preserve">
+    <value>需求</value>
+  </data>
+  <data name="txtPokerAppGameType" xml:space="preserve">
+    <value>遊戲類型</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Pending" xml:space="preserve">
+    <value>加入</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Invite" xml:space="preserve">
+    <value>邀請</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Reject" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Waiting" xml:space="preserve">
+    <value>排隊</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Confirm" xml:space="preserve">
+    <value>已入場</value>
+  </data>
+  <data name="txtPokerAgentStage_Pending" xml:space="preserve">
+    <value>未入場</value>
+  </data>
+  <data name="txtPokerContact" xml:space="preserve">
+    <value>場面接觸</value>
+  </data>
+  <data name="txtPokerErrorMsg_CannotAddPlayer" xml:space="preserve">
+    <value>賭局非進行中，不能加入</value>
+  </data>
+  <data name="txtPokerAgentNickName" xml:space="preserve">
+    <value>客人暱稱</value>
+  </data>
+  <data name="txtPokerCustNickName" xml:space="preserve">
+    <value>客人暱稱</value>
+  </data>
+  <data name="txtPokerCustType" xml:space="preserve">
+    <value>客人類型</value>
+  </data>
+  <data name="txtPokerCust" xml:space="preserve">
+    <value>實名客人</value>
+  </data>
+  <data name="txtPokerWalkIn" xml:space="preserve">
+    <value>街客</value>
+  </data>
+  <data name="txtPokerOwnerOrMDBOSSPlaySelf" xml:space="preserve">
+    <value>戶主/幕佬自賭</value>
+  </data>
+  <data name="txtOperatorInfo" xml:space="preserve">
+    <value>操作人列表</value>
+  </data>
+  <data name="txtPlsChoosePokerAgentRoll" xml:space="preserve">
+    <value>請選擇轉碼卡</value>
+  </data>
+  <data name="txtPokerAgentRollLst" xml:space="preserve">
+    <value>轉碼卡列表</value>
+  </data>
+  <data name="txtPokerCustLst" xml:space="preserve">
+    <value>客人列表</value>
+  </data>
 </root>

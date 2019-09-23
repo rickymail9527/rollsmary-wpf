@@ -69,5 +69,18 @@ namespace RollsMary.Poker.Service {
         Task<GetPokerAgentRp> GetPokerAgentAsync(GetPokerAgentRt pRt);
         SetPokerAgentRp SetPokerAgent(SetPokerAgentRt pRt);
         Task<SetPokerAgentRp> SetPokerAgentAsync(SetPokerAgentRt pRt);
+        Task<GetPokerTranLstWithProvisionalRp> GetPokerTranLstWithProvisionalAsync(GetPokerTranLstWithProvisionalRt pRt);
+        GetPokerTranLstWithProvisionalRp GetPokerTranLstWithProvisional(GetPokerTranLstWithProvisionalRt pRt);
+        Task<GetPokerBetLimitSetByRowIDRp> GetPokerBetLimitSetByRowIDAsync(GetPokerBetLimitSetByRowIDRt pRt);
+        GetPokerBetLimitSetByRowIDRp GetPokerBetLimitSetByRowID(GetPokerBetLimitSetByRowIDRt pRt);
+        Task<GetPokerTranAgentLstWithProvisionalbyFilterRp> GetPokerTranAgentLstWithProvisionalbyFilterAsync(GetPokerTranAgentLstWithProvisionalbyFilterRt pRt);
+        GetPokerTranAgentLstWithProvisionalbyFilterRp GetPokerTranAgentLstWithProvisionalbyFilter(GetPokerTranAgentLstWithProvisionalbyFilterRt pRt);
+        Task<SetPokerProvisionalAgentRp> SetPokerProvisionalAgentAsync(SetPokerProvisionalAgentRt pRt);
+        Task<GetPokerTranAgentLstForPlaceV2Rp> GetPokerTranAgentLstForPlaceV2Async(GetPokerTranAgentLstForPlaceV2Rt pRt);
+        Task<GetPokerCardCodeRp> GetPokerCardCodeAsync(GetPokerCardCodeRt pRt);
+        GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt);
+        Task<GetPitTranCustList_PokerRp> GetPitTranCustList_PokerAsync(GetPitTranCustList_PokerRt pRt);
+        GetPitTranCustList_PokerRp GetPitTranCustList_Poker(GetPitTranCustList_PokerRt pRt);
+
     }
 }

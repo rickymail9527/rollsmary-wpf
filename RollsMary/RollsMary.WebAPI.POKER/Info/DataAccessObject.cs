@@ -420,6 +420,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 }
 
                                 _pokerTranAgentList.Add(new PokerTranAgentByTableRidItem {
+                                    RowNum = item.RowNum,
                                     PokerTranAgentRollRID = item.PokerTranAgentRollRID,
                                     PokerAgentRollRID = item.PokerAgentRollRID,
                                     RoomCName = item.RoomCName,
@@ -431,11 +432,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     PokaiAppRID = item.PokaiAppRID,
                                     AgentCodeIn = item.AgentCodeIn,
                                     IVRAgentCodeIn = item.AuthAgentCodeIn,
-                                    AgentCode_Display = item.AgentCode_Display,
-                                    AgentCodeDisplay = item.AgentCode_Display,
+                                    AgentCode_Display = item.AgentCode_Display + item.CardCode,
+                                    AgentCodeDisplay = item.AgentCode_Display + item.CardCode,
                                     Agent_CName = item.Agent_CName,
                                     AgentCName = item.Agent_CName,
-                                    CustNameDisplay = item.Agent_CName,
+                                    CustNameDisplay = item.PlayType == "AGENT" ? (item.CustCName + (string.IsNullOrEmpty(item.CustNickName) ? "" : " (" + item.CustNickName + ")")) :
+                                                                                item.Agent_CName + (string.IsNullOrEmpty(item.Agent_NickName) ? "" : " (" + item.Agent_NickName + ")"),
                                     Agent_NickName = item.Agent_NickName,
                                     AgentNickName = item.Agent_NickName,
                                     PokerNickName = item.PokerNickName,
@@ -465,8 +467,14 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     CrtByCName = item.CrtByCName,
                                     HaveIVR = "N",
                                     AccountType = item.AccountType,
-                                    isReservePlayer = item.isReservePlayer,
-                                    PokerReserveRID = item.PokerReserveRID
+                                    isReservePlayer = item.isReservePlayer.ToString(),
+                                    PokerReserveRID = item.PokerReserveRID ?? 0,
+                                    CardCode = item.CardCode,
+                                    PlayType = item.PlayType,
+                                    CustType = item.CustType,
+                                    CustRid = item.CustRid ?? 0,
+                                    CustCName = item.CustCName,
+                                    CustNickName = item.CustNickName
                                 });
                             }
                         }
@@ -563,8 +571,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     IsOwner = Convert.ToChar(__mapping.ReturnToPokerOption("IsOwner", item.IsOwner.ToString(), "PokerTranAgent")),
                                     CrtTimestamp = item.CrtTimestamp,
                                     CrtByCName = item.CrtByCName,
-                                    isReservePlayer = item.isReservePlayer,
-                                    PokerReserveRID = item.PokerReserveRID,
+                                    isReservePlayer = item.isReservePlayer.ToString(),
+                                    PokerReserveRID = item.PokerReserveRID ?? 0,
                                     PokerTranAgentRollStatus = item.PokerTranAgentRollStatus
                                 });
                             }
@@ -613,7 +621,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 TableCName = item.TableCName,
                                 TableEName = item.TableEName,
                                 LocationCName = item.LocationCName,
-                                LocationEName = item.LocationEName
+                                LocationEName = item.LocationEName,
+                                CompNo = item.CompNo
                             });
                         }
                         _rp.CompList = _compList;
@@ -1241,6 +1250,16 @@ namespace RollsMary.WebAPI.POKER.Info {
                             __PokerTranAgent.SMSRemark = pRt.SMSRemark;
                             __PokerTranAgent.StartDT = pRt.StartDT;
 
+                            __PokerTranAgent.PlayType = pRt.PlayType;
+                            __PokerTranAgent.CustType = pRt.CustType;
+                            __PokerTranAgent.CustRid = pRt.CustRid;
+                            __PokerTranAgent.CustCName = pRt.CustCName;
+                            __PokerTranAgent.CustNickName = pRt.CustNickName;
+                            __PokerTranAgent.CustIDType = pRt.CustIDType;
+                            __PokerTranAgent.CustIDNo = pRt.CustIDNo;
+                            __PokerTranAgent.CustRemark = pRt.CustRemark;
+                            __PokerTranAgent.SMSStage = pRt.SMSStage;
+
                             __PokerTranAgent.EndDT = pRt.EndDT;
                             //  __PokerTranAgent.RecStage = pRt.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
                             __PokerTranAgent.RecStage = Convert.ToString(__mapping.ReturnToSunerpOption("RecStage", pRt.RecStage, "PokerTranAgent"));
@@ -1397,7 +1416,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                     List<GetPokerReserveLstResult> _lst = new List<GetPokerReserveLstResult>();
                     GetPokerReserveLstResult _data = new GetPokerReserveLstResult();
-                    _lst = _dc.GetPokerReserveLst(pRt.PokaiAppRID, 0, pRt.AgentcodeIn, pRt.CompNo, pRt.CageCodeIn, pRt.GameType, pRt.PokerDate).ToList();
+                    _lst = _dc.GetPokerReserveLst(pRt.PokaiAppRID, 0, pRt.AgentcodeIn, pRt.CompNo, pRt.CageCodeIn, pRt.GameType, pRt.PokerDate, "", "").ToList();
                     foreach (GetPokerReserveLstResult item in _lst) {
                         _pokerReserveLst.Add(new PokerReserveItem {
                             PokerReserveRID = item.PokerReserveRID,
@@ -1413,7 +1432,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                             RecStage = item.RecStage,
                             CrtTimestamp = item.CrtTimestamp,
                             UpdByCName = item.UpdByCName,
-                            UptDT = item.UptDT
+                            UptDT = item.UpdDT
                         });
                     }
                     _rtn.wLst = _pokerReserveLst.Count() > 0 ? _pokerReserveLst : null;

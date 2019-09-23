@@ -190,6 +190,7 @@
     <Compile Include="Global\OptionLst\LogTypeBlackListOptLst.cs" />
     <Compile Include="Global\OptionLst\NationalityOptionLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerNewsRelatedCategoryOptLst.cs" />
@@ -199,6 +200,8 @@
     <Compile Include="Global\OptionLst\Poker\PokerNewsStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOperatorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOwnerOrMDBOSSPlaySelfOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCompOptLst.cs" />

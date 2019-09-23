@@ -10,6 +10,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
     }
 
     public class PokerTranAgentByTableRidItem {
+        [JsonProperty(PropertyName = "row_num")]
+        public long? RowNum { get; set; }
+
         [JsonProperty(PropertyName = "poker_tran_agent_roll_rid")]
         public long? PokerTranAgentRollRID { get; set; }
 
@@ -157,6 +160,26 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "poker_reserve_rid")]
         public long PokerReserveRID { get; set; }
+
+
+        [JsonProperty(PropertyName = "card_code")]
+        public string CardCode { get; set; }
+
+        [JsonProperty(PropertyName = "play_type")]
+        public string PlayType { get; set; }
+
+        [JsonProperty(PropertyName = "cust_type")]
+        public string CustType { get; set; }
+
+        [JsonProperty(PropertyName = "cust_rid")]
+        public long CustRid { get; set; }
+
+        [JsonProperty(PropertyName = "cust_cname")]
+        public string CustCName { get; set; }
+
+        [JsonProperty(PropertyName = "cust_nick_name")]
+        public string CustNickName { get; set; }
+
     }
 
     public class AmtItem {

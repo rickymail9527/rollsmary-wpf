@@ -1267,6 +1267,11 @@
         public const string POKERNEWSCONTENTDTL = "POKERNEWSCONTENTDTL";
         public const string POKERAGENTLST = "POKERAGENTLST";
         public const string POKERAGENTDTL = "POKERAGENTDTL";
+        public const string POKEREVENT = "POKEREVENT";
+        public const string POKEREVENTDTL = "POKEREVENTDTL";
+        public const string POPUPPOKERTRAN = "POPUPPOKERTRAN";
+
+
 
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
