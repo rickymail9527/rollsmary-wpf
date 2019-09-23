@@ -16193,6 +16193,9 @@ namespace RollsMary.Store.StoreService {
         private string wLinkRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMITypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16787,6 +16790,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wLinkRefNoField, value) != true)) {
                     this.wLinkRefNoField = value;
                     this.RaisePropertyChanged("wLinkRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMIType {
+            get {
+                return this.wMITypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMITypeField, value) != true)) {
+                    this.wMITypeField = value;
+                    this.RaisePropertyChanged("wMIType");
                 }
             }
         }

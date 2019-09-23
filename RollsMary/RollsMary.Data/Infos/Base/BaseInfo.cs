@@ -3359,7 +3359,7 @@ namespace RollsMary.Data.Infos.Base {
         public void SetPokerTranCentreResponse(SetPokerTranCentreResponseRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
-                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pAgentCodeIn, pRt.pUUID, pRt.pRecType, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
+                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pAgentCodeIn, pRt.pCardCode, pRt.pUUID, pRt.pRecType, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
 
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                         pMsg = "OK";

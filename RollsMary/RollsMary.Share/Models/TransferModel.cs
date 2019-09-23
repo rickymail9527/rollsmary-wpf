@@ -483,6 +483,8 @@ namespace RollsMary.Share.Models {
         public long? wTelebetSessionID { get; set; }
 
         public long? wCustExternalRollDtlRowID { get; set; }
+
+        public string wMIType { get; set; }
     }
 
     public class IOUTranSourceDtl : TranDtl {

@@ -1016,7 +1016,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 }
                                 break;
                             case "SUN":
-                                CaseSUN:
+                            CaseSUN:
                                 switch (_requestData.sys_function) {
                                     case "SETTRANSFERCENTRE":
                                         #region SETTRANSFERCENTRE
@@ -2203,48 +2203,78 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         int? _rtnErrCd = 0;
                                         string _rtnMsg = string.Empty;
                                         var requestSubData = _requestData.BTM_SubmitExpense_Data.FirstOrDefault();
-                                        try {
-                                            BTMSubmitExpenseRt _rt = new BTMSubmitExpenseRt() {
-                                                wAgentCodeIn = _requestData.agentcodein,
-                                                wRequestAgentCodeIn = requestSubData.agent_codein,
-                                                wType = (EXP_TYPE)Enum.Parse(typeof(EXP_TYPE), requestSubData.tx_type, true),
-                                                wCurrCode = requestSubData.currency,
-                                                wExpenseAmount = requestSubData.amount,
-                                                wRemark = requestSubData.exp_remarks,
-                                                wExpLocation = requestSubData.pos_position,
-                                                wCardCodeIn = requestSubData.btm_card_no
-                                            };
-                                            using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
-                                                _dc.BTM_SetExpTran(_rt.wAgentCodeIn, _rt.wRequestAgentCodeIn, _rt.wType.ToString(), _rt.wCurrCode, _rt.wExpenseAmount, _rt.wRemark, _rt.wExpLocation, _rt.wCardCodeIn, ref _rtnErrCd, ref _rtnMsg);
-                                            }
-                                            if (_rtnErrCd == 0) {
-                                                _rtn.wStatus = "OK";
-                                                _rtn.wStatusMsg = "BTM Expense Transfered";
-                                                _rtn.wMsgNo = 0;
-                                                _rtn.wSuccess = true;
-                                                _rtn.wMsg = "Success";
+                                        if (requestSubData != null) {
+                                            BTMExpenseService expenseService = new BTMExpenseService();
+                                            SC_NotifyExpenseRt request = new SC_NotifyExpenseRt();
+                                            string[] tokenParams;
+                                            request.requestId = _rp.wRequestID;
+                                            request.agent_codein = requestSubData.agent_codein;
+                                            request.btm_card_no = requestSubData.btm_card_no;
+                                            request.currency = requestSubData.currency;
+                                            request.amount = requestSubData.amount;
+                                            request.tx_type = requestSubData.tx_type; //The reason why the type is not EXP_TYPE is circumventing an unexpected value from the post data.
+                                            request.pos_position = requestSubData.pos_position;
+                                            request.exp_remarks = requestSubData.exp_remarks;
+                                            try {
+                                                BTMSubmitExpenseRt _rt = new BTMSubmitExpenseRt() {
+                                                    wAgentCodeIn = _requestData.agentcodein,
+                                                    wRequestAgentCodeIn = requestSubData.agent_codein,
+                                                    wType = (EXP_TYPE)Enum.Parse(typeof(EXP_TYPE), requestSubData.tx_type, true),
+                                                    wCurrCode = requestSubData.currency,
+                                                    wExpenseAmount = requestSubData.amount,
+                                                    wRemark = requestSubData.exp_remarks,
+                                                    wExpLocation = requestSubData.pos_position,
+                                                    wCardCodeIn = requestSubData.btm_card_no
+                                                };
 
-                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                            } else {
+                                                using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
+                                                    _dc.BTM_SetExpTran(_rt.wAgentCodeIn, _rt.wRequestAgentCodeIn, _rt.wType.ToString(), _rt.wCurrCode, _rt.wExpenseAmount, _rt.wRemark, _rt.wExpLocation, _rt.wCardCodeIn, ref _rtnErrCd, ref _rtnMsg);
+                                                }
+                                                if (_rtnErrCd == 0) {
+                                                    _rtn.wStatus = "OK";
+                                                    _rtn.wStatusMsg = "BTM Expense Transfered";
+                                                    _rtn.wMsgNo = 0;
+                                                    _rtn.wSuccess = true;
+                                                    _rtn.wMsg = "Success";
+
+                                                    _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                } else {
+                                                    _rtn.wStatus = "BTM SetExpTransfer Failed";
+                                                    _rtn.wStatusMsg = "All Password OK But SetExpTransfer Failed";
+                                                    _rtn.wMsgNo = _rtnErrCd ?? 999;
+                                                    _rtn.wSuccess = false;
+                                                    _rtn.wMsg += _rtnMsg;
+                                                    _isValid = false;
+
+                                                    _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                                }
+                                                tokenParams = requestSubData.token != null ? Func.DecryptAgentQRCode(requestSubData.token) : null;
+                                                request.deviceId = tokenParams?[5];
+                                                request.code = _rtn.wMsgNo;
+                                                request.message = _rtn.wMsg;
+                                                expenseService.NotifyExpense(request, ref __errMsg);
+                                            } catch (Exception _ex) {
                                                 _rtn.wStatus = "BTM SetExpTransfer Failed";
                                                 _rtn.wStatusMsg = "All Password OK But SetExpTransfer Failed";
                                                 _rtn.wMsgNo = _rtnErrCd ?? 999;
                                                 _rtn.wSuccess = false;
-                                                _rtn.wMsg += _rtnMsg;
+                                                _rtn.wMsg += _ex.Message;
                                                 _isValid = false;
-
                                                 _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-
+                                                tokenParams = requestSubData.token != null ? Func.DecryptAgentQRCode(requestSubData.token) : null;
+                                                request.deviceId = tokenParams?[5];
+                                                request.code = _rtn.wMsgNo;
+                                                request.message = _rtn.wMsg;
+                                                expenseService.NotifyExpense(request, ref __errMsg);
                                             }
-
-                                        } catch (Exception _ex) {
+                                        } else {
                                             _rtn.wStatus = "BTM SetExpTransfer Failed";
-                                            _rtn.wStatusMsg = "All Password OK But SetExpTransfer Failed";
-                                            _rtn.wMsgNo = _rtnErrCd ?? 999;
+                                            _rtn.wStatusMsg = "All Password OK But SetExpTransfer Failed due to null BTM_SubmitExpense_Data";
+                                            _rtn.wMsgNo = 999;
                                             _rtn.wSuccess = false;
-                                            _rtn.wMsg += _ex.Message;
+                                            _rtn.wMsg += "BTM_SubmitExpense_Data cannot be null.";
                                             _isValid = false;
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         }
                                         #endregion
                                         break;

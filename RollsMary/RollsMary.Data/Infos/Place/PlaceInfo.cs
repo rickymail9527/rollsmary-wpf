@@ -2604,6 +2604,23 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetMDContactNotesByRefRIDResult> GetMDContactNotesByRefRID(GetMDContactNotesByRefRIDRt pRt, ref string pMsg) {
+            List<GetMDContactNotesByRefRIDResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMDContactNotesByRefRID(pRt.pRefRID, pRt.pRefTable).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetMDBossPhoto_ByAgentCodeInResult> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt, ref string pMsg) {
             List<GetMDBossPhoto_ByAgentCodeInResult> _rtnList = null;
 

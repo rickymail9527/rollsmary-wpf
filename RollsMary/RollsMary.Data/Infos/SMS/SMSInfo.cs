@@ -1477,20 +1477,20 @@ namespace RollsMary.Data.Infos.SMS {
                                 _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
                                 if (_agentCreditLabelLst.Count > 0) {
                                     _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
-                                    _SMSIOUResult.wCreditLabelStr += (string.IsNullOrEmpty(_SMSIOUResult.wCreditLabelStr) ? "" : ", ") + _tmpLabelStr;
+                                    _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
                                 }
 
-                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
+                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N', _SMSIOUResult.wBorrower).ToList();
                                 foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
                                     _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn, agentRelation.wCName);
                                     // 相關戶口:
-                                    _SMSIOUResult.wAgentRelateStr += (string.IsNullOrEmpty(_SMSIOUResult.wAgentRelateStr) ? "" : ", ") + _agentCodeDisplay;
+                                    _SMSIOUResult.wAgentRelateStr += "\r\n" + _agentCodeDisplay;
 
                                     // 相關戶口標籤:
                                     _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
                                     if (_agentCreditLabelLst.Count > 0) {
                                         _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
-                                        _SMSIOUResult.wCreditLabelStr += (string.IsNullOrEmpty(_SMSIOUResult.wCreditLabelStr) ? "" : ", ") + _tmpLabelStr;
+                                        _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
                                     }
                                 }
 
@@ -1577,20 +1577,20 @@ namespace RollsMary.Data.Infos.SMS {
                                 _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
                                 if (_agentCreditLabelLst.Count > 0) {
                                     _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
-                                    _SMSIOUResult.wCreditLabelStr += (string.IsNullOrEmpty(_SMSIOUResult.wCreditLabelStr) ? "" : ", ") + _tmpLabelStr;
+                                    _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
                                 }
 
-                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N').ToList();
+                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N', _SMSIOUResult.wBorrower).ToList();
                                 foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
                                     _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn, agentRelation.wCName);
                                     // 相關戶口:
-                                    _SMSIOUResult.wAgentRelateStr += (string.IsNullOrEmpty(_SMSIOUResult.wAgentRelateStr) ? "" : ", ") + _agentCodeDisplay;
+                                    _SMSIOUResult.wAgentRelateStr += "\r\n" + _agentCodeDisplay;
 
                                     // 相關戶口標籤:
                                     _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
                                     if (_agentCreditLabelLst.Count > 0) {
                                         _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
-                                        _SMSIOUResult.wCreditLabelStr += (string.IsNullOrEmpty(_SMSIOUResult.wCreditLabelStr) ? "" : ", ") + _tmpLabelStr;
+                                        _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
                                     }
                                 }
 
@@ -3924,7 +3924,9 @@ namespace RollsMary.Data.Infos.SMS {
                                                 }
                                             }
 
-                                            if (_IsSendToRelatedAgentFollower) {
+                                            // OP#33781
+                                            if (_IsSendToRelatedAgentFollower && _thisAgentCreditlabel.Count == 0 &&
+                                                (_smsType == SMSTemplateType.SMS_IOU || _smsType == SMSTemplateType.SMS_IOU_FOREIGN || _smsType == SMSTemplateType.SMS_IOU_OPERATE)) {
                                                 ManageSMSTypeList.Add(SMSTemplateType.SMS_IOU_RELATED_AGENT);
                                             }
                                         }
