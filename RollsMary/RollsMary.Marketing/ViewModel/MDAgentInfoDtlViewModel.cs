@@ -113,7 +113,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         public List<Option> YearLstResult {
             get {
-                return YearLst.Options;
+                return MDYearLst.Options;
             }
         }
 

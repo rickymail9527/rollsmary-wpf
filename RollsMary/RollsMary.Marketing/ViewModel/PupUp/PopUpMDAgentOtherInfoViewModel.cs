@@ -50,7 +50,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
 
         public List<Option> YearLstResult {
             get {
-                return YearLst.Options;
+                return MDYearLst.Options;
             }
         }
 
