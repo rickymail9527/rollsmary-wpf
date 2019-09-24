@@ -2555,20 +2555,24 @@ namespace RollsMary.Rolling.ViewModel {
             string pJson = "[";
             string _msg = string.Empty;
             try {
-                IsBusy2 = true;
-                foreach (var item in _PendingProcessingLst) {
-
-                    pJson += "{\"sRowID\":\"" + item + "\"}";
-                    if (item != _PendingProcessingLst.Last())
-                        pJson += ",";
-
+                    IsBusy2 = true;
+                    foreach (var item in _PendingProcessingLst) {
+                    
+                        pJson += "{\"RowID\":\"" + item + "\",\"wUpdBy\":" + (UpdateUserRid ?? 0) + "}";
+                        if (item != _PendingProcessingLst.Last())
+                            pJson += ",";
+                   
                 }
-                pJson += "]";
-
-                SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
-                    jsonString = pJson
-                };
-                _msg = await _repository.SetRollingCentreSourceStatus(_rt);
+                    pJson += "]";
+                
+                    SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
+                       jsonString = pJson,
+                       BaseJsonString = "{\"TestMode\":0, \"NonceToken\": \"\"}",
+                       ReturnResultSet = 'N',
+                       bMainCompNo = LoginInfo.wCompMainNo
+                    };
+                    _msg =  await _repository.SetRollingCentreSourceStatus(_rt);
+                       
 
 
             } finally {

@@ -866,6 +866,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebWalletTran_SCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTranTransferFundSCMV3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
+    <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouchManagement.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />
@@ -1191,6 +1192,18 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptChipTran2Invoice.designer.cs">
       <DependentUpon>AtRptChipTran2Invoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptChipTran2Invoice_WithoutLineGrp.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptChipTran2Invoice_WithoutLineGrp.designer.cs">
+      <DependentUpon>AtRptChipTran2Invoice_WithoutLineGrp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptChipTran2_WithoutLineGrp.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptChipTran2_WithoutLineGrp.designer.cs">
+      <DependentUpon>AtRptChipTran2_WithoutLineGrp.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptChipTran3.cs">
       <SubType>Component</SubType>
@@ -1859,6 +1872,9 @@
       <DependentUpon>AtRptTopVIPRollTree.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\OutputFormat\AtRptChipTran2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\OutputFormat\AtRptChipTran2_WithoutLineGrp.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\RptNewCodeLst.cs">
@@ -5056,6 +5072,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptChipTran2Invoice.resx">
       <DependentUpon>AtRptChipTran2Invoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptChipTran2Invoice_WithoutLineGrp.resx">
+      <DependentUpon>AtRptChipTran2Invoice_WithoutLineGrp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptChipTran2_WithoutLineGrp.resx">
+      <DependentUpon>AtRptChipTran2_WithoutLineGrp.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptChipTran3.resx">
       <DependentUpon>AtRptChipTran3.cs</DependentUpon>

@@ -32785,4 +32785,7 @@
   <data name="txtPokerCustLst" xml:space="preserve">
     <value>客人列表</value>
   </data>
+  <data name="txtToCageRemark" xml:space="preserve">
+    <value>給帳房備註</value>
+  </data>
 </root>
