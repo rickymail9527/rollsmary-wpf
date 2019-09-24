@@ -442,6 +442,7 @@
     <Content Include="ExcelTemplate\RptOperateTemp.xlsx" />
     <Content Include="ExcelTemplate\RptRemittanceV2_Cage.xlsx" />
     <Content Include="ExcelTemplate\RptBlackListTranLog.xlsx" />
+    <Content Include="ExcelTemplate\RptRollingCenterListTemp.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
