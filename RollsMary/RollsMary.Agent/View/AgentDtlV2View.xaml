@@ -133,6 +133,16 @@
                 Command="{Binding AddEditAgentSMSMessageSetCommand}"
                 Content="{x:Static lang:Lang.txtSMSTypeSet}"
                 Visibility="{Binding VisAddEditAgentSMSMessageSet}" />
+
+            <!--  SMSMessage With Tel Set  -->
+            <Button
+                x:Name="btnAgentSMSMessageWithTelSet"
+                Height="32"
+                MinWidth="80"
+                Margin="5,0,0,0"
+                Command="{Binding AddEditAgentSMSMessageWithTelSetCommand}"
+                Content="{x:Static lang:Lang.txtAGENTSMSMESSAGEWITHTEL_Core}"
+                Visibility="{Binding VisAddEditAgentSMSMessageWithTelSet}" />
         </StackPanel>
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <AdornerDecorator>

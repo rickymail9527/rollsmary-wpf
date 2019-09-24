@@ -395,6 +395,11 @@ namespace RollsMary.Marketing.ViewModel.Popup {
                         return;
                     }
 
+                    if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusinessCategory)) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtJobCategory);
+                        return;
+                    }
+
                     //  List<GetEAgentMDCompInfoResult> _CompLst = new List<GetEAgentMDCompInfoResult>();
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         GetEAgentMDCompInfoRst.wRefRID = ParamIn.bRowID;

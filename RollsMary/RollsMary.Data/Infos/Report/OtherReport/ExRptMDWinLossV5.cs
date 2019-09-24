@@ -9025,7 +9025,7 @@ false, "", true, 6, 10);
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtListedCompany;       //上市公司
                     _ws.Cells["J" + (CurrRow + 1)].Value = (LstProfleAcctCompInfo[i].wIsListed == 'Y') ? Lang.global_txtYes : Lang.global_txtNo;
                     _ws.Cells["AA" + (CurrRow + 1)].Value = Lang.txtMDAgentRegisteredFundV2;
-                    _ws.Cells["AP" + (CurrRow + 1)].Value = ((LstProfleAcctCompInfo[i].wRegisteredFund) / 10000).ToString() + "  " + Lang.txt10kHKD;
+                    _ws.Cells["AP" + (CurrRow + 1)].Value = ((LstProfleAcctCompInfo[i].wRegisteredFund) / 10000).ToString(ConstantString.STR_AMT_FORMAT) + "  " + Lang.txt10kHKD;
                     //_ws.Cells["AA" + (CurrRow + 1)].Value = Lang.txtEstablishment;
                     //_ws.Cells["AP" + (CurrRow + 1)].Value = LstProfleAcctCompInfo[i].wEstablishment;
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);

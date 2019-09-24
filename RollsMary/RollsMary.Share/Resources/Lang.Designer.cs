@@ -20113,6 +20113,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 訊息及電話設定.
+        /// </summary>
+        public static string txtAGENTSMSMESSAGEWITHTEL_Core {
+            get {
+                return ResourceManager.GetString("txtAGENTSMSMESSAGEWITHTEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 特別會員類型設定.
         /// </summary>
         public static string txtAgentSpecialAccountTypeLabel {
@@ -39156,7 +39165,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 沒有在其他機關入股或有批額及有轉碼.
+        ///   Looks up a localized string similar to 在其他機關沒有入股, 批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_AGENT_A {
             get {
@@ -39165,7 +39174,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 有在其他機關有批額及有轉碼.
+        ///   Looks up a localized string similar to 在其他機關有批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_AGENT_B {
             get {
@@ -39183,7 +39192,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 有在其他機關有批額及有轉碼.
+        ///   Looks up a localized string similar to 在其他機關有批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_SHARE_A {
             get {
@@ -39192,7 +39201,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 有在其他機關入股.
+        ///   Looks up a localized string similar to 在其他機關有入股, 批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_SHARE_B {
             get {
@@ -39210,7 +39219,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 沒有在其他機關入股或有批額及有轉碼.
+        ///   Looks up a localized string similar to 在其他機關沒有入股, 批額或轉碼.
         /// </summary>
         public static string txtLoyaltyRating_SHARE_S {
             get {
@@ -67470,6 +67479,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 訊息及電話設定.
+        /// </summary>
+        public static string typeAGENTSMSMESSAGEWITHTEL_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTSMSMESSAGEWITHTEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 特別設定.
         /// </summary>
         public static string typeAGENTSPECIAL_Core {
@@ -72443,6 +72461,24 @@ namespace RollsMary.Share.Resources {
         public static string typeIN {
             get {
                 return ResourceManager.GetString("typeIN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不活躍白名單戶口記錄.
+        /// </summary>
+        public static string typeINACTIVEAGENTWHITELISTDTL_Core {
+            get {
+                return ResourceManager.GetString("typeINACTIVEAGENTWHITELISTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不活躍白名單戶口管理.
+        /// </summary>
+        public static string typeINACTIVEAGENTWHITELISTLST_Core {
+            get {
+                return ResourceManager.GetString("typeINACTIVEAGENTWHITELISTLST_Core", resourceCulture);
             }
         }
         
@@ -88573,6 +88609,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsBlackCard {
             get {
                 return ResourceManager.GetString("wIsBlackCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 老闆客.
+        /// </summary>
+        public static string wIsBossCustomer {
+            get {
+                return ResourceManager.GetString("wIsBossCustomer", resourceCulture);
             }
         }
         

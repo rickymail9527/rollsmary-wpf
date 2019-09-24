@@ -50,7 +50,7 @@ namespace RollsMary.Marketing.ViewModel.Popup {
 
         public List<Option> YearLstResult {
             get {
-                return YearLst.Options;
+                return MDYearLst.Options;
             }
         }
 
@@ -167,7 +167,11 @@ namespace RollsMary.Marketing.ViewModel.Popup {
 
         public override void Preload() {
             if (MDCompLst.Count == 0) {
-                foreach (var item in SysInfo.mLookup.Where(x => x.wType == "MDCOMP").OrderBy(x => x.wSeqNo)) {
+                MDCompLst.Add(new Option() {
+                    Key = "",
+                    Title = ""
+                });
+                foreach (var item in SysInfo.mLookup.Where(x => x.wType == "MDCOMP" && x.wCode != "OTHER").OrderBy(x => x.wSeqNo)) {
                     MDCompLst.Add(new Option() {
                         Key = item.wCode,
                         Title = item.wTitle
@@ -251,6 +255,11 @@ namespace RollsMary.Marketing.ViewModel.Popup {
             try {
                 IsBusy = true;
                 if (ParamIn != null) {
+
+                    if (string.IsNullOrEmpty(OtherComp)) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.global_txtVIPRoom);
+                        return;
+                    }
                     //if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusinessType)) {
                     //    ShowMessage(DialogType.Caution, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtJobType);
                     //    return;
