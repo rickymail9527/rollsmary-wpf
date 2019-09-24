@@ -201,7 +201,7 @@ namespace RollsMary.UnitTest {
                 // Insert to DB
                 int _sErrCode;
                 string _sErrMsg;
-               // XElement pXML = null;
+                // XElement pXML = null;
                 //string _pXMLStr = Transform.ToXML<TestResultDtlModel>(listTestResult).InnerXml;
                 string _pXMLStr = Newtonsoft.Json.JsonConvert.SerializeObject(listTestResult);
                 //pXML = _pXMLStr;
@@ -346,7 +346,7 @@ namespace RollsMary.UnitTest {
         //        } else {
         //            pErrMsg = _errCode.ToString() + ":"  + pErrMsg ;
         //        }
-                
+
         //    } catch (Exception) {
         //        _rtn = false;
         //        throw;
@@ -808,12 +808,21 @@ namespace RollsMary.UnitTest {
                                 _testResult = "Skip";
                                 _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Skip Structure Checking";
                             } else {
-                                List<string> _misMatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(pResultModel),
-                                           RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName), new List<string>());
 
-                                if (_misMatchColList.Count() > 0) {
+                                Dictionary<string, Type> typeDict = Func.GetModelTypeStringList(pResultModel);
+                                List<ResultSetModel> resultSetDataTable = RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName);
+
+                                if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
                                     _testResult = "Fail";
-                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure missing: " + String.Join(", ", _misMatchColList.ToArray());
+                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure not found: " + _testSPInfo.wProjectName + "." + _testSPInfo.wSchema + "." + _testSPInfo.wStoredProceName;
+                                } else {
+
+                                    List<string> _misMatchColList = Func.CompareTypeToStoredProcedureResultSet(typeDict, resultSetDataTable, new List<string>());
+
+                                    if (_misMatchColList.Count() > 0) {
+                                        _testResult = "Fail";
+                                        _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure missing: " + String.Join(", ", _misMatchColList.ToArray());
+                                    }
                                 }
                             }
                         }
