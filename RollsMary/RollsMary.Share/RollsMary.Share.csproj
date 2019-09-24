@@ -184,6 +184,7 @@
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
     <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
+    <Compile Include="Global\OptionLst\IswMITypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\LogConditionOptLst.cs" />
     <Compile Include="Global\OptionLst\LogTransferTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\LogBlackListTypeOptLst.cs" />
