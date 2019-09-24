@@ -3548,7 +3548,11 @@ namespace RollsMary.Data.Infos.SMS {
                                                 _smsMessage.Add(new SMSMessage { wLang = __Lang.HKG, wMessage = _rtnStrList[0] });
                                                 //New Tel Table for SunPeople OP#6206
                                                 _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
-                                                _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, "SMS_FOREIGN_MANAGE", _ForeignCustStatus.wAgentCodeIn, pRt.pCompNo).ToList();
+                                                if (_ForeignCustStatus.wGameSite == "203" || _ForeignCustStatus.wGameSite == "205") {
+                                                    _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, "SMS_PLACE_LOCATION", _ForeignCustStatus.wAgentCodeIn, 31).ToList();
+                                                } else {
+                                                    _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, "SMS_FOREIGN_MANAGE", _ForeignCustStatus.wAgentCodeIn, pRt.pCompNo).ToList();
+                                                }
                                                 _telStr = "";
                                                 _SMSTelDtl = new List<eSMSTelDtl>();
                                                 foreach (GetUsrSMSTel_ForManageResult _telRecord in _ManageSMSTelList) {
