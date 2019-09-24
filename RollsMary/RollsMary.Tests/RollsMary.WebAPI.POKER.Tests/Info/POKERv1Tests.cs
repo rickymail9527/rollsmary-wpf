@@ -1449,7 +1449,6 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void SetPokerReserveTest() {
-            /* difficult to set fix test data base on DB data change
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerReserve")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerReserve").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -1466,8 +1465,18 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetPokerReserve(JsonConvert.DeserializeObject<SetPokerReserveRt>(_t.wInputJson));
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
+
+                                if (_rtnList != null) {
+                                    _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.code);
+                                    if (_rtnList.code != "0") {
+                                        _t.wRtnMsg = _rtnList.msg;
+                                        _rtnMsg = _rtnList.msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
+                                }
                             }
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -1495,12 +1504,10 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-            */
         }
 
         [Test()]
         public void SetPokerRollingCardTest() {
-            /* difficult to set fix test data base on PokerAgentRoll Data changed
             if (__testCaseList.Any(x => x.wFunctionName == "SetPokerRollingCard")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPokerRollingCard").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -1525,6 +1532,17 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                                     _result = new SetPokerRollingCardRp();
                                     _rtnList = new List<SetPokerRollingCardRp>();
                                     _rtnList.Add(_result);
+                                }
+                                if (_rtnList != null) {
+                                    _t.wRtnErrCode = System.Convert.ToInt32(_rtnList[0].code);
+                                    if (_rtnList[0].code != "0") {
+                                        _t.wRtnMsg = _rtnList[0].msg;
+                                        _rtnMsg = _rtnList[0].msg;
+                                        _rtnList = null;
+                                    } else {
+                                        _t.wRtnMsg = "OK";
+                                        _rtnMsg = "OK";
+                                    }
                                 }
                             }
                         }
@@ -1554,7 +1572,6 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
-            */
         }
 
         [OneTimeTearDown]

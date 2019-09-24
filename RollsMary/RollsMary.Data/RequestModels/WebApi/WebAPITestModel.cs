@@ -431,8 +431,20 @@ namespace RollsMary.Data.RequestModels.WebApi {
         public string pDatev2 { get; set; }
         public string pDialCode { get; set; }
         public string pOneTimePassword { get; set; }
-
         public long pRefRID { get; set; }
+        public int pForCompNo { get; set; }
+        public string pCrtDept { get; set; }
+        public int pImportance { get; set; }
+        public DateTime? pExpireDatetime { get; set; }
+        public DateTime? pFUpdDt { get; set; }
+        public DateTime? pTUpdDt { get; set; }
+        public string pCrtByCName { get; set; }
+        public string pUpdByCName { get; set; }
+        public string pForFunc { get; set; }
+        public string pStatusStr { get; set; }
+        public string pAgentStatus { get; set; }
+        public string pKeyWords { get; set; }
+        public string pLogTransferType { get; set; }
 
     }
 }

@@ -301,7 +301,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = (JsonResult<SUNCRMApiResponseBase>)__info.SetEAgentMDCompInfo(JsonConvert.DeserializeObject<SetEAgentMDCompInfoRt>(_t.wInputJson));
-                                
+
                                 if (_rtnList != null) {
                                     if (_rtnList.Content.wCode == 0) {
                                         _t.wRtnMsg = "OK";
