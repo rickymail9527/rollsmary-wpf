@@ -5228,5 +5228,21 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<CheckAgentIsCategoryInActiveWhiteListResult> CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt, ref string pMsg) {
+            List<CheckAgentIsCategoryInActiveWhiteListResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _rtnList = _dc.CheckAgentIsCategoryInActiveWhiteList(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CheckAgentIsCategoryInActiveWhiteList", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
     }
 }

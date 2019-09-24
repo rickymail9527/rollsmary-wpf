@@ -60,6 +60,16 @@ namespace RollsMary.Poker.ViewModel {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
+
+        private bool _test = false;
+        public bool test {
+            get { return _test; }
+            set {
+                Set(() => test, ref _test, value);
+            }
+        }
+
+
         private DataList<GetPokerTranLstResult> _PokerTranLst = new DataList<GetPokerTranLstResult>();
         public DataList<GetPokerTranLstResult> PokerTranLst {
             get { return _PokerTranLst; }
@@ -68,16 +78,16 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private DataList<GetPokerTranAgentLstResult> _allPokerTranPlayerList = new DataList<GetPokerTranAgentLstResult>();
-        public DataList<GetPokerTranAgentLstResult> allPokerTranPlayerList {
+        private DataList<GetPokerTranAgentLstForPlaceV2Result> _allPokerTranPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
+        public DataList<GetPokerTranAgentLstForPlaceV2Result> allPokerTranPlayerList {
             get { return _allPokerTranPlayerList; }
             set {
                 Set(() => allPokerTranPlayerList, ref _allPokerTranPlayerList, value);
             }
         }
 
-        private DataList<GetPokerTranAgentLstResult> _PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstResult>();
-        public DataList<GetPokerTranAgentLstResult> PokerTranPlayerListByFilter {
+        private DataList<GetPokerTranAgentLstForPlaceV2Result> _PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
+        public DataList<GetPokerTranAgentLstForPlaceV2Result> PokerTranPlayerListByFilter {
             get { return _PokerTranPlayerListByFilter; }
             set {
                 Set(() => PokerTranPlayerListByFilter, ref _PokerTranPlayerListByFilter, value);
@@ -86,8 +96,8 @@ namespace RollsMary.Poker.ViewModel {
 
 
 
-        private GetPokerTranAgentLstResult _SelectedPokerTranPlayerList = new GetPokerTranAgentLstResult();
-        public GetPokerTranAgentLstResult SelectedPokerTranPlayerList {
+        private GetPokerTranAgentLstForPlaceV2Result _SelectedPokerTranPlayerList = new GetPokerTranAgentLstForPlaceV2Result();
+        public GetPokerTranAgentLstForPlaceV2Result SelectedPokerTranPlayerList {
             get { return _SelectedPokerTranPlayerList; }
             set {
                 Set(() => SelectedPokerTranPlayerList, ref _SelectedPokerTranPlayerList, value);
@@ -182,10 +192,110 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private RelayCommand<object> __PopCustomerMeetUpViewCommand;
+        public RelayCommand<object> PopCustomerMeetUpViewCommand {
+            get {
+                if (__PopCustomerMeetUpViewCommand == null) {
+                    __PopCustomerMeetUpViewCommand = new RelayCommand<object>((param) => OnPopCustomerMeetUp(param));
+                }
+                return __PopCustomerMeetUpViewCommand;
+            }
+        }
+
+        private ICommand __Call_PokerSendSMSMessageCommand;
+        public ICommand Call_PokerSendSMSMessageCommand {
+            get {
+                if (__Call_PokerSendSMSMessageCommand == null) {
+                    var __obj = (object)SelectedPokerTranPlayerList;
+                    __Call_PokerSendSMSMessageCommand = new RelayCommand<object>((param) => Call_PokerSendSMSMessage());
+                }
+                return __Call_PokerSendSMSMessageCommand;
+            }
+        }
+
+        private void Call_PokerSendSMSMessage() {
+            ModelBase _param = new ModelBase() {
+                bData = new GetPokerTranAgentLstResult() {
+                    PokerTranAgentRollRID = SelectedPokerTranPlayerList.PokerTranAgentRollRID,
+                    PokerAgentRollRID = SelectedPokerTranPlayerList.PokerAgentRollRID,
+                    TableRID = SelectedPokerTranPlayerList.TableRID,
+                    CompNo = SelectedPokerTranPlayerList.CompNo,
+                    CageCodeIn = SelectedPokerTranPlayerList.CageCodeIn,
+                    RoomCName = SelectedPokerTranPlayerList.RoomCName,
+                    RoomEName = SelectedPokerTranPlayerList.RoomEName,
+                    TableCName = SelectedPokerTranPlayerList.TableCName,
+                    TableEName = SelectedPokerTranPlayerList.TableEName,
+                    PokerTranRID = SelectedPokerTranPlayerList.PokerTranRID,
+                    PokaiAppRID = SelectedPokerTranPlayerList.PokaiAppRID,
+                    AgentCodeIn = SelectedPokerTranPlayerList.AgentCodeIn,
+                    SeatID = SelectedPokerTranPlayerList.SeatID,
+                    SeatType = SelectedPokerTranPlayerList.SeatType,
+                    AgentCode_Display = SelectedPokerTranPlayerList.AgentCode_Display,
+                    Agent_CName = SelectedPokerTranPlayerList.Agent_CName,
+                    Agent_NickName = SelectedPokerTranPlayerList.Agent_NickName,
+                    PokerNickName = SelectedPokerTranPlayerList.PokerNickName,
+                    AuthAgentCodeIn = SelectedPokerTranPlayerList.AuthAgentCodeIn,
+                    AuthAgentCode_Display = SelectedPokerTranPlayerList.AuthAgentCode_Display,
+                    AuthAgent_CName = SelectedPokerTranPlayerList.AuthAgent_CName,
+                    AuthAgent_NickName = SelectedPokerTranPlayerList.AuthAgent_NickName,
+                    CapitalAmt = SelectedPokerTranPlayerList.CapitalAmt,
+                    ChipAmt = SelectedPokerTranPlayerList.ChipAmt,
+                    PendingAmount = SelectedPokerTranPlayerList.PendingAmount,
+                    TableChipAmt = SelectedPokerTranPlayerList.TableChipAmt,
+                    WinLossAmt = SelectedPokerTranPlayerList.WinLossAmt,
+                    SysRemark = SelectedPokerTranPlayerList.SysRemark,
+                    SMSRemark = SelectedPokerTranPlayerList.SMSRemark,
+                    StartDT = SelectedPokerTranPlayerList.StartDT,
+                    EndDT = SelectedPokerTranPlayerList.EndDT,
+                    PokerTranAgentRollStatus = SelectedPokerTranPlayerList.PokerTranAgentRollStatus,
+                    RecStage = SelectedPokerTranPlayerList.RecStage,
+                    UpdBy = SelectedPokerTranPlayerList.UpdBy,
+                    UpdByCName = SelectedPokerTranPlayerList.UpdByCName,
+                    UpdDT = SelectedPokerTranPlayerList.UpdDT,
+                    CompCommRate = SelectedPokerTranPlayerList.CompCommRate,
+                    AgentCommRate = SelectedPokerTranPlayerList.AgentCommRate,
+                    IsOwner = SelectedPokerTranPlayerList.IsOwner,
+                    CrtTimestamp = SelectedPokerTranPlayerList.CrtTimestamp,
+                    CrtBy = SelectedPokerTranPlayerList.CrtBy,
+                    HasSendSMS = SelectedPokerTranPlayerList.HasSendSMS,
+                    CurrCode = SelectedPokerTranPlayerList.CurrCode,
+                    ChipCode = SelectedPokerTranPlayerList.ChipCode,
+                    FxRate = SelectedPokerTranPlayerList.FxRate,
+                    RollingCentreBatchGuid = SelectedPokerTranPlayerList.RollingCentreBatchGuid,
+                    RollingCentreRefNo = SelectedPokerTranPlayerList.RollingCentreRefNo,
+                    CrtByCName = SelectedPokerTranPlayerList.CrtByCName,
+                    AccountType = SelectedPokerTranPlayerList.AccountType,
+                    isReservePlayer = Convert.ToChar(SelectedPokerTranPlayerList.isReservePlayer),
+                    PokerReserveRID = SelectedPokerTranPlayerList.PokerReserveRID,
+                    IsHighly_Valued = SelectedPokerTranPlayerList.IsHighly_Valued,
+                    MthInterestAmt = SelectedPokerTranPlayerList.MthInterestAmt,
+                    StoreCashChip = SelectedPokerTranPlayerList.StoreCashChip,
+                    AgentIdentity = SelectedPokerTranPlayerList.AgentIdentity,
+                    CreateDate = SelectedPokerTranPlayerList.CreateDate,
+                    MarketLevelType = SelectedPokerTranPlayerList.MarketLevelType,
+                    MDContactsRefRID = SelectedPokerTranPlayerList.MDContactsRefRID,
+                    MDContactsRefTable = SelectedPokerTranPlayerList.MDContactsRefTable,
+                    MDOnSiteContactBy = SelectedPokerTranPlayerList.MDOnSiteContactBy,
+                    MDFollowBy = SelectedPokerTranPlayerList.MDFollowBy
+                },
+                bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
+            };
+
+            Check_ActionCodeProcess("UPDATE", _param, ViewModelCode.POPUPPOKERSENDSMS);
+
+        }
+
+
+        private void OnPopCustomerMeetUp(object pRecord) {
+            ActionType _at = ActionType.EDIT;
+            PlaceActionType _pat = PlaceActionType.ENTER;
+            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = SelectedPokerTranPlayerList, bActionType = _at, bPageActionType = _pat, bFunctionCd = ViewModelCode.PLACEV2MEETUP }, ViewModelCode.PLACEV2MEETUP);
+        }
+
         private void AddNewPokerPlayer() {
 
 
-            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.POKERDTLV2 };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.POKERDTLV2, bData = SelectedPokerTranPlayerList };
             Check_ActionCodeProcess("INSERT", _param, ViewModelCode.POKERDTLV2);
 
 
@@ -201,19 +311,34 @@ namespace RollsMary.Poker.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
             if (pActionType == "SEARCH") {
-                PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstResult>(allPokerTranPlayerList.Where(q => q.CompNo == UcCompanyVM.wCompNo).ToList());
-            } else if (pActionType == "EDIT") {
+                PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>(allPokerTranPlayerList.Where(q => q.CompNo == UcCompanyVM.wCompNo).ToList());
+            } else if (pActionType == "EDIT" && pFunctionCd != ViewModelCode.PLACEV2MEETUP) {
                 CreatePage(typeof(PokerDtlV2View).Module.Name, typeof(PokerDtlV2View).FullName, pParam.bFunctionCd, pParam, pParam.bActionType);
             } else if (pActionType == "INSERT") {
                 CreatePage(typeof(PokerDtlV2View).Module.Name, typeof(PokerDtlV2View).FullName, pParam.bFunctionCd, pParam, pParam.bActionType);
+            } else if (pFunctionCd == ViewModelCode.PLACEV2MEETUP || pFunctionCd == ViewModelCode.PLACEV2TRAVEL) {
+                bool rtnResult = false;
+
+                //rtnResult = CreatePopupCustom(typeof(PopUpCustomerTravelMeetUpView), this.FunctionCd,
+                //    new ModelBase() { bType = "POKER", bRowID = (long)(SelectedPokerTranPlayerList.MDContactsRefRID), bRefTable = "PokerAgentRoll",bAgentCodeIn=SelectedPokerTranPlayerList.AgentCodeIn },
+                //    false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
+                rtnResult = CreatePopup("RollsMary.Place.dll", "RollsMary.Place.View.PopUp.PopUpCustomerTravelMeetUpView", this.FunctionCd, new ModelBase() {
+                    bType = "POKER", bRowID = (long)(SelectedPokerTranPlayerList.MDContactsRefRID ?? 0), bRefTable = "PokerAgentRoll",
+                    bAgentCodeIn = SelectedPokerTranPlayerList.AgentCodeIn
+                }, true, ActionType.NONE, true, false);
+
+
+                if (rtnResult)
+                    base.Run_CloseCommand(PopupResultType.Success);
+            } else if (pActionType == "UPDATE" && pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS) {
+                CreatePopup(typeof(PopupPokerSendSMSView), pFunctionCd, pParam, true);
             }
 
         }
 
-
         private void EditData(object pRecord) {
-            GetPokerTranAgentLstResult GetPokerTranAgentData = pRecord as GetPokerTranAgentLstResult;
-            ModelBase _param = new ModelBase() { bData = GetPokerTranAgentData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTLV2, bRowID = GetPokerTranAgentData.PokerTranRID ?? 0 };
+            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentData = SelectedPokerTranPlayerList as GetPokerTranAgentLstForPlaceV2Result;
+            ModelBase _param = new ModelBase() { bData = GetPokerTranAgentData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTLV2, bRowID = GetPokerTranAgentData.PokerTranRID };
             Check_ActionCodeProcess("EDIT", _param, ViewModelCode.POKERDTLV2);
         }
 
@@ -221,10 +346,10 @@ namespace RollsMary.Poker.ViewModel {
             string _pPage = (pValue as object[])[0].ToString();
             string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
             object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
-            GetPokerTranAgentLstResult GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstResult;
+            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstForPlaceV2Result;
             switch (_pPage) {
                 case "ViewPokerTranDtl":
-                    ModelBase _param = new ModelBase() { bData = GetPokerTranAgentLstData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTL, bRowID = GetPokerTranAgentLstData.PokerTranRID ?? 0 };
+                    ModelBase _param = new ModelBase() { bData = GetPokerTranAgentLstData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTL, bRowID = GetPokerTranAgentLstData.PokerTranRID };
 
                     CreatePage(typeof(PokerDtlView).Module.Name, typeof(PokerDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
                     break;
@@ -246,18 +371,25 @@ namespace RollsMary.Poker.ViewModel {
         private async void LoadData(bool search = false) {
             IsBusy = true;
             try {
-                GetPokerTranAgentLstRt AgentLstRt = new GetPokerTranAgentLstRt() { };
+                GetPokerTranAgentLstForPlaceV2Rt AgentLstRt = new GetPokerTranAgentLstForPlaceV2Rt() { };
                 AgentLstRt.pPokerTranRID = 0;
+                AgentLstRt.pCompNo = UcCompanyVM.wCompNo;
+                AgentLstRt.pPokerDate = UcDateVM.wDate;
 
-                GetPokerTranAgentLstRp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstAsync(AgentLstRt);
+
+
+
+
+
+                GetPokerTranAgentLstForPlaceV2Rp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstForPlaceV2Async(AgentLstRt);
                 if (GetPokerTranAgentLst.wRecordCount > 0) {
-                    allPokerTranPlayerList = new DataList<GetPokerTranAgentLstResult>(GetPokerTranAgentLst.wLst);
+                    allPokerTranPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>(GetPokerTranAgentLst.wLst);
 
                 } else {
-                    allPokerTranPlayerList = new DataList<GetPokerTranAgentLstResult>();
+                    allPokerTranPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
                 }
                 if (search) {
-                    PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstResult>(allPokerTranPlayerList.Where(q => q.CompNo == UcCompanyVM.wCompNo));
+                    PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>(allPokerTranPlayerList);
                 }
 
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);
@@ -270,6 +402,10 @@ namespace RollsMary.Poker.ViewModel {
             }
 
         }
+
+
+
+
 
 
         #endregion

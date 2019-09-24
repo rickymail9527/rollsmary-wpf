@@ -1174,7 +1174,17 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
+        public List<GetRptChipTranDtl_WithoutLineGrpResult> GetRptChipTranDtl_NoGrp(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pLangCode = "zh-TW") {
+            try {
+                List<GetRptChipTranDtl_WithoutLineGrpResult> _rslt = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _rslt = _spDbCtx.GetRptChipTranDtl_WithoutLineGrp(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode, pIsSysTran, pIncludeInactiveAccount).ToList();
+                }
+                return _rslt;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetRptChipTranDtlResult> GetRptChipTranDtl(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pLangCode = "zh-TW") {
             try {
                 List<GetRptChipTranDtlResult> _rslt = null;

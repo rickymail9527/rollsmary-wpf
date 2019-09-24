@@ -13,6 +13,7 @@
     xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:local1="clr-namespace:RollsMary.Poker.ViewModel"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:opt1="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
@@ -99,7 +100,6 @@
             x:Key="ButtonStyle_ListView_EditPokerPlayer"
             BasedOn="{StaticResource {x:Type Button}}"
             TargetType="Button">
-            <Setter Property="ToolTip" Value="编辑" />
             <Setter Property="MinWidth" Value="30" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Background" Value="Transparent" />
@@ -151,15 +151,7 @@
                 <DataTrigger Binding="{Binding wIsRollTranKey}" Value="True">
                     <Setter Property="Background" Value="#FDF9DE" />
                 </DataTrigger>
-
-
-
-
-
             </Style.Triggers>
-
-
-
         </Style>
     </local:BaseCore.Resources>
 
@@ -170,10 +162,8 @@
 
             <DockPanel Margin="0,10,0,0" Background="White">
 
-
                 <DockPanel DockPanel.Dock="Top">
                     <Border>
-
                         <DockPanel LastChildFill="False">
                             <TextBlock
                                 DockPanel.Dock="Left"
@@ -262,7 +252,7 @@
                                     ColumnHeaderStyle="{StaticResource DataGridColumnHeader_Temp}"
                                     EnableColumnVirtualization="True"
                                     EnableRowVirtualization="True"
-                                    FrozenColumnCount="4"
+                                    FrozenColumnCount="5"
                                     GridLinesVisibility="None"
                                     IsReadOnly="True"
                                     IsSynchronizedWithCurrentItem="True"
@@ -275,7 +265,7 @@
                                     SelectionUnit="FullRow">
                                     <DataGrid.ItemContainerStyle>
                                         <Style TargetType="DataGridRow">
-                                            <Setter Property="Background" Value="#FFEBEB" />
+                                            <Setter Property="Background" Value="{Binding wRowColor}" />
                                             <Style.Triggers>
                                                 <Trigger Property="IsSelected" Value="True">
                                                     <Setter Property="Background" Value="#D4EEFE" />
@@ -367,6 +357,34 @@
                                         </Style>
                                     </DataGrid.CellStyle>
                                     <DataGrid.Columns>
+                                        <DataGridTemplateColumn>
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <Button
+                                                            Command="{Binding Path=DataContext.PopCustomerMeetUpViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                            CommandParameter="{Binding}"
+                                                            IsEnabled="{Binding HasCapitalAmt}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Handshake}" />
+
+                                                        <Ellipse
+                                                            Width="8"
+                                                            Height="8"
+                                                            Margin="30,0,0,13"
+                                                            VerticalAlignment="Center"
+                                                            Fill="{Binding OnSiteContactByColor}" />
+
+                                                        <Ellipse
+                                                            Width="8"
+                                                            Height="8"
+                                                            Margin="30,13,0,0"
+                                                            VerticalAlignment="Center"
+                                                            Fill="{Binding FollowByColor}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
                                         <DataGridTemplateColumn MinWidth="50" Header="{x:Static lang:Lang.mAgentCode}">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
@@ -476,41 +494,73 @@
                                                 <DataTemplate>
                                                     <Border
                                                         Height="55"
-                                                        Margin="-6,-2,-6,-2"
+                                                        Margin="10,-2,-6,-2"
                                                         BorderBrush="#D4EEFE"
-                                                        BorderThickness="0,0,3,0" />
+                                                        BorderThickness="3,0,0,0" />
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
 
-                                        <DataGridTemplateColumn Width="100" Header="...">
+
+                                        <DataGridTemplateColumn Width="30" Header="...">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <!--<Button Style="{StaticResource ButtonStyle_ListView_EditPokerPlayer}">
-                                                            <Button.ContextMenu>
-                                                                <ContextMenu>
-                                                                    <MenuItem Header="{x:Static lang:Lang.global_btnAdd}">
-                                                                        <i:Interaction.Triggers>
-                                                                            <i:EventTrigger EventName="Click">
-                                                                                <i:InvokeCommandAction Command="{Binding Path=DataContext.AddNewPokerPlayerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
-                                                                            </i:EventTrigger>
-                                                                        </i:Interaction.Triggers>
-                                                                    </MenuItem>
-                                                                    <Separator />
-                                                                </ContextMenu>
-                                                            </Button.ContextMenu>
-                                                        </Button>-->
-
 
                                                     <Button
+                                                        MouseRightButtonUp="Button_MouseRightButtonUp"
+                                                        PreviewMouseLeftButtonDown="Button_MouseLeftButtonDown"
+                                                        Style="{StaticResource ButtonStyle_ListView_EditPokerPlayer}"
+                                                        Tag="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                        <Button.ContextMenu>
+                                                            <ContextMenu>
+                                                                <MenuItem Header="{x:Static lang:Lang.global_btnNewWinLossTran}" Visibility="{Binding HasPokerTranAgentRollRecord, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                                                                    <i:Interaction.Triggers>
+                                                                        <i:EventTrigger EventName="Click">
+                                                                            <i:InvokeCommandAction Command="{Binding PlacementTarget.Tag.DataContext.AddNewPokerPlayerCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                                                        </i:EventTrigger>
+                                                                    </i:Interaction.Triggers>
+                                                                </MenuItem>
+                                                                <MenuItem Header="{x:Static lang:Lang.wCanEdit1}" Visibility="{Binding HasPokerTranAgentRollRecord, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                    <i:Interaction.Triggers>
+                                                                        <i:EventTrigger EventName="Click">
+                                                                            <i:InvokeCommandAction Command="{Binding PlacementTarget.Tag.DataContext.editGrid, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                                                        </i:EventTrigger>
+                                                                    </i:Interaction.Triggers>
+                                                                </MenuItem>
+                                                                <MenuItem
+                                                                    Header="{x:Static lang:Lang.txtPokerContact}"
+                                                                    IsEnabled="{Binding HasCapitalAmt}"
+                                                                    Visibility="{Binding HasPokerTranAgentRollRecord, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                    <i:Interaction.Triggers>
+                                                                        <i:EventTrigger EventName="Click">
+                                                                            <i:InvokeCommandAction Command="{Binding PlacementTarget.Tag.DataContext.PopCustomerMeetUpViewCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                                                        </i:EventTrigger>
+                                                                    </i:Interaction.Triggers>
+                                                                </MenuItem>
+                                                                <MenuItem
+                                                                    Header="{x:Static lang:Lang.txtBtnSendSms}"
+                                                                    IsEnabled="{Binding IsEnableSendSMS}"
+                                                                    Visibility="{Binding HasPokerTranAgentRollRecord, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                    <i:Interaction.Triggers>
+                                                                        <i:EventTrigger EventName="Click">
+                                                                            <i:InvokeCommandAction Command="{Binding PlacementTarget.Tag.DataContext.Call_PokerSendSMSMessageCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                                                        </i:EventTrigger>
+                                                                    </i:Interaction.Triggers>
+                                                                </MenuItem>
+                                                            </ContextMenu>
+
+                                                        </Button.ContextMenu>
+                                                    </Button>
+                                                    <!--<Button
                                                         Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                         CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_EditPokerPlayer}" />
+                                                        Style="{StaticResource ButtonStyle_ListView_EditPokerPlayer}" />-->
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
-                                        <DataGridTemplateColumn Width="100" Header="{x:Static lang:Lang.txtStatusPokerTranAgentRoll}">
+
+                                        <DataGridTemplateColumn Width="100" Header="{x:Static lang:Lang.wStatusPlace}">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock>
@@ -527,6 +577,9 @@
                                                                     <DataTrigger Binding="{Binding PokerTranAgentRollStatus}" Value="S">
                                                                         <Setter Property="Foreground" Value="#C74E5E" />
                                                                     </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding PokerTranAgentRollStatus}" Value="N">
+                                                                        <Setter Property="Foreground" Value="#FB881A" />
+                                                                    </DataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </TextBlock.Style>
@@ -540,7 +593,7 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Width="100" Header="{x:Static lang:Lang.wStatusPlace}">
+                                        <DataGridTemplateColumn Width="100" Header="{x:Static lang:Lang.txtStatusPokerTranAgentRoll}">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock>

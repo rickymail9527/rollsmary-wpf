@@ -10,6 +10,12 @@ namespace RollsMary.Poker.Model {
             set { this.SetValue(ref __TotalPlayer_1, value); }
         }
 
+        private int? __TotalHidePokerTran;
+        public int? TotalHidePokerTran {
+            get { return __TotalHidePokerTran; }
+            set { this.SetValue(ref __TotalHidePokerTran, value); }
+        }
+
         private string __PlayerRecStage_1;
         public string PlayerRecStage_1 {
             get { return __PlayerRecStage_1; }

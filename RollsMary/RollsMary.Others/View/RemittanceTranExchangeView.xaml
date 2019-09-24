@@ -334,7 +334,16 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-
+                        <DataGridTemplateColumn>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <CheckBox Content="{x:Static lang:Lang.txtWithStore}" VerticalAlignment="Center" Margin="30,0,0,0" IsChecked="{Binding WithStore,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        
                         <DataGridTemplateColumn>
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -502,6 +511,14 @@
 
                                                     <!--<GridViewColumn DisplayMemberBinding="{Binding Remark}" Header="{x:Static lang:Lang.global_txtRemark}" />-->
                                                     <GridViewColumn DisplayMemberBinding="{Binding UpdDT, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
+
+                                                    <GridViewColumn Header="{x:Static lang:Lang.txtToCageRemark}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Foreground="Red"  Text="{Binding ToCageRemark}"/>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>

@@ -2223,6 +2223,8 @@ namespace RollsMary.Marker.ViewModel {
                 pTCM.pTME.FlowCd = ViewModelCode.POKERCENTREDTL;
                 pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                 pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
+                string[] _amt = ParamIn.bMsg.Split(';');
+                pTCM.pTME.CardCode = _amt[3];
             }
 
             if (ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
@@ -2232,6 +2234,10 @@ namespace RollsMary.Marker.ViewModel {
                 pTCM.pTME.FlowCd = ViewModelCode.POKERAGENTROLLLST;
                 pTCM.pTME.PokerTranCentreRowID = ((ModelBase)ParamIn.bData).bRowID;
                 pTCM.pTME.RecType = ((ModelBase)ParamIn.bData).bType;
+                string[] _amt = ParamIn.bMsg.Split(';');
+                pTCM.pTME.CardCode = _amt[3];
+
+
             }
 
             bool _RtnResult = Set_Transfer(ref pTCM, true);

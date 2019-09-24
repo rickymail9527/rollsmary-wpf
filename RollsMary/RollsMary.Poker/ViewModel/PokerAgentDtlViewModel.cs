@@ -166,7 +166,6 @@ namespace RollsMary.Poker.ViewModel {
                 if (__UcAgentVM == null) {
                     __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed };
                     __UcAgentVM.isUseCardCode = true;
-                    __UcAgentVM.wIsEnabled = false;
                     __UcAgentVM.IsShowAgentRemark = false;
                 }
 

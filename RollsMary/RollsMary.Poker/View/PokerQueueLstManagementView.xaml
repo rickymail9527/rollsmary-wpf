@@ -83,7 +83,13 @@
                                     Width="150"
                                     DisplayMemberBinding="{Binding AgentCode_Display}"
                                     Header="{x:Static lang:Lang.wAgentCode_Display}" />
+                                <GridViewColumn
+                                    Width="150"
+                                    DisplayMemberBinding="{Binding AgentCName}"
+                                    Header="{x:Static lang:Lang.txtAgentCName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtPokerActivityNo}" />
+
+
                                 <GridViewColumn
                                     Width="100"
                                     DisplayMemberBinding="{Binding ReservedDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"

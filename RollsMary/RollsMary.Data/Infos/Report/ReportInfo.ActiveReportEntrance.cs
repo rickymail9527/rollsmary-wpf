@@ -63,7 +63,10 @@ namespace RollsMary.Data.Infos {
                     _rpt = new AtRptChipStore1Report(__valCollect);
                     //ExportAtRptChipStore1
                     break;
-
+                case "CHIPSTORE1RPT_NOLINEGRP":
+                    _rpt = new AtRptChipStore1Report_NoLineGrp(__valCollect);
+                    //ExportAtRptChipStore1_NoLineGrp
+                    break;
                 //欠前消費報表-->下線欠前消費報表          --ok
                 case "REXPENSEBFSUMRPT":
                     // ExportAtRptExpenseBF_Sum();

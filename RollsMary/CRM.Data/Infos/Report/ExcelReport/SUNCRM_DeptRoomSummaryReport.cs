@@ -94,6 +94,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 };
 
                 excel.Worksheets.Remove(1);
+                excel.Worksheets.Remove(1);
 
                 ws = excel.Worksheets[0];
 
@@ -155,8 +156,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Rows[_row + 1].Cells[_column + 3].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
                     ws.Rows[_row + 1].Cells[_column + 3].Style.FillPattern.SetSolid(_color);
 
-                    ws.Rows[_row + 1].Cells[_column + 4].Value = _pendingQtyTitle;
-                    ws.Rows[_row + 1].Cells[_column + 4].Column.Width = _cellWidth;
+                    ws.Rows[_row + 1].Cells[_column + 4].Value = _unCompletedQtyTitle;
+                    ws.Rows[_row + 1].Cells[_column + 4].Column.Width = (int)Math.Ceiling(_cellWidth * 1.2);
                     ws.Rows[_row + 1].Cells[_column + 4].Row.Height = _cellHeight;
                     ws.Rows[_row + 1].Cells[_column + 4].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     ws.Rows[_row + 1].Cells[_column + 4].Style.VerticalAlignment = VerticalAlignmentStyle.Center;
