@@ -2159,10 +2159,10 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
 
-
+            decimal totalCardRolling = CardListData.Sum(x => x.wRolling);
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
             if (wRollSourceAmt > 0) {
-                if (CardListData.Sum(x => x.wRolling) != wRollSourceAmt) {
+                if (totalCardRolling != wRollSourceAmt) {
                     ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
                     return false;
                 }
@@ -2170,7 +2170,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
             if (wDrawNNChipAmount > 0) {
-                if (CardListData.Sum(x => x.wRolling) != wDrawNNChipAmount) {
+                if (totalCardRolling != wDrawNNChipAmount) {
                     ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
                     return false;
                 }
@@ -2178,14 +2178,14 @@ namespace RollsMary.Rolling.ViewModel {
 
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
             if (wDrawPokerChipAmount > 0) {
-                if (CardListData.Sum(x => x.wRolling) != GetRollingPokerAmt(wDrawPokerChipAmount)) {
+                if (totalCardRolling != GetRollingPokerAmt(wDrawPokerChipAmount)) {
                     ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
                     return false;
                 }
             }
 
             //資金來源 為空
-            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0 && wDrawPokerChipAmount == 0) {
+            if (wRollSourceAmt == 0 && wDrawPokerChipAmount == 0) {
                 ShowMessage(DialogType.Error, string.Concat(Lang.txtRollingRatio, Lang.global_txtInvalid));
                 return false;
             }
@@ -2567,24 +2567,24 @@ namespace RollsMary.Rolling.ViewModel {
             string pJson = "[";
             string _msg = string.Empty;
             try {
-                    IsBusy2 = true;
-                    foreach (var item in _PendingProcessingLst) {
-                    
-                        pJson += "{\"RowID\":\"" + item + "\",\"wUpdBy\":" + (UpdateUserRid ?? 0) + "}";
-                        if (item != _PendingProcessingLst.Last())
-                            pJson += ",";
-                   
+                IsBusy2 = true;
+                foreach (var item in _PendingProcessingLst) {
+
+                    pJson += "{\"RowID\":\"" + item + "\",\"wUpdBy\":" + (UpdateUserRid ?? 0) + "}";
+                    if (item != _PendingProcessingLst.Last())
+                        pJson += ",";
+
                 }
-                    pJson += "]";
-                
-                    SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
-                       jsonString = pJson,
-                       BaseJsonString = "{\"TestMode\":0, \"NonceToken\": \"\"}",
-                       ReturnResultSet = 'N',
-                       bMainCompNo = LoginInfo.wCompMainNo
-                    };
-                    _msg =  await _repository.SetRollingCentreSourceStatus(_rt);
-                       
+                pJson += "]";
+
+                SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
+                    jsonString = pJson,
+                    BaseJsonString = "{\"TestMode\":0, \"NonceToken\": \"\"}",
+                    ReturnResultSet = 'N',
+                    bMainCompNo = LoginInfo.wCompMainNo
+                };
+                _msg = await _repository.SetRollingCentreSourceStatus(_rt);
+
 
 
             } finally {
