@@ -71,9 +71,9 @@ namespace RollsMary.WebAPI.SUN.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True")]
-        public string RollsMaryConnectionString1 {
+        public string RollsMaryConnectionString {
             get {
-                return ((string)(this["RollsMaryConnectionString1"]));
+                return ((string)(this["RollsMaryConnectionString"]));
             }
         }
         
@@ -82,9 +82,9 @@ namespace RollsMary.WebAPI.SUN.Properties {
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;" +
             "User ID=RollsmaryUser;Password=1qaz@WSX")]
-        public string RollsMaryConnectionString2 {
+        public string RollsMaryConnectionString {
             get {
-                return ((string)(this["RollsMaryConnectionString2"]));
+                return ((string)(this["RollsMaryConnectionString"]));
             }
         }
     }

@@ -207,6 +207,7 @@
     <Compile Include="ViewModel\AgentExtMembershipViewModel.cs" />
     <Compile Include="ViewModel\AgentExtViewModel.cs" />
     <Compile Include="ViewModel\AgentProfileViewModel.cs" />
+    <Compile Include="ViewModel\AgentSMSMessageWithTelViewModel.cs" />
     <Compile Include="ViewModel\AgentSMSMessageViewModel.cs" />
     <Compile Include="ViewModel\AgentSummaryMainViewModel.cs" />
     <Compile Include="ViewModel\AgentSummary_DICJViewModel.cs" />
@@ -303,6 +304,9 @@
     </Compile>
     <Compile Include="View\AgentProfileView.xaml.cs">
       <DependentUpon>AgentProfileView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentSMSMessageWithTelView.xaml.cs">
+      <DependentUpon>AgentSMSMessageWithTelView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\AgentSMSMessageView.xaml.cs">
       <DependentUpon>AgentSMSMessageView.xaml</DependentUpon>
@@ -515,6 +519,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\AgentProfileView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AgentSMSMessageWithTelView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
